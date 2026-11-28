@@ -26,6 +26,8 @@
    - **保留 R1 超频与界面修复**：保留 `Platform`（`.text` + IFR）超频菜单显示、`NCT5532DPeiInit` 与 `SioDxeInit`（V3.0 65 项 HWM 表 + `0x1570` RMW 修正）等全部已验证改进；
    - **完整修复 V3.0 `NCT5532D` BIOS 温度显示 `255`**：修补 `Setup`（`899407D7`）硬件监控传感器读取函数——将 `系统温度` 从 Bank 4 `0x91` 改为 V3.0 实机对应的 **`0x92`（AUXTIN0）**，将 `系统温度 3` 从 `NCT5532D` 不存在的 `0x95`（读取恒返回 `0xFF = 255`）改为 **`0x91`（CPUTIN）**，并将 `CPU 温度`（Bank 7 `0x20`）及全部 13 处风扇/电压读取器的 Bank 选择位恢复为 V3.0 原厂 `HBACS=1`（`0x87` / `0x84`）；
    - **修复开机跑码 `B7 → 9A` 卡死**：确保 `FV_NVRAM` 仅含干净 `StdDefaults`、`FV_NVRAM_BACKUP`（`0x840000..0x87FFFF`）为全 `0xFF`、前 8 MB 为干净 V3.0 原厂 `IFD+ME`；并将四处默认 **`xHCI Mode`** 由 `Smart Auto (3)` 改为 **`Auto (2)`**（防止首次进 Windows 后二次开机时 C612 内置 xHCI 在预启动阶段切换导致 `Uhcd` 卡 `9A`，Windows 内 USB 3.0 仍满速工作）。
+8. **R3 实机硬件监控与风扇控制彻底修复（基于 R2 改进）**：
+   - **还原 V3.0 `SBPEI` (`24D6FBC1`) 76 项 PCH GPIO 表**：将 V6.0 中被改成 `GPIO OUTPUT LOW`（`0x013D`）的 `GPIO61`（`SUS_STAT# / LPCPD#`）恢复为 `NATIVE`（`0x003D`），将 `GPIO64..66`（`CLKOUTFLEX0..2`）从 `GPIO INPUT`（`0x0340..0x0342`）恢复为 `NATIVE`（`0x0040..0x0042`），并同步恢复其余 V3.0 PCB 专用 GPIO 配置，彻底解决 `LPCPD#` 被拉低导致 `NCT6779D` 进入 LPC Power-Down、BIOS 硬件监控全显示 `255` 及 Windows 下 FanControl / LibreHardwareMonitor 丢失 `NCT6779D` 的问题。
 
 ---
 
@@ -33,8 +35,8 @@
 
 ```text
 V6.0/
-├─ TFZH_V60_8M.bin                 # R2 8MB BIOS 区镜像（V3.0 主板首选刷写）
-├─ TFZH_V60.ROM                    # R2 16MB 完整混合镜像（干净 V3.0 IFD/ME + 魔改 V6.0 R2 BIOS 区）
+├─ TFZH_V60_8M.bin                 # R3 8MB BIOS 区镜像（V3.0 主板首选刷写）
+├─ TFZH_V60.ROM                    # R3 16MB 完整混合镜像（干净 V3.0 IFD/ME + 魔改 V6.0 R3 BIOS 区）
 ├─ FLASH_WINDOWS_V60_BIOS_ONLY.bat # Windows 首选：自动提权 + 备份 + 仅刷 8MB BIOS 区
 ├─ FLASH_WINDOWS_V60_FULL.bat      # Windows 备用：自动提权 + 备份 + 16MB 整片刷写
 ├─ WIN11_MCUPDATE_TOGGLE.bat       # Windows 11 24H2/25H2 微软签名微码旁路脚本
@@ -46,8 +48,8 @@ V6.0/
 
 | 文件 | 大小 (Bytes) | MD5 | SHA-256 |
 |---|---:|---|---|
-| **`TFZH_V60_8M.bin`（R2）** | 8,388,608 | `006f51b693f0c4f886497b16206755ad` | `c85902cdab1ca69e9bd0ad8d7ef9d458a4648a25b4792a22ebc27a44174d2303` |
-| **`TFZH_V60.ROM`（R2）** | 16,777,216 | `04b8cd6fcdeb8b52b524363cadd4f296` | `2cd17910378516d5e8b79598503fba2bbce7a6529e4b5299335c87c4feaf0571` |
+| **`TFZH_V60_8M.bin`（R3）** | 8,388,608 | `68202370a301afc5552c7d1b5aa579a9` | `10bb51508b9dadf9215f311633a95b20c35e560e25cdaaccda4f53ce587640f5` |
+| **`TFZH_V60.ROM`（R3）** | 16,777,216 | `5badc6143b8faa677bc87b30ab8ff28b` | `44c37d49c87b0d4312404b6730df2ec17484f38ddc59c23556ac2a549f66a5a7` |
 | `bak/TFV60.bin` | 16,777,216 | `e2548f8e26887df3bce619cd26a44cf2` | `ed70ab6b5318c7c030ef6600974a3f5768cff0d344ee4f3b102f14126d36a6c2` |
 
 ---
