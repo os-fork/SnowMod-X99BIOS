@@ -49,33 +49,8 @@
      - `MemTest = Disable`（`IntelSetup+0x11EF = 0`）
      - `Command Timing = Auto`（`IntelSetup+0x1245 = 0`）
    - 原有 V3.0 开箱默认设置（`OverClocking Feature = Enabled`、`Overclocking Lock = Disable`、`CPU C State = Enable`、`Package C State limit = C2 state`、`CPU C6 report = Disable`、`CSM Support = Disabled`、`Above 4G Decoding = Enabled`）全部完整保留。
-4. **主菜单身份标识（BIOS 信息页）**
-   - `项目版本` 行：`V3.0-ReBAR-Native`（原为 `HUANANZHI X99`）；
-   - `BIOS 厂商` 行：维持 AMITSE 运行时写入的 `American Megatrends`（**本版并未改为 `HUANANZHI`**，详见上方实机效果图与下文“已知未实现项”）；
-   - 根页面右栏帮助：`BIOS 系统设置主界面。` + `GitHub 项目地址：github.com/snow930/X99-TF-Bilingual-Modded-BIOS`；
-   - **首页可见信息**：`固件版本` 采用与原厂 `BIOS 厂商` / `访问级别` / `总内存` 完全同款的原生双列静态文本（`EFI_IFR_TEXT_OP`，左标签 + 右值），排版、字体与不可选中行为 100% 一致；GitHub 地址移入右上角信息栏：
 
-     | 位置 | 显示内容 | 说明 |
-     |---|---|---|
-     | `构建日期和时间` 下方 | `固件版本` / `V3.0-ReBAR-Native` | 原生双列文本行（位于 `访问级别` 与 `内存信息` 之间） |
-     | 右上角信息栏（`系统语言` 帮助） | `[System Language]` + `选择 BIOS 界面默认显示语言。` + `GitHub 项目地址：` + 折行地址 | 开机默认光标停在 `系统语言`，右栏常驻可见 |
 
-   - GitHub 地址按右栏宽度手工折行为 `github.com/snow930/` + `X99-TF-Bilingual-Modded-BIOS` 两行，避免 UEFI 在斜杠处硬折行导致断词；
-   - 主菜单里的 `BIOS 厂商` / `核心版本` / `规范版本` / `项目版本` / `构建日期` **五行“值”是 AMITSE 运行时写入的**（`American Megatrends`、`N/A` 等），静态字符串不会显示，因此版本号改由上述 `固件版本` 行呈现；
-   - 左栏可用宽度约 `580 px`，最宽一行仅 `376 px`（余量约 35%），**不会截断**；全部字符命中 `AMITSE` 字形（`958` 个字形，**0 缺字**），且不涉及 DMI/SMBIOS 区，前 8 MB 仍与官方逐字节一致。
-
-### ⚠️ 已知未实现项（实机核对）
-
-以下两项虽曾计划，但**当前发布的 `TFZH_V3R.ROM` 实际并未生效**，截图与描述以实机为准：
-
-| 项目 | 计划 | 实机实际（见上方效果图） |
-|---|---|---|
-| `BIOS 厂商` | 改为 `HUANANZHI` | 仍是 AMITSE 运行时写入的 `American Megatrends` |
-| `构建日期和时间` | 改为自定义日期 | 仍是原厂 `06/06/2022 23:58:08` |
-| `访问级别` | — | `管理员`（符合预期） |
-| `项目版本` / `固件版本` | `V3.0-ReBAR-Native` | ✅ 均已生效，两处一致 |
-
-> 原因：`BIOS 厂商` / `核心版本` / `规范版本` / `项目版本` / `构建日期和时间` 这五行的“值”由 `AMITSE` 在运行时从 `SMBIOS`/`DMI` 读取并覆盖，直接改 IFR 静态字符串不会显示。要真正生效需改 DMI 区，而本版为保证前 8 MB 与官方逐字节一致，**刻意不改 DMI**。
 
 ---
 
