@@ -102,7 +102,7 @@ If this project has been useful to you, you may optionally support its continued
 
 ### WeChat Pay
 
-<p align="center"><img src="assets/support/wechat.jpg" width="260" alt="WeChat Pay donation QR code"/></p>
+<p align="center"><img src="assets/support/wechat.png" width="260" alt="WeChat Pay donation QR code"/></p>
 <p align="center"><sub>Scan to support voluntarily</sub></p>
 
 **All BIOS files and project resources remain freely accessible. Donations are entirely voluntary and do not grant additional downloads, support guarantees, or special privileges.**
