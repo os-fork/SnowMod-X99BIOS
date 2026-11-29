@@ -105,8 +105,15 @@
 
 如果本项目对您有所帮助，欢迎自愿支持项目的持续维护。赞助将用于固件研究、硬件测试、兼容性验证、双语文档完善及后续维护。
 
-If this project has been useful to you, you may optionally support its continued development.
+<p align="center">
+  <a href="https://afdian.com/a/snow930"><img src="https://img.shields.io/badge/爱发电-Afdian-946CE6?style=for-the-badge" alt="爱发电"/></a>
+</p>
+
+### 微信支付 | WeChat Pay
+
+<p align="center"><img src="assets/support/wechat.jpg" width="260" alt="微信支付赞助二维码"/></p>
+<p align="center"><sub>扫码自愿支持项目 / Scan to support voluntarily</sub></p>
 
 **所有 BIOS 文件及项目资源均免费开放。赞助完全自愿，不与下载权限、服务承诺或特殊权限绑定。**
 
-详细支持方式请参阅：[支持项目 / Support](docs/SUPPORT.md)。
+详细支持方式：[docs/SUPPORT.md](docs/SUPPORT.md)。
