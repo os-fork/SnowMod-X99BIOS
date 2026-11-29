@@ -16,7 +16,7 @@ Support helps with firmware research, hardware testing, compatibility verificati
 
 ### 微信支付 | WeChat Pay
 
-<p align="center"><img src="../assets/support/wechat.jpg" width="260" alt="微信支付赞助二维码 / WeChat Pay QR code"/></p>
+<p align="center"><img src="../assets/support/wechat.png" width="260" alt="微信支付赞助二维码 / WeChat Pay QR code"/></p>
 
 <sub>扫码自愿支持项目 / Scan to support voluntarily</sub>
 
