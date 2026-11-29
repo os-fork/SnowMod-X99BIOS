@@ -6,21 +6,21 @@
 > **⭐ 首选推荐：[`X99-TF-V3.0-ReBAR-Native/`](X99-TF-V3.0-ReBAR-Native/README.md)（`V3R`）—— 已在 HUANANZHI X99-TF V3.0 实机验证通过**
 > 刷入后 **开机自动开启 Resizable BAR**，无需再运行 `ReBarState.exe`；V3.0 的 Realtek UNDI 网卡、NVMe、NCT5532D 风扇/温度监控全部正常。X99-TF V3.0 用户请优先选择该版本。
 
-本仓库提供基于不同官方/汉化基底深度定制的 **X99-TF / X99-T8 / X99-XD3 / X99-2D3 / X99-DD31 / 火神革命 X99** 双语/中文魔改 BIOS 刷写套件，分别位于独立目录。
+本仓库提供基于不同官方/汉化基底深度定制的 **华南金牌 X99-TF / X99-T8、昂迅 X99-XD3 / X99-2D3 / X99-DD31、火神革命 X99-PF7** 双语/中文魔改 BIOS 刷写套件，分别位于独立目录。
 
 > **命名约定**：`V3R` = 稳定 `V3.0` 基底 + 移植 V6.0 **Native ReBAR**（R = ReBAR Native），对应目录 [`X99-TF-V3.0-ReBAR-Native/`](X99-TF-V3.0-ReBAR-Native/README.md)，镜像前缀统一为 `TFZH_V3R_*`。
 
 ## 版本一览
 
-| 版本                                              | 适用主板               | ReBAR         | 验证       | 下载                                   |
-| :---------------------------------------------- | :----------------- | :------------ | :------- | :----------------------------------- |
-| ⭐ **[V3R](X99-TF-V3.0-ReBAR-Native/README.md)** | X99-TF V3.0        | 原生（免工具）       | ✅ 已实机验证  | [8M][V3R-8M] · [16M][V3R-16M] · [kit][V3R-KIT] |
-| **[V3.0](V3.0/README.md)**                      | X99-TF V3.0        | ReBarDxe + 工具 | ✅ 已实机验证  | [8M][V30-8M] · [16M][V30-16M] · [kit][V30-KIT]  |
-| **[X99-T8](x99-t/README.md)**                   | X99-T8 GAMING V6.0 | 原生（免工具）       | ⚠️ 未实机测试 | —                                    |
-| **[X99-XD3](X99-XD3/README.md)**                | X99-XD3            | 原生（免工具）       | ✅ 社区已实测  | [8M][XD3-8M] · [16M][XD3-16M] · [kit][XD3-KIT] |
-| **[X99-2D3](X99-2D3/README.md)**                | X99-2D3 V1.02      | 原生（免工具）       | ⚠️ 未实机测试 | —                                    |
-| **[X99-DD31](X99-DD31/README.md)**              | X99-DD31 V1.1      | 原生（免工具）       | ✅ 社区已实测  | [8M][DD31-8M] · [16M][DD31-16M] · [kit][DD31-KIT] |
-| **[火神革命 X99](火神革命X99/README.md)**               | PF7                | ReBarDxe + 工具 | ✅ 社区已实测  | [8M][PF7-8M] · [16M][PF7-16M] · [kit][PF7-KIT]  |
+| 版本                                              | 适用主板                     | ReBAR         | 验证       | 下载                                   |
+| :---------------------------------------------- | :----------------------- | :------------ | :------- | :----------------------------------- |
+| ⭐ **[V3R](X99-TF-V3.0-ReBAR-Native/README.md)** | 华南金牌 X99-TF V3.0          | 原生（免工具）       | ✅ 已实机验证  | [8M][V3R-8M] · [16M][V3R-16M] · [kit][V3R-KIT] |
+| **[V3.0](V3.0/README.md)**                      | 华南金牌 X99-TF V3.0          | ReBarDxe + 工具 | ✅ 已实机验证  | [8M][V30-8M] · [16M][V30-16M] · [kit][V30-KIT]  |
+| **[X99-T8](x99-t/README.md)**                   | 华南金牌 X99-T8 GAMING V6.0    | 原生（免工具）       | ⚠️ 未实机测试 | —                                    |
+| **[X99-XD3](X99-XD3/README.md)**                | 昂迅 X99-XD3                | 原生（免工具）       | ✅ 社区已实测  | [8M][XD3-8M] · [16M][XD3-16M] · [kit][XD3-KIT] |
+| **[X99-2D3](X99-2D3/README.md)**                | 昂迅 X99-2D3 V1.02          | 原生（免工具）       | ⚠️ 未实机测试 | —                                    |
+| **[X99-DD31](X99-DD31/README.md)**              | 昂迅 X99-DD31 V1.1          | 原生（免工具）       | ✅ 社区已实测  | [8M][DD31-8M] · [16M][DD31-16M] · [kit][DD31-KIT] |
+| **[X99-PF7](火神革命X99/README.md)**             | 火神革命 X99-PF7             | ReBarDxe + 工具 | ✅ 社区已实测  | [8M][PF7-8M] · [16M][PF7-16M] · [kit][PF7-KIT]  |
 
 > `8M` = 仅刷 8MB BIOS 区（推荐）；`16M` = 完整 16MB 镜像（整片刷写 / 编程器恢复）；`kit` = 刷写工具包（FPT + 脚本 + 说明），与镜像放在同一目录后运行对应 `*_BIOS_ONLY.bat`。
 
@@ -46,43 +46,50 @@
 ### 各版本要点
 
 **⭐ V3R** — [`X99-TF-V3.0-ReBAR-Native/`](X99-TF-V3.0-ReBAR-Native/README.md)，镜像 `TFZH_V3R.ROM` / `TFZH_V3R_8M.bin`
+- 主板：华南金牌 X99-TF V3.0
 - 下载：[8MB 镜像][V3R-8M] · [16MB 镜像][V3R-16M] · [刷写工具包][V3R-KIT]
 - 基底：`TFV30JX.bin` + 移植官方 `TFV60` 的 `PciBus`；E5 v4 微码保留 `0x0B000038`
 - ReBAR：原生引擎，开机自动生效；`高级 → PCI 子系统设置` 内有独立开关，免 `ReBarState.exe`
 - 亮点：完整保留 V3.0 网卡 / NVMe / NCT5532D 风扇温度监控，并同步 V6.0 的 PCIe L1/ASPM 与内存稳定性默认项
 
 **V3.0** — [`V3.0/`](V3.0/README.md)，镜像 `TFZH.ROM` / `TFZH_8M.bin`
+- 主板：华南金牌 X99-TF V3.0
 - 下载：[8MB 镜像][V30-8M] · [16MB 镜像][V30-16M] · [刷写工具包][V30-KIT]
 - 基底：官方 `TFV30JX.bin`（2022-09-16）原代基底；E5 v4 微码保留 `0x0B000038`
 - ReBAR：`ReBarDxe` + `ReBarState.exe`（清 CMOS 后需重新运行工具）
 - 状态：长期稳定验证；B站网友反馈华南 X99-8M 刷入此 BIOS 正常
 
 **X99-T8** — [`x99-t/`](x99-t/README.md)，镜像 `T8ZH_V60.ROM` / `T8ZH_V60_8M.bin`
+- 主板：华南金牌 X99-T8 GAMING V6.0
 - 下载：暂未发布（未实机测试，请按目录内 README 自行刷写）
 - 基底：官方 `T8V60.bin`（2026-04-17）；E5 v4 微码保留 `0x0B00002E`
 - ReBAR：官方原生 `PciBus`（免工具）
 - 亮点：X99-T8 V6.0 专属魔改套件，随附新版 `fparts.txt`；原厂 `X99-T8` DMI 保留
 
 **X99-XD3** — [`X99-XD3/`](X99-XD3/README.md)，镜像 `XD3ZH.ROM`
+- 主板：昂迅 X99-XD3
 - 下载：[8MB 镜像][XD3-8M] · [16MB 镜像][XD3-16M] · [刷写工具包][XD3-KIT]
 - 基底：汉化底包 `X9XD3003_ZH_16M.bin`（V2.11）；E5 v4 微码保留 `0x0B000038`
 - ReBAR：官方原生 `PciBus`（免工具）
 - 亮点：全动态 `A134C001`（`IntelSetup=0x17EC`）+ IA/CLR 独立调压 + 原生 ReBAR
 
 **X99-2D3 V1.02** — [`X99-2D3/`](X99-2D3/README.md)，镜像 `2D3ZH.ROM`
+- 主板：昂迅 X99-2D3 V1.02
 - 下载：暂未发布（未实机测试，请按目录内 README 自行刷写）
 - 基底：官方 `X92D3006.bin`（V1.02 TPM，2026-07-08）；E5 v4 微码保留 `0x0B000038`
 - ReBAR：官方原生 `PciBus`（免工具）
 - 亮点：全量双语 + 16px 点阵 0 缺字 + `A134C001`（`IntelSetup=0x17EC`）+ 解锁隐藏超频/内存菜单
 
 **X99-DD31 V1.1** — [`X99-DD31/`](X99-DD31/README.md)，镜像 `DD31ZH.ROM`
+- 主板：昂迅 X99-DD31 V1.1
 - 下载：[8MB 镜像][DD31-8M] · [16MB 镜像][DD31-16M] · [刷写工具包][DD31-KIT]
 - 基底：官方 `X9D31005.bin`（V1.1 高跑分互刷，2026-01-23）；E5 v4 微码保留 `0x0B000038`
 - ReBAR：官方原生 `PciBus`（免工具）
 - 亮点：全量双语 + 16px 点阵 0 缺字 + `A134C001`（`IntelSetup=0x17EC`）+ 解锁隐藏超频/内存菜单
 
-**火神革命 X99 (PF7)** — [`火神革命X99/`](火神革命X99/README.md)，镜像 `PF7ZH.ROM`
+**X99-PF7** — [`火神革命X99/`](火神革命X99/README.md)，镜像 `PF7ZH.ROM`
 - 下载：[8MB 镜像][PF7-8M] · [16MB 镜像][PF7-16M] · [刷写工具包][PF7-KIT]
+- 主板：火神革命 X99-PF7
 - 基底：汉化底包 `火神革命X99_PF7_ZH_16M.rom`（2021-06-28）；E5 v4 微码保留 `0x0B000038`
 - ReBAR：`ReBarDxe` + `ReBarState.exe`（清 CMOS 后需重新运行工具）
 - 亮点：按 TF V3.0 体系集成 `A134C001` 全动态鸡血 + IA/CLR 独立调压 + ReBAR

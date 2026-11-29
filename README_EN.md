@@ -6,7 +6,7 @@
 > **⭐ Top recommendation: [`X99-TF-V3.0-ReBAR-Native/`](X99-TF-V3.0-ReBAR-Native/README_EN.md) (`V3R`) — hardware-verified on a real HUANANZHI X99-TF V3.0 board**
 > Resizable BAR is **enabled automatically at boot** with no `ReBarState.exe` needed; V3.0's Realtek UNDI LAN, NVMe, and NCT5532D fan/temperature telemetry all work normally. X99-TF V3.0 owners should pick this build first.
 
-This repository provides standalone modded BIOS flash kits for **X99-TF / X99-T8 / X99-XD3 / X99-2D3 / X99-DD31 / HSGM 火神革命 X99 (PF7)** motherboards, each in its own directory.
+This repository provides standalone modded BIOS flash kits for **HUANANZHI X99-TF / X99-T8, ANGXUN X99-XD3 / X99-2D3 / X99-DD31, HSGM X99-PF7** motherboards, each in its own directory.
 
 > **Naming convention**: `V3R` = proven `V3.0` base + transplanted V6.0 **Native ReBAR** (R = ReBAR Native), located in [`X99-TF-V3.0-ReBAR-Native/`](X99-TF-V3.0-ReBAR-Native/README_EN.md), with image prefix `TFZH_V3R_*`.
 
@@ -14,13 +14,13 @@ This repository provides standalone modded BIOS flash kits for **X99-TF / X99-T8
 
 | Kit | Target board | ReBAR | Tested | Download |
 |:--|:--|:--|:--|:--|
-| ⭐ **[V3R](X99-TF-V3.0-ReBAR-Native/README_EN.md)** | X99-TF V3.0 | Native (no tool) | ✅ Hardware-verified | [8M][V3R-8M] · [16M][V3R-16M] · [kit][V3R-KIT] |
-| **[V3.0](V3.0/README_EN.md)** | X99-TF V3.0 | ReBarDxe + tool | ✅ Hardware-verified | [8M][V30-8M] · [16M][V30-16M] · [kit][V30-KIT] |
-| **[X99-T8](x99-t/README.md)** | X99-T8 GAMING V6.0 | Native (no tool) | ⚠️ Untested | — |
-| **[X99-XD3](X99-XD3/README.md)** | X99-XD3 | Native (no tool) | ✅ Community-tested | [8M][XD3-8M] · [16M][XD3-16M] · [kit][XD3-KIT] |
-| **[X99-2D3](X99-2D3/README.md)** | X99-2D3 V1.02 | Native (no tool) | ⚠️ Untested | — |
-| **[X99-DD31](X99-DD31/README.md)** | X99-DD31 V1.1 | Native (no tool) | ✅ Community-tested | [8M][DD31-8M] · [16M][DD31-16M] · [kit][DD31-KIT] |
-| **[HSGM X99](火神革命X99/README.md)** | PF7 | ReBarDxe + tool | ✅ Community-tested | [8M][PF7-8M] · [16M][PF7-16M] · [kit][PF7-KIT] |
+| ⭐ **[V3R](X99-TF-V3.0-ReBAR-Native/README_EN.md)** | HUANANZHI X99-TF V3.0 | Native (no tool) | ✅ Hardware-verified | [8M][V3R-8M] · [16M][V3R-16M] · [kit][V3R-KIT] |
+| **[V3.0](V3.0/README_EN.md)** | HUANANZHI X99-TF V3.0 | ReBarDxe + tool | ✅ Hardware-verified | [8M][V30-8M] · [16M][V30-16M] · [kit][V30-KIT] |
+| **[X99-T8](x99-t/README.md)** | HUANANZHI X99-T8 GAMING V6.0 | Native (no tool) | ⚠️ Untested | — |
+| **[X99-XD3](X99-XD3/README.md)** | ANGXUN X99-XD3 | Native (no tool) | ✅ Community-tested | [8M][XD3-8M] · [16M][XD3-16M] · [kit][XD3-KIT] |
+| **[X99-2D3](X99-2D3/README.md)** | ANGXUN X99-2D3 V1.02 | Native (no tool) | ⚠️ Untested | — |
+| **[X99-DD31](X99-DD31/README.md)** | ANGXUN X99-DD31 V1.1 | Native (no tool) | ✅ Community-tested | [8M][DD31-8M] · [16M][DD31-16M] · [kit][DD31-KIT] |
+| **[X99-PF7](火神革命X99/README.md)** | HSGM X99-PF7 | ReBarDxe + tool | ✅ Community-tested | [8M][PF7-8M] · [16M][PF7-16M] · [kit][PF7-KIT] |
 
 > `8M` = 8 MB BIOS region only (recommended); `16M` = full 16 MB image (whole-chip flash / programmer recovery); `kit` = flash toolset (FPT + scripts + docs) — extract it next to the image and run the matching `*_BIOS_ONLY.bat`.
 
@@ -46,36 +46,43 @@ This repository provides standalone modded BIOS flash kits for **X99-TF / X99-T8
 ### Kit details
 
 **⭐ V3R** — [`X99-TF-V3.0-ReBAR-Native/`](X99-TF-V3.0-ReBAR-Native/README_EN.md), images `TFZH_V3R.ROM` / `TFZH_V3R_8M.bin`
+- Board: HUANANZHI X99-TF V3.0
 - Base: `TFV30JX.bin` + `PciBus` transplanted from stock `TFV60`; E5 v4 microcode kept at `0x0B000038`
 - ReBAR: native engine, active at boot; dedicated toggle under `Advanced → PCI Subsystem Settings`, no `ReBarState.exe`
 - Highlights: keeps V3.0's UNDI LAN / NVMe / NCT5532D fan-and-temperature stack and syncs V6.0's PCIe L1/ASPM and memory stability defaults
 
 **V3.0** — [`V3.0/`](V3.0/README_EN.md), images `TFZH.ROM` / `TFZH_8M.bin`
+- Board: HUANANZHI X99-TF V3.0
 - Base: stock `TFV30JX.bin` (2022-09-16, same-generation base); E5 v4 microcode kept at `0x0B000038`
 - ReBAR: `ReBarDxe` + `ReBarState.exe` (re-run the tool after clearing CMOS)
 - Status: long-term stability verified; Bilibili feedback reports HUANANZHI X99-8M boots this BIOS fine
 
 **X99-T8** — [`x99-t/`](x99-t/README.md), images `T8ZH_V60.ROM` / `T8ZH_V60_8M.bin`
+- Board: HUANANZHI X99-T8 GAMING V6.0
 - Base: stock `T8V60.bin` (2026-04-17); E5 v4 microcode kept at `0x0B00002E`
 - ReBAR: stock native `PciBus` (no tool)
 - Highlights: X99-T8 V6.0 specific kit, ships the updated `fparts.txt`, keeps stock `X99-T8` DMI
 
 **X99-XD3** — [`X99-XD3/`](X99-XD3/README.md), image `XD3ZH.ROM`
+- Board: ANGXUN X99-XD3
 - Base: localized `X9XD3003_ZH_16M.bin` (V2.11); E5 v4 microcode kept at `0x0B000038`
 - ReBAR: stock native `PciBus` (no tool)
 - Highlights: full dynamic `A134C001` (`IntelSetup=0x17EC`) + IA/CLR undervolt + native ReBAR
 
 **X99-2D3 V1.02** — [`X99-2D3/`](X99-2D3/README.md), image `2D3ZH.ROM`
+- Board: ANGXUN X99-2D3 V1.02
 - Base: stock `X92D3006.bin` (V1.02 TPM, 2026-07-08); E5 v4 microcode kept at `0x0B000038`
 - ReBAR: stock native `PciBus` (no tool)
 - Highlights: full bilingual UI + 16px bitmap font (0 missing glyphs) + `A134C001` (`IntelSetup=0x17EC`) + hidden OC/Memory menus unhidden
 
 **X99-DD31 V1.1** — [`X99-DD31/`](X99-DD31/README.md), image `DD31ZH.ROM`
+- Board: ANGXUN X99-DD31 V1.1
 - Base: stock `X9D31005.bin` (V1.1, 2026-01-23); E5 v4 microcode kept at `0x0B000038`
 - ReBAR: stock native `PciBus` (no tool)
 - Highlights: full bilingual UI + 16px bitmap font (0 missing glyphs) + `A134C001` (`IntelSetup=0x17EC`) + hidden OC/Memory menus unhidden
 
-**HSGM X99 (PF7)** — [`火神革命X99/`](火神革命X99/README.md), image `PF7ZH.ROM`
+**X99-PF7** — [`火神革命X99/`](火神革命X99/README.md), image `PF7ZH.ROM`
+- Board: HSGM X99-PF7
 - Base: localized `火神革命X99_PF7_ZH_16M.rom` (2021-06-28); E5 v4 microcode kept at `0x0B000038`
 - ReBAR: `ReBarDxe` + `ReBarState.exe` (re-run the tool after clearing CMOS)
 - Highlights: TF V3.0-style mod set (`A134C001` dynamic turbo + IA/CLR undervolt + ReBAR)
