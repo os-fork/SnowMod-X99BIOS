@@ -10,13 +10,19 @@ Support helps with firmware research, hardware testing, compatibility verificati
 
 ## Mainland China | 国内支持
 
-- **爱发电 Afdian:** [Support the project](https://afdian.com/) — replace this with the creator's personal page link.
+### 爱发电 | Afdian
 
-Alipay and WeChat Pay QR codes can be added here when available.
+[https://afdian.com/a/snow930](https://afdian.com/a/snow930)
+
+### 微信支付 | WeChat Pay
+
+<p align="center"><img src="../assets/support/wechat.jpg" width="260" alt="微信支付赞助二维码 / WeChat Pay QR code"/></p>
+
+<sub>扫码自愿支持项目 / Scan to support voluntarily</sub>
 
 ## International | 国际支持
 
-International donation links may be added here later.
+Other donation methods may be added later.
 
 ---
 
