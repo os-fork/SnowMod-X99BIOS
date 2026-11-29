@@ -1,4 +1,4 @@
-·#  X99 双语全动态鸡血 + IA/CLR 独立调压 + ReBAR 魔改 BIOS 套件（`V3.0` / `V3R` / 多平台）
+  X99 双语全动态鸡血 + IA/CLR 独立调压 + ReBAR 魔改 BIOS 套件（`V3.0` / `V3R` / 多平台）
 
 > English version: [README_EN.md](README_EN.md)
 
