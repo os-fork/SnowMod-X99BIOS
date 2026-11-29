@@ -22,6 +22,3 @@ desktop.ini
 *.tmp
 *.bak
 ~$*
-
-# ---- Local dual-socket build workspace (integrated into DD31 images) ----
-X99-DD31/dual-socket/
