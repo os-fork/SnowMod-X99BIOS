@@ -1,6 +1,6 @@
 # 华南金牌 X99-TF V3R（V3.0 稳定基底 + V6.0 原生 ReBAR + 稳定性优化）
 
->原本计划基于v6.0基座改一个兼容TF主板的，发现坑太多了，投入产出比太低。本方案仅移植v6最有用的原生rebar，追求开箱即用，仅按需调节电压偏移即可。
+> 原本计划基于 v6.0 基座改一个兼容 TF 主板的，发现坑太多了，投入产出比太低。本方案仅移植 v6 最有用的原生 rebar，追求开箱即用，仅按需调节电压偏移即可。  
 > English version: [README_EN.md](README_EN.md) | 经典原版稳定分支：[V3.0/](../V3.0/README.md)  
 > **目录约定**：本目录 `X99-TF-V3.0-ReBAR-Native/` 即 **`V3R`**（V3 + ReBAR Native），镜像命名统一为 `TFZH_V3R.ROM` / `TFZH_V3R_8M.bin`。
 
