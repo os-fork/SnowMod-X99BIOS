@@ -82,7 +82,7 @@ X99-TF-V3.0-ReBAR-Native/
 ├─ FLASH_WINDOWS_V3R_FULL.bat       # Windows 整片：备份并刷写 16MB 完整镜像
 ├─ WIN11_MCUPDATE_TOGGLE.bat        # Windows 11 24H2/25H2 微软签名微码安全旁路脚本
 ├─ fpt.exe / fptw64.exe / ...       # 官方 FPT 9.1 刷写工具链
-├─ screenshots/                      # 实机 BIOS 界面效果图（7 张）
+├─ screenshots/                      # 实机 BIOS 界面效果图（8 张）
 ├─ README.md / README_EN.md         # 中英文说明文档
 └─ （免工具）                        # 已移植原生 ReBAR，不再需要 ReBarState.exe
 ```

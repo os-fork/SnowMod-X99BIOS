@@ -20,7 +20,7 @@
 | **[X99-XD3](X99-XD3/README.md)**                | 昂迅 X99-XD3                | 原生（免工具）       | ✅ 社区已实测  | [8M][XD3-8M] · [16M][XD3-16M] · [kit][XD3-KIT] |
 | **[X99-2D3](X99-2D3/README.md)**                | 昂迅 X99-2D3 V1.02          | 原生（免工具）       | ⚠️ 未实机测试 | —                                    |
 | **[X99-DD31](X99-DD31/README.md)**              | 昂迅 X99-DD31 V1.1          | 原生（免工具）       | ✅ 社区已实测  | [8M][DD31-8M] · [16M][DD31-16M] · [kit][DD31-KIT] |
-| **[X99-PF7](火神革命X99/README.md)**             | 火神革命 X99-PF7             | ReBarDxe + 工具 | ✅ 社区已实测  | [8M][PF7-8M] · [16M][PF7-16M] · [kit][PF7-KIT]  |
+| **[X99-PF7](X99-PF7/README.md)**             | 火神革命 X99-PF7             | ReBarDxe + 工具 | ✅ 社区已实测  | [8M][PF7-8M] · [16M][PF7-16M] · [kit][PF7-KIT]  |
 
 > `8M` = 仅刷 8MB BIOS 区（推荐）；`16M` = 完整 16MB 镜像（整片刷写 / 编程器恢复）；`kit` = 刷写工具包（FPT + 脚本 + 说明），与镜像放在同一目录后运行对应 `*_BIOS_ONLY.bat`。
 
@@ -87,7 +87,7 @@
 - ReBAR：官方原生 `PciBus`（免工具）
 - 亮点：全量双语 + 16px 点阵 0 缺字 + `A134C001`（`IntelSetup=0x17EC`）+ 解锁隐藏超频/内存菜单
 
-**X99-PF7** — [`火神革命X99/`](火神革命X99/README.md)，镜像 `PF7ZH.ROM`
+**X99-PF7** — [`X99-PF7/`](X99-PF7/README.md)，镜像 `PF7ZH.ROM`
 - 下载：[8MB 镜像][PF7-8M] · [16MB 镜像][PF7-16M] · [刷写工具包][PF7-KIT]
 - 主板：火神革命 X99-PF7
 - 基底：汉化底包 `火神革命X99_PF7_ZH_16M.rom`（2021-06-28）；E5 v4 微码保留 `0x0B000038`

@@ -20,7 +20,7 @@ This repository provides standalone modded BIOS flash kits for **HUANANZHI X99-T
 | **[X99-XD3](X99-XD3/README.md)** | ANGXUN X99-XD3 | Native (no tool) | ✅ Community-tested | [8M][XD3-8M] · [16M][XD3-16M] · [kit][XD3-KIT] |
 | **[X99-2D3](X99-2D3/README.md)** | ANGXUN X99-2D3 V1.02 | Native (no tool) | ⚠️ Untested | — |
 | **[X99-DD31](X99-DD31/README.md)** | ANGXUN X99-DD31 V1.1 | Native (no tool) | ✅ Community-tested | [8M][DD31-8M] · [16M][DD31-16M] · [kit][DD31-KIT] |
-| **[X99-PF7](火神革命X99/README.md)** | HSGM X99-PF7 | ReBarDxe + tool | ✅ Community-tested | [8M][PF7-8M] · [16M][PF7-16M] · [kit][PF7-KIT] |
+| **[X99-PF7](X99-PF7/README.md)** | HSGM X99-PF7 | ReBarDxe + tool | ✅ Community-tested | [8M][PF7-8M] · [16M][PF7-16M] · [kit][PF7-KIT] |
 
 > `8M` = 8 MB BIOS region only (recommended); `16M` = full 16 MB image (whole-chip flash / programmer recovery); `kit` = flash toolset (FPT + scripts + docs) — extract it next to the image and run the matching `*_BIOS_ONLY.bat`.
 
@@ -81,7 +81,7 @@ This repository provides standalone modded BIOS flash kits for **HUANANZHI X99-T
 - ReBAR: stock native `PciBus` (no tool)
 - Highlights: full bilingual UI + 16px bitmap font (0 missing glyphs) + `A134C001` (`IntelSetup=0x17EC`) + hidden OC/Memory menus unhidden
 
-**X99-PF7** — [`火神革命X99/`](火神革命X99/README.md), image `PF7ZH.ROM`
+**X99-PF7** — [`X99-PF7/`](X99-PF7/README.md), image `PF7ZH.ROM`
 - Board: HSGM X99-PF7
 - Base: localized `火神革命X99_PF7_ZH_16M.rom` (2021-06-28); E5 v4 microcode kept at `0x0B000038`
 - ReBAR: `ReBarDxe` + `ReBarState.exe` (re-run the tool after clearing CMOS)
