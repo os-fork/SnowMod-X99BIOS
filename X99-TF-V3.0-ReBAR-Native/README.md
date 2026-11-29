@@ -1,5 +1,6 @@
 # 华南金牌 X99-TF V3R（V3.0 稳定基底 + V6.0 原生 ReBAR + 稳定性优化）
 
+>原本计划基于v6.0基座改一个兼容TF主板的，发现坑太多了，投入产出比太低。本方案仅移植v6最有用的原生rebar，追求开箱即用，仅按需调节电压偏移即可。
 > English version: [README_EN.md](README_EN.md) | 经典原版稳定分支：[V3.0/](../V3.0/README.md)  
 > **目录约定**：本目录 `X99-TF-V3.0-ReBAR-Native/` 即 **`V3R`**（V3 + ReBAR Native），镜像命名统一为 `TFZH_V3R.ROM` / `TFZH_V3R_8M.bin`。
 
@@ -29,27 +30,32 @@
 
 *GPU-Z（TechPowerUp GPU-Z 2.71.0，AMD Radeon RX 7900 XT）`PCI-Express Resizable BAR` 显示 **Enabled**；下方 `Resizable BAR Requirements` 各项前置条件全部为 **Yes**：`GPU Hardware Support` / `Above 4G Decode enabled in BIOS` / `Resizable BAR enabled in BIOS` / `CSM disabled` / `Boot from GPT` / `64-Bit Operating System` / `Windows running in UEFI Mode` / `Graphics Driver Support`，`BAR0` 已扩展至 `32768 MB`。这正是本版 `Above 4G` + `CSM Off` + 原生 ReBAR 默认项共同作用的结果，且全程**未运行 `ReBarState.exe`**。
 
-## 一、相对经典 V3.0 的增强与改动
+##  华南金牌 X99-TF-V3.0-ReBAR-Native  核心优势与架构特性
 
-1. **完整保留 100% 稳定的 V3.0 硬件基底（逐字节未动）**
-   - 原厂同代 V3.0 IFD + ME（`0x000000..0x7FFFFF`）与 `FV_BB`（`0xD90000..0x1000000`）；
-   - **2021/04/30 Realtek UEFI UNDI 网卡驱动**（`8D59EBC8`）：插着网线搭配 Above 4G + ReBAR + CSM Off 正常进系统不卡 `9A`；
-   - **完整 `NCT5532D` Super I/O 链路**（`NCT5532DPeiInit` / `SioDxeInit` / `SBPEI`）：BIOS、LibreHardwareMonitor、FanControl 正常读取主板温度与风扇转速；
-   - **完整 NVMe 模块组**（`Nvme` + `NvmeSmm` + `NvmeDynamicSetup`）与 E5 v4 较新微码（`0x406F1 rev 0x0B000038`）；
-   - **`A134C001` 全动态鸡血与 IA/CLR 独立调压引擎** + **中英文双语界面 & SimSun 16px 全量点阵字库（0 缺字）**。
-2. **移植 V6.0 原生 Resizable BAR 引擎（免 `ReBarState.exe`）+ 独立菜单开关**
-   - 从官方 `TFV60.bin` 提取原生 `PciBus`（`3C1DE39F-D207-408A-AACC-731CFB7F1DD7`），按 V3.0 的 `IntelSetup`（`6091 B`）与 `Setup`（`83 B`）数据结构完成二进制重定位；
-   - **新增独立 BIOS 开关 `显存智取支持 (ReBAR)`**：位于 `高级 → PCI 子系统设置`，紧跟在 `大于 4G 地址解码` 下方，默认 `启用`，变量存于 `Setup+0x20`；只有 `大于 4G 地址解码` 同时开启时 ReBAR 才真正生效；
-   - 该开关由原厂未使用的 `BME DMA 缓解`（`BME DMA Mitigation`）选项改造而来，`BME DMA` 现固定为关闭（与改造前默认值一致，无任何行为变化）；
-   - 移除外挂 `ReBarDxe`（`A8EE1777-A4F5-4345-9DA4-13742084D31E`），**清 CMOS 或恢复默认设置后无需再运行 `ReBarState.exe`**。
-3. **四路默认库同步 V6.0 稳定性优化默认项**
-   - 同步写入 FV0 NVAR `StdDefaults`、`9221315B`、`FE612B72`（`$SPF`）与 `ABBCE13D`（`Platform` IFR）：
-     - `PCH DMI ASPM = Disabled`（`IntelSetup+0x01B5 = 0`）
-     - `PCIe Root Port 1~8 L1 Substates = Disabled`（`IntelSetup+0x0281~0x0288 = 0`）
-     - `MemTest = Disable`（`IntelSetup+0x11EF = 0`）
-     - `Command Timing = Auto`（`IntelSetup+0x1245 = 0`）
-   - 原有 V3.0 开箱默认设置（`OverClocking Feature = Enabled`、`Overclocking Lock = Disable`、`CPU C State = Enable`、`Package C State limit = C2 state`、`CPU C6 report = Disable`、`CSM Support = Disabled`、`Above 4G Decoding = Enabled`）全部完整保留。
+基于经长期实机验证的官方同代 `TFV30JX.bin`（X99-TF V3.0 JX）稳定基底深度定制，融合 V6.0 原生 Resizable BAR 与 PCIe/内存稳定性调优，兼顾**老主板原生硬件兼容性**与**新显卡现代特性免工具支持**：
 
+1. **V3.0 稳定硬件底座全保留（零兼容性妥协）**
+   - **只动 8MB BIOS 关键模块**：Flash Descriptor、ME（`0x000000..0x7FFFFF`）、DMI 机型信息、开机 LOGO 与微码卷 FV3（`0xDA0000..0x1000000`）均与官方原片逐字节一致（原生不含 `0x306F2` 微码，POST 阶段天然保持 `MSR 0x8B = 0`；同时保留较新的 E5 v4 `0x406F1 rev 0x0B000038` 微码）；
+   - **2021 版 Realtek UEFI UNDI 网卡驱动（`8D59EBC8`）**：在开启 `Above 4G Decoding` + `Resizable BAR` + 纯 UEFI（`CSM Disabled`）环境下，插着网线冷启动/重启直进系统，彻底杜绝跨代旧版驱动卡 POST `9A` 的问题；
+   - **完整 `NCT5532D` 监控与全栈 NVMe**：完整保留 `NCT5532DPeiInit` / `SioDxeInit` / `SBPEI` 传感器链路与 `Nvme` / `NvmeSmm` / `NvmeDynamicSetup` 模块组，BIOS、LibreHardwareMonitor、FanControl 均可准确读取主板温度与 PWM 风扇转速。
+2. **移植 V6.0 原生 Resizable BAR 引擎（彻底告别外挂工具）**
+   - **内核级 `PciBus` 原生驱动**：从官方 V6.0 提取原生 `PciBus`（`3C1DE39F`）模块并完成针对 V3.0 变量结构的二进制重定位，直接移除外挂 `ReBarDxe`；
+   - **清 CMOS 免工具自动生效**：将 `ResizeBarSupport` 与菜单中的 `Above 4G Decoding`（默认 `Enabled`）深度绑定，**即使扣电池清 CMOS 或恢复出厂默认设置，也无需再进系统运行 `ReBarState.exe`**，开机即自动激活大显存智取。
+3. **专业术语精修双语 UI + 全量 Help 精校（0 缺字）**
+   - **左栏精简硬件级中文**：基于原厂英文逐项精译，严格区分 `环形总线 (CLR/Ring)` 与 `非核心/系统代理 (Uncore)`，统一将 `IntelRCSetup` 规范译为 `Intel 平台设置`，标准总线/协议缩写保持简洁不折行；
+   - **右栏 Help 英文对照 + 实效批注**：全量精译帮助说明并在首行置顶 `[Original English Name]` 便于随时对照原厂术语，在超频、调压、功耗墙与 C-State 等关键项补充 `[本固件]` 实际生效边界提示；
+   - **内置 `SimSun 16px` 1bpp 点阵字库**：完整收录 `958` 个窄/宽字形，覆盖全部设置项、帮助说明与快捷键提示，实机显示锐利清晰、全固件 **0 缺字**。
+4. **`A134C001` 全动态菜单联动鸡血与调压引擎**
+   - **总闸门可控**：绑定 `超频功能总开关`（`OverClocking Feature`，默认 `启用`），设为 `禁用` 时一键跳过全部倍频与电压写入；
+   - **IA / CLR 独立负压调节**：独立读取核心与环形总线电压偏移，分别写入 `MSR 0x150` Plane 0 / Plane 2（`20–110 mV`，`5 mV` 步进，默认 `0 mV` 零风险起步）；
+   - **SDM 标准自检 + 免重刷动态倍频**：严格按 `wrmsr(0x8B, 0) → cpuid(1) → rdmsr(0x8B)` 识别 Haswell-EP（`0x306F2`）并自动读取熔丝最高睿频（如 E5-2696 v3 满血 `38x` 核心 / `30x` 环形总线），菜单保持 `0` 即自动满血，也可随时在 BIOS 内手动限频（如核心 `36x`、CLR `28/29x`）而无需反复改固件重刷；
+   - **智能放宽功耗墙（`MSR 0x610`）**：自动将默认 `145W` TDP 平滑放宽至兼顾性能释放与 VRM 温度的 `PL1 = 220W / PL2 = 250W`（同时尊重用户手动设定的更高 RAPL 值），并最终置位 `OC_LOCK` 防止系统运行期被意外改写。
+5. **四路默认库同步 + V6.0 稳定性调优（开箱即用）**
+   - 同步写入 `FV0 NVAR`、`9221315B`、`FE612B72`（`$SPF`）与 `ABBCE13D`/`Setup` IFR 四套默认存储，清 CMOS 后即自动加载全套甜点配置：
+   - **超频与低负载稳压预设**：默认开启 `OverClocking Feature`、`Overclocking Lock = Disable`、`CPU C State = Enable`、`Package C State limit = C2 state`（防止大幅负压下轻重负载切换掉压冻屏）、`CPU C6 report = Disable`、`CSM Support = Disabled`、`Above 4G Decoding = Enabled`、`ACPI Sleep State (S3) = Disabled`；
+   - **同步 V6.0 PCIe / 内存稳定性默认项**：默认关闭 `PCH DMI ASPM` 与 `PCIe Root Port 1~8 L1 Substates`（降低独显与 NVMe 节能状态切换延迟及掉卡风险），默认设置 `MemTest = Disable` 与 `Command Timing = Auto`（加快大容量多通道内存自检启动并提升兼容性）。
+6. **配套 Win11 24H2 / 25H2 微软签名级微码旁路脚本**
+   - 附带 `WIN11_MCUPDATE_TOGGLE.bat`，采用系统同目录微软 WHQL 内核签名的 `mcupdate_AuthenticAMD.dll` 原位覆盖 `mcupdate_GenuineIntel.dll`（自动双备份并恢复 `TrustedInstaller` 权限），彻底规避 Win11 新版系统直接删改微码 DLL 导致的开机蓝屏修复循环。
 
 
 ---
