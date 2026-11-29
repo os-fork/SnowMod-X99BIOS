@@ -3,6 +3,15 @@
 > 中文说明: [README.md](README.md) | Original Proven V3.0: [V3.0/](../V3.0/README_EN.md)  
 > **Naming**: this directory `X99-TF-V3.0-ReBAR-Native/` is **`V3R`** (V3 + ReBAR Native); image files are `TFZH_V3R.ROM` / `TFZH_V3R_8M.bin`.
 
+> [!IMPORTANT]
+> **Scope: port only V6's most useful Native ReBAR, leave everything else alone**  
+> The original plan was to build a version on the V6.0 base compatible with legacy V3.0 TF boards, but testing showed far too many pitfalls and a much larger change surface than expected, with poor return on investment, so **that route was dropped**.  
+> This build therefore **ports only V6's most useful feature, Native ReBAR**, and keeps the long-term hardware-proven `V3.0` base intact. The goal is **out-of-the-box operation**: after flashing, `Load Optimized Defaults` turns ReBAR on automatically with **no `ReBarState.exe`**, and afterwards you **only adjust voltage offsets as needed** — everything else stays at default.
+
+> [!WARNING]
+> **Mind the offset sign: `Offset Prefix` must be `-` (negative); positive values do nothing**  
+> `Core Voltage Offset` / `CLR Voltage Offset` are processed as **negative offsets only** (`-20 ~ -110 mV`, `5 mV` steps). Selecting `+` raises no error, but the engine ignores positive values, so **no undervolt is applied at all** — easily mistaken for "the offset is not working".
+
 **`V3R`** builds directly on top of the hardware-proven [V3.0/](../V3.0/README_EN.md) modded BIOS: it keeps V3.0's rock-solid LAN, NVMe, and NCT5532D Super I/O fan/temperature stack completely intact, while transplanting **V6.0's Native Resizable BAR `PciBus` engine** and **PCIe/memory stability defaults**, and removing the external `ReBarDxe` module so **`ReBarState.exe` is no longer needed even after clearing CMOS**.
 
 > **Warning**: Always back up your SPI flash before flashing and verify your board model (`HUANANZHI X99-TF V3.0`, 16 MB SPI flash).  
@@ -96,5 +105,5 @@ The two items below were planned but are **not actually active in the shipped `T
 ## 3. Quick Start
 
 1. **Flash 8 MB BIOS Region**: Right-click [`FLASH_WINDOWS_V3R_BIOS_ONLY.bat`](FLASH_WINDOWS_V3R_BIOS_ONLY.bat) → **Run as administrator** (backs up current BIOS region to `BACKUP_BIOS_PRE_V3R.BIN` and flashes `TFZH_V3R_8M.bin`; press `Y` when prompted).
-2. **Clear CMOS / Load Defaults**: Clear CMOS or load optimized defaults in BIOS, then re-apply your preferred IA/CLR voltage offsets and ratios under `Intel 平台设置`.
+2. **Clear CMOS / Load Defaults**: Clear CMOS or load optimized defaults in BIOS, then re-apply your preferred IA/CLR voltage offsets and ratios under `Intel 平台设置` (**`Offset Prefix` must be `-`: positive values are ignored**; e.g. IA `-50 ~ -65 mV`, CLR `-35 ~ -45 mV`, `5 mV` steps).
 3. **Win11 Bypass & Verify**: Run [`WIN11_MCUPDATE_TOGGLE.bat`](WIN11_MCUPDATE_TOGGLE.bat) if not already enabled; **do not run `ReBarState.exe`** — reboot and verify Native Resizable BAR (`Enabled` in GPU-Z) and full fan/temperature sensors.
