@@ -14,8 +14,11 @@
 
 **`V3R`** 基于长期实机稳定验证的 [V3.0/](../V3.0/README.md) 定制而成：完整保留 V3.0 的全部稳定硬件驱动与监控链路，同时从官方 V6.0（`TFV60.bin`）**精确移植原生 Resizable BAR 引擎与 PCIe/内存稳定性默认项**，并移除了外挂 `ReBarDxe` 模块，彻底免去清 CMOS 后手动运行 `ReBarState.exe` 的麻烦。
 
-> **刷写有风险，请务必提前备份原片并确认主板型号（HUANANZHI X99-TF V3.0，16MB SPI Flash）。**  
-> 强烈建议优先使用 [`FLASH_WINDOWS_V3R_BIOS_ONLY.bat`](FLASH_WINDOWS_V3R_BIOS_ONLY.bat) 仅刷写 8MB BIOS 区；如需回退，运行 `..\V3.0\FLASH_WINDOWS_BIOS_ONLY.bat` 即可无损刷回本仓库经典的 V3.0 汉化鸡血版（`TFZH_8M.bin`）。
+> [!CAUTION]
+> **刷写有风险：仅限 `HUANANZHI X99-TF V3.0`（16MB SPI Flash）同代主板使用，严禁跨型号或刷入 `V6.0` 硬件批次**
+> - **硬件批次核对**：刷机前请核对主板 PCB 丝印为 `X99-TF V3.0`（基于 `TFV30JX` 基底）。若主板为后期 `V6.0` 硬件或非 TF 型号，即使仅刷 8MB `-bios` 区，也可能因供电 PWM、时钟芯片或 IFD 分区布局不同导致网卡/温控失效甚至卡自检无法点亮。
+> - **跨版本升级必清 CMOS**：若当前运行的是其他版本的魔改 BIOS（尤其是早期外挂 `ReBarDxe` 版），刷完后**必须**扣电池清 CMOS 或进 BIOS 按 `F9` 执行 `Load Optimized Defaults` 清除旧版 NVRAM 变量残留，否则原生 ReBAR 与电压偏移可能异常。
+> - **优先刷写 8MB 区**：强烈建议优先使用 [`FLASH_WINDOWS_V3R_BIOS_ONLY.bat`](FLASH_WINDOWS_V3R_BIOS_ONLY.bat)（已内置主板型号预检、8MB 分区大小拦截与回读校验）；如需回退，运行 `..\V3.0\FLASH_WINDOWS_BIOS_ONLY.bat` 即可无损刷回本仓库经典的 V3.0 汉化鸡血版（`TFZH_8M.bin`）。
 
 ---
 
