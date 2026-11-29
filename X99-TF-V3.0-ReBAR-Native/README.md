@@ -12,16 +12,22 @@
 
 ## 实机效果图
 
-以下 7 张均为 **HUANANZHI X99-TF V3.0 + `V3R` 固件** 实机拍摄（已按显示器黑框内边缘自动定位并做透视校正裁剪，仅缩放至 1920 px 宽）。
+以下 8 张均为 **HUANANZHI X99-TF V3.0 + `V3R` 固件** 实机拍摄：BIOS 照片已按显示器黑框内边缘自动定位并做透视校正裁剪（缩放至 1920 px 宽），GPU-Z 截图为原生尺寸以保留小字清晰度。
 
 ![主菜单实机效果图](screenshots/01-main-menu.jpg)
 *主菜单：`项目版本` / `固件版本` 均显示 `V3.0-ReBAR-Native`，131072 MB 内存，右栏常驻 `[System Language]` 与 GitHub 项目地址*
 
 | | |
 | :---: | :---: |
-| ![PCI 子系统设置](screenshots/02-pci-above-4g-rebar.jpg)<br>**高级 → PCI 子系统设置**：`大于 4G 地址解码` 默认启用，其下新增独立开关 `显存智取支持 (ReBAR)`，右栏为 `[Re-Size BAR Support]` 说明 | ![Intel 平台设置](screenshots/03-intel-platform-setup.jpg)<br>**Intel 平台设置**：处理器、内存、IIO、PCH 等子菜单入口，光标停在 `超频功能总开关`（右栏 `[OverClocking Feature]`） |
+| ![PCI 子系统设置](screenshots/02-pci-subsystem-rebar.jpg)<br>**高级 → PCI 子系统设置**：`大于 4G 地址解码` 默认启用，其下新增独立开关 `显存智取支持 (ReBAR)`，右栏为 `[Re-Size BAR Support]` 说明 | ![Intel 平台设置](screenshots/03-intel-platform-setup.jpg)<br>**Intel 平台设置**：处理器、内存、IIO、PCH 等子菜单入口，光标停在 `超频功能总开关`（右栏 `[OverClocking Feature]`） |
 | ![核心电压偏移](screenshots/04-core-voltage-offset.jpg)<br>**处理器核心 (Core)**：`核心电压偏移` 项，右栏 `[Core Voltage Offset]` 标注 `-20 ~ -110 mV`、`5 mV` 步进 | ![环形总线电压偏移](screenshots/05-clr-voltage-offset.jpg)<br>**环形总线 (CLR/Ring)**：`环形总线电压偏移` 项，右栏 `[CLR Voltage Offset]` 说明经 OC Mailbox 下发至 `MSR 0x150` Plane 2 |
 | ![核心电压偏移已设 65 mV](screenshots/06-core-voltage-offset-65mv.jpg)<br>**核心电压偏移实测值**：偏移量填 `65`、符号 `[-]`，即 IA 负压 `-65 mV`（大内存稳定甜点区间） | ![环形总线最大倍频](screenshots/07-clr-max-oc-ratio.jpg)<br>**环形总线最大倍频**：默认 `0` 自动取硬件上限 `30x`，右栏 `[CLR Max OC Ratio]` 说明可填 `12–38` 手动限频与 `MSR 0x620` 下发 |
+
+### 系统内验证：Resizable BAR 已生效
+
+<img src="screenshots/08-gpuz-rebar-enabled.png" alt="GPU-Z Resizable BAR 已验证启用" width="470">
+
+*GPU-Z（TechPowerUp GPU-Z 2.71.0，AMD Radeon RX 7900 XT）`PCI-Express Resizable BAR` 显示 **Enabled**；下方 `Resizable BAR Requirements` 各项前置条件全部为 **Yes**：`GPU Hardware Support` / `Above 4G Decode enabled in BIOS` / `Resizable BAR enabled in BIOS` / `CSM disabled` / `Boot from GPT` / `64-Bit Operating System` / `Windows running in UEFI Mode` / `Graphics Driver Support`，`BAR0` 已扩展至 `32768 MB`。这正是本版 `Above 4G` + `CSM Off` + 原生 ReBAR 默认项共同作用的结果，且全程**未运行 `ReBarState.exe`**。
 
 ## 一、相对经典 V3.0 的增强与改动
 

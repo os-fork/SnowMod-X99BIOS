@@ -12,16 +12,22 @@
 
 ## Real-Hardware Screenshots
 
-All 7 shots below were taken on a real **HUANANZHI X99-TF V3.0** running the **`V3R`** image (auto-located to the panel's inner black-bezel edge, perspective-corrected, then downscaled to 1920 px wide).
+All 8 shots below were taken on a real **HUANANZHI X99-TF V3.0** running the **`V3R`** image: the BIOS photos were auto-located to the panel's inner black-bezel edge and perspective-corrected (then downscaled to 1920 px wide), while the GPU-Z capture is kept at native size so the small text stays legible.
 
 ![Main Menu](screenshots/01-main-menu.jpg)
 *Main page: both `项目版本` / `固件版本` report `V3.0-ReBAR-Native`, 131072 MB RAM, with `[System Language]` and the GitHub URL pinned in the right pane*
 
 | | |
 | :---: | :---: |
-| ![PCI Subsystem Settings](screenshots/02-pci-above-4g-rebar.jpg)<br>**Advanced → PCI Subsystem Settings**: `大于 4G 地址解码` enabled by default, with the new dedicated `显存智取支持 (ReBAR)` switch right below it (`[Re-Size BAR Support]` help on the right) | ![Intel Platform Setup](screenshots/03-intel-platform-setup.jpg)<br>**Intel Platform Setup (`IntelRCSetup`)**: Processor / Memory / IIO / PCH entries, cursor resting on `超频功能总开关` (`[OverClocking Feature]`) |
+| ![PCI Subsystem Settings](screenshots/02-pci-subsystem-rebar.jpg)<br>**Advanced → PCI Subsystem Settings**: `大于 4G 地址解码` enabled by default, with the new dedicated `显存智取支持 (ReBAR)` switch right below it (`[Re-Size BAR Support]` help on the right) | ![Intel Platform Setup](screenshots/03-intel-platform-setup.jpg)<br>**Intel Platform Setup (`IntelRCSetup`)**: Processor / Memory / IIO / PCH entries, cursor resting on `超频功能总开关` (`[OverClocking Feature]`) |
 | ![Core Voltage Offset](screenshots/04-core-voltage-offset.jpg)<br>**Processor Core (Core)**: the `核心电压偏移` item, with `[Core Voltage Offset]` help stating the `-20 ~ -110 mV` range and `5 mV` step | ![CLR Voltage Offset](screenshots/05-clr-voltage-offset.jpg)<br>**CLR / Ring**: the `环形总线电压偏移` item; `[CLR Voltage Offset]` help notes it is issued via OC Mailbox to `MSR 0x150` Plane 2 |
 | ![Core Voltage Offset set to 65 mV](screenshots/06-core-voltage-offset-65mv.jpg)<br>**Core offset in practice**: offset `65` with sign `[-]` = `-65 mV` on the IA plane (the sweet spot for 4-channel 128 GB kits) | ![CLR Max OC Ratio](screenshots/07-clr-max-oc-ratio.jpg)<br>**CLR Max OC Ratio**: `0` auto-tracks the fuse ceiling (`30x`); the help explains manual `12–38` capping and the `MSR 0x620` write |
+
+### Verified in Windows: Resizable BAR is active
+
+<img src="screenshots/08-gpuz-rebar-enabled.png" alt="GPU-Z confirms Resizable BAR is enabled" width="470">
+
+*GPU-Z (TechPowerUp GPU-Z 2.71.0, AMD Radeon RX 7900 XT) reports `PCI-Express Resizable BAR` as **Enabled**, with every `Resizable BAR Requirements` row at **Yes**: `GPU Hardware Support`, `Above 4G Decode enabled in BIOS`, `Resizable BAR enabled in BIOS`, `CSM disabled`, `Boot from GPT`, `64-Bit Operating System`, `Windows running in UEFI Mode`, and `Graphics Driver Support`; `BAR0` is expanded to `32768 MB`. This is exactly what the `Above 4G` + `CSM Off` + native ReBAR defaults deliver — and **`ReBarState.exe` was never run**.
 
 ## 1. What Changed vs. Classic V3.0
 
