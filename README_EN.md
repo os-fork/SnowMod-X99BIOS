@@ -2,6 +2,10 @@
 
 > 中文说明: [README.md](README.md)
 
+> [!NOTE]
+> **⭐ Top recommendation: [`X99-TF-V3.0-ReBAR-Native/`](X99-TF-V3.0-ReBAR-Native/README_EN.md) (`V3R`) — hardware-verified on a real HUANANZHI X99-TF V3.0 board**
+> Resizable BAR is **enabled automatically at boot** with no `ReBarState.exe` needed; V3.0's Realtek UNDI LAN, NVMe, and NCT5532D fan/temperature telemetry all work normally. X99-TF V3.0 owners should pick this build first.
+
 This repository provides standalone modded BIOS flash kits for **X99-TF / X99-T8 / X99-XD3 / X99-2D3 / X99-DD31 / HSGM 火神革命 X99 (PF7)** motherboards, organized into separate directories:
 
 > **Naming convention**: `V3R` = proven `V3.0` base + transplanted V6.0 **Native ReBAR** (R = ReBAR Native), located in [`X99-TF-V3.0-ReBAR-Native/`](X99-TF-V3.0-ReBAR-Native/README_EN.md), with image prefix `TFZH_V3R_*`.

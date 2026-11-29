@@ -2,6 +2,10 @@
 
 > English version: [README_EN.md](README_EN.md)
 
+> [!NOTE]
+> **⭐ 首选推荐：[`X99-TF-V3.0-ReBAR-Native/`](X99-TF-V3.0-ReBAR-Native/README.md)（`V3R`）—— 已在 HUANANZHI X99-TF V3.0 实机验证通过**
+> 刷入后 **开机自动开启 Resizable BAR**，无需再运行 `ReBarState.exe`；V3.0 的 Realtek UNDI 网卡、NVMe、NCT5532D 风扇/温度监控全部正常。X99-TF V3.0 用户请优先选择该版本。
+
 本仓库提供基于不同官方/汉化基底深度定制的 **X99-TF / X99-T8 / X99-XD3 / X99-2D3 / X99-DD31 / 火神革命 X99** 双语/中文魔改 BIOS 刷写套件，分别位于独立目录：
 
 > **命名约定**：`V3R` = 稳定 `V3.0` 基底 + 移植 V6.0 **Native ReBAR**（R = ReBAR Native），对应目录 [`X99-TF-V3.0-ReBAR-Native/`](X99-TF-V3.0-ReBAR-Native/README.md)，镜像前缀统一为 `TFZH_V3R_*`。
