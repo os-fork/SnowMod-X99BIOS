@@ -16,8 +16,8 @@
 2. **完整中英双语界面 + 同源 16px 点阵 0 缺字字库**：
    - 基于原厂英文 `AMITSE`（169 条，含 `<F7>` 启动菜单热键提示）、`Setup`（975 条）与 `Platform`（5,721 条）完整汉化，右栏帮助首行置顶 `[Original English Name]` 英文原名对照，并在关键超频、调压、C-State、Above 4G、ReBAR 与 CSM 选项中补充 `[本固件]` 实际生效说明；
    - 在保留原厂 `AMITSE` 执行代码的前提下嵌入同源 `SimSun 16px` 1bpp 点阵字库（`103` 窄 + `811` 宽，共 `914` 字形），经校验覆盖全部 3 个模块全部词条，**全固件 0 缺字**。
-3. **`A134C001` 全动态菜单联动鸡血与 IA/CLR 独立负压引擎**：
-   - 精准匹配 X99-DD31 专属 `IntelSetup` 结构体（`DataSize = 0x17EC`、`OverClocking Feature = 0x163F`、`Core Max OC Ratio = 0x1661`、`Core Voltage Offset = 0x1665/0x1667`、`CLR Max OC Ratio = 0x169C`、`CLR Voltage Offset = 0x16A0/0x16A2`、`CLR Min Ratio = 0x17C8`），注入至 `FV_MAIN`（GUID `A134C001-0001-4C34-9A00-000000000001`）；
+3. **`A134C001` + `Dd31MpAll` 双路全动态菜单联动鸡血与 IA/CLR 独立负压引擎**：
+   - 精准匹配 X99-DD31 专属 `IntelSetup` 结构体（`DataSize = 0x17EC`、`OverClocking Feature = 0x163F`、`Core Max OC Ratio = 0x1661`、`Core Voltage Offset = 0x1665/0x1667`、`CLR Max OC Ratio = 0x169C`、`CLR Voltage Offset = 0x16A0/0x16A2`、`CLR Min Ratio = 0x17C8`），主引擎注入至 `FV_MAIN`（GUID `A134C001-0001-4C34-9A00-000000000001`），并内置双路同步伴随驱动 `Dd31MpAll`（GUID `425CA10D-E3B7-0A4F-9C3D-5E7A1B2C4D6E`，在 `ReadyToBoot` 通过 `EFI_MP_SERVICES_PROTOCOL` 自动识别双路物理插槽，单路自动跳过、双路同步执行 Socket 1 的 `MSR 0x150` FIVR 负压邮箱指令及全核睿频/Ring/功耗墙/`OC_LOCK`）；
    - **总闸门**：绑定 `超频功能总开关`（`OverClocking Feature`，`0x163F`，已默认 `启用`），设为 `禁用` 即可一键跳过全部调压与鸡血修改；
    - **IA / CLR 独立负压**：动态读取核心与环形总线偏移设置，独立写入 `MSR 0x150` Plane 0 / Plane 2（仅处理负偏移 `20–110 mV`，`5 mV` 步进，默认 `0 mV` 零风险）；
    - **SDM 标准硬件自检**：严格按 `wrmsr(0x8B, 0) → cpuid(1) → rdmsr(0x8B)` 检测，仅当 `CPUID == 0x306F2` 且 `MSR 0x8B == 0` 时执行 Haswell-EP 全核睿频解锁；更换 E5 v4 等带微码 CPU 时自动跳过倍频解锁，仅保留动态调压；
@@ -58,8 +58,8 @@ X99-DD31/
 
 | 文件 | 大小 (Bytes) | MD5 | SHA-256 |
 |---|---:|---|---|
-| **`DD31ZH_8M.bin`** | 8,388,608 | `eda9b7a7f7a84418640aaa387451a103` | `9caa5a77e9829df766e1b92f8b70eb41754bbd80faaab59b5568cc1cc1cbe099` |
-| **`DD31ZH.ROM`** | 16,777,216 | `c2350c2d98b8eb3b3ae4eb0988a74477` | `f5018f0a51bc56c6fbf970343467599681010fa4de15c4628a28b69b481d1d8a` |
+| **`DD31ZH_8M.bin`** | 8,388,608 | `fce8493d85eaa3113f6dc0c48f12a2fd` | `57c95539a0e1596729a934ac18787615317e4f78e534166c8c9a0283492f7d6a` |
+| **`DD31ZH.ROM`** | 16,777,216 | `03a9c41ddd05624b6475f9b8e360f1c8` | `d646f730b122d3f9233eb8fabab396c22c5c8ab8e0e8344876fd3fac42c44a13` |
 | `bak/X9D31005.bin` | 16,777,216 | `5782d68006bc1cf2a19d79864dd55338` | `f1ce7916baea89fed55af963fe91571c1d1ab38e18a971051067e12c6498fa5b` |
 
 ---
