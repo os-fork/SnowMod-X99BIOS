@@ -17,7 +17,7 @@
 | **[`x99-t/`](x99-t/README.md)** | `T8V60.bin`（X99-T8 V6.0 默认，2026-04-17） | **X99-T8 GAMING V6.0** 主板（原厂 V6.0 IFD/ME + 原厂 `X99-T8` DMI） | **官方原生 `PciBus` ReBAR（免工具）** | 保留 (`0x0B00002E`) | ⚠️ 未实机测试 | — | 🆕 X99-T8 V6.0 专属魔改套件（含新版 `fparts.txt`） |
 | **[`X99-XD3/`](X99-XD3/README.md)** | `X9XD3003_ZH_16M.bin`（X99-XD3 V2.11 汉化版） | **X99-XD3** 主板（原厂 IFD/ME + 原厂 `X99-XD3` DMI） | **官方原生 `PciBus` ReBAR（免工具）** | 保留 (`0x0B000038`) | ✅ B站网友已实机测试 | — | 🆕 全动态 `A134C001` (`IntelSetup=0x17EC`) + IA/CLR 调压 + 原生 ReBAR |
 | **[`X99-2D3/`](X99-2D3/README.md)** | `X92D3006.bin`（X99-2D3 V1.02 TPM，2026-07-08） | **X99-2D3 V1.02** 主板（原厂 IFD/ME + 原厂 `X99-2D3` DMI） | **官方原生 `PciBus` ReBAR（免工具）** | 保留 (`0x0B000038`) | ⚠️ 未实机测试 | — | 🆕 全量双语 + 16px 点阵 0 缺字 + `A134C001` (`IntelSetup=0x17EC`) + 解锁隐藏超频/内存菜单 + 原生 ReBAR |
-| **[`X99-DD31/`](X99-DD31/README.md)** | `X9D31005.bin`（X99-DD31 V1.1 高跑分互刷，2026-01-23） | **X99-DD31 V1.1** 主板（原厂 IFD/ME + 原厂 `X99-DD31` DMI） | **官方原生 `PciBus` ReBAR（免工具）** | 保留 (`0x0B000038`) | ⚠️ 未实机测试 | — | 🆕 全量双语 + 16px 点阵 0 缺字 + `A134C001` (`IntelSetup=0x17EC`) + 解锁隐藏超频/内存菜单 + 原生 ReBAR |
+| **[`X99-DD31/`](X99-DD31/README.md)** | `X9D31005.bin`（X99-DD31 V1.1 高跑分互刷，2026-01-23） | **X99-DD31 V1.1** 主板（原厂 IFD/ME + 原厂 `X99-DD31` DMI） | **官方原生 `PciBus` ReBAR（免工具）** | 保留 (`0x0B000038`) | ✅ B站网友已实机测试 | — | 🆕 全量双语 + 16px 点阵 0 缺字 + `A134C001` (`IntelSetup=0x17EC`) + 解锁隐藏超频/内存菜单 + 原生 ReBAR |
 | **[`火神革命X99/`](火神革命X99/README.md)** | `火神革命X99_PF7_ZH_16M.rom`（火神革命 PF7 汉化版，2021-06-28） | **火神革命 X99 (PF7)** 主板（保留原厂 IFD/ME + `HSGM` DMI + 原汉化字库） | `ReBarDxe` + `ReBarState.exe` | 保留 (`0x0B000038`) | ✅ 群友已实机测试 | — | 🆕 按 TF V3.0 体系集成 `A134C001` 全动态鸡血 + IA/CLR 独立调压 + ReBAR |
 
 ---
