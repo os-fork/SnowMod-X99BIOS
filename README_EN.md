@@ -98,6 +98,13 @@ This repository provides standalone modded BIOS flash kits for **HUANANZHI X99-T
 
 If this project has been useful to you, you may optionally support its continued development. Contributions help with firmware research, hardware testing, compatibility verification, bilingual documentation, and maintenance.
 
+<p align="center"><a href="https://afdian.com/a/snow930"><img src="https://img.shields.io/badge/Afdian-Support-946CE6?style=for-the-badge" alt="Afdian"/></a></p>
+
+### WeChat Pay
+
+<p align="center"><img src="assets/support/wechat.jpg" width="260" alt="WeChat Pay donation QR code"/></p>
+<p align="center"><sub>Scan to support voluntarily</sub></p>
+
 **All BIOS files and project resources remain freely accessible. Donations are entirely voluntary and do not grant additional downloads, support guarantees, or special privileges.**
 
-Details: [Support the project](docs/SUPPORT.md).
+Details: [docs/SUPPORT.md](docs/SUPPORT.md).
