@@ -1,0 +1,64 @@
+# HUANANZHI X99-TF V3R (V3.0 Stable Base + Native V6.0 ReBAR + Stability Defaults)
+
+> 中文说明: [README.md](README.md) | Original Proven V3.0: [V3.0/](../V3.0/README_EN.md)  
+> **Naming**: this directory `X99-TF-V3.0-ReBAR-Native/` is **`V3R`** (V3 + ReBAR Native); image files are `TFZH_V3R.ROM` / `TFZH_V3R_8M.bin`.
+
+**`V3R`** builds directly on top of the hardware-proven [V3.0/](../V3.0/README_EN.md) modded BIOS: it keeps V3.0's rock-solid LAN, NVMe, and NCT5532D Super I/O fan/temperature stack completely intact, while transplanting **V6.0's Native Resizable BAR `PciBus` engine** and **PCIe/memory stability defaults**, and removing the external `ReBarDxe` module so **`ReBarState.exe` is no longer needed even after clearing CMOS**.
+
+> **Warning**: Always back up your SPI flash before flashing and verify your board model (`HUANANZHI X99-TF V3.0`, 16 MB SPI flash).  
+> Prefer [`FLASH_WINDOWS_V3R_BIOS_ONLY.bat`](FLASH_WINDOWS_V3R_BIOS_ONLY.bat) (8 MB BIOS region only). To roll back to classic V3.0 at any time, run `..\V3.0\FLASH_WINDOWS_BIOS_ONLY.bat`.
+
+---
+
+## 1. What Changed vs. Classic V3.0
+
+1. **Untouched Proven V3.0 Hardware Stack**:
+   - Identical V3.0 IFD + ME (`0x000000..0x7FFFFF`) and `FV_BB` (`0xD90000..0x1000000`);
+   - Keeps **2021/04/30 Realtek UEFI UNDI (`8D59EBC8`)** (boots cleanly with Ethernet cable plugged in + Above 4G + ReBAR + CSM Off);
+   - Keeps **`NCT5532D` Super I/O telemetry** (`NCT5532DPeiInit` / `SioDxeInit` / `SBPEI`, full temperature & FanControl PWM support);
+   - Keeps full **NVMe stack** (`Nvme` + `NvmeSmm` + `NvmeDynamicSetup`), newer E5 v4 microcode (`0x406F1 rev 0x0B000038`), `A134C001` dynamic turbo + IA/CLR undervolt, and the bilingual UI + `SimSun 16px` font (0 missing glyphs).
+2. **Transplanted V6.0 Native Resizable BAR (`PciBus` `3C1DE39F`) + Dedicated BIOS Switch**:
+   - Extracted from stock `TFV60.bin` and relocated to V3.0's `IntelSetup` (`6091 B`) and `Setup` (`83 B`) layouts;
+   - **New independent BIOS switch `显存智取支持 (ReBAR)` / `Re-Size BAR Support`** under `Advanced → PCI Subsystem Settings`, placed directly below `大于 4G 地址解码` (`Above 4G Decoding`), default `Enabled`, stored at `Setup+0x20`. ReBAR only takes effect when `Above 4G Decoding` is also enabled;
+   - The switch reuses the previously unused `BME DMA 缓解` (`BME DMA Mitigation`) item; `BME DMA` is now hardwired to disabled (identical to its previous default behaviour);
+   - Removed `ReBarDxe` (`A8EE1777`): **no need to run `ReBarState.exe` after clearing CMOS**.
+3. **4-Store Synced V6.0 Stability Defaults** (`FV0 NVAR`, `9221315B`, `FE612B72 $SPF`, `ABBCE13D IFR`):
+   - `PCH DMI ASPM = Disabled` (`IntelSetup+0x01B5 = 0`)
+   - `PCIe Root Port 1~8 L1 Substates = Disabled` (`IntelSetup+0x0281..0x0288 = 0`)
+   - `MemTest = Disable` (`IntelSetup+0x11EF = 0`)
+   - `Command Timing = Auto` (`IntelSetup+0x1245 = 0`)
+   - All existing V3.0 OC/C-state/CSM/Above4G defaults remain preserved.
+4. **Main-Page Identity Indicators**
+   - `项目版本` value: `V3.0-ReBAR-Native` (was `HUANANZHI X99`);
+   - `BIOS 厂商` value: `HUANANZHI` (was `N/A`);
+   - Setup root form help: `BIOS 系统设置主界面。` + `GitHub 项目地址：github.com/snow930/X99-TF-Bilingual-Modded-BIOS`;
+   - **Visible on the Main page**: three previously-empty placeholder subtitles are reused so the version and repository link are rendered statically:
+
+     | Position | Text | Measured width |
+     |---|---:|---:|
+     | `BIOS 信息` subtitle | `BIOS 信息  [V3.0-ReBAR-Native]` | `240 px` |
+     | Below `总内存` | `GitHub 项目地址：` | `136 px` |
+     | Next row | `github.com/snow930/X99-TF-Bilingual-Modded-BIOS` | `376 px` |
+
+   - The five Main-page TEXT *values* (`BIOS Vendor`, `Core Version`, `Compliancy`, `Project Version`, `Build Date`) are produced by AMITSE at runtime, so static strings never appear there; the version is therefore shown through the subtitles above;
+   - The left column offers roughly `580 px`, the widest line is only `376 px` (~35% headroom) so **no truncation**; all characters hit the `AMITSE` font (771 strings, **0 missing glyphs**), no DMI/SMBIOS involvement, and the first 8 MB stays byte-identical to stock.
+
+---
+
+## 2. Checksums
+
+| File | Size (Bytes) | MD5 |
+|---|---:|---|
+| **`TFZH_V3R.ROM`** | 16,777,216 | `b511ef786f544f8506d14c586226c931` |
+| **`TFZH_V3R_8M.bin`** | 8,388,608 | `899551df2d40294acea23804e5362d41` |
+
+- `TFZH_V3R.ROM` SHA-256: `2236ced86121db338a216de09d9a893d0486c9799ae2e79af20437532be0f62e`
+- `TFZH_V3R_8M.bin` SHA-256: `49117b557fdf8df07ef2e31b5194100e3a982ffcb9242d03389537307b72d3ed`
+
+---
+
+## 3. Quick Start
+
+1. **Flash 8 MB BIOS Region**: Right-click [`FLASH_WINDOWS_V3R_BIOS_ONLY.bat`](FLASH_WINDOWS_V3R_BIOS_ONLY.bat) → **Run as administrator** (backs up current BIOS region to `BACKUP_BIOS_PRE_V3R.BIN` and flashes `TFZH_V3R_8M.bin`; press `Y` when prompted).
+2. **Clear CMOS / Load Defaults**: Clear CMOS or load optimized defaults in BIOS, then re-apply your preferred IA/CLR voltage offsets and ratios under `Intel 平台设置`.
+3. **Win11 Bypass & Verify**: Run [`WIN11_MCUPDATE_TOGGLE.bat`](WIN11_MCUPDATE_TOGGLE.bat) if not already enabled; **do not run `ReBarState.exe`** — reboot and verify Native Resizable BAR (`Enabled` in GPU-Z) and full fan/temperature sensors.

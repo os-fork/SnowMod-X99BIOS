@@ -1,0 +1,24 @@
+# ---- FPT / flash-tool backup images (never commit user flash dumps) ----
+BACKUP.BIN
+BACKUP_*.BIN
+BACKUP_*.bin
+BACKUP_BIOS*.BIN
+BACKUP_BIOS*.bin
+BACKUP_PRE_*.BIN
+BACKUP_PRE_*.bin
+
+# ---- Windows Explorer "副本" / "copy" duplicates of BIOS images ----
+*副本*
+*copy*
+*- Copy*
+
+# ---- Accidentally created Windows shell redirection file ----
+CON
+
+# ---- OS / editor noise ----
+Thumbs.db
+desktop.ini
+.DS_Store
+*.tmp
+*.bak
+~$*
