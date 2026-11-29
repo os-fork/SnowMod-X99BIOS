@@ -64,3 +64,16 @@
 ---
 
 > **风险提示**：刷写 BIOS 存在风险，请务必在刷写前备份原片并核对主板具体型号（16 MB SPI Flash）。在 X99-TF V3.0 主板上体验 **`V3R`** 时，请优先使用 [`FLASH_WINDOWS_V3R_BIOS_ONLY.bat`](X99-TF-V3.0-ReBAR-Native/FLASH_WINDOWS_V3R_BIOS_ONLY.bat) 仅刷 8 MB BIOS 区；在 X99-T8 V6.0 / X99-XD3 / X99-2D3 / X99-DD31 / 火神革命 X99 主板上推荐优先使用对应目录下的 `*_BIOS_ONLY.bat`。
+
+
+---
+
+## ❤️ 支持项目 | Support This Project
+
+如果本项目对您有所帮助，欢迎自愿支持项目的持续维护。赞助将用于固件研究、硬件测试、兼容性验证、双语文档完善及后续维护。
+
+If this project has been useful to you, you may optionally support its continued development.
+
+**所有 BIOS 文件及项目资源均免费开放。赞助完全自愿，不与下载权限、服务承诺或特殊权限绑定。**
+
+详细支持方式请参阅：[支持项目 / Support](docs/SUPPORT.md)。
