@@ -111,7 +111,7 @@
 
 ### 微信支付 | WeChat Pay
 
-<p align="center"><img src="assets/support/wechat.jpg" width="260" alt="微信支付赞助二维码"/></p>
+<p align="center"><img src="assets/support/wechat.png" width="260" alt="微信支付赞助二维码"/></p>
 <p align="center"><sub>扫码自愿支持项目 / Scan to support voluntarily</sub></p>
 
 **所有 BIOS 文件及项目资源均免费开放。赞助完全自愿，不与下载权限、服务承诺或特殊权限绑定。**
