@@ -34,16 +34,18 @@
    - `项目版本` 行：`V3.0-ReBAR-Native`（原为 `HUANANZHI X99`）；
    - `BIOS 厂商` 行：`HUANANZHI`（原为 `不适用`）；
    - 根页面右栏帮助：`BIOS 系统设置主界面。` + `GitHub 项目地址：github.com/snow930/X99-TF-Bilingual-Modded-BIOS`；
-   - **首页可见信息**：借用 3 个原厂空占位小标题（subtitle），让首页直接显示版本与项目地址：
+   - **首页可见信息**：`固件版本` 采用与原厂 `BIOS 厂商` / `访问级别` / `总内存` 完全同款的原生双列静态文本（`EFI_IFR_TEXT_OP`，左标签 + 右值），排版、字体与不可选中行为 100% 一致；GitHub 地址移入右上角信息栏：
 
-     | 位置 | 显示内容 | 实测像素宽度 |
-     |---|---:|---:|
-     | `BIOS 信息` 小标题 | `BIOS 信息  [V3.0-ReBAR-Native]` | `240 px` |
-     | `总内存` 下方 | `GitHub 项目地址：` | `136 px` |
-     | 再下一行 | `github.com/snow930/X99-TF-Bilingual-Modded-BIOS` | `376 px` |
+     | 位置 | 显示内容 | 说明 |
+     |---|---|---|
+     | `访问级别` 下方 | `固件版本` / `V3.0-ReBAR-Native` | 原生双列文本行 |
+     | 右上角信息栏（`系统语言` 帮助） | `[System Language]` + `选择 BIOS 界面默认显示语言。` + `GitHub 项目地址：` + 折行地址 | 开机默认光标停在 `系统语言`，右栏常驻可见 |
 
-   - 主菜单里的 `BIOS 厂商` / `核心版本` / `规范版本` / `项目版本` / `构建日期` **五行“值”是 AMITSE 运行时写入的**（`American Megatrends`、`N/A` 等），静态字符串不会显示，因此版本号改由上述小标题呈现；
-   - 左栏可用宽度约 `580 px`，最宽一行仅 `376 px`（余量约 35%），**不会截断**；全部字符命中 `AMITSE` 字形（实测 771 条字符串 **0 缺字**），且不涉及 DMI/SMBIOS 区，前 8 MB 仍与官方逐字节一致。
+   - GitHub 地址按右栏宽度手工折行为 `github.com/snow930/` + `X99-TF-Bilingual-Modded-BIOS` 两行，避免 UEFI 在斜杠处硬折行导致断词；
+   - 主菜单里的 `BIOS 厂商` / `核心版本` / `规范版本` / `项目版本` / `构建日期` **五行“值”是 AMITSE 运行时写入的**（`American Megatrends`、`N/A` 等），静态字符串不会显示，因此版本号改由上述 `固件版本` 行呈现；
+   - 左栏可用宽度约 `580 px`，最宽一行仅 `376 px`（余量约 35%），**不会截断**；全部字符命中 `AMITSE` 字形（`958` 个字形，**0 缺字**），且不涉及 DMI/SMBIOS 区，前 8 MB 仍与官方逐字节一致。
+
+> ✅ **实机验证状态**：已在 HUANANZHI X99-TF V3.0 实机刷入并验证通过——**开机自动开启 Resizable BAR**，无需运行 `ReBarState.exe`；V3.0 网卡、NVMe、NCT5532D 风扇/温度监控全部正常。
 
 ---
 
@@ -63,11 +65,11 @@ X99-TF-V3.0-ReBAR-Native/
 
 | 文件 | 大小 (Bytes) | MD5 |
 |---|---:|---|
-| **`TFZH_V3R.ROM`** | 16,777,216 | `b511ef786f544f8506d14c586226c931` |
-| **`TFZH_V3R_8M.bin`** | 8,388,608 | `899551df2d40294acea23804e5362d41` |
+| **`TFZH_V3R.ROM`** | 16,777,216 | `b3ee1fcdda26f4c9f89815b32eac5477` |
+| **`TFZH_V3R_8M.bin`** | 8,388,608 | `d11504268c8f50308f4f58df7cfb3b5b` |
 
-* `TFZH_V3R.ROM` SHA-256：`2236ced86121db338a216de09d9a893d0486c9799ae2e79af20437532be0f62e`
-* `TFZH_V3R_8M.bin` SHA-256：`49117b557fdf8df07ef2e31b5194100e3a982ffcb9242d03389537307b72d3ed`
+* `TFZH_V3R.ROM` SHA-256：`c5a2ac2d33fd5ec781afd75172fbe79503512d177ba5f1f4f83ac46b631f46f6`
+* `TFZH_V3R_8M.bin` SHA-256：`1e9f76ecaa0f4c377017fb50c4de5230ea1e0c6d6e52137cf97671f66ad7559f`
 
 ---
 

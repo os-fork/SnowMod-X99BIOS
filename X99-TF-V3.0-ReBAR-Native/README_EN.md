@@ -32,16 +32,18 @@
    - `项目版本` value: `V3.0-ReBAR-Native` (was `HUANANZHI X99`);
    - `BIOS 厂商` value: `HUANANZHI` (was `N/A`);
    - Setup root form help: `BIOS 系统设置主界面。` + `GitHub 项目地址：github.com/snow930/X99-TF-Bilingual-Modded-BIOS`;
-   - **Visible on the Main page**: three previously-empty placeholder subtitles are reused so the version and repository link are rendered statically:
+   - **Visible on the Main page**: the version line uses the *same* native two-column static text control (`EFI_IFR_TEXT_OP`) as the stock `BIOS Vendor` / `Access Level` / `Total Memory` rows, so alignment, font, and non-selectable behaviour are identical; the GitHub URL is moved into the right-hand help pane:
 
-     | Position | Text | Measured width |
-     |---|---:|---:|
-     | `BIOS 信息` subtitle | `BIOS 信息  [V3.0-ReBAR-Native]` | `240 px` |
-     | Below `总内存` | `GitHub 项目地址：` | `136 px` |
-     | Next row | `github.com/snow930/X99-TF-Bilingual-Modded-BIOS` | `376 px` |
+     | Position | Text | Note |
+     |---|---|---|
+     | Below `Access Level` | `固件版本` / `V3.0-ReBAR-Native` | Native two-column text row |
+     | Right help pane (`System Language` help) | `[System Language]` + `选择 BIOS 界面默认显示语言。` + `GitHub 项目地址：` + wrapped URL | Cursor defaults to `System Language` at boot, so this pane is always visible |
 
-   - The five Main-page TEXT *values* (`BIOS Vendor`, `Core Version`, `Compliancy`, `Project Version`, `Build Date`) are produced by AMITSE at runtime, so static strings never appear there; the version is therefore shown through the subtitles above;
-   - The left column offers roughly `580 px`, the widest line is only `376 px` (~35% headroom) so **no truncation**; all characters hit the `AMITSE` font (771 strings, **0 missing glyphs**), no DMI/SMBIOS involvement, and the first 8 MB stays byte-identical to stock.
+   - The URL is manually wrapped as `github.com/snow930/` + `X99-TF-Bilingual-Modded-BIOS` to match the help-pane width and avoid UEFI hard-wrapping mid-token;
+   - The five Main-page TEXT *values* (`BIOS Vendor`, `Core Version`, `Compliancy`, `Project Version`, `Build Date`) are produced by AMITSE at runtime, so static strings never appear there; the version is therefore shown through the `固件版本` row above;
+   - The left column offers roughly `580 px`, the widest line is only `376 px` (~35% headroom) so **no truncation**; all characters hit the `AMITSE` font (`958` glyphs, **0 missing glyphs**), no DMI/SMBIOS involvement, and the first 8 MB stays byte-identical to stock.
+
+> ✅ **Hardware-verified**: flashed and validated on a real HUANANZHI X99-TF V3.0 board — **Resizable BAR is enabled automatically at boot** with no `ReBarState.exe` required; V3.0 UNDI LAN, NVMe, and NCT5532D fan/temperature telemetry all work normally.
 
 ---
 
@@ -49,11 +51,11 @@
 
 | File | Size (Bytes) | MD5 |
 |---|---:|---|
-| **`TFZH_V3R.ROM`** | 16,777,216 | `b511ef786f544f8506d14c586226c931` |
-| **`TFZH_V3R_8M.bin`** | 8,388,608 | `899551df2d40294acea23804e5362d41` |
+| **`TFZH_V3R.ROM`** | 16,777,216 | `b3ee1fcdda26f4c9f89815b32eac5477` |
+| **`TFZH_V3R_8M.bin`** | 8,388,608 | `d11504268c8f50308f4f58df7cfb3b5b` |
 
-- `TFZH_V3R.ROM` SHA-256: `2236ced86121db338a216de09d9a893d0486c9799ae2e79af20437532be0f62e`
-- `TFZH_V3R_8M.bin` SHA-256: `49117b557fdf8df07ef2e31b5194100e3a982ffcb9242d03389537307b72d3ed`
+- `TFZH_V3R.ROM` SHA-256: `c5a2ac2d33fd5ec781afd75172fbe79503512d177ba5f1f4f83ac46b631f46f6`
+- `TFZH_V3R_8M.bin` SHA-256: `1e9f76ecaa0f4c377017fb50c4de5230ea1e0c6d6e52137cf97671f66ad7559f`
 
 ---
 
