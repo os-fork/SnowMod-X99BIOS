@@ -43,18 +43,33 @@ All 7 shots below were taken on a real **HUANANZHI X99-TF V3.0** running the **`
    - All existing V3.0 OC/C-state/CSM/Above4G defaults remain preserved.
 4. **Main-Page Identity Indicators**
    - `项目版本` value: `V3.0-ReBAR-Native` (was `HUANANZHI X99`);
-   - `BIOS 厂商` value: `HUANANZHI` (was `N/A`);
+   - `BIOS 厂商` value: left as the AMITSE runtime string `American Megatrends` (**NOT** changed to `HUANANZHI` in this release; see the screenshots above and the "Known Not Implemented" note below);
    - Setup root form help: `BIOS 系统设置主界面。` + `GitHub 项目地址：github.com/snow930/X99-TF-Bilingual-Modded-BIOS`;
    - **Visible on the Main page**: the version line uses the *same* native two-column static text control (`EFI_IFR_TEXT_OP`) as the stock `BIOS Vendor` / `Access Level` / `Total Memory` rows, so alignment, font, and non-selectable behaviour are identical; the GitHub URL is moved into the right-hand help pane:
 
      | Position | Text | Note |
      |---|---|---|
-     | Below `Access Level` | `固件版本` / `V3.0-ReBAR-Native` | Native two-column text row |
+     | Below `构建日期和时间` | `固件版本` / `V3.0-ReBAR-Native` | Native two-column text row (sits between `访问级别` and `内存信息`) |
      | Right help pane (`System Language` help) | `[System Language]` + `选择 BIOS 界面默认显示语言。` + `GitHub 项目地址：` + wrapped URL | Cursor defaults to `System Language` at boot, so this pane is always visible |
 
    - The URL is manually wrapped as `github.com/snow930/` + `X99-TF-Bilingual-Modded-BIOS` to match the help-pane width and avoid UEFI hard-wrapping mid-token;
    - The five Main-page TEXT *values* (`BIOS Vendor`, `Core Version`, `Compliancy`, `Project Version`, `Build Date`) are produced by AMITSE at runtime, so static strings never appear there; the version is therefore shown through the `固件版本` row above;
    - The left column offers roughly `580 px`, the widest line is only `376 px` (~35% headroom) so **no truncation**; all characters hit the `AMITSE` font (`958` glyphs, **0 missing glyphs**), no DMI/SMBIOS involvement, and the first 8 MB stays byte-identical to stock.
+
+### Known Not Implemented (Hardware-Checked)
+
+The two items below were planned but are **not actually active in the shipped `TFZH_V3R.ROM`**. The screenshots above and this table describe what the panel really shows:
+
+| Item | Planned | Actual on hardware |
+|---|---|---|
+| `BIOS 厂商` | change to `HUANANZHI` | still the AMITSE runtime string `American Megatrends` |
+| `构建日期和时间` | custom build date | still stock `06/06/2022 23:58:08` |
+| `访问级别` | — | `管理员` (as expected) |
+| `项目版本` / `固件版本` | `V3.0-ReBAR-Native` | ✅ both applied and consistent |
+
+> Cause: the *values* of `BIOS 厂商` / `核心版本` / `规范版本` / `项目版本` / `构建日期和时间` are written at runtime by `AMITSE` from `SMBIOS`/`DMI`, so editing the static IFR strings does not change what is displayed. Making it stick would require editing the DMI region, which this release deliberately avoids in order to keep the first 8 MB byte-identical to stock.
+
+---
 
 > ✅ **Hardware-verified**: flashed and validated on a real HUANANZHI X99-TF V3.0 board — **Resizable BAR is enabled automatically at boot** with no `ReBarState.exe` required; V3.0 UNDI LAN, NVMe, and NCT5532D fan/temperature telemetry all work normally.
 
