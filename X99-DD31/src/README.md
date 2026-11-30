@@ -49,17 +49,23 @@
 
 ## 四、诊断变量
 
-驱动会写入 NV 变量 `Dd31Dig`（VendorGuid `{425CA10D-E3B7-0A4F-9C3D-5E7A1B2C4D6E}`，1 字节）：
+驱动会写入 NV 变量 `Dd31Dig`、易失变量 `Dd31Now`（VendorGuid `{425CA10D-E3B7-0A4F-9C3D-5E7A1B2C4D6E}`，各 1 字节），
+并在开机画面直接打印 `Dd31: <tag>=0xXX`（不依赖 NVRAM，无法被变量策略吞掉）：
 
 | 值 | 含义 |
 |---|---|
+| `0xA0` | **入口点已执行**（驱动被 DXE Core 成功加载，打印 `Dd31:load=0xA0`） |
+| `0xB0` | **ReadyToBoot 回调已触发**（打印 `Dd31:r2b=0xB0`） |
 | `0x01` | 两个 GUID 都探测失败（固件无 MP Services） |
 | `0x02` | 单路平台 / 仅 1 个 Package（按设计跳过） |
 | `0x03` | `GetNumberOfProcessors` / `WhoAmI` / `GetProcessorInfo` 失败 |
 | `0x04` | `IntelSetup` 不可读，或超频总开关为关 |
 | `0x10 + n` | **正常**：已在 n 个远端 Package 上完成写入（双路应为 `0x11`） |
+| 其它低字节 | `CreateEventEx` 返回的错误码低字节（打印 `Dd31:evtfail=0xXX`） |
 
-在 UEFI Shell 中可用 `dmpstore -guid 425CA10D-E3B7-0A4F-9C3D-5E7A1B2C4D6E` 查看。
+开机时若看到 `Dd31:load=0xA0` 但看不到 `Dd31:r2b=0xB0`，说明驱动已加载但事件未触发；
+若两者都没有，说明该 FFS 未被 DXE Core 调度。任一情况下均可用
+`dmpstore -guid 425CA10D-E3B7-0A4F-9C3D-5E7A1B2C4D6E` 交叉核对。
 
 ## 五、构建
 
