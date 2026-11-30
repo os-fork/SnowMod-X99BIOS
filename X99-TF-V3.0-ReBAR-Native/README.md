@@ -1,4 +1,4 @@
-# 华南金牌 X99-TF V3R（V3.0 稳定基底 + V6.0 原生 ReBAR + 稳定性优化）
+# 华南金牌 X99-TF V3R（V3.0全核鸡血解锁引擎、中英文双语界面、IA 与 CLR 独立负压调节、Resizable BAR + V6.0 原生 ReBAR + 稳定性优化）
 
 > English version: [README_EN.md](README_EN.md) | 经典原版稳定分支：[V3.0/](../V3.0/README.md)  
 > **目录约定**：本目录 `X99-TF-V3.0-ReBAR-Native/` 即 **`V3R`**（V3 + ReBAR Native），镜像命名统一为 `TFZH_V3R.ROM` / `TFZH_V3R_8M.bin`。
