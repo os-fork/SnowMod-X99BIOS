@@ -14,8 +14,8 @@
 
 | 版本                                              | 适用主板                     | ReBAR         | 验证       | 下载                                   |
 | :---------------------------------------------- | :----------------------- | :------------ | :------- | :----------------------------------- |
-| ⭐ **[V3R](X99-TF-V3.0-ReBAR-Native/README.md)** | 华南金牌 X99-TF V3.0          | 原生（免工具）       | ✅ 已实机验证  | [8M][V3R-8M] · [16M][V3R-16M] · [kit][V3R-KIT] |
-| **[V3.0](V3.0/README.md)**                      | 华南金牌 X99-TF V3.0          | ReBarDxe + 工具 | ✅ 已实机验证  | [8M][V30-8M] · [16M][V30-16M] · [kit][V30-KIT]  |
+| ⭐ **[V3R](X99-TF-V3.0-ReBAR-Native/README.md)** | 华南金牌 X99-TF V3.0（社区反馈兼容 V1/V2，禁刷 V6） | 原生（免工具） | ✅ 已实机验证 | [8M][V3R-8M] · [16M][V3R-16M] · [kit][V3R-KIT] |
+| **[V3.0](V3.0/README.md)** | 华南金牌 X99-TF V3.0（社区反馈兼容 V1/V2，禁刷 V6） | ReBarDxe + 工具 | ✅ 已实机验证 | [8M][V30-8M] · [16M][V30-16M] · [kit][V30-KIT] |
 | **[X99-T8](x99-t/README.md)**                   | 华南金牌 X99-T8 GAMING V6.0    | 原生（免工具）       | ⚠️ 未实机测试 | —                                    |
 | **[X99-XD3](X99-XD3/README.md)**                | 昂迅 X99-XD3                | 原生（免工具）       | ✅ 社区已实测  | [8M][XD3-8M] · [16M][XD3-16M] · [kit][XD3-KIT] |
 | **[X99-2D3](X99-2D3/README.md)**                | 昂迅 X99-2D3 V1.02          | 原生（免工具）       | ⚠️ 未实机测试 | —                                    |
@@ -96,7 +96,9 @@
 
 ---
 
-> **风险提示**：刷写 BIOS 存在风险，请务必在刷写前备份原片并核对主板具体型号（16 MB SPI Flash）。在 X99-TF V3.0 主板上体验 **`V3R`** 时，请优先使用 [`FLASH_WINDOWS_V3R_BIOS_ONLY.bat`](X99-TF-V3.0-ReBAR-Native/FLASH_WINDOWS_V3R_BIOS_ONLY.bat) 仅刷 8 MB BIOS 区；在 X99-T8 V6.0 / X99-XD3 / X99-2D3 / X99-DD31 / 火神革命 X99 主板上推荐优先使用对应目录下的 `*_BIOS_ONLY.bat`。
+> **X99-TF 批次兼容性说明（社区实践经验）**：按以往社区实机实践经验，华南金牌 **X99-TF V1.0 / V2.0 / V3.0** 属于同代兼容架构，**V1 / V2 主板均可刷入 V3.0（及基于 V3.0 的 `V3R`）BIOS**（强烈建议先备份原片并优先仅刷 8 MB BIOS 区）；但 **V1 / V2 / V3 均严禁刷入后期 `V6.0` 的 BIOS**（`V6.0` 同样不能刷 V3 BIOS），硬件设计不同会导致无法点亮或外设失灵。
+
+> **风险提示**：刷写 BIOS 存在风险，请务必在刷写前备份原片并核对主板具体型号（16 MB SPI Flash）。在 X99-TF V3.0（含同代 V1/V2）主板上体验 **`V3R`** 时，请优先使用 [`FLASH_WINDOWS_V3R_BIOS_ONLY.bat`](X99-TF-V3.0-ReBAR-Native/FLASH_WINDOWS_V3R_BIOS_ONLY.bat) 仅刷 8 MB BIOS 区；在 X99-T8 V6.0 / X99-XD3 / X99-2D3 / X99-DD31 / 火神革命 X99 主板上推荐优先使用对应目录下的 `*_BIOS_ONLY.bat`。
 
 
 ---

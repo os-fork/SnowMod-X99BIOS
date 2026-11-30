@@ -15,8 +15,8 @@
 **`V3R`** builds directly on top of the hardware-proven [V3.0/](../V3.0/README_EN.md) modded BIOS: it keeps V3.0's rock-solid LAN, NVMe, and NCT5532D Super I/O fan/temperature stack completely intact, while transplanting **V6.0's Native Resizable BAR `PciBus` engine** and **PCIe/memory stability defaults**, and removing the external `ReBarDxe` module so **`ReBarState.exe` is no longer needed even after clearing CMOS**.
 
 > [!CAUTION]
-> **Flashing Risk: Strictly for `HUANANZHI X99-TF V3.0` (16 MB SPI Flash) ONLY — Do NOT cross-flash onto `V6.0` hardware or other models**
-> - **Verify PCB Revision**: Confirm your motherboard PCB silkscreen is `X99-TF V3.0` (based on `TFV30JX`). Flashing even the 8 MB `-bios` region onto a newer `V6.0` board or a different X99 model can cause LAN/sensor loss or a no-POST brick due to VRM PWM, clock generator, or IFD layout differences.
+> **Flashing Risk: Strictly for `HUANANZHI X99-TF V3.0` (and legacy `V1` / `V2` per community practice, 16 MB SPI Flash) — Do NOT cross-flash onto `V6.0` hardware or other models**
+> - **Verify PCB Revision**: Built on `TFV30JX` and hardware-verified on `X99-TF V3.0`. Per established community practice, legacy `X99-TF V1` and `V2` boards can also flash V3-series BIOS images (including `V3R`), whereas **none of V1 / V2 / V3 can flash `V6.0` BIOS**. Flashing even the 8 MB `-bios` region onto a newer `V6.0` board or a different X99 model can cause LAN/sensor loss or a no-POST brick due to VRM PWM, clock generator, or IFD layout differences.
 > - **Clear CMOS After Cross-Version Flashing**: If upgrading from an older modded BIOS (especially legacy builds with external `ReBarDxe`), you **must** clear CMOS or press `F9` (`Load Optimized Defaults`) in BIOS after flashing to purge stale NVRAM variables, or Native ReBAR and voltage offsets may misbehave.
 > - **Prefer 8 MB Region Flash**: Use [`FLASH_WINDOWS_V3R_BIOS_ONLY.bat`](FLASH_WINDOWS_V3R_BIOS_ONLY.bat) (includes SMBIOS board pre-check, 8 MB partition size guard, and read-back verification). To roll back to classic V3.0 at any time, run `..\V3.0\FLASH_WINDOWS_BIOS_ONLY.bat`.
 
@@ -27,7 +27,7 @@
 All 8 shots below were taken on a real **HUANANZHI X99-TF V3.0** running the **`V3R`** image: the BIOS photos were auto-located to the panel's inner black-bezel edge and perspective-corrected (then downscaled to 1920 px wide), while the GPU-Z capture is kept at native size so the small text stays legible.
 
 ![Main Menu](screenshots/01-main-menu.jpg)
-*Main page: both `项目版本` / `固件版本` report `V3.0-ReBAR-Native`, 131072 MB RAM, with `[System Language]` and the GitHub URL pinned in the right pane*
+*Main page (initial hardware capture): in the current build, `项目版本` shows `V3.0-ReBAR-Native`, `固件版本` shows the `V3R` repository creation date `2026-11-29`, and the stock `构建日期和时间` row (`06/06/2022 23:58:08`) is individually hidden via `SUPPRESS_IF` to avoid confusion; `[System Language]` and the GitHub URL stay pinned in the right pane*
 
 | | |
 | :---: | :---: |
@@ -60,32 +60,31 @@ All 8 shots below were taken on a real **HUANANZHI X99-TF V3.0** running the **`
    - `Command Timing = Auto` (`IntelSetup+0x1245 = 0`)
    - All existing V3.0 OC/C-state/CSM/Above4G defaults remain preserved.
 4. **Main-Page Identity Indicators**
-   - `项目版本` value: `V3.0-ReBAR-Native` (was `HUANANZHI X99`);
-   - `BIOS 厂商` value: left as the AMITSE runtime string `American Megatrends` (**NOT** changed to `HUANANZHI` in this release; see the screenshots above and the "Known Not Implemented" note below);
+   - `项目版本` (`0x0014`): `V3.0-ReBAR-Native` (17 chars; identifies the modded release);
+   - `固件版本` (`0x0303`, dedicated HII token): `2026-11-29` (10 chars; `V3R` repository creation date, date-only);
+   - `构建日期和时间` (`0x0015`): individually hidden in `Setup` IFR using `SUPPRESS_IF` + `TRUE` (`0a82 4602 ... 2902`, matching how `Core Version` and `Compliancy` are hidden), so the stock `06/06/2022 23:58:08` base date no longer conflicts visually with `固件版本: 2026-11-29` (while `$FID`/`$SGN$`/SMBIOS remain untouched);
+   - `BIOS 厂商` value: left as the `Setup` runtime string `American Megatrends`;
    - Setup root form help: `BIOS 系统设置主界面。` + `GitHub 项目地址：github.com/snow930/X99-TF-Bilingual-Modded-BIOS`;
-   - **Visible on the Main page**: the version line uses the *same* native two-column static text control (`EFI_IFR_TEXT_OP`) as the stock `BIOS Vendor` / `Access Level` / `Total Memory` rows, so alignment, font, and non-selectable behaviour are identical; the GitHub URL is moved into the right-hand help pane:
+   - **Visible on the Main page**: `固件版本` uses the *same* native two-column static text control (`EFI_IFR_TEXT_OP`) as the stock rows, so alignment, font, and non-selectable behaviour are identical; the GitHub URL is moved into the right-hand help pane:
 
      | Position | Text | Note |
      |---|---|---|
-     | Below `构建日期和时间` | `固件版本` / `V3.0-ReBAR-Native` | Native two-column text row (sits between `访问级别` and `内存信息`) |
+     | `项目版本` | `V3.0-ReBAR-Native` | Token `0x0014` (not overwritten at runtime by `Setup`) |
+     | Below `访问级别` | `固件版本` / `2026-11-29` | Native two-column text row using dedicated token `0x0303` |
      | Right help pane (`System Language` help) | `[System Language]` + `选择 BIOS 界面默认显示语言。` + `GitHub 项目地址：` + wrapped URL | Cursor defaults to `System Language` at boot, so this pane is always visible |
 
    - The URL is manually wrapped as `github.com/snow930/` + `X99-TF-Bilingual-Modded-BIOS` to match the help-pane width and avoid UEFI hard-wrapping mid-token;
-   - The five Main-page TEXT *values* (`BIOS Vendor`, `Core Version`, `Compliancy`, `Project Version`, `Build Date`) are produced by AMITSE at runtime, so static strings never appear there; the version is therefore shown through the `固件版本` row above;
-   - The left column offers roughly `580 px`, the widest line is only `376 px` (~35% headroom) so **no truncation**; all characters hit the `AMITSE` font (`958` glyphs, **0 missing glyphs**), no DMI/SMBIOS involvement, and the first 8 MB stays byte-identical to stock.
+   - All characters hit the `AMITSE` font (`958` glyphs, **0 missing glyphs**), no DMI/SMBIOS involvement, and the first 8 MB stays byte-identical to stock.
 
-### Known Not Implemented (Hardware-Checked)
+### Main-Page Runtime Behavior Notes
 
-The two items below were planned but are **not actually active in the shipped `TFZH_V3R.ROM`**. The screenshots above and this table describe what the panel really shows:
-
-| Item | Planned | Actual on hardware |
-|---|---|---|
-| `BIOS 厂商` | change to `HUANANZHI` | still the AMITSE runtime string `American Megatrends` |
-| `构建日期和时间` | custom build date | still stock `06/06/2022 23:58:08` |
-| `访问级别` | — | `管理员` (as expected) |
-| `项目版本` / `固件版本` | `V3.0-ReBAR-Native` | ✅ both applied and consistent |
-
-> Cause: the *values* of `BIOS 厂商` / `核心版本` / `规范版本` / `项目版本` / `构建日期和时间` are written at runtime by `AMITSE` from `SMBIOS`/`DMI`, so editing the static IFR strings does not change what is displayed. Making it stick would require editing the DMI region, which this release deliberately avoids in order to keep the first 8 MB byte-identical to stock.
+| Item | Behavior in `TFZH_V3R.ROM` |
+|---|---|
+| `BIOS 厂商` | `Setup` DXE runtime code overwrites token `0x000D` with `American Megatrends` |
+| `构建日期和时间` | Suppressed in `Setup` IFR (`SUPPRESS_IF` + `TRUE`); underlying `$FID`/`$SGN$`/SMBIOS dates remain stock |
+| `项目版本` | Bound to token `0x0014` (runtime overwrites `0x0013` instead), displaying `V3.0-ReBAR-Native` |
+| `固件版本` | Bound to dedicated token `0x0303`, displaying `2026-11-29` |
+| `访问级别` | `管理员` (as expected) |
 
 ---
 
@@ -97,11 +96,11 @@ The two items below were planned but are **not actually active in the shipped `T
 
 | File | Size (Bytes) | MD5 |
 |---|---:|---|
-| **`TFZH_V3R.ROM`** | 16,777,216 | `b3ee1fcdda26f4c9f89815b32eac5477` |
-| **`TFZH_V3R_8M.bin`** | 8,388,608 | `d11504268c8f50308f4f58df7cfb3b5b` |
+| **`TFZH_V3R.ROM`** | 16,777,216 | `532f6a6a1f7db55cc73b99120cfd9012` |
+| **`TFZH_V3R_8M.bin`** | 8,388,608 | `80dd23e6fb558538ca9412802008c1b9` |
 
-- `TFZH_V3R.ROM` SHA-256: `c5a2ac2d33fd5ec781afd75172fbe79503512d177ba5f1f4f83ac46b631f46f6`
-- `TFZH_V3R_8M.bin` SHA-256: `1e9f76ecaa0f4c377017fb50c4de5230ea1e0c6d6e52137cf97671f66ad7559f`
+- `TFZH_V3R.ROM` SHA-256: `afbf006b50dc469d2b250aae30701f5412fa4cd953e0ff60815aef7aa72cfecf`
+- `TFZH_V3R_8M.bin` SHA-256: `f2b7ebd9b3929c8109dfa037237d66a10f2c734a9629998c7d8c8bbfd60bce69`
 
 ---
 

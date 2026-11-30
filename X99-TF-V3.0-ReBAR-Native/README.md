@@ -15,8 +15,8 @@
 **`V3R`** 基于长期实机稳定验证的 [V3.0/](../V3.0/README.md) 定制而成：完整保留 V3.0 的全部稳定硬件驱动与监控链路，同时从官方 V6.0（`TFV60.bin`）**精确移植原生 Resizable BAR 引擎与 PCIe/内存稳定性默认项**，并移除了外挂 `ReBarDxe` 模块，彻底免去清 CMOS 后手动运行 `ReBarState.exe` 的麻烦。
 
 > [!CAUTION]
-> **刷写有风险：仅限 `HUANANZHI X99-TF V3.0`（16MB SPI Flash）同代主板使用，严禁跨型号或刷入 `V6.0` 硬件批次**
-> - **硬件批次核对**：刷机前请核对主板 PCB 丝印为 `X99-TF V3.0`（基于 `TFV30JX` 基底）。若主板为后期 `V6.0` 硬件或非 TF 型号，即使仅刷 8MB `-bios` 区，也可能因供电 PWM、时钟芯片或 IFD 分区布局不同导致网卡/温控失效甚至卡自检无法点亮。
+> **刷写有风险：仅限 `HUANANZHI X99-TF V3.0`（及社区反馈同代兼容的 `V1` / `V2`，16MB SPI Flash）使用，严禁跨型号或刷入 `V6.0` 硬件批次**
+> - **硬件批次核对**：本固件基于 `TFV30JX` 基底定制，作者已在 `X99-TF V3.0` 实机验证；按以往社区实践经验，同代早期的 `X99-TF V1` / `V2` 也可刷入 V3 BIOS（包含本 `V3R`），但**无论 V1 / V2 / V3 均不能刷 `V6.0` BIOS**。若主板为后期 `V6.0` 硬件或非 TF 型号，即使仅刷 8MB `-bios` 区，也可能因供电 PWM、时钟芯片或 IFD 分区布局不同导致网卡/温控失效甚至卡自检无法点亮。
 > - **跨版本升级必清 CMOS**：若当前运行的是其他版本的魔改 BIOS（尤其是早期外挂 `ReBarDxe` 版），刷完后**必须**扣电池清 CMOS 或进 BIOS 按 `F9` 执行 `Load Optimized Defaults` 清除旧版 NVRAM 变量残留，否则原生 ReBAR 与电压偏移可能异常。
 > - **优先刷写 8MB 区**：强烈建议优先使用 [`FLASH_WINDOWS_V3R_BIOS_ONLY.bat`](FLASH_WINDOWS_V3R_BIOS_ONLY.bat)（已内置主板型号预检、8MB 分区大小拦截与回读校验）；如需回退，运行 `..\V3.0\FLASH_WINDOWS_BIOS_ONLY.bat` 即可无损刷回本仓库经典的 V3.0 汉化鸡血版（`TFZH_8M.bin`）。
 
@@ -27,7 +27,7 @@
 以下 8 张均为 **HUANANZHI X99-TF V3.0 + `V3R` 固件** 实机拍摄：BIOS 照片已按显示器黑框内边缘自动定位并做透视校正裁剪（缩放至 1920 px 宽），GPU-Z 截图为原生尺寸以保留小字清晰度。
 
 ![主菜单实机效果图](screenshots/01-main-menu.jpg)
-*主菜单：`项目版本` / `固件版本` 均显示 `V3.0-ReBAR-Native`，131072 MB 内存，右栏常驻 `[System Language]` 与 GitHub 项目地址*
+*主菜单实机参考图（初版实拍）：当前新版镜像已调整为 `项目版本` 显示 `V3.0-ReBAR-Native`、`固件版本` 显示 `V3R` 仓库建立日期 `2026-11-29`，并在菜单界面单独隐藏原厂 `构建日期和时间`（`06/06/2022 23:58:08`）以避免误解，右栏常驻 `[System Language]` 与 GitHub 项目地址*
 
 | | |
 | :---: | :---: |
@@ -92,11 +92,11 @@ X99-TF-V3.0-ReBAR-Native/
 
 | 文件 | 大小 (Bytes) | MD5 |
 |---|---:|---|
-| **`TFZH_V3R.ROM`** | 16,777,216 | `b3ee1fcdda26f4c9f89815b32eac5477` |
-| **`TFZH_V3R_8M.bin`** | 8,388,608 | `d11504268c8f50308f4f58df7cfb3b5b` |
+| **`TFZH_V3R.ROM`** | 16,777,216 | `532f6a6a1f7db55cc73b99120cfd9012` |
+| **`TFZH_V3R_8M.bin`** | 8,388,608 | `80dd23e6fb558538ca9412802008c1b9` |
 
-* `TFZH_V3R.ROM` SHA-256：`c5a2ac2d33fd5ec781afd75172fbe79503512d177ba5f1f4f83ac46b631f46f6`
-* `TFZH_V3R_8M.bin` SHA-256：`1e9f76ecaa0f4c377017fb50c4de5230ea1e0c6d6e52137cf97671f66ad7559f`
+* `TFZH_V3R.ROM` SHA-256：`afbf006b50dc469d2b250aae30701f5412fa4cd953e0ff60815aef7aa72cfecf`
+* `TFZH_V3R_8M.bin` SHA-256：`f2b7ebd9b3929c8109dfa037237d66a10f2c734a9629998c7d8c8bbfd60bce69`
 
 ---
 

@@ -14,8 +14,8 @@ This repository provides standalone modded BIOS flash kits for **HUANANZHI X99-T
 
 | Kit | Target board | ReBAR | Tested | Download |
 |:--|:--|:--|:--|:--|
-| ⭐ **[V3R](X99-TF-V3.0-ReBAR-Native/README_EN.md)** | HUANANZHI X99-TF V3.0 | Native (no tool) | ✅ Hardware-verified | [8M][V3R-8M] · [16M][V3R-16M] · [kit][V3R-KIT] |
-| **[V3.0](V3.0/README_EN.md)** | HUANANZHI X99-TF V3.0 | ReBarDxe + tool | ✅ Hardware-verified | [8M][V30-8M] · [16M][V30-16M] · [kit][V30-KIT] |
+| ⭐ **[V3R](X99-TF-V3.0-ReBAR-Native/README_EN.md)** | HUANANZHI X99-TF V3.0 (community-compatible with V1/V2; NO V6) | Native (no tool) | ✅ Hardware-verified | [8M][V3R-8M] · [16M][V3R-16M] · [kit][V3R-KIT] |
+| **[V3.0](V3.0/README_EN.md)** | HUANANZHI X99-TF V3.0 (community-compatible with V1/V2; NO V6) | ReBarDxe + tool | ✅ Hardware-verified | [8M][V30-8M] · [16M][V30-16M] · [kit][V30-KIT] |
 | **[X99-T8](x99-t/README.md)** | HUANANZHI X99-T8 GAMING V6.0 | Native (no tool) | ⚠️ Untested | — |
 | **[X99-XD3](X99-XD3/README.md)** | ANGXUN X99-XD3 | Native (no tool) | ✅ Community-tested | [8M][XD3-8M] · [16M][XD3-16M] · [kit][XD3-KIT] |
 | **[X99-2D3](X99-2D3/README.md)** | ANGXUN X99-2D3 V1.02 | Native (no tool) | ⚠️ Untested | — |
@@ -89,7 +89,9 @@ This repository provides standalone modded BIOS flash kits for **HUANANZHI X99-T
 
 ---
 
-> **Warning**: Always back up your SPI flash before flashing and verify your exact board model (16 MB SPI flash). On X99-TF V3.0 boards prefer **`V3R`** ([`FLASH_WINDOWS_V3R_BIOS_ONLY.bat`](X99-TF-V3.0-ReBAR-Native/FLASH_WINDOWS_V3R_BIOS_ONLY.bat), 8 MB BIOS region only); on X99-T8 V6.0 / X99-XD3 / X99-2D3 / X99-DD31 / HSGM PF7 boards, prefer the `*_BIOS_ONLY.bat` in the matching directory.
+> **X99-TF Revision Compatibility (Community Practice)**: Based on established community experience, HUANANZHI **X99-TF V1.0 / V2.0 / V3.0** share the same legacy hardware lineage — **V1 and V2 boards can flash V3.0 (and V3.0-based `V3R`) BIOS images** (back up your SPI flash first and prefer the 8 MB BIOS-region script). However, **V1 / V2 / V3 boards must NEVER flash later `V6.0` BIOS images** (and vice versa), as hardware differences will cause no-POST bricks or device loss.
+
+> **Warning**: Always back up your SPI flash before flashing and verify your exact board model (16 MB SPI flash). On X99-TF V3.0 (and legacy V1/V2) boards prefer **`V3R`** ([`FLASH_WINDOWS_V3R_BIOS_ONLY.bat`](X99-TF-V3.0-ReBAR-Native/FLASH_WINDOWS_V3R_BIOS_ONLY.bat), 8 MB BIOS region only); on X99-T8 V6.0 / X99-XD3 / X99-2D3 / X99-DD31 / HSGM PF7 boards, prefer the `*_BIOS_ONLY.bat` in the matching directory.
 
 
 ---
