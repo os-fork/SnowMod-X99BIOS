@@ -78,6 +78,11 @@ static const efi_guid_t gMpServicesGuidFw =
     { 0x3FDDA605U, 0xA76EU, 0x4F46U, { 0xAD,0x29,0x12,0xF4,0x53,0x1B,0x3D,0x08 } };
 static const efi_guid_t gMpServicesGuidStd =
     { 0x3FDDA605U, 0xA76EU, 0x4F46U, { 0xAD,0x29,0x12,0xF4,0x53,0x1B,0x3C,0x08 } };
+/* Pointer table emits a genuine .reloc entry so PeCoffLoader can relocate cleanly. */
+static const efi_guid_t * const gMpProbeOrder[2] = {
+    &gMpServicesGuidFw,
+    &gMpServicesGuidStd
+};
 static const efi_guid_t gReadyToBootGuid =
     { 0x7CE88FB3U, 0x4BD7U, 0x4679U, { 0x87,0xA8,0xA8,0xD8,0xDE,0xE5,0x0D,0x2B } };
 /* Matches A134C001 bytes: 43 d6 87 ec a4 eb b5 4b a1 e5 3f 3e 36 b2 0d a9 */
@@ -163,45 +168,6 @@ typedef struct {
     runtime_services_t *RuntimeServices;
     boot_services_t    *BootServices;
 } system_table_t;
-
-/* ------------------------------------------------------------- console ---- */
-typedef struct {
-    efi_status_t (EFIAPI *Reset)(void *, u8);
-    efi_status_t (EFIAPI *OutputString)(void *, const u16 *);
-} simple_text_out_t;
-
-/* On-screen breadcrumb. Console output does not depend on NVRAM policy, so it
- * is the one signal that cannot be silently swallowed by the variable store. */
-static void PrintAscii(system_table_t *st, const char *s)
-{
-    u16 buf[80];
-    u32 i = 0;
-    if (st == 0 || st->ConOut == 0 || s == 0) return;
-    while (s[i] != 0 && i < 79U) {
-        buf[i] = (u16)(u8)s[i];
-        i++;
-    }
-    buf[i] = 0;
-    ((simple_text_out_t *)st->ConOut)->OutputString(st->ConOut, buf);
-}
-
-static void PrintDiag(system_table_t *st, const char *tag, u8 value)
-{
-    static const char hex[] = "0123456789ABCDEF";
-    char line[40];
-    u32 i = 0, j;
-    while (tag[i] != 0 && i < 24U) { line[i] = tag[i]; i++; }
-    line[i++] = '=';
-    line[i++] = '0';
-    line[i++] = 'x';
-    line[i++] = hex[(value >> 4) & 0x0F];
-    line[i++] = hex[value & 0x0F];
-    line[i++] = '\r';
-    line[i++] = '\n';
-    line[i] = 0;
-    PrintAscii(st, line);
-    (void)j;
-}
 
 /* ------------------------------------------------------ MP services ------- */
 typedef struct { u32 Package; u32 Core; u32 Thread; } cpu_location_t;
@@ -370,48 +336,27 @@ static int ReadSetupOffsets(runtime_services_t *rt, boot_services_t *bs,
 }
 
 /* ------------------------------------------------------------ diagnostics ---
- * Two independent breadcrumbs, because an AMI NVRAM driver may silently drop
- * writes into an unknown vendor GUID:
- *
- *  1. NV  variable "Dd31Dig" (SetVariable, NV|BS|RT) - survives reboot and is
- *     what `dmpstore -guid <our guid>` shows.
- *  2. VOL variable "Dd31Now" (SetVariable, BS only) - never touches flash, so
- *     it cannot be rejected by the NVRAM policy; visible in the same shell
- *     session that runs afterwards. This distinguishes "driver not loaded"
- *     from "driver ran but the NV write was refused".
- *
- * Status encoding:
- *   0xA0 = EfiDriverEntry reached (driver was dispatched by the DXE core)
- *   0xB0 = ReadyToBoot callback reached
+ * Persisted to NV variable Dd31Dig (VendorGuid 425CA10D-...) at ReadyToBoot:
  *   0x01 = LocateProtocol failed for BOTH GUIDs (no MP services)
  *   0x02 = single package only (single-socket board, by design)
  *   0x03 = GetNumberOfProcessors / WhoAmI / GetProcessorInfo failed
- *   0x04 = IntelSetup unreadable, OC gate off, or nothing to apply
- *   0x10 + n = ran, applied on n remote package(s)   <- 0x11 on dual socket
+ *   0x04 = OverClocking Feature disabled or IntelSetup unreadable
+ *   0x10 + n = ran, applied on n remote package(s)
  * ------------------------------------------------------------------------- */
-static u8 gDiagNoMpServices = 0;
 
-/* Vendor GUID for our own diagnostic variables (unique, no collision). */
+/* Vendor GUID for our own diagnostic variable (unique, no collision). */
 static const efi_guid_t gDiagGuid =
     { 0x425CA10DU, 0xE3B7U, 0x0A4FU, { 0x9C,0x3D,0x5E,0x7A,0x1B,0x2C,0x4D,0x6E } };
 
-/* Report one status byte three ways so no single mechanism can hide it:
- *   - NV variable   Dd31Dig  (survives reboot; `dmpstore -guid <ours>`)
- *   - VOL variable  Dd31Now  (BS-only attributes, cannot be refused by NVRAM)
- *   - screen line   "Dd31: <tag>=0xXX"
- */
-static void Report(system_table_t *st, const char *tag, u8 value)
+/* Persist one status byte (NV, boot-services access) so a post-flash report
+ * can distinguish "never ran" from "ran but bailed at step N". */
+static void WriteDiag(runtime_services_t *rt, u8 value)
 {
-    static const u16 nvName[8]  = { L'D', L'd', L'3', L'1', L'D', L'i', L'g', 0 };
-    static const u16 nowName[8] = { L'D', L'd', L'3', L'1', L'N', L'o', L'w', 0 };
-    runtime_services_t *rt = (st != 0) ? st->RuntimeServices : 0;
-    u8 v = value;
-
-    if (rt != 0 && rt->SetVariable != 0) {
-        rt->SetVariable((u16 *)nvName, &gDiagGuid, 7U /* NV|BS|RT */, 1, &v);
-        rt->SetVariable((u16 *)nowName, &gDiagGuid, 2U /* BS */, 1, &v);
-    }
-    PrintDiag(st, tag, value);
+    u16 name[8];
+    if (rt == 0 || rt->SetVariable == 0) return;
+    name[0] = L'D'; name[1] = L'd'; name[2] = L'3'; name[3] = L'1';
+    name[4] = L'D'; name[5] = L'i'; name[6] = L'g'; name[7] = 0;
+    rt->SetVariable(name, &gDiagGuid, 7U /* NV|BS|RT */, 1, &value);
 }
 
 /* ------------------------------------------------------------- notify ----- */
@@ -433,38 +378,31 @@ static void EFIAPI OnReadyToBoot(void *Event, void *Context)
     if (st == 0 || st->BootServices == 0) return;
     bs = st->BootServices;
 
-    /* 0xB0: the ReadyToBoot callback really fired. */
-    Report(st, "Dd31:r2b", 0xB0);
-
-    status = bs->LocateProtocol(&gMpServicesGuidFw, 0, (void **)&mp);
+    status = bs->LocateProtocol(gMpProbeOrder[0], 0, (void **)&mp);
     if (status != EFI_SUCCESS || mp == 0) {
         /* Fall back to the EDK2 upstream GUID for generic builds. */
         mp = 0;
-        status = bs->LocateProtocol(&gMpServicesGuidStd, 0, (void **)&mp);
+        status = bs->LocateProtocol(gMpProbeOrder[1], 0, (void **)&mp);
     }
     if (status != EFI_SUCCESS || mp == 0) {
-        /* Neither GUID present: single-package/no-MP firmware, nothing to do.
-         * Leave a breadcrumb so a future report can tell this apart from a
-         * successful run instead of failing silently. */
-        gDiagNoMpServices = 1;
-        Report(st, "Dd31:noMP", 0x01);
+        WriteDiag(st->RuntimeServices, 0x01);
         return;
     }
 
     if (mp->GetNumberOfProcessors(mp, &total, &enabled) != EFI_SUCCESS) {
-        Report(st, "Dd31:1pkg", 0x02);
+        WriteDiag(st->RuntimeServices, 0x02);
         return;
     }
     if (total <= 1) {                              /* single CPU: nothing to do */
-        Report(st, "Dd31:1pkg", 0x02);
+        WriteDiag(st->RuntimeServices, 0x02);
         return;
     }
 
-    if (mp->WhoAmI(mp, &bsp) != EFI_SUCCESS) { Report(st, "Dd31:mpfail", 0x03); return; }
-    if (bsp >= total) { Report(st, "Dd31:mpfail", 0x03); return; }
+    if (mp->WhoAmI(mp, &bsp) != EFI_SUCCESS) { WriteDiag(st->RuntimeServices, 0x03); return; }
+    if (bsp >= total) { WriteDiag(st->RuntimeServices, 0x03); return; }
     flags = 0;
     if (mp->GetProcessorInfo(mp, bsp, &bspLoc, &flags) != EFI_SUCCESS) {
-        Report(st, "Dd31:mpfail", 0x03);
+        WriteDiag(st->RuntimeServices, 0x03);
         return;
     }
 
@@ -477,7 +415,7 @@ static void EFIAPI OnReadyToBoot(void *Event, void *Context)
             if (loc.Package != bspLoc.Package) { other = 1; break; }
         }
         if (other == 0) {
-            Report(st, "Dd31:1pkg", 0x02);   /* single socket */
+            WriteDiag(st->RuntimeServices, 0x02);   /* single socket */
             return;
         }
     }
@@ -488,7 +426,7 @@ static void EFIAPI OnReadyToBoot(void *Event, void *Context)
     payload.Pad               = 0U;
     if (!ReadSetupOffsets(st->RuntimeServices, bs,
                           &payload.CoreOffsetEncoded, &payload.ClrOffsetEncoded)) {
-        Report(st, "Dd31:nocfg", 0x04);
+        WriteDiag(st->RuntimeServices, 0x04);
         return;
     }
 
@@ -496,7 +434,7 @@ static void EFIAPI OnReadyToBoot(void *Event, void *Context)
     if (!payload.ApplyTurboAndLimits &&
         payload.CoreOffsetEncoded == 0U &&
         payload.ClrOffsetEncoded == 0U) {
-        Report(st, "Dd31:nocfg", 0x04);
+        WriteDiag(st->RuntimeServices, 0x04);
         return;
     }
 
@@ -529,7 +467,7 @@ static void EFIAPI OnReadyToBoot(void *Event, void *Context)
 
     /* 0x10 + n remote packages applied: the value a good flash should show. */
     diag = (u8)(0x10U + (doneCount > 0x0FU ? 0x0FU : doneCount));
-    Report(st, "Dd31:applied", diag);
+    WriteDiag(st->RuntimeServices, diag);
 }
 
 /* --------------------------------------------------------------- entry ---- */
@@ -541,10 +479,6 @@ efi_status_t EFIAPI EfiDriverEntry(void *ImageHandle, system_table_t *SystemTabl
     (void)ImageHandle;
     if (SystemTable == 0 || SystemTable->BootServices == 0) return EFI_SUCCESS;
 
-    /* 0xA0: proves the DXE core dispatched this driver at all. If the shell
-     * still shows "no matching variables", the driver never got loaded. */
-    Report(SystemTable, "Dd31:load", 0xA0);
-
     status = SystemTable->BootServices->CreateEventEx(
                  EVT_NOTIFY_SIGNAL,
                  TPL_CALLBACK,
@@ -552,11 +486,7 @@ efi_status_t EFIAPI EfiDriverEntry(void *ImageHandle, system_table_t *SystemTabl
                  SystemTable,
                  &gReadyToBootGuid,
                  &event);
-    if (status != EFI_SUCCESS) {
-        /* Could not register: record the status code low byte for diagnosis. */
-        Report(SystemTable, "Dd31:evtfail", (u8)(status & 0xFFU));
-        return EFI_SUCCESS;
-    }
+    if (status != EFI_SUCCESS) return EFI_SUCCESS;
 
     return EFI_SUCCESS;
 }

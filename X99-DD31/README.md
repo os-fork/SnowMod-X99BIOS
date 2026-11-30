@@ -17,7 +17,7 @@
    - 基于原厂英文 `AMITSE`（169 条，含 `<F7>` 启动菜单热键提示）、`Setup`（975 条）与 `Platform`（5,721 条）完整汉化，右栏帮助首行置顶 `[Original English Name]` 英文原名对照，并在关键超频、调压、C-State、Above 4G、ReBAR 与 CSM 选项中补充 `[本固件]` 实际生效说明；
    - 在保留原厂 `AMITSE` 执行代码的前提下嵌入同源 `SimSun 16px` 1bpp 点阵字库（`103` 窄 + `811` 宽，共 `914` 字形），经校验覆盖全部 3 个模块全部词条，**全固件 0 缺字**。
 3. **`A134C001` + `Dd31MpAll` 双路全动态菜单联动鸡血与 IA/CLR 独立负压引擎**：
-   - 精准匹配 X99-DD31 专属 `IntelSetup` 结构体（`DataSize = 0x17EC`、`OverClocking Feature = 0x163F`、`Core Max OC Ratio = 0x1661`、`Core Voltage Offset = 0x1665/0x1667`、`CLR Max OC Ratio = 0x169C`、`CLR Voltage Offset = 0x16A0/0x16A2`、`CLR Min Ratio = 0x17C8`），主引擎注入至 `FV_MAIN`（GUID `A134C001-0001-4C34-9A00-000000000001`），并内置双路同步伴随驱动 `Dd31MpAll`（GUID `425CA10D-E3B7-0A4F-9C3D-5E7A1B2C4D6E`，位于 `FV_BB` `0x3D4E50`，在 `ReadyToBoot` 通过 `EFI_MP_SERVICES_PROTOCOL` 自动识别双路物理插槽，单路自动跳过、双路同步执行 Socket 1 的 `MSR 0x150` FIVR 负压邮箱指令及全核睿频/Ring/功耗墙/`OC_LOCK`）；源码见 [`src/`](src/README.md)；
+   - 精准匹配 X99-DD31 专属 `IntelSetup` 结构体（`DataSize = 0x17EC`、`OverClocking Feature = 0x163F`、`Core Max OC Ratio = 0x1661`、`Core Voltage Offset = 0x1665/0x1667`、`CLR Max OC Ratio = 0x169C`、`CLR Voltage Offset = 0x16A0/0x16A2`、`CLR Min Ratio = 0x17C8`），主引擎注入至 `FV_MAIN`（GUID `A134C001-0001-4C34-9A00-000000000001`），并内置双路同步伴随驱动 `Dd31MpAll`（GUID `425CA10D-E3B7-0A4F-9C3D-5E7A1B2C4D6E`，位于 `FV_BB` `0x3D4E50`，包含 `0x13 DXE_DEPEX`、无尾填充精确 `FFS.Size` 及低基址可重定位 `PE32`，在 `ReadyToBoot` 通过 `EFI_MP_SERVICES_PROTOCOL` 自动识别双路物理插槽，单路自动跳过、双路同步执行 Socket 1 的 `MSR 0x150` FIVR 负压邮箱指令及全核睿频/Ring/功耗墙/`OC_LOCK`）；源码见 [`src/`](src/README.md)；
    - **注意本固件的 MP Services GUID 与 EDK2 上游不同**：本固件使用 `{3FDDA605-A76E-4F46-AD29-12F4531B3D08}`（`CpuDxe` 的 DEPEX 依赖它，全片 7 处），而非 EDK2 的 `…3B3C08`（全片 0 处）。驱动采用双 GUID 探测（先 `…3D08` 后回退 `…3C08`），只硬编码 `…3C08` 会导致 `LocateProtocol` 返回 `EFI_NOT_FOUND` 而静默退出；
    - **诊断变量**：驱动每次运行会写 NV 变量 `Dd31Dig`（1 字节），`0x11` 表示双路均已同步成功，其余状态值见 [`src/README.md`](src/README.md)；
    - **总闸门**：绑定 `超频功能总开关`（`OverClocking Feature`，`0x163F`，已默认 `启用`），设为 `禁用` 即可一键跳过全部调压与鸡血修改；
@@ -60,8 +60,8 @@ X99-DD31/
 
 | 文件 | 大小 (Bytes) | MD5 | SHA-256 |
 |---|---:|---|---|
-| **`DD31ZH_8M.bin`** | 8,388,608 | `d6076cf1c223cbadcdeed16599f77538` | `666413118d92b1bdde6e20d0f2e0de1372c5f8784587e12164cf906c8a026b9e` |
-| **`DD31ZH.ROM`** | 16,777,216 | `be44128c1957e7bfeb121e19d4ded1e9` | `e1e5283edf24686e1e3bf82e56c52106442638308781c258fcd753769c37f9eb` |
+| **`DD31ZH_8M.bin`** | 8,388,608 | `1311101d8e7c6af8a7e629458e95b40a` | `60029fca863b8cea5a68c54cdfa38ae03cd257851b9db53c12fd6cbf9a9972c4` |
+| **`DD31ZH.ROM`** | 16,777,216 | `e77838f08331b6818ad7bf74acd9bacd` | `7bbd6dfc88c596b8ad82fca9a34549503a3e92017f9945510318aafce361cc82` |
 | `bak/X9D31005.bin` | 16,777,216 | `5782d68006bc1cf2a19d79864dd55338` | `f1ce7916baea89fed55af963fe91571c1d1ab38e18a971051067e12c6498fa5b` |
 
 ---

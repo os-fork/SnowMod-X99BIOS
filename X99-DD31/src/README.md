@@ -49,37 +49,33 @@
 
 ## 四、诊断变量
 
-驱动会写入 NV 变量 `Dd31Dig`、易失变量 `Dd31Now`（VendorGuid `{425CA10D-E3B7-0A4F-9C3D-5E7A1B2C4D6E}`，各 1 字节），
-并在开机画面直接打印 `Dd31: <tag>=0xXX`（不依赖 NVRAM，无法被变量策略吞掉）：
+驱动会写入 NV 变量 `Dd31Dig`（VendorGuid `{425CA10D-E3B7-0A4F-9C3D-5E7A1B2C4D6E}`，1 字节）：
 
 | 值 | 含义 |
 |---|---|
-| `0xA0` | **入口点已执行**（驱动被 DXE Core 成功加载，打印 `Dd31:load=0xA0`） |
-| `0xB0` | **ReadyToBoot 回调已触发**（打印 `Dd31:r2b=0xB0`） |
 | `0x01` | 两个 GUID 都探测失败（固件无 MP Services） |
 | `0x02` | 单路平台 / 仅 1 个 Package（按设计跳过） |
 | `0x03` | `GetNumberOfProcessors` / `WhoAmI` / `GetProcessorInfo` 失败 |
 | `0x04` | `IntelSetup` 不可读，或超频总开关为关 |
 | `0x10 + n` | **正常**：已在 n 个远端 Package 上完成写入（双路应为 `0x11`） |
-| 其它低字节 | `CreateEventEx` 返回的错误码低字节（打印 `Dd31:evtfail=0xXX`） |
 
-开机时若看到 `Dd31:load=0xA0` 但看不到 `Dd31:r2b=0xB0`，说明驱动已加载但事件未触发；
-若两者都没有，说明该 FFS 未被 DXE Core 调度。任一情况下均可用
-`dmpstore -guid 425CA10D-E3B7-0A4F-9C3D-5E7A1B2C4D6E` 交叉核对。
+在 UEFI Shell 中可用 `dmpstore -guid 425CA10D-E3B7-0A4F-9C3D-5E7A1B2C4D6E` 查看。
 
 ## 五、构建
 
 ```powershell
 ml64 /nologo /c /Fo chkstk.obj chkstk.asm
 cl   /nologo /c /O1 /Gs- /kernel /Zl /GS- /D_AMD64_ /Fo Dd31MpAll.obj Dd31MpAll.c
-link /nologo /SUBSYSTEM:EFI_BOOT_SERVICE_DRIVER /ENTRY:EfiDriverEntry /NODEFAULTLIB `
-     /OPT:REF /OPT:ICF Dd31MpAll.obj chkstk.obj /OUT:Dd31MpAll.efi
+link /nologo /SUBSYSTEM:EFI_BOOT_SERVICE_DRIVER,5.0 /ENTRY:EfiDriverEntry /NODEFAULTLIB `
+     /OPT:REF /OPT:ICF /BASE:0x10000 /FIXED:NO /RELEASE `
+     Dd31MpAll.obj chkstk.obj /OUT:Dd31MpAll.efi
 python pack_ffs.py
 ```
 
-`pack_ffs.py` 会把 `Dd31MpAll.efi` 打包成 FFS，注入 `FV_BB` 空白区 `0x3D4E50`
-（8 字节对齐，FFS 头校验和 `0xD7`），重算 `FV_BB` 头校验和，并同步重新生成
-`../DD31ZH_8M.bin` 与 `../DD31ZH.ROM`。脚本可重复运行（幂等）。
+关键构建与 FFS 封装要求（已通过反汇编固件 `DxeCore.efi` 验证）：
+
+- `/BASE:0x10000 /FIXED:NO`：避免默认 4 GB 以上 `ImageBase`（`0x180000000`）且生成真实 `.reloc`（`DIR64`）重定位表；`/SUBSYSTEM:EFI_BOOT_SERVICE_DRIVER,5.0 /RELEASE` 生成 `SubsystemVersion 5.0` 与标准 PE 校验和，并去除零长度 `.data` 节（`Dd31MpAll.efi` 为 `4,608` 字节，MD5 `aeff8751becc1ea95de9349306250a67`）。
+- `pack_ffs.py` 按固件标准封装三段节表：`0x13 DXE_DEPEX`（依赖 `EFI_VARIABLE_WRITE_ARCH_PROTOCOL_GUID`）+ `0x10 PE32` + `0x15 UI`（`Dd31MpAll`），`FFS.Size` 写入严格无尾随 `0xFF` 填充的精确长度 `4,684` 字节（`0x124C`，槽位 8 字节对齐占 `4,688` 字节，FFS 头校验和 `0xA9`），注入 `FV_BB` `0x3D4E50` 并重算 `FV_BB` 头校验和（`0xE11F`），同步生成 `../DD31ZH_8M.bin` 与 `../DD31ZH.ROM`。脚本可重复运行（幂等）。
 
 ## 六、校验项
 

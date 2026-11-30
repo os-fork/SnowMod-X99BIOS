@@ -17,34 +17,49 @@ FREE = 0x3D4E50
 FV_BB = 0x090000
 HDRLEN = 0x48
 
+# EFI_SECTION_DXE_DEPEX (0x13): identical to A134C001 (PUSH EFI_VARIABLE_WRITE_ARCH_PROTOCOL_GUID, END)
+DEPEX_DATA = bytes.fromhex('02f63f5e66cc46d4119a380090273fc14d08')
+UI_DATA = 'Dd31MpAll\x00'.encode('utf-16le')
+
 
 def ffs_hdr_checksum(hdr24: bytearray | bytes) -> int:
     s = sum(hdr24[i] for i in range(24) if i not in (0x10, 0x11, 0x17))
     return (0x100 - (s & 0xFF)) & 0xFF
 
 
-def build_ffs(efi_bytes: bytes) -> tuple[bytes, int, int]:
-    pe_sec = bytearray()
-    pe_sec += struct.pack('<I', len(efi_bytes) + 4)[0:3]
-    pe_sec += bytes([0x10])  # EFI_SECTION_PE32
-    pe_sec += efi_bytes
-    while len(pe_sec) % 4:
-        pe_sec += b'\x00'
+def build_sections(sec_list: list[tuple[int, bytes]]) -> bytes:
+    out = bytearray()
+    for idx, (sec_type, data) in enumerate(sec_list):
+        sz = 4 + len(data)
+        out += struct.pack('<I', sz)[0:3] + bytes([sec_type]) + data
+        if idx < len(sec_list) - 1:
+            pad = (-len(out)) & 3
+            out += b'\x00' * pad
+    return bytes(out)
 
-    file_size = 24 + len(pe_sec)
+
+def build_ffs(efi_bytes: bytes) -> tuple[bytes, int, int]:
+    body = build_sections([
+        (0x13, DEPEX_DATA),   # EFI_SECTION_DXE_DEPEX
+        (0x10, efi_bytes),    # EFI_SECTION_PE32
+        (0x15, UI_DATA),      # EFI_SECTION_USER_INTERFACE
+    ])
+
+    # UEFI PI Vol.3: FFS Size MUST equal exact header + section stream length (NO trailing alignment pad!)
+    file_size = 24 + len(body)
     aligned = (file_size + 7) // 8 * 8
 
     hdr = bytearray()
     hdr += NEW_GUID                      # Name GUID (0x00..0x0F)
     hdr += bytes([0x00, 0xAA])           # IntegrityCheck: Header (0x10), File=0xAA fixed (0x11)
     hdr += bytes([0x07, 0x00])           # Type=EFI_FV_FILETYPE_DRIVER (0x12), Attr=0 (0x13)
-    hdr += struct.pack('<I', aligned)[0:3]  # Size (0x14..0x16)
+    hdr += struct.pack('<I', file_size)[0:3]  # Exact unpadded Size (0x14..0x16)
     hdr += bytes([0xF8])                 # State=EFI_FILE_DATA_VALID (0x17)
     assert len(hdr) == 24
     hdr[0x10] = ffs_hdr_checksum(hdr)
 
-    ffs = bytes(hdr) + bytes(pe_sec)
-    ffs += b'\xff' * (aligned - len(ffs))
+    ffs = bytes(hdr) + body
+    assert len(ffs) == file_size
     return ffs, file_size, aligned
 
 
@@ -73,7 +88,7 @@ def main() -> None:
 
     ffs, file_size, aligned = build_ffs(efi)
     assert FREE % 8 == 0 and (FREE - FV_BB) % 8 == 0
-    if any(b != 0xFF for b in src[FREE:FREE + len(ffs) + 32]):
+    if any(b != 0xFF for b in src[FREE:FREE + aligned + 32]):
         raise SystemExit('ERROR: target region at 0x3D4E50 is not blank')
 
     src[FREE:FREE + len(ffs)] = ffs
@@ -91,7 +106,7 @@ def main() -> None:
     open(OUT_8M, 'wb').write(out_8m_bytes)
     open(OUT_16M, 'wb').write(out_16m_bytes)
 
-    print(f'FFS injected at 0x{FREE:06X}: raw={file_size}B, aligned={aligned}B, hdr_csum=0x{ffs[0x10]:02X}, FV_BB csum=0x{fixed:04X}')
+    print(f'FFS injected at 0x{FREE:06X}: exact_size={file_size}B (0x{file_size:X}), slot_aligned={aligned}B, hdr_csum=0x{ffs[0x10]:02X}, FV_BB csum=0x{fixed:04X}')
     for label, data in [
         ('DD31ZH_8M.bin', out_8m_bytes),
         ('DD31ZH.ROM', out_16m_bytes),
