@@ -8,9 +8,7 @@
 
 本仓库提供基于不同官方/汉化基底深度定制的 **华南金牌 X99-TF / X99-T8、昂迅 X99-XD3 / X99-2D3 / X99-DD31、火神革命 X99-PF7** 双语/中文魔改 BIOS 刷写套件，分别位于独立目录。
 
-> **命名约定**：`V3R` = 稳定 `V3.0` 基底 + 移植 V6.0 **Native ReBAR**（R = ReBAR Native），对应目录 [`X99-TF-V3.0-ReBAR-Native/`](X99-TF-V3.0-ReBAR-Native/README.md)，镜像前缀统一为 `TFZH_V3R_*`。
-
-> **术语说明**：本仓库所有 `V3.0` / `V3R` 等版本号均指**本仓库的汉化魔改版**，并非华南官方原版；官方原片仅在 [`V3.0/bak/TFV30JX.bin`](V3.0/bak/TFV30JX.bin) 作为回退备份。`V3R` = 本仓库 `V3.0` 魔改版（已集成汉化 / 鸡血 / 调压 / ReBAR）+ 移植 V6 原生 ReBAR，**并非“官方 V3.0 只加了 V6 ReBAR”**。
+> **命名约定**：本仓库所有 `V3.0` / `V3R` 等版本号均指**本仓库的汉化魔改版**，并非华南官方原版（官方原片仅在 [`V3.0/bak/TFV30JX.bin`](V3.0/bak/TFV30JX.bin) 作为回退备份）。其中 `V3R` = 本仓库 `V3.0` 魔改版（已集成汉化 / 鸡血 / 调压 / ReBAR）+ 移植 V6.0 **Native ReBAR**（R = ReBAR Native），对应目录 [`X99-TF-V3.0-ReBAR-Native/`](X99-TF-V3.0-ReBAR-Native/README.md)，镜像前缀统一为 `TFZH_V3R_*`，**并非“官方 V3.0 只加了 V6 ReBAR”**。
 
 ## 版本一览
 
