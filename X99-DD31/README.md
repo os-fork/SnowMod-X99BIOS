@@ -4,7 +4,7 @@
 
 > **刷写有风险，请务必在刷写前备份原片并确认主板型号为 X99-DD31 V1.1（16 MB SPI Flash）。推荐优先运行 `FLASH_WINDOWS_DD31_BIOS_ONLY.bat` 仅刷 8 MB BIOS 区。**
 >
-> **社区实机反馈**：B站网友已在双路 **X99-DD31 V1.1** 实机刷入本版 BIOS 测试通过（`Dd31Dig = 0x11`），Proxmox VE 下 `stress-ng` 满载 + `turbostat` 实测 Socket 0 / Socket 1 **双路全核 3.6 GHz 睿频解锁与温控均正常生效**；刷写前仍请务必备份原片，并优先仅刷 8 MB BIOS 区。
+> **社区实机反馈**：B站网友（`@隔壁小点`）已在双路 **X99-DD31 V1.1 + 双路 E5-2696 v3**（关闭 3 核心、降压 `-70 mV`）实机刷入本版 BIOS 测试通过（`Dd31Dig = 0x11`），Proxmox VE 下 `stress-ng` + `turbostat` 实测 Socket 0 / Socket 1 **双路全核 3.6 GHz 睿频解锁与温控均正常生效**（详情见文末实机案例）；刷写前仍请务必备份原片，并优先仅刷 8 MB BIOS 区。
 
 ---
 
@@ -96,3 +96,19 @@ X99-DD31/
 ## 四、版本回退说明
 
 如需回退至官方原厂底包，将 `bak\X9D31005.bin` 复制至目录并执行 `fptw64.exe -f X9D31005.bin`（或使用刷写前自动生成的 `BACKUP_BIOS_PRE_DD31.BIN` 执行 `fptw64.exe -f BACKUP_BIOS_PRE_DD31.BIN -bios`）；如需还原 Windows 原版 Intel 微码，运行 `WIN11_MCUPDATE_TOGGLE.bat` 按 `R` 即可一键恢复。
+
+---
+
+## 五、社区实机验证案例
+
+以下为社区用户实机刷写后的典型双路配置与实测结果（感谢 B站 `@隔壁小点` 协助反馈与全程复测）：
+
+| 项目 | 实机情况 |
+|---|---|
+| 主板与镜像 | 昂迅 **X99-DD31 V1.1**，`DD31ZH.ROM` / `DD31ZH_8M.bin`（`2bd3fe4` 版 `Dd31MpAll`） |
+| 处理器配置 | **双路 Intel Xeon E5-2696 v3**，BIOS 关闭 3 个核心（单颗 15C/30T，双路共 30C/60T） |
+| 降压设置 | 负压 `-70 mV` |
+| 系统与负载 | Proxmox VE，`stress-ng --cpu 30 --taskset 0-29 --timeout 20s` + `turbostat` |
+| 固件诊断状态 | `dmpstore -guid 425CA10D-E3B7-0A4F-9C3D-5E7A1B2C4D6E` → `Dd31Dig = 0x11`（双路均完成同步） |
+| **Socket 0 实测** | CPU 0–14 / 30–44 满载 `Bzy_MHz` 约 **`3,472–3,497 MHz`**，封装温度 `PkgTmp 58°C` |
+| **Socket 1 实测** | CPU 15–29 / 45–59 满载 `Bzy_MHz` 约 **`3,549–3,599 MHz`（稳定跑满 3.6 GHz）**，封装温度 `PkgTmp 54°C` |
