@@ -4,7 +4,7 @@
 
 > **刷写有风险，请务必在刷写前备份原片并确认主板型号为 X99-DD31 V1.1（16 MB SPI Flash）。推荐优先运行 `FLASH_WINDOWS_DD31_BIOS_ONLY.bat` 仅刷 8 MB BIOS 区。**
 >
-> **社区实机反馈**：B站网友已在 **X99-DD31 V1.1** 实机刷入本版 BIOS 并测试通过、正常使用；刷写前仍请务必备份原片，并优先仅刷 8 MB BIOS 区。
+> **社区实机反馈**：B站网友已在双路 **X99-DD31 V1.1** 实机刷入本版 BIOS 测试通过（`Dd31Dig = 0x11`），Proxmox VE 下 `stress-ng` 满载 + `turbostat` 实测 Socket 0 / Socket 1 **双路全核 3.6 GHz 睿频解锁与温控均正常生效**；刷写前仍请务必备份原片，并优先仅刷 8 MB BIOS 区。
 
 ---
 

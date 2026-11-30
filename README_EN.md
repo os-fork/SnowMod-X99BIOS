@@ -79,7 +79,7 @@ This repository provides standalone modded BIOS flash kits for **HUANANZHI X99-T
 - Board: ANGXUN X99-DD31 V1.1
 - Base: stock `X9D31005.bin` (V1.1, 2026-01-23); E5 v4 microcode kept at `0x0B000038`
 - ReBAR: stock native `PciBus` (no tool)
-- Highlights: full bilingual UI + 16px bitmap font (0 missing glyphs) + `A134C001` (`IntelSetup=0x17EC`) + hidden OC/Memory menus unhidden
+- Highlights: full bilingual UI + 16px bitmap font (0 missing glyphs) + `A134C001` & `Dd31MpAll` dual-socket dynamic turbo/undervolt (`IntelSetup=0x17EC`, community-verified dual-socket all-core ~3.6 GHz) + hidden OC/Memory menus unhidden
 
 **X99-PF7** — [`X99-PF7/`](X99-PF7/README.md), image `PF7ZH.ROM`
 - Board: HSGM X99-PF7
