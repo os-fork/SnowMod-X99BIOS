@@ -34,7 +34,7 @@
  * Build
  * -----
  *   ml64 /c /Fo chkstk.obj chkstk.asm
- *   cl /c /O1 /Gs- /kernel /Zl /GS- /D_AMD64_ Dd31MpAll.c
+ *   cl /c /O1 /Gs999999 /kernel /Zl /GS- /D_AMD64_ Dd31MpAll.c
  *   link /SUBSYSTEM:EFI_BOOT_SERVICE_DRIVER,5.0 /ENTRY:EfiDriverEntry /NODEFAULTLIB
  *        /OPT:REF /OPT:ICF /BASE:0x10000 /FIXED:NO /RELEASE
  *        Dd31MpAll.obj chkstk.obj /OUT:Dd31MpAll.efi

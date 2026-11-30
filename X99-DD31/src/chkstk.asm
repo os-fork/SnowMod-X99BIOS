@@ -7,11 +7,13 @@ __chkstk PROC
     push    rax
     lea     rcx, [rsp+18h]
 probe_loop:
+    cmp     rax, 1000h
+    jb      probe_done
     sub     rcx, 1000h
     or      qword ptr [rcx], 0
     sub     rax, 1000h
-    cmp     rax, 1000h
-    jae     probe_loop
+    jmp     probe_loop
+probe_done:
     pop     rax
     pop     rcx
     ret

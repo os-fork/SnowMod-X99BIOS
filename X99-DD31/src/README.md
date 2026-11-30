@@ -66,7 +66,7 @@
 
 ```powershell
 ml64 /nologo /c /Fo chkstk.obj chkstk.asm
-cl   /nologo /c /O1 /Gs- /kernel /Zl /GS- /D_AMD64_ /Fo Dd31MpAll.obj Dd31MpAll.c
+cl   /nologo /c /O1 /Gs999999 /kernel /Zl /GS- /D_AMD64_ /FoDd31MpAll.obj Dd31MpAll.c
 link /nologo /SUBSYSTEM:EFI_BOOT_SERVICE_DRIVER,5.0 /ENTRY:EfiDriverEntry /NODEFAULTLIB `
      /OPT:REF /OPT:ICF /BASE:0x10000 /FIXED:NO /RELEASE `
      Dd31MpAll.obj chkstk.obj /OUT:Dd31MpAll.efi
@@ -75,7 +75,7 @@ python pack_ffs.py
 
 关键构建与 FFS 封装要求（已通过反汇编固件 `DxeCore.efi` 与 `CpuDxe` 验证）：
 
-- `/BASE:0x10000 /FIXED:NO`：避免默认 4 GB 以上 `ImageBase`（`0x180000000`）且生成真实 `.reloc`（`DIR64`）重定位表；`/SUBSYSTEM:EFI_BOOT_SERVICE_DRIVER,5.0 /RELEASE` 生成 `SubsystemVersion 5.0` 与标准 PE 校验和，并去除零长度 `.data` 节（`Dd31MpAll.efi` 为 `4,608` 字节，MD5 `ed473acf33d02d63bffdecca877d5b91`）。
+- `/BASE:0x10000 /FIXED:NO`：避免默认 4 GB 以上 `ImageBase`（`0x180000000`）且生成真实 `.reloc`（`DIR64`）重定位表；`/Gs999999` 避免小栈帧函数生成 `__chkstk` 探测调用（同时 `chkstk.asm` 已修正先比较后减防下溢）；`/SUBSYSTEM:EFI_BOOT_SERVICE_DRIVER,5.0 /RELEASE` 生成 `SubsystemVersion 5.0` 与标准 PE 校验和，并去除零长度 `.data` 节（`Dd31MpAll.efi` 为 `4,608` 字节，MD5 `74a7aa5224f77a51817916da6c590530`）。
 - 协议 ABI 匹配 `CpuDxe`（`40beab40`）：`EFI_MP_SERVICES_PROTOCOL` 虚函数表包含 `+0x10 StartupAllAPs` 占位（故 `StartupThisAP` 在 `+0x18`、`WhoAmI` 在 `+0x30`），`GetProcessorInfo (+0x08)` 为 3 参数 + 24 字节 `EFI_PROCESSOR_INFORMATION`，AP 启用位为 `StatusFlag & 0x02`。
 - `pack_ffs.py` 按固件标准封装三段节表：`0x13 DXE_DEPEX`（依赖 `EFI_VARIABLE_WRITE_ARCH_PROTOCOL_GUID`）+ `0x10 PE32` + `0x15 UI`（`Dd31MpAll`），`FFS.Size` 写入严格无尾随 `0xFF` 填充的精确长度 `4,684` 字节（`0x124C`，槽位 8 字节对齐占 `4,688` 字节，FFS 头校验和 `0xA9`），注入 `FV_MAIN`（8M `0x090000`）`0x3D4E50` 并重算该 FV 头校验和（`0xE11F`），同步生成 `../DD31ZH_8M.bin` 与 `../DD31ZH.ROM`。脚本可重复运行（幂等）。
 
