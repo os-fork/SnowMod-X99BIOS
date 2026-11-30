@@ -57,6 +57,7 @@
 | `0x02` | 单路平台 / 仅 1 个 Package（按设计跳过） |
 | `0x03` | `GetNumberOfProcessors` / `WhoAmI` / `GetProcessorInfo` 失败 |
 | `0x04` | `IntelSetup` 不可读，或超频总开关为关 |
+| `0x05` | 无需同步（非未锁微码 CPU 且负压偏移均为 `0 mV`） |
 | `0x10 + n` | **正常**：已在 n 个远端 Package 上完成写入（双路应为 `0x11`） |
 
 在 UEFI Shell 中可用 `dmpstore -guid 425CA10D-E3B7-0A4F-9C3D-5E7A1B2C4D6E` 查看。
@@ -72,10 +73,11 @@ link /nologo /SUBSYSTEM:EFI_BOOT_SERVICE_DRIVER,5.0 /ENTRY:EfiDriverEntry /NODEF
 python pack_ffs.py
 ```
 
-关键构建与 FFS 封装要求（已通过反汇编固件 `DxeCore.efi` 验证）：
+关键构建与 FFS 封装要求（已通过反汇编固件 `DxeCore.efi` 与 `CpuDxe` 验证）：
 
-- `/BASE:0x10000 /FIXED:NO`：避免默认 4 GB 以上 `ImageBase`（`0x180000000`）且生成真实 `.reloc`（`DIR64`）重定位表；`/SUBSYSTEM:EFI_BOOT_SERVICE_DRIVER,5.0 /RELEASE` 生成 `SubsystemVersion 5.0` 与标准 PE 校验和，并去除零长度 `.data` 节（`Dd31MpAll.efi` 为 `4,608` 字节，MD5 `aeff8751becc1ea95de9349306250a67`）。
-- `pack_ffs.py` 按固件标准封装三段节表：`0x13 DXE_DEPEX`（依赖 `EFI_VARIABLE_WRITE_ARCH_PROTOCOL_GUID`）+ `0x10 PE32` + `0x15 UI`（`Dd31MpAll`），`FFS.Size` 写入严格无尾随 `0xFF` 填充的精确长度 `4,684` 字节（`0x124C`，槽位 8 字节对齐占 `4,688` 字节，FFS 头校验和 `0xA9`），注入 `FV_BB` `0x3D4E50` 并重算 `FV_BB` 头校验和（`0xE11F`），同步生成 `../DD31ZH_8M.bin` 与 `../DD31ZH.ROM`。脚本可重复运行（幂等）。
+- `/BASE:0x10000 /FIXED:NO`：避免默认 4 GB 以上 `ImageBase`（`0x180000000`）且生成真实 `.reloc`（`DIR64`）重定位表；`/SUBSYSTEM:EFI_BOOT_SERVICE_DRIVER,5.0 /RELEASE` 生成 `SubsystemVersion 5.0` 与标准 PE 校验和，并去除零长度 `.data` 节（`Dd31MpAll.efi` 为 `4,608` 字节，MD5 `ed473acf33d02d63bffdecca877d5b91`）。
+- 协议 ABI 匹配 `CpuDxe`（`40beab40`）：`EFI_MP_SERVICES_PROTOCOL` 虚函数表包含 `+0x10 StartupAllAPs` 占位（故 `StartupThisAP` 在 `+0x18`、`WhoAmI` 在 `+0x30`），`GetProcessorInfo (+0x08)` 为 3 参数 + 24 字节 `EFI_PROCESSOR_INFORMATION`，AP 启用位为 `StatusFlag & 0x02`。
+- `pack_ffs.py` 按固件标准封装三段节表：`0x13 DXE_DEPEX`（依赖 `EFI_VARIABLE_WRITE_ARCH_PROTOCOL_GUID`）+ `0x10 PE32` + `0x15 UI`（`Dd31MpAll`），`FFS.Size` 写入严格无尾随 `0xFF` 填充的精确长度 `4,684` 字节（`0x124C`，槽位 8 字节对齐占 `4,688` 字节，FFS 头校验和 `0xA9`），注入 `FV_MAIN`（8M `0x090000`）`0x3D4E50` 并重算该 FV 头校验和（`0xE11F`），同步生成 `../DD31ZH_8M.bin` 与 `../DD31ZH.ROM`。脚本可重复运行（幂等）。
 
 ## 六、校验项
 

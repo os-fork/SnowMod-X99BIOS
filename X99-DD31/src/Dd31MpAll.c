@@ -35,8 +35,9 @@
  * -----
  *   ml64 /c /Fo chkstk.obj chkstk.asm
  *   cl /c /O1 /Gs- /kernel /Zl /GS- /D_AMD64_ Dd31MpAll.c
- *   link /SUBSYSTEM:EFI_BOOT_SERVICE_DRIVER /ENTRY:EfiDriverEntry /NODEFAULTLIB
- *        /OPT:REF /OPT:ICF Dd31MpAll.obj chkstk.obj /OUT:Dd31MpAll.efi
+ *   link /SUBSYSTEM:EFI_BOOT_SERVICE_DRIVER,5.0 /ENTRY:EfiDriverEntry /NODEFAULTLIB
+ *        /OPT:REF /OPT:ICF /BASE:0x10000 /FIXED:NO /RELEASE
+ *        Dd31MpAll.obj chkstk.obj /OUT:Dd31MpAll.efi
  * ==========================================================================*/
 
 typedef unsigned long long u64;
@@ -173,8 +174,23 @@ typedef struct {
 typedef struct { u32 Package; u32 Core; u32 Thread; } cpu_location_t;
 
 typedef struct {
+    u64            ProcessorId;
+    u32            StatusFlag;
+    cpu_location_t Location;
+} efi_processor_info_t;
+
+#define PROCESSOR_AS_BSP_BIT         0x01U
+#define PROCESSOR_ENABLED_BIT        0x02U
+#define PROCESSOR_HEALTH_STATUS_BIT  0x04U
+
+/* Verified directly from firmware CpuDxe (40beab40) interface table:
+ * +0x00 GetNumberOfProcessors, +0x08 GetProcessorInfo (3 args, 24B struct),
+ * +0x10 StartupAllAPs, +0x18 StartupThisAP, +0x20 SwitchBSP,
+ * +0x28 EnableDisableAP, +0x30 WhoAmI. */
+typedef struct {
     efi_status_t (EFIAPI *GetNumberOfProcessors)(void *, uptr *, uptr *);
-    efi_status_t (EFIAPI *GetProcessorInfo)(void *, uptr, cpu_location_t *, u32 *);
+    efi_status_t (EFIAPI *GetProcessorInfo)(void *, uptr, efi_processor_info_t *);
+    efi_status_t (EFIAPI *StartupAllAPs)(void *, void *, u32, void *, uptr, void *, uptr *);
     /* EFI_MP_SERVICES_PROTOCOL::StartupThisAP
      *   (This, Procedure, ProcessorNumber, WaitEvent, TimeoutInMicroseconds,
      *    ProcedureArgument, Finished)
@@ -341,6 +357,7 @@ static int ReadSetupOffsets(runtime_services_t *rt, boot_services_t *bs,
  *   0x02 = single package only (single-socket board, by design)
  *   0x03 = GetNumberOfProcessors / WhoAmI / GetProcessorInfo failed
  *   0x04 = OverClocking Feature disabled or IntelSetup unreadable
+ *   0x05 = No MSR changes needed (non-unlocked CPU with 0 mV offsets)
  *   0x10 + n = ran, applied on n remote package(s)
  * ------------------------------------------------------------------------- */
 
@@ -367,8 +384,7 @@ static void EFIAPI OnReadyToBoot(void *Event, void *Context)
     mp_services_t *mp = 0;
     efi_status_t status;
     uptr total = 0, enabled = 0, bsp = 0, i;
-    cpu_location_t bspLoc, loc;
-    u32 flags;
+    efi_processor_info_t bspInfo, info;
     u32 donePkgs[16];
     u32 doneCount = 0;
     msr_payload_t payload;
@@ -390,7 +406,7 @@ static void EFIAPI OnReadyToBoot(void *Event, void *Context)
     }
 
     if (mp->GetNumberOfProcessors(mp, &total, &enabled) != EFI_SUCCESS) {
-        WriteDiag(st->RuntimeServices, 0x02);
+        WriteDiag(st->RuntimeServices, 0x03);
         return;
     }
     if (total <= 1) {                              /* single CPU: nothing to do */
@@ -400,8 +416,12 @@ static void EFIAPI OnReadyToBoot(void *Event, void *Context)
 
     if (mp->WhoAmI(mp, &bsp) != EFI_SUCCESS) { WriteDiag(st->RuntimeServices, 0x03); return; }
     if (bsp >= total) { WriteDiag(st->RuntimeServices, 0x03); return; }
-    flags = 0;
-    if (mp->GetProcessorInfo(mp, bsp, &bspLoc, &flags) != EFI_SUCCESS) {
+    bspInfo.ProcessorId = 0ULL;
+    bspInfo.StatusFlag = 0U;
+    bspInfo.Location.Package = 0U;
+    bspInfo.Location.Core = 0U;
+    bspInfo.Location.Thread = 0U;
+    if (mp->GetProcessorInfo(mp, bsp, &bspInfo) != EFI_SUCCESS) {
         WriteDiag(st->RuntimeServices, 0x03);
         return;
     }
@@ -410,9 +430,13 @@ static void EFIAPI OnReadyToBoot(void *Event, void *Context)
     {
         uptr other = 0;
         for (i = 0; i < total; i++) {
-            flags = 0;
-            if (mp->GetProcessorInfo(mp, i, &loc, &flags) != EFI_SUCCESS) continue;
-            if (loc.Package != bspLoc.Package) { other = 1; break; }
+            info.ProcessorId = 0ULL;
+            info.StatusFlag = 0U;
+            info.Location.Package = 0U;
+            info.Location.Core = 0U;
+            info.Location.Thread = 0U;
+            if (mp->GetProcessorInfo(mp, i, &info) != EFI_SUCCESS) continue;
+            if (info.Location.Package != bspInfo.Location.Package) { other = 1; break; }
         }
         if (other == 0) {
             WriteDiag(st->RuntimeServices, 0x02);   /* single socket */
@@ -434,7 +458,7 @@ static void EFIAPI OnReadyToBoot(void *Event, void *Context)
     if (!payload.ApplyTurboAndLimits &&
         payload.CoreOffsetEncoded == 0U &&
         payload.ClrOffsetEncoded == 0U) {
-        WriteDiag(st->RuntimeServices, 0x04);
+        WriteDiag(st->RuntimeServices, 0x05);
         return;
     }
 
@@ -444,13 +468,17 @@ static void EFIAPI OnReadyToBoot(void *Event, void *Context)
         int alreadyDone = 0;
 
         if (i == bsp) continue;
-        flags = 0;
-        if (mp->GetProcessorInfo(mp, i, &loc, &flags) != EFI_SUCCESS) continue;
-        if (loc.Package == bspLoc.Package) continue;   /* BSP package already done */
-        if ((flags & 1U) == 0U) continue;              /* processor not enabled */
+        info.ProcessorId = 0ULL;
+        info.StatusFlag = 0U;
+        info.Location.Package = 0U;
+        info.Location.Core = 0U;
+        info.Location.Thread = 0U;
+        if (mp->GetProcessorInfo(mp, i, &info) != EFI_SUCCESS) continue;
+        if (info.Location.Package == bspInfo.Location.Package) continue; /* BSP package already done */
+        if ((info.StatusFlag & PROCESSOR_ENABLED_BIT) == 0U) continue;   /* processor not enabled */
 
         for (pIdx = 0; pIdx < doneCount; pIdx++) {
-            if (donePkgs[pIdx] == loc.Package) {
+            if (donePkgs[pIdx] == info.Location.Package) {
                 alreadyDone = 1;
                 break;
             }
@@ -461,7 +489,7 @@ static void EFIAPI OnReadyToBoot(void *Event, void *Context)
         status = mp->StartupThisAP(mp, ApplyMsrOnAp, i, 0,
                                    100000, (void *)&payload, 0);
         if (status == EFI_SUCCESS && doneCount < 16U) {
-            donePkgs[doneCount++] = loc.Package;
+            donePkgs[doneCount++] = info.Location.Package;
         }
     }
 
