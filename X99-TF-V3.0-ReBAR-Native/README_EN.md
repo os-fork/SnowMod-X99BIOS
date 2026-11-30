@@ -4,9 +4,9 @@
 > **Naming**: this directory `X99-TF-V3.0-ReBAR-Native/` is **`V3R`** (V3 + ReBAR Native); image files are `TFZH_V3R.ROM` / `TFZH_V3R_8M.bin`.
 
 > [!IMPORTANT]
-> **Scope: port only V6's most useful Native ReBAR, leave everything else alone**  
+> **Scope: port only V6's most useful Native ReBAR, leave everything else (relative to this repo's modded `V3.0`) untouched**  
 > The original plan was to build a version on the V6.0 base compatible with legacy V3.0 TF boards, but testing showed far too many pitfalls and a much larger change surface than expected, with poor return on investment, so **that route was dropped**.  
-> This build therefore **ports only V6's most useful feature, Native ReBAR**, and keeps the long-term hardware-proven `V3.0` base intact. The goal is **out-of-the-box operation**: after flashing, `Load Optimized Defaults` turns ReBAR on automatically with **no `ReBarState.exe`**, and afterwards you **only adjust voltage offsets as needed** — everything else stays at default.
+> This build therefore **ports only V6's most useful feature, Native ReBAR**, and keeps the long-term hardware-proven `V3.0` base intact. The goal is **out-of-the-box operation**: after flashing, `Load Optimized Defaults` turns ReBAR on automatically with **no `ReBarState.exe`**, and afterwards you **only adjust voltage offsets as needed** — everything else stays at default. Here the `V3.0` base means **this repository's bilingual modded `V3.0`** (already carrying localization / all-core OC unlock / IA·CLR voltage offsets / ReBAR), not the factory original.
 
 > [!WARNING]
 > **Mind the offset sign: `Offset Prefix` must be `-` (negative); positive values do nothing**  

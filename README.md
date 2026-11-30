@@ -10,6 +10,8 @@
 
 > **命名约定**：`V3R` = 稳定 `V3.0` 基底 + 移植 V6.0 **Native ReBAR**（R = ReBAR Native），对应目录 [`X99-TF-V3.0-ReBAR-Native/`](X99-TF-V3.0-ReBAR-Native/README.md)，镜像前缀统一为 `TFZH_V3R_*`。
 
+> **术语说明**：本仓库所有 `V3.0` / `V3R` 等版本号均指**本仓库的汉化魔改版**，并非华南官方原版；官方原片仅在 [`V3.0/bak/TFV30JX.bin`](V3.0/bak/TFV30JX.bin) 作为回退备份。`V3R` = 本仓库 `V3.0` 魔改版（已集成汉化 / 鸡血 / 调压 / ReBAR）+ 移植 V6 原生 ReBAR，**并非“官方 V3.0 只加了 V6 ReBAR”**。
+
 ## 版本一览
 
 | 版本                                              | 适用主板                     | ReBAR         | 验证       | 下载                                   |

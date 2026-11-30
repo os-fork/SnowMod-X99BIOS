@@ -10,6 +10,8 @@ This repository provides standalone modded BIOS flash kits for **HUANANZHI X99-T
 
 > **Naming convention**: `V3R` = proven `V3.0` base + transplanted V6.0 **Native ReBAR** (R = ReBAR Native), located in [`X99-TF-V3.0-ReBAR-Native/`](X99-TF-V3.0-ReBAR-Native/README_EN.md), with image prefix `TFZH_V3R_*`.
 
+> **Terminology**: every version number in this repository (`V3.0` / `V3R` / …) refers to **this repository's bilingual modded build**, NOT the HUANANZHI factory original; the factory image is kept only as a rollback backup at [`V3.0/bak/TFV30JX.bin`](V3.0/bak/TFV30JX.bin). `V3R` = this repo's **modded `V3.0`** (already carrying localization / all-core OC unlock / voltage offsets / ReBAR) + transplanted V6 Native ReBAR — it is **not** "the factory V3.0 with only V6 ReBAR added".
+
 ## At a glance
 
 | Kit | Target board | ReBAR | Tested | Download |
