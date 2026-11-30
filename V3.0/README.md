@@ -1,4 +1,4 @@
-# 华南金牌 X99-TF V3.0 JX 全动态鸡血 + 双语菜单 + IA/CLR 独立调压 + ReBAR 刷写套件
+# 华南金牌 X99-TF V3.0 JX 全核动态鸡血 + 双语菜单 + IA/CLR 独立调压 + ReBAR 刷写套件
 
 > English version: [README_EN.md](README_EN.md)
 
