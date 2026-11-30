@@ -13,29 +13,25 @@
  *     MSR 0x610               PKG_POWER_LIMIT       (PL1 / PL2)
  *     MSR 0x194               OC_LOCK bit 20
  *
- * Approach
- * --------
- * At ReadyToBoot (strictly after A134C001 has executed on the BSP):
- *   1. Reads IntelSetup (0x17EC bytes) via RuntimeServices->GetVariable and
- *      verifies OverClocking Feature (offset 0x163F) == 1.
- *   2. Encodes IA Core (0x1665/0x1667) and CLR/Ring (0x16A0/0x16A2) negative
- *      voltage offsets into the exact S1.0.10 fixed-point format used by
- *      A134C001.
- *   3. Snapshots package-scoped MSRs (0x610, 0x1AD..0x1AF, 0x620, 0x194) from
- *      the BSP when running on unlocked Haswell-EP (CPUID 0x306F2, MSR 0x8B==0).
- *   4. Locates EFI_MP_SERVICES_PROTOCOL and wakes ONE enabled AP per remote
- *      physical package (Package != BSP Package) to:
- *        - Issue OC_MAILBOX (MSR 0x150) read-modify-write commands for Plane 0
- *          (0x80000001 -> 0x80000011) and Plane 2 (0x80000201 -> 0x80000211).
- *        - Replay the snapshotted package MSRs on unlocked Haswell-EP.
- *
- * The original A134C001 module is left completely untouched.
+ * Timing
+ * ------
+ * PowerMgmt (3ffcae95) locks MSR 0x1AF[63], 0x610[63], and 0x194[20] (OC_LOCK)
+ * on ALL sockets when BDS installs ExitPmAuth (a25f2fcd-...) BEFORE
+ * ReadyToBoot.  Therefore we MUST run strictly after A134C001 and strictly
+ * BEFORE ExitPmAuth:
+ *   1. Try immediately in EfiDriverEntry (425CA10D sits right after A134C001
+ *      with identical VariableWriteArch DEPEX, so A134C001 has already run).
+ *   2. If EFI_MP_SERVICES_PROTOCOL is not installed yet, register a
+ *      RegisterProtocolNotify callback on both ..3D08 and ..3C08 so we run as
+ *      soon as CpuDxe installs MP Services (still in DXE, before ExitPmAuth).
+ *   3. At ReadyToBoot, run a fallback sync if not yet done and snapshot final
+ *      Socket-0 / Socket-1 MSR telemetry into NV variable Dd31Log.
  *
  * Build
  * -----
- *   ml64 /c /Fo chkstk.obj chkstk.asm
- *   cl /c /O1 /Gs999999 /kernel /Zl /GS- /D_AMD64_ Dd31MpAll.c
- *   link /SUBSYSTEM:EFI_BOOT_SERVICE_DRIVER,5.0 /ENTRY:EfiDriverEntry /NODEFAULTLIB
+ *   ml64 /nologo /c /Fochkstk.obj chkstk.asm
+ *   cl /nologo /c /O1 /Gs999999 /kernel /Zl /GS- /D_AMD64_ /FoDd31MpAll.obj Dd31MpAll.c
+ *   link /nologo /SUBSYSTEM:EFI_BOOT_SERVICE_DRIVER,5.0 /ENTRY:EfiDriverEntry /NODEFAULTLIB
  *        /OPT:REF /OPT:ICF /BASE:0x10000 /FIXED:NO /RELEASE
  *        Dd31MpAll.obj chkstk.obj /OUT:Dd31MpAll.efi
  * ==========================================================================*/
@@ -62,18 +58,8 @@ typedef struct { u32 a; u16 b; u16 c; u8 d[8]; } efi_guid_t;
 
 /* ---------------------------------------------------------------------------
  * EFI_MP_SERVICES_PROTOCOL GUID.
- *
- * CAUTION: this firmware does NOT use the EDK2 upstream value.
  *   EDK2 upstream  : {3FDDA605-A76E-4F46-AD29-12F4531B3C08}
  *   THIS firmware  : {3FDDA605-A76E-4F46-AD29-12F4531B3D08}   (Data4[7]=0x3D)
- *
- * Verified from the stock image: the ..3D08 form appears 7 times (all DXE
- * consumers plus CpuDxe's DEPEX), the ..3C08 form appears 0 times.  Probing
- * only ..3C08 made LocateProtocol return EFI_NOT_FOUND and the whole driver
- * silently bailed out, which is exactly the "socket 1 does nothing" report.
- *
- * We therefore probe the firmware-native value first and fall back to the
- * EDK2 generic one, so the driver also works on generic/upstream builds.
  * ------------------------------------------------------------------------- */
 static const efi_guid_t gMpServicesGuidFw =
     { 0x3FDDA605U, 0xA76EU, 0x4F46U, { 0xAD,0x29,0x12,0xF4,0x53,0x1B,0x3D,0x08 } };
@@ -89,6 +75,8 @@ static const efi_guid_t gReadyToBootGuid =
 /* Matches A134C001 bytes: 43 d6 87 ec a4 eb b5 4b a1 e5 3f 3e 36 b2 0d a9 */
 static const efi_guid_t gIntelSetupGuid =
     { 0xEC87D643U, 0xEBA4U, 0x4BB5U, { 0xA1,0xE5,0x3F,0x3E,0x36,0xB2,0x0D,0xA9 } };
+static const efi_guid_t gDiagGuid =
+    { 0x425CA10DU, 0xE3B7U, 0x0A4FU, { 0x9C,0x3D,0x5E,0x7A,0x1B,0x2C,0x4D,0x6E } };
 
 /* ------------------------------------------------------------- BS / RT ---- */
 typedef struct {
@@ -130,7 +118,7 @@ typedef struct {
     efi_status_t (EFIAPI *UninstallProtocolInterface)(void *, efi_guid_t *, void *);
     efi_status_t (EFIAPI *HandleProtocol)(void *, efi_guid_t *, void **);
     void          *Reserved;
-    efi_status_t (EFIAPI *RegisterProtocolNotify)(efi_guid_t *, void *, void **);
+    efi_status_t (EFIAPI *RegisterProtocolNotify)(const efi_guid_t *, void *, void **);
     efi_status_t (EFIAPI *LocateHandle)(u32, efi_guid_t *, void *, uptr *, void **);
     efi_status_t (EFIAPI *LocateDevicePath)(efi_guid_t *, void **, void **);
     efi_status_t (EFIAPI *InstallConfigurationTable)(efi_guid_t *, void *);
@@ -183,18 +171,10 @@ typedef struct {
 #define PROCESSOR_ENABLED_BIT        0x02U
 #define PROCESSOR_HEALTH_STATUS_BIT  0x04U
 
-/* Verified directly from firmware CpuDxe (40beab40) interface table:
- * +0x00 GetNumberOfProcessors, +0x08 GetProcessorInfo (3 args, 24B struct),
- * +0x10 StartupAllAPs, +0x18 StartupThisAP, +0x20 SwitchBSP,
- * +0x28 EnableDisableAP, +0x30 WhoAmI. */
 typedef struct {
     efi_status_t (EFIAPI *GetNumberOfProcessors)(void *, uptr *, uptr *);
     efi_status_t (EFIAPI *GetProcessorInfo)(void *, uptr, efi_processor_info_t *);
     efi_status_t (EFIAPI *StartupAllAPs)(void *, void *, u32, void *, uptr, void *, uptr *);
-    /* EFI_MP_SERVICES_PROTOCOL::StartupThisAP
-     *   (This, Procedure, ProcessorNumber, WaitEvent, TimeoutInMicroseconds,
-     *    ProcedureArgument, Finished)
-     * WaitEvent == NULL  =>  block until the AP procedure completes. */
     efi_status_t (EFIAPI *StartupThisAP)(void *, void *, uptr, void *, uptr, void *, u8 *);
     efi_status_t (EFIAPI *SwitchBSP)(void *, uptr, u32);
     efi_status_t (EFIAPI *EnableDisableAP)(void *, uptr, u32, u32 *);
@@ -213,14 +193,40 @@ typedef struct {
     u32 ApplyTurboAndLimits;
     u32 CoreOffsetEncoded;
     u32 ClrOffsetEncoded;
-    u32 Pad;
+    u32 ApCpuid;
     u64 Msr610;
     u64 Msr1AD;
     u64 Msr1AE;
     u64 Msr1AF;
     u64 Msr620;
     u64 Msr194;
+    /* Telemetry filled by AP */
+    u64 Ap194Before;
+    u64 Ap194After;
+    u64 Ap1AdBefore;
+    u64 Ap1AdAfter;
+    u64 Ap610After;
+    u64 Ap8B;
 } msr_payload_t;
+
+typedef struct {
+    u8  Phase;        /* 1 = Entry, 2 = MpNotify, 3 = ReadyToBoot */
+    u8  Diag;         /* Same value as Dd31Dig */
+    u8  LockedSkip;   /* 1 if AP 0x194[20] stayed 1 */
+    u8  ApUnlocked;   /* 1 if AP passed IsUnlockedHaswellEp */
+    u32 CoreEnc;
+    u64 Bsp1Ad;
+    u64 Bsp610;
+    u64 Bsp194;
+    u64 Ap194Before;
+    u64 Ap194After;
+    u64 Ap1AdBefore;
+    u64 Ap1AdAfter;
+    u64 Ap610After;
+    u64 Rtb1AdSocket1;
+    u64 Rtb610Socket1;
+    u64 Rtb194Socket1;
+} diag_log_t;
 
 static u32 EncodeNegativeOffsetMv(u32 mv)
 {
@@ -235,14 +241,16 @@ static u32 EncodeNegativeOffsetMv(u32 mv)
     return ((u32)(-(int)ticks)) << 16;
 }
 
-static int IsUnlockedHaswellEp(void)
+static int IsUnlockedHaswellEp(u32 *cpuidOut, u64 *ucodeOut)
 {
     int regs[4] = { 0, 0, 0, 0 };
     u64 ucode;
     __writemsr(0x8BUL, 0ULL);
     __cpuid(regs, 1);
-    if ((u32)regs[0] != 0x000306F2U) return 0;
+    if (cpuidOut) *cpuidOut = (u32)regs[0];
     ucode = __readmsr(0x8BUL);
+    if (ucodeOut) *ucodeOut = ucode;
+    if ((u32)regs[0] != 0x000306F2U) return 0;
     return ((ucode >> 32) == 0ULL) ? 1 : 0;
 }
 
@@ -261,18 +269,21 @@ static void WriteOcMailboxOffset(u32 plane, u32 encodedOffset)
     __writemsr(0x150UL, writeCmd | (u64)low);
 }
 
-/* Runs once on a single enabled AP of each remote physical package. */
 static void EFIAPI ApplyMsrOnAp(void *ctx)
 {
     msr_payload_t *p = (msr_payload_t *)ctx;
+    u32 cpuid = 0;
+    u64 ucode = 0;
+    u64 cur194;
 
-    /* 1. FIVR voltage offsets (Plane 0 = IA Core, Plane 2 = CLR/Ring). */
+    p->Ap1AdBefore = __readmsr(0x1ADUL);
+    p->Ap194Before = __readmsr(0x194UL);
+
     WriteOcMailboxOffset(0U, p->CoreOffsetEncoded);
     WriteOcMailboxOffset(2U, p->ClrOffsetEncoded);
 
-    /* 2. Package-scoped turbo/ring/power/OC_LOCK (Haswell-EP unlocked only). */
-    if (p->ApplyTurboAndLimits && IsUnlockedHaswellEp()) {
-        u64 cur194 = __readmsr(0x194UL);
+    if (p->ApplyTurboAndLimits && IsUnlockedHaswellEp(&cpuid, &ucode)) {
+        cur194 = p->Ap194Before;
         if ((cur194 & (1ULL << 20)) != 0ULL) {
             __writemsr(0x194UL, cur194 & ~(1ULL << 20));
             cur194 = __readmsr(0x194UL);
@@ -283,14 +294,36 @@ static void EFIAPI ApplyMsrOnAp(void *ctx)
             __writemsr(0x1AEUL, p->Msr1AE);
             __writemsr(0x1AFUL, p->Msr1AF);
             __writemsr(0x620UL, p->Msr620);
-            __writemsr(0x194UL, p->Msr194);
+            __writemsr(0x194UL, (cur194 & ~(1ULL << 20)) | (p->Msr194 & (1ULL << 20)));
         }
+    } else {
+        (void)IsUnlockedHaswellEp(&cpuid, &ucode);
     }
+
+    p->ApCpuid    = cpuid;
+    p->Ap8B       = ucode;
+    p->Ap1AdAfter = __readmsr(0x1ADUL);
+    p->Ap610After = __readmsr(0x610UL);
+    p->Ap194After = __readmsr(0x194UL);
+}
+
+typedef struct {
+    u64 Msr1AD;
+    u64 Msr610;
+    u64 Msr194;
+} rtb_probe_t;
+
+static void EFIAPI ProbeMsrOnAp(void *ctx)
+{
+    rtb_probe_t *r = (rtb_probe_t *)ctx;
+    r->Msr1AD = __readmsr(0x1ADUL);
+    r->Msr610 = __readmsr(0x610UL);
+    r->Msr194 = __readmsr(0x194UL);
 }
 
 static void SnapshotPackageMsrsFromBsp(msr_payload_t *p)
 {
-    p->ApplyTurboAndLimits = IsUnlockedHaswellEp() ? 1U : 0U;
+    p->ApplyTurboAndLimits = IsUnlockedHaswellEp(0, 0) ? 1U : 0U;
     if (p->ApplyTurboAndLimits) {
         p->Msr610 = (u64)__readmsr(0x610UL);
         p->Msr1AD = (u64)__readmsr(0x1ADUL);
@@ -311,7 +344,6 @@ static void SnapshotPackageMsrsFromBsp(msr_payload_t *p)
 static int ReadSetupOffsets(runtime_services_t *rt, boot_services_t *bs,
                             u32 *coreEncOut, u32 *clrEncOut)
 {
-    /* Stack UTF-16LE "IntelSetup" avoids any relocation entries in PE image. */
     u16 varName[11];
     u8 *buf = 0;
     u32 attrs = 0;
@@ -351,22 +383,6 @@ static int ReadSetupOffsets(runtime_services_t *rt, boot_services_t *bs,
     return ocEnabled;
 }
 
-/* ------------------------------------------------------------ diagnostics ---
- * Persisted to NV variable Dd31Dig (VendorGuid 425CA10D-...) at ReadyToBoot:
- *   0x01 = LocateProtocol failed for BOTH GUIDs (no MP services)
- *   0x02 = single package only (single-socket board, by design)
- *   0x03 = GetNumberOfProcessors / WhoAmI / GetProcessorInfo failed
- *   0x04 = OverClocking Feature disabled or IntelSetup unreadable
- *   0x05 = No MSR changes needed (non-unlocked CPU with 0 mV offsets)
- *   0x10 + n = ran, applied on n remote package(s)
- * ------------------------------------------------------------------------- */
-
-/* Vendor GUID for our own diagnostic variable (unique, no collision). */
-static const efi_guid_t gDiagGuid =
-    { 0x425CA10DU, 0xE3B7U, 0x0A4FU, { 0x9C,0x3D,0x5E,0x7A,0x1B,0x2C,0x4D,0x6E } };
-
-/* Persist one status byte (NV, boot-services access) so a post-flash report
- * can distinguish "never ran" from "ran but bailed at step N". */
 static void WriteDiag(runtime_services_t *rt, u8 value)
 {
     u16 name[8];
@@ -376,10 +392,40 @@ static void WriteDiag(runtime_services_t *rt, u8 value)
     rt->SetVariable(name, &gDiagGuid, 7U /* NV|BS|RT */, 1, &value);
 }
 
-/* ------------------------------------------------------------- notify ----- */
-static void EFIAPI OnReadyToBoot(void *Event, void *Context)
+static void WriteDiagLog(runtime_services_t *rt, const diag_log_t *logData)
 {
-    system_table_t *st = (system_table_t *)Context;
+    u16 name[8];
+    if (rt == 0 || rt->SetVariable == 0 || logData == 0) return;
+    name[0] = L'D'; name[1] = L'd'; name[2] = L'3'; name[3] = L'1';
+    name[4] = L'L'; name[5] = L'o'; name[6] = L'g'; name[7] = 0;
+    rt->SetVariable(name, &gDiagGuid, 7U /* NV|BS|RT */, sizeof(*logData), logData);
+}
+
+/* Non-zero sentinel prevents MSVC from emitting a RawSize=0 .bss/.data section. */
+static u32        gSyncState[2] = { 1U, 0U };
+static diag_log_t gDiagLog      = { 1U };
+
+static int TryLocateMp(boot_services_t *bs, mp_services_t **mpOut)
+{
+    mp_services_t *mp = 0;
+    efi_status_t status;
+
+    status = bs->LocateProtocol(gMpProbeOrder[0], 0, (void **)&mp);
+    if (status != EFI_SUCCESS || mp == 0) {
+        mp = 0;
+        status = bs->LocateProtocol(gMpProbeOrder[1], 0, (void **)&mp);
+    }
+    if (status != EFI_SUCCESS || mp == 0) {
+        *mpOut = 0;
+        return 0;
+    }
+    *mpOut = mp;
+    return 1;
+}
+
+/* Returns 1 if MP Services was found and sync ran (or cleanly exited); 0 if MP not ready. */
+static int RunSync(system_table_t *st, u8 phase)
+{
     boot_services_t *bs;
     mp_services_t *mp = 0;
     efi_status_t status;
@@ -390,92 +436,105 @@ static void EFIAPI OnReadyToBoot(void *Event, void *Context)
     msr_payload_t payload;
     u8 diag = 0;
 
-    (void)Event;
-    if (st == 0 || st->BootServices == 0) return;
+    if (gSyncState[1] != 0U) return 1;
+    if (st == 0 || st->BootServices == 0) return 0;
     bs = st->BootServices;
 
-    status = bs->LocateProtocol(gMpProbeOrder[0], 0, (void **)&mp);
-    if (status != EFI_SUCCESS || mp == 0) {
-        /* Fall back to the EDK2 upstream GUID for generic builds. */
-        mp = 0;
-        status = bs->LocateProtocol(gMpProbeOrder[1], 0, (void **)&mp);
+    if (!TryLocateMp(bs, &mp)) {
+        return 0;
     }
-    if (status != EFI_SUCCESS || mp == 0) {
-        WriteDiag(st->RuntimeServices, 0x01);
-        return;
-    }
+
+    gSyncState[1] = 1U;
+    gDiagLog.Phase = phase;
 
     if (mp->GetNumberOfProcessors(mp, &total, &enabled) != EFI_SUCCESS) {
+        gDiagLog.Diag = 0x03;
         WriteDiag(st->RuntimeServices, 0x03);
-        return;
+        WriteDiagLog(st->RuntimeServices, &gDiagLog);
+        return 1;
     }
-    if (total <= 1) {                              /* single CPU: nothing to do */
+    if (total <= 1) {
+        gDiagLog.Diag = 0x02;
         WriteDiag(st->RuntimeServices, 0x02);
-        return;
+        WriteDiagLog(st->RuntimeServices, &gDiagLog);
+        return 1;
     }
 
-    if (mp->WhoAmI(mp, &bsp) != EFI_SUCCESS) { WriteDiag(st->RuntimeServices, 0x03); return; }
-    if (bsp >= total) { WriteDiag(st->RuntimeServices, 0x03); return; }
-    bspInfo.ProcessorId = 0ULL;
-    bspInfo.StatusFlag = 0U;
-    bspInfo.Location.Package = 0U;
-    bspInfo.Location.Core = 0U;
-    bspInfo.Location.Thread = 0U;
-    if (mp->GetProcessorInfo(mp, bsp, &bspInfo) != EFI_SUCCESS) {
+    if (mp->WhoAmI(mp, &bsp) != EFI_SUCCESS || bsp >= total) {
+        gDiagLog.Diag = 0x03;
         WriteDiag(st->RuntimeServices, 0x03);
-        return;
+        WriteDiagLog(st->RuntimeServices, &gDiagLog);
+        return 1;
     }
 
-    /* Nothing to replay if every processor shares the BSP package. */
+    bspInfo.ProcessorId = 0ULL; bspInfo.StatusFlag = 0U;
+    bspInfo.Location.Package = 0U; bspInfo.Location.Core = 0U; bspInfo.Location.Thread = 0U;
+    if (mp->GetProcessorInfo(mp, bsp, &bspInfo) != EFI_SUCCESS) {
+        gDiagLog.Diag = 0x03;
+        WriteDiag(st->RuntimeServices, 0x03);
+        WriteDiagLog(st->RuntimeServices, &gDiagLog);
+        return 1;
+    }
+
     {
         uptr other = 0;
         for (i = 0; i < total; i++) {
-            info.ProcessorId = 0ULL;
-            info.StatusFlag = 0U;
-            info.Location.Package = 0U;
-            info.Location.Core = 0U;
-            info.Location.Thread = 0U;
+            info.ProcessorId = 0ULL; info.StatusFlag = 0U;
+            info.Location.Package = 0U; info.Location.Core = 0U; info.Location.Thread = 0U;
             if (mp->GetProcessorInfo(mp, i, &info) != EFI_SUCCESS) continue;
             if (info.Location.Package != bspInfo.Location.Package) { other = 1; break; }
         }
         if (other == 0) {
-            WriteDiag(st->RuntimeServices, 0x02);   /* single socket */
-            return;
+            gDiagLog.Diag = 0x02;
+            WriteDiag(st->RuntimeServices, 0x02);
+            WriteDiagLog(st->RuntimeServices, &gDiagLog);
+            return 1;
         }
     }
 
-    /* Match A134C001 master gate: skip everything if OverClocking Feature != 1. */
     payload.CoreOffsetEncoded = 0U;
     payload.ClrOffsetEncoded  = 0U;
-    payload.Pad               = 0U;
+    payload.ApCpuid           = 0U;
+    payload.Ap194Before       = 0ULL;
+    payload.Ap194After        = 0ULL;
+    payload.Ap1AdBefore       = 0ULL;
+    payload.Ap1AdAfter        = 0ULL;
+    payload.Ap610After        = 0ULL;
+    payload.Ap8B              = 0ULL;
+
     if (!ReadSetupOffsets(st->RuntimeServices, bs,
                           &payload.CoreOffsetEncoded, &payload.ClrOffsetEncoded)) {
+        gDiagLog.Diag = 0x04;
         WriteDiag(st->RuntimeServices, 0x04);
-        return;
+        WriteDiagLog(st->RuntimeServices, &gDiagLog);
+        return 1;
     }
 
     SnapshotPackageMsrsFromBsp(&payload);
+    gDiagLog.CoreEnc = payload.CoreOffsetEncoded;
+    gDiagLog.Bsp1Ad  = payload.Msr1AD;
+    gDiagLog.Bsp610  = payload.Msr610;
+    gDiagLog.Bsp194  = payload.Msr194;
+
     if (!payload.ApplyTurboAndLimits &&
         payload.CoreOffsetEncoded == 0U &&
         payload.ClrOffsetEncoded == 0U) {
+        gDiagLog.Diag = 0x05;
         WriteDiag(st->RuntimeServices, 0x05);
-        return;
+        WriteDiagLog(st->RuntimeServices, &gDiagLog);
+        return 1;
     }
 
-    /* Execute once on the first enabled AP of each remote physical package. */
     for (i = 0; i < total; i++) {
         u32 pIdx;
         int alreadyDone = 0;
 
         if (i == bsp) continue;
-        info.ProcessorId = 0ULL;
-        info.StatusFlag = 0U;
-        info.Location.Package = 0U;
-        info.Location.Core = 0U;
-        info.Location.Thread = 0U;
+        info.ProcessorId = 0ULL; info.StatusFlag = 0U;
+        info.Location.Package = 0U; info.Location.Core = 0U; info.Location.Thread = 0U;
         if (mp->GetProcessorInfo(mp, i, &info) != EFI_SUCCESS) continue;
-        if (info.Location.Package == bspInfo.Location.Package) continue; /* BSP package already done */
-        if ((info.StatusFlag & PROCESSOR_ENABLED_BIT) == 0U) continue;   /* processor not enabled */
+        if (info.Location.Package == bspInfo.Location.Package) continue;
+        if ((info.StatusFlag & PROCESSOR_ENABLED_BIT) == 0U) continue;
 
         for (pIdx = 0; pIdx < doneCount; pIdx++) {
             if (donePkgs[pIdx] == info.Location.Package) {
@@ -485,36 +544,108 @@ static void EFIAPI OnReadyToBoot(void *Event, void *Context)
         }
         if (alreadyDone) continue;
 
-        /* WaitEvent = NULL, Timeout = 100 ms -> synchronous execution */
         status = mp->StartupThisAP(mp, ApplyMsrOnAp, i, 0,
                                    100000, (void *)&payload, 0);
         if (status == EFI_SUCCESS && doneCount < 16U) {
             donePkgs[doneCount++] = info.Location.Package;
+            if (doneCount == 1U) {
+                gDiagLog.Ap194Before = payload.Ap194Before;
+                gDiagLog.Ap194After  = payload.Ap194After;
+                gDiagLog.Ap1AdBefore = payload.Ap1AdBefore;
+                gDiagLog.Ap1AdAfter  = payload.Ap1AdAfter;
+                gDiagLog.Ap610After  = payload.Ap610After;
+                gDiagLog.ApUnlocked  = (payload.ApCpuid == 0x000306F2U && (payload.Ap8B >> 32) == 0ULL) ? 1U : 0U;
+                gDiagLog.LockedSkip  = ((payload.Ap194Before & (1ULL << 20)) != 0ULL &&
+                                        (payload.Ap194After  & (1ULL << 20)) != 0ULL &&
+                                        payload.Ap1AdBefore == payload.Ap1AdAfter) ? 1U : 0U;
+            }
         }
     }
 
-    /* 0x10 + n remote packages applied: the value a good flash should show. */
     diag = (u8)(0x10U + (doneCount > 0x0FU ? 0x0FU : doneCount));
+    gDiagLog.Diag = diag;
     WriteDiag(st->RuntimeServices, diag);
+    WriteDiagLog(st->RuntimeServices, &gDiagLog);
+    return 1;
+}
+
+static void EFIAPI OnMpProtocol(void *Event, void *Context)
+{
+    (void)Event;
+    (void)RunSync((system_table_t *)Context, 2);
+}
+
+static void EFIAPI OnReadyToBoot(void *Event, void *Context)
+{
+    system_table_t *st = (system_table_t *)Context;
+    mp_services_t *mp = 0;
+    uptr total = 0, enabled = 0, bsp = 0, i;
+    efi_processor_info_t bspInfo, info;
+    rtb_probe_t probe;
+
+    (void)Event;
+    if (st == 0 || st->BootServices == 0) return;
+
+    if (gSyncState[1] == 0U) {
+        if (!RunSync(st, 3)) {
+            gDiagLog.Phase = 3;
+            gDiagLog.Diag  = 0x01;
+            WriteDiag(st->RuntimeServices, 0x01);
+            WriteDiagLog(st->RuntimeServices, &gDiagLog);
+            return;
+        }
+    }
+
+    /* Probe post-ExitPmAuth final Socket-1 MSR state into Dd31Log. */
+    if (!TryLocateMp(st->BootServices, &mp)) return;
+    if (mp->GetNumberOfProcessors(mp, &total, &enabled) != EFI_SUCCESS || total <= 1) return;
+    if (mp->WhoAmI(mp, &bsp) != EFI_SUCCESS || bsp >= total) return;
+    bspInfo.ProcessorId = 0ULL; bspInfo.StatusFlag = 0U;
+    bspInfo.Location.Package = 0U; bspInfo.Location.Core = 0U; bspInfo.Location.Thread = 0U;
+    if (mp->GetProcessorInfo(mp, bsp, &bspInfo) != EFI_SUCCESS) return;
+
+    for (i = 0; i < total; i++) {
+        if (i == bsp) continue;
+        info.ProcessorId = 0ULL; info.StatusFlag = 0U;
+        info.Location.Package = 0U; info.Location.Core = 0U; info.Location.Thread = 0U;
+        if (mp->GetProcessorInfo(mp, i, &info) != EFI_SUCCESS) continue;
+        if (info.Location.Package == bspInfo.Location.Package) continue;
+        if ((info.StatusFlag & PROCESSOR_ENABLED_BIT) == 0U) continue;
+
+        probe.Msr1AD = 0ULL; probe.Msr610 = 0ULL; probe.Msr194 = 0ULL;
+        if (mp->StartupThisAP(mp, ProbeMsrOnAp, i, 0, 100000, &probe, 0) == EFI_SUCCESS) {
+            gDiagLog.Rtb1AdSocket1 = probe.Msr1AD;
+            gDiagLog.Rtb610Socket1 = probe.Msr610;
+            gDiagLog.Rtb194Socket1 = probe.Msr194;
+            WriteDiagLog(st->RuntimeServices, &gDiagLog);
+        }
+        break;
+    }
 }
 
 /* --------------------------------------------------------------- entry ---- */
 efi_status_t EFIAPI EfiDriverEntry(void *ImageHandle, system_table_t *SystemTable)
 {
-    efi_status_t status;
-    void *event = 0;
+    boot_services_t *bs;
+    void *evFw = 0, *evStd = 0, *evRtb = 0;
+    void *regFw = 0, *regStd = 0;
 
     (void)ImageHandle;
     if (SystemTable == 0 || SystemTable->BootServices == 0) return EFI_SUCCESS;
+    bs = SystemTable->BootServices;
 
-    status = SystemTable->BootServices->CreateEventEx(
-                 EVT_NOTIFY_SIGNAL,
-                 TPL_CALLBACK,
-                 OnReadyToBoot,
-                 SystemTable,
-                 &gReadyToBootGuid,
-                 &event);
-    if (status != EFI_SUCCESS) return EFI_SUCCESS;
+    /* Run immediately if MP Services is already installed (post-A134C001, pre-ExitPmAuth). */
+    if (!RunSync(SystemTable, 1)) {
+        if (bs->CreateEvent(EVT_NOTIFY_SIGNAL, TPL_CALLBACK, OnMpProtocol, SystemTable, &evFw) == EFI_SUCCESS && evFw != 0) {
+            bs->RegisterProtocolNotify(gMpProbeOrder[0], evFw, &regFw);
+        }
+        if (bs->CreateEvent(EVT_NOTIFY_SIGNAL, TPL_CALLBACK, OnMpProtocol, SystemTable, &evStd) == EFI_SUCCESS && evStd != 0) {
+            bs->RegisterProtocolNotify(gMpProbeOrder[1], evStd, &regStd);
+        }
+    }
+
+    bs->CreateEventEx(EVT_NOTIFY_SIGNAL, TPL_CALLBACK, OnReadyToBoot,
+                      SystemTable, &gReadyToBootGuid, &evRtb);
 
     return EFI_SUCCESS;
 }

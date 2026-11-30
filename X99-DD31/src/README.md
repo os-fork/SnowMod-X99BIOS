@@ -31,11 +31,11 @@
 因此驱动**先探测固件原生的 `…3D08`，失败再回退 EDK2 的 `…3C08`**，两种构建都能命中。
 若只硬编码 `…3C08`，`LocateProtocol` 必然返回 `EFI_NOT_FOUND`，驱动会在第一道检查处静默退出。
 
-## 三、驱动行为
+## 三、驱动行为与关键时机
 
-在 `ReadyToBoot` 触发后：
+固件 `PowerMgmt`（`3ffcae95`）会在 BDS 安装 `ExitPmAuth`（`a25f2fcd-...`，早于 `ReadyToBoot`）时于所有插槽锁定 `MSR 0x1AF[63]`、`0x610[63]` 与 `0x194[20]`（`OC_LOCK`）。因此驱动必须在 `A134C001` 之后、`ExitPmAuth` 之前执行：
 
-1. 双 GUID 探测 `EFI_MP_SERVICES_PROTOCOL`；都失败则写诊断值 `0x01` 并退出。
+1. 入口直接尝试双 GUID 探测 `EFI_MP_SERVICES_PROTOCOL`；若尚未安装则对 `…3D08` 与 `…3C08` 注册 `RegisterProtocolNotify`，于 `CpuDxe` 就绪瞬间同步执行；并保留 `ReadyToBoot` 兜底与终态遥测。
 2. `GetNumberOfProcessors` / `WhoAmI` / `GetProcessorInfo` 判断物理 Package 数量。
    **单路平台（仅 1 个 Package）直接退出，不写任何 MSR**。
 3. 读取 `IntelSetup` 变量（`0x17EC` 字节），校验总开关 `OverClocking Feature`（`0x163F`）`== 1`，
@@ -49,7 +49,7 @@
 
 ## 四、诊断变量
 
-驱动会写入 NV 变量 `Dd31Dig`（VendorGuid `{425CA10D-E3B7-0A4F-9C3D-5E7A1B2C4D6E}`，1 字节）：
+驱动会写入 NV 变量 `Dd31Dig`（1 字节）与 `Dd31Log`（96 字节：记录阶段、是否被锁定跳过、BSP 与 Socket 1 写入前后及 `ReadyToBoot` 终态 `0x1AD/0x610/0x194`，VendorGuid `{425CA10D-E3B7-0A4F-9C3D-5E7A1B2C4D6E}`）：
 
 | 值 | 含义 |
 |---|---|
@@ -75,9 +75,9 @@ python pack_ffs.py
 
 关键构建与 FFS 封装要求（已通过反汇编固件 `DxeCore.efi` 与 `CpuDxe` 验证）：
 
-- `/BASE:0x10000 /FIXED:NO`：避免默认 4 GB 以上 `ImageBase`（`0x180000000`）且生成真实 `.reloc`（`DIR64`）重定位表；`/Gs999999` 避免小栈帧函数生成 `__chkstk` 探测调用（同时 `chkstk.asm` 已修正先比较后减防下溢）；`/SUBSYSTEM:EFI_BOOT_SERVICE_DRIVER,5.0 /RELEASE` 生成 `SubsystemVersion 5.0` 与标准 PE 校验和，并去除零长度 `.data` 节（`Dd31MpAll.efi` 为 `4,608` 字节，MD5 `74a7aa5224f77a51817916da6c590530`）。
+- `/BASE:0x10000 /FIXED:NO`：避免默认 4 GB 以上 `ImageBase`（`0x180000000`）且生成真实 `.reloc`（`DIR64`）重定位表；`/Gs999999` 避免小栈帧函数生成 `__chkstk` 探测调用（同时 `chkstk.asm` 已修正先比较后减防下溢）；`/SUBSYSTEM:EFI_BOOT_SERVICE_DRIVER,5.0 /RELEASE` 生成 `SubsystemVersion 5.0` 与标准 PE 校验和，并保持所有节均有非零 `RawSize`（`Dd31MpAll.efi` 为 `6,656` 字节，MD5 `e41c64a52100a5eef15d1325e2a8844a`）。
 - 协议 ABI 匹配 `CpuDxe`（`40beab40`）：`EFI_MP_SERVICES_PROTOCOL` 虚函数表包含 `+0x10 StartupAllAPs` 占位（故 `StartupThisAP` 在 `+0x18`、`WhoAmI` 在 `+0x30`），`GetProcessorInfo (+0x08)` 为 3 参数 + 24 字节 `EFI_PROCESSOR_INFORMATION`，AP 启用位为 `StatusFlag & 0x02`。
-- `pack_ffs.py` 按固件标准封装三段节表：`0x13 DXE_DEPEX`（依赖 `EFI_VARIABLE_WRITE_ARCH_PROTOCOL_GUID`）+ `0x10 PE32` + `0x15 UI`（`Dd31MpAll`），`FFS.Size` 写入严格无尾随 `0xFF` 填充的精确长度 `4,684` 字节（`0x124C`，槽位 8 字节对齐占 `4,688` 字节，FFS 头校验和 `0xA9`），注入 `FV_MAIN`（8M `0x090000`）`0x3D4E50` 并重算该 FV 头校验和（`0xE11F`），同步生成 `../DD31ZH_8M.bin` 与 `../DD31ZH.ROM`。脚本可重复运行（幂等）。
+- `pack_ffs.py` 按固件标准封装三段节表：`0x13 DXE_DEPEX`（依赖 `EFI_VARIABLE_WRITE_ARCH_PROTOCOL_GUID`）+ `0x10 PE32` + `0x15 UI`（`Dd31MpAll`），`FFS.Size` 写入严格无尾随 `0xFF` 填充的精确长度 `6,732` 字节（`0x1A4C`，槽位 8 字节对齐占 `6,736` 字节，FFS 头校验和 `0xA1`），注入 `FV_MAIN`（8M `0x090000`）`0x3D4E50` 并重算该 FV 头校验和（`0xE11F`），同步生成 `../DD31ZH_8M.bin` 与 `../DD31ZH.ROM`。脚本可重复运行（幂等）。
 
 ## 六、校验项
 
