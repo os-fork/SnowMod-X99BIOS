@@ -6,9 +6,11 @@
 > **⭐ 首选推荐：[`Huananzhi-X99-TF-V3.0-ReBAR-Native/`](Huananzhi-X99-TF-V3.0-ReBAR-Native/README.md)（`V3R`）—— 已在 HUANANZHI X99-TF V3.0 实机验证通过**
 > 刷入后 **开机自动开启 Resizable BAR**，无需再运行 `ReBarState.exe`；V3.0 的 Realtek UNDI 网卡、NVMe、NCT5532D 风扇/温度监控全部正常。X99-TF V3.0 用户请优先选择该版本。
 
-本仓库提供基于不同官方/汉化基底深度定制的 **华南金牌 X99-TF / X99-T8、昂迅 X99-XD3 / X99-2D3 / X99-DD31、火神革命 X99-PF7、精粤 X99M-PLUS D4 V5.X / X99-8D3/2.5G / X99-TI D3 PLUS、科脑 X99D4M4 / X99-EV3** 双语/中文魔改 BIOS 刷写套件，分别位于独立目录。
+本仓库提供基于不同官方/汉化基底深度定制的 **华南金牌 X99-TF / X99-T8、昂迅 X99-XD3 / X99-2D3 / X99-DD31、火神革命 X99-PF7、精粤 X99M-PLUS D4 V5.X / X99M-PLUS D3 V4.1 / X99-8D3/2.5G / X99-TI D3 PLUS、科脑 X99D4M4 / X99-EV3** 双语/中文魔改 BIOS 刷写套件，分别位于独立目录。
 
-> **命名约定**：本仓库所有 `V3.0` / `V3R` 等版本号均指**本仓库的汉化魔改版**，并非华南官方原版（官方原片仅在 [`Huananzhi-X99-TF-V3.0/bak/TFV30JX.bin`](Huananzhi-X99-TF-V3.0/bak/TFV30JX.bin) 作为回退备份）。其中 `V3R` = 本仓库 `V3.0` 魔改版（已集成汉化 / 鸡血 / 调压 / ReBAR）+ 移植 V6.0 **Native ReBAR**（R = ReBAR Native），对应目录 [`Huananzhi-X99-TF-V3.0-ReBAR-Native/`](Huananzhi-X99-TF-V3.0-ReBAR-Native/README.md)，镜像前缀统一为 `TFZH_V3R_*`，**并非“官方 V3.0 只加了 V6 ReBAR”**。
+> **命名约定**：本仓库所有 `V3.0` / `V3R` 等版本号均指**本仓库的汉化魔改版**，并非华南官方原版（X99-TF V3.0 原厂原片保存在 [`Huananzhi-X99-TF-V3.0/bak/TFV30JX.bin`](Huananzhi-X99-TF-V3.0/bak/TFV30JX.bin)）。其中 `V3R` = 本仓库 `V3.0` 魔改版（已集成汉化 / 鸡血 / 调压 / ReBAR）+ 移植 V6.0 **Native ReBAR**（R = ReBAR Native），对应目录 [`Huananzhi-X99-TF-V3.0-ReBAR-Native/`](Huananzhi-X99-TF-V3.0-ReBAR-Native/README.md)，镜像前缀统一为 `TFZH_V3R_*`，**并非“官方 V3.0 只加了 V6 ReBAR”**。
+
+> **原厂基底 BIOS 位置（`bak/` 文件夹）**：除 `Huananzhi-X99-TF-V3.0-ReBAR-Native` 共用 [`Huananzhi-X99-TF-V3.0/bak/TFV30JX.bin`](Huananzhi-X99-TF-V3.0/bak/TFV30JX.bin) 作为原厂基底外，**各主板目录内的 `bak/` 文件夹中均存放着对应主板用于本次魔改作为基底的原厂（或初始汉化底包）BIOS 文件**，供前 8 MB IFD/ME 校验对比与回退原厂备份使用。
 
 ## 版本一览
 
@@ -22,6 +24,7 @@
 | **[Angxun-X99-DD31-V1.1](Angxun-X99-DD31-V1.1/README.md)**  | 昂迅 X99-DD31 V1.1 双路主板    | 原生（免工具）       | ✅ 社区已实测  | [完整刷写套件][DD31-KIT] |
 | **[HSGM-X99-PF7](HSGM-X99-PF7/README.md)**           | 火神革命 X99-PF7 主板         | ReBarDxe + 工具 | ✅ 社区已实测  | [完整刷写套件][PF7-KIT] |
 | **[Jingyue-X99M-PLUS-D4-V5.X](Jingyue-X99M-PLUS-D4-V5.X/README.md)** | 精粤 X99M-PLUS D4 V5.X 主板  | 原生（免工具）       | ⚠️ 未实机测试 | [完整刷写套件][X99M-KIT]               |
+| **[Jingyue-X99M-PLUS-D3-V4.1](Jingyue-X99M-PLUS-D3-V4.1/README.md)** | 精粤 X99M-PLUS D3 V4.1/V4.2 主板 | 原生（免工具） | ⚠️ 未实机测试 | [完整刷写套件][X99MD3-KIT]           |
 | **[Jingyue-X99-8D3-2.5G](Jingyue-X99-8D3-2.5G/README.md)** | 精粤 X99-8D3/2.5G 双路主板    | 原生（免工具）       | ⚠️ 未实机测试 | [完整刷写套件][8D3-KIT]               |
 | **[Jingyue-X99-TI-D3-PLUS](Jingyue-X99-TI-D3-PLUS/README.md)** | 精粤 X99-TI D3 PLUS 主板 | 原生（免工具）       | ⚠️ 未实机测试 | [完整刷写套件][TID3-KIT]              |
 | **[Envinda-X99D4M4](Envinda-X99D4M4/README.md)**              | 科脑 X99D4M4 (`ZX-X99D4M4 V1.13`) 主板 | 原生（免工具） | ⚠️ 未实机测试 | [完整刷写套件][D4M4-KIT]               |
@@ -56,6 +59,9 @@
 [X99M-8M]: https://github.com/snow930/X99-Bilingual-Modded-BIOS/releases/download/X99M-PLUS-D4-V5.X/X99MZH_8M.bin
 [X99M-16M]: https://github.com/snow930/X99-Bilingual-Modded-BIOS/releases/download/X99M-PLUS-D4-V5.X/X99MZH.ROM
 [X99M-KIT]: https://github.com/snow930/X99-Bilingual-Modded-BIOS/releases/download/X99M-PLUS-D4-V5.X/X99M-PLUS-D4-flash-kit.zip
+[X99MD3-8M]: https://github.com/snow930/X99-Bilingual-Modded-BIOS/releases/download/X99M-PLUS-D3-V4.1/X99MD3ZH_8M.bin
+[X99MD3-16M]: https://github.com/snow930/X99-Bilingual-Modded-BIOS/releases/download/X99M-PLUS-D3-V4.1/X99MD3ZH.ROM
+[X99MD3-KIT]: https://github.com/snow930/X99-Bilingual-Modded-BIOS/releases/download/X99M-PLUS-D3-V4.1/X99M-PLUS-D3-flash-kit.zip
 [8D3-8M]: https://github.com/snow930/X99-Bilingual-Modded-BIOS/releases/download/X99-8D3-2.5G/8D3ZH_8M.bin
 [8D3-16M]: https://github.com/snow930/X99-Bilingual-Modded-BIOS/releases/download/X99-8D3-2.5G/8D3ZH.ROM
 [8D3-KIT]: https://github.com/snow930/X99-Bilingual-Modded-BIOS/releases/download/X99-8D3-2.5G/X99-8D3-2.5G-flash-kit.zip
@@ -127,6 +133,13 @@
 - ReBAR：官方原生 `PciBus`（免工具）
 - 亮点：全量双语 + 16px 点阵 0 缺字 + `A134C001`（`IntelSetup=0x17CB`）替换原固定 -30 mV 驱动 + 解锁隐藏超频/内存菜单 + 默认关闭 ASPM / L1
 
+**Jingyue-X99M-PLUS-D3-V4.1** — [`Jingyue-X99M-PLUS-D3-V4.1/`](Jingyue-X99M-PLUS-D3-V4.1/README.md)，镜像 `X99MD3ZH.ROM` / `X99MD3ZH_8M.bin`
+- 主板：精粤 X99M-PLUS D3 V4.1/V4.2 主板
+- 下载：[8MB 镜像][X99MD3-8M] · [16MB 镜像][X99MD3-16M] · [完整刷写套件（一键刷写）][X99MD3-KIT]（⚠️ 暂未实机测试）
+- 基底：官网 2024-07-03 版套件原厂未鸡血 `JGINYUE_X99M.bin`（`$FID = X9MP2009`，SMBIOS `V4.2`）；移除 `0x306F2 rev 0x3D` 微码并前移对齐后更新 FIT（保留 `MPDT`），E5 v4 微码保留 `0x0B000038`
+- ReBAR：移植同源 `X9MP2014` 原生 `PciBus`（联动 `Above 4G Decoding` 开箱自动启用，免 `ReBarState.exe`）
+- 亮点：全量双语 + SimSun 16px 点阵 0 缺字 + `A134C001`（`IntelSetup=0x17CB`）动态鸡血/降压 + 解锁 `OverClocking Feature`/`Page Policy`/`Memory Training`/`XE Ratio Limit` 及 `Memory Timings & Voltage Override` + 四重默认值同步调优
+
 **Jingyue-X99-8D3-2.5G** — [`Jingyue-X99-8D3-2.5G/`](Jingyue-X99-8D3-2.5G/README.md)，镜像 `8D3ZH.ROM` / `8D3ZH_8M.bin`
 - 主板：精粤 X99-8D3/2.5G 双路主板
 - 下载：[8MB 镜像][8D3-8M] · [16MB 镜像][8D3-16M] · [完整刷写套件（一键刷写）][8D3-KIT]（⚠️ 暂未实机测试）
@@ -159,7 +172,7 @@
 
 > **X99-TF 批次兼容性说明（社区实践经验）**：按以往社区实机实践经验，华南金牌 **X99-TF V1.0 / V2.0 / V3.0** 属于同代兼容架构，**V1 / V2 主板均可刷入 V3.0（及基于 V3.0 的 `V3R`）BIOS**（强烈建议先备份原片并优先仅刷 8 MB BIOS 区）；但 **V1 / V2 / V3 均严禁刷入后期 `V6.0` 的 BIOS**（`V6.0` 同样不能刷 V3 BIOS），硬件设计不同会导致无法点亮或外设失灵。
 
-> **风险提示**：刷写 BIOS 存在风险，请务必在刷写前备份原片并核对主板具体型号（16 MB SPI Flash）。在 X99-TF V3.0（含同代 V1/V2）主板上体验 **`V3R`** 时，请优先使用 [`FLASH_WINDOWS_V3R_BIOS_ONLY.bat`](Huananzhi-X99-TF-V3.0-ReBAR-Native/FLASH_WINDOWS_V3R_BIOS_ONLY.bat) 仅刷 8 MB BIOS 区；在 X99-T8 V6.0 / X99-XD3 / X99-2D3 / X99-DD31 / 火神革命 X99 / 精粤 X99M-PLUS D4 / 精粤 X99-8D3/2.5G / 精粤 X99-TI D3 PLUS / 科脑 X99D4M4 / 科脑 X99-EV3 主板上推荐优先使用对应目录下的 `*_BIOS_ONLY.bat`。
+> **风险提示**：刷写 BIOS 存在风险，请务必在刷写前备份原片并核对主板具体型号（16 MB SPI Flash）。在 X99-TF V3.0（含同代 V1/V2）主板上体验 **`V3R`** 时，请优先使用 [`FLASH_WINDOWS_V3R_BIOS_ONLY.bat`](Huananzhi-X99-TF-V3.0-ReBAR-Native/FLASH_WINDOWS_V3R_BIOS_ONLY.bat) 仅刷 8 MB BIOS 区；在 X99-T8 V6.0 / X99-XD3 / X99-2D3 / X99-DD31 / 火神革命 X99 / 精粤 X99M-PLUS D4 / 精粤 X99M-PLUS D3 / 精粤 X99-8D3/2.5G / 精粤 X99-TI D3 PLUS / 科脑 X99D4M4 / 科脑 X99-EV3 主板上推荐优先使用对应目录下的 `*_BIOS_ONLY.bat`。
 
 
 ---
