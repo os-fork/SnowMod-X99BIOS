@@ -16,9 +16,9 @@
 | :---------------------------------------------- | :----------------------- | :------------ | :------- | :----------------------------------- |
 | ⭐ **[V3R](X99-TF-V3.0-ReBAR-Native/README.md)** | 华南金牌 X99-TF V3.0（社区反馈兼容 V1/V2，禁刷 V6） | 原生（免工具） | ✅ 已实机验证 | [完整刷写套件][V3R-KIT] |
 | **[V3.0](V3.0/README.md)** | 华南金牌 X99-TF V3.0（社区反馈兼容 V1/V2，禁刷 V6） | ReBarDxe + 工具 | ✅ 已实机验证 | [完整刷写套件][V30-KIT] |
-| **[X99-T8](x99-t/README.md)**                   | 华南金牌 X99-T8 GAMING V6.0    | 原生（免工具）       | ⚠️ 未实机测试 | —                                    |
+| **[X99-T8](x99-t/README.md)**                   | 华南金牌 X99-T8 GAMING V6.0    | 原生（免工具）       | ⚠️ 未实机测试 | [完整刷写套件][T8-KIT]               |
 | **[X99-XD3](X99-XD3/README.md)**                | 昂迅 X99-XD3                | 原生（免工具）       | ✅ 社区已实测  | [完整刷写套件][XD3-KIT] |
-| **[X99-2D3](X99-2D3/README.md)**                | 昂迅 X99-2D3 V1.02          | 原生（免工具）       | ⚠️ 未实机测试 | —                                    |
+| **[X99-2D3](X99-2D3/README.md)**                | 昂迅 X99-2D3 V1.02          | 原生（免工具）       | ⚠️ 未实机测试 | [完整刷写套件][2D3-KIT]              |
 | **[X99-DD31](X99-DD31/README.md)**              | 昂迅 X99-DD31 V1.1          | 原生（免工具）       | ✅ 社区已实测  | [完整刷写套件][DD31-KIT] |
 | **[X99-PF7](X99-PF7/README.md)**             | 火神革命 X99-PF7             | ReBarDxe + 工具 | ✅ 社区已实测  | [完整刷写套件][PF7-KIT] |
 
@@ -33,9 +33,15 @@
 [V30-8M]: https://github.com/snow930/X99-Bilingual-Modded-BIOS/releases/download/X99-TF-V3.0-JX/TFZH_8M.bin
 [V30-16M]: https://github.com/snow930/X99-Bilingual-Modded-BIOS/releases/download/X99-TF-V3.0-JX/TFZH.ROM
 [V30-KIT]: https://github.com/snow930/X99-Bilingual-Modded-BIOS/releases/download/X99-TF-V3.0-JX/X99-TF-V3.0-flash-kit.zip
+[T8-8M]: https://github.com/snow930/X99-Bilingual-Modded-BIOS/releases/download/X99-T8-V6.0/T8ZH_V60_8M.bin
+[T8-16M]: https://github.com/snow930/X99-Bilingual-Modded-BIOS/releases/download/X99-T8-V6.0/T8ZH_V60.ROM
+[T8-KIT]: https://github.com/snow930/X99-Bilingual-Modded-BIOS/releases/download/X99-T8-V6.0/X99-T8-V60-flash-kit.zip
 [XD3-8M]: https://github.com/snow930/X99-Bilingual-Modded-BIOS/releases/download/X99-XD3-V2.11/XD3ZH_8M.bin
 [XD3-16M]: https://github.com/snow930/X99-Bilingual-Modded-BIOS/releases/download/X99-XD3-V2.11/XD3ZH.ROM
 [XD3-KIT]: https://github.com/snow930/X99-Bilingual-Modded-BIOS/releases/download/X99-XD3-V2.11/X99-XD3-flash-kit.zip
+[2D3-8M]: https://github.com/snow930/X99-Bilingual-Modded-BIOS/releases/download/X99-2D3-V1.02/2D3ZH_8M.bin
+[2D3-16M]: https://github.com/snow930/X99-Bilingual-Modded-BIOS/releases/download/X99-2D3-V1.02/2D3ZH.ROM
+[2D3-KIT]: https://github.com/snow930/X99-Bilingual-Modded-BIOS/releases/download/X99-2D3-V1.02/X99-2D3-flash-kit.zip
 [DD31-8M]: https://github.com/snow930/X99-Bilingual-Modded-BIOS/releases/download/X99-DD31-V1.1/DD31ZH_8M.bin
 [DD31-16M]: https://github.com/snow930/X99-Bilingual-Modded-BIOS/releases/download/X99-DD31-V1.1/DD31ZH.ROM
 [DD31-KIT]: https://github.com/snow930/X99-Bilingual-Modded-BIOS/releases/download/X99-DD31-V1.1/X99-DD31-flash-kit.zip
@@ -61,21 +67,21 @@
 
 **X99-T8** — [`x99-t/`](x99-t/README.md)，镜像 `T8ZH_V60.ROM` / `T8ZH_V60_8M.bin`
 - 主板：华南金牌 X99-T8 GAMING V6.0
-- 下载：暂未发布（未实机测试，请按目录内 README 自行刷写）
+- 下载：[8MB 镜像][T8-8M] · [16MB 镜像][T8-16M] · [完整刷写套件（一键刷写）][T8-KIT]（⚠️ 暂未实机测试）
 - 基底：官方 `T8V60.bin`（2026-04-17）；E5 v4 微码保留 `0x0B00002E`
 - ReBAR：官方原生 `PciBus`（免工具）
-- 亮点：X99-T8 V6.0 专属魔改套件，随附新版 `fparts.txt`；原厂 `X99-T8` DMI 保留
+- 亮点：X99-T8 V6.0 专属魔改套件，随附新版 `fparts.txt`；原厂 `X99-T8` DMI 保留；解锁隐藏超频/降压与内存菜单
 
 **X99-XD3** — [`X99-XD3/`](X99-XD3/README.md)，镜像 `XD3ZH.ROM`
 - 主板：昂迅 X99-XD3
 - 下载：[8MB 镜像][XD3-8M] · [16MB 镜像][XD3-16M] · [完整刷写套件（一键刷写）][XD3-KIT]
 - 基底：汉化底包 `X9XD3003_ZH_16M.bin`（V2.11）；E5 v4 微码保留 `0x0B000038`
 - ReBAR：官方原生 `PciBus`（免工具）
-- 亮点：全动态 `A134C001`（`IntelSetup=0x17EC`）+ IA/CLR 独立调压 + 原生 ReBAR
+- 亮点：全动态 `A134C001`（`IntelSetup=0x17EC`）+ IA/CLR 独立调压 + 原生 ReBAR + 解锁隐藏超频/降压与内存菜单
 
 **X99-2D3 V1.02** — [`X99-2D3/`](X99-2D3/README.md)，镜像 `2D3ZH.ROM`
 - 主板：昂迅 X99-2D3 V1.02
-- 下载：暂未发布（未实机测试，请按目录内 README 自行刷写）
+- 下载：[8MB 镜像][2D3-8M] · [16MB 镜像][2D3-16M] · [完整刷写套件（一键刷写）][2D3-KIT]（⚠️ 暂未实机测试）
 - 基底：官方 `X92D3006.bin`（V1.02 TPM，2026-07-08）；E5 v4 微码保留 `0x0B000038`
 - ReBAR：官方原生 `PciBus`（免工具）
 - 亮点：全量双语 + 16px 点阵 0 缺字 + `A134C001`（`IntelSetup=0x17EC`）+ 解锁隐藏超频/内存菜单

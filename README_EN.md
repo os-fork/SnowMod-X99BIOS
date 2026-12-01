@@ -16,9 +16,9 @@ This repository provides standalone modded BIOS flash kits for **HUANANZHI X99-T
 |:--|:--|:--|:--|:--|
 | ⭐ **[V3R](X99-TF-V3.0-ReBAR-Native/README_EN.md)** | HUANANZHI X99-TF V3.0 (community-compatible with V1/V2; NO V6) | Native (no tool) | ✅ Hardware-verified | [Flash Kit][V3R-KIT] |
 | **[V3.0](V3.0/README_EN.md)** | HUANANZHI X99-TF V3.0 (community-compatible with V1/V2; NO V6) | ReBarDxe + tool | ✅ Hardware-verified | [Flash Kit][V30-KIT] |
-| **[X99-T8](x99-t/README.md)** | HUANANZHI X99-T8 GAMING V6.0 | Native (no tool) | ⚠️ Untested | — |
+| **[X99-T8](x99-t/README.md)** | HUANANZHI X99-T8 GAMING V6.0 | Native (no tool) | ⚠️ Untested | [Flash Kit][T8-KIT] |
 | **[X99-XD3](X99-XD3/README.md)** | ANGXUN X99-XD3 | Native (no tool) | ✅ Community-tested | [Flash Kit][XD3-KIT] |
-| **[X99-2D3](X99-2D3/README.md)** | ANGXUN X99-2D3 V1.02 | Native (no tool) | ⚠️ Untested | — |
+| **[X99-2D3](X99-2D3/README.md)** | ANGXUN X99-2D3 V1.02 | Native (no tool) | ⚠️ Untested | [Flash Kit][2D3-KIT] |
 | **[X99-DD31](X99-DD31/README.md)** | ANGXUN X99-DD31 V1.1 | Native (no tool) | ✅ Community-tested | [Flash Kit][DD31-KIT] |
 | **[X99-PF7](X99-PF7/README.md)** | HSGM X99-PF7 | ReBarDxe + tool | ✅ Community-tested | [Flash Kit][PF7-KIT] |
 
@@ -33,9 +33,15 @@ This repository provides standalone modded BIOS flash kits for **HUANANZHI X99-T
 [V30-8M]: https://github.com/snow930/X99-Bilingual-Modded-BIOS/releases/download/X99-TF-V3.0-JX/TFZH_8M.bin
 [V30-16M]: https://github.com/snow930/X99-Bilingual-Modded-BIOS/releases/download/X99-TF-V3.0-JX/TFZH.ROM
 [V30-KIT]: https://github.com/snow930/X99-Bilingual-Modded-BIOS/releases/download/X99-TF-V3.0-JX/X99-TF-V3.0-flash-kit.zip
+[T8-8M]: https://github.com/snow930/X99-Bilingual-Modded-BIOS/releases/download/X99-T8-V6.0/T8ZH_V60_8M.bin
+[T8-16M]: https://github.com/snow930/X99-Bilingual-Modded-BIOS/releases/download/X99-T8-V6.0/T8ZH_V60.ROM
+[T8-KIT]: https://github.com/snow930/X99-Bilingual-Modded-BIOS/releases/download/X99-T8-V6.0/X99-T8-V60-flash-kit.zip
 [XD3-8M]: https://github.com/snow930/X99-Bilingual-Modded-BIOS/releases/download/X99-XD3-V2.11/XD3ZH_8M.bin
 [XD3-16M]: https://github.com/snow930/X99-Bilingual-Modded-BIOS/releases/download/X99-XD3-V2.11/XD3ZH.ROM
 [XD3-KIT]: https://github.com/snow930/X99-Bilingual-Modded-BIOS/releases/download/X99-XD3-V2.11/X99-XD3-flash-kit.zip
+[2D3-8M]: https://github.com/snow930/X99-Bilingual-Modded-BIOS/releases/download/X99-2D3-V1.02/2D3ZH_8M.bin
+[2D3-16M]: https://github.com/snow930/X99-Bilingual-Modded-BIOS/releases/download/X99-2D3-V1.02/2D3ZH.ROM
+[2D3-KIT]: https://github.com/snow930/X99-Bilingual-Modded-BIOS/releases/download/X99-2D3-V1.02/X99-2D3-flash-kit.zip
 [DD31-8M]: https://github.com/snow930/X99-Bilingual-Modded-BIOS/releases/download/X99-DD31-V1.1/DD31ZH_8M.bin
 [DD31-16M]: https://github.com/snow930/X99-Bilingual-Modded-BIOS/releases/download/X99-DD31-V1.1/DD31ZH.ROM
 [DD31-KIT]: https://github.com/snow930/X99-Bilingual-Modded-BIOS/releases/download/X99-DD31-V1.1/X99-DD31-flash-kit.zip
@@ -59,18 +65,20 @@ This repository provides standalone modded BIOS flash kits for **HUANANZHI X99-T
 
 **X99-T8** — [`x99-t/`](x99-t/README.md), images `T8ZH_V60.ROM` / `T8ZH_V60_8M.bin`
 - Board: HUANANZHI X99-T8 GAMING V6.0
+- Download: [8MB image][T8-8M] · [16MB image][T8-16M] · [Flash Kit][T8-KIT] (⚠️ untested on real hardware)
 - Base: stock `T8V60.bin` (2026-04-17); E5 v4 microcode kept at `0x0B00002E`
 - ReBAR: stock native `PciBus` (no tool)
-- Highlights: X99-T8 V6.0 specific kit, ships the updated `fparts.txt`, keeps stock `X99-T8` DMI
+- Highlights: X99-T8 V6.0 specific kit, ships the updated `fparts.txt`, keeps stock `X99-T8` DMI, hidden OC/Memory menus unhidden
 
 **X99-XD3** — [`X99-XD3/`](X99-XD3/README.md), image `XD3ZH.ROM`
 - Board: ANGXUN X99-XD3
 - Base: localized `X9XD3003_ZH_16M.bin` (V2.11); E5 v4 microcode kept at `0x0B000038`
 - ReBAR: stock native `PciBus` (no tool)
-- Highlights: full dynamic `A134C001` (`IntelSetup=0x17EC`) + IA/CLR undervolt + native ReBAR
+- Highlights: full dynamic `A134C001` (`IntelSetup=0x17EC`) + IA/CLR undervolt + native ReBAR + hidden OC/Memory menus unhidden
 
 **X99-2D3 V1.02** — [`X99-2D3/`](X99-2D3/README.md), image `2D3ZH.ROM`
 - Board: ANGXUN X99-2D3 V1.02
+- Download: [8MB image][2D3-8M] · [16MB image][2D3-16M] · [Flash Kit][2D3-KIT] (⚠️ untested on real hardware)
 - Base: stock `X92D3006.bin` (V1.02 TPM, 2026-07-08); E5 v4 microcode kept at `0x0B000038`
 - ReBAR: stock native `PciBus` (no tool)
 - Highlights: full bilingual UI + 16px bitmap font (0 missing glyphs) + `A134C001` (`IntelSetup=0x17EC`) + hidden OC/Memory menus unhidden
