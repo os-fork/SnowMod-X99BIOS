@@ -1,0 +1,49 @@
+name: Build and Upload Flash Kits
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  upload-flash-kits:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Package and upload complete flash kits
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+
+          package_and_upload() {
+            local tag="$1"
+            local dir="$2"
+            local zip_name="$3"
+
+            local stage="/tmp/stage_${tag}"
+            rm -rf "$stage"
+            mkdir -p "$stage"
+
+            find "$dir" -maxdepth 1 -type f -exec cp {} "$stage/" \;
+
+            python3 - "$stage" << 'PY'
+          import pathlib, sys
+          stage = pathlib.Path(sys.argv[1])
+          for p in list(stage.glob("*.bat")) + list(stage.glob("fparts.txt")):
+              data = p.read_bytes().replace(b"\r\n", b"\n").replace(b"\n", b"\r\n")
+              p.write_bytes(data)
+          PY
+
+            (cd "$stage" && zip -9 "/tmp/${zip_name}" *)
+            gh release upload "$tag" "/tmp/${zip_name}" --clobber
+          }
+
+          package_and_upload "X99-TF-V3R-ReBAR-Native" "X99-TF-V3.0-ReBAR-Native" "X99-TF-V3R-flash-kit.zip"
+          package_and_upload "X99-DD31-V1.1" "X99-DD31" "X99-DD31-flash-kit.zip"
+          package_and_upload "X99-PF7-2021.06" "X99-PF7" "X99-PF7-flash-kit.zip"
+          package_and_upload "X99-TF-V3.0-JX" "V3.0" "X99-TF-V3.0-flash-kit.zip"
+          package_and_upload "X99-XD3-V2.11" "X99-XD3" "X99-XD3-flash-kit.zip"
