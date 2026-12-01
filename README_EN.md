@@ -14,16 +14,16 @@ This repository provides standalone modded BIOS flash kits for **HUANANZHI X99-T
 
 | Kit | Target board | ReBAR | Tested | Download |
 |:--|:--|:--|:--|:--|
-| ⭐ **[V3R](Huananzhi-X99-TF-V3.0-ReBAR-Native/README_EN.md)** | HUANANZHI X99-TF V3.0 (community-compatible with V1/V2; NO V6) | Native (no tool) | ✅ Hardware-verified | [Flash Kit][V3R-KIT] |
-| **[V3.0](Huananzhi-X99-TF-V3.0/README_EN.md)** | HUANANZHI X99-TF V3.0 (community-compatible with V1/V2; NO V6) | ReBarDxe + tool | ✅ Hardware-verified | [Flash Kit][V30-KIT] |
-| **[X99-T8](Huananzhi-X99-T8-V6.0/README.md)** | HUANANZHI X99-T8 GAMING V6.0 | Native (no tool) | ⚠️ Untested | [Flash Kit][T8-KIT] |
-| **[X99-XD3](Angxun-X99-XD3/README.md)** | ANGXUN X99-XD3 | Native (no tool) | ✅ Community-tested | [Flash Kit][XD3-KIT] |
-| **[X99-2D3](Angxun-X99-2D3-V1.02/README.md)** | ANGXUN X99-2D3 V1.02 | Native (no tool) | ⚠️ Untested | [Flash Kit][2D3-KIT] |
-| **[X99-DD31](Angxun-X99-DD31-V1.1/README.md)** | ANGXUN X99-DD31 V1.1 | Native (no tool) | ✅ Community-tested | [Flash Kit][DD31-KIT] |
-| **[X99-PF7](HSGM-X99-PF7/README.md)** | HSGM X99-PF7 | ReBarDxe + tool | ✅ Community-tested | [Flash Kit][PF7-KIT] |
+| ⭐ **[Huananzhi-X99-TF-V3.0-ReBAR-Native](Huananzhi-X99-TF-V3.0-ReBAR-Native/README_EN.md)** | HUANANZHI X99-TF V3.0 (`V3R`, community-compatible with V1/V2; NO V6) | Native (no tool) | ✅ Hardware-verified | [Flash Kit][V3R-KIT] |
+| **[Huananzhi-X99-TF-V3.0](Huananzhi-X99-TF-V3.0/README_EN.md)** | HUANANZHI X99-TF V3.0 (community-compatible with V1/V2; NO V6) | ReBarDxe + tool | ✅ Hardware-verified | [Flash Kit][V30-KIT] |
+| **[Huananzhi-X99-T8-V6.0](Huananzhi-X99-T8-V6.0/README.md)** | HUANANZHI X99-T8 GAMING V6.0 | Native (no tool) | ⚠️ Untested | [Flash Kit][T8-KIT] |
+| **[Angxun-X99-XD3](Angxun-X99-XD3/README.md)** | ANGXUN X99-XD3 | Native (no tool) | ✅ Community-tested | [Flash Kit][XD3-KIT] |
+| **[Angxun-X99-2D3-V1.02](Angxun-X99-2D3-V1.02/README.md)** | ANGXUN X99-2D3 V1.02 | Native (no tool) | ⚠️ Untested | [Flash Kit][2D3-KIT] |
+| **[Angxun-X99-DD31-V1.1](Angxun-X99-DD31-V1.1/README.md)** | ANGXUN X99-DD31 V1.1 | Native (no tool) | ✅ Community-tested | [Flash Kit][DD31-KIT] |
+| **[HSGM-X99-PF7](HSGM-X99-PF7/README.md)** | HSGM X99-PF7 | ReBarDxe + tool | ✅ Community-tested | [Flash Kit][PF7-KIT] |
 | **[Jingyue-X99M-PLUS-D4-V5.X](Jingyue-X99M-PLUS-D4-V5.X/README.md)** | JGINYUE X99M-PLUS D4 V5.X | Native (no tool) | ⚠️ Untested | [Flash Kit][X99M-KIT] |
-| **[X99-8D3/2.5G](Jingyue-X99-8D3-2.5G/README.md)** | JGINYUE X99-8D3/2.5G Dual-Socket | Native (no tool) | ⚠️ Untested | [Flash Kit][8D3-KIT] |
-| **[X99-D4M4](Envinda-X99D4M4/README.md)** | Envinda X99D4M4 (`ZX-X99D4M4 V1.13`) | Native (no tool) | ⚠️ Untested | [Flash Kit][D4M4-KIT] |
+| **[Jingyue-X99-8D3-2.5G](Jingyue-X99-8D3-2.5G/README.md)** | JGINYUE X99-8D3/2.5G Dual-Socket | Native (no tool) | ⚠️ Untested | [Flash Kit][8D3-KIT] |
+| **[Envinda-X99D4M4](Envinda-X99D4M4/README.md)** | Envinda X99D4M4 (`ZX-X99D4M4 V1.13`) | Native (no tool) | ⚠️ Untested | [Flash Kit][D4M4-KIT] |
 
 > **One-click flashing**: Download the matching **`*-flash-kit.zip` (complete flash kit, already bundling both 16MB `.ROM` and 8MB `_8M.bin` images, FPT tools, 16MB/8MB flash scripts, and docs)**, extract it, and run the matching `*_BIOS_ONLY.bat` (recommended, 8MB BIOS region only) or `*_FULL.bat` / `FLASH_WINDOWS.bat` (full 16MB) as Administrator — no separate image download required.
 
@@ -63,65 +63,65 @@ This repository provides standalone modded BIOS flash kits for **HUANANZHI X99-T
 
 ### Kit details
 
-**⭐ V3R** — [`Huananzhi-X99-TF-V3.0-ReBAR-Native/`](Huananzhi-X99-TF-V3.0-ReBAR-Native/README_EN.md), images `TFZH_V3R.ROM` / `TFZH_V3R_8M.bin`
+**⭐ Huananzhi-X99-TF-V3.0-ReBAR-Native** (`V3R`) — [`Huananzhi-X99-TF-V3.0-ReBAR-Native/`](Huananzhi-X99-TF-V3.0-ReBAR-Native/README_EN.md), images `TFZH_V3R.ROM` / `TFZH_V3R_8M.bin`
 - Board: HUANANZHI X99-TF V3.0
 - Base: `TFV30JX.bin` + `PciBus` transplanted from stock `TFV60`; E5 v4 microcode kept at `0x0B000038`
 - ReBAR: native engine, active at boot; dedicated toggle under `Advanced → PCI Subsystem Settings`, no `ReBarState.exe`
 - Highlights: keeps V3.0's UNDI LAN / NVMe / NCT5532D fan-and-temperature stack and syncs V6.0's PCIe L1/ASPM and memory stability defaults
 
-**V3.0** — [`Huananzhi-X99-TF-V3.0/`](Huananzhi-X99-TF-V3.0/README_EN.md), images `TFZH.ROM` / `TFZH_8M.bin`
+**Huananzhi-X99-TF-V3.0** — [`Huananzhi-X99-TF-V3.0/`](Huananzhi-X99-TF-V3.0/README_EN.md), images `TFZH.ROM` / `TFZH_8M.bin`
 - Board: HUANANZHI X99-TF V3.0
 - Base: stock `TFV30JX.bin` (2022-09-16, same-generation base); E5 v4 microcode kept at `0x0B000038`
 - ReBAR: `ReBarDxe` + `ReBarState.exe` (re-run the tool after clearing CMOS)
 - Status: long-term stability verified; Bilibili feedback reports HUANANZHI X99-8M boots this BIOS fine
 
-**X99-T8** — [`Huananzhi-X99-T8-V6.0/`](Huananzhi-X99-T8-V6.0/README.md), images `T8ZH_V60.ROM` / `T8ZH_V60_8M.bin`
+**Huananzhi-X99-T8-V6.0** — [`Huananzhi-X99-T8-V6.0/`](Huananzhi-X99-T8-V6.0/README.md), images `T8ZH_V60.ROM` / `T8ZH_V60_8M.bin`
 - Board: HUANANZHI X99-T8 GAMING V6.0
 - Download: [8MB image][T8-8M] · [16MB image][T8-16M] · [Flash Kit][T8-KIT] (⚠️ untested on real hardware)
 - Base: stock `T8V60.bin` (2026-04-17); E5 v4 microcode kept at `0x0B00002E`
 - ReBAR: stock native `PciBus` (no tool)
 - Highlights: X99-T8 V6.0 specific kit, ships the updated `fparts.txt`, keeps stock `X99-T8` DMI, hidden OC/Memory menus unhidden
 
-**X99-XD3** — [`Angxun-X99-XD3/`](Angxun-X99-XD3/README.md), image `XD3ZH.ROM`
+**Angxun-X99-XD3** — [`Angxun-X99-XD3/`](Angxun-X99-XD3/README.md), images `XD3ZH.ROM` / `XD3ZH_8M.bin`
 - Board: ANGXUN X99-XD3
 - Base: localized `X9XD3003_ZH_16M.bin` (V2.11); E5 v4 microcode kept at `0x0B000038`
 - ReBAR: stock native `PciBus` (no tool)
 - Highlights: full dynamic `A134C001` (`IntelSetup=0x17EC`) + IA/CLR undervolt + native ReBAR + hidden OC/Memory menus unhidden
 
-**X99-2D3 V1.02** — [`Angxun-X99-2D3-V1.02/`](Angxun-X99-2D3-V1.02/README.md), image `2D3ZH.ROM`
+**Angxun-X99-2D3-V1.02** — [`Angxun-X99-2D3-V1.02/`](Angxun-X99-2D3-V1.02/README.md), images `2D3ZH.ROM` / `2D3ZH_8M.bin`
 - Board: ANGXUN X99-2D3 V1.02
 - Download: [8MB image][2D3-8M] · [16MB image][2D3-16M] · [Flash Kit][2D3-KIT] (⚠️ untested on real hardware)
 - Base: stock `X92D3006.bin` (V1.02 TPM, 2026-07-08); E5 v4 microcode kept at `0x0B000038`
 - ReBAR: stock native `PciBus` (no tool)
 - Highlights: full bilingual UI + 16px bitmap font (0 missing glyphs) + `A134C001` (`IntelSetup=0x17EC`) + hidden OC/Memory menus unhidden
 
-**X99-DD31 V1.1** — [`Angxun-X99-DD31-V1.1/`](Angxun-X99-DD31-V1.1/README.md), image `DD31ZH.ROM`
+**Angxun-X99-DD31-V1.1** — [`Angxun-X99-DD31-V1.1/`](Angxun-X99-DD31-V1.1/README.md), images `DD31ZH.ROM` / `DD31ZH_8M.bin`
 - Board: ANGXUN X99-DD31 V1.1
 - Base: stock `X9D31005.bin` (V1.1, 2026-01-23); E5 v4 microcode kept at `0x0B000038`
 - ReBAR: stock native `PciBus` (no tool)
 - Highlights: full bilingual UI + 16px bitmap font (0 missing glyphs) + `A134C001` & `Dd31MpAll` dual-socket dynamic turbo/undervolt (`IntelSetup=0x17EC`; community dual E5-2696 v3 with 3 cores disabled & -70 mV verified at all-core ~3.6 GHz on both sockets in Proxmox VE) + hidden OC/Memory menus unhidden
 
-**X99-PF7** — [`HSGM-X99-PF7/`](HSGM-X99-PF7/README.md), image `PF7ZH.ROM`
+**HSGM-X99-PF7** — [`HSGM-X99-PF7/`](HSGM-X99-PF7/README.md), images `PF7ZH.ROM` / `PF7ZH_8M.bin`
 - Board: HSGM X99-PF7
 - Base: localized `火神革命X99_PF7_ZH_16M.rom` (2021-06-28); E5 v4 microcode kept at `0x0B000038`
 - ReBAR: `ReBarDxe` + `ReBarState.exe` (re-run the tool after clearing CMOS)
 - Highlights: TF V3.0-style mod set (`A134C001` dynamic turbo + IA/CLR undervolt + ReBAR)
 
-**X99M-PLUS D4 V5.X** — [`Jingyue-X99M-PLUS-D4-V5.X/`](Jingyue-X99M-PLUS-D4-V5.X/README.md), images `X99MZH.ROM` / `X99MZH_8M.bin`
+**Jingyue-X99M-PLUS-D4-V5.X** — [`Jingyue-X99M-PLUS-D4-V5.X/`](Jingyue-X99M-PLUS-D4-V5.X/README.md), images `X99MZH.ROM` / `X99MZH_8M.bin`
 - Board: JGINYUE X99M-PLUS D4 V5.X
 - Download: [8MB image][X99M-8M] · [16MB image][X99M-16M] · [Flash Kit][X99M-KIT] (⚠️ untested on real hardware)
 - Base: stock `JGINYUE_X99M.bin` from the official 2024-06-14 package (`$FID = X9MP2014`, microcode/FIT cleanup synced from `JX_BIOS.bin`); E5 v4 microcode kept at `0x0B000038`
 - ReBAR: stock native `PciBus` (no tool)
 - Highlights: full bilingual UI + 16px bitmap font (0 missing glyphs) + `A134C001` (`IntelSetup=0x17CB`) replacing fixed -30 mV driver + hidden OC/Memory menus unhidden + ASPM/L1 disabled by default
 
-**X99-8D3/2.5G** — [`Jingyue-X99-8D3-2.5G/`](Jingyue-X99-8D3-2.5G/README.md), images `8D3ZH.ROM` / `8D3ZH_8M.bin`
+**Jingyue-X99-8D3-2.5G** — [`Jingyue-X99-8D3-2.5G/`](Jingyue-X99-8D3-2.5G/README.md), images `8D3ZH.ROM` / `8D3ZH_8M.bin`
 - Board: JGINYUE X99-8D3/2.5G Dual-Socket
 - Download: [8MB image][8D3-8M] · [16MB image][8D3-16M] · [Flash Kit][8D3-KIT] (⚠️ untested on real hardware)
 - Base: stock `J9984301.bin` (2024-09-20); `0x306F2` microcode removed with FIT updated, E5 v4 `0x406F1 rev 0x0B00002E` preserved
 - ReBAR: stock native `PciBus` (no tool)
 - Highlights: full bilingual UI + SimSun 16px bitmap font (0 missing glyphs) + `A134C001` & `J8d3MpAll` dual-socket dynamic turbo/undervolt (`IntelSetup=0x17C5`) + hidden OC/Memory menus unhidden
 
-**X99-D4M4** — [`Envinda-X99D4M4/`](Envinda-X99D4M4/README.md), images `D4M4ZH.ROM` / `D4M4ZH_8M.bin`
+**Envinda-X99D4M4** — [`Envinda-X99D4M4/`](Envinda-X99D4M4/README.md), images `D4M4ZH.ROM` / `D4M4ZH_8M.bin`
 - Board: Envinda X99D4M4 (`ZX-X99D4M4 V1.13` / `X99M4004`)
 - Download: [8MB image][D4M4-8M] · [16MB image][D4M4-16M] · [Flash Kit][D4M4-KIT] (⚠️ untested on real hardware)
 - Base: stock `X99D4M4.ROM` (2023-10-30); `0x306F2 rev 0x43` microcode removed, E5 v4 `0x406F1 rev 0x0B000036` preserved

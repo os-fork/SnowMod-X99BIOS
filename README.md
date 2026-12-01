@@ -14,16 +14,16 @@
 
 | 版本                                              | 适用主板                     | ReBAR         | 验证       | 下载                                   |
 | :---------------------------------------------- | :----------------------- | :------------ | :------- | :----------------------------------- |
-| ⭐ **[V3R](Huananzhi-X99-TF-V3.0-ReBAR-Native/README.md)** | 华南金牌 X99-TF V3.0（社区反馈兼容 V1/V2，禁刷 V6） | 原生（免工具） | ✅ 已实机验证 | [完整刷写套件][V3R-KIT] |
-| **[V3.0](Huananzhi-X99-TF-V3.0/README.md)** | 华南金牌 X99-TF V3.0（社区反馈兼容 V1/V2，禁刷 V6） | ReBarDxe + 工具 | ✅ 已实机验证 | [完整刷写套件][V30-KIT] |
-| **[X99-T8](Huananzhi-X99-T8-V6.0/README.md)** | 华南金牌 X99-T8 GAMING V6.0    | 原生（免工具）       | ⚠️ 未实机测试 | [完整刷写套件][T8-KIT]               |
-| **[X99-XD3](Angxun-X99-XD3/README.md)**         | 昂迅 X99-XD3                | 原生（免工具）       | ✅ 社区已实测  | [完整刷写套件][XD3-KIT] |
-| **[X99-2D3](Angxun-X99-2D3-V1.02/README.md)**   | 昂迅 X99-2D3 V1.02          | 原生（免工具）       | ⚠️ 未实机测试 | [完整刷写套件][2D3-KIT]              |
-| **[X99-DD31](Angxun-X99-DD31-V1.1/README.md)**  | 昂迅 X99-DD31 V1.1          | 原生（免工具）       | ✅ 社区已实测  | [完整刷写套件][DD31-KIT] |
-| **[X99-PF7](HSGM-X99-PF7/README.md)**           | 火神革命 X99-PF7             | ReBarDxe + 工具 | ✅ 社区已实测  | [完整刷写套件][PF7-KIT] |
+| ⭐ **[Huananzhi-X99-TF-V3.0-ReBAR-Native](Huananzhi-X99-TF-V3.0-ReBAR-Native/README.md)** | 华南金牌 X99-TF V3.0（`V3R`，社区反馈兼容 V1/V2，禁刷 V6） | 原生（免工具） | ✅ 已实机验证 | [完整刷写套件][V3R-KIT] |
+| **[Huananzhi-X99-TF-V3.0](Huananzhi-X99-TF-V3.0/README.md)** | 华南金牌 X99-TF V3.0（社区反馈兼容 V1/V2，禁刷 V6） | ReBarDxe + 工具 | ✅ 已实机验证 | [完整刷写套件][V30-KIT] |
+| **[Huananzhi-X99-T8-V6.0](Huananzhi-X99-T8-V6.0/README.md)** | 华南金牌 X99-T8 GAMING V6.0    | 原生（免工具）       | ⚠️ 未实机测试 | [完整刷写套件][T8-KIT]               |
+| **[Angxun-X99-XD3](Angxun-X99-XD3/README.md)**         | 昂迅 X99-XD3                | 原生（免工具）       | ✅ 社区已实测  | [完整刷写套件][XD3-KIT] |
+| **[Angxun-X99-2D3-V1.02](Angxun-X99-2D3-V1.02/README.md)**   | 昂迅 X99-2D3 V1.02          | 原生（免工具）       | ⚠️ 未实机测试 | [完整刷写套件][2D3-KIT]              |
+| **[Angxun-X99-DD31-V1.1](Angxun-X99-DD31-V1.1/README.md)**  | 昂迅 X99-DD31 V1.1          | 原生（免工具）       | ✅ 社区已实测  | [完整刷写套件][DD31-KIT] |
+| **[HSGM-X99-PF7](HSGM-X99-PF7/README.md)**           | 火神革命 X99-PF7             | ReBarDxe + 工具 | ✅ 社区已实测  | [完整刷写套件][PF7-KIT] |
 | **[Jingyue-X99M-PLUS-D4-V5.X](Jingyue-X99M-PLUS-D4-V5.X/README.md)** | 精粤 X99M-PLUS D4 V5.X     | 原生（免工具）       | ⚠️ 未实机测试 | [完整刷写套件][X99M-KIT]               |
-| **[X99-8D3/2.5G](Jingyue-X99-8D3-2.5G/README.md)** | 精粤 X99-8D3/2.5G 双路        | 原生（免工具）       | ⚠️ 未实机测试 | [完整刷写套件][8D3-KIT]               |
-| **[X99-D4M4](Envinda-X99D4M4/README.md)**              | 科脑 X99D4M4 (`ZX-X99D4M4 V1.13`) | 原生（免工具） | ⚠️ 未实机测试 | [完整刷写套件][D4M4-KIT]               |
+| **[Jingyue-X99-8D3-2.5G](Jingyue-X99-8D3-2.5G/README.md)** | 精粤 X99-8D3/2.5G 双路        | 原生（免工具）       | ⚠️ 未实机测试 | [完整刷写套件][8D3-KIT]               |
+| **[Envinda-X99D4M4](Envinda-X99D4M4/README.md)**              | 科脑 X99D4M4 (`ZX-X99D4M4 V1.13`) | 原生（免工具） | ⚠️ 未实机测试 | [完整刷写套件][D4M4-KIT]               |
 
 > **一键刷写说明**：直接下载对应型号的 **`*-flash-kit.zip`（全套刷写套件，已内置 16MB `.ROM` 与 8MB `_8M.bin` 固件、FPT 刷写工具、16MB/8MB 刷写脚本与说明）**，解压后以管理员身份运行对应 `*_BIOS_ONLY.bat`（仅刷 8MB BIOS 区，推荐）或 `*_FULL.bat` / `FLASH_WINDOWS.bat`（整片 16MB）即可一键刷写，无需单独下载镜像。
 
@@ -63,70 +63,70 @@
 
 ### 各版本要点
 
-**⭐ V3R** — [`Huananzhi-X99-TF-V3.0-ReBAR-Native/`](Huananzhi-X99-TF-V3.0-ReBAR-Native/README.md)，镜像 `TFZH_V3R.ROM` / `TFZH_V3R_8M.bin`
+**⭐ Huananzhi-X99-TF-V3.0-ReBAR-Native**（`V3R`）— [`Huananzhi-X99-TF-V3.0-ReBAR-Native/`](Huananzhi-X99-TF-V3.0-ReBAR-Native/README.md)，镜像 `TFZH_V3R.ROM` / `TFZH_V3R_8M.bin`
 - 主板：华南金牌 X99-TF V3.0
 - 下载：[8MB 镜像][V3R-8M] · [16MB 镜像][V3R-16M] · [完整刷写套件（一键刷写）][V3R-KIT]
 - 基底：`TFV30JX.bin` + 移植官方 `TFV60` 的 `PciBus`；E5 v4 微码保留 `0x0B000038`
 - ReBAR：原生引擎，开机自动生效；`高级 → PCI 子系统设置` 内有独立开关，免 `ReBarState.exe`
 - 亮点：完整保留 V3.0 网卡 / NVMe / NCT5532D 风扇温度监控，并同步 V6.0 的 PCIe L1/ASPM 与内存稳定性默认项
 
-**V3.0** — [`Huananzhi-X99-TF-V3.0/`](Huananzhi-X99-TF-V3.0/README.md)，镜像 `TFZH.ROM` / `TFZH_8M.bin`
+**Huananzhi-X99-TF-V3.0** — [`Huananzhi-X99-TF-V3.0/`](Huananzhi-X99-TF-V3.0/README.md)，镜像 `TFZH.ROM` / `TFZH_8M.bin`
 - 主板：华南金牌 X99-TF V3.0
 - 下载：[8MB 镜像][V30-8M] · [16MB 镜像][V30-16M] · [完整刷写套件（一键刷写）][V30-KIT]
 - 基底：官方 `TFV30JX.bin`（2022-09-16）原代基底；E5 v4 微码保留 `0x0B000038`
 - ReBAR：`ReBarDxe` + `ReBarState.exe`（清 CMOS 后需重新运行工具）
 - 状态：长期稳定验证；B站网友反馈华南 X99-8M 刷入此 BIOS 正常
 
-**X99-T8** — [`Huananzhi-X99-T8-V6.0/`](Huananzhi-X99-T8-V6.0/README.md)，镜像 `T8ZH_V60.ROM` / `T8ZH_V60_8M.bin`
+**Huananzhi-X99-T8-V6.0** — [`Huananzhi-X99-T8-V6.0/`](Huananzhi-X99-T8-V6.0/README.md)，镜像 `T8ZH_V60.ROM` / `T8ZH_V60_8M.bin`
 - 主板：华南金牌 X99-T8 GAMING V6.0
 - 下载：[8MB 镜像][T8-8M] · [16MB 镜像][T8-16M] · [完整刷写套件（一键刷写）][T8-KIT]（⚠️ 暂未实机测试）
 - 基底：官方 `T8V60.bin`（2026-04-17）；E5 v4 微码保留 `0x0B00002E`
 - ReBAR：官方原生 `PciBus`（免工具）
 - 亮点：X99-T8 V6.0 专属魔改套件，随附新版 `fparts.txt`；原厂 `X99-T8` DMI 保留；解锁隐藏超频/降压与内存菜单
 
-**X99-XD3** — [`Angxun-X99-XD3/`](Angxun-X99-XD3/README.md)，镜像 `XD3ZH.ROM`
+**Angxun-X99-XD3** — [`Angxun-X99-XD3/`](Angxun-X99-XD3/README.md)，镜像 `XD3ZH.ROM` / `XD3ZH_8M.bin`
 - 主板：昂迅 X99-XD3
 - 下载：[8MB 镜像][XD3-8M] · [16MB 镜像][XD3-16M] · [完整刷写套件（一键刷写）][XD3-KIT]
 - 基底：汉化底包 `X9XD3003_ZH_16M.bin`（V2.11）；E5 v4 微码保留 `0x0B000038`
 - ReBAR：官方原生 `PciBus`（免工具）
 - 亮点：全动态 `A134C001`（`IntelSetup=0x17EC`）+ IA/CLR 独立调压 + 原生 ReBAR + 解锁隐藏超频/降压与内存菜单
 
-**X99-2D3 V1.02** — [`Angxun-X99-2D3-V1.02/`](Angxun-X99-2D3-V1.02/README.md)，镜像 `2D3ZH.ROM`
+**Angxun-X99-2D3-V1.02** — [`Angxun-X99-2D3-V1.02/`](Angxun-X99-2D3-V1.02/README.md)，镜像 `2D3ZH.ROM` / `2D3ZH_8M.bin`
 - 主板：昂迅 X99-2D3 V1.02
 - 下载：[8MB 镜像][2D3-8M] · [16MB 镜像][2D3-16M] · [完整刷写套件（一键刷写）][2D3-KIT]（⚠️ 暂未实机测试）
 - 基底：官方 `X92D3006.bin`（V1.02 TPM，2026-07-08）；E5 v4 微码保留 `0x0B000038`
 - ReBAR：官方原生 `PciBus`（免工具）
 - 亮点：全量双语 + 16px 点阵 0 缺字 + `A134C001`（`IntelSetup=0x17EC`）+ 解锁隐藏超频/内存菜单
 
-**X99-DD31 V1.1** — [`Angxun-X99-DD31-V1.1/`](Angxun-X99-DD31-V1.1/README.md)，镜像 `DD31ZH.ROM`
+**Angxun-X99-DD31-V1.1** — [`Angxun-X99-DD31-V1.1/`](Angxun-X99-DD31-V1.1/README.md)，镜像 `DD31ZH.ROM` / `DD31ZH_8M.bin`
 - 主板：昂迅 X99-DD31 V1.1
 - 下载：[8MB 镜像][DD31-8M] · [16MB 镜像][DD31-16M] · [完整刷写套件（一键刷写）][DD31-KIT]
 - 基底：官方 `X9D31005.bin`（V1.1 高跑分互刷，2026-01-23）；E5 v4 微码保留 `0x0B000038`
 - ReBAR：官方原生 `PciBus`（免工具）
 - 亮点：全量双语 + 16px 点阵 0 缺字 + `A134C001` & `Dd31MpAll` 双路全动态鸡血/负压（`IntelSetup=0x17EC`，社区双路 E5-2696 v3 关三核/-70 mV 实测 PVE 双路全核 3.6 GHz 正常）+ 解锁隐藏超频/内存菜单
 
-**X99-PF7** — [`HSGM-X99-PF7/`](HSGM-X99-PF7/README.md)，镜像 `PF7ZH.ROM`
+**HSGM-X99-PF7** — [`HSGM-X99-PF7/`](HSGM-X99-PF7/README.md)，镜像 `PF7ZH.ROM` / `PF7ZH_8M.bin`
 - 下载：[8MB 镜像][PF7-8M] · [16MB 镜像][PF7-16M] · [完整刷写套件（一键刷写）][PF7-KIT]
 - 主板：火神革命 X99-PF7
 - 基底：汉化底包 `火神革命X99_PF7_ZH_16M.rom`（2021-06-28）；E5 v4 微码保留 `0x0B000038`
 - ReBAR：`ReBarDxe` + `ReBarState.exe`（清 CMOS 后需重新运行工具）
 - 亮点：按 TF V3.0 体系集成 `A134C001` 全动态鸡血 + IA/CLR 独立调压 + ReBAR
 
-**X99M-PLUS D4 V5.X** — [`Jingyue-X99M-PLUS-D4-V5.X/`](Jingyue-X99M-PLUS-D4-V5.X/README.md)，镜像 `X99MZH.ROM` / `X99MZH_8M.bin`
+**Jingyue-X99M-PLUS-D4-V5.X** — [`Jingyue-X99M-PLUS-D4-V5.X/`](Jingyue-X99M-PLUS-D4-V5.X/README.md)，镜像 `X99MZH.ROM` / `X99MZH_8M.bin`
 - 主板：精粤 X99M-PLUS D4 V5.X
 - 下载：[8MB 镜像][X99M-8M] · [16MB 镜像][X99M-16M] · [完整刷写套件（一键刷写）][X99M-KIT]（⚠️ 暂未实机测试）
 - 基底：官网 2024-06-14 版套件原厂 `JGINYUE_X99M.bin`（`$FID = X9MP2014`，同步 `JX_BIOS.bin` 微码清理）；E5 v4 微码保留 `0x0B000038`
 - ReBAR：官方原生 `PciBus`（免工具）
 - 亮点：全量双语 + 16px 点阵 0 缺字 + `A134C001`（`IntelSetup=0x17CB`）替换原固定 -30 mV 驱动 + 解锁隐藏超频/内存菜单 + 默认关闭 ASPM / L1
 
-**X99-8D3/2.5G** — [`Jingyue-X99-8D3-2.5G/`](Jingyue-X99-8D3-2.5G/README.md)，镜像 `8D3ZH.ROM` / `8D3ZH_8M.bin`
+**Jingyue-X99-8D3-2.5G** — [`Jingyue-X99-8D3-2.5G/`](Jingyue-X99-8D3-2.5G/README.md)，镜像 `8D3ZH.ROM` / `8D3ZH_8M.bin`
 - 主板：精粤 X99-8D3/2.5G 双路
 - 下载：[8MB 镜像][8D3-8M] · [16MB 镜像][8D3-16M] · [完整刷写套件（一键刷写）][8D3-KIT]（⚠️ 暂未实机测试）
 - 基底：官方 `J9984301.bin`（2024-09-20）；E5 v4 微码保留 `0x0B00002E`，清理 `0x306F2` 微码并同步更新 FIT
 - ReBAR：官方原生 `PciBus`（免工具）
 - 亮点：全量双语 + SimSun 16px 点阵 0 缺字 + `A134C001` & `J8d3MpAll` 双路全动态鸡血/负压（`IntelSetup=0x17C5`）+ 解锁隐藏超频/内存菜单
 
-**X99-D4M4** — [`Envinda-X99D4M4/`](Envinda-X99D4M4/README.md)，镜像 `D4M4ZH.ROM` / `D4M4ZH_8M.bin`
+**Envinda-X99D4M4** — [`Envinda-X99D4M4/`](Envinda-X99D4M4/README.md)，镜像 `D4M4ZH.ROM` / `D4M4ZH_8M.bin`
 - 主板：科脑 X99D4M4（`ZX-X99D4M4 V1.13` / `X99M4004`）
 - 下载：[8MB 镜像][D4M4-8M] · [16MB 镜像][D4M4-16M] · [完整刷写套件（一键刷写）][D4M4-KIT]（⚠️ 暂未实机测试）
 - 基底：原厂 `X99D4M4.ROM`（2023-10-30）；清理 `0x306F2 rev 0x43` 微码，保留 `0x406F1 rev 0x0B000036`
