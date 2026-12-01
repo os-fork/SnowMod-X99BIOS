@@ -19,6 +19,8 @@ jobs:
         run: |
           set -euo pipefail
 
+          shopt -s nullglob
+
           package_and_upload() {
             local tag="$1"
             local dir="$2"
@@ -39,7 +41,7 @@ jobs:
           PY
 
             (cd "$stage" && zip -9 "/tmp/${zip_name}" *)
-            gh release upload "$tag" "/tmp/${zip_name}" --clobber
+            gh release upload "$tag" "/tmp/${zip_name}" "$dir"/*.ROM "$dir"/*_8M.bin --clobber
           }
 
           package_and_upload "X99-TF-V3R-ReBAR-Native" "X99-TF-V3.0-ReBAR-Native" "X99-TF-V3R-flash-kit.zip"
