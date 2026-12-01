@@ -5,7 +5,7 @@
 > **系列简称**：**Snow X99** ｜ **GitHub 仓库**：[snow930/SnowMod-X99BIOS](https://github.com/snow930/SnowMod-X99BIOS)  
 > English version: [README_EN.md](README_EN.md)　[![Latest Release](https://img.shields.io/github/v/release/snow930/SnowMod-X99BIOS?style=flat-square&label=release)](https://github.com/snow930/SnowMod-X99BIOS/releases/latest) [![Downloads](https://img.shields.io/github/downloads/snow930/SnowMod-X99BIOS/total?style=flat-square&label=downloads)](https://github.com/snow930/SnowMod-X99BIOS/releases) [![Last Commit](https://img.shields.io/github/last-commit/snow930/SnowMod-X99BIOS?style=flat-square&label=last%20commit)](https://github.com/snow930/SnowMod-X99BIOS/commits/main) [![Support Project](https://img.shields.io/badge/❤️%20支持项目-Afdian%20%2B%20WeChat-EA4AAA?style=flat-square)](docs/SUPPORT.md)
 
-**Snow X99**（仓库名：`SnowMod-X99BIOS`）是专为 Intel LGA2011-3（X99）平台打造的深度定制开源 BIOS 系列。基于各品牌原厂或汉化基底 BIOS 进行重构与调优，**免去手动外挂 EFI 鸡血驱动的繁琐流程**，刷入后即可直接在 BIOS 图形菜单中可视化调节核心/缓存负压与超频参数，提供开箱即用的双语定制固件与一键刷写套件。
+**Snow X99**（仓库名：`SnowMod-X99BIOS`）是专为 Intel LGA2011-3（X99）平台打造的深度定制开源 BIOS 系列。基于各品牌原厂 BIOS 进行重构与调优，**免去手动外挂 EFI 鸡血驱动的繁琐流程**，刷入后即可直接在 BIOS 图形菜单中可视化调节核心/缓存负压与超频参数，提供开箱即用的双语定制固件与一键刷写套件。
 
 ---
 
