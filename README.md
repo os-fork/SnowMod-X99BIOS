@@ -6,7 +6,7 @@
 > **⭐ 首选推荐：[`Huananzhi-X99-TF-V3.0-ReBAR-Native/`](Huananzhi-X99-TF-V3.0-ReBAR-Native/README.md)（`V3R`）—— 已在 HUANANZHI X99-TF V3.0 实机验证通过**
 > 刷入后 **开机自动开启 Resizable BAR**，无需再运行 `ReBarState.exe`；V3.0 的 Realtek UNDI 网卡、NVMe、NCT5532D 风扇/温度监控全部正常。X99-TF V3.0 用户请优先选择该版本。
 
-本仓库提供基于不同官方/汉化基底深度定制的 **华南金牌 X99-TF / X99-T8、昂迅 X99-XD3 / X99-2D3 / X99-DD31、火神革命 X99-PF7、精粤 X99M-PLUS D4 V5.X / X99-8D3/2.5G / X99-TI D3 PLUS、科脑 X99D4M4** 双语/中文魔改 BIOS 刷写套件，分别位于独立目录。
+本仓库提供基于不同官方/汉化基底深度定制的 **华南金牌 X99-TF / X99-T8、昂迅 X99-XD3 / X99-2D3 / X99-DD31、火神革命 X99-PF7、精粤 X99M-PLUS D4 V5.X / X99-8D3/2.5G / X99-TI D3 PLUS、科脑 X99D4M4 / X99-EV3** 双语/中文魔改 BIOS 刷写套件，分别位于独立目录。
 
 > **命名约定**：本仓库所有 `V3.0` / `V3R` 等版本号均指**本仓库的汉化魔改版**，并非华南官方原版（官方原片仅在 [`Huananzhi-X99-TF-V3.0/bak/TFV30JX.bin`](Huananzhi-X99-TF-V3.0/bak/TFV30JX.bin) 作为回退备份）。其中 `V3R` = 本仓库 `V3.0` 魔改版（已集成汉化 / 鸡血 / 调压 / ReBAR）+ 移植 V6.0 **Native ReBAR**（R = ReBAR Native），对应目录 [`Huananzhi-X99-TF-V3.0-ReBAR-Native/`](Huananzhi-X99-TF-V3.0-ReBAR-Native/README.md)，镜像前缀统一为 `TFZH_V3R_*`，**并非“官方 V3.0 只加了 V6 ReBAR”**。
 
@@ -25,6 +25,7 @@
 | **[Jingyue-X99-8D3-2.5G](Jingyue-X99-8D3-2.5G/README.md)** | 精粤 X99-8D3/2.5G 双路主板    | 原生（免工具）       | ⚠️ 未实机测试 | [完整刷写套件][8D3-KIT]               |
 | **[Jingyue-X99-TI-D3-PLUS](Jingyue-X99-TI-D3-PLUS/README.md)** | 精粤 X99-TI D3 PLUS 主板 | 原生（免工具）       | ⚠️ 未实机测试 | [完整刷写套件][TID3-KIT]              |
 | **[Envinda-X99D4M4](Envinda-X99D4M4/README.md)**              | 科脑 X99D4M4 (`ZX-X99D4M4 V1.13`) 主板 | 原生（免工具） | ⚠️ 未实机测试 | [完整刷写套件][D4M4-KIT]               |
+| **[Envinda-X99-EV3](Envinda-X99-EV3/README.md)**              | 科脑/PlexHD X99-EV3 (`ZX-99EV3 V1.51`) 主板 | 原生（免工具） | ⚠️ 未实机测试 | [完整刷写套件][EV3-KIT]               |
 
 > **一键刷写说明**：直接下载对应型号的 **`*-flash-kit.zip`（全套刷写套件，已内置 16MB `.ROM` 与 8MB `_8M.bin` 固件、FPT 刷写工具、16MB/8MB 刷写脚本与说明）**，解压后以管理员身份运行对应 `*_BIOS_ONLY.bat`（仅刷 8MB BIOS 区，推荐）或 `*_FULL.bat` / `FLASH_WINDOWS.bat`（整片 16MB）即可一键刷写，无需单独下载镜像。
 
@@ -64,6 +65,9 @@
 [D4M4-8M]: https://github.com/snow930/X99-Bilingual-Modded-BIOS/releases/download/X99-D4M4-V1.13/D4M4ZH_8M.bin
 [D4M4-16M]: https://github.com/snow930/X99-Bilingual-Modded-BIOS/releases/download/X99-D4M4-V1.13/D4M4ZH.ROM
 [D4M4-KIT]: https://github.com/snow930/X99-Bilingual-Modded-BIOS/releases/download/X99-D4M4-V1.13/X99-D4M4-flash-kit.zip
+[EV3-8M]: https://github.com/snow930/X99-Bilingual-Modded-BIOS/releases/download/X99-EV3-V1.51/EV3ZH_8M.bin
+[EV3-16M]: https://github.com/snow930/X99-Bilingual-Modded-BIOS/releases/download/X99-EV3-V1.51/EV3ZH.ROM
+[EV3-KIT]: https://github.com/snow930/X99-Bilingual-Modded-BIOS/releases/download/X99-EV3-V1.51/X99-EV3-flash-kit.zip
 
 ### 各版本要点
 
@@ -144,11 +148,18 @@
 - ReBAR：原厂原生 `PciBus` 开箱默认启用（免 `ReBarState.exe`）
 - 亮点：全量双语 + SimSun 16px 点阵 0 缺字 + `A134C001`（`IntelSetup=0x17CA`）全动态鸡血/降压 + 解锁 `OverClocking Feature`/`Page Policy`/`Memory Training`/`XE Ratio Limit` 及 `Memory Timings & Voltage Override`
 
+**Envinda-X99-EV3** — [`Envinda-X99-EV3/`](Envinda-X99-EV3/README.md)，镜像 `EV3ZH.ROM` / `EV3ZH_8M.bin`
+- 主板：科脑 / PlexHD X99-EV3（`ZX-99EV3 V1.51` / `A9EV3403`）主板
+- 下载：[8MB 镜像][EV3-8M] · [16MB 镜像][EV3-16M] · [完整刷写套件（一键刷写）][EV3-KIT]（⚠️ 暂未实机测试）
+- 基底：原厂 `ZX-99EV3_V1.51.rom`（2023-03-31）；清理 `0x306F2 rev 0x43` 微码（保留 `MPDT`），保留 `0x406F1 rev 0x0B000036`
+- ReBAR：移植 `TF_V3R` 原生 `PciBus`（联动 `Above 4G Decoding` 开箱自动启用，免 `ReBarState.exe`）
+- 亮点：全量双语 + SimSun 16px 点阵 0 缺字 + `A134C001`（`IntelSetup=0x17CA`）全动态鸡血/降压 + 解锁 `OverClocking Feature`/`Page Policy`/`Memory Training`/`XE Ratio Limit` 及 `Memory Timings & Voltage Override`
+
 ---
 
 > **X99-TF 批次兼容性说明（社区实践经验）**：按以往社区实机实践经验，华南金牌 **X99-TF V1.0 / V2.0 / V3.0** 属于同代兼容架构，**V1 / V2 主板均可刷入 V3.0（及基于 V3.0 的 `V3R`）BIOS**（强烈建议先备份原片并优先仅刷 8 MB BIOS 区）；但 **V1 / V2 / V3 均严禁刷入后期 `V6.0` 的 BIOS**（`V6.0` 同样不能刷 V3 BIOS），硬件设计不同会导致无法点亮或外设失灵。
 
-> **风险提示**：刷写 BIOS 存在风险，请务必在刷写前备份原片并核对主板具体型号（16 MB SPI Flash）。在 X99-TF V3.0（含同代 V1/V2）主板上体验 **`V3R`** 时，请优先使用 [`FLASH_WINDOWS_V3R_BIOS_ONLY.bat`](Huananzhi-X99-TF-V3.0-ReBAR-Native/FLASH_WINDOWS_V3R_BIOS_ONLY.bat) 仅刷 8 MB BIOS 区；在 X99-T8 V6.0 / X99-XD3 / X99-2D3 / X99-DD31 / 火神革命 X99 / 精粤 X99M-PLUS D4 / 精粤 X99-8D3/2.5G / 精粤 X99-TI D3 PLUS / 科脑 X99D4M4 主板上推荐优先使用对应目录下的 `*_BIOS_ONLY.bat`。
+> **风险提示**：刷写 BIOS 存在风险，请务必在刷写前备份原片并核对主板具体型号（16 MB SPI Flash）。在 X99-TF V3.0（含同代 V1/V2）主板上体验 **`V3R`** 时，请优先使用 [`FLASH_WINDOWS_V3R_BIOS_ONLY.bat`](Huananzhi-X99-TF-V3.0-ReBAR-Native/FLASH_WINDOWS_V3R_BIOS_ONLY.bat) 仅刷 8 MB BIOS 区；在 X99-T8 V6.0 / X99-XD3 / X99-2D3 / X99-DD31 / 火神革命 X99 / 精粤 X99M-PLUS D4 / 精粤 X99-8D3/2.5G / 精粤 X99-TI D3 PLUS / 科脑 X99D4M4 / 科脑 X99-EV3 主板上推荐优先使用对应目录下的 `*_BIOS_ONLY.bat`。
 
 
 ---
