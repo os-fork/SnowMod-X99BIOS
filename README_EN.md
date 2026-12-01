@@ -1,6 +1,6 @@
 # HUANANZHI X99-TF Bilingual Modded BIOS Flash Kits (`V3.0` / `V3R` / more boards)
 
-> 中文说明: [README.md](README.md)　[![Latest Release](https://img.shields.io/github/v/release/snow930/X99-TF-Bilingual-Modded-BIOS?style=flat-square&label=release)](https://github.com/snow930/X99-TF-Bilingual-Modded-BIOS/releases/latest) [![Downloads](https://img.shields.io/github/downloads/snow930/X99-TF-Bilingual-Modded-BIOS/total?style=flat-square&label=downloads)](https://github.com/snow930/X99-TF-Bilingual-Modded-BIOS/releases) [![Last Commit](https://img.shields.io/github/last-commit/snow930/X99-TF-Bilingual-Modded-BIOS?style=flat-square&label=last%20commit)](https://github.com/snow930/X99-TF-Bilingual-Modded-BIOS/commits/main)
+> 中文说明: [README.md](README.md)　[![Latest Release](https://img.shields.io/github/v/release/snow930/X99-Bilingual-Modded-BIOS?style=flat-square&label=release)](https://github.com/snow930/X99-Bilingual-Modded-BIOS/releases/latest) [![Downloads](https://img.shields.io/github/downloads/snow930/X99-Bilingual-Modded-BIOS/total?style=flat-square&label=downloads)](https://github.com/snow930/X99-Bilingual-Modded-BIOS/releases) [![Last Commit](https://img.shields.io/github/last-commit/snow930/X99-Bilingual-Modded-BIOS?style=flat-square&label=last%20commit)](https://github.com/snow930/X99-Bilingual-Modded-BIOS/commits/main)
 
 > [!NOTE]
 > **⭐ Top recommendation: [`X99-TF-V3.0-ReBAR-Native/`](X99-TF-V3.0-ReBAR-Native/README_EN.md) (`V3R`) — hardware-verified on a real HUANANZHI X99-TF V3.0 board**
@@ -27,21 +27,21 @@ This repository provides standalone modded BIOS flash kits for **HUANANZHI X99-T
 > **Test status legend**: `Hardware-verified` = flashed and validated by the author on real hardware; `Community-tested` = confirmed by Bilibili / community members on real hardware; `Untested` = no hardware feedback yet.
 
 <!-- Release download links -->
-[V3R-8M]: https://github.com/snow930/X99-TF-Bilingual-Modded-BIOS/releases/download/X99-TF-V3R-ReBAR-Native/TFZH_V3R_8M.bin
-[V3R-16M]: https://github.com/snow930/X99-TF-Bilingual-Modded-BIOS/releases/download/X99-TF-V3R-ReBAR-Native/TFZH_V3R.ROM
-[V3R-KIT]: https://github.com/snow930/X99-TF-Bilingual-Modded-BIOS/releases/download/X99-TF-V3R-ReBAR-Native/X99-TF-V3R-flash-kit.zip
-[V30-8M]: https://github.com/snow930/X99-TF-Bilingual-Modded-BIOS/releases/download/X99-TF-V3.0-JX/TFZH_8M.bin
-[V30-16M]: https://github.com/snow930/X99-TF-Bilingual-Modded-BIOS/releases/download/X99-TF-V3.0-JX/TFZH.ROM
-[V30-KIT]: https://github.com/snow930/X99-TF-Bilingual-Modded-BIOS/releases/download/X99-TF-V3.0-JX/X99-TF-V3.0-flash-kit.zip
-[XD3-8M]: https://github.com/snow930/X99-TF-Bilingual-Modded-BIOS/releases/download/X99-XD3-V2.11/XD3ZH_8M.bin
-[XD3-16M]: https://github.com/snow930/X99-TF-Bilingual-Modded-BIOS/releases/download/X99-XD3-V2.11/XD3ZH.ROM
-[XD3-KIT]: https://github.com/snow930/X99-TF-Bilingual-Modded-BIOS/releases/download/X99-XD3-V2.11/X99-XD3-flash-kit.zip
-[DD31-8M]: https://github.com/snow930/X99-TF-Bilingual-Modded-BIOS/releases/download/X99-DD31-V1.1/DD31ZH_8M.bin
-[DD31-16M]: https://github.com/snow930/X99-TF-Bilingual-Modded-BIOS/releases/download/X99-DD31-V1.1/DD31ZH.ROM
-[DD31-KIT]: https://github.com/snow930/X99-TF-Bilingual-Modded-BIOS/releases/download/X99-DD31-V1.1/X99-DD31-flash-kit.zip
-[PF7-8M]: https://github.com/snow930/X99-TF-Bilingual-Modded-BIOS/releases/download/X99-PF7-2021.06/PF7ZH_8M.bin
-[PF7-16M]: https://github.com/snow930/X99-TF-Bilingual-Modded-BIOS/releases/download/X99-PF7-2021.06/PF7ZH.ROM
-[PF7-KIT]: https://github.com/snow930/X99-TF-Bilingual-Modded-BIOS/releases/download/X99-PF7-2021.06/X99-PF7-flash-kit.zip
+[V3R-8M]: https://github.com/snow930/X99-Bilingual-Modded-BIOS/releases/download/X99-TF-V3R-ReBAR-Native/TFZH_V3R_8M.bin
+[V3R-16M]: https://github.com/snow930/X99-Bilingual-Modded-BIOS/releases/download/X99-TF-V3R-ReBAR-Native/TFZH_V3R.ROM
+[V3R-KIT]: https://github.com/snow930/X99-Bilingual-Modded-BIOS/releases/download/X99-TF-V3R-ReBAR-Native/X99-TF-V3R-flash-kit.zip
+[V30-8M]: https://github.com/snow930/X99-Bilingual-Modded-BIOS/releases/download/X99-TF-V3.0-JX/TFZH_8M.bin
+[V30-16M]: https://github.com/snow930/X99-Bilingual-Modded-BIOS/releases/download/X99-TF-V3.0-JX/TFZH.ROM
+[V30-KIT]: https://github.com/snow930/X99-Bilingual-Modded-BIOS/releases/download/X99-TF-V3.0-JX/X99-TF-V3.0-flash-kit.zip
+[XD3-8M]: https://github.com/snow930/X99-Bilingual-Modded-BIOS/releases/download/X99-XD3-V2.11/XD3ZH_8M.bin
+[XD3-16M]: https://github.com/snow930/X99-Bilingual-Modded-BIOS/releases/download/X99-XD3-V2.11/XD3ZH.ROM
+[XD3-KIT]: https://github.com/snow930/X99-Bilingual-Modded-BIOS/releases/download/X99-XD3-V2.11/X99-XD3-flash-kit.zip
+[DD31-8M]: https://github.com/snow930/X99-Bilingual-Modded-BIOS/releases/download/X99-DD31-V1.1/DD31ZH_8M.bin
+[DD31-16M]: https://github.com/snow930/X99-Bilingual-Modded-BIOS/releases/download/X99-DD31-V1.1/DD31ZH.ROM
+[DD31-KIT]: https://github.com/snow930/X99-Bilingual-Modded-BIOS/releases/download/X99-DD31-V1.1/X99-DD31-flash-kit.zip
+[PF7-8M]: https://github.com/snow930/X99-Bilingual-Modded-BIOS/releases/download/X99-PF7-2021.06/PF7ZH_8M.bin
+[PF7-16M]: https://github.com/snow930/X99-Bilingual-Modded-BIOS/releases/download/X99-PF7-2021.06/PF7ZH.ROM
+[PF7-KIT]: https://github.com/snow930/X99-Bilingual-Modded-BIOS/releases/download/X99-PF7-2021.06/X99-PF7-flash-kit.zip
 
 ### Kit details
 

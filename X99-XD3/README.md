@@ -28,7 +28,10 @@
    - `CPU C State = Enable`（`0x0069 = 1`）、`Package C State limit = C2 state`（`0x006C = 1`）、`CPU C3 report = Disable`（`0x006D = 0`）、`CPU C6 report = Disable`（`0x006E = 0`）
    - `Above 4G Decoding = Enabled`（`0x0048 = 1`）、`Re-Size BAR Support = Enabled`（`0x0049 = 1`）、`CSM Support = Disabled`（`0x0075 = 0`）
    - `ACPI Sleep State (S3) = Disabled`（`0x002A = 0`）
-6. **Windows 11 24H2 / 25H2 微软签名级微码安全旁路 (`WIN11_MCUPDATE_TOGGLE.bat`)**：
+6. **解锁隐藏超频与内存菜单（`Platform` IFR）**：
+   - 解除 Xeon E5 非 K 处理器下对 **`超频功能总开关`（`OverClocking Feature`，Form `0x03F0`）** 的 `SUPPRESS_IF` 隐藏限制（`OverclockingSupport == 0 → 0xFF`），确保至强处理器在 `Intel 平台设置` 下可直接进入核心/环形总线倍频与调压菜单；
+   - 同步解除 **`页面策略 / 内存训练`（`Page Policy / Memory Training`，Form `0x007D`）** 与 **`XE 倍频限制`（`XE Ratio Limit`，Form `0x0381`）** 的隐藏限制。
+7. **Windows 11 24H2 / 25H2 微软签名级微码安全旁路 (`WIN11_MCUPDATE_TOGGLE.bat`)**：
    - 原位使用微软原生 WHQL 签名的 `mcupdate_AuthenticAMD.dll` 占位替代 `mcupdate_GenuineIntel.dll`（自动双备份并恢复 `TrustedInstaller` 权限），避免直接删/改名导致的开机修复循环。
 
 ---
@@ -51,8 +54,8 @@ X99-XD3/
 
 | 文件 | 大小 (Bytes) | MD5 | SHA-256 |
 |---|---:|---|---|
-| **`XD3ZH_8M.bin`** | 8,388,608 | `3556ddcf03859daa419e256bf90a93be` | `a445ae6e33c1ed29d2c5fddc1436c67bb0f7cce774c4b002861fa24e2ab4d703` |
-| **`XD3ZH.ROM`** | 16,777,216 | `ee20a90535d0997d3438e3187bb8a143` | `e4ecdd8a02b5024928b886fc86c0e44661f80b5fc8144e746d8b5cc94c68fe8b` |
+| **`XD3ZH_8M.bin`** | 8,388,608 | `27d866b2e3a1a5d41540bfcfc457b873` | `390ca29ac1a5a588b6e13e026bde8fb81e743efd2010175d5003db1a70439127` |
+| **`XD3ZH.ROM`** | 16,777,216 | `856fc449abf87eb7bc725c5d8d644c81` | `4b2c65e106a0a6187fc528cd48d15bda9974b390df29fe425bd43d97c0f644e6` |
 | `bak/X9XD3003_ZH_16M.bin` | 16,777,216 | `3eae0638019b24f40311fcc36a4629c3` | `db1ed70886abff3ef781e964ddb2d4af69406cedefc78393a744fccbfbf3a0d5` |
 
 ---

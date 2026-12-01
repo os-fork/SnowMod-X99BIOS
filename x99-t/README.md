@@ -30,7 +30,10 @@
    - `Above 4G Decoding = Enabled`、`Re-Size BAR Support = Enabled`、`CSM Support = Disabled`
    - `ACPI Sleep State (S3) = Disabled`
    - 完整保留 V6.0 原厂新增特性：TPM 1.2 / 2.0 / TCM、SmartFan IV 温控、S5 RTC 定时开机、HDD Security、NVMe 信息页、`PCH DMI ASPM = Disabled` 与 `PCIe L1 Substates = Disabled`。
-7. **Windows 11 24H2 / 25H2 微软签名级微码安全旁路 (`WIN11_MCUPDATE_TOGGLE.bat`)**：
+7. **解锁隐藏超频与内存菜单（`Platform` IFR）**：
+   - 解除 Xeon E5 非 K 处理器下对 **`超频功能总开关`（`OverClocking Feature`，Form `0x03F0`）** 的 `SUPPRESS_IF` 隐藏限制（`OverclockingSupport == 0 → 0xFF`），确保至强处理器在 `Intel 平台设置` 下可直接进入核心/环形总线倍频与调压菜单；
+   - 同步解除 **`页面策略 / 内存训练`（`Page Policy / Memory Training`，Form `0x007D`）** 与 **`XE 倍频限制`（`XE Ratio Limit`，Form `0x0381`）** 的隐藏限制。
+8. **Windows 11 24H2 / 25H2 微软签名级微码安全旁路 (`WIN11_MCUPDATE_TOGGLE.bat`)**：
    - 原位使用微软原生 WHQL 签名的 `mcupdate_AuthenticAMD.dll` 占位替代 `mcupdate_GenuineIntel.dll`（自动双备份并恢复 `TrustedInstaller` 权限），避免直接删/改名导致的开机修复循环。
 
 ---
@@ -53,8 +56,8 @@ x99-t/
 
 | 文件 | 大小 (Bytes) | MD5 | SHA-256 |
 |---|---:|---|---|
-| **`T8ZH_V60_8M.bin`** | 8,388,608 | `6d385b39adaf7ee8aaa0aba9d38c7a0e` | `2b2c4ac51d7c5e4ff7de2fd3a662b8e333cfaf2d91bfc546921e7e254443dd08` |
-| **`T8ZH_V60.ROM`** | 16,777,216 | `40924d3a9b3a6ace9fb5ce5e5479b98f` | `f1435cef10f5224c08a593eec3365bed4e158357cbb889372dbac5c946dfbc65` |
+| **`T8ZH_V60_8M.bin`** | 8,388,608 | `e038489d191fbffe1566896d6b1198c2` | `0b9594ec0108935d9bc47ca784f2ea9ec6c9f2637013949fc3c4a91e43b99e31` |
+| **`T8ZH_V60.ROM`** | 16,777,216 | `d8083b8c77d030d911a141988066ec9a` | `d63bc48e0e0cb9e3cf4519496821f237d01690462f8457ffb868b575d9f67563` |
 | `bak/T8V60.bin` | 16,777,216 | `dc530df83a95d1a9346904db04e81ebe` | `756653ac9fecd13ac7c627966faaf79f7d618e14bad381532f0a5070deabad79` |
 
 ---
