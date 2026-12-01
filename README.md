@@ -44,7 +44,7 @@
 
 | 品牌 | 主板型号与说明（点击查看详情） | ReBAR 方案 | 验证状态 | 下载 |
 | :--- | :--- | :--- | :--- | :--- |
-| **华南金牌**<br>(Huananzhi) | ⭐ [**X99-TF V3.0**（V3R 原生版 · TF V1/V2/V3 推荐）](Huananzhi-X99-TF-V3.0-ReBAR-Native/README.md) | 原生（免工具） | ✅ 已实机验证 | [刷写套件][V3R-KIT] |
+| **华南金牌**<br>(Huananzhi) | [**X99-TF V3.0**（⭐V3R 原生版 · TF V1/V2/V3 推荐）](Huananzhi-X99-TF-V3.0-ReBAR-Native/README.md) | 原生（免工具） | ✅ 已实机验证 | [刷写套件][V3R-KIT] |
 | | [**X99-TF V3.0**（初版 · 仅留档）](Huananzhi-X99-TF-V3.0/README.md) | ReBarDxe + 工具 | ✅ 已实机验证 | [刷写套件][V30-KIT] |
 | | [**X99-T8 GAMING V6.0**](Huananzhi-X99-T8-V6.0/README.md) | 原生（免工具） | ⚠️ 未实机测试 | [刷写套件][T8-KIT] |
 | | [**X99-AD3**（10相供电 V1/V2 通用 / V4.4）](Huananzhi-X99-AD3/README.md) | 原生（免工具） | ⚠️ 未实机测试 | [刷写套件][AD3-KIT] |
