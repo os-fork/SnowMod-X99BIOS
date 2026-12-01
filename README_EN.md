@@ -14,17 +14,15 @@ This repository provides standalone modded BIOS flash kits for **HUANANZHI X99-T
 
 | Kit | Target board | ReBAR | Tested | Download |
 |:--|:--|:--|:--|:--|
-| ⭐ **[V3R](X99-TF-V3.0-ReBAR-Native/README_EN.md)** | HUANANZHI X99-TF V3.0 (community-compatible with V1/V2; NO V6) | Native (no tool) | ✅ Hardware-verified | [8M][V3R-8M] · [16M][V3R-16M] · [kit][V3R-KIT] |
-| **[V3.0](V3.0/README_EN.md)** | HUANANZHI X99-TF V3.0 (community-compatible with V1/V2; NO V6) | ReBarDxe + tool | ✅ Hardware-verified | [8M][V30-8M] · [16M][V30-16M] · [kit][V30-KIT] |
+| ⭐ **[V3R](X99-TF-V3.0-ReBAR-Native/README_EN.md)** | HUANANZHI X99-TF V3.0 (community-compatible with V1/V2; NO V6) | Native (no tool) | ✅ Hardware-verified | [Flash Kit][V3R-KIT] |
+| **[V3.0](V3.0/README_EN.md)** | HUANANZHI X99-TF V3.0 (community-compatible with V1/V2; NO V6) | ReBarDxe + tool | ✅ Hardware-verified | [Flash Kit][V30-KIT] |
 | **[X99-T8](x99-t/README.md)** | HUANANZHI X99-T8 GAMING V6.0 | Native (no tool) | ⚠️ Untested | — |
-| **[X99-XD3](X99-XD3/README.md)** | ANGXUN X99-XD3 | Native (no tool) | ✅ Community-tested | [8M][XD3-8M] · [16M][XD3-16M] · [kit][XD3-KIT] |
+| **[X99-XD3](X99-XD3/README.md)** | ANGXUN X99-XD3 | Native (no tool) | ✅ Community-tested | [Flash Kit][XD3-KIT] |
 | **[X99-2D3](X99-2D3/README.md)** | ANGXUN X99-2D3 V1.02 | Native (no tool) | ⚠️ Untested | — |
-| **[X99-DD31](X99-DD31/README.md)** | ANGXUN X99-DD31 V1.1 | Native (no tool) | ✅ Community-tested | [8M][DD31-8M] · [16M][DD31-16M] · [kit][DD31-KIT] |
-| **[X99-PF7](X99-PF7/README.md)** | HSGM X99-PF7 | ReBarDxe + tool | ✅ Community-tested | [8M][PF7-8M] · [16M][PF7-16M] · [kit][PF7-KIT] |
+| **[X99-DD31](X99-DD31/README.md)** | ANGXUN X99-DD31 V1.1 | Native (no tool) | ✅ Community-tested | [Flash Kit][DD31-KIT] |
+| **[X99-PF7](X99-PF7/README.md)** | HSGM X99-PF7 | ReBarDxe + tool | ✅ Community-tested | [Flash Kit][PF7-KIT] |
 
-> **One-click flashing (recommended)**: Download the matching **`*-flash-kit.zip` (complete flash kit, already bundling both `.ROM` and `_8M.bin` images, FPT tools, flash scripts, and docs)**, extract it, and run the matching `*_BIOS_ONLY.bat` as Administrator — no separate image download required.
->
-> `8M` = standalone 8 MB BIOS-region image (for programmer or manual use); `16M` = standalone full 16 MB image (whole-chip flash / programmer recovery); `kit` = complete `*-flash-kit.zip` one-click flash kit.
+> **One-click flashing**: Download the matching **`*-flash-kit.zip` (complete flash kit, already bundling both `.ROM` and `_8M.bin` images, FPT tools, flash scripts, and docs)**, extract it, and run the matching `*_BIOS_ONLY.bat` as Administrator — no separate image download required.
 
 > **Test status legend**: `Hardware-verified` = flashed and validated by the author on real hardware; `Community-tested` = confirmed by Bilibili / community members on real hardware; `Untested` = no hardware feedback yet.
 
