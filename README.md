@@ -21,10 +21,10 @@
 | **[X99-2D3](Angxun-X99-2D3-V1.02/README.md)**   | 昂迅 X99-2D3 V1.02          | 原生（免工具）       | ⚠️ 未实机测试 | [完整刷写套件][2D3-KIT]              |
 | **[X99-DD31](Angxun-X99-DD31-V1.1/README.md)**  | 昂迅 X99-DD31 V1.1          | 原生（免工具）       | ✅ 社区已实测  | [完整刷写套件][DD31-KIT] |
 | **[X99-PF7](HSGM-X99-PF7/README.md)**           | 火神革命 X99-PF7             | ReBarDxe + 工具 | ✅ 社区已实测  | [完整刷写套件][PF7-KIT] |
-| **[Jingyue-X99M-PLUS-D4-V5.X](Jingyue-X99M-PLUS-D4-V5.X/README.md)** | 精粤 X99M-PLUS D4 V5.X     | 原生（免工具）       | ⚠️ 未实机测试 | —                                    |
-| **[X99-D4M4](Envinda-X99D4M4/README.md)**              | 科脑 X99D4M4 (`ZX-X99D4M4 V1.13`) | 原生（免工具） | ⚠️ 未实机测试 | —                                    |
+| **[Jingyue-X99M-PLUS-D4-V5.X](Jingyue-X99M-PLUS-D4-V5.X/README.md)** | 精粤 X99M-PLUS D4 V5.X     | 原生（免工具）       | ⚠️ 未实机测试 | [完整刷写套件][X99M-KIT]               |
+| **[X99-D4M4](Envinda-X99D4M4/README.md)**              | 科脑 X99D4M4 (`ZX-X99D4M4 V1.13`) | 原生（免工具） | ⚠️ 未实机测试 | [完整刷写套件][D4M4-KIT]               |
 
-> **一键刷写说明**：直接下载对应型号的 **`*-flash-kit.zip`（完整刷写套件，已内置 `.ROM` 与 `_8M.bin` 镜像、FPT 工具、刷写脚本与说明）**，解压后以管理员身份运行对应 `*_BIOS_ONLY.bat` 即可一键刷写，无需单独下载镜像。
+> **一键刷写说明**：直接下载对应型号的 **`*-flash-kit.zip`（全套刷写套件，已内置 16MB `.ROM` 与 8MB `_8M.bin` 固件、FPT 刷写工具、16MB/8MB 刷写脚本与说明）**，解压后以管理员身份运行对应 `*_BIOS_ONLY.bat`（仅刷 8MB BIOS 区，推荐）或 `*_FULL.bat` / `FLASH_WINDOWS.bat`（整片 16MB）即可一键刷写，无需单独下载镜像。
 
 > **验证状态说明**：`已实机验证` = 作者本人实机刷写验证；`社区已实测` = B站网友 / 群友实机反馈通过；`未实机测试` = 暂无实机反馈。
 
@@ -50,6 +50,12 @@
 [PF7-8M]: https://github.com/snow930/X99-Bilingual-Modded-BIOS/releases/download/X99-PF7-2021.06/PF7ZH_8M.bin
 [PF7-16M]: https://github.com/snow930/X99-Bilingual-Modded-BIOS/releases/download/X99-PF7-2021.06/PF7ZH.ROM
 [PF7-KIT]: https://github.com/snow930/X99-Bilingual-Modded-BIOS/releases/download/X99-PF7-2021.06/X99-PF7-flash-kit.zip
+[X99M-8M]: https://github.com/snow930/X99-Bilingual-Modded-BIOS/releases/download/X99M-PLUS-D4-V5.X/X99MZH_8M.bin
+[X99M-16M]: https://github.com/snow930/X99-Bilingual-Modded-BIOS/releases/download/X99M-PLUS-D4-V5.X/X99MZH.ROM
+[X99M-KIT]: https://github.com/snow930/X99-Bilingual-Modded-BIOS/releases/download/X99M-PLUS-D4-V5.X/X99M-PLUS-D4-flash-kit.zip
+[D4M4-8M]: https://github.com/snow930/X99-Bilingual-Modded-BIOS/releases/download/X99-D4M4-V1.13/D4M4ZH_8M.bin
+[D4M4-16M]: https://github.com/snow930/X99-Bilingual-Modded-BIOS/releases/download/X99-D4M4-V1.13/D4M4ZH.ROM
+[D4M4-KIT]: https://github.com/snow930/X99-Bilingual-Modded-BIOS/releases/download/X99-D4M4-V1.13/X99-D4M4-flash-kit.zip
 
 ### 各版本要点
 
@@ -104,14 +110,14 @@
 
 **X99M-PLUS D4 V5.X** — [`Jingyue-X99M-PLUS-D4-V5.X/`](Jingyue-X99M-PLUS-D4-V5.X/README.md)，镜像 `X99MZH.ROM` / `X99MZH_8M.bin`
 - 主板：精粤 X99M-PLUS D4 V5.X
-- 下载：暂未发布（未实机测试，请按目录内 README 自行刷写）
+- 下载：[8MB 镜像][X99M-8M] · [16MB 镜像][X99M-16M] · [完整刷写套件（一键刷写）][X99M-KIT]（⚠️ 暂未实机测试）
 - 基底：官网 2024-06-14 版套件原厂 `JGINYUE_X99M.bin`（`$FID = X9MP2014`，同步 `JX_BIOS.bin` 微码清理）；E5 v4 微码保留 `0x0B000038`
 - ReBAR：官方原生 `PciBus`（免工具）
 - 亮点：全量双语 + 16px 点阵 0 缺字 + `A134C001`（`IntelSetup=0x17CB`）替换原固定 -30 mV 驱动 + 解锁隐藏超频/内存菜单 + 默认关闭 ASPM / L1
 
 **X99-D4M4** — [`Envinda-X99D4M4/`](Envinda-X99D4M4/README.md)，镜像 `D4M4ZH.ROM` / `D4M4ZH_8M.bin`
 - 主板：科脑 X99D4M4（`ZX-X99D4M4 V1.13` / `X99M4004`）
-- 下载：暂未发布（未实机测试，请按目录内 README 自行刷写）
+- 下载：[8MB 镜像][D4M4-8M] · [16MB 镜像][D4M4-16M] · [完整刷写套件（一键刷写）][D4M4-KIT]（⚠️ 暂未实机测试）
 - 基底：原厂 `X99D4M4.ROM`（2023-10-30）；清理 `0x306F2 rev 0x43` 微码，保留 `0x406F1 rev 0x0B000036`
 - ReBAR：原厂原生 `PciBus` 开箱默认启用（免 `ReBarState.exe`）
 - 亮点：全量双语 + SimSun 16px 点阵 0 缺字 + `A134C001`（`IntelSetup=0x17CA`）全动态鸡血/降压 + 解锁 `OverClocking Feature`/`Page Policy`/`Memory Training`/`XE Ratio Limit` 及 `Memory Timings & Voltage Override`

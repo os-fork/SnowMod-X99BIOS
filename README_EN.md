@@ -21,10 +21,10 @@ This repository provides standalone modded BIOS flash kits for **HUANANZHI X99-T
 | **[X99-2D3](Angxun-X99-2D3-V1.02/README.md)** | ANGXUN X99-2D3 V1.02 | Native (no tool) | ⚠️ Untested | [Flash Kit][2D3-KIT] |
 | **[X99-DD31](Angxun-X99-DD31-V1.1/README.md)** | ANGXUN X99-DD31 V1.1 | Native (no tool) | ✅ Community-tested | [Flash Kit][DD31-KIT] |
 | **[X99-PF7](HSGM-X99-PF7/README.md)** | HSGM X99-PF7 | ReBarDxe + tool | ✅ Community-tested | [Flash Kit][PF7-KIT] |
-| **[Jingyue-X99M-PLUS-D4-V5.X](Jingyue-X99M-PLUS-D4-V5.X/README.md)** | JGINYUE X99M-PLUS D4 V5.X | Native (no tool) | ⚠️ Untested | — |
-| **[X99-D4M4](Envinda-X99D4M4/README.md)** | Envinda X99D4M4 (`ZX-X99D4M4 V1.13`) | Native (no tool) | ⚠️ Untested | — |
+| **[Jingyue-X99M-PLUS-D4-V5.X](Jingyue-X99M-PLUS-D4-V5.X/README.md)** | JGINYUE X99M-PLUS D4 V5.X | Native (no tool) | ⚠️ Untested | [Flash Kit][X99M-KIT] |
+| **[X99-D4M4](Envinda-X99D4M4/README.md)** | Envinda X99D4M4 (`ZX-X99D4M4 V1.13`) | Native (no tool) | ⚠️ Untested | [Flash Kit][D4M4-KIT] |
 
-> **One-click flashing**: Download the matching **`*-flash-kit.zip` (complete flash kit, already bundling both `.ROM` and `_8M.bin` images, FPT tools, flash scripts, and docs)**, extract it, and run the matching `*_BIOS_ONLY.bat` as Administrator — no separate image download required.
+> **One-click flashing**: Download the matching **`*-flash-kit.zip` (complete flash kit, already bundling both 16MB `.ROM` and 8MB `_8M.bin` images, FPT tools, 16MB/8MB flash scripts, and docs)**, extract it, and run the matching `*_BIOS_ONLY.bat` (recommended, 8MB BIOS region only) or `*_FULL.bat` / `FLASH_WINDOWS.bat` (full 16MB) as Administrator — no separate image download required.
 
 > **Test status legend**: `Hardware-verified` = flashed and validated by the author on real hardware; `Community-tested` = confirmed by Bilibili / community members on real hardware; `Untested` = no hardware feedback yet.
 
@@ -50,6 +50,12 @@ This repository provides standalone modded BIOS flash kits for **HUANANZHI X99-T
 [PF7-8M]: https://github.com/snow930/X99-Bilingual-Modded-BIOS/releases/download/X99-PF7-2021.06/PF7ZH_8M.bin
 [PF7-16M]: https://github.com/snow930/X99-Bilingual-Modded-BIOS/releases/download/X99-PF7-2021.06/PF7ZH.ROM
 [PF7-KIT]: https://github.com/snow930/X99-Bilingual-Modded-BIOS/releases/download/X99-PF7-2021.06/X99-PF7-flash-kit.zip
+[X99M-8M]: https://github.com/snow930/X99-Bilingual-Modded-BIOS/releases/download/X99M-PLUS-D4-V5.X/X99MZH_8M.bin
+[X99M-16M]: https://github.com/snow930/X99-Bilingual-Modded-BIOS/releases/download/X99M-PLUS-D4-V5.X/X99MZH.ROM
+[X99M-KIT]: https://github.com/snow930/X99-Bilingual-Modded-BIOS/releases/download/X99M-PLUS-D4-V5.X/X99M-PLUS-D4-flash-kit.zip
+[D4M4-8M]: https://github.com/snow930/X99-Bilingual-Modded-BIOS/releases/download/X99-D4M4-V1.13/D4M4ZH_8M.bin
+[D4M4-16M]: https://github.com/snow930/X99-Bilingual-Modded-BIOS/releases/download/X99-D4M4-V1.13/D4M4ZH.ROM
+[D4M4-KIT]: https://github.com/snow930/X99-Bilingual-Modded-BIOS/releases/download/X99-D4M4-V1.13/X99-D4M4-flash-kit.zip
 
 ### Kit details
 
@@ -99,12 +105,14 @@ This repository provides standalone modded BIOS flash kits for **HUANANZHI X99-T
 
 **X99M-PLUS D4 V5.X** — [`Jingyue-X99M-PLUS-D4-V5.X/`](Jingyue-X99M-PLUS-D4-V5.X/README.md), images `X99MZH.ROM` / `X99MZH_8M.bin`
 - Board: JGINYUE X99M-PLUS D4 V5.X
+- Download: [8MB image][X99M-8M] · [16MB image][X99M-16M] · [Flash Kit][X99M-KIT] (⚠️ untested on real hardware)
 - Base: stock `JGINYUE_X99M.bin` from the official 2024-06-14 package (`$FID = X9MP2014`, microcode/FIT cleanup synced from `JX_BIOS.bin`); E5 v4 microcode kept at `0x0B000038`
 - ReBAR: stock native `PciBus` (no tool)
 - Highlights: full bilingual UI + 16px bitmap font (0 missing glyphs) + `A134C001` (`IntelSetup=0x17CB`) replacing fixed -30 mV driver + hidden OC/Memory menus unhidden + ASPM/L1 disabled by default
 
 **X99-D4M4** — [`Envinda-X99D4M4/`](Envinda-X99D4M4/README.md), images `D4M4ZH.ROM` / `D4M4ZH_8M.bin`
 - Board: Envinda X99D4M4 (`ZX-X99D4M4 V1.13` / `X99M4004`)
+- Download: [8MB image][D4M4-8M] · [16MB image][D4M4-16M] · [Flash Kit][D4M4-KIT] (⚠️ untested on real hardware)
 - Base: stock `X99D4M4.ROM` (2023-10-30); `0x306F2 rev 0x43` microcode removed, E5 v4 `0x406F1 rev 0x0B000036` preserved
 - ReBAR: stock native `PciBus` enabled out-of-the-box (no `ReBarState.exe`)
 - Highlights: full bilingual UI + SimSun 16px bitmap font (0 missing glyphs) + `A134C001` (`IntelSetup=0x17CA`) dynamic turbo/undervolt + unlocked `OverClocking Feature`/`Page Policy`/`Memory Training`/`XE Ratio Limit` & `Memory Timings & Voltage Override`
