@@ -71,4 +71,4 @@
 
 ## 4. 致谢
 - 感谢 [e5450.com](https://e5450.com/socket-2011-3/plexhd-x99/) 收录并提供 `ZX-99EV3` 全系列原厂固件与硬件资料。
-- 延续本仓库 [X99-Bilingual-Modded-BIOS](https://github.com/snow930/X99-Bilingual-Modded-BIOS) 的双语汉化、字体嵌入、鸡血驱动与原生 ReBAR 移植标准构建规范。
+- 延续本仓库 [SnowMod-X99BIOS](https://github.com/snow930/SnowMod-X99BIOS) 的双语汉化、字体嵌入、鸡血驱动与原生 ReBAR 移植标准构建规范。

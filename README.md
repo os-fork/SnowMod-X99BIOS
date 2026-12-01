@@ -1,94 +1,77 @@
-#  X99 双语全动态鸡血 + IA/CLR 独立调压 + ReBAR 魔改 BIOS 套件（`V3.0` / `V3R` / 多平台）
+# Snow X99 定制 BIOS（SnowMod-X99BIOS）
 
-> English version: [README_EN.md](README_EN.md)　[![Latest Release](https://img.shields.io/github/v/release/snow930/X99-Bilingual-Modded-BIOS?style=flat-square&label=release)](https://github.com/snow930/X99-Bilingual-Modded-BIOS/releases/latest) [![Downloads](https://img.shields.io/github/downloads/snow930/X99-Bilingual-Modded-BIOS/total?style=flat-square&label=downloads)](https://github.com/snow930/X99-Bilingual-Modded-BIOS/releases) [![Last Commit](https://img.shields.io/github/last-commit/snow930/X99-Bilingual-Modded-BIOS?style=flat-square&label=last%20commit)](https://github.com/snow930/X99-Bilingual-Modded-BIOS/commits/main) [![Support Project](https://img.shields.io/badge/❤️%20支持项目-Afdian%20%2B%20WeChat-EA4AAA?style=flat-square)](docs/SUPPORT.md)
+> 🌐 **中英双语菜单** · ⚡ **全动态鸡血与核心/缓存独立调压** · 🔓 **隐藏菜单解锁** · 🚀 **原生 ReBAR 开箱即用** · 🛠️ **一键刷写套件**
+>
+> **系列简称**：**Snow X99** ｜ **GitHub 仓库**：[snow930/SnowMod-X99BIOS](https://github.com/snow930/SnowMod-X99BIOS)  
+> English version: [README_EN.md](README_EN.md)　[![Latest Release](https://img.shields.io/github/v/release/snow930/SnowMod-X99BIOS?style=flat-square&label=release)](https://github.com/snow930/SnowMod-X99BIOS/releases/latest) [![Downloads](https://img.shields.io/github/downloads/snow930/SnowMod-X99BIOS/total?style=flat-square&label=downloads)](https://github.com/snow930/SnowMod-X99BIOS/releases) [![Last Commit](https://img.shields.io/github/last-commit/snow930/SnowMod-X99BIOS?style=flat-square&label=last%20commit)](https://github.com/snow930/SnowMod-X99BIOS/commits/main) [![Support Project](https://img.shields.io/badge/❤️%20支持项目-Afdian%20%2B%20WeChat-EA4AAA?style=flat-square)](docs/SUPPORT.md)
 
-> [!NOTE]
-> **⭐ 首选推荐：[`Huananzhi-X99-TF-V3.0-ReBAR-Native/`](Huananzhi-X99-TF-V3.0-ReBAR-Native/README.md)（`V3R`）—— 已在 HUANANZHI X99-TF V3.0 实机验证通过**
-> 刷入后 **开机自动开启 Resizable BAR**，无需再运行 `ReBarState.exe`；V3.0 的 Realtek UNDI 网卡、NVMe、NCT5532D 风扇/温度监控全部正常。X99-TF V3.0 用户请优先选择该版本。
+**Snow X99**（仓库名：`SnowMod-X99BIOS`）是专为 Intel LGA2011-3（X99）平台打造的深度定制开源 BIOS 系列。基于各品牌原厂或汉化基底 BIOS 进行重构与调优，**免去手动外挂 EFI 鸡血驱动的繁琐流程**，刷入后即可直接在 BIOS 图形菜单中可视化调节核心/缓存负压与超频参数，提供开箱即用的双语定制固件与一键刷写套件。
 
-本仓库提供基于不同官方/汉化基底深度定制的 **华南金牌 X99-TF / X99-T8 / X99-AD3、昂迅 X99-XD3 / X99-2D3 / X99-DD31、火神革命 X99-PF7、精粤 X99M-PLUS D4 V5.X / X99M-PLUS D3 V4.1 / X99-8D3/2.5G / X99-TI D3 PLUS、科脑 X99D4M4 / X99-EV3** 双语/中文魔改 BIOS 刷写套件，分别位于独立目录。
+---
 
-> **命名约定**：本仓库所有 `V3.0` / `V3R` 等版本号均指**本仓库的汉化魔改版**，并非华南官方原版（X99-TF V3.0 原厂原片保存在 [`Huananzhi-X99-TF-V3.0/bak/TFV30JX.bin`](Huananzhi-X99-TF-V3.0/bak/TFV30JX.bin)）。其中 `V3R` = 本仓库 `V3.0` 魔改版（已集成汉化 / 鸡血 / 调压 / ReBAR）+ 移植 V6.0 **Native ReBAR**（R = ReBAR Native），对应目录 [`Huananzhi-X99-TF-V3.0-ReBAR-Native/`](Huananzhi-X99-TF-V3.0-ReBAR-Native/README.md)，镜像前缀统一为 `TFZH_V3R_*`，**并非“官方 V3.0 只加了 V6 ReBAR”**。
+### ✨ Snow X99 核心特性
 
-> **原厂基底 BIOS 位置（`bak/` 文件夹）**：除 `Huananzhi-X99-TF-V3.0-ReBAR-Native` 共用 [`Huananzhi-X99-TF-V3.0/bak/TFV30JX.bin`](Huananzhi-X99-TF-V3.0/bak/TFV30JX.bin) 作为原厂基底外，**各主板目录内的 `bak/` 文件夹中均存放着对应主板用于本次魔改作为基底的原厂（或初始汉化底包）BIOS 文件**，供前 8 MB IFD/ME 校验对比与回退原厂备份使用。
+* 🌐 **中英双语菜单（新版全面 0 缺字）**：提供完整中文/双语界面；主力及新近定制型号（如 AD3、2D3、DD31、精粤全系、科脑全系等）均内置 SimSun 16px 点阵字库，实现全量双语 0 缺字显示。
+* ⚡ **全动态鸡血 + IA/CLR 独立调压**：单路主板内置 `A134C001` 全动态睿频驱动，双路主板（昂迅 `DD31 V1.1`、精粤 `8D3/2.5G`）搭配专属多路驱动（`Dd31MpAll` / `J8d3MpAll`），直接在 BIOS 菜单内调节 **CPU 核心（IA）** 与 **缓存/环形总线（CLR）** 独立负压。
+* 🔓 **隐藏超频与内存菜单解锁**：开放 `OverClocking Feature`、`Page Policy`、`Memory Training`、`XE Ratio Limit` 及 `Memory Timings & Voltage Override` 等隐藏选项，部分型号同步调优 PCIe ASPM/L1 与内存稳定性默认值。
+* 🚀 **原生 ReBAR 为主（免工具）**：绝大多数型号保留或移植官方原生 `PciBus` 引擎，配合 `Above 4G Decoding` 开箱自动启用 Resizable BAR，清 CMOS 不失效；少数早期基底（`X99-TF V3.0` 初版、`X99-PF7`）采用 `ReBarDxe + ReBarState.exe` 方案。
+* 🛠️ **微码精简与一键刷写套件**：多款型号已清理冗余 Haswell-EP（`0x306F2`）微码并同步更新 FIT 表（保留 Broadwell-EP V4 微码）；全系目录均随附 16MB `.ROM` 与 8MB `*_8M.bin` 双固件、FPT 工具、`*_BIOS_ONLY.bat` / `*_FULL.bat` 一键脚本及 `WIN11_MCUPDATE_TOGGLE.bat`（Win11 微码开关），`bak/` 目录保留原厂/初始底包供校验与回退。
 
-## 版本一览
+---
 
-| 版本                                              | 适用主板                     | ReBAR         | 验证       | 下载                                   |
-| :---------------------------------------------- | :----------------------- | :------------ | :------- | :----------------------------------- |
-| ⭐ **[Huananzhi-X99-TF-V3.0-ReBAR-Native](Huananzhi-X99-TF-V3.0-ReBAR-Native/README.md)** | 华南金牌 X99-TF V3.0 主板（`V3R`，社区反馈兼容 V1/V2，禁刷 V6） | 原生（免工具） | ✅ 已实机验证 | [完整刷写套件][V3R-KIT] |
-| **[Huananzhi-X99-TF-V3.0](Huananzhi-X99-TF-V3.0/README.md)** | 华南金牌 X99-TF V3.0 主板（社区反馈兼容 V1/V2，禁刷 V6） | ReBarDxe + 工具 | ✅ 已实机验证 | [完整刷写套件][V30-KIT] |
-| **[Huananzhi-X99-T8-V6.0](Huananzhi-X99-T8-V6.0/README.md)** | 华南金牌 X99-T8 GAMING V6.0 主板 | 原生（免工具）       | ⚠️ 未实机测试 | [完整刷写套件][T8-KIT]               |
-| **[Huananzhi-X99-AD3](Huananzhi-X99-AD3/README.md)** | 华南金牌 X99-AD3（10相供电版，V1/V2 通用 / V4.4）主板 | 原生（免工具） | ⚠️ 未实机测试 | [完整刷写套件][AD3-KIT]              |
-| **[Angxun-X99-XD3](Angxun-X99-XD3/README.md)**         | 昂迅 X99-XD3 主板            | 原生（免工具）       | ✅ 社区已实测  | [完整刷写套件][XD3-KIT] |
-| **[Angxun-X99-2D3-V1.02](Angxun-X99-2D3-V1.02/README.md)**   | 昂迅 X99-2D3 V1.02 主板      | 原生（免工具）       | ⚠️ 未实机测试 | [完整刷写套件][2D3-KIT]              |
-| **[Angxun-X99-DD31-V1.1](Angxun-X99-DD31-V1.1/README.md)**  | 昂迅 X99-DD31 V1.1 双路主板    | 原生（免工具）       | ✅ 社区已实测  | [完整刷写套件][DD31-KIT] |
-| **[HSGM-X99-PF7](HSGM-X99-PF7/README.md)**           | 火神革命 X99-PF7 主板         | ReBarDxe + 工具 | ✅ 社区已实测  | [完整刷写套件][PF7-KIT] |
-| **[Jingyue-X99M-PLUS-D4-V5.X](Jingyue-X99M-PLUS-D4-V5.X/README.md)** | 精粤 X99M-PLUS D4 V5.X 主板  | 原生（免工具）       | ⚠️ 未实机测试 | [完整刷写套件][X99M-KIT]               |
-| **[Jingyue-X99M-PLUS-D3-V4.1](Jingyue-X99M-PLUS-D3-V4.1/README.md)** | 精粤 X99M-PLUS D3 V4.1/V4.2 主板 | 原生（免工具） | ⚠️ 未实机测试 | [完整刷写套件][X99MD3-KIT]           |
-| **[Jingyue-X99-8D3-2.5G](Jingyue-X99-8D3-2.5G/README.md)** | 精粤 X99-8D3/2.5G 双路主板    | 原生（免工具）       | ⚠️ 未实机测试 | [完整刷写套件][8D3-KIT]               |
-| **[Jingyue-X99-TI-D3-PLUS](Jingyue-X99-TI-D3-PLUS/README.md)** | 精粤 X99-TI D3 PLUS 主板 | 原生（免工具）       | ⚠️ 未实机测试 | [完整刷写套件][TID3-KIT]              |
-| **[Envinda-X99D4M4](Envinda-X99D4M4/README.md)**              | 科脑 X99D4M4 (`ZX-X99D4M4 V1.13`) 主板 | 原生（免工具） | ⚠️ 未实机测试 | [完整刷写套件][D4M4-KIT]               |
-| **[Envinda-X99-EV3](Envinda-X99-EV3/README.md)**              | 科脑/PlexHD X99-EV3 (`ZX-99EV3 V1.51`) 主板 | 原生（免工具） | ⚠️ 未实机测试 | [完整刷写套件][EV3-KIT]               |
+### 🚀 3 步快速开始
 
-> **一键刷写说明**：直接下载对应型号的 **`*-flash-kit.zip`（全套刷写套件，已内置 16MB `.ROM` 与 8MB `_8M.bin` 固件、FPT 刷写工具、16MB/8MB 刷写脚本与说明）**，解压后以管理员身份运行对应 `*_BIOS_ONLY.bat`（仅刷 8MB BIOS 区，推荐）或 `*_FULL.bat` / `FLASH_WINDOWS.bat`（整片 16MB）即可一键刷写，无需单独下载镜像。
+1. **核对型号**：在下表点击你的主板型号，确认硬件版本与注意事项（**华南 TF V1/V2/V3 严禁与 V6.0 互刷**）。
+2. **下载套件**：点击对应行的 **[刷写套件]** 下载 `*-flash-kit.zip`（内含 8MB/16MB 固件、FPT 工具及 Win11 微码开关）。
+3. **一键刷写**：解压后**右键以管理员身份运行 `*_BIOS_ONLY.bat`**（仅刷 8MB BIOS 区，保留原机 ME/MAC 且风险最低），重启进 BIOS 载入默认设置即可。
+
+---
+
+### 🏷️ 命名与版本约定
+
+本仓库所有 `V3.0` / `V3R` 等版本号均指**本仓库魔改版**，并非主板厂商原厂版本号：
+
+* **固件镜像**：`<主板代号>ZH[_版本].ROM`（16MB 整片固件）与 `<主板代号>ZH[_版本]_8M.bin`（8MB 纯 BIOS 区，推荐优先刷写），例如 `TFZH_V3R.ROM` / `TFZH_V3R_8M.bin`。
+* **一键刷写套件**：`X99-<型号>-flash-kit.zip`（`*_BIOS_ONLY.bat` 仅刷 8MB BIOS 区；`*_FULL.bat` / `FLASH_WINDOWS.bat` 整片 16MB 刷写）。
+* **ReBAR 方案**：
+  * **原生（免工具）**：原生 `PciBus` 引擎，联动 `Above 4G Decoding` 开机自动生效。
+  * **ReBarDxe + 工具**：外挂驱动方案，清 CMOS 后需重新运行 `ReBarState.exe`。
+* **原厂基底备份（`bak/`）**：除 `Huananzhi-X99-TF-V3.0-ReBAR-Native` 共用 [`Huananzhi-X99-TF-V3.0/bak/TFV30JX.bin`](Huananzhi-X99-TF-V3.0/bak/TFV30JX.bin) 外，各主板目录内的 `bak/` 文件夹均存放对应原厂（或初始汉化底包）BIOS，供前 8MB IFD/ME 校验对比与回退使用。
+
+---
+
+### 📋 支持主板一览（共 5 品牌 / 13 款主板 / 14 套方案）
+
+| 品牌 | 主板型号与说明（点击查看详情） | ReBAR 方案 | 验证状态 | 下载 |
+| :--- | :--- | :--- | :--- | :--- |
+| **华南金牌**<br>(Huananzhi) | ⭐ [**X99-TF V3.0**（V3R 原生版 · TF V1/V2/V3 推荐）](Huananzhi-X99-TF-V3.0-ReBAR-Native/README.md) | 原生（免工具） | ✅ 已实机验证 | [刷写套件][V3R-KIT] |
+| | [**X99-TF V3.0**（初版 · 仅留档）](Huananzhi-X99-TF-V3.0/README.md) | ReBarDxe + 工具 | ✅ 已实机验证 | [刷写套件][V30-KIT] |
+| | [**X99-T8 GAMING V6.0**](Huananzhi-X99-T8-V6.0/README.md) | 原生（免工具） | ⚠️ 未实机测试 | [刷写套件][T8-KIT] |
+| | [**X99-AD3**（10相供电 V1/V2 通用 / V4.4）](Huananzhi-X99-AD3/README.md) | 原生（免工具） | ⚠️ 未实机测试 | [刷写套件][AD3-KIT] |
+| **精粤**<br>(Jingyue) | [**X99M-PLUS D4 V5.X**](Jingyue-X99M-PLUS-D4-V5.X/README.md) | 原生（免工具） | ⚠️ 未实机测试 | [刷写套件][X99M-KIT] |
+| | [**X99M-PLUS D3 V4.1 / V4.2**](Jingyue-X99M-PLUS-D3-V4.1/README.md) | 原生（免工具） | ⚠️ 未实机测试 | [刷写套件][X99MD3-KIT] |
+| | [**X99-8D3 / 2.5G**（双路主板）](Jingyue-X99-8D3-2.5G/README.md) | 原生（免工具） | ⚠️ 未实机测试 | [刷写套件][8D3-KIT] |
+| | [**X99-TI D3 PLUS**](Jingyue-X99-TI-D3-PLUS/README.md) | 原生（免工具） | ⚠️ 未实机测试 | [刷写套件][TID3-KIT] |
+| **昂迅**<br>(Angxun) | [**X99-XD3**](Angxun-X99-XD3/README.md) | 原生（免工具） | ✅ 社区已实测 | [刷写套件][XD3-KIT] |
+| | [**X99-2D3 V1.02**](Angxun-X99-2D3-V1.02/README.md) | 原生（免工具） | ⚠️ 未实机测试 | [刷写套件][2D3-KIT] |
+| | [**X99-DD31 V1.1**（双路主板）](Angxun-X99-DD31-V1.1/README.md) | 原生（免工具） | ✅ 社区已实测 | [刷写套件][DD31-KIT] |
+| **科脑**<br>(Envinda) | [**X99D4M4**（`ZX-X99D4M4 V1.13`）](Envinda-X99D4M4/README.md) | 原生（免工具） | ⚠️ 未实机测试 | [刷写套件][D4M4-KIT] |
+| | [**X99-EV3**（`ZX-99EV3 V1.51`）](Envinda-X99-EV3/README.md) | 原生（免工具） | ⚠️ 未实机测试 | [刷写套件][EV3-KIT] |
+| **火神革命**<br>(HSGM) | [**X99-PF7**](HSGM-X99-PF7/README.md) | ReBarDxe + 工具 | ✅ 社区已实测 | [刷写套件][PF7-KIT] |
 
 > **验证状态说明**：`已实机验证` = 作者本人实机刷写验证；`社区已实测` = B站网友 / 群友实机反馈通过；`未实机测试` = 暂无实机反馈。
 
-<!-- Release 下载链接 -->
-[V3R-8M]: https://github.com/snow930/X99-Bilingual-Modded-BIOS/releases/download/X99-TF-V3R-ReBAR-Native/TFZH_V3R_8M.bin
-[V3R-16M]: https://github.com/snow930/X99-Bilingual-Modded-BIOS/releases/download/X99-TF-V3R-ReBAR-Native/TFZH_V3R.ROM
-[V3R-KIT]: https://github.com/snow930/X99-Bilingual-Modded-BIOS/releases/download/X99-TF-V3R-ReBAR-Native/X99-TF-V3R-flash-kit.zip
-[V30-8M]: https://github.com/snow930/X99-Bilingual-Modded-BIOS/releases/download/X99-TF-V3.0-JX/TFZH_8M.bin
-[V30-16M]: https://github.com/snow930/X99-Bilingual-Modded-BIOS/releases/download/X99-TF-V3.0-JX/TFZH.ROM
-[V30-KIT]: https://github.com/snow930/X99-Bilingual-Modded-BIOS/releases/download/X99-TF-V3.0-JX/X99-TF-V3.0-flash-kit.zip
-[T8-8M]: https://github.com/snow930/X99-Bilingual-Modded-BIOS/releases/download/X99-T8-V6.0/T8ZH_V60_8M.bin
-[T8-16M]: https://github.com/snow930/X99-Bilingual-Modded-BIOS/releases/download/X99-T8-V6.0/T8ZH_V60.ROM
-[T8-KIT]: https://github.com/snow930/X99-Bilingual-Modded-BIOS/releases/download/X99-T8-V6.0/X99-T8-V60-flash-kit.zip
-[AD3-8M]: https://github.com/snow930/X99-Bilingual-Modded-BIOS/releases/download/X99-AD3-V4.4/AD3ZH_8M.bin
-[AD3-16M]: https://github.com/snow930/X99-Bilingual-Modded-BIOS/releases/download/X99-AD3-V4.4/AD3ZH.ROM
-[AD3-KIT]: https://github.com/snow930/X99-Bilingual-Modded-BIOS/releases/download/X99-AD3-V4.4/X99-AD3-flash-kit.zip
-[XD3-8M]: https://github.com/snow930/X99-Bilingual-Modded-BIOS/releases/download/X99-XD3-V2.11/XD3ZH_8M.bin
-[XD3-16M]: https://github.com/snow930/X99-Bilingual-Modded-BIOS/releases/download/X99-XD3-V2.11/XD3ZH.ROM
-[XD3-KIT]: https://github.com/snow930/X99-Bilingual-Modded-BIOS/releases/download/X99-XD3-V2.11/X99-XD3-flash-kit.zip
-[2D3-8M]: https://github.com/snow930/X99-Bilingual-Modded-BIOS/releases/download/X99-2D3-V1.02/2D3ZH_8M.bin
-[2D3-16M]: https://github.com/snow930/X99-Bilingual-Modded-BIOS/releases/download/X99-2D3-V1.02/2D3ZH.ROM
-[2D3-KIT]: https://github.com/snow930/X99-Bilingual-Modded-BIOS/releases/download/X99-2D3-V1.02/X99-2D3-flash-kit.zip
-[DD31-8M]: https://github.com/snow930/X99-Bilingual-Modded-BIOS/releases/download/X99-DD31-V1.1/DD31ZH_8M.bin
-[DD31-16M]: https://github.com/snow930/X99-Bilingual-Modded-BIOS/releases/download/X99-DD31-V1.1/DD31ZH.ROM
-[DD31-KIT]: https://github.com/snow930/X99-Bilingual-Modded-BIOS/releases/download/X99-DD31-V1.1/X99-DD31-flash-kit.zip
-[PF7-8M]: https://github.com/snow930/X99-Bilingual-Modded-BIOS/releases/download/X99-PF7-2021.06/PF7ZH_8M.bin
-[PF7-16M]: https://github.com/snow930/X99-Bilingual-Modded-BIOS/releases/download/X99-PF7-2021.06/PF7ZH.ROM
-[PF7-KIT]: https://github.com/snow930/X99-Bilingual-Modded-BIOS/releases/download/X99-PF7-2021.06/X99-PF7-flash-kit.zip
-[X99M-8M]: https://github.com/snow930/X99-Bilingual-Modded-BIOS/releases/download/X99M-PLUS-D4-V5.X/X99MZH_8M.bin
-[X99M-16M]: https://github.com/snow930/X99-Bilingual-Modded-BIOS/releases/download/X99M-PLUS-D4-V5.X/X99MZH.ROM
-[X99M-KIT]: https://github.com/snow930/X99-Bilingual-Modded-BIOS/releases/download/X99M-PLUS-D4-V5.X/X99M-PLUS-D4-flash-kit.zip
-[X99MD3-8M]: https://github.com/snow930/X99-Bilingual-Modded-BIOS/releases/download/X99M-PLUS-D3-V4.1/X99MD3ZH_8M.bin
-[X99MD3-16M]: https://github.com/snow930/X99-Bilingual-Modded-BIOS/releases/download/X99M-PLUS-D3-V4.1/X99MD3ZH.ROM
-[X99MD3-KIT]: https://github.com/snow930/X99-Bilingual-Modded-BIOS/releases/download/X99M-PLUS-D3-V4.1/X99M-PLUS-D3-flash-kit.zip
-[8D3-8M]: https://github.com/snow930/X99-Bilingual-Modded-BIOS/releases/download/X99-8D3-2.5G/8D3ZH_8M.bin
-[8D3-16M]: https://github.com/snow930/X99-Bilingual-Modded-BIOS/releases/download/X99-8D3-2.5G/8D3ZH.ROM
-[8D3-KIT]: https://github.com/snow930/X99-Bilingual-Modded-BIOS/releases/download/X99-8D3-2.5G/X99-8D3-2.5G-flash-kit.zip
-[TID3-8M]: https://github.com/snow930/X99-Bilingual-Modded-BIOS/releases/download/X99-TI-D3-PLUS/TID3ZH_8M.bin
-[TID3-16M]: https://github.com/snow930/X99-Bilingual-Modded-BIOS/releases/download/X99-TI-D3-PLUS/TID3ZH.ROM
-[TID3-KIT]: https://github.com/snow930/X99-Bilingual-Modded-BIOS/releases/download/X99-TI-D3-PLUS/X99-TI-D3-PLUS-flash-kit.zip
-[D4M4-8M]: https://github.com/snow930/X99-Bilingual-Modded-BIOS/releases/download/X99-D4M4-V1.13/D4M4ZH_8M.bin
-[D4M4-16M]: https://github.com/snow930/X99-Bilingual-Modded-BIOS/releases/download/X99-D4M4-V1.13/D4M4ZH.ROM
-[D4M4-KIT]: https://github.com/snow930/X99-Bilingual-Modded-BIOS/releases/download/X99-D4M4-V1.13/X99-D4M4-flash-kit.zip
-[EV3-8M]: https://github.com/snow930/X99-Bilingual-Modded-BIOS/releases/download/X99-EV3-V1.51/EV3ZH_8M.bin
-[EV3-16M]: https://github.com/snow930/X99-Bilingual-Modded-BIOS/releases/download/X99-EV3-V1.51/EV3ZH.ROM
-[EV3-KIT]: https://github.com/snow930/X99-Bilingual-Modded-BIOS/releases/download/X99-EV3-V1.51/X99-EV3-flash-kit.zip
-
-### 各版本要点
+<details>
+<summary>🔍 点击展开：各主板详细基底、微码、镜像直链与调优清单</summary>
 
 **⭐ Huananzhi-X99-TF-V3.0-ReBAR-Native**（`V3R`）— [`Huananzhi-X99-TF-V3.0-ReBAR-Native/`](Huananzhi-X99-TF-V3.0-ReBAR-Native/README.md)，镜像 `TFZH_V3R.ROM` / `TFZH_V3R_8M.bin`
-- 主板：华南金牌 X99-TF V3.0 主板
+- 主板：华南金牌 X99-TF V3.0 主板（社区反馈兼容 V1/V2，禁刷 V6）
 - 下载：[8MB 镜像][V3R-8M] · [16MB 镜像][V3R-16M] · [完整刷写套件（一键刷写）][V3R-KIT]
 - 基底：`TFV30JX.bin` + 移植官方 `TFV60` 的 `PciBus`；E5 v4 微码保留 `0x0B000038`
 - ReBAR：原生引擎，开机自动生效；`高级 → PCI 子系统设置` 内有独立开关，免 `ReBarState.exe`
 - 亮点：完整保留 V3.0 网卡 / NVMe / NCT5532D 风扇温度监控，并同步 V6.0 的 PCIe L1/ASPM 与内存稳定性默认项
 
-**Huananzhi-X99-TF-V3.0** — [`Huananzhi-X99-TF-V3.0/`](Huananzhi-X99-TF-V3.0/README.md)，镜像 `TFZH.ROM` / `TFZH_8M.bin`
+**Huananzhi-X99-TF-V3.0**（初版）— [`Huananzhi-X99-TF-V3.0/`](Huananzhi-X99-TF-V3.0/README.md)，镜像 `TFZH.ROM` / `TFZH_8M.bin`
 - 主板：华南金牌 X99-TF V3.0 主板
 - 下载：[8MB 镜像][V30-8M] · [16MB 镜像][V30-16M] · [完整刷写套件（一键刷写）][V30-KIT]
 - 基底：官方 `TFV30JX.bin`（2022-09-16）原代基底；E5 v4 微码保留 `0x0B000038`
@@ -131,8 +114,8 @@
 - 亮点：全量双语 + 16px 点阵 0 缺字 + `A134C001` & `Dd31MpAll` 双路全动态鸡血/负压（`IntelSetup=0x17EC`，社区双路 E5-2696 v3 关三核/-70 mV 实测 PVE 双路全核 3.6 GHz 正常）+ 解锁隐藏超频/内存菜单
 
 **HSGM-X99-PF7** — [`HSGM-X99-PF7/`](HSGM-X99-PF7/README.md)，镜像 `PF7ZH.ROM` / `PF7ZH_8M.bin`
-- 下载：[8MB 镜像][PF7-8M] · [16MB 镜像][PF7-16M] · [完整刷写套件（一键刷写）][PF7-KIT]
 - 主板：火神革命 X99-PF7 主板
+- 下载：[8MB 镜像][PF7-8M] · [16MB 镜像][PF7-16M] · [完整刷写套件（一键刷写）][PF7-KIT]
 - 基底：汉化底包 `火神革命X99_PF7_ZH_16M.rom`（2021-06-28）；E5 v4 微码保留 `0x0B000038`
 - ReBAR：`ReBarDxe` + `ReBarState.exe`（清 CMOS 后需重新运行工具）
 - 亮点：按 TF V3.0 体系集成 `A134C001` 全动态鸡血 + IA/CLR 独立调压 + ReBAR
@@ -179,12 +162,59 @@
 - ReBAR：移植 `TF_V3R` 原生 `PciBus`（联动 `Above 4G Decoding` 开箱自动启用，免 `ReBarState.exe`）
 - 亮点：全量双语 + SimSun 16px 点阵 0 缺字 + `A134C001`（`IntelSetup=0x17CA`）全动态鸡血/降压 + 解锁 `OverClocking Feature`/`Page Policy`/`Memory Training`/`XE Ratio Limit` 及 `Memory Timings & Voltage Override`
 
+</details>
+
+<!-- Release 下载链接 -->
+[V3R-8M]: https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-TF-V3R-ReBAR-Native/TFZH_V3R_8M.bin
+[V3R-16M]: https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-TF-V3R-ReBAR-Native/TFZH_V3R.ROM
+[V3R-KIT]: https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-TF-V3R-ReBAR-Native/X99-TF-V3R-flash-kit.zip
+[V30-8M]: https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-TF-V3.0-JX/TFZH_8M.bin
+[V30-16M]: https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-TF-V3.0-JX/TFZH.ROM
+[V30-KIT]: https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-TF-V3.0-JX/X99-TF-V3.0-flash-kit.zip
+[T8-8M]: https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-T8-V6.0/T8ZH_V60_8M.bin
+[T8-16M]: https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-T8-V6.0/T8ZH_V60.ROM
+[T8-KIT]: https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-T8-V6.0/X99-T8-V60-flash-kit.zip
+[AD3-8M]: https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-AD3-V4.4/AD3ZH_8M.bin
+[AD3-16M]: https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-AD3-V4.4/AD3ZH.ROM
+[AD3-KIT]: https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-AD3-V4.4/X99-AD3-flash-kit.zip
+[XD3-8M]: https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-XD3-V2.11/XD3ZH_8M.bin
+[XD3-16M]: https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-XD3-V2.11/XD3ZH.ROM
+[XD3-KIT]: https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-XD3-V2.11/X99-XD3-flash-kit.zip
+[2D3-8M]: https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-2D3-V1.02/2D3ZH_8M.bin
+[2D3-16M]: https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-2D3-V1.02/2D3ZH.ROM
+[2D3-KIT]: https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-2D3-V1.02/X99-2D3-flash-kit.zip
+[DD31-8M]: https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-DD31-V1.1/DD31ZH_8M.bin
+[DD31-16M]: https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-DD31-V1.1/DD31ZH.ROM
+[DD31-KIT]: https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-DD31-V1.1/X99-DD31-flash-kit.zip
+[PF7-8M]: https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-PF7-2021.06/PF7ZH_8M.bin
+[PF7-16M]: https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-PF7-2021.06/PF7ZH.ROM
+[PF7-KIT]: https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-PF7-2021.06/X99-PF7-flash-kit.zip
+[X99M-8M]: https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99M-PLUS-D4-V5.X/X99MZH_8M.bin
+[X99M-16M]: https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99M-PLUS-D4-V5.X/X99MZH.ROM
+[X99M-KIT]: https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99M-PLUS-D4-V5.X/X99M-PLUS-D4-flash-kit.zip
+[X99MD3-8M]: https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99M-PLUS-D3-V4.1/X99MD3ZH_8M.bin
+[X99MD3-16M]: https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99M-PLUS-D3-V4.1/X99MD3ZH.ROM
+[X99MD3-KIT]: https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99M-PLUS-D3-V4.1/X99M-PLUS-D3-flash-kit.zip
+[8D3-8M]: https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-8D3-2.5G/8D3ZH_8M.bin
+[8D3-16M]: https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-8D3-2.5G/8D3ZH.ROM
+[8D3-KIT]: https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-8D3-2.5G/X99-8D3-2.5G-flash-kit.zip
+[TID3-8M]: https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-TI-D3-PLUS/TID3ZH_8M.bin
+[TID3-16M]: https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-TI-D3-PLUS/TID3ZH.ROM
+[TID3-KIT]: https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-TI-D3-PLUS/X99-TI-D3-PLUS-flash-kit.zip
+[D4M4-8M]: https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-D4M4-V1.13/D4M4ZH_8M.bin
+[D4M4-16M]: https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-D4M4-V1.13/D4M4ZH.ROM
+[D4M4-KIT]: https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-D4M4-V1.13/X99-D4M4-flash-kit.zip
+[EV3-8M]: https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-EV3-V1.51/EV3ZH_8M.bin
+[EV3-16M]: https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-EV3-V1.51/EV3ZH.ROM
+[EV3-KIT]: https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-EV3-V1.51/X99-EV3-flash-kit.zip
+
 ---
 
-> **X99-TF 批次兼容性说明（社区实践经验）**：按以往社区实机实践经验，华南金牌 **X99-TF V1.0 / V2.0 / V3.0** 属于同代兼容架构，**V1 / V2 主板均可刷入 V3.0（及基于 V3.0 的 `V3R`）BIOS**（强烈建议先备份原片并优先仅刷 8 MB BIOS 区）；但 **V1 / V2 / V3 均严禁刷入后期 `V6.0` 的 BIOS**（`V6.0` 同样不能刷 V3 BIOS），硬件设计不同会导致无法点亮或外设失灵。
+### ⚠️ 注意事项与风险提示
 
-> **风险提示**：刷写 BIOS 存在风险，请务必在刷写前备份原片并核对主板具体型号（16 MB SPI Flash）。在 X99-TF V3.0（含同代 V1/V2）主板上体验 **`V3R`** 时，请优先使用 [`FLASH_WINDOWS_V3R_BIOS_ONLY.bat`](Huananzhi-X99-TF-V3.0-ReBAR-Native/FLASH_WINDOWS_V3R_BIOS_ONLY.bat) 仅刷 8 MB BIOS 区；在 X99-T8 V6.0 / X99-AD3 / X99-XD3 / X99-2D3 / X99-DD31 / 火神革命 X99 / 精粤 X99M-PLUS D4 / 精粤 X99M-PLUS D3 / 精粤 X99-8D3/2.5G / 精粤 X99-TI D3 PLUS / 科脑 X99D4M4 / 科脑 X99-EV3 主板上推荐优先使用对应目录下的 `*_BIOS_ONLY.bat`。
+> **X99-TF 批次兼容性说明（社区实践经验）**：按以往社区实机实践经验，华南金牌 **X99-TF V1.0 / V2.0 / V3.0** 属于同代兼容架构，**V1 / V2 主板均可刷入 V3.0（及基于 V3.0 的 `V3R`）BIOS**（强烈建议先备份原片并优先仅刷 8MB BIOS 区）；但 **V1 / V2 / V3 均严禁刷入后期 `V6.0` 的 BIOS**（`V6.0` 同样不能刷 V3 BIOS），硬件设计不同会导致无法点亮或外设失灵。
 
+> **风险提示**：刷写 BIOS 存在风险，请务必在刷写前备份原片并核对主板具体型号（16 MB SPI Flash）。在 X99-TF V3.0（含同代 V1/V2）主板上体验 **`V3R`** 时，请优先使用 [`FLASH_WINDOWS_V3R_BIOS_ONLY.bat`](Huananzhi-X99-TF-V3.0-ReBAR-Native/FLASH_WINDOWS_V3R_BIOS_ONLY.bat) 仅刷 8MB BIOS 区；其他型号同样推荐优先使用对应目录下的 `*_BIOS_ONLY.bat`。
 
 ---
 
