@@ -1,4 +1,4 @@
-# X99-DD31 V1.1（`X9D31005`）双语全动态鸡血 + IA/CLR 独立调压 + 原生 ReBAR 刷写套件
+# 昂迅 X99-DD31 V1.1 双路（`X9D31005`）双语全动态鸡血 + IA/CLR 独立调压 + 原生 ReBAR 刷写套件
 
 基于昂迅官网 **X99-DD31 V1.1** 官方“高跑分互刷”版 BIOS `X9D31005.bin`（`X99DD31V1.1_005_高跑分互刷_2026-1-23`，`$FID = X9D31005`，SMBIOS `INTEL / X99-DD31 / V1.1 / MB-202601232026`，构建日期 `01/23/2026`，来源：<http://angxunmb.com/web/userfiles/download/X99DD31V1.1_005_-E9-AB-98-E8-B7-91-E5-88-86-E4-BA-92-E5-88-B7_2026-1-23.rar>），按 [X99-TF V3.0 魔改版](../Huananzhi-X99-TF-V3.0/README.md) 体系深度定制，完整保留原厂 IFD/ME、SMBIOS/DMI、开机 LOGO、高跑分原厂调校参数、TPM 1.2/2.0 协议栈及原生 `PciBus` Resizable BAR。
 
