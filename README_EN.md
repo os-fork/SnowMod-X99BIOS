@@ -6,7 +6,7 @@
 > **⭐ Top recommendation: [`Huananzhi-X99-TF-V3.0-ReBAR-Native/`](Huananzhi-X99-TF-V3.0-ReBAR-Native/README_EN.md) (`V3R`) — hardware-verified on a real HUANANZHI X99-TF V3.0 board**
 > Resizable BAR is **enabled automatically at boot** with no `ReBarState.exe` needed; V3.0's Realtek UNDI LAN, NVMe, and NCT5532D fan/temperature telemetry all work normally. X99-TF V3.0 owners should pick this build first.
 
-This repository provides standalone modded BIOS flash kits for **HUANANZHI X99-TF / X99-T8, ANGXUN X99-XD3 / X99-2D3 / X99-DD31, HSGM X99-PF7, JGINYUE X99M-PLUS D4 V5.X / X99M-PLUS D3 V4.1 / X99-8D3/2.5G / X99-TI D3 PLUS, Envinda X99D4M4 / X99-EV3** motherboards, each in its own directory.
+This repository provides standalone modded BIOS flash kits for **HUANANZHI X99-TF / X99-T8 / X99-AD3, ANGXUN X99-XD3 / X99-2D3 / X99-DD31, HSGM X99-PF7, JGINYUE X99M-PLUS D4 V5.X / X99M-PLUS D3 V4.1 / X99-8D3/2.5G / X99-TI D3 PLUS, Envinda X99D4M4 / X99-EV3** motherboards, each in its own directory.
 
 > **Naming convention**: every version number in this repository (`V3.0` / `V3R` / …) refers to **this repository's bilingual modded build**, NOT the HUANANZHI factory original (the X99-TF V3.0 factory base image is kept at [`Huananzhi-X99-TF-V3.0/bak/TFV30JX.bin`](Huananzhi-X99-TF-V3.0/bak/TFV30JX.bin)). `V3R` = this repo's **modded `V3.0`** (already carrying localization / all-core OC unlock / voltage offsets / ReBAR) + transplanted V6.0 **Native ReBAR** (R = ReBAR Native), located in [`Huananzhi-X99-TF-V3.0-ReBAR-Native/`](Huananzhi-X99-TF-V3.0-ReBAR-Native/README_EN.md), with image prefix `TFZH_V3R_*` — it is **not** "the factory V3.0 with only V6 ReBAR added".
 
@@ -19,6 +19,7 @@ This repository provides standalone modded BIOS flash kits for **HUANANZHI X99-T
 | ⭐ **[Huananzhi-X99-TF-V3.0-ReBAR-Native](Huananzhi-X99-TF-V3.0-ReBAR-Native/README_EN.md)** | HUANANZHI X99-TF V3.0 Motherboard (`V3R`, community-compatible with V1/V2; NO V6) | Native (no tool) | ✅ Hardware-verified | [Flash Kit][V3R-KIT] |
 | **[Huananzhi-X99-TF-V3.0](Huananzhi-X99-TF-V3.0/README_EN.md)** | HUANANZHI X99-TF V3.0 Motherboard (community-compatible with V1/V2; NO V6) | ReBarDxe + tool | ✅ Hardware-verified | [Flash Kit][V30-KIT] |
 | **[Huananzhi-X99-T8-V6.0](Huananzhi-X99-T8-V6.0/README.md)** | HUANANZHI X99-T8 GAMING V6.0 Motherboard | Native (no tool) | ⚠️ Untested | [Flash Kit][T8-KIT] |
+| **[Huananzhi-X99-AD3](Huananzhi-X99-AD3/README.md)** | HUANANZHI X99-AD3 (10-phase VRM, V1/V2/V4.4) Motherboard | Native (no tool) | ⚠️ Untested | [Flash Kit][AD3-KIT] |
 | **[Angxun-X99-XD3](Angxun-X99-XD3/README.md)** | ANGXUN X99-XD3 Motherboard | Native (no tool) | ✅ Community-tested | [Flash Kit][XD3-KIT] |
 | **[Angxun-X99-2D3-V1.02](Angxun-X99-2D3-V1.02/README.md)** | ANGXUN X99-2D3 V1.02 Motherboard | Native (no tool) | ⚠️ Untested | [Flash Kit][2D3-KIT] |
 | **[Angxun-X99-DD31-V1.1](Angxun-X99-DD31-V1.1/README.md)** | ANGXUN X99-DD31 V1.1 Dual-Socket Motherboard | Native (no tool) | ✅ Community-tested | [Flash Kit][DD31-KIT] |
@@ -44,6 +45,9 @@ This repository provides standalone modded BIOS flash kits for **HUANANZHI X99-T
 [T8-8M]: https://github.com/snow930/X99-Bilingual-Modded-BIOS/releases/download/X99-T8-V6.0/T8ZH_V60_8M.bin
 [T8-16M]: https://github.com/snow930/X99-Bilingual-Modded-BIOS/releases/download/X99-T8-V6.0/T8ZH_V60.ROM
 [T8-KIT]: https://github.com/snow930/X99-Bilingual-Modded-BIOS/releases/download/X99-T8-V6.0/X99-T8-V60-flash-kit.zip
+[AD3-8M]: https://github.com/snow930/X99-Bilingual-Modded-BIOS/releases/download/X99-AD3-V4.4/AD3ZH_8M.bin
+[AD3-16M]: https://github.com/snow930/X99-Bilingual-Modded-BIOS/releases/download/X99-AD3-V4.4/AD3ZH.ROM
+[AD3-KIT]: https://github.com/snow930/X99-Bilingual-Modded-BIOS/releases/download/X99-AD3-V4.4/X99-AD3-flash-kit.zip
 [XD3-8M]: https://github.com/snow930/X99-Bilingual-Modded-BIOS/releases/download/X99-XD3-V2.11/XD3ZH_8M.bin
 [XD3-16M]: https://github.com/snow930/X99-Bilingual-Modded-BIOS/releases/download/X99-XD3-V2.11/XD3ZH.ROM
 [XD3-KIT]: https://github.com/snow930/X99-Bilingual-Modded-BIOS/releases/download/X99-XD3-V2.11/X99-XD3-flash-kit.zip
@@ -95,6 +99,13 @@ This repository provides standalone modded BIOS flash kits for **HUANANZHI X99-T
 - Base: stock `T8V60.bin` (2026-04-17); E5 v4 microcode kept at `0x0B00002E`
 - ReBAR: stock native `PciBus` (no tool)
 - Highlights: X99-T8 V6.0 specific kit, ships the updated `fparts.txt`, keeps stock `X99-T8` DMI, hidden OC/Memory menus unhidden
+
+**Huananzhi-X99-AD3** — [`Huananzhi-X99-AD3/`](Huananzhi-X99-AD3/README.md), images `AD3ZH.ROM` / `AD3ZH_8M.bin`
+- Board: HUANANZHI X99-AD3 (10-phase VRM, V1/V2/V4.4) Motherboard
+- Download: [8MB image][AD3-8M] · [16MB image][AD3-16M] · [Flash Kit][AD3-KIT] (⚠️ untested on real hardware)
+- Base: stock `AD3V44.bin` (2023-03-01, `$FID = X9AD3008`); `0x306F2 rev 0x3D` microcode removed with `0x406F0`/`0x406F1` compacted and `FIT` updated (preserving `MPDT`), E5 v4 microcode kept at `0x0B000038`
+- ReBAR: native `PciBus` transplanted (`Above 4G Decoding` linked out-of-the-box, no `ReBarState.exe`)
+- Highlights: full bilingual UI + SimSun 16px bitmap font (0 missing glyphs) + `A134C001` (`IntelSetup=0x17CB`) dynamic turbo/undervolt + unlocked `OverClocking Feature`/`Page Policy`/`Memory Training`/`XE Ratio Limit` & `Memory Timings & Voltage Override` + 4-store defaults synced
 
 **Angxun-X99-XD3** — [`Angxun-X99-XD3/`](Angxun-X99-XD3/README.md), images `XD3ZH.ROM` / `XD3ZH_8M.bin`
 - Board: ANGXUN X99-XD3 Motherboard
@@ -167,7 +178,7 @@ This repository provides standalone modded BIOS flash kits for **HUANANZHI X99-T
 
 > **X99-TF Revision Compatibility (Community Practice)**: Based on established community experience, HUANANZHI **X99-TF V1.0 / V2.0 / V3.0** share the same legacy hardware lineage — **V1 and V2 boards can flash V3.0 (and V3.0-based `V3R`) BIOS images** (back up your SPI flash first and prefer the 8 MB BIOS-region script). However, **V1 / V2 / V3 boards must NEVER flash later `V6.0` BIOS images** (and vice versa), as hardware differences will cause no-POST bricks or device loss.
 
-> **Warning**: Always back up your SPI flash before flashing and verify your exact board model (16 MB SPI flash). On X99-TF V3.0 (and legacy V1/V2) boards prefer **`V3R`** ([`FLASH_WINDOWS_V3R_BIOS_ONLY.bat`](Huananzhi-X99-TF-V3.0-ReBAR-Native/FLASH_WINDOWS_V3R_BIOS_ONLY.bat), 8 MB BIOS region only); on `X99-T8 V6.0 / X99-XD3 / X99-2D3 / X99-DD31 / HSGM PF7 / JGINYUE X99M-PLUS D4 / JGINYUE X99M-PLUS D3 / JGINYUE X99-8D3/2.5G / JGINYUE X99-TI D3 PLUS / Envinda X99D4M4 / Envinda X99-EV3` boards, prefer the `*_BIOS_ONLY.bat` in the matching directory.
+> **Warning**: Always back up your SPI flash before flashing and verify your exact board model (16 MB SPI flash). On X99-TF V3.0 (and legacy V1/V2) boards prefer **`V3R`** ([`FLASH_WINDOWS_V3R_BIOS_ONLY.bat`](Huananzhi-X99-TF-V3.0-ReBAR-Native/FLASH_WINDOWS_V3R_BIOS_ONLY.bat), 8 MB BIOS region only); on `X99-T8 V6.0 / X99-AD3 / X99-XD3 / X99-2D3 / X99-DD31 / HSGM PF7 / JGINYUE X99M-PLUS D4 / JGINYUE X99M-PLUS D3 / JGINYUE X99-8D3/2.5G / JGINYUE X99-TI D3 PLUS / Envinda X99D4M4 / Envinda X99-EV3` boards, prefer the `*_BIOS_ONLY.bat` in the matching directory.
 
 
 ---
