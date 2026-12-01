@@ -1,7 +1,7 @@
 # 华南金牌 X99-TF V3R（V3.0全核鸡血解锁引擎、中英文双语界面、IA 与 CLR 独立负压调节、Resizable BAR + V6.0 原生 ReBAR + 稳定性优化）
 
-> English version: [README_EN.md](README_EN.md) | 经典原版稳定分支：[V3.0/](../V3.0/README.md)  
-> **目录约定**：本目录 `X99-TF-V3.0-ReBAR-Native/` 即 **`V3R`**（V3 + ReBAR Native），镜像命名统一为 `TFZH_V3R.ROM` / `TFZH_V3R_8M.bin`。
+> English version: [README_EN.md](README_EN.md) | 经典原版稳定分支：[Huananzhi-X99-TF-V3.0/](../Huananzhi-X99-TF-V3.0/README.md)  
+> **目录约定**：本目录 `Huananzhi-X99-TF-V3.0-ReBAR-Native/` 即 **`V3R`**（V3 + ReBAR Native），镜像命名统一为 `TFZH_V3R.ROM` / `TFZH_V3R_8M.bin`。
 
 > [!IMPORTANT]
 > **方案定位：只搬 V6 最有用的原生 ReBAR，其余相对本仓库 `V3.0` 魔改版一律不动**  
@@ -12,13 +12,13 @@
 > **调压务必注意符号：`偏移符号` 必须为 `-`（负），填正数完全无效**  
 > `核心电压偏移` / `环形总线电压偏移` 只处理**负偏移**（`-20 ~ -110 mV`，`5 mV` 步进）。符号选 `+` 不会报错，但引擎不处理正值，**等于完全没有降压**，很容易误判为“调压没生效”。
 
-**`V3R`** 基于长期实机稳定验证的 [V3.0/](../V3.0/README.md) 定制而成：完整保留 V3.0 的全部稳定硬件驱动与监控链路，同时从官方 V6.0（`TFV60.bin`）**精确移植原生 Resizable BAR 引擎与 PCIe/内存稳定性默认项**，并移除了外挂 `ReBarDxe` 模块，彻底免去清 CMOS 后手动运行 `ReBarState.exe` 的麻烦。
+**`V3R`** 基于长期实机稳定验证的 [Huananzhi-X99-TF-V3.0/](../Huananzhi-X99-TF-V3.0/README.md) 定制而成：完整保留 V3.0 的全部稳定硬件驱动与监控链路，同时从官方 V6.0（`TFV60.bin`）**精确移植原生 Resizable BAR 引擎与 PCIe/内存稳定性默认项**，并移除了外挂 `ReBarDxe` 模块，彻底免去清 CMOS 后手动运行 `ReBarState.exe` 的麻烦。
 
 > [!CAUTION]
 > **刷写有风险：仅限 `HUANANZHI X99-TF V3.0`（及社区反馈同代兼容的 `V1` / `V2`，16MB SPI Flash）使用，严禁跨型号或刷入 `V6.0` 硬件批次**
 > - **硬件批次核对**：本固件基于 `TFV30JX` 基底定制，作者已在 `X99-TF V3.0` 实机验证；按以往社区实践经验，同代早期的 `X99-TF V1` / `V2` 也可刷入 V3 BIOS（包含本 `V3R`），但**无论 V1 / V2 / V3 均不能刷 `V6.0` BIOS**。若主板为后期 `V6.0` 硬件或非 TF 型号，即使仅刷 8MB `-bios` 区，也可能因供电 PWM、时钟芯片或 IFD 分区布局不同导致网卡/温控失效甚至卡自检无法点亮。
 > - **跨版本升级必清 CMOS**：若当前运行的是其他版本的魔改 BIOS（尤其是早期外挂 `ReBarDxe` 版），刷完后**必须**扣电池清 CMOS 或进 BIOS 按 `F9` 执行 `Load Optimized Defaults` 清除旧版 NVRAM 变量残留，否则原生 ReBAR 与电压偏移可能异常。
-> - **优先刷写 8MB 区**：强烈建议优先使用 [`FLASH_WINDOWS_V3R_BIOS_ONLY.bat`](FLASH_WINDOWS_V3R_BIOS_ONLY.bat)（已内置主板型号预检、8MB 分区大小拦截与回读校验）；如需回退，运行 `..\V3.0\FLASH_WINDOWS_BIOS_ONLY.bat` 即可无损刷回本仓库经典的 V3.0 汉化鸡血版（`TFZH_8M.bin`）。
+> - **优先刷写 8MB 区**：强烈建议优先使用 [`FLASH_WINDOWS_V3R_BIOS_ONLY.bat`](FLASH_WINDOWS_V3R_BIOS_ONLY.bat)（已内置主板型号预检、8MB 分区大小拦截与回读校验）；如需回退，运行 `..\Huananzhi-X99-TF-V3.0\FLASH_WINDOWS_BIOS_ONLY.bat` 即可无损刷回本仓库经典的 V3.0 汉化鸡血版（`TFZH_8M.bin`）。
 
 ---
 
@@ -78,7 +78,7 @@
 ## 二、目录结构与校验值
 
 ```text
-X99-TF-V3.0-ReBAR-Native/
+Huananzhi-X99-TF-V3.0-ReBAR-Native/
 ├─ TFZH_V3R.ROM                     # 16MB 完整镜像（V3.0 稳定基底 + 原生 ReBAR + 稳定性默认项）
 ├─ TFZH_V3R_8M.bin                  # 对应 8MB BIOS 区镜像（推荐仅刷此区）
 ├─ FLASH_WINDOWS_V3R_BIOS_ONLY.bat  # Windows 推荐：备份并仅刷写 8MB BIOS 区
@@ -105,4 +105,4 @@ X99-TF-V3.0-ReBAR-Native/
 1. **刷写 8MB BIOS 区（推荐）**：右键 [`FLASH_WINDOWS_V3R_BIOS_ONLY.bat`](FLASH_WINDOWS_V3R_BIOS_ONLY.bat) → **以管理员身份运行**，自动备份当前 8MB BIOS 至 `BACKUP_BIOS_PRE_V3R.BIN` 后刷入 `TFZH_V3R_8M.bin`（FPT 提示时按 `Y`）。
 2. **清 CMOS / 加载默认值**：刷完重启进 BIOS 执行 **Load Optimized Defaults**（或断电清 CMOS），使原生 ReBAR 及新增 PCIe/内存默认项生效，随后按需在 `Intel 平台设置 → 超频设置` 中重新设置 IA/CLR 负压与倍频（**`偏移符号` 必须为 `-`，填正数无效**；可参考 IA `-50 ~ -65 mV`、CLR `-35 ~ -45 mV`，`5 mV` 步进）。
 3. **开启 Win11 微码安全旁路**：如尚未启用，双击运行 [`WIN11_MCUPDATE_TOGGLE.bat`](WIN11_MCUPDATE_TOGGLE.bat) 并按 `Y`；**无需再运行 `ReBarState.exe`**，重启进系统后用 GPU-Z、HWiNFO、FanControl 验证 ReBAR 与传感器状态即可。
-4. **回退经典 V3.0**：运行 `..\V3.0\FLASH_WINDOWS_BIOS_ONLY.bat` 即可无损刷回本仓库经典的 V3.0 汉化鸡血版（`TFZH_8M.bin`）。
+4. **回退经典 V3.0**：运行 `..\Huananzhi-X99-TF-V3.0\FLASH_WINDOWS_BIOS_ONLY.bat` 即可无损刷回本仓库经典的 V3.0 汉化鸡血版（`TFZH_8M.bin`）。

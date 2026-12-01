@@ -1,6 +1,6 @@
 # X99-XD3（`X9XD3003`）汉化全动态鸡血 + IA/CLR 独立调压 + 原生 ReBAR 刷写套件
 
-基于已汉化的 **X99-XD3** BIOS 底包 `X9XD3003_ZH_16M.bin`（`$FID = X9XD3003`，SMBIOS `INTEL / X99-XD3 / V2.11 / MB-202605072026`），按 [X99-TF V3.0 魔改版](../V3.0/README.md) 体系深度定制，完整保留底包汉化界面、点阵字库、开机 LOGO、原厂 IFD/ME 及 SMBIOS/DMI 信息。
+基于已汉化的 **X99-XD3** BIOS 底包 `X9XD3003_ZH_16M.bin`（`$FID = X9XD3003`，SMBIOS `INTEL / X99-XD3 / V2.11 / MB-202605072026`），按 [X99-TF V3.0 魔改版](../Huananzhi-X99-TF-V3.0/README.md) 体系深度定制，完整保留底包汉化界面、点阵字库、开机 LOGO、原厂 IFD/ME 及 SMBIOS/DMI 信息。
 
 > **刷写有风险，请务必在刷写前备份原片并确认主板型号为 X99-XD3（16 MB SPI Flash）。推荐优先运行 `FLASH_WINDOWS_XD3_BIOS_ONLY.bat` 仅刷 8 MB BIOS 区。**
 
@@ -39,7 +39,7 @@
 ## 二、目录结构与校验值
 
 ```text
-X99-XD3/
+Angxun-X99-XD3/
 ├─ XD3ZH_8M.bin                      # 8MB BIOS 区镜像（推荐首选，不动原厂 IFD/ME）
 ├─ XD3ZH.ROM                         # 16MB 完整镜像（原厂 IFD/ME + 魔改 BIOS 区）
 ├─ FLASH_WINDOWS_XD3_BIOS_ONLY.bat   # Windows 首选：自动提权 + 备份 + 仅刷 8MB BIOS 区
@@ -63,7 +63,7 @@ X99-XD3/
 ## 三、刷写与启用流程
 
 ### 第一步：刷入固件
-- **Windows 推荐方式（仅刷 8 MB BIOS 区）**：将 `X99-XD3` 目录置于纯英文短路径下，右键 **`FLASH_WINDOWS_XD3_BIOS_ONLY.bat`** → **以管理员身份运行**（自动备份 `BACKUP_BIOS_PRE_XD3.BIN` 后刷入 `XD3ZH_8M.bin`，FPT 提示时按 `Y`）。
+- **Windows 推荐方式（仅刷 8 MB BIOS 区）**：将 `Angxun-X99-XD3` 目录置于纯英文短路径下，右键 **`FLASH_WINDOWS_XD3_BIOS_ONLY.bat`** → **以管理员身份运行**（自动备份 `BACKUP_BIOS_PRE_XD3.BIN` 后刷入 `XD3ZH_8M.bin`，FPT 提示时按 `Y`）。
 - **Windows 整片刷写（16 MB）**：如需完整写入 16 MB 镜像，可运行 **`FLASH_WINDOWS_XD3_FULL.bat`** 刷入 `XD3ZH.ROM`。
 - **DOS 方式**：复制到 FreeDOS U 盘根目录启动，运行 `X_XD3.bat` 并按 `Y`。
 

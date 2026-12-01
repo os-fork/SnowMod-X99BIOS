@@ -44,10 +44,10 @@ jobs:
             gh release upload "$tag" "/tmp/${zip_name}" "$dir"/*.ROM "$dir"/*_8M.bin --clobber
           }
 
-          package_and_upload "X99-TF-V3R-ReBAR-Native" "X99-TF-V3.0-ReBAR-Native" "X99-TF-V3R-flash-kit.zip"
-          package_and_upload "X99-TF-V3.0-JX" "V3.0" "X99-TF-V3.0-flash-kit.zip"
-          package_and_upload "X99-T8-V6.0" "x99-t" "X99-T8-V60-flash-kit.zip"
-          package_and_upload "X99-XD3-V2.11" "X99-XD3" "X99-XD3-flash-kit.zip"
-          package_and_upload "X99-2D3-V1.02" "X99-2D3" "X99-2D3-flash-kit.zip"
-          package_and_upload "X99-DD31-V1.1" "X99-DD31" "X99-DD31-flash-kit.zip"
-          package_and_upload "X99-PF7-2021.06" "X99-PF7" "X99-PF7-flash-kit.zip"
+          package_and_upload "X99-TF-V3R-ReBAR-Native" "Huananzhi-X99-TF-V3.0-ReBAR-Native" "X99-TF-V3R-flash-kit.zip"
+          package_and_upload "X99-TF-V3.0-JX" "Huananzhi-X99-TF-V3.0" "X99-TF-V3.0-flash-kit.zip"
+          package_and_upload "X99-T8-V6.0" "Huananzhi-X99-T8-V6.0" "X99-T8-V60-flash-kit.zip"
+          package_and_upload "X99-XD3-V2.11" "Angxun-X99-XD3" "X99-XD3-flash-kit.zip"
+          package_and_upload "X99-2D3-V1.02" "Angxun-X99-2D3-V1.02" "X99-2D3-flash-kit.zip"
+          package_and_upload "X99-DD31-V1.1" "Angxun-X99-DD31-V1.1" "X99-DD31-flash-kit.zip"
+          package_and_upload "X99-PF7-2021.06" "HSGM-X99-PF7" "X99-PF7-flash-kit.zip"

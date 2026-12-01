@@ -1,6 +1,6 @@
 # 精粤 JGINYUE X99M-PLUS D4 V5.X（`X9MP2014`）双语全动态鸡血 + IA/CLR 独立调压 + 原生 ReBAR 刷写套件
 
-基于精粤官网 **2024-06-14 版 X99M PLUS D4 V5.X 主板 BIOS** 套件（来源：<https://jginyue.com.cn/index/Article/show/cat_id/48/id/76>，套件内原厂底包 `JGINYUE_X99M.bin`，`$FID = X9MP2014`，SMBIOS `JGINYUE / X99M-PLUS D4 / V5.3 / MB-202401172024`，并同步集成 `JX_BIOS.bin` 的 `0x306F2` 微码清理与 FIT 更新）按 [X99-TF V3.0 魔改版](../V3.0/README.md) 体系深度定制，完整保留原厂 IFD/ME、SMBIOS/DMI、开机 LOGO、SmartFan 温控、NVMe 协议栈、TPM 1.2/2.0 及原生 `PciBus` Resizable BAR。
+基于精粤官网 **2024-06-14 版 X99M PLUS D4 V5.X 主板 BIOS** 套件（来源：<https://jginyue.com.cn/index/Article/show/cat_id/48/id/76>，套件内原厂底包 `JGINYUE_X99M.bin`，`$FID = X9MP2014`，SMBIOS `JGINYUE / X99M-PLUS D4 / V5.3 / MB-202401172024`，并同步集成 `JX_BIOS.bin` 的 `0x306F2` 微码清理与 FIT 更新）按 [X99-TF V3.0 魔改版](../Huananzhi-X99-TF-V3.0/README.md) 体系深度定制，完整保留原厂 IFD/ME、SMBIOS/DMI、开机 LOGO、SmartFan 温控、NVMe 协议栈、TPM 1.2/2.0 及原生 `PciBus` Resizable BAR。
 
 > **刷写有风险，请务必在刷写前备份原片并确认主板型号为精粤 X99M-PLUS D4 V5.X（单路 LGA2011-3，16 MB SPI Flash）。推荐优先运行 `FLASH_WINDOWS_X99M_BIOS_ONLY.bat` 仅刷 8 MB BIOS 区。**
 >

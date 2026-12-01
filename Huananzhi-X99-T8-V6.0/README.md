@@ -1,6 +1,6 @@
 # 华南金牌 X99-T8 GAMING V6.0 双语全动态鸡血 + IA/CLR 独立调压 + 原生 ReBAR 刷写套件
 
-基于华南金牌官网最新 **X99-T8 GAMING V6.0** 官方 BIOS `T8V60.bin`（2026-04-17，`$FID = HN368001`，来源：<https://www.huananzhi.com/list_6/648.html>）按 [X99-TF V3.0 魔改版](../V3.0/README.md) 体系深度定制，并完整保留 V6.0 官方原生特性与 `X99-T8` 原厂 DMI/SMBIOS 信息。
+基于华南金牌官网最新 **X99-T8 GAMING V6.0** 官方 BIOS `T8V60.bin`（2026-04-17，`$FID = HN368001`，来源：<https://www.huananzhi.com/list_6/648.html>）按 [X99-TF V3.0 魔改版](../Huananzhi-X99-TF-V3.0/README.md) 体系深度定制，并完整保留 V6.0 官方原生特性与 `X99-T8` 原厂 DMI/SMBIOS 信息。
 
 > **刷写有风险，请务必在刷写前备份原片并确认主板型号为华南金牌 X99-T8 GAMING V6.0（8 条 DDR3 插槽，Intel C612，16 MB SPI Flash）。推荐优先运行 `FLASH_WINDOWS_T8_BIOS_ONLY.bat` 仅刷 8 MB BIOS 区。**
 
@@ -41,7 +41,7 @@
 ## 二、目录结构与校验值
 
 ```text
-x99-t/
+Huananzhi-X99-T8-V6.0/
 ├─ T8ZH_V60_8M.bin                 # 8MB BIOS 区镜像（推荐首选，不动原厂 IFD/ME）
 ├─ T8ZH_V60.ROM                    # 16MB 完整镜像（官方 T8V60 IFD/ME + 魔改 BIOS 区）
 ├─ FLASH_WINDOWS_T8_BIOS_ONLY.bat  # Windows 首选：自动提权 + 备份 + 仅刷 8MB BIOS 区
@@ -65,7 +65,7 @@ x99-t/
 ## 三、刷写与启用流程
 
 ### 第一步：刷入固件
-- **Windows 推荐方式（仅刷 8 MB BIOS 区）**：将 `x99-t` 目录置于纯英文短路径下，右键 **`FLASH_WINDOWS_T8_BIOS_ONLY.bat`** → **以管理员身份运行**（自动备份 `BACKUP_BIOS_PRE_T8V60.BIN` 后刷入 `T8ZH_V60_8M.bin`，FPT 提示时按 `Y`）。
+- **Windows 推荐方式（仅刷 8 MB BIOS 区）**：将 `Huananzhi-X99-T8-V6.0` 目录置于纯英文短路径下，右键 **`FLASH_WINDOWS_T8_BIOS_ONLY.bat`** → **以管理员身份运行**（自动备份 `BACKUP_BIOS_PRE_T8V60.BIN` 后刷入 `T8ZH_V60_8M.bin`，FPT 提示时按 `Y`）。
 - **Windows 整片刷写（16 MB）**：如确需整片写入原生 V6.0 IFD/ME + BIOS，可运行 **`FLASH_WINDOWS_T8_FULL.bat`** 刷入 `T8ZH_V60.ROM`。
 - **DOS 方式**：复制到 FreeDOS U 盘根目录启动，运行 `X_T8.bat` 并按 `Y`。
 

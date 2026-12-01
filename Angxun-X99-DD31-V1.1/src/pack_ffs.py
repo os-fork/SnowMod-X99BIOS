@@ -3,7 +3,7 @@ import os
 import struct
 
 SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
-DD31_DIR = r'G:\DOWNS\X99-BIOS\repo\X99-DD31'
+DD31_DIR = r'G:\DOWNS\X99-BIOS\repo\Angxun-X99-DD31-V1.1'
 
 ORIG_16M = os.path.join(DD31_DIR, 'bak', 'X9D31005.bin')
 OUT_8M = os.path.join(DD31_DIR, 'DD31ZH_8M.bin')

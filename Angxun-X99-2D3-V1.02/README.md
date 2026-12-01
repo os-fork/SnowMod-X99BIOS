@@ -1,6 +1,6 @@
 # X99-2D3 V1.02（`X92D3006`）双语全动态鸡血 + IA/CLR 独立调压 + 原生 ReBAR 刷写套件
 
-基于昂迅官网最新 **X99-2D3 V1.02** 官方 BIOS `X92D3006.bin`（`X99-2D3V1.02_TPM_006_LOW_SCORE_2026-7-8`，`$FID = X92D3006`，SMBIOS `INTEL / X99-2D3 / V1.02 / MB-202607082026`，构建日期 `07/08/2026`，来源：<http://angxunmb.com/web/userfiles/download/X99-2D3V1.02_TPM_006_LOW_SCORE_2026-7-8.rar>），按 [X99-TF V3.0 魔改版](../V3.0/README.md) 体系深度定制，完整保留原厂 IFD/ME、SMBIOS/DMI、开机 LOGO、TPM 1.2/2.0 协议栈及原生 `PciBus` Resizable BAR。
+基于昂迅官网最新 **X99-2D3 V1.02** 官方 BIOS `X92D3006.bin`（`X99-2D3V1.02_TPM_006_LOW_SCORE_2026-7-8`，`$FID = X92D3006`，SMBIOS `INTEL / X99-2D3 / V1.02 / MB-202607082026`，构建日期 `07/08/2026`，来源：<http://angxunmb.com/web/userfiles/download/X99-2D3V1.02_TPM_006_LOW_SCORE_2026-7-8.rar>），按 [X99-TF V3.0 魔改版](../Huananzhi-X99-TF-V3.0/README.md) 体系深度定制，完整保留原厂 IFD/ME、SMBIOS/DMI、开机 LOGO、TPM 1.2/2.0 协议栈及原生 `PciBus` Resizable BAR。
 
 > **刷写有风险，请务必在刷写前备份原片并确认主板型号为 X99-2D3 V1.02（16 MB SPI Flash）。推荐优先运行 `FLASH_WINDOWS_2D3_BIOS_ONLY.bat` 仅刷 8 MB BIOS 区。**
 
@@ -41,7 +41,7 @@
 ## 二、目录结构与校验值
 
 ```text
-X99-2D3/
+Angxun-X99-2D3-V1.02/
 ├─ 2D3ZH_8M.bin                      # 8MB BIOS 区镜像（推荐首选，不动原厂 IFD/ME）
 ├─ 2D3ZH.ROM                         # 16MB 完整镜像（原厂 IFD/ME + 魔改 BIOS 区）
 ├─ FLASH_WINDOWS_2D3_BIOS_ONLY.bat   # Windows 首选：自动提权 + 备份 + 仅刷 8MB BIOS 区
@@ -65,7 +65,7 @@ X99-2D3/
 ## 三、刷写与启用流程
 
 ### 第一步：刷入固件
-- **Windows 推荐方式（仅刷 8 MB BIOS 区）**：将 `X99-2D3` 目录置于纯英文短路径下，右键 **`FLASH_WINDOWS_2D3_BIOS_ONLY.bat`** → **以管理员身份运行**（自动备份 `BACKUP_BIOS_PRE_2D3.BIN` 后刷入 `2D3ZH_8M.bin`，FPT 提示时按 `Y`）。
+- **Windows 推荐方式（仅刷 8 MB BIOS 区）**：将 `Angxun-X99-2D3-V1.02` 目录置于纯英文短路径下，右键 **`FLASH_WINDOWS_2D3_BIOS_ONLY.bat`** → **以管理员身份运行**（自动备份 `BACKUP_BIOS_PRE_2D3.BIN` 后刷入 `2D3ZH_8M.bin`，FPT 提示时按 `Y`）。
 - **Windows 整片刷写（16 MB）**：如需完整写入 16 MB 镜像，可运行 **`FLASH_WINDOWS_2D3_FULL.bat`** 刷入 `2D3ZH.ROM`。
 - **DOS 方式**：复制到 FreeDOS U 盘根目录启动，运行 `X_2D3.bat` 并按 `Y`。
 

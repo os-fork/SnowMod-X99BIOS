@@ -1,6 +1,6 @@
 # 火神革命 X99-PF7 全动态鸡血 + IA/CLR 独立调压 + ReBAR 魔改刷写套件
 
-基于已汉化版固件 `火神革命X99_PF7_ZH_16M.rom`（SMBIOS 标识 `HSGM`，AMI Aptio V `5.11`，`$FID = G3X99911`，构建日期 `06/28/2021`）按 [X99-TF V3.0 魔改版](../V3.0/README.md) 体系深度定制。  
+基于已汉化版固件 `火神革命X99_PF7_ZH_16M.rom`（SMBIOS 标识 `HSGM`，AMI Aptio V `5.11`，`$FID = G3X99911`，构建日期 `06/28/2021`）按 [X99-TF V3.0 魔改版](../Huananzhi-X99-TF-V3.0/README.md) 体系深度定制。  
 本版集成**菜单联动的 Haswell-EP (`0x306F2`) 全核鸡血解锁引擎 (`A134C001`)**、**IA 与 CLR 独立负压调节**、**Resizable BAR (`ReBarDxe` + `ReBarState.exe`)**、**解锁隐藏超频/内存/XE 菜单**，并配套 **Windows 11 24H2/25H2 微软签名级安全微码旁路脚本**。
 
 > **刷写有风险，请务必在刷写前备份原片并确认主板型号为火神革命 X99-PF7（16 MB SPI Flash）。刷写前请将本目录复制到纯英文短路径（例如 `C:\PF7\`），推荐优先运行 `FLASH_WINDOWS_PF7_BIOS_ONLY.bat` 仅刷 8 MB BIOS 区。**
@@ -45,7 +45,7 @@
 ## 二、目录结构与校验值
 
 ```text
-X99-PF7/
+HSGM-X99-PF7/
 ├─ PF7ZH_8M.bin                    # 8MB BIOS 区镜像（推荐首选，不动原厂 IFD/ME）
 ├─ PF7ZH.ROM                       # 16MB 完整镜像（原厂 IFD/ME + 魔改 BIOS 区）
 ├─ FLASH_WINDOWS_PF7_BIOS_ONLY.bat # Windows 首选：自动提权 + 备份 + 仅刷 8MB BIOS 区

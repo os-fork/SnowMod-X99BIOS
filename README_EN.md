@@ -3,24 +3,24 @@
 > 中文说明: [README.md](README.md)　[![Latest Release](https://img.shields.io/github/v/release/snow930/X99-Bilingual-Modded-BIOS?style=flat-square&label=release)](https://github.com/snow930/X99-Bilingual-Modded-BIOS/releases/latest) [![Downloads](https://img.shields.io/github/downloads/snow930/X99-Bilingual-Modded-BIOS/total?style=flat-square&label=downloads)](https://github.com/snow930/X99-Bilingual-Modded-BIOS/releases) [![Last Commit](https://img.shields.io/github/last-commit/snow930/X99-Bilingual-Modded-BIOS?style=flat-square&label=last%20commit)](https://github.com/snow930/X99-Bilingual-Modded-BIOS/commits/main)
 
 > [!NOTE]
-> **⭐ Top recommendation: [`X99-TF-V3.0-ReBAR-Native/`](X99-TF-V3.0-ReBAR-Native/README_EN.md) (`V3R`) — hardware-verified on a real HUANANZHI X99-TF V3.0 board**
+> **⭐ Top recommendation: [`Huananzhi-X99-TF-V3.0-ReBAR-Native/`](Huananzhi-X99-TF-V3.0-ReBAR-Native/README_EN.md) (`V3R`) — hardware-verified on a real HUANANZHI X99-TF V3.0 board**
 > Resizable BAR is **enabled automatically at boot** with no `ReBarState.exe` needed; V3.0's Realtek UNDI LAN, NVMe, and NCT5532D fan/temperature telemetry all work normally. X99-TF V3.0 owners should pick this build first.
 
 This repository provides standalone modded BIOS flash kits for **HUANANZHI X99-TF / X99-T8, ANGXUN X99-XD3 / X99-2D3 / X99-DD31, HSGM X99-PF7, JGINYUE X99M-PLUS D4 V5.X, Envinda X99D4M4** motherboards, each in its own directory.
 
-> **Naming convention**: every version number in this repository (`V3.0` / `V3R` / …) refers to **this repository's bilingual modded build**, NOT the HUANANZHI factory original (the factory image is kept only as a rollback backup at [`V3.0/bak/TFV30JX.bin`](V3.0/bak/TFV30JX.bin)). `V3R` = this repo's **modded `V3.0`** (already carrying localization / all-core OC unlock / voltage offsets / ReBAR) + transplanted V6.0 **Native ReBAR** (R = ReBAR Native), located in [`X99-TF-V3.0-ReBAR-Native/`](X99-TF-V3.0-ReBAR-Native/README_EN.md), with image prefix `TFZH_V3R_*` — it is **not** "the factory V3.0 with only V6 ReBAR added".
+> **Naming convention**: every version number in this repository (`V3.0` / `V3R` / …) refers to **this repository's bilingual modded build**, NOT the HUANANZHI factory original (the factory image is kept only as a rollback backup at [`Huananzhi-X99-TF-V3.0/bak/TFV30JX.bin`](Huananzhi-X99-TF-V3.0/bak/TFV30JX.bin)). `V3R` = this repo's **modded `V3.0`** (already carrying localization / all-core OC unlock / voltage offsets / ReBAR) + transplanted V6.0 **Native ReBAR** (R = ReBAR Native), located in [`Huananzhi-X99-TF-V3.0-ReBAR-Native/`](Huananzhi-X99-TF-V3.0-ReBAR-Native/README_EN.md), with image prefix `TFZH_V3R_*` — it is **not** "the factory V3.0 with only V6 ReBAR added".
 
 ## At a glance
 
 | Kit | Target board | ReBAR | Tested | Download |
 |:--|:--|:--|:--|:--|
-| ⭐ **[V3R](X99-TF-V3.0-ReBAR-Native/README_EN.md)** | HUANANZHI X99-TF V3.0 (community-compatible with V1/V2; NO V6) | Native (no tool) | ✅ Hardware-verified | [Flash Kit][V3R-KIT] |
-| **[V3.0](V3.0/README_EN.md)** | HUANANZHI X99-TF V3.0 (community-compatible with V1/V2; NO V6) | ReBarDxe + tool | ✅ Hardware-verified | [Flash Kit][V30-KIT] |
-| **[X99-T8](x99-t/README.md)** | HUANANZHI X99-T8 GAMING V6.0 | Native (no tool) | ⚠️ Untested | [Flash Kit][T8-KIT] |
-| **[X99-XD3](X99-XD3/README.md)** | ANGXUN X99-XD3 | Native (no tool) | ✅ Community-tested | [Flash Kit][XD3-KIT] |
-| **[X99-2D3](X99-2D3/README.md)** | ANGXUN X99-2D3 V1.02 | Native (no tool) | ⚠️ Untested | [Flash Kit][2D3-KIT] |
-| **[X99-DD31](X99-DD31/README.md)** | ANGXUN X99-DD31 V1.1 | Native (no tool) | ✅ Community-tested | [Flash Kit][DD31-KIT] |
-| **[X99-PF7](X99-PF7/README.md)** | HSGM X99-PF7 | ReBarDxe + tool | ✅ Community-tested | [Flash Kit][PF7-KIT] |
+| ⭐ **[V3R](Huananzhi-X99-TF-V3.0-ReBAR-Native/README_EN.md)** | HUANANZHI X99-TF V3.0 (community-compatible with V1/V2; NO V6) | Native (no tool) | ✅ Hardware-verified | [Flash Kit][V3R-KIT] |
+| **[V3.0](Huananzhi-X99-TF-V3.0/README_EN.md)** | HUANANZHI X99-TF V3.0 (community-compatible with V1/V2; NO V6) | ReBarDxe + tool | ✅ Hardware-verified | [Flash Kit][V30-KIT] |
+| **[X99-T8](Huananzhi-X99-T8-V6.0/README.md)** | HUANANZHI X99-T8 GAMING V6.0 | Native (no tool) | ⚠️ Untested | [Flash Kit][T8-KIT] |
+| **[X99-XD3](Angxun-X99-XD3/README.md)** | ANGXUN X99-XD3 | Native (no tool) | ✅ Community-tested | [Flash Kit][XD3-KIT] |
+| **[X99-2D3](Angxun-X99-2D3-V1.02/README.md)** | ANGXUN X99-2D3 V1.02 | Native (no tool) | ⚠️ Untested | [Flash Kit][2D3-KIT] |
+| **[X99-DD31](Angxun-X99-DD31-V1.1/README.md)** | ANGXUN X99-DD31 V1.1 | Native (no tool) | ✅ Community-tested | [Flash Kit][DD31-KIT] |
+| **[X99-PF7](HSGM-X99-PF7/README.md)** | HSGM X99-PF7 | ReBarDxe + tool | ✅ Community-tested | [Flash Kit][PF7-KIT] |
 | **[Jingyue-X99M-PLUS-D4-V5.X](Jingyue-X99M-PLUS-D4-V5.X/README.md)** | JGINYUE X99M-PLUS D4 V5.X | Native (no tool) | ⚠️ Untested | — |
 | **[X99-D4M4](Envinda-X99D4M4/README.md)** | Envinda X99D4M4 (`ZX-X99D4M4 V1.13`) | Native (no tool) | ⚠️ Untested | — |
 
@@ -53,45 +53,45 @@ This repository provides standalone modded BIOS flash kits for **HUANANZHI X99-T
 
 ### Kit details
 
-**⭐ V3R** — [`X99-TF-V3.0-ReBAR-Native/`](X99-TF-V3.0-ReBAR-Native/README_EN.md), images `TFZH_V3R.ROM` / `TFZH_V3R_8M.bin`
+**⭐ V3R** — [`Huananzhi-X99-TF-V3.0-ReBAR-Native/`](Huananzhi-X99-TF-V3.0-ReBAR-Native/README_EN.md), images `TFZH_V3R.ROM` / `TFZH_V3R_8M.bin`
 - Board: HUANANZHI X99-TF V3.0
 - Base: `TFV30JX.bin` + `PciBus` transplanted from stock `TFV60`; E5 v4 microcode kept at `0x0B000038`
 - ReBAR: native engine, active at boot; dedicated toggle under `Advanced → PCI Subsystem Settings`, no `ReBarState.exe`
 - Highlights: keeps V3.0's UNDI LAN / NVMe / NCT5532D fan-and-temperature stack and syncs V6.0's PCIe L1/ASPM and memory stability defaults
 
-**V3.0** — [`V3.0/`](V3.0/README_EN.md), images `TFZH.ROM` / `TFZH_8M.bin`
+**V3.0** — [`Huananzhi-X99-TF-V3.0/`](Huananzhi-X99-TF-V3.0/README_EN.md), images `TFZH.ROM` / `TFZH_8M.bin`
 - Board: HUANANZHI X99-TF V3.0
 - Base: stock `TFV30JX.bin` (2022-09-16, same-generation base); E5 v4 microcode kept at `0x0B000038`
 - ReBAR: `ReBarDxe` + `ReBarState.exe` (re-run the tool after clearing CMOS)
 - Status: long-term stability verified; Bilibili feedback reports HUANANZHI X99-8M boots this BIOS fine
 
-**X99-T8** — [`x99-t/`](x99-t/README.md), images `T8ZH_V60.ROM` / `T8ZH_V60_8M.bin`
+**X99-T8** — [`Huananzhi-X99-T8-V6.0/`](Huananzhi-X99-T8-V6.0/README.md), images `T8ZH_V60.ROM` / `T8ZH_V60_8M.bin`
 - Board: HUANANZHI X99-T8 GAMING V6.0
 - Download: [8MB image][T8-8M] · [16MB image][T8-16M] · [Flash Kit][T8-KIT] (⚠️ untested on real hardware)
 - Base: stock `T8V60.bin` (2026-04-17); E5 v4 microcode kept at `0x0B00002E`
 - ReBAR: stock native `PciBus` (no tool)
 - Highlights: X99-T8 V6.0 specific kit, ships the updated `fparts.txt`, keeps stock `X99-T8` DMI, hidden OC/Memory menus unhidden
 
-**X99-XD3** — [`X99-XD3/`](X99-XD3/README.md), image `XD3ZH.ROM`
+**X99-XD3** — [`Angxun-X99-XD3/`](Angxun-X99-XD3/README.md), image `XD3ZH.ROM`
 - Board: ANGXUN X99-XD3
 - Base: localized `X9XD3003_ZH_16M.bin` (V2.11); E5 v4 microcode kept at `0x0B000038`
 - ReBAR: stock native `PciBus` (no tool)
 - Highlights: full dynamic `A134C001` (`IntelSetup=0x17EC`) + IA/CLR undervolt + native ReBAR + hidden OC/Memory menus unhidden
 
-**X99-2D3 V1.02** — [`X99-2D3/`](X99-2D3/README.md), image `2D3ZH.ROM`
+**X99-2D3 V1.02** — [`Angxun-X99-2D3-V1.02/`](Angxun-X99-2D3-V1.02/README.md), image `2D3ZH.ROM`
 - Board: ANGXUN X99-2D3 V1.02
 - Download: [8MB image][2D3-8M] · [16MB image][2D3-16M] · [Flash Kit][2D3-KIT] (⚠️ untested on real hardware)
 - Base: stock `X92D3006.bin` (V1.02 TPM, 2026-07-08); E5 v4 microcode kept at `0x0B000038`
 - ReBAR: stock native `PciBus` (no tool)
 - Highlights: full bilingual UI + 16px bitmap font (0 missing glyphs) + `A134C001` (`IntelSetup=0x17EC`) + hidden OC/Memory menus unhidden
 
-**X99-DD31 V1.1** — [`X99-DD31/`](X99-DD31/README.md), image `DD31ZH.ROM`
+**X99-DD31 V1.1** — [`Angxun-X99-DD31-V1.1/`](Angxun-X99-DD31-V1.1/README.md), image `DD31ZH.ROM`
 - Board: ANGXUN X99-DD31 V1.1
 - Base: stock `X9D31005.bin` (V1.1, 2026-01-23); E5 v4 microcode kept at `0x0B000038`
 - ReBAR: stock native `PciBus` (no tool)
 - Highlights: full bilingual UI + 16px bitmap font (0 missing glyphs) + `A134C001` & `Dd31MpAll` dual-socket dynamic turbo/undervolt (`IntelSetup=0x17EC`; community dual E5-2696 v3 with 3 cores disabled & -70 mV verified at all-core ~3.6 GHz on both sockets in Proxmox VE) + hidden OC/Memory menus unhidden
 
-**X99-PF7** — [`X99-PF7/`](X99-PF7/README.md), image `PF7ZH.ROM`
+**X99-PF7** — [`HSGM-X99-PF7/`](HSGM-X99-PF7/README.md), image `PF7ZH.ROM`
 - Board: HSGM X99-PF7
 - Base: localized `火神革命X99_PF7_ZH_16M.rom` (2021-06-28); E5 v4 microcode kept at `0x0B000038`
 - ReBAR: `ReBarDxe` + `ReBarState.exe` (re-run the tool after clearing CMOS)
@@ -113,7 +113,7 @@ This repository provides standalone modded BIOS flash kits for **HUANANZHI X99-T
 
 > **X99-TF Revision Compatibility (Community Practice)**: Based on established community experience, HUANANZHI **X99-TF V1.0 / V2.0 / V3.0** share the same legacy hardware lineage — **V1 and V2 boards can flash V3.0 (and V3.0-based `V3R`) BIOS images** (back up your SPI flash first and prefer the 8 MB BIOS-region script). However, **V1 / V2 / V3 boards must NEVER flash later `V6.0` BIOS images** (and vice versa), as hardware differences will cause no-POST bricks or device loss.
 
-> **Warning**: Always back up your SPI flash before flashing and verify your exact board model (16 MB SPI flash). On X99-TF V3.0 (and legacy V1/V2) boards prefer **`V3R`** ([`FLASH_WINDOWS_V3R_BIOS_ONLY.bat`](X99-TF-V3.0-ReBAR-Native/FLASH_WINDOWS_V3R_BIOS_ONLY.bat), 8 MB BIOS region only); on X99-T8 V6.0 / X99-XD3 / X99-2D3 / X99-DD31 / HSGM PF7 / JGINYUE X99M-PLUS D4 / Envinda X99D4M4 boards, prefer the `*_BIOS_ONLY.bat` in the matching directory.
+> **Warning**: Always back up your SPI flash before flashing and verify your exact board model (16 MB SPI flash). On X99-TF V3.0 (and legacy V1/V2) boards prefer **`V3R`** ([`FLASH_WINDOWS_V3R_BIOS_ONLY.bat`](Huananzhi-X99-TF-V3.0-ReBAR-Native/FLASH_WINDOWS_V3R_BIOS_ONLY.bat), 8 MB BIOS region only); on X99-T8 V6.0 / X99-XD3 / X99-2D3 / X99-DD31 / HSGM PF7 / JGINYUE X99M-PLUS D4 / Envinda X99D4M4 boards, prefer the `*_BIOS_ONLY.bat` in the matching directory.
 
 
 ---

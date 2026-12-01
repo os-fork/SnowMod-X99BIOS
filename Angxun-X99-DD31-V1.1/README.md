@@ -1,6 +1,6 @@
 # X99-DD31 V1.1（`X9D31005`）双语全动态鸡血 + IA/CLR 独立调压 + 原生 ReBAR 刷写套件
 
-基于昂迅官网 **X99-DD31 V1.1** 官方“高跑分互刷”版 BIOS `X9D31005.bin`（`X99DD31V1.1_005_高跑分互刷_2026-1-23`，`$FID = X9D31005`，SMBIOS `INTEL / X99-DD31 / V1.1 / MB-202601232026`，构建日期 `01/23/2026`，来源：<http://angxunmb.com/web/userfiles/download/X99DD31V1.1_005_-E9-AB-98-E8-B7-91-E5-88-86-E4-BA-92-E5-88-B7_2026-1-23.rar>），按 [X99-TF V3.0 魔改版](../V3.0/README.md) 体系深度定制，完整保留原厂 IFD/ME、SMBIOS/DMI、开机 LOGO、高跑分原厂调校参数、TPM 1.2/2.0 协议栈及原生 `PciBus` Resizable BAR。
+基于昂迅官网 **X99-DD31 V1.1** 官方“高跑分互刷”版 BIOS `X9D31005.bin`（`X99DD31V1.1_005_高跑分互刷_2026-1-23`，`$FID = X9D31005`，SMBIOS `INTEL / X99-DD31 / V1.1 / MB-202601232026`，构建日期 `01/23/2026`，来源：<http://angxunmb.com/web/userfiles/download/X99DD31V1.1_005_-E9-AB-98-E8-B7-91-E5-88-86-E4-BA-92-E5-88-B7_2026-1-23.rar>），按 [X99-TF V3.0 魔改版](../Huananzhi-X99-TF-V3.0/README.md) 体系深度定制，完整保留原厂 IFD/ME、SMBIOS/DMI、开机 LOGO、高跑分原厂调校参数、TPM 1.2/2.0 协议栈及原生 `PciBus` Resizable BAR。
 
 > **刷写有风险，请务必在刷写前备份原片并确认主板型号为 X99-DD31 V1.1（16 MB SPI Flash）。推荐优先运行 `FLASH_WINDOWS_DD31_BIOS_ONLY.bat` 仅刷 8 MB BIOS 区。**
 >
@@ -45,7 +45,7 @@
 ## 二、目录结构与校验值
 
 ```text
-X99-DD31/
+Angxun-X99-DD31-V1.1/
 ├─ DD31ZH_8M.bin                       # 8MB BIOS 区镜像（推荐首选，不动原厂 IFD/ME）
 ├─ DD31ZH.ROM                          # 16MB 完整镜像（原厂 IFD/ME + 魔改 BIOS 区）
 ├─ FLASH_WINDOWS_DD31_BIOS_ONLY.bat    # Windows 首选：自动提权 + 备份 + 仅刷 8MB BIOS 区
@@ -69,7 +69,7 @@ X99-DD31/
 ## 三、刷写与启用流程
 
 ### 第一步：刷入固件
-- **Windows 推荐方式（仅刷 8 MB BIOS 区）**：将 `X99-DD31` 目录置于纯英文短路径下，右键 **`FLASH_WINDOWS_DD31_BIOS_ONLY.bat`** → **以管理员身份运行**（自动备份 `BACKUP_BIOS_PRE_DD31.BIN` 后刷入 `DD31ZH_8M.bin`，FPT 提示时按 `Y`）。
+- **Windows 推荐方式（仅刷 8 MB BIOS 区）**：将 `Angxun-X99-DD31-V1.1` 目录置于纯英文短路径下，右键 **`FLASH_WINDOWS_DD31_BIOS_ONLY.bat`** → **以管理员身份运行**（自动备份 `BACKUP_BIOS_PRE_DD31.BIN` 后刷入 `DD31ZH_8M.bin`，FPT 提示时按 `Y`）。
 - **Windows 整片刷写（16 MB）**：如需完整写入 16 MB 镜像，可运行 **`FLASH_WINDOWS_DD31_FULL.bat`** 刷入 `DD31ZH.ROM`。
 - **DOS 方式**：复制到 FreeDOS U 盘根目录启动，运行 `X_DD31.bat` 并按 `Y`。
 
