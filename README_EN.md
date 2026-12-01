@@ -22,7 +22,9 @@ This repository provides standalone modded BIOS flash kits for **HUANANZHI X99-T
 | **[X99-DD31](X99-DD31/README.md)** | ANGXUN X99-DD31 V1.1 | Native (no tool) | ✅ Community-tested | [8M][DD31-8M] · [16M][DD31-16M] · [kit][DD31-KIT] |
 | **[X99-PF7](X99-PF7/README.md)** | HSGM X99-PF7 | ReBarDxe + tool | ✅ Community-tested | [8M][PF7-8M] · [16M][PF7-16M] · [kit][PF7-KIT] |
 
-> `8M` = 8 MB BIOS region only (recommended); `16M` = full 16 MB image (whole-chip flash / programmer recovery); `kit` = flash toolset (FPT + scripts + docs) — extract it next to the image and run the matching `*_BIOS_ONLY.bat`.
+> **One-click flashing (recommended)**: Download the matching **`*-flash-kit.zip` (complete flash kit, already bundling both `.ROM` and `_8M.bin` images, FPT tools, flash scripts, and docs)**, extract it, and run the matching `*_BIOS_ONLY.bat` as Administrator — no separate image download required.
+>
+> `8M` = standalone 8 MB BIOS-region image (for programmer or manual use); `16M` = standalone full 16 MB image (whole-chip flash / programmer recovery); `kit` = complete `*-flash-kit.zip` one-click flash kit.
 
 > **Test status legend**: `Hardware-verified` = flashed and validated by the author on real hardware; `Community-tested` = confirmed by Bilibili / community members on real hardware; `Untested` = no hardware feedback yet.
 
