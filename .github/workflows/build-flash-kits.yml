@@ -53,3 +53,4 @@ jobs:
           package_and_upload "X99-PF7-2021.06" "HSGM-X99-PF7" "X99-PF7-flash-kit.zip"
           package_and_upload "X99M-PLUS-D4-V5.X" "Jingyue-X99M-PLUS-D4-V5.X" "X99M-PLUS-D4-flash-kit.zip"
           package_and_upload "X99-D4M4-V1.13" "Envinda-X99D4M4" "X99-D4M4-flash-kit.zip"
+          package_and_upload "X99-8D3-2.5G" "Jingyue-X99-8D3-2.5G" "X99-8D3-2.5G-flash-kit.zip"
