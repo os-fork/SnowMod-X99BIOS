@@ -44,7 +44,7 @@
 ## 二、目录结构与校验值
 
 ```text
-X99M-PLUS D4 V5.X/
+Jingyue-X99M-PLUS-D4-V5.X/
 ├─ X99MZH_8M.bin                       # 8MB BIOS 区镜像（推荐首选，不动原厂 IFD/ME）
 ├─ X99MZH.ROM                          # 16MB 完整镜像（原厂 IFD/ME + 魔改 BIOS 区）
 ├─ FLASH_WINDOWS_X99M_BIOS_ONLY.bat    # Windows 首选：提权 + 备份 + 仅刷 8MB BIOS 区 + 回读校验
@@ -68,7 +68,7 @@ X99M-PLUS D4 V5.X/
 ## 三、刷写与启用流程
 
 ### 第一步：刷入固件
-- **Windows 推荐方式（仅刷 8 MB BIOS 区）**：将 `X99M-PLUS D4 V5.X` 目录内的文件复制或整个目录重命名为纯英文无空格短路径（如 `C:\X99M\`），右键 **`FLASH_WINDOWS_X99M_BIOS_ONLY.bat`** → **以管理员身份运行**（自动备份 `BACKUP_BIOS_PRE_X99M.BIN`、刷入 `X99MZH_8M.bin` 并自动执行回读比对校验，FPT 提示时按 `Y`）。
+- **Windows 推荐方式（仅刷 8 MB BIOS 区）**：将 `Jingyue-X99M-PLUS-D4-V5.X` 目录置于纯英文短路径下（如 `C:\X99M\`），右键 **`FLASH_WINDOWS_X99M_BIOS_ONLY.bat`** → **以管理员身份运行**（自动备份 `BACKUP_BIOS_PRE_X99M.BIN`、刷入 `X99MZH_8M.bin` 并自动执行回读比对校验，FPT 提示时按 `Y`）。
 - **Windows 整片刷写（16 MB）**：如需完整写入 16 MB 镜像，可运行 **`FLASH_WINDOWS_X99M_FULL.bat`** 刷入 `X99MZH.ROM`。
 - **DOS 方式**：复制到 FreeDOS U 盘根目录启动，运行 `X_X99M.bat` 并按 `Y`。
 

@@ -21,7 +21,7 @@
 | **[X99-2D3](X99-2D3/README.md)**                | 昂迅 X99-2D3 V1.02          | 原生（免工具）       | ⚠️ 未实机测试 | [完整刷写套件][2D3-KIT]              |
 | **[X99-DD31](X99-DD31/README.md)**              | 昂迅 X99-DD31 V1.1          | 原生（免工具）       | ✅ 社区已实测  | [完整刷写套件][DD31-KIT] |
 | **[X99-PF7](X99-PF7/README.md)**             | 火神革命 X99-PF7             | ReBarDxe + 工具 | ✅ 社区已实测  | [完整刷写套件][PF7-KIT] |
-| **[X99M-PLUS D4 V5.X](X99M-PLUS%20D4%20V5.X/README.md)** | 精粤 X99M-PLUS D4 V5.X     | 原生（免工具）       | ⚠️ 未实机测试 | —                                    |
+| **[Jingyue-X99M-PLUS-D4-V5.X](Jingyue-X99M-PLUS-D4-V5.X/README.md)** | 精粤 X99M-PLUS D4 V5.X     | 原生（免工具）       | ⚠️ 未实机测试 | —                                    |
 
 > **一键刷写说明**：直接下载对应型号的 **`*-flash-kit.zip`（完整刷写套件，已内置 `.ROM` 与 `_8M.bin` 镜像、FPT 工具、刷写脚本与说明）**，解压后以管理员身份运行对应 `*_BIOS_ONLY.bat` 即可一键刷写，无需单独下载镜像。
 
@@ -101,7 +101,7 @@
 - ReBAR：`ReBarDxe` + `ReBarState.exe`（清 CMOS 后需重新运行工具）
 - 亮点：按 TF V3.0 体系集成 `A134C001` 全动态鸡血 + IA/CLR 独立调压 + ReBAR
 
-**X99M-PLUS D4 V5.X** — [`X99M-PLUS D4 V5.X/`](X99M-PLUS%20D4%20V5.X/README.md)，镜像 `X99MZH.ROM` / `X99MZH_8M.bin`
+**X99M-PLUS D4 V5.X** — [`Jingyue-X99M-PLUS-D4-V5.X/`](Jingyue-X99M-PLUS-D4-V5.X/README.md)，镜像 `X99MZH.ROM` / `X99MZH_8M.bin`
 - 主板：精粤 X99M-PLUS D4 V5.X
 - 下载：暂未发布（未实机测试，请按目录内 README 自行刷写）
 - 基底：官网 2024-06-14 版套件原厂 `JGINYUE_X99M.bin`（`$FID = X9MP2014`，同步 `JX_BIOS.bin` 微码清理）；E5 v4 微码保留 `0x0B000038`

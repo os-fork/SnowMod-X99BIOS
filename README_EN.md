@@ -21,7 +21,7 @@ This repository provides standalone modded BIOS flash kits for **HUANANZHI X99-T
 | **[X99-2D3](X99-2D3/README.md)** | ANGXUN X99-2D3 V1.02 | Native (no tool) | ⚠️ Untested | [Flash Kit][2D3-KIT] |
 | **[X99-DD31](X99-DD31/README.md)** | ANGXUN X99-DD31 V1.1 | Native (no tool) | ✅ Community-tested | [Flash Kit][DD31-KIT] |
 | **[X99-PF7](X99-PF7/README.md)** | HSGM X99-PF7 | ReBarDxe + tool | ✅ Community-tested | [Flash Kit][PF7-KIT] |
-| **[X99M-PLUS D4 V5.X](X99M-PLUS%20D4%20V5.X/README.md)** | JGINYUE X99M-PLUS D4 V5.X | Native (no tool) | ⚠️ Untested | — |
+| **[Jingyue-X99M-PLUS-D4-V5.X](Jingyue-X99M-PLUS-D4-V5.X/README.md)** | JGINYUE X99M-PLUS D4 V5.X | Native (no tool) | ⚠️ Untested | — |
 
 > **One-click flashing**: Download the matching **`*-flash-kit.zip` (complete flash kit, already bundling both `.ROM` and `_8M.bin` images, FPT tools, flash scripts, and docs)**, extract it, and run the matching `*_BIOS_ONLY.bat` as Administrator — no separate image download required.
 
@@ -96,7 +96,7 @@ This repository provides standalone modded BIOS flash kits for **HUANANZHI X99-T
 - ReBAR: `ReBarDxe` + `ReBarState.exe` (re-run the tool after clearing CMOS)
 - Highlights: TF V3.0-style mod set (`A134C001` dynamic turbo + IA/CLR undervolt + ReBAR)
 
-**X99M-PLUS D4 V5.X** — [`X99M-PLUS D4 V5.X/`](X99M-PLUS%20D4%20V5.X/README.md), images `X99MZH.ROM` / `X99MZH_8M.bin`
+**X99M-PLUS D4 V5.X** — [`Jingyue-X99M-PLUS-D4-V5.X/`](Jingyue-X99M-PLUS-D4-V5.X/README.md), images `X99MZH.ROM` / `X99MZH_8M.bin`
 - Board: JGINYUE X99M-PLUS D4 V5.X
 - Base: stock `JGINYUE_X99M.bin` from the official 2024-06-14 package (`$FID = X9MP2014`, microcode/FIT cleanup synced from `JX_BIOS.bin`); E5 v4 microcode kept at `0x0B000038`
 - ReBAR: stock native `PciBus` (no tool)
