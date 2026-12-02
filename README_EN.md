@@ -40,7 +40,7 @@ All version labels in this repository (`V3.0` / `V3R` / …) refer to **this rep
 
 ---
 
-### 📋 Supported Motherboards (5 Brands / 13 Models / 14 Builds)
+### 📋 Supported Motherboards (5 Brands / 14 Models / 15 Builds)
 
 | Brand | Motherboard & Notes (click for details) | ReBAR | Status | Download |
 | :--- | :--- | :--- | :--- | :--- |
@@ -52,6 +52,7 @@ All version labels in this repository (`V3.0` / `V3R` / …) refer to **this rep
 | | [**X99M-PLUS D3 V4.1 / V4.2**](Jingyue-X99M-PLUS-D3-V4.1/README.md) | Native (no tool) | ⚠️ Untested | [Flash Kit][X99MD3-KIT] |
 | | [**X99-8D3 / 2.5G** (Dual-Socket)](Jingyue-X99-8D3-2.5G/README.md) | Native (no tool) | ⚠️ Untested | [Flash Kit][8D3-KIT] |
 | | [**X99-TI D3 PLUS**](Jingyue-X99-TI-D3-PLUS/README.md) | Native (no tool) | ⚠️ Untested | [Flash Kit][TID3-KIT] |
+| | [**X99M GAMING D3/ARGB**](Jingyue-X99M-GAMING-D3-ARGB/README.md) | Native (no tool) | ⚠️ Untested | [Flash Kit][MGD3-KIT] |
 | **ANGXUN** | [**X99-XD3**](Angxun-X99-XD3/README.md) | Native (no tool) | ✅ Community-tested | [Flash Kit][XD3-KIT] |
 | | [**X99-2D3 V1.02**](Angxun-X99-2D3-V1.02/README.md) | Native (no tool) | ⚠️ Untested | [Flash Kit][2D3-KIT] |
 | | [**X99-DD31 V1.1** (Dual-Socket)](Angxun-X99-DD31-V1.1/README.md) | Native (no tool) | ✅ Community-tested | [Flash Kit][DD31-KIT] |
@@ -148,6 +149,13 @@ All version labels in this repository (`V3.0` / `V3R` / …) refer to **this rep
 - ReBAR: stock native `PciBus` enabled out-of-the-box (no `ReBarState.exe`)
 - Highlights: full bilingual UI + SimSun 16px bitmap font (0 missing glyphs) + `A134C001` (`IntelSetup=0x17CA`) dynamic turbo/undervolt + unlocked `OverClocking Feature`/`Page Policy`/`Memory Training`/`XE Ratio Limit` & `Memory Timings & Voltage Override` + 4-store defaults synced
 
+**Jingyue-X99M-GAMING-D3-ARGB** — [`Jingyue-X99M-GAMING-D3-ARGB/`](Jingyue-X99M-GAMING-D3-ARGB/README.md), images `MGD3ZH.ROM` / `MGD3ZH_8M.bin`
+- Board: JGINYUE X99M GAMING D3/ARGB Motherboard (`X9MPS007` / `V3.1`)
+- Download: [8MB image][MGD3-8M] · [16MB image][MGD3-16M] · [Flash Kit][MGD3-KIT] (⚠️ untested on real hardware)
+- Base: stock `X9MPS007.bin` (2026-03-18, `V3.1`); `0x306F2 rev 0x3D` microcode removed with `FIT` updated (preserving `MPDT`), E5 v4 `0x406F1 rev 0x0B000038` preserved
+- ReBAR: stock native `PciBus` enabled out-of-the-box (no `ReBarDxe` or `ReBarState.exe`)
+- Highlights: full bilingual UI + SimSun 16px bitmap font (0 missing glyphs) + `A134C001` (`IntelSetup=0x17EC`) replacing fixed `Ser8989_DXETurboHack` + unlocked `OverClocking Feature`/`XE Ratio Limit` + 4-store defaults synced
+
 **Envinda-X99D4M4** — [`Envinda-X99D4M4/`](Envinda-X99D4M4/README.md), images `D4M4ZH.ROM` / `D4M4ZH_8M.bin`
 - Board: Envinda X99D4M4 (`ZX-X99D4M4 V1.13` / `X99M4004`) Motherboard
 - Download: [8MB image][D4M4-8M] · [16MB image][D4M4-16M] · [Flash Kit][D4M4-KIT] (⚠️ untested on real hardware)
@@ -201,6 +209,9 @@ All version labels in this repository (`V3.0` / `V3R` / …) refer to **this rep
 [TID3-8M]: https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-TI-D3-PLUS/TID3ZH_8M.bin
 [TID3-16M]: https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-TI-D3-PLUS/TID3ZH.ROM
 [TID3-KIT]: https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-TI-D3-PLUS/X99-TI-D3-PLUS-flash-kit.zip
+[MGD3-8M]: https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99M-GAMING-D3-ARGB/MGD3ZH_8M.bin
+[MGD3-16M]: https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99M-GAMING-D3-ARGB/MGD3ZH.ROM
+[MGD3-KIT]: https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99M-GAMING-D3-ARGB/X99M-GAMING-D3-ARGB-flash-kit.zip
 [D4M4-8M]: https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-D4M4-V1.13/D4M4ZH_8M.bin
 [D4M4-16M]: https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-D4M4-V1.13/D4M4ZH.ROM
 [D4M4-KIT]: https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-D4M4-V1.13/X99-D4M4-flash-kit.zip

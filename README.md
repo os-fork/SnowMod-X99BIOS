@@ -40,7 +40,7 @@
 
 ---
 
-### 📋 支持主板一览（共 5 品牌 / 13 款主板 / 14 套方案）
+### 📋 支持主板一览（共 5 品牌 / 14 款主板 / 15 套方案）
 
 | 品牌 | 主板型号与说明（点击查看详情） | ReBAR 方案 | 验证状态 | 下载 |
 | :--- | :--- | :--- | :--- | :--- |
@@ -52,6 +52,7 @@
 | | [**X99M-PLUS D3 V4.1 / V4.2**](Jingyue-X99M-PLUS-D3-V4.1/README.md) | 原生（免工具） | ⚠️ 未实机测试 | [刷写套件][X99MD3-KIT] |
 | | [**X99-8D3 / 2.5G**（双路主板）](Jingyue-X99-8D3-2.5G/README.md) | 原生（免工具） | ⚠️ 未实机测试 | [刷写套件][8D3-KIT] |
 | | [**X99-TI D3 PLUS**](Jingyue-X99-TI-D3-PLUS/README.md) | 原生（免工具） | ⚠️ 未实机测试 | [刷写套件][TID3-KIT] |
+| | [**X99M GAMING D3/ARGB**](Jingyue-X99M-GAMING-D3-ARGB/README.md) | 原生（免工具） | ⚠️ 未实机测试 | [刷写套件][MGD3-KIT] |
 | **昂迅**<br>(Angxun) | [**X99-XD3**](Angxun-X99-XD3/README.md) | 原生（免工具） | ✅ 社区已实测 | [刷写套件][XD3-KIT] |
 | | [**X99-2D3 V1.02**](Angxun-X99-2D3-V1.02/README.md) | 原生（免工具） | ⚠️ 未实机测试 | [刷写套件][2D3-KIT] |
 | | [**X99-DD31 V1.1**（双路主板）](Angxun-X99-DD31-V1.1/README.md) | 原生（免工具） | ✅ 社区已实测 | [刷写套件][DD31-KIT] |
@@ -148,6 +149,13 @@
 - ReBAR：官方原生 `PciBus` 开箱默认启用（免 `ReBarState.exe`）
 - 亮点：全量双语 + SimSun 16px 点阵 0 缺字 + `A134C001`（`IntelSetup=0x17CA`）全动态鸡血/负压 + 解锁 `OverClocking Feature`/`Page Policy`/`Memory Training`/`XE Ratio Limit` 及 `Memory Timings & Voltage Override` + 四重默认值同步调优
 
+**Jingyue-X99M-GAMING-D3-ARGB** — [`Jingyue-X99M-GAMING-D3-ARGB/`](Jingyue-X99M-GAMING-D3-ARGB/README.md)，镜像 `MGD3ZH.ROM` / `MGD3ZH_8M.bin`
+- 主板：精粤 X99M GAMING D3/ARGB 主板（`X9MPS007` / `V3.1`）
+- 下载：[8MB 镜像][MGD3-8M] · [16MB 镜像][MGD3-16M] · [完整刷写套件（一键刷写）][MGD3-KIT]（⚠️ 暂未实机测试）
+- 基底：官网 `X9MPS007.bin`（2026-03-18，`V3.1`）；移除 `0x306F2 rev 0x3D` 微码并更新 `FIT`（保留 `MPDT`），E5 v4 微码保留 `0x0B000038`
+- ReBAR：官方原生 `PciBus` 开箱默认启用（免 `ReBarDxe` 与 `ReBarState.exe`）
+- 亮点：全量双语 + SimSun 16px 点阵 0 缺字 + `A134C001`（`IntelSetup=0x17EC`）取代固定 `Ser8989_DXETurboHack` + 解锁 `OverClocking Feature`/`XE Ratio Limit` + 四重默认值同步调优
+
 **Envinda-X99D4M4** — [`Envinda-X99D4M4/`](Envinda-X99D4M4/README.md)，镜像 `D4M4ZH.ROM` / `D4M4ZH_8M.bin`
 - 主板：科脑 X99D4M4（`ZX-X99D4M4 V1.13` / `X99M4004`）主板
 - 下载：[8MB 镜像][D4M4-8M] · [16MB 镜像][D4M4-16M] · [完整刷写套件（一键刷写）][D4M4-KIT]（⚠️ 暂未实机测试）
@@ -201,6 +209,9 @@
 [TID3-8M]: https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-TI-D3-PLUS/TID3ZH_8M.bin
 [TID3-16M]: https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-TI-D3-PLUS/TID3ZH.ROM
 [TID3-KIT]: https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-TI-D3-PLUS/X99-TI-D3-PLUS-flash-kit.zip
+[MGD3-8M]: https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99M-GAMING-D3-ARGB/MGD3ZH_8M.bin
+[MGD3-16M]: https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99M-GAMING-D3-ARGB/MGD3ZH.ROM
+[MGD3-KIT]: https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99M-GAMING-D3-ARGB/X99M-GAMING-D3-ARGB-flash-kit.zip
 [D4M4-8M]: https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-D4M4-V1.13/D4M4ZH_8M.bin
 [D4M4-16M]: https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-D4M4-V1.13/D4M4ZH.ROM
 [D4M4-KIT]: https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-D4M4-V1.13/X99-D4M4-flash-kit.zip

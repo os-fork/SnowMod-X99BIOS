@@ -58,3 +58,4 @@ jobs:
           package_and_upload "X99-8D3-2.5G" "Jingyue-X99-8D3-2.5G" "X99-8D3-2.5G-flash-kit.zip"
           package_and_upload "X99-EV3-V1.51" "Envinda-X99-EV3" "X99-EV3-flash-kit.zip"
           package_and_upload "X99-TI-D3-PLUS" "Jingyue-X99-TI-D3-PLUS" "X99-TI-D3-PLUS-flash-kit.zip"
+          package_and_upload "X99M-GAMING-D3-ARGB" "Jingyue-X99M-GAMING-D3-ARGB" "X99M-GAMING-D3-ARGB-flash-kit.zip"
