@@ -89,7 +89,7 @@
 - 主板：华南金牌 X99-AD3（10相供电版，V1/V2 通用 / V4.4）主板
 - 下载：[8MB 镜像][AD3-8M] · [16MB 镜像][AD3-16M] · [完整刷写套件（一键刷写）][AD3-KIT]（⚠️ 暂未实机测试）
 - 基底：官网 `AD3V44.bin`（2023-03-01，`$FID = X9AD3008`）；清理 `0x306F2 rev 0x3D` 微码并前移对齐后更新 `FIT`（保留 `MPDT`），E5 v4 微码保留 `0x0B000038`
-- ReBAR：移植同源原生 `PciBus`（联动 `Above 4G Decoding` 开箱自动启用，免 `ReBarState.exe`）
+- ReBAR：移植同源原生 `PciBus`（直接绑定至 `大于 4G 地址解码 / Above 4G Decoding` 单开关联动：BIOS 菜单中“大于 4G 地址解码”下方无独立 ReBAR 选项属正常设计，默认已开启且禁用 CSM，进系统看 GPU-Z 即可验证，免 `ReBarState.exe`）
 - 亮点：全量双语 + SimSun 16px 点阵 0 缺字 + `A134C001`（`IntelSetup=0x17CB`）动态鸡血/降压 + 解锁 `OverClocking Feature`/`Page Policy`/`Memory Training`/`XE Ratio Limit` 及 `Memory Timings & Voltage Override` + 四重默认值同步调优
 
 **Angxun-X99-XD3** — [`Angxun-X99-XD3/`](Angxun-X99-XD3/README.md)，镜像 `XD3ZH.ROM` / `XD3ZH_8M.bin`
@@ -131,7 +131,7 @@
 - 主板：精粤 X99M-PLUS D3 V4.1/V4.2 主板
 - 下载：[8MB 镜像][X99MD3-8M] · [16MB 镜像][X99MD3-16M] · [完整刷写套件（一键刷写）][X99MD3-KIT]（⚠️ 暂未实机测试）
 - 基底：官网 2024-07-03 版套件原厂未鸡血 `JGINYUE_X99M.bin`（`$FID = X9MP2009`，SMBIOS `V4.2`）；移除 `0x306F2 rev 0x3D` 微码并前移对齐后更新 FIT（保留 `MPDT`），E5 v4 微码保留 `0x0B000038`
-- ReBAR：移植同源 `X9MP2014` 原生 `PciBus`（联动 `Above 4G Decoding` 开箱自动启用，免 `ReBarState.exe`）
+- ReBAR：移植同源 `X9MP2014` 原生 `PciBus`（直接绑定至 `大于 4G 地址解码 / Above 4G Decoding` 单开关联动：BIOS 菜单中“大于 4G 地址解码”下方无独立 ReBAR 选项属正常设计，默认已开启且禁用 CSM，进系统看 GPU-Z 即可验证，免 `ReBarState.exe`）
 - 亮点：全量双语 + SimSun 16px 点阵 0 缺字 + `A134C001`（`IntelSetup=0x17CB`）动态鸡血/降压 + 解锁 `OverClocking Feature`/`Page Policy`/`Memory Training`/`XE Ratio Limit` 及 `Memory Timings & Voltage Override` + 四重默认值同步调优
 
 **Jingyue-X99-8D3-2.5G** — [`Jingyue-X99-8D3-2.5G/`](Jingyue-X99-8D3-2.5G/README.md)，镜像 `8D3ZH.ROM` / `8D3ZH_8M.bin`
@@ -159,7 +159,7 @@
 - 主板：科脑 / PlexHD X99-EV3（`ZX-99EV3 V1.51` / `A9EV3403`）主板
 - 下载：[8MB 镜像][EV3-8M] · [16MB 镜像][EV3-16M] · [完整刷写套件（一键刷写）][EV3-KIT]（⚠️ 暂未实机测试）
 - 基底：原厂 `ZX-99EV3_V1.51.rom`（2023-03-31）；清理 `0x306F2 rev 0x43` 微码（保留 `MPDT`），保留 `0x406F1 rev 0x0B000036`
-- ReBAR：移植 `TF_V3R` 原生 `PciBus`（联动 `Above 4G Decoding` 开箱自动启用，免 `ReBarState.exe`）
+- ReBAR：移植 `TF_V3R` 原生 `PciBus`（直接绑定至 `大于 4G 地址解码 / Above 4G Decoding` 单开关联动：BIOS 菜单中“大于 4G 地址解码”下方无独立 ReBAR 选项属正常设计，默认已开启且禁用 CSM，进系统看 GPU-Z 即可验证，免 `ReBarState.exe`）
 - 亮点：全量双语 + SimSun 16px 点阵 0 缺字 + `A134C001`（`IntelSetup=0x17CA`）全动态鸡血/降压 + 解锁 `OverClocking Feature`/`Page Policy`/`Memory Training`/`XE Ratio Limit` 及 `Memory Timings & Voltage Override`
 
 </details>

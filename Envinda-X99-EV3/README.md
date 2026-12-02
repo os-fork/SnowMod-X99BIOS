@@ -3,6 +3,12 @@
 > [!WARNING]
 > **当前状态：⚠️ 未实机测试**（已完成完整固件结构、校验和、字库、`$SPF`/NVAR 默认值与指令级重定位静态校验，尚待实机上电反馈）
 
+> [!IMPORTANT]
+> **必看：为什么 BIOS 菜单里“大于 4G 地址解码”下面没有单独的 `ReBAR / Re-Size BAR` 选项？**
+> - **不是漏加了 ReBAR，而是与 `大于 4G 地址解码` 单开关绑定联动**：`ZX-99EV3 V1.51` 原厂底包（`ZX-99EV3_V1.51.rom`）的菜单与 `$SPF` 数据表中本身没有预留独立的 `Re-Size BAR Support` 控件，因此在 `高级 → PCI 子系统设置` 中，**`大于 4G 地址解码` 下方直接就是 `SR-IOV 虚拟化支持`，这是正常现象**；
+> - **开箱已自动开启，无需手动再找开关**：本固件已移植原生 ReBAR 版 `PciBus` 驱动，并将 `Re-Size BAR` 直接绑定到 **`大于 4G 地址解码`**（默认已设为 **`启用`**，同时 **`CSM 兼容支持`** 默认已设为 **`禁用`**）；
+> - **如何确认是否生效 / 如何关闭**：刷完清 CMOS 或按 `F3` 加载默认后直接进系统，用 **GPU-Z** 查看主界面 `Resizable BAR` 显示为 **`Enabled`**（或点击查看各项条件全为 `Yes`）即可，**无需运行 `ReBarState.exe`**；若个别老显卡/设备需要关闭 ReBAR，只需在 BIOS 中将 `大于 4G 地址解码` 改为 `禁用` 即可。
+
 基于 e5450.com 收录的 **PlexHD / Atermiter / 科脑 `ZX-99EV3 V1.51`（`$FID: A9EV3403`, Build `03/31/2023`）** 原厂 `16MB` BIOS 底包（`bak/ZX-99EV3_V1.51.rom`）制作。经核对早期 `V1.31 (KLX99109)` 与最新 `V1.51 (A9EV3403)` 的 IFD 分区、Intel ME (`11.0.9.1`)、`NCT5532D` Super I/O、声卡 `Azalia` 与 `IntelSetup (0x17CA)` 硬件基座一致，且 `V1.51` 新增了 Realtek UEFI UNDI 驱动（`8D59EBC8`）并更新了固件结构，故统一基于最新 `V1.51` 原厂底包按本仓库规范深度定制。
 
 ---
@@ -31,9 +37,10 @@
 4. **精准微码清理与兼容性保留**
    - 从 `FV_BB` 微码区 (`0xEC0360..0xEC8B60`) 与 `FIT[5]` (`0xD90050`) 移除 Haswell-EP `0x000306F2 rev 0x43` 微码，**完整保留末尾 `MPDT` 结构** (`0xEC8B60`) 及 `0x000406F1 rev 0x0B000036`（Broadwell-EP E5 v4）、`0x000406F0`、`0x000306F0`、`0x000306F1` 微码。
    - Windows 11/10 用户如因系统自带 `mcupdate_GenuineIntel.dll` 自动加载 306F2 微码导致鸡血失效，可使用同目录 `WIN11_MCUPDATE_TOGGLE.bat` 一键安全旁路/还原。
-5. **移植原生 Resizable BAR `PciBus` 引擎（免 `ReBarState.exe`）**
-   - 从本仓库实机验证的 [`Huananzhi-X99-TF-V3.0-ReBAR-Native/`](../Huananzhi-X99-TF-V3.0-ReBAR-Native/README.md) 移植官方原生 ReBAR `PciBus` (`3C1DE39F`) 模块并完成针对本板 `Setup (0x4F)` / `IntelSetup (0x17CA)` 结构的二进制偏移重定位，将 `Re-Size BAR Support` 直接绑定至 `大于 4G 地址解码`（`Setup[0x17]`）。
-   - 默认启用 `Above 4G Decoding` 并默认禁用 `CSM Support`，**开机即自动激活原生 Resizable BAR**，无需外挂 `ReBarDxe` 或运行 `ReBarState.exe`。
+5. **移植原生 Resizable BAR `PciBus` 引擎（与`大于 4G 地址解码`单开关联动，免 `ReBarState.exe`）**
+   - 从本仓库实机验证的 [`Huananzhi-X99-TF-V3.0-ReBAR-Native/`](../Huananzhi-X99-TF-V3.0-ReBAR-Native/README.md) 移植官方原生 ReBAR `PciBus` (`3C1DE39F`) 模块并完成针对本板 `Setup (0x4F)` / `IntelSetup (0x17CA)` 结构的二进制偏移重定位；
+   - 由于原厂 `ZX-99EV3 V1.51` 菜单结构中未预留独立 `Re-Size BAR Support` 选项位，本固件将 `Re-Size BAR Support` 直接绑定至 **`大于 4G 地址解码`（`Setup[0x17]`）**——**BIOS 菜单里“大于 4G 地址解码”下方不会出现单独的 ReBAR 选项（紧接着是 `SR-IOV 虚拟化支持`），请勿误以为未集成**；
+   - 默认启用 `Above 4G Decoding` 并默认禁用 `CSM Support`，**开机即自动激活原生 Resizable BAR，进系统用 GPU-Z 即可看到 `Resizable BAR: Enabled`**，无需外挂 `ReBarDxe` 或运行 `ReBarState.exe`（若需关闭 ReBAR，将`大于 4G 地址解码`设为`禁用`即可）。
 6. **隐藏超频与内存时序菜单全部解锁**
    - 解锁 `OverClocking Feature`（超频设置）、`Page Policy`（页面策略）、`Memory Training`（内存训练）与 `XE Ratio Limit`（XE 倍频限制）隐藏子菜单。
    - 在 `Memory Configuration` 内保留原版 `Memory Map` 的同时，新增直达 **`Memory Timings & Voltage Override` (`0x0081`)** 入口，可在 BIOS 中直接调节内存命令率 (1N/2N/3N)、主时序 (`tCL`/`tRCD`/`tRP`/`tRAS`)、副时序与内存电压；同步修正 `$SPF` (`FE612B72`) 内全部 `2,113` 处后移的 `Platform` 控件 IFR 偏移（`+15` 字节）。

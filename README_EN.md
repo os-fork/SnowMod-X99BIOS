@@ -89,7 +89,7 @@ All version labels in this repository (`V3.0` / `V3R` / …) refer to **this rep
 - Board: HUANANZHI X99-AD3 (10-phase VRM, V1/V2/V4.4) Motherboard
 - Download: [8MB image][AD3-8M] · [16MB image][AD3-16M] · [Flash Kit][AD3-KIT] (⚠️ untested on real hardware)
 - Base: stock `AD3V44.bin` (2023-03-01, `$FID = X9AD3008`); `0x306F2 rev 0x3D` microcode removed with `0x406F0`/`0x406F1` compacted and `FIT` updated (preserving `MPDT`), E5 v4 microcode kept at `0x0B000038`
-- ReBAR: native `PciBus` transplanted (`Above 4G Decoding` linked out-of-the-box, no `ReBarState.exe`)
+- ReBAR: native `PciBus` transplanted and bound directly to `Above 4G Decoding` (there is intentionally no separate `Re-Size BAR` menu item below `Above 4G Decoding` because stock `AD3V44.bin` has no menu slot for it; `Above 4G` is Enabled and `CSM` is Disabled by default, so ReBAR works out-of-the-box and can be verified in GPU-Z without `ReBarState.exe`)
 - Highlights: full bilingual UI + SimSun 16px bitmap font (0 missing glyphs) + `A134C001` (`IntelSetup=0x17CB`) dynamic turbo/undervolt + unlocked `OverClocking Feature`/`Page Policy`/`Memory Training`/`XE Ratio Limit` & `Memory Timings & Voltage Override` + 4-store defaults synced
 
 **Angxun-X99-XD3** — [`Angxun-X99-XD3/`](Angxun-X99-XD3/README.md), images `XD3ZH.ROM` / `XD3ZH_8M.bin`
@@ -131,7 +131,7 @@ All version labels in this repository (`V3.0` / `V3R` / …) refer to **this rep
 - Board: JGINYUE X99M-PLUS D3 V4.1/V4.2 Motherboard
 - Download: [8MB image][X99MD3-8M] · [16MB image][X99MD3-16M] · [Flash Kit][X99MD3-KIT] (⚠️ untested on real hardware)
 - Base: stock `JGINYUE_X99M.bin` from the official 2024-07-03 package (`$FID = X9MP2009`, SMBIOS `V4.2`); `0x306F2 rev 0x3D` microcode removed with `0x406F0`/`0x406F1` compacted and `FIT` updated (preserving `MPDT`), E5 v4 microcode kept at `0x0B000038`
-- ReBAR: native `PciBus` transplanted from `X9MP2014` (linked to `Above 4G Decoding` out-of-the-box, no `ReBarState.exe`)
+- ReBAR: native `PciBus` transplanted from `X9MP2014` and bound directly to `Above 4G Decoding` (there is intentionally no separate `Re-Size BAR` menu item below `Above 4G Decoding` because stock `JGINYUE_X99M.bin` has no menu slot for it; `Above 4G` is Enabled and `CSM` is Disabled by default, so ReBAR works out-of-the-box and can be verified in GPU-Z without `ReBarState.exe`)
 - Highlights: full bilingual UI + SimSun 16px bitmap font (0 missing glyphs) + `A134C001` (`IntelSetup=0x17CB`) dynamic turbo/undervolt + unlocked `OverClocking Feature`/`Page Policy`/`Memory Training`/`XE Ratio Limit` & `Memory Timings & Voltage Override` + 4-store defaults synced
 
 **Jingyue-X99-8D3-2.5G** — [`Jingyue-X99-8D3-2.5G/`](Jingyue-X99-8D3-2.5G/README.md), images `8D3ZH.ROM` / `8D3ZH_8M.bin`
@@ -159,7 +159,7 @@ All version labels in this repository (`V3.0` / `V3R` / …) refer to **this rep
 - Board: Envinda / PlexHD X99-EV3 (`ZX-99EV3 V1.51` / `A9EV3403`) Motherboard
 - Download: [8MB image][EV3-8M] · [16MB image][EV3-16M] · [Flash Kit][EV3-KIT] (⚠️ untested on real hardware)
 - Base: stock `ZX-99EV3_V1.51.rom` (2023-03-31); `0x306F2 rev 0x43` microcode removed (preserving `MPDT`), E5 v4 `0x406F1 rev 0x0B000036` preserved
-- ReBAR: native `PciBus` transplanted from `TF_V3R` (linked to `Above 4G Decoding` out-of-the-box, no `ReBarState.exe`)
+- ReBAR: native `PciBus` transplanted from `TF_V3R` and bound directly to `Above 4G Decoding` (there is intentionally no separate `Re-Size BAR` menu item below `Above 4G Decoding` because stock `ZX-99EV3_V1.51.rom` has no menu slot for it; `Above 4G` is Enabled and `CSM` is Disabled by default, so ReBAR works out-of-the-box and can be verified in GPU-Z without `ReBarState.exe`)
 - Highlights: full bilingual UI + SimSun 16px bitmap font (0 missing glyphs) + `A134C001` (`IntelSetup=0x17CA`) dynamic turbo/undervolt + unlocked `OverClocking Feature`/`Page Policy`/`Memory Training`/`XE Ratio Limit` & `Memory Timings & Voltage Override`
 
 </details>

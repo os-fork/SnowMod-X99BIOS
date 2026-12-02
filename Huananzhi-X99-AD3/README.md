@@ -3,6 +3,12 @@
 > [!WARNING]
 > **当前状态：⚠️ 未实机测试**（已完成全部 FV/FFS 校验和、LZMA 回环、SimSun 16px 零缺字点阵、`$SPF` 偏移重定位、四重默认存储同步、原生 `PciBus` 重定位及原厂 IFD/ME 逐字节一致性校验，尚待实机上电反馈）
 
+> [!IMPORTANT]
+> **必看：为什么 BIOS 菜单里“大于 4G 地址解码”下面没有单独的 `ReBAR / Re-Size BAR` 选项？**
+> - **不是漏加了 ReBAR，而是与 `大于 4G 地址解码` 单开关绑定联动**：华南 X99-AD3 原厂底包（`AD3V44.bin`）的菜单与 `$SPF` 数据表中本身没有预留独立的 `Re-Size BAR Support` 控件，因此在 `高级 → PCI 子系统设置` 中，**`大于 4G 地址解码` 下方直接就是 `SR-IOV 虚拟化支持`，这是正常现象**；
+> - **开箱已自动开启，无需手动再找开关**：本固件已移植原生 ReBAR 版 `PciBus` 驱动，并将 `Re-Size BAR` 直接绑定到 **`大于 4G 地址解码`**（默认已设为 **`启用`**，同时 **`CSM 兼容支持`** 默认已设为 **`禁用`**，右侧帮助说明栏也有标注）；
+> - **如何确认是否生效 / 如何关闭**：刷完清 CMOS 或按 `F3` 加载默认后直接进系统，用 **GPU-Z** 查看主界面 `Resizable BAR` 显示为 **`Enabled`**（或点击查看各项条件全为 `Yes`）即可，**无需运行 `ReBarState.exe`**；若个别老显卡/设备需要关闭 ReBAR，只需在 BIOS 中将 `大于 4G 地址解码` 改为 `禁用` 即可。
+
 基于华南金牌官网 **X99-AD3 V4.4（2023-03-01）** 官方 BIOS 压缩包 [`X99-AD3V4.423-03-01.rar`](https://www.huananzhi.com/attach/Drive/X99-AD3Drive/X99-AD3V4.423-03-01.rar) 内原厂镜像 **`AD3V44.bin`**（`$FID = X9AD3008`，SMBIOS `HUANANZHI / X99-AD3 / V4.4 / HNZ-202303012023`，单路 LGA2011-3 DDR3，10 相供电版，V1/V2 通用）按本仓库魔改体系深度定制，实现**中英双语界面 + SimSun 16px 点阵 0 缺字字库 + `A134C001` 全动态鸡血与 IA/CLR 独立负压 + 隐藏超频/内存时序菜单全解锁 + 移植原生 `PciBus` Resizable BAR 开箱启用 + 四重默认配置同步调优**。
 
 > **刷写有风险，请务必在刷写前备份原片并核对主板为华南金牌 X99-AD3（10 相供电版，V1/V2 通用，16 MB SPI Flash）。推荐优先使用 `FLASH_WINDOWS_AD3_BIOS_ONLY.bat` 仅刷 8 MB BIOS 区。**
@@ -52,9 +58,10 @@ Huananzhi-X99-AD3/
    - 在 `内存配置` (`0x0004`) 内直接插入 **`内存时序与电压手动调节` (`Memory Timings & Voltage Override`, `0x0081`)** 入口，可直接调节命令率 (`1N/2N/3N`)、主时序 (`tCL/tRCD/tRP/tRAS`)、副时序与内存电压，并同步将 `$SPF` (`fe612b72`) 内全部 `2,113` 处后移的 `Platform` IFR 偏移精确平移 `+15` 字节。
 5. **精准微码清理（兼容 E5 v3 鸡血与 E5 v4 直插，保留 `MPDT`）**
    - 从 `FV[2]` 微码区 `17088572`（`0xE91118`）中移除 Haswell-EP **`0x000306F2 rev 0x3D`**（`0x8400` B），将 `0x000406F0`（`0xE99930`）与 **`0x000406F1 rev 0x0B000038`（`0xEA1530`，Broadwell-EP E5 v4 正式版）** 前移对齐并同步更新 `FIT[1..3]`（`0xD90000`），**完整保留末尾 `MPDT` 结构（`0xEB1130`）** 与 `0x000306F1` 微码。
-6. **移植原生 `PciBus` Resizable BAR 引擎（免 `ReBarState.exe`）**
+6. **移植原生 `PciBus` Resizable BAR 引擎（与`大于 4G 地址解码`单开关联动，免 `ReBarState.exe`）**
    - 移植同源原生 ReBAR `PciBus`（`3C1DE39F`）驱动并重定位至本板 `Setup` 结构体（`DataSize = 0x7D`、`Above 4G Decoding = Setup[0x48]`，`0x49..0x6A` 偏移逐项对齐）；
-   - 将 `Re-Size BAR Support` 直接绑定至 **`大于 4G 地址解码`（`Setup[0x48]`）**，现已默认启用 `Above 4G Decoding` 并禁用 `CSM`，**清 CMOS 后开箱自动开启原生 Resizable BAR，无需运行 `ReBarState.exe`**。
+   - 由于原厂 `AD3V44.bin` 菜单结构中未预留独立 `Re-Size BAR Support` 选项位，本固件将 `Re-Size BAR Support` 直接绑定至 **`大于 4G 地址解码`（`Setup[0x48]`）**——**BIOS 菜单里“大于 4G 地址解码”下方不会出现单独的 ReBAR 选项（紧接着是 `SR-IOV 虚拟化支持`），请勿误以为未集成**；
+   - 现已默认启用 `Above 4G Decoding` 并禁用 `CSM`，**清 CMOS 后开箱自动开启原生 Resizable BAR，进系统用 GPU-Z 即可看到 `Resizable BAR: Enabled`，无需运行 `ReBarState.exe`**（若需关闭 ReBAR，将`大于 4G 地址解码`设为`禁用`即可）。
 7. **四重默认存储全同步（`FV[0] StdDefaults`、`9221315B`、`FE612B72 ($SPF)` 与 `Setup/Platform` IFR）**
    - `Above 4G Decoding = Enabled`（`Setup[0x0048] = 1`，联动开启原生 ReBAR）、`CSM Support = Disabled`（`Setup[0x0074] = 0`）、`ACPI Sleep State = Suspend Disabled`（`Setup[0x002A] = 0`）
    - `OverClocking Feature = Enabled`（`0x161E = 1`）、`Overclocking Lock = Disable`（`0x13DC = 1`）
@@ -84,9 +91,9 @@ Huananzhi-X99-AD3/
 | `环形总线 (CLR/Ring) → 环形总线电压偏移 / 偏移符号` | `35` ~ `45` / `[-]` | 避免缓存降压过深报 WHEA（`5 mV` 步进） |
 | `CPU C 状态控制 → 封装 C 状态限制 / C3 / C6 报告` | `C2 状态` / `禁用` / `禁用`（已默认） | 防止大幅负压下轻重负载切换瞬间掉压冻屏 |
 
-### 第三步：开启 Windows 11 微码安全旁路
+### 第三步：开启 Windows 11 微码安全旁路与验证 ReBAR
 - 进入 Windows 后右键以管理员身份运行 **`WIN11_MCUPDATE_TOGGLE.bat`** 按 `Y` 启用微软签名微码旁路（再次运行可查看状态或按 `R` 无损还原；**切勿手动直接删除 `System32\mcupdate_GenuineIntel.dll`**）；
-- 本版已移植原生 `PciBus` Resizable BAR，**无需运行 `ReBarState.exe`**。
+- 本版已移植原生 `PciBus` Resizable BAR 并绑定至 **`大于 4G 地址解码`（默认启用）**：BIOS 菜单中“大于 4G 地址解码”下方没有单独的 ReBAR 选项属于正常设计，**无需运行 `ReBarState.exe`**，直接在 Windows 下打开 **GPU-Z** 检查 `Resizable BAR` 是否显示 `Enabled` 即可。
 
 ---
 
