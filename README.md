@@ -51,7 +51,7 @@
 | **精粤**<br>(Jingyue) | [**X99M-PLUS D4 V5.X**](Jingyue-X99M-PLUS-D4-V5.X/README.md) | 原生（免工具） | ⚠️ 未实机测试 | [刷写套件][X99M-KIT] |
 | | [**X99M-PLUS D3 V4.1 / V4.2**](Jingyue-X99M-PLUS-D3-V4.1/README.md) | 原生（免工具） | ⚠️ 未实机测试 | [刷写套件][X99MD3-KIT] |
 | | [**X99-8D3 / 2.5G**（双路主板）](Jingyue-X99-8D3-2.5G/README.md) | 原生（免工具） | ⚠️ 未实机测试 | [刷写套件][8D3-KIT] |
-| | [**X99-TI D3 PLUS**](Jingyue-X99-TI-D3-PLUS/README.md) | 原生（免工具） | ⚠️ 未实机测试 | [刷写套件][TID3-KIT] |
+| | [**X99-TI D3 PLUS**](Jingyue-X99-TI-D3-PLUS/README.md) | 原生（免工具） | ✅ 社区已实测 | [刷写套件][TID3-KIT] |
 | | [**X99M GAMING D3/ARGB**](Jingyue-X99M-GAMING-D3-ARGB/README.md) | 原生（免工具） | ⚠️ 未实机测试 | [刷写套件][MGD3-KIT] |
 | **昂迅**<br>(Angxun) | [**X99-XD3**](Angxun-X99-XD3/README.md) | 原生（免工具） | ✅ 社区已实测 | [刷写套件][XD3-KIT] |
 | | [**X99-2D3 V1.02**](Angxun-X99-2D3-V1.02/README.md) | 原生（免工具） | ⚠️ 未实机测试 | [刷写套件][2D3-KIT] |
