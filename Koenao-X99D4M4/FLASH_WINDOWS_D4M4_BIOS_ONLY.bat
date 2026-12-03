@@ -4,45 +4,45 @@ setlocal
 fltmc >nul 2>&1
 if errorlevel 1 (
   echo 正在请求管理员权限... / Requesting administrator privileges...
-  pwsh -NoProfile -Command "Start-Process -FilePath '%~f0' -Verb RunAs" 2>nul || powershell -NoProfile -Command "Start-Process -FilePath '%~f0' -Verb RunAs"
+  powershell -NoProfile -Command "Start-Process -FilePath '%~f0' -Verb RunAs"
   exit /b
 )
 cd /d "%~dp0"
 cls
 echo ====================================================================
-echo  科脑/PlexHD X99-EV3 (ZX-99EV3 V1.51 / A9EV3403) - 刷写 8MB BIOS 区（推荐）
-echo  Envinda / PlexHD X99-EV3 (ZX-99EV3 V1.51) - Flash Modded BIOS Region (8MB Only)
-echo  刷写镜像 / Image: EV3ZH_8M.bin （仅 BIOS 区，保留原厂 IFD / ME）
+echo  科脑 X99D4M4 (X99M4004) - 刷写魔改版 8MB BIOS 区（推荐方式）
+echo  KOENAO X99D4M4 (X99M4004) - Flash Modded BIOS Region (8MB Only)
+echo  刷写镜像 / Image: D4M4ZH_8M.bin （仅 BIOS 区，保留原厂 IFD / ME）
 echo ====================================================================
 echo.
 echo 说明 / Note: 本脚本仅覆盖 8MB BIOS 区域，完全不动主板原厂 IFD 与 ME。
-echo 如需回退到官方原厂底包，可使用 bak\ZX-99EV3_V1.51.rom 或刷写前自动备份文件恢复。
+echo 如需回退到官方原厂底包，可使用 bak\X99D4M4.ROM 或刷写前自动备份文件恢复。
 echo.
 echo [警告 / WARNING] 刷写期间切勿断电或重启，建议接入稳定电源/UPS！
 echo.
 pause
-if not exist EV3ZH_8M.bin (
-  echo [错误 / ERROR] 当前目录未找到 EV3ZH_8M.bin！
+if not exist D4M4ZH_8M.bin (
+  echo [错误 / ERROR] 当前目录未找到 D4M4ZH_8M.bin！
   pause
   goto end
 )
-if exist BACKUP_BIOS_PRE_EV3.BIN del BACKUP_BIOS_PRE_EV3.BIN
+if exist BACKUP_BIOS_PRE_D4M4.BIN del BACKUP_BIOS_PRE_D4M4.BIN
 echo.
 echo [1/2] 正在备份当前 8MB BIOS 区 / Backing up current BIOS region...
-fptw64.exe -d BACKUP_BIOS_PRE_EV3.BIN -bios
+fptw64.exe -d BACKUP_BIOS_PRE_D4M4.BIN -bios
 if errorlevel 1 goto backup_fail
-if not exist BACKUP_BIOS_PRE_EV3.BIN goto backup_fail
+if not exist BACKUP_BIOS_PRE_D4M4.BIN goto backup_fail
 echo.
-echo 备份完成 / Backup done: BACKUP_BIOS_PRE_EV3.BIN （8MB BIOS 区）
+echo 备份完成 / Backup done: BACKUP_BIOS_PRE_D4M4.BIN （8MB BIOS 区）
 echo.
-echo [2/2] 正在刷入 EV3ZH_8M.bin / Writing EV3ZH_8M.bin to BIOS region...
+echo [2/2] 正在刷入 D4M4ZH_8M.bin / Writing D4M4ZH_8M.bin to BIOS region...
 echo 当 FPT 询问是否继续时，请按 Y / When FPT asks to continue, press Y.
-fptw64.exe -f EV3ZH_8M.bin -bios
+fptw64.exe -f D4M4ZH_8M.bin -bios
 if errorlevel 1 goto flash_fail
 echo.
 echo ====================================================================
-echo  刷写完成！请关机断电清 CMOS（或进 BIOS 按 F3 加载优化默认值 + F4 保存）。
-echo  注意：本版已移植原生 PciBus Resizable BAR（随 Above 4G 自动开启），无需 ReBarState.exe。
+echo  刷写完成！请关机断电清 CMOS（或进 BIOS 按 F3 加载优化默认值并保存）。
+echo  注意：本版采用官方原生 PciBus Resizable BAR，无需再运行 ReBarState.exe。
 echo ====================================================================
 pause
 goto end

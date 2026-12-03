@@ -56,8 +56,8 @@
 | **昂迅**<br>(Angxun) | [**X99-XD3**](Angxun-X99-XD3/README.md) | 原生（免工具） | ✅ 社区已实测 | [刷写套件][XD3-KIT] |
 | | [**X99-2D3 V1.02**](Angxun-X99-2D3-V1.02/README.md) | 原生（免工具） | ⚠️ 未实机测试 | [刷写套件][2D3-KIT] |
 | | [**X99-DD31 V1.1**（双路主板）](Angxun-X99-DD31-V1.1/README.md) | 原生（免工具） | ✅ 社区已实测 | [刷写套件][DD31-KIT] |
-| **科脑**<br>(Envinda) | [**X99D4M4**（`ZX-X99D4M4 V1.13`）](Envinda-X99D4M4/README.md) | 原生（免工具） | ⚠️ 未实机测试 | [刷写套件][D4M4-KIT] |
-| | [**X99-EV3**（`ZX-99EV3 V1.51`）](Envinda-X99-EV3/README.md) | 原生（免工具） | ⚠️ 未实机测试 | [刷写套件][EV3-KIT] |
+| **科脑**<br>(KOENAO) | [**X99D4M4**（`ZX-X99D4M4 V1.13`）](Koenao-X99D4M4/README.md) | 原生（免工具） | ⚠️ 未实机测试 | [刷写套件][D4M4-KIT] |
+| | [**X99-EV3**（`ZX-99EV3 V1.51`）](Koenao-X99-EV3/README.md) | 原生（免工具） | ⚠️ 未实机测试 | [刷写套件][EV3-KIT] |
 | **火神革命**<br>(HSGM) | [**X99-PF7**](HSGM-X99-PF7/README.md) | ReBarDxe + 工具 | ✅ 社区已实测 | [刷写套件][PF7-KIT] |
 
 > **验证状态说明**：`已实机验证` = 作者本人实机刷写验证；`社区已实测` = B站网友 / 群友实机反馈通过；`未实机测试` = 暂无实机反馈。
@@ -156,14 +156,14 @@
 - ReBAR：官方原生 `PciBus` 开箱默认启用（免 `ReBarDxe` 与 `ReBarState.exe`）
 - 亮点：全量双语 + SimSun 16px 点阵 0 缺字 + `A134C001`（`IntelSetup=0x17EC`）取代固定 `Ser8989_DXETurboHack` + 解锁 `OverClocking Feature`/`XE Ratio Limit` + 四重默认值同步调优
 
-**Envinda-X99D4M4** — [`Envinda-X99D4M4/`](Envinda-X99D4M4/README.md)，镜像 `D4M4ZH.ROM` / `D4M4ZH_8M.bin`
+**Koenao-X99D4M4** — [`Koenao-X99D4M4/`](Koenao-X99D4M4/README.md)，镜像 `D4M4ZH.ROM` / `D4M4ZH_8M.bin`
 - 主板：科脑 X99D4M4（`ZX-X99D4M4 V1.13` / `X99M4004`）主板
 - 下载：[8MB 镜像][D4M4-8M] · [16MB 镜像][D4M4-16M] · [完整刷写套件（一键刷写）][D4M4-KIT]（⚠️ 暂未实机测试）
 - 基底：原厂 `X99D4M4.ROM`（2023-10-30）；清理 `0x306F2 rev 0x43` 微码，保留 `0x406F1 rev 0x0B000036`
 - ReBAR：原厂原生 `PciBus` 开箱默认启用（免 `ReBarState.exe`）
 - 亮点：全量双语 + SimSun 16px 点阵 0 缺字 + `A134C001`（`IntelSetup=0x17CA`）全动态鸡血/降压 + 解锁 `OverClocking Feature`/`Page Policy`/`Memory Training`/`XE Ratio Limit` 及 `Memory Timings & Voltage Override`
 
-**Envinda-X99-EV3** — [`Envinda-X99-EV3/`](Envinda-X99-EV3/README.md)，镜像 `EV3ZH.ROM` / `EV3ZH_8M.bin`
+**Koenao-X99-EV3** — [`Koenao-X99-EV3/`](Koenao-X99-EV3/README.md)，镜像 `EV3ZH.ROM` / `EV3ZH_8M.bin`
 - 主板：科脑 / PlexHD X99-EV3（`ZX-99EV3 V1.51` / `A9EV3403`）主板
 - 下载：[8MB 镜像][EV3-8M] · [16MB 镜像][EV3-16M] · [完整刷写套件（一键刷写）][EV3-KIT]（⚠️ 暂未实机测试）
 - 基底：原厂 `ZX-99EV3_V1.51.rom`（2023-03-31）；清理 `0x306F2 rev 0x43` 微码（保留 `MPDT`），保留 `0x406F1 rev 0x0B000036`

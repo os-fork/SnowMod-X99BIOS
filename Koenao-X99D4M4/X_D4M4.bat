@@ -1,13 +1,13 @@
 @echo off
 cls
 echo ============================================================
-echo  Envinda / PlexHD X99-EV3 (ZX-99EV3 V1.51) - BIOS FLASH (DOS)
-echo  Image: EV3ZH.ROM
+echo  KOENAO X99D4M4 (X99M4004)  -  BIOS FLASH (DOS / official FPT)
+echo  Image: D4M4ZH.ROM
 echo ============================================================
 echo.
 echo This will:
 echo   1. Back up the current SPI flash to BACKUP.BIN
-echo   2. Write EV3ZH.ROM to the SPI flash
+echo   2. Write D4M4ZH.ROM to the SPI flash
 echo.
 echo Do NOT power off during the write.
 echo.
@@ -22,9 +22,9 @@ echo.
 echo Backup done: BACKUP.BIN
 echo Copy it to another computer before continuing if possible.
 echo.
-echo [2/2] Writing EV3ZH.ROM...
+echo [2/2] Writing D4M4ZH.ROM...
 echo When FPT asks to continue, press Y.
-fpt -f EV3ZH.ROM
+fpt -f D4M4ZH.ROM
 if errorlevel 1 goto flash_fail
 echo.
 echo ============================================================

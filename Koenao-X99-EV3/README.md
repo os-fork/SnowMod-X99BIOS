@@ -59,7 +59,7 @@
 > **刷写前务必保证供电稳定，勿在运行高负载程序时刷写；首次尝试建议优先使用 `FLASH_WINDOWS_EV3_BIOS_ONLY.bat`（仅刷 8MB BIOS 区）。**
 
 ### 方法 A：Windows 64 位下刷写（推荐）
-1. 解压整个 `Envinda-X99-EV3` 文件夹到纯英文短路径（例如 `D:\Envinda-X99-EV3`）。
+1. 解压整个 `Koenao-X99-EV3` 文件夹到纯英文短路径（例如 `D:\Koenao-X99-EV3`）。
 2. 右键以管理员身份运行（或双击自动提权）：
    - **推荐**：`FLASH_WINDOWS_EV3_BIOS_ONLY.bat` —— 自动备份当前 8MB BIOS 区为 `BACKUP_BIOS_PRE_EV3.BIN`，然后写入 `EV3ZH_8M.bin`（不动原厂 IFD/ME）。
    - **整片刷写**：`FLASH_WINDOWS_EV3_FULL.bat` —— 自动备份当前 16MB 完整镜像为 `BACKUP_PRE_EV3.BIN`，然后写入 `EV3ZH.ROM`。

@@ -4,45 +4,45 @@ setlocal
 fltmc >nul 2>&1
 if errorlevel 1 (
   echo 正在请求管理员权限... / Requesting administrator privileges...
-  pwsh -NoProfile -Command "Start-Process -FilePath '%~f0' -Verb RunAs" 2>nul || powershell -NoProfile -Command "Start-Process -FilePath '%~f0' -Verb RunAs"
+  powershell -NoProfile -Command "Start-Process -FilePath '%~f0' -Verb RunAs"
   exit /b
 )
 cd /d "%~dp0"
 cls
 echo ====================================================================
-echo  科脑/PlexHD X99-EV3 (ZX-99EV3 V1.51 / A9EV3403) - 整片刷写（16MB FD+ME+BIOS）
-echo  Envinda / PlexHD X99-EV3 (ZX-99EV3 V1.51) - Full 16MB Flash (Stock IFD/ME + Modded BIOS)
-echo  刷写镜像 / Image: EV3ZH.ROM （前 8MB 与原厂底包一致，后 8MB 为魔改 BIOS）
+echo  科脑 X99D4M4 (X99M4004) - 整片刷写魔改版（16MB FD+ME+BIOS）
+echo  KOENAO X99D4M4 (X99M4004) - Full 16MB Flash (Stock IFD/ME + Modded BIOS)
+echo  刷写镜像 / Image: D4M4ZH.ROM （前 8MB 与原厂底包一致，后 8MB 为魔改 BIOS）
 echo ====================================================================
 echo.
-echo 建议优先使用 FLASH_WINDOWS_EV3_BIOS_ONLY.bat 仅刷 8MB BIOS 区。
+echo 建议优先使用 FLASH_WINDOWS_D4M4_BIOS_ONLY.bat 仅刷 8MB BIOS 区。
 echo 本脚本适用于需要完整写入 16MB 镜像的场景。
 echo.
 echo [警告 / WARNING] 刷写期间切勿断电或重启，建议接入稳定电源/UPS！
 echo.
 pause
-if not exist EV3ZH.ROM (
-  echo [错误 / ERROR] 当前目录未找到 EV3ZH.ROM！
+if not exist D4M4ZH.ROM (
+  echo [错误 / ERROR] 当前目录未找到 D4M4ZH.ROM！
   pause
   goto end
 )
-if exist BACKUP_PRE_EV3.BIN del BACKUP_PRE_EV3.BIN
+if exist BACKUP_PRE_D4M4.BIN del BACKUP_PRE_D4M4.BIN
 echo.
 echo [1/2] 正在备份当前 16MB 完整固件 / Backing up full 16MB flash...
-fptw64.exe -d BACKUP_PRE_EV3.BIN
+fptw64.exe -d BACKUP_PRE_D4M4.BIN
 if errorlevel 1 goto backup_fail
-if not exist BACKUP_PRE_EV3.BIN goto backup_fail
+if not exist BACKUP_PRE_D4M4.BIN goto backup_fail
 echo.
-echo 备份完成 / Backup done: BACKUP_PRE_EV3.BIN
+echo 备份完成 / Backup done: BACKUP_PRE_D4M4.BIN
 echo.
-echo [2/2] 正在刷入 EV3ZH.ROM / Writing EV3ZH.ROM...
+echo [2/2] 正在刷入 D4M4ZH.ROM / Writing D4M4ZH.ROM...
 echo 当 FPT 询问是否继续时，请按 Y / When FPT asks to continue, press Y.
-fptw64.exe -f EV3ZH.ROM
+fptw64.exe -f D4M4ZH.ROM
 if errorlevel 1 goto flash_fail
 echo.
 echo ====================================================================
-echo  刷写完成！请关机断电清 CMOS（或进 BIOS 按 F3 加载优化默认值 + F4 保存）。
-echo  注意：本版已移植原生 PciBus Resizable BAR（随 Above 4G 自动开启），无需 ReBarState.exe。
+echo  刷写完成！请关机断电清 CMOS（或进 BIOS 按 F3 加载优化默认值并保存）。
+echo  注意：本版采用官方原生 PciBus Resizable BAR，无需再运行 ReBarState.exe。
 echo ====================================================================
 pause
 goto end

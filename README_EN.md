@@ -11,7 +11,7 @@
 
 ### ✨ Key Features
 
-* 🌐 **Bilingual Chinese/English UI**: Full bilingual Setup menus; newer and flagship builds (AD3, 2D3, DD31, JGINYUE, Envinda, etc.) embed a SimSun 16px bitmap font with zero missing glyphs.
+* 🌐 **Bilingual Chinese/English UI**: Full bilingual Setup menus; newer and flagship builds (AD3, 2D3, DD31, JGINYUE, KOENAO, etc.) embed a SimSun 16px bitmap font with zero missing glyphs.
 * ⚡ **Dynamic Turbo Unlock + Independent IA/CLR Undervolt**: Single-socket boards integrate the `A134C001` dynamic turbo driver; dual-socket boards (`Angxun-X99-DD31-V1.1`, `Jingyue-X99-8D3-2.5G`) pair `A134C001` with dedicated multi-socket drivers (`Dd31MpAll` / `J8d3MpAll`) for direct BIOS-level **IA (Core)** and **CLR (Ring/Cache)** negative voltage offsets.
 * 🔓 **Hidden OC & Memory Menus Unlocked**: Exposes `OverClocking Feature`, `Page Policy`, `Memory Training`, `XE Ratio Limit`, and `Memory Timings & Voltage Override`, with PCIe ASPM/L1 and memory stability defaults tuned on supported boards.
 * 🚀 **Native ReBAR First**: Most builds keep or transplant the native `PciBus` engine linked to `Above 4G Decoding` (no `ReBarState.exe` needed, survives CMOS clear); legacy bases (`X99-TF V3.0` initial build, `X99-PF7`) use `ReBarDxe + ReBarState.exe`.
@@ -56,8 +56,8 @@ All version labels in this repository (`V3.0` / `V3R` / …) refer to **this rep
 | **ANGXUN** | [**X99-XD3**](Angxun-X99-XD3/README.md) | Native (no tool) | ✅ Community-tested | [Flash Kit][XD3-KIT] |
 | | [**X99-2D3 V1.02**](Angxun-X99-2D3-V1.02/README.md) | Native (no tool) | ⚠️ Untested | [Flash Kit][2D3-KIT] |
 | | [**X99-DD31 V1.1** (Dual-Socket)](Angxun-X99-DD31-V1.1/README.md) | Native (no tool) | ✅ Community-tested | [Flash Kit][DD31-KIT] |
-| **Envinda** | [**X99D4M4** (`ZX-X99D4M4 V1.13`)](Envinda-X99D4M4/README.md) | Native (no tool) | ⚠️ Untested | [Flash Kit][D4M4-KIT] |
-| | [**X99-EV3** (`ZX-99EV3 V1.51`)](Envinda-X99-EV3/README.md) | Native (no tool) | ⚠️ Untested | [Flash Kit][EV3-KIT] |
+| **KOENAO** | [**X99D4M4** (`ZX-X99D4M4 V1.13`)](Koenao-X99D4M4/README.md) | Native (no tool) | ⚠️ Untested | [Flash Kit][D4M4-KIT] |
+| | [**X99-EV3** (`ZX-99EV3 V1.51`)](Koenao-X99-EV3/README.md) | Native (no tool) | ⚠️ Untested | [Flash Kit][EV3-KIT] |
 | **HSGM** | [**X99-PF7**](HSGM-X99-PF7/README.md) | ReBarDxe + tool | ✅ Community-tested | [Flash Kit][PF7-KIT] |
 
 > **Test status legend**: `Hardware-verified` = flashed and validated by the author on real hardware; `Community-tested` = confirmed by Bilibili / community members on real hardware; `Untested` = no hardware feedback yet.
@@ -156,15 +156,15 @@ All version labels in this repository (`V3.0` / `V3R` / …) refer to **this rep
 - ReBAR: stock native `PciBus` enabled out-of-the-box (no `ReBarDxe` or `ReBarState.exe`)
 - Highlights: full bilingual UI + SimSun 16px bitmap font (0 missing glyphs) + `A134C001` (`IntelSetup=0x17EC`) replacing fixed `Ser8989_DXETurboHack` + unlocked `OverClocking Feature`/`XE Ratio Limit` + 4-store defaults synced
 
-**Envinda-X99D4M4** — [`Envinda-X99D4M4/`](Envinda-X99D4M4/README.md), images `D4M4ZH.ROM` / `D4M4ZH_8M.bin`
-- Board: Envinda X99D4M4 (`ZX-X99D4M4 V1.13` / `X99M4004`) Motherboard
+**Koenao-X99D4M4** — [`Koenao-X99D4M4/`](Koenao-X99D4M4/README.md), images `D4M4ZH.ROM` / `D4M4ZH_8M.bin`
+- Board: KOENAO X99D4M4 (`ZX-X99D4M4 V1.13` / `X99M4004`) Motherboard
 - Download: [8MB image][D4M4-8M] · [16MB image][D4M4-16M] · [Flash Kit][D4M4-KIT] (⚠️ untested on real hardware)
 - Base: stock `X99D4M4.ROM` (2023-10-30); `0x306F2 rev 0x43` microcode removed, E5 v4 `0x406F1 rev 0x0B000036` preserved
 - ReBAR: stock native `PciBus` enabled out-of-the-box (no `ReBarState.exe`)
 - Highlights: full bilingual UI + SimSun 16px bitmap font (0 missing glyphs) + `A134C001` (`IntelSetup=0x17CA`) dynamic turbo/undervolt + unlocked `OverClocking Feature`/`Page Policy`/`Memory Training`/`XE Ratio Limit` & `Memory Timings & Voltage Override`
 
-**Envinda-X99-EV3** — [`Envinda-X99-EV3/`](Envinda-X99-EV3/README.md), images `EV3ZH.ROM` / `EV3ZH_8M.bin`
-- Board: Envinda / PlexHD X99-EV3 (`ZX-99EV3 V1.51` / `A9EV3403`) Motherboard
+**Koenao-X99-EV3** — [`Koenao-X99-EV3/`](Koenao-X99-EV3/README.md), images `EV3ZH.ROM` / `EV3ZH_8M.bin`
+- Board: KOENAO / PlexHD X99-EV3 (`ZX-99EV3 V1.51` / `A9EV3403`) Motherboard
 - Download: [8MB image][EV3-8M] · [16MB image][EV3-16M] · [Flash Kit][EV3-KIT] (⚠️ untested on real hardware)
 - Base: stock `ZX-99EV3_V1.51.rom` (2023-03-31); `0x306F2 rev 0x43` microcode removed (preserving `MPDT`), E5 v4 `0x406F1 rev 0x0B000036` preserved
 - ReBAR: native `PciBus` transplanted from `TF_V3R` and bound directly to `Above 4G Decoding` (there is intentionally no separate `Re-Size BAR` menu item below `Above 4G Decoding` because stock `ZX-99EV3_V1.51.rom` has no menu slot for it; `Above 4G` is Enabled and `CSM` is Disabled by default, so ReBAR works out-of-the-box and can be verified in GPU-Z without `ReBarState.exe`)

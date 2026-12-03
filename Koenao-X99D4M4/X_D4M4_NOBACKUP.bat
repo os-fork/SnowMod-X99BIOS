@@ -1,8 +1,8 @@
 @echo off
 cls
 echo ============================================================
-echo  Envinda / PlexHD X99-EV3 (ZX-99EV3 V1.51) - BIOS FLASH (no backup)
-echo  Image: EV3ZH.ROM
+echo  KOENAO X99D4M4 (X99M4004)  -  BIOS FLASH (no backup step)
+echo  Image: D4M4ZH.ROM
 echo ============================================================
 echo.
 echo WARNING: This script does NOT make a backup.
@@ -11,7 +11,7 @@ echo.
 echo Do NOT power off during the write.
 echo.
 pause
-echo Writing EV3ZH.ROM...
+echo Writing D4M4ZH.ROM...
 echo When FPT asks to continue, press Y.
-fpt -f EV3ZH.ROM
+fpt -f D4M4ZH.ROM
 pause

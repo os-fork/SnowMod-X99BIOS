@@ -3,7 +3,7 @@
 > [!WARNING]
 > **当前状态：⚠️ 未实机测试**（已完成完整固件结构、校验和、字库、`$SPF`/NVAR 默认值与指令级重定位静态校验，尚待实机上电反馈）
 
-基于 e5450.com 收录的 **Envinda (科脑) X99D4M4 (`ZX-X99D4M4 V1.13`, `$FID: X99M4004`, Build 10/30/2023)** 原厂 `16MB` BIOS 底包（`bak/X99D4M4.ROM`）制作，按本仓库规范实现**中英双语界面 + SimSun 16px 点阵中文点阵字库 + 原生 Resizable BAR 开箱启用 + E5 v3 动态鸡血（核/环降压与全核睿频）+ 隐藏超频/内存时序菜单解锁 + 默认电源/性能参数调优**。
+基于 e5450.com 收录的 **KOENAO (科脑) X99D4M4 (`ZX-X99D4M4 V1.13`, `$FID: X99M4004`, Build 10/30/2023)** 原厂 `16MB` BIOS 底包（`bak/X99D4M4.ROM`）制作，按本仓库规范实现**中英双语界面 + SimSun 16px 点阵中文点阵字库 + 原生 Resizable BAR 开箱启用 + E5 v3 动态鸡血（核/环降压与全核睿频）+ 隐藏超频/内存时序菜单解锁 + 默认电源/性能参数调优**。
 
 ---
 
@@ -52,7 +52,7 @@
 > **刷写前务必保证供电稳定，勿在运行高负载程序时刷写；首次尝试建议优先使用 `FLASH_WINDOWS_D4M4_BIOS_ONLY.bat`（仅刷 8MB BIOS 区）。**
 
 ### 方法 A：Windows 64 位下刷写（推荐）
-1. 解压整个 `Envinda-X99D4M4` 文件夹到纯英文路径（例如 `D:\Envinda-X99D4M4`）。
+1. 解压整个 `Koenao-X99D4M4` 文件夹到纯英文路径（例如 `D:\Koenao-X99D4M4`）。
 2. 右键以管理员身份运行（或直接双击自动提权）：
    - **推荐**：`FLASH_WINDOWS_D4M4_BIOS_ONLY.bat` —— 自动备份当前 8MB BIOS 区为 `BACKUP_BIOS_PRE_D4M4.BIN`，然后写入 `D4M4ZH_8M.bin`（不动原厂 IFD/ME）。
    - **整片刷写**：`FLASH_WINDOWS_D4M4_FULL.bat` —— 自动备份当前 16MB 完整镜像为 `BACKUP_PRE_D4M4.BIN`，然后写入 `D4M4ZH.ROM`。
