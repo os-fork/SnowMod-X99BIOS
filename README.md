@@ -12,7 +12,7 @@
 ### ✨ Snow X99 核心特性
 
 * 🌐 **中英双语菜单（新版全面 0 缺字）**：提供完整中文/双语界面；主力及新近定制型号（如 AD3、2D3、DD31、精粤全系、科脑全系等）均内置 SimSun 16px 点阵字库，实现全量双语 0 缺字显示。
-* ⚡ **全动态鸡血 + IA/CLR 独立调压**：单路主板内置 `A134C001` 全动态睿频驱动，双路主板（昂迅 `DD31 V1.1`、精粤 `8D3/2.5G`）搭配专属多路驱动（`Dd31MpAll` / `J8d3MpAll`），直接在 BIOS 菜单内调节 **CPU 核心（IA）** 与 **缓存/环形总线（CLR）** 独立负压。
+* ⚡ **全动态鸡血 + IA/CLR 独立调压**：单路主板内置 `A134C001` 全动态睿频驱动，双路主板（昂迅 `DD31 V1.1` / `DD41 V1.0`、精粤 `8D3/2.5G`、劲鲨 `8D3`）搭配专属多路驱动（`Dd31MpAll` / `Dd41MpAll` / `J8d3MpAll`），直接在 BIOS 菜单内调节 **CPU 核心（IA）** 与 **缓存/环形总线（CLR）** 独立负压（`DD41` 更支持第三路 **非核心/系统代理 (Uncore, SA)** 负压）。
 * 🔓 **隐藏超频与内存菜单解锁**：开放 `OverClocking Feature`、`Page Policy`、`Memory Training`、`XE Ratio Limit` 及 `Memory Timings & Voltage Override` 等隐藏选项，部分型号同步调优 PCIe ASPM/L1 与内存稳定性默认值。
 * 🚀 **原生 ReBAR 为主（免工具）**：绝大多数型号保留或移植官方原生 `PciBus` 引擎，配合 `Above 4G Decoding` 开箱自动启用 Resizable BAR，清 CMOS 不失效；少数早期基底（`X99-TF V3.0` 初版、`X99-PF7`）采用 `ReBarDxe + ReBarState.exe` 方案。
 * 🛠️ **微码精简与一键刷写套件**：多款型号已清理冗余 Haswell-EP（`0x306F2`）微码并同步更新 FIT 表（保留 Broadwell-EP V4 微码）；全系目录均随附 16MB `.ROM` 与 8MB `*_8M.bin` 双固件、FPT 工具、`*_BIOS_ONLY.bat` / `*_FULL.bat` 一键脚本及 `WIN11_MCUPDATE_TOGGLE.bat`（Win11 微码开关），`bak/` 目录保留原厂/初始底包供校验与回退。
@@ -40,7 +40,7 @@
 
 ---
 
-### 📋 支持主板一览（共 6 品牌 / 19 款主板 / 20 套方案）
+### 📋 支持主板一览（共 6 品牌 / 20 款主板 / 21 套方案）
 
 | 品牌 | 主板型号与说明（点击查看详情） | ReBAR 方案 | 验证状态 | 下载 |
 | :--- | :--- | :--- | :--- | :--- |
@@ -57,6 +57,7 @@
 | **昂迅**<br>(Angxun) | [**X99-XD3**](Angxun-X99-XD3/README.md) | 原生（免工具） | ✅ 社区已实测 | [刷写套件][XD3-KIT] |
 | | [**X99-2D3 V1.02**](Angxun-X99-2D3-V1.02/README.md) | 原生（免工具） | ⚠️ 未实机测试 | [刷写套件][2D3-KIT] |
 | | [**X99-DD31 V1.1**（双路主板）](Angxun-X99-DD31-V1.1/README.md) | 原生（免工具） | ✅ 社区已实测 | [刷写套件][DD31-KIT] |
+| | [**X99-DD41 V1.0**（双路主板 / `X9D41005`）](Angxun-X99-DD41-V1.0/README.md) | 原生（免工具） | ⚠️ 未实机测试 | [刷写套件][DD41-KIT] |
 | | [**X99-P8D3**（`V2.2` / `XP8D3005`）](Angxun-X99-P8D3/README.md) | 原生（免工具） | ⚠️ 未实机测试 | [刷写套件][P8D3-KIT] |
 | **科脑**<br>(KOENAO) | [**X99D4M4**（`ZX-X99D4M4 V1.13`）](Koenao-X99D4M4/README.md) | 原生（免工具） | ⚠️ 未实机测试 | [刷写套件][D4M4-KIT] |
 | | [**X99-EV3**（`ZX-99EV3 V1.51`）](Koenao-X99-EV3/README.md) | 原生（免工具） | ⚠️ 未实机测试 | [刷写套件][EV3-KIT] |
@@ -118,6 +119,13 @@
 - 基底：官方 `X9D31005.bin`（V1.1 高跑分互刷，2026-01-23）；E5 v4 微码保留 `0x0B000038`
 - ReBAR：官方原生 `PciBus`（免工具）
 - 亮点：全量双语 + 16px 点阵 0 缺字 + `A134C001` & `Dd31MpAll` 双路全动态鸡血/负压（`IntelSetup=0x17EC`，社区双路 E5-2696 v3 关三核/-70 mV 实测 PVE 双路全核 3.6 GHz 正常）+ 解锁隐藏超频/内存菜单
+
+**Angxun-X99-DD41-V1.0** — [`Angxun-X99-DD41-V1.0/`](Angxun-X99-DD41-V1.0/README.md)，镜像 `DD41ZH.ROM` / `DD41ZH_8M.bin`
+- 主板：昂迅 X99-DD41 V1.0 双路主板（`$FID = X9D41005`）
+- 下载：[8MB 镜像][DD41-8M] · [16MB 镜像][DD41-16M] · [完整刷写套件（一键刷写）][DD41-KIT]（⚠️ 暂未实机测试）
+- 基底：官方 `X9D41005.bin`（V1.0，2024-06-02）；移除 `0x306F2 rev 0x3D` 微码并前移对齐后更新 `FIT`（保留 `MPDT`），E5 v4 微码保留 `0x0B000038`
+- ReBAR：同源移植 `Angxun-X99-DD31` 原生 `PciBus`（`GetPolicy` 按 `Setup` 长度 `0x7E→0x7D` 与 33 处字段偏移整体 `-1` 重定位，ReBAR 绑定至 `大于 4G 地址解码`；菜单无独立 ReBAR 选项属正常设计，免 `ReBarState.exe`）
+- 亮点：全量双语 + SimSun 16px 点阵 0 缺字 + `A134C001` v5 & `Dd41MpAll` 双路全动态鸡血/负压（`IntelSetup=0x17EC`，IA/CLR/SA 三路 `[-]` 负压 5–110 mV + PCU CSR `0x0A0040E8/EC` + `PpmInitialize` 3 补丁）+ 解锁 `OverClocking Feature`/`Page Policy`/`Memory Training`/`XE Ratio Limit` + 四重默认值同步调优
 
 **HSGM-X99-PF7** — [`HSGM-X99-PF7/`](HSGM-X99-PF7/README.md)，镜像 `PF7ZH.ROM` / `PF7ZH_8M.bin`
 - 主板：火神革命 X99-PF7 主板
@@ -234,6 +242,9 @@
 [DD31-8M]: https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-DD31-V1.1/DD31ZH_8M.bin
 [DD31-16M]: https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-DD31-V1.1/DD31ZH.ROM
 [DD31-KIT]: https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-DD31-V1.1/X99-DD31-flash-kit.zip
+[DD41-8M]: https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-DD41-V1.0/DD41ZH_8M.bin
+[DD41-16M]: https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-DD41-V1.0/DD41ZH.ROM
+[DD41-KIT]: https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-DD41-V1.0/X99-DD41-flash-kit.zip
 [PF7-8M]: https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-PF7-2021.06/PF7ZH_8M.bin
 [PF7-16M]: https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-PF7-2021.06/PF7ZH.ROM
 [PF7-KIT]: https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-PF7-2021.06/X99-PF7-flash-kit.zip
