@@ -1,0 +1,72 @@
+@echo off
+chcp 65001 >nul
+setlocal EnableExtensions
+title ANGXUN X99-P8D3 (XP8D3005) - Full 16MB Flash
+
+fltmc >nul 2>&1
+if errorlevel 1 (
+    echo 正在请求管理员权限... Requesting administrator privileges...
+    powershell -NoProfile -Command "Start-Process -FilePath '%~f0' -Verb RunAs"
+    exit /b
+)
+
+cd /d "%~dp0"
+cls
+echo ====================================================================
+echo   昂迅 ANGXUN X99-P8D3 V2.2 - 整片刷写 16MB 完整镜像
+echo   ANGXUN X99-P8D3 (XP8D3005) - Full 16MB Flash
+echo   镜像 Image: P8D3ZH.ROM  前 8MB 为原厂 IFD/ME，后 8MB 为魔改 BIOS
+echo ====================================================================
+echo.
+echo 建议优先使用 FLASH_WINDOWS_P8D3_BIOS_ONLY.bat 仅刷 8MB BIOS 区。
+echo 本脚本适用于需要完整写入 16MB 镜像的场景；刷写期间切勿断电！
+echo.
+
+set "MISSING="
+for %%F in (P8D3ZH.ROM fptw64.exe fparts.txt idrvdll32e.DLL pmxdll32e.DLL) do if not exist "%%F" (
+    echo [错误 ERROR] 缺少必要文件 / Missing required file: %%F
+    set "MISSING=1"
+)
+if defined MISSING goto :end
+
+set "ACK="
+set /p "ACK=确认整片写入 16MB P8D3ZH.ROM? 输入 Y 确认，其他键退出 [Y/N]: "
+if /i not "%ACK%"=="Y" goto :end
+
+if exist BACKUP_PRE_P8D3.BIN del /f /q BACKUP_PRE_P8D3.BIN
+echo.
+echo [1/2] 正在备份当前 16MB 完整固件 / Backing up full 16MB flash...
+fptw64.exe -d BACKUP_PRE_P8D3.BIN
+if errorlevel 1 goto :backup_fail
+if not exist BACKUP_PRE_P8D3.BIN goto :backup_fail
+echo 备份完成 / Backup done: BACKUP_PRE_P8D3.BIN
+
+echo.
+echo [2/2] 正在刷入 P8D3ZH.ROM / Writing P8D3ZH.ROM...
+echo 当 FPT 询问是否继续时请按 Y / Press Y when FPT asks to continue.
+fptw64.exe -f P8D3ZH.ROM
+if errorlevel 1 goto :flash_fail
+
+echo.
+echo ====================================================================
+echo   刷写完成！请关机断电清 CMOS（或进 BIOS 按 F3 加载优化默认值并按 F4 保存）。
+echo   本版采用原生 PciBus Resizable BAR，无需运行 ReBarState.exe。
+echo ====================================================================
+goto :end
+
+:backup_fail
+echo.
+echo [错误 ERROR] 备份失败，已中止刷写 / BACKUP FAILED. Do NOT flash.
+goto :end
+
+:flash_fail
+echo.
+echo [错误 ERROR] 刷写失败！请记录上方报错信息，切勿贸然断电。
+goto :end
+
+:end
+echo.
+echo 已结束 / Finished. 按任意键关闭窗口...
+pause >nul
+endlocal
+exit /b 0
