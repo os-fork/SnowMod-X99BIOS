@@ -40,7 +40,7 @@ All version labels in this repository (`V3.0` / `V3R` / …) refer to **this rep
 
 ---
 
-### 📋 Supported Motherboards (6 Brands / 20 Models / 21 Builds)
+### 📋 Supported Motherboards (6 Brands / 20 Models / 22 Builds)
 
 | Brand | Motherboard & Notes (click for details) | ReBAR | Status | Download |
 | :--- | :--- | :--- | :--- | :--- |
@@ -50,7 +50,8 @@ All version labels in this repository (`V3.0` / `V3R` / …) refer to **this rep
 | | [**X99-AD3** (10-phase VRM, V1/V2/V4.4)](Huananzhi-X99-AD3/README.md) | Native (no tool) | ⚠️ Untested | [Flash Kit][AD3-KIT] |
 | | [**X99-BD3** (`V1.35` / `X9BD3011`)](Huananzhi-X99-BD3/README.md) | Native (no tool) | ⚠️ Untested | [Flash Kit][BD3-KIT] |
 | **JGINYUE** | [**X99M-PLUS D4 V5.X**](Jingyue-X99M-PLUS-D4-V5.X/README.md) | Native (no tool) | ⚠️ Untested | [Flash Kit][X99M-KIT] |
-| | [**X99M-PLUS D3 V4.1 / V4.2**](Jingyue-X99M-PLUS-D3-V4.1/README.md) | Native (no tool) | ⚠️ Untested | [Flash Kit][X99MD3-KIT] |
+| | [**X99M-PLUS D3 V3.1 / V4.0** (`X9MP2004`)](Jingyue-X99M-PLUS-D3-V4.0/README.md) | Native (no tool) | ⚠️ Untested | [Flash Kit][X99MD3-V40-KIT] |
+| | [**X99M-PLUS D3 V4.1 / V4.2** (`X9MP2009`)](Jingyue-X99M-PLUS-D3-V4.1/README.md) | Native (no tool) | ⚠️ Untested | [Flash Kit][X99MD3-KIT] |
 | | [**X99-8D3 / 2.5G** (Dual-Socket)](Jingyue-X99-8D3-2.5G/README.md) | Native (no tool) | ⚠️ Untested | [Flash Kit][8D3-KIT] |
 | | [**X99-TI D3 PLUS**](Jingyue-X99-TI-D3-PLUS/README.md) | Native (no tool) | ⚠️ Untested | [Flash Kit][TID3-KIT] |
 | | [**X99M GAMING D3/ARGB**](Jingyue-X99M-GAMING-D3-ARGB/README.md) | Native (no tool) | ⚠️ Untested | [Flash Kit][MGD3-KIT] |
@@ -140,6 +141,13 @@ All version labels in this repository (`V3.0` / `V3R` / …) refer to **this rep
 - Base: stock `JGINYUE_X99M.bin` from the official 2024-06-14 package (`$FID = X9MP2014`, microcode/FIT cleanup synced from `JX_BIOS.bin`); E5 v4 microcode kept at `0x0B000038`
 - ReBAR: stock native `PciBus` (no tool)
 - Highlights: full bilingual UI + 16px bitmap font (0 missing glyphs) + `A134C001` (`IntelSetup=0x17CB`) replacing fixed -30 mV driver + hidden OC/Memory menus unhidden + ASPM/L1 disabled by default
+
+**Jingyue-X99M-PLUS-D3-V4.0** — [`Jingyue-X99M-PLUS-D3-V4.0/`](Jingyue-X99M-PLUS-D3-V4.0/README.md), images `X99MD3ZH_V40.ROM` / `X99MD3ZH_V40_8M.bin`
+- Board: JGINYUE X99M-PLUS D3 V3.1 / V4.0 Motherboard (`$FID = X9MP2004`)
+- Download: [8MB image][X99MD3-V40-8M] · [16MB image][X99MD3-V40-16M] · [Flash Kit][X99MD3-V40-KIT] (⚠️ untested on real hardware)
+- Base: stock `X9D33104.bin` (2022-02-23, `$FID = X9MP2004`, SMBIOS `V3.1`); fixed stale `FIT[3..4]` pointers while preserving `MPDT` and E5 v4 `0x0B000038`
+- ReBAR: native `PciBus` transplanted from `X9MP2014` and bound directly to `Above 4G Decoding` (Enabled by default with CSM Disabled; no `ReBarState.exe`)
+- Highlights: full bilingual UI + SimSun 16px bitmap font (918 glyphs, 0 missing) + `A134C001` v5 (`IntelSetup=0x17CB`, replacing `XFModE5-30Dxe`, 3-rail `[-]` undervolt + PCU CSR `0x0A0040E8/EC` + 3 `PpmInitialize` patches) + unlocked hidden OC & `0x0081` memory timings (`$SPF` `+15` shifted) + 4-store defaults synced
 
 **Jingyue-X99M-PLUS-D3-V4.1** — [`Jingyue-X99M-PLUS-D3-V4.1/`](Jingyue-X99M-PLUS-D3-V4.1/README.md), images `X99MD3ZH.ROM` / `X99MD3ZH_8M.bin`
 - Board: JGINYUE X99M-PLUS D3 V4.1/V4.2 Motherboard
@@ -251,6 +259,9 @@ All version labels in this repository (`V3.0` / `V3R` / …) refer to **this rep
 [X99M-8M]: https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99M-PLUS-D4-V5.X/X99MZH_8M.bin
 [X99M-16M]: https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99M-PLUS-D4-V5.X/X99MZH.ROM
 [X99M-KIT]: https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99M-PLUS-D4-V5.X/X99M-PLUS-D4-flash-kit.zip
+[X99MD3-V40-8M]: https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99M-PLUS-D3-V4.0/X99MD3ZH_V40_8M.bin
+[X99MD3-V40-16M]: https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99M-PLUS-D3-V4.0/X99MD3ZH_V40.ROM
+[X99MD3-V40-KIT]: https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99M-PLUS-D3-V4.0/X99M-PLUS-D3-V4.0-flash-kit.zip
 [X99MD3-8M]: https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99M-PLUS-D3-V4.1/X99MD3ZH_8M.bin
 [X99MD3-16M]: https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99M-PLUS-D3-V4.1/X99MD3ZH.ROM
 [X99MD3-KIT]: https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99M-PLUS-D3-V4.1/X99M-PLUS-D3-flash-kit.zip
