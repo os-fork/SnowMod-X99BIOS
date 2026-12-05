@@ -40,7 +40,7 @@
 
 ---
 
-### 📋 支持主板一览（共 6 品牌 / 20 款主板 / 22 套方案）
+### 📋 支持主板一览（共 6 品牌 / 21 款主板 / 23 套方案）
 
 | 品牌 | 主板型号与说明（点击查看详情） | ReBAR 方案 | 验证状态 | 下载 |
 | :--- | :--- | :--- | :--- | :--- |
@@ -49,6 +49,7 @@
 | | [**X99-T8 GAMING V6.0**](Huananzhi-X99-T8-V6.0/README.md) | 原生（免工具） | ⚠️ 未实机测试 | [刷写套件][T8-KIT] |
 | | [**X99-AD3**（10相供电 V1/V2 通用 / V4.4）](Huananzhi-X99-AD3/README.md) | 原生（免工具） | ⚠️ 未实机测试 | [刷写套件][AD3-KIT] |
 | | [**X99-BD3**（`V1.35` / `X9BD3011`）](Huananzhi-X99-BD3/README.md) | 原生（免工具） | ⚠️ 未实机测试 | [刷写套件][BD3-KIT] |
+| | [**X99-QD4 V1.0**（`H81X9903` · 同源移植 ReBAR）](Huananzhi-X99-QD4/README.md) | 原生（免工具） | ⚠️ 未实机测试 | [刷写套件][QD4-KIT] |
 | **精粤**<br>(Jingyue) | [**X99M-PLUS D4 V5.X**](Jingyue-X99M-PLUS-D4-V5.X/README.md) | 原生（免工具） | ⚠️ 未实机测试 | [刷写套件][X99M-KIT] |
 | | [**X99M-PLUS D3 V3.1 / V4.0**（`X9MP2004`）](Jingyue-X99M-PLUS-D3-V4.0/README.md) | 原生（免工具） | ⚠️ 未实机测试 | [刷写套件][X99MD3-V40-KIT] |
 | | [**X99M-PLUS D3 V4.1 / V4.2**（`X9MP2009`）](Jingyue-X99M-PLUS-D3-V4.1/README.md) | 原生（免工具） | ⚠️ 未实机测试 | [刷写套件][X99MD3-KIT] |
@@ -198,6 +199,13 @@
 - ReBAR：原厂原生 `PciBus` 开箱默认启用（免 `ReBarState.exe`）
 - 亮点：全量双语 + SimSun 16px 点阵 0 缺字（915 字形）+ `A134C001` v5（`IntelSetup=0x17CB`，三路 `[-]` 负压 + PCU CSR `0x0A0040E8/EC` + `PpmInitialize` 3 补丁）+ 解锁隐藏超频菜单与四重默认同步
 
+**Huananzhi-X99-QD4** — [`Huananzhi-X99-QD4/`](Huananzhi-X99-QD4/README.md)，镜像 `QD4ZH.ROM` / `QD4ZH_8M.bin`
+- 主板：华南金牌 X99-QD4 V1.0（`H81X9903`）主板
+- 下载：[8MB 镜像][QD4-8M] · [16MB 镜像][QD4-16M] · [完整刷写套件（一键刷写）][QD4-KIT]（⚠️ 暂未实机测试）
+- 基底：官网 `X99-QD4V1.022-10-10.rar` 内 `QD4V10.bin`（2022-10-10）；移除 `0x306F2` 并维护 `FIT`/`MPDT`，E5 v4 微码保留 `0x0B000038`
+- ReBAR：移植同源原生 `PciBus`（`TF V3R` 同源；该板原厂 `PciBus` 与 `TF V3.0`/`PF7` 逐字节相同且不含 ExtCap `0x15`，故走路径 B），直接绑定至 `大于 4G 地址解码 / Above 4G Decoding` 单开关联动：BIOS 菜单中“大于 4G 地址解码”下方无独立 ReBAR 选项属正常设计，默认已开启且禁用 CSM，进系统看 GPU-Z 即可验证，免 `ReBarState.exe`
+- 亮点：全量双语 + SimSun 16px 点阵 0 缺字（918 字形）+ `A134C001` v5（`IntelSetup=0x17CB`，三路 `[-]` 负压 + PCU CSR `0x0A0040E8/EC` + `PpmInitialize` 3 补丁）+ 解锁隐藏超频菜单（原厂已开放 `0x0081` 内存时序，`$SPF` 零改动）+ 四重默认同步
+
 **Angxun-X99-P8D3** — [`Angxun-X99-P8D3/`](Angxun-X99-P8D3/README.md)，镜像 `P8D3ZH.ROM` / `P8D3ZH_8M.bin`
 - 主板：昂迅 X99-P8D3（`V2.2` / `XP8D3005`）主板
 - 下载：[8MB 镜像][P8D3-8M] · [16MB 镜像][P8D3-16M] · [完整刷写套件（一键刷写）][P8D3-KIT]（⚠️ 暂未实机测试）
@@ -283,6 +291,9 @@
 [BD3-8M]: https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-BD3/BD3ZH_8M.bin
 [BD3-16M]: https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-BD3/BD3ZH.ROM
 [BD3-KIT]: https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-BD3/X99-BD3-flash-kit.zip
+[QD4-8M]: https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-QD4-V1.0/QD4ZH_8M.bin
+[QD4-16M]: https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-QD4-V1.0/QD4ZH.ROM
+[QD4-KIT]: https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-QD4-V1.0/X99-QD4-flash-kit.zip
 [P8D3-8M]: https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-P8D3/P8D3ZH_8M.bin
 [P8D3-16M]: https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-P8D3/P8D3ZH.ROM
 [P8D3-KIT]: https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-P8D3/X99-P8D3-flash-kit.zip
