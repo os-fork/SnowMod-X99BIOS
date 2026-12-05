@@ -40,7 +40,7 @@
 
 ---
 
-### 📋 支持主板一览（共 6 品牌 / 21 款主板 / 23 套方案）
+### 📋 支持主板一览（共 7 品牌 / 24 款主板 / 26 套方案）
 
 | 品牌 | 主板型号与说明（点击查看详情） | ReBAR 方案 | 验证状态 | 下载 |
 | :--- | :--- | :--- | :--- | :--- |
@@ -50,6 +50,7 @@
 | | [**X99-AD3**（10相供电 V1/V2 通用 / V4.4）](Huananzhi-X99-AD3/README.md) | 原生（免工具） | ⚠️ 未实机测试 | [刷写套件][AD3-KIT] |
 | | [**X99-BD3**（`V1.35` / `X9BD3011`）](Huananzhi-X99-BD3/README.md) | 原生（免工具） | ⚠️ 未实机测试 | [刷写套件][BD3-KIT] |
 | | [**X99-QD4 V1.0**（`H81X9903` · 同源移植 ReBAR）](Huananzhi-X99-QD4/README.md) | 原生（免工具） | ⚠️ 未实机测试 | [刷写套件][QD4-KIT] |
+| | [**X99-F8 V5.0**（`G3X99916` · 同源移植 ReBAR）](Huananzhi-X99-F8-V5.0/README.md) | 原生（免工具） | ⚠️ 未实机测试 | [刷写套件][F8V50-KIT] |
 | **精粤**<br>(Jingyue) | [**X99M-PLUS D4 V5.X**](Jingyue-X99M-PLUS-D4-V5.X/README.md) | 原生（免工具） | ⚠️ 未实机测试 | [刷写套件][X99M-KIT] |
 | | [**X99M-PLUS D3 V3.1 / V4.0**（`X9MP2004`）](Jingyue-X99M-PLUS-D3-V4.0/README.md) | 原生（免工具） | ⚠️ 未实机测试 | [刷写套件][X99MD3-V40-KIT] |
 | | [**X99M-PLUS D3 V4.1 / V4.2**（`X9MP2009`）](Jingyue-X99M-PLUS-D3-V4.1/README.md) | 原生（免工具） | ⚠️ 未实机测试 | [刷写套件][X99MD3-KIT] |
@@ -67,6 +68,8 @@
 | **劲鲨**<br>(JINGSHA) | [**X99-8D3**（双路主板 / `KLX99017`）](Jingsha-X99-8D3/README.md) | 原生（免工具） | ⚠️ 未实机测试 | [刷写套件][JS8D3-KIT] |
 | | [**X99-D8I+**（`X99-D007`）](Jingsha-X99-D8I-PLUS/README.md) | 原生（免工具） | ⚠️ 未实机测试 | [刷写套件][D8I-KIT] |
 | **火神革命**<br>(HSGM) | [**X99-PF7**](HSGM-X99-PF7/README.md) | ReBarDxe + 工具 | ✅ 社区已实测 | [刷写套件][PF7-KIT] |
+| **黑金刚**<br>(KINGBOX) | [**X99 Ultra D4**（`X9UD4001` · 仅 8MB BIOS 区）](Kingbox-X99-Ultra-D4/README.md) | 原生（免工具） | ⚠️ 未实机测试 | [刷写套件][KBUD4-KIT] |
+| | [**X99 D3**（`X9UD3001` · 仅 8MB BIOS 区）](Kingbox-X99-D3/README.md) | 原生（免工具） | ⚠️ 未实机测试 | [刷写套件][KBD3-KIT] |
 
 > **验证状态说明**：`已实机验证` = 作者本人实机刷写验证；`社区已实测` = B站网友 / 群友实机反馈通过；`未实机测试` = 暂无实机反馈。
 
@@ -234,6 +237,27 @@
 - ReBAR：移植同源 `Koenao-X99D4M4` 原生 `PciBus`（绑定 `Above 4G Decoding` 单开关联动，默认开启且禁用 CSM，免 `ReBarState.exe`）
 - 亮点：全量双语 + SimSun 16px 点阵 0 缺字（906 字形）+ `A134C001` v5（`IntelSetup=0x17A4`，PCU CSR + `PpmInitialize` 3 补丁）+ 开放 `0x0081` 内存时序（`$SPF` 2,028 处指针 `+15` 平移）
 
+**Huananzhi-X99-F8-V5.0** — [`Huananzhi-X99-F8-V5.0/`](Huananzhi-X99-F8-V5.0/README.md)，镜像 `F8ZH_V50.ROM` / `F8ZH_V50_8M.bin`
+- 主板：华南金牌 X99-F8 V5.0（`G3X99916`）主板
+- 下载：[8MB 镜像][F8V50-8M] · [16MB 镜像][F8V50-16M] · [完整刷写套件（一键刷写）][F8V50-KIT]（⚠️ 暂未实机测试）
+- 基底：原厂 `99F8V50.bin`（`G3X99916`，SMBIOS `HUANANZHI / X99-F8 GAMING`）；移除 `0x306F2` 并维护 `FIT`/`MPDT`，E5 v4 微码保留 `0x0B000038`
+- ReBAR：移植同源 `TF V3R` 原生 `PciBus` 并重定位 `Setup[0x1E]`（绑定 `Above 4G Decoding`，默认开启且禁用 CSM，免 `ReBarState.exe`）
+- 亮点：全量双语 + SimSun 16px 点阵 0 缺字（906 字形）+ `A134C001` v5（`IntelSetup=0x17CB`，IA/CLR/SA 三路 `[-]` 负压 + PCU CSR `0x0A0040E8/EC` + `PpmInitialize` 3 补丁）+ SnowMod 三层品牌印记 + 解锁隐藏超频菜单与四重默认同步
+
+**Kingbox-X99-Ultra-D4** — [`Kingbox-X99-Ultra-D4/`](Kingbox-X99-Ultra-D4/README.md)，镜像 `KBUD4ZH_8M.bin`
+- 主板：黑金刚 KINGBOX X99 Ultra D4（`X9UD4001`，仅 8 MB 纯 BIOS Region）
+- 下载：[8MB 镜像][KBUD4-8M] · [完整刷写套件（一键刷写）][KBUD4-KIT]（⚠️ 暂未实机测试）
+- 基底：原厂 8 MB 提取底包 `X9UD4001_8M.rom`（SMBIOS `KINGBOX / X99Ultra-D4`）；移除 `0x306F2` 并维护 `FIT`/`MPDT`，E5 v4 微码保留 `0x0B000038`
+- ReBAR：原厂原生 `PciBus` 开箱默认启用（免 `ReBarState.exe`）
+- 亮点：全量双语 + SimSun 16px 点阵 0 缺字（917 字形）+ `A134C001` v5（`IntelSetup=0x17EC`，三路 `[-]` 负压 + PCU CSR + `PpmInitialize` 3 补丁）+ 解锁 `OverClocking` 双门防灰显 + 反向 `Overclocking Lock = 1` + SnowMod 三层品牌印记（重渲染 `1920×1080 24bpp` Logo）
+
+**Kingbox-X99-D3** — [`Kingbox-X99-D3/`](Kingbox-X99-D3/README.md)，镜像 `KBD3ZH_8M.bin`
+- 主板：黑金刚 KINGBOX X99 D3（`X9UD3001`，仅 8 MB 纯 BIOS Region）
+- 下载：[8MB 镜像][KBD3-8M] · [完整刷写套件（一键刷写）][KBD3-KIT]（⚠️ 暂未实机测试）
+- 基底：原厂 8 MB 底包 `X9UD3001_8M.rom`（SMBIOS `KINGBOX / X99Ultra-D3`）；移除 `0x306F2` 并维护 `FIT`/`MPDT`，E5 v4 微码保留 `0x0B000038`
+- ReBAR：原厂原生 `PciBus` 开箱默认启用（免 `ReBarState.exe`）
+- 亮点：全量双语 + SimSun 16px 点阵 0 缺字（913 字形）+ `A134C001` v5（`IntelSetup=0x17EC`，三路 `[-]` 负压 + PCU CSR + `PpmInitialize` 3 补丁）+ 解锁 `OverClocking` 双门防灰显 + 反向 `Overclocking Lock = 1` + SnowMod 三层品牌印记（重渲染 `1920×1080 24bpp` Logo）
+
 </details>
 
 <!-- Release 下载链接 -->
@@ -306,6 +330,13 @@
 [D8I-8M]: https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-D8I-PLUS/D8IZH_8M.bin
 [D8I-16M]: https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-D8I-PLUS/D8IZH.ROM
 [D8I-KIT]: https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-D8I-PLUS/X99-D8I-PLUS-flash-kit.zip
+[F8V50-8M]: https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-F8-V5.0/F8ZH_V50_8M.bin
+[F8V50-16M]: https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-F8-V5.0/F8ZH_V50.ROM
+[F8V50-KIT]: https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-F8-V5.0/X99-F8-V5.0-flash-kit.zip
+[KBUD4-8M]: https://github.com/snow930/SnowMod-X99BIOS/releases/download/Kingbox-X99-Ultra-D4/KBUD4ZH_8M.bin
+[KBUD4-KIT]: https://github.com/snow930/SnowMod-X99BIOS/releases/download/Kingbox-X99-Ultra-D4/Kingbox-X99-Ultra-D4-flash-kit.zip
+[KBD3-8M]: https://github.com/snow930/SnowMod-X99BIOS/releases/download/Kingbox-X99-D3/KBD3ZH_8M.bin
+[KBD3-KIT]: https://github.com/snow930/SnowMod-X99BIOS/releases/download/Kingbox-X99-D3/Kingbox-X99-D3-flash-kit.zip
 
 ---
 

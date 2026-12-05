@@ -40,7 +40,7 @@ All version labels in this repository (`V3.0` / `V3R` / …) refer to **this rep
 
 ---
 
-### 📋 Supported Motherboards (6 Brands / 21 Models / 23 Builds)
+### 📋 Supported Motherboards (7 Brands / 24 Models / 26 Builds)
 
 | Brand | Motherboard & Notes (click for details) | ReBAR | Status | Download |
 | :--- | :--- | :--- | :--- | :--- |
@@ -50,6 +50,7 @@ All version labels in this repository (`V3.0` / `V3R` / …) refer to **this rep
 | | [**X99-AD3** (10-phase VRM, V1/V2/V4.4)](Huananzhi-X99-AD3/README.md) | Native (no tool) | ⚠️ Untested | [Flash Kit][AD3-KIT] |
 | | [**X99-BD3** (`V1.35` / `X9BD3011`)](Huananzhi-X99-BD3/README.md) | Native (no tool) | ⚠️ Untested | [Flash Kit][BD3-KIT] |
 | | [**X99-QD4 V1.0** (`H81X9903` · same-source ReBAR)](Huananzhi-X99-QD4/README.md) | Native (no tool) | ⚠️ Untested | [Flash Kit][QD4-KIT] |
+| | [**X99-F8 V5.0** (`G3X99916` · same-source ReBAR)](Huananzhi-X99-F8-V5.0/README.md) | Native (no tool) | ⚠️ Untested | [Flash Kit][F8V50-KIT] |
 | **JGINYUE** | [**X99M-PLUS D4 V5.X**](Jingyue-X99M-PLUS-D4-V5.X/README.md) | Native (no tool) | ⚠️ Untested | [Flash Kit][X99M-KIT] |
 | | [**X99M-PLUS D3 V3.1 / V4.0** (`X9MP2004`)](Jingyue-X99M-PLUS-D3-V4.0/README.md) | Native (no tool) | ⚠️ Untested | [Flash Kit][X99MD3-V40-KIT] |
 | | [**X99M-PLUS D3 V4.1 / V4.2** (`X9MP2009`)](Jingyue-X99M-PLUS-D3-V4.1/README.md) | Native (no tool) | ⚠️ Untested | [Flash Kit][X99MD3-KIT] |
@@ -67,6 +68,8 @@ All version labels in this repository (`V3.0` / `V3R` / …) refer to **this rep
 | **JINGSHA** | [**X99-8D3** (Dual-Socket / `KLX99017`)](Jingsha-X99-8D3/README.md) | Native (no tool) | ⚠️ Untested | [Flash Kit][JS8D3-KIT] |
 | | [**X99-D8I+** (`X99-D007`)](Jingsha-X99-D8I-PLUS/README.md) | Native (no tool) | ⚠️ Untested | [Flash Kit][D8I-KIT] |
 | **HSGM** | [**X99-PF7**](HSGM-X99-PF7/README.md) | ReBarDxe + tool | ✅ Community-tested | [Flash Kit][PF7-KIT] |
+| **KINGBOX** | [**X99 Ultra D4** (`X9UD4001` · 8MB BIOS Region only)](Kingbox-X99-Ultra-D4/README.md) | Native (no tool) | ⚠️ Untested | [Flash Kit][KBUD4-KIT] |
+| | [**X99 D3** (`X9UD3001` · 8MB BIOS Region only)](Kingbox-X99-D3/README.md) | Native (no tool) | ⚠️ Untested | [Flash Kit][KBD3-KIT] |
 
 > **Test status legend**: `Hardware-verified` = flashed and validated by the author on real hardware; `Community-tested` = confirmed by Bilibili / community members on real hardware; `Untested` = no hardware feedback yet.
 
@@ -234,6 +237,27 @@ All version labels in this repository (`V3.0` / `V3R` / …) refer to **this rep
 - ReBAR: native `PciBus` transplanted from `Koenao-X99D4M4` and bound directly to `Above 4G Decoding` (Enabled by default with CSM Disabled; no `ReBarState.exe`)
 - Highlights: full bilingual UI + SimSun 16px bitmap font (906 glyphs, 0 missing) + `A134C001` v5 (`IntelSetup=0x17A4`, PCU CSR + 3 `PpmInitialize` patches) + `0x0081` memory timings unlocked (`$SPF` 2,028 pointers shifted `+15`)
 
+**Huananzhi-X99-F8-V5.0** — [`Huananzhi-X99-F8-V5.0/`](Huananzhi-X99-F8-V5.0/README.md), images `F8ZH_V50.ROM` / `F8ZH_V50_8M.bin`
+- Board: HUANANZHI X99-F8 V5.0 (`G3X99916`) Motherboard
+- Download: [8MB image][F8V50-8M] · [16MB image][F8V50-16M] · [Flash Kit][F8V50-KIT] (⚠️ untested on real hardware)
+- Base: stock `99F8V50.bin` (`G3X99916`, SMBIOS `HUANANZHI / X99-F8 GAMING`); `0x306F2` removed with `FIT`/`MPDT` preserved, E5 v4 `0x406F1 rev 0x0B000038` preserved
+- ReBAR: native `PciBus` transplanted from `TF V3R` and relocated to `Setup[0x1E]` (`Above 4G Decoding`, Enabled by default with CSM Disabled; no `ReBarState.exe`)
+- Highlights: full bilingual UI + SimSun 16px bitmap font (906 glyphs, 0 missing) + `A134C001` v5 (`IntelSetup=0x17CB`, 3-rail `[-]` undervolt + PCU CSR `0x0A0040E8/EC` + 3 `PpmInitialize` patches) + 3-layer SnowMod branding + hidden OC menus unlocked & 4-store defaults synced
+
+**Kingbox-X99-Ultra-D4** — [`Kingbox-X99-Ultra-D4/`](Kingbox-X99-Ultra-D4/README.md), image `KBUD4ZH_8M.bin`
+- Board: KINGBOX X99 Ultra D4 (`X9UD4001`, 8MB BIOS Region only)
+- Download: [8MB image][KBUD4-8M] · [Flash Kit][KBUD4-KIT] (⚠️ untested on real hardware)
+- Base: stock 8MB BIOS-region dump `X9UD4001_8M.rom` (SMBIOS `KINGBOX / X99Ultra-D4`); `0x306F2` removed with `FIT`/`MPDT` preserved, E5 v4 `0x406F1 rev 0x0B000038` preserved
+- ReBAR: stock native `PciBus` enabled out-of-the-box (no `ReBarState.exe`)
+- Highlights: full bilingual UI + SimSun 16px bitmap font (917 glyphs, 0 missing) + `A134C001` v5 (`IntelSetup=0x17EC`, 3-rail `[-]` undervolt + PCU CSR + 3 `PpmInitialize` patches) + `OverClocking` SuppressIf/GrayOutIf unlocked + reverse `Overclocking Lock = 1` + 3-layer SnowMod branding (`1920×1080 24bpp` re-rendered logo)
+
+**Kingbox-X99-D3** — [`Kingbox-X99-D3/`](Kingbox-X99-D3/README.md), image `KBD3ZH_8M.bin`
+- Board: KINGBOX X99 D3 (`X9UD3001`, 8MB BIOS Region only)
+- Download: [8MB image][KBD3-8M] · [Flash Kit][KBD3-KIT] (⚠️ untested on real hardware)
+- Base: stock 8MB BIOS-region image `X9UD3001_8M.rom` (SMBIOS `KINGBOX / X99Ultra-D3`); `0x306F2` removed with `FIT`/`MPDT` preserved, E5 v4 `0x406F1 rev 0x0B000038` preserved
+- ReBAR: stock native `PciBus` enabled out-of-the-box (no `ReBarState.exe`)
+- Highlights: full bilingual UI + SimSun 16px bitmap font (913 glyphs, 0 missing) + `A134C001` v5 (`IntelSetup=0x17EC`, 3-rail `[-]` undervolt + PCU CSR + 3 `PpmInitialize` patches) + `OverClocking` SuppressIf/GrayOutIf unlocked + reverse `Overclocking Lock = 1` + 3-layer SnowMod branding (`1920×1080 24bpp` re-rendered logo)
+
 </details>
 
 <!-- Release download links -->
@@ -306,6 +330,13 @@ All version labels in this repository (`V3.0` / `V3R` / …) refer to **this rep
 [D8I-8M]: https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-D8I-PLUS/D8IZH_8M.bin
 [D8I-16M]: https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-D8I-PLUS/D8IZH.ROM
 [D8I-KIT]: https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-D8I-PLUS/X99-D8I-PLUS-flash-kit.zip
+[F8V50-8M]: https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-F8-V5.0/F8ZH_V50_8M.bin
+[F8V50-16M]: https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-F8-V5.0/F8ZH_V50.ROM
+[F8V50-KIT]: https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-F8-V5.0/X99-F8-V5.0-flash-kit.zip
+[KBUD4-8M]: https://github.com/snow930/SnowMod-X99BIOS/releases/download/Kingbox-X99-Ultra-D4/KBUD4ZH_8M.bin
+[KBUD4-KIT]: https://github.com/snow930/SnowMod-X99BIOS/releases/download/Kingbox-X99-Ultra-D4/Kingbox-X99-Ultra-D4-flash-kit.zip
+[KBD3-8M]: https://github.com/snow930/SnowMod-X99BIOS/releases/download/Kingbox-X99-D3/KBD3ZH_8M.bin
+[KBD3-KIT]: https://github.com/snow930/SnowMod-X99BIOS/releases/download/Kingbox-X99-D3/Kingbox-X99-D3-flash-kit.zip
 
 ---
 

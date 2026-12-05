@@ -67,3 +67,6 @@ jobs:
           package_and_upload "X99-D8I-PLUS" "Jingsha-X99-D8I-PLUS" "X99-D8I-PLUS-flash-kit.zip"
           package_and_upload "X99-DD41-V1.0" "Angxun-X99-DD41-V1.0" "X99-DD41-flash-kit.zip"
           package_and_upload "X99-QD4-V1.0" "Huananzhi-X99-QD4" "X99-QD4-flash-kit.zip"
+          package_and_upload "X99-F8-V5.0" "Huananzhi-X99-F8-V5.0" "X99-F8-V5.0-flash-kit.zip"
+          package_and_upload "Kingbox-X99-Ultra-D4" "Kingbox-X99-Ultra-D4" "Kingbox-X99-Ultra-D4-flash-kit.zip"
+          package_and_upload "Kingbox-X99-D3" "Kingbox-X99-D3" "Kingbox-X99-D3-flash-kit.zip"
