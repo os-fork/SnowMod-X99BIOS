@@ -12,8 +12,8 @@
 | 文件 | 大小 | 说明 | MD5 | SHA-256 |
 | :--- | :--- | :--- | :--- | :--- |
 | `bak/X99D4M4.ROM` | `16,777,216` 字节 (`16MB`) | 官方/原厂 16MB 完整底包备份（`X99M4004`） | `be54a67067be40407e3c471a7e393621` | `383d618828c9de9202b06f4d3247f1a583b6cc3a45ce16514092ddd2ba40d522` |
-| `D4M4ZH.ROM` | `16,777,216` 字节 (`16MB`) | 魔改 16MB 完整镜像（前 8MB IFD/ME 与原厂逐字节一致） | `0539ad884d9d2e26e239a3d5905d4bff` | `8ff2365d94372b504d3c1c5981807cc0b01c62ce2d2f26f66ac9c7be0e2cd71c` |
-| `D4M4ZH_8M.bin` | `8,388,608` 字节 (`8MB`) | 魔改 8MB 纯 BIOS 区（`0x800000..0xFFFFFF`，Windows 下 FPT `-bios` 推荐） | `e6ffa8a7f8c06f5107d442505e2683be` | `7aa2de44c17d1e84577ce1117a75dc1599e6a603f3eca1760f86562c4703db7a` |
+| `D4M4ZH.ROM` | `16,777,216` 字节 (`16MB`) | 魔改 16MB 完整镜像（前 8MB IFD/ME 与原厂逐字节一致） | `18118e714b381157e29198e087b3d217` | `48003ab7c15b836e0df89b580fb5e212fa9f14e95b09e8d5b57c9467c5161acd` |
+| `D4M4ZH_8M.bin` | `8,388,608` 字节 (`8MB`) | 魔改 8MB 纯 BIOS 区（`0x800000..0xFFFFFF`，Windows 下 FPT `-bios` 推荐） | `c72de105602288955807059de55e6dbf` | `a0a97fe501977dce492610c21f3016f1d61eb0b51a88adf779e4fb38178a1920` |
 
 ---
 

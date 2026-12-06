@@ -29,8 +29,8 @@ Angxun-X99-P8D3/
 
 | 文件 | 大小 (Bytes) | 说明 | MD5 | SHA-256 |
 |---|---:|---|---|---|
-| **`P8D3ZH_8M.bin`** | `8,388,608` | 魔改 8MB 纯 BIOS 区（`0x800000–0xFFFFFF`，Windows `-bios` 首选） | `a677a250656d4cf2d7bf01d8d4db471b` | `55492b19ba62be753c18aae32a0478bb339a4001b867f396f5dfa2d19bd9bf49` |
-| **`P8D3ZH.ROM`** | `16,777,216` | 魔改 16MB 完整镜像（前 8MB IFD/ME 与原厂逐字节一致） | `3bd14561661126846df13b2a2139dea6` | `c7f510eb1c7623686f17aefba8f121f3b35518899ee6c976ed09809d27156fba` |
+| **`P8D3ZH_8M.bin`** | `8,388,608` | 魔改 8MB 纯 BIOS 区（`0x800000–0xFFFFFF`，Windows `-bios` 首选） | `d6019df98105438a18302901ed429674` | `a817b1331798f097d0934735e925e84eb35441c1020a79dbf0b73b69abad3da1` |
+| **`P8D3ZH.ROM`** | `16,777,216` | 魔改 16MB 完整镜像（前 8MB IFD/ME 与原厂逐字节一致） | `3d7360f975649f12a8cec2d7af275c83` | `3bd701e39231fee5335231950ea48d66e23d8e375568fc1d93adcf4f485a2f4e` |
 | [`bak/XP8D3005.bin`](bak/XP8D3005.bin) | `16,777,216` | 原厂 16MB 底包 | `f666507631f119714137c350bc4424aa` | `7c9a455b1d6bfa08dc1916165cc41c512c2bf8dc9ad144f584f3bdf751fe978f` |
 
 ---

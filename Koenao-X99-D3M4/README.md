@@ -29,8 +29,8 @@ Koenao-X99-D3M4/
 
 | 文件 | 大小 (Bytes) | 说明 | MD5 | SHA-256 |
 |---|---:|---|---|---|
-| **`D3M4ZH_8M.bin`** | `8,388,608` | 魔改 8MB 纯 BIOS 区（`0x800000–0xFFFFFF`，Windows `-bios` 首选） | `ecb464b15e0ae304a8e18a44a2d0e8bd` | `37fec480c3257da5e14b9514e7dd821431063412f941f1492806af3db570d5dd` |
-| **`D3M4ZH.ROM`** | `16,777,216` | 魔改 16MB 完整镜像（前 8MB IFD/ME 与原厂逐字节一致） | `e659bc0f603f6b27fd4366b5d1b75cd5` | `a546d2252e6096d530ccfbf3da1769a2b8f5a4faabfbd08cd713a5ef15289f59` |
+| **`D3M4ZH_8M.bin`** | `8,388,608` | 魔改 8MB 纯 BIOS 区（`0x800000–0xFFFFFF`，Windows `-bios` 首选） | `26ad69ff19e1c6530d1cf3ba3755877b` | `767d010364bb6a03d07ea3c786a6c2cd8bbac7278ba3a756efbae7d5890e8b6b` |
+| **`D3M4ZH.ROM`** | `16,777,216` | 魔改 16MB 完整镜像（前 8MB IFD/ME 与原厂逐字节一致） | `d9b847e11b7b32341a8fd5188da7b215` | `b213e20261cf4470124ae06f6ce4c22f10a993de6f7ef4b387596292a2e2ce34` |
 | [`bak/X99D3M4_dump.bin`](bak/X99D3M4_dump.bin) | `16,777,216` | 原厂 16MB 底包 | `74ba47493916b43838b174c2ddf3d645` | `86346ab4ebef455070440ef825da928e86d43068c386c799ae9fe3e5e1edceff` |
 
 ---

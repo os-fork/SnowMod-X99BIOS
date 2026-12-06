@@ -35,8 +35,8 @@ Huananzhi-X99-AD3/
 
 | 文件 | 大小 (Bytes) | 说明 | MD5 | SHA-256 |
 |---|---:|---|---|---|
-| **`AD3ZH_8M.bin`** | `8,388,608` | 魔改 8MB 纯 BIOS 区（`0x800000–0xFFFFFF`，Windows 下 `-bios` 首选） | `2f231bdd59ed4e3ddffc821b8e1ce07b` | `6844595e35a4d002ed8ee9f76b70c190dc62cf33ebd178c72912d0976cea22a8` |
-| **`AD3ZH.ROM`** | `16,777,216` | 魔改 16MB 完整镜像（前 8MB IFD/ME 与原厂逐字节一致） | `75afdbef67776d2cacb1fb1a44739559` | `ca5bb2982ea3acb6313afab3b36aefcb91a37394c30a7c179bf44b4a6a59023d` |
+| **`AD3ZH_8M.bin`** | `8,388,608` | 魔改 8MB 纯 BIOS 区（`0x800000–0xFFFFFF`，Windows 下 `-bios` 首选） | `c5fa49fea7804b31d67150f77b5206d7` | `e1d84cdedf0f007f2cf85e698bd096a2f2861e746a4b79939fa2287459d0f8a1` |
+| **`AD3ZH.ROM`** | `16,777,216` | 魔改 16MB 完整镜像（前 8MB IFD/ME 与原厂逐字节一致） | `8022d35f60da092227d8cd3c9e33fea5` | `6a7790680cc7a599a32599ba9473a838c2dbd02f835f0a719055a2d76fd601b9` |
 | `bak/AD3V44.bin` | `16,777,216` | 官方原厂 16MB 底包（`X9AD3008`，2023-03-01） | `be755fc9775ca79f8f4ce800417c08f2` | `7df684454181f8fa439e59be0a57c95dc10f0fa78922988997c772cbab395fe6` |
 
 ---

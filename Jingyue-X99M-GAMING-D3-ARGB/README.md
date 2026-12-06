@@ -29,8 +29,8 @@ Jingyue-X99M-GAMING-D3-ARGB/
 
 | 文件 | 大小 (Bytes) | 说明 | MD5 | SHA-256 |
 |---|---:|---|---|---|
-| **`MGD3ZH_8M.bin`** | `8,388,608` | 魔改 8MB 纯 BIOS 区（`0x800000–0xFFFFFF`，Windows 下 `-bios` 首选） | `dc0a21b90421baa8160cc6e21d7b9b1f` | `4486efb9454abe7af6c237c3bc7f6836be88dc7019f08c1df7c90b33600d3de3` |
-| **`MGD3ZH.ROM`** | `16,777,216` | 魔改 16MB 完整镜像（前 8MB IFD/ME 与原厂逐字节一致） | `64355c7e3a827bf2a4a5fc3c7f7b413d` | `a97b71181ac98025847582b8492080cd1c5f19e45c5ff044616f768dfd9a458f` |
+| **`MGD3ZH_8M.bin`** | `8,388,608` | 魔改 8MB 纯 BIOS 区（`0x800000–0xFFFFFF`，Windows 下 `-bios` 首选） | `37407b2249db2a5ff67090c85589092d` | `1b486687b715215e2eb17de4a43736cac214e16201071528c1cb57037b00ee4f` |
+| **`MGD3ZH.ROM`** | `16,777,216` | 魔改 16MB 完整镜像（前 8MB IFD/ME 与原厂逐字节一致） | `4e209ea2434311c2437480dabcfcd299` | `ea807ed106582395b162e2c992e0fefbfd86422b59ff4fcbe26a8f2ecf65ff25` |
 | `bak/X9MPS007.bin` | `16,777,216` | 官方原厂 16MB 底包（`X9MPS007`，2026-03-18） | `b62f01a279a195a18cd700e56e66a5ba` | `9d52305975bcf093741eb7f0c39bfa95cabd12c3d3ab3f82f8ae7ab9b68713fd` |
 
 ---

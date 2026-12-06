@@ -26,7 +26,7 @@ Kingbox-X99-D3/
 
 | 文件 | 大小 (Bytes) | 说明 | MD5 | SHA-256 |
 |---|---:|---|---|---|
-| **`KBD3ZH_8M.bin`** | `8,388,608` | 魔改 8MB 纯 BIOS Region（`fptw64 -bios` 刷写） | `5a8f3e038a79b03ac494e9ad5752be4f` | `fa831ffbb4a7a5e94aaca9131f07265ac6028a7066f014e7f54a1db57a015153` |
+| **`KBD3ZH_8M.bin`** | `8,388,608` | 魔改 8MB 纯 BIOS Region（`fptw64 -bios` 刷写） | `5f5f7911ee468c20ee298a8a41f03669` | `e0353cd3895874bbf0ae0752b83f9be672725835e4176e24bfa0f5d24b4adf9a` |
 | [`bak/X9UD3001_8M.rom`](bak/X9UD3001_8M.rom) | `8,388,608` | 原厂 8MB BIOS Region 底包（`X9UD3001`） | `16b067c34990fb37c9f388746562ebfe` | `f50cbd2f949932242b8eda6783fc5c119efd8d1482b2a0f6521558a1203cd9f0` |
 
 ---

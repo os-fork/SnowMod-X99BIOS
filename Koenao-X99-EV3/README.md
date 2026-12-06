@@ -18,8 +18,8 @@
 | 文件 | 大小 | 说明 | MD5 | SHA-256 |
 | :--- | :--- | :--- | :--- | :--- |
 | `bak/ZX-99EV3_V1.51.rom` | `16,777,216` 字节 (`16MB`) | 原厂 `ZX-99EV3 V1.51` 16MB 底包备份（`A9EV3403`） | `a7030e1c38acf8245fcc83eb81bfcaa6` | `375734107e30855a40ab459a4d63aeda12cb10788d9ebc22f7767f0487a6d756` |
-| `EV3ZH.ROM` | `16,777,216` 字节 (`16MB`) | 魔改 16MB 完整镜像（前 8MB IFD/ME 与原厂逐字节一致） | `a9412299de84c853d74615b3bcce4888` | `e44c93bec6a87b1aa2f4868fa5c8eacabe6e38d9a81b6002abb16c5184563f6a` |
-| `EV3ZH_8M.bin` | `8,388,608` 字节 (`8MB`) | 魔改 8MB 纯 BIOS 区（`0x800000..0xFFFFFF`，Windows 下 FPT `-bios` 推荐） | `73733268a282af81c42b770b55a39cb2` | `75c939c3642cfb52cfb9a66120ac4badc241489ed2421cffdf33cc44f11f79c7` |
+| `EV3ZH.ROM` | `16,777,216` 字节 (`16MB`) | 魔改 16MB 完整镜像（前 8MB IFD/ME 与原厂逐字节一致） | `9f163537be46a277563e91ba2954654b` | `82a3a19ce2fa0f43da34529e56c2a03398e85140866337a70821a522ee0c4619` |
+| `EV3ZH_8M.bin` | `8,388,608` 字节 (`8MB`) | 魔改 8MB 纯 BIOS 区（`0x800000..0xFFFFFF`，Windows 下 FPT `-bios` 推荐） | `7635b0b159ec14a623e0c0688b1d8db1` | `c1f0ce4e95fdb0dfc57a93ef9fe49b40f8b91291fae6ec182b4945684d728ecf` |
 
 ---
 

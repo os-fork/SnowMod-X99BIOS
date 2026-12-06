@@ -92,11 +92,11 @@ Huananzhi-X99-TF-V3.0-ReBAR-Native/
 
 | 文件 | 大小 (Bytes) | MD5 |
 |---|---:|---|
-| **`TFZH_V3R.ROM`** | 16,777,216 | `532f6a6a1f7db55cc73b99120cfd9012` |
-| **`TFZH_V3R_8M.bin`** | 8,388,608 | `80dd23e6fb558538ca9412802008c1b9` |
+| **`TFZH_V3R.ROM`** | 16,777,216 | `0711d05393e366f1b1ae8038b291a9ec` |
+| **`TFZH_V3R_8M.bin`** | 8,388,608 | `ed3c80b101763f6c1dc0860d80b9be51` |
 
-* `TFZH_V3R.ROM` SHA-256：`afbf006b50dc469d2b250aae30701f5412fa4cd953e0ff60815aef7aa72cfecf`
-* `TFZH_V3R_8M.bin` SHA-256：`f2b7ebd9b3929c8109dfa037237d66a10f2c734a9629998c7d8c8bbfd60bce69`
+* `TFZH_V3R.ROM` SHA-256：`e164da745b9d7fadb74d561587f2f55e1ad1d1c51a44c2e882b0d9eebd11bf47`
+* `TFZH_V3R_8M.bin` SHA-256：`7c2537336731ef3a335901bc0048f52e8730c5a8f8384f0ed0eca27c072cc2d6`
 
 ---
 

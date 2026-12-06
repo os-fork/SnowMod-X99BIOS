@@ -29,8 +29,8 @@ Huananzhi-X99-BD3/
 
 | 文件 | 大小 (Bytes) | 说明 | MD5 | SHA-256 |
 |---|---:|---|---|---|
-| **`BD3ZH_8M.bin`** | `8,388,608` | 魔改 8MB 纯 BIOS 区（`0x800000–0xFFFFFF`，Windows `-bios` 首选） | `93331105d45c6c71d5cf3e054d6709b3` | `8d4d269023b9232cd46b630d0c1b9a1f3bfcdd35f44e83b8555eb5b9586c67b8` |
-| **`BD3ZH.ROM`** | `16,777,216` | 魔改 16MB 完整镜像（前 8MB IFD/ME 与原厂逐字节一致） | `73673d191689f99761a6e7c32e9f3345` | `7e4b8bc51c5dcb5088ce7e1ebc2fc4e0cbe2f606205c03777735d1f22b156b54` |
+| **`BD3ZH_8M.bin`** | `8,388,608` | 魔改 8MB 纯 BIOS 区（`0x800000–0xFFFFFF`，Windows `-bios` 首选） | `cadc24d082319fd492dfc0be1d26fa1c` | `23073ca1dc64179813e4c82d0e3f861856041b1841d1c4102b4dc0dfe9538004` |
+| **`BD3ZH.ROM`** | `16,777,216` | 魔改 16MB 完整镜像（前 8MB IFD/ME 与原厂逐字节一致） | `cb7a3814a4ddff042048c2f04dd537e7` | `a1eb066da2542f0d1619ba9958c13cc6e0759d26b9ba9375e9e8c85d5aca7950` |
 | [`bak/X9BD3011.bin`](bak/X9BD3011.bin) | `16,777,216` | 原厂 16MB 底包 | `87167ba6dc10efe86b1a1849b73b8109` | `8b652b6a9a7bc23b8cfbd6473472b52a1a107554aea4216c45a30aba1f7731c9` |
 
 ---

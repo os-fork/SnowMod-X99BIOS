@@ -48,13 +48,13 @@ Integrates a **menu-driven Haswell-EP (`0x306F2`) All-Core Turbo engine**, **Chi
 
 | File | Size (Bytes) | MD5 |
 |---|---:|---|
-| **`TFZH.ROM`** | 16,777,216 | `20a7af3eff4775b64788c8e448e4d8a0` |
-| **`TFZH_8M.bin`** | 8,388,608 | `e1c424da50a72f3d9b70a75275e6b7d1` |
+| **`TFZH.ROM`** | 16,777,216 | `bfda87ca88a8f2bfe22ef8b454990b5b` |
+| **`TFZH_8M.bin`** | 8,388,608 | `41538dc7688430985ce194a15798979b` |
 | `bak/TFV30JX.bin` | 16,777,216 | `e874c4531a47c5202b715ea670d763e2` |
 | `bak/TFV30JX_ZH-BILINGUAL-TURBO-VOLT-CLR-REBAR-CSMOFF-4GON-C2-C6OFF.rom` | 16,777,216 | `20a7af3eff4775b64788c8e448e4d8a0` |
 
-- `TFZH.ROM` SHA-256: `e5c1654c737ef23a1701dd3b28a9ebdde94ef5a665e15eae92c8614e5364aece`
-- `TFZH_8M.bin` SHA-256: `ca0db222ec43ab0c34e174476182b19dd239d587993a5aefd14bedd0ea7901ca`
+- `TFZH.ROM` SHA-256: `caa5645263f59b6719a0e71a2b379bf6c8bf5e7763656d7bffab67dd3cfe71c9`
+- `TFZH_8M.bin` SHA-256: `fe3958f0aab7b977b05c35952c0d8016bebbfff7f348b67c647011c30ceca3d0`
 
 ---
 

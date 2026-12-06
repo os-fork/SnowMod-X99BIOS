@@ -27,8 +27,8 @@ Jingyue-X99-TI-D3-PLUS/
 
 | 文件 | 大小 (Bytes) | 说明 | MD5 | SHA-256 |
 |---|---:|---|---|---|
-| **`TID3ZH_8M.bin`** | `8,388,608` | 魔改 8MB 纯 BIOS 区（`0x800000–0xFFFFFF`，Windows 下 `-bios` 首选） | `0b40f28185cf119467fcd8322934e1b0` | `55159d81a77d3ba020086eb787e1dc9e39e27bcfd2550bb9b68c19eb2717cd42` |
-| **`TID3ZH.ROM`** | `16,777,216` | 魔改 16MB 完整镜像（前 8MB IFD/ME 与原厂逐字节一致） | `89deec5c9ee1230c865f7d9e32b379af` | `2ca5b964d7ab24798c790b0ca1a7a7e84c17af67c28c2c0a9aab4a27343e7037` |
+| **`TID3ZH_8M.bin`** | `8,388,608` | 魔改 8MB 纯 BIOS 区（`0x800000–0xFFFFFF`，Windows 下 `-bios` 首选） | `831f2a780cb99450dc546f1089b6405a` | `dcacd8aebb255107d601d72323c230f3169868cb42a2fe57dc6d9f8b3788c630` |
+| **`TID3ZH.ROM`** | `16,777,216` | 魔改 16MB 完整镜像（前 8MB IFD/ME 与原厂逐字节一致） | `6e46d42649d6e13d85e4ada447333b56` | `b29946ce857e90baff47f6ee0b780343e8364e3bb7989f2c97483ad7446ac927` |
 | `bak/J99TI302.bin` | `16,777,216` | 官方原厂 16MB 底包（`J99TI302`，2025-08-14） | `f6fe5d276a0d533bc4494b1c265683aa` | `ca3b97a78a903281a332311357864b1a2facd35bdb4649c156fcb9ea3e526a20` |
 
 ---

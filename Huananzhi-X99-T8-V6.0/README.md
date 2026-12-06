@@ -56,8 +56,8 @@ Huananzhi-X99-T8-V6.0/
 
 | 文件 | 大小 (Bytes) | MD5 | SHA-256 |
 |---|---:|---|---|
-| **`T8ZH_V60_8M.bin`** | 8,388,608 | `e038489d191fbffe1566896d6b1198c2` | `0b9594ec0108935d9bc47ca784f2ea9ec6c9f2637013949fc3c4a91e43b99e31` |
-| **`T8ZH_V60.ROM`** | 16,777,216 | `d8083b8c77d030d911a141988066ec9a` | `d63bc48e0e0cb9e3cf4519496821f237d01690462f8457ffb868b575d9f67563` |
+| **`T8ZH_V60_8M.bin`** | 8,388,608 | `479761f83bcb35b80e09197d9f7bdfdd` | `d64230fc846114ab043e40beee02eb0666ce5b390a31dad93049dc5084fc2568` |
+| **`T8ZH_V60.ROM`** | 16,777,216 | `18cae0630a3d5df80fefde94279b6ea0` | `2b0fd24db36af1922d6d3812aac4deb6f036d5f3df979e30e0da7a6cae782c34` |
 | `bak/T8V60.bin` | 16,777,216 | `dc530df83a95d1a9346904db04e81ebe` | `756653ac9fecd13ac7c627966faaf79f7d618e14bad381532f0a5070deabad79` |
 
 ---

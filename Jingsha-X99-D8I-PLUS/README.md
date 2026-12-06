@@ -29,8 +29,8 @@ Jingsha-X99-D8I-PLUS/
 
 | 文件 | 大小 (Bytes) | 说明 | MD5 | SHA-256 |
 |---|---:|---|---|---|
-| **`D8IZH_8M.bin`** | `8,388,608` | 魔改 8MB 纯 BIOS 区（`0x800000–0xFFFFFF`，Windows `-bios` 首选） | `31a221a75a6e38b8a17a8633159c011a` | `0b3bdfba4c0683b2ef45e08866fcbda19f0462fc00953cc3c54e973c03d0c152` |
-| **`D8IZH.ROM`** | `16,777,216` | 魔改 16MB 完整镜像（前 8MB IFD/ME 与原厂逐字节一致） | `b6168a0b356cd4e6c1c36466069eb896` | `601a7fb5bc8def93dc65bf92aedc9d1e3e6e7493eebaa5a219ad75ebe63e7396` |
+| **`D8IZH_8M.bin`** | `8,388,608` | 魔改 8MB 纯 BIOS 区（`0x800000–0xFFFFFF`，Windows `-bios` 首选） | `72fa7e1a483dd8bb345498c4032a0358` | `dde1bcee71650364621a9c0c46b7b09ca3a571268d26a0aeab59a85f63491668` |
+| **`D8IZH.ROM`** | `16,777,216` | 魔改 16MB 完整镜像（前 8MB IFD/ME 与原厂逐字节一致） | `614c7fb820e2860c7c80e2c1eb046459` | `1726b51a06da124c9cca6547b29099757212dfd0ca42c03fc42838e6dd2ee55d` |
 | [`bak/Jingsha_X99-D8I-PLUS_orig.rom`](bak/Jingsha_X99-D8I-PLUS_orig.rom) | `16,777,216` | 原厂 16MB 底包 | `8fbd40849bc15feeccd3418a71c4ccd9` | `a2cefde0e7007df9dd4f9400b68fcb1d023e629aa3af6221e00c1ecf27fb4fa2` |
 
 ---

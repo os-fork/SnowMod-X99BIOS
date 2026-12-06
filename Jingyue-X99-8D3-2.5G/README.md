@@ -24,8 +24,8 @@
 
 | 文件 | 大小（字节） | MD5 | SHA-256 | 说明 |
 | :--- | ---: | :--- | :--- | :--- |
-| [`8D3ZH.ROM`](8D3ZH.ROM) | `16,777,216` | `0150c724a9ce599fdfd5399348d9e85a` | `b2245c232996c9219bd8767d4d8c2a10cf77fdfd75eeeac95132b55703cb589c` | 完整 16 MB 魔改镜像（编程器 / DOS 全片刷写） |
-| [`8D3ZH_8M.bin`](8D3ZH_8M.bin) | `8,388,608` | `314efffb554fe49ad2e1417da3284320` | `e08f5c0276b2e05e6635ab72282fe16ec08263c60102221f2fd974e3c6d2b6d0` | 后 8 MB 纯 BIOS 区域镜像（Windows 下推荐 `-bios`） |
+| [`8D3ZH.ROM`](8D3ZH.ROM) | `16,777,216` | `6d8a5b1af3d538c47c618f2ae7623bbc` | `ee031e75213196b027058d9ca62ae0e443d214f6e52dca3bfd7a644a7c62b600` | 完整 16 MB 魔改镜像（编程器 / DOS 全片刷写） |
+| [`8D3ZH_8M.bin`](8D3ZH_8M.bin) | `8,388,608` | `215e8ca80ab742e8b5b9608622db852e` | `1244fda4b80221f948d7246981ba08cd424a7b820383dbf9da24554d94508a69` | 后 8 MB 纯 BIOS 区域镜像（Windows 下推荐 `-bios`） |
 | [`bak/J9984301.bin`](bak/J9984301.bin) | `16,777,216` | `e824f4e33f5718364b96df0311179707` | `8ec1eb8f3868b6058e61ad06cf05fde2f40a7adde92aa0b84d4a8757d8f5a07e` | 精粤原厂 `J9984301`（2024-09-20）备份镜像 |
 | [`src/J8d3MpAll.efi`](src/J8d3MpAll.efi) | `6,656` | `ef47a028c8ddaa62dfd982e475455942` | `efb76ad3972445cf3082ebe0f127dc9a1c94beb8623c84e407149b51bc9e955e` | 双路 Socket 1 同步驱动（PE 校验和 `0x0000708D`） |
 

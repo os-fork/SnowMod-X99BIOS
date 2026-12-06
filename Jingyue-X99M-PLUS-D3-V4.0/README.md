@@ -38,8 +38,8 @@ Jingyue-X99M-PLUS-D3-V4.0/
 
 | 文件 | 大小 (Bytes) | 说明 | MD5 | SHA-256 |
 |---|---:|---|---|---|
-| **`X99MD3ZH_V40_8M.bin`** | `8,388,608` | 魔改 8MB 纯 BIOS 区（`0x800000–0xFFFFFF`，Windows `-bios` 首选） | `f9b1074ed79be9dd31a927f041f83006` | `a70c3273d88b775729ee87d643848bbad0b487235b7d08e3506db4900530ccc7` |
-| **`X99MD3ZH_V40.ROM`** | `16,777,216` | 魔改 16MB 完整镜像（前 8MB IFD/ME 与原厂逐字节一致） | `7c1d9d63c66c41f5ab428ca13786c271` | `e8b1be9e8b9f08592fcac025bdcfa28c90f29688e4ae4e6fc2f9f6872bb58f36` |
+| **`X99MD3ZH_V40_8M.bin`** | `8,388,608` | 魔改 8MB 纯 BIOS 区（`0x800000–0xFFFFFF`，Windows `-bios` 首选） | `42128cbe3f4089677246b1855e38f1f9` | `be995af3ad03d019e206353c57c7b2781939b91e1b9242f88d7488eb437aad77` |
+| **`X99MD3ZH_V40.ROM`** | `16,777,216` | 魔改 16MB 完整镜像（前 8MB IFD/ME 与原厂逐字节一致） | `1923f6e590d964f5d3cd92252297ce6b` | `736af1ba510b96ed1789ab623c52a4cbbdb3fe63cf98a9770aace342d2abc13c` |
 | [`bak/X9D33104.bin`](bak/X9D33104.bin) | `16,777,216` | 原厂 16MB 底包（`X9MP2004`，2022-02-23） | `ed8090667dff16c98bef003e1b4f59c8` | `d1f50deb2fe6ab199e957fcfaa001e2945b165de3738f2ea6d050806f330b308` |
 
 ---

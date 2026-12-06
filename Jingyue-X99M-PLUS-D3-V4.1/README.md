@@ -33,8 +33,8 @@ Jingyue-X99M-PLUS-D3-V4.1/
 
 | 文件 | 大小 (Bytes) | 说明 | MD5 | SHA-256 |
 |---|---:|---|---|---|
-| **`X99MD3ZH_8M.bin`** | `8,388,608` | 魔改 8MB 纯 BIOS 区（`0x800000–0xFFFFFF`，Windows 下 `-bios` 首选） | `4075a9472ab2b5838d432e0715bc72be` | `0e74e66d1ed281444da4c42c38c2feea4fb19789b182198fd69773a71deb5e3c` |
-| **`X99MD3ZH.ROM`** | `16,777,216` | 魔改 16MB 完整镜像（前 8MB IFD/ME 与原厂逐字节一致） | `72dc50c332b25d8844be18b819c03dc2` | `37789735290a02918359e6f0a18403b8c866274315707ade4f01ef6ed5c0d6d7` |
+| **`X99MD3ZH_8M.bin`** | `8,388,608` | 魔改 8MB 纯 BIOS 区（`0x800000–0xFFFFFF`，Windows 下 `-bios` 首选） | `d9656dd9d8186eb49da61303474f4188` | `2e0724d9a9f2d2d0a665c5c245d9f75625206f515e84910d2addddb77a91cae1` |
+| **`X99MD3ZH.ROM`** | `16,777,216` | 魔改 16MB 完整镜像（前 8MB IFD/ME 与原厂逐字节一致） | `6f477ad5499f25a649521e8b638c9035` | `8ef82783dd2a80bee444be8ead3e8f87c38299e13522059c48ad9809996c8610` |
 | `bak/JGINYUE_X99M.bin` | `16,777,216` | 官方原厂 16MB 底包（`X9MP2009`，2024-07-03 套件） | `a3be99fb46aaf7d32822b8fc7b7e89c8` | `f2608a749e1efbf34f296f34278513f3a8044e56f12b453eaa4bef34915d66d4` |
 
 ---
