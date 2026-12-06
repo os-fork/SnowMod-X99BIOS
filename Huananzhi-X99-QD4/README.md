@@ -29,8 +29,8 @@ Huananzhi-X99-QD4/
 
 | 文件 | 大小 (Bytes) | 说明 | MD5 | SHA-256 |
 |---|---:|---|---|---|
-| **`QD4ZH_8M.bin`** | `8,388,608` | 魔改 8MB 纯 BIOS 区（`0x800000–0xFFFFFF`，Windows `-bios` 首选） | `9b121bbcabcfab1bf1311de18a1ec8ab` | `0fd2cab8c11050532c51c85c8326795aeefda364531df3aec4af1bd89029ea04` |
-| **`QD4ZH.ROM`** | `16,777,216` | 魔改 16MB 完整镜像（前 8MB IFD/ME 与原厂逐字节一致） | `df010f94f0169592d85b40a9e1c32464` | `f19bed7d03603018a6d5a63272b8d7427ca67fc3205b7e99c3bb77b5f873e223` |
+| **`QD4ZH_8M.bin`** | `8,388,608` | 魔改 8MB 纯 BIOS 区（`0x800000–0xFFFFFF`，Windows `-bios` 首选） | `5bcfab41d57dc98b63b4cbde03ae1e2a` | `59b0c470b92a76117435c1067630f0483aa0b62e750fe5cec376b2f47de28f88` |
+| **`QD4ZH.ROM`** | `16,777,216` | 魔改 16MB 完整镜像（前 8MB IFD/ME 与原厂逐字节一致） | `5f6d182b684e8cc25421851480b45645` | `23bb960bc587df65c399584de074ae217a416737ff19a8461a7ceb8bcfa24db6` |
 | [`bak/QD4V10.bin`](bak/QD4V10.bin) | `16,777,216` | 原厂 16MB 底包（`H81X9903`，2022-10-10） | `1b8da14b7968af4f76f35c1204ccd7e5` | `67fb351308197c5a4fa4dd9343b0470ed99a682e7e6e4f18ee060337ea2447c0` |
 
 ---
