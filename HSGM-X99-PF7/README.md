@@ -46,12 +46,14 @@
 
 ```text
 HSGM-X99-PF7/
-├─ PF7ZH_8M.bin                    # 8MB BIOS 区镜像（推荐首选，不动原厂 IFD/ME）
-├─ PF7ZH.ROM                       # 16MB 完整镜像（原厂 IFD/ME + 魔改 BIOS 区）
+├─ PF7ZH_8M.bin                    # 8MB BIOS 区镜像（ReBarDxe 版，需配合 ReBarState.exe）
+├─ PF7ZH.ROM                       # 16MB 完整镜像（ReBarDxe 版，原厂 IFD/ME + 魔改 BIOS 区）
+├─ PF7ZH_NATIVE_8M.bin             # 8MB BIOS 区镜像（新增：移植原生 PciBus ReBAR，绑定 Above 4G，免 ReBarState.exe）
+├─ PF7ZH_NATIVE.ROM                # 16MB 完整镜像（新增：移植原生 PciBus ReBAR，原厂 IFD/ME + 魔改 BIOS 区）
 ├─ FLASH_WINDOWS_PF7_BIOS_ONLY.bat # Windows 首选：自动提权 + 备份 + 仅刷 8MB BIOS 区
 ├─ FLASH_WINDOWS_PF7_FULL.bat      # Windows 备用：自动提权 + 备份 + 16MB 整片刷写
 ├─ X_PF7.bat / X_PF7_NOBACKUP.bat  # DOS：16MB 整片刷写脚本
-├─ ReBarState.exe                  # ReBAR 启用工具（Windows 管理员运行，输入 32）
+├─ ReBarState.exe                  # ReBAR 启用工具（仅 PF7ZH 版需要，PF7ZH_NATIVE 版免用）
 ├─ WIN11_MCUPDATE_TOGGLE.bat       # Windows 11 24H2/25H2 微软签名微码旁路脚本
 ├─ fpt.exe / fptw64.exe / fparts.txt / idrvdll32e.DLL / pmxdll32e.DLL
 ├─ README.md                       # 本说明文档
@@ -63,6 +65,8 @@ HSGM-X99-PF7/
 |---|---:|---|---|
 | **`PF7ZH_8M.bin`** | 8,388,608 | `6699b29b1efacfe30e42939e923d4aff` | `cca2506712242313cb1a0531ad1257b5fd710f7b0473c180ef7ed78fae962d4a` |
 | **`PF7ZH.ROM`** | 16,777,216 | `b23afa43490f7d6c5fb6b9bfb6e394c3` | `06949e1d3174480c4cc658a9f2efe70e8ab76437e460cd9c367a6ee5d58f4c45` |
+| **`PF7ZH_NATIVE_8M.bin`** | 8,388,608 | `62c00c9225537fde03f40f5c85555c0c` | `a484222e1f8327e7e2a9427930ea621467b9882f557a01b438fc4c9d19b8aed0` |
+| **`PF7ZH_NATIVE.ROM`** | 16,777,216 | `4765365eb0acae865fbf1a8595afa1f8` | `a6a3dcad74e807fa7a438d279d43dfff5e827d7b3600a728f51b9f32e266243e` |
 | `bak/火神革命X99_PF7_ZH_16M.rom` | 16,777,216 | `fbf57795d7b1e7a485ce62be4cd17007` | `632fbe04aaaee3c679e19e4b0da9de357d9815eabd9b415d9743d0c9853cf888` |
 
 ---
