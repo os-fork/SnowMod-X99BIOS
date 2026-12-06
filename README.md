@@ -67,7 +67,7 @@
 | | [**X99-D3M4**（`X99M4005`）](Koenao-X99-D3M4/README.md) | 原生（免工具） | ⚠️ 未实机测试 | [刷写套件][D3M4-KIT] |
 | **劲鲨**<br>(JINGSHA) | [**X99-8D3**（双路主板 / `KLX99017`）](Jingsha-X99-8D3/README.md) | 原生（免工具） | ⚠️ 未实机测试 | [刷写套件][JS8D3-KIT] |
 | | [**X99-D8I+**（`X99-D007`）](Jingsha-X99-D8I-PLUS/README.md) | 原生（免工具） | ⚠️ 未实机测试 | [刷写套件][D8I-KIT] |
-| **火神革命**<br>(HSGM) | [**X99-PF7**](HSGM-X99-PF7/README.md) | ReBarDxe + 工具 | ✅ 社区已实测 | [刷写套件][PF7-KIT] |
+| **火神革命**<br>(HSGM) | [**X99-PF7**](HSGM-X99-PF7/README.md) | 原生（免工具）/ ReBarDxe 双版 | ✅ 社区已实测 | [刷写套件][PF7-KIT] |
 | **黑金刚**<br>(KINGBOX) | [**X99 Ultra D4**（`X9UD4001` · 仅 8MB BIOS 区）](Kingbox-X99-Ultra-D4/README.md) | 原生（免工具） | ⚠️ 未实机测试 | [刷写套件][KBUD4-KIT] |
 | | [**X99 D3**（`X9UD3001` · 仅 8MB BIOS 区）](Kingbox-X99-D3/README.md) | 原生（免工具） | ⚠️ 未实机测试 | [刷写套件][KBD3-KIT] |
 
@@ -132,12 +132,12 @@
 - ReBAR：同源移植 `Angxun-X99-DD31` 原生 `PciBus`（`GetPolicy` 按 `Setup` 长度 `0x7E→0x7D` 与 33 处字段偏移整体 `-1` 重定位，ReBAR 绑定至 `大于 4G 地址解码`；菜单无独立 ReBAR 选项属正常设计，免 `ReBarState.exe`）
 - 亮点：全量双语 + SimSun 16px 点阵 0 缺字 + `A134C001` v5 & `Dd41MpAll` 双路全动态鸡血/负压（`IntelSetup=0x17EC`，IA/CLR/SA 三路 `[-]` 负压 5–110 mV + PCU CSR `0x0A0040E8/EC` + `PpmInitialize` 3 补丁）+ 解锁 `OverClocking Feature`/`Page Policy`/`Memory Training`/`XE Ratio Limit` + 四重默认值同步调优
 
-**HSGM-X99-PF7** — [`HSGM-X99-PF7/`](HSGM-X99-PF7/README.md)，镜像 `PF7ZH.ROM` / `PF7ZH_8M.bin`
+**HSGM-X99-PF7** — [`HSGM-X99-PF7/`](HSGM-X99-PF7/README.md)，镜像 `PF7ZH.ROM` / `PF7ZH_8M.bin`（`ReBarDxe` 版）及 `PF7ZH_NATIVE.ROM` / `PF7ZH_NATIVE_8M.bin`（原生 `PciBus` 版）
 - 主板：火神革命 X99-PF7 主板
 - 下载：[8MB 镜像][PF7-8M] · [16MB 镜像][PF7-16M] · [完整刷写套件（一键刷写）][PF7-KIT]
 - 基底：汉化底包 `火神革命X99_PF7_ZH_16M.rom`（2021-06-28）；E5 v4 微码保留 `0x0B000038`
-- ReBAR：`ReBarDxe` + `ReBarState.exe`（清 CMOS 后需重新运行工具）
-- 亮点：按 TF V3.0 体系集成 `A134C001` 全动态鸡血 + IA/CLR 独立调压 + ReBAR
+- ReBAR：`PF7ZH_NATIVE` 版已移植同源原生 `PciBus` 并绑定 `Above 4G`（免 `ReBarState.exe`，⚠️ 暂未实机测试）；原 `PF7ZH` 版保留 `ReBarDxe` + `ReBarState.exe`（清 CMOS 后需重新运行工具）
+- 亮点：按 TF V3.0 / V3R 体系集成 `A134C001` 全动态鸡血 + IA/CLR 独立调压 + 双方案 ReBAR
 
 **Jingyue-X99M-PLUS-D4-V5.X** — [`Jingyue-X99M-PLUS-D4-V5.X/`](Jingyue-X99M-PLUS-D4-V5.X/README.md)，镜像 `X99MZH.ROM` / `X99MZH_8M.bin`
 - 主板：精粤 X99M-PLUS D4 V5.X 主板

@@ -67,7 +67,7 @@ All version labels in this repository (`V3.0` / `V3R` / …) refer to **this rep
 | | [**X99-D3M4** (`X99M4005`)](Koenao-X99-D3M4/README.md) | Native (no tool) | ⚠️ Untested | [Flash Kit][D3M4-KIT] |
 | **JINGSHA** | [**X99-8D3** (Dual-Socket / `KLX99017`)](Jingsha-X99-8D3/README.md) | Native (no tool) | ⚠️ Untested | [Flash Kit][JS8D3-KIT] |
 | | [**X99-D8I+** (`X99-D007`)](Jingsha-X99-D8I-PLUS/README.md) | Native (no tool) | ⚠️ Untested | [Flash Kit][D8I-KIT] |
-| **HSGM** | [**X99-PF7**](HSGM-X99-PF7/README.md) | ReBarDxe + tool | ✅ Community-tested | [Flash Kit][PF7-KIT] |
+| **HSGM** | [**X99-PF7**](HSGM-X99-PF7/README.md) | Native (no tool) / ReBarDxe | ✅ Community-tested | [Flash Kit][PF7-KIT] |
 | **KINGBOX** | [**X99 Ultra D4** (`X9UD4001` · 8MB BIOS Region only)](Kingbox-X99-Ultra-D4/README.md) | Native (no tool) | ⚠️ Untested | [Flash Kit][KBUD4-KIT] |
 | | [**X99 D3** (`X9UD3001` · 8MB BIOS Region only)](Kingbox-X99-D3/README.md) | Native (no tool) | ⚠️ Untested | [Flash Kit][KBD3-KIT] |
 
@@ -132,12 +132,12 @@ All version labels in this repository (`V3.0` / `V3R` / …) refer to **this rep
 - ReBAR: same-source port of the ANGXUN X99-DD31 native `PciBus` (`GetPolicy` relocated for `Setup` `0x7E→0x7D` plus 33 field offsets shifted by `-1`; ReBAR bound to `Above 4G Decoding` — no separate ReBAR item in the menu is by design, no `ReBarState.exe` needed)
 - Highlights: full bilingual UI + SimSun 16px bitmap font (0 missing glyphs) + `A134C001` v5 & `Dd41MpAll` dual-socket dynamic turbo/undervolt (`IntelSetup=0x17EC`; IA/CLR/SA three-rail `[-]` offsets 5–110 mV + PCU CSR `0x0A0040E8/EC` + 3 `PpmInitialize` patches) + hidden OC/Memory menus unhidden + four-way default sync
 
-**HSGM-X99-PF7** — [`HSGM-X99-PF7/`](HSGM-X99-PF7/README.md), images `PF7ZH.ROM` / `PF7ZH_8M.bin`
+**HSGM-X99-PF7** — [`HSGM-X99-PF7/`](HSGM-X99-PF7/README.md), images `PF7ZH.ROM` / `PF7ZH_8M.bin` (`ReBarDxe`) & `PF7ZH_NATIVE.ROM` / `PF7ZH_NATIVE_8M.bin` (native `PciBus`)
 - Board: HSGM X99-PF7 Motherboard
 - Download: [8MB image][PF7-8M] · [16MB image][PF7-16M] · [Flash Kit][PF7-KIT]
 - Base: localized `火神革命X99_PF7_ZH_16M.rom` (2021-06-28); E5 v4 microcode kept at `0x0B000038`
-- ReBAR: `ReBarDxe` + `ReBarState.exe` (re-run the tool after clearing CMOS)
-- Highlights: TF V3.0-style mod set (`A134C001` dynamic turbo + IA/CLR undervolt + ReBAR)
+- ReBAR: `PF7ZH_NATIVE` transplants same-source native `PciBus` bound to `Above 4G` (no `ReBarState.exe`, ⚠️ untested on real hardware); `PF7ZH` retains `ReBarDxe` + `ReBarState.exe` (re-run after clearing CMOS)
+- Highlights: TF V3.0 / V3R-style mod set (`A134C001` dynamic turbo + IA/CLR undervolt + dual ReBAR options)
 
 **Jingyue-X99M-PLUS-D4-V5.X** — [`Jingyue-X99M-PLUS-D4-V5.X/`](Jingyue-X99M-PLUS-D4-V5.X/README.md), images `X99MZH.ROM` / `X99MZH_8M.bin`
 - Board: JGINYUE X99M-PLUS D4 V5.X Motherboard

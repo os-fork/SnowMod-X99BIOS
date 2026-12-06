@@ -26,8 +26,9 @@
 4. **解锁隐藏超频与内存菜单（`Platform` IFR）**：
    - 解除 Xeon E5 非 K 处理器下对 **`超频设置`（`OverClocking Feature`，Form `0x03F0`）** 的 `SUPPRESS_IF` 隐藏限制，使至强 CPU 可直接进入核心/环形总线倍频与调压菜单；
    - 同步解除 **`页面策略 / 内存训练`（`Page Policy / Memory Training`）** 与 **`XE 倍频限制`（`XE Ratio Limit`）** 的隐藏限制。
-5. **Resizable BAR 支持（`ReBarDxe` + `ReBarState.exe`）**：
-   - PF7 原版 `PciBus` 不含原生 ReBAR 引擎，本版注入与 X99-TF V3.0 同源的 **`ReBarDxe`**（`A8EE1777-A4F5-4345-9DA4-13742084D31E`），默认开启 `大于 4G 地址解码`（`Above 4G Decoding`）、关闭 `CSM 兼容支持`，进 Windows 运行随附的 `ReBarState.exe` 输入 `32` 即可启用 ReBAR。
+5. **Resizable BAR 支持（双版本可选）**：
+   - **`PF7ZH.ROM` / `PF7ZH_8M.bin`（`ReBarDxe` + `ReBarState.exe` 版）**：保留原厂 `PciBus` 并注入 `ReBarDxe`（`A8EE1777-A4F5-4345-9DA4-13742084D31E`），进 Windows 运行随附的 `ReBarState.exe` 输入 `32` 即可启用 ReBAR；
+   - **`PF7ZH_NATIVE.ROM` / `PF7ZH_NATIVE_8M.bin`（新增：原生 `PciBus` 版）**：移除 `ReBarDxe`，移植同源原生 ReBAR 版 `PciBus`（`3C1DE39F`）并将 ReBAR 绑定至 `大于 4G 地址解码`（`Setup[0x1E]`），默认已开启且禁用 `CSM`，**清 CMOS 后开箱自动生效，无需运行 `ReBarState.exe`**。
 6. **四处开箱即用默认值全同步**（`FV[0]` 出厂 NVRAM、`9221315B`、`FE612B72 ($SPF)` 及 `Setup`/`Platform` IFR）：
    - `超频功能总开关 (OverClocking Feature) = 启用`（`IntelSetup+0x161E = 1`，默认负压 `0 mV` 零风险）
    - `超频锁定 (Overclocking Lock) = 禁用`（`IntelSetup+0x13DC = 1`）
