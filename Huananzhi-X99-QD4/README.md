@@ -29,8 +29,8 @@ Huananzhi-X99-QD4/
 
 | 文件 | 大小 (Bytes) | 说明 | MD5 | SHA-256 |
 |---|---:|---|---|---|
-| **`QD4ZH_8M.bin`** | `8,388,608` | 魔改 8MB 纯 BIOS 区（`0x800000–0xFFFFFF`，Windows `-bios` 首选） | `5bcfab41d57dc98b63b4cbde03ae1e2a` | `59b0c470b92a76117435c1067630f0483aa0b62e750fe5cec376b2f47de28f88` |
-| **`QD4ZH.ROM`** | `16,777,216` | 魔改 16MB 完整镜像（前 8MB IFD/ME 与原厂逐字节一致） | `5f6d182b684e8cc25421851480b45645` | `23bb960bc587df65c399584de074ae217a416737ff19a8461a7ceb8bcfa24db6` |
+| **`QD4ZH_8M.bin`** | `8,388,608` | 魔改 8MB 纯 BIOS 区（`0x800000–0xFFFFFF`，Windows `-bios` 首选） | `31c44b0bfae4c8256fb6ff39fd135303` | `59d6f510b05ad67bc3254f5b66c7b9b3a3e245f4f150217b78cd8ceae8d385c9` |
+| **`QD4ZH.ROM`** | `16,777,216` | 魔改 16MB 完整镜像（前 8MB IFD/ME 与原厂逐字节一致） | `b4074768835166d1c75528d96ef70325` | `7bf20972432ffd90efb77bce82f1bb5115b466c8f7f899f2a54c0b6a0d7bc124` |
 | [`bak/QD4V10.bin`](bak/QD4V10.bin) | `16,777,216` | 原厂 16MB 底包（`H81X9903`，2022-10-10） | `1b8da14b7968af4f76f35c1204ccd7e5` | `67fb351308197c5a4fa4dd9343b0470ed99a682e7e6e4f18ee060337ea2447c0` |
 
 ---
@@ -39,7 +39,7 @@ Huananzhi-X99-QD4/
 
 1. **原厂基底完整保留（IFD / ME / SMBIOS / 硬件驱动）**
    - `QD4ZH.ROM` 前 8 MB（`0x00000000–0x007FFFFF`，IFD + Intel ME）与 [`bak/QD4V10.bin`](bak/QD4V10.bin) 逐字节一致；
-   - 完整保留原厂 `DAF4BF89` SMBIOS 静态表 Type 0（`American Megatrends Inc.` / `5.11` / `10/10/2022`）与 Type 2 厂商/型号（`HUANANZHI / X99-QD4`）；`SnowModBrandDxe` 仅在 `ReadyToBoot` 更新 BIOS Brand/Version（`SnowMod-X99BIOS (AMI)` / `SnowMod-QD4-10` / `12/05/2026`）、Type 1 产品名（`X99-QD4 (SnowMod-X99BIOS)`）、Type 2 Version（`V1.0 / SnowMod-10`）与首条 Type 11 OEM 串。
+   - 完整保留原厂 `DAF4BF89` SMBIOS 静态表 Type 0（`American Megatrends Inc.` / `5.11` / `10/10/2022`）与 Type 2 厂商/型号（`HUANANZHI / X99-QD4`）；`SnowModBrandDxe` 仅在 `ReadyToBoot` 更新 BIOS Brand/Version（`SnowMod-X99BIOS (AMI)` / `SnowMod-QD4-11` / `12/06/2026`）、Type 1 产品名（`X99-QD4 (SnowMod-X99BIOS)`）、Type 2 Version（`V1.0 / SnowMod-11`）与首条 Type 11 OEM 串。
 2. **中英双语界面 + SimSun 16px 点阵字库（0 缺字）**
    - 左栏精简中文，右栏帮助首行保留 `[Original English]`；`Setup` 左栏 547 / 帮助 127、`Platform` 左栏 4310 / 帮助 862、`AMITSE` 152 条全部汉化；
    - 注入 **918 字形**（103 半角 + 815 宽字形）`SimSun 16px` 1bpp `SimpleFont` 点阵字库，经 `x99_bios_localize.py verify` 验证 **0 缺字、0 空白点阵、0 术语黑名单命中、格式符 100% 一致**。
@@ -50,7 +50,7 @@ Huananzhi-X99-QD4/
    - `PpmInitialize (3FFCAE95)` 打 3 处最小补丁（`0x1FA0` / `0x3003-0x3004` / `0x32D2-0x32D3`），解除 `MSR 0xCE[29]` 门控导致的 `0x610` 覆写与 `ExitPmAuth` 锁功耗墙（零售 `E5-2696 v3` 等 `MSR 0xCE[29] == 0` 的芯片长时功耗仍受 145W 熔丝上限约束）。
 4. **隐藏超频菜单解锁（原厂已开放内存时序）**
    - 解除 `OverClocking Feature (0x03F0)`（`EqIdVal(0x13D7,0x00)` → `0xFF`）、`Page Policy (0x007D)`、`Memory Training (0x007E)`、`XE Ratio Limit (0x0381)`（`SUPPRESS TRUE → FALSE`）的隐藏限制；
-   - 本板原厂 `Memory Timings & Voltage Override (0x0081)` 已原生可达，**未插入 15 字节 `EFI_IFR_REF`**，故 `$SPF (FE612B72)` 逐字节不变（无指针平移风险）。
+   - 本板原厂 `Memory Timings & Voltage Override (0x0081)` 已原生可达，**未插入 15 字节 `EFI_IFR_REF`**，故 `$SPF (FE612B72)` 仅同步 15 项默认值而无需指针平移（无指针偏移风险）。
 5. **精准微码清理（兼容 E5 v3 鸡血与 E5 v4 直插，保留 `MPDT`）**
    - 移除 `0x000306F2 rev 0x0000003D`，保留 `0x0306F1 (0x80000013)`、`0x0406F0 (0x00000014)` 与 **E5 v4 `0x0406F1 rev 0x0B000038`**（2019-06-18）；
    - 微码区紧凑前移（`0x17C00` 之后全 `0xFF`），`MPDT` 原位保留，`FIT` 同步为 `0xFFE7BBA0 / 0xFFE843A0 / 0xFFE8BFA0` + 1 个空槽（全 `0xFF`）；`FIT[0]` 的 `C_V=0` 原厂约定未改。
@@ -92,7 +92,7 @@ Huananzhi-X99-QD4/
 - 本版采用**移植同源原生 `PciBus` Resizable BAR**，**无需运行 `ReBarState.exe`**。
 
 ### 第四步：验证
-- 进系统后 GPU-Z 应显示 `Resizable BAR = Enabled`；`CPU-Z → Mainboard` 的 BIOS 品牌应为 `SnowMod-X99BIOS (AMI)`、版本 `SnowMod-QD4-10`，主板型号仍为 `HUANANZHI X99-QD4`；
+- 进系统后 GPU-Z 应显示 `Resizable BAR = Enabled`；`CPU-Z → Mainboard` 的 BIOS 品牌应为 `SnowMod-X99BIOS (AMI)`、版本 `SnowMod-QD4-11`，主板型号仍为 `HUANANZHI X99-QD4`；
 - 如需检验全核睿频解锁，用 HWiNFO/AIDA64 观察 E5 v3 全核频率与 `MSR 0x150` 电压偏移是否按菜单设定生效。
 
 ---

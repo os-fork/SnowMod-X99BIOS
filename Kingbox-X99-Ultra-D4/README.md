@@ -26,7 +26,7 @@ Kingbox-X99-Ultra-D4/
 
 | 文件 | 大小 (Bytes) | 说明 | MD5 | SHA-256 |
 |---|---:|---|---|---|
-| **`KBUD4ZH_8M.bin`** | `8,388,608` | 魔改 8MB 纯 BIOS Region（`fptw64 -bios` 刷写） | `4ec688f8f8ae367f1fc1dc9908107565` | `724b37407bc35b75880c5c9c4be0d94e427ac6ca1b46009863792422928450c0` |
+| **`KBUD4ZH_8M.bin`** | `8,388,608` | 魔改 8MB 纯 BIOS Region（`fptw64 -bios` 刷写） | `cbba3dc4f3376a09df261b3b0a3269bd` | `9f5d5316f25119b1fed2b1bd1441afd05eb3764a32fb0dfae48a0d38d6d3bbad` |
 | [`bak/X9UD4001_8M.rom`](bak/X9UD4001_8M.rom) | `8,388,608` | 原厂 8MB BIOS Region 底包（`X9UD4001`） | `0cd41b5083bc3debed910be681eaaa1b` | `b062c5dd550a6f5440ca9e70a1a8e8d4e89aecaa321c128543b6856b548c3b62` |
 
 ---
@@ -44,11 +44,11 @@ Kingbox-X99-Ultra-D4/
    - 针对本板 `IntelSetup`（总长 **`0x17EC`**，`OverClocking Feature = 0x163F`、`Core Max OC Ratio = 0x1661`、`Core Voltage Offset/Prefix = 0x1665/0x1667`、`CLR Max OC Ratio = 0x169C`、`CLR Voltage Offset/Prefix = 0x16A0/0x16A2`、`CLR Min Ratio = 0x17C8`、`Uncore(SA) Voltage Offset/Prefix = 0x16A5/0x16A7`、`PL1 = 0x13D6`、`PL2 = 0x13DD`）注入单路 `A134C001` v5 驱动（标准双 GUID DEPEX：`665E3FF6... AND 0067835F...`）；
    - 支持 IA / CLR / SA（`0x80000310` 探测后写 `0x80000311`）三路独立 `[-]` 负压（`5–110 mV`），`RUN_BUSY` 轮询；`MSR 0x610` 与 PCU CSR `0x0A0040E8/EC` RMW（220W/250W 兜底 + 300W/350W 钳位，禁设 Lock）+ `PpmInitialize` 三点补丁（零售 E5 v3 仍受 `pcode` 熔丝上限约束，`[待实机验证]`）。
 4. **隐藏超频菜单解锁（含防灰显）与原厂原生 ReBAR**
-   - 同步解除 `OverClocking Feature (0x03F0)` 外层 `SuppressIf (0x13FD==0)` 与内层 `GrayOutIf (0x13FC==1)`，并解锁 `Page Policy`、`Memory Training`、`XE Ratio Limit`；`Form 0x0081` 原厂已开放，`$SPF (FE612B72)` 零改动；
+   - 同步解除 `OverClocking Feature (0x03F0)` 外层 `SuppressIf (0x13FD==0)` 与内层 `GrayOutIf (0x13FC==1)`，并解锁 `Page Policy`、`Memory Training`、`XE Ratio Limit`；`Form 0x0081` 原厂已开放，`$SPF (FE612B72)` 仅同步 20 项默认值，无需指针平移；
    - 原厂 `PciBus (3C1DE39F)` 已内置原生 ExtCap `0x15` ReBAR（`@0xD736` 读取 `Setup[0x48]/[0x49]`），保持 `PciBus` 零改动，默认开启 `Above 4G` + `Re-Size BAR Support` 并禁用 `CSM`。
 5. **精准微码清理与四重默认同步**
    - 移除 `0x000306F2 rev 0x3D`，保留 `0x0306F1`、`0x0406F0` 与 **E5 v4 `0x0406F1 rev 0x0B000038`**、`MPDT` 与 `FIT`（保持 `C_V=0`）；
-   - 同步 `FV[0]` + `FV[1]` `StdDefaults` + `9221315B` + `Setup/Platform IFR`：特别将**反向逻辑 `Overclocking Lock (0x13FD)` 由原厂 `0` 修正为 `1 (Disabled)`**，其余甜点值（C2、C3/C6 关、ASPM/L1 关、`Above 4G/ReBAR` 开、CSM 关、四路 Prefix=`[-]`）全部对齐。
+   - 同步 `FV[0]` + `FV[1]` `StdDefaults` + `9221315B` + `$SPF` + `Setup/Platform IFR`：特别将**反向逻辑 `Overclocking Lock (0x13FD)` 由原厂 `0` 修正为 `1 (Disabled)`**，其余甜点值（C2、C3/C6 关、ASPM/L1 关、`Above 4G/ReBAR` 开、CSM 关、四路 Prefix=`[-]`）全部对齐。
 
 ---
 

@@ -30,8 +30,8 @@ Jingsha-X99-8D3/
 
 | 文件 | 大小 (Bytes) | 说明 | MD5 | SHA-256 |
 |---|---:|---|---|---|
-| **`JS8D3ZH_8M.bin`** | `8,388,608` | 魔改 8MB 纯 BIOS 区（`0x800000–0xFFFFFF`，Windows `-bios` 首选） | `0002591f9d775d3e5c1f5bc3baf31fa8` | `b4c8c7e8431d8201695a3f61f35f58f8e07fabde5b6efbbe4e3f170a918bd446` |
-| **`JS8D3ZH.ROM`** | `16,777,216` | 魔改 16MB 完整镜像（前 8MB IFD/ME 与原厂逐字节一致） | `d663639592d8bffda9a485c15a82868d` | `21908b29c17c5b3528fb9d86d8c305cc5575492f60cfe796f39d3f30fdfb7e2f` |
+| **`JS8D3ZH_8M.bin`** | `8,388,608` | 魔改 8MB 纯 BIOS 区（`0x800000–0xFFFFFF`，Windows `-bios` 首选） | `f5f23bc23ddfc87a49632d181243524f` | `374d225df55b4ab04102af5bd0b5ea177c5c7d9512a975a18c35954653015c70` |
+| **`JS8D3ZH.ROM`** | `16,777,216` | 魔改 16MB 完整镜像（前 8MB IFD/ME 与原厂逐字节一致） | `6853609b74bdfe4ffb8456a86e0e1007` | `517eb935f59bb0bcd82dbdd8670b8547ded743b8830e94db57cf83afe6693897` |
 | [`bak/X99-8D3.rom`](bak/X99-8D3.rom) | `16,777,216` | 原厂 16MB 底包 | `dd29d32cffb7727fe6d673cacd638e4b` | `21458135c0be8a4b323fde563d9dfc6cb477dbb05c77fe9447883e2d8a943dee` |
 | [`src/A134C001.efi`](src/A134C001.efi) | `11,264` | Socket 0 主驱动（`A134C001` v5 + PCU CSR） | `ec67691f0385a515a41511326931dbd8` | `c8764c3c80eddc964e49673d814fc25e64d93e92d93375ee34a76e2c9f228365` |
 | [`src/Js8d3MpAll.efi`](src/Js8d3MpAll.efi) | `7,680` | 双路 Socket 1 伴随驱动（AP MSR + BSP CSR） | `e76ddffd2fdec082454768c83646b407` | `dee5a65ece3f1d7984f3f58e59b950db2f2094e9b8d00c05162d146e624cbeef` |

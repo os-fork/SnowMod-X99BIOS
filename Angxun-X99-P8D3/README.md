@@ -29,8 +29,8 @@ Angxun-X99-P8D3/
 
 | 文件 | 大小 (Bytes) | 说明 | MD5 | SHA-256 |
 |---|---:|---|---|---|
-| **`P8D3ZH_8M.bin`** | `8,388,608` | 魔改 8MB 纯 BIOS 区（`0x800000–0xFFFFFF`，Windows `-bios` 首选） | `e9ff2bfa4a8f22f2519cfddf933f2fbb` | `b0b7134de88c575a8a1db3d61e7d769f721a6de50d32e6cd978135e460683739` |
-| **`P8D3ZH.ROM`** | `16,777,216` | 魔改 16MB 完整镜像（前 8MB IFD/ME 与原厂逐字节一致） | `8462ca41ff955c57968376706d33aa1a` | `94ca10719ad9c8d059ea45cc868f134a568d377bfd138bb0bf8b915ddb01cdc9` |
+| **`P8D3ZH_8M.bin`** | `8,388,608` | 魔改 8MB 纯 BIOS 区（`0x800000–0xFFFFFF`，Windows `-bios` 首选） | `a677a250656d4cf2d7bf01d8d4db471b` | `55492b19ba62be753c18aae32a0478bb339a4001b867f396f5dfa2d19bd9bf49` |
+| **`P8D3ZH.ROM`** | `16,777,216` | 魔改 16MB 完整镜像（前 8MB IFD/ME 与原厂逐字节一致） | `3bd14561661126846df13b2a2139dea6` | `c7f510eb1c7623686f17aefba8f121f3b35518899ee6c976ed09809d27156fba` |
 | [`bak/XP8D3005.bin`](bak/XP8D3005.bin) | `16,777,216` | 原厂 16MB 底包 | `f666507631f119714137c350bc4424aa` | `7c9a455b1d6bfa08dc1916165cc41c512c2bf8dc9ad144f584f3bdf751fe978f` |
 
 ---
@@ -47,7 +47,7 @@ Angxun-X99-P8D3/
    - 支持 IA（`0x80000011`）、CLR（`0x80000211`）、SA（`0x80000310` 探测后写入 `0x80000311`）三路独立 `[-]` 负压（`5–110 mV`，`5 mV` 步进，禁 `+` 正压，带 `RUN_BUSY` 轮询与 `DL == 0` 校验）；
    - `MSR 0x610` 采用 `IFR 用户优先 + 220W/250W 兜底 + 300W/350W 钳位`（禁设 `bit 63` Lock），并同步 RMW 写入 Uncore PCU CSR **`0x0A0040E8 / 0x0A0040EC`**（禁设 `bit 31` Lock），同时对 `PpmInitialize (3FFCAE95)` 实施 3 处字节补丁解除 `MSR 0xCE[29]` 覆写与 `ExitPmAuth` 阶段 `0x0A0040EC[31]` 无条件锁死（注：零售 `E5-2696 v3` 等 `MSR 0xCE[29] == 0` 的 CPU 长时功耗仍受芯片内部 145W 熔丝上限约束）。
 4. **隐藏超频菜单解锁（原厂已开放内存时序）**
-   - 解除 `OverClocking Feature (0x03F0)`、`Page Policy (0x007D)`、`Memory Training (0x007E)` 与 `XE Ratio Limit (0x0381)` 的隐藏限制；本板原厂已直接开放 `Memory Timings & Voltage Override (0x0081)`，保持原生可达（`$SPF` 零改动）。
+   - 解除 `OverClocking Feature (0x03F0)`、`Page Policy (0x007D)`、`Memory Training (0x007E)` 与 `XE Ratio Limit (0x0381)` 的隐藏限制；本板原厂已直接开放 `Memory Timings & Voltage Override (0x0081)`，保持原生可达（`$SPF` 仅同步 16 项默认值，无需指针平移）。
 5. **精准微码清理（兼容 E5 v3 鸡血与 E5 v4 直插，保留 `MPDT`）**
    - 从 `17088572` 微码区移除 `0x000306F2`，保留 `0x000306F1`、`0x000406F0` 与 **Broadwell-EP E5 v4 `0x000406F1 rev 0x0B000038`**（2019-06-18），同步维护 `FIT` 与 `MPDT`。
 6. **原厂原生 `PciBus` Resizable BAR 开箱启用（路径 A）**

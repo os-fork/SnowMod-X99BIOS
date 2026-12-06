@@ -29,8 +29,8 @@ Huananzhi-X99-BD3/
 
 | 文件 | 大小 (Bytes) | 说明 | MD5 | SHA-256 |
 |---|---:|---|---|---|
-| **`BD3ZH_8M.bin`** | `8,388,608` | 魔改 8MB 纯 BIOS 区（`0x800000–0xFFFFFF`，Windows `-bios` 首选） | `314327fa51a257817681710b24c4a9aa` | `b1bace028e0c159cebd2192e37ad20dacefcc2973ccec7dd2be102161282c1db` |
-| **`BD3ZH.ROM`** | `16,777,216` | 魔改 16MB 完整镜像（前 8MB IFD/ME 与原厂逐字节一致） | `076a44e0e249591a0fee25730d6251b5` | `1ad2e5326a95e7984a11aa2a36f2098c30d88f8bf8a54394fa6bb84d04700394` |
+| **`BD3ZH_8M.bin`** | `8,388,608` | 魔改 8MB 纯 BIOS 区（`0x800000–0xFFFFFF`，Windows `-bios` 首选） | `93331105d45c6c71d5cf3e054d6709b3` | `8d4d269023b9232cd46b630d0c1b9a1f3bfcdd35f44e83b8555eb5b9586c67b8` |
+| **`BD3ZH.ROM`** | `16,777,216` | 魔改 16MB 完整镜像（前 8MB IFD/ME 与原厂逐字节一致） | `73673d191689f99761a6e7c32e9f3345` | `7e4b8bc51c5dcb5088ce7e1ebc2fc4e0cbe2f606205c03777735d1f22b156b54` |
 | [`bak/X9BD3011.bin`](bak/X9BD3011.bin) | `16,777,216` | 原厂 16MB 底包 | `87167ba6dc10efe86b1a1849b73b8109` | `8b652b6a9a7bc23b8cfbd6473472b52a1a107554aea4216c45a30aba1f7731c9` |
 
 ---
@@ -47,7 +47,7 @@ Huananzhi-X99-BD3/
    - 支持 IA（`0x80000011`）、CLR（`0x80000211`）、SA（`0x80000310` 探测后写入 `0x80000311`）三路独立 `[-]` 负压（`5–110 mV`，`5 mV` 步进，禁 `+` 正压）；
    - `MSR 0x610` 采用 `IFR 用户优先 + 220W/250W 兜底 + 300W/350W 钳位`（禁设 `bit 63` Lock），并同步 RMW 写入 PCU CSR **`0x0A0040E8 / 0x0A0040EC`**（禁设 `bit 31` Lock），同时对 `PpmInitialize (3FFCAE95)` 打 3 处补丁解除 `MSR 0xCE[29]` 覆写与 `ExitPmAuth` 锁死（零售 `E5-2696 v3` 等 `MSR 0xCE[29] == 0` 的芯片长时功耗仍受 145W 熔丝上限约束）。
 4. **隐藏超频菜单解锁（原厂已开放内存时序）**
-   - 解除 `OverClocking Feature (0x03F0)`、`Page Policy (0x007D)`、`Memory Training (0x007E)` 与 `XE Ratio Limit (0x0381)` 的隐藏限制；本板原厂已开放 `Memory Timings & Voltage Override (0x0081)`，保持原生可达（`$SPF` 零改动）。
+   - 解除 `OverClocking Feature (0x03F0)`、`Page Policy (0x007D)`、`Memory Training (0x007E)` 与 `XE Ratio Limit (0x0381)` 的隐藏限制；本板原厂已开放 `Memory Timings & Voltage Override (0x0081)`，保持原生可达（`$SPF` 仅同步 18 项默认值，无需指针平移）。
 5. **精准微码清理（兼容 E5 v3 鸡血与 E5 v4 直插，保留 `MPDT`）**
    - 移除 `0x000306F2`，保留 `0x000306F1 (0x80000013)`、`0x000406F0 (0x00000014)` 与 **E5 v4 `0x000406F1 rev 0x0B000038`**（2019-06-18），同步维护 `FIT` 与 `MPDT`。
 6. **原厂原生 `PciBus` Resizable BAR 开箱启用（路径 A）**
