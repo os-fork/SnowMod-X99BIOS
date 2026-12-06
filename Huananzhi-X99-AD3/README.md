@@ -35,8 +35,8 @@ Huananzhi-X99-AD3/
 
 | 文件 | 大小 (Bytes) | 说明 | MD5 | SHA-256 |
 |---|---:|---|---|---|
-| **`AD3ZH_8M.bin`** | `8,388,608` | 魔改 8MB 纯 BIOS 区（`0x800000–0xFFFFFF`，Windows 下 `-bios` 首选） | `247fd630964474740c3891495568a13f` | `b13b7dfe524244beec48067e90ee2b2f0cb433ce94bd973f2ea9e6104214a350` |
-| **`AD3ZH.ROM`** | `16,777,216` | 魔改 16MB 完整镜像（前 8MB IFD/ME 与原厂逐字节一致） | `4f1c9640c2414c135a2c43051a616544` | `535bd5531c436f04368fc402e49e85abfb186351ffe693fb4e2f9300e6d83052` |
+| **`AD3ZH_8M.bin`** | `8,388,608` | 魔改 8MB 纯 BIOS 区（`0x800000–0xFFFFFF`，Windows 下 `-bios` 首选） | `2f231bdd59ed4e3ddffc821b8e1ce07b` | `6844595e35a4d002ed8ee9f76b70c190dc62cf33ebd178c72912d0976cea22a8` |
+| **`AD3ZH.ROM`** | `16,777,216` | 魔改 16MB 完整镜像（前 8MB IFD/ME 与原厂逐字节一致） | `75afdbef67776d2cacb1fb1a44739559` | `ca5bb2982ea3acb6313afab3b36aefcb91a37394c30a7c179bf44b4a6a59023d` |
 | `bak/AD3V44.bin` | `16,777,216` | 官方原厂 16MB 底包（`X9AD3008`，2023-03-01） | `be755fc9775ca79f8f4ce800417c08f2` | `7df684454181f8fa439e59be0a57c95dc10f0fa78922988997c772cbab395fe6` |
 
 ---
@@ -55,7 +55,7 @@ Huananzhi-X99-AD3/
    - **SDM 硬件微码门控 + 功耗墙放宽**：通过 `wrmsr(0x8B,0) → cpuid(1) → rdmsr(0x8B)` 自检，仅在 `CPUID == 0x306F2` 且无微码加载时执行 Haswell-EP 全核睿频解锁（插 E5 v4 时自动跳过倍频解锁），未锁定时自动放宽默认功耗墙至 `PL1 = 220 W / PL2 = 250 W` 并最终置位 `MSR 0x194[20]` (`OC_LOCK`)。
 4. **解锁全部隐藏超频与内存时序菜单（`Platform` IFR）**
    - 解除 Xeon E5 处理器下对 **`超频功能总开关` (`OverClocking Feature`, `0x03F0`)**（`OverclockingSupport == 0 → 0xFF`）、**`页面策略` (`Page Policy`, `0x007D`)**、**`内存训练` (`Memory Training`, `0x007E`)** 及 **`至尊版 (XE) 倍频限制` (`XE Ratio Limit`, `0x0381`)** 的 `SUPPRESS_IF` 隐藏限制；
-   - 在 `内存配置` (`0x0004`) 内直接插入 **`内存时序与电压手动调节` (`Memory Timings & Voltage Override`, `0x0081`)** 入口，可直接调节命令率 (`1N/2N/3N`)、主时序 (`tCL/tRCD/tRP/tRAS`)、副时序与内存电压，并同步将 `$SPF` (`fe612b72`) 内全部 `2,113` 处后移的 `Platform` IFR 偏移精确平移 `+15` 字节。
+   - 在 `内存配置` (`0x0004`) 内直接插入 **`内存时序与电压手动调节` (`Memory Timings & Voltage Override`, `0x0081`)** 入口，可直接调节命令率 (`1N/2N/3N`)、主时序 (`tCL/tRCD/tRP/tRAS`)、副时序与内存电压（进入该菜单后需先将 **`DIMM 配置文件`** 从 `禁用` 改为 `手动` 才会展开各项时序与电压选项），并同步将 `$SPF` (`fe612b72`) 内全部 `2,113` 处后移的 `Platform` IFR 偏移精确平移 `+15` 字节。
 5. **精准微码清理（兼容 E5 v3 鸡血与 E5 v4 直插，保留 `MPDT`）**
    - 从 `FV[2]` 微码区 `17088572`（`0xE91118`）中移除 Haswell-EP **`0x000306F2 rev 0x3D`**（`0x8400` B），将 `0x000406F0`（`0xE99930`）与 **`0x000406F1 rev 0x0B000038`（`0xEA1530`，Broadwell-EP E5 v4 正式版）** 前移对齐并同步更新 `FIT[1..3]`（`0xD90000`），**完整保留末尾 `MPDT` 结构（`0xEB1130`）** 与 `0x000306F1` 微码。
 6. **移植原生 `PciBus` Resizable BAR 引擎（与`大于 4G 地址解码`单开关联动，免 `ReBarState.exe`）**
