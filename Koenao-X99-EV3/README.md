@@ -18,8 +18,8 @@
 | 文件 | 大小 | 说明 | MD5 | SHA-256 |
 | :--- | :--- | :--- | :--- | :--- |
 | `bak/ZX-99EV3_V1.51.rom` | `16,777,216` 字节 (`16MB`) | 原厂 `ZX-99EV3 V1.51` 16MB 底包备份（`A9EV3403`） | `a7030e1c38acf8245fcc83eb81bfcaa6` | `375734107e30855a40ab459a4d63aeda12cb10788d9ebc22f7767f0487a6d756` |
-| `EV3ZH.ROM` | `16,777,216` 字节 (`16MB`) | 魔改 16MB 完整镜像（前 8MB IFD/ME 与原厂逐字节一致） | `9f163537be46a277563e91ba2954654b` | `82a3a19ce2fa0f43da34529e56c2a03398e85140866337a70821a522ee0c4619` |
-| `EV3ZH_8M.bin` | `8,388,608` 字节 (`8MB`) | 魔改 8MB 纯 BIOS 区（`0x800000..0xFFFFFF`，Windows 下 FPT `-bios` 推荐） | `7635b0b159ec14a623e0c0688b1d8db1` | `c1f0ce4e95fdb0dfc57a93ef9fe49b40f8b91291fae6ec182b4945684d728ecf` |
+| `EV3ZH.ROM` | `16,777,216` 字节 (`16MB`) | 魔改 16MB 完整镜像（前 8MB IFD/ME 与原厂逐字节一致） | `79eda2a50d07f756967950411689b132` | `2665f19ba418ec27f3488213cbc8a86e8fbc6dda89fc83f071b5935b7422dd80` |
+| `EV3ZH_8M.bin` | `8,388,608` 字节 (`8MB`) | 魔改 8MB 纯 BIOS 区（`0x800000..0xFFFFFF`，Windows 下 FPT `-bios` 推荐） | `8cff07a1ef765b2e20e9a05da1d358e1` | `cf2f4bb4f32381a1bf589bc142ecfcbe504b74420fec8c16a164a4ee3651079e` |
 
 ---
 
@@ -46,7 +46,7 @@
    - 在 `Memory Configuration` 内保留原版 `Memory Map` 的同时，新增直达 **`Memory Timings & Voltage Override` (`0x0081`)** 入口，可在 BIOS 中直接调节内存命令率 (1N/2N/3N)、主时序 (`tCL`/`tRCD`/`tRP`/`tRAS`)、副时序与内存电压；同步修正 `$SPF` (`FE612B72`) 内全部 `2,113` 处后移的 `Platform` 控件 IFR 偏移（`+15` 字节）。
 7. **四重默认存储全同步（含原厂活跃链表尾节点 & 稳定性预设）**
    - 同步更新 `FV_NVRAM StdDefaults`（含活跃 NVRAM 链表尾节点 `Setup @0x80AB07` / `IntelSetup @0x810D74`）、`9221315B`、`FE612B72 ($SPF)` 与 `Setup`/`Platform` IFR 默认选项标志：
-     - `Above 4G Decoding = Enabled`（联动开启原生 ReBAR）、`CSM Support = Disabled`、`ACPI Sleep State = Suspend Disabled`
+     - `Above 4G Decoding = Enabled`（联动开启原生 ReBAR）、`CSM Support = Disabled`、`Storage / Video / Other PCI OpROM = UEFI`、`ACPI Sleep State = Suspend Disabled`
      - `OverClocking Feature = Enabled`、`Overclocking Lock = Disable`
      - `CPU C State = Enable`、`Package C State limit = C2 state`、`CPU C3 report = Disable`、`CPU C6 report = Disable`
      - `PCH DMI ASPM = Disabled`、`PCIe Root Port 1~8 L1 Substates = Disabled`、`MemTest = Disable`、`Command Timing = Auto`
