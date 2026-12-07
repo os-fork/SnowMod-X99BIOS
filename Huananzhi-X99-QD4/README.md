@@ -1,6 +1,6 @@
 # 华南金牌 X99-QD4 V1.0（定制版 BIOS）
 
-> **适用主板**：华南金牌 **X99-QD4 V1.0**（单路 LGA2011-3，16MB SPI 芯片，`$FID = H81X9903`）｜**验证状态**：⚠️ 暂未实机测试  
+> **适用主板**：华南金牌 **X99-QD4 V1.0**（单路 LGA2011-3，16MB SPI 芯片，`$FID = H81X9903`）｜**验证状态**：✅ 社区已实测（[Issue #5](https://github.com/snow930/SnowMod-X99BIOS/issues/5)：`E5-2660 v3` 微码 `0x0`，满载全核 `3.27 GHz`，GPU-Z 原生 `Resizable BAR = Enabled`、`BAR1 = 8192 MB`）  
 > **快速入口**：[📥 下载一键刷写套件](https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-QD4-V1.0/X99-QD4-flash-kit.zip)
 
 基于华南金牌 **X99-QD4 V1.0** 原厂 16MB 固件 [`bak/QD4V10.bin`](bak/QD4V10.bin)（2022-10-10）深度定制，完整保留原厂 IFD/ME、SMBIOS/DMI 及硬件驱动。追求**免外挂工具、开箱即用**：刷入后即可在双语 BIOS 中直接调节三路负压与全核鸡血，并原生支持 Resizable BAR。
@@ -10,7 +10,7 @@
 ## ✨ 刷完能带来什么？
 
 * **全中文双语界面（0 缺字）**：菜单与右侧帮助全量汉化，保留 `[Original English]` 原名对照，关键项补充实际生效说明。
-* **E5 v3 全核鸡血 + 三路独立降压**：免外挂 EFI 驱动，内置 `A134C001` v5 引擎，直接在 BIOS 中调节核心（IA）、缓存（CLR）、非核心（SA）负压（`5–110 mV`）与倍频，默认 `0 mV` 零风险起步；插 E5 v4 也可直插使用并支持动态调压。
+* **E5 v3 全核鸡血 + IA/CLR 独立降压**：免外挂 EFI 驱动，内置实机验证稳健的经典 `A134C001` 引擎（搭配原厂未改动的 `PpmInitialize`），直接在 BIOS 中调节核心（IA）、缓存（CLR）负压与倍频，默认 `0 mV` 零风险起步；插 E5 v4 也可直插使用。
 * **自带原生 ReBAR（免工具）**：移植同源原生 `PciBus` 并绑定 `大于 4G 地址解码`，清 CMOS 后开箱生效，**不需要再运行 `ReBarState.exe`**。
 * **开箱稳定性优化**：默认调优 C-State（C2 封装限制、关闭 C3/C6）、关闭 PCIe ASPM/L1 节能与 MemTest 快速开机，降低降压待机冻屏及掉卡风险。
 * **配套 Win11 防蓝屏微码开关**：附带微软签名级微码旁路脚本，完美适配 Win11 24H2 / 25H2。
@@ -20,7 +20,7 @@
 ## ⚠️ 刷前必看（3 条红线）
 
 > [!CAUTION]
-> 1. **核对主板型号与未实测提示**：仅限 **华南金牌 X99-QD4 V1.0**（16MB SPI Flash）使用，严禁跨型号混刷。本版所有容器、字库、默认值与反汇编校验均已通过，但**暂未实机测试**，首次刷写请务必保留备份。
+> 1. **核对主板型号与实测说明**：仅限 **华南金牌 X99-QD4 V1.0**（16MB SPI Flash）使用，严禁跨型号混刷。本版已在社区玩家实机验证通过（`E5-2660 v3` 鸡血 + 原生 ReBAR 均正常），首次刷写仍请务必保留备份。
 > 2. **刷写前先选对版本（脚本会让你二选一）**：
 >    * 选 **`[1]` 甜点默认版**（`QD4ZH_8M.bin`）：显卡支持纯 UEFI/GOP 且系统为 GPT 分区，选这个**开箱即开原生 ReBAR**。
 >    * 选 **`[2]` 原版默认版**（`QD4ZH_DEF_8M.bin`）：**老显卡、矿卡、无 GOP 显卡，或不确定自己显卡/系统支不支持纯 UEFI**，强烈选这个！全部魔改功能都在，只是默认保留原厂 CSM 开启，**保证先安全亮机不黑屏**，进 BIOS 后再按需调整。
@@ -47,7 +47,7 @@
 | `处理器核心 (Core) → 核心电压偏移 / 偏移符号` | `50` ~ `65` / **`[-]`** | 从 `-50 mV` 起步烤机测试（`5 mV` 步进，上限 `110 mV`） |
 | `环形总线 (CLR/Ring) → 环形总线电压偏移 / 偏移符号` | `35` ~ `45` / **`[-]`** | 大内存建议别拉太低，避免报 WHEA 报错 |
 | `环形总线 (CLR/Ring) → 环形总线最大倍频` | `28` / `29`（默认 `0` = 自动） | 大内存高负载下退 1~2 档可提升缓存与 IMC 稳定性 |
-| `非核心/系统代理 (Uncore) → 非核心 (SA) 电压偏移` | `0` ~ `30` / **`[-]`** | 可选；若零售 CPU 不支持 Domain 3 会自动安全跳过 |
+| `非核心/系统代理 (Uncore) → 非核心 (SA) 电压偏移` | `0`（保持默认） | 经典稳健版 `A134C001` 仅调控 IA 与 CLR 两路，保持 `0` 即可 |
 | `CPU C 状态控制 → 封装 C 状态限制 / C3 / C6 报告` | `C2 状态` / `禁用` / `禁用`（已默认） | 防止大幅负压下轻重负载切换瞬间掉压冻屏 |
 
 > [!WARNING]
@@ -56,7 +56,7 @@
 ### 第 3 步：开启 Win11 微码开关（仅 E5 v3 鸡血需要）
 1. 进入 Windows 后，右键以管理员身份运行 [`WIN11_MCUPDATE_TOGGLE.bat`](WIN11_MCUPDATE_TOGGLE.bat)，按 **`Y`** 启用微软签名微码旁路（日后想还原官方微码，再运行一次按 **`R`** 即可）。
    > **切勿手动直接删除** `System32\mcupdate_GenuineIntel.dll`，Win11 24H2/25H2 会触发蓝屏修复循环！
-2. **重启电脑**，打开 **GPU-Z / CPU-Z / HWiNFO** 即可确认全核睿频、三路负压与 Resizable BAR 已生效（**全程无需运行 `ReBarState.exe`**）。
+2. **重启电脑**，打开 **GPU-Z / CPU-Z / HWiNFO** 即可确认全核睿频、IA/CLR 负压与 Resizable BAR 已生效（**全程无需运行 `ReBarState.exe`**）。
 
 ---
 
@@ -78,20 +78,18 @@
 ## 🔧 技术细节、文件清单与校验值（进阶参考）
 
 <details>
-<summary>⚙️ 点击展开：底层架构与魔改技术详情（SnowMod v5 / 原生 PciBus / 默认值同步）</summary>
+<summary>⚙️ 点击展开：底层架构与魔改技术详情（SnowMod-QD4-12 / 原生 PciBus / 默认值同步）</summary>
 
 1. **原厂基底完整保留（IFD / ME / SMBIOS / 硬件驱动）**
    * 来源：官网 `X99-QD4V1.022-10-10.rar` → <https://www.huananzhi.com/attach/Drive/X99-QDDrive/X99-QD4V1.022-10-10.rar>（`$FID = H81X9903`，BIOS 版本 `5.11` / 日期 `2022-10-10`）。
    * `QD4ZH.ROM` 前 8 MB（`0x00000000–0x007FFFFF`，IFD + Intel ME）与 [`bak/QD4V10.bin`](bak/QD4V10.bin) 逐字节一致；
-   * 完整保留原厂 `DAF4BF89` SMBIOS 静态表 Type 0（`American Megatrends Inc.` / `5.11` / `10/10/2022`）与 Type 2 厂商/型号（`HUANANZHI / X99-QD4`）；`SnowModBrandDxe` 仅在 `ReadyToBoot` 更新 BIOS Brand/Version（`SnowMod-X99BIOS (AMI)` / `SnowMod-QD4-11` / `12/06/2026`）、Type 1 产品名（`X99-QD4 (SnowMod-X99BIOS)`）、Type 2 Version（`V1.0 / SnowMod-11`）与首条 Type 11 OEM 串。
+   * 完整保留原厂 `DAF4BF89` SMBIOS 静态表 Type 0（`American Megatrends Inc.` / `5.11` / `10/10/2022`）与 Type 2 厂商/型号（`HUANANZHI / X99-QD4`）；`SnowModBrandDxe` 仅在 `ReadyToBoot` 更新 BIOS Brand/Version（`SnowMod-X99BIOS (AMI)` / `SnowMod-QD4-12` / `12/07/2026`）、Type 1 产品名（`X99-QD4 (SnowMod-X99BIOS)`）、Type 2 Version（`V1.0 / SnowMod-12`）与首条 Type 11 OEM 串。
 2. **中英双语界面 + SimSun 16px 点阵字库（0 缺字）**
    * 左栏精简中文，右栏帮助首行保留 `[Original English]`；`Setup` 左栏 547 / 帮助 127、`Platform` 左栏 4310 / 帮助 862、`AMITSE` 152 条全部汉化；
    * 注入 **918 字形**（103 半角 + 815 宽字形）`SimSun 16px` 1bpp `SimpleFont` 点阵字库，经 `x99_bios_localize.py verify` 验证 **0 缺字、0 空白点阵、0 术语黑名单命中、格式符 100% 一致**。
-3. **`A134C001` v5 全动态鸡血 + 三路负压 + PCU CSR RAPL 同步 + `PpmInitialize` 解耦**
-   * 针对本板 `IntelSetup`（总长 **`0x17CB`**，`OverClocking Feature = 0x161E`、`Core Max OC Ratio = 0x1640`、`Core Voltage Offset = 0x1644`、`Offset Prefix = 0x1646`、`CLR Max OC Ratio = 0x167B`、`CLR Voltage Offset = 0x167F`、`CLR Min Ratio = 0x17A7`、`Uncore(SA) Voltage Offset = 0x1684`、`SA Offset Prefix = 0x1686`、`PL1 = 0x13B5`、`PL2 = 0x13BC`）注入 `A134C001` v5 驱动（`DEPEX = VariableWriteArch AND CpuCsrAccess`）；
-   * 支持 IA（`0x80000011`）、CLR（`0x80000211`）、SA（`0x80000310` 探测后写入 `0x80000311`）三路独立 `[-]` 负压（`5–110 mV`，`5 mV` 步进，禁 `+` 正压），每路写 `MSR 0x150` 前后均轮询 `bit63 RUN_BUSY`；
-   * `MSR 0x610` 采用 `IFR 用户优先 + 220W/250W 兜底 + 300W/350W 钳位`（RMW 保留 `Tau/Clamp`，禁设 `bit 63` Lock，并保证 `PL2 ≥ PL1`），同步 RMW 写入 PCU CSR **`0x0A0040E8 / 0x0A0040EC`**（禁设 `bit 31` Lock）；
-   * `PpmInitialize (3FFCAE95)` 打 3 处最小补丁（`0x1FA0` / `0x3003-0x3004` / `0x32D2-0x32D3`），解除 `MSR 0xCE[29]` 门控导致的 `0x610` 覆写与 `ExitPmAuth` 锁功耗墙（零售 `E5-2696 v3` 等 `MSR 0xCE[29] == 0` 的芯片长时功耗仍受 145W 熔丝上限约束）。
+3. **经典 `A134C001` 全动态鸡血 + IA/CLR 独立负压 + 完整保留原厂 `PpmInitialize`**
+   * 针对本板 `IntelSetup`（总长 **`0x17CB`**）注入实机验证稳健的经典 `A134C001` 驱动（动态解锁全核睿频与 IA / CLR 双路 `[-]` 独立负压）；
+   * **完整保留原厂未改动的 `PpmInitialize (3FFCAE95)`**：[Issue #5](https://github.com/snow930/SnowMod-X99BIOS/issues/5) 实机排查证实，跳过 `PpmInitialize` RAPL 流程的补丁会在 `X99-QD4` 上触发 CPU 锁频 `12x (1.2 GHz)`，因此 `SnowMod-QD4-12` 正式版恢复原厂 `PpmInitialize` 与经典 `A134C001` 组合（已在 `E5-2660 v3` 实机验证满血全核 `3.27 GHz`）。
 4. **隐藏超频菜单解锁（原厂已开放内存时序）**
    * 解除 `OverClocking Feature (0x03F0)`（`EqIdVal(0x13D7,0x00)` → `0xFF`）、`Page Policy (0x007D)`、`Memory Training (0x007E)`、`XE Ratio Limit (0x0381)`（`SUPPRESS TRUE → FALSE`）的隐藏限制；
    * 本板原厂 `Memory Timings & Voltage Override (0x0081)` 已原生可达，**未插入 15 字节 `EFI_IFR_REF`**，故 `$SPF (FE612B72)` 仅同步 15 项默认值而无需指针平移。
@@ -127,10 +125,10 @@ Huananzhi-X99-QD4/
 
 | 文件 | 大小 (Bytes) | 说明 | MD5 | SHA-256 |
 |---|---:|---|---|---|
-| **`QD4ZH_8M.bin`** | `8,388,608` | 魔改 8MB 纯 BIOS 区（`0x800000–0xFFFFFF`，Windows `-bios` 首选） | `ccb6c1e52245b09cfe5500793185accd` | `ff98e8e44b5ccee0d2963ccb909255ccaa61d539186f57b1070fc6d522985dbe` |
-| **`QD4ZH_DEF_8M.bin`** | `8,388,608` | 原版默认版 8MB 纯 BIOS 区（保持原厂默认设置，老显卡/无 GOP 兼容） | `8bb42b7f89f239e1a82377f681c02ccd` | `a93e1c7c7211651d50e4a16bb4b2e826f37b4e73514c1f88527cfe4a497c4e64` |
-| **`QD4ZH.ROM`** | `16,777,216` | 魔改 16MB 完整镜像（前 8MB IFD/ME 与原厂逐字节一致） | `b790b6632b0edc3da7ad3fb2f3b61c3a` | `bff68529a0119d49ed9c32dea14bb93396f3f93a0a76e6ae72ecc6ceef513ff7` |
-| **`QD4ZH_DEF.ROM`** | `16,777,216` | 原版默认版 16MB 完整镜像（前 8MB 原厂 IFD/ME，保持原厂默认设置，老显卡兼容） | `0ab916437b583d425e4b713379ee1893` | `26fde5911aeeb5e5139f25d73ddc3609195c32929b8f7a65721c5da554e3e3c6` |
+| **`QD4ZH_8M.bin`** | `8,388,608` | 魔改 8MB 纯 BIOS 区（`0x800000–0xFFFFFF`，Windows `-bios` 首选） | `6da68f41cfb257e86077800bd375cf69` | `71432e97e333581d6daa9d5b4318172666d41a1d4b32cd80bc6098df6051b330` |
+| **`QD4ZH_DEF_8M.bin`** | `8,388,608` | 原版默认版 8MB 纯 BIOS 区（保持原厂默认设置，老显卡/无 GOP 兼容） | `dbe147e2c9bb7de63a4345c6872b9098` | `8ddb24a010c3672c82b892a5b27574e240b2df660b0fa084ec98b1ff35037c5d` |
+| **`QD4ZH.ROM`** | `16,777,216` | 魔改 16MB 完整镜像（前 8MB IFD/ME 与原厂逐字节一致） | `c2c8fa8a4f9a935184a93c0d10b2b75c` | `09cc1e0f253a2e3cab50440a7dbfe540d669f8e49a05616beb4b8eec4a2ad298` |
+| **`QD4ZH_DEF.ROM`** | `16,777,216` | 原版默认版 16MB 完整镜像（前 8MB 原厂 IFD/ME，保持原厂默认设置，老显卡兼容） | `f4b3f19b5c64009f57b7483ac9077be8` | `7735dc577cba33176e79600793e90ebdc87a72fa6cac58e5c6c7323be88b578b` |
 | [`bak/QD4V10.bin`](bak/QD4V10.bin) | `16,777,216` | 原厂 16MB 底包（`H81X9903`，2022-10-10） | `1b8da14b7968af4f76f35c1204ccd7e5` | `67fb351308197c5a4fa4dd9343b0470ed99a682e7e6e4f18ee060337ea2447c0` |
 
 </details>

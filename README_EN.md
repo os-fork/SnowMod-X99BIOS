@@ -50,7 +50,7 @@ All version labels in this repository (`V3.0` / `V3R` / …) refer to **this rep
 | | [**X99-T8 GAMING V6.0**](Huananzhi-X99-T8-V6.0/README.md) | Native (no tool) | ⚠️ Untested | [Flash Kit][T8-KIT] |
 | | [**X99-AD3** (10-phase VRM, V1/V2/V4.4)](Huananzhi-X99-AD3/README.md) | Native (no tool) | ⚠️ Untested | [Flash Kit][AD3-KIT] |
 | | [**X99-BD3** (`V1.35` / `X9BD3011`)](Huananzhi-X99-BD3/README.md) | Native (no tool) | ⚠️ Untested | [Flash Kit][BD3-KIT] |
-| | [**X99-QD4 V1.0** (`H81X9903` · same-source ReBAR)](Huananzhi-X99-QD4/README.md) | Native (no tool) | ⚠️ Untested | [Flash Kit][QD4-KIT] |
+| | [**X99-QD4 V1.0** (`H81X9903` · same-source ReBAR)](Huananzhi-X99-QD4/README.md) | Native (no tool) | ✅ Community Tested | [Flash Kit][QD4-KIT] |
 | | [**X99-F8 V5.0** (`G3X99916` · same-source ReBAR)](Huananzhi-X99-F8-V5.0/README.md) | Native (no tool) | ⚠️ Untested | [Flash Kit][F8V50-KIT] |
 | **JGINYUE** | [**X99M-PLUS D4 V5.X**](Jingyue-X99M-PLUS-D4-V5.X/README.md) | Native (no tool) | ⚠️ Untested | [Flash Kit][X99M-KIT] |
 | | [**X99M-PLUS D3 V3.1 / V4.0** (`X9MP2004`)](Jingyue-X99M-PLUS-D3-V4.0/README.md) | Native (no tool) | ⚠️ Untested | [Flash Kit][X99MD3-V40-KIT] |
@@ -204,12 +204,12 @@ All version labels in this repository (`V3.0` / `V3R` / …) refer to **this rep
 - ReBAR: stock native `PciBus` enabled out-of-the-box (no `ReBarState.exe`)
 - Highlights: full bilingual UI + SimSun 16px bitmap font (915 glyphs, 0 missing) + `A134C001` v5 (`IntelSetup=0x17CB`, 3-rail `[-]` undervolt + PCU CSR `0x0A0040E8/EC` + 3 `PpmInitialize` patches) + hidden OC menus unlocked & 4-store defaults synced
 
-**Huananzhi-X99-QD4** — [`Huananzhi-X99-QD4/`](Huananzhi-X99-QD4/README.md), images `QD4ZH.ROM` / `QD4ZH_8M.bin`
+**Huananzhi-X99-QD4** — [`Huananzhi-X99-QD4/`](Huananzhi-X99-QD4/README.md), images `QD4ZH.ROM` / `QD4ZH_8M.bin` (`SnowMod-QD4-12`, ✅ Community Tested)
 - Board: HUANANZHI X99-QD4 V1.0 (`H81X9903`) Motherboard
-- Download: [8MB image][QD4-8M] · [16MB image][QD4-16M] · [Flash Kit][QD4-KIT] (⚠️ untested on real hardware)
+- Download: [8MB image][QD4-8M] · [16MB image][QD4-16M] · [Flash Kit][QD4-KIT] (✅ community-verified on `E5-2660 v3` with full turbo & native ReBAR)
 - Base: stock `QD4V10.bin` from vendor `X99-QD4V1.022-10-10.rar` (2022-10-10); `0x306F2` microcode removed with `FIT`/`MPDT` preserved, E5 v4 `0x406F1 rev 0x0B000038` preserved
 - ReBAR: same-source native `PciBus` transplanted from `TF V3R` (the stock `PciBus` is byte-identical to `TF V3.0`/`PF7` and lacks PCIe ExtCap `0x15`, so path B was used); ReBAR policy is bound to `Above 4G Decoding` (`0x1E`) — no separate ReBAR switch in Setup is expected, default enabled with CSM disabled, verify via GPU-Z, no `ReBarState.exe`
-- Highlights: full bilingual UI + SimSun 16px bitmap font (918 glyphs, 0 missing) + `A134C001` v5 (`IntelSetup=0x17CB`, 3-rail `[-]` undervolt + PCU CSR `0x0A0040E8/EC` + 3 `PpmInitialize` patches) + hidden OC menus unlocked (`0x0081` already open, `$SPF` untouched) & 4-store defaults synced
+- Highlights: full bilingual UI + SimSun 16px bitmap font (918 glyphs, 0 missing) + classic `A134C001` dynamic turbo & IA/CLR `[-]` undervolt + unmodified stock `PpmInitialize` (avoids 1.2 GHz lock) + hidden OC menus unlocked (`0x0081` already open, `$SPF` untouched) & 4-store defaults synced
 
 **Angxun-X99-P8D3** — [`Angxun-X99-P8D3/`](Angxun-X99-P8D3/README.md), images `P8D3ZH.ROM` / `P8D3ZH_8M.bin`
 - Board: ANGXUN X99-P8D3 (`V2.2` / `XP8D3005`) Motherboard
