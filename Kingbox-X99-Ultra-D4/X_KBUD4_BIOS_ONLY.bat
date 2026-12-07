@@ -2,12 +2,30 @@
 cls
 echo ============================================================
 echo  KINGBOX X99 Ultra D4 (X9UD4001) - BIOS FLASH (DOS/FPT)
-echo  Image: KBUD4ZH_8M.bin
+echo  Image: KBUD4ZH_8M.bin / KBUD4ZH_DEF_8M.bin
 echo ============================================================
+
+echo Select Firmware Variant:
+echo   [1] Sweet-spot Defaults (KBUD4ZH_8M.bin) - CSM Off, Above 4G/ReBAR On
+echo   [2] Stock Defaults      (KBUD4ZH_DEF_8M.bin) - Legacy GPU / No-GOP Compatible
+echo.
+choice /C:12
+if errorlevel 2 goto sel_2
+if errorlevel 1 goto sel_1
+goto end
+:sel_1
+set TARGET_IMG=KBUD4ZH_8M.bin
+goto sel_done
+:sel_2
+set TARGET_IMG=KBUD4ZH_DEF_8M.bin
+:sel_done
+if not exist %TARGET_IMG% goto img_missing
+echo Selected image: %TARGET_IMG%
+echo.
 echo.
 echo This will:
 echo   1. Back up the current 8MB BIOS region to BACKUP8M.BIN
-echo   2. Write KBUD4ZH_8M.bin to the 8MB BIOS region
+echo   2. Write %TARGET_IMG% to the 8MB BIOS region
 echo.
 echo Do NOT power off during the write.
 echo.
@@ -22,9 +40,9 @@ echo.
 echo Backup done: BACKUP8M.BIN
 echo Copy it to another computer before continuing if possible.
 echo.
-echo [2/2] Writing KBUD4ZH_8M.bin...
+echo [2/2] Writing %TARGET_IMG%...
 echo When FPT asks to continue, press Y.
-fpt -f KBUD4ZH_8M.bin -bios
+fpt -f %TARGET_IMG% -bios
 if errorlevel 1 goto flash_fail
 echo.
 echo ============================================================
@@ -44,4 +62,9 @@ echo.
 echo FLASH FAILED. Do not power off immediately.
 echo Note the error above and use a hardware programmer if needed.
 pause
+:img_missing
+echo.
+echo [ERROR] Missing image file: %TARGET_IMG%
+pause
+goto end
 :end

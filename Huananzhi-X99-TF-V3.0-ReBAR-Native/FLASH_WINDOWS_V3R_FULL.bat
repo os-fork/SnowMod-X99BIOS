@@ -16,13 +16,32 @@ cls
 echo ====================================================================
 echo   华南金牌 X99-TF V3.0 - 整片刷写 V3R 16MB FD 加 ME 加 BIOS
 echo   HUANANZHI X99-TF V3.0 - Full 16MB Flash, V3R
-echo   镜像 Image: TFZH_V3R.ROM  V3.0 稳定基底 加 原生 ReBAR
+echo   镜像 Image: TFZH_V3R.ROM / TFZH_V3R_DEF.ROM  V3.0 稳定基底 加 原生 ReBAR
 echo ====================================================================
+
+echo [请选择刷写版本 / Select Firmware Variant]
+echo   [1] 甜点默认版 / Sweet-spot Defaults (TFZH_V3R.ROM)
+echo       默认关闭 CSM、开启 Above 4G/ReBAR 及鸡血/C-State/ASPM 调优（现代 UEFI 显卡推荐）
+echo   [2] 原版默认版 / Stock Defaults      (TFZH_V3R_DEF.ROM)
+echo       保持原厂默认设置（老显卡/无 GOP 兼容防黑屏，保留全部魔改功能与菜单解锁）
+echo.
+set "VARIANT="
+set /p "VARIANT=请输入选项编号 [1/2] (其他键退出): "
+if "%VARIANT%"=="1" (
+    set "TARGET_IMG=TFZH_V3R.ROM"
+) else if "%VARIANT%"=="2" (
+    set "TARGET_IMG=TFZH_V3R_DEF.ROM"
+) else (
+    echo 已取消或无效选项 / Cancelled or invalid selection.
+    goto :end
+)
+echo 已选择镜像 / Selected image: %TARGET_IMG%
+echo.
 echo.
 
 rem ---------- required files ----------
 set "MISSING="
-for %%F in (TFZH_V3R.ROM fptw64.exe fparts.txt idrvdll32e.DLL pmxdll32e.DLL) do if not exist "%%F" (
+for %%F in (%TARGET_IMG% fptw64.exe fparts.txt idrvdll32e.DLL pmxdll32e.DLL) do if not exist "%%F" (
     echo [错误 ERROR] 缺少必要文件 / Missing required file: %%F
     set "MISSING=1"
 )
@@ -73,9 +92,9 @@ echo 备份校验通过 16,777,216 字节 / Backup verified: BACKUP_PRE_V3R.BIN
 
 rem ---------- flash ----------
 echo.
-echo [2/3] 正在刷入 TFZH_V3R.ROM / Writing TFZH_V3R.ROM...
+echo [2/3] 正在刷入 %TARGET_IMG% / Writing %TARGET_IMG%...
 echo 当 FPT 询问是否继续时请按 Y / Press Y when FPT asks to continue.
-fptw64.exe -f TFZH_V3R.ROM
+fptw64.exe -f %TARGET_IMG%
 if errorlevel 1 goto :flash_fail
 
 rem ---------- verify ----------
@@ -84,7 +103,7 @@ echo [3/3] 正在回读校验写入完整性 / Verifying flashed 16MB image...
 if exist VERIFY_TMP_16M.BIN del /f /q VERIFY_TMP_16M.BIN
 fptw64.exe -d VERIFY_TMP_16M.BIN >nul
 if errorlevel 1 goto :verify_fail
-fc /b TFZH_V3R.ROM VERIFY_TMP_16M.BIN >nul 2>&1
+fc /b %TARGET_IMG% VERIFY_TMP_16M.BIN >nul 2>&1
 if errorlevel 1 goto :verify_fail
 del /f /q VERIFY_TMP_16M.BIN >nul 2>&1
 

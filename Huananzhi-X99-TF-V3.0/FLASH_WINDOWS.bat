@@ -12,12 +12,36 @@ cls
 echo ====================================================================
 echo  华南金牌 X99-TF  -  Windows 整片刷写 BIOS（FPT 9.1）
 echo  HUANANZHI X99-TF -  Full-Image BIOS Flash - Windows FPT 9.1
-echo  刷写镜像 / Image: TFZH.ROM （16MB 全片 FD + ME + BIOS）
+echo  刷写镜像 / Image: TFZH.ROM / TFZH_DEF.ROM （16MB 全片 FD + ME + BIOS）
 echo ====================================================================
+
+echo [请选择刷写版本 / Select Firmware Variant]
+echo   [1] 甜点默认版 / Sweet-spot Defaults (TFZH.ROM)
+echo       默认关闭 CSM、开启 Above 4G/ReBAR 及鸡血/C-State/ASPM 调优（现代 UEFI 显卡推荐）
+echo   [2] 原版默认版 / Stock Defaults      (TFZH_DEF.ROM)
+echo       保持原厂默认设置（老显卡/无 GOP 兼容防黑屏，保留全部魔改功能与菜单解锁）
+echo.
+set "VARIANT="
+set /p "VARIANT=请输入选项编号 [1/2] (其他键退出): "
+if "%VARIANT%"=="1" (
+    set "TARGET_IMG=TFZH.ROM"
+) else if "%VARIANT%"=="2" (
+    set "TARGET_IMG=TFZH_DEF.ROM"
+) else (
+    echo 已取消或无效选项 / Cancelled or invalid selection.
+    goto end
+)
+echo 已选择镜像 / Selected image: %TARGET_IMG%
+echo.
+if not exist "%TARGET_IMG%" (
+    echo [错误 / ERROR] 当前目录未找到 %TARGET_IMG%！
+    pause
+    goto end
+)
 echo.
 echo 本脚本将依次执行 / This script will:
 echo   1. 备份当前主板整片固件至 BACKUP.BIN / Back up current flash to BACKUP.BIN
-echo   2. 写入 16MB 完整镜像 TFZH.ROM      / Write full 16MB image TFZH.ROM
+echo   2. 写入 16MB 完整镜像 %TARGET_IMG%      / Write full 16MB image %TARGET_IMG%
 echo.
 echo [警告 / WARNING] 刷写期间切勿断电或重启，建议接入稳定电源/UPS！
 echo Do NOT power off or reboot during flashing. Use a UPS if possible.
@@ -34,9 +58,9 @@ echo 备份完成 / Backup done: BACKUP.BIN
 echo 建议将 BACKUP.BIN 复制到 U 盘或其他电脑留存备份。
 echo Copy BACKUP.BIN to another computer or USB drive if possible.
 echo.
-echo [2/2] 正在刷入 TFZH.ROM / Writing TFZH.ROM...
+echo [2/2] 正在刷入 %TARGET_IMG% / Writing %TARGET_IMG%...
 echo 当 FPT 询问是否继续时，请按 Y / When FPT asks to continue, press Y.
-fptw64.exe -f TFZH.ROM
+fptw64.exe -f %TARGET_IMG%
 if errorlevel 1 goto flash_fail
 echo.
 echo ====================================================================

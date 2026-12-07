@@ -16,13 +16,32 @@ cls
 echo ====================================================================
 echo   华南金牌 X99-TF V3.0 - 刷写 V3R 8MB BIOS 区 / 推荐方式
 echo   HUANANZHI X99-TF V3.0 - Flash V3R BIOS Region, 8MB Only
-echo   镜像 Image: TFZH_V3R_8M.bin  保留 V3.0 原厂 FD 与 ME
+echo   镜像 Image: TFZH_V3R_8M.bin / TFZH_V3R_DEF_8M.bin  保留 V3.0 原厂 FD 与 ME
 echo ====================================================================
+
+echo [请选择刷写版本 / Select Firmware Variant]
+echo   [1] 甜点默认版 / Sweet-spot Defaults (TFZH_V3R_8M.bin)
+echo       默认关闭 CSM、开启 Above 4G/ReBAR 及鸡血/C-State/ASPM 调优（现代 UEFI 显卡推荐）
+echo   [2] 原版默认版 / Stock Defaults      (TFZH_V3R_DEF_8M.bin)
+echo       保持原厂默认设置（老显卡/无 GOP 兼容防黑屏，保留全部魔改功能与菜单解锁）
+echo.
+set "VARIANT="
+set /p "VARIANT=请输入选项编号 [1/2] (其他键退出): "
+if "%VARIANT%"=="1" (
+    set "TARGET_IMG=TFZH_V3R_8M.bin"
+) else if "%VARIANT%"=="2" (
+    set "TARGET_IMG=TFZH_V3R_DEF_8M.bin"
+) else (
+    echo 已取消或无效选项 / Cancelled or invalid selection.
+    goto :end
+)
+echo 已选择镜像 / Selected image: %TARGET_IMG%
+echo.
 echo.
 
 rem ---------- required files ----------
 set "MISSING="
-for %%F in (TFZH_V3R_8M.bin fptw64.exe fparts.txt idrvdll32e.DLL pmxdll32e.DLL) do if not exist "%%F" (
+for %%F in (%TARGET_IMG% fptw64.exe fparts.txt idrvdll32e.DLL pmxdll32e.DLL) do if not exist "%%F" (
     echo [错误 ERROR] 缺少必要文件 / Missing required file: %%F
     set "MISSING=1"
 )
@@ -72,9 +91,9 @@ echo 备份校验通过 8,388,608 字节 / Backup verified: BACKUP_BIOS_PRE_V3R.
 
 rem ---------- flash ----------
 echo.
-echo [2/3] 正在刷入 TFZH_V3R_8M.bin / Writing TFZH_V3R_8M.bin to BIOS region...
+echo [2/3] 正在刷入 %TARGET_IMG% / Writing %TARGET_IMG% to BIOS region...
 echo 当 FPT 询问是否继续时请按 Y / Press Y when FPT asks to continue.
-fptw64.exe -f TFZH_V3R_8M.bin -bios
+fptw64.exe -f %TARGET_IMG% -bios
 if errorlevel 1 goto :flash_fail
 
 rem ---------- verify ----------
@@ -83,7 +102,7 @@ echo [3/3] 正在回读校验写入完整性 / Verifying flashed BIOS region...
 if exist VERIFY_TMP_8M.BIN del /f /q VERIFY_TMP_8M.BIN
 fptw64.exe -d VERIFY_TMP_8M.BIN -bios >nul
 if errorlevel 1 goto :verify_fail
-fc /b TFZH_V3R_8M.bin VERIFY_TMP_8M.BIN >nul 2>&1
+fc /b %TARGET_IMG% VERIFY_TMP_8M.BIN >nul 2>&1
 if errorlevel 1 goto :verify_fail
 del /f /q VERIFY_TMP_8M.BIN >nul 2>&1
 

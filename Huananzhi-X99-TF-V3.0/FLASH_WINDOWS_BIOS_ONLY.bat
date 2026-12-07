@@ -12,8 +12,32 @@ cls
 echo ====================================================================
 echo  华南金牌 X99-TF  -  仅刷写 8MB BIOS 区域（备用方案）
 echo  HUANANZHI X99-TF -  BIOS-Region-Only Flash - 8MB Fallback
-echo  刷写镜像 / Image: TFZH_8M.bin （仅 BIOS 区，不动 FD / ME）
+echo  刷写镜像 / Image: TFZH_8M.bin / TFZH_DEF_8M.bin （仅 BIOS 区，不动 FD / ME）
 echo ====================================================================
+
+echo [请选择刷写版本 / Select Firmware Variant]
+echo   [1] 甜点默认版 / Sweet-spot Defaults (TFZH_8M.bin)
+echo       默认关闭 CSM、开启 Above 4G/ReBAR 及鸡血/C-State/ASPM 调优（现代 UEFI 显卡推荐）
+echo   [2] 原版默认版 / Stock Defaults      (TFZH_DEF_8M.bin)
+echo       保持原厂默认设置（老显卡/无 GOP 兼容防黑屏，保留全部魔改功能与菜单解锁）
+echo.
+set "VARIANT="
+set /p "VARIANT=请输入选项编号 [1/2] (其他键退出): "
+if "%VARIANT%"=="1" (
+    set "TARGET_IMG=TFZH_8M.bin"
+) else if "%VARIANT%"=="2" (
+    set "TARGET_IMG=TFZH_DEF_8M.bin"
+) else (
+    echo 已取消或无效选项 / Cancelled or invalid selection.
+    goto end
+)
+echo 已选择镜像 / Selected image: %TARGET_IMG%
+echo.
+if not exist "%TARGET_IMG%" (
+    echo [错误 / ERROR] 当前目录未找到 %TARGET_IMG%！
+    pause
+    goto end
+)
 echo.
 echo 说明 / Note: 本脚本仅覆盖 8MB BIOS 区域，不改动 ME 与描述符区。
 echo This writes ONLY the 8MB BIOS region and leaves ME/descriptor alone.
@@ -33,9 +57,9 @@ if not exist BACKUP_BIOS.BIN goto backup_fail
 echo.
 echo 备份完成 / Backup done: BACKUP_BIOS.BIN （8MB BIOS 区）
 echo.
-echo [2/2] 正在刷入 TFZH_8M.bin / Writing TFZH_8M.bin to BIOS region...
+echo [2/2] 正在刷入 %TARGET_IMG% / Writing %TARGET_IMG% to BIOS region...
 echo 当 FPT 询问是否继续时，请按 Y / When FPT asks to continue, press Y.
-fptw64.exe -f TFZH_8M.bin -bios
+fptw64.exe -f %TARGET_IMG% -bios
 if errorlevel 1 goto flash_fail
 echo.
 echo ====================================================================

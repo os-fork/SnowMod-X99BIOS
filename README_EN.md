@@ -83,7 +83,7 @@ All version labels in this repository (`V3.0` / `V3R` / …) refer to **this rep
 - Download: [8MB image][V3R-8M] · [16MB image][V3R-16M] · [Flash Kit][V3R-KIT]
 - Base: `TFV30JX.bin` + `PciBus` transplanted from stock `TFV60`; E5 v4 microcode kept at `0x0B000038`
 - ReBAR: native engine, active at boot; dedicated toggle under `Advanced → PCI Subsystem Settings`, no `ReBarState.exe`
-- Highlights: keeps V3.0's UNDI LAN / NVMe / NCT5532D fan-and-temperature stack and syncs V6.0's PCIe L1/ASPM and memory stability defaults
+- Highlights: keeps V3.0's UNDI LAN / NVMe / NCT5532D fan-and-temperature stack, upgraded to **SnowMod v5** (`A134C001` v5 IA/CLR/SA 3-domain `5–110 mV` undervolt with `[-]` default prefix, IFR PL1/PL2 + PCU CSR `0x0A0040E8/EC` sync, `PpmInitialize` 3-site bypass, `Form 0x3C0`/`CPU C State` unlocked; hardware-verified `TFV3RA134Dg = 0x000013BE`), and syncs V6.0's PCIe L1/ASPM and memory stability defaults
 
 **Huananzhi-X99-TF-V3.0** (Initial) — [`Huananzhi-X99-TF-V3.0/`](Huananzhi-X99-TF-V3.0/README_EN.md), images `TFZH.ROM` / `TFZH_8M.bin`
 - Board: HUANANZHI X99-TF V3.0 Motherboard
@@ -357,6 +357,38 @@ All version labels in this repository (`V3.0` / `V3R` / …) refer to **this rep
 > **X99-TF Revision Compatibility (Community Practice)**: Based on established community experience, HUANANZHI **X99-TF V1.0 / V2.0 / V3.0** share the same legacy hardware lineage — **V1 and V2 boards can flash V3.0 (and V3.0-based `V3R`) BIOS images** (back up your SPI flash first and prefer the 8 MB BIOS-region script). However, **V1 / V2 / V3 boards must NEVER flash later `V6.0` BIOS images** (and vice versa), as hardware differences will cause no-POST bricks or device loss.
 
 > **Warning**: Always back up your SPI flash before flashing and verify your exact board model (16 MB SPI flash). On X99-TF V3.0 (and legacy V1/V2) boards prefer **`V3R`** ([`FLASH_WINDOWS_V3R_BIOS_ONLY.bat`](Huananzhi-X99-TF-V3.0-ReBAR-Native/FLASH_WINDOWS_V3R_BIOS_ONLY.bat), 8 MB BIOS region only); on all other boards, prefer the `*_BIOS_ONLY.bat` in the matching directory.
+
+### 🖥️ GPU Resizable BAR & Pure UEFI (CSM Disabled) Compatibility
+
+> **Which Build Should You Flash?**:
+> - **GPU confirmed to support UEFI GOP (with GPT pure-UEFI OS boot)**: Flash the **default primary build** directly (ships ready with pure UEFI, native ReBAR, and tuned defaults).
+> - **GPU lacks UEFI GOP (legacy/mining cards), OS uses Legacy MBR, or you are unsure about your GPU/boot setup**: **Prefer the "Stock Defaults Preserved" `_DEF` companion build** (`*_DEF.ROM` / `*_DEF_8M.bin`, keeping stock CSM and factory defaults) to guarantee safe POST first, then adjust settings manually in BIOS as needed.
+
+If you encounter **no display / black screen at boot** or **GPU-Z reports Resizable BAR disabled**, check the two tables below before assuming a motherboard BIOS issue:
+
+#### 1. Which GPUs Do NOT Support Resizable BAR?
+
+> **Hard Prerequisites**: Resizable BAR requires **`CSM = Disabled`** + **`Above 4G Decoding = Enabled`** + **GPT pure-UEFI boot** + **GPU hardware & VBIOS support**. **If you manually enable CSM in BIOS, GPU-Z will always report `Resizable BAR: Disabled`** (click the `Resizable BAR` value in GPU-Z to inspect which requirement shows `No`).
+
+| Vendor | Typical Models & Notes | Status |
+| :--- | :--- | :--- |
+| **NVIDIA** | **RTX 20 series and all older GPUs** (Turing `RTX 20xx / GTX 16xx`, Pascal `GTX 10xx`, Maxwell `GTX 9xx`, etc.); **mining / compute cards** (such as **CMP 30HX / 40HX / 50HX**, `P106 / P104 / P102`, `Tesla P40 / M40`, etc.) — their VBIOS lacks ReBAR capability, so GPU-Z reports a BIOS/VBIOS limitation | ❌ Unsupported |
+| **NVIDIA** | **Early launch RTX 30 series cards** (certain early RTX 3060 Ti / 3070 / 3080 / 3090 units) require an official vendor VBIOS update; **RTX 3060 / 40 / 50 series** support ReBAR out of the box | ⚠️ VBIOS Update Needed |
+| **AMD** | **RX 6000 / 7000 / 9000 series (RDNA 2+)** have full native support; **RX 5000 series (RDNA 1)** requires recent drivers and VBIOS | ✅ Native Support |
+| **AMD** | **RX 400 / 500 series (Polaris, e.g. RX 580) & Vega** depend on vendor VBIOS (some retail cards work; many mining VBIOS mods do not); **R9 300 / HD 7000 and older** are unsupported | ⚠️ Card-Dependent / Unsupported |
+| **Intel** | **Arc A / B series** natively support ReBAR and rely heavily on it for performance | ✅ Strongly Recommended |
+
+#### 2. Which GPUs / Setups Often Boot to a Black Screen with CSM Disabled?
+
+| Scenario | Typical Examples | Cause | Recommended Action |
+| :--- | :--- | :--- | :--- |
+| **Legacy GPUs without UEFI GOP** | GTX 600 / early GTX 700 (e.g. GTX 650/660/760), early HD 7000 / R7 / R9 | Legacy-only VBIOS has no UEFI GOP output when CSM is disabled | Flash the **`_DEF` companion build** (stock defaults preserved), or enable `CSM Support` in the primary build (and disable `Above 4G Decoding` if needed), or flash a GOP-enabled VBIOS |
+| **Mining / Modded-VBIOS GPUs** | **CMP 30HX / 40HX / 50HX**, `P106 / P104`, RX 470/570/580/590 with mining/modded VBIOS | Missing, stripped, or broken UEFI GOP module (many compute/mining cards have no display outputs) | Flash the **`_DEF` companion build**, or enable `CSM Support` to POST, or pair with a UEFI GOP display card; note that enabling CSM automatically disables ReBAR |
+| **Mixed Dual-GPU (Display GPU + Compute Card)** | **AMD display GPU + CMP 40HX / P104 compute card** | If the compute card is in the primary PCIe x16 slot (initialized first), pure UEFI with CSM disabled may fail to find GOP output and boot to a black screen; once booted, GPU-Z showing **ReBAR `Enabled` on the AMD display GPU while the 40HX reports disabled due to BIOS** is normal | **Place the UEFI-GOP display GPU in the primary PCIe x16 slot and the 40HX/compute card in a secondary slot**; the 40HX warning is caused by the 40HX VBIOS itself lacking ReBAR, not a motherboard BIOS bug |
+| **Older NVIDIA DP Firmware** | GTX 700 / 900 / 10 series (Maxwell / Pascal) and a few early 20-series cards over **DisplayPort 1.3/1.4** | Black screen over DP with CSM disabled (no BIOS logo), while **HDMI works** | Boot via **HDMI**, run NVIDIA's official `DisplayPort Firmware Update Tool`, then switch back to DP |
+| **Legacy MBR OS Drive** | Windows installation migrated from Legacy BIOS + MBR | No UEFI boot entry exists when CSM is disabled | Flash the **`_DEF` companion build** to keep stock boot compatibility; or boot with CSM enabled, convert the disk losslessly using Windows `mbr2gpt`, then disable CSM |
+
+> **Tip**: In short, **flash the default primary build if your GPU supports UEFI; if your GPU lacks UEFI support or you are unsure of your hardware/boot setup, flash the "Stock Defaults Preserved" `_DEF` companion build (`*_DEF.ROM` / `*_DEF_8M.bin`) first and adjust settings manually in BIOS**. If you already flashed the primary build and get a black screen, try **switching to HDMI** (or moving the GOP display GPU to the primary slot in dual-GPU setups), or enable `CSM Support` in BIOS.
 
 ---
 

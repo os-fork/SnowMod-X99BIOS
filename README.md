@@ -83,7 +83,7 @@
 - 下载：[8MB 镜像][V3R-8M] · [16MB 镜像][V3R-16M] · [完整刷写套件（一键刷写）][V3R-KIT]
 - 基底：`TFV30JX.bin` + 移植官方 `TFV60` 的 `PciBus`；E5 v4 微码保留 `0x0B000038`
 - ReBAR：原生引擎，开机自动生效；`高级 → PCI 子系统设置` 内有独立开关，免 `ReBarState.exe`
-- 亮点：完整保留 V3.0 网卡 / NVMe / NCT5532D 风扇温度监控，并同步 V6.0 的 PCIe L1/ASPM 与内存稳定性默认项
+- 亮点：完整保留 V3.0 网卡 / NVMe / NCT5532D 风扇温度监控，已升级 **SnowMod v5**（`A134C001` v5 IA/CLR/SA 三路 `5–110 mV` 负压、默认 `[-]` 符号、IFR PL1/PL2 + PCU CSR `0x0A0040E8/EC` 同步、`PpmInitialize` 3 点防锁、解锁 `Form 0x3C0`/`CPU C State`，实机诊断 `TFV3RA134Dg = 0x000013BE`）并同步 V6.0 PCIe L1/ASPM 与内存稳定性默认项
 
 **Huananzhi-X99-TF-V3.0**（初版）— [`Huananzhi-X99-TF-V3.0/`](Huananzhi-X99-TF-V3.0/README.md)，镜像 `TFZH.ROM` / `TFZH_8M.bin`
 - 主板：华南金牌 X99-TF V3.0 主板
@@ -357,6 +357,38 @@
 > **X99主板批次兼容性说明（社区实践经验）**：按以往社区实机实践经验，华南金牌 **X99-TF V1.0 / V2.0 / V3.0** 属于同代兼容架构，**V1 / V2 主板均可刷入 V3.0（及基于 V3.0 的 `V3R`）BIOS**（强烈建议先备份原片并优先仅刷 8MB BIOS 区）；但 **V1 / V2 / V3 均严禁刷入后期 `V6.0` 的 BIOS**（`V6.0` 同样不能刷 V3 BIOS），硬件设计不同会导致无法点亮或外设失灵。同理华南ad3 V1 / V2通刷，但V3，v4只能刷专用版。具体区分请自行查询。
 
 > **风险提示**：刷写 BIOS 存在风险，请务必在刷写前备份原片并核对主板具体型号（16 MB SPI Flash）。在 X99-TF V3.0（含同代 V1/V2）主板上体验 **`V3R`** 时，请优先使用 [`FLASH_WINDOWS_V3R_BIOS_ONLY.bat`](Huananzhi-X99-TF-V3.0-ReBAR-Native/FLASH_WINDOWS_V3R_BIOS_ONLY.bat) 仅刷 8MB BIOS 区；其他型号同样推荐优先使用对应目录下的 `*_BIOS_ONLY.bat`。
+
+### 🖥️ 显卡 Resizable BAR 与纯 UEFI（默认关闭 CSM）兼容性说明
+
+> **版本选择建议**：
+> - **显卡确认支持 UEFI GOP（且系统为 GPT 纯 UEFI 引导）**：可直接刷入**默认主版本**（开箱即开启纯 UEFI + 原生 ReBAR + 优化甜点设置）；
+> - **显卡不支持 UEFI GOP（如老卡/矿卡）、系统为 MBR 传统引导，或不确定自己显卡/系统是否支持**：**优先刷入“保持原厂默认设置”的 `_DEF` 伴随版本**（`*_DEF.ROM` / `*_DEF_8M.bin`，保留原厂 CSM 等出厂默认配置），确保安全亮机进 BIOS 后再按需自行修改各项设置。
+
+如遇 **开机黑屏** 或 **GPU-Z 显示 ReBAR 关闭**，请先按以下两张表排查显卡与系统条件，**切勿误判为主板 BIOS 未生效**：
+
+#### 1. 哪些显卡不支持 Resizable BAR？
+
+> **硬性前提**：Resizable BAR 必须同时满足 **`CSM = 禁用`** + **`大于 4G 地址解码 = 启用`** + **GPT 分区纯 UEFI 引导** + **显卡硬件与 VBIOS 支持**。**只要在 BIOS 中手动打开了 CSM，GPU-Z 就必然显示 `Resizable BAR: Disabled`**（点开 GPU-Z 的 `Resizable BAR` 按钮可查看具体哪一项为 `No`）。
+
+| 品牌 | 典型型号与说明 | 支持情况 |
+| :--- | :--- | :--- |
+| **NVIDIA** | **RTX 20 系及更老全系**（Turing `RTX 20xx / GTX 16xx`、Pascal `GTX 10xx`、Maxwell `GTX 9xx` 等）；**矿卡 / 计算卡**（如 **CMP 30HX / 40HX / 50HX**、`P106 / P104 / P102`、`Tesla P40 / M40` 等）——此类显卡 VBIOS 本身无 ReBAR 能力，GPU-Z 会提示 BIOS/VBIOS 不支持，属显卡自身限制 | ❌ 不支持 |
+| **NVIDIA** | **RTX 30 系首发早期批次**（如部分早期 RTX 3060 Ti / 3070 / 3080 / 3090）需先刷卡厂官方新版支持 ReBAR 的 VBIOS；**RTX 3060 / 40 / 50 系**出厂原生支持 | ⚠️ 需升级 VBIOS |
+| **AMD** | **RX 6000 / 7000 / 9000 系（RDNA 2+）** 原生完整支持；**RX 5000 系（RDNA 1）** 需较新驱动与 VBIOS | ✅ 原生支持 |
+| **AMD** | **RX 400 / 500 系（Polaris，如 RX 580）与 Vega** 依赖具体卡厂 VBIOS（部分原厂卡可开，大量矿卡改版 VBIOS 不支持）；**R9 300 / HD 7000 及更老架构**不支持 | ⚠️ 视卡而定 / 不支持 |
+| **Intel** | **Arc A / B 系列（锐炫独显）** 原生支持且高度依赖 ReBAR，开启后性能提升显著 | ✅ 强烈推荐开启 |
+
+#### 2. 哪些显卡 / 环境在纯 UEFI（关闭 CSM）下容易开机黑屏？
+
+| 常见类型 | 典型例子 | 现象与原因 | 处理建议 |
+| :--- | :--- | :--- | :--- |
+| **无 UEFI GOP 的老显卡** | GTX 600 / 早期 GTX 700（如 GTX 650/660/760）、早期 HD 7000 / R7 / R9 | 仅含传统 Legacy VBIOS，关闭 CSM 后无 UEFI 显示输出 | 直接改刷 **`_DEF` 伴随版本**（保持原厂默认设置），或在主版本中开启 `CSM 兼容支持`（必要时关闭 `大于 4G 地址解码`）；也可给显卡刷入带 GOP 的 VBIOS |
+| **矿卡 / 魔改 VBIOS 卡** | **CMP 30HX / 40HX / 50HX**、`P106 / P104`、刷过挖矿/魔改 VBIOS 的 RX 470/570/580/590 或魔改显存卡 | VBIOS 缺少、精简或损坏了 UEFI GOP 模块（部分矿卡本身无显示输出接口） | 直接改刷 **`_DEF` 伴随版本**，或在主版本中手动开启 `CSM 兼容支持` 亮机，或搭配一张支持 UEFI GOP 的亮机卡；注意开启 CSM 后 ReBAR 会自动关闭 |
+| **双卡混插（亮机卡 + 算力卡）** | **AMD 亮机卡 + CMP 40HX / P104 等无头算力卡** | 若算力卡插在第一条主 PCIe x16 槽（优先初始化），纯 UEFI 关 CSM 下常找不到有效 GOP 输出导致黑屏；即使亮机，在 GPU-Z 中也表现为 **AMD 亮机卡 ReBAR 正常开启、40HX 提示 BIOS 原因关闭** | **将带 UEFI GOP 的 AMD/N 卡亮机卡插在第一条主 PCIe x16 槽，40HX 等算力卡插副槽**；仅单卡环境或副卡本身兼容时保持 CSM 禁用即可；40HX 提示 BIOS 原因属显卡自身 VBIOS 不支持 ReBAR，非主板故障 |
+| **DP 固件老旧的 N 卡** | GTX 700 / 900 / 10 系（Maxwell / Pascal）及极少数早期 20 系，使用 **DP 1.3/1.4 线** | 关 CSM 下 DP 口黑屏（看不到 BIOS Logo），但 **HDMI 口正常** | 先改插 **HDMI 线** 进系统，运行 NVIDIA 官方 `DisplayPort Firmware Update Tool` 升级显卡 DP 固件即可恢复 DP 亮机 |
+| **MBR 传统分区系统盘** | 旧机迁移过来的 Legacy + MBR 分区 Windows 系统 | 关 CSM 后找不到 UEFI 启动项，直接进 BIOS 或黑屏无引导 | 可直接刷入 **`_DEF` 伴随版本** 保持原厂引导兼容性；或先开启 CSM 进系统，使用 Windows 自带 `mbr2gpt` 无损转为 GPT 分区后再关闭 CSM |
+
+> **提示**：总结而言，**确认支持 UEFI 的显卡可刷默认主版本；不支持 UEFI 或不了解自身硬件/系统情况的玩家，优先刷入“保持原厂默认设置”的 `_DEF` 伴随版本（`*_DEF.ROM` / `*_DEF_8M.bin`）后再自行修改设置**。若已刷主版本遇到黑屏，请优先尝试 **更换 HDMI 线**（或双卡将 GOP 亮机卡插到首槽），或在可亮机状态下进 BIOS 手动开启 `CSM 兼容支持`。
 
 ---
 

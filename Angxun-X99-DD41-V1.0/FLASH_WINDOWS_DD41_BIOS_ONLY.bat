@@ -16,14 +16,33 @@ cls
 echo ====================================================================
 echo   昂迅 ANGXUN X99-DD41 V1.0 双路主板 - 刷写魔改 8MB BIOS 区（推荐）
 echo   ANGXUN X99-DD41 V1.0 Dual-Socket (X9D41005) - Flash Modded BIOS Region 8MB
-echo   镜像 Image: DD41ZH_8M.bin  保留原厂 IFD 与 ME
+echo   镜像 Image: DD41ZH_8M.bin / DD41ZH_DEF_8M.bin  保留原厂 IFD 与 ME
 echo   SnowMod-X99BIOS 系列 | github.com/snow930/SnowMod-X99BIOS
 echo ====================================================================
+
+echo [请选择刷写版本 / Select Firmware Variant]
+echo   [1] 甜点默认版 / Sweet-spot Defaults (DD41ZH_8M.bin)
+echo       默认关闭 CSM、开启 Above 4G/ReBAR 及鸡血/C-State/ASPM 调优（现代 UEFI 显卡推荐）
+echo   [2] 原版默认版 / Stock Defaults      (DD41ZH_DEF_8M.bin)
+echo       保持原厂默认设置（老显卡/无 GOP 兼容防黑屏，保留全部魔改功能与菜单解锁）
+echo.
+set "VARIANT="
+set /p "VARIANT=请输入选项编号 [1/2] (其他键退出): "
+if "%VARIANT%"=="1" (
+    set "TARGET_IMG=DD41ZH_8M.bin"
+) else if "%VARIANT%"=="2" (
+    set "TARGET_IMG=DD41ZH_DEF_8M.bin"
+) else (
+    echo 已取消或无效选项 / Cancelled or invalid selection.
+    goto :end
+)
+echo 已选择镜像 / Selected image: %TARGET_IMG%
+echo.
 echo.
 
 rem ---------- required files ----------
 set "MISSING="
-for %%F in (DD41ZH_8M.bin fptw64.exe fparts.txt idrvdll32e.DLL pmxdll32e.DLL) do if not exist "%%F" (
+for %%F in (%TARGET_IMG% fptw64.exe fparts.txt idrvdll32e.DLL pmxdll32e.DLL) do if not exist "%%F" (
     echo [错误 ERROR] 缺少必要文件 / Missing required file: %%F
     set "MISSING=1"
 )
@@ -73,9 +92,9 @@ echo 备份校验通过 8,388,608 字节 / Backup verified: BACKUP_BIOS_PRE_DD41
 
 rem ---------- flash ----------
 echo.
-echo [2/3] 正在刷入 DD41ZH_8M.bin / Writing DD41ZH_8M.bin to BIOS region...
+echo [2/3] 正在刷入 %TARGET_IMG% / Writing %TARGET_IMG% to BIOS region...
 echo 当 FPT 询问继续时请按 Y / Press Y when FPT asks to continue.
-fptw64.exe -f DD41ZH_8M.bin -bios
+fptw64.exe -f %TARGET_IMG% -bios
 if errorlevel 1 goto :flash_fail
 
 rem ---------- verify ----------
@@ -84,7 +103,7 @@ echo [3/3] 正在回读校验写入完整性 / Verifying flashed BIOS region...
 if exist VERIFY_TMP_8M.BIN del /f /q VERIFY_TMP_8M.BIN
 fptw64.exe -d VERIFY_TMP_8M.BIN -bios >nul
 if errorlevel 1 goto :verify_fail
-fc /b DD41ZH_8M.bin VERIFY_TMP_8M.BIN >nul 2>&1
+fc /b %TARGET_IMG% VERIFY_TMP_8M.BIN >nul 2>&1
 if errorlevel 1 goto :verify_fail
 del /f /q VERIFY_TMP_8M.BIN >nul 2>&1
 

@@ -12,8 +12,27 @@ cls
 echo ====================================================================
 echo  科脑 X99D4M4 (X99M4004) - 整片刷写魔改版（16MB FD+ME+BIOS）
 echo  KOENAO X99D4M4 (X99M4004) - Full 16MB Flash (Stock IFD/ME + Modded BIOS)
-echo  刷写镜像 / Image: D4M4ZH.ROM （前 8MB 与原厂底包一致，后 8MB 为魔改 BIOS）
+echo  刷写镜像 / Image: D4M4ZH.ROM / D4M4ZH_DEF.ROM （前 8MB 与原厂底包一致，后 8MB 为魔改 BIOS）
 echo ====================================================================
+
+echo [请选择刷写版本 / Select Firmware Variant]
+echo   [1] 甜点默认版 / Sweet-spot Defaults (D4M4ZH.ROM)
+echo       默认关闭 CSM、开启 Above 4G/ReBAR 及鸡血/C-State/ASPM 调优（现代 UEFI 显卡推荐）
+echo   [2] 原版默认版 / Stock Defaults      (D4M4ZH_DEF.ROM)
+echo       保持原厂默认设置（老显卡/无 GOP 兼容防黑屏，保留全部魔改功能与菜单解锁）
+echo.
+set "VARIANT="
+set /p "VARIANT=请输入选项编号 [1/2] (其他键退出): "
+if "%VARIANT%"=="1" (
+    set "TARGET_IMG=D4M4ZH.ROM"
+) else if "%VARIANT%"=="2" (
+    set "TARGET_IMG=D4M4ZH_DEF.ROM"
+) else (
+    echo 已取消或无效选项 / Cancelled or invalid selection.
+    goto end
+)
+echo 已选择镜像 / Selected image: %TARGET_IMG%
+echo.
 echo.
 echo 建议优先使用 FLASH_WINDOWS_D4M4_BIOS_ONLY.bat 仅刷 8MB BIOS 区。
 echo 本脚本适用于需要完整写入 16MB 镜像的场景。
@@ -21,8 +40,8 @@ echo.
 echo [警告 / WARNING] 刷写期间切勿断电或重启，建议接入稳定电源/UPS！
 echo.
 pause
-if not exist D4M4ZH.ROM (
-  echo [错误 / ERROR] 当前目录未找到 D4M4ZH.ROM！
+if not exist %TARGET_IMG% (
+  echo [错误 / ERROR] 当前目录未找到 %TARGET_IMG%！
   pause
   goto end
 )
@@ -35,9 +54,9 @@ if not exist BACKUP_PRE_D4M4.BIN goto backup_fail
 echo.
 echo 备份完成 / Backup done: BACKUP_PRE_D4M4.BIN
 echo.
-echo [2/2] 正在刷入 D4M4ZH.ROM / Writing D4M4ZH.ROM...
+echo [2/2] 正在刷入 %TARGET_IMG% / Writing %TARGET_IMG%...
 echo 当 FPT 询问是否继续时，请按 Y / When FPT asks to continue, press Y.
-fptw64.exe -f D4M4ZH.ROM
+fptw64.exe -f %TARGET_IMG%
 if errorlevel 1 goto flash_fail
 echo.
 echo ====================================================================

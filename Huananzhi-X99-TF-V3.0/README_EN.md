@@ -8,6 +8,9 @@ Integrates a **menu-driven Haswell-EP (`0x306F2`) All-Core Turbo engine**, **Chi
 > **Flashing a modified BIOS carries risk.** Always verify your board model (`X99-TF V3.0 JX`, 16 MB SPI flash) and keep a full 16 MB backup.  
 > **Community Feedback**: Bilibili commenters reported that **HUANANZHI X99-8M** works normally with this BIOS (cross-flashing carries extra risk — always back up your stock SPI flash first and consider flashing the 8 MB BIOS region only).
 
+
+> **Stock-Defaults Variant (`TFZH_DEF_8M.bin` / `TFZH_DEF.ROM`)**: Keeps 100% of modded features (bilingual UI + SimSun 16px font, `A134C001` turbo/undervolt, `0x306F2` microcode cleanup, native ReBAR, hidden menu unlocks) while **restoring all 4 default storages to stock `bak/` defaults** (CSM Enabled, Above 4G/ReBAR Disabled, etc.). Use this if an older GPU without UEFI GOP fails to display with CSM disabled. Both Windows and DOS flash scripts offer interactive variant selection.
+
 ---
 
 ## Real-Hardware Screenshots
@@ -49,12 +52,16 @@ Integrates a **menu-driven Haswell-EP (`0x306F2`) All-Core Turbo engine**, **Chi
 | File | Size (Bytes) | MD5 |
 |---|---:|---|
 | **`TFZH.ROM`** | 16,777,216 | `bfda87ca88a8f2bfe22ef8b454990b5b` |
+| **`TFZH_DEF.ROM`** | 16,777,216 | `b122e94da151dda88cccb36138896625` |
 | **`TFZH_8M.bin`** | 8,388,608 | `41538dc7688430985ce194a15798979b` |
+| **`TFZH_DEF_8M.bin`** | 8,388,608 | `414330df1fd92a5550525612ff50ff86` |
 | `bak/TFV30JX.bin` | 16,777,216 | `e874c4531a47c5202b715ea670d763e2` |
 | `bak/TFV30JX_ZH-BILINGUAL-TURBO-VOLT-CLR-REBAR-CSMOFF-4GON-C2-C6OFF.rom` | 16,777,216 | `20a7af3eff4775b64788c8e448e4d8a0` |
 
 - `TFZH.ROM` SHA-256: `caa5645263f59b6719a0e71a2b379bf6c8bf5e7763656d7bffab67dd3cfe71c9`
 - `TFZH_8M.bin` SHA-256: `fe3958f0aab7b977b05c35952c0d8016bebbfff7f348b67c647011c30ceca3d0`
+- `TFZH_DEF_8M.bin` SHA-256: `9bc4dab23f2e1a19c7e2e3db4c64ca9e756ddf20496e9fd8bed8322e14567166`
+- `TFZH_DEF.ROM` SHA-256: `7a12a60b462d047b577bee9254fed49a42d6400cdd1e8496895cf618026722c7`
 
 ---
 

@@ -2,8 +2,26 @@
 cls
 echo ============================================================
 echo  ANGXUN X99-DD41 V1.0 Dual-Socket (X9D41005) - FLASH (no backup)
-echo  Image: DD41ZH.ROM
+echo  Image: DD41ZH.ROM / DD41ZH_DEF.ROM
 echo ============================================================
+
+echo Select Firmware Variant:
+echo   [1] Sweet-spot Defaults (DD41ZH.ROM) - CSM Off, Above 4G/ReBAR On
+echo   [2] Stock Defaults      (DD41ZH_DEF.ROM) - Legacy GPU / No-GOP Compatible
+echo.
+choice /C:12
+if errorlevel 2 goto sel_2
+if errorlevel 1 goto sel_1
+goto end
+:sel_1
+set TARGET_IMG=DD41ZH.ROM
+goto sel_done
+:sel_2
+set TARGET_IMG=DD41ZH_DEF.ROM
+:sel_done
+if not exist %TARGET_IMG% goto img_missing
+echo Selected image: %TARGET_IMG%
+echo.
 echo.
 echo WARNING: This script does NOT make a backup.
 echo Only use it if you already have a full 16MB backup.
@@ -11,7 +29,14 @@ echo.
 echo Do NOT power off during the write.
 echo.
 pause
-echo Writing DD41ZH.ROM...
+echo Writing %TARGET_IMG%...
 echo When FPT asks to continue, press Y.
-fpt -f DD41ZH.ROM
+fpt -f %TARGET_IMG%
 pause
+goto end
+:img_missing
+echo.
+echo [ERROR] Missing image file: %TARGET_IMG%
+pause
+goto end
+:end

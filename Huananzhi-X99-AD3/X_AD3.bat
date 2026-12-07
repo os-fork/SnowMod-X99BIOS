@@ -2,12 +2,30 @@
 cls
 echo ============================================================
 echo  HUANANZHI X99-AD3 (V1/V2/V4.4, X9AD3008) - BIOS FLASH (DOS/FPT)
-echo  Image: AD3ZH.ROM
+echo  Image: AD3ZH.ROM / AD3ZH_DEF.ROM
 echo ============================================================
+
+echo Select Firmware Variant:
+echo   [1] Sweet-spot Defaults (AD3ZH.ROM) - CSM Off, Above 4G/ReBAR On
+echo   [2] Stock Defaults      (AD3ZH_DEF.ROM) - Legacy GPU / No-GOP Compatible
+echo.
+choice /C:12
+if errorlevel 2 goto sel_2
+if errorlevel 1 goto sel_1
+goto end
+:sel_1
+set TARGET_IMG=AD3ZH.ROM
+goto sel_done
+:sel_2
+set TARGET_IMG=AD3ZH_DEF.ROM
+:sel_done
+if not exist %TARGET_IMG% goto img_missing
+echo Selected image: %TARGET_IMG%
+echo.
 echo.
 echo This will:
 echo   1. Back up the current SPI flash to BACKUP.BIN
-echo   2. Write AD3ZH.ROM to the SPI flash
+echo   2. Write %TARGET_IMG% to the SPI flash
 echo.
 echo Do NOT power off during the write.
 echo.
@@ -22,9 +40,9 @@ echo.
 echo Backup done: BACKUP.BIN
 echo Copy it to another computer before continuing if possible.
 echo.
-echo [2/2] Writing AD3ZH.ROM...
+echo [2/2] Writing %TARGET_IMG%...
 echo When FPT asks to continue, press Y.
-fpt -f AD3ZH.ROM
+fpt -f %TARGET_IMG%
 if errorlevel 1 goto flash_fail
 echo.
 echo ============================================================
@@ -44,4 +62,9 @@ echo.
 echo FLASH FAILED. Do not power off immediately.
 echo Note the error above and use a hardware programmer if needed.
 pause
+:img_missing
+echo.
+echo [ERROR] Missing image file: %TARGET_IMG%
+pause
+goto end
 :end

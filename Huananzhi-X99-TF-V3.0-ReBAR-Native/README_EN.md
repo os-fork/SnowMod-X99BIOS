@@ -10,7 +10,7 @@
 
 > [!WARNING]
 > **Mind the offset sign: `Offset Prefix` must be `-` (negative); positive values do nothing**  
-> `Core Voltage Offset` / `CLR Voltage Offset` are processed as **negative offsets only** (`-20 ~ -110 mV`, `5 mV` steps). Selecting `+` raises no error, but the engine ignores positive values, so **no undervolt is applied at all** — easily mistaken for "the offset is not working".
+> Now upgraded to **SnowMod v5**: IA / CLR / SA `Offset Prefix` **defaults to `[-]`** (`5–110 mV`, `5 mV` steps; positive `+` values are ignored by the engine so no undervolt is applied).
 
 **`V3R`** builds directly on top of the hardware-proven [Huananzhi-X99-TF-V3.0/](../Huananzhi-X99-TF-V3.0/README_EN.md) modded BIOS: it keeps V3.0's rock-solid LAN, NVMe, and NCT5532D Super I/O fan/temperature stack completely intact, while transplanting **V6.0's Native Resizable BAR `PciBus` engine** and **PCIe/memory stability defaults**, and removing the external `ReBarDxe` module so **`ReBarState.exe` is no longer needed even after clearing CMOS**.
 
@@ -19,6 +19,9 @@
 > - **Verify PCB Revision**: Built on `TFV30JX` and hardware-verified on `X99-TF V3.0`. Per established community practice, legacy `X99-TF V1` and `V2` boards can also flash V3-series BIOS images (including `V3R`), whereas **none of V1 / V2 / V3 can flash `V6.0` BIOS**. Flashing even the 8 MB `-bios` region onto a newer `V6.0` board or a different X99 model can cause LAN/sensor loss or a no-POST brick due to VRM PWM, clock generator, or IFD layout differences.
 > - **Clear CMOS After Cross-Version Flashing**: If upgrading from an older modded BIOS (especially legacy builds with external `ReBarDxe`), you **must** clear CMOS or press `F9` (`Load Optimized Defaults`) in BIOS after flashing to purge stale NVRAM variables, or Native ReBAR and voltage offsets may misbehave.
 > - **Prefer 8 MB Region Flash**: Use [`FLASH_WINDOWS_V3R_BIOS_ONLY.bat`](FLASH_WINDOWS_V3R_BIOS_ONLY.bat) (includes SMBIOS board pre-check, 8 MB partition size guard, and read-back verification). To roll back to classic V3.0 at any time, run `..\Huananzhi-X99-TF-V3.0\FLASH_WINDOWS_BIOS_ONLY.bat`.
+
+
+> **Stock-Defaults Variant (`TFZH_V3R_DEF_8M.bin` / `TFZH_V3R_DEF.ROM`)**: Keeps 100% of modded features (bilingual UI + SimSun 16px font, `A134C001` turbo/undervolt, `0x306F2` microcode cleanup, native ReBAR, hidden menu unlocks) while **restoring all 4 default storages to stock `bak/` defaults** (CSM Enabled, Above 4G/ReBAR Disabled, etc.). Use this if an older GPU without UEFI GOP fails to display with CSM disabled. Both Windows and DOS flash scripts offer interactive variant selection.
 
 ---
 
@@ -47,7 +50,7 @@ All 8 shots below were taken on a real **HUANANZHI X99-TF V3.0** running the **`
    - Identical V3.0 IFD + ME (`0x000000..0x7FFFFF`) and `FV_BB` (`0xD90000..0x1000000`);
    - Keeps **2021/04/30 Realtek UEFI UNDI (`8D59EBC8`)** (boots cleanly with Ethernet cable plugged in + Above 4G + ReBAR + CSM Off);
    - Keeps **`NCT5532D` Super I/O telemetry** (`NCT5532DPeiInit` / `SioDxeInit` / `SBPEI`, full temperature & FanControl PWM support);
-   - Keeps full **NVMe stack** (`Nvme` + `NvmeSmm` + `NvmeDynamicSetup`), newer E5 v4 microcode (`0x406F1 rev 0x0B000038`), `A134C001` dynamic turbo + IA/CLR undervolt, and the bilingual UI + `SimSun 16px` font (0 missing glyphs).
+   - Keeps full **NVMe stack** (`Nvme` + `NvmeSmm` + `NvmeDynamicSetup`), newer E5 v4 microcode (`0x406F1 rev 0x0B000038`), **SnowMod v5 `A134C001`** (IA/CLR/SA 3-domain `5–110 mV` undervolt with `[-]` default prefix, IFR PL1/PL2 priority + `220W/250W` fallback + PCU CSR `0x0A0040E8/EC` sync + `PpmInitialize` 3-site bypass + `Form 0x3C0`/`CPU C State` unlocked; `SnowModBrandDxe` updated to `SnowMod-TF-V3R-v5`), and the bilingual UI + `SimSun 16px` font (0 missing glyphs).
 2. **Transplanted V6.0 Native Resizable BAR (`PciBus` `3C1DE39F`) + Dedicated BIOS Switch**:
    - Extracted from stock `TFV60.bin` and relocated to V3.0's `IntelSetup` (`6091 B`) and `Setup` (`83 B`) layouts;
    - **New independent BIOS switch `显存智取支持 (ReBAR)` / `Re-Size BAR Support`** under `Advanced → PCI Subsystem Settings`, placed directly below `大于 4G 地址解码` (`Above 4G Decoding`), default `Enabled`, stored at `Setup+0x20`. ReBAR only takes effect when `Above 4G Decoding` is also enabled;
@@ -88,7 +91,7 @@ All 8 shots below were taken on a real **HUANANZHI X99-TF V3.0** running the **`
 
 ---
 
-> ✅ **Hardware-verified**: flashed and validated on a real HUANANZHI X99-TF V3.0 board — **Resizable BAR is enabled automatically at boot** with no `ReBarState.exe` required; V3.0 UNDI LAN, NVMe, and NCT5532D fan/temperature telemetry all work normally.
+> ✅ **Hardware-verified**: flashed and validated on a real HUANANZHI X99-TF V3.0 board — **Resizable BAR is enabled automatically at boot** with no `ReBarState.exe` required; V3.0 UNDI LAN, NVMe, and NCT5532D fan/temperature telemetry all work normally. **SnowMod v5** verified in Windows with diagnostic `TFV3RA134Dg = 0x000013BE` (IA/CLR/SA undervolt, `MSR 0x610` + PCU CSR `0x0A0040E8/EC` sync, all-core turbo, and `OC_LOCK` all active with no lock bit set).
 
 ---
 
@@ -96,11 +99,15 @@ All 8 shots below were taken on a real **HUANANZHI X99-TF V3.0** running the **`
 
 | File | Size (Bytes) | MD5 |
 |---|---:|---|
-| **`TFZH_V3R.ROM`** | 16,777,216 | `0711d05393e366f1b1ae8038b291a9ec` |
-| **`TFZH_V3R_8M.bin`** | 8,388,608 | `ed3c80b101763f6c1dc0860d80b9be51` |
+| **`TFZH_V3R.ROM`** | 16,777,216 | `087671e23c5f72f8f7338520010a9336` |
+| **`TFZH_V3R_DEF.ROM`** | 16,777,216 | `75a754628949dcf191edf2869d0d2411` |
+| **`TFZH_V3R_8M.bin`** | 8,388,608 | `58e67e72185d80f7a5b6b31729b067c8` |
+| **`TFZH_V3R_DEF_8M.bin`** | 8,388,608 | `7023e41c364366ec573e3a6bad99647f` |
 
-- `TFZH_V3R.ROM` SHA-256: `e164da745b9d7fadb74d561587f2f55e1ad1d1c51a44c2e882b0d9eebd11bf47`
-- `TFZH_V3R_8M.bin` SHA-256: `7c2537336731ef3a335901bc0048f52e8730c5a8f8384f0ed0eca27c072cc2d6`
+- `TFZH_V3R.ROM` SHA-256: `eb580521f03e785dfa7e9bc20fcef43a577109f82a23b9ab9ab31e8bdab399a3`
+- `TFZH_V3R_8M.bin` SHA-256: `39eb0bdef0e310c21fe34c25012b8b9e43a41b37b93a5bafb9c4e6673eb97083`
+- `TFZH_V3R_DEF_8M.bin` SHA-256: `f0202458026e7674567c2137c1f870c5d11fe1b9df2b4e9297990e4e371aa85a`
+- `TFZH_V3R_DEF.ROM` SHA-256: `ae44a80837dca39f07d85cdf72bcbc1e8c5b0384f3cc2b61bb22997ba00d42b5`
 
 ---
 
