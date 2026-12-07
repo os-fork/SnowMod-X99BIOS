@@ -32,6 +32,7 @@
 All version labels in this repository (`V3.0` / `V3R` / …) refer to **this repository's modded builds**, not factory vendor revisions:
 
 * **Firmware images**: `<BoardCode>ZH[_Ver].ROM` (full 16MB) and `<BoardCode>ZH[_Ver]_8M.bin` (8MB BIOS region only, recommended), e.g., `TFZH_V3R.ROM` / `TFZH_V3R_8M.bin`.
+  * **Stock-Defaults Variant (`*_DEF.ROM` / `*_DEF_8M.bin`)**: All 26 boards (27 firmware sets) also ship a companion **`_DEF`** variant — preserving 100% of modded features (bilingual UI + SimSun 16px font, `A134C001`/dual-socket undervolt, `0x306F2` microcode cleanup, native ReBAR, hidden menu unlocks) while **restoring all 4 default storages to stock defaults** (CSM Enabled, Above 4G/ReBAR Disabled, etc.) for **legacy GPUs without UEFI GOP** that fail to display when CSM is disabled. Both Windows and DOS flash scripts provide interactive variant selection.
 * **Flash kits**: `X99-<Model>-flash-kit.zip` (`*_BIOS_ONLY.bat` flashes the 8MB BIOS region; `*_FULL.bat` / `FLASH_WINDOWS.bat` flashes full 16MB).
 * **ReBAR modes**:
   * **Native (no tool)**: Native `PciBus` engine, automatically active when `Above 4G Decoding` is enabled.
@@ -40,7 +41,7 @@ All version labels in this repository (`V3.0` / `V3R` / …) refer to **this rep
 
 ---
 
-### 📋 Supported Motherboards (7 Brands / 24 Models / 26 Builds)
+### 📋 Supported Motherboards (8 Brands / 25 Models / 27 Builds)
 
 | Brand | Motherboard & Notes (click for details) | ReBAR | Status | Download |
 | :--- | :--- | :--- | :--- | :--- |
@@ -70,6 +71,7 @@ All version labels in this repository (`V3.0` / `V3R` / …) refer to **this rep
 | **HSGM** | [**X99-PF7**](HSGM-X99-PF7/README.md) | Native (no tool) / ReBarDxe | ✅ Community-tested | [Flash Kit][PF7-KIT] |
 | **KINGBOX** | [**X99 Ultra D4** (`X9UD4001` · 8MB BIOS Region only)](Kingbox-X99-Ultra-D4/README.md) | Native (no tool) | ⚠️ Untested | [Flash Kit][KBUD4-KIT] |
 | | [**X99 D3** (`X9UD3001` · 8MB BIOS Region only)](Kingbox-X99-D3/README.md) | Native (no tool) | ⚠️ Untested | [Flash Kit][KBD3-KIT] |
+| **SOYO** | [**SY-X99E-D3** (`X9P31003`)](Soyo-X99E-D3/README.md) | Native (no tool) | ⚠️ Untested | [Flash Kit][X99ED3-KIT] |
 
 > **Test status legend**: `Hardware-verified` = flashed and validated by the author on real hardware; `Community-tested` = confirmed by Bilibili / community members on real hardware; `Untested` = no hardware feedback yet.
 
@@ -258,6 +260,13 @@ All version labels in this repository (`V3.0` / `V3R` / …) refer to **this rep
 - ReBAR: stock native `PciBus` enabled out-of-the-box (no `ReBarState.exe`)
 - Highlights: full bilingual UI + SimSun 16px bitmap font (913 glyphs, 0 missing) + `A134C001` v5 (`IntelSetup=0x17EC`, 3-rail `[-]` undervolt + PCU CSR + 3 `PpmInitialize` patches) + `OverClocking` SuppressIf/GrayOutIf unlocked + reverse `Overclocking Lock = 1` + 3-layer SnowMod branding (`1920×1080 24bpp` re-rendered logo)
 
+**Soyo-X99E-D3** — [`Soyo-X99E-D3/`](Soyo-X99E-D3/README.md), images `X99ED3ZH.ROM` / `X99ED3ZH_8M.bin`
+- Board: SOYO SY-X99E-D3 (`X9P31003`)
+- Download: [8MB image][X99ED3-8M] · [16MB image][X99ED3-16M] · [Flash Kit][X99ED3-KIT] (⚠️ untested on real hardware)
+- Base: stock `x9p31003-soyo.bin` (2025-03-26, SMBIOS `SOYO / X99E-D3`); `0x306F2` removed with `FIT`/`MPDT` preserved, E5 v4 `0x406F1 rev 0x0B000038` preserved
+- ReBAR: stock native `PciBus` (`Above 4G` + `Re-Size BAR` both enabled out-of-the-box, no `ReBarState.exe`)
+- Highlights: full bilingual UI + SimSun 16px bitmap font (907 glyphs, 0 missing) + `A134C001` v5 (`IntelSetup=0x17CB`, 3-rail `[-]` undervolt + PCU CSR + 3 `PpmInitialize` patches) + hidden OC/Memory/RAPL menus unlocked + reverse `Overclocking Lock = 1` + 4-store defaults synced (incl. `_DEF` variant) + 3-layer SnowMod branding (`1920×1080 8bpp` grayscale logo)
+
 </details>
 
 <!-- Release download links -->
@@ -337,6 +346,9 @@ All version labels in this repository (`V3.0` / `V3R` / …) refer to **this rep
 [KBUD4-KIT]: https://github.com/snow930/SnowMod-X99BIOS/releases/download/Kingbox-X99-Ultra-D4/Kingbox-X99-Ultra-D4-flash-kit.zip
 [KBD3-8M]: https://github.com/snow930/SnowMod-X99BIOS/releases/download/Kingbox-X99-D3/KBD3ZH_8M.bin
 [KBD3-KIT]: https://github.com/snow930/SnowMod-X99BIOS/releases/download/Kingbox-X99-D3/Kingbox-X99-D3-flash-kit.zip
+[X99ED3-8M]: https://github.com/snow930/SnowMod-X99BIOS/releases/download/Soyo-X99E-D3/X99ED3ZH_8M.bin
+[X99ED3-16M]: https://github.com/snow930/SnowMod-X99BIOS/releases/download/Soyo-X99E-D3/X99ED3ZH.ROM
+[X99ED3-KIT]: https://github.com/snow930/SnowMod-X99BIOS/releases/download/Soyo-X99E-D3/Soyo-X99E-D3-flash-kit.zip
 
 ---
 

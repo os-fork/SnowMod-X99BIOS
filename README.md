@@ -32,6 +32,7 @@
 本仓库所有 `V3.0` / `V3R` 等版本号均指**本仓库魔改版**，并非主板厂商原厂版本号：
 
 * **固件镜像**：`<主板代号>ZH[_版本].ROM`（16MB 整片固件）与 `<主板代号>ZH[_版本]_8M.bin`（8MB 纯 BIOS 区，推荐优先刷写），例如 `TFZH_V3R.ROM` / `TFZH_V3R_8M.bin`。
+  * **原版默认版（`*_DEF.ROM` / `*_DEF_8M.bin`）**：仓库全部 26 款主板（27 套固件）均额外提供 **`_DEF`** 伴随版——完整保留双语字库、`A134C001`/双路调压、微码精简、原生 ReBAR 与隐藏菜单解锁等全部魔改功能，同时**将四重默认存储全量恢复为原厂默认设置**（默认开启 CSM、关闭 Above 4G/ReBAR 等），专为**关闭 CSM 后无法显示的老显卡 / 无 GOP 显卡**提供开箱兼容。运行任意 `FLASH_WINDOWS_*.bat` 或 DOS `X_*.bat` 均可交互选择甜点默认版或原版默认版。
 * **一键刷写套件**：`X99-<型号>-flash-kit.zip`（`*_BIOS_ONLY.bat` 仅刷 8MB BIOS 区；`*_FULL.bat` / `FLASH_WINDOWS.bat` 整片 16MB 刷写）。
 * **ReBAR 方案**：
   * **原生（免工具）**：原生 `PciBus` 引擎，联动 `Above 4G Decoding` 开机自动生效。
@@ -40,7 +41,7 @@
 
 ---
 
-### 📋 支持主板一览（共 7 品牌 / 24 款主板 / 26 套方案）
+### 📋 支持主板一览（共 8 品牌 / 25 款主板 / 27 套方案）
 
 | 品牌 | 主板型号与说明（点击查看详情） | ReBAR 方案 | 验证状态 | 下载 |
 | :--- | :--- | :--- | :--- | :--- |
@@ -70,6 +71,7 @@
 | **火神革命**<br>(HSGM) | [**X99-PF7**](HSGM-X99-PF7/README.md) | 原生（免工具）/ ReBarDxe 双版 | ✅ 社区已实测 | [刷写套件][PF7-KIT] |
 | **黑金刚**<br>(KINGBOX) | [**X99 Ultra D4**（`X9UD4001` · 仅 8MB BIOS 区）](Kingbox-X99-Ultra-D4/README.md) | 原生（免工具） | ⚠️ 未实机测试 | [刷写套件][KBUD4-KIT] |
 | | [**X99 D3**（`X9UD3001` · 仅 8MB BIOS 区）](Kingbox-X99-D3/README.md) | 原生（免工具） | ⚠️ 未实机测试 | [刷写套件][KBD3-KIT] |
+| **梅捷**<br>(SOYO) | [**SY-X99E-D3**（`X9P31003`）](Soyo-X99E-D3/README.md) | 原生（免工具） | ⚠️ 未实机测试 | [刷写套件][X99ED3-KIT] |
 
 > **验证状态说明**：`已实机验证` = 作者本人实机刷写验证；`社区已实测` = B站网友 / 群友实机反馈通过；`未实机测试` = 暂无实机反馈。
 
@@ -258,6 +260,13 @@
 - ReBAR：原厂原生 `PciBus` 开箱默认启用（免 `ReBarState.exe`）
 - 亮点：全量双语 + SimSun 16px 点阵 0 缺字（913 字形）+ `A134C001` v5（`IntelSetup=0x17EC`，三路 `[-]` 负压 + PCU CSR + `PpmInitialize` 3 补丁）+ 解锁 `OverClocking` 双门防灰显 + 反向 `Overclocking Lock = 1` + SnowMod 三层品牌印记（重渲染 `1920×1080 24bpp` Logo）
 
+**Soyo-X99E-D3** — [`Soyo-X99E-D3/`](Soyo-X99E-D3/README.md)，镜像 `X99ED3ZH.ROM` / `X99ED3ZH_8M.bin`
+- 主板：梅捷 SOYO SY-X99E-D3（`X9P31003`）
+- 下载：[8MB 镜像][X99ED3-8M] · [16MB 镜像][X99ED3-16M] · [完整刷写套件（一键刷写）][X99ED3-KIT]（⚠️ 暂未实机测试）
+- 基底：原厂 `x9p31003-soyo.bin`（2025-03-26，SMBIOS `SOYO / X99E-D3`）；移除 `0x306F2` 并维护 `FIT`/`MPDT`，E5 v4 微码保留 `0x0B000038`
+- ReBAR：原厂原生 `PciBus`（`Above 4G` + `Re-Size BAR` 双开关开箱启用，免 `ReBarState.exe`）
+- 亮点：全量双语 + SimSun 16px 点阵 0 缺字（907 字形）+ `A134C001` v5（`IntelSetup=0x17CB`，三路 `[-]` 负压 + PCU CSR + `PpmInitialize` 3 补丁）+ 解锁隐藏超频/内存/RAPL 菜单 + 反向 `Overclocking Lock = 1` + 四重默认同步（含 `_DEF` 伴随版）+ SnowMod 三层品牌印记（`1920×1080 8bpp` 灰度 Logo）
+
 </details>
 
 <!-- Release 下载链接 -->
@@ -337,6 +346,9 @@
 [KBUD4-KIT]: https://github.com/snow930/SnowMod-X99BIOS/releases/download/Kingbox-X99-Ultra-D4/Kingbox-X99-Ultra-D4-flash-kit.zip
 [KBD3-8M]: https://github.com/snow930/SnowMod-X99BIOS/releases/download/Kingbox-X99-D3/KBD3ZH_8M.bin
 [KBD3-KIT]: https://github.com/snow930/SnowMod-X99BIOS/releases/download/Kingbox-X99-D3/Kingbox-X99-D3-flash-kit.zip
+[X99ED3-8M]: https://github.com/snow930/SnowMod-X99BIOS/releases/download/Soyo-X99E-D3/X99ED3ZH_8M.bin
+[X99ED3-16M]: https://github.com/snow930/SnowMod-X99BIOS/releases/download/Soyo-X99E-D3/X99ED3ZH.ROM
+[X99ED3-KIT]: https://github.com/snow930/SnowMod-X99BIOS/releases/download/Soyo-X99E-D3/Soyo-X99E-D3-flash-kit.zip
 
 ---
 

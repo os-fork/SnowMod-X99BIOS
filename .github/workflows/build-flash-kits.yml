@@ -70,3 +70,4 @@ jobs:
           package_and_upload "X99-F8-V5.0" "Huananzhi-X99-F8-V5.0" "X99-F8-V5.0-flash-kit.zip"
           package_and_upload "Kingbox-X99-Ultra-D4" "Kingbox-X99-Ultra-D4" "Kingbox-X99-Ultra-D4-flash-kit.zip"
           package_and_upload "Kingbox-X99-D3" "Kingbox-X99-D3" "Kingbox-X99-D3-flash-kit.zip"
+          package_and_upload "Soyo-X99E-D3" "Soyo-X99E-D3" "Soyo-X99E-D3-flash-kit.zip"
