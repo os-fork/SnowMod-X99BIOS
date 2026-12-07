@@ -1,14 +1,95 @@
-# 昂迅 X99-DD41 V1.0 双路（`X9D41005`）双语全动态鸡血 + IA/CLR/SA 三路负压 + 原生 ReBAR 刷写套件
+# 昂迅 X99-DD41 V1.0 双路（定制版 BIOS）
 
-> ⚠️ **未实机测试（NOT hardware-validated）**：本版本由仓库现有 SnowMod v5 体系按 `X9D41005.bin` 实测结构完整重建，所有容器/PE/IFR/字库校验均已通过，但**尚未在真实 X99-DD41 V1.0 主板上刷写验证**。首次刷写请务必先备份原片（脚本会自动生成 `BACKUP_BIOS_PRE_DD41.BIN`），并优先仅刷 8 MB BIOS 区。
+> **适用主板**：昂迅 X99-DD41 V1.0 双路（16 MB SPI Flash） ｜ **验证状态**：⚠️ 暂未实机测试
+> **快速入口**：[📥 下载一键刷写套件](https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-DD41-V1.0/X99-DD41-flash-kit.zip)
 
-基于昂迅官网 **X99-DD41 V1.0** 原厂套件（`X99DD41V1.0_005_2024-6-2`，`EFI\ROM\X9D41005.bin`，`$FID = X9D41005`，SMBIOS `INTEL / X99-DD41 / V1.0 / MB-202406022024`，BIOS 日期 `06/02/2024`）深度定制，完整保留原厂 IFD/ME、SMBIOS/DMI、TPM 1.2/2.0 协议栈与内存/PCIe 原厂调校参数。
-
-> **刷写有风险，请务必在刷写前确认主板型号为 X99-DD41 V1.0（16 MB SPI Flash）。推荐优先运行 `FLASH_WINDOWS_DD41_BIOS_ONLY.bat` 仅刷 8 MB BIOS 区。**
+基于昂迅官网 **X99-DD41 V1.0** 原厂套件 [`bak/X9D41005.bin`](bak/X9D41005.bin)（`2024-06-02`）深度定制，完整保留原厂 IFD/ME、SMBIOS/DMI 硬件标识、TPM 1.2/2.0 协议栈与内存/PCIe 原厂调校参数，提供双语界面、双路全动态鸡血、三路负压、功耗墙解耦与单开关原生 ReBAR。
 
 ---
 
-## 一、核心架构与魔改特性
+## ✨ 刷完能带来什么？
+
+- **完整中英双语界面（0 缺字）**：完整汉化原厂英文菜单并嵌入同源 `SimSun 16px` 点阵字库（`917` 字形），右栏附英文原名对照与 `[本固件]` 生效说明，全固件 0 缺字、无空白点阵。
+- **双路全动态 E5 v3 鸡血 + IA/CLR/SA 三路负压 & 功耗墙解耦**：内置 `A134C001` v5 主引擎与 `Dd41MpAll` 双路同步驱动，支持核心（IA）、环形总线（CLR）与系统代理（SA）三路 `5–110 mV` 独立负压，并解耦 `PpmInitialize` 覆写使 PL1/PL2（默认兜底 `220W/250W`，上限 `300W/350W`）可按菜单生效；插 E5 v4 自动跳过倍频解锁并保留调压。
+- **单开关原生 Resizable BAR**：移植同源 `X99-DD31` 原生 `PciBus` ReBAR 引擎并绑定至 `Above 4G Decoding`（菜单内无单独 ReBAR 项属正常设计），开箱默认开启并关闭 `CSM`，无需运行 `ReBarState.exe`。
+- **开箱即用稳定性调优**：默认开启超频总开关、默认负压 `0 mV` 零风险起步，封装 C 状态默认设为 `C2` 并关闭 `C3/C6`、关闭 ASPM/L1/MemTest 并解锁隐藏超频与内存菜单；另附原版默认版镜像兼容无 GOP 老显卡。
+- **Win11 24H2/25H2 微码安全旁路**：配套 `WIN11_MCUPDATE_TOGGLE.bat`，采用微软原厂 WHQL 签名文件占位替代，避免直接删文件引发的开机修复循环。
+
+---
+
+## ⚠️ 刷前必看
+
+> [!CAUTION]
+> 1. **核对主板型号与测试状态**：请务必确认主板为 **昂迅 X99-DD41 V1.0（16 MB SPI Flash）** 后再刷写。本版本由 SnowMod v5 体系按实测结构完整重建，容器/PE/IFR/字库校验均已通过，但**暂未在真实 X99-DD41 V1.0 主板上实机测试**，请务必先做好备份再动手。
+> 2. **刷机时按显卡选择 `[1]` 或 `[2]`**：运行刷写脚本时会提示二选一——主流支持 UEFI GOP 的显卡 + GPT 系统盘请选 **`[1]` 甜点默认版**（`DD41ZH_8M.bin`，默认关 CSM、直接开原生 ReBAR）；若使用老显卡、矿卡、无 GOP 显卡或不确定兼容性，请先选 **`[2]` 原版默认版**（`DD41ZH_DEF_8M.bin`，保留全部魔改功能但保持原厂默认开启 CSM，确保先安全点亮画面）。
+> 3. **优先仅刷 8 MB BIOS 区**：推荐优先运行 **`FLASH_WINDOWS_DD41_BIOS_ONLY.bat`**（自动硬件预检、备份原片至 `BACKUP_BIOS_PRE_DD41.BIN`、8MB 硬拦截并在刷完自动 `fc /b` 回读校验），不动原厂 IFD/ME 与网卡 MAC，风险更低。
+
+---
+
+## 🚀 三步刷写与上手
+
+### 第 1 步：一键刷入（Windows）
+
+1. 将解压后的 `Angxun-X99-DD41-V1.0` 文件夹放到**纯英文短路径**下（例如 `D:\DD41\`）。
+2. 右键 **`FLASH_WINDOWS_DD41_BIOS_ONLY.bat`** → **以管理员身份运行**（脚本会自动备份 `BACKUP_BIOS_PRE_DD41.BIN` 并校验 `8,388,608` 字节）。
+3. 按提示输入 **`1`**（甜点默认版 `DD41ZH_8M.bin`）或 **`2`**（原版默认版 `DD41ZH_DEF_8M.bin`），FPT 提示确认时按 **`Y`**，刷完将自动执行 `fc /b` 回读比对。
+
+> **备用方式**：如需写入完整 16 MB 镜像，可运行 **`FLASH_WINDOWS_DD41_FULL.bat`** 刷入 `DD41ZH.ROM`；DOS/FreeDOS 下可将文件复制到 U 盘根目录后运行 **`X_DD41.bat`** 并按 `Y`。
+
+### 第 2 步：清 CMOS & 按需调降压
+
+1. 刷写完成后关机断电清一次 CMOS，或重启进 BIOS 加载 **优化默认值（Load Optimized Defaults）** 并保存重启。
+2. 此时 `超频功能总开关`、`大于 4G 地址解码`、`CSM 关闭`、`封装 C2 限制 / C3 关闭 / C6 关闭`、`PCH DMI ASPM 关闭`、`PCIe RP1~8 L1 关闭`、`MemTest 关闭` 均已默认生效，默认负压 `0 mV` 零风险起步。
+3. 按需进入 **`Intel 平台设置 → 超频设置`** 调整（双路平台只需在菜单中设定一次，[`Dd41MpAll`](src/README.md) 会自动同步至两颗 CPU）：
+
+| BIOS 菜单路径（`Intel 平台设置 → 超频设置`） | 推荐值 | 说明 |
+|---|---|---|
+| `超频设置 → 超频功能总开关` | `启用`（已默认） | 动态鸡血与调压总开关；设为禁用则一键跳过 `A134C001` 与 `Dd41MpAll` 的全部写入 |
+| `处理器核心 (Core) → 核心最大超频倍频` | `0`（自动满血）或 `36` | `0` 自动解锁全核最高睿频；长时满载降温可手动限频 |
+| `处理器核心 (Core) → 核心电压偏移 / 偏移符号` | `50` ~ `65` / **`[-]`** | 建议从 `-50 mV` 起步做烤机稳定性测试（有效范围 `5–110 mV`，`5 mV` 步进） |
+| `环形总线 (CLR/Ring) → 环形总线最大倍频` | `28` 或 `29`（默认 `0` = 自动上限） | 高负载下退 1~2 档可显著提升缓存与 IMC 稳定性 |
+| `环形总线 (CLR/Ring) → 环形总线电压偏移 / 偏移符号` | `35` ~ `45` / **`[-]`** | 建议避免缓存降压过深报 WHEA（有效范围 `5–110 mV`，`5 mV` 步进） |
+| `非核心 (Uncore) → 非核心电压偏移 / 偏移符号` | `0` ~ `30` / **`[-]`** | 零售 Xeon 若不支持 Domain 3 会被驱动安全跳过，不影响点亮 |
+| `CPU C 状态控制 → 封装 C 状态限制 / CPU C3 / C6 报告` | `C2 状态` / `禁用` / `禁用`（已默认） | 防止大幅负压下轻重负载切换瞬间掉压冻屏 |
+| `CPU C 状态控制 → 双路温控降频 (PROCHOT#)` | `Bidirectional (normal input response)`（已默认） | 保持双向 PROCHOT 正常响应 |
+| `功耗限制 → 长时/短时功耗限制` | `220` / `250`（或按散热上探至 `300` / `350`） | 未启用或填 `0` 时驱动回退 `220 W / 250 W`；驱动自动钳位并保证 `PL2 ≥ PL1` |
+
+> [!WARNING]
+> 三路电压偏移的 **`偏移符号` 必须选 `[-]`**！驱动只处理负压，`[+]` 正压会被直接忽略（不会加压，也不会生效）。
+
+### 第 3 步：开启 Win11 微码开关（仅 E5 v3 鸡血需要）
+
+> 若你使用的是 **E5 v4 处理器**，无需运行微码旁路脚本，可跳过此步直接进系统验证。
+
+1. 进入 Windows 后，右键以管理员身份运行 **`WIN11_MCUPDATE_TOGGLE.bat`**，按 **`Y`** 启用微软签名微码旁路（**切勿手动直接删除 `System32\mcupdate_GenuineIntel.dll`**）。
+2. 重启电脑，打开 **HWiNFO / CPU-Z / GPU-Z** 确认双路全核睿频、三路负压与 Resizable BAR 均已生效（无需运行 `ReBarState.exe`）。
+
+---
+
+## ❓ 常见问题与回退
+
+- **Q：刷完后黑屏、进不去系统或一直进 BIOS 怎么办？**
+  - 请先关机断电清一次 CMOS。
+  - 若使用老显卡 / 矿卡 / 无 GOP 显卡导致关 CSM 后黑屏，请重刷并选择 **`[2]` 原版默认版**（`DD41ZH_DEF_8M.bin`），它默认保持 CSM 开启以便安全亮机。
+  - 若进不了 Windows 而是回到 BIOS，通常是因为原系统盘为 **MBR 分区**而甜点版默认关闭了 CSM：可在 BIOS 中临时重新开启 CSM，或将系统盘无损转为 GPT 分区。
+- **Q：BIOS 里「大于 4G 地址解码」下面找不到单独的 Resizable BAR 开关，GPU-Z 显示 Disabled 怎么办？**
+  - 本板原厂 `Setup` 无独立 ReBAR 字段，本版采用**单开关原生 ReBAR 设计**：将 ReBAR 直接绑定到 `大于 4G 地址解码`（`Above 4G Decoding`），菜单里没有单独 ReBAR 选项**属于正常设计**！
+  - 请确认 BIOS 中 `大于 4G 地址解码` 为 `启用`、`CSM` 为 `禁用`、系统盘为 GPT 分区且显卡/驱动支持 ReBAR（无需运行 `ReBarState.exe`）。
+- **Q：怎么回退到刷机前或官方原厂底包？**
+  - **回退到刷机前备份（推荐）**：以管理员身份打开命令行进入套件目录，使用自动生成的备份文件执行 `fptw64.exe -f BACKUP_BIOS_PRE_DD41.BIN -bios`。
+  - **回退到官方原厂底包**：将 [`bak/X9D41005.bin`](bak/X9D41005.bin) 复制到套件根目录并执行 `fptw64.exe -f X9D41005.bin`。
+  - **还原 Win11 原版 Intel 微码**：再次运行 **`WIN11_MCUPDATE_TOGGLE.bat`** 按 **`R`** 即可一键无损恢复。
+
+---
+
+## 🔧 技术细节、文件清单与校验值（进阶参考）
+
+<details>
+<summary>⚙️ 点击展开：底层架构与魔改技术详情</summary>
+
+基于昂迅官网 **X99-DD41 V1.0** 原厂套件（`X99DD41V1.0_005_2024-6-2`，`EFI\ROM\X9D41005.bin`，`$FID = X9D41005`，SMBIOS `INTEL / X99-DD41 / V1.0 / MB-202406022024`，BIOS 日期 `06/02/2024`）深度定制，完整保留原厂 IFD/ME、SMBIOS/DMI、TPM 1.2/2.0 协议栈与内存/PCIe 原厂调校参数。
+
+### 一、核心架构与魔改特性
 
 1. **原厂基底 + 完整保留 IFD/ME/DMI/SMBIOS 静态表**：
    - `DD41ZH.ROM` 前 8 MB（Flash Descriptor / IFD + Intel ME）与官网原版 `X9D41005.bin` 逐字节一致；
@@ -47,16 +128,16 @@
    - `CPU C State = Enable`（`0x0069 = 1`）、`Package C State limit = C2 state`（`0x006C = 1`）、`CPU C3 report = Disable`（`0x006D = 0`）、`CPU C6 report = Disable`（`0x006E = 0`）
    - `Above 4G Decoding = Enabled`（`Setup 0x0048 = 1`）、`CSM Support = Disabled`（`Setup 0x0074 = 0`）、`ACPI Sleep State (S3) = Suspend Disabled`（`Setup 0x002A = 0`）
    - `PCH DMI ASPM = Disabled`（`0x01B5 = 0`）、`PCIe Root Port 1~8 L1 Substates = Disabled`（`0x0281..0x0288 = 0`）、`MemTest = Disable`（`0x11EF = 0`）、`Command Timing = Auto`（`0x1245 = 0`）、`Bi-directional PROCHOT# = Bidirectional (normal input response)`（`0x13C8 = 2`）
-8. **`SnowMod-X99BIOS` 三层品牌印记**：
+8. **原版默认版（`DD41ZH_DEF_8M.bin` / `DD41ZH_DEF.ROM`）**：
+   - 完整保留全部魔改功能（双语界面 + SimSun 16px 字库、`A134C001`/双路调压、微码精简、原生 ReBAR、隐藏菜单解锁与品牌印记），同时将四重默认存储**全量恢复为原厂默认设置**（默认开启 CSM、关闭 Above 4G/ReBAR 等），专为**关闭 CSM 后无法显示的老显卡 / 无 GOP 显卡**提供开箱兼容。
+9. **`SnowMod-X99BIOS` 三层品牌印记**：
    - **Setup 界面**：`AMITSE.efi` PE `.text` 内两段硬编码 UTF-16LE 常量串原位覆写为 `SnowMod-X99BIOS | Aptio Setup Utility (C) %04x AMI` / `SnowMod-X99BIOS | Aptio V %x.%02x.%04x (C) %04x AMI`（保留 `%04x`、`%x.%02x.%04x` 占位符，尾部 `0x00` 补齐），并重算 PE CheckSum；`AMITSE #23` 开机提示改为 `SnowMod-X99BIOS | 按 <DEL> 进入 BIOS，按 <F7> 进入启动菜单`；`Setup Main` 的 `BIOS Version` 运行期由 SMBIOS Type 0 显示 `SnowMod-DD41-V1.0`；
    - **系统内 SMBIOS**：注入 `SnowModBrandDxe`（`5A90D301-99B1-4C53-A100-536E6F774D6F`，DEPEX 依赖 `EFI_SMBIOS_PROTOCOL`），在 `ReadyToBoot` 通过 `GetNext + UpdateString` 更新 Type 0 Str 1/2/3、Type 1 Str 2/3、**Type 2 仅 Str 3**（保留原厂 `INTEL / X99-DD41` 厂商与型号）与首条 Type 11；`DAF4BF89` 静态表逐字节未改动；
    - **开机 Splash Logo**（`7BB28B99`）：原厂为 `568×151`、`4bpp` BMP（`43,002` 字节）；经与 `Angxun-X99-P8D3` 对比确认其原厂 Logo 与本板**完全一致**（MD5 `72dfdd793d0eed3ca1aeb5fd42dae2f6`），故直接复用 `P8D3ZH.ROM` 中同分辨率/同调色板的 SnowMod 品牌 Logo（MD5 `7f8ba5f632b3c1f0a262b213ae31eea5`）原位替换，像素格式零风险，LZMA 重封装后 FFS `3,536 → 3,856` 字节。
-9. **Windows 11 24H2 / 25H2 微软签名级微码安全旁路 (`WIN11_MCUPDATE_TOGGLE.bat`)**：
+10. **Windows 11 24H2 / 25H2 微软签名级微码安全旁路 (`WIN11_MCUPDATE_TOGGLE.bat`)**：
    - 原位使用微软原生 WHQL 签名的 `mcupdate_AuthenticAMD.dll` 占位替代 `mcupdate_GenuineIntel.dll`（自动双备份并恢复 `TrustedInstaller` 权限），避免直接删/改名触发 Win11 签名自检开机修复循环。
 
----
-
-## 二、实测 `IntelSetup` 偏移（`DataSize = 0x17EC`）
+### 二、实测 `IntelSetup` 偏移（`DataSize = 0x17EC`）
 
 由 `Platform` (`ABBCE13D`) IFR 表单包逐项解析，并由 `A134C001` / `Dd41MpAll` 共用：
 
@@ -82,76 +163,7 @@
 
 `Platform` 其他关键项：`CPU C State = 0x0069`、`Package C State limit = 0x006C`、`CPU C3 report = 0x006D`、`CPU C6 report = 0x006E`、`PCH DMI ASPM = 0x01B5`、`PCIe RP1~8 L1 Substates = 0x0281..0x0288`、`MemTest = 0x11EF`、`Command Timing = 0x1245`、`Bi-directional PROCHOT# = 0x13C8`。
 
----
-
-## 三、目录结构与校验值
-
-```text
-Angxun-X99-DD41-V1.0/
-├─ DD41ZH_8M.bin                       # 8MB BIOS 区镜像（推荐首选，不动原厂 IFD/ME）
-├─ DD41ZH.ROM                          # 16MB 完整镜像（原厂 IFD/ME + 魔改 BIOS 区）
-├─ FLASH_WINDOWS_DD41_BIOS_ONLY.bat    # Windows 首选：UAC 提权 + 硬件预检 + 备份 + 8MB 硬拦截 + 仅刷 BIOS 区 + fc /b 回读校验
-├─ FLASH_WINDOWS_DD41_FULL.bat         # Windows 备用：UAC 提权 + 16MB 整片备份与刷写
-├─ X_DD41.bat / X_DD41_NOBACKUP.bat    # DOS/FreeDOS：16MB 整片刷写脚本
-├─ WIN11_MCUPDATE_TOGGLE.bat           # Windows 11 24H2/25H2 微软签名微码旁路脚本
-├─ fpt.exe / fptw64.exe / fparts.txt / idrvdll32e.DLL / pmxdll32e.DLL
-├─ README.md                           # 本说明文档
-├─ src/                                # A134C001 / Dd41MpAll / SnowModBrandDxe 源码与 .efi
-└─ bak/
-   └─ X9D41005.bin                     # 昂迅官方原厂 X99-DD41 V1.0 (2024-06-02) 底包备份（16MB）
-```
-
-| 文件 | 大小 (Bytes) | MD5 | SHA-256 |
-|---|---:|---|---|
-| **`DD41ZH_8M.bin`** | 8,388,608 | `bc8df602e5c58bb39d437408c4d1e5f9` | `2fb8bf51b18191e1f99694ea5d7f1e3c348bda5ec90e586f99ef2441a539df05` |
-| **`DD41ZH.ROM`** | 16,777,216 | `f8883ad3663ffbac6656f6de37be1035` | `d7e87b21ca25065546cbc164c61aa85961e6f27d28de317fa14060621f259cdd` |
-| `bak/X9D41005.bin` | 16,777,216 | `cb34f9dc34092d180e87054992324e1a` | `2d85edcbde64d7b8e9b0371b725b41ca1b87895052b6fcc14a459ba289b281d9` |
-| `src/A134C001.efi` | 11,264 | `50e70969b59fc87411c139e996f61ebc` | `45f88e2141a89299f55358dac801ae1b0a62907295d3aa24ae201315c5249d57` |
-| `src/Dd41MpAll.efi` | 7,680 | `5a4572ef4c27d57714bf9cd79023a99d` | `f5111aca48c13a04ca1fc655ef2b9957b2a678fc1768de992e3213b0c123cecf` |
-| `src/SnowModBrandDxe.efi` | 4,096 | `f8847eedd1f99b78f1d28b825c2c6fc8` | `015e817fc5d3510c3f28070a7dfa7c833c3105c067ac4d9f225d1aa49eea036e` |
-| `fparts.txt` | 9,290 | `5db816980d2544868d6ce050d62a67e7` | `bdfa0e3bcb17185892978d563055ae3e3f2cb3548b080cc7ef78e06b92363c96` |
-| `fpt.exe` | 688,816 | `ba1f937958ddf06165b5323332b86414` | `96f4785b1488b9b2dbe7a33aa32fcadceb79ef7f28d0296bb183355fc002598b` |
-| `fptw64.exe` | 1,325,016 | `7ca20261da7995b382c11a15b2171553` | `b7e942e903f5f6bba84c3e9294edc8cc097c1173ca249a41a4cca1ab9e15a697` |
-| `idrvdll32e.DLL` | 61,952 | `daf7e1330087bf1093bd307a4bffd36f` | `65a34921ede066338d9717ddfa134b54294bb81509d40061d2f4bc441fc392c5` |
-| `pmxdll32e.DLL` | 114,176 | `1891b27af49e866e290a0441c7dc00e9` | `1882c65036142fee6b89042e2b7bf383aaa8e151b65942f5b74c03ab5cc4e5f9` |
-
-镜像内部关键落点（**8 MB 镜像相对偏移**，即 `ROM 偏移 - 0x800000`）：`A134C001` FFS `0x3C5E10`、`Dd41MpAll` FFS `0x3C8A70`、`SnowModBrandDxe` FFS `0x3CA8D0`（各自 8 字节对齐、`FFS.Size` 精确无尾填充）。
-
----
-
-## 四、刷写与启用流程
-
-### 第一步：刷入固件
-- **Windows 推荐方式（仅刷 8 MB BIOS 区）**：将 `Angxun-X99-DD41-V1.0` 目录置于纯英文短路径下，右键 **`FLASH_WINDOWS_DD41_BIOS_ONLY.bat`** → **以管理员身份运行**（自动备份 `BACKUP_BIOS_PRE_DD41.BIN` 并硬校验 `8,388,608` 字节后刷入 `DD41ZH_8M.bin`，刷完自动 `fc /b` 回读比对；FPT 提示时按 `Y`）。
-- **Windows 整片刷写（16 MB）**：如需完整写入 16 MB 镜像，可运行 **`FLASH_WINDOWS_DD41_FULL.bat`** 刷入 `DD41ZH.ROM`。
-- **DOS 方式**：复制到 FreeDOS U 盘根目录启动，运行 `X_DD41.bat` 并按 `Y`。
-
-### 第二步：清 CMOS 并按需调整降压/倍频
-1. 刷完关机拔电清 CMOS，或进 BIOS 加载 **优化默认值（Load Optimized Defaults）** 并保存重启；
-2. 此时 `超频功能总开关`、`大于 4G 地址解码`、`CSM 关闭`、`封装 C2 限制 / C3 关闭 / C6 关闭`、`PCH DMI ASPM 关闭`、`PCIe RP1~8 L1 关闭`、`MemTest 关闭` 均已默认生效，默认负压 `0 mV`、零风险；
-3. 按需进入 **`Intel 平台设置 → 超频设置`** 调整：
-
-| BIOS 菜单路径（`Intel 平台设置 → 超频设置`） | 推荐值 | 说明 |
-|---|---|---|
-| `超频设置 → 超频功能总开关` | `启用`（已默认） | 动态鸡血与调压总开关；设为禁用则一键跳过 `A134C001` 与 `Dd41MpAll` 的全部写入 |
-| `处理器核心 (Core) → 核心最大超频倍频` | `0`（自动满血）或 `36` | `0` 自动解锁全核最高睿频；长时满载降温可手动限频 |
-| `处理器核心 (Core) → 核心电压偏移 / 偏移符号` | `50` ~ `65` / **`[-]`** | 建议从 `-50 mV` 起步做烤机稳定性测试（`5 mV` 步进） |
-| `环形总线 (CLR/Ring) → 环形总线最大倍频` | `28` 或 `29`（默认 `0` = 自动上限） | 高负载下退 1~2 档可显著提升缓存与 IMC 稳定性 |
-| `环形总线 (CLR/Ring) → 环形总线电压偏移 / 偏移符号` | `35` ~ `45` / **`[-]`** | 建议避免缓存降压过深报 WHEA（`5 mV` 步进） |
-| `非核心 (Uncore) → 非核心电压偏移 / 偏移符号` | `0` ~ `30` / **`[-]`** | 零售 Xeon 若不支持 Domain 3 会被驱动安全跳过，不影响点亮 |
-| `CPU C 状态控制 → 封装 C 状态限制 / CPU C3 / C6 报告` | `C2 状态` / `禁用` / `禁用`（已默认） | 防止大幅负压下轻重负载切换瞬间掉压冻屏 |
-| `CPU C 状态控制 → 双路温控降频 (PROCHOT#)` | `Bidirectional (normal input response)`（已默认） | 保持双向 PROCHOT 正常响应 |
-| `功耗限制 → 长时/短时功耗限制` | `220` / `250`（或按散热上探至 `300` / `350`） | 未启用或填 `0` 时驱动回退 `220 W / 250 W`；驱动自动钳位并保证 `PL2 ≥ PL1` |
-
-> **务必注意**：三路电压偏移的 `偏移符号` 必须选 **`[-]`**；驱动只处理负压，`[+]` 正压会被直接忽略（不会加压，也不会生效）。
-
-### 第三步：开启 Windows 11 微码安全旁路
-- 进入 Windows，双击运行 **`WIN11_MCUPDATE_TOGGLE.bat`** 按 `Y` 启用微软签名微码旁路（再次运行可查看状态或按 `R` 无损还原；**切勿手动直接删除 `System32\mcupdate_GenuineIntel.dll`**）；
-- 本版采用原生 `PciBus` Resizable BAR，**无需运行 `ReBarState.exe`**，重启后即可在 HWiNFO / CPU-Z / GPU-Z 确认全核鸡血、三路负压与 Resizable BAR 全部生效。
-
----
-
-## 五、双路诊断变量
+### 三、双路诊断变量
 
 刷入后可在 UEFI Shell 中执行：
 
@@ -170,16 +182,50 @@ dmpstore -guid 425CA10D-E3B7-0A4F-9C3D-5E7A1B2C4D6E
 
 `Dd41Log` 记录阶段、是否被 `OC_LOCK` 跳过、BSP 与 Socket 1 写入前后 `0x1AD`/`0x610`/`0x194`、`ReadyToBoot` 终态读数以及 Socket 1 PCU CSR 的 `0x0A0040EC`/`0x0A0040E8` 与镜像写入结果。
 
----
-
-## 六、版本回退说明
-
-如需回退至官方原厂底包，将 `bak\X9D41005.bin` 复制至目录并执行 `fptw64.exe -f X9D41005.bin`（或使用刷写前自动生成的 `BACKUP_BIOS_PRE_DD41.BIN` 执行 `fptw64.exe -f BACKUP_BIOS_PRE_DD41.BIN -bios`）；如需还原 Windows 原版 Intel 微码，运行 `WIN11_MCUPDATE_TOGGLE.bat` 按 `R` 即可一键恢复。
-
----
-
-## 七、已知风险与工程说明
+### 四、已知风险与工程说明
 
 1. **未实机测试**：`A134C001` / `Dd41MpAll` 的 `IntelSetup` 偏移、`PpmInitialize` 补丁偏移与 `PciBus` `GetPolicy` 重定位均由本底包实测字节推导，并已通过全部容器/PE/FFS/FV 校验，但尚无实机 `Dd41Dig` 反馈。
-2. **`PciBus` 为同源移植**：替换为 `Angxun-X99-DD31`（同厂同代码树）的原生 ReBAR 构建。若刷入后出现 PCIe 枚举异常或 POST 卡 `9A`，属移植不兼容，可回退原厂 `bak\X9D41005.bin` 后仅保留 8 MB 区内的其余魔改（此时 ReBAR 不可用）。
+2. **`PciBus` 为同源移植**：替换为 `Angxun-X99-DD31`（同厂同代码树）的原生 ReBAR 构建。若刷入后出现 PCIe 枚举异常或 POST 卡 `9A`，属移植不兼容，可回退原厂 [`bak/X9D41005.bin`](bak/X9D41005.bin) 后仅保留 8 MB 区内的其余魔改（此时 ReBAR 不可用）。
 3. **`PpmInitialize` 补丁与 `Angxun-X99-P8D3` / `Jingsha-X99-8D3` 完全同源**：两处 `jae → nop; jmp` 会让 `PpmInitialize` 不再重编程功耗墙，因此 `A134C001`/`Dd41MpAll` 未运行时（如 `超频功能总开关 = 禁用`）功耗墙保持原厂上电默认值，属预期行为。
+
+</details>
+
+<details>
+<summary>📦 点击展开：目录文件清单与 MD5 / SHA-256 校验值</summary>
+
+```text
+Angxun-X99-DD41-V1.0/
+├─ DD41ZH_8M.bin                       # 8MB BIOS 区镜像（推荐首选，不动原厂 IFD/ME）
+├─ DD41ZH_DEF_8M.bin                   # 原版默认版 8MB BIOS 区（保持原厂默认，老显卡兼容）
+├─ DD41ZH.ROM                          # 16MB 完整镜像（原厂 IFD/ME + 魔改 BIOS 区）
+├─ DD41ZH_DEF.ROM                      # 原版默认版 16MB 完整镜像（保持原厂默认，老显卡兼容）
+├─ FLASH_WINDOWS_DD41_BIOS_ONLY.bat    # Windows 首选：UAC 提权 + 硬件预检 + 备份 + 8MB 硬拦截 + 仅刷 BIOS 区 + fc /b 回读校验
+├─ FLASH_WINDOWS_DD41_FULL.bat         # Windows 备用：UAC 提权 + 16MB 整片备份与刷写
+├─ X_DD41.bat / X_DD41_NOBACKUP.bat    # DOS/FreeDOS：16MB 整片刷写脚本
+├─ WIN11_MCUPDATE_TOGGLE.bat           # Windows 11 24H2/25H2 微软签名微码旁路脚本
+├─ fpt.exe / fptw64.exe / fparts.txt / idrvdll32e.DLL / pmxdll32e.DLL
+├─ README.md                           # 本说明文档
+├─ src/                                # A134C001 / Dd41MpAll / SnowModBrandDxe 源码与 .efi
+└─ bak/
+   └─ X9D41005.bin                     # 昂迅官方原厂 X99-DD41 V1.0 (2024-06-02) 底包备份（16MB）
+```
+
+| 文件 | 大小 (Bytes) | MD5 | SHA-256 |
+|---|---:|---|---|
+| **`DD41ZH_8M.bin`** | 8,388,608 | `bc8df602e5c58bb39d437408c4d1e5f9` | `2fb8bf51b18191e1f99694ea5d7f1e3c348bda5ec90e586f99ef2441a539df05` |
+| **`DD41ZH_DEF_8M.bin`** | 8,388,608 | `79a296975b47e773d634bc2ddff9b727` | `eb0db77f2391a9b66360c0361b48e1f079b733a5294a0b2d950430fd42caceba` |
+| **`DD41ZH.ROM`** | 16,777,216 | `f8883ad3663ffbac6656f6de37be1035` | `d7e87b21ca25065546cbc164c61aa85961e6f27d28de317fa14060621f259cdd` |
+| **`DD41ZH_DEF.ROM`** | 16,777,216 | `48501d21f5bca1c021149ffb9b5930f1` | `101b5cd1277f2ecb4ce2f557d6d5f711687352e6653e99df28e3cc9f6153505e` |
+| [`bak/X9D41005.bin`](bak/X9D41005.bin) | 16,777,216 | `cb34f9dc34092d180e87054992324e1a` | `2d85edcbde64d7b8e9b0371b725b41ca1b87895052b6fcc14a459ba289b281d9` |
+| `src/A134C001.efi` | 11,264 | `50e70969b59fc87411c139e996f61ebc` | `45f88e2141a89299f55358dac801ae1b0a62907295d3aa24ae201315c5249d57` |
+| `src/Dd41MpAll.efi` | 7,680 | `5a4572ef4c27d57714bf9cd79023a99d` | `f5111aca48c13a04ca1fc655ef2b9957b2a678fc1768de992e3213b0c123cecf` |
+| `src/SnowModBrandDxe.efi` | 4,096 | `f8847eedd1f99b78f1d28b825c2c6fc8` | `015e817fc5d3510c3f28070a7dfa7c833c3105c067ac4d9f225d1aa49eea036e` |
+| `fparts.txt` | 9,290 | `5db816980d2544868d6ce050d62a67e7` | `bdfa0e3bcb17185892978d563055ae3e3f2cb3548b080cc7ef78e06b92363c96` |
+| `fpt.exe` | 688,816 | `ba1f937958ddf06165b5323332b86414` | `96f4785b1488b9b2dbe7a33aa32fcadceb79ef7f28d0296bb183355fc002598b` |
+| `fptw64.exe` | 1,325,016 | `7ca20261da7995b382c11a15b2171553` | `b7e942e903f5f6bba84c3e9294edc8cc097c1173ca249a41a4cca1ab9e15a697` |
+| `idrvdll32e.DLL` | 61,952 | `daf7e1330087bf1093bd307a4bffd36f` | `65a34921ede066338d9717ddfa134b54294bb81509d40061d2f4bc441fc392c5` |
+| `pmxdll32e.DLL` | 114,176 | `1891b27af49e866e290a0441c7dc00e9` | `1882c65036142fee6b89042e2b7bf383aaa8e151b65942f5b74c03ab5cc4e5f9` |
+
+镜像内部关键落点（**8 MB 镜像相对偏移**，即 `ROM 偏移 - 0x800000`）：`A134C001` FFS `0x3C5E10`、`Dd41MpAll` FFS `0x3C8A70`、`SnowModBrandDxe` FFS `0x3CA8D0`（各自 8 字节对齐、`FFS.Size` 精确无尾填充）。
+
+</details>

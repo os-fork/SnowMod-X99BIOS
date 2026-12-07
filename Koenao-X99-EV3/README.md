@@ -1,31 +1,83 @@
-# 科脑 / PlexHD X99-EV3 (`ZX-99EV3 V1.51` / `A9EV3403`) 中文汉化 + 动态鸡血 + 菜单解锁 + 原生 Resizable BAR 魔改 BIOS
+# 科脑 / PlexHD X99-EV3（定制版 BIOS）
+
+> **适用主板**：科脑 / PlexHD / Atermiter `ZX-99EV3 V1.51`（`$FID: A9EV3403`，16 MB SPI Flash；经核对与早期 `V1.31 (KLX99109)` 硬件基座一致）
+> **验证状态**：⚠️ 暂未实机测试（已完成完整固件结构、校验和、字库、`$SPF`/NVAR 默认值与指令级重定位静态校验，尚待实机上电反馈）
+> **快速入口**：[📦 下载整合刷写包（Release Zip）](https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-EV3-V1.51/X99-EV3-flash-kit.zip) · [📄 官方原厂底包备份](bak/ZX-99EV3_V1.51.rom)
+
+本定制版 BIOS 基于 e5450.com 收录的 **`ZX-99EV3 V1.51`（`$FID: A9EV3403`, Build `03/31/2023`）** 原厂 16 MB 底包 [`bak/ZX-99EV3_V1.51.rom`](bak/ZX-99EV3_V1.51.rom) 深度定制，提供**完整中英双语界面、E5 v3 动态全核睿频与核/环独立降压、移植原生 Resizable BAR 以及隐藏超频与内存时序菜单全解锁**，同时完整保留原厂 IFD/ME、温控与网卡/声卡驱动。
+
+---
+
+## ✨ 刷完能带来什么？
+
+- **完整中英双语界面**：全面汉化 `AMITSE`、`Setup` 与 `Platform` 菜单及帮助说明（保留英文原名对照），嵌入 SimSun 16px 点阵字库，零缺失字形。
+- **E5 v3 动态全核鸡血 + 核/环独立降压**：注入 `A134C001` DXE 驱动，自动解锁全核最高睿频并放宽默认功耗墙至 `PL1=220W / PL2=250W`，可在 BIOS 中直接设置 Core / Ring 降压（`20–110 mV`）与倍频。
+- **开箱支持原生 Resizable BAR（无需 `ReBarState.exe`）**：已移植实机验证的原生 ReBAR `PciBus` 驱动并与 `大于 4G 地址解码` 单开关联动，甜点版默认已开启纯 UEFI 与 ReBAR。
+- **隐藏超频与 `0x0081` 内存时序全解锁**：开放超频设置、页面策略、内存训练、XE 倍频限制等隐藏子菜单，并新增直达 `Memory Timings & Voltage Override` 调节内存命令率与主副时序。
+- **精准微码清理 & 稳定性调优**：移除 `0x000306F2` 微码同时保留 `MPDT` 及 E5 v4 支持，预设 C2 封装限制、关闭 ASPM / L1 Substates，兼顾鸡血降压高负载稳定性。
+
+---
+
+## ⚠️ 刷前必看
+
+> [!CAUTION]
+> 1. **核对主板型号与硬件版本**：请务必确认主板为 **科脑 / PlexHD / Atermiter `ZX-99EV3`（`V1.51` / `A9EV3403` 基座，16 MB SPI Flash）**。本固件目前 **⚠️ 暂未实机测试**，刷写前务必保证供电稳定、勿在高负载下操作，并建议保留备份或编程器以防万一。
+> 2. **按显卡新旧选择 `[1]` 甜点默认版或 `[2]` 原版默认版（`_DEF`）**：运行刷写脚本时需交互选择版本——**现代支持 UEFI GOP 的显卡请选 `[1]` 甜点默认版**（默认关闭 CSM、开启 Above 4G/ReBAR 与鸡血/C-State/ASPM 调优）；**老显卡 / 无 GOP 亮机卡请选 `[2]` 原版默认版（`EV3ZH_DEF_8M.bin` / `EV3ZH_DEF.ROM`）**，它会恢复默认开启 CSM、关闭 Above 4G/ReBAR 以防黑屏，同时完整保留双语界面、鸡血调压、微码精简、原生 ReBAR 与菜单解锁等全部魔改功能。
+> 3. **优先使用仅刷 8 MB BIOS 区脚本**：Windows 下强烈推荐优先运行 **`FLASH_WINDOWS_EV3_BIOS_ONLY.bat`**，仅覆盖 8 MB BIOS 区域，完全不动主板原厂 IFD 与 Intel ME 分区，安全性最高。
+
+---
+
+## 🚀 三步刷写与上手
+
+### 第一步：刷入固件
+- **Windows 推荐方式（仅刷 8 MB BIOS 区）**：将整个 `Koenao-X99-EV3` 文件夹解压到**纯英文短路径**（例如 `D:\Koenao-X99-EV3`），右键 **`FLASH_WINDOWS_EV3_BIOS_ONLY.bat`** → **以管理员身份运行**。按提示选择 `[1]` 或 `[2]` 后，脚本会自动备份当前 8 MB BIOS 区为 **`BACKUP_BIOS_PRE_EV3.BIN`**，写入固件（当 FPT 询问是否继续时按 **`Y`**）。
+- **其他刷写方式**：如需写入 16 MB 完整镜像，可运行 **`FLASH_WINDOWS_EV3_FULL.bat`**（备份 `BACKUP_PRE_EV3.BIN` 并刷入 `EV3ZH.ROM`）；DOS 下可将文件复制到 FAT32 DOS 启动 U 盘，引导后执行 `X_EV3.bat`（或已自行备份时使用 `X_EV3_NOBACKUP.bat`）。
+
+### 第二步：清 CMOS 并按需调节降压 / 倍频
+1. 刷写完成后关机断电清 CMOS（或进 BIOS 按 **`F3`** 加载优化默认值 + **`F4`** 保存退出）。
+2. 此时超频总开关、原生 ReBAR（随 `大于 4G 地址解码` 开启）、纯 UEFI、C2 封装限制均已默认生效，且**默认负压为 `0 mV`** 零风险起步。
+3. 如需调整降压或倍频，进入 **`Intel 平台设置 → 超频设置`** 参考下表微调：
+
+| BIOS 菜单路径（`Intel 平台设置 → 超频设置`） | 推荐值 | 通俗说明 |
+|---|---|---|
+| `超频设置 → 超频功能总开关` | `启用`（已默认） | 开启 E5 v3 动态全核鸡血与核/环调压 |
+| `处理器核心 (Core) → 核心最大超频倍频` | `0`（自动满血）或按需锁频 | 解锁全核最高睿频；长时满载需降温可手动限频 |
+| `处理器核心 (Core) → 核心电压偏移 / 偏移符号` | `50` ~ `65` / `[-]` | 支持 `20–110 mV`（`5 mV` 步进），建议从 `-50 mV` 起步测试 |
+| `环形总线 (CLR/Ring) → 环形总线最大倍频` | `28` / `29`（默认 `0` = 自动） | 大内存高负载下适当降 1~2 档有助于稳定 |
+| `环形总线 (CLR/Ring) → 环形总线电压偏移 / 偏移符号` | `35` ~ `45` / `[-]` | 支持 `20–110 mV`（`5 mV` 步进），避免缓存降压过深报错 |
+| `CPU C 状态控制 → 封装 C 状态限制 / C3 / C6 报告` | `C2 状态` / `禁用` / `禁用`（已默认） | 防止大幅负压下轻重负载切换瞬间掉压冻屏 |
 
 > [!WARNING]
-> **当前状态：⚠️ 未实机测试**（已完成完整固件结构、校验和、字库、`$SPF`/NVAR 默认值与指令级重定位静态校验，尚待实机上电反馈）
+> **调整电压偏移时，下方`偏移符号`必须选择 `[-]`（负压降压）！填写 `[+]` 无效。**
 
-> [!IMPORTANT]
-> **必看：为什么 BIOS 菜单里“大于 4G 地址解码”下面没有单独的 `ReBAR / Re-Size BAR` 选项？**
-> - **不是漏加了 ReBAR，而是与 `大于 4G 地址解码` 单开关绑定联动**：`ZX-99EV3 V1.51` 原厂底包（`ZX-99EV3_V1.51.rom`）的菜单与 `$SPF` 数据表中本身没有预留独立的 `Re-Size BAR Support` 控件，因此在 `高级 → PCI 子系统设置` 中，**`大于 4G 地址解码` 下方直接就是 `SR-IOV 虚拟化支持`，这是正常现象**；
-> - **开箱已自动开启，无需手动再找开关**：本固件已移植原生 ReBAR 版 `PciBus` 驱动，并将 `Re-Size BAR` 直接绑定到 **`大于 4G 地址解码`**（默认已设为 **`启用`**，同时 **`CSM 兼容支持`** 默认已设为 **`禁用`**）；
-> - **如何确认是否生效 / 如何关闭**：刷完清 CMOS 或按 `F3` 加载默认后直接进系统，用 **GPU-Z** 查看主界面 `Resizable BAR` 显示为 **`Enabled`**（或点击查看各项条件全为 `Yes`）即可，**无需运行 `ReBarState.exe`**；若个别老显卡/设备需要关闭 ReBAR，只需在 BIOS 中将 `大于 4G 地址解码` 改为 `禁用` 即可。
-
-基于 e5450.com 收录的 **PlexHD / Atermiter / 科脑 `ZX-99EV3 V1.51`（`$FID: A9EV3403`, Build `03/31/2023`）** 原厂 `16MB` BIOS 底包（`bak/ZX-99EV3_V1.51.rom`）制作。经核对早期 `V1.31 (KLX99109)` 与最新 `V1.51 (A9EV3403)` 的 IFD 分区、Intel ME (`11.0.9.1`)、`NCT5532D` Super I/O、声卡 `Azalia` 与 `IntelSetup (0x17CA)` 硬件基座一致，且 `V1.51` 新增了 Realtek UEFI UNDI 驱动（`8D59EBC8`）并更新了固件结构，故统一基于最新 `V1.51` 原厂底包按本仓库规范深度定制。
+### 第三步：开启 Windows 11 微码安全旁路
+- Windows 11/10 用户如因系统自带 `mcupdate_GenuineIntel.dll` 自动加载 `306F2` 微码导致鸡血失效，请右键以管理员身份运行 **`WIN11_MCUPDATE_TOGGLE.bat`** 按 **`Y`** 启用安全旁路（再次运行可查看状态或按 `R` 无损还原，**切勿手动直接删除 `System32\mcupdate_GenuineIntel.dll`**）。
+- 本版采用原生 `PciBus` Resizable BAR，**无需运行 `ReBarState.exe`**，进系统用 GPU-Z 查看 `Resizable BAR` 显示 `Enabled` 即可。
 
 ---
 
-## 1. 固件校验信息
+## ❓ 常见问题与回退
 
-| 文件 | 大小 | 说明 | MD5 | SHA-256 |
-| :--- | :--- | :--- | :--- | :--- |
-| `bak/ZX-99EV3_V1.51.rom` | `16,777,216` 字节 (`16MB`) | 原厂 `ZX-99EV3 V1.51` 16MB 底包备份（`A9EV3403`） | `a7030e1c38acf8245fcc83eb81bfcaa6` | `375734107e30855a40ab459a4d63aeda12cb10788d9ebc22f7767f0487a6d756` |
-| `EV3ZH.ROM` | `16,777,216` 字节 (`16MB`) | 魔改 16MB 完整镜像（前 8MB IFD/ME 与原厂逐字节一致） | `79eda2a50d07f756967950411689b132` | `2665f19ba418ec27f3488213cbc8a86e8fbc6dda89fc83f071b5935b7422dd80` |
-| `EV3ZH_8M.bin` | `8,388,608` 字节 (`8MB`) | 魔改 8MB 纯 BIOS 区（`0x800000..0xFFFFFF`，Windows 下 FPT `-bios` 推荐） | `8cff07a1ef765b2e20e9a05da1d358e1` | `cf2f4bb4f32381a1bf589bc142ecfcbe504b74420fec8c16a164a4ee3651079e` |
+- **Q：刷完开机黑屏、进不去系统或老显卡不显示怎么办？**
+  - 甜点默认版默认关闭 `CSM` 并开启 `Above 4G Decoding`，部分老显卡或无 UEFI GOP 的亮机卡无法在纯 UEFI 模式下亮屏。
+  - 可先清 CMOS 或借支持 UEFI 的显卡进 BIOS 开启 `CSM 兼容支持`；或者重刷时直接选择 **`[2]` 原版默认版（`EV3ZH_DEF_8M.bin` / `EV3ZH_DEF.ROM`）**。
+- **Q：为什么 BIOS 里“大于 4G 地址解码”下面没有单独的 `Re-Size BAR` 选项？GPU-Z 显示 `Disabled` 怎么办？**
+  - **这是正常现象，并非漏加 ReBAR**：`ZX-99EV3 V1.51` 原厂菜单与 `$SPF` 中未预留独立的 `Re-Size BAR Support` 控件，因此在 `高级 → PCI 子系统设置` 中 **`大于 4G 地址解码` 下方直接就是 `SR-IOV 虚拟化支持`**。
+  - 本固件已将原生 `Re-Size BAR` 直接绑定至 **`大于 4G 地址解码`（`Setup[0x17]`）单开关联动**（无需 `ReBarState.exe`）。只要确认 **`大于 4G 地址解码` = `启用`** 且 **`CSM 兼容支持` = `禁用`**，进系统用 GPU-Z 即可看到 `Resizable BAR: Enabled`；若个别老设备需要关闭 ReBAR，只需将 `大于 4G 地址解码` 改为 `禁用` 即可。
+- **Q：怎么回退到刷机前或官方原厂底包？**
+  - **回退到刷机前备份**：以管理员身份在当前目录执行 `fptw64.exe -f BACKUP_BIOS_PRE_EV3.BIN -bios` 即可还原 8 MB BIOS 区（若此前使用 `FULL` 脚本则备份为 `BACKUP_PRE_EV3.BIN`）。
+  - **回退到官方原厂底包**：将 [`bak/ZX-99EV3_V1.51.rom`](bak/ZX-99EV3_V1.51.rom) 复制到同级目录并执行 `fptw64.exe -f ZX-99EV3_V1.51.rom`（或配合 CH341A / XGecu 等编程器写入）。
+  - **恢复 Windows 原版 Intel 微码**：再次以管理员身份运行 **`WIN11_MCUPDATE_TOGGLE.bat`** 并按 **`R`** 即可无损还原。
 
 ---
 
-## 2. 核心魔改内容
+## 🔧 技术细节、文件清单与校验值（进阶参考）
 
-1. **原厂硬件基座完整保留**
+<details>
+<summary>⚙️ 点击展开：底层架构与魔改技术详情</summary>
+
+1. **原厂硬件基座完整保留（含 `V1.31` / `V1.51` 对比说明）**
+   - 经核对早期 `V1.31 (KLX99109)` 与最新 `V1.51 (A9EV3403)` 的 IFD 分区、Intel ME (`11.0.9.1`)、`NCT5532D` Super I/O、声卡 `Azalia` 与 `IntelSetup (0x17CA)` 硬件基座一致，且 `V1.51` 新增了 Realtek UEFI UNDI 驱动（`8D59EBC8`）并更新了固件结构，故统一基于最新 `V1.51` 原厂底包 [`bak/ZX-99EV3_V1.51.rom`](bak/ZX-99EV3_V1.51.rom) 定制。
    - 完整保留原厂 `0x000000..0x7FFFFF`（IFD + Intel ME）、`FV_NVRAM` 边界结构、板载 SMBIOS/DMI (`DAF4BF89`)、开机 Logo (`Logo.bmp`)、`NCT5532D` SmartFan 温控、Realtek UEFI UNDI (`8D59EBC8`) 及原厂声卡/USB/NVMe 驱动；仅重打包 `FV_MAIN` (`0x890000..0xD90000`)、清理 `0x306F2` 微码 (`FV_BB` + `FIT`) 并同步更新默认存储。
 2. **中英双语界面与 SimSun 16px 点阵字库（零缺字）**
    - 完整汉化 `AMITSE` (`B1DA0ADF`, 152 条)、`Setup` (`899407D7`, 左栏 471 条 / 帮助 111 条) 与 `Platform` (`ABBCE13D`, 左栏 4,080 条 / 帮助 862 条)，保留 `[Original English Name]` 英文原名对照与 `[本固件]` 实效说明。
@@ -33,49 +85,49 @@
 3. **动态全核睿频解锁（`A134C001` E5 v3 鸡血 DXE 驱动）**
    - 针对本板 `Platform` `IntelSetup` 变量结构（总长 **`0x17CA`** 字节，对应 `OverClocking Feature @0x161E`、`Core Max OC Ratio @0x1640`、`Core Voltage Offset @0x1644`/`Prefix @0x1646`、`CLR Max OC Ratio @0x167B`、`CLR Voltage Offset @0x167F`/`Prefix @0x1681`、`CLR Min Ratio @0x17A6`）注入精确匹配的 `A134C001-0001-4C34-9A00-000000000001` DXE 驱动。
    - 当识别到 `0x306F2`（Haswell-EP E5 v3）且 `MSR 0x8B == 0`、开启 `超频功能总开关` 时，自动解锁单核最高全核睿频，放宽默认功耗墙至 `PL1=220W / PL2=250W`，并动态下发核/环倍频与独立负压（`20–110 mV`，`5 mV` 步进，默认 `0 mV` 零风险起步）。
-   - **提示**：调整电压偏移时，下方 `偏移符号` 必须选 **`[-]`**（填 `[+]` 无效）。
 4. **精准微码清理与兼容性保留**
    - 从 `FV_BB` 微码区 (`0xEC0360..0xEC8B60`) 与 `FIT[5]` (`0xD90050`) 移除 Haswell-EP `0x000306F2 rev 0x43` 微码，**完整保留末尾 `MPDT` 结构** (`0xEC8B60`) 及 `0x000406F1 rev 0x0B000036`（Broadwell-EP E5 v4）、`0x000406F0`、`0x000306F0`、`0x000306F1` 微码。
-   - Windows 11/10 用户如因系统自带 `mcupdate_GenuineIntel.dll` 自动加载 306F2 微码导致鸡血失效，可使用同目录 `WIN11_MCUPDATE_TOGGLE.bat` 一键安全旁路/还原。
 5. **移植原生 Resizable BAR `PciBus` 引擎（与`大于 4G 地址解码`单开关联动，免 `ReBarState.exe`）**
    - 从本仓库实机验证的 [`Huananzhi-X99-TF-V3.0-ReBAR-Native/`](../Huananzhi-X99-TF-V3.0-ReBAR-Native/README.md) 移植官方原生 ReBAR `PciBus` (`3C1DE39F`) 模块并完成针对本板 `Setup (0x4F)` / `IntelSetup (0x17CA)` 结构的二进制偏移重定位；
-   - 由于原厂 `ZX-99EV3 V1.51` 菜单结构中未预留独立 `Re-Size BAR Support` 选项位，本固件将 `Re-Size BAR Support` 直接绑定至 **`大于 4G 地址解码`（`Setup[0x17]`）**——**BIOS 菜单里“大于 4G 地址解码”下方不会出现单独的 ReBAR 选项（紧接着是 `SR-IOV 虚拟化支持`），请勿误以为未集成**；
-   - 默认启用 `Above 4G Decoding` 并默认禁用 `CSM Support`，**开机即自动激活原生 Resizable BAR，进系统用 GPU-Z 即可看到 `Resizable BAR: Enabled`**，无需外挂 `ReBarDxe` 或运行 `ReBarState.exe`（若需关闭 ReBAR，将`大于 4G 地址解码`设为`禁用`即可）。
+   - 将 `Re-Size BAR Support` 直接绑定至 **`大于 4G 地址解码`（`Setup[0x17]`）**，默认启用 `Above 4G Decoding` 并默认禁用 `CSM Support`，开机即自动激活原生 Resizable BAR。
 6. **隐藏超频与内存时序菜单全部解锁**
    - 解锁 `OverClocking Feature`（超频设置）、`Page Policy`（页面策略）、`Memory Training`（内存训练）与 `XE Ratio Limit`（XE 倍频限制）隐藏子菜单。
    - 在 `Memory Configuration` 内保留原版 `Memory Map` 的同时，新增直达 **`Memory Timings & Voltage Override` (`0x0081`)** 入口，可在 BIOS 中直接调节内存命令率 (1N/2N/3N)、主时序 (`tCL`/`tRCD`/`tRP`/`tRAS`)、副时序与内存电压；同步修正 `$SPF` (`FE612B72`) 内全部 `2,113` 处后移的 `Platform` 控件 IFR 偏移（`+15` 字节）。
 7. **四重默认存储全同步（含原厂活跃链表尾节点 & 稳定性预设）**
    - 同步更新 `FV_NVRAM StdDefaults`（含活跃 NVRAM 链表尾节点 `Setup @0x80AB07` / `IntelSetup @0x810D74`）、`9221315B`、`FE612B72 ($SPF)` 与 `Setup`/`Platform` IFR 默认选项标志：
-     - `Above 4G Decoding = Enabled`（联动开启原生 ReBAR）、`CSM Support = Disabled`、`Storage / Video / Other PCI OpROM = UEFI`、`ACPI Sleep State = Suspend Disabled`
-     - `OverClocking Feature = Enabled`、`Overclocking Lock = Disable`
-     - `CPU C State = Enable`、`Package C State limit = C2 state`、`CPU C3 report = Disable`、`CPU C6 report = Disable`
-     - `PCH DMI ASPM = Disabled`、`PCIe Root Port 1~8 L1 Substates = Disabled`、`MemTest = Disable`、`Command Timing = Auto`
+     - 甜点默认版：`Above 4G Decoding = Enabled`（联动开启原生 ReBAR）、`CSM Support = Disabled`、`Storage / Video / Other PCI OpROM = UEFI`、`ACPI Sleep State = Suspend Disabled`、`OverClocking Feature = Enabled`、`Overclocking Lock = Disable`、`CPU C State = Enable`、`Package C State limit = C2 state`、`CPU C3 report = Disable`、`CPU C6 report = Disable`、`PCH DMI ASPM = Disabled`、`PCIe Root Port 1~8 L1 Substates = Disabled`、`MemTest = Disable`、`Command Timing = Auto`。
+     - 原版默认版（`EV3ZH_DEF_*`）：四重默认存储全量恢复为原厂默认设置（默认开启 CSM、关闭 Above 4G/ReBAR 等），完整保留上述全部魔改功能。
+8. **致谢**
+   - 感谢 [e5450.com](https://e5450.com/socket-2011-3/plexhd-x99/) 收录并提供 `ZX-99EV3` 全系列原厂固件与硬件资料。
+   - 延续本仓库 [SnowMod-X99BIOS](https://github.com/snow930/SnowMod-X99BIOS) 的双语汉化、字体嵌入、鸡血驱动与原生 ReBAR 移植标准构建规范。
 
----
+</details>
 
-## 3. 刷写与使用步骤
+<details>
+<summary>📦 点击展开：目录文件清单与 MD5 / SHA-256 校验值</summary>
 
-> [!CAUTION]
-> **刷写前务必保证供电稳定，勿在运行高负载程序时刷写；首次尝试建议优先使用 `FLASH_WINDOWS_EV3_BIOS_ONLY.bat`（仅刷 8MB BIOS 区）。**
+```text
+Koenao-X99-EV3/
+├─ EV3ZH_8M.bin                         # 8MB BIOS 区镜像（推荐首选，不动原厂 IFD/ME）
+├─ EV3ZH_DEF_8M.bin                     # 原版默认版 8MB BIOS 区（保持原厂默认，老显卡兼容）
+├─ EV3ZH.ROM                            # 16MB 完整镜像（原厂 IFD/ME + 魔改 BIOS 区）
+├─ EV3ZH_DEF.ROM                        # 原版默认版 16MB 完整镜像（保持原厂默认，老显卡兼容）
+├─ FLASH_WINDOWS_EV3_BIOS_ONLY.bat      # Windows 首选：提权 + 备份 + 仅刷 8MB BIOS 区
+├─ FLASH_WINDOWS_EV3_FULL.bat           # Windows 备用：提权 + 备份 + 16MB 整片刷写
+├─ X_EV3.bat / X_EV3_NOBACKUP.bat       # DOS：16MB 整片刷写脚本
+├─ WIN11_MCUPDATE_TOGGLE.bat            # Windows 11 24H2/25H2 微软签名微码旁路脚本
+├─ fpt.exe / fptw64.exe / fparts.txt / idrvdll32e.DLL / pmxdll32e.DLL
+├─ README.md                            # 本说明文档
+└─ bak/
+   └─ ZX-99EV3_V1.51.rom                # 原厂 ZX-99EV3 V1.51 16MB 底包（A9EV3403）
+```
 
-### 方法 A：Windows 64 位下刷写（推荐）
-1. 解压整个 `Koenao-X99-EV3` 文件夹到纯英文短路径（例如 `D:\Koenao-X99-EV3`）。
-2. 右键以管理员身份运行（或双击自动提权）：
-   - **推荐**：`FLASH_WINDOWS_EV3_BIOS_ONLY.bat` —— 自动备份当前 8MB BIOS 区为 `BACKUP_BIOS_PRE_EV3.BIN`，然后写入 `EV3ZH_8M.bin`（不动原厂 IFD/ME）。
-   - **整片刷写**：`FLASH_WINDOWS_EV3_FULL.bat` —— 自动备份当前 16MB 完整镜像为 `BACKUP_PRE_EV3.BIN`，然后写入 `EV3ZH.ROM`。
-3. 当 Intel FPT 提示确认时按 `Y` 继续。
-4. 刷写完成后关机断电清 CMOS（或进 BIOS 按 `F3` 加载优化默认值 + `F4` 保存退出）。
+| 文件 | 大小 | 说明 | MD5 | SHA-256 |
+| :--- | :--- | :--- | :--- | :--- |
+| [`bak/ZX-99EV3_V1.51.rom`](bak/ZX-99EV3_V1.51.rom) | `16,777,216` 字节 (`16MB`) | 原厂 `ZX-99EV3 V1.51` 16MB 底包备份（`A9EV3403`） | `a7030e1c38acf8245fcc83eb81bfcaa6` | `375734107e30855a40ab459a4d63aeda12cb10788d9ebc22f7767f0487a6d756` |
+| `EV3ZH.ROM` | `16,777,216` 字节 (`16MB`) | 魔改 16MB 完整镜像（前 8MB IFD/ME 与原厂逐字节一致） | `79eda2a50d07f756967950411689b132` | `2665f19ba418ec27f3488213cbc8a86e8fbc6dda89fc83f071b5935b7422dd80` |
+| `EV3ZH_DEF.ROM` | `16,777,216` 字节 (`16MB`) | 原版默认版 16MB 完整镜像（前 8MB 原厂 IFD/ME，保持原厂默认设置，老显卡兼容） | `6e195bac0eb305b4e08d7227dc5900f5` | `30d5323ed9603f91091f206b067e6c4ff7efb5e41a777948aa06e01d142cb936` |
+| `EV3ZH_8M.bin` | `8,388,608` 字节 (`8MB`) | 魔改 8MB 纯 BIOS 区（`0x800000..0xFFFFFF`，Windows 下 FPT `-bios` 推荐） | `8cff07a1ef765b2e20e9a05da1d358e1` | `cf2f4bb4f32381a1bf589bc142ecfcbe504b74420fec8c16a164a4ee3651079e` |
+| `EV3ZH_DEF_8M.bin` | `8,388,608` 字节 (`8MB`) | 原版默认版 8MB 纯 BIOS 区（保持原厂默认设置，老显卡/无 GOP 兼容） | `338da0f7c62b3b06e3d45871f03959c6` | `9c07687f708ef56b982fc6ac8a6b0354cd2568f8d00d473e61eca608fb71f0a7` |
 
-### 方法 B：DOS 启动盘下刷写
-1. 将本目录文件复制到 FAT32 DOS 启动 U 盘。
-2. 开机从 DOS U 盘引导进入命令行后执行 `X_EV3.bat`（会先自动备份 `BACKUP.BIN`，再刷入 `EV3ZH.ROM`）；如已自行留存完整备份可使用 `X_EV3_NOBACKUP.bat`。
-3. 同目录 `fparts.txt` 已补充常见 `W25Q128BV/FV/JVQ` 与 `XM25QH128D/A` 等 16MB SPI Flash 定义。
-
-### 方法 C：编程器救砖 / 回退原厂
-- 如需恢复出厂 BIOS，使用同目录 `bak/ZX-99EV3_V1.51.rom`（或刷机脚本生成的 `BACKUP_PRE_EV3.BIN`）配合 CH341A / XGecu 等编程器写入，或直接在 Windows 下用 FPT 刷回。
-
----
-
-## 4. 致谢
-- 感谢 [e5450.com](https://e5450.com/socket-2011-3/plexhd-x99/) 收录并提供 `ZX-99EV3` 全系列原厂固件与硬件资料。
-- 延续本仓库 [SnowMod-X99BIOS](https://github.com/snow930/SnowMod-X99BIOS) 的双语汉化、字体嵌入、鸡血驱动与原生 ReBAR 移植标准构建规范。
+</details>

@@ -1,13 +1,85 @@
-# 火神革命 X99-PF7 全动态鸡血 + IA/CLR 独立调压 + ReBAR 魔改刷写套件
+# 火神革命 X99-PF7（定制版 BIOS）
 
-基于已汉化版固件 `火神革命X99_PF7_ZH_16M.rom`（SMBIOS 标识 `HSGM`，AMI Aptio V `5.11`，`$FID = G3X99911`，构建日期 `06/28/2021`）按 [X99-TF V3.0 魔改版](../Huananzhi-X99-TF-V3.0/README.md) 体系深度定制。  
-本版集成**菜单联动的 Haswell-EP (`0x306F2`) 全核鸡血解锁引擎 (`A134C001`)**、**IA 与 CLR 独立负压调节**、**Resizable BAR (`ReBarDxe` + `ReBarState.exe`)**、**解锁隐藏超频/内存/XE 菜单**，并配套 **Windows 11 24H2/25H2 微软签名级安全微码旁路脚本**。
+> **适用主板**：火神革命（HSGM）X99-PF7（单路 LGA2011-3，16 MB SPI Flash，`$FID = G3X99911`）
+> **验证状态**：✅ 社区已实测
+> **快速入口**：[📦 下载一键刷写套件 (X99-PF7-flash-kit.zip)](https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-PF7-2021.06/X99-PF7-flash-kit.zip)
 
-> **刷写有风险，请务必在刷写前备份原片并确认主板型号为火神革命 X99-PF7（16 MB SPI Flash）。刷写前请将本目录复制到纯英文短路径（例如 `C:\PF7\`），推荐优先运行 `FLASH_WINDOWS_PF7_BIOS_ONLY.bat` 仅刷 8 MB BIOS 区。**
+基于火神革命 X99-PF7 已汉化版固件 [`bak/火神革命X99_PF7_ZH_16M.rom`](bak/火神革命X99_PF7_ZH_16M.rom) 深度定制。**免去手动外挂 EFI 鸡血驱动的折腾**，刷完就能直接在中文 BIOS 里调核心/缓存降压与锁频，并同时提供 **ReBarDxe 版** 与 **免工具原生 ReBAR 版** 双版本可选。
 
----
+## ✨ 刷完能带来什么？
 
-## 一、核心架构与魔改特性
+- ⚡ **E5 v3 全核鸡血 + 核心/缓存独立降压**：内置 `A134C001` 全动态鸡血引擎，不用挂外置 EFI，进 BIOS 就能直接调核心（IA）和缓存（CLR）负压与全核倍频；同时保留 E5 v4 微码，换插 v4 处理器也能直接点亮。
+- 🚀 **双 ReBAR 方案随心选（支持免工具原生版）**：提供 **`PF7ZH_NATIVE` 原生版**（推荐，清 CMOS 后自动开箱生效，不用额外运行工具）和 **`PF7ZH` ReBarDxe 版**（进 Windows 用 `ReBarState.exe` 输入 `32` 启用）。
+- 🔓 **隐藏超频与内存菜单全开放**：直接解锁原本被隐藏的 `超频设置`、`页面策略 / 内存训练` 与 `XE 倍频限制` 菜单，调电压、调倍频更直观。
+- 🌐 **保留原版完整中文界面 + 0 缺字点阵**：完整保留原厂中文界面、开机 Logo 与 `HSGM` 主板标识，并在关键超频/降压/C-State/ReBAR 选项的右栏帮助补充 `[本固件]` 生效说明，全部字符 0 缺字。
+- 🛡️ **开箱甜点调优 + Win11 微码安全旁路**：默认已开鸡血总开关、关 S3 睡眠、优化 C2 状态防掉压重启；配套 `WIN11_MCUPDATE_TOGGLE.bat` 一键安全旁路 Win11 24H2/25H2 系统微码，避免误删系统文件导致无法开机。
+
+## ⚠️ 刷前必看
+
+> [!CAUTION]
+> 1. **核对主板型号**：刷写有风险！请确认你的主板确认为 **火神革命（HSGM）X99-PF7（16 MB SPI Flash）**，不要跨型号盲刷；本版已通过社区实机反馈验证，但仍建议刷前备好稳定电源（UPS）并留意备份文件。
+> 2. **认准 4 个固件版本怎么选**：运行刷写脚本时会出现 `[1]-[4]` 四个选项：
+>    - **`[3]` 原生 ReBAR 甜点默认版（`PF7ZH_NATIVE_8M.bin`，现代显卡首选推荐）**：默认关闭 CSM、开启 Above 4G 与原生 ReBAR，清 CMOS 后**免运行 `ReBarState.exe`** 直接生效。
+>    - **`[1]` ReBarDxe 甜点默认版（`PF7ZH_8M.bin`）**：沿用 `ReBarDxe` 方案，默认关闭 CSM，进系统后需运行一次 `ReBarState.exe` 输入 `32` 开启 ReBAR。
+>    - **`[2]` / `[4]` 原版默认版（`*_DEF_*`，老显卡兼容）**：保留全部魔改功能与汉字菜单，仅把默认设置恢复为原厂默认（默认开启 CSM、关闭 Above 4G/ReBAR），**专为关闭 CSM 后黑屏的老显卡 / 无 GOP 显卡准备**。
+> 3. **优先只刷 8 MB BIOS 区**：解压后请把文件夹放到**纯英文短路径**（例如 `C:\PF7\`），优先运行 **`FLASH_WINDOWS_PF7_BIOS_ONLY.bat`** 仅刷写 8 MB BIOS 区域——这样能完整保留你主板原机的 IFD/ME 与网卡 MAC 地址，风险最低。
+
+## 🚀 三步刷写与上手
+
+### 第一步：一键刷入 BIOS
+
+1. 将下载的套件解压到纯英文短路径（例如 `C:\PF7\`，切勿放在中文桌面或带空格的长路径中）。
+2. 右键 **`FLASH_WINDOWS_PF7_BIOS_ONLY.bat`** → 选择 **以管理员身份运行**。
+3. 根据你的显卡和偏好输入编号（现代 UEFI 显卡推荐选 **`3`** 原生 ReBAR 甜点默认版，清 CMOS 免工具；老显卡防黑屏选 `4` 或 `2`），按提示确认后脚本会自动备份原 BIOS 到 `BACKUP_BIOS_PRE_PF7.BIN`；当 FPT 工具询问是否继续时按 **`Y`**。
+4. 刷写完成后按提示重启电脑。（如确实需要整片 16 MB 刷写可用 `FLASH_WINDOWS_PF7_FULL.bat`，DOS 启动盘环境可用 `X_PF7.bat`。）
+
+### 第二步：清 CMOS 与新手调压推荐
+
+1. 刷完重启后，先**关机拔电清一次 CMOS**（或开机进 BIOS 按恢复默认设置 Load Optimized Defaults 并保存重启），让新固件默认值彻底生效。
+2. 此时鸡血总开关、功耗墙放宽（默认 `PL1 = 220W / PL2 = 250W`）、C2 状态防掉压与 ReBAR（甜点版）均已生效，且默认降压为 `0 mV` 零风险。
+3. 如需给 CPU 降压降温或自定义倍频，进入 BIOS：**`Intel 平台设置 → 超频设置`**：
+
+| 设置项（`Intel 平台设置 → 超频设置`） | 怎么填（新手推荐） | 大白话说明 |
+|---|---|---|
+| `超频功能总开关` | `启用`（已默认开启） | 鸡血与调压总闸门，想完全关闭时改成禁用即可 |
+| `核心最大超频倍频` | `0`（自动满血）或填目标倍频 | `0` 自动解锁全核最高睿频；想控温降噪可手动填 `12–45` |
+| `核心电压偏移` / `偏移符号` | `50` ~ `65` / **`[-]`** | 从 `-50 mV` 起步烤机测试，每次以 `5 mV` 微调（支持 `-20 ~ -110 mV`） |
+| `环形总线最大倍频` | `0`（自动 `30x`）或 `28 / 29` | 内存容量大、四通道满载时降 1~2 档可明显提升稳定性 |
+| `环形总线电压偏移` / `偏移符号` | `35` ~ `45` / **`[-]`** | 缓存降压别太狠以免报 WHEA 蓝屏，支持 `-20 ~ -110 mV` |
+| `封装 C 状态限制` / `CPU C6 报告` | `C2 状态` / `禁用`（已默认） | 防止大负压下待机或轻重负载切换瞬间黑屏重启 |
+
+> [!WARNING]
+> **降压时 `偏移符号` 必须选 `[-]`（负号）！** 选错符号会导致加压或设置无效，调完电压后请用烤机软件（如 AIDA64 / Prime95 / R23）测试稳定性，切勿一步拉太低。
+
+### 第三步：开启 Win11 微码安全旁路与确认 ReBAR
+
+1. 进入 Windows 后，双击运行套件目录里的 **`WIN11_MCUPDATE_TOGGLE.bat`**，按 **`Y`** 启用微软签名微码旁路（针对 Win11 24H2/25H2 会自动恢复微码导致鸡血失效的问题；**千万不要手动去 `System32` 里直接删 `mcupdate_GenuineIntel.dll`**，容易触发开机修复循环）。
+2. **ReBAR 启用方式（按你第一步选的版本区分）**：
+   - 如果你刷的是 **`PF7ZH_NATIVE_8M.bin` / `PF7ZH_NATIVE.ROM`**（选项 `[3]`/`[4]`，原生 PciBus 版）：**不用运行 `ReBarState.exe`**，清 CMOS 后直接生效（`PF7ZH_NATIVE_DEF*` 需手动进 BIOS 开 Above 4G 并关 CSM）。
+   - 如果你刷的是 **`PF7ZH_8M.bin` / `PF7ZH.ROM`**（选项 `[1]`/`[2]`，ReBarDxe 版）：请右键以管理员身份运行 **`ReBarState.exe`**，输入 **`32`** 回车写入设置。
+3. **重启电脑**，打开 HWiNFO / CPU-Z / GPU-Z 即可看到全核鸡血睿频、IA/CLR 负压与 Resizable BAR 状态全部生效。
+
+## ❓ 常见问题与回退
+
+**Q：刷完开不了机、卡自检或黑屏进不去 BIOS 怎么办？**
+- 绝大多数黑屏是因为老显卡不支持纯 UEFI（关闭 CSM 后无输出）。请先尝试断电扣电池清 CMOS；若仍黑屏，用带 GOP 的新显卡或外接编程器改刷 **`[2]` / `[4]` 原版默认版（`PF7ZH_DEF_8M.bin` / `PF7ZH_NATIVE_DEF_8M.bin`）**，它会默认保持 CSM 开启，开箱即可点亮老显卡。
+
+**Q：进系统后 GPU-Z 显示 Resizable BAR 还是 Disabled？**
+- 先确认 BIOS 中 `大于 4G 地址解码` 已启用且 `CSM 兼容支持` 已禁用；如果刷的是 `PF7ZH_8M.bin`（选项 `[1]` ReBarDxe 版），清 CMOS 后状态变量会被重置，需要重新以管理员身份运行一次 **`ReBarState.exe`** 并输入 **`32`** 后重启（而 `PF7ZH_NATIVE_8M.bin` 原生版则无需此步）。
+
+**Q：怎么回退到刷机前或官方原厂底包？**
+1. **方式一（最推荐，还原刷机前备份）**：在纯英文目录中用管理员终端执行（还原刷写脚本自动保存的 8 MB 备份）：
+   `fptw64.exe -f BACKUP_BIOS_PRE_PF7.BIN -bios`
+2. **方式二（刷回原已汉化底包）**：将 [`bak/火神革命X99_PF7_ZH_16M.rom`](bak/火神革命X99_PF7_ZH_16M.rom) 复制到当前纯英文目录并重命名为 `PF7_ORIG.rom`，执行：
+   `fptw64.exe -f PF7_ORIG.rom`
+3. **还原 Win11 原版微码**：运行 **`WIN11_MCUPDATE_TOGGLE.bat`** 按 **`R`** 即可一键无损恢复系统原版 Intel 微码。
+
+## 🔧 技术细节、文件清单与校验值（进阶参考）
+
+<details>
+<summary>⚙️ 点击展开：底层架构与魔改技术详情</summary>
+
+基于已汉化版固件 `火神革命X99_PF7_ZH_16M.rom`（SMBIOS 标识 `HSGM`，AMI Aptio V `5.11`，`$FID = G3X99911`，构建日期 `06/28/2021`）按 [X99-TF V3.0 魔改版](../Huananzhi-X99-TF-V3.0/README.md) 体系深度定制。
 
 1. **原厂硬件区域零改动 + 完整保留原版中文界面与点阵字库**：
    - `PF7ZH.ROM` 前 8 MB（`0x00000000–0x007FFFFF`，Flash Descriptor / IFD + Intel ME）与底包 `火神革命X99_PF7_ZH_16M.rom` 逐字节一致；
@@ -38,19 +110,25 @@
    - `大于 4G 地址解码 (Above 4G Decoding) = 启用`（`Setup+0x001E = 1`）
    - `CSM 兼容支持 (CSM Support) = 禁用`（`Setup+0x004A = 0`）
    - `ACPI 睡眠状态 (ACPI Sleep State / S3) = 禁用挂起`（`Setup+0x000A = 0`，防止 S3 唤醒丢失 MSR 状态）
+   - **原版默认版（`*_DEF_*`）**：完整保留全部魔改功能，同时将四重默认存储全量恢复为原厂默认设置（默认开启 CSM、关闭 Above 4G/ReBAR 等）。
 7. **Windows 11 24H2 / 25H2 微软签名级微码安全旁路 (`WIN11_MCUPDATE_TOGGLE.bat`)**：
    - 原位使用微软原生 WHQL 签名的 `mcupdate_AuthenticAMD.dll` 占位替代 `mcupdate_GenuineIntel.dll`（双备份并恢复 `TrustedInstaller` 权限），避免直接删/改名微码 DLL 导致的开机修复循环。
 
----
+</details>
 
-## 二、目录结构与校验值
+<details>
+<summary>📦 点击展开：目录文件清单与 MD5 / SHA-256 校验值</summary>
 
 ```text
 HSGM-X99-PF7/
 ├─ PF7ZH_8M.bin                    # 8MB BIOS 区镜像（ReBarDxe 版，需配合 ReBarState.exe）
+├─ PF7ZH_DEF_8M.bin                # 原版默认版 8MB BIOS 区（保持原厂默认，老显卡兼容）
 ├─ PF7ZH.ROM                       # 16MB 完整镜像（ReBarDxe 版，原厂 IFD/ME + 魔改 BIOS 区）
+├─ PF7ZH_DEF.ROM                   # 原版默认版 16MB 完整镜像（保持原厂默认，老显卡兼容）
 ├─ PF7ZH_NATIVE_8M.bin             # 8MB BIOS 区镜像（新增：移植原生 PciBus ReBAR，绑定 Above 4G，免 ReBarState.exe）
+├─ PF7ZH_NATIVE_DEF_8M.bin         # 原版默认版 8MB BIOS 区（保持原厂默认，老显卡兼容）
 ├─ PF7ZH_NATIVE.ROM                # 16MB 完整镜像（新增：移植原生 PciBus ReBAR，原厂 IFD/ME + 魔改 BIOS 区）
+├─ PF7ZH_NATIVE_DEF.ROM            # 原版默认版 16MB 完整镜像（保持原厂默认，老显卡兼容）
 ├─ FLASH_WINDOWS_PF7_BIOS_ONLY.bat # Windows 首选：自动提权 + 备份 + 仅刷 8MB BIOS 区
 ├─ FLASH_WINDOWS_PF7_FULL.bat      # Windows 备用：自动提权 + 备份 + 16MB 整片刷写
 ├─ X_PF7.bat / X_PF7_NOBACKUP.bat  # DOS：16MB 整片刷写脚本
@@ -65,41 +143,13 @@ HSGM-X99-PF7/
 | 文件 | 大小 (Bytes) | MD5 | SHA-256 |
 |---|---:|---|---|
 | **`PF7ZH_8M.bin`** | 8,388,608 | `5ed8cbcef2f24d2be55c901b578608fc` | `8574256d769f8fbd4087bea762aaaac41308fe7265a129bf2d0d2cf48fba9a16` |
+| **`PF7ZH_DEF_8M.bin`** | 8,388,608 | `260bc294f38f755cc418a3494befacbc` | `7be6bf73ba4400b357a207ad9f0f76c55231b475c83cb24645849994e023b392` |
 | **`PF7ZH.ROM`** | 16,777,216 | `cb1ef6b2c3a9c129417dec905ec70a4e` | `55e97d3de7fee42287bec1046deae31ddb5f5f64e348773710bb77ccbebd654a` |
+| **`PF7ZH_DEF.ROM`** | 16,777,216 | `7ac73908ceb493c2d8646dd8e92e1aa9` | `3dece1af7fcac8740eafb2bf9cce50caeda61f7706cd3028ec9b567c4966181f` |
 | **`PF7ZH_NATIVE_8M.bin`** | 8,388,608 | `24e4fa660bf349c485a022213811bb1a` | `4b525f25e98d2be8e57bece44eaf3e9066f7ca495b968044b58d41c810d2b686` |
+| **`PF7ZH_NATIVE_DEF_8M.bin`** | 8,388,608 | `6d791d5edc81beeb18765ea46fbe920e` | `730d6ffe172b5ea966af16dd020e8a36de6af7524669007591978915d843ed4c` |
 | **`PF7ZH_NATIVE.ROM`** | 16,777,216 | `40c7988a05b602b58ea9009313cb78ac` | `e8b65d7ec3a5fbe0d5c8547ddffbf16031c11a11a82a94d7ca334f507e09e4fe` |
-| `bak/火神革命X99_PF7_ZH_16M.rom` | 16,777,216 | `fbf57795d7b1e7a485ce62be4cd17007` | `632fbe04aaaee3c679e19e4b0da9de357d9815eabd9b415d9743d0c9853cf888` |
+| **`PF7ZH_NATIVE_DEF.ROM`** | 16,777,216 | `d396002b45b04a8cead2465914e4c4fe` | `c84b1179d3c9c08fdcd4f3a8b9c6238eb7ab4ec6d65b242710c03793c0835c36` |
+| [`bak/火神革命X99_PF7_ZH_16M.rom`](bak/火神革命X99_PF7_ZH_16M.rom) | 16,777,216 | `fbf57795d7b1e7a485ce62be4cd17007` | `632fbe04aaaee3c679e19e4b0da9de357d9815eabd9b415d9743d0c9853cf888` |
 
----
-
-## 三、三步完整启用流程
-
-### 第一步：刷入固件
-- **Windows 推荐方式（仅刷 8 MB BIOS 区）**：将本目录复制到纯英文短路径（如 `C:\PF7\`），右键 **`FLASH_WINDOWS_PF7_BIOS_ONLY.bat`** → **以管理员身份运行**（自动备份 `BACKUP_BIOS_PRE_PF7.BIN` 后刷入 `PF7ZH_8M.bin`，FPT 提示时按 `Y`）。
-- **Windows 整片刷写（16 MB）**：如需整片写入（含原版 IFD/ME），可运行 **`FLASH_WINDOWS_PF7_FULL.bat`** 刷入 `PF7ZH.ROM`。
-- **DOS 方式**：复制到 FreeDOS U 盘根目录启动，运行 `X_PF7.bat` 并按 `Y`。
-
-### 第二步：清 CMOS 并按需设置降压与倍频
-1. 刷完关机拔电清 CMOS，或进 BIOS 执行 **恢复默认设置（Load Optimized Defaults）** 并保存重启；
-2. 此时 `超频功能总开关`、`大于 4G 地址解码`、`CSM 关闭`、`C2 限制 / C6 关闭`、`S3 挂起关闭` 均已默认生效，默认负压 `0 mV` 零风险；
-3. 按需进入 **`Intel 平台设置 → 超频设置`** 调整降压与倍频：
-
-| BIOS 菜单路径（`Intel 平台设置 → 超频设置`） | 推荐值 | 说明 |
-|---|---|---|
-| `超频设置 → 超频功能总开关` | `启用`（已默认） | 动态鸡血与调压总开关 |
-| `处理器核心 → 核心最大超频倍频` | `0`（自动满血）或按需限频 | `0` 自动解锁全核最高睿频；长时满载降温可手动填入 `12–45` |
-| `处理器核心 → 核心电压偏移 / 偏移符号` | `50` ~ `65` / `[-]` | 建议从 `-50 mV` 起步做烤机稳定性测试，支持 `-20 ~ -110 mV`（`5 mV` 步进） |
-| `环形总线 → 环形总线最大倍频` | `0`（自动 `30x`）或 `28 / 29` | 大容量四通道内存高负载下退 1~2 档可提升缓存与 IMC 稳定性 |
-| `环形总线 → 环形总线电压偏移 / 偏移符号` | `35` ~ `45` / `[-]` | 建议避免缓存降压过深报 WHEA，支持 `-20 ~ -110 mV`（`5 mV` 步进） |
-| `CPU C 状态控制 → 封装 C 状态限制 / CPU C6 报告` | `C2 状态` / `禁用`（已默认） | 大幅负压下防止待机或轻重负载切换瞬间异常/重启 |
-
-### 第三步：开启 Windows 11 微码安全旁路与 ReBAR
-1. 进入 Windows，双击运行 **`WIN11_MCUPDATE_TOGGLE.bat`** 按 `Y` 启用微软签名微码旁路（再次运行可查看状态或按 `R` 无损还原；**切勿手动直接删除 `System32\mcupdate_GenuineIntel.dll`**）；
-2. 右键以管理员身份运行 **`ReBarState.exe`**，输入 **`32`** 回车写入 ReBAR 状态变量；
-3. **重启电脑**，打开 HWiNFO / CPU-Z / GPU-Z 即可确认全核鸡血倍频、IA/CLR 独立负压与 Resizable BAR 全部生效。
-
----
-
-## 四、版本回退说明
-
-如需回退至原汉化版，将 `bak\火神革命X99_PF7_ZH_16M.rom` 复制至纯英文目录并重命名为 `PF7_ORIG.rom` 后执行 `fptw64.exe -f PF7_ORIG.rom`（或直接使用刷写前自动备份的 `BACKUP_BIOS_PRE_PF7.BIN` 执行 `fptw64.exe -f BACKUP_BIOS_PRE_PF7.BIN -bios`）；如需还原 Windows 原版 Intel 微码，运行 `WIN11_MCUPDATE_TOGGLE.bat` 按 `R` 即可一键无损恢复。
+</details>

@@ -1,12 +1,90 @@
-# X99-2D3 V1.02（`X92D3006`）双语全动态鸡血 + IA/CLR 独立调压 + 原生 ReBAR 刷写套件
+# 昂迅 X99-2D3 V1.02（定制版 BIOS）
 
-基于昂迅官网最新 **X99-2D3 V1.02** 官方 BIOS `X92D3006.bin`（`X99-2D3V1.02_TPM_006_LOW_SCORE_2026-7-8`，`$FID = X92D3006`，SMBIOS `INTEL / X99-2D3 / V1.02 / MB-202607082026`，构建日期 `07/08/2026`，来源：<http://angxunmb.com/web/userfiles/download/X99-2D3V1.02_TPM_006_LOW_SCORE_2026-7-8.rar>），按 [X99-TF V3.0 魔改版](../Huananzhi-X99-TF-V3.0/README.md) 体系深度定制，完整保留原厂 IFD/ME、SMBIOS/DMI、开机 LOGO、TPM 1.2/2.0 协议栈及原生 `PciBus` Resizable BAR。
+> **适用主板**：昂迅 X99-2D3 V1.02（16 MB SPI Flash） ｜ **验证状态**：⚠️ 暂未实机测试
+> **快速入口**：[📥 下载一键刷写套件](https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-2D3-V1.02/X99-2D3-flash-kit.zip)
 
-> **刷写有风险，请务必在刷写前备份原片并确认主板型号为 X99-2D3 V1.02（16 MB SPI Flash）。推荐优先运行 `FLASH_WINDOWS_2D3_BIOS_ONLY.bat` 仅刷 8 MB BIOS 区。**
+基于昂迅官网最新 **X99-2D3 V1.02** 官方 BIOS [`bak/X92D3006.bin`](bak/X92D3006.bin)（`2026-07-08`），按 [X99-TF V3.0 魔改版](../Huananzhi-X99-TF-V3.0/README.md) 体系深度定制，完整保留原厂 IFD/ME、硬件配置、开机 LOGO 与 TPM 1.2/2.0 协议栈，为单路 X99-2D3 提供开箱即用的汉化界面、全核鸡血、双路独立降压与原生 ReBAR。
 
 ---
 
-## 一、核心架构与魔改特性
+## ✨ 刷完能带来什么？
+
+- **完整中英双语界面（0 缺字）**：基于原厂英文菜单完整汉化，嵌入同源 `SimSun 16px` 点阵字库并附带英文原名对照与 `[本固件]` 生效说明，所有选项清晰无乱码、无缺字。
+- **E5 v3 全核鸡血 + IA/CLR 独立负压**：内置 `A134C001` 全动态引擎，默认开启总开关；插 E5 v3 自动解锁全核最高睿频，核心（IA）与环形总线（CLR）可独立设定负压（`20–110 mV`），插 E5 v4 则自动跳过倍频解锁并保留动态调压。
+- **官方原生 Resizable BAR**：原厂 `PciBus` 已原生支持 ReBAR，固件内默认启用 `Above 4G` 与 `Resizable BAR` 并关闭 `CSM`，无需运行 `ReBarState.exe`，清 CMOS 后依然有效。
+- **开箱即用稳定性调优**：默认开启超频总开关、默认负压 `0 mV` 零风险起步，封装 C 状态默认设为 `C2` 并关闭 `C3/C6` 防止低负载掉压冻屏，同时解锁隐藏超频与内存菜单；另附原版默认版镜像兼容无 GOP 老显卡。
+- **Win11 24H2/25H2 微码安全旁路**：配套 `WIN11_MCUPDATE_TOGGLE.bat`，采用微软原厂 WHQL 签名文件占位替代，避免直接删文件引发的开机修复循环。
+
+---
+
+## ⚠️ 刷前必看
+
+> [!CAUTION]
+> 1. **核对主板型号与测试状态**：请务必确认主板为 **昂迅 X99-2D3 V1.02（16 MB SPI Flash）** 后再刷写。本版本已完成容器、PE、IFR 与字库校验，但**暂未在真实主板上实机测试**，请务必先做好备份再动手。
+> 2. **刷机时按显卡选择 `[1]` 或 `[2]`**：运行刷写脚本时会提示二选一——主流支持 UEFI GOP 的显卡 + GPT 系统盘请选 **`[1]` 甜点默认版**（`2D3ZH_8M.bin`，默认关 CSM、直接开原生 ReBAR）；若使用老显卡、矿卡、无 GOP 显卡或不确定兼容性，请先选 **`[2]` 原版默认版**（`2D3ZH_DEF_8M.bin`，保留全部魔改功能但保持原厂默认开启 CSM，确保先安全点亮画面）。
+> 3. **优先仅刷 8 MB BIOS 区**：推荐优先运行 **`FLASH_WINDOWS_2D3_BIOS_ONLY.bat`**（自动备份原片至 `BACKUP_BIOS_PRE_2D3.BIN`），不动主板原厂 IFD/ME 与网卡 MAC，风险更低、也方便随时回退。
+
+---
+
+## 🚀 三步刷写与上手
+
+### 第 1 步：一键刷入（Windows）
+
+1. 将解压后的 `Angxun-X99-2D3-V1.02` 文件夹放到**纯英文短路径**下（例如 `D:\2D3\`）。
+2. 右键 **`FLASH_WINDOWS_2D3_BIOS_ONLY.bat`** → **以管理员身份运行**（脚本会自动备份 `BACKUP_BIOS_PRE_2D3.BIN`）。
+3. 按提示输入 **`1`**（甜点默认版 `2D3ZH_8M.bin`）或 **`2`**（原版默认版 `2D3ZH_DEF_8M.bin`），FPT 提示确认时按 **`Y`** 等待完成即可。
+
+> **备用方式**：如需写入完整 16 MB 镜像，可运行 **`FLASH_WINDOWS_2D3_FULL.bat`** 刷入 `2D3ZH.ROM`；DOS 下可将文件复制到 FreeDOS U 盘根目录后运行 **`X_2D3.bat`** 并按 `Y`。
+
+### 第 2 步：清 CMOS & 按需调降压
+
+1. 刷写完成后关机断电清一次 CMOS，或重启进 BIOS 加载 **优化默认值（Load Optimized Defaults）** 并保存重启。
+2. 此时 `超频功能总开关`、`大于 4G 地址解码`、`Resizable BAR 支持`、`CSM 关闭`、`封装 C2 限制 / C3 关闭 / C6 关闭` 均已默认生效，默认负压为 `0 mV`（可先稳妥进入系统后再微调）。
+3. 按需进入 **`Intel 平台设置 → 超频设置`** 调整降压与倍频：
+
+| BIOS 菜单路径（`Intel 平台设置 → 超频设置`） | 推荐值 | 说明 |
+|---|---|---|
+| `超频设置 → 超频功能总开关` | `启用`（已默认） | 动态鸡血与调压总开关；设为 `禁用` 可一键跳过全部修改 |
+| `处理器核心 (Core) → 核心最大超频倍频` | `0`（自动满血）或 `36` | `0` 自动解锁全核最高睿频；长时满载降温可按需手动限频 |
+| `处理器核心 (Core) → 核心电压偏移 / 偏移符号` | `50` ~ `65` / **`[-]`** | 建议从 `-50 mV` 起步做烤机稳定性测试（有效范围 `20–110 mV`，`5 mV` 步进） |
+| `环形总线 (CLR/Ring) → 环形总线最大倍频` | `28` 或 `29`（默认 `0` = 自动上限） | 高负载下退 1~2 档可显著提升缓存与 IMC 稳定性 |
+| `环形总线 (CLR/Ring) → 环形总线电压偏移 / 偏移符号` | `35` ~ `45` / **`[-]`** | 建议避免缓存降压过深报 WHEA（有效范围 `20–110 mV`，`5 mV` 步进） |
+| `CPU C 状态控制 → 封装 C 状态限制 / CPU C3 / C6 报告` | `C2 状态` / `禁用` / `禁用`（已默认） | 防止大幅负压下轻重负载切换瞬间掉压冻屏 |
+
+> [!WARNING]
+> 调节电压时，**`偏移符号` 必须选择 `[-]`**！本固件仅处理负压，选 `[+]` 会被直接忽略（不会加压，也不会生效）。
+
+### 第 3 步：开启 Win11 微码开关（仅 E5 v3 鸡血需要）
+
+> 若你使用的是 **E5 v4 处理器**，无需运行微码旁路脚本，可跳过此步直接进系统验证。
+
+1. 进入 Windows 后，右键以管理员身份运行 **`WIN11_MCUPDATE_TOGGLE.bat`**，按 **`Y`** 启用微软签名微码旁路（**切勿手动直接删除 `System32\mcupdate_GenuineIntel.dll`**）。
+2. 重启电脑，打开 **HWiNFO / CPU-Z / GPU-Z** 确认全核睿频、IA/CLR 负压与 Resizable BAR 均已生效（无需运行 `ReBarState.exe`）。
+
+---
+
+## ❓ 常见问题与回退
+
+- **Q：刷完后黑屏、进不去系统或一直进 BIOS 怎么办？**
+  - 请先关机断电清一次 CMOS。
+  - 若使用老显卡 / 矿卡 / 无 GOP 显卡导致关 CSM 后黑屏，请重刷并选择 **`[2]` 原版默认版**（`2D3ZH_DEF_8M.bin`），它默认保持 CSM 开启以便安全亮机。
+  - 若进不了 Windows 而是回到 BIOS，通常是因为原系统盘为 **MBR 分区**而甜点版默认关闭了 CSM：可在 BIOS 中临时重新开启 CSM，或将系统盘无损转为 GPT 分区。
+- **Q：进系统后 GPU-Z 里 Resizable BAR 仍然显示 `Disabled` 怎么办？**
+  - 请确认显卡与驱动支持 ReBAR（如 RTX 30/40、RX 6000/7000、Intel Arc 等），且系统为纯 UEFI 引导（`CSM` 已关闭、系统盘为 GPT 分区）。
+  - 检查 BIOS 中 `大于 4G 地址解码` 与 `Resizable BAR 支持` 均为 `启用`；本版为原生 ReBAR，无需且不要再运行 `ReBarState.exe`。
+- **Q：怎么回退到刷机前或官方原厂底包？**
+  - **回退到刷机前备份（推荐）**：以管理员身份打开命令行进入套件目录，使用自动生成的备份文件执行 `fptw64.exe -f BACKUP_BIOS_PRE_2D3.BIN -bios`。
+  - **回退到官方原厂底包**：将 [`bak/X92D3006.bin`](bak/X92D3006.bin) 复制到套件根目录并执行 `fptw64.exe -f X92D3006.bin`。
+  - **还原 Win11 原版 Intel 微码**：再次运行 **`WIN11_MCUPDATE_TOGGLE.bat`** 按 **`R`** 即可一键无损恢复。
+
+---
+
+## 🔧 技术细节、文件清单与校验值（进阶参考）
+
+<details>
+<summary>⚙️ 点击展开：底层架构与魔改技术详情</summary>
+
+基于昂迅官网最新 **X99-2D3 V1.02** 官方 BIOS `X92D3006.bin`（`X99-2D3V1.02_TPM_006_LOW_SCORE_2026-7-8`，`$FID = X92D3006`，SMBIOS `INTEL / X99-2D3 / V1.02 / MB-202607082026`，构建日期 `07/08/2026`，来源：<http://angxunmb.com/web/userfiles/download/X99-2D3V1.02_TPM_006_LOW_SCORE_2026-7-8.rar>），按 [X99-TF V3.0 魔改版](../Huananzhi-X99-TF-V3.0/README.md) 体系深度定制，完整保留原厂 IFD/ME、SMBIOS/DMI、开机 LOGO、TPM 1.2/2.0 协议栈及原生 `PciBus` Resizable BAR。
 
 1. **原厂基底 + 完整保留硬件配置与 DMI/IFD/ME**：
    - `2D3ZH.ROM` 前 8 MB（Flash Descriptor / IFD + Intel ME）与官网原版 `X92D3006.bin` 逐字节一致；
@@ -33,17 +111,22 @@
    - `CPU C State = Enable`（`0x0069 = 1`）、`Package C State limit = C2 state`（`0x006C = 1`）、`CPU C3 report = Disable`（`0x006D = 0`）、`CPU C6 report = Disable`（`0x006E = 0`）
    - `Above 4G Decoding = Enabled`（`0x0048 = 1`）、`Re-Size BAR Support = Enabled`（`0x0049 = 1`）、`CSM Support = Disabled`（`0x0075 = 0`）
    - `ACPI Sleep State (S3) = Disabled`（`0x002A = 0`）
-8. **Windows 11 24H2 / 25H2 微软签名级微码安全旁路 (`WIN11_MCUPDATE_TOGGLE.bat`)**：
+8. **原版默认版（`2D3ZH_DEF_8M.bin` / `2D3ZH_DEF.ROM`）**：
+   - 完整保留全部魔改功能（双语界面 + SimSun 16px 字库、`A134C001`/双路调压、微码精简、原生 ReBAR、隐藏菜单解锁与品牌印记），同时将四重默认存储**全量恢复为原厂默认设置**（默认开启 CSM、关闭 Above 4G/ReBAR 等），专为**关闭 CSM 后无法显示的老显卡 / 无 GOP 显卡**提供开箱兼容。
+9. **Windows 11 24H2 / 25H2 微软签名级微码安全旁路 (`WIN11_MCUPDATE_TOGGLE.bat`)**：
    - 原位使用微软原生 WHQL 签名的 `mcupdate_AuthenticAMD.dll` 占位替代 `mcupdate_GenuineIntel.dll`（自动双备份并恢复 `TrustedInstaller` 权限），避免直接删/改名导致的开机修复循环。
 
----
+</details>
 
-## 二、目录结构与校验值
+<details>
+<summary>📦 点击展开：目录文件清单与 MD5 / SHA-256 校验值</summary>
 
 ```text
 Angxun-X99-2D3-V1.02/
 ├─ 2D3ZH_8M.bin                      # 8MB BIOS 区镜像（推荐首选，不动原厂 IFD/ME）
+├─ 2D3ZH_DEF_8M.bin                  # 原版默认版 8MB BIOS 区（保持原厂默认，老显卡兼容）
 ├─ 2D3ZH.ROM                         # 16MB 完整镜像（原厂 IFD/ME + 魔改 BIOS 区）
+├─ 2D3ZH_DEF.ROM                     # 原版默认版 16MB 完整镜像（保持原厂默认，老显卡兼容）
 ├─ FLASH_WINDOWS_2D3_BIOS_ONLY.bat   # Windows 首选：自动提权 + 备份 + 仅刷 8MB BIOS 区
 ├─ FLASH_WINDOWS_2D3_FULL.bat        # Windows 备用：自动提权 + 备份 + 16MB 整片刷写
 ├─ X_2D3.bat / X_2D3_NOBACKUP.bat    # DOS：16MB 整片刷写脚本
@@ -57,38 +140,9 @@ Angxun-X99-2D3-V1.02/
 | 文件 | 大小 (Bytes) | MD5 | SHA-256 |
 |---|---:|---|---|
 | **`2D3ZH_8M.bin`** | 8,388,608 | `b61728d20d5848ce902b107a93a60a83` | `7cd3b7ba9e97950d2aa24957504d95ade32b8df1f7bb0f075d582215242cfc12` |
+| **`2D3ZH_DEF_8M.bin`** | 8,388,608 | `fc69e2eaf7a9cfd2d0680e2fabbeb694` | `1c2cccc79eb463164132b4eae719f85c58b89dc7d69c5a800d70b675705b7898` |
 | **`2D3ZH.ROM`** | 16,777,216 | `2fa8f49b0e96cd300fce40a63333c24c` | `b8ccc91c6665a691bb01f91744301b4b4cd146e6d9823979f9edb317dc101d3a` |
-| `bak/X92D3006.bin` | 16,777,216 | `0671b228dbb6f59eef0e6c5ddfbc4b67` | `064491b0ea9a2d800861f9d04fa54afbb147660ad551958005adb53646d49f7d` |
+| **`2D3ZH_DEF.ROM`** | 16,777,216 | `bfc5f875048b4fb63c2027bcdeb6be13` | `b533e4aa703efdf035daafe899113fc8d6a0fdf7faa031ebceb2e83d821b8bad` |
+| [`bak/X92D3006.bin`](bak/X92D3006.bin) | 16,777,216 | `0671b228dbb6f59eef0e6c5ddfbc4b67` | `064491b0ea9a2d800861f9d04fa54afbb147660ad551958005adb53646d49f7d` |
 
----
-
-## 三、刷写与启用流程
-
-### 第一步：刷入固件
-- **Windows 推荐方式（仅刷 8 MB BIOS 区）**：将 `Angxun-X99-2D3-V1.02` 目录置于纯英文短路径下，右键 **`FLASH_WINDOWS_2D3_BIOS_ONLY.bat`** → **以管理员身份运行**（自动备份 `BACKUP_BIOS_PRE_2D3.BIN` 后刷入 `2D3ZH_8M.bin`，FPT 提示时按 `Y`）。
-- **Windows 整片刷写（16 MB）**：如需完整写入 16 MB 镜像，可运行 **`FLASH_WINDOWS_2D3_FULL.bat`** 刷入 `2D3ZH.ROM`。
-- **DOS 方式**：复制到 FreeDOS U 盘根目录启动，运行 `X_2D3.bat` 并按 `Y`。
-
-### 第二步：清 CMOS 并按需调整降压/倍频
-1. 刷完关机拔电清 CMOS，或进 BIOS 加载 **优化默认值（Load Optimized Defaults）** 并保存重启；
-2. 此时 `超频功能总开关`、`大于 4G 地址解码`、`Resizable BAR 支持`、`CSM 关闭`、`封装 C2 限制 / C3 关闭 / C6 关闭` 均已默认生效，默认负压 `0 mV` 零风险；
-3. 按需进入 **`Intel 平台设置 → 超频设置`** 调整降压与倍频：
-
-| BIOS 菜单路径（`Intel 平台设置 → 超频设置`） | 推荐值 | 说明 |
-|---|---|---|
-| `超频设置 → 超频功能总开关` | `启用`（已默认） | 动态鸡血与调压总开关 |
-| `处理器核心 (Core) → 核心最大超频倍频` | `0`（自动满血）或 `36` | `0` 自动解锁全核最高睿频；长时满载降温可按需手动限频 |
-| `处理器核心 (Core) → 核心电压偏移 / 偏移符号` | `50` ~ `65` / `[-]` | 建议从 `-50 mV` 起步做烤机稳定性测试（`5 mV` 步进） |
-| `环形总线 (CLR/Ring) → 环形总线最大倍频` | `28` 或 `29`（默认 `0`=自动上限） | 高负载下退 1~2 档可显著提升缓存与 IMC 稳定性 |
-| `环形总线 (CLR/Ring) → 环形总线电压偏移 / 偏移符号` | `35` ~ `45` / `[-]` | 建议避免缓存降压过深报 WHEA（`5 mV` 步进） |
-| `CPU C 状态控制 → 封装 C 状态限制 / CPU C3 / C6 报告` | `C2 状态` / `禁用` / `禁用`（已默认） | 防止大幅负压下轻重负载切换瞬间掉压冻屏 |
-
-### 第三步：开启 Windows 11 微码安全旁路
-- 进入 Windows，双击运行 **`WIN11_MCUPDATE_TOGGLE.bat`** 按 `Y` 启用微软签名微码旁路（再次运行可查看状态或按 `R` 无损还原；**切勿手动直接删除 `System32\mcupdate_GenuineIntel.dll`**）；
-- 本版采用官方原生 `PciBus` Resizable BAR，**无需运行 `ReBarState.exe`**，重启系统后即可在 HWiNFO / CPU-Z / GPU-Z 确认全核鸡血、IA/CLR 独立负压与 Resizable BAR 全部生效。
-
----
-
-## 四、版本回退说明
-
-如需回退至官方原厂底包，将 `bak\X92D3006.bin` 复制至目录并执行 `fptw64.exe -f X92D3006.bin`（或使用刷写前自动生成的 `BACKUP_BIOS_PRE_2D3.BIN` 执行 `fptw64.exe -f BACKUP_BIOS_PRE_2D3.BIN -bios`）；如需还原 Windows 原版 Intel 微码，运行 `WIN11_MCUPDATE_TOGGLE.bat` 按 `R` 即可一键恢复。
+</details>

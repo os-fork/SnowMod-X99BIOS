@@ -1,12 +1,90 @@
-# X99-XD3（`X9XD3003`）汉化全动态鸡血 + PowerCut 功耗墙欺骗 + IA/CLR 独立调压 + 原生 ReBAR 刷写套件
+# 昂迅 X99-XD3（定制版 BIOS）
 
-基于已汉化的 **X99-XD3** BIOS 底包 `X9XD3003_ZH_16M.bin`（`$FID = X9XD3003`，SMBIOS `INTEL / X99-XD3 / V2.11 / MB-202605072026`），按 [X99-TF V3.0 魔改版](../Huananzhi-X99-TF-V3.0/README.md) 体系深度定制，完整保留底包汉化界面、点阵字库、开机 LOGO、原厂 IFD/ME 及 SMBIOS/DMI 信息。
+> **适用主板**：昂迅 X99-XD3 V2.11（16 MB SPI Flash） ｜ **验证状态**：✅ 社区已实测
+> **快速入口**：[📥 下载一键刷写套件](https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-XD3-V2.11/X99-XD3-flash-kit.zip)
 
-> **刷写有风险，请务必在刷写前备份原片并确认主板型号为 X99-XD3（16 MB SPI Flash）。推荐优先运行 `FLASH_WINDOWS_XD3_BIOS_ONLY.bat` 仅刷 8 MB BIOS 区。**
+基于已汉化的 **X99-XD3** BIOS 底包 [`bak/X9XD3003_ZH_16M.bin`](bak/X9XD3003_ZH_16M.bin)（`V2.11 / MB-202605072026`），按 [X99-TF V3.0 魔改版](../Huananzhi-X99-TF-V3.0/README.md) 体系深度定制，完整保留底包汉化、点阵字库、开机 LOGO 与原厂 IFD/ME，并新增 PowerCut 功耗墙欺骗、全动态鸡血、IA/CLR 独立负压与原生 ReBAR。
 
 ---
 
-## 一、核心架构与魔改特性
+## ✨ 刷完能带来什么？
+
+- **完整中文界面（0 缺字）**：完整保留底包汉化与内置 16px 点阵字库，并在核心超频、调压、C-State 等关键项右栏补充 `[本固件]` 实际生效说明，全固件 0 缺字。
+- **E5 v3 全核鸡血 + PowerCut 功耗墙欺骗 + IA/CLR 独立负压**：内置 `A134C001` 全动态引擎与三重门控 `PowerCut` 功耗墙解锁（18 核 FPU 满载更稳），核心（IA）与环形总线（CLR）可独立设定负压（`20–110 mV`）；插 E5 v4 自动跳过倍频解锁与 PowerCut 并保留动态调压。
+- **官方原生 Resizable BAR**：底包 `PciBus` 已原生支持 ReBAR，固件内默认启用 `Above 4G` 与 `Resizable BAR` 并关闭 `CSM`，无需运行 `ReBarState.exe`，清 CMOS 后依然有效。
+- **开箱即用稳定性调优**：默认开启超频总开关、默认负压 `0 mV` 零风险起步，封装 C 状态恢复与原厂一致的 `C0/C1` 并关闭 `C3/C6` 防止低负载掉压冻屏，同时解锁隐藏超频与内存菜单；另附原版默认版镜像兼容无 GOP 老显卡。
+- **Win11 24H2/25H2 微码安全旁路**：配套 `WIN11_MCUPDATE_TOGGLE.bat`，采用微软原厂 WHQL 签名文件占位替代，避免直接删文件引发的开机修复循环。
+
+---
+
+## ⚠️ 刷前必看
+
+> [!CAUTION]
+> 1. **核对主板型号与硬件规格**：请务必确认主板为 **昂迅 X99-XD3（16 MB SPI Flash）** 后再刷写，切勿跨不同版型盲刷。
+> 2. **刷机时按显卡选择 `[1]` 或 `[2]`**：运行刷写脚本时会提示二选一——主流支持 UEFI GOP 的显卡 + GPT 系统盘请选 **`[1]` 甜点默认版**（`XD3ZH_8M.bin`，默认关 CSM、直接开原生 ReBAR）；若使用老显卡、矿卡、无 GOP 显卡或不确定兼容性，请先选 **`[2]` 原版默认版**（`XD3ZH_DEF_8M.bin`，保留全部魔改功能但保持原厂默认开启 CSM，确保先安全点亮画面）。
+> 3. **优先仅刷 8 MB BIOS 区**：推荐优先运行 **`FLASH_WINDOWS_XD3_BIOS_ONLY.bat`**（自动备份原片至 `BACKUP_BIOS_PRE_XD3.BIN`），不动主板原厂 IFD/ME 与网卡 MAC，风险更低、也方便随时回退。
+
+---
+
+## 🚀 三步刷写与上手
+
+### 第 1 步：一键刷入（Windows）
+
+1. 将解压后的 `Angxun-X99-XD3` 文件夹放到**纯英文短路径**下（例如 `D:\XD3\`）。
+2. 右键 **`FLASH_WINDOWS_XD3_BIOS_ONLY.bat`** → **以管理员身份运行**（脚本会自动备份 `BACKUP_BIOS_PRE_XD3.BIN`）。
+3. 按提示输入 **`1`**（甜点默认版 `XD3ZH_8M.bin`）或 **`2`**（原版默认版 `XD3ZH_DEF_8M.bin`），FPT 提示确认时按 **`Y`** 等待完成即可。
+
+> **备用方式**：如需写入完整 16 MB 镜像，可运行 **`FLASH_WINDOWS_XD3_FULL.bat`** 刷入 `XD3ZH.ROM`；DOS 下可将文件复制到 FreeDOS U 盘根目录后运行 **`X_XD3.bat`** 并按 `Y`。
+
+### 第 2 步：清 CMOS & 按需调降压
+
+1. 刷写完成后关机断电清一次 CMOS，或重启进 BIOS 加载 **优化默认值（Load Optimized Defaults）** 并保存重启。
+2. 此时 `超频功能总开关`、`大于 4G 地址解码`、`Resizable BAR 支持`、`CSM 关闭`、`封装 C0/C1 限制 / C3 关闭 / C6 关闭` 均已默认生效，默认负压 `0 mV` 零风险起步。
+3. 按需进入 **`Intel 平台设置 → 超频设置`** 调整降压与倍频：
+
+| BIOS 菜单路径（`Intel 平台设置 → 超频设置`） | 推荐值 | 说明 |
+|---|---|---|
+| `超频设置 → 超频功能总开关` | `启用`（已默认） | 动态鸡血与调压总开关；设为 `禁用` 可一键跳过全部修改 |
+| `处理器核心 (Core) → 核心最大超频倍频` | `0`（自动满血）或 `36` | `0` 自动解锁全核最高睿频；长时满载降温可按需手动限频 |
+| `处理器核心 (Core) → 核心电压偏移 / 偏移符号` | `50` ~ `65` / **`[-]`** | 建议从 `-50 mV` 起步做烤机稳定性测试（有效范围 `20–110 mV`，`5 mV` 步进） |
+| `环形总线 (CLR/Ring) → 环形总线最大倍频` | `28` 或 `29`（默认 `0` = 自动上限） | 大内存高负载下退 1~2 档可显著提升缓存与 IMC 稳定性 |
+| `环形总线 (CLR/Ring) → 环形总线电压偏移 / 偏移符号` | `35` ~ `45` / **`[-]`** | 配合大内存建议避免缓存降压过深报 WHEA（有效范围 `20–110 mV`，`5 mV` 步进） |
+| `CPU C 状态控制 → 封装 C 状态限制 / CPU C3 / C6 报告` | `C0/C1 状态` / `禁用` / `禁用`（已默认） | 与原厂一致的低延迟封装 C-State；配合 C3/C6 关闭，防止大幅负压下轻重负载切换瞬间掉压冻屏 |
+
+> [!WARNING]
+> 调节电压时，**`偏移符号` 必须选择 `[-]`**！本固件仅处理负压，选 `[+]` 会被直接忽略（不会加压，也不会生效）。
+
+### 第 3 步：开启 Win11 微码开关（仅 E5 v3 鸡血需要）
+
+> 若你使用的是 **E5 v4 处理器**，无需运行微码旁路脚本，可跳过此步直接进系统验证。
+
+1. 进入 Windows 后，右键以管理员身份运行 **`WIN11_MCUPDATE_TOGGLE.bat`**，按 **`Y`** 启用微软签名微码旁路（**切勿手动直接删除 `System32\mcupdate_GenuineIntel.dll`**）。
+2. 重启电脑，打开 **HWiNFO / CPU-Z / GPU-Z** 确认全核睿频、IA/CLR 负压与 Resizable BAR 均已生效（无需运行 `ReBarState.exe`）。
+
+---
+
+## ❓ 常见问题与回退
+
+- **Q：刷完后黑屏、进不去系统或一直进 BIOS 怎么办？**
+  - 请先关机断电清一次 CMOS。
+  - 若使用老显卡 / 矿卡 / 无 GOP 显卡导致关 CSM 后黑屏，请重刷并选择 **`[2]` 原版默认版**（`XD3ZH_DEF_8M.bin`），它默认保持 CSM 开启以便安全亮机。
+  - 若进不了 Windows 而是回到 BIOS，通常是因为原系统盘为 **MBR 分区**而甜点版默认关闭了 CSM：可在 BIOS 中临时重新开启 CSM，或将系统盘无损转为 GPT 分区。
+- **Q：进系统后 GPU-Z 里 Resizable BAR 仍然显示 `Disabled` 怎么办？**
+  - 请确认显卡与驱动支持 ReBAR（如 RTX 30/40、RX 6000/7000、Intel Arc 等），且系统为纯 UEFI 引导（`CSM` 已关闭、系统盘为 GPT 分区）。
+  - 检查 BIOS 中 `大于 4G 地址解码` 与 `Resizable BAR 支持` 均为 `启用`；本版为原生 ReBAR，无需且不要再运行 `ReBarState.exe`。
+- **Q：怎么回退到刷机前或原汉化底包？**
+  - **回退到刷机前备份（推荐）**：以管理员身份打开命令行进入套件目录，使用自动生成的备份文件执行 `fptw64.exe -f BACKUP_BIOS_PRE_XD3.BIN -bios`。
+  - **回退到原汉化底包**：将 [`bak/X9XD3003_ZH_16M.bin`](bak/X9XD3003_ZH_16M.bin) 复制到套件根目录并执行 `fptw64.exe -f X9XD3003_ZH_16M.bin`。
+  - **还原 Win11 原版 Intel 微码**：再次运行 **`WIN11_MCUPDATE_TOGGLE.bat`** 按 **`R`** 即可一键无损恢复。
+
+---
+
+## 🔧 技术细节、文件清单与校验值（进阶参考）
+
+<details>
+<summary>⚙️ 点击展开：底层架构与魔改技术详情</summary>
+
+基于已汉化的 **X99-XD3** BIOS 底包 `X9XD3003_ZH_16M.bin`（`$FID = X9XD3003`，SMBIOS `INTEL / X99-XD3 / V2.11 / MB-202605072026`），按 [X99-TF V3.0 魔改版](../Huananzhi-X99-TF-V3.0/README.md) 体系深度定制，完整保留底包汉化界面、点阵字库、开机 LOGO、原厂 IFD/ME 及 SMBIOS/DMI 信息。
 
 1. **原厂基底 + 完整保留汉化与 DMI/IFD/ME**：
    - `XD3ZH.ROM` 前 8 MB（Flash Descriptor / IFD + Intel ME）与底包 `X9XD3003_ZH_16M.bin` 逐字节一致；
@@ -29,24 +107,29 @@
    - `CPU C State = Enable`（`0x0069 = 1`）、`Package C State limit = C0/C1 state`（`0x006C = 0`，已改回原厂默认，避免负压深度 C-State 掉压冻屏）、`CPU C3 report = Disable`（`0x006D = 0`）、`CPU C6 report = Disable`（`0x006E = 0`）
    - `Above 4G Decoding = Enabled`（`0x0048 = 1`）、`Re-Size BAR Support = Enabled`（`0x0049 = 1`）、`CSM Support = Disabled`（`0x0075 = 0`）
    - `ACPI Sleep State (S3) = Disabled`（`0x002A = 0`）
-6. **解锁隐藏超频与内存菜单（`Platform` IFR）**：
+6. **原版默认版（`XD3ZH_DEF_8M.bin` / `XD3ZH_DEF.ROM`）**：
+   - 完整保留全部魔改功能（双语界面 + SimSun 16px 字库、`A134C001`/双路调压、微码精简、原生 ReBAR、隐藏菜单解锁与品牌印记），同时将四重默认存储**全量恢复为原厂默认设置**（默认开启 CSM、关闭 Above 4G/ReBAR 等），专为**关闭 CSM 后无法显示的老显卡 / 无 GOP 显卡**提供开箱兼容。
+7. **解锁隐藏超频与内存菜单（`Platform` IFR）**：
    - 解除 Xeon E5 非 K 处理器下对 **`超频功能总开关`（`OverClocking Feature`，Form `0x03F0`）** 的 `SUPPRESS_IF` 隐藏限制（`OverclockingSupport == 0 → 0xFF`），确保至强处理器在 `Intel 平台设置` 下可直接进入核心/环形总线倍频与调压菜单；
    - 同步解除 **`页面策略 / 内存训练`（`Page Policy / Memory Training`，Form `0x007D`）** 与 **`XE 倍频限制`（`XE Ratio Limit`，Form `0x0381`）** 的隐藏限制。
-7. **Windows 11 24H2 / 25H2 微软签名级微码安全旁路 (`WIN11_MCUPDATE_TOGGLE.bat`)**：
+8. **Windows 11 24H2 / 25H2 微软签名级微码安全旁路 (`WIN11_MCUPDATE_TOGGLE.bat`)**：
    - 原位使用微软原生 WHQL 签名的 `mcupdate_AuthenticAMD.dll` 占位替代 `mcupdate_GenuineIntel.dll`（自动双备份并恢复 `TrustedInstaller` 权限），避免直接删/改名导致的开机修复循环。
-8. **本版二进制修订（Rev `2026-12-04`，仅改 5 个 FFS，其余 307 个 FFS 逐字节未变）**：
+9. **本版二进制修订（Rev `2026-12-04`，仅改 5 个 FFS，其余 307 个 FFS 逐字节未变）**：
    - `A134C001` PE32 原位增量修补：`.text@0x403000` 尾空闲区（`0x403180`，`VirtualSize 0x177 → 0x1E0 ≤ SizeOfRawData 0x200`）新增 83 B `PowerCut` 门控桩，`0x403144` 处 5 B 改为 `jmp 0x403180`（原 `mov ecx, 0x194` 移入桩尾），并重算 PE CheckSum（`0x69A6 → 0xFA50`）；`MSR 0x610` 兜底阈值保持原版 `220W/250W`（`0x6E0/0x7D0`）未改；
    - `IntelSetup[0x006C] Package C State limit` 四重默认存储统一改回 `C0/C1 state (0)`：`FV_NVRAM StdDefaults` 尾节点（`0x800304`）、`9221315B` 模板、`FE612B72 ($SPF)` 默认记录（`+0x18/+0x19`）、`Platform (ABBCE13D)` IFR 的 `EFI_IFR_ONE_OF_OPTION`（`C0/C1` 选项 `flags 0x00 → 0x30`、`C2` 选项 `flags 0x30 → 0x00`，与原厂 `bak` 完全一致）；
    - 三个 LZMA 容器（`9221315B` / `$SPF` / `Platform IFR`）仅重压改动字节并保留原 13 B LZMA 头（`props`/`dict`/`usize` 全不变），FFS 尺寸与 `FV_MAIN` 布局零位移；`AMITSE`、点阵字库、全部汉化字符串与 `SMBIOS (DAF4BF89)` 逐字节未动（`missing_glyphs == 0`）。
 
----
+</details>
 
-## 二、目录结构与校验值
+<details>
+<summary>📦 点击展开：目录文件清单与 MD5 / SHA-256 校验值</summary>
 
 ```text
 Angxun-X99-XD3/
 ├─ XD3ZH_8M.bin                      # 8MB BIOS 区镜像（推荐首选，不动原厂 IFD/ME）
+├─ XD3ZH_DEF_8M.bin                  # 原版默认版 8MB BIOS 区（保持原厂默认，老显卡兼容）
 ├─ XD3ZH.ROM                         # 16MB 完整镜像（原厂 IFD/ME + 魔改 BIOS 区）
+├─ XD3ZH_DEF.ROM                     # 原版默认版 16MB 完整镜像（保持原厂默认，老显卡兼容）
 ├─ FLASH_WINDOWS_XD3_BIOS_ONLY.bat   # Windows 首选：自动提权 + 备份 + 仅刷 8MB BIOS 区
 ├─ FLASH_WINDOWS_XD3_FULL.bat        # Windows 备用：自动提权 + 备份 + 16MB 整片刷写
 ├─ X_XD3.bat / X_XD3_NOBACKUP.bat    # DOS：16MB 整片刷写脚本
@@ -60,38 +143,9 @@ Angxun-X99-XD3/
 | 文件 | 大小 (Bytes) | MD5 | SHA-256 |
 |---|---:|---|---|
 | **`XD3ZH_8M.bin`** | 8,388,608 | `70c71c884c673d3c64477dd06b8270b4` | `28d191b52937a8503f62d94b8ac6018a5a1dd35b5726e193baa1413d5ea4a7a8` |
+| **`XD3ZH_DEF_8M.bin`** | 8,388,608 | `4717f792d985e975828b88037098071f` | `aa954155457791f76818203969ad070f1d781d87eaf897801e7f71d5569c8e45` |
 | **`XD3ZH.ROM`** | 16,777,216 | `2d7404f895af4d0bb535276cb225c48d` | `d63f331e71819dcd454ec3a8312a9a916e6a16369a987a02d81615858053e4d8` |
-| `bak/X9XD3003_ZH_16M.bin` | 16,777,216 | `3eae0638019b24f40311fcc36a4629c3` | `db1ed70886abff3ef781e964ddb2d4af69406cedefc78393a744fccbfbf3a0d5` |
+| **`XD3ZH_DEF.ROM`** | 16,777,216 | `cb7ad30b6e86d2d641c6fa724fdecbfc` | `596e1c5518e55c4ebec0378544310f489f258444c912541784205fe8d57640a6` |
+| [`bak/X9XD3003_ZH_16M.bin`](bak/X9XD3003_ZH_16M.bin) | 16,777,216 | `3eae0638019b24f40311fcc36a4629c3` | `db1ed70886abff3ef781e964ddb2d4af69406cedefc78393a744fccbfbf3a0d5` |
 
----
-
-## 三、刷写与启用流程
-
-### 第一步：刷入固件
-- **Windows 推荐方式（仅刷 8 MB BIOS 区）**：将 `Angxun-X99-XD3` 目录置于纯英文短路径下，右键 **`FLASH_WINDOWS_XD3_BIOS_ONLY.bat`** → **以管理员身份运行**（自动备份 `BACKUP_BIOS_PRE_XD3.BIN` 后刷入 `XD3ZH_8M.bin`，FPT 提示时按 `Y`）。
-- **Windows 整片刷写（16 MB）**：如需完整写入 16 MB 镜像，可运行 **`FLASH_WINDOWS_XD3_FULL.bat`** 刷入 `XD3ZH.ROM`。
-- **DOS 方式**：复制到 FreeDOS U 盘根目录启动，运行 `X_XD3.bat` 并按 `Y`。
-
-### 第二步：清 CMOS 并按需调整降压/倍频
-1. 刷完关机拔电清 CMOS，或进 BIOS 加载 **优化默认值（Load Optimized Defaults）** 并保存重启；
-2. 此时 `超频功能总开关`、`大于 4G 地址解码`、`Resizable BAR 支持`、`CSM 关闭`、`封装 C0/C1 限制 / C3 关闭 / C6 关闭` 均已默认生效，默认负压 `0 mV` 零风险；
-3. 按需进入 **`Intel 平台设置 → 超频设置`** 调整降压与倍频：
-
-| BIOS 菜单路径（`Intel 平台设置 → 超频设置`） | 推荐值 | 说明 |
-|---|---|---|
-| `超频设置 → 超频功能总开关` | `启用`（已默认） | 动态鸡血与调压总开关 |
-| `处理器核心 (Core) → 核心最大超频倍频` | `0`（自动满血）或 `36` | `0` 自动解锁全核最高睿频；长时满载降温可按需手动限频 |
-| `处理器核心 (Core) → 核心电压偏移 / 偏移符号` | `50` ~ `65` / `[-]` | 建议从 `-50 mV` 起步做烤机稳定性测试（`5 mV` 步进） |
-| `环形总线 (CLR/Ring) → 环形总线最大倍频` | `28` 或 `29`（默认 `0`=自动上限） | 大内存高负载下退 1~2 档可显著提升缓存与 IMC 稳定性 |
-| `环形总线 (CLR/Ring) → 环形总线电压偏移 / 偏移符号` | `35` ~ `45` / `[-]` | 配合大内存建议避免缓存降压过深报 WHEA |
-| `CPU C 状态控制 → 封装 C 状态限制 / CPU C3 / C6 报告` | `C0/C1 状态` / `禁用` / `禁用`（已默认） | 与原厂一致的低延迟封装 C-State；配合 C3/C6 关闭，防止大幅负压下轻重负载切换瞬间掉压冻屏 |
-
-### 第三步：开启 Windows 11 微码安全旁路
-- 进入 Windows，双击运行 **`WIN11_MCUPDATE_TOGGLE.bat`** 按 `Y` 启用微软签名微码旁路（再次运行可查看状态或按 `R` 无损还原；**切勿手动直接删除 `System32\mcupdate_GenuineIntel.dll`**）；
-- 本版采用官方原生 `PciBus` Resizable BAR，**无需运行 `ReBarState.exe`**，重启系统后即可在 HWiNFO / CPU-Z / GPU-Z 确认全核鸡血、IA/CLR 独立负压与 Resizable BAR 全部生效。
-
----
-
-## 四、版本回退说明
-
-如需回退至原汉化底包，将 `bak\X9XD3003_ZH_16M.bin` 复制至目录并执行 `fptw64.exe -f X9XD3003_ZH_16M.bin`（或使用刷写前自动生成的 `BACKUP_BIOS_PRE_XD3.BIN` 执行 `fptw64.exe -f BACKUP_BIOS_PRE_XD3.BIN -bios`）；如需还原 Windows 原版 Intel 微码，运行 `WIN11_MCUPDATE_TOGGLE.bat` 按 `R` 即可一键恢复。
+</details>

@@ -1,44 +1,84 @@
-# 科脑 KOENAO X99-D3M4（`X99M4005`）双语全动态鸡血 + IA/CLR/SA 独立调压 + 内存时序解锁 + 原生 ReBAR 魔改 BIOS 套件
+# 科脑 KOENAO X99-D3M4（定制版 BIOS）
+
+> **适用主板**：科脑 KOENAO X99-D3M4（单路 LGA2011-3，`$FID = X99M4005`，16 MB SPI Flash）
+> **验证状态**：⚠️ 暂未实机测试（已完成全部 FV/FFS 校验和、LZMA 回环、SimSun 16px 零缺字点阵、四重默认存储同步、原厂 IFD/ME 逐字节一致性校验与 `capstone` 反汇编审计，尚待实机上电反馈）
+> **快速入口**：[📦 下载整合刷写包（Release Zip）](https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-D3M4/X99-D3M4-flash-kit.zip) · [📄 官方原厂底包备份](bak/X99D3M4_dump.bin)
+
+本定制版 BIOS 基于科脑 **X99-D3M4** 原厂 16 MB 固件 [`bak/X99D3M4_dump.bin`](bak/X99D3M4_dump.bin)（`$FID = X99M4005`，BIOS 版本 `5.11` / 日期 `03/06/2024`）深度打造，提供**中英双语界面、E5 v3 全核鸡血与三路独立降压、原生 Resizable BAR 开箱启用以及完整隐藏内存时序解锁**，同时完整保留原厂 IFD/ME 与硬件驱动。
+
+---
+
+## ✨ 刷完能带来什么？
+
+- **完整中英双语界面**：核心菜单与右侧帮助全面汉化（保留英文原名对照），内置 SimSun 16px 零缺字点阵字库，清晰不乱码。
+- **E5 v3 全核鸡血 + 三路独立降压降温**：注入 `A134C001` v5 驱动，自动解锁全核最高睿频，并可在 BIOS 内直接调节 Core / Ring / SA 负压与倍频限制，告别频繁拆机重刷。
+- **原厂原生 Resizable BAR 开箱即用（无需 `ReBarState.exe`）**：保留并直接启用原厂原生 `PciBus` ReBAR 支持，甜点版默认已开启 `Above 4G` 与 `Re-Size BAR Support` 并关闭 `CSM`。
+- **隐藏超频与 `0x0081` 内存时序全面解锁**：开放原厂隐藏的超频子菜单与原本不可达的 `Memory Timings & Voltage Override` 菜单，可自由微调内存时序与电压。
+- **精准微码清理 & 稳态预设**：仅移除末条 `0x000306F2` 微码并保留 E5 v4 `0x406F1` 支持与 `MPDT`，默认启用 C2 封装限制与防掉压配置。
+
+---
+
+## ⚠️ 刷前必看
+
+> [!CAUTION]
+> 1. **核对主板型号与硬件版本**：请务必确认主板为 **科脑 KOENAO X99-D3M4（单路 LGA2011-3，16 MB SPI Flash）**。本固件目前 **⚠️ 暂未实机测试**，刷写前请保证供电稳定，并建议提前留存备份或准备编程器。
+> 2. **按显卡新旧选择 `[1]` 甜点默认版或 `[2]` 原版默认版（`_DEF`）**：运行刷写脚本时需交互选择版本——**现代支持 UEFI GOP 的显卡请选 `[1]` 甜点默认版**（默认关闭 CSM、开启 Above 4G / Re-Size BAR 与调优参数）；**老显卡 / 无 GOP 亮机卡请选 `[2]` 原版默认版（`D3M4ZH_DEF_8M.bin` / `D3M4ZH_DEF.ROM`）**，它会恢复默认开启 CSM、关闭 Above 4G/ReBAR 以防黑屏，同时完整保留双语界面、鸡血调压、微码精简、原生 ReBAR 与菜单解锁等全部魔改功能。
+> 3. **优先使用仅刷 8 MB BIOS 区脚本**：Windows 下强烈推荐优先运行 **`FLASH_WINDOWS_D3M4_BIOS_ONLY.bat`**，只更新 8 MB BIOS 区域，完全不动原厂 IFD 与 Intel ME 分区，安全性最高。
+
+---
+
+## 🚀 三步刷写与上手
+
+### 第一步：刷入固件
+- **Windows 推荐方式（仅刷 8 MB BIOS 区）**：将解压后的 `Koenao-X99-D3M4` 目录放到**纯英文短路径**下（如 `D:\D3M4\`），右键 **`FLASH_WINDOWS_D3M4_BIOS_ONLY.bat`** → **以管理员身份运行**。脚本会自动硬件预检、将当前 BIOS 区备份为 **`BACKUP_BIOS_PRE_D3M4.BIN`**，根据你的选择（`[1]` 或 `[2]`）写入镜像并执行 `fc /b` 回读校验（FPT 提示时按 **`Y`**）。
+- **其他刷写方式**：如需写入 16 MB 完整镜像，可运行 **`FLASH_WINDOWS_D3M4_FULL.bat`**；DOS 下可复制到 FreeDOS 启动 U 盘后运行 `X_D3M4.bat` 并按 `Y`。
+
+### 第二步：清 CMOS 并按需调节降压 / 倍频
+1. 刷写完成后关机断电清 CMOS，或进 BIOS 按 **`F3`** 加载优化默认值并按 **`F4`** 保存重启。
+2. 此时超频总开关、原生 ReBAR（`Above 4G` / `Re-Size BAR`）、纯 UEFI 与 C2 封装限制均已默认生效，**默认负压为 `0 mV`** 零风险起步。
+3. 如需降压降温或手动限频，进入 **`Intel 平台设置 → 超频设置`** 参考下表微调：
+
+| BIOS 菜单路径（`Intel 平台设置 → 超频设置`） | 推荐值 | 通俗说明 |
+|---|---|---|
+| `超频设置 → 超频功能总开关` | `启用`（已默认） | 动态鸡血与调压总开关 |
+| `处理器核心 (Core) → 核心最大超频倍频` | `0`（自动满血）或按需锁频 | `0` 自动解锁全核最高睿频；长时满载降温可按需手动限频 |
+| `处理器核心 (Core) → 核心电压偏移 / 偏移符号` | `50` ~ `65` / `[-]` | 建议从 `-50 mV` 起步烤机测试（`5 mV` 步进） |
+| `环形总线 (CLR/Ring) → 环形总线最大倍频` | `28` / `29`（默认 `0` = 自动） | 大内存高负载下退 1~2 档可提升缓存与 IMC 稳定性 |
+| `环形总线 (CLR/Ring) → 环形总线电压偏移 / 偏移符号` | `35` ~ `45` / `[-]` | 避免缓存降压过深报 WHEA（`5 mV` 步进） |
+| `非核心/系统代理 (Uncore) → 非核心 (SA) 电压偏移` | `0` ~ `30` / `[-]` | 运行前先探测 `0x80000310`，零售步进屏蔽 Domain 3 时自动安全跳过 |
+| `CPU C 状态控制 → 封装 C 状态限制 / C3 / C6 报告` | `C2 状态` / `禁用` / `禁用`（已默认） | 防止大幅负压下轻重负载切换瞬间掉压冻屏 |
 
 > [!WARNING]
-> **当前状态：⚠️ 未实机测试**（已完成全部 FV/FFS 校验和、LZMA 回环、SimSun 16px 零缺字点阵、四重默认存储同步、原厂 IFD/ME 逐字节一致性校验与 `capstone` 反汇编审计，尚待实机上电反馈）
+> **调整电压偏移时，下方`偏移符号`必须选择 `[-]`（负压降压）！填写 `[+]` 无效。**
 
-基于科脑 **X99-D3M4** 原厂 16 MB 固件 [`bak/X99D3M4_dump.bin`](bak/X99D3M4_dump.bin)（`$FID = X99M4005`，BIOS 版本 `5.11` / 日期 `03/06/2024`，保留原厂 `DAF4BF89` SMBIOS 主板厂商/型号）深度定制，实现**中英双语界面 + SimSun 16px 点阵 0 缺字字库 + `A134C001` v5 全动态鸡血与 IA/CLR/SA 负压 + PCU CSR RAPL 同步 + 开放 `0x0081` 内存时序（含 `$SPF` 2,187 处指针 `+15` 精确平移）+ 原生 `PciBus` Resizable BAR 开箱启用 + 四重默认存储同步调优**。
-
-> **刷写有风险，请务必在刷写前备份原片并核对主板型号为 科脑 KOENAO X99-D3M4（单路 LGA2011-3，16 MB SPI Flash）。推荐优先使用 `FLASH_WINDOWS_D3M4_BIOS_ONLY.bat` 仅刷 8 MB BIOS 区。**
-
----
-
-## 一、固件目录与校验值
-
-> **`bak/` 文件夹说明**：本目录 [`bak/X99D3M4_dump.bin`](bak/X99D3M4_dump.bin) 即为本次魔改作为基底的原厂 16 MB BIOS 镜像，供前 8 MB IFD/ME 一致性对比与原厂回退使用。
-
-```text
-Koenao-X99-D3M4/
-├─ D3M4ZH_8M.bin                        # 8MB BIOS 区镜像（推荐首选，不动原厂 IFD/ME）
-├─ D3M4ZH.ROM                           # 16MB 完整镜像（原厂 IFD/ME + 魔改 BIOS 区）
-├─ FLASH_WINDOWS_D3M4_BIOS_ONLY.bat # Windows 首选：提权 + 备份 + 仅刷 8MB BIOS 区 + 回读校验
-├─ FLASH_WINDOWS_D3M4_FULL.bat      # Windows 备用：提权 + 备份 + 16MB 整片刷写
-├─ X_D3M4.bat / X_D3M4_NOBACKUP.bat  # DOS：16MB 整片刷写脚本
-├─ WIN11_MCUPDATE_TOGGLE.bat           # Windows 11 24H2/25H2 微软签名微码旁路脚本
-├─ fpt.exe / fptw64.exe / fparts.txt / idrvdll32e.DLL / pmxdll32e.DLL
-├─ README.md                           # 本说明文档
-└─ bak/
-   └─ X99D3M4_dump.bin                       # 原厂 16MB 底包
-```
-
-| 文件 | 大小 (Bytes) | 说明 | MD5 | SHA-256 |
-|---|---:|---|---|---|
-| **`D3M4ZH_8M.bin`** | `8,388,608` | 魔改 8MB 纯 BIOS 区（`0x800000–0xFFFFFF`，Windows `-bios` 首选） | `26ad69ff19e1c6530d1cf3ba3755877b` | `767d010364bb6a03d07ea3c786a6c2cd8bbac7278ba3a756efbae7d5890e8b6b` |
-| **`D3M4ZH.ROM`** | `16,777,216` | 魔改 16MB 完整镜像（前 8MB IFD/ME 与原厂逐字节一致） | `d9b847e11b7b32341a8fd5188da7b215` | `b213e20261cf4470124ae06f6ce4c22f10a993de6f7ef4b387596292a2e2ce34` |
-| [`bak/X99D3M4_dump.bin`](bak/X99D3M4_dump.bin) | `16,777,216` | 原厂 16MB 底包 | `74ba47493916b43838b174c2ddf3d645` | `86346ab4ebef455070440ef825da928e86d43068c386c799ae9fe3e5e1edceff` |
+### 第三步：开启 Windows 11 微码安全旁路
+- 进入 Windows 后，右键以管理员身份运行 **`WIN11_MCUPDATE_TOGGLE.bat`** 按 **`Y`** 启用微软签名微码安全旁路（防止系统自动加载 `0x306F2` 微码导致 E5 v3 鸡血失效；再次运行可查看状态或按 `R` 无损还原，**切勿手动直接删除 `System32\mcupdate_GenuineIntel.dll`**）。
+- 本版采用原生 `PciBus` Resizable BAR，**无需运行 `ReBarState.exe`**，进系统直接用 GPU-Z 查看 `Resizable BAR` 状态即可。
 
 ---
 
-## 二、核心架构与魔改特性
+## ❓ 常见问题与回退
+
+- **Q：刷完开机黑屏、进不去系统或老显卡不显示怎么办？**
+  - 甜点默认版默认关闭 `CSM` 并开启 `Above 4G` / `Re-Size BAR`，部分老显卡或无 UEFI GOP 固件的亮机卡无法在纯 UEFI 模式下点亮显示。
+  - 可清 CMOS 或暂换支持 UEFI 的显卡进 BIOS 开启 `CSM 兼容支持`；也可以重刷时选择 **`[2]` 原版默认版（`D3M4ZH_DEF_8M.bin` / `D3M4ZH_DEF.ROM`）**。
+- **Q：进系统后 GPU-Z 显示 `Resizable BAR: Disabled` 怎么办？**
+  - 请确认使用的是甜点默认版，并进入 BIOS 检查 `大于 4G 地址解码 (Above 4G Decoding)` 与 `Re-Size BAR Support` 均为 **`启用`**，且 `CSM 兼容支持` 为 **`禁用`**。
+  - 同时请确认显卡本体与显卡驱动支持 Resizable BAR，且系统盘为 GPT 分区纯 UEFI 模式启动（无需运行 `ReBarState.exe`）。
+- **Q：怎么回退到刷机前或官方原厂底包？**
+  - **回退到刷机前备份**：以管理员身份在当前目录执行 `fptw64.exe -f BACKUP_BIOS_PRE_D3M4.BIN -bios` 即可还原 8 MB BIOS 区。
+  - **回退到官方原厂底包**：将 [`bak/X99D3M4_dump.bin`](bak/X99D3M4_dump.bin) 复制到同级目录并执行 `fptw64.exe -f X99D3M4_dump.bin`（或用编程器刷回）。
+  - **恢复 Windows 原版 Intel 微码**：再次以管理员身份运行 **`WIN11_MCUPDATE_TOGGLE.bat`** 按 **`R`** 即可无损还原。
+
+---
+
+## 🔧 技术细节、文件清单与校验值（进阶参考）
+
+<details>
+<summary>⚙️ 点击展开：底层架构与魔改技术详情</summary>
 
 1. **原厂基底完整保留（IFD / ME / SMBIOS / 硬件驱动）**
-   - `D3M4ZH.ROM` 前 8 MB（`0x00000000–0x007FFFFF`，IFD + Intel ME）与 [`bak/X99D3M4_dump.bin`](bak/X99D3M4_dump.bin) 逐字节一致；
+   - `D3M4ZH.ROM` 前 8 MB（`0x00000000–0x007FFFFF`，IFD + Intel ME）与 [`bak/X99D3M4_dump.bin`](bak/X99D3M4_dump.bin)（`$FID = X99M4005`，BIOS 版本 `5.11` / 日期 `03/06/2024`）逐字节一致；
    - 完整保留原厂 `DAF4BF89` SMBIOS Type 2 厂商/型号，`SnowModBrandDxe` 仅在 `ReadyToBoot` 更新 BIOS Brand/Version（`SnowMod-D3M4-005`）与 Type 2 Version。
 2. **中英双语界面 + SimSun 16px 点阵字库（0 缺字）**
    - 完整汉化 `AMITSE`、`Setup` 与 `Platform` 核心交互菜单，注入 **888 字形**（103 半角 + 785 宽字形）`SimSun 16px` 1bpp `SimpleFont` 点阵字库，经 `x99_bios_localize.py verify` 验证 **0 缺字、0 空白点阵、0 术语黑名单命中**。
@@ -53,37 +93,38 @@ Koenao-X99-D3M4/
 6. **原厂原生 `PciBus` Resizable BAR 开箱启用（路径 A）**
    - 保留原厂已具备 ExtCap `0x15` 的原生 `PciBus (3C1DE39F)`（绑定 `Setup(0x55)`/`IntelSetup(0x17CA)`），默认启用 `Above 4G` / `Re-Size BAR Support` 并禁用 `CSM`。
 7. **四重默认存储全同步**
-   - 默认配置：`OverClocking Feature = Enabled`、`Overclocking Lock = Disabled`、`Above 4G = Enabled`、`Re-Size BAR = Enabled`、`CSM = Disabled`、`S3 = Disabled`、`CPU C State = Enabled`、`Package C State limit = C2`、`CPU C3/C6 = Disabled`、`Bi-directional PROCHOT# = Enabled`、`MemTest = Disabled`。
+   - 甜点默认版配置：`OverClocking Feature = Enabled`、`Overclocking Lock = Disabled`、`Above 4G = Enabled`、`Re-Size BAR = Enabled`、`CSM = Disabled`、`S3 = Disabled`、`CPU C State = Enabled`、`Package C State limit = C2`、`CPU C3/C6 = Disabled`、`Bi-directional PROCHOT# = Enabled`、`MemTest = Disabled`。
+   - 原版默认版（`D3M4ZH_DEF_*`）：四重默认存储全量恢复为原厂默认设置（默认开启 CSM、关闭 Above 4G/ReBAR 等），完整保留上述全部魔改功能。
 
----
+</details>
 
-## 三、刷写与启用流程
+<details>
+<summary>📦 点击展开：目录文件清单与 MD5 / SHA-256 校验值</summary>
 
-### 第一步：刷入固件
-- **Windows 推荐方式（仅刷 8 MB BIOS 区）**：将 `Koenao-X99-D3M4` 目录放到纯英文短路径下（如 `D:\D3M4\`），右键 **`FLASH_WINDOWS_D3M4_BIOS_ONLY.bat`** → **以管理员身份运行**（自动硬件预检、备份 `BACKUP_BIOS_PRE_D3M4.BIN`、写入 `D3M4ZH_8M.bin` 并执行 `fc /b` 回读校验，FPT 提示时按 `Y`）。
-- **Windows 整片刷写（16 MB）**：如需写入完整 16 MB 镜像，可运行 **`FLASH_WINDOWS_D3M4_FULL.bat`** 刷入 `D3M4ZH.ROM`。
-- **DOS 方式**：复制到 FreeDOS 启动 U 盘，引导进入 DOS 后运行 `X_D3M4.bat` 并按 `Y`。
+> **`bak/` 文件夹说明**：本目录 [`bak/X99D3M4_dump.bin`](bak/X99D3M4_dump.bin) 即为本次魔改作为基底的原厂 16 MB BIOS 镜像，供前 8 MB IFD/ME 一致性对比与原厂回退使用。
 
-### 第二步：清 CMOS 并按需调整降压 / 倍频
-1. 刷写完成后重启并清 CMOS，或进 BIOS 按 **`F3`** 加载优化默认值并按 **`F4`** 保存重启；
-2. 此时超频总开关、原生 Resizable BAR（`Above 4G`）、纯 UEFI、C2 封装限制均已默认生效，默认负压 `0 mV` 零风险起步；
-3. 按需进入 **`Intel 平台设置 → 超频设置`** 调整降压与倍频（**`偏移符号` 必须选 `[-]`，填 `[+]` 无效**）：
+```text
+Koenao-X99-D3M4/
+├─ D3M4ZH_8M.bin                        # 8MB BIOS 区镜像（推荐首选，不动原厂 IFD/ME）
+├─ D3M4ZH_DEF_8M.bin                    # 原版默认版 8MB BIOS 区（保持原厂默认，老显卡兼容）
+├─ D3M4ZH.ROM                           # 16MB 完整镜像（原厂 IFD/ME + 魔改 BIOS 区）
+├─ D3M4ZH_DEF.ROM                       # 原版默认版 16MB 完整镜像（保持原厂默认，老显卡兼容）
+├─ FLASH_WINDOWS_D3M4_BIOS_ONLY.bat     # Windows 首选：提权 + 备份 + 仅刷 8MB BIOS 区 + 回读校验
+├─ FLASH_WINDOWS_D3M4_FULL.bat          # Windows 备用：提权 + 备份 + 16MB 整片刷写
+├─ X_D3M4.bat / X_D3M4_NOBACKUP.bat     # DOS：16MB 整片刷写脚本
+├─ WIN11_MCUPDATE_TOGGLE.bat            # Windows 11 24H2/25H2 微软签名微码旁路脚本
+├─ fpt.exe / fptw64.exe / fparts.txt / idrvdll32e.DLL / pmxdll32e.DLL
+├─ README.md                            # 本说明文档
+└─ bak/
+   └─ X99D3M4_dump.bin                  # 原厂 16MB 底包
+```
 
-| BIOS 菜单路径（`Intel 平台设置 → 超频设置`） | 推荐值 | 说明 |
-|---|---|---|
-| `超频设置 → 超频功能总开关` | `启用`（已默认） | 动态鸡血与调压总开关 |
-| `处理器核心 (Core) → 核心最大超频倍频` | `0`（自动满血）或按需锁频 | `0` 自动解锁全核最高睿频；长时满载降温可按需手动限频 |
-| `处理器核心 (Core) → 核心电压偏移 / 偏移符号` | `50` ~ `65` / `[-]` | 建议从 `-50 mV` 起步烤机（`5 mV` 步进） |
-| `环形总线 (CLR/Ring) → 环形总线最大倍频` | `28` / `29`（默认 `0` = 自动） | 大内存高负载下退 1~2 档可提升缓存与 IMC 稳定性 |
-| `环形总线 (CLR/Ring) → 环形总线电压偏移 / 偏移符号` | `35` ~ `45` / `[-]` | 避免缓存降压过深报 WHEA（`5 mV` 步进） |
-| `非核心/系统代理 (Uncore) → 非核心 (SA) 电压偏移` | `0` ~ `30` / `[-]` | 运行前先探测 `0x80000310`，零售步进屏蔽 Domain 3 时自动安全跳过 |
-| `CPU C 状态控制 → 封装 C 状态限制 / C3 / C6 报告` | `C2 状态` / `禁用` / `禁用`（已默认） | 防止大幅负压下轻重负载切换瞬间掉压冻屏 |
+| 文件 | 大小 (Bytes) | 说明 | MD5 | SHA-256 |
+|---|---:|---|---|---|
+| **`D3M4ZH_8M.bin`** | `8,388,608` | 魔改 8MB 纯 BIOS 区（`0x800000–0xFFFFFF`，Windows `-bios` 首选） | `26ad69ff19e1c6530d1cf3ba3755877b` | `767d010364bb6a03d07ea3c786a6c2cd8bbac7278ba3a756efbae7d5890e8b6b` |
+| **`D3M4ZH_DEF_8M.bin`** | `8,388,608` | 原版默认版 8MB 纯 BIOS 区（保持原厂默认设置，老显卡/无 GOP 兼容） | `750d26be37d21b6451e2487d46b0a513` | `eac0a32da4fa8df5f6f3545c0aaf8251d7a76540c75e6819a1d3deda6e3ca587` |
+| **`D3M4ZH.ROM`** | `16,777,216` | 魔改 16MB 完整镜像（前 8MB IFD/ME 与原厂逐字节一致） | `d9b847e11b7b32341a8fd5188da7b215` | `b213e20261cf4470124ae06f6ce4c22f10a993de6f7ef4b387596292a2e2ce34` |
+| **`D3M4ZH_DEF.ROM`** | `16,777,216` | 原版默认版 16MB 完整镜像（前 8MB 原厂 IFD/ME，保持原厂默认设置，老显卡兼容） | `188598581dfee6664198ff77009ef8a2` | `1c0be01307c33f018a875ec625ecef1ab75fd5bc7850a98004fdabab595b2538` |
+| [`bak/X99D3M4_dump.bin`](bak/X99D3M4_dump.bin) | `16,777,216` | 原厂 16MB 底包 | `74ba47493916b43838b174c2ddf3d645` | `86346ab4ebef455070440ef825da928e86d43068c386c799ae9fe3e5e1edceff` |
 
-### 第三步：开启 Windows 11 微码安全旁路
-- 进入 Windows 后右键以管理员身份运行 **`WIN11_MCUPDATE_TOGGLE.bat`** 按 `Y` 启用微软签名微码旁路（再次运行可查看状态或按 `R` 无损还原；**切勿手动直接删除 `System32\mcupdate_GenuineIntel.dll`**）；
-- 本版采用原生 `PciBus` Resizable BAR，**无需运行 `ReBarState.exe`**。
-
----
-
-## 四、回退原厂说明
-如需恢复原版固件，可将 [`bak/X99D3M4_dump.bin`](bak/X99D3M4_dump.bin) 复制到目录并执行 `fptw64.exe -f X99D3M4_dump.bin`（或使用刷机时自动生成的 `BACKUP_BIOS_PRE_D3M4.BIN` 执行 `fptw64.exe -f BACKUP_BIOS_PRE_D3M4.BIN -bios`）；如需恢复 Windows 原版 Intel 微码，再次运行 `WIN11_MCUPDATE_TOGGLE.bat` 按 `R` 即可还原。
+</details>
