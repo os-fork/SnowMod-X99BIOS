@@ -59,7 +59,7 @@ All version labels in this repository (`V3.0` / `V3R` / …) refer to **this rep
 | | [**X99M-PLUS D3 V3.1 / V4.0** (`X9MP2004`)](Jingyue-X99M-PLUS-D3-V4.0/README.md) | Native (no tool) | ⚠️ Untested | [Flash Kit][X99MD3-V40-KIT] |
 | | [**X99M-PLUS D3 V4.1 / V4.2** (`X9MP2009`)](Jingyue-X99M-PLUS-D3-V4.1/README.md) | Native (no tool) | ✅ Community-tested | [Flash Kit][X99MD3-KIT] |
 | | [**X99-8D3 / 2.5G** (Dual-Socket)](Jingyue-X99-8D3-2.5G/README.md) | Native (no tool) | ⚠️ Untested | [Flash Kit][8D3-KIT] |
-| | [**X99-TI D3 PLUS**](Jingyue-X99-TI-D3-PLUS/README.md) | Native (no tool) | ✅ Community-tested | [Flash Kit][TID3-KIT] |
+| | [**X99-TI D3 PLUS / TI D4 PLUS** (D4 compatible)](Jingyue-X99-TI-D3-PLUS-TI-D4-PLUS/README.md) | Native (no tool) | ✅ Community-tested | [Flash Kit][TID3-KIT] |
 | | [**X99M GAMING D3/ARGB**](Jingyue-X99M-GAMING-D3-ARGB/README.md) | Native (no tool) | ⚠️ Untested | [Flash Kit][MGD3-KIT] |
 | **ANGXUN** | [**X99-XD3**](Angxun-X99-XD3/README.md) | Native (no tool) | ✅ Community-tested | [Flash Kit][XD3-KIT] |
 | | [**X99-2D3 V1.02**](Angxun-X99-2D3-V1.02/README.md) | Native (no tool) | ⚠️ Untested | [Flash Kit][2D3-KIT] |
@@ -172,8 +172,8 @@ All version labels in this repository (`V3.0` / `V3R` / …) refer to **this rep
 - ReBAR: stock native `PciBus` (no tool)
 - Highlights: full bilingual UI + SimSun 16px bitmap font (0 missing glyphs) + `A134C001` & `J8d3MpAll` dual-socket dynamic turbo/undervolt (`IntelSetup=0x17C5`) + hidden OC/Memory menus unhidden
 
-**Jingyue-X99-TI-D3-PLUS** — [`Jingyue-X99-TI-D3-PLUS/`](Jingyue-X99-TI-D3-PLUS/README.md), images `TID3ZH.ROM` / `TID3ZH_8M.bin`
-- Board: JGINYUE X99-TI D3 PLUS Motherboard
+**Jingyue-X99-TI-D3-PLUS-TI-D4-PLUS** — [`Jingyue-X99-TI-D3-PLUS-TI-D4-PLUS/`](Jingyue-X99-TI-D3-PLUS-TI-D4-PLUS/README.md), images `TID3ZH.ROM` / `TID3ZH_8M.bin`
+- Board: JGINYUE X99-TI D3 PLUS Motherboard (compatible with X99-TI D4 PLUS: the D4 PLUS can flash this D3 PLUS build and run normally)
 - Download: [8MB image][TID3-8M] · [16MB image][TID3-16M] · [Flash Kit][TID3-KIT] (✅ community-tested: verified on TI D3 PLUS; community also reports TI D4 PLUS boots normally with this build)
 - Base: stock `J99TI302.bin` (2025-08-14, with Secure Boot); `0x306F2 rev 0x43` microcode & `FIT[5]` cleaned, E5 v4 `0x406F1 rev 0x0B000036` preserved
 - ReBAR: stock native `PciBus` enabled out-of-the-box (no `ReBarState.exe`)

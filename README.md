@@ -59,7 +59,7 @@
 | | [**X99M-PLUS D3 V3.1 / V4.0**（`X9MP2004`）](Jingyue-X99M-PLUS-D3-V4.0/README.md) | 原生（免工具） | ⚠️ 未实机测试 | [刷写套件][X99MD3-V40-KIT] |
 | | [**X99M-PLUS D3 V4.1 / V4.2**（`X9MP2009`）](Jingyue-X99M-PLUS-D3-V4.1/README.md) | 原生（免工具） | ✅ 社区已实测 | [刷写套件][X99MD3-KIT] |
 | | [**X99-8D3 / 2.5G**（双路主板）](Jingyue-X99-8D3-2.5G/README.md) | 原生（免工具） | ⚠️ 未实机测试 | [刷写套件][8D3-KIT] |
-| | [**X99-TI D3 PLUS**](Jingyue-X99-TI-D3-PLUS/README.md) | 原生（免工具） | ✅ 社区已实测 | [刷写套件][TID3-KIT] |
+| | [**X99-TI D3 PLUS / TI D4 PLUS**（D4 兼容）](Jingyue-X99-TI-D3-PLUS-TI-D4-PLUS/README.md) | 原生（免工具） | ✅ 社区已实测 | [刷写套件][TID3-KIT] |
 | | [**X99M GAMING D3/ARGB**](Jingyue-X99M-GAMING-D3-ARGB/README.md) | 原生（免工具） | ⚠️ 未实机测试 | [刷写套件][MGD3-KIT] |
 | **昂迅**<br>(Angxun) | [**X99-XD3**](Angxun-X99-XD3/README.md) | 原生（免工具） | ✅ 社区已实测 | [刷写套件][XD3-KIT] |
 | | [**X99-2D3 V1.02**](Angxun-X99-2D3-V1.02/README.md) | 原生（免工具） | ⚠️ 未实机测试 | [刷写套件][2D3-KIT] |
@@ -172,8 +172,8 @@
 - ReBAR：官方原生 `PciBus`（免工具）
 - 亮点：全量双语 + SimSun 16px 点阵 0 缺字 + `A134C001` & `J8d3MpAll` 双路全动态鸡血/负压（`IntelSetup=0x17C5`）+ 解锁隐藏超频/内存菜单
 
-**Jingyue-X99-TI-D3-PLUS** — [`Jingyue-X99-TI-D3-PLUS/`](Jingyue-X99-TI-D3-PLUS/README.md)，镜像 `TID3ZH.ROM` / `TID3ZH_8M.bin`
-- 主板：精粤 X99-TI D3 PLUS 主板
+**Jingyue-X99-TI-D3-PLUS-TI-D4-PLUS** — [`Jingyue-X99-TI-D3-PLUS-TI-D4-PLUS/`](Jingyue-X99-TI-D3-PLUS-TI-D4-PLUS/README.md)，镜像 `TID3ZH.ROM` / `TID3ZH_8M.bin`
+- 主板：精粤 X99-TI D3 PLUS 主板（兼容 X99-TI D4 PLUS：D4 PLUS 可直接刷入本 D3 PLUS 固件正常使用）
 - 下载：[8MB 镜像][TID3-8M] · [16MB 镜像][TID3-16M] · [完整刷写套件（一键刷写）][TID3-KIT]（✅ 社区已实测：TI D3 PLUS 点亮可用；社区反馈 TI D4 PLUS 亦可直接刷入正常使用）
 - 基底：官网 2025-08-14 版原厂 `J99TI302.bin`（支持安全启动）；清理 `0x306F2 rev 0x43` 微码与 `FIT[5]`，保留 E5 v4 `0x406F1 rev 0x0B000036`
 - ReBAR：官方原生 `PciBus` 开箱默认启用（免 `ReBarState.exe`）

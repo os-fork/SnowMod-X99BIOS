@@ -2,7 +2,11 @@
 
 > **适用主板**：精粤 X99-TI D3 PLUS（`$FID = J99TI302`，2025-08-14 原BIOS版，单路 LGA2011-3 DDR3，16 MB SPI Flash）
 >
+> **兼容主板**：精粤 X99-TI **D4 PLUS**（可直接刷入本 D3 PLUS 固件正常使用，社区已实测）
+>
 > **验证状态**：`✅ 社区已实测`（同时已完成全部 FV/FFS 校验和、LZMA 回环、SimSun 16px 零缺字点阵、`$SPF` 偏移重定位、四重默认存储同步与原厂 IFD/ME 逐字节一致性校验）
+>
+> **社区实测来源**：B 站 [BV1bi1RzKEr2](https://www.bilibili.com/video/BV1bi1RzKEr2) 评论区反馈 —— X99-TI D3 PLUS（2 人成功）：@白马和我都老了、@crabhero 实测点亮可用；X99-TI D4 PLUS（1 人成功）：@白马和我都老了 实测直接刷入 TI D3 PLUS 固件正常使用。
 >
 > **快速入口**：[📦 下载一键刷写套件 (`X99-TI-D3-PLUS-flash-kit.zip`)](https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-TI-D3-PLUS/X99-TI-D3-PLUS-flash-kit.zip)
 
@@ -23,7 +27,7 @@
 ## ⚠️ 刷前必看
 
 > [!CAUTION]
-> 1. **核对主板型号与硬件规格**：本套件仅适用 **精粤 X99-TI D3 PLUS**（单路 LGA2011-3 DDR3，16 MB SPI Flash，底包 `J99TI302`），切勿跨型号刷写；虽然本版已有社区实机反馈通过，刷机前仍请务必留存原厂备份。
+> 1. **核对主板型号与硬件规格**：本套件适用 **精粤 X99-TI D3 PLUS**（单路 LGA2011-3 DDR3，16 MB SPI Flash，底包 `J99TI302`），并兼容 **精粤 X99-TI D4 PLUS**（可直接刷入本固件正常使用，社区已实测）；切勿刷入其他型号，跨型号刷写前请务必留存原厂备份。
 > 2. **刷写脚本交互选择 `[1]` 甜点默认版 vs `[2]` 原版默认版（`_DEF`）**：运行刷写脚本时会提示选择版本——**现代支持 UEFI 的显卡请选 `[1]`（甜点默认版）**，默认关闭 CSM 并开启 Above 4G/ReBAR 与鸡血能效优化；如果您使用的是**关闭 CSM 后无法显示的老显卡 / 无 GOP 亮机卡**，请选择 **`[2]`（原版默认版 `TID3ZH_DEF_8M.bin` / `TID3ZH_DEF.ROM`）**，它会完整保留双语字库、鸡血调压、菜单解锁等全部魔改功能，但恢复原厂默认开关（默认开启 CSM、关闭 Above 4G/ReBAR）。
 > 3. **优先使用 8 MB 纯 BIOS 区刷写脚本（[`FLASH_WINDOWS_TID3_BIOS_ONLY.bat`](FLASH_WINDOWS_TID3_BIOS_ONLY.bat)）**：仅覆写后 8 MB BIOS 区，不动主板原厂前 8 MB IFD/ME 区域，风险最低，且自带硬件预检、自动备份与回读校验；请将目录解压到**纯英文短路径**（如 `D:\TID3\`）以管理员身份运行，刷写期间切勿断电。
 
