@@ -45,37 +45,37 @@ All version labels in this repository (`V3.0` / `V3R` / …) refer to **this rep
 
 | Brand | Motherboard & Notes (click for details) | ReBAR | Status | Download |
 | :--- | :--- | :--- | :--- | :--- |
-| **HUANANZHI** | ⭐ [**X99-TF V3.0** (V3R Native · recommended for TF V1/V2/V3)](Huananzhi-X99-TF-V3.0-ReBAR-Native/README_EN.md) | Native (no tool) | ✅ Hardware-verified | [Flash Kit][V3R-KIT] |
+| **HUANANZHI** | ⭐ [**X99-TF V3.0** (V3R Native · recommended for TF V1/V2/V3 · ported V6.0 native ReBAR)](Huananzhi-X99-TF-V3.0-ReBAR-Native/README_EN.md) | Native (no tool) | ✅ Hardware-verified | [Flash Kit][V3R-KIT] |
 | | [**X99-TF V3.0** (Initial build · archive only)](Huananzhi-X99-TF-V3.0/README_EN.md) | ReBarDxe + tool | ✅ Hardware-verified | [Flash Kit][V30-KIT] |
-| | [**X99-T8 GAMING V6.0**](Huananzhi-X99-T8-V6.0/README.md) | Native (no tool) | ⚠️ Untested | [Flash Kit][T8-KIT] |
+| | [**X99-T8 GAMING V6.0** (same-source ReBAR)](Huananzhi-X99-T8-V6.0/README.md) | Native (no tool) | ⚠️ Untested | [Flash Kit][T8-KIT] |
 | | [**X99-T8 GAMING V2.0** (Legacy initial build · `G3X99916` · same-source ReBAR)](Huananzhi-X99-T8-V2.0/README.md) | Native (no tool) | ⚠️ Untested | [Flash Kit][T8V20-KIT] |
-| | [**X99-AD3** (10-phase VRM, V1/V2/V4.4)](Huananzhi-X99-AD3/README.md) | Native (no tool) | ✅ Community-tested | [Flash Kit][AD3-KIT] |
-| | [**X99-AD3 V3.0** (6-phase VRM · `X9AD3010`)](Huananzhi-X99-AD3-V3.0/README.md) | Native (no tool) | ⚠️ Untested | [Flash Kit][AD3V3-KIT] |
+| | [**X99-AD3** (10-phase VRM, V1/V2/V4.4 · same-source ReBAR)](Huananzhi-X99-AD3/README.md) | Native (no tool) | ✅ Community-tested | [Flash Kit][AD3-KIT] |
+| | [**X99-AD3 V3.0** (6-phase VRM · `X9AD3010` · same-source ReBAR)](Huananzhi-X99-AD3-V3.0/README.md) | Native (no tool) | ⚠️ Untested | [Flash Kit][AD3V3-KIT] |
 | | [**X99-BD3** (`V1.35` / `X9BD3011`)](Huananzhi-X99-BD3/README.md) | Native (no tool) | ⚠️ Untested | [Flash Kit][BD3-KIT] |
 | | [**X99-QD4 V1.0** (`H81X9903` · same-source ReBAR)](Huananzhi-X99-QD4/README.md) | Native (no tool) | ✅ Community Tested | [Flash Kit][QD4-KIT] |
 | | [**X99-F8 V5.0** (`G3X99916` · same-source ReBAR)](Huananzhi-X99-F8-V5.0/README.md) | Native (no tool) | ⚠️ Untested | [Flash Kit][F8V50-KIT] |
-| | [**X99-CD4 GAMING V1.0** (`X9CD4002`)](Huananzhi-X99-CD4-GAMING/README.md) | Native (no tool) | ⚠️ Untested | [Flash Kit][CD4-KIT] |
+| | [**X99-CD4 GAMING V1.0** (`X9CD4002` · same-source ReBAR)](Huananzhi-X99-CD4-GAMING/README.md) | Native (no tool) | ⚠️ Untested | [Flash Kit][CD4-KIT] |
 | **JGINYUE** | [**X99M-PLUS D4 V4.1** (`X9MP2009` · same-source ReBAR)](Jingyue-X99M-PLUS-D4-V4.1/README.md) | Native (no tool) | ⚠️ Untested | [Flash Kit][MD4V41-KIT] |
-| | [**X99M-PLUS D4 V5.X**](Jingyue-X99M-PLUS-D4-V5.X/README.md) | Native (no tool) | ⚠️ Untested | [Flash Kit][X99M-KIT] |
-| | [**X99M-PLUS D3 V3.1 / V4.0** (`X9MP2004`)](Jingyue-X99M-PLUS-D3-V4.0/README.md) | Native (no tool) | ⚠️ Untested | [Flash Kit][X99MD3-V40-KIT] |
-| | [**X99M-PLUS D3 V4.1 / V4.2** (`X9MP2009`)](Jingyue-X99M-PLUS-D3-V4.1/README.md) | Native (no tool) | ✅ Community-tested | [Flash Kit][X99MD3-KIT] |
-| | [**X99-8D3 / 2.5G** (Dual-Socket)](Jingyue-X99-8D3-2.5G/README.md) | Native (no tool) | ⚠️ Untested | [Flash Kit][8D3-KIT] |
-| | [**X99-TI D3 PLUS / TI D4 PLUS** (D4 compatible)](Jingyue-X99-TI-D3-PLUS-TI-D4-PLUS/README.md) | Native (no tool) | ✅ Community-tested | [Flash Kit][TID3-KIT] |
-| | [**X99M GAMING D3/ARGB**](Jingyue-X99M-GAMING-D3-ARGB/README.md) | Native (no tool) | ⚠️ Untested | [Flash Kit][MGD3-KIT] |
-| | [**X99M GAMING D4** (`X9MPA002`)](Jingyue-X99M-GAMING-D4/README.md) | Native (no tool) | ⚠️ Untested | [Flash Kit][MGD4-KIT] |
+| | [**X99M-PLUS D4 V5.X** (same-source ReBAR)](Jingyue-X99M-PLUS-D4-V5.X/README.md) | Native (no tool) | ⚠️ Untested | [Flash Kit][X99M-KIT] |
+| | [**X99M-PLUS D3 V3.1 / V4.0** (`X9MP2004` · same-source ReBAR)](Jingyue-X99M-PLUS-D3-V4.0/README.md) | Native (no tool) | ⚠️ Untested | [Flash Kit][X99MD3-V40-KIT] |
+| | [**X99M-PLUS D3 V4.1 / V4.2** (`X9MP2009` · same-source ReBAR)](Jingyue-X99M-PLUS-D3-V4.1/README.md) | Native (no tool) | ✅ Community-tested | [Flash Kit][X99MD3-KIT] |
+| | [**X99-8D3 / 2.5G** (Dual-Socket · same-source ReBAR)](Jingyue-X99-8D3-2.5G/README.md) | Native (no tool) | ⚠️ Untested | [Flash Kit][8D3-KIT] |
+| | [**X99-TI D3 PLUS / TI D4 PLUS** (D4 compatible · same-source ReBAR)](Jingyue-X99-TI-D3-PLUS-TI-D4-PLUS/README.md) | Native (no tool) | ✅ Community-tested | [Flash Kit][TID3-KIT] |
+| | [**X99M GAMING D3/ARGB** (same-source ReBAR)](Jingyue-X99M-GAMING-D3-ARGB/README.md) | Native (no tool) | ⚠️ Untested | [Flash Kit][MGD3-KIT] |
+| | [**X99M GAMING D4** (`X9MPA002` · same-source ReBAR)](Jingyue-X99M-GAMING-D4/README.md) | Native (no tool) | ⚠️ Untested | [Flash Kit][MGD4-KIT] |
 | | [**X99M-H D3** (`X99H8816` · relocated native ReBAR)](Jingyue-X99M-H-D3/README.md) | Native (no tool) | ⚠️ Untested | [Flash Kit][MHD3-KIT] |
 | **ANGXUN** | [**X99-XD3**](Angxun-X99-XD3/README.md) | Native (no tool) | ✅ Community-tested | [Flash Kit][XD3-KIT] |
-| | [**X99-2D3 V1.02**](Angxun-X99-2D3-V1.02/README.md) | Native (no tool) | ⚠️ Untested | [Flash Kit][2D3-KIT] |
-| | [**X99-DD31 V1.1** (Dual-Socket)](Angxun-X99-DD31-V1.1/README.md) | Native (no tool) | ✅ Community-tested | [Flash Kit][DD31-KIT] |
-| | [**X99-DD41 V1.0** (Dual-Socket / `X9D41005`)](Angxun-X99-DD41-V1.0/README.md) | Native (no tool) | ⚠️ Not hardware-validated | [Flash Kit][DD41-KIT] |
-| | [**X99-P8D3** (`V2.2` / `XP8D3005`)](Angxun-X99-P8D3/README.md) | Native (no tool) | ⚠️ Untested | [Flash Kit][P8D3-KIT] |
-| | [**X99-P3** (`V5.23` / `X99P3005`)](Angxun-X99-P3/README.md) | Native (no tool) | ⚠️ Untested | [Flash Kit][AXP3-KIT] |
-| | [**X99M-DM3 V3.2** (`X9DM3008`)](Angxun-X99M-DM3-V3.2/README.md) | Native (no tool) | ⚠️ Untested | [Flash Kit][AXDM3-KIT] |
+| | [**X99-2D3 V1.02** (same-source ReBAR)](Angxun-X99-2D3-V1.02/README.md) | Native (no tool) | ⚠️ Untested | [Flash Kit][2D3-KIT] |
+| | [**X99-DD31 V1.1** (Dual-Socket · same-source ReBAR)](Angxun-X99-DD31-V1.1/README.md) | Native (no tool) | ✅ Community-tested | [Flash Kit][DD31-KIT] |
+| | [**X99-DD41 V1.0** (Dual-Socket / `X9D41005` · same-source ReBAR)](Angxun-X99-DD41-V1.0/README.md) | Native (no tool) | ⚠️ Not hardware-validated | [Flash Kit][DD41-KIT] |
+| | [**X99-P8D3** (`V2.2` / `XP8D3005` · same-source ReBAR)](Angxun-X99-P8D3/README.md) | Native (no tool) | ⚠️ Untested | [Flash Kit][P8D3-KIT] |
+| | [**X99-P3** (`V5.23` / `X99P3005` · same-source ReBAR)](Angxun-X99-P3/README.md) | Native (no tool) | ⚠️ Untested | [Flash Kit][AXP3-KIT] |
+| | [**X99M-DM3 V3.2** (`X9DM3008` · same-source ReBAR)](Angxun-X99M-DM3-V3.2/README.md) | Native (no tool) | ⚠️ Untested | [Flash Kit][AXDM3-KIT] |
 | **KOENAO** | [**X99D4M4** (`ZX-X99D4M4 V1.13`)](Koenao-X99D4M4/README.md) | Native (no tool) | ⚠️ Untested | [Flash Kit][D4M4-KIT] |
-| | [**X99-EV3** (`ZX-99EV3 V1.51`)](Koenao-X99-EV3/README.md) | Native (no tool) | ⚠️ Untested | [Flash Kit][EV3-KIT] |
+| | [**X99-EV3** (`ZX-99EV3 V1.51` · same-source ReBAR)](Koenao-X99-EV3/README.md) | Native (no tool) | ⚠️ Untested | [Flash Kit][EV3-KIT] |
 | | [**X99-D3M4** (`X99M4005`)](Koenao-X99-D3M4/README.md) | Native (no tool) | ⚠️ Untested | [Flash Kit][D3M4-KIT] |
-| **JINGSHA** | [**X99-8D3** (Dual-Socket / `KLX99017`)](Jingsha-X99-8D3/README.md) | Native (no tool) | ⚠️ Untested | [Flash Kit][JS8D3-KIT] |
-| | [**X99-D8I+** (`X99-D007`)](Jingsha-X99-D8I-PLUS/README.md) | Native (no tool) | ⚠️ Untested | [Flash Kit][D8I-KIT] |
+| **JINGSHA** | [**X99-8D3** (Dual-Socket / `KLX99017` · same-source ReBAR)](Jingsha-X99-8D3/README.md) | Native (no tool) | ⚠️ Untested | [Flash Kit][JS8D3-KIT] |
+| | [**X99-D8I+** (`X99-D007` · same-source ReBAR)](Jingsha-X99-D8I-PLUS/README.md) | Native (no tool) | ⚠️ Untested | [Flash Kit][D8I-KIT] |
 | | [**X99 V1.0** (`KLX99018` · same-source ReBAR + `Js8d3MpAll`)](Jingsha-X99-V1.0/README.md) | Native (no tool) | ⚠️ Untested | [Flash Kit][JSV10-KIT] |
 | **HSGM** | [**X99-PF7**](HSGM-X99-PF7/README.md) | Native (no tool) / ReBarDxe | ✅ Community-tested | [Flash Kit][PF7-KIT] |
 | **KINGBOX** | [**X99 Ultra D4** (`X9UD4001` · 8MB BIOS Region only)](Kingbox-X99-Ultra-D4/README.md) | Native (no tool) | ⚠️ Untested | [Flash Kit][KBUD4-KIT] |
