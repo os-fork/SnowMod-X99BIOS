@@ -1,9 +1,27 @@
-# Snow X99 Custom BIOS (SnowMod-X99BIOS)
+<div align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/brand/snowmod-logo-dark.png">
+    <source media="(prefers-color-scheme: light)" srcset="assets/brand/snowmod-logo-light.png">
+    <img alt="SnowMod - X99BIOS" src="assets/brand/snowmod-logo-light.png" width="260">
+  </picture>
 
-> 🌐 **Bilingual Chinese/English UI** · ⚡ **Dynamic All-Core Turbo & IA/CLR/SA 3-Rail Undervolt** · 🔓 **Hidden Menus Unlocked** · 🚀 **Native ReBAR Out-of-the-Box** · 🛠️ **One-Click Flash Kits**
->
-> **Series**: **Snow X99** ｜ **GitHub**: [snow930/SnowMod-X99BIOS](https://github.com/snow930/SnowMod-X99BIOS) ｜ **Portal**: [snow930.github.io](https://snow930.github.io/) ([Boards](https://snow930.github.io/boards/) · [Guides](https://snow930.github.io/guides/) · [Changelog](https://snow930.github.io/changelog/))  
-> 中文说明: [README.md](README.md)　[![Latest Release](https://img.shields.io/github/v/release/snow930/SnowMod-X99BIOS?style=flat-square&label=release)](https://github.com/snow930/SnowMod-X99BIOS/releases/latest) [![Downloads](https://img.shields.io/github/downloads/snow930/SnowMod-X99BIOS/total?style=flat-square&label=downloads)](https://github.com/snow930/SnowMod-X99BIOS/releases) [![Last Commit](https://img.shields.io/github/last-commit/snow930/SnowMod-X99BIOS?style=flat-square&label=last%20commit)](https://github.com/snow930/SnowMod-X99BIOS/commits/main) [![Community Check-in](https://img.shields.io/badge/✅%20Verify%20%26%20Feedback-Check--in%20Wall-2EA043?style=flat-square)](https://snow930.github.io/community/#untested-boards-title) [![Support Project](https://img.shields.io/badge/❤️%20Support-Afdian%20%2B%20WeChat-EA4AAA?style=flat-square)](docs/SUPPORT.md)
+  <h1>Snow X99 Custom BIOS (SnowMod-X99BIOS)</h1>
+
+  <p>🌐 <strong>Bilingual Chinese/English UI</strong> · ⚡ <strong>Dynamic All-Core Turbo &amp; IA/CLR/SA 3-Rail Undervolt</strong> · 🔓 <strong>Hidden Menus Unlocked</strong> · 🚀 <strong>Native ReBAR Out-of-the-Box</strong> · 🛠️ <strong>One-Click Flash Kits</strong></p>
+
+  <p>
+    <strong>Series</strong>: <strong>Snow X99</strong> ｜ <strong>GitHub</strong>: <a href="https://github.com/snow930/SnowMod-X99BIOS">snow930/SnowMod-X99BIOS</a> ｜ <strong>Portal</strong>: <a href="https://snow930.github.io/">snow930.github.io</a> (<a href="https://snow930.github.io/boards/">Boards</a> · <a href="https://snow930.github.io/guides/">Guides</a> · <a href="https://snow930.github.io/changelog/">Changelog</a>)<br>
+    中文说明: <a href="README.md">README.md</a>
+  </p>
+
+  <p>
+    <a href="https://github.com/snow930/SnowMod-X99BIOS/releases/latest"><img src="https://img.shields.io/github/v/release/snow930/SnowMod-X99BIOS?style=flat-square&label=release" alt="Latest Release"></a>
+    <a href="https://github.com/snow930/SnowMod-X99BIOS/releases"><img src="https://img.shields.io/github/downloads/snow930/SnowMod-X99BIOS/total?style=flat-square&label=downloads" alt="Downloads"></a>
+    <a href="https://github.com/snow930/SnowMod-X99BIOS/commits/main"><img src="https://img.shields.io/github/last-commit/snow930/SnowMod-X99BIOS?style=flat-square&label=last%20commit" alt="Last Commit"></a>
+    <a href="https://snow930.github.io/community/#untested-boards-title"><img src="https://img.shields.io/badge/✅%20Verify%20%26%20Feedback-Check--in%20Wall-2EA043?style=flat-square" alt="Community Check-in"></a>
+    <a href="docs/SUPPORT.md"><img src="https://img.shields.io/badge/❤️%20Support-Afdian%20%2B%20WeChat-EA4AAA?style=flat-square" alt="Support Project"></a>
+  </p>
+</div>
 
 **Snow X99** (`SnowMod-X99BIOS`) is a deeply customized open-source BIOS series for Intel LGA2011-3 (X99) motherboards. Built on top of stock or localized vendor BIOS bases, it **eliminates manual external EFI turbo-unlock patching**, allowing you to tune CPU core/ring voltage offsets and overclocking/memory parameters directly in the BIOS Setup UI with one-click flash kits.
 

@@ -1,9 +1,27 @@
-# Snow X99 定制 BIOS（SnowMod-X99BIOS）
+<div align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/brand/snowmod-logo-dark.png">
+    <source media="(prefers-color-scheme: light)" srcset="assets/brand/snowmod-logo-light.png">
+    <img alt="SnowMod - X99BIOS" src="assets/brand/snowmod-logo-light.png" width="260">
+  </picture>
 
-> 🌐 **中英双语菜单** · ⚡ **全动态鸡血与 IA/CLR/SA 三路独立调压** · 🔓 **隐藏菜单解锁** · 🚀 **原生 ReBAR 开箱即用** · 🛠️ **一键刷写套件**
->
-> **系列简称**：**Snow X99** ｜ **GitHub 仓库**：[snow930/SnowMod-X99BIOS](https://github.com/snow930/SnowMod-X99BIOS) ｜ **官网门户**：[snow930.github.io](https://snow930.github.io/)（[固件库](https://snow930.github.io/boards/) · [教程](https://snow930.github.io/guides/) · [更新公告](https://snow930.github.io/changelog/)）  
-> English version: [README_EN.md](README_EN.md)　[![Latest Release](https://img.shields.io/github/v/release/snow930/SnowMod-X99BIOS?style=flat-square&label=release)](https://github.com/snow930/SnowMod-X99BIOS/releases/latest) [![Downloads](https://img.shields.io/github/downloads/snow930/SnowMod-X99BIOS/total?style=flat-square&label=downloads)](https://github.com/snow930/SnowMod-X99BIOS/releases) [![Last Commit](https://img.shields.io/github/last-commit/snow930/SnowMod-X99BIOS?style=flat-square&label=last%20commit)](https://github.com/snow930/SnowMod-X99BIOS/commits/main) [![玩家实测打卡](https://img.shields.io/badge/✅%20玩家实测打卡-招募墙%20%2F%20反馈-2EA043?style=flat-square)](https://snow930.github.io/community/#untested-boards-title) [![Support Project](https://img.shields.io/badge/❤️%20支持项目-Afdian%20%2B%20WeChat-EA4AAA?style=flat-square)](docs/SUPPORT.md)
+  <h1>Snow X99 定制 BIOS（SnowMod-X99BIOS）</h1>
+
+  <p>🌐 <strong>中英双语菜单</strong> · ⚡ <strong>全动态鸡血与 IA/CLR/SA 三路独立调压</strong> · 🔓 <strong>隐藏菜单解锁</strong> · 🚀 <strong>原生 ReBAR 开箱即用</strong> · 🛠️ <strong>一键刷写套件</strong></p>
+
+  <p>
+    <strong>系列简称</strong>：<strong>Snow X99</strong> ｜ <strong>GitHub 仓库</strong>：<a href="https://github.com/snow930/SnowMod-X99BIOS">snow930/SnowMod-X99BIOS</a> ｜ <strong>官网门户</strong>：<a href="https://snow930.github.io/">snow930.github.io</a>（<a href="https://snow930.github.io/boards/">固件库</a> · <a href="https://snow930.github.io/guides/">教程</a> · <a href="https://snow930.github.io/changelog/">更新公告</a>）<br>
+    English version: <a href="README_EN.md">README_EN.md</a>
+  </p>
+
+  <p>
+    <a href="https://github.com/snow930/SnowMod-X99BIOS/releases/latest"><img src="https://img.shields.io/github/v/release/snow930/SnowMod-X99BIOS?style=flat-square&label=release" alt="Latest Release"></a>
+    <a href="https://github.com/snow930/SnowMod-X99BIOS/releases"><img src="https://img.shields.io/github/downloads/snow930/SnowMod-X99BIOS/total?style=flat-square&label=downloads" alt="Downloads"></a>
+    <a href="https://github.com/snow930/SnowMod-X99BIOS/commits/main"><img src="https://img.shields.io/github/last-commit/snow930/SnowMod-X99BIOS?style=flat-square&label=last%20commit" alt="Last Commit"></a>
+    <a href="https://snow930.github.io/community/#untested-boards-title"><img src="https://img.shields.io/badge/✅%20玩家实测打卡-招募墙%20%2F%20反馈-2EA043?style=flat-square" alt="玩家实测打卡"></a>
+    <a href="docs/SUPPORT.md"><img src="https://img.shields.io/badge/❤️%20支持项目-Afdian%20%2B%20WeChat-EA4AAA?style=flat-square" alt="Support Project"></a>
+  </p>
+</div>
 
 **Snow X99**（仓库名：`SnowMod-X99BIOS`）是专为 Intel LGA2011-3（X99）平台打造的深度定制开源 BIOS 系列。基于各品牌原厂 BIOS 进行重构与调优，**免去手动外挂 EFI 鸡血驱动的繁琐流程**，刷入后即可直接在 BIOS 菜单中调节核心/缓存负压与超频参数，提供开箱即用的双语定制固件与一键刷写套件。
 
