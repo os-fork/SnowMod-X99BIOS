@@ -71,3 +71,6 @@ jobs:
           package_and_upload "Kingbox-X99-Ultra-D4" "Kingbox-X99-Ultra-D4" "Kingbox-X99-Ultra-D4-flash-kit.zip"
           package_and_upload "Kingbox-X99-D3" "Kingbox-X99-D3" "Kingbox-X99-D3-flash-kit.zip"
           package_and_upload "Soyo-X99E-D3" "Soyo-X99E-D3" "Soyo-X99E-D3-flash-kit.zip"
+          package_and_upload "X99-CD4-GAMING" "Huananzhi-X99-CD4-GAMING" "X99-CD4-GAMING-flash-kit.zip"
+          package_and_upload "X99-AD3-V3.0" "Huananzhi-X99-AD3-V3.0" "X99-AD3-V3.0-flash-kit.zip"
+          package_and_upload "X99M-PLUS-D4-V4.1" "Jingyue-X99M-PLUS-D4-V4.1" "X99M-PLUS-D4-V4.1-flash-kit.zip"
