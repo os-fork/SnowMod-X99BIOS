@@ -1,0 +1,55 @@
+title: "✅ X99 实测打卡 / Board Check-in"
+description: 提交实机点亮、全核睿频、降压与 ReBAR 验证结果（支持直接拖拽截图与 .zip 日志）
+body:
+  - type: markdown
+    attributes:
+      value: |
+        欢迎提交你的 X99 实机验证记录！
+        > ⚠️ 如果遇到无法点亮、回归异常或需要追踪修复的 Bug，请前往 [GitHub Issues](https://github.com/snow930/SnowMod-X99BIOS/issues/new) 提交，方便按缺陷状态跟踪。
+  - type: input
+    id: board
+    attributes:
+      label: 主板品牌、型号与 $FID
+      description: 请填写具体 PCB 版本及 $FID（若有）
+      placeholder: 例如：华南金牌 X99-TF V3.0 (V3R) / 精粤 X99-TI D3 PLUS
+    validations:
+      required: true
+  - type: dropdown
+    id: variant
+    attributes:
+      label: 刷写版本
+      description: 请选择本次实测刷入的固件版本
+      options:
+        - 甜点默认版 (默认)
+        - _DEF 原版默认版 (CSM开启)
+        - V5 可选测试版
+    validations:
+      required: true
+  - type: input
+    id: hardware
+    attributes:
+      label: 硬件配置（CPU / 内存 / 显卡）
+      description: 内存请尽量注明品牌、单条容量、频率与插槽数量
+      placeholder: 例如：E5-2666 v3 / 三星 DDR3 1866 16G×4 / RX 7900 XT
+    validations:
+      required: true
+  - type: textarea
+    id: results
+    attributes:
+      label: 实测结果（点亮、全核睿频、IA/CLR/SA 负压、ReBAR、稳定性测试与截图）
+      description: 支持直接粘贴或拖拽 PNG / JPG / WebP 截图（如 GPU-Z、CPU-Z、HWiNFO）
+      value: |
+        - 刷写方式与原厂 BIOS 备份情况：
+        - 点亮与 POST 结果：
+        - 全核睿频与 IA/CLR/SA 降压参数：
+        - Resizable BAR（GPU-Z 验证）：
+        - 稳定性测试与跑分：
+    validations:
+      required: true
+  - type: textarea
+    id: attachments
+    attributes:
+      label: 备注、问题或 .zip 附件
+      description: 可将原厂备份、BIOS 配置或日志文件打包为 .zip 后直接拖入此处上传
+    validations:
+      required: false
