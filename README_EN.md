@@ -48,15 +48,15 @@ All version labels in this repository (`V3.0` / `V3R` / …) refer to **this rep
 | **HUANANZHI** | ⭐ [**X99-TF V3.0** (V3R Native · recommended for TF V1/V2/V3)](Huananzhi-X99-TF-V3.0-ReBAR-Native/README_EN.md) | Native (no tool) | ✅ Hardware-verified | [Flash Kit][V3R-KIT] |
 | | [**X99-TF V3.0** (Initial build · archive only)](Huananzhi-X99-TF-V3.0/README_EN.md) | ReBarDxe + tool | ✅ Hardware-verified | [Flash Kit][V30-KIT] |
 | | [**X99-T8 GAMING V6.0**](Huananzhi-X99-T8-V6.0/README.md) | Native (no tool) | ⚠️ Untested | [Flash Kit][T8-KIT] |
-| | [**X99-AD3** (10-phase VRM, V1/V2/V4.4)](Huananzhi-X99-AD3/README.md) | Native (no tool) | ⚠️ Untested | [Flash Kit][AD3-KIT] |
+| | [**X99-AD3** (10-phase VRM, V1/V2/V4.4)](Huananzhi-X99-AD3/README.md) | Native (no tool) | ✅ Community-tested | [Flash Kit][AD3-KIT] |
 | | [**X99-BD3** (`V1.35` / `X9BD3011`)](Huananzhi-X99-BD3/README.md) | Native (no tool) | ⚠️ Untested | [Flash Kit][BD3-KIT] |
 | | [**X99-QD4 V1.0** (`H81X9903` · same-source ReBAR)](Huananzhi-X99-QD4/README.md) | Native (no tool) | ✅ Community Tested | [Flash Kit][QD4-KIT] |
 | | [**X99-F8 V5.0** (`G3X99916` · same-source ReBAR)](Huananzhi-X99-F8-V5.0/README.md) | Native (no tool) | ⚠️ Untested | [Flash Kit][F8V50-KIT] |
 | **JGINYUE** | [**X99M-PLUS D4 V5.X**](Jingyue-X99M-PLUS-D4-V5.X/README.md) | Native (no tool) | ⚠️ Untested | [Flash Kit][X99M-KIT] |
 | | [**X99M-PLUS D3 V3.1 / V4.0** (`X9MP2004`)](Jingyue-X99M-PLUS-D3-V4.0/README.md) | Native (no tool) | ⚠️ Untested | [Flash Kit][X99MD3-V40-KIT] |
-| | [**X99M-PLUS D3 V4.1 / V4.2** (`X9MP2009`)](Jingyue-X99M-PLUS-D3-V4.1/README.md) | Native (no tool) | ⚠️ Untested | [Flash Kit][X99MD3-KIT] |
+| | [**X99M-PLUS D3 V4.1 / V4.2** (`X9MP2009`)](Jingyue-X99M-PLUS-D3-V4.1/README.md) | Native (no tool) | ✅ Community-tested | [Flash Kit][X99MD3-KIT] |
 | | [**X99-8D3 / 2.5G** (Dual-Socket)](Jingyue-X99-8D3-2.5G/README.md) | Native (no tool) | ⚠️ Untested | [Flash Kit][8D3-KIT] |
-| | [**X99-TI D3 PLUS**](Jingyue-X99-TI-D3-PLUS/README.md) | Native (no tool) | ⚠️ Untested | [Flash Kit][TID3-KIT] |
+| | [**X99-TI D3 PLUS**](Jingyue-X99-TI-D3-PLUS/README.md) | Native (no tool) | ✅ Community-tested | [Flash Kit][TID3-KIT] |
 | | [**X99M GAMING D3/ARGB**](Jingyue-X99M-GAMING-D3-ARGB/README.md) | Native (no tool) | ⚠️ Untested | [Flash Kit][MGD3-KIT] |
 | **ANGXUN** | [**X99-XD3**](Angxun-X99-XD3/README.md) | Native (no tool) | ✅ Community-tested | [Flash Kit][XD3-KIT] |
 | | [**X99-2D3 V1.02**](Angxun-X99-2D3-V1.02/README.md) | Native (no tool) | ⚠️ Untested | [Flash Kit][2D3-KIT] |
@@ -101,7 +101,7 @@ All version labels in this repository (`V3.0` / `V3R` / …) refer to **this rep
 
 **Huananzhi-X99-AD3** — [`Huananzhi-X99-AD3/`](Huananzhi-X99-AD3/README.md), images `AD3ZH.ROM` / `AD3ZH_8M.bin`
 - Board: HUANANZHI X99-AD3 (10-phase VRM, V1/V2/V4.4) Motherboard
-- Download: [8MB image][AD3-8M] · [16MB image][AD3-16M] · [Flash Kit][AD3-KIT] (⚠️ untested on real hardware)
+- Download: [8MB image][AD3-8M] · [16MB image][AD3-16M] · [Flash Kit][AD3-KIT] (✅ community-tested: OC/turbo, native ReBAR & memory timing override verified)
 - Base: stock `AD3V44.bin` (2023-03-01, `$FID = X9AD3008`); `0x306F2 rev 0x3D` microcode removed with `0x406F0`/`0x406F1` compacted and `FIT` updated (preserving `MPDT`), E5 v4 microcode kept at `0x0B000038`
 - ReBAR: native `PciBus` transplanted and bound directly to `Above 4G Decoding` (there is intentionally no separate `Re-Size BAR` menu item below `Above 4G Decoding` because stock `AD3V44.bin` has no menu slot for it; `Above 4G` is Enabled and `CSM` is Disabled by default, so ReBAR works out-of-the-box and can be verified in GPU-Z without `ReBarState.exe`)
 - Highlights: full bilingual UI + SimSun 16px bitmap font (0 missing glyphs) + `A134C001` (`IntelSetup=0x17CB`) dynamic turbo/undervolt + unlocked `OverClocking Feature`/`Page Policy`/`Memory Training`/`XE Ratio Limit` & `Memory Timings & Voltage Override` + 4-store defaults synced
@@ -157,7 +157,7 @@ All version labels in this repository (`V3.0` / `V3R` / …) refer to **this rep
 
 **Jingyue-X99M-PLUS-D3-V4.1** — [`Jingyue-X99M-PLUS-D3-V4.1/`](Jingyue-X99M-PLUS-D3-V4.1/README.md), images `X99MD3ZH.ROM` / `X99MD3ZH_8M.bin`
 - Board: JGINYUE X99M-PLUS D3 V4.1/V4.2 Motherboard
-- Download: [8MB image][X99MD3-8M] · [16MB image][X99MD3-16M] · [Flash Kit][X99MD3-KIT] (⚠️ untested on real hardware)
+- Download: [8MB image][X99MD3-8M] · [16MB image][X99MD3-16M] · [Flash Kit][X99MD3-KIT] (✅ community-tested: V4.2 verified out-of-the-box native ReBAR)
 - Base: stock `JGINYUE_X99M.bin` from the official 2024-07-03 package (`$FID = X9MP2009`, SMBIOS `V4.2`); `0x306F2 rev 0x3D` microcode removed with `0x406F0`/`0x406F1` compacted and `FIT` updated (preserving `MPDT`), E5 v4 microcode kept at `0x0B000038`
 - ReBAR: native `PciBus` transplanted from `X9MP2014` and bound directly to `Above 4G Decoding` (there is intentionally no separate `Re-Size BAR` menu item below `Above 4G Decoding` because stock `JGINYUE_X99M.bin` has no menu slot for it; `Above 4G` is Enabled and `CSM` is Disabled by default, so ReBAR works out-of-the-box and can be verified in GPU-Z without `ReBarState.exe`)
 - Highlights: full bilingual UI + SimSun 16px bitmap font (0 missing glyphs) + `A134C001` (`IntelSetup=0x17CB`) dynamic turbo/undervolt + unlocked `OverClocking Feature`/`Page Policy`/`Memory Training`/`XE Ratio Limit` & `Memory Timings & Voltage Override` + 4-store defaults synced
@@ -171,7 +171,7 @@ All version labels in this repository (`V3.0` / `V3R` / …) refer to **this rep
 
 **Jingyue-X99-TI-D3-PLUS** — [`Jingyue-X99-TI-D3-PLUS/`](Jingyue-X99-TI-D3-PLUS/README.md), images `TID3ZH.ROM` / `TID3ZH_8M.bin`
 - Board: JGINYUE X99-TI D3 PLUS Motherboard
-- Download: [8MB image][TID3-8M] · [16MB image][TID3-16M] · [Flash Kit][TID3-KIT] (⚠️ untested on real hardware)
+- Download: [8MB image][TID3-8M] · [16MB image][TID3-16M] · [Flash Kit][TID3-KIT] (✅ community-tested: verified on TI D3 PLUS; community also reports TI D4 PLUS boots normally with this build)
 - Base: stock `J99TI302.bin` (2025-08-14, with Secure Boot); `0x306F2 rev 0x43` microcode & `FIT[5]` cleaned, E5 v4 `0x406F1 rev 0x0B000036` preserved
 - ReBAR: stock native `PciBus` enabled out-of-the-box (no `ReBarState.exe`)
 - Highlights: full bilingual UI + SimSun 16px bitmap font (0 missing glyphs) + `A134C001` (`IntelSetup=0x17CA`) dynamic turbo/undervolt + unlocked `OverClocking Feature`/`Page Policy`/`Memory Training`/`XE Ratio Limit` & `Memory Timings & Voltage Override` + 4-store defaults synced
