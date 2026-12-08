@@ -2,8 +2,8 @@
 
 > 🌐 **Bilingual Chinese/English UI** · ⚡ **Dynamic All-Core Turbo & IA/CLR/SA 3-Rail Undervolt** · 🔓 **Hidden Menus Unlocked** · 🚀 **Native ReBAR Out-of-the-Box** · 🛠️ **One-Click Flash Kits**
 >
-> **Series**: **Snow X99** ｜ **GitHub**: [snow930/SnowMod-X99BIOS](https://github.com/snow930/SnowMod-X99BIOS)  
-> 中文说明: [README.md](README.md)　[![Latest Release](https://img.shields.io/github/v/release/snow930/SnowMod-X99BIOS?style=flat-square&label=release)](https://github.com/snow930/SnowMod-X99BIOS/releases/latest) [![Downloads](https://img.shields.io/github/downloads/snow930/SnowMod-X99BIOS/total?style=flat-square&label=downloads)](https://github.com/snow930/SnowMod-X99BIOS/releases) [![Last Commit](https://img.shields.io/github/last-commit/snow930/SnowMod-X99BIOS?style=flat-square&label=last%20commit)](https://github.com/snow930/SnowMod-X99BIOS/commits/main) [![Support Project](https://img.shields.io/badge/❤️%20Support-Afdian%20%2B%20WeChat-EA4AAA?style=flat-square)](docs/SUPPORT.md)
+> **Series**: **Snow X99** ｜ **GitHub**: [snow930/SnowMod-X99BIOS](https://github.com/snow930/SnowMod-X99BIOS) ｜ **Portal**: [snow930.github.io](https://snow930.github.io/) ([Boards](https://snow930.github.io/boards/) · [Guides](https://snow930.github.io/guides/) · [Changelog](https://snow930.github.io/changelog/))  
+> 中文说明: [README.md](README.md)　[![Latest Release](https://img.shields.io/github/v/release/snow930/SnowMod-X99BIOS?style=flat-square&label=release)](https://github.com/snow930/SnowMod-X99BIOS/releases/latest) [![Downloads](https://img.shields.io/github/downloads/snow930/SnowMod-X99BIOS/total?style=flat-square&label=downloads)](https://github.com/snow930/SnowMod-X99BIOS/releases) [![Last Commit](https://img.shields.io/github/last-commit/snow930/SnowMod-X99BIOS?style=flat-square&label=last%20commit)](https://github.com/snow930/SnowMod-X99BIOS/commits/main) [![Community Check-in](https://img.shields.io/badge/✅%20Verify%20%26%20Feedback-Check--in%20Wall-2EA043?style=flat-square)](https://snow930.github.io/community/#untested-boards-title) [![Support Project](https://img.shields.io/badge/❤️%20Support-Afdian%20%2B%20WeChat-EA4AAA?style=flat-square)](docs/SUPPORT.md)
 
 **Snow X99** (`SnowMod-X99BIOS`) is a deeply customized open-source BIOS series for Intel LGA2011-3 (X99) motherboards. Built on top of stock or localized vendor BIOS bases, it **eliminates manual external EFI turbo-unlock patching**, allowing you to tune CPU core/ring voltage offsets and overclocking/memory parameters directly in the BIOS Setup UI with one-click flash kits.
 
@@ -24,6 +24,12 @@
 1. **Verify your board**: Click your motherboard model in the table below to check hardware revision notes (**HUANANZHI X99-TF V1/V2/V3 must NEVER cross-flash with V6.0**).
 2. **Download the kit**: Click **[Flash Kit]** for your board to download `*-flash-kit.zip` (includes 8MB/16MB images, FPT tools, and the Win11 microcode toggle).
 3. **One-click flash**: Extract the archive, **run `*_BIOS_ONLY.bat` as Administrator** (flashes only the 8MB BIOS region — safest, preserves ME/MAC), reboot into BIOS, and load Optimized Defaults.
+
+> ✅ **Player Verification & Feedback**: Flashed successfully or hit an issue? Share your hardware setup, boot status, and test results to help upgrade `⚠️ Untested` boards to `✅ Community-tested`!
+> - **Untested Board Check-in Wall (pre-filled templates)**: [https://snow930.github.io/community/#untested-boards-title](https://snow930.github.io/community/#untested-boards-title)
+> - **Verification Report / Screenshots & `.zip` Logs (GitHub Discussions)**: [Submit a Check-in Post ↗](https://github.com/snow930/snow930.github.io/discussions/new?category=general&title=%5BX99%20%E5%AE%9E%E6%B5%8B%E6%89%93%E5%8D%A1%5D%20)
+> - **Request New Board Support (attach stock BIOS)**: [Submit Stock BIOS Request ↗](https://github.com/snow930/snow930.github.io/discussions/new?category=general&title=%5B%E6%B1%82%E9%80%82%E9%85%8D%5D%20) ｜ **Bug Reports**: [Open a GitHub Issue ↗](https://github.com/snow930/SnowMod-X99BIOS/issues/new)
+> - **Interactive Firmware Hub & Guides**: [Board Catalog](https://snow930.github.io/boards/) · [Flashing Guides](https://snow930.github.io/guides/) · [Changelog](https://snow930.github.io/changelog/)
 
 ---
 
@@ -85,7 +91,8 @@ All version labels in this repository (`V3.0` / `V3R` / …) refer to **this rep
 | | [**F-X9D-D4** (`FX9D1001`)](Juxieshi-F-X9D-D4/README.md) | Native (no tool) | ⚠️ Untested | [Flash Kit][FX9D4-KIT] |
 | **aigo** | [**X99-D3MAX** (`X9MD3001`)](Aigo-X99-D3MAX/README.md) | Native (no tool) | ⚠️ Untested | [Flash Kit][D3MAX-KIT] |
 
-> **Test status legend**: `Hardware-verified` = flashed and validated by the author on real hardware; `Community-tested` = confirmed by Bilibili / community members on real hardware; `Untested` = no hardware feedback yet.
+> **Test status legend**: `Hardware-verified` = flashed and validated by the author on real hardware; `Community-tested` = confirmed by Bilibili / community members on real hardware; `Untested` = no hardware feedback yet.  
+> 📢 **Community Check-in Welcome**: If you flashed any `⚠️ Untested` (or other) build on real hardware, please report your CPU/RAM/GPU setup and results (boot, turbo, undervolt, ReBAR) on the **[Check-in Wall](https://snow930.github.io/community/#untested-boards-title)** or **[GitHub Discussions](https://github.com/snow930/snow930.github.io/discussions)** so we can mark it as `✅ Community-tested`!
 
 <details>
 <summary>🔍 Expand: Detailed base images, microcode, direct image links, and tuning notes</summary>

@@ -2,8 +2,8 @@
 
 > 🌐 **中英双语菜单** · ⚡ **全动态鸡血与 IA/CLR/SA 三路独立调压** · 🔓 **隐藏菜单解锁** · 🚀 **原生 ReBAR 开箱即用** · 🛠️ **一键刷写套件**
 >
-> **系列简称**：**Snow X99** ｜ **GitHub 仓库**：[snow930/SnowMod-X99BIOS](https://github.com/snow930/SnowMod-X99BIOS)  
-> English version: [README_EN.md](README_EN.md)　[![Latest Release](https://img.shields.io/github/v/release/snow930/SnowMod-X99BIOS?style=flat-square&label=release)](https://github.com/snow930/SnowMod-X99BIOS/releases/latest) [![Downloads](https://img.shields.io/github/downloads/snow930/SnowMod-X99BIOS/total?style=flat-square&label=downloads)](https://github.com/snow930/SnowMod-X99BIOS/releases) [![Last Commit](https://img.shields.io/github/last-commit/snow930/SnowMod-X99BIOS?style=flat-square&label=last%20commit)](https://github.com/snow930/SnowMod-X99BIOS/commits/main) [![Support Project](https://img.shields.io/badge/❤️%20支持项目-Afdian%20%2B%20WeChat-EA4AAA?style=flat-square)](docs/SUPPORT.md)
+> **系列简称**：**Snow X99** ｜ **GitHub 仓库**：[snow930/SnowMod-X99BIOS](https://github.com/snow930/SnowMod-X99BIOS) ｜ **官网门户**：[snow930.github.io](https://snow930.github.io/)（[固件库](https://snow930.github.io/boards/) · [教程](https://snow930.github.io/guides/) · [更新公告](https://snow930.github.io/changelog/)）  
+> English version: [README_EN.md](README_EN.md)　[![Latest Release](https://img.shields.io/github/v/release/snow930/SnowMod-X99BIOS?style=flat-square&label=release)](https://github.com/snow930/SnowMod-X99BIOS/releases/latest) [![Downloads](https://img.shields.io/github/downloads/snow930/SnowMod-X99BIOS/total?style=flat-square&label=downloads)](https://github.com/snow930/SnowMod-X99BIOS/releases) [![Last Commit](https://img.shields.io/github/last-commit/snow930/SnowMod-X99BIOS?style=flat-square&label=last%20commit)](https://github.com/snow930/SnowMod-X99BIOS/commits/main) [![玩家实测打卡](https://img.shields.io/badge/✅%20玩家实测打卡-招募墙%20%2F%20反馈-2EA043?style=flat-square)](https://snow930.github.io/community/#untested-boards-title) [![Support Project](https://img.shields.io/badge/❤️%20支持项目-Afdian%20%2B%20WeChat-EA4AAA?style=flat-square)](docs/SUPPORT.md)
 
 **Snow X99**（仓库名：`SnowMod-X99BIOS`）是专为 Intel LGA2011-3（X99）平台打造的深度定制开源 BIOS 系列。基于各品牌原厂 BIOS 进行重构与调优，**免去手动外挂 EFI 鸡血驱动的繁琐流程**，刷入后即可直接在 BIOS 菜单中调节核心/缓存负压与超频参数，提供开箱即用的双语定制固件与一键刷写套件。
 
@@ -24,6 +24,12 @@
 1. **核对型号**：在下表点击你的主板型号，确认硬件版本与注意事项（**华南 TF V1/V2/V3 严禁与 V6.0 互刷**）。
 2. **下载套件**：点击对应行的 **[刷写套件]** 下载 `*-flash-kit.zip`（内含 8MB/16MB 固件、FPT 工具及 Win11 微码开关）。
 3. **一键刷写**：解压后**右键以管理员身份运行 `*_BIOS_ONLY.bat`**（仅刷 8MB BIOS 区，保留原机 ME/MAC 且风险最低），重启进 BIOS 载入默认设置即可。
+
+> ✅ **玩家实测打卡与反馈入口**：刷入成功或遇到任何问题？欢迎反馈你的实机配置与点亮结果，帮助将 `⚠️ 未实机测试` 升级为 `✅ 社区已实测`！
+> - **待实测主板招募墙（一键带模板打卡）**：[https://snow930.github.io/community/#untested-boards-title](https://snow930.github.io/community/#untested-boards-title)
+> - **实机验证 / 晒图与 `.zip` 日志分享（GitHub Discussions）**：[提交实测打卡贴 ↗](https://github.com/snow930/snow930.github.io/discussions/new?category=general&title=%5BX99%20%E5%AE%9E%E6%B5%8B%E6%89%93%E5%8D%A1%5D%20)（支持直接拖拽截图与备份压缩包）
+> - **提交原厂 BIOS 求适配**：[发起求适配贴 ↗](https://github.com/snow930/snow930.github.io/discussions/new?category=general&title=%5B%E6%B1%82%E9%80%82%E9%85%8D%5D%20) ｜ **Bug / 异常反馈**：[提交 GitHub Issue ↗](https://github.com/snow930/SnowMod-X99BIOS/issues/new)
+> - **图形化固件检索 & 教程站**：[固件库](https://snow930.github.io/boards/) · [防变砖图文教程](https://snow930.github.io/guides/) · [更新公告](https://snow930.github.io/changelog/)
 
 ---
 
@@ -85,7 +91,8 @@
 | | [**F-X9D-D4**（`FX9D1001`）](Juxieshi-F-X9D-D4/README.md) | 原生（免工具） | ⚠️ 未实机测试 | [刷写套件][FX9D4-KIT] |
 | **爱国者**<br>(aigo) | [**X99-D3MAX**（`X9MD3001`）](Aigo-X99-D3MAX/README.md) | 原生（免工具） | ⚠️ 未实机测试 | [刷写套件][D3MAX-KIT] |
 
-> **验证状态说明**：`已实机验证` = 作者本人实机刷写验证；`社区已实测` = B站网友 / 群友实机反馈通过；`未实机测试` = 暂无实机反馈。
+> **验证状态说明**：`已实机验证` = 作者本人实机刷写验证；`社区已实测` = B站网友 / 群友实机反馈通过；`未实机测试` = 暂无实机反馈。  
+> 📢 **诚邀实机打卡**：如果你成功刷入并点亮了列表中标记 `⚠️ 未实机测试`（或任意型号）的固件，欢迎前往 **[待实测主板招募墙](https://snow930.github.io/community/#untested-boards-title)** 或 **[GitHub Discussions](https://github.com/snow930/snow930.github.io/discussions)** 提交 CPU / 内存 / 显卡配置与截图（如支持 ReBAR、全核睿频、负压参数等），确认后将点亮标记为 `✅ 社区已实测`！
 
 <details>
 <summary>🔍 点击展开：各主板详细基底、微码、镜像直链与调优清单</summary>
