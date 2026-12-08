@@ -32,7 +32,7 @@
 本仓库所有 `V3.0` / `V3R` 等版本号均指**本仓库魔改版**，并非主板厂商原厂版本号：
 
 * **固件镜像**：`<主板代号>ZH[_版本].ROM`（16MB 整片固件）与 `<主板代号>ZH[_版本]_8M.bin`（8MB 纯 BIOS 区，推荐优先刷写），例如 `TFZH_V3R.ROM` / `TFZH_V3R_8M.bin`。
-  * **原版默认版（`*_DEF.ROM` / `*_DEF_8M.bin`）**：仓库全部 29 款主板（30 套固件）均额外提供 **`_DEF`** 伴随版——完整保留双语字库、`A134C001`/双路调压、微码精简、原生 ReBAR 与隐藏菜单解锁等全部魔改功能，同时**将四重默认存储全量恢复为原厂默认设置**（默认开启 CSM、关闭 Above 4G/ReBAR 等），专为**关闭 CSM 后无法显示的老显卡 / 无 GOP 显卡**提供开箱兼容。运行任意 `FLASH_WINDOWS_*.bat` 或 DOS `X_*.bat` 均可交互选择甜点默认版或原版默认版。
+  * **原版默认版（`*_DEF.ROM` / `*_DEF_8M.bin`）**：仓库全部 38 款主板（39 套固件）均额外提供 **`_DEF`** 伴随版——完整保留双语字库、`A134C001`/双路调压、微码精简、原生 ReBAR 与隐藏菜单解锁等全部魔改功能，同时**将四重默认存储全量恢复为原厂默认设置**（默认开启 CSM、关闭 Above 4G/ReBAR 等），专为**关闭 CSM 后无法显示的老显卡 / 无 GOP 显卡**提供开箱兼容。运行任意 `FLASH_WINDOWS_*.bat` 或 DOS `X_*.bat` 均可交互选择甜点默认版或原版默认版。
 * **一键刷写套件**：`X99-<型号>-flash-kit.zip`（`*_BIOS_ONLY.bat` 仅刷 8MB BIOS 区；`*_FULL.bat` / `FLASH_WINDOWS.bat` 整片 16MB 刷写）。
 * **ReBAR 方案**：
   * **原生（免工具）**：原生 `PciBus` 引擎，联动 `Above 4G Decoding` 开机自动生效。
@@ -41,13 +41,14 @@
 
 ---
 
-### 📋 支持主板一览（共 8 品牌 / 28 款主板 / 30 套方案）
+### 📋 支持主板一览（共 10 品牌 / 38 款主板 / 39 套方案）
 
 | 品牌 | 主板型号与说明（点击查看详情） | ReBAR 方案 | 验证状态 | 下载 |
 | :--- | :--- | :--- | :--- | :--- |
 | **华南金牌**<br>(Huananzhi) | [**X99-TF V3.0**（⭐V3R 原生版 · TF V1/V2/V3 推荐）](Huananzhi-X99-TF-V3.0-ReBAR-Native/README.md) | 原生（免工具） | ✅ 已实机验证 | [刷写套件][V3R-KIT] |
 | | [**X99-TF V3.0**（初版 · 仅留档）](Huananzhi-X99-TF-V3.0/README.md) | ReBarDxe + 工具 | ✅ 已实机验证 | [刷写套件][V30-KIT] |
 | | [**X99-T8 GAMING V6.0**](Huananzhi-X99-T8-V6.0/README.md) | 原生（免工具） | ⚠️ 未实机测试 | [刷写套件][T8-KIT] |
+| | [**X99-T8 GAMING V2.0**（老款初版 · `G3X99916` · 同源移植 ReBAR）](Huananzhi-X99-T8-V2.0/README.md) | 原生（免工具） | ⚠️ 未实机测试 | [刷写套件][T8V20-KIT] |
 | | [**X99-AD3**（10相供电 V1/V2 通用 / V4.4）](Huananzhi-X99-AD3/README.md) | 原生（免工具） | ✅ 社区已实测 | [刷写套件][AD3-KIT] |
 | | [**X99-AD3 V3.0**（6相供电 · `X9AD3010`）](Huananzhi-X99-AD3-V3.0/README.md) | 原生（免工具） | ⚠️ 未实机测试 | [刷写套件][AD3V3-KIT] |
 | | [**X99-BD3**（`V1.35` / `X9BD3011`）](Huananzhi-X99-BD3/README.md) | 原生（免工具） | ⚠️ 未实机测试 | [刷写套件][BD3-KIT] |
@@ -61,20 +62,28 @@
 | | [**X99-8D3 / 2.5G**（双路主板）](Jingyue-X99-8D3-2.5G/README.md) | 原生（免工具） | ⚠️ 未实机测试 | [刷写套件][8D3-KIT] |
 | | [**X99-TI D3 PLUS / TI D4 PLUS**（D4 兼容）](Jingyue-X99-TI-D3-PLUS-TI-D4-PLUS/README.md) | 原生（免工具） | ✅ 社区已实测 | [刷写套件][TID3-KIT] |
 | | [**X99M GAMING D3/ARGB**](Jingyue-X99M-GAMING-D3-ARGB/README.md) | 原生（免工具） | ⚠️ 未实机测试 | [刷写套件][MGD3-KIT] |
+| | [**X99M GAMING D4**（`X9MPA002`）](Jingyue-X99M-GAMING-D4/README.md) | 原生（免工具） | ⚠️ 未实机测试 | [刷写套件][MGD4-KIT] |
+| | [**X99M-H D3**（`X99H8816` · 重定位原生 ReBAR）](Jingyue-X99M-H-D3/README.md) | 原生（免工具） | ⚠️ 未实机测试 | [刷写套件][MHD3-KIT] |
 | **昂迅**<br>(Angxun) | [**X99-XD3**](Angxun-X99-XD3/README.md) | 原生（免工具） | ✅ 社区已实测 | [刷写套件][XD3-KIT] |
 | | [**X99-2D3 V1.02**](Angxun-X99-2D3-V1.02/README.md) | 原生（免工具） | ⚠️ 未实机测试 | [刷写套件][2D3-KIT] |
 | | [**X99-DD31 V1.1**（双路主板）](Angxun-X99-DD31-V1.1/README.md) | 原生（免工具） | ✅ 社区已实测 | [刷写套件][DD31-KIT] |
 | | [**X99-DD41 V1.0**（双路主板 / `X9D41005`）](Angxun-X99-DD41-V1.0/README.md) | 原生（免工具） | ⚠️ 未实机测试 | [刷写套件][DD41-KIT] |
 | | [**X99-P8D3**（`V2.2` / `XP8D3005`）](Angxun-X99-P8D3/README.md) | 原生（免工具） | ⚠️ 未实机测试 | [刷写套件][P8D3-KIT] |
+| | [**X99-P3**（`V5.23` / `X99P3005`）](Angxun-X99-P3/README.md) | 原生（免工具） | ⚠️ 未实机测试 | [刷写套件][AXP3-KIT] |
+| | [**X99M-DM3 V3.2**（`X9DM3008`）](Angxun-X99M-DM3-V3.2/README.md) | 原生（免工具） | ⚠️ 未实机测试 | [刷写套件][AXDM3-KIT] |
 | **科脑**<br>(KOENAO) | [**X99D4M4**（`ZX-X99D4M4 V1.13`）](Koenao-X99D4M4/README.md) | 原生（免工具） | ⚠️ 未实机测试 | [刷写套件][D4M4-KIT] |
 | | [**X99-EV3**（`ZX-99EV3 V1.51`）](Koenao-X99-EV3/README.md) | 原生（免工具） | ⚠️ 未实机测试 | [刷写套件][EV3-KIT] |
 | | [**X99-D3M4**（`X99M4005`）](Koenao-X99-D3M4/README.md) | 原生（免工具） | ⚠️ 未实机测试 | [刷写套件][D3M4-KIT] |
 | **劲鲨**<br>(JINGSHA) | [**X99-8D3**（双路主板 / `KLX99017`）](Jingsha-X99-8D3/README.md) | 原生（免工具） | ⚠️ 未实机测试 | [刷写套件][JS8D3-KIT] |
 | | [**X99-D8I+**（`X99-D007`）](Jingsha-X99-D8I-PLUS/README.md) | 原生（免工具） | ⚠️ 未实机测试 | [刷写套件][D8I-KIT] |
+| | [**X99 V1.0**（`KLX99018` · 同源移植 ReBAR + `Js8d3MpAll`）](Jingsha-X99-V1.0/README.md) | 原生（免工具） | ⚠️ 未实机测试 | [刷写套件][JSV10-KIT] |
 | **火神革命**<br>(HSGM) | [**X99-PF7**](HSGM-X99-PF7/README.md) | 原生（免工具）/ ReBarDxe 双版 | ✅ 社区已实测 | [刷写套件][PF7-KIT] |
 | **黑金刚**<br>(KINGBOX) | [**X99 Ultra D4**（`X9UD4001` · 仅 8MB BIOS 区）](Kingbox-X99-Ultra-D4/README.md) | 原生（免工具） | ⚠️ 未实机测试 | [刷写套件][KBUD4-KIT] |
 | | [**X99 D3**（`X9UD3001` · 仅 8MB BIOS 区）](Kingbox-X99-D3/README.md) | 原生（免工具） | ⚠️ 未实机测试 | [刷写套件][KBD3-KIT] |
 | **梅捷**<br>(SOYO) | [**SY-X99E-D3**（`X9P31003`）](Soyo-X99E-D3/README.md) | 原生（免工具） | ⚠️ 未实机测试 | [刷写套件][X99ED3-KIT] |
+| **巨械师**<br>(MACHINIST) | [**X99-K9 D4**（`X9XK9008` / `V5.2` · 修复 FIT 偏移）](Juxieshi-X99-K9/README.md) | 原生（免工具） | ⚠️ 未实机测试 | [刷写套件][K9D4-KIT] |
+| | [**F-X9D-D4**（`FX9D1001`）](Juxieshi-F-X9D-D4/README.md) | 原生（免工具） | ⚠️ 未实机测试 | [刷写套件][FX9D4-KIT] |
+| **爱国者**<br>(aigo) | [**X99-D3MAX**（`X9MD3001`）](Aigo-X99-D3MAX/README.md) | 原生（免工具） | ⚠️ 未实机测试 | [刷写套件][D3MAX-KIT] |
 
 > **验证状态说明**：`已实机验证` = 作者本人实机刷写验证；`社区已实测` = B站网友 / 群友实机反馈通过；`未实机测试` = 暂无实机反馈。
 
@@ -291,6 +300,69 @@
 - ReBAR：移植同源 `X9MP2009` 原生 `PciBus` 并绑定 `Above 4G Decoding`（开箱默认启用，免 `ReBarState.exe`）
 - 亮点：全量双语 + SimSun 16px 点阵 0 缺字（910 字形）+ 经典 `A134C001`（`IntelSetup=0x17CB`，原厂未改 `PpmInitialize`）+ `Platform` IFR 注入超频菜单与 `$SPF` 全表偏移重算（+15B，2,110 项）+ 四重默认同步（含 `_DEF` 伴随版）+ SnowMod 三层品牌印记
 
+**Angxun-X99-P3** — [`Angxun-X99-P3/`](Angxun-X99-P3/README.md)，镜像 `AXP3ZH.ROM` / `AXP3ZH_8M.bin`
+- 主板：昂迅 ANGXUN X99-P3 V5.23（DDR4，`X99P3005`，2025-11-05）
+- 下载：[8MB 镜像][AXP3-8M] · [16MB 镜像][AXP3-16M] · [完整刷写套件（一键刷写）][AXP3-KIT]（⚠️ 暂未实机测试）
+- 基底：官网包 `X99-P3V5.23_X99_005_2025-11-5.rar` 内 `X99P3005.bin`（SMBIOS `INTEL / X99-P3 / V5.23`）；移除 `0x306F2` 并维护 `FIT`/`MPDT`
+- ReBAR：原厂原生 `PciBus`（`Above 4G` + `Re-Size BAR` 开箱默认启用，免 `ReBarState.exe`）
+- 亮点：全量双语 + SimSun 16px 点阵 0 缺字（910 字形）+ 经典 `A134C001`（`IntelSetup=0x17EC`）+ 解锁隐藏超频菜单 + 四重默认同步（含 `_DEF` 伴随版）+ SnowMod 三层品牌印记
+
+**Angxun-X99M-DM3-V3.2** — [`Angxun-X99M-DM3-V3.2/`](Angxun-X99M-DM3-V3.2/README.md)，镜像 `AXDM3ZH.ROM` / `AXDM3ZH_8M.bin`
+- 主板：昂迅 ANGXUN X99M-DM3 V3.2（DDR3，`X9DM3008`，2024-07-19）
+- 下载：[8MB 镜像][AXDM3-8M] · [16MB 镜像][AXDM3-16M] · [完整刷写套件（一键刷写）][AXDM3-KIT]（⚠️ 暂未实机测试）
+- 基底：官网包 `X99M_DM3V3.2_008_2024-7-19.rar` 内 `X9DM3008.bin`（SMBIOS `INTEL / X99-DM3 / V3.2`）；移除 `0x306F2` 并维护 `FIT`/`MPDT`
+- ReBAR：原厂原生 `PciBus`（`Above 4G` + `Re-Size BAR` 开箱默认启用，免 `ReBarState.exe`）
+- 亮点：全量双语 + SimSun 16px 点阵 0 缺字（912 字形）+ 经典 `A134C001`（`IntelSetup=0x17CB`）+ 解锁隐藏超频菜单 + 四重默认同步（含 `_DEF` 伴随版）+ SnowMod 三层品牌印记
+
+**Juxieshi-X99-K9** — [`Juxieshi-X99-K9/`](Juxieshi-X99-K9/README.md)，镜像 `K9D4ZH.ROM` / `K9D4ZH_8M.bin`
+- 主板：巨械师 MACHINIST X99-K9 D4（`X9XK9008`，`V5.2`，2025-05-05）
+- 下载：[8MB 镜像][K9D4-8M] · [16MB 镜像][K9D4-16M] · [完整刷写套件（一键刷写）][K9D4-KIT]（⚠️ 暂未实机测试）
+- 基底：原厂底包 `X99K9D450.bin`（SMBIOS `MACHINST / X99-K9 / V5.2`）；修复原厂 `FIT` Type 0x01 指针 `-0x110` 错位并完整保留 `MPDT`
+- ReBAR：原厂原生 `PciBus`（`Above 4G` + `Re-Size BAR` 开箱默认启用，免 `ReBarState.exe`）
+- 亮点：全量双语 + SimSun 16px 点阵 0 缺字（911 字形）+ 经典 `A134C001`（`IntelSetup=0x17EC`）+ 解锁隐藏超频菜单 + 四重默认同步（含 `_DEF` 伴随版）+ SnowMod 三层品牌印记
+
+**Juxieshi-F-X9D-D4** — [`Juxieshi-F-X9D-D4/`](Juxieshi-F-X9D-D4/README.md)，镜像 `FX9D4ZH.ROM` / `FX9D4ZH_8M.bin`
+- 主板：巨械师 MACHINIST F-X9D-D4（`FX9D1001`，`V1.0`，2026-06-02）
+- 下载：[8MB 镜像][FX9D4-8M] · [16MB 镜像][FX9D4-16M] · [完整刷写套件（一键刷写）][FX9D4-KIT]（⚠️ 暂未实机测试）
+- 基底：原厂提取底包 `YBIOS.rom`（SMBIOS `MACHINIST / F-X9D / V1.0`）；移除 `0x306F2` 并维护 `FIT`/`MPDT`
+- ReBAR：原厂原生 `PciBus`（`Above 4G` + `Re-Size BAR` 开箱默认启用，免 `ReBarState.exe`）
+- 亮点：全量双语 + SimSun 16px 点阵 0 缺字（910 字形）+ 经典 `A134C001`（`IntelSetup=0x17EC`）+ 解锁隐藏超频菜单 + 四重默认同步（含 `_DEF` 伴随版）+ SnowMod 三层品牌印记
+
+**Aigo-X99-D3MAX** — [`Aigo-X99-D3MAX/`](Aigo-X99-D3MAX/README.md)，镜像 `D3MAXZH.ROM` / `D3MAXZH_8M.bin`
+- 主板：爱国者 aigo X99-D3MAX（DDR3，`X9MD3001`，2024-11-05）
+- 下载：[8MB 镜像][D3MAX-8M] · [16MB 镜像][D3MAX-16M] · [完整刷写套件（一键刷写）][D3MAX-KIT]（⚠️ 暂未实机测试）
+- 基底：原厂提取底包 `fullbackup_020826_115501.bin`（SMBIOS `aigo / X99M D3 MAX / V1.1`）；移除 `0x306F2` 并维护 `FIT`/`MPDT`
+- ReBAR：原厂原生 `PciBus`（`Above 4G` + `Re-Size BAR` 开箱默认启用，免 `ReBarState.exe`）
+- 亮点：全量双语 + SimSun 16px 点阵 0 缺字（910 字形）+ 经典 `A134C001`（`IntelSetup=0x17EC`）+ 解锁隐藏超频菜单 + 四重默认同步（含 `_DEF` 伴随版）+ SnowMod 三层品牌印记
+
+**Huananzhi-X99-T8-V2.0** — [`Huananzhi-X99-T8-V2.0/`](Huananzhi-X99-T8-V2.0/README.md)，镜像 `T8V20ZH.ROM` / `T8V20ZH_8M.bin`
+- 主板：华南金牌 X99-T8 GAMING V2.0（初版老款 DDR3，`G3X99916`，2022-10-29）
+- 下载：[8MB 镜像][T8V20-8M] · [16MB 镜像][T8V20-16M] · [完整刷写套件（一键刷写）][T8V20-KIT]（⚠️ 暂未实机测试）
+- 基底：官网包 `X99-T8V2.022-10-29.rar` 内 `99T8V20.bin`（SMBIOS `HUANANZHI / X99-T8 GAMING / V2.0`）；移除 `0x306F2` 并维护 `FIT`/`MPDT`
+- ReBAR：移植同源 `G3X99916`（`X99-F8 V5.0`）原生 `PciBus` 并绑定 `Above 4G Decoding`（开箱默认启用，免 `ReBarState.exe`）
+- 亮点：全量双语 + SimSun 16px 点阵 0 缺字（921 字形）+ 经典 `A134C001`（`IntelSetup=0x17CB`）+ 解锁隐藏超频菜单 + 四重默认同步（含 `_DEF` 伴随版）+ SnowMod 三层品牌印记
+
+**Jingyue-X99M-GAMING-D4** — [`Jingyue-X99M-GAMING-D4/`](Jingyue-X99M-GAMING-D4/README.md)，镜像 `MGD4ZH.ROM` / `MGD4ZH_8M.bin`
+- 主板：精粤 X99M GAMING D4（DDR4，`X9MPA002`，2024-10-09）
+- 下载：[8MB 镜像][MGD4-8M] · [16MB 镜像][MGD4-16M] · [完整刷写套件（一键刷写）][MGD4-KIT]（⚠️ 暂未实机测试）
+- 基底：官网官方套件 `JGINYUE_X99M.bin`（SMBIOS `JGINYUE / X99M GAMING D4 / V1.0`）；移除 `0x306F2` 并维护 `FIT`/`MPDT`
+- ReBAR：原厂原生 `PciBus`（`Above 4G` + `Re-Size BAR` 开箱默认启用，免 `ReBarState.exe`）
+- 亮点：全量双语 + SimSun 16px 点阵 0 缺字（911 字形）+ 经典 `A134C001`（`IntelSetup=0x17EC`）+ 解锁隐藏超频菜单 + 四重默认同步（含 `_DEF` 伴随版）+ SnowMod 三层品牌印记
+
+**Jingyue-X99M-H-D3** — [`Jingyue-X99M-H-D3/`](Jingyue-X99M-H-D3/README.md)，镜像 `MHD3ZH.ROM` / `MHD3ZH_8M.bin`
+- 主板：精粤 X99M-H D3（DDR3，`X99H8816`，2023-07-21）
+- 下载：[8MB 镜像][MHD3-8M] · [16MB 镜像][MHD3-16M] · [完整刷写套件（一键刷写）][MHD3-KIT]（⚠️ 暂未实机测试）
+- 基底：官网套件内原厂还原底包 `X99MHD3HY.rom`（SMBIOS `JGINYUE / X99M-H D3`）；移除 `0x306F2` 并维护 `FIT`/`MPDT`
+- ReBAR：`capstone` 反汇编重定位原生 `PciBus`（`+0x16` 平移全部 33 处 `Setup[0x6C]` 策略读取，绑定 `Above 4G = Setup[0x34]`，免 `ReBarState.exe`）
+- 亮点：全量双语 + SimSun 16px 点阵 0 缺字（903 字形）+ 经典 `A134C001`（`IntelSetup=0x17A4`）+ 解锁隐藏超频菜单 + 四重默认同步（含 `_DEF` 伴随版）+ SnowMod 三层品牌印记
+
+**Jingsha-X99-V1.0** — [`Jingsha-X99-V1.0/`](Jingsha-X99-V1.0/README.md)，镜像 `JSV10ZH.ROM` / `JSV10ZH_8M.bin`
+- 主板：劲鲨 JINGSHA X99 V1.0（DDR3/ECC，`KLX99018` 2023 新版，2023-04-21）
+- 下载：[8MB 镜像][JSV10-8M] · [16MB 镜像][JSV10-16M] · [完整刷写套件（一键刷写）][JSV10-KIT]（⚠️ 暂未实机测试）
+- 基底：原厂底包 `jingsha_x99_orig.bin`（SMBIOS `X99-D3 / 1.0`）；移除 3 份 `0x306F2` 并维护 `FIT`/`MPDT`
+- ReBAR：移植同源 `KLX99017`（`Jingsha-X99-8D3`）原生 `PciBus` 并绑定 `Above 4G Decoding`（开箱默认启用，免 `ReBarState.exe`）
+- 亮点：全量双语 + SimSun 16px 点阵 0 缺字（914 字形）+ `A134C001` + `Js8d3MpAll`（兼容单/双路识别）+ 四重默认同步（含 `_DEF` 伴随版）+ SnowMod 三层品牌印记
+
 </details>
 
 <!-- Release 下载链接 -->
@@ -382,6 +454,33 @@
 [MD4V41-8M]: https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99M-PLUS-D4-V4.1/MD4V41ZH_8M.bin
 [MD4V41-16M]: https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99M-PLUS-D4-V4.1/MD4V41ZH.ROM
 [MD4V41-KIT]: https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99M-PLUS-D4-V4.1/X99M-PLUS-D4-V4.1-flash-kit.zip
+[AXP3-8M]: https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-P3-V5.23/AXP3ZH_8M.bin
+[AXP3-16M]: https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-P3-V5.23/AXP3ZH.ROM
+[AXP3-KIT]: https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-P3-V5.23/X99-P3-V5.23-flash-kit.zip
+[AXDM3-8M]: https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99M-DM3-V3.2/AXDM3ZH_8M.bin
+[AXDM3-16M]: https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99M-DM3-V3.2/AXDM3ZH.ROM
+[AXDM3-KIT]: https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99M-DM3-V3.2/X99M-DM3-V3.2-flash-kit.zip
+[K9D4-8M]: https://github.com/snow930/SnowMod-X99BIOS/releases/download/Juxieshi-X99-K9/K9D4ZH_8M.bin
+[K9D4-16M]: https://github.com/snow930/SnowMod-X99BIOS/releases/download/Juxieshi-X99-K9/K9D4ZH.ROM
+[K9D4-KIT]: https://github.com/snow930/SnowMod-X99BIOS/releases/download/Juxieshi-X99-K9/Juxieshi-X99-K9-flash-kit.zip
+[FX9D4-8M]: https://github.com/snow930/SnowMod-X99BIOS/releases/download/Juxieshi-F-X9D-D4/FX9D4ZH_8M.bin
+[FX9D4-16M]: https://github.com/snow930/SnowMod-X99BIOS/releases/download/Juxieshi-F-X9D-D4/FX9D4ZH.ROM
+[FX9D4-KIT]: https://github.com/snow930/SnowMod-X99BIOS/releases/download/Juxieshi-F-X9D-D4/Juxieshi-F-X9D-D4-flash-kit.zip
+[D3MAX-8M]: https://github.com/snow930/SnowMod-X99BIOS/releases/download/Aigo-X99-D3MAX/D3MAXZH_8M.bin
+[D3MAX-16M]: https://github.com/snow930/SnowMod-X99BIOS/releases/download/Aigo-X99-D3MAX/D3MAXZH.ROM
+[D3MAX-KIT]: https://github.com/snow930/SnowMod-X99BIOS/releases/download/Aigo-X99-D3MAX/Aigo-X99-D3MAX-flash-kit.zip
+[T8V20-8M]: https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-T8-V2.0/T8V20ZH_8M.bin
+[T8V20-16M]: https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-T8-V2.0/T8V20ZH.ROM
+[T8V20-KIT]: https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-T8-V2.0/X99-T8-V2.0-flash-kit.zip
+[MGD4-8M]: https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99M-GAMING-D4/MGD4ZH_8M.bin
+[MGD4-16M]: https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99M-GAMING-D4/MGD4ZH.ROM
+[MGD4-KIT]: https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99M-GAMING-D4/X99M-GAMING-D4-flash-kit.zip
+[MHD3-8M]: https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99M-H-D3/MHD3ZH_8M.bin
+[MHD3-16M]: https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99M-H-D3/MHD3ZH.ROM
+[MHD3-KIT]: https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99M-H-D3/X99M-H-D3-flash-kit.zip
+[JSV10-8M]: https://github.com/snow930/SnowMod-X99BIOS/releases/download/Jingsha-X99-V1.0/JSV10ZH_8M.bin
+[JSV10-16M]: https://github.com/snow930/SnowMod-X99BIOS/releases/download/Jingsha-X99-V1.0/JSV10ZH.ROM
+[JSV10-KIT]: https://github.com/snow930/SnowMod-X99BIOS/releases/download/Jingsha-X99-V1.0/Jingsha-X99-V1.0-flash-kit.zip
 
 ---
 
