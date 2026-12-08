@@ -80,7 +80,7 @@
 <details>
 <summary>⚙️ 点击展开：底层架构与魔改技术详情</summary>
 
-基于已汉化版固件 `火神革命X99_PF7_ZH_16M.rom`（SMBIOS 标识 `HSGM`，AMI Aptio V `5.11`，`$FID = G3X99911`，构建日期 `06/28/2021`）按 [X99-TF V3.0 魔改版](../Huananzhi-X99-TF-V3.0/README.md) 体系深度定制。
+基于已汉化版固件 `火神革命X99_PF7_ZH_16M.rom`（SMBIOS 标识 `HSGM`，AMI Aptio V `5.11`，`$FID = G3X99911`，构建日期 `06/28/2021`）按 [X99-TF V3R 魔改版](../Huananzhi-X99-TF-V3.0-ReBAR-Native/README.md) 体系深度定制。
 
 1. **原厂硬件区域零改动 + 完整保留原版中文界面与点阵字库**：
    - `PF7ZH.ROM` 前 8 MB（`0x00000000–0x007FFFFF`，Flash Descriptor / IFD + Intel ME）与底包 `火神革命X99_PF7_ZH_16M.rom` 逐字节一致；

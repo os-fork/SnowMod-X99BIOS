@@ -3,7 +3,7 @@
 > **适用主板**：昂迅 X99-DD31 V1.1 双路（16 MB SPI Flash） ｜ **验证状态**：✅ 社区已实测
 > **快速入口**：[📥 下载一键刷写套件](https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-DD31-V1.1/X99-DD31-flash-kit.zip)
 
-基于昂迅官网 **X99-DD31 V1.1** 官方“高跑分互刷”版 BIOS [`bak/X9D31005.bin`](bak/X9D31005.bin)（`2026-01-23`），按 [X99-TF V3.0 魔改版](../Huananzhi-X99-TF-V3.0/README.md) 体系深度定制，完整保留原厂 IFD/ME、高跑分原厂调校参数、开机 LOGO 与 TPM 1.2/2.0 协议栈；已由社区网友在**双路 E5-2696 v3** 实机验证通过（双路全核 3.6 GHz + `-70 mV` 负压稳定生效）。
+基于昂迅官网 **X99-DD31 V1.1** 官方“高跑分互刷”版 BIOS [`bak/X9D31005.bin`](bak/X9D31005.bin)（`2026-01-23`），按 [X99-TF V3R 魔改版](../Huananzhi-X99-TF-V3.0-ReBAR-Native/README.md) 体系深度定制，完整保留原厂 IFD/ME、高跑分原厂调校参数、开机 LOGO 与 TPM 1.2/2.0 协议栈；已由社区网友在**双路 E5-2696 v3** 实机验证通过（双路全核 3.6 GHz + `-70 mV` 负压稳定生效）。
 
 ---
 
@@ -84,7 +84,7 @@
 <details>
 <summary>⚙️ 点击展开：底层架构与魔改技术详情</summary>
 
-基于昂迅官网 **X99-DD31 V1.1** 官方“高跑分互刷”版 BIOS `X9D31005.bin`（`X99DD31V1.1_005_高跑分互刷_2026-1-23`，`$FID = X9D31005`，SMBIOS `INTEL / X99-DD31 / V1.1 / MB-202601232026`，构建日期 `01/23/2026`，来源：<http://angxunmb.com/web/userfiles/download/X99DD31V1.1_005_-E9-AB-98-E8-B7-91-E5-88-86-E4-BA-92-E5-88-B7_2026-1-23.rar>），按 [X99-TF V3.0 魔改版](../Huananzhi-X99-TF-V3.0/README.md) 体系深度定制，完整保留原厂 IFD/ME、SMBIOS/DMI、开机 LOGO、高跑分原厂调校参数、TPM 1.2/2.0 协议栈及原生 `PciBus` Resizable BAR。
+基于昂迅官网 **X99-DD31 V1.1** 官方“高跑分互刷”版 BIOS `X9D31005.bin`（`X99DD31V1.1_005_高跑分互刷_2026-1-23`，`$FID = X9D31005`，SMBIOS `INTEL / X99-DD31 / V1.1 / MB-202601232026`，构建日期 `01/23/2026`，来源：<http://angxunmb.com/web/userfiles/download/X99DD31V1.1_005_-E9-AB-98-E8-B7-91-E5-88-86-E4-BA-92-E5-88-B7_2026-1-23.rar>），按 [X99-TF V3R 魔改版](../Huananzhi-X99-TF-V3.0-ReBAR-Native/README.md) 体系深度定制，完整保留原厂 IFD/ME、SMBIOS/DMI、开机 LOGO、高跑分原厂调校参数、TPM 1.2/2.0 协议栈及原生 `PciBus` Resizable BAR。
 
 1. **原厂基底 + 完整保留高跑分硬件配置与 DMI/IFD/ME**：
    - `DD31ZH.ROM` 前 8 MB（Flash Descriptor / IFD + Intel ME）与官网原版 `X9D31005.bin` 逐字节一致；

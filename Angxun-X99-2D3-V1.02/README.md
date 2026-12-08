@@ -3,7 +3,7 @@
 > **适用主板**：昂迅 X99-2D3 V1.02（16 MB SPI Flash） ｜ **验证状态**：⚠️ 暂未实机测试
 > **快速入口**：[📥 下载一键刷写套件](https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-2D3-V1.02/X99-2D3-flash-kit.zip)
 
-基于昂迅官网最新 **X99-2D3 V1.02** 官方 BIOS [`bak/X92D3006.bin`](bak/X92D3006.bin)（`2026-07-08`），按 [X99-TF V3.0 魔改版](../Huananzhi-X99-TF-V3.0/README.md) 体系深度定制，完整保留原厂 IFD/ME、硬件配置、开机 LOGO 与 TPM 1.2/2.0 协议栈，为单路 X99-2D3 提供开箱即用的汉化界面、全核鸡血、IA/CLR/SA 三路独立降压与原生 ReBAR。
+基于昂迅官网最新 **X99-2D3 V1.02** 官方 BIOS [`bak/X92D3006.bin`](bak/X92D3006.bin)（`2026-07-08`），按 [X99-TF V3R 魔改版](../Huananzhi-X99-TF-V3.0-ReBAR-Native/README.md) 体系深度定制，完整保留原厂 IFD/ME、硬件配置、开机 LOGO 与 TPM 1.2/2.0 协议栈，为单路 X99-2D3 提供开箱即用的汉化界面、全核鸡血、IA/CLR/SA 三路独立降压与原生 ReBAR。
 
 ---
 
@@ -85,7 +85,7 @@
 <details>
 <summary>⚙️ 点击展开：底层架构与魔改技术详情</summary>
 
-基于昂迅官网最新 **X99-2D3 V1.02** 官方 BIOS `X92D3006.bin`（`X99-2D3V1.02_TPM_006_LOW_SCORE_2026-7-8`，`$FID = X92D3006`，SMBIOS `INTEL / X99-2D3 / V1.02 / MB-202607082026`，构建日期 `07/08/2026`，来源：<http://angxunmb.com/web/userfiles/download/X99-2D3V1.02_TPM_006_LOW_SCORE_2026-7-8.rar>），按 [X99-TF V3.0 魔改版](../Huananzhi-X99-TF-V3.0/README.md) 体系深度定制，完整保留原厂 IFD/ME、SMBIOS/DMI、开机 LOGO、TPM 1.2/2.0 协议栈及原生 `PciBus` Resizable BAR。
+基于昂迅官网最新 **X99-2D3 V1.02** 官方 BIOS `X92D3006.bin`（`X99-2D3V1.02_TPM_006_LOW_SCORE_2026-7-8`，`$FID = X92D3006`，SMBIOS `INTEL / X99-2D3 / V1.02 / MB-202607082026`，构建日期 `07/08/2026`，来源：<http://angxunmb.com/web/userfiles/download/X99-2D3V1.02_TPM_006_LOW_SCORE_2026-7-8.rar>），按 [X99-TF V3R 魔改版](../Huananzhi-X99-TF-V3.0-ReBAR-Native/README.md) 体系深度定制，完整保留原厂 IFD/ME、SMBIOS/DMI、开机 LOGO、TPM 1.2/2.0 协议栈及原生 `PciBus` Resizable BAR。
 
 1. **原厂基底 + 完整保留硬件配置与 DMI/IFD/ME**：
    - `2D3ZH.ROM` 前 8 MB（Flash Descriptor / IFD + Intel ME）与官网原版 `X92D3006.bin` 逐字节一致；

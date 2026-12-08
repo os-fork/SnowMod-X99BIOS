@@ -3,7 +3,7 @@
 > **适用主板**：昂迅 X99-XD3 V2.11（16 MB SPI Flash） ｜ **验证状态**：✅ 社区已实测
 > **快速入口**：[📥 下载一键刷写套件](https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-XD3-V2.11/X99-XD3-flash-kit.zip)
 
-基于已汉化的 **X99-XD3** BIOS 底包 [`bak/X9XD3003_ZH_16M.bin`](bak/X9XD3003_ZH_16M.bin)（`V2.11 / MB-202605072026`），按 [X99-TF V3.0 魔改版](../Huananzhi-X99-TF-V3.0/README.md) 体系深度定制，完整保留底包汉化、点阵字库、开机 LOGO 与原厂 IFD/ME，并新增 PowerCut 功耗墙欺骗、全动态鸡血、IA/CLR 独立负压与原生 ReBAR。
+基于已汉化的 **X99-XD3** BIOS 底包 [`bak/X9XD3003_ZH_16M.bin`](bak/X9XD3003_ZH_16M.bin)（`V2.11 / MB-202605072026`），按 [X99-TF V3R 魔改版](../Huananzhi-X99-TF-V3.0-ReBAR-Native/README.md) 体系深度定制，完整保留底包汉化、点阵字库、开机 LOGO 与原厂 IFD/ME，并新增 PowerCut 功耗墙欺骗、全动态鸡血、IA/CLR 独立负压与原生 ReBAR。
 
 ---
 
@@ -84,7 +84,7 @@
 <details>
 <summary>⚙️ 点击展开：底层架构与魔改技术详情</summary>
 
-基于已汉化的 **X99-XD3** BIOS 底包 `X9XD3003_ZH_16M.bin`（`$FID = X9XD3003`，SMBIOS `INTEL / X99-XD3 / V2.11 / MB-202605072026`），按 [X99-TF V3.0 魔改版](../Huananzhi-X99-TF-V3.0/README.md) 体系深度定制，完整保留底包汉化界面、点阵字库、开机 LOGO、原厂 IFD/ME 及 SMBIOS/DMI 信息。
+基于已汉化的 **X99-XD3** BIOS 底包 `X9XD3003_ZH_16M.bin`（`$FID = X9XD3003`，SMBIOS `INTEL / X99-XD3 / V2.11 / MB-202605072026`），按 [X99-TF V3R 魔改版](../Huananzhi-X99-TF-V3.0-ReBAR-Native/README.md) 体系深度定制，完整保留底包汉化界面、点阵字库、开机 LOGO、原厂 IFD/ME 及 SMBIOS/DMI 信息。
 
 1. **原厂基底 + 完整保留汉化与 DMI/IFD/ME**：
    - `XD3ZH.ROM` 前 8 MB（Flash Descriptor / IFD + Intel ME）与底包 `X9XD3003_ZH_16M.bin` 逐字节一致；

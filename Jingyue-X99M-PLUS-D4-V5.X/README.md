@@ -83,7 +83,7 @@
 <summary>⚙️ 点击展开：底层架构与魔改技术详情</summary>
 
 1. **原厂基底 + 完整保留硬件配置与 DMI/IFD/ME**
-   - 来源：<https://jginyue.com.cn/index/Article/show/cat_id/48/id/76>，套件内原厂底包 `JGINYUE_X99M.bin`，`$FID = X9MP2014`，SMBIOS `JGINYUE / X99M-PLUS D4 / V5.3 / MB-202401172024`，并同步集成 `JX_BIOS.bin` 的 `0x306F2` 微码清理与 FIT 更新，按 [X99-TF V3.0 魔改版](../Huananzhi-X99-TF-V3.0/README.md) 体系深度定制。
+   - 来源：<https://jginyue.com.cn/index/Article/show/cat_id/48/id/76>，套件内原厂底包 `JGINYUE_X99M.bin`，`$FID = X9MP2014`，SMBIOS `JGINYUE / X99M-PLUS D4 / V5.3 / MB-202401172024`，并同步集成 `JX_BIOS.bin` 的 `0x306F2` 微码清理与 FIT 更新，按 [X99-TF V3R 魔改版](../Huananzhi-X99-TF-V3.0-ReBAR-Native/README.md) 体系深度定制。
    - `X99MZH.ROM` 前 8 MB（`0x00000000–0x007FFFFF`，Flash Descriptor / IFD + Intel ME）与官网原版 `JGINYUE_X99M.bin` 逐字节一致；
    - 后 8 MB BIOS 区完整保留原厂 `DAF4BF89` SMBIOS 静态数据（`JGINYUE / X99M-PLUS D4 / V5.3 / MB-202401172024`）、`Logo.bmp`、NCT5532D SmartFan 温控、NVMe 配置栈、TPM 1.2/2.0 协议栈及全部原厂 UEFI 驱动，并随附精粤官网套件原版 `fparts.txt`（9,290 字节）。
 2. **完整中英双语界面 + 同源 16px 点阵 0 缺字字库**

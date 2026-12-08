@@ -1,6 +1,6 @@
 # HUANANZHI X99-TF V3R (V3.0 Stable Base + Native V6.0 ReBAR + Stability Defaults)
 
-> 中文说明: [README.md](README.md) | Original Proven V3.0: [Huananzhi-X99-TF-V3.0/](../Huananzhi-X99-TF-V3.0/README_EN.md)  
+> 中文说明: [README.md](README.md)  
 > **Naming**: this directory `Huananzhi-X99-TF-V3.0-ReBAR-Native/` is **`V3R`** (V3 + ReBAR Native); image files are `TFZH_V3R.ROM` / `TFZH_V3R_8M.bin`.
 
 > [!IMPORTANT]
@@ -12,13 +12,13 @@
 > **Mind the offset sign: `Offset Prefix` must be `-` (negative); positive values do nothing**  
 > Now upgraded to **SnowMod v5**: IA / CLR / SA `Offset Prefix` **defaults to `[-]`** (`5–110 mV`, `5 mV` steps; positive `+` values are ignored by the engine so no undervolt is applied).
 
-**`V3R`** builds directly on top of the hardware-proven [Huananzhi-X99-TF-V3.0/](../Huananzhi-X99-TF-V3.0/README_EN.md) modded BIOS: it keeps V3.0's rock-solid LAN, NVMe, and NCT5532D Super I/O fan/temperature stack completely intact, while transplanting **V6.0's Native Resizable BAR `PciBus` engine** and **PCIe/memory stability defaults**, and removing the external `ReBarDxe` module so **`ReBarState.exe` is no longer needed even after clearing CMOS**.
+**`V3R`** builds directly on top of the hardware-proven classic V3.0 modded BIOS: it keeps V3.0's rock-solid LAN, NVMe, and NCT5532D Super I/O fan/temperature stack completely intact, while transplanting **V6.0's Native Resizable BAR `PciBus` engine** and **PCIe/memory stability defaults**, and removing the external `ReBarDxe` module so **`ReBarState.exe` is no longer needed even after clearing CMOS**.
 
 > [!CAUTION]
 > **Flashing Risk: Strictly for `HUANANZHI X99-TF V3.0` (and legacy `V1` / `V2` per community practice, 16 MB SPI Flash) — Do NOT cross-flash onto `V6.0` hardware or other models**
 > - **Verify PCB Revision**: Built on `TFV30JX` and hardware-verified on `X99-TF V3.0`. Per established community practice, legacy `X99-TF V1` and `V2` boards can also flash V3-series BIOS images (including `V3R`), whereas **none of V1 / V2 / V3 can flash `V6.0` BIOS**. Flashing even the 8 MB `-bios` region onto a newer `V6.0` board or a different X99 model can cause LAN/sensor loss or a no-POST brick due to VRM PWM, clock generator, or IFD layout differences.
 > - **Clear CMOS After Cross-Version Flashing**: If upgrading from an older modded BIOS (especially legacy builds with external `ReBarDxe`), you **must** clear CMOS or press `F9` (`Load Optimized Defaults`) in BIOS after flashing to purge stale NVRAM variables, or Native ReBAR and voltage offsets may misbehave.
-> - **Prefer 8 MB Region Flash**: Use [`FLASH_WINDOWS_V3R_BIOS_ONLY.bat`](FLASH_WINDOWS_V3R_BIOS_ONLY.bat) (includes SMBIOS board pre-check, 8 MB partition size guard, and read-back verification). To roll back to classic V3.0 at any time, run `..\Huananzhi-X99-TF-V3.0\FLASH_WINDOWS_BIOS_ONLY.bat`.
+> - **Prefer 8 MB Region Flash**: Use [`FLASH_WINDOWS_V3R_BIOS_ONLY.bat`](FLASH_WINDOWS_V3R_BIOS_ONLY.bat) (includes SMBIOS board pre-check, 8 MB partition size guard, and read-back verification). To roll back to the stock BIOS at any time, copy [`bak/TFV30JX.bin`](bak/TFV30JX.bin) to the kit root and run `fptw64.exe -f TFV30JX.bin`.
 
 
 > **Stock-Defaults Variant (`TFZH_V3R_DEF_8M.bin` / `TFZH_V3R_DEF.ROM`)**: Keeps 100% of modded features (bilingual UI + SimSun 16px font, `A134C001` turbo/undervolt, `0x306F2` microcode cleanup, native ReBAR, hidden menu unlocks) while **restoring all 4 default storages to stock `bak/` defaults** (CSM Enabled, Above 4G/ReBAR Disabled, etc.). Use this if an older GPU without UEFI GOP fails to display with CSM disabled. Both Windows and DOS flash scripts offer interactive variant selection.

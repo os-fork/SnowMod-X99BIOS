@@ -2,7 +2,7 @@
 
 > **适用主板**：HUANANZHI X99-TF V3.0（同代早期 V1 / V2 通常兼容，16 MB SPI Flash；严禁刷入 V6.0 硬件批次）  
 > **验证状态**：✅ 已实机验证  
-> **快速入口**：[📦 下载 Release 刷写套件 (X99-TF-V3R-flash-kit.zip)](https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-TF-V3R-ReBAR-Native/X99-TF-V3R-flash-kit.zip) ｜ [经典 V3.0 分支](../Huananzhi-X99-TF-V3.0/README.md) ｜ [English](README_EN.md)
+> **快速入口**：[📦 下载 Release 刷写套件 (X99-TF-V3R-flash-kit.zip)](https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-TF-V3R-ReBAR-Native/X99-TF-V3R-flash-kit.zip) ｜ [English](README_EN.md)
 
 基于长期实机验证的 V3.0 稳定硬件底座深度定制，精确移植官方 V6.0 原生 Resizable BAR 引擎并升级为 **SnowMod v5** 动态鸡血与三路负压调节。刷完加载默认值即可开箱享受全核睿频、简体中文界面与免工具原生 ReBAR，彻底告别 `ReBarState.exe`。
 
@@ -81,7 +81,7 @@ A：
   ```bat
   fptw64.exe -f BACKUP_BIOS_PRE_V3R.BIN -bios
   ```
-- **回退到官方原厂底包**：使用同仓库共享的官方原厂 16MB 底包 [TFV30JX.bin](../Huananzhi-X99-TF-V3.0/bak/TFV30JX.bin)，将其复制到当前目录并执行：
+- **回退到官方原厂底包**：使用本目录内官方原厂 16MB 底包 [TFV30JX.bin](bak/TFV30JX.bin)，将其复制到当前目录并执行：
   ```bat
   fptw64.exe -f TFV30JX.bin
   ```

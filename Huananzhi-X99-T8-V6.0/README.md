@@ -93,7 +93,7 @@ A：
 <details>
 <summary>⚙️ 点击展开：底层架构与魔改技术详情</summary>
 
-按 [X99-TF V3.0 魔改版](../Huananzhi-X99-TF-V3.0/README.md) 体系基于华南金牌官网 **X99-T8 GAMING V6.0** 官方 BIOS `T8V60.bin`（2026-04-17，`$FID = HN368001`，来源：<https://www.huananzhi.com/list_6/648.html>）深度定制：
+按 [X99-TF V3R 魔改版](../Huananzhi-X99-TF-V3.0-ReBAR-Native/README.md) 体系基于华南金牌官网 **X99-T8 GAMING V6.0** 官方 BIOS `T8V60.bin`（2026-04-17，`$FID = HN368001`，来源：<https://www.huananzhi.com/list_6/648.html>）深度定制：
 
 1. **原厂基底 + 完整保留 `X99-T8` 硬件与 DMI 标识**：
    - `T8ZH_V60.ROM` 前 8 MB（Flash Descriptor / IFD + Intel ME）与官网原版 `T8V60.bin` 逐字节一致（完整保留 V6.0 PCH Straps 及 Winbond `EF 40 18` / EON `1C 71 18` SPI VSCC 表）；
