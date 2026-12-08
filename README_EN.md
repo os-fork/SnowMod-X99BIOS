@@ -49,47 +49,94 @@ All version labels in this repository (`V3.0` / `V3R` / …) refer to **this rep
 
 ### 📋 Supported Motherboards (10 Brands / 38 Models / 39 Builds)
 
-| Brand | Motherboard & Notes (click for details) | ReBAR | Status | Download |
+#### HUANANZHI (10)
+
+| Motherboard & Notes (click for details) | ReBAR | Status | Download | Feedback |
 | :--- | :--- | :--- | :--- | :--- |
-| **HUANANZHI** | ⭐ [**X99-TF V3.0** (V3R Native · recommended for TF V1/V2/V3 · ported V6.0 native ReBAR)](Huananzhi-X99-TF-V3.0-ReBAR-Native/README_EN.md) | Native (no tool) | ✅ Hardware-verified | [Flash Kit][V3R-KIT] |
-| | [**X99-TF V3.0** (Initial build · archive only)](Huananzhi-X99-TF-V3.0/README_EN.md) | ReBarDxe + tool | ✅ Hardware-verified | [Flash Kit][V30-KIT] |
-| | [**X99-T8 GAMING V6.0**](Huananzhi-X99-T8-V6.0/README.md) | Native (no tool) | ⚠️ Untested | [Flash Kit][T8-KIT] |
-| | [**X99-T8 GAMING V2.0** (Legacy initial build · `G3X99916` · same-source ReBAR)](Huananzhi-X99-T8-V2.0/README.md) | Native (no tool) | ⚠️ Untested | [Flash Kit][T8V20-KIT] |
-| | [**X99-AD3** (10-phase VRM, V1/V2/V4.4 · same-source ReBAR)](Huananzhi-X99-AD3/README.md) | Native (no tool) | ✅ Community-tested | [Flash Kit][AD3-KIT] |
-| | [**X99-AD3 V3.0** (6-phase VRM · `X9AD3010`)](Huananzhi-X99-AD3-V3.0/README.md) | Native (no tool) | ⚠️ Untested | [Flash Kit][AD3V3-KIT] |
-| | [**X99-BD3** (`V1.35` / `X9BD3011`)](Huananzhi-X99-BD3/README.md) | Native (no tool) | ⚠️ Untested | [Flash Kit][BD3-KIT] |
-| | [**X99-QD4 V1.0** (`H81X9903` · same-source ReBAR)](Huananzhi-X99-QD4/README.md) | Native (no tool) | ✅ Community Tested | [Flash Kit][QD4-KIT] |
-| | [**X99-F8 V5.0** (`G3X99916` · same-source ReBAR)](Huananzhi-X99-F8-V5.0/README.md) | Native (no tool) | ⚠️ Untested | [Flash Kit][F8V50-KIT] |
-| | [**X99-CD4 GAMING V1.0** (`X9CD4002`)](Huananzhi-X99-CD4-GAMING/README.md) | Native (no tool) | ⚠️ Untested | [Flash Kit][CD4-KIT] |
-| **JGINYUE** | [**X99M-PLUS D4 V4.1** (`X9MP2009` · same-source ReBAR)](Jingyue-X99M-PLUS-D4-V4.1/README.md) | Native (no tool) | ⚠️ Untested | [Flash Kit][MD4V41-KIT] |
-| | [**X99M-PLUS D4 V5.X**](Jingyue-X99M-PLUS-D4-V5.X/README.md) | Native (no tool) | ⚠️ Untested | [Flash Kit][X99M-KIT] |
-| | [**X99M-PLUS D3 V3.1 / V4.0** (`X9MP2004` · same-source ReBAR)](Jingyue-X99M-PLUS-D3-V4.0/README.md) | Native (no tool) | ⚠️ Untested | [Flash Kit][X99MD3-V40-KIT] |
-| | [**X99M-PLUS D3 V4.1 / V4.2** (`X9MP2009` · same-source ReBAR)](Jingyue-X99M-PLUS-D3-V4.1/README.md) | Native (no tool) | ✅ Community-tested | [Flash Kit][X99MD3-KIT] |
-| | [**X99-8D3 / 2.5G** (Dual-Socket)](Jingyue-X99-8D3-2.5G/README.md) | Native (no tool) | ⚠️ Untested | [Flash Kit][8D3-KIT] |
-| | [**X99-TI D3 PLUS / TI D4 PLUS** (D4 compatible)](Jingyue-X99-TI-D3-PLUS-TI-D4-PLUS/README.md) | Native (no tool) | ✅ Community-tested | [Flash Kit][TID3-KIT] |
-| | [**X99M GAMING D3/ARGB**](Jingyue-X99M-GAMING-D3-ARGB/README.md) | Native (no tool) | ⚠️ Untested | [Flash Kit][MGD3-KIT] |
-| | [**X99M GAMING D4** (`X9MPA002`)](Jingyue-X99M-GAMING-D4/README.md) | Native (no tool) | ⚠️ Untested | [Flash Kit][MGD4-KIT] |
-| | [**X99M-H D3** (`X99H8816` · relocated native ReBAR)](Jingyue-X99M-H-D3/README.md) | Native (no tool) | ⚠️ Untested | [Flash Kit][MHD3-KIT] |
-| **ANGXUN** | [**X99-XD3**](Angxun-X99-XD3/README.md) | Native (no tool) | ✅ Community-tested | [Flash Kit][XD3-KIT] |
-| | [**X99-2D3 V1.02**](Angxun-X99-2D3-V1.02/README.md) | Native (no tool) | ⚠️ Untested | [Flash Kit][2D3-KIT] |
-| | [**X99-DD31 V1.1** (Dual-Socket)](Angxun-X99-DD31-V1.1/README.md) | Native (no tool) | ✅ Community-tested | [Flash Kit][DD31-KIT] |
-| | [**X99-DD41 V1.0** (Dual-Socket / `X9D41005` · same-source ReBAR)](Angxun-X99-DD41-V1.0/README.md) | Native (no tool) | ⚠️ Not hardware-validated | [Flash Kit][DD41-KIT] |
-| | [**X99-P8D3** (`V2.2` / `XP8D3005`)](Angxun-X99-P8D3/README.md) | Native (no tool) | ⚠️ Untested | [Flash Kit][P8D3-KIT] |
-| | [**X99-P3** (`V5.23` / `X99P3005`)](Angxun-X99-P3/README.md) | Native (no tool) | ⚠️ Untested | [Flash Kit][AXP3-KIT] |
-| | [**X99M-DM3 V3.2** (`X9DM3008`)](Angxun-X99M-DM3-V3.2/README.md) | Native (no tool) | ⚠️ Untested | [Flash Kit][AXDM3-KIT] |
-| **KOENAO** | [**X99D4M4** (`ZX-X99D4M4 V1.13`)](Koenao-X99D4M4/README.md) | Native (no tool) | ⚠️ Untested | [Flash Kit][D4M4-KIT] |
-| | [**X99-EV3** (`ZX-99EV3 V1.51` · same-source ReBAR)](Koenao-X99-EV3/README.md) | Native (no tool) | ⚠️ Untested | [Flash Kit][EV3-KIT] |
-| | [**X99-D3M4** (`X99M4005`)](Koenao-X99-D3M4/README.md) | Native (no tool) | ⚠️ Untested | [Flash Kit][D3M4-KIT] |
-| **JINGSHA** | [**X99-8D3** (Dual-Socket / `KLX99017` · same-source ReBAR)](Jingsha-X99-8D3/README.md) | Native (no tool) | ⚠️ Untested | [Flash Kit][JS8D3-KIT] |
-| | [**X99-D8I+** (`X99-D007` · same-source ReBAR)](Jingsha-X99-D8I-PLUS/README.md) | Native (no tool) | ⚠️ Untested | [Flash Kit][D8I-KIT] |
-| | [**X99 V1.0** (`KLX99018` · same-source ReBAR + `Js8d3MpAll`)](Jingsha-X99-V1.0/README.md) | Native (no tool) | ⚠️ Untested | [Flash Kit][JSV10-KIT] |
-| **HSGM** | [**X99-PF7** (NATIVE build, same-source ReBAR)](HSGM-X99-PF7/README.md) | Native (no tool) / ReBarDxe | ✅ Community-tested | [Flash Kit][PF7-KIT] |
-| **KINGBOX** | [**X99 Ultra D4** (`X9UD4001` · 8MB BIOS Region only)](Kingbox-X99-Ultra-D4/README.md) | Native (no tool) | ⚠️ Untested | [Flash Kit][KBUD4-KIT] |
-| | [**X99 D3** (`X9UD3001` · 8MB BIOS Region only)](Kingbox-X99-D3/README.md) | Native (no tool) | ⚠️ Untested | [Flash Kit][KBD3-KIT] |
-| **SOYO** | [**SY-X99E-D3** (`X9P31003`)](Soyo-X99E-D3/README.md) | Native (no tool) | ⚠️ Untested | [Flash Kit][X99ED3-KIT] |
-| **MACHINIST** | [**X99-K9 D4** (`X9XK9008` / `V5.2` · FIT pointer fix)](Juxieshi-X99-K9/README.md) | Native (no tool) | ⚠️ Untested | [Flash Kit][K9D4-KIT] |
-| | [**F-X9D-D4** (`FX9D1001`)](Juxieshi-F-X9D-D4/README.md) | Native (no tool) | ⚠️ Untested | [Flash Kit][FX9D4-KIT] |
-| **aigo** | [**X99-D3MAX** (`X9MD3001`)](Aigo-X99-D3MAX/README.md) | Native (no tool) | ⚠️ Untested | [Flash Kit][D3MAX-KIT] |
+| ⭐ [**X99-TF V3.0** (V3R Native · recommended for TF V1/V2/V3 · ported V6.0 native ReBAR)](Huananzhi-X99-TF-V3.0-ReBAR-Native/README_EN.md) | Native (no tool) | ✅ Hardware-verified | [Flash Kit][V3R-KIT] | [Check-in ↗][V3R-FB] |
+| [**X99-TF V3.0** (Initial build · archive only)](Huananzhi-X99-TF-V3.0/README_EN.md) | ReBarDxe + tool | ✅ Hardware-verified | [Flash Kit][V30-KIT] | [Check-in ↗][V30-FB] |
+| [**X99-T8 GAMING V6.0**](Huananzhi-X99-T8-V6.0/README.md) | Native (no tool) | ⚠️ Untested | [Flash Kit][T8-KIT] | [Check-in ↗][T8-FB] |
+| [**X99-T8 GAMING V2.0** (Legacy initial build · `G3X99916` · same-source ReBAR)](Huananzhi-X99-T8-V2.0/README.md) | Native (no tool) | ⚠️ Untested | [Flash Kit][T8V20-KIT] | [Check-in ↗][T8V20-FB] |
+| [**X99-AD3** (10-phase VRM, V1/V2/V4.4 · same-source ReBAR)](Huananzhi-X99-AD3/README.md) | Native (no tool) | ✅ Community-tested | [Flash Kit][AD3-KIT] | [Check-in ↗][AD3-FB] |
+| [**X99-AD3 V3.0** (6-phase VRM · `X9AD3010`)](Huananzhi-X99-AD3-V3.0/README.md) | Native (no tool) | ⚠️ Untested | [Flash Kit][AD3V3-KIT] | [Check-in ↗][AD3V3-FB] |
+| [**X99-BD3** (`V1.35` / `X9BD3011`)](Huananzhi-X99-BD3/README.md) | Native (no tool) | ⚠️ Untested | [Flash Kit][BD3-KIT] | [Check-in ↗][BD3-FB] |
+| [**X99-QD4 V1.0** (`H81X9903` · same-source ReBAR)](Huananzhi-X99-QD4/README.md) | Native (no tool) | ✅ Community Tested | [Flash Kit][QD4-KIT] | [Check-in ↗][QD4-FB] |
+| [**X99-F8 V5.0** (`G3X99916` · same-source ReBAR)](Huananzhi-X99-F8-V5.0/README.md) | Native (no tool) | ⚠️ Untested | [Flash Kit][F8V50-KIT] | [Check-in ↗][F8V50-FB] |
+| [**X99-CD4 GAMING V1.0** (`X9CD4002`)](Huananzhi-X99-CD4-GAMING/README.md) | Native (no tool) | ⚠️ Untested | [Flash Kit][CD4-KIT] | [Check-in ↗][CD4-FB] |
+
+#### JGINYUE (9)
+
+| Motherboard & Notes (click for details) | ReBAR | Status | Download | Feedback |
+| :--- | :--- | :--- | :--- | :--- |
+| [**X99M-PLUS D4 V4.1** (`X9MP2009` · same-source ReBAR)](Jingyue-X99M-PLUS-D4-V4.1/README.md) | Native (no tool) | ⚠️ Untested | [Flash Kit][MD4V41-KIT] | [Check-in ↗][MD4V41-FB] |
+| [**X99M-PLUS D4 V5.X**](Jingyue-X99M-PLUS-D4-V5.X/README.md) | Native (no tool) | ⚠️ Untested | [Flash Kit][X99M-KIT] | [Check-in ↗][X99M-FB] |
+| [**X99M-PLUS D3 V3.1 / V4.0** (`X9MP2004` · same-source ReBAR)](Jingyue-X99M-PLUS-D3-V4.0/README.md) | Native (no tool) | ⚠️ Untested | [Flash Kit][X99MD3-V40-KIT] | [Check-in ↗][X99MD3-V40-FB] |
+| [**X99M-PLUS D3 V4.1 / V4.2** (`X9MP2009` · same-source ReBAR)](Jingyue-X99M-PLUS-D3-V4.1/README.md) | Native (no tool) | ✅ Community-tested | [Flash Kit][X99MD3-KIT] | [Check-in ↗][X99MD3-FB] |
+| [**X99-8D3 / 2.5G** (Dual-Socket)](Jingyue-X99-8D3-2.5G/README.md) | Native (no tool) | ⚠️ Untested | [Flash Kit][8D3-KIT] | [Check-in ↗][8D3-FB] |
+| [**X99-TI D3 PLUS / TI D4 PLUS** (D4 compatible)](Jingyue-X99-TI-D3-PLUS-TI-D4-PLUS/README.md) | Native (no tool) | ✅ Community-tested | [Flash Kit][TID3-KIT] | [Check-in ↗][TID3-FB] |
+| [**X99M GAMING D3/ARGB**](Jingyue-X99M-GAMING-D3-ARGB/README.md) | Native (no tool) | ⚠️ Untested | [Flash Kit][MGD3-KIT] | [Check-in ↗][MGD3-FB] |
+| [**X99M GAMING D4** (`X9MPA002`)](Jingyue-X99M-GAMING-D4/README.md) | Native (no tool) | ⚠️ Untested | [Flash Kit][MGD4-KIT] | [Check-in ↗][MGD4-FB] |
+| [**X99M-H D3** (`X99H8816` · relocated native ReBAR)](Jingyue-X99M-H-D3/README.md) | Native (no tool) | ⚠️ Untested | [Flash Kit][MHD3-KIT] | [Check-in ↗][MHD3-FB] |
+
+#### ANGXUN (7)
+
+| Motherboard & Notes (click for details) | ReBAR | Status | Download | Feedback |
+| :--- | :--- | :--- | :--- | :--- |
+| [**X99-XD3**](Angxun-X99-XD3/README.md) | Native (no tool) | ✅ Community-tested | [Flash Kit][XD3-KIT] | [Check-in ↗][XD3-FB] |
+| [**X99-2D3 V1.02**](Angxun-X99-2D3-V1.02/README.md) | Native (no tool) | ⚠️ Untested | [Flash Kit][2D3-KIT] | [Check-in ↗][2D3-FB] |
+| [**X99-DD31 V1.1** (Dual-Socket)](Angxun-X99-DD31-V1.1/README.md) | Native (no tool) | ✅ Community-tested | [Flash Kit][DD31-KIT] | [Check-in ↗][DD31-FB] |
+| [**X99-DD41 V1.0** (Dual-Socket / `X9D41005` · same-source ReBAR)](Angxun-X99-DD41-V1.0/README.md) | Native (no tool) | ⚠️ Not hardware-validated | [Flash Kit][DD41-KIT] | [Check-in ↗][DD41-FB] |
+| [**X99-P8D3** (`V2.2` / `XP8D3005`)](Angxun-X99-P8D3/README.md) | Native (no tool) | ⚠️ Untested | [Flash Kit][P8D3-KIT] | [Check-in ↗][P8D3-FB] |
+| [**X99-P3** (`V5.23` / `X99P3005`)](Angxun-X99-P3/README.md) | Native (no tool) | ⚠️ Untested | [Flash Kit][AXP3-KIT] | [Check-in ↗][AXP3-FB] |
+| [**X99M-DM3 V3.2** (`X9DM3008`)](Angxun-X99M-DM3-V3.2/README.md) | Native (no tool) | ⚠️ Untested | [Flash Kit][AXDM3-KIT] | [Check-in ↗][AXDM3-FB] |
+
+#### KOENAO (3)
+
+| Motherboard & Notes (click for details) | ReBAR | Status | Download | Feedback |
+| :--- | :--- | :--- | :--- | :--- |
+| [**X99D4M4** (`ZX-X99D4M4 V1.13`)](Koenao-X99D4M4/README.md) | Native (no tool) | ⚠️ Untested | [Flash Kit][D4M4-KIT] | [Check-in ↗][D4M4-FB] |
+| [**X99-EV3** (`ZX-99EV3 V1.51` · same-source ReBAR)](Koenao-X99-EV3/README.md) | Native (no tool) | ⚠️ Untested | [Flash Kit][EV3-KIT] | [Check-in ↗][EV3-FB] |
+| [**X99-D3M4** (`X99M4005`)](Koenao-X99-D3M4/README.md) | Native (no tool) | ⚠️ Untested | [Flash Kit][D3M4-KIT] | [Check-in ↗][D3M4-FB] |
+
+#### JINGSHA (3)
+
+| Motherboard & Notes (click for details) | ReBAR | Status | Download | Feedback |
+| :--- | :--- | :--- | :--- | :--- |
+| [**X99-8D3** (Dual-Socket / `KLX99017` · same-source ReBAR)](Jingsha-X99-8D3/README.md) | Native (no tool) | ⚠️ Untested | [Flash Kit][JS8D3-KIT] | [Check-in ↗][JS8D3-FB] |
+| [**X99-D8I+** (`X99-D007` · same-source ReBAR)](Jingsha-X99-D8I-PLUS/README.md) | Native (no tool) | ⚠️ Untested | [Flash Kit][D8I-KIT] | [Check-in ↗][D8I-FB] |
+| [**X99 V1.0** (`KLX99018` · same-source ReBAR + `Js8d3MpAll`)](Jingsha-X99-V1.0/README.md) | Native (no tool) | ⚠️ Untested | [Flash Kit][JSV10-KIT] | [Check-in ↗][JSV10-FB] |
+
+#### HSGM (1)
+
+| Motherboard & Notes (click for details) | ReBAR | Status | Download | Feedback |
+| :--- | :--- | :--- | :--- | :--- |
+| [**X99-PF7** (NATIVE build, same-source ReBAR)](HSGM-X99-PF7/README.md) | Native (no tool) / ReBarDxe | ✅ Community-tested | [Flash Kit][PF7-KIT] | [Check-in ↗][PF7-FB] |
+
+#### KINGBOX (2)
+
+| Motherboard & Notes (click for details) | ReBAR | Status | Download | Feedback |
+| :--- | :--- | :--- | :--- | :--- |
+| [**X99 Ultra D4** (`X9UD4001` · 8MB BIOS Region only)](Kingbox-X99-Ultra-D4/README.md) | Native (no tool) | ⚠️ Untested | [Flash Kit][KBUD4-KIT] | [Check-in ↗][KBUD4-FB] |
+| [**X99 D3** (`X9UD3001` · 8MB BIOS Region only)](Kingbox-X99-D3/README.md) | Native (no tool) | ⚠️ Untested | [Flash Kit][KBD3-KIT] | [Check-in ↗][KBD3-FB] |
+
+#### SOYO (1)
+
+| Motherboard & Notes (click for details) | ReBAR | Status | Download | Feedback |
+| :--- | :--- | :--- | :--- | :--- |
+| [**SY-X99E-D3** (`X9P31003`)](Soyo-X99E-D3/README.md) | Native (no tool) | ⚠️ Untested | [Flash Kit][X99ED3-KIT] | [Check-in ↗][X99ED3-FB] |
+
+#### MACHINIST (2)
+
+| Motherboard & Notes (click for details) | ReBAR | Status | Download | Feedback |
+| :--- | :--- | :--- | :--- | :--- |
+| [**X99-K9 D4** (`X9XK9008` / `V5.2` · FIT pointer fix)](Juxieshi-X99-K9/README.md) | Native (no tool) | ⚠️ Untested | [Flash Kit][K9D4-KIT] | [Check-in ↗][K9D4-FB] |
+| [**F-X9D-D4** (`FX9D1001`)](Juxieshi-F-X9D-D4/README.md) | Native (no tool) | ⚠️ Untested | [Flash Kit][FX9D4-KIT] | [Check-in ↗][FX9D4-FB] |
+
+#### aigo (1)
+
+| Motherboard & Notes (click for details) | ReBAR | Status | Download | Feedback |
+| :--- | :--- | :--- | :--- | :--- |
+| [**X99-D3MAX** (`X9MD3001`)](Aigo-X99-D3MAX/README.md) | Native (no tool) | ⚠️ Untested | [Flash Kit][D3MAX-KIT] | [Check-in ↗][D3MAX-FB] |
 
 > **Test status legend**: `Hardware-verified` = flashed and validated by the author on real hardware; `Community-tested` = confirmed by Bilibili / community members on real hardware; `Untested` = no hardware feedback yet.  
 > 📢 **Community Check-in Welcome**: If you flashed any `⚠️ Untested` (or other) build on real hardware, please report your CPU/RAM/GPU setup and results (boot, turbo, undervolt, ReBAR) on the **[Check-in Wall](https://snow930.github.io/community/#untested-boards-title)** or **[GitHub Discussions](https://github.com/snow930/snow930.github.io/discussions)** so we can mark it as `✅ Community-tested`!
@@ -488,6 +535,47 @@ All version labels in this repository (`V3.0` / `V3R` / …) refer to **this rep
 [JSV10-8M]: https://github.com/snow930/SnowMod-X99BIOS/releases/download/Jingsha-X99-V1.0/JSV10ZH_8M.bin
 [JSV10-16M]: https://github.com/snow930/SnowMod-X99BIOS/releases/download/Jingsha-X99-V1.0/JSV10ZH.ROM
 [JSV10-KIT]: https://github.com/snow930/SnowMod-X99BIOS/releases/download/Jingsha-X99-V1.0/Jingsha-X99-V1.0-flash-kit.zip
+
+<!-- Check-in & Feedback Links -->
+[V3R-FB]: https://github.com/snow930/snow930.github.io/discussions/new?category=general&title=%5BX99%20Check-in%5D%20HUANANZHI%20X99-TF%20V3.0%20(Huananzhi-X99-TF-V3.0-ReBAR-Native)
+[V30-FB]: https://github.com/snow930/snow930.github.io/discussions/new?category=general&title=%5BX99%20Check-in%5D%20HUANANZHI%20X99-TF%20V3.0%20(Huananzhi-X99-TF-V3.0)
+[T8-FB]: https://github.com/snow930/snow930.github.io/discussions/new?category=general&title=%5BX99%20Check-in%5D%20HUANANZHI%20X99-T8%20GAMING%20V6.0%20(Huananzhi-X99-T8-V6.0)
+[T8V20-FB]: https://github.com/snow930/snow930.github.io/discussions/new?category=general&title=%5BX99%20Check-in%5D%20HUANANZHI%20X99-T8%20GAMING%20V2.0%20(Huananzhi-X99-T8-V2.0)
+[AD3-FB]: https://github.com/snow930/snow930.github.io/discussions/new?category=general&title=%5BX99%20Check-in%5D%20HUANANZHI%20X99-AD3%20(Huananzhi-X99-AD3)
+[AD3V3-FB]: https://github.com/snow930/snow930.github.io/discussions/new?category=general&title=%5BX99%20Check-in%5D%20HUANANZHI%20X99-AD3%20V3.0%20(Huananzhi-X99-AD3-V3.0)
+[BD3-FB]: https://github.com/snow930/snow930.github.io/discussions/new?category=general&title=%5BX99%20Check-in%5D%20HUANANZHI%20X99-BD3%20(Huananzhi-X99-BD3)
+[QD4-FB]: https://github.com/snow930/snow930.github.io/discussions/new?category=general&title=%5BX99%20Check-in%5D%20HUANANZHI%20X99-QD4%20V1.0%20(Huananzhi-X99-QD4)
+[F8V50-FB]: https://github.com/snow930/snow930.github.io/discussions/new?category=general&title=%5BX99%20Check-in%5D%20HUANANZHI%20X99-F8%20V5.0%20(Huananzhi-X99-F8-V5.0)
+[CD4-FB]: https://github.com/snow930/snow930.github.io/discussions/new?category=general&title=%5BX99%20Check-in%5D%20HUANANZHI%20X99-CD4%20GAMING%20V1.0%20(Huananzhi-X99-CD4-GAMING)
+[MD4V41-FB]: https://github.com/snow930/snow930.github.io/discussions/new?category=general&title=%5BX99%20Check-in%5D%20JGINYUE%20X99M-PLUS%20D4%20V4.1%20(Jingyue-X99M-PLUS-D4-V4.1)
+[X99M-FB]: https://github.com/snow930/snow930.github.io/discussions/new?category=general&title=%5BX99%20Check-in%5D%20JGINYUE%20X99M-PLUS%20D4%20V5.X%20(Jingyue-X99M-PLUS-D4-V5.X)
+[X99MD3-V40-FB]: https://github.com/snow930/snow930.github.io/discussions/new?category=general&title=%5BX99%20Check-in%5D%20JGINYUE%20X99M-PLUS%20D3%20V3.1%20%2F%20V4.0%20(Jingyue-X99M-PLUS-D3-V4.0)
+[X99MD3-FB]: https://github.com/snow930/snow930.github.io/discussions/new?category=general&title=%5BX99%20Check-in%5D%20JGINYUE%20X99M-PLUS%20D3%20V4.1%20%2F%20V4.2%20(Jingyue-X99M-PLUS-D3-V4.1)
+[8D3-FB]: https://github.com/snow930/snow930.github.io/discussions/new?category=general&title=%5BX99%20Check-in%5D%20JGINYUE%20X99-8D3%20%2F%202.5G%20(Jingyue-X99-8D3-2.5G)
+[TID3-FB]: https://github.com/snow930/snow930.github.io/discussions/new?category=general&title=%5BX99%20Check-in%5D%20JGINYUE%20X99-TI%20D3%20PLUS%20%2F%20TI%20D4%20PLUS%20(Jingyue-X99-TI-D3-PLUS-TI-D4-PLUS)
+[MGD3-FB]: https://github.com/snow930/snow930.github.io/discussions/new?category=general&title=%5BX99%20Check-in%5D%20JGINYUE%20X99M%20GAMING%20D3%2FARGB%20(Jingyue-X99M-GAMING-D3-ARGB)
+[MGD4-FB]: https://github.com/snow930/snow930.github.io/discussions/new?category=general&title=%5BX99%20Check-in%5D%20JGINYUE%20X99M%20GAMING%20D4%20(Jingyue-X99M-GAMING-D4)
+[MHD3-FB]: https://github.com/snow930/snow930.github.io/discussions/new?category=general&title=%5BX99%20Check-in%5D%20JGINYUE%20X99M-H%20D3%20(Jingyue-X99M-H-D3)
+[XD3-FB]: https://github.com/snow930/snow930.github.io/discussions/new?category=general&title=%5BX99%20Check-in%5D%20ANGXUN%20X99-XD3%20(Angxun-X99-XD3)
+[2D3-FB]: https://github.com/snow930/snow930.github.io/discussions/new?category=general&title=%5BX99%20Check-in%5D%20ANGXUN%20X99-2D3%20V1.02%20(Angxun-X99-2D3-V1.02)
+[DD31-FB]: https://github.com/snow930/snow930.github.io/discussions/new?category=general&title=%5BX99%20Check-in%5D%20ANGXUN%20X99-DD31%20V1.1%20(Angxun-X99-DD31-V1.1)
+[DD41-FB]: https://github.com/snow930/snow930.github.io/discussions/new?category=general&title=%5BX99%20Check-in%5D%20ANGXUN%20X99-DD41%20V1.0%20(Angxun-X99-DD41-V1.0)
+[P8D3-FB]: https://github.com/snow930/snow930.github.io/discussions/new?category=general&title=%5BX99%20Check-in%5D%20ANGXUN%20X99-P8D3%20(Angxun-X99-P8D3)
+[AXP3-FB]: https://github.com/snow930/snow930.github.io/discussions/new?category=general&title=%5BX99%20Check-in%5D%20ANGXUN%20X99-P3%20(Angxun-X99-P3)
+[AXDM3-FB]: https://github.com/snow930/snow930.github.io/discussions/new?category=general&title=%5BX99%20Check-in%5D%20ANGXUN%20X99M-DM3%20V3.2%20(Angxun-X99M-DM3-V3.2)
+[D4M4-FB]: https://github.com/snow930/snow930.github.io/discussions/new?category=general&title=%5BX99%20Check-in%5D%20KOENAO%20X99D4M4%20(Koenao-X99D4M4)
+[EV3-FB]: https://github.com/snow930/snow930.github.io/discussions/new?category=general&title=%5BX99%20Check-in%5D%20KOENAO%20X99-EV3%20(Koenao-X99-EV3)
+[D3M4-FB]: https://github.com/snow930/snow930.github.io/discussions/new?category=general&title=%5BX99%20Check-in%5D%20KOENAO%20X99-D3M4%20(Koenao-X99-D3M4)
+[JS8D3-FB]: https://github.com/snow930/snow930.github.io/discussions/new?category=general&title=%5BX99%20Check-in%5D%20JINGSHA%20X99-8D3%20(Jingsha-X99-8D3)
+[D8I-FB]: https://github.com/snow930/snow930.github.io/discussions/new?category=general&title=%5BX99%20Check-in%5D%20JINGSHA%20X99-D8I%2B%20(Jingsha-X99-D8I-PLUS)
+[JSV10-FB]: https://github.com/snow930/snow930.github.io/discussions/new?category=general&title=%5BX99%20Check-in%5D%20JINGSHA%20X99%20V1.0%20(Jingsha-X99-V1.0)
+[PF7-FB]: https://github.com/snow930/snow930.github.io/discussions/new?category=general&title=%5BX99%20Check-in%5D%20HSGM%20X99-PF7%20(HSGM-X99-PF7)
+[KBUD4-FB]: https://github.com/snow930/snow930.github.io/discussions/new?category=general&title=%5BX99%20Check-in%5D%20KINGBOX%20X99%20Ultra%20D4%20(Kingbox-X99-Ultra-D4)
+[KBD3-FB]: https://github.com/snow930/snow930.github.io/discussions/new?category=general&title=%5BX99%20Check-in%5D%20KINGBOX%20X99%20D3%20(Kingbox-X99-D3)
+[X99ED3-FB]: https://github.com/snow930/snow930.github.io/discussions/new?category=general&title=%5BX99%20Check-in%5D%20SOYO%20SY-X99E-D3%20(Soyo-X99E-D3)
+[K9D4-FB]: https://github.com/snow930/snow930.github.io/discussions/new?category=general&title=%5BX99%20Check-in%5D%20MACHINIST%20X99-K9%20D4%20(Juxieshi-X99-K9)
+[FX9D4-FB]: https://github.com/snow930/snow930.github.io/discussions/new?category=general&title=%5BX99%20Check-in%5D%20MACHINIST%20F-X9D-D4%20(Juxieshi-F-X9D-D4)
+[D3MAX-FB]: https://github.com/snow930/snow930.github.io/discussions/new?category=general&title=%5BX99%20Check-in%5D%20aigo%20X99-D3MAX%20(Aigo-X99-D3MAX)
 
 ---
 

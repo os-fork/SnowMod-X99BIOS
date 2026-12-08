@@ -49,47 +49,94 @@
 
 ### 📋 支持主板一览（共 10 品牌 / 38 款主板 / 39 套方案）
 
-| 品牌 | 主板型号与说明（点击查看详情） | ReBAR 方案 | 验证状态 | 下载 |
+#### 华南金牌 (Huananzhi)（10）
+
+| 主板型号与说明（点击查看详情） | ReBAR 方案 | 验证状态 | 下载 | 反馈打卡 |
 | :--- | :--- | :--- | :--- | :--- |
-| **华南金牌**<br>(Huananzhi) | [**X99-TF V3.0**（⭐V3R 原生版 · TF V1/V2/V3 推荐 · 移植 V6.0 原生 ReBAR）](Huananzhi-X99-TF-V3.0-ReBAR-Native/README.md) | 原生（免工具） | ✅ 已实机验证 | [刷写套件][V3R-KIT] |
-| | [**X99-TF V3.0**（初版 · 仅留档）](Huananzhi-X99-TF-V3.0/README.md) | ReBarDxe + 工具 | ✅ 已实机验证 | [刷写套件][V30-KIT] |
-| | [**X99-T8 GAMING V6.0**](Huananzhi-X99-T8-V6.0/README.md) | 原生（免工具） | ⚠️ 未实机测试 | [刷写套件][T8-KIT] |
-| | [**X99-T8 GAMING V2.0**（老款初版 · `G3X99916` · 同源移植 ReBAR）](Huananzhi-X99-T8-V2.0/README.md) | 原生（免工具） | ⚠️ 未实机测试 | [刷写套件][T8V20-KIT] |
-| | [**X99-AD3**（10相供电 V1/V2 通用 / V4.4 · 同源移植 ReBAR）](Huananzhi-X99-AD3/README.md) | 原生（免工具） | ✅ 社区已实测 | [刷写套件][AD3-KIT] |
-| | [**X99-AD3 V3.0**（6相供电 · `X9AD3010`）](Huananzhi-X99-AD3-V3.0/README.md) | 原生（免工具） | ⚠️ 未实机测试 | [刷写套件][AD3V3-KIT] |
-| | [**X99-BD3**（`V1.35` / `X9BD3011`）](Huananzhi-X99-BD3/README.md) | 原生（免工具） | ⚠️ 未实机测试 | [刷写套件][BD3-KIT] |
-| | [**X99-QD4 V1.0**（`H81X9903` · 同源移植 ReBAR）](Huananzhi-X99-QD4/README.md) | 原生（免工具） | ✅ 社区已实测 | [刷写套件][QD4-KIT] |
-| | [**X99-F8 V5.0**（`G3X99916` · 同源移植 ReBAR）](Huananzhi-X99-F8-V5.0/README.md) | 原生（免工具） | ⚠️ 未实机测试 | [刷写套件][F8V50-KIT] |
-| | [**X99-CD4 GAMING V1.0**（`X9CD4002`）](Huananzhi-X99-CD4-GAMING/README.md) | 原生（免工具） | ⚠️ 未实机测试 | [刷写套件][CD4-KIT] |
-| **精粤**<br>(Jingyue) | [**X99M-PLUS D4 V4.1**（`X9MP2009` · 同源移植 ReBAR）](Jingyue-X99M-PLUS-D4-V4.1/README.md) | 原生（免工具） | ⚠️ 未实机测试 | [刷写套件][MD4V41-KIT] |
-| | [**X99M-PLUS D4 V5.X**](Jingyue-X99M-PLUS-D4-V5.X/README.md) | 原生（免工具） | ⚠️ 未实机测试 | [刷写套件][X99M-KIT] |
-| | [**X99M-PLUS D3 V3.1 / V4.0**（`X9MP2004` · 同源移植 ReBAR）](Jingyue-X99M-PLUS-D3-V4.0/README.md) | 原生（免工具） | ⚠️ 未实机测试 | [刷写套件][X99MD3-V40-KIT] |
-| | [**X99M-PLUS D3 V4.1 / V4.2**（`X9MP2009` · 同源移植 ReBAR）](Jingyue-X99M-PLUS-D3-V4.1/README.md) | 原生（免工具） | ✅ 社区已实测 | [刷写套件][X99MD3-KIT] |
-| | [**X99-8D3 / 2.5G**（双路主板）](Jingyue-X99-8D3-2.5G/README.md) | 原生（免工具） | ⚠️ 未实机测试 | [刷写套件][8D3-KIT] |
-| | [**X99-TI D3 PLUS / TI D4 PLUS**（D4 兼容）](Jingyue-X99-TI-D3-PLUS-TI-D4-PLUS/README.md) | 原生（免工具） | ✅ 社区已实测 | [刷写套件][TID3-KIT] |
-| | [**X99M GAMING D3/ARGB**](Jingyue-X99M-GAMING-D3-ARGB/README.md) | 原生（免工具） | ⚠️ 未实机测试 | [刷写套件][MGD3-KIT] |
-| | [**X99M GAMING D4**（`X9MPA002`）](Jingyue-X99M-GAMING-D4/README.md) | 原生（免工具） | ⚠️ 未实机测试 | [刷写套件][MGD4-KIT] |
-| | [**X99M-H D3**（`X99H8816` · 重定位原生 ReBAR）](Jingyue-X99M-H-D3/README.md) | 原生（免工具） | ⚠️ 未实机测试 | [刷写套件][MHD3-KIT] |
-| **昂迅**<br>(Angxun) | [**X99-XD3**](Angxun-X99-XD3/README.md) | 原生（免工具） | ✅ 社区已实测 | [刷写套件][XD3-KIT] |
-| | [**X99-2D3 V1.02**](Angxun-X99-2D3-V1.02/README.md) | 原生（免工具） | ⚠️ 未实机测试 | [刷写套件][2D3-KIT] |
-| | [**X99-DD31 V1.1**（双路主板）](Angxun-X99-DD31-V1.1/README.md) | 原生（免工具） | ✅ 社区已实测 | [刷写套件][DD31-KIT] |
-| | [**X99-DD41 V1.0**（双路主板 / `X9D41005` · 同源移植 ReBAR）](Angxun-X99-DD41-V1.0/README.md) | 原生（免工具） | ⚠️ 未实机测试 | [刷写套件][DD41-KIT] |
-| | [**X99-P8D3**（`V2.2` / `XP8D3005`）](Angxun-X99-P8D3/README.md) | 原生（免工具） | ⚠️ 未实机测试 | [刷写套件][P8D3-KIT] |
-| | [**X99-P3**（`V5.23` / `X99P3005`）](Angxun-X99-P3/README.md) | 原生（免工具） | ⚠️ 未实机测试 | [刷写套件][AXP3-KIT] |
-| | [**X99M-DM3 V3.2**（`X9DM3008`）](Angxun-X99M-DM3-V3.2/README.md) | 原生（免工具） | ⚠️ 未实机测试 | [刷写套件][AXDM3-KIT] |
-| **科脑**<br>(KOENAO) | [**X99D4M4**（`ZX-X99D4M4 V1.13`）](Koenao-X99D4M4/README.md) | 原生（免工具） | ⚠️ 未实机测试 | [刷写套件][D4M4-KIT] |
-| | [**X99-EV3**（`ZX-99EV3 V1.51` · 同源移植 ReBAR）](Koenao-X99-EV3/README.md) | 原生（免工具） | ⚠️ 未实机测试 | [刷写套件][EV3-KIT] |
-| | [**X99-D3M4**（`X99M4005`）](Koenao-X99-D3M4/README.md) | 原生（免工具） | ⚠️ 未实机测试 | [刷写套件][D3M4-KIT] |
-| **劲鲨**<br>(JINGSHA) | [**X99-8D3**（双路主板 / `KLX99017` · 同源移植 ReBAR）](Jingsha-X99-8D3/README.md) | 原生（免工具） | ⚠️ 未实机测试 | [刷写套件][JS8D3-KIT] |
-| | [**X99-D8I+**（`X99-D007` · 同源移植 ReBAR）](Jingsha-X99-D8I-PLUS/README.md) | 原生（免工具） | ⚠️ 未实机测试 | [刷写套件][D8I-KIT] |
-| | [**X99 V1.0**（`KLX99018` · 同源移植 ReBAR + `Js8d3MpAll`）](Jingsha-X99-V1.0/README.md) | 原生（免工具） | ⚠️ 未实机测试 | [刷写套件][JSV10-KIT] |
-| **火神革命**<br>(HSGM) | [**X99-PF7**（NATIVE 版同源移植 ReBAR）](HSGM-X99-PF7/README.md) | 原生（免工具）/ ReBarDxe 双版 | ✅ 社区已实测 | [刷写套件][PF7-KIT] |
-| **黑金刚**<br>(KINGBOX) | [**X99 Ultra D4**（`X9UD4001` · 仅 8MB BIOS 区）](Kingbox-X99-Ultra-D4/README.md) | 原生（免工具） | ⚠️ 未实机测试 | [刷写套件][KBUD4-KIT] |
-| | [**X99 D3**（`X9UD3001` · 仅 8MB BIOS 区）](Kingbox-X99-D3/README.md) | 原生（免工具） | ⚠️ 未实机测试 | [刷写套件][KBD3-KIT] |
-| **梅捷**<br>(SOYO) | [**SY-X99E-D3**（`X9P31003`）](Soyo-X99E-D3/README.md) | 原生（免工具） | ⚠️ 未实机测试 | [刷写套件][X99ED3-KIT] |
-| **巨械师**<br>(MACHINIST) | [**X99-K9 D4**（`X9XK9008` / `V5.2` · 修复 FIT 偏移）](Juxieshi-X99-K9/README.md) | 原生（免工具） | ⚠️ 未实机测试 | [刷写套件][K9D4-KIT] |
-| | [**F-X9D-D4**（`FX9D1001`）](Juxieshi-F-X9D-D4/README.md) | 原生（免工具） | ⚠️ 未实机测试 | [刷写套件][FX9D4-KIT] |
-| **爱国者**<br>(aigo) | [**X99-D3MAX**（`X9MD3001`）](Aigo-X99-D3MAX/README.md) | 原生（免工具） | ⚠️ 未实机测试 | [刷写套件][D3MAX-KIT] |
+| [**X99-TF V3.0**（⭐V3R 原生版 · TF V1/V2/V3 推荐 · 移植 V6.0 原生 ReBAR）](Huananzhi-X99-TF-V3.0-ReBAR-Native/README.md) | 原生（免工具） | ✅ 已实机验证 | [刷写套件][V3R-KIT] | [打卡反馈 ↗][V3R-FB] |
+| [**X99-TF V3.0**（初版 · 仅留档）](Huananzhi-X99-TF-V3.0/README.md) | ReBarDxe + 工具 | ✅ 已实机验证 | [刷写套件][V30-KIT] | [打卡反馈 ↗][V30-FB] |
+| [**X99-T8 GAMING V6.0**](Huananzhi-X99-T8-V6.0/README.md) | 原生（免工具） | ⚠️ 未实机测试 | [刷写套件][T8-KIT] | [打卡反馈 ↗][T8-FB] |
+| [**X99-T8 GAMING V2.0**（老款初版 · `G3X99916` · 同源移植 ReBAR）](Huananzhi-X99-T8-V2.0/README.md) | 原生（免工具） | ⚠️ 未实机测试 | [刷写套件][T8V20-KIT] | [打卡反馈 ↗][T8V20-FB] |
+| [**X99-AD3**（10相供电 V1/V2 通用 / V4.4 · 同源移植 ReBAR）](Huananzhi-X99-AD3/README.md) | 原生（免工具） | ✅ 社区已实测 | [刷写套件][AD3-KIT] | [打卡反馈 ↗][AD3-FB] |
+| [**X99-AD3 V3.0**（6相供电 · `X9AD3010`）](Huananzhi-X99-AD3-V3.0/README.md) | 原生（免工具） | ⚠️ 未实机测试 | [刷写套件][AD3V3-KIT] | [打卡反馈 ↗][AD3V3-FB] |
+| [**X99-BD3**（`V1.35` / `X9BD3011`）](Huananzhi-X99-BD3/README.md) | 原生（免工具） | ⚠️ 未实机测试 | [刷写套件][BD3-KIT] | [打卡反馈 ↗][BD3-FB] |
+| [**X99-QD4 V1.0**（`H81X9903` · 同源移植 ReBAR）](Huananzhi-X99-QD4/README.md) | 原生（免工具） | ✅ 社区已实测 | [刷写套件][QD4-KIT] | [打卡反馈 ↗][QD4-FB] |
+| [**X99-F8 V5.0**（`G3X99916` · 同源移植 ReBAR）](Huananzhi-X99-F8-V5.0/README.md) | 原生（免工具） | ⚠️ 未实机测试 | [刷写套件][F8V50-KIT] | [打卡反馈 ↗][F8V50-FB] |
+| [**X99-CD4 GAMING V1.0**（`X9CD4002`）](Huananzhi-X99-CD4-GAMING/README.md) | 原生（免工具） | ⚠️ 未实机测试 | [刷写套件][CD4-KIT] | [打卡反馈 ↗][CD4-FB] |
+
+#### 精粤 (Jingyue)（9）
+
+| 主板型号与说明（点击查看详情） | ReBAR 方案 | 验证状态 | 下载 | 反馈打卡 |
+| :--- | :--- | :--- | :--- | :--- |
+| [**X99M-PLUS D4 V4.1**（`X9MP2009` · 同源移植 ReBAR）](Jingyue-X99M-PLUS-D4-V4.1/README.md) | 原生（免工具） | ⚠️ 未实机测试 | [刷写套件][MD4V41-KIT] | [打卡反馈 ↗][MD4V41-FB] |
+| [**X99M-PLUS D4 V5.X**](Jingyue-X99M-PLUS-D4-V5.X/README.md) | 原生（免工具） | ⚠️ 未实机测试 | [刷写套件][X99M-KIT] | [打卡反馈 ↗][X99M-FB] |
+| [**X99M-PLUS D3 V3.1 / V4.0**（`X9MP2004` · 同源移植 ReBAR）](Jingyue-X99M-PLUS-D3-V4.0/README.md) | 原生（免工具） | ⚠️ 未实机测试 | [刷写套件][X99MD3-V40-KIT] | [打卡反馈 ↗][X99MD3-V40-FB] |
+| [**X99M-PLUS D3 V4.1 / V4.2**（`X9MP2009` · 同源移植 ReBAR）](Jingyue-X99M-PLUS-D3-V4.1/README.md) | 原生（免工具） | ✅ 社区已实测 | [刷写套件][X99MD3-KIT] | [打卡反馈 ↗][X99MD3-FB] |
+| [**X99-8D3 / 2.5G**（双路主板）](Jingyue-X99-8D3-2.5G/README.md) | 原生（免工具） | ⚠️ 未实机测试 | [刷写套件][8D3-KIT] | [打卡反馈 ↗][8D3-FB] |
+| [**X99-TI D3 PLUS / TI D4 PLUS**（D4 兼容）](Jingyue-X99-TI-D3-PLUS-TI-D4-PLUS/README.md) | 原生（免工具） | ✅ 社区已实测 | [刷写套件][TID3-KIT] | [打卡反馈 ↗][TID3-FB] |
+| [**X99M GAMING D3/ARGB**](Jingyue-X99M-GAMING-D3-ARGB/README.md) | 原生（免工具） | ⚠️ 未实机测试 | [刷写套件][MGD3-KIT] | [打卡反馈 ↗][MGD3-FB] |
+| [**X99M GAMING D4**（`X9MPA002`）](Jingyue-X99M-GAMING-D4/README.md) | 原生（免工具） | ⚠️ 未实机测试 | [刷写套件][MGD4-KIT] | [打卡反馈 ↗][MGD4-FB] |
+| [**X99M-H D3**（`X99H8816` · 重定位原生 ReBAR）](Jingyue-X99M-H-D3/README.md) | 原生（免工具） | ⚠️ 未实机测试 | [刷写套件][MHD3-KIT] | [打卡反馈 ↗][MHD3-FB] |
+
+#### 昂迅 (Angxun)（7）
+
+| 主板型号与说明（点击查看详情） | ReBAR 方案 | 验证状态 | 下载 | 反馈打卡 |
+| :--- | :--- | :--- | :--- | :--- |
+| [**X99-XD3**](Angxun-X99-XD3/README.md) | 原生（免工具） | ✅ 社区已实测 | [刷写套件][XD3-KIT] | [打卡反馈 ↗][XD3-FB] |
+| [**X99-2D3 V1.02**](Angxun-X99-2D3-V1.02/README.md) | 原生（免工具） | ⚠️ 未实机测试 | [刷写套件][2D3-KIT] | [打卡反馈 ↗][2D3-FB] |
+| [**X99-DD31 V1.1**（双路主板）](Angxun-X99-DD31-V1.1/README.md) | 原生（免工具） | ✅ 社区已实测 | [刷写套件][DD31-KIT] | [打卡反馈 ↗][DD31-FB] |
+| [**X99-DD41 V1.0**（双路主板 / `X9D41005` · 同源移植 ReBAR）](Angxun-X99-DD41-V1.0/README.md) | 原生（免工具） | ⚠️ 未实机测试 | [刷写套件][DD41-KIT] | [打卡反馈 ↗][DD41-FB] |
+| [**X99-P8D3**（`V2.2` / `XP8D3005`）](Angxun-X99-P8D3/README.md) | 原生（免工具） | ⚠️ 未实机测试 | [刷写套件][P8D3-KIT] | [打卡反馈 ↗][P8D3-FB] |
+| [**X99-P3**（`V5.23` / `X99P3005`）](Angxun-X99-P3/README.md) | 原生（免工具） | ⚠️ 未实机测试 | [刷写套件][AXP3-KIT] | [打卡反馈 ↗][AXP3-FB] |
+| [**X99M-DM3 V3.2**（`X9DM3008`）](Angxun-X99M-DM3-V3.2/README.md) | 原生（免工具） | ⚠️ 未实机测试 | [刷写套件][AXDM3-KIT] | [打卡反馈 ↗][AXDM3-FB] |
+
+#### 科脑 (KOENAO)（3）
+
+| 主板型号与说明（点击查看详情） | ReBAR 方案 | 验证状态 | 下载 | 反馈打卡 |
+| :--- | :--- | :--- | :--- | :--- |
+| [**X99D4M4**（`ZX-X99D4M4 V1.13`）](Koenao-X99D4M4/README.md) | 原生（免工具） | ⚠️ 未实机测试 | [刷写套件][D4M4-KIT] | [打卡反馈 ↗][D4M4-FB] |
+| [**X99-EV3**（`ZX-99EV3 V1.51` · 同源移植 ReBAR）](Koenao-X99-EV3/README.md) | 原生（免工具） | ⚠️ 未实机测试 | [刷写套件][EV3-KIT] | [打卡反馈 ↗][EV3-FB] |
+| [**X99-D3M4**（`X99M4005`）](Koenao-X99-D3M4/README.md) | 原生（免工具） | ⚠️ 未实机测试 | [刷写套件][D3M4-KIT] | [打卡反馈 ↗][D3M4-FB] |
+
+#### 劲鲨 (JINGSHA)（3）
+
+| 主板型号与说明（点击查看详情） | ReBAR 方案 | 验证状态 | 下载 | 反馈打卡 |
+| :--- | :--- | :--- | :--- | :--- |
+| [**X99-8D3**（双路主板 / `KLX99017` · 同源移植 ReBAR）](Jingsha-X99-8D3/README.md) | 原生（免工具） | ⚠️ 未实机测试 | [刷写套件][JS8D3-KIT] | [打卡反馈 ↗][JS8D3-FB] |
+| [**X99-D8I+**（`X99-D007` · 同源移植 ReBAR）](Jingsha-X99-D8I-PLUS/README.md) | 原生（免工具） | ⚠️ 未实机测试 | [刷写套件][D8I-KIT] | [打卡反馈 ↗][D8I-FB] |
+| [**X99 V1.0**（`KLX99018` · 同源移植 ReBAR + `Js8d3MpAll`）](Jingsha-X99-V1.0/README.md) | 原生（免工具） | ⚠️ 未实机测试 | [刷写套件][JSV10-KIT] | [打卡反馈 ↗][JSV10-FB] |
+
+#### 火神革命 (HSGM)（1）
+
+| 主板型号与说明（点击查看详情） | ReBAR 方案 | 验证状态 | 下载 | 反馈打卡 |
+| :--- | :--- | :--- | :--- | :--- |
+| [**X99-PF7**（NATIVE 版同源移植 ReBAR）](HSGM-X99-PF7/README.md) | 原生（免工具）/ ReBarDxe 双版 | ✅ 社区已实测 | [刷写套件][PF7-KIT] | [打卡反馈 ↗][PF7-FB] |
+
+#### 黑金刚 (KINGBOX)（2）
+
+| 主板型号与说明（点击查看详情） | ReBAR 方案 | 验证状态 | 下载 | 反馈打卡 |
+| :--- | :--- | :--- | :--- | :--- |
+| [**X99 Ultra D4**（`X9UD4001` · 仅 8MB BIOS 区）](Kingbox-X99-Ultra-D4/README.md) | 原生（免工具） | ⚠️ 未实机测试 | [刷写套件][KBUD4-KIT] | [打卡反馈 ↗][KBUD4-FB] |
+| [**X99 D3**（`X9UD3001` · 仅 8MB BIOS 区）](Kingbox-X99-D3/README.md) | 原生（免工具） | ⚠️ 未实机测试 | [刷写套件][KBD3-KIT] | [打卡反馈 ↗][KBD3-FB] |
+
+#### 梅捷 (SOYO)（1）
+
+| 主板型号与说明（点击查看详情） | ReBAR 方案 | 验证状态 | 下载 | 反馈打卡 |
+| :--- | :--- | :--- | :--- | :--- |
+| [**SY-X99E-D3**（`X9P31003`）](Soyo-X99E-D3/README.md) | 原生（免工具） | ⚠️ 未实机测试 | [刷写套件][X99ED3-KIT] | [打卡反馈 ↗][X99ED3-FB] |
+
+#### 巨械师 (MACHINIST)（2）
+
+| 主板型号与说明（点击查看详情） | ReBAR 方案 | 验证状态 | 下载 | 反馈打卡 |
+| :--- | :--- | :--- | :--- | :--- |
+| [**X99-K9 D4**（`X9XK9008` / `V5.2` · 修复 FIT 偏移）](Juxieshi-X99-K9/README.md) | 原生（免工具） | ⚠️ 未实机测试 | [刷写套件][K9D4-KIT] | [打卡反馈 ↗][K9D4-FB] |
+| [**F-X9D-D4**（`FX9D1001`）](Juxieshi-F-X9D-D4/README.md) | 原生（免工具） | ⚠️ 未实机测试 | [刷写套件][FX9D4-KIT] | [打卡反馈 ↗][FX9D4-FB] |
+
+#### 爱国者 (aigo)（1）
+
+| 主板型号与说明（点击查看详情） | ReBAR 方案 | 验证状态 | 下载 | 反馈打卡 |
+| :--- | :--- | :--- | :--- | :--- |
+| [**X99-D3MAX**（`X9MD3001`）](Aigo-X99-D3MAX/README.md) | 原生（免工具） | ⚠️ 未实机测试 | [刷写套件][D3MAX-KIT] | [打卡反馈 ↗][D3MAX-FB] |
 
 > **验证状态说明**：`已实机验证` = 作者本人实机刷写验证；`社区已实测` = B站网友 / 群友实机反馈通过；`未实机测试` = 暂无实机反馈。  
 > 📢 **诚邀实机打卡**：如果你成功刷入并点亮了列表中标记 `⚠️ 未实机测试`（或任意型号）的固件，欢迎前往 **[待实测主板招募墙](https://snow930.github.io/community/#untested-boards-title)** 或 **[GitHub Discussions](https://github.com/snow930/snow930.github.io/discussions)** 提交 CPU / 内存 / 显卡配置与截图（如支持 ReBAR、全核睿频、负压参数等），确认后将点亮标记为 `✅ 社区已实测`！
@@ -488,6 +535,47 @@
 [JSV10-8M]: https://github.com/snow930/SnowMod-X99BIOS/releases/download/Jingsha-X99-V1.0/JSV10ZH_8M.bin
 [JSV10-16M]: https://github.com/snow930/SnowMod-X99BIOS/releases/download/Jingsha-X99-V1.0/JSV10ZH.ROM
 [JSV10-KIT]: https://github.com/snow930/SnowMod-X99BIOS/releases/download/Jingsha-X99-V1.0/Jingsha-X99-V1.0-flash-kit.zip
+
+<!-- 玩家打卡反馈链接 -->
+[V3R-FB]: https://github.com/snow930/snow930.github.io/discussions/new?category=general&title=%5BX99%20%E5%AE%9E%E6%B5%8B%E6%89%93%E5%8D%A1%5D%20%E5%8D%8E%E5%8D%97%E9%87%91%E7%89%8C%20X99-TF%20V3.0%20(Huananzhi-X99-TF-V3.0-ReBAR-Native)
+[V30-FB]: https://github.com/snow930/snow930.github.io/discussions/new?category=general&title=%5BX99%20%E5%AE%9E%E6%B5%8B%E6%89%93%E5%8D%A1%5D%20%E5%8D%8E%E5%8D%97%E9%87%91%E7%89%8C%20X99-TF%20V3.0%20(Huananzhi-X99-TF-V3.0)
+[T8-FB]: https://github.com/snow930/snow930.github.io/discussions/new?category=general&title=%5BX99%20%E5%AE%9E%E6%B5%8B%E6%89%93%E5%8D%A1%5D%20%E5%8D%8E%E5%8D%97%E9%87%91%E7%89%8C%20X99-T8%20GAMING%20V6.0%20(Huananzhi-X99-T8-V6.0)
+[T8V20-FB]: https://github.com/snow930/snow930.github.io/discussions/new?category=general&title=%5BX99%20%E5%AE%9E%E6%B5%8B%E6%89%93%E5%8D%A1%5D%20%E5%8D%8E%E5%8D%97%E9%87%91%E7%89%8C%20X99-T8%20GAMING%20V2.0%20(Huananzhi-X99-T8-V2.0)
+[AD3-FB]: https://github.com/snow930/snow930.github.io/discussions/new?category=general&title=%5BX99%20%E5%AE%9E%E6%B5%8B%E6%89%93%E5%8D%A1%5D%20%E5%8D%8E%E5%8D%97%E9%87%91%E7%89%8C%20X99-AD3%20(Huananzhi-X99-AD3)
+[AD3V3-FB]: https://github.com/snow930/snow930.github.io/discussions/new?category=general&title=%5BX99%20%E5%AE%9E%E6%B5%8B%E6%89%93%E5%8D%A1%5D%20%E5%8D%8E%E5%8D%97%E9%87%91%E7%89%8C%20X99-AD3%20V3.0%20(Huananzhi-X99-AD3-V3.0)
+[BD3-FB]: https://github.com/snow930/snow930.github.io/discussions/new?category=general&title=%5BX99%20%E5%AE%9E%E6%B5%8B%E6%89%93%E5%8D%A1%5D%20%E5%8D%8E%E5%8D%97%E9%87%91%E7%89%8C%20X99-BD3%20(Huananzhi-X99-BD3)
+[QD4-FB]: https://github.com/snow930/snow930.github.io/discussions/new?category=general&title=%5BX99%20%E5%AE%9E%E6%B5%8B%E6%89%93%E5%8D%A1%5D%20%E5%8D%8E%E5%8D%97%E9%87%91%E7%89%8C%20X99-QD4%20V1.0%20(Huananzhi-X99-QD4)
+[F8V50-FB]: https://github.com/snow930/snow930.github.io/discussions/new?category=general&title=%5BX99%20%E5%AE%9E%E6%B5%8B%E6%89%93%E5%8D%A1%5D%20%E5%8D%8E%E5%8D%97%E9%87%91%E7%89%8C%20X99-F8%20V5.0%20(Huananzhi-X99-F8-V5.0)
+[CD4-FB]: https://github.com/snow930/snow930.github.io/discussions/new?category=general&title=%5BX99%20%E5%AE%9E%E6%B5%8B%E6%89%93%E5%8D%A1%5D%20%E5%8D%8E%E5%8D%97%E9%87%91%E7%89%8C%20X99-CD4%20GAMING%20V1.0%20(Huananzhi-X99-CD4-GAMING)
+[MD4V41-FB]: https://github.com/snow930/snow930.github.io/discussions/new?category=general&title=%5BX99%20%E5%AE%9E%E6%B5%8B%E6%89%93%E5%8D%A1%5D%20%E7%B2%BE%E7%B2%A4%20X99M-PLUS%20D4%20V4.1%20(Jingyue-X99M-PLUS-D4-V4.1)
+[X99M-FB]: https://github.com/snow930/snow930.github.io/discussions/new?category=general&title=%5BX99%20%E5%AE%9E%E6%B5%8B%E6%89%93%E5%8D%A1%5D%20%E7%B2%BE%E7%B2%A4%20X99M-PLUS%20D4%20V5.X%20(Jingyue-X99M-PLUS-D4-V5.X)
+[X99MD3-V40-FB]: https://github.com/snow930/snow930.github.io/discussions/new?category=general&title=%5BX99%20%E5%AE%9E%E6%B5%8B%E6%89%93%E5%8D%A1%5D%20%E7%B2%BE%E7%B2%A4%20X99M-PLUS%20D3%20V3.1%20%2F%20V4.0%20(Jingyue-X99M-PLUS-D3-V4.0)
+[X99MD3-FB]: https://github.com/snow930/snow930.github.io/discussions/new?category=general&title=%5BX99%20%E5%AE%9E%E6%B5%8B%E6%89%93%E5%8D%A1%5D%20%E7%B2%BE%E7%B2%A4%20X99M-PLUS%20D3%20V4.1%20%2F%20V4.2%20(Jingyue-X99M-PLUS-D3-V4.1)
+[8D3-FB]: https://github.com/snow930/snow930.github.io/discussions/new?category=general&title=%5BX99%20%E5%AE%9E%E6%B5%8B%E6%89%93%E5%8D%A1%5D%20%E7%B2%BE%E7%B2%A4%20X99-8D3%20%2F%202.5G%20(Jingyue-X99-8D3-2.5G)
+[TID3-FB]: https://github.com/snow930/snow930.github.io/discussions/new?category=general&title=%5BX99%20%E5%AE%9E%E6%B5%8B%E6%89%93%E5%8D%A1%5D%20%E7%B2%BE%E7%B2%A4%20X99-TI%20D3%20PLUS%20%2F%20TI%20D4%20PLUS%20(Jingyue-X99-TI-D3-PLUS-TI-D4-PLUS)
+[MGD3-FB]: https://github.com/snow930/snow930.github.io/discussions/new?category=general&title=%5BX99%20%E5%AE%9E%E6%B5%8B%E6%89%93%E5%8D%A1%5D%20%E7%B2%BE%E7%B2%A4%20X99M%20GAMING%20D3%2FARGB%20(Jingyue-X99M-GAMING-D3-ARGB)
+[MGD4-FB]: https://github.com/snow930/snow930.github.io/discussions/new?category=general&title=%5BX99%20%E5%AE%9E%E6%B5%8B%E6%89%93%E5%8D%A1%5D%20%E7%B2%BE%E7%B2%A4%20X99M%20GAMING%20D4%20(Jingyue-X99M-GAMING-D4)
+[MHD3-FB]: https://github.com/snow930/snow930.github.io/discussions/new?category=general&title=%5BX99%20%E5%AE%9E%E6%B5%8B%E6%89%93%E5%8D%A1%5D%20%E7%B2%BE%E7%B2%A4%20X99M-H%20D3%20(Jingyue-X99M-H-D3)
+[XD3-FB]: https://github.com/snow930/snow930.github.io/discussions/new?category=general&title=%5BX99%20%E5%AE%9E%E6%B5%8B%E6%89%93%E5%8D%A1%5D%20%E6%98%82%E8%BF%85%20X99-XD3%20(Angxun-X99-XD3)
+[2D3-FB]: https://github.com/snow930/snow930.github.io/discussions/new?category=general&title=%5BX99%20%E5%AE%9E%E6%B5%8B%E6%89%93%E5%8D%A1%5D%20%E6%98%82%E8%BF%85%20X99-2D3%20V1.02%20(Angxun-X99-2D3-V1.02)
+[DD31-FB]: https://github.com/snow930/snow930.github.io/discussions/new?category=general&title=%5BX99%20%E5%AE%9E%E6%B5%8B%E6%89%93%E5%8D%A1%5D%20%E6%98%82%E8%BF%85%20X99-DD31%20V1.1%20(Angxun-X99-DD31-V1.1)
+[DD41-FB]: https://github.com/snow930/snow930.github.io/discussions/new?category=general&title=%5BX99%20%E5%AE%9E%E6%B5%8B%E6%89%93%E5%8D%A1%5D%20%E6%98%82%E8%BF%85%20X99-DD41%20V1.0%20(Angxun-X99-DD41-V1.0)
+[P8D3-FB]: https://github.com/snow930/snow930.github.io/discussions/new?category=general&title=%5BX99%20%E5%AE%9E%E6%B5%8B%E6%89%93%E5%8D%A1%5D%20%E6%98%82%E8%BF%85%20X99-P8D3%20(Angxun-X99-P8D3)
+[AXP3-FB]: https://github.com/snow930/snow930.github.io/discussions/new?category=general&title=%5BX99%20%E5%AE%9E%E6%B5%8B%E6%89%93%E5%8D%A1%5D%20%E6%98%82%E8%BF%85%20X99-P3%20(Angxun-X99-P3)
+[AXDM3-FB]: https://github.com/snow930/snow930.github.io/discussions/new?category=general&title=%5BX99%20%E5%AE%9E%E6%B5%8B%E6%89%93%E5%8D%A1%5D%20%E6%98%82%E8%BF%85%20X99M-DM3%20V3.2%20(Angxun-X99M-DM3-V3.2)
+[D4M4-FB]: https://github.com/snow930/snow930.github.io/discussions/new?category=general&title=%5BX99%20%E5%AE%9E%E6%B5%8B%E6%89%93%E5%8D%A1%5D%20%E7%A7%91%E8%84%91%20X99D4M4%20(Koenao-X99D4M4)
+[EV3-FB]: https://github.com/snow930/snow930.github.io/discussions/new?category=general&title=%5BX99%20%E5%AE%9E%E6%B5%8B%E6%89%93%E5%8D%A1%5D%20%E7%A7%91%E8%84%91%20X99-EV3%20(Koenao-X99-EV3)
+[D3M4-FB]: https://github.com/snow930/snow930.github.io/discussions/new?category=general&title=%5BX99%20%E5%AE%9E%E6%B5%8B%E6%89%93%E5%8D%A1%5D%20%E7%A7%91%E8%84%91%20X99-D3M4%20(Koenao-X99-D3M4)
+[JS8D3-FB]: https://github.com/snow930/snow930.github.io/discussions/new?category=general&title=%5BX99%20%E5%AE%9E%E6%B5%8B%E6%89%93%E5%8D%A1%5D%20%E5%8A%B2%E9%B2%A8%20X99-8D3%20(Jingsha-X99-8D3)
+[D8I-FB]: https://github.com/snow930/snow930.github.io/discussions/new?category=general&title=%5BX99%20%E5%AE%9E%E6%B5%8B%E6%89%93%E5%8D%A1%5D%20%E5%8A%B2%E9%B2%A8%20X99-D8I%2B%20(Jingsha-X99-D8I-PLUS)
+[JSV10-FB]: https://github.com/snow930/snow930.github.io/discussions/new?category=general&title=%5BX99%20%E5%AE%9E%E6%B5%8B%E6%89%93%E5%8D%A1%5D%20%E5%8A%B2%E9%B2%A8%20X99%20V1.0%20(Jingsha-X99-V1.0)
+[PF7-FB]: https://github.com/snow930/snow930.github.io/discussions/new?category=general&title=%5BX99%20%E5%AE%9E%E6%B5%8B%E6%89%93%E5%8D%A1%5D%20%E7%81%AB%E7%A5%9E%E9%9D%A9%E5%91%BD%20X99-PF7%20(HSGM-X99-PF7)
+[KBUD4-FB]: https://github.com/snow930/snow930.github.io/discussions/new?category=general&title=%5BX99%20%E5%AE%9E%E6%B5%8B%E6%89%93%E5%8D%A1%5D%20%E9%BB%91%E9%87%91%E5%88%9A%20X99%20Ultra%20D4%20(Kingbox-X99-Ultra-D4)
+[KBD3-FB]: https://github.com/snow930/snow930.github.io/discussions/new?category=general&title=%5BX99%20%E5%AE%9E%E6%B5%8B%E6%89%93%E5%8D%A1%5D%20%E9%BB%91%E9%87%91%E5%88%9A%20X99%20D3%20(Kingbox-X99-D3)
+[X99ED3-FB]: https://github.com/snow930/snow930.github.io/discussions/new?category=general&title=%5BX99%20%E5%AE%9E%E6%B5%8B%E6%89%93%E5%8D%A1%5D%20%E6%A2%85%E6%8D%B7%20SY-X99E-D3%20(Soyo-X99E-D3)
+[K9D4-FB]: https://github.com/snow930/snow930.github.io/discussions/new?category=general&title=%5BX99%20%E5%AE%9E%E6%B5%8B%E6%89%93%E5%8D%A1%5D%20%E5%B7%A8%E6%A2%B0%E5%B8%88%20X99-K9%20D4%20(Juxieshi-X99-K9)
+[FX9D4-FB]: https://github.com/snow930/snow930.github.io/discussions/new?category=general&title=%5BX99%20%E5%AE%9E%E6%B5%8B%E6%89%93%E5%8D%A1%5D%20%E5%B7%A8%E6%A2%B0%E5%B8%88%20F-X9D-D4%20(Juxieshi-F-X9D-D4)
+[D3MAX-FB]: https://github.com/snow930/snow930.github.io/discussions/new?category=general&title=%5BX99%20%E5%AE%9E%E6%B5%8B%E6%89%93%E5%8D%A1%5D%20%E7%88%B1%E5%9B%BD%E8%80%85%20X99-D3MAX%20(Aigo-X99-D3MAX)
 
 ---
 
