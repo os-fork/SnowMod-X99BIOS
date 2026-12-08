@@ -4,14 +4,14 @@
 > **验证状态**：⚠️ 暂未实机测试  
 > **快速入口**：[📦 下载 Release 刷写套件 (X99-T8-V60-flash-kit.zip)](https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-T8-V6.0/X99-T8-V60-flash-kit.zip)
 
-基于华南金牌官网最新 **X99-T8 GAMING V6.0** 官方 BIOS `T8V60.bin`（2026-04-17，`$FID = HN368001`）深度定制。保留 V6.0 原厂全部硬件特性与原生 ReBAR，加入中英双语界面、动态 E5 v3 全核鸡血、IA/CLR 双路负压以及隐藏超频与内存菜单解锁。
+基于华南金牌官网最新 **X99-T8 GAMING V6.0** 官方 BIOS `T8V60.bin`（2026-04-17，`$FID = HN368001`）深度定制。保留 V6.0 原厂全部硬件特性与原生 ReBAR，加入中英双语界面、动态 E5 v3 全核鸡血、IA/CLR/SA 三路负压（`A134C001` v5）以及隐藏超频与内存菜单解锁。
 
 ---
 
 ## ✨ 刷完能带来什么？
 
 - **E5 v3 全核动态鸡血 + E5 v4 直插兼容**：精准清理 `0x306F2` 微码并保留 E5 v4 微码，开机自动解锁全核睿频（默认 `0` 自动满血，也可在菜单手动限频）并放宽功耗墙，插 E5 v4 自动跳过倍频解锁。
-- **两路独立负压调节 + 隐藏菜单解锁**：支持核心（IA）与环形总线（CLR）独立负压调节（`-20 ~ -110 mV`，`5 mV` 步进，默认 `0 mV` 起步），并解锁 Xeon E5 被隐藏的`超频功能总开关`、`页面策略/内存训练`与`XE 倍频限制`菜单。
+- **三路独立负压调节 + 隐藏菜单解锁**：内置 `A134C001` v5 引擎（保留原厂未改动的 `PpmInitialize`），支持核心（IA）、环形总线（CLR）与非核心/系统代理（SA）独立负压调节（`-5 ~ -110 mV`，`5 mV` 步进，默认 `0 mV` 起步），并解锁 Xeon E5 被隐藏的`超频功能总开关`、`页面策略/内存训练`与`XE 倍频限制`菜单。
 - **V6.0 官方原生 Resizable BAR（免工具）**：启用官方 V6.0 `PciBus` 原生 ReBAR 引擎，默认开启 `Above 4G` 与 `Re-Size BAR 显存智取`、关闭 CSM，清 CMOS 后开箱生效，**无需运行 `ReBarState.exe`**。
 - **中英双语界面 + 0 缺字点阵**：完整汉化含 V6.0 新版快捷键提示（`F3 / F4 / <K> / <M>`）在内的菜单与帮助，右栏首行置顶英文对照，内置 `SimSun 16px` 字库 0 缺字。
 - **完整保留 V6.0 原厂新特性 + Win11 旁路脚本**：保留 TPM 1.2/2.0/TCM、SmartFan IV 温控、S5 RTC 定时开机与 NVMe 信息页，并附带微软签名级 Win11 24H2/25H2 微码安全旁路脚本 `WIN11_MCUPDATE_TOGGLE.bat`。
@@ -49,11 +49,12 @@
 | `处理器核心 (Core) → 核心电压偏移 / 偏移符号` | `50` ~ `65` / `[-]` | 建议从 `-50 mV` 起步烤机测试，逐步探底 |
 | `环形总线 (CLR/Ring) → 环形总线最大倍频` | `28` 或 `29`（默认 `0`=30） | 8 条 DDR3 大内存高负载下退 1~2 档可提升缓存与内存控制器稳定性 |
 | `环形总线 (CLR/Ring) → 环形总线电压偏移 / 偏移符号` | `35` ~ `45` / `[-]` | 配合多条 DDR3 内存建议适度留余量，避免降压过深报 WHEA |
+| `非核心/系统代理 (Uncore) → 非核心 (SA) 电压偏移` | `0` ~ `30` / `[-]` | 运行前自动探测 `0x80000310`，若零售步进屏蔽则安全跳过（`-5 ~ -110 mV`） |
 | `CPU C 状态控制 → 封装 C 状态限制 / CPU C6 报告` | `C2 状态` / `禁用`（已默认） | 防止大幅负压下在轻重负载切换瞬间掉压冻屏 |
 
 > [!WARNING]
 > **调压务必注意符号：`偏移符号` 必须选 `[-]`（负压降压）！**  
-> 本版 `A134C001` 引擎支持 `-20 ~ -110 mV`（`5 mV` 步进），若 `偏移符号` 留在 `[+]`，对应的电压偏移将无效。
+> 本版 `A134C001` v5 引擎支持 `-5 ~ -110 mV`（`5 mV` 步进），若 `偏移符号` 留在 `[+]`，对应的电压偏移将无效。
 
 ### 第三步：开启 Win11 微码安全旁路
 
@@ -97,12 +98,12 @@ A：
 1. **原厂基底 + 完整保留 `X99-T8` 硬件与 DMI 标识**：
    - `T8ZH_V60.ROM` 前 8 MB（Flash Descriptor / IFD + Intel ME）与官网原版 `T8V60.bin` 逐字节一致（完整保留 V6.0 PCH Straps 及 Winbond `EF 40 18` / EON `1C 71 18` SPI VSCC 表）；
    - 后 8 MB BIOS 区完整保留官方 `DAF4BF89` SMBIOS 静态数据（`HUANANZHI / X99-T8 / V6.0 / HNZ-202604172026`），并在套件内随附官网 T8 V6.0 新版 `fparts.txt`（支持 `W25Q128`、`EN25QX128A`、`FM25W128`、`XM25QH128D`、`GD25Q128E` 等 16 MB SPI 芯片）。
-2. **`A134C001` 全动态菜单联动鸡血与 IA/CLR 独立负压引擎**：
-   - 完整重定位适配 V6.0 `IntelSetup` 结构体（`DataSize = 0x17A4`、`OverClocking Feature = 0x15F8`、`Core Max OC Ratio = 0x161A`、`Core Voltage Offset = 0x161E/0x1620`、`CLR Max OC Ratio = 0x1655`、`CLR Voltage Offset = 0x1659/0x165B`、`CLR Min Ratio = 0x1780`）；
+2. **`A134C001` v5 全动态菜单联动鸡血与 IA/CLR/SA 三路独立负压引擎**：
+   - 完整重定位适配 V6.0 `IntelSetup` 结构体（`DataSize = 0x17A4`、`OverClocking Feature = 0x15F8`、`PL1/PL2 = 0x138F/0x1396`、`Core Max OC Ratio = 0x161A`、`Core Voltage Offset = 0x161E/0x1620`、`CLR Max OC Ratio = 0x1655`、`CLR Voltage Offset = 0x1659/0x165B`、`SA Voltage Offset = 0x165E/0x1660`、`CLR Min Ratio = 0x1780`，保留原厂未改动的 `PpmInitialize`）；
    - **总闸门**：绑定 `超频功能总开关`（默认 `启用`），设为 `禁用` 即可一键跳过全部调压与鸡血修改；
-   - **IA / CLR 独立负压**：动态读取核心/环形总线偏移设置，独立写入 `MSR 0x150` Plane 0 / Plane 2（支持 `-20 ~ -110 mV`，`5 mV` 步进，默认 `0 mV` 零风险）；
+   - **IA / CLR / SA 三路独立负压**：动态读取核心/环形总线/SA 偏移设置，独立写入 `MSR 0x150` Plane 0 / Plane 2 / Plane 3（Domain 3 先以 `0x80000310` 探测再写 `0x80000311`，支持 `-5 ~ -110 mV`，`5 mV` 步进，默认 `0 mV` 零风险）；
    - **SDM 标准硬件自检**：严格按 `wrmsr(0x8B, 0) → cpuid(1) → rdmsr(0x8B)` 检测，仅当 `CPUID == 0x306F2` 且 `MSR 0x8B == 0` 时执行 Haswell-EP 全核睿频解锁；更换 E5 v4 等带微码 CPU 时自动跳过倍频解锁；
-   - **智能功耗墙放宽 (`MSR 0x610`)**：未锁定时自动将低于甜点线的默认 TDP 平滑放宽至 `PL1 = 220W / PL2 = 250W`，同时保留用户在 `SOCKET RAPL Config` 中设定的更高值或主动锁定限制。
+   - **IFR PL1/PL2 & PCU CSR 功耗墙同步 (`MSR 0x610` + `0x0A0040E8/EC`)**：读取 IFR 中设定的 PL1/PL2（`0`/未启用回退 `220W / 250W`，上限钳位 `300W / 350W`）同步写入 `MSR 0x610` 与 PCU CSR `0x0A0040E8/EC`。
 3. **精准微码清理（兼容 E5 v3 鸡血与 E5 v4 直插）**：
    - 从 `FV_BB` 与 FIT 表中仅彻底移除 `0x306F2`（Haswell-EP 正式版微码），完整保留 `0x306F1`、`0x406F0` 与 **`0x406F1` rev `0x0B00002E`（Broadwell-EP E5 v4 正式版）**。
 4. **官方原生 Resizable BAR（免 `ReBarState.exe`）**：
@@ -145,10 +146,10 @@ Huananzhi-X99-T8-V6.0/
 
 | 文件 | 大小 (Bytes) | MD5 | SHA-256 |
 |---|---:|---|---|
-| **`T8ZH_V60_8M.bin`** | 8,388,608 | `479761f83bcb35b80e09197d9f7bdfdd` | `d64230fc846114ab043e40beee02eb0666ce5b390a31dad93049dc5084fc2568` |
-| **`T8ZH_V60_DEF_8M.bin`** | 8,388,608 | `80bec1fa593c371e87278f866effabe3` | `aff8c25619c0be4c83dbbbe8eeebbf9266080868083af4a3c3186b485d6b76dc` |
-| **`T8ZH_V60.ROM`** | 16,777,216 | `18cae0630a3d5df80fefde94279b6ea0` | `2b0fd24db36af1922d6d3812aac4deb6f036d5f3df979e30e0da7a6cae782c34` |
-| **`T8ZH_V60_DEF.ROM`** | 16,777,216 | `e3664450548e502fd945279a706df340` | `edd868bbb8e723ae8da762d8e3f8e912ae158e7d250af7d25d1ed29a32b51ba4` |
+| **`T8ZH_V60_8M.bin`** | 8,388,608 | `64ed343b9760b8d31665a87d302da146` | `862ef90f9338bb26740dad10214ff6346936accc3a1c8f2aaa71330e66c1221f` |
+| **`T8ZH_V60_DEF_8M.bin`** | 8,388,608 | `cf96a2c46c7a2f309b9bf6812871ec48` | `b94a57a8f1ddedc76fbabdf4cf4fa04b9914f2703fb3aa86c0f8605b0ed4214b` |
+| **`T8ZH_V60.ROM`** | 16,777,216 | `0eba3dbbf6900e2d1e33a0c74bdec87b` | `32390868423d0b3026303f0bb4b81459bbb4384144d3360de3a2a9760bd8e5bc` |
+| **`T8ZH_V60_DEF.ROM`** | 16,777,216 | `29d092af5000bf9b9d78d943949f1337` | `c339f67ef082fc7b8b406f57951a71bdf22fc48399ea77d70196b7b2418c1a36` |
 | `bak/T8V60.bin` | 16,777,216 | `dc530df83a95d1a9346904db04e81ebe` | `756653ac9fecd13ac7c627966faaf79f7d618e14bad381532f0a5070deabad79` |
 
 </details>

@@ -85,3 +85,10 @@ python pack_ffs.py
 - 前 8 MB（IFD / ME）与 `bak/X9D31005.bin` 逐字节一致
 - 312 个 FFS 头校验和、238 个 LZMA 流全部通过
 - 相对上一版镜像的差异**仅**落在新增 FFS 区间内（0 字节外溢）
+
+## 七、可选 `v5` 试验版伴随驱动（`Dd31MpAll_v5`）
+
+本目录另附可选 `v5` 试验版伴随驱动 [`Dd31MpAll_v5.c`](Dd31MpAll_v5.c) 与 [`Dd31MpAll_v5.efi`](Dd31MpAll_v5.efi)（`7,680` 字节，MD5 `273f2272f237f37c6701014222c51639`），已合入可选试验镜像 `../DD31ZH_V5_8M.bin` 与 `../DD31ZH_V5.ROM`（**⚠️ 暂未实机测试**，主镜像 `DD31ZH*` 仍保持社区实测版 `Dd31MpAll` 不变）：
+
+- 在 `Dd31MpAll` 基础上新增 **Domain 3 (SA / Uncore)** 负压同步（`0x80000310` 探测后写入 `0x80000311`，`5–110 mV` 仅 `[-]` 负压，复合 DEPEX 绑定 `EFI_VARIABLE_WRITE_ARCH_PROTOCOL AND gEfiCpuCsrAccessProtocolGuid`）。
+- 新增 Socket 1 PCU CSR `0x0A0040E8 / 0x0A0040EC`（PL1/PL2）BSP 线程镜像同步，完整保留原厂未改动的 `PpmInitialize`。

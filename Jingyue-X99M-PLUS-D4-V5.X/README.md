@@ -6,13 +6,13 @@
 >
 > **快速入口**：[📦 下载一键刷写套件 (`X99M-PLUS-D4-flash-kit.zip`)](https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99M-PLUS-D4-V5.X/X99M-PLUS-D4-flash-kit.zip)
 
-基于精粤官网 **2024-06-14 版 X99M PLUS D4 V5.X 原厂底包** [`bak/JGINYUE_X99M.bin`](bak/JGINYUE_X99M.bin) 深度定制的开箱即用双语全动态鸡血 BIOS。刷入后摆脱官方鸡血包固定 `-30 mV` 不可调的限制，直接在中文 BIOS 菜单内调节核心与缓存负压、倍频及功耗墙，并自带原生 Resizable BAR。
+基于精粤官网 **2024-06-14 版 X99M PLUS D4 V5.X 原厂底包** [`bak/JGINYUE_X99M.bin`](bak/JGINYUE_X99M.bin) 深度定制的开箱即用双语全动态鸡血 BIOS。刷入后摆脱官方鸡血包固定 `-30 mV` 不可调的限制，直接在中文 BIOS 菜单内调节核心、缓存与 SA 三路负压、倍频及功耗墙，并自带原生 Resizable BAR。
 
 ---
 
 ## ✨ 刷完能带来什么？
 
-- **全动态鸡血 + IA / CLR 两路独立降压**：用 `A134C001` 动态引擎替换官方固定 `-30 mV` 静态驱动 `Ser8989_DXETurboHack`，直接在菜单内分别调节 **IA（CPU 核心）** 与 **CLR（环形总线/缓存）** 独立负压（`20–110 mV`，默认 `0 mV` 起步），自动放宽功耗墙；插 E5 v4 时自动跳过倍频解锁并保留降压功能。
+- **全动态鸡血 + IA / CLR / SA 三路独立降压**：用 `A134C001` v5 动态引擎替换官方固定 `-30 mV` 静态驱动 `Ser8989_DXETurboHack`（保留原厂未改动的 `PpmInitialize`），直接在菜单内分别调节 **IA（CPU 核心）**、**CLR（环形总线/缓存）** 与 **SA（非核心/系统代理）** 独立负压（`5–110 mV`，默认 `0 mV` 起步），同步 IFR PL1/PL2 与 PCU CSR 功耗墙；插 E5 v4 时自动跳过倍频解锁并保留降压功能。
 - **全中文/双语界面，清晰 0 缺字**：完整汉化 `AMITSE`、`Setup` 与 `Platform` 菜单，保留 `F3 / F4` 热键体系并嵌入 SimSun 16px 点阵字库（全固件 0 缺字），右栏帮助首行置顶英文原名并补充实效说明。
 - **原生 Resizable BAR 开箱即用（免工具）**：主板原厂 `PciBus` 已原生内置 Resizable BAR 引擎，默认开启 `大于 4G 地址解码` 与 `Resizable BAR 支持` 并关闭 `CSM 兼容支持`，清 CMOS 后直接生效，**不需要运行 `ReBarState.exe`**。
 - **解锁隐藏菜单 + 稳定性默认调优**：解除 `超频设置`、`页面策略 / 内存训练`、`XE 倍频限制` 的隐藏限制；默认开启 `C2` 封装状态并禁用 `C3/C6`、S3 休眠与多余 PCIe ASPM/L1 节能，降低大幅降压轻载冻屏与掉压风险。
@@ -45,9 +45,10 @@
 | :--- | :--- | :--- |
 | `超频设置 → 超频功能总开关` | `启用`（已默认） | 动态鸡血与调压总开关；排障时设为 `禁用` 可一键旁路 |
 | `处理器核心 (Core) → 核心最大超频倍频` | `0`（自动满血）或 `36` | `0` 自动解锁全核最高睿频；长时满载降温可按需手动限频 |
-| `处理器核心 (Core) → 核心电压偏移 / 偏移符号` | `50` ~ `65` / `[-]` | 建议从 `-50 mV` 起步做烤机稳定性测试（`5 mV` 步进，范围 `20–110 mV`） |
+| `处理器核心 (Core) → 核心电压偏移 / 偏移符号` | `50` ~ `65` / `[-]` | 建议从 `-50 mV` 起步做烤机稳定性测试（`5 mV` 步进，范围 `5–110 mV`） |
 | `环形总线 (CLR/Ring) → 环形总线最大倍频` | `28` 或 `29`（默认 `0` = 自动上限） | 大内存高负载下退 1~2 档可显著提升缓存与 IMC 稳定性 |
-| `环形总线 (CLR/Ring) → 环形总线电压偏移 / 偏移符号` | `35` ~ `45` / `[-]` | 避免缓存降压过深报 WHEA（`5 mV` 步进，范围 `20–110 mV`） |
+| `环形总线 (CLR/Ring) → 环形总线电压偏移 / 偏移符号` | `35` ~ `45` / `[-]` | 避免缓存降压过深报 WHEA（`5 mV` 步进，范围 `5–110 mV`） |
+| `非核心/系统代理 (Uncore) → 非核心 (SA) 电压偏移` | `0` ~ `30` / `[-]` | 运行前自动探测 `0x80000310`，若零售步进屏蔽则安全跳过（`5–110 mV`） |
 | `CPU C 状态控制 → 封装 C 状态限制 / CPU C3 / C6 报告` | `C2 状态` / `禁用` / `禁用`（已默认） | 防止大幅负压下轻重负载切换瞬间掉压冻屏 |
 
 > [!WARNING]
@@ -55,7 +56,7 @@
 
 ### 第三步：开启 Windows 11 微码安全旁路与验证 ReBAR
 - 进入 Windows 后，右键以管理员身份运行 [`WIN11_MCUPDATE_TOGGLE.bat`](WIN11_MCUPDATE_TOGGLE.bat) 按 `Y` 启用微软签名微码旁路（再次运行可查看状态或按 `R` 无损还原；**切勿手动直接删除 `System32\mcupdate_GenuineIntel.dll`**）。
-- 本版采用官方原生 `PciBus` Resizable BAR，**无需运行 `ReBarState.exe`**，重启系统后即可在 HWiNFO / CPU-Z / GPU-Z 确认全核鸡血、IA/CLR 独立负压与 Resizable BAR 全部生效。
+- 本版采用官方原生 `PciBus` Resizable BAR，**无需运行 `ReBarState.exe`**，重启系统后即可在 HWiNFO / CPU-Z / GPU-Z 确认全核鸡血、IA/CLR/SA 独立负压与 Resizable BAR 全部生效。
 
 ---
 
@@ -88,12 +89,12 @@
 2. **完整中英双语界面 + 同源 16px 点阵 0 缺字字库**
    - 基于原厂英文 `AMITSE`（169 条，保留 `F3 / F4` 热键体系）、`Setup`（993 条）与 `Platform`（5,722 条）完整汉化，右栏帮助首行置顶 `[Original English Name]` 英文原名对照，并在超频、调压、C-State、Above 4G、ReBAR、CSM 及 PCIe ASPM/L1 选项中补充 `[本固件]` 实际生效说明；
    - 在保留原厂 `AMITSE` 执行代码的前提下嵌入同源 `SimSun 16px` 1bpp 点阵字库（`103` 窄 + `811` 宽，共 `914` 字形），经校验覆盖全部 3 个模块全部 `908` 个去重字符，**全固件 0 缺字**。
-3. **`A134C001` 全动态菜单联动鸡血与 IA/CLR 独立负压引擎（替换原厂固定 -30 mV 静态驱动）**
-   - 移除官方鸡血包中固定参数不可调的 `Ser8989_DXETurboHack`（`E7DF4CFA`），改用按 X99M-PLUS D4 `IntelSetup` 结构体（`DataSize = 0x17CB`、`OverClocking Feature = 0x161E`、`Core Max OC Ratio = 0x1640`、`Core Voltage Offset = 0x1644/0x1646`、`CLR Max OC Ratio = 0x167B`、`CLR Voltage Offset = 0x167F/0x1681`、`CLR Min Ratio = 0x17A7`）精准匹配的 `A134C001` 动态引擎（GUID `A134C001-0001-4C34-9A00-000000000001`）；
+3. **`A134C001` v5 全动态菜单联动鸡血与 IA/CLR/SA 三路独立负压引擎（替换原厂固定 -30 mV 静态驱动）**
+   - 移除官方鸡血包中固定参数不可调的 `Ser8989_DXETurboHack`（`E7DF4CFA`），改用按 X99M-PLUS D4 `IntelSetup` 结构体（`DataSize = 0x17CB`、`OverClocking Feature = 0x161E`、`PL1/PL2 = 0x13B5/0x13BC`、`Core Max OC Ratio = 0x1640`、`Core Voltage Offset = 0x1644/0x1646`、`CLR Max OC Ratio = 0x167B`、`CLR Voltage Offset = 0x167F/0x1681`、`SA Voltage Offset = 0x1684/0x1686`、`CLR Min Ratio = 0x17A7`）精准匹配的 `A134C001` v5 动态引擎（GUID `A134C001-0001-4C34-9A00-000000000001`，完整保留原厂未改动的 `PpmInitialize`）；
    - **总闸门**：绑定 `超频功能总开关`（`OverClocking Feature`，`0x161E`，已默认 `启用`），设为 `禁用` 即可一键跳过全部调压与鸡血修改；
-   - **IA / CLR 独立负压**：动态读取核心与环形总线偏移设置，独立写入 `MSR 0x150` Plane 0 / Plane 2（仅处理负偏移 `20–110 mV`，`5 mV` 步进，默认 `0 mV` 零风险起步）；
+   - **IA / CLR / SA 三路独立负压**：动态读取核心、环形总线与 SA 偏移设置，独立写入 `MSR 0x150` Plane 0 / Plane 2 / Plane 3（Domain 3 先以 `0x80000310` 探测再写 `0x80000311`，仅处理 `[-]` 负偏移 `5–110 mV`，`5 mV` 步进，默认 `0 mV` 零风险起步）；
    - **SDM 标准硬件自检**：严格按 `wrmsr(0x8B, 0) → cpuid(1) → rdmsr(0x8B)` 检测，仅当 `CPUID == 0x306F2` 且 `MSR 0x8B == 0` 时执行 Haswell-EP 全核睿频解锁；更换 E5 v4 等带微码 CPU 时自动跳过倍频解锁，仅保留动态调压；
-   - **全核与 Ring 倍频联动 + 智能功耗墙放宽 (`MSR 0x610`)**：自动识别硬件熔丝最高单核睿频与最大 Ring 倍频，支持 `Core Max OC Ratio` / `CLR Max OC Ratio` / `CLR Min Ratio` 动态联动，未锁定时自动将默认 TDP 平滑放宽至 `PL1 = 220W / PL2 = 250W`（同时保留更高的手动设置或锁定限制）；最后置位 `MSR 0x194` bit 20 (`OC_LOCK`)。
+   - **全核与 Ring 倍频联动 + IFR PL1/PL2 & PCU CSR 功耗墙同步 (`MSR 0x610` + `0x0A0040E8/EC`)**：自动识别硬件熔丝最高单核睿频与最大 Ring 倍频，支持 `Core Max OC Ratio` / `CLR Max OC Ratio` / `CLR Min Ratio` 动态联动；读取 IFR PL1/PL2（`0`/未启用回退 `220W / 250W`，上限钳位 `300W / 350W`）同步写入 `MSR 0x610` 与 PCU CSR `0x0A0040E8/EC`；最后置位 `MSR 0x194` bit 20 (`OC_LOCK`)。
 4. **解锁隐藏超频与内存菜单（`Platform` IFR）**
    - 解除 Xeon E5 非 K 处理器下对 **`超频设置`（`OverClocking Feature`，Form `0x03F0`）** 的 `SUPPRESS_IF` 隐藏限制，确保至强处理器可直接进入核心/环形总线倍频与调压菜单；
    - 同步解除 **`页面策略 / 内存训练`（`Page Policy / Memory Training`）** 与 **`XE 倍频限制`（`XE Ratio Limit`）** 的隐藏限制。
@@ -134,10 +135,10 @@ Jingyue-X99M-PLUS-D4-V5.X/
 
 | 文件 | 大小 (Bytes) | MD5 | SHA-256 |
 |---|---:|---|---|
-| **`X99MZH_8M.bin`** | 8,388,608 | `e6edeb06fb0d17ca5e49b33468c0e160` | `60f2d6caf9de2b5d9e960fb78d7ab373f94a4bd25477b7661683fffb6c5480c3` |
-| **`X99MZH_DEF_8M.bin`** | 8,388,608 | `3dc3d6959bc537057d044376d1ff83e9` | `f3f4e6373bf66247e14b3af88cb344794e6839f175aa1205ab264486cf92af98` |
-| **`X99MZH.ROM`** | 16,777,216 | `1febe0c2adab313cc671fde46a9d7c77` | `82bb30a5b674f599cf8f098e4d7fda586cae9231b8ca66f69592c6b60c2fddb2` |
-| **`X99MZH_DEF.ROM`** | 16,777,216 | `b9564d2e604935fda2d10e85efd0d0d5` | `5a7e528516541fe9b554a10c0ff2929ff2ed9bfaecde2264aaa74008229d91f0` |
+| **`X99MZH_8M.bin`** | 8,388,608 | `328b533f1584fb61ac0b301b3f58e757` | `f06ac0888b1d90ef16cb6a12be62faf81fc4315c3f6d6e968c036b90104285b3` |
+| **`X99MZH_DEF_8M.bin`** | 8,388,608 | `40c177edab38137d0cf6f793e05bc91d` | `886bb248acdd1beefa1740efbcb7cc40eb384f294be66b53fa22059d6d503500` |
+| **`X99MZH.ROM`** | 16,777,216 | `067b5fa21aa75afadcf20bbd6f27fd73` | `821b6f406e772578f484911ebfacc105f9008b79ae3bbffa7e60b8d015ae3b25` |
+| **`X99MZH_DEF.ROM`** | 16,777,216 | `61ab69521c9234d7bf7e420a069a249a` | `acf1140f957610c2233961d8ba24297f8eed7c2475dc28f17db6ddf36d042f9f` |
 | [`bak/JGINYUE_X99M.bin`](bak/JGINYUE_X99M.bin) | 16,777,216 | `79916934981eef6597807529f1531c5b` | `300f320a0422da118a3a4b888b9a0166465c3feab700b9b8c16a02ad31ec3526` |
 
 </details>

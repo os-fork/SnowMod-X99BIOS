@@ -4,14 +4,14 @@
 > **验证状态**：⚠️ 暂未实机测试（已完成完整固件结构、校验和、字库、`$SPF`/NVAR 默认值与指令级重定位静态校验，尚待实机上电反馈）
 > **快速入口**：[📦 下载整合刷写包（Release Zip）](https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-D4M4-V1.13/X99-D4M4-flash-kit.zip) · [📄 官方原厂底包备份](bak/X99D4M4.ROM)
 
-本定制版 BIOS 基于 e5450.com 收录的 **KOENAO (科脑) X99D4M4 (`ZX-X99D4M4 V1.13`, `$FID: X99M4004`, Build `10/30/2023`)** 原厂 16 MB 底包 [`bak/X99D4M4.ROM`](bak/X99D4M4.ROM) 制作，实现**中英双语界面、E5 v3 全核鸡血与核/环独立降压、原生 Resizable BAR 开箱启用以及隐藏超频与内存时序菜单全解锁**，同时完整保留原厂 IFD/ME 与板载驱动。
+本定制版 BIOS 基于 e5450.com 收录的 **KOENAO (科脑) X99D4M4 (`ZX-X99D4M4 V1.13`, `$FID: X99M4004`, Build `10/30/2023`)** 原厂 16 MB 底包 [`bak/X99D4M4.ROM`](bak/X99D4M4.ROM) 制作，实现**中英双语界面、E5 v3 全核鸡血与核/环/SA 三路独立降压（`A134C001` v5）、原生 Resizable BAR 开箱启用以及隐藏超频与内存时序菜单全解锁**，同时完整保留原厂 IFD/ME 与板载驱动。
 
 ---
 
 ## ✨ 刷完能带来什么？
 
 - **完整中英双语界面**：全面汉化 `AMITSE`、`Setup` 与 `Platform` 三大交互模块（保留英文原名对照与默认值说明），内置 SimSun 16px 点阵字库，0 缺失字形。
-- **E5 v3 全核鸡血 + 核/环降压直调**：注入 `A134C001` DXE 驱动，自动应用 BIOS 中设置的 Core / Ring 电压偏移与最高/最低倍频，在 BIOS 界面直接调校无需反复重刷。
+- **E5 v3 全核鸡血 + 核/环/SA 降压直调**：注入 `A134C001` v5 DXE 驱动（保留原厂未改动的 `PpmInitialize`），自动应用 BIOS 中设置的 Core / Ring / SA 三路负压（`5–110 mV`）与最高/最低倍频并同步 IFR PL1/PL2 及 PCU CSR 功耗墙，在 BIOS 界面直接调校无需反复重刷。
 - **原生 Resizable BAR 开箱即用（无需 `ReBarState.exe`）**：保留原厂已原生内置 Resizable BAR 枚举逻辑的 `PciBus` 模块，甜点版默认已开启 `Above 4G` 与 `Re-Size BAR Support` 并关闭 `CSM`。
 - **隐藏超频与 `0x0081` 内存时序全解锁**：开放超频总开关、页面策略、内存训练、XE 倍频限制等隐藏子菜单，并新增直达 `Memory Timings & Voltage Override` 调节内存命令率与主副时序。
 - **精准微码清理 & 电源稳态调优**：移除 `0x000306F2` 微码并保留 `MPDT` 与 E5 v4 `0x406F1` 支持，预设 C2 封装限制与关闭 ASPM / L1 Substates / S3 休眠，降低高负载降压掉驱动风险。
@@ -45,6 +45,7 @@
 | `处理器核心 (Core) → 核心电压偏移 / 偏移符号` | `45` ~ `70` / `[-]` | 建议从 `-45 mV` / `-50 mV` 起步烤机测试 |
 | `环形总线 (CLR/Ring) → 环形总线最大倍频` | `28` / `29`（默认 `0` = 自动） | 大内存高负载下适当降 1~2 档有助于稳定 |
 | `环形总线 (CLR/Ring) → 环形总线电压偏移 / 偏移符号` | `35` ~ `45` / `[-]` | 避免缓存降压过深报 WHEA 错 |
+| `非核心/系统代理 (Uncore) → 非核心 (SA) 电压偏移` | `0` ~ `30` / `[-]` | 支持 `5–110 mV`（`5 mV` 步进），运行前自动探测 `0x80000310` |
 | `CPU C 状态控制 → 封装 C 状态限制 / C3 / C6 报告` | `C2 状态` / `禁用` / `禁用`（已默认） | 防止大幅负压下轻重负载切换瞬间掉压冻屏 |
 
 > [!WARNING]
@@ -81,9 +82,9 @@
 2. **中英双语界面与 SimSun 16px 点阵字库（零缺字）**
    - 完整汉化 `AMITSE` (`B1DA0ADF`)、`Setup` (`899407D7`)、`Platform` (`ABBCE13D`) 三大交互模块，保留 `[Original English Name]` 对照与 `[本固件]` 默认值说明。
    - 在 `AMITSE` 中嵌入从本仓库字体池提取的 **SimSun 16px 1bpp `SimpleFontPkg`**（`narrow=95`, `wide=791`），覆盖全部 `886` 个独立显示字符，**0 缺失字形**。
-3. **动态全核睿频解锁（E5 v3 鸡血 DXE 驱动）**
-   - 针对本板 `Platform` `IntelSetup` 变量结构（总长 **`0x17CA`** 字节，对应 `Core Max OC Ratio @0x1640`、`Core Voltage Offset @0x1644`/`Prefix @0x1646`、`CLR Max OC Ratio @0x167B`、`CLR Voltage Offset @0x167F`/`Prefix @0x1681`、`CLR Min Ratio @0x17A6`、`OverClocking Feature @0x161E`）重定位并注入 `A134C001-0001-4C34-9A00-000000000001` DXE 驱动。
-   - 当识别到 `0x306F2`（Haswell-EP E5 v3）且开启 `OverClocking Feature` 时，自动应用 BIOS 中设定的核/环电压偏移与最高/最低倍频限制，支持单核最高睿频档位（如 `-20/-45/-70mV` 等微调），可在 BIOS 界面直接修改，无需重新刷写 BIOS。
+3. **动态全核睿频解锁（`A134C001` v5 E5 v3 鸡血 DXE 驱动）**
+   - 针对本板 `Platform` `IntelSetup` 变量结构（总长 **`0x17CA`** 字节，对应 `OverClocking Feature @0x161E`、`PL1/PL2 @0x13B5/0x13BC`、`Core Max OC Ratio @0x1640`、`Core Voltage Offset @0x1644`/`Prefix @0x1646`、`CLR Max OC Ratio @0x167B`、`CLR Voltage Offset @0x167F`/`Prefix @0x1681`、`SA Voltage Offset @0x1684`/`Prefix @0x1686`、`CLR Min Ratio @0x17A6`）重定位并注入 `A134C001-0001-4C34-9A00-000000000001` v5 DXE 驱动（保留原厂未改动的 `PpmInitialize`）。
+   - 当识别到 `0x306F2`（Haswell-EP E5 v3）且开启 `OverClocking Feature` 时，自动应用 BIOS 中设定的 IA / CLR / SA 三路负压（`5–110 mV`，Domain 3 先以 `0x80000310` 探测）、IFR PL1/PL2 + PCU CSR `0x0A0040E8/EC` 功耗墙及最高/最低倍频限制，可在 BIOS 界面直接修改，无需重新刷写 BIOS。
 4. **微码清理与兼容性保留**
    - 从 `FV_BB` 微码区 (`17088572`, `0xEC0320..0xEC8B20`) 与 `FIT[5]` (`0xD90050`) 移除 Haswell-EP `0x000306F2 rev 0x00000043` 微码（完整保留末尾 `MPDT` 结构），使 E5 v3 动态鸡血可直接生效。
    - 保留 `0x000406F1 rev 0x0B000036`（Broadwell-EP E5 v4 正常支持）、`0x000406F0`、`0x000306F0`、`0x000306F1`。
@@ -125,9 +126,9 @@ Koenao-X99D4M4/
 | 文件 | 大小 | 说明 | MD5 | SHA-256 |
 | :--- | :--- | :--- | :--- | :--- |
 | [`bak/X99D4M4.ROM`](bak/X99D4M4.ROM) | `16,777,216` 字节 (`16MB`) | 官方/原厂 16MB 完整底包备份（`X99M4004`） | `be54a67067be40407e3c471a7e393621` | `383d618828c9de9202b06f4d3247f1a583b6cc3a45ce16514092ddd2ba40d522` |
-| `D4M4ZH.ROM` | `16,777,216` 字节 (`16MB`) | 魔改 16MB 完整镜像（前 8MB IFD/ME 与原厂逐字节一致） | `18118e714b381157e29198e087b3d217` | `48003ab7c15b836e0df89b580fb5e212fa9f14e95b09e8d5b57c9467c5161acd` |
-| `D4M4ZH_DEF.ROM` | `16,777,216` 字节 (`16MB`) | 原版默认版 16MB 完整镜像（前 8MB 原厂 IFD/ME，保持原厂默认设置，老显卡兼容） | `9268c8d3174774e4cb595af39db9bfb4` | `c34f62413d8083da9a0edd5e9b959e57f7e5d92d3203433f7a93756bbe5ae7da` |
-| `D4M4ZH_8M.bin` | `8,388,608` 字节 (`8MB`) | 魔改 8MB 纯 BIOS 区（`0x800000..0xFFFFFF`，Windows 下 FPT `-bios` 推荐） | `c72de105602288955807059de55e6dbf` | `a0a97fe501977dce492610c21f3016f1d61eb0b51a88adf779e4fb38178a1920` |
-| `D4M4ZH_DEF_8M.bin` | `8,388,608` 字节 (`8MB`) | 原版默认版 8MB 纯 BIOS 区（保持原厂默认设置，老显卡/无 GOP 兼容） | `25d865c3599d4eee47b75dfd5263d88c` | `e74ce9a90f2d0ad58b0cbaea71f769aa8c47c22215267f78456dd8fe93441dff` |
+| `D4M4ZH.ROM` | `16,777,216` 字节 (`16MB`) | 魔改 16MB 完整镜像（前 8MB IFD/ME 与原厂逐字节一致） | `48f2109225dc4a891586e2d09892b245` | `0b3df8cf6035ccb13741552dfaed074e8f39ef8e9573985c1156974e071a0400` |
+| `D4M4ZH_DEF.ROM` | `16,777,216` 字节 (`16MB`) | 原版默认版 16MB 完整镜像（前 8MB 原厂 IFD/ME，保持原厂默认设置，老显卡兼容） | `2b498105349241b21cbffca76ad446a0` | `6eceb8a5bbb3cb7e1bda593f8c3a296c333b91169ce61797c2e8f6d15c1dc9db` |
+| `D4M4ZH_8M.bin` | `8,388,608` 字节 (`8MB`) | 魔改 8MB 纯 BIOS 区（`0x800000..0xFFFFFF`，Windows 下 FPT `-bios` 推荐） | `7fc7bbad8a6e6188fe320167b7be040c` | `af12b3cb75f7dc264ffcddc624fcc9a507832694c4636d957acbc37704263d67` |
+| `D4M4ZH_DEF_8M.bin` | `8,388,608` 字节 (`8MB`) | 原版默认版 8MB 纯 BIOS 区（保持原厂默认设置，老显卡/无 GOP 兼容） | `932909d782e5e01fc9d6048974dd76b7` | `d50fc872e7683d06b11761e6058e04ad20da132cd7d0687247b370bd49fad2e5` |
 
 </details>

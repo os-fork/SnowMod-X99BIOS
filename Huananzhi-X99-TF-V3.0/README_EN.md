@@ -10,6 +10,8 @@ Integrates a **menu-driven Haswell-EP (`0x306F2`) All-Core Turbo engine**, **Chi
 
 
 > **Stock-Defaults Variant (`TFZH_DEF_8M.bin` / `TFZH_DEF.ROM`)**: Keeps 100% of modded features (bilingual UI + SimSun 16px font, `A134C001` turbo/undervolt, `0x306F2` microcode cleanup, native ReBAR, hidden menu unlocks) while **restoring all 4 default storages to stock `bak/` defaults** (CSM Enabled, Above 4G/ReBAR Disabled, etc.). Use this if an older GPU without UEFI GOP fails to display with CSM disabled. Both Windows and DOS flash scripts offer interactive variant selection.
+>
+> **Optional `v5` Experimental Variant (`TFZH_V5_8M.bin` / `TFZH_V5.ROM`, ⚠️ untested on real hardware)**: Upgrades `A134C001` to **v5** (3-rail IA / CLR / SA `[-]` negative offset `5–110 mV` + IFR PL1/PL2 & PCU CSR `0x0A0040E8/EC` sync, keeping unmodified stock `PpmInitialize`). The hardware-verified classic `TFZH*` remains the default choice.
 
 ---
 
@@ -55,6 +57,8 @@ Integrates a **menu-driven Haswell-EP (`0x306F2`) All-Core Turbo engine**, **Chi
 | **`TFZH_DEF.ROM`** | 16,777,216 | `b122e94da151dda88cccb36138896625` |
 | **`TFZH_8M.bin`** | 8,388,608 | `41538dc7688430985ce194a15798979b` |
 | **`TFZH_DEF_8M.bin`** | 8,388,608 | `414330df1fd92a5550525612ff50ff86` |
+| **`TFZH_V5.ROM`** | 16,777,216 | `778fb330fc6521f78b9963f69a43149f` |
+| **`TFZH_V5_8M.bin`** | 8,388,608 | `3622b780a8fec433f8d752ad30687863` |
 | `bak/TFV30JX.bin` | 16,777,216 | `e874c4531a47c5202b715ea670d763e2` |
 | `bak/TFV30JX_ZH-BILINGUAL-TURBO-VOLT-CLR-REBAR-CSMOFF-4GON-C2-C6OFF.rom` | 16,777,216 | `20a7af3eff4775b64788c8e448e4d8a0` |
 
@@ -62,6 +66,8 @@ Integrates a **menu-driven Haswell-EP (`0x306F2`) All-Core Turbo engine**, **Chi
 - `TFZH_8M.bin` SHA-256: `fe3958f0aab7b977b05c35952c0d8016bebbfff7f348b67c647011c30ceca3d0`
 - `TFZH_DEF_8M.bin` SHA-256: `9bc4dab23f2e1a19c7e2e3db4c64ca9e756ddf20496e9fd8bed8322e14567166`
 - `TFZH_DEF.ROM` SHA-256: `7a12a60b462d047b577bee9254fed49a42d6400cdd1e8496895cf618026722c7`
+- `TFZH_V5.ROM` SHA-256: `053101c0a3f5f3c7b0d67e4fba95c200cc68f19c8a6b3cc39722b2ecd57622a4` (⚠️ v5 experimental, untested)
+- `TFZH_V5_8M.bin` SHA-256: `948e1f4181fb4712b32ceab0966be12a5e6ff75ee96866ed4b1843dbe36150eb` (⚠️ v5 experimental, untested)
 
 ---
 

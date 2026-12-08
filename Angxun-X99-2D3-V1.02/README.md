@@ -3,14 +3,14 @@
 > **适用主板**：昂迅 X99-2D3 V1.02（16 MB SPI Flash） ｜ **验证状态**：⚠️ 暂未实机测试
 > **快速入口**：[📥 下载一键刷写套件](https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-2D3-V1.02/X99-2D3-flash-kit.zip)
 
-基于昂迅官网最新 **X99-2D3 V1.02** 官方 BIOS [`bak/X92D3006.bin`](bak/X92D3006.bin)（`2026-07-08`），按 [X99-TF V3.0 魔改版](../Huananzhi-X99-TF-V3.0/README.md) 体系深度定制，完整保留原厂 IFD/ME、硬件配置、开机 LOGO 与 TPM 1.2/2.0 协议栈，为单路 X99-2D3 提供开箱即用的汉化界面、全核鸡血、双路独立降压与原生 ReBAR。
+基于昂迅官网最新 **X99-2D3 V1.02** 官方 BIOS [`bak/X92D3006.bin`](bak/X92D3006.bin)（`2026-07-08`），按 [X99-TF V3.0 魔改版](../Huananzhi-X99-TF-V3.0/README.md) 体系深度定制，完整保留原厂 IFD/ME、硬件配置、开机 LOGO 与 TPM 1.2/2.0 协议栈，为单路 X99-2D3 提供开箱即用的汉化界面、全核鸡血、IA/CLR/SA 三路独立降压与原生 ReBAR。
 
 ---
 
 ## ✨ 刷完能带来什么？
 
 - **完整中英双语界面（0 缺字）**：基于原厂英文菜单完整汉化，嵌入同源 `SimSun 16px` 点阵字库并附带英文原名对照与 `[本固件]` 生效说明，所有选项清晰无乱码、无缺字。
-- **E5 v3 全核鸡血 + IA/CLR 独立负压**：内置 `A134C001` 全动态引擎，默认开启总开关；插 E5 v3 自动解锁全核最高睿频，核心（IA）与环形总线（CLR）可独立设定负压（`20–110 mV`），插 E5 v4 则自动跳过倍频解锁并保留动态调压。
+- **E5 v3 全核鸡血 + IA/CLR/SA 三路独立负压**：内置 `A134C001` v5 全动态引擎（搭配原厂未改动的 `PpmInitialize` 避免锁频风险），默认开启总开关；插 E5 v3 自动解锁全核最高睿频，核心（IA）、环形总线（CLR）与非核心/系统代理（SA）可独立设定负压（`5–110 mV`），插 E5 v4 则自动跳过倍频解锁并保留动态调压。
 - **官方原生 Resizable BAR**：原厂 `PciBus` 已原生支持 ReBAR，固件内默认启用 `Above 4G` 与 `Resizable BAR` 并关闭 `CSM`，无需运行 `ReBarState.exe`，清 CMOS 后依然有效。
 - **开箱即用稳定性调优**：默认开启超频总开关、默认负压 `0 mV` 零风险起步，封装 C 状态默认设为 `C2` 并关闭 `C3/C6` 防止低负载掉压冻屏，同时解锁隐藏超频与内存菜单；另附原版默认版镜像兼容无 GOP 老显卡。
 - **Win11 24H2/25H2 微码安全旁路**：配套 `WIN11_MCUPDATE_TOGGLE.bat`，采用微软原厂 WHQL 签名文件占位替代，避免直接删文件引发的开机修复循环。
@@ -46,9 +46,10 @@
 |---|---|---|
 | `超频设置 → 超频功能总开关` | `启用`（已默认） | 动态鸡血与调压总开关；设为 `禁用` 可一键跳过全部修改 |
 | `处理器核心 (Core) → 核心最大超频倍频` | `0`（自动满血）或 `36` | `0` 自动解锁全核最高睿频；长时满载降温可按需手动限频 |
-| `处理器核心 (Core) → 核心电压偏移 / 偏移符号` | `50` ~ `65` / **`[-]`** | 建议从 `-50 mV` 起步做烤机稳定性测试（有效范围 `20–110 mV`，`5 mV` 步进） |
+| `处理器核心 (Core) → 核心电压偏移 / 偏移符号` | `50` ~ `65` / **`[-]`** | 建议从 `-50 mV` 起步做烤机稳定性测试（有效范围 `5–110 mV`，`5 mV` 步进） |
 | `环形总线 (CLR/Ring) → 环形总线最大倍频` | `28` 或 `29`（默认 `0` = 自动上限） | 高负载下退 1~2 档可显著提升缓存与 IMC 稳定性 |
-| `环形总线 (CLR/Ring) → 环形总线电压偏移 / 偏移符号` | `35` ~ `45` / **`[-]`** | 建议避免缓存降压过深报 WHEA（有效范围 `20–110 mV`，`5 mV` 步进） |
+| `环形总线 (CLR/Ring) → 环形总线电压偏移 / 偏移符号` | `35` ~ `45` / **`[-]`** | 建议避免缓存降压过深报 WHEA（有效范围 `5–110 mV`，`5 mV` 步进） |
+| `非核心/系统代理 (Uncore) → 非核心 (SA) 电压偏移` | `0` ~ `30` / **`[-]`** | 运行前自动探测 `0x80000310`，若零售步进屏蔽则安全跳过（`5–110 mV`） |
 | `CPU C 状态控制 → 封装 C 状态限制 / CPU C3 / C6 报告` | `C2 状态` / `禁用` / `禁用`（已默认） | 防止大幅负压下轻重负载切换瞬间掉压冻屏 |
 
 > [!WARNING]
@@ -59,7 +60,7 @@
 > 若你使用的是 **E5 v4 处理器**，无需运行微码旁路脚本，可跳过此步直接进系统验证。
 
 1. 进入 Windows 后，右键以管理员身份运行 **`WIN11_MCUPDATE_TOGGLE.bat`**，按 **`Y`** 启用微软签名微码旁路（**切勿手动直接删除 `System32\mcupdate_GenuineIntel.dll`**）。
-2. 重启电脑，打开 **HWiNFO / CPU-Z / GPU-Z** 确认全核睿频、IA/CLR 负压与 Resizable BAR 均已生效（无需运行 `ReBarState.exe`）。
+2. 重启电脑，打开 **HWiNFO / CPU-Z / GPU-Z** 确认全核睿频、IA/CLR/SA 负压与 Resizable BAR 均已生效（无需运行 `ReBarState.exe`）。
 
 ---
 
@@ -92,12 +93,12 @@
 2. **完整中英双语界面 + 同源 16px 点阵 0 缺字字库**：
    - 基于原厂英文 `AMITSE`（169 条）、`Setup`（975 条）与 `Platform`（5,721 条）完整汉化，右栏帮助首行置顶 `[Original English Name]` 英文原名对照，并在关键超频、调压、C-State、Above 4G、ReBAR 与 CSM 选项中补充 `[本固件]` 实际生效说明；
    - 在保留原厂 `AMITSE` 执行代码的前提下嵌入同源 `SimSun 16px` 1bpp 点阵字库（`103` 窄 + `814` 宽，共 `917` 字形），经校验覆盖全部 3 个模块全部词条，**全固件 0 缺字**。
-3. **`A134C001` 全动态菜单联动鸡血与 IA/CLR 独立负压引擎**：
-   - 精准匹配 X99-2D3 专属 `IntelSetup` 结构体（`DataSize = 0x17EC`、`OverClocking Feature = 0x163F`、`Core Max OC Ratio = 0x1661`、`Core Voltage Offset = 0x1665/0x1667`、`CLR Max OC Ratio = 0x169C`、`CLR Voltage Offset = 0x16A0/0x16A2`、`CLR Min Ratio = 0x17C8`），注入至 `FV_MAIN`（GUID `A134C001-0001-4C34-9A00-000000000001`）；
+3. **`A134C001` v5 全动态菜单联动鸡血与 IA/CLR/SA 三路独立负压引擎**：
+   - 精准匹配 X99-2D3 专属 `IntelSetup` 结构体（`DataSize = 0x17EC`、`OverClocking Feature = 0x163F`、`PL1/PL2 = 0x13D6/0x13DD`、`Core Max OC Ratio = 0x1661`、`Core Voltage Offset = 0x1665/0x1667`、`CLR Max OC Ratio = 0x169C`、`CLR Voltage Offset = 0x16A0/0x16A2`、`SA Voltage Offset = 0x16A5/0x16A7`、`CLR Min Ratio = 0x17C8`），注入至 `FV_MAIN`（GUID `A134C001-0001-4C34-9A00-000000000001`，完整保留原厂未改动的 `PpmInitialize`）；
    - **总闸门**：绑定 `超频功能总开关`（`OverClocking Feature`，`0x163F`，已默认 `启用`），设为 `禁用` 即可一键跳过全部调压与鸡血修改；
-   - **IA / CLR 独立负压**：动态读取核心与环形总线偏移设置，独立写入 `MSR 0x150` Plane 0 / Plane 2（仅处理负偏移 `20–110 mV`，`5 mV` 步进，默认 `0 mV` 零风险）；
+   - **IA / CLR / SA 三路独立负压**：动态读取核心、环形总线与 SA 偏移设置，独立写入 `MSR 0x150` Plane 0 / Plane 2 / Plane 3（Domain 3 先以 `0x80000310` 探测再写 `0x80000311`，仅处理 `[-]` 负偏移 `5–110 mV`，`5 mV` 步进，默认 `0 mV` 零风险）；
    - **SDM 标准硬件自检**：严格按 `wrmsr(0x8B, 0) → cpuid(1) → rdmsr(0x8B)` 检测，仅当 `CPUID == 0x306F2` 且 `MSR 0x8B == 0` 时执行 Haswell-EP 全核睿频解锁；更换 E5 v4 等带微码 CPU 时自动跳过倍频解锁，仅保留动态调压；
-   - **全核与 Ring 倍频联动 + 智能功耗墙放宽 (`MSR 0x610`)**：自动识别硬件熔丝最高单核睿频与最大 Ring 倍频，支持 `Core Max OC Ratio` / `CLR Max OC Ratio` / `CLR Min Ratio` 动态联动，未锁定时自动将默认 TDP 平滑放宽至 `PL1 = 220W / PL2 = 250W`（同时保留更高的手动设置或锁定限制）；最后置位 `MSR 0x194` bit 20 (`OC_LOCK`)。
+   - **全核与 Ring 倍频联动 + IFR PL1/PL2 & PCU CSR 功耗墙同步 (`MSR 0x610` + `0x0A0040E8/EC`)**：自动识别硬件熔丝最高单核睿频与最大 Ring 倍频，支持 `Core Max OC Ratio` / `CLR Max OC Ratio` / `CLR Min Ratio` 动态联动；读取 IFR PL1/PL2（`0`/未启用回退 `220W / 250W`）同步写入 `MSR 0x610`（RMW，不置 Lock 位）与 PCU CSR `0x0A0040E8/EC`；最后置位 `MSR 0x194` bit 20 (`OC_LOCK`)。
 4. **解锁隐藏超频与内存菜单（`Platform` IFR）**：
    - 解除 Xeon E5 非 K 处理器下对 **`超频设置`（`OverClocking Feature`，Form `0x03F0`）** 的 `SUPPRESS_IF` 隐藏限制，确保至强处理器可直接进入核心/环形总线倍频与调压菜单；
    - 同步解除 **`页面策略 / 内存训练`（`Page Policy / Memory Training`）** 与 **`XE 倍频限制`（`XE Ratio Limit`）** 的隐藏限制。
@@ -139,10 +140,10 @@ Angxun-X99-2D3-V1.02/
 
 | 文件 | 大小 (Bytes) | MD5 | SHA-256 |
 |---|---:|---|---|
-| **`2D3ZH_8M.bin`** | 8,388,608 | `b61728d20d5848ce902b107a93a60a83` | `7cd3b7ba9e97950d2aa24957504d95ade32b8df1f7bb0f075d582215242cfc12` |
-| **`2D3ZH_DEF_8M.bin`** | 8,388,608 | `fc69e2eaf7a9cfd2d0680e2fabbeb694` | `1c2cccc79eb463164132b4eae719f85c58b89dc7d69c5a800d70b675705b7898` |
-| **`2D3ZH.ROM`** | 16,777,216 | `2fa8f49b0e96cd300fce40a63333c24c` | `b8ccc91c6665a691bb01f91744301b4b4cd146e6d9823979f9edb317dc101d3a` |
-| **`2D3ZH_DEF.ROM`** | 16,777,216 | `bfc5f875048b4fb63c2027bcdeb6be13` | `b533e4aa703efdf035daafe899113fc8d6a0fdf7faa031ebceb2e83d821b8bad` |
+| **`2D3ZH_8M.bin`** | 8,388,608 | `5d7be7e7d319f73f675b249d9c028c71` | `bc1ee80e25517bc7634ef5bea071e78be3b4c9e6e263d6d8def2271f64d3b3cc` |
+| **`2D3ZH_DEF_8M.bin`** | 8,388,608 | `b10f41cae02805e0dd90c5396b99befd` | `28696b160aa4a2b0f4b701630b9faf39020e9fd382cb2eca2ca4e3c36f052687` |
+| **`2D3ZH.ROM`** | 16,777,216 | `cde9dc24a971d468ded8b94ee18900c3` | `c48b6cb9990ef236050e14772cf3c810cddc04a313b3f89804306e87062b828f` |
+| **`2D3ZH_DEF.ROM`** | 16,777,216 | `33d55a2905e54b2c79af0b63b4cd2625` | `ebc11e30e1f94bb7d514c61f5446696977e2837b6efd374a37d923bd6a85b389` |
 | [`bak/X92D3006.bin`](bak/X92D3006.bin) | 16,777,216 | `0671b228dbb6f59eef0e6c5ddfbc4b67` | `064491b0ea9a2d800861f9d04fa54afbb147660ad551958005adb53646d49f7d` |
 
 </details>

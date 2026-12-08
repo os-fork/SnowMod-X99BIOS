@@ -21,7 +21,7 @@
 
 > [!CAUTION]
 > 1. **核对主板型号与硬件规格**：请务必确认主板为 **昂迅 X99-DD31 V1.1 双路（16 MB SPI Flash）** 后再刷写，切勿跨不同版型盲刷。
-> 2. **刷机时按显卡选择 `[1]` 或 `[2]`**：运行刷写脚本时会提示二选一——主流支持 UEFI GOP 的显卡 + GPT 系统盘请选 **`[1]` 甜点默认版**（`DD31ZH_8M.bin`，默认关 CSM、直接开原生 ReBAR）；若使用老显卡、矿卡、无 GOP 显卡或不确定兼容性，请先选 **`[2]` 原版默认版**（`DD31ZH_DEF_8M.bin`，保留全部魔改功能但保持原厂默认开启 CSM，确保先安全点亮画面）。
+> 2. **刷机时按显卡选择 `[1]`、`[2]` 或可选 `[3]`**：运行刷写脚本时会提示选择版本——主流支持 UEFI GOP 的显卡 + GPT 系统盘请选 **`[1]` 甜点默认版**（`DD31ZH_8M.bin`，默认关 CSM、直接开原生 ReBAR）；若使用老显卡、矿卡、无 GOP 显卡或不确定兼容性，请先选 **`[2]` 原版默认版**（`DD31ZH_DEF_8M.bin`，保留全部魔改功能但保持原厂默认开启 CSM，确保先安全点亮画面）；如需尝试双路 SA 非核心负压与 PCU CSR 同步，可选 **`[3]` `v5` 试验版**（`DD31ZH_V5_8M.bin` / `DD31ZH_V5.ROM`，⚠️ **暂未实机测试**，搭载 `A134C001` v5 + [`src/Dd31MpAll_v5.efi`](src/Dd31MpAll_v5.efi)，支持 IA/CLR/SA 三路 `5–110 mV` 并保留原厂 `PpmInitialize`）。默认稳妥推荐仍为社区双路 E5-2696 v3 已实测的 `[1]` 主版。
 > 3. **优先仅刷 8 MB BIOS 区**：推荐优先运行 **`FLASH_WINDOWS_DD31_BIOS_ONLY.bat`**（自动备份原片至 `BACKUP_BIOS_PRE_DD31.BIN`），不动主板原厂 IFD/ME 与网卡 MAC，风险更低、也方便随时回退。
 
 ---
@@ -143,6 +143,8 @@ Angxun-X99-DD31-V1.1/
 ├─ DD31ZH_DEF_8M.bin                   # 原版默认版 8MB BIOS 区（保持原厂默认，老显卡兼容）
 ├─ DD31ZH.ROM                          # 16MB 完整镜像（原厂 IFD/ME + 魔改 BIOS 区）
 ├─ DD31ZH_DEF.ROM                      # 原版默认版 16MB 完整镜像（保持原厂默认，老显卡兼容）
+├─ DD31ZH_V5_8M.bin                    # 可选 v5 试验版 8MB（A134C001 v5 + Dd31MpAll_v5 三路负压，⚠️ 暂未实机测试）
+├─ DD31ZH_V5.ROM                       # 可选 v5 试验版 16MB（A134C001 v5 + Dd31MpAll_v5 三路负压，⚠️ 暂未实机测试）
 ├─ FLASH_WINDOWS_DD31_BIOS_ONLY.bat    # Windows 首选：自动提权 + 备份 + 仅刷 8MB BIOS 区
 ├─ FLASH_WINDOWS_DD31_FULL.bat         # Windows 备用：自动提权 + 备份 + 16MB 整片刷写
 ├─ X_DD31.bat / X_DD31_NOBACKUP.bat    # DOS：16MB 整片刷写脚本
@@ -159,6 +161,8 @@ Angxun-X99-DD31-V1.1/
 | **`DD31ZH_DEF_8M.bin`** | 8,388,608 | `e8d28209636e8f75813fb06e61ec33b2` | `d88835afa58b97d1b2f109a40fa0b76573da96294f70b52e2b43b496e1952d47` |
 | **`DD31ZH.ROM`** | 16,777,216 | `38bc9c9ed25715273345d20e2cc4c8f1` | `dcdc78808607467d9ae1ab1a45b7903a2a2ab45466981898b57620a835095454` |
 | **`DD31ZH_DEF.ROM`** | 16,777,216 | `6a2cea84d9d2740bd26afa77047d1757` | `cec1697f3b549411109570aefedfd88c9bd26e9341dfc140b85e647e7138d0ca` |
+| **`DD31ZH_V5_8M.bin`** | 8,388,608（v5 试验版 ⚠️ 未实测） | `1256bece02aec9f6851ffd7fc4b74d78` | `dcad5277d56859fa0f8aa8c8c23965a08f4ecc9930a27bdff8b29e1a1adc72de` |
+| **`DD31ZH_V5.ROM`** | 16,777,216（v5 试验版 ⚠️ 未实测） | `d50fe39e34f9f9c239331724e579c6f9` | `be0571a7fdbdc890995ed48d70f86da1d4d54938034a55a9f310f5bc93927583` |
 | [`bak/X9D31005.bin`](bak/X9D31005.bin) | 16,777,216 | `5782d68006bc1cf2a19d79864dd55338` | `f1ce7916baea89fed55af963fe91571c1d1ab38e18a971051067e12c6498fa5b` |
 
 </details>

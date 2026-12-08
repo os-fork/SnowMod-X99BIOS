@@ -37,8 +37,9 @@ $BannerLines = @(
 $Variants = @(
     @{ Key = '1'; Label = '[1] 甜点默认版 / Sweet-spot Defaults (TFZH_8M.bin)'; Desc = @('默认关闭 CSM、开启 Above 4G/ReBAR 及鸡血/C-State/ASPM 调优（现代 UEFI 显卡推荐）'); Img = 'TFZH_8M.bin' }
     @{ Key = '2'; Label = '[2] 原版默认版 / Stock Defaults      (TFZH_DEF_8M.bin)'; Desc = @('保持原厂默认设置（老显卡/无 GOP 兼容防黑屏，保留全部魔改功能与菜单解锁）'); Img = 'TFZH_DEF_8M.bin' }
+    @{ Key = '3'; Label = '[3] v5 试验版 / v5 Untested (TFZH_V5_8M.bin)'; Desc = @('支持 IA/CLR/SA 三路负压(5-110 mV) + PCU CSR，保留原厂 PpmInitialize [暂未实测]'); Img = 'TFZH_V5_8M.bin' }
 )
-$MenuPrompt = '请输入选项编号 [1/2] (其他键退出): '
+$MenuPrompt = '请输入选项编号 [1/2/3] (其他键退出): '
 $NoticeLines = @(
     '说明 / Note: 本脚本仅覆盖 8MB BIOS 区域，不改动 ME 与描述符区。'
     'This writes ONLY the 8MB BIOS region and leaves ME/descriptor alone.'

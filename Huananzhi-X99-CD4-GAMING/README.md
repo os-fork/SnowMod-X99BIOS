@@ -3,14 +3,14 @@
 > **适用主板**：华南金牌 X99-CD4 GAMING V1.0（单路 LGA2011-3 DDR4，16MB SPI 芯片，`$FID = X9CD4002`）｜**验证状态**：⚠️ 暂未实机测试  
 > **快速入口**：[📦 下载一键刷写套件](https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-CD4-GAMING/X99-CD4-GAMING-flash-kit.zip)
 
-基于华南金牌官方 `X99CD4 GAMING` 量产原厂 BIOS（`$FID = X9CD4002`，SMBIOS `HUANANZHI / X99-CD4 GAMING / V1.0 / HNZ-202502122025`，2025-02-12）深度定制，完整保留原厂 IFD/ME、硬件驱动与原厂板卡型号。追求**免外挂工具、开箱即用**：刷入后即可在双语 BIOS 中直接调节 IA/CLR 独立负压与全核鸡血，并原生支持 Resizable BAR。
+基于华南金牌官方 `X99CD4 GAMING` 量产原厂 BIOS（`$FID = X9CD4002`，SMBIOS `HUANANZHI / X99-CD4 GAMING / V1.0 / HNZ-202502122025`，2025-02-12）深度定制，完整保留原厂 IFD/ME、硬件驱动与原厂板卡型号。追求**免外挂工具、开箱即用**：刷入后即可在双语 BIOS 中直接调节 IA/CLR/SA 三路独立负压与全核鸡血，并原生支持 Resizable BAR。
 
 ---
 
 ## ✨ 刷完能带来什么？
 
 * **全中文双语界面（0 缺字）**：菜单与右侧帮助全量汉化，保留 `[Original English]` 原名对照，关键项补充实际生效说明。
-* **E5 v3 全核鸡血 + IA/CLR 独立降压**：免外挂 EFI 驱动，内置稳健的经典 `A134C001` 引擎（搭配原厂未改动的 `PpmInitialize`），直接在 BIOS 中调节核心（IA）、缓存（CLR）负压（`20–110 mV`）与倍频，默认 `0 mV` 零风险起步；插 E5 v4 也可直插使用。
+* **E5 v3 全核鸡血 + IA/CLR/SA 独立降压**：免外挂 EFI 驱动，内置 `A134C001` v5 引擎（搭配原厂未改动的 `PpmInitialize` 避免锁频风险），直接在 BIOS 中调节核心（IA）、缓存（CLR）、非核心/系统代理（SA）负压（`5–110 mV`）与功耗墙/倍频，默认 `0 mV` 零风险起步；插 E5 v4 也可直插使用。
 * **原厂原生 ReBAR 开箱即用（免工具）**：保留原厂原生 `PciBus` ReBAR 引擎，默认开启 `大于 4G 地址解码` 与 `Resizable BAR 支持` 并关闭 `CSM`，清 CMOS 后直接生效，**不需要再运行 `ReBarState.exe`**。
 * **解锁隐藏菜单 + 开箱稳定性优化**：解锁 `超频设置`、`页面策略`、`内存训练`、`XE 倍频限制`（及 `内存时序与电压手动调节`），默认调优 C-State（C2 封装限制、关闭 C3/C6）、关闭 PCIe ASPM/L1 节能与 MemTest 快速开机，降低降压待机冻屏及掉卡风险。
 * **配套 Win11 防蓝屏微码开关**：附带微软签名级微码旁路脚本，完美适配 Win11 24H2 / 25H2。
@@ -46,13 +46,14 @@
 |---|---|---|
 | `超频设置 → 超频功能总开关` | `启用`（已默认） | 鸡血与调压总开关 |
 | `处理器核心 (Core) → 核心最大超频倍频` | `0`（自动满血）或按需锁频 | `0` 自动解锁全核最高睿频；想降温降噪可手动填倍频封顶 |
-| `处理器核心 (Core) → 核心电压偏移 / 偏移符号` | `50` ~ `65` / **`[-]`** | 从 `-50 mV` 起步烤机测试（`5 mV` 步进，范围 `20–110 mV`） |
-| `环形总线 (CLR/Ring) → 环形总线电压偏移 / 偏移符号` | `35` ~ `45` / **`[-]`** | 大内存建议别拉太低，避免报 WHEA 报错（`20–110 mV`） |
+| `处理器核心 (Core) → 核心电压偏移 / 偏移符号` | `50` ~ `65` / **`[-]`** | 从 `-50 mV` 起步烤机测试（`5 mV` 步进，范围 `5–110 mV`） |
+| `环形总线 (CLR/Ring) → 环形总线电压偏移 / 偏移符号` | `35` ~ `45` / **`[-]`** | 大内存建议别拉太低，避免报 WHEA 报错（`5–110 mV`） |
 | `环形总线 (CLR/Ring) → 环形总线最大倍频` | `28` / `29`（默认 `0` = 自动） | 大内存高负载下退 1~2 档可提升缓存与 IMC 稳定性 |
+| `非核心/系统代理 (Uncore) → 非核心 (SA) 电压偏移` | `0` ~ `30` / **`[-]`** | 运行前自动探测 `0x80000310`，若零售步进屏蔽则安全跳过（`5–110 mV`） |
 | `CPU C 状态控制 → 封装 C 状态限制 / C3 / C6 报告` | `C2 状态` / `禁用` / `禁用`（已默认） | 防止大幅降压下轻重负载切换瞬间掉压冻屏 |
 
 > [!WARNING]
-> **调压前必看：`偏移符号` 必须选 `[-]`（负号，本固件已预设）！** 切勿改成 `[+]`（引擎会安全跳过正压）；经典 `A134C001` 有效降压范围为 `20–110 mV`（`5 mV` 步进）。
+> **调压前必看：`偏移符号` 必须选 `[-]`（负号，本固件已预设）！** 切勿改成 `[+]`（引擎会安全跳过正压）；`A134C001` v5 有效降压范围为 `5–110 mV`（`5 mV` 步进）。
 
 ### 第三步：开启 Win11 微码安全旁路与验证
 
@@ -94,8 +95,8 @@ A：
 2. **中英双语界面 + SimSun 16px 点阵字库（0 缺字）**
    * 完整汉化 `AMITSE`、`Setup` 与 `Platform` 三大模块，保留 `x-UEFI-AMI` 语言包逐字节原样，右栏帮助首行保留 `[Original English Name]` 对照并补充 `[本固件]` 实效说明；
    * 从零构建 **906 字形**（103 半角 + 803 宽字形）`SimSun 16px` 1bpp `SimpleFont` 点阵字库，经 `x99_bios_localize.py verify` 验证 **0 缺字、0 空白点阵、0 术语黑名单命中、格式符 100% 一致**。
-3. **经典 `A134C001` 全动态鸡血 + IA/CLR 独立负压 + 原厂未改动 `PpmInitialize`**
-   * 针对本板 `IntelSetup`（总长 **`0x17EC`** 字节：`OverClocking Feature = 0x163F`、`Core Max OC Ratio = 0x1661`、`Core Voltage Offset/Prefix = 0x1665/0x1667`、`CLR Max OC Ratio = 0x169C`、`CLR Voltage Offset/Prefix = 0x16A0/0x16A2`、`CLR Min Ratio = 0x17C8`）注入经典 `A134C001` 驱动（`3,124 B`），支持全动态睿频解锁与 IA / CLR 双路 `[-]` 独立负压（`20–110 mV`，`5 mV` 步进）；
+3. **`A134C001` v5 全动态鸡血 + IA/CLR/SA 独立负压 + 原厂未改动 `PpmInitialize`**
+   * 针对本板 `IntelSetup`（总长 **`0x17EC`** 字节：`OverClocking Feature = 0x163F`、`PL1/PL2 = 0x13D6/0x13DD`、`Core Max OC Ratio = 0x1661`、`Core Voltage Offset/Prefix = 0x1665/0x1667`、`CLR Max OC Ratio = 0x169C`、`CLR Voltage Offset/Prefix = 0x16A0/0x16A2`、`Uncore (SA) = 0x16A5/0x16A7`、`CLR Min Ratio = 0x17C8`）注入 `A134C001` v5 驱动（`11,264 B` PE），支持全动态睿频解锁、PL1/PL2 IFR 读取 + PCU CSR `0x0A0040E8/EC` 同步与 IA / CLR / SA 三路 `[-]` 独立负压（`5–110 mV`，`5 mV` 步进）；
    * **完整保留原厂未改动的 `PpmInitialize (3FFCAE95)`**，规避部分主板上修改 `PpmInitialize` 引发的 `12x (1.2 GHz)` 锁频问题。
 4. **隐藏超频菜单解锁（原厂已开放内存时序）**
    * 解除 Xeon E5 下 `OverClocking Feature (0x03F0)`、`Page Policy (0x007D)`、`Memory Training (0x007E)` 与 `XE Ratio Limit (0x0381)` 的 `SUPPRESS_IF` 隐藏限制；
@@ -132,10 +133,10 @@ Huananzhi-X99-CD4-GAMING/
 
 | 文件 | 大小 (Bytes) | 说明 | MD5 | SHA-256 |
 |---|---:|---|---|---|
-| **`CD4ZH_8M.bin`** | `8,388,608` | 魔改 8MB 纯 BIOS 区（`0x800000–0xFFFFFF`，Windows `-bios` 首选） | `de92f06d2accba750e4ee330789c7dd6` | `38ae604739857bc97a4d11ed0d02e2cbece0158699c39e3d68efc705efb679c1` |
-| **`CD4ZH_DEF_8M.bin`** | `8,388,608` | 原版默认版 8MB 纯 BIOS 区（保持原厂默认设置，老显卡/无 GOP 兼容） | `89b5bc72a1f780e0dd753159f78d3738` | `c829829270225fd843a4c796de018ec6c5eb8c7fe32d8c03efd312c1dbc351dc` |
-| **`CD4ZH.ROM`** | `16,777,216` | 魔改 16MB 完整镜像（前 8MB IFD/ME 与原厂逐字节一致） | `3c094f6a556daa8ab7203adfe4c66580` | `ada584eb67a12cd5eff2907ce3eb1f8c8ee2e4b89154c20fa1709f6cb9dae418` |
-| **`CD4ZH_DEF.ROM`** | `16,777,216` | 原版默认版 16MB 完整镜像（前 8MB 原厂 IFD/ME，保持原厂默认设置，老显卡兼容） | `7ec9435cabcaff0f02c73ddcb8400285` | `2da1cbb2bfd9f9f605424cc6779e83bdce715b79d72e59c018d61cd1e56679f4` |
+| **`CD4ZH_8M.bin`** | `8,388,608` | 魔改 8MB 纯 BIOS 区（`0x800000–0xFFFFFF`，Windows `-bios` 首选） | `a829a9372739c42e9aa9b6679101dc97` | `b1fa220966805865af6a11fa3cfc73296edf2b54b8a2f92faaaa4078a2aa563f` |
+| **`CD4ZH_DEF_8M.bin`** | `8,388,608` | 原版默认版 8MB 纯 BIOS 区（保持原厂默认设置，老显卡/无 GOP 兼容） | `b6c1bc973653e939d1de9a0c8ad0d753` | `d56f46d35bd5b5596116935bfe71116398352fd7a16d9e5076067d4129e39072` |
+| **`CD4ZH.ROM`** | `16,777,216` | 魔改 16MB 完整镜像（前 8MB IFD/ME 与原厂逐字节一致） | `0a6d1a9a9ef25ab51d3175a50dc6cde9` | `06865129f7f7d4d7b555ea72b68946072c5bfb160123298ac40368c493684a75` |
+| **`CD4ZH_DEF.ROM`** | `16,777,216` | 原版默认版 16MB 完整镜像（前 8MB 原厂 IFD/ME，保持原厂默认设置，老显卡兼容） | `abf3bf23821b098ada85f3e5072c70ec` | `fd444a8935165d8e0b3a5c4e956f87c54e13ac6906103e30ebd629d4c94016ff` |
 | [`bak/X9CD4002.bin`](bak/X9CD4002.bin) | `16,777,216` | 原厂 16MB 底包（`X9CD4002`，2025-02-12） | `c43835925809543ee5ad0c710faf2d18` | `cc3787f7e7c5dd216dd4240abf20f42bb9e4e6860da5e4b7d6a8a14e3c8723eb` |
 
 </details>

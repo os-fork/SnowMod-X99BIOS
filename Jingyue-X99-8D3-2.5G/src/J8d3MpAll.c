@@ -1,13 +1,17 @@
 /* ============================================================================
- * J8d3MpAll.efi - companion DXE driver for the 8D3 A134C001 turbo driver
+ * J8d3MpAll.efi - companion DXE driver for the JGINYUE X99-8D3/2.5G
+ *                 A134C001.v5 (GUID 425CA10D-E3B7-0A4F-9C3D-5E7A1B2C4D6E)
  *
  * Problem
  * -------
- * A134C001-0001-4C34-9A00-000000000001 applies its MSR writes only on the
+ * A134C001-0001-4C34-9A00-000000000001 (v5) applies its MSR writes only on the
  * bootstrap processor.  It never locates EFI_MP_SERVICES_PROTOCOL, so on a
- * dual-socket JGINYUE X99-8D3/2.5G only the socket-0 package receives:
+ * dual-socket JGINYUE X99-8D3/2.5G ($FID J9984301) only socket-0 receives:
  *
- *     MSR 0x150               OC_MAILBOX FIVR voltage offset (Plane 0 & 2)
+ *     MSR 0x150               OC_MAILBOX FIVR voltage offset
+ *                             (Domain 0 IA / Domain 2 CLR / Domain 3 SA,
+ *                              probed with 0x80000010 / 0x80000210 /
+ *                              0x80000310 before the 0x80000011-family write)
  *     MSR 0x1AD/0x1AE/0x1AF   TURBO_RATIO_LIMIT     (all-core turbo)
  *     MSR 0x620               UNCORE_RATIO_LIMIT    (ring bus)
  *     MSR 0x610               PKG_POWER_LIMIT       (PL1 / PL2)
@@ -77,6 +81,9 @@ static const efi_guid_t gIntelSetupGuid =
     { 0xEC87D643U, 0xEBA4U, 0x4BB5U, { 0xA1,0xE5,0x3F,0x3E,0x36,0xB2,0x0D,0xA9 } };
 static const efi_guid_t gDiagGuid =
     { 0x425CA10DU, 0xE3B7U, 0x0A4FU, { 0x9C,0x3D,0x5E,0x7A,0x1B,0x2C,0x4D,0x6E } };
+/* EFI_CPU_CSR_ACCESS_PROTOCOL, produced by FFS 06D20D84 (CpuCsrAccess). */
+static const efi_guid_t gCpuCsrGuid =
+    { 0x0067835FU, 0x9A50U, 0x433AU, { 0x8C,0xBB,0x85,0x20,0x78,0x19,0x78,0x14 } };
 
 /* ------------------------------------------------------------- BS / RT ---- */
 typedef struct {
@@ -181,18 +188,44 @@ typedef struct {
     efi_status_t (EFIAPI *WhoAmI)(void *, uptr *);
 } mp_services_t;
 
+/* ------------------------------------------------- CpuCsrAccess protocol ---
+ * Layout confirmed from the PpmInitialize (3FFCAE95) call sites:
+ *     call qword ptr [rbp+8]     ; ReadCpuCsr (SocId=cl, BoxInst=dl, Off=r8d)
+ *     call qword ptr [rbp+0x10]  ; WriteCpuCsr(SocId, BoxInst, Off, Data=r9d)
+ * so the vtable is GetCpuCsrAddress @+0x00, ReadCpuCsr @+0x08,
+ * WriteCpuCsr @+0x10.
+ *
+ * THREADING RULE: this protocol is BootServices-only.  It is used exclusively
+ * from the BSP thread inside RunSync(); ApplyMsrOnAp() (the StartupThisAP
+ * callback) must never call it.
+ * ------------------------------------------------------------------------- */
+typedef u32 (EFIAPI *CPU_CSR_READ)(u8 SocId, u8 BoxInst, u32 RegOffset);
+typedef void (EFIAPI *CPU_CSR_WRITE)(u8 SocId, u8 BoxInst, u32 RegOffset, u32 Data);
+typedef struct {
+    void          *GetCpuCsrAddress;   /* +0x00 */
+    CPU_CSR_READ   ReadCpuCsr;         /* +0x08 */
+    CPU_CSR_WRITE  WriteCpuCsr;        /* +0x10 */
+} EFI_CPU_CSR_ACCESS_PROTOCOL;
+
 /* ------------------------------------------------------------- payload ---- */
 #define INTEL_SETUP_SIZE   0x17C5ULL
 #define OFF_OC_FEATURE     0x1619U
-#define OFF_CORE_VOLT_MV   0x163FU
-#define OFF_CORE_VOLT_NEG  0x1641U
-#define OFF_CLR_VOLT_MV    0x167AU
-#define OFF_CLR_VOLT_NEG   0x167CU
+#define OFF_CORE_VOLT_MV   0x163FU    /* Numeric Size 16 */
+#define OFF_CORE_VOLT_NEG  0x1641U    /* OneOf   Size 8  */
+#define OFF_CLR_VOLT_MV    0x167AU    /* Numeric Size 16 */
+#define OFF_CLR_VOLT_NEG   0x167CU    /* OneOf   Size 8  */
+#define OFF_SA_VOLT_MV     0x167FU    /* Numeric Size 16 */
+#define OFF_SA_VOLT_NEG    0x1681U    /* OneOf   Size 8  */
+
+#define OC_DOMAIN_IA       0U
+#define OC_DOMAIN_CLR      2U
+#define OC_DOMAIN_SA       3U
 
 typedef struct {
     u32 ApplyTurboAndLimits;
     u32 CoreOffsetEncoded;
     u32 ClrOffsetEncoded;
+    u32 SaOffsetEncoded;
     u32 ApCpuid;
     u64 Msr610;
     u64 Msr1AD;
@@ -215,6 +248,8 @@ typedef struct {
     u8  LockedSkip;   /* 1 if AP 0x194[20] stayed 1 */
     u8  ApUnlocked;   /* 1 if AP passed IsUnlockedHaswellEp */
     u32 CoreEnc;
+    u32 ClrEnc;
+    u32 SaEnc;
     u64 Bsp1Ad;
     u64 Bsp610;
     u64 Bsp194;
@@ -226,19 +261,30 @@ typedef struct {
     u64 Rtb1AdSocket1;
     u64 Rtb610Socket1;
     u64 Rtb194Socket1;
+    u32 CsrEcSocket1;    /* 0x0A0040EC read before the RMW ([31] = PCU lock) */
+    u32 CsrE8Socket1;    /* 0x0A0040E8 read before the RMW                   */
+    u32 CsrAppliedS1;    /* 1 = socket-1 CSR PL1/PL2 mirror written          */
 } diag_log_t;
 
+/* ---------------------------------------------------------------------------
+ * 11-bit two's-complement 1/1024 V field at MSR 0x150[31:21].
+ *
+ * MOD_SPEC v4 (same maths as A134C001 EncodeNegMv):
+ *   accepted range 5..110 mV, encoding = round(mv * 1024 / 1000), negative
+ *   value stored as (0x800 - units) & 0x7FF and shifted into [31:21].
+ *   60 mV -> 61 units -> 0x7C3; 100 mV -> 102 units -> 0x79A.
+ *
+ * The previous staged-step table (mv/5*32 + bias, shifted << 16) produced a
+ * completely different field layout and was silently rejected by pcode.
+ * ------------------------------------------------------------------------- */
 static u32 EncodeNegativeOffsetMv(u32 mv)
 {
-    u32 steps, rounded, ticks;
-    if (mv < 20U) return 0U;
-    if (mv > 110U) mv = 110U;
-    steps = mv / 5U;
-    rounded = steps * 5U;
-    ticks = rounded * 32U + 32U;
-    if (rounded >= 45U) ticks += 32U;
-    if (rounded >= 85U) ticks += 32U;
-    return ((u32)(-(int)ticks)) << 16;
+    u32 units, field;
+    if (mv < 5U || mv > 110U) return 0U;
+    units = (mv * 1024U + 500U) / 1000U;      /* 60 mV -> 61 */
+    if (units == 0U || units > 1023U) return 0U;
+    field = (0x800U - units) & 0x7FFU;
+    return field << 21;
 }
 
 static int IsUnlockedHaswellEp(u32 *cpuidOut, u64 *ucodeOut)
@@ -254,19 +300,102 @@ static int IsUnlockedHaswellEp(u32 *cpuidOut, u64 *ucodeOut)
     return ((ucode >> 32) == 0ULL) ? 1 : 0;
 }
 
-static void WriteOcMailboxOffset(u32 plane, u32 encodedOffset)
-{
-    u64 readCmd  = 0x8000000100000000ULL | ((u64)(plane & 0xFFU) << 40);
-    u64 writeCmd = 0x8000001100000000ULL | ((u64)(plane & 0xFFU) << 40);
-    u64 resp;
-    u32 low;
+/* ---------------------------------------------------------------------------
+ * MSR 0x150 OC mailbox.
+ *
+ * Pcode answers on the SAME MSR: the command dword travels in [63:32] and the
+ * reply lands in [63:32] with
+ *     [39:32] = DL status byte   (0 = supported / accepted)
+ *     [31:21] = 11-bit 1/1024 V voltage-offset field
+ *     [20:0]  = DATA payload that must be preserved across a read-modify-write
+ * while bit 63 of the physical MSR value is RUN_BUSY and must be polled to 0
+ * both before the command is issued and before the reply is read.
+ *
+ * Probe commands (MOD_SPEC v4):
+ *     domain 0 (IA)  -> 0x80000010
+ *     domain 2 (CLR) -> 0x80000210
+ *     domain 3 (SA)  -> 0x80000310
+ * Write commands append 1:
+ *     0x80000011 / 0x80000211 / 0x80000311
+ * ------------------------------------------------------------------------- */
+#define OC_MBX_READ(domain)  (0x80000010U | ((u32)(domain) << 8))
+#define OC_MBX_WRITE(domain) (0x80000011U | ((u32)(domain) << 8))
 
-    if (encodedOffset == 0U) return;
-    __writemsr(0x150UL, readCmd);
+static int WaitRunBusy(void)
+{
+    u32 spins;
+    for (spins = 0; spins < 1000000U; spins++) {
+        if ((__readmsr(0x150UL) & (1ULL << 63)) == 0ULL) return 1;
+        _mm_pause();
+    }
+    return 0;
+}
+
+/* Returns 1 when pcode accepted the offset for this domain. */
+static int WriteOcMailboxOffset(u32 domain, u32 encodedOffset)
+{
+    u64 cmd, resp;
+    u32 low, i;
+
+    if (encodedOffset == 0U) return 0;
+
+    /* Probe: a non-zero DL byte means "domain absent / not fuse-supported". */
+    cmd = ((u64)OC_MBX_READ(domain)) << 32;
+    if (!WaitRunBusy()) return 0;
+    __writemsr(0x150UL, cmd);
+    if (!WaitRunBusy()) return 0;
     resp = __readmsr(0x150UL);
-    if (((resp >> 32) & 0xFFULL) != 0ULL) return;
-    low = ((u32)(resp & 0xFFULL)) | encodedOffset;
-    __writemsr(0x150UL, writeCmd | (u64)low);
+    if (((resp >> 32) & 0xFFULL) != 0ULL) return 0;
+
+    /* Read-modify-write: keep the low 21 DATA bits, OR in our offset field. */
+    low = (u32)(resp & 0x1FFFFFULL) | encodedOffset;
+    cmd = ((u64)OC_MBX_WRITE(domain)) << 32 | (u64)low;
+    for (i = 0; i < 3U; i++) {
+        if (!WaitRunBusy()) return 0;
+        __writemsr(0x150UL, cmd);
+        if (!WaitRunBusy()) return 0;
+        resp = __readmsr(0x150UL);
+        if (((resp >> 32) & 0xFFULL) == 0ULL) return 1;
+        cmd = ((u64)OC_MBX_WRITE(domain)) << 32 |
+              (u64)((u32)(resp & 0x1FFFFFULL) | encodedOffset);
+    }
+    return 0;
+}
+
+/* ------------------------------------------------------- PCU CSR mirror ----
+ * Socket-local PCU power-limit registers, encoded exactly like MSR 0x610
+ * PL1[14:0] / PL2[46:32] (1/2^(MSR606[3:0]) watt):
+ *     CSR 0x0A0040E8 : [31:16] preserved, [15] = PL1 enable, [14:0] = PL1
+ *     CSR 0x0A0040EC : [30:16] preserved, [31] = LOCK (NEVER set here),
+ *                      [15] = PL2 enable, [14:0] = PL2
+ *
+ * BSP THREAD ONLY.  LocateProtocol/Read/Write are BootServices calls and must
+ * never be issued from an AP (ApplyMsrOnAp).  Returns 1 when the pair was
+ * written, 0 when the protocol is absent or 0x0A0040EC[31] is already set.
+ * ------------------------------------------------------------------------- */
+static int ApplyCsrRaplOnSocket(boot_services_t *bs, u8 socId, u32 pl1Raw, u32 pl2Raw,
+                                u32 *ecOut, u32 *e8Out)
+{
+    EFI_CPU_CSR_ACCESS_PROTOCOL *csr = 0;
+    u32 ec, e8;
+
+    if (bs == 0 || bs->LocateProtocol == 0) return 0;
+    if (pl1Raw == 0U && pl2Raw == 0U) return 0;
+    if (bs->LocateProtocol(&gCpuCsrGuid, 0, (void **)&csr) != EFI_SUCCESS || csr == 0) return 0;
+    if (csr->ReadCpuCsr == 0 || csr->WriteCpuCsr == 0) return 0;
+
+    ec = csr->ReadCpuCsr(socId, 0, 0x0A0040ECU);
+    if (ecOut) *ecOut = ec;
+    if ((ec & 0x80000000U) != 0U) return 0;          /* PCU locked: leave as is */
+
+    e8 = csr->ReadCpuCsr(socId, 0, 0x0A0040E8U);
+    if (e8Out) *e8Out = e8;
+    csr->WriteCpuCsr(socId, 0, 0x0A0040E8U,
+                     (e8 & 0xFFFF0000U) | (1U << 15) | (pl1Raw & 0x7FFFU));
+    /* bit31 of 0x0A0040EC must stay clear so the limit remains writable. */
+    csr->WriteCpuCsr(socId, 0, 0x0A0040ECU,
+                     (ec & 0x7FFF0000U) | (1U << 15) | (pl2Raw & 0x7FFFU));
+    return 1;
 }
 
 static void EFIAPI ApplyMsrOnAp(void *ctx)
@@ -279,8 +408,12 @@ static void EFIAPI ApplyMsrOnAp(void *ctx)
     p->Ap1AdBefore = __readmsr(0x1ADUL);
     p->Ap194Before = __readmsr(0x194UL);
 
-    WriteOcMailboxOffset(0U, p->CoreOffsetEncoded);
-    WriteOcMailboxOffset(2U, p->ClrOffsetEncoded);
+    /* Voltage offsets must be pushed through the OC mailbox BEFORE the turbo
+     * ratio / power-limit writes; pcode latches the FIVR trim on the mailbox
+     * write and ignores it once PKG_POWER_LIMIT has been re-programmed. */
+    WriteOcMailboxOffset(OC_DOMAIN_IA,  p->CoreOffsetEncoded);
+    WriteOcMailboxOffset(OC_DOMAIN_CLR, p->ClrOffsetEncoded);
+    WriteOcMailboxOffset(OC_DOMAIN_SA,  p->SaOffsetEncoded);   /* probe 0x80000310 first */
 
     if (p->ApplyTurboAndLimits && IsUnlockedHaswellEp(&cpuid, &ucode)) {
         cur194 = p->Ap194Before;
@@ -342,7 +475,7 @@ static void SnapshotPackageMsrsFromBsp(msr_payload_t *p)
 }
 
 static int ReadSetupOffsets(runtime_services_t *rt, boot_services_t *bs,
-                            u32 *coreEncOut, u32 *clrEncOut)
+                            u32 *coreEncOut, u32 *clrEncOut, u32 *saEncOut)
 {
     u16 varName[11];
     u8 *buf = 0;
@@ -353,6 +486,7 @@ static int ReadSetupOffsets(runtime_services_t *rt, boot_services_t *bs,
 
     *coreEncOut = 0U;
     *clrEncOut  = 0U;
+    *saEncOut   = 0U;
     if (rt == 0 || rt->GetVariable == 0) return 0;
 
     varName[0] = L'I'; varName[1] = L'n'; varName[2] = L't'; varName[3] = L'e';
@@ -369,6 +503,8 @@ static int ReadSetupOffsets(runtime_services_t *rt, boot_services_t *bs,
         u8  coreNeg = buf[OFF_CORE_VOLT_NEG];
         u16 clrMv   = *(u16 *)(buf + OFF_CLR_VOLT_MV);
         u8  clrNeg  = buf[OFF_CLR_VOLT_NEG];
+        u16 saMv    = *(u16 *)(buf + OFF_SA_VOLT_MV);
+        u8  saNeg   = buf[OFF_SA_VOLT_NEG];
 
         ocEnabled = 1;
         if (coreMv != 0U && coreNeg == 1U) {
@@ -376,6 +512,9 @@ static int ReadSetupOffsets(runtime_services_t *rt, boot_services_t *bs,
         }
         if (clrMv != 0U && clrNeg == 1U) {
             *clrEncOut = EncodeNegativeOffsetMv((u32)clrMv);
+        }
+        if (saMv != 0U && saNeg == 1U) {
+            *saEncOut = EncodeNegativeOffsetMv((u32)saMv);
         }
     }
 
@@ -385,7 +524,7 @@ static int ReadSetupOffsets(runtime_services_t *rt, boot_services_t *bs,
 
 static void WriteDiag(runtime_services_t *rt, u8 value)
 {
-    u16 name[8];
+    u16 name[9];
     if (rt == 0 || rt->SetVariable == 0) return;
     name[0] = L'J'; name[1] = L'8'; name[2] = L'd'; name[3] = L'3';
     name[4] = L'D'; name[5] = L'i'; name[6] = L'g'; name[7] = 0;
@@ -394,7 +533,7 @@ static void WriteDiag(runtime_services_t *rt, u8 value)
 
 static void WriteDiagLog(runtime_services_t *rt, const diag_log_t *logData)
 {
-    u16 name[8];
+    u16 name[9];
     if (rt == 0 || rt->SetVariable == 0 || logData == 0) return;
     name[0] = L'J'; name[1] = L'8'; name[2] = L'd'; name[3] = L'3';
     name[4] = L'L'; name[5] = L'o'; name[6] = L'g'; name[7] = 0;
@@ -494,6 +633,7 @@ static int RunSync(system_table_t *st, u8 phase)
 
     payload.CoreOffsetEncoded = 0U;
     payload.ClrOffsetEncoded  = 0U;
+    payload.SaOffsetEncoded   = 0U;
     payload.ApCpuid           = 0U;
     payload.Ap194Before       = 0ULL;
     payload.Ap194After        = 0ULL;
@@ -503,7 +643,8 @@ static int RunSync(system_table_t *st, u8 phase)
     payload.Ap8B              = 0ULL;
 
     if (!ReadSetupOffsets(st->RuntimeServices, bs,
-                          &payload.CoreOffsetEncoded, &payload.ClrOffsetEncoded)) {
+                          &payload.CoreOffsetEncoded, &payload.ClrOffsetEncoded,
+                          &payload.SaOffsetEncoded)) {
         gDiagLog.Diag = 0x04;
         WriteDiag(st->RuntimeServices, 0x04);
         WriteDiagLog(st->RuntimeServices, &gDiagLog);
@@ -512,17 +653,34 @@ static int RunSync(system_table_t *st, u8 phase)
 
     SnapshotPackageMsrsFromBsp(&payload);
     gDiagLog.CoreEnc = payload.CoreOffsetEncoded;
+    gDiagLog.ClrEnc  = payload.ClrOffsetEncoded;
+    gDiagLog.SaEnc   = payload.SaOffsetEncoded;
     gDiagLog.Bsp1Ad  = payload.Msr1AD;
     gDiagLog.Bsp610  = payload.Msr610;
     gDiagLog.Bsp194  = payload.Msr194;
 
     if (!payload.ApplyTurboAndLimits &&
         payload.CoreOffsetEncoded == 0U &&
-        payload.ClrOffsetEncoded == 0U) {
+        payload.ClrOffsetEncoded == 0U &&
+        payload.SaOffsetEncoded == 0U) {
         gDiagLog.Diag = 0x05;
         WriteDiag(st->RuntimeServices, 0x05);
         WriteDiagLog(st->RuntimeServices, &gDiagLog);
         return 1;
+    }
+
+    /* ---- Socket 1 PCU CSR mirror (BSP thread, before the AP dispatch) ----
+     * A second package is guaranteed here: the loop above already returned
+     * early when every processor reported the BSP's package id.  The PL1/PL2
+     * words are taken straight out of the already-programmed MSR 0x610 image,
+     * so both sockets carry bit-identical encodings. */
+    if (payload.ApplyTurboAndLimits) {
+        u32 pl1Raw = (u32)(payload.Msr610 & 0x7FFFU);
+        u32 pl2Raw = (u32)((payload.Msr610 >> 32) & 0x7FFFU);
+        gDiagLog.CsrEcSocket1 = 0U;
+        gDiagLog.CsrE8Socket1 = 0U;
+        gDiagLog.CsrAppliedS1 = (u32)ApplyCsrRaplOnSocket(
+            bs, 1U, pl1Raw, pl2Raw, &gDiagLog.CsrEcSocket1, &gDiagLog.CsrE8Socket1);
     }
 
     for (i = 0; i < total; i++) {

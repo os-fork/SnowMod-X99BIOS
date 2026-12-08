@@ -6,13 +6,13 @@
 >
 > **快速入口**：[📦 下载一键刷写套件 (`X99-8D3-2.5G-flash-kit.zip`)](https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-8D3-2.5G/X99-8D3-2.5G-flash-kit.zip)
 
-基于精粤官方 **X99-8D3/2.5G（`J9984301`）** 原厂 16 MB 固件 [`bak/J9984301.bin`](bak/J9984301.bin) 深度定制的开箱即用双语全动态鸡血 BIOS。刷入后无需外挂 EFI 驱动，直接在 BIOS 中文菜单里就能调节两颗 CPU 的核心与缓存独立负压降压，并自带原生 Resizable BAR。
+基于精粤官方 **X99-8D3/2.5G（`J9984301`）** 原厂 16 MB 固件 [`bak/J9984301.bin`](bak/J9984301.bin) 深度定制的开箱即用双语全动态鸡血 BIOS。刷入后无需外挂 EFI 驱动，直接在 BIOS 中文菜单里就能调节两颗 CPU 的核心、缓存与系统代理（IA/CLR/SA）三路独立负压降压，并自带原生 Resizable BAR。
 
 ---
 
 ## ✨ 刷完能带来什么？
 
-- **双路全核鸡血 + IA / CLR 两路独立降压**：内置 `A134C001` 主驱动与专属双路伴随驱动 [`src/J8d3MpAll.efi`](src/J8d3MpAll.efi)，自动把两颗 CPU（Socket 0 与 Socket 1）的倍频墙、功耗墙以及 **IA（核心）/ CLR（环形总线/缓存）** 独立负压（`20` 至 `110 mV`）同步一致，告别外挂 EFI。
+- **双路全核鸡血 + IA / CLR / SA 三路独立降压**：内置 `A134C001` v5 主驱动与专属双路伴随驱动 [`src/J8d3MpAll.efi`](src/J8d3MpAll.efi)（保留原厂未改动的 `PpmInitialize`），自动把两颗 CPU（Socket 0 与 Socket 1）的倍频墙、功耗墙（含双路 PCU CSR `0x0A0040E8/EC`）以及 **IA（核心）/ CLR（环形总线/缓存）/ SA（非核心/系统代理）** 独立负压（`5` 至 `110 mV`）同步一致，告别外挂 EFI。
 - **全中文/双语界面，清晰 0 缺字**：完整汉化菜单并嵌入 SimSun 16px 点阵字库，保留精粤双路专有风扇、双 2.5G 网卡与电源唤醒控制，所有提示文字 0 缺字显示。
 - **原生 Resizable BAR 开箱即用（免工具）**：主板原厂 `PciBus` 已原生支持 Resizable BAR，本版默认启用 `Above 4G` 与 `Re-Size BAR Support` 并关闭 `CSM`，清 CMOS 后自动生效，**不需要再运行 `ReBarState.exe`**。
 - **解锁隐藏菜单 + 降压防冻屏调优**：解锁被原厂隐藏的超频设置、内存页面策略/训练和 XE 倍频限制；默认设为封装 `C2` 状态并关闭 `C3/C6`，降低大幅降压后轻载待机掉压重启或冻屏的概率。
@@ -44,8 +44,9 @@
 | BIOS 菜单路径 | 本版默认值 | 通俗说明与推荐调节范围 |
 | :--- | :--- | :--- |
 | `OverClocking Feature`（超频功能总开关） | **Enabled（启用）** | `A134C001` 与双路 `J8d3MpAll` 总开关；排障时设为 `Disabled` 即可一键关闭鸡血与调压 |
-| `Core Voltage Offset`（核心电压偏移） | `0`（`-` 符号） | 建议从 `40`~`50`（即 `-40` 至 `-50 mV`）起步烤机，体质好可探至 `-20` 至 `-110 mV` |
+| `Core Voltage Offset`（核心电压偏移） | `0`（`-` 符号） | 建议从 `40`~`50`（即 `-40` 至 `-50 mV`）起步烤机，体质好可探至 `-5` 至 `-110 mV` |
 | `CLR Voltage Offset`（环形总线/缓存电压偏移） | `0`（`-` 符号） | 控制三级缓存与环形总线电压，建议 `-30`~`-45 mV`，避免过低引起 WHEA 报错 |
+| `Uncore / SA Voltage Offset`（非核心/系统代理电压偏移） | `0`（`-` 符号） | 建议 `0`~`-30 mV`（`5–110 mV`），运行前自动探测 `0x80000310`，若步进屏蔽则安全跳过 |
 | `Package C State limit`（封装 C 状态限制） | **C2 state** | 兼顾待机节能与双路降压满载切换稳定性 |
 | `CPU C3 / C6 report` | **Disabled（禁用）** | 防止深度休眠掉压导致双路平台轻载重启或冻屏 |
 | `Above 4G Decoding` / `Re-Size BAR Support` | **Enabled（启用）** | 原生 `PciBus` 支持大显存显卡与 ReBAR，开箱生效 |
@@ -85,9 +86,9 @@
 <details>
 <summary>⚙️ 点击展开：底层架构与魔改技术详情</summary>
 
-1. **双路全核睿频解锁 + 独立负压降压（`A134C001` + `J8d3MpAll`）**
-   - 移植并重编译偏移适配 `J9984301`（`IntelSetup` 长度 `0x17C5`，`OverClocking Feature` 偏移 `0x1619`，Core 偏移 `0x163F`/`0x1641`，CLR 偏移 `0x167A`/`0x167C`）的超频解锁驱动 `A134C001` 与双路 Socket 1 同步伴随驱动 [`src/J8d3MpAll.efi`](src/J8d3MpAll.efi)（详见 [`src/README.md`](src/README.md)）。
-   - 在主板固件使用的 `EFI_MP_SERVICES_PROTOCOL` GUID `{3FDDA605-A76E-4F46-AD29-12F4531B3D08}`（兼容回退 `…3C08`）上同步双路 Socket 0 / Socket 1 的 MSR `0x610`（PL1/PL2）、`0x1AD..0x1AF`（倍频墙）、`0x620`（Ring 倍频）、`0x194` 与 Core/CLR OC Mailbox 负压设置（`20` 至 `110 mV`）。
+1. **双路全核睿频解锁 + 三路独立负压降压（`A134C001` v5 + `J8d3MpAll` v5）**
+   - 移植并重编译偏移适配 `J9984301`（`IntelSetup` 长度 `0x17C5`，`OverClocking Feature` 偏移 `0x1619`，`PL1/PL2` 偏移 `0x13B0/0x13B7`，Core 偏移 `0x163F`/`0x1641`，CLR 偏移 `0x167A`/`0x167C`，SA 偏移 `0x167F`/`0x1681`）的超频解锁驱动 `A134C001` v5 与双路 Socket 1 同步伴随驱动 [`src/J8d3MpAll.efi`](src/J8d3MpAll.efi)（详见 [`src/README.md`](src/README.md)，完整保留原厂未改动的 `PpmInitialize`）。
+   - 在主板固件使用的 `EFI_MP_SERVICES_PROTOCOL` GUID `{3FDDA605-A76E-4F46-AD29-12F4531B3D08}`（兼容回退 `…3C08`）上同步双路 Socket 0 / Socket 1 的 MSR `0x610`（PL1/PL2）、双路 PCU CSR `0x0A0040E8/EC`、`0x1AD..0x1AF`（倍频墙）、`0x620`（Ring 倍频）、`0x194` 与 Core/CLR/SA OC Mailbox 负压设置（`5` 至 `110 mV`，Domain 3 先以 `0x80000310` 探测）。
    - **已移除 `0x000306F2`（Haswell-EP）微码并同步更新 FIT 表**（保留 `0x406F1 rev 0x0B00002E`、`0x406F0`、`0x306F1`、`0x306F0`）；Windows 11 用户若需屏蔽系统热加载微码可配合 [`WIN11_MCUPDATE_TOGGLE.bat`](WIN11_MCUPDATE_TOGGLE.bat)。
    - 诊断 EFI 变量：`J8d3Dig` / `J8d3Log`（GUID `{425CA10D-E3B7-0A4F-9C3D-5E7A1B2C4D6E}`）。
 2. **原生 Resizable BAR + 纯 UEFI 开箱即用（免工具）**
@@ -128,10 +129,10 @@ Jingyue-X99-8D3-2.5G/
 
 | 文件 | 大小（字节） | MD5 | SHA-256 | 说明 |
 | :--- | ---: | :--- | :--- | :--- |
-| [`8D3ZH.ROM`](8D3ZH.ROM) | `16,777,216` | `6d8a5b1af3d538c47c618f2ae7623bbc` | `ee031e75213196b027058d9ca62ae0e443d214f6e52dca3bfd7a644a7c62b600` | 完整 16 MB 魔改镜像（编程器 / DOS 全片刷写） |
-| [`8D3ZH_DEF.ROM`](8D3ZH_DEF.ROM) | `16,777,216` | `eb501da74b696d050ef00f545ce329d1` | `dd7ee530462bb6fbe9b12f7ba3bd4335bea5802ba23532fc28e6803e4a354485` | 原版默认版 16MB 完整镜像（前 8MB 原厂 IFD/ME，保持原厂默认设置，老显卡兼容） |
-| [`8D3ZH_8M.bin`](8D3ZH_8M.bin) | `8,388,608` | `215e8ca80ab742e8b5b9608622db852e` | `1244fda4b80221f948d7246981ba08cd424a7b820383dbf9da24554d94508a69` | 后 8 MB 纯 BIOS 区域镜像（Windows 下推荐 `-bios`） |
-| [`8D3ZH_DEF_8M.bin`](8D3ZH_DEF_8M.bin) | `8,388,608` | `7b863fef1bbaa5b32d3e3a3099306d29` | `5e1986f60bc1bb4d6a343e9efdcc6ad18b9c9001947f6998aefd3c8172cbfc48` | 原版默认版 8MB 纯 BIOS 区（保持原厂默认设置，老显卡/无 GOP 兼容） |
+| [`8D3ZH.ROM`](8D3ZH.ROM) | `16,777,216` | `6c4e9ea3491e7395dce9dbe95f83d43f` | `330ad4fc78798a26f13cdfac54b72612af66136ae34a89411462333e3bcac887` | 完整 16 MB 魔改镜像（编程器 / DOS 全片刷写） |
+| [`8D3ZH_DEF.ROM`](8D3ZH_DEF.ROM) | `16,777,216` | `0c2bbfef89d6c0b7e47dd1b54344b8db` | `575c00985087cf20ebb780d2f754f2b9fb5fd817764fa201d9b9b5529299b2dd` | 原版默认版 16MB 完整镜像（前 8MB 原厂 IFD/ME，保持原厂默认设置，老显卡兼容） |
+| [`8D3ZH_8M.bin`](8D3ZH_8M.bin) | `8,388,608` | `d3bd63b948bc60a2068d07bd40df1e81` | `65222887c877d046725028383e360fb7788c255fb2612e9f1a4f362ea59474bf` | 后 8 MB 纯 BIOS 区域镜像（Windows 下推荐 `-bios`） |
+| [`8D3ZH_DEF_8M.bin`](8D3ZH_DEF_8M.bin) | `8,388,608` | `347ced2fadc9edbc483083cc4e56483e` | `2adbef0e919482c62f7a6baa4a5ac789f1d93b47abadb8f5ae8003bdf8117a13` | 原版默认版 8MB 纯 BIOS 区（保持原厂默认设置，老显卡/无 GOP 兼容） |
 | [`bak/J9984301.bin`](bak/J9984301.bin) | `16,777,216` | `e824f4e33f5718364b96df0311179707` | `8ec1eb8f3868b6058e61ad06cf05fde2f40a7adde92aa0b84d4a8757d8f5a07e` | 精粤原厂 `J9984301`（2024-09-20）备份镜像 |
 | [`src/J8d3MpAll.efi`](src/J8d3MpAll.efi) | `6,656` | `ef47a028c8ddaa62dfd982e475455942` | `efb76ad3972445cf3082ebe0f127dc9a1c94beb8623c84e407149b51bc9e955e` | 双路 Socket 1 同步驱动（PE 校验和 `0x0000708D`） |
 

@@ -25,6 +25,7 @@
 > 2. **刷写时请在 `[1]` 甜点默认版 与 `[2]` 原版默认版（`_DEF`）之间选对版本**：
 >    - **`[1]` 甜点默认版**（`AD3ZH_8M.bin` / `AD3ZH.ROM`，绝大多数用户首选）：默认开启鸡血总开关、C2 封装限制（关 C3/C6）、纯 UEFI（关 CSM）与原生 ReBAR（通过 `Above 4G` 开启），适合近十年支持 UEFI GOP 的主流显卡。
 >    - **`[2]` 原版默认版**（`AD3ZH_DEF_8M.bin` / `AD3ZH_DEF.ROM`，老显卡/无 GOP 亮机卡专用）：完整保留全部魔改功能，但恢复原厂默认设置（**默认开启 CSM、关闭 Above 4G/ReBAR**），避免老显卡刷完黑屏。
+>    - **`[3]` 可选 `v5` 试验版（`AD3ZH_V5_8M.bin` / `AD3ZH_V5.ROM`，⚠️ v5 暂未实机测试）**：在主版基础上升级 `A134C001` v5（支持 IA / CLR / SA 三路 `[-]` 负压 `5–110 mV` + IFR PL1/PL2 & PCU CSR `0x0A0040E8/EC` 同步，完整保留原厂 `PpmInitialize`）；默认稳妥推荐仍为社区已实测的 `[1]` 主版。
 > 3. **强烈建议优先仅刷 8MB BIOS 区**：请优先使用 [`FLASH_WINDOWS_AD3_BIOS_ONLY.bat`](FLASH_WINDOWS_AD3_BIOS_ONLY.bat)（仅刷后 8MB BIOS 区，不动原厂 IFD/ME，自带硬件预检、备份与回读校验），最安全也最方便回退；如确需写入完整 16MB 镜像再使用 [`FLASH_WINDOWS_AD3_FULL.bat`](FLASH_WINDOWS_AD3_FULL.bat)。
 
 ---
@@ -135,6 +136,8 @@ Huananzhi-X99-AD3/
 ├─ AD3ZH_DEF_8M.bin                  # 原版默认版 8MB BIOS 区（保持原厂默认，老显卡兼容）
 ├─ AD3ZH.ROM                         # 16MB 完整镜像（原厂 IFD/ME + 魔改 BIOS 区）
 ├─ AD3ZH_DEF.ROM                     # 原版默认版 16MB 完整镜像（保持原厂默认，老显卡兼容）
+├─ AD3ZH_V5_8M.bin                   # 可选 v5 试验版 8MB（IA/CLR/SA 三路负压 + PCU CSR，⚠️ 暂未实机测试）
+├─ AD3ZH_V5.ROM                      # 可选 v5 试验版 16MB（IA/CLR/SA 三路负压 + PCU CSR，⚠️ 暂未实机测试）
 ├─ FLASH_WINDOWS_AD3_BIOS_ONLY.bat   # Windows 首选：提权 + 备份 + 仅刷 8MB BIOS 区 + 回读校验
 ├─ FLASH_WINDOWS_AD3_FULL.bat        # Windows 备用：提权 + 备份 + 16MB 整片刷写
 ├─ X_AD3.bat / X_AD3_NOBACKUP.bat    # DOS：16MB 整片刷写脚本
@@ -151,6 +154,8 @@ Huananzhi-X99-AD3/
 | **`AD3ZH_DEF_8M.bin`** | `8,388,608` | 原版默认版 8MB 纯 BIOS 区（保持原厂默认设置，老显卡/无 GOP 兼容） | `a2aeeb4c1984a5993918d7a3a64f5977` | `2d142192b8f15e6068dc20ef93c72b2bc53f6e352dcd171998edf9c521cd8766` |
 | **`AD3ZH.ROM`** | `16,777,216` | 魔改 16MB 完整镜像（前 8MB IFD/ME 与原厂逐字节一致） | `8022d35f60da092227d8cd3c9e33fea5` | `6a7790680cc7a599a32599ba9473a838c2dbd02f835f0a719055a2d76fd601b9` |
 | **`AD3ZH_DEF.ROM`** | `16,777,216` | 原版默认版 16MB 完整镜像（前 8MB 原厂 IFD/ME，保持原厂默认设置，老显卡兼容） | `8233665680db32f7b760344afede7350` | `e1040f892428e322b34ac36fa7c17b2aeadda0dea72a98bf07de97b53a1e0ef1` |
+| **`AD3ZH_V5_8M.bin`** | `8,388,608` | **可选 `v5` 试验版（⚠️ 暂未实机测试）**：升级 `A134C001` v5（IA/CLR/SA 三路 `5–110 mV` + PCU CSR） | `831c5654b7ebb4b64544d3fe1f4fbd90` | `93371461d1718b832235d76a6550d44dbd22ab4fdbf8add25f720fc6b3a0ef26` |
+| **`AD3ZH_V5.ROM`** | `16,777,216` | **可选 `v5` 试验版（⚠️ 暂未实机测试）**：16MB 完整镜像（同上，前 8MB 原厂 IFD/ME） | `e9fabca23ff980520c261758c6bf5464` | `5868d3c3705e68cf45f903c1bf84a9fb392114ebed088e755c63a9de7926ea34` |
 | [`bak/AD3V44.bin`](bak/AD3V44.bin) | `16,777,216` | 官方原厂 16MB 底包（`X9AD3008`，2023-03-01） | `be755fc9775ca79f8f4ce800417c08f2` | `7df684454181f8fa439e59be0a57c95dc10f0fa78922988997c772cbab395fe6` |
 
 </details>

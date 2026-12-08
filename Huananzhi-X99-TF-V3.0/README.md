@@ -25,6 +25,7 @@
 > 2. **刷写时请在 `[1]` 甜点默认版 与 `[2]` 原版默认版（`_DEF`）之间选对版本**：
 >    - **`[1]` 甜点默认版**（`TFZH_8M.bin` / `TFZH.ROM`，绝大多数用户首选）：默认开启鸡血总开关、C2 封装限制（关 C6）、纯 UEFI（关 CSM）与 `Above 4G`，适合近十年支持 UEFI GOP 的主流显卡。
 >    - **`[2]` 原版默认版**（`TFZH_DEF_8M.bin` / `TFZH_DEF.ROM`，老显卡/无 GOP 亮机卡专用）：完整保留全部魔改功能，但恢复原厂默认设置（**默认开启 CSM、关闭 Above 4G/ReBAR**），避免老显卡刷完黑屏。
+>    - **`[3]` 可选 `v5` 试验版（`TFZH_V5_8M.bin` / `TFZH_V5.ROM`，⚠️ v5 暂未实机测试）**：在主版基础上升级 `A134C001` v5（支持 IA / CLR / SA 三路 `[-]` 负压 `5–110 mV` + IFR PL1/PL2 & PCU CSR `0x0A0040E8/EC` 同步，完整保留原厂 `PpmInitialize`）；默认稳妥推荐仍为已实机验证的 `[1]` 主版。
 > 3. **优先使用仅刷 8MB BIOS 区脚本**：强烈建议优先运行 [`FLASH_WINDOWS_BIOS_ONLY.bat`](FLASH_WINDOWS_BIOS_ONLY.bat)（仅刷后 8MB BIOS 区并备份 `BACKUP_BIOS.BIN`）；若确定需要 16MB 整片写入（如遇到某些原厂配置同步需求，且无 ME 锁），可使用 [`FLASH_WINDOWS.bat`](FLASH_WINDOWS.bat)（会备份为 `BACKUP.BIN`）。遇到 ME 锁报错时请直接改用 8MB BIOS-only 脚本。
 
 ---
@@ -147,6 +148,8 @@ flash_kit/
 ├─ TFZH_DEF.ROM                  # 原版默认版 16MB 完整镜像（保持原厂默认，老显卡兼容）
 ├─ TFZH_8M.bin                   # 对应 8MB BIOS 区镜像（供 -bios 区单独刷写）
 ├─ TFZH_DEF_8M.bin               # 原版默认版 8MB BIOS 区（保持原厂默认，老显卡兼容）
+├─ TFZH_V5.ROM                   # 可选 v5 试验版 16MB（IA/CLR/SA 三路负压 + PCU CSR，⚠️ 暂未实机测试）
+├─ TFZH_V5_8M.bin                # 可选 v5 试验版 8MB（IA/CLR/SA 三路负压 + PCU CSR，⚠️ 暂未实机测试）
 ├─ WIN11_MCUPDATE_TOGGLE.bat     # Windows 11 24H2/25H2 安全微码旁路一键开关（双击自动提权）
 ├─ ReBarState.exe                # ReBAR 启用工具（Windows 管理员运行）
 ├─ FLASH_WINDOWS.bat             # Windows：自动提权 + 备份 BACKUP.BIN + 16MB 整片刷写
@@ -167,6 +170,8 @@ flash_kit/
 | **`TFZH_DEF.ROM`** | 16,777,216 | `b122e94da151dda88cccb36138896625` |
 | **`TFZH_8M.bin`** | 8,388,608 | `41538dc7688430985ce194a15798979b` |
 | **`TFZH_DEF_8M.bin`** | 8,388,608 | `414330df1fd92a5550525612ff50ff86` |
+| **`TFZH_V5.ROM`** | 16,777,216 | `778fb330fc6521f78b9963f69a43149f` |
+| **`TFZH_V5_8M.bin`** | 8,388,608 | `3622b780a8fec433f8d752ad30687863` |
 | `bak/TFV30JX.bin` | 16,777,216 | `e874c4531a47c5202b715ea670d763e2` |
 | `bak/TFV30JX_ZH-BILINGUAL-TURBO-VOLT-CLR-REBAR-CSMOFF-4GON-C2-C6OFF.rom` | 16,777,216 | `20a7af3eff4775b64788c8e448e4d8a0` |
 
@@ -174,5 +179,7 @@ flash_kit/
 * `TFZH_8M.bin` SHA-256：`fe3958f0aab7b977b05c35952c0d8016bebbfff7f348b67c647011c30ceca3d0`
 * `TFZH_DEF_8M.bin` SHA-256：`9bc4dab23f2e1a19c7e2e3db4c64ca9e756ddf20496e9fd8bed8322e14567166`
 * `TFZH_DEF.ROM` SHA-256：`7a12a60b462d047b577bee9254fed49a42d6400cdd1e8496895cf618026722c7`
+* `TFZH_V5.ROM` SHA-256：`053101c0a3f5f3c7b0d67e4fba95c200cc68f19c8a6b3cc39722b2ecd57622a4`（⚠️ v5 试验版，暂未实机测试）
+* `TFZH_V5_8M.bin` SHA-256：`948e1f4181fb4712b32ceab0966be12a5e6ff75ee96866ed4b1843dbe36150eb`（⚠️ v5 试验版，暂未实机测试）
 
 </details>

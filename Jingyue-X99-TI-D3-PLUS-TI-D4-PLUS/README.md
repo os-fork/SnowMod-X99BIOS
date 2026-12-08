@@ -28,7 +28,8 @@
 
 > [!CAUTION]
 > 1. **核对主板型号与硬件规格**：本套件适用 **精粤 X99-TI D3 PLUS**（单路 LGA2011-3 DDR3，16 MB SPI Flash，底包 `J99TI302`），并兼容 **精粤 X99-TI D4 PLUS**（可直接刷入本固件正常使用，社区已实测）；切勿刷入其他型号，跨型号刷写前请务必留存原厂备份。
-> 2. **刷写脚本交互选择 `[1]` 甜点默认版 vs `[2]` 原版默认版（`_DEF`）**：运行刷写脚本时会提示选择版本——**现代支持 UEFI 的显卡请选 `[1]`（甜点默认版）**，默认关闭 CSM 并开启 Above 4G/ReBAR 与鸡血能效优化；如果您使用的是**关闭 CSM 后无法显示的老显卡 / 无 GOP 亮机卡**，请选择 **`[2]`（原版默认版 `TID3ZH_DEF_8M.bin` / `TID3ZH_DEF.ROM`）**，它会完整保留双语字库、鸡血调压、菜单解锁等全部魔改功能，但恢复原厂默认开关（默认开启 CSM、关闭 Above 4G/ReBAR）。
+>    - **现代支持 UEFI 的显卡请选 `[1]`（甜点默认版）**，默认关闭 CSM 并开启 Above 4G/ReBAR 与鸡血能效优化；如果您使用的是**关闭 CSM 后无法显示的老显卡 / 无 GOP 亮机卡**，请选择 **`[2]`（原版默认版 `TID3ZH_DEF_8M.bin` / `TID3ZH_DEF.ROM`）**，它会完整保留双语字库、鸡血调压、菜单解锁等全部魔改功能，但恢复原厂默认开关（默认开启 CSM、关闭 Above 4G/ReBAR）。
+>    - 如需尝试 SA 非核心调压，可选 **`[3]` `v5` 试验版（`TID3ZH_V5_8M.bin` / `TID3ZH_V5.ROM`，⚠️ 暂未实机测试）**：升级 `A134C001` v5（支持 IA/CLR/SA 三路 `[-]` 负压 `5–110 mV` + PCU CSR `0x0A0040E8/EC`，保留原厂 `PpmInitialize`）；默认稳妥推荐仍为社区已实测的 `[1]` 主版。
 > 3. **优先使用 8 MB 纯 BIOS 区刷写脚本（[`FLASH_WINDOWS_TID3_BIOS_ONLY.bat`](FLASH_WINDOWS_TID3_BIOS_ONLY.bat)）**：仅覆写后 8 MB BIOS 区，不动主板原厂前 8 MB IFD/ME 区域，风险最低，且自带硬件预检、自动备份与回读校验；请将目录解压到**纯英文短路径**（如 `D:\TID3\`）以管理员身份运行，刷写期间切勿断电。
 
 ---
@@ -120,6 +121,8 @@ Jingyue-X99-TI-D3-PLUS/
 ├─ TID3ZH_DEF_8M.bin                   # 原版默认版 8MB BIOS 区（保持原厂默认，老显卡兼容）
 ├─ TID3ZH.ROM                          # 16MB 完整镜像（原厂 IFD/ME + 魔改 BIOS 区）
 ├─ TID3ZH_DEF.ROM                      # 原版默认版 16MB 完整镜像（保持原厂默认，老显卡兼容）
+├─ TID3ZH_V5_8M.bin                    # 可选 v5 试验版 8MB（IA/CLR/SA 三路负压 + PCU CSR，⚠️ 暂未实机测试）
+├─ TID3ZH_V5.ROM                       # 可选 v5 试验版 16MB（IA/CLR/SA 三路负压 + PCU CSR，⚠️ 暂未实机测试）
 ├─ FLASH_WINDOWS_TID3_BIOS_ONLY.bat    # Windows 首选：提权 + 备份 + 仅刷 8MB BIOS 区 + 回读校验
 ├─ FLASH_WINDOWS_TID3_FULL.bat         # Windows 备用：提权 + 备份 + 16MB 整片刷写
 ├─ X_TID3.bat / X_TID3_NOBACKUP.bat    # DOS：16MB 整片刷写脚本
@@ -136,6 +139,8 @@ Jingyue-X99-TI-D3-PLUS/
 | **`TID3ZH_DEF_8M.bin`** | `8,388,608` | 原版默认版 8MB 纯 BIOS 区（保持原厂默认设置，老显卡/无 GOP 兼容） | `54788f54ed9ed1ff65f3205490289252` | `5a18d564fc69dc4f266664f80c2cbd2bca9cf2009d2bc0c25e0ec1fb63a7332b` |
 | **`TID3ZH.ROM`** | `16,777,216` | 魔改 16MB 完整镜像（前 8MB IFD/ME 与原厂逐字节一致） | `6e46d42649d6e13d85e4ada447333b56` | `b29946ce857e90baff47f6ee0b780343e8364e3bb7989f2c97483ad7446ac927` |
 | **`TID3ZH_DEF.ROM`** | `16,777,216` | 原版默认版 16MB 完整镜像（前 8MB 原厂 IFD/ME，保持原厂默认设置，老显卡兼容） | `311de8b916c2d85db0ec44490ba382ae` | `fa4aae12cd698b7028b0e1bfa2c6e4c10833baeb8e8746c9ec8df74301ddeeba` |
+| **`TID3ZH_V5_8M.bin`** | `8,388,608` | **可选 `v5` 试验版（⚠️ 暂未实机测试）**：升级 `A134C001` v5（IA/CLR/SA 三路 `5–110 mV` + PCU CSR） | `70f286d3eeb13e851f78b68c10746787` | `84292179f37ec7a3c0d1d0382ade128dbfaaa32ced36a1e4f02f9261c6a8503e` |
+| **`TID3ZH_V5.ROM`** | `16,777,216` | **可选 `v5` 试验版（⚠️ 暂未实机测试）**：16MB 完整镜像（同上，前 8MB 原厂 IFD/ME） | `f20ee160a44835132ce101c8e31c107d` | `de613339f8cc60a5323707390e19b66721621be2ae08ef1d6e33ba97eeb848dd` |
 | [`bak/J99TI302.bin`](bak/J99TI302.bin) | `16,777,216` | 官方原厂 16MB 底包（`J99TI302`，2025-08-14） | `f6fe5d276a0d533bc4494b1c265683aa` | `ca3b97a78a903281a332311357864b1a2facd35bdb4649c156fcb9ea3e526a20` |
 
 </details>

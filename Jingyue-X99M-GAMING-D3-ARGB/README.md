@@ -6,13 +6,13 @@
 >
 > **快速入口**：[📦 下载一键刷写套件 (`X99M-GAMING-D3-ARGB-flash-kit.zip`)](https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99M-GAMING-D3-ARGB/X99M-GAMING-D3-ARGB-flash-kit.zip)
 
-基于精粤官网 **`X9MPS007` 版原厂未鸡血底包** [`bak/X9MPS007.bin`](bak/X9MPS007.bin) 深度定制的开箱即用双语全动态鸡血 BIOS。相比官方固定参数不可调的鸡血包，本版支持直接在中文菜单调节核心与缓存负压、倍频与时序，并默认启用原生 Resizable BAR。
+基于精粤官网 **`X9MPS007` 版原厂未鸡血底包** [`bak/X9MPS007.bin`](bak/X9MPS007.bin) 深度定制的开箱即用双语全动态鸡血 BIOS。相比官方固定参数不可调的鸡血包，本版支持直接在中文菜单调节核心、缓存与 SA 三路负压、倍频与时序，并默认启用原生 Resizable BAR。
 
 ---
 
 ## ✨ 刷完能带来什么？
 
-- **全动态鸡血 + IA / CLR 两路独立降压**：注入 `A134C001` 动态引擎替代官方固定不可调的 `Ser8989_DXETurboHack`，直接在菜单里分别调节 **IA（CPU 核心）** 与 **CLR（环形总线/缓存）** 独立负压（`20–110 mV`，默认 `0 mV` 起步），自动放宽功耗墙；插 E5 v4 时自动跳过倍频解锁并保留降压调节。
+- **全动态鸡血 + IA / CLR / SA 三路独立降压**：注入 `A134C001` v5 动态引擎替代官方固定不可调的 `Ser8989_DXETurboHack`（完整保留原厂未改动的 `PpmInitialize`），直接在菜单里分别调节 **IA（CPU 核心）**、**CLR（环形总线/缓存）** 与 **SA（非核心/系统代理）** 独立负压（`5–110 mV`，默认 `0 mV` 起步），并同步 IFR PL1/PL2 与 PCU CSR 功耗墙；插 E5 v4 时自动跳过倍频解锁并保留降压调节。
 - **全中文/双语界面，清晰 0 缺字**：完整汉化 `AMITSE`、`Setup` 与 `Platform` 模块，嵌入 SimSun 16px 点阵字库（0 缺字、0 空白点阵），右栏帮助首行置顶英文原名并补充实效说明。
 - **原生 Resizable BAR 开箱即用（免工具）**：主板原厂 `PciBus` 已原生内置 Resizable BAR 引擎，本版默认启用 `Above 4G Decoding` 与 `Re-Size BAR Support` 并禁用 `CSM`，清 CMOS 后直接生效，**无需运行 `ReBarState.exe`**。
 - **解锁隐藏超频菜单 + 稳定性默认调优**：解除 `超频功能总开关` 与 `至尊版 (XE) 倍频限制` 的隐藏限制（并保留原厂已开放的内存时序调节菜单）；默认启用 `C2` 封装状态、禁用 `C3/C6` 与多余 PCIe 节能，减少大幅降压轻载掉压冻屏问题。
@@ -45,9 +45,10 @@
 | :--- | :--- | :--- |
 | `超频设置 → 超频功能总开关` | `启用`（已默认） | 动态鸡血与调压总开关；排障时设为 `禁用` 可一键旁路 |
 | `处理器核心 (Core) → 核心最大超频倍频` | `0`（自动满血）或按需锁频 | `0` 自动解锁全核最高睿频；长时满载降温可按需手动限频 |
-| `处理器核心 (Core) → 核心电压偏移 / 偏移符号` | `50` ~ `65` / `[-]` | 建议从 `-50 mV` 起步烤机（`5 mV` 步进，范围 `20–110 mV`） |
+| `处理器核心 (Core) → 核心电压偏移 / 偏移符号` | `50` ~ `65` / `[-]` | 建议从 `-50 mV` 起步烤机（`5 mV` 步进，范围 `5–110 mV`） |
 | `环形总线 (CLR/Ring) → 环形总线最大倍频` | `28` / `29`（默认 `0` = 自动） | 大内存高负载下退 1~2 档可提升缓存与 IMC 稳定性 |
-| `环形总线 (CLR/Ring) → 环形总线电压偏移 / 偏移符号` | `35` ~ `45` / `[-]` | 避免缓存降压过深报 WHEA（`5 mV` 步进，范围 `20–110 mV`） |
+| `环形总线 (CLR/Ring) → 环形总线电压偏移 / 偏移符号` | `35` ~ `45` / `[-]` | 避免缓存降压过深报 WHEA（`5 mV` 步进，范围 `5–110 mV`） |
+| `非核心/系统代理 (Uncore) → 非核心 (SA) 电压偏移` | `0` ~ `30` / `[-]` | 运行前自动探测 `0x80000310`，若零售步进屏蔽则安全跳过（`5–110 mV`） |
 | `CPU C 状态控制 → 封装 C 状态限制 / C3 / C6 报告` | `C2 状态` / `禁用` / `禁用`（已默认） | 防止大幅负压下轻重负载切换瞬间掉压冻屏 |
 
 > [!WARNING]
@@ -88,10 +89,10 @@
 2. **中英双语界面 + 同源 SimSun 16px 点阵字库（0 缺字）**
    - 完整汉化 `AMITSE`（`B1DA0ADF`，165 条）、`Setup`（`899407D7`，679 条左栏 + 155 条帮助）与 `Platform`（`abbce13d`，4,310 条左栏 + 868 条帮助）三大核心交互模块，保留 `x-UEFI-AMI` 语言包逐字节原样，右栏帮助首行置顶 `[Original English Name]` 对照并在超频、调压、C-State、Above 4G、ReBAR、CSM、S3 与 ASPM 选项附 `[本固件]` 实效说明；
    - 在保留原厂 `AMITSE` 执行代码的前提下嵌入 `SimSun 16px` 1bpp `SimpleFont` 点阵字库（`103` 窄 + `811` 宽，共 `914` 字形），经校验**全固件 0 缺字、0 空白点阵、0 术语黑名单命中**。
-3. **`A134C001` 全动态菜单联动鸡血 + IA / CLR 独立负压引擎（取代官方套件固定 `Ser8989_DXETurboHack`）**
-   - 官方压缩包内附带的“鸡血BIOS”使用固定不可调的 `Ser8989_DXETurboHack`，无法通过 BIOS 菜单调节倍频或独立负压。本固件以原厂未鸡血 `X9MPS007.bin` 为基底，针对本板 `Platform` `IntelSetup` 结构体（总长 **`0x17EC`** 字节：`OverClocking Feature = 0x163F`、`Core Max OC Ratio = 0x1661`、`Core Voltage Offset = 0x1665 / Prefix = 0x1667`、`CLR Max OC Ratio = 0x169C`、`CLR Voltage Offset = 0x16A0 / Prefix = 0x16A2`、`CLR Min Ratio = 0x17C8`）注入精准匹配的 `A134C001-0001-4C34-9A00-000000000001` 动态 DXE 驱动；
-   - **总开关与独立调压**：`超频功能总开关`（`0x163F`）默认开启（设为禁用可一键跳过）；通过 `MSR 0x150` Plane 0 / Plane 2 独立下发 IA 核心与 CLR 环形总线负压（`20–110 mV`，`5 mV` 步进，默认 `0 mV` 零风险起步）；
-   - **SDM 硬件微码门控 + 功耗墙放宽**：通过 `wrmsr(0x8B,0) → cpuid(1) → rdmsr(0x8B)` 自检，仅在 `CPUID == 0x306F2` 且无微码加载时执行 Haswell-EP 全核睿频解锁（插 E5 v4 时自动跳过倍频解锁），未锁定时自动放宽默认功耗墙至 `PL1 = 220 W / PL2 = 250 W` 并最终置位 `MSR 0x194[20]` (`OC_LOCK`)。
+3. **`A134C001` v5 全动态菜单联动鸡血 + IA / CLR / SA 三路独立负压引擎（取代官方套件固定 `Ser8989_DXETurboHack`）**
+   - 官方压缩包内附带的“鸡血BIOS”使用固定不可调的 `Ser8989_DXETurboHack`，无法通过 BIOS 菜单调节倍频或独立负压。本固件以原厂未鸡血 `X9MPS007.bin` 为基底，针对本板 `Platform` `IntelSetup` 结构体（总长 **`0x17EC`** 字节：`OverClocking Feature = 0x163F`、`PL1/PL2 = 0x13D6/0x13DD`、`Core Max OC Ratio = 0x1661`、`Core Voltage Offset = 0x1665 / Prefix = 0x1667`、`CLR Max OC Ratio = 0x169C`、`CLR Voltage Offset = 0x16A0 / Prefix = 0x16A2`、`SA Voltage Offset = 0x16A5 / Prefix = 0x16A7`、`CLR Min Ratio = 0x17C8`）注入精准匹配的 `A134C001-0001-4C34-9A00-000000000001` v5 动态 DXE 驱动（完整保留原厂未改动的 `PpmInitialize`）；
+   - **总开关与三路独立调压**：`超频功能总开关`（`0x163F`）默认开启（设为禁用可一键跳过）；通过 `MSR 0x150` Plane 0 / Plane 2 / Plane 3 独立下发 IA 核心、CLR 环形总线与 SA 负压（Domain 3 先以 `0x80000310` 探测再写 `0x80000311`，`5–110 mV`，`5 mV` 步进，默认 `0 mV` 零风险起步）；
+   - **SDM 硬件微码门控 + IFR PL1/PL2 & PCU CSR 功耗墙同步**：通过 `wrmsr(0x8B,0) → cpuid(1) → rdmsr(0x8B)` 自检，仅在 `CPUID == 0x306F2` 且无微码加载时执行 Haswell-EP 全核睿频解锁（插 E5 v4 时自动跳过倍频解锁），读取 IFR PL1/PL2（`0`/未启用回退 `220 W / 250 W`）同步写入 `MSR 0x610` 与 PCU CSR `0x0A0040E8/EC`，最终置位 `MSR 0x194[20]` (`OC_LOCK`)。
 4. **解锁隐藏超频菜单（保留原厂已开放内存时序）**
    - 本板原厂 `Platform` IFR 已原生开放 `页面策略` (`Page Policy`, `0x007D`)、`内存训练` (`Memory Training`, `0x007E`) 与 `内存时序与电压手动调节` (`Memory Timings & Voltage Override`, `0x0081`)，因此保持原厂布局不变（`$SPF` 偏移零改动）；
    - 解除 Xeon E5 非 K 处理器下对 **`超频功能总开关` (`OverClocking Feature`, `0x03F0`)**（`EQ(Q=0x13FD, 0x00) → 0xFF`）与 **`至尊版 (XE) 倍频限制` (`XE Ratio Limit`, `0x0381`)**（`TRUE → FALSE`）的 `SUPPRESS_IF` 隐藏限制。
@@ -131,10 +132,10 @@ Jingyue-X99M-GAMING-D3-ARGB/
 
 | 文件 | 大小 (Bytes) | 说明 | MD5 | SHA-256 |
 |---|---:|---|---|---|
-| **`MGD3ZH_8M.bin`** | `8,388,608` | 魔改 8MB 纯 BIOS 区（`0x800000–0xFFFFFF`，Windows 下 `-bios` 首选） | `37407b2249db2a5ff67090c85589092d` | `1b486687b715215e2eb17de4a43736cac214e16201071528c1cb57037b00ee4f` |
-| **`MGD3ZH_DEF_8M.bin`** | `8,388,608` | 原版默认版 8MB 纯 BIOS 区（保持原厂默认设置，老显卡/无 GOP 兼容） | `1f4d5c52bf79027b99229f2ef3e7cb9c` | `98aeb025fd59c3eb9a908af58dd7ff880a421b3eceaeeb77d16f40923967a3c5` |
-| **`MGD3ZH.ROM`** | `16,777,216` | 魔改 16MB 完整镜像（前 8MB IFD/ME 与原厂逐字节一致） | `4e209ea2434311c2437480dabcfcd299` | `ea807ed106582395b162e2c992e0fefbfd86422b59ff4fcbe26a8f2ecf65ff25` |
-| **`MGD3ZH_DEF.ROM`** | `16,777,216` | 原版默认版 16MB 完整镜像（前 8MB 原厂 IFD/ME，保持原厂默认设置，老显卡兼容） | `95e8ed270af10c3287b1a43d0eab668b` | `7b05b025ee8871aff2639382af578c6b96e2ce8d94ac65755167eee64c955726` |
+| **`MGD3ZH_8M.bin`** | `8,388,608` | 魔改 8MB 纯 BIOS 区（`0x800000–0xFFFFFF`，Windows 下 `-bios` 首选） | `9ad88547a1ea40e70dccd5dca04df9d2` | `f60b41419f51b64e10caf0fcfd9b301e7c3ecac0ad4c4c42e32c49441d16a01e` |
+| **`MGD3ZH_DEF_8M.bin`** | `8,388,608` | 原版默认版 8MB 纯 BIOS 区（保持原厂默认设置，老显卡/无 GOP 兼容） | `71956898929411d0dcee793fa02b4526` | `3f4c7a0ed2241d8e632a45e3cb013ea006fe9d11a606bcca86ca6fb421714f60` |
+| **`MGD3ZH.ROM`** | `16,777,216` | 魔改 16MB 完整镜像（前 8MB IFD/ME 与原厂逐字节一致） | `96cfa2dbded1ead6d6c6ffd904de3257` | `21d35075f2db4db8cc858d0551660ba65cf72fb9539b3cd159115f9a41dc0884` |
+| **`MGD3ZH_DEF.ROM`** | `16,777,216` | 原版默认版 16MB 完整镜像（前 8MB 原厂 IFD/ME，保持原厂默认设置，老显卡兼容） | `e2d040466579b863267866a9f436f789` | `9ba953cc906c4f1d889b56cecbe46e0a944b5951405dd15940dcf336fe48953c` |
 | [`bak/X9MPS007.bin`](bak/X9MPS007.bin) | `16,777,216` | 官方原厂 16MB 底包（`X9MPS007`，2026-03-18） | `b62f01a279a195a18cd700e56e66a5ba` | `9d52305975bcf093741eb7f0c39bfa95cabd12c3d3ab3f82f8ae7ab9b68713fd` |
 
 </details>

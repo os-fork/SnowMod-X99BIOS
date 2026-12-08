@@ -21,7 +21,7 @@
 
 > [!CAUTION]
 > 1. **核对主板型号与硬件规格**：请务必确认主板为 **昂迅 X99-XD3（16 MB SPI Flash）** 后再刷写，切勿跨不同版型盲刷。
-> 2. **刷机时按显卡选择 `[1]` 或 `[2]`**：运行刷写脚本时会提示二选一——主流支持 UEFI GOP 的显卡 + GPT 系统盘请选 **`[1]` 甜点默认版**（`XD3ZH_8M.bin`，默认关 CSM、直接开原生 ReBAR）；若使用老显卡、矿卡、无 GOP 显卡或不确定兼容性，请先选 **`[2]` 原版默认版**（`XD3ZH_DEF_8M.bin`，保留全部魔改功能但保持原厂默认开启 CSM，确保先安全点亮画面）。
+> 2. **刷机时按显卡选择 `[1]`、`[2]` 或可选 `[3]`**：运行刷写脚本时会提示选择版本——主流支持 UEFI GOP 的显卡 + GPT 系统盘请选 **`[1]` 甜点默认版**（`XD3ZH_8M.bin`，默认关 CSM、直接开原生 ReBAR）；若使用老显卡、矿卡、无 GOP 显卡或不确定兼容性，请先选 **`[2]` 原版默认版**（`XD3ZH_DEF_8M.bin`，保留全部魔改功能但保持原厂默认开启 CSM，确保先安全点亮画面）；如需体验 SA 非核心降压与 PCU CSR 功耗墙同步，可选 **`[3]` `v5` 试验版**（`XD3ZH_V5_8M.bin` / `XD3ZH_V5.ROM`，⚠️ **暂未实机测试**，改用 `A134C001` v5 替换原 `PowerCut` 桩并保留原厂 `PpmInitialize`）。默认稳妥推荐仍为社区已实测的 `[1]` 主版。
 > 3. **优先仅刷 8 MB BIOS 区**：推荐优先运行 **`FLASH_WINDOWS_XD3_BIOS_ONLY.bat`**（自动备份原片至 `BACKUP_BIOS_PRE_XD3.BIN`），不动主板原厂 IFD/ME 与网卡 MAC，风险更低、也方便随时回退。
 
 ---
@@ -130,6 +130,8 @@ Angxun-X99-XD3/
 ├─ XD3ZH_DEF_8M.bin                  # 原版默认版 8MB BIOS 区（保持原厂默认，老显卡兼容）
 ├─ XD3ZH.ROM                         # 16MB 完整镜像（原厂 IFD/ME + 魔改 BIOS 区）
 ├─ XD3ZH_DEF.ROM                     # 原版默认版 16MB 完整镜像（保持原厂默认，老显卡兼容）
+├─ XD3ZH_V5_8M.bin                   # 可选 v5 试验版 8MB（A134C001 v5 IA/CLR/SA 三路负压 + PCU CSR，⚠️ 暂未实机测试）
+├─ XD3ZH_V5.ROM                      # 可选 v5 试验版 16MB（A134C001 v5 IA/CLR/SA 三路负压 + PCU CSR，⚠️ 暂未实机测试）
 ├─ FLASH_WINDOWS_XD3_BIOS_ONLY.bat   # Windows 首选：自动提权 + 备份 + 仅刷 8MB BIOS 区
 ├─ FLASH_WINDOWS_XD3_FULL.bat        # Windows 备用：自动提权 + 备份 + 16MB 整片刷写
 ├─ X_XD3.bat / X_XD3_NOBACKUP.bat    # DOS：16MB 整片刷写脚本
@@ -146,6 +148,8 @@ Angxun-X99-XD3/
 | **`XD3ZH_DEF_8M.bin`** | 8,388,608 | `4717f792d985e975828b88037098071f` | `aa954155457791f76818203969ad070f1d781d87eaf897801e7f71d5569c8e45` |
 | **`XD3ZH.ROM`** | 16,777,216 | `2d7404f895af4d0bb535276cb225c48d` | `d63f331e71819dcd454ec3a8312a9a916e6a16369a987a02d81615858053e4d8` |
 | **`XD3ZH_DEF.ROM`** | 16,777,216 | `cb7ad30b6e86d2d641c6fa724fdecbfc` | `596e1c5518e55c4ebec0378544310f489f258444c912541784205fe8d57640a6` |
+| **`XD3ZH_V5_8M.bin`** | 8,388,608（v5 试验版 ⚠️ 未实测） | `89089c76ad73cc4557011942e7c6ee28` | `f1ddc02084176bd222c04145b718a256591f7956028fac28bd0a023e6fb6e544` |
+| **`XD3ZH_V5.ROM`** | 16,777,216（v5 试验版 ⚠️ 未实测） | `5773a41928d7777c0df45583e193d9bb` | `1254d9c56aeefeac9b98f678107a3c3fff33e71d7d1cf07f7dc85a5eda12a3a8` |
 | [`bak/X9XD3003_ZH_16M.bin`](bak/X9XD3003_ZH_16M.bin) | 16,777,216 | `3eae0638019b24f40311fcc36a4629c3` | `db1ed70886abff3ef781e964ddb2d4af69406cedefc78393a744fccbfbf3a0d5` |
 
 </details>

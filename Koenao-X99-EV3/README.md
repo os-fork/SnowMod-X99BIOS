@@ -4,14 +4,14 @@
 > **验证状态**：⚠️ 暂未实机测试（已完成完整固件结构、校验和、字库、`$SPF`/NVAR 默认值与指令级重定位静态校验，尚待实机上电反馈）
 > **快速入口**：[📦 下载整合刷写包（Release Zip）](https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-EV3-V1.51/X99-EV3-flash-kit.zip) · [📄 官方原厂底包备份](bak/ZX-99EV3_V1.51.rom)
 
-本定制版 BIOS 基于 e5450.com 收录的 **`ZX-99EV3 V1.51`（`$FID: A9EV3403`, Build `03/31/2023`）** 原厂 16 MB 底包 [`bak/ZX-99EV3_V1.51.rom`](bak/ZX-99EV3_V1.51.rom) 深度定制，提供**完整中英双语界面、E5 v3 动态全核睿频与核/环独立降压、移植原生 Resizable BAR 以及隐藏超频与内存时序菜单全解锁**，同时完整保留原厂 IFD/ME、温控与网卡/声卡驱动。
+本定制版 BIOS 基于 e5450.com 收录的 **`ZX-99EV3 V1.51`（`$FID: A9EV3403`, Build `03/31/2023`）** 原厂 16 MB 底包 [`bak/ZX-99EV3_V1.51.rom`](bak/ZX-99EV3_V1.51.rom) 深度定制，提供**完整中英双语界面、E5 v3 动态全核睿频与核/环/SA 三路独立降压（`A134C001` v5）、移植原生 Resizable BAR 以及隐藏超频与内存时序菜单全解锁**，同时完整保留原厂 IFD/ME、温控与网卡/声卡驱动。
 
 ---
 
 ## ✨ 刷完能带来什么？
 
 - **完整中英双语界面**：全面汉化 `AMITSE`、`Setup` 与 `Platform` 菜单及帮助说明（保留英文原名对照），嵌入 SimSun 16px 点阵字库，零缺失字形。
-- **E5 v3 动态全核鸡血 + 核/环独立降压**：注入 `A134C001` DXE 驱动，自动解锁全核最高睿频并放宽默认功耗墙至 `PL1=220W / PL2=250W`，可在 BIOS 中直接设置 Core / Ring 降压（`20–110 mV`）与倍频。
+- **E5 v3 动态全核鸡血 + 核/环/SA 三路独立降压**：注入 `A134C001` v5 DXE 驱动（保留原厂未改动的 `PpmInitialize`），自动解锁全核最高睿频并同步 IFR PL1/PL2 与 PCU CSR 功耗墙（默认 `PL1=220W / PL2=250W`），可在 BIOS 中直接设置 Core / Ring / SA 降压（`5–110 mV`）与倍频。
 - **开箱支持原生 Resizable BAR（无需 `ReBarState.exe`）**：已移植实机验证的原生 ReBAR `PciBus` 驱动并与 `大于 4G 地址解码` 单开关联动，甜点版默认已开启纯 UEFI 与 ReBAR。
 - **隐藏超频与 `0x0081` 内存时序全解锁**：开放超频设置、页面策略、内存训练、XE 倍频限制等隐藏子菜单，并新增直达 `Memory Timings & Voltage Override` 调节内存命令率与主副时序。
 - **精准微码清理 & 稳定性调优**：移除 `0x000306F2` 微码同时保留 `MPDT` 及 E5 v4 支持，预设 C2 封装限制、关闭 ASPM / L1 Substates，兼顾鸡血降压高负载稳定性。
@@ -42,9 +42,10 @@
 |---|---|---|
 | `超频设置 → 超频功能总开关` | `启用`（已默认） | 开启 E5 v3 动态全核鸡血与核/环调压 |
 | `处理器核心 (Core) → 核心最大超频倍频` | `0`（自动满血）或按需锁频 | 解锁全核最高睿频；长时满载需降温可手动限频 |
-| `处理器核心 (Core) → 核心电压偏移 / 偏移符号` | `50` ~ `65` / `[-]` | 支持 `20–110 mV`（`5 mV` 步进），建议从 `-50 mV` 起步测试 |
+| `处理器核心 (Core) → 核心电压偏移 / 偏移符号` | `50` ~ `65` / `[-]` | 支持 `5–110 mV`（`5 mV` 步进），建议从 `-50 mV` 起步测试 |
 | `环形总线 (CLR/Ring) → 环形总线最大倍频` | `28` / `29`（默认 `0` = 自动） | 大内存高负载下适当降 1~2 档有助于稳定 |
-| `环形总线 (CLR/Ring) → 环形总线电压偏移 / 偏移符号` | `35` ~ `45` / `[-]` | 支持 `20–110 mV`（`5 mV` 步进），避免缓存降压过深报错 |
+| `环形总线 (CLR/Ring) → 环形总线电压偏移 / 偏移符号` | `35` ~ `45` / `[-]` | 支持 `5–110 mV`（`5 mV` 步进），避免缓存降压过深报错 |
+| `非核心/系统代理 (Uncore) → 非核心 (SA) 电压偏移` | `0` ~ `30` / `[-]` | 支持 `5–110 mV`（`5 mV` 步进），运行前自动探测 `0x80000310` |
 | `CPU C 状态控制 → 封装 C 状态限制 / C3 / C6 报告` | `C2 状态` / `禁用` / `禁用`（已默认） | 防止大幅负压下轻重负载切换瞬间掉压冻屏 |
 
 > [!WARNING]
@@ -82,9 +83,9 @@
 2. **中英双语界面与 SimSun 16px 点阵字库（零缺字）**
    - 完整汉化 `AMITSE` (`B1DA0ADF`, 152 条)、`Setup` (`899407D7`, 左栏 471 条 / 帮助 111 条) 与 `Platform` (`ABBCE13D`, 左栏 4,080 条 / 帮助 862 条)，保留 `[Original English Name]` 英文原名对照与 `[本固件]` 实效说明。
    - 在 `AMITSE` 中从零构建嵌入 **SimSun 16px 1bpp `SimpleFontPkg`**（`narrow=103`, `wide=796`，共 `899` 个字形），经独立校验覆盖全固件全部字符，**0 缺失字形**、**0 机翻黑名单词**。
-3. **动态全核睿频解锁（`A134C001` E5 v3 鸡血 DXE 驱动）**
-   - 针对本板 `Platform` `IntelSetup` 变量结构（总长 **`0x17CA`** 字节，对应 `OverClocking Feature @0x161E`、`Core Max OC Ratio @0x1640`、`Core Voltage Offset @0x1644`/`Prefix @0x1646`、`CLR Max OC Ratio @0x167B`、`CLR Voltage Offset @0x167F`/`Prefix @0x1681`、`CLR Min Ratio @0x17A6`）注入精确匹配的 `A134C001-0001-4C34-9A00-000000000001` DXE 驱动。
-   - 当识别到 `0x306F2`（Haswell-EP E5 v3）且 `MSR 0x8B == 0`、开启 `超频功能总开关` 时，自动解锁单核最高全核睿频，放宽默认功耗墙至 `PL1=220W / PL2=250W`，并动态下发核/环倍频与独立负压（`20–110 mV`，`5 mV` 步进，默认 `0 mV` 零风险起步）。
+3. **动态全核睿频解锁（`A134C001` v5 E5 v3 鸡血 DXE 驱动）**
+   - 针对本板 `Platform` `IntelSetup` 变量结构（总长 **`0x17CA`** 字节，对应 `OverClocking Feature @0x161E`、`PL1/PL2 @0x13B5/0x13BC`、`Core Max OC Ratio @0x1640`、`Core Voltage Offset @0x1644`/`Prefix @0x1646`、`CLR Max OC Ratio @0x167B`、`CLR Voltage Offset @0x167F`/`Prefix @0x1681`、`SA Voltage Offset @0x1684`/`Prefix @0x1686`、`CLR Min Ratio @0x17A6`）注入精确匹配的 `A134C001-0001-4C34-9A00-000000000001` v5 DXE 驱动（保留原厂未改动的 `PpmInitialize`）。
+   - 当识别到 `0x306F2`（Haswell-EP E5 v3）且 `MSR 0x8B == 0`、开启 `超频功能总开关` 时，自动解锁单核最高全核睿频，同步 IFR PL1/PL2（`0`/未启用回退 `220W / 250W`）至 `MSR 0x610` 与 PCU CSR `0x0A0040E8/EC`，并动态下发 IA / CLR / SA 三路独立负压（`5–110 mV`，`5 mV` 步进，Domain 3 先以 `0x80000310` 探测，默认 `0 mV` 零风险起步）。
 4. **精准微码清理与兼容性保留**
    - 从 `FV_BB` 微码区 (`0xEC0360..0xEC8B60`) 与 `FIT[5]` (`0xD90050`) 移除 Haswell-EP `0x000306F2 rev 0x43` 微码，**完整保留末尾 `MPDT` 结构** (`0xEC8B60`) 及 `0x000406F1 rev 0x0B000036`（Broadwell-EP E5 v4）、`0x000406F0`、`0x000306F0`、`0x000306F1` 微码。
 5. **移植原生 Resizable BAR `PciBus` 引擎（与`大于 4G 地址解码`单开关联动，免 `ReBarState.exe`）**
@@ -125,9 +126,9 @@ Koenao-X99-EV3/
 | 文件 | 大小 | 说明 | MD5 | SHA-256 |
 | :--- | :--- | :--- | :--- | :--- |
 | [`bak/ZX-99EV3_V1.51.rom`](bak/ZX-99EV3_V1.51.rom) | `16,777,216` 字节 (`16MB`) | 原厂 `ZX-99EV3 V1.51` 16MB 底包备份（`A9EV3403`） | `a7030e1c38acf8245fcc83eb81bfcaa6` | `375734107e30855a40ab459a4d63aeda12cb10788d9ebc22f7767f0487a6d756` |
-| `EV3ZH.ROM` | `16,777,216` 字节 (`16MB`) | 魔改 16MB 完整镜像（前 8MB IFD/ME 与原厂逐字节一致） | `79eda2a50d07f756967950411689b132` | `2665f19ba418ec27f3488213cbc8a86e8fbc6dda89fc83f071b5935b7422dd80` |
-| `EV3ZH_DEF.ROM` | `16,777,216` 字节 (`16MB`) | 原版默认版 16MB 完整镜像（前 8MB 原厂 IFD/ME，保持原厂默认设置，老显卡兼容） | `6e195bac0eb305b4e08d7227dc5900f5` | `30d5323ed9603f91091f206b067e6c4ff7efb5e41a777948aa06e01d142cb936` |
-| `EV3ZH_8M.bin` | `8,388,608` 字节 (`8MB`) | 魔改 8MB 纯 BIOS 区（`0x800000..0xFFFFFF`，Windows 下 FPT `-bios` 推荐） | `8cff07a1ef765b2e20e9a05da1d358e1` | `cf2f4bb4f32381a1bf589bc142ecfcbe504b74420fec8c16a164a4ee3651079e` |
-| `EV3ZH_DEF_8M.bin` | `8,388,608` 字节 (`8MB`) | 原版默认版 8MB 纯 BIOS 区（保持原厂默认设置，老显卡/无 GOP 兼容） | `338da0f7c62b3b06e3d45871f03959c6` | `9c07687f708ef56b982fc6ac8a6b0354cd2568f8d00d473e61eca608fb71f0a7` |
+| `EV3ZH.ROM` | `16,777,216` 字节 (`16MB`) | 魔改 16MB 完整镜像（前 8MB IFD/ME 与原厂逐字节一致） | `b9b51696e0b99070181448335b4bacee` | `112582eef3f98002ff8e0dfb413028c14b4f11b2f4694e24b45d5eaa1e1f8973` |
+| `EV3ZH_DEF.ROM` | `16,777,216` 字节 (`16MB`) | 原版默认版 16MB 完整镜像（前 8MB 原厂 IFD/ME，保持原厂默认设置，老显卡兼容） | `f5351a9271df12098c978913687a8495` | `f3eb835922a048195cc0302078ecaf0cffe228570c8abbb5c80bea8aaa376440` |
+| `EV3ZH_8M.bin` | `8,388,608` 字节 (`8MB`) | 魔改 8MB 纯 BIOS 区（`0x800000..0xFFFFFF`，Windows 下 FPT `-bios` 推荐） | `697470d618cec4bfc25626e1243c2cc1` | `7e5e0a7d8fe5580cd29f20d30d2072d3d448b8c8944567325735cc2030df6669` |
+| `EV3ZH_DEF_8M.bin` | `8,388,608` 字节 (`8MB`) | 原版默认版 8MB 纯 BIOS 区（保持原厂默认设置，老显卡/无 GOP 兼容） | `37feea7bfbc9c99461afbbe303e73f08` | `7fa2084fc0968623623b9aad2a5033c2122c4f27d9caad4dac7e4b786df699c8` |
 
 </details>

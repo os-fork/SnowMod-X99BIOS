@@ -22,6 +22,7 @@
 >    - **`[3]` 原生 ReBAR 甜点默认版（`PF7ZH_NATIVE_8M.bin`，现代显卡首选推荐）**：默认关闭 CSM、开启 Above 4G 与原生 ReBAR，清 CMOS 后**免运行 `ReBarState.exe`** 直接生效。
 >    - **`[1]` ReBarDxe 甜点默认版（`PF7ZH_8M.bin`）**：沿用 `ReBarDxe` 方案，默认关闭 CSM，进系统后需运行一次 `ReBarState.exe` 输入 `32` 开启 ReBAR。
 >    - **`[2]` / `[4]` 原版默认版（`*_DEF_*`，老显卡兼容）**：保留全部魔改功能与汉字菜单，仅把默认设置恢复为原厂默认（默认开启 CSM、关闭 Above 4G/ReBAR），**专为关闭 CSM 后黑屏的老显卡 / 无 GOP 显卡准备**。
+>    - **`[5]` / `[6]` 可选 `v5` 试验版（`PF7ZH_V5*` / `PF7ZH_NATIVE_V5*`，⚠️ v5 暂未实机测试）**：分别在 `[1]` / `[3]` 基础上升级 `A134C001` v5（支持 IA / CLR / SA 三路 `[-]` 负压 `5–110 mV` + IFR PL1/PL2 & PCU CSR `0x0A0040E8/EC` 同步，保留原厂 `PpmInitialize`）；默认稳妥推荐仍为已实测的 `[1]` / `[3]`。
 > 3. **优先只刷 8 MB BIOS 区**：解压后请把文件夹放到**纯英文短路径**（例如 `C:\PF7\`），优先运行 **`FLASH_WINDOWS_PF7_BIOS_ONLY.bat`** 仅刷写 8 MB BIOS 区域——这样能完整保留你主板原机的 IFD/ME 与网卡 MAC 地址，风险最低。
 
 ## 🚀 三步刷写与上手
@@ -129,6 +130,10 @@ HSGM-X99-PF7/
 ├─ PF7ZH_NATIVE_DEF_8M.bin         # 原版默认版 8MB BIOS 区（保持原厂默认，老显卡兼容）
 ├─ PF7ZH_NATIVE.ROM                # 16MB 完整镜像（新增：移植原生 PciBus ReBAR，原厂 IFD/ME + 魔改 BIOS 区）
 ├─ PF7ZH_NATIVE_DEF.ROM            # 原版默认版 16MB 完整镜像（保持原厂默认，老显卡兼容）
+├─ PF7ZH_V5_8M.bin                 # 可选 ReBarDxe v5 试验版 8MB（IA/CLR/SA 三路负压 + PCU CSR，⚠️ 暂未实机测试）
+├─ PF7ZH_V5.ROM                    # 可选 ReBarDxe v5 试验版 16MB（IA/CLR/SA 三路负压 + PCU CSR，⚠️ 暂未实机测试）
+├─ PF7ZH_NATIVE_V5_8M.bin          # 可选 原生 ReBAR v5 试验版 8MB（免工具 + 三路负压，⚠️ 暂未实机测试）
+├─ PF7ZH_NATIVE_V5.ROM             # 可选 原生 ReBAR v5 试验版 16MB（免工具 + 三路负压，⚠️ 暂未实机测试）
 ├─ FLASH_WINDOWS_PF7_BIOS_ONLY.bat # Windows 首选：自动提权 + 备份 + 仅刷 8MB BIOS 区
 ├─ FLASH_WINDOWS_PF7_FULL.bat      # Windows 备用：自动提权 + 备份 + 16MB 整片刷写
 ├─ X_PF7.bat / X_PF7_NOBACKUP.bat  # DOS：16MB 整片刷写脚本
@@ -150,6 +155,10 @@ HSGM-X99-PF7/
 | **`PF7ZH_NATIVE_DEF_8M.bin`** | 8,388,608 | `6d791d5edc81beeb18765ea46fbe920e` | `730d6ffe172b5ea966af16dd020e8a36de6af7524669007591978915d843ed4c` |
 | **`PF7ZH_NATIVE.ROM`** | 16,777,216 | `40c7988a05b602b58ea9009313cb78ac` | `e8b65d7ec3a5fbe0d5c8547ddffbf16031c11a11a82a94d7ca334f507e09e4fe` |
 | **`PF7ZH_NATIVE_DEF.ROM`** | 16,777,216 | `d396002b45b04a8cead2465914e4c4fe` | `c84b1179d3c9c08fdcd4f3a8b9c6238eb7ab4ec6d65b242710c03793c0835c36` |
+| **`PF7ZH_V5_8M.bin`** | 8,388,608（v5 试验版 ⚠️ 未实测） | `46c323de9a277cf88747b8c30feace59` | `cebd66f4c314fef7d90adc432de3d883d1516cb55380401064b93a06241ceddd` |
+| **`PF7ZH_V5.ROM`** | 16,777,216（v5 试验版 ⚠️ 未实测） | `a9129bc84d284cd8a6b19072c283df66` | `b17e36aba1b6316f4771ab4294e2c37c7bfbdee75d192c25105fcf8a3ea1c72f` |
+| **`PF7ZH_NATIVE_V5_8M.bin`** | 8,388,608（v5 试验版 ⚠️ 未实测） | `6956e7765c204015543b084f3af855df` | `398379c7e793d24f78a9ee2d64035fd2d76610b8d20a71d855df86fc195a7bd9` |
+| **`PF7ZH_NATIVE_V5.ROM`** | 16,777,216（v5 试验版 ⚠️ 未实测） | `2ab4b46479635024cf27c0f940887159` | `78e919e36c99c36f19fdecd400f5fd57955417bfb83b76d6d83fa445e5f25ca5` |
 | [`bak/火神革命X99_PF7_ZH_16M.rom`](bak/火神革命X99_PF7_ZH_16M.rom) | 16,777,216 | `fbf57795d7b1e7a485ce62be4cd17007` | `632fbe04aaaee3c679e19e4b0da9de357d9815eabd9b415d9743d0c9853cf888` |
 
 </details>
