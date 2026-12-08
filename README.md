@@ -47,37 +47,37 @@
 | :--- | :--- | :--- | :--- | :--- |
 | **华南金牌**<br>(Huananzhi) | [**X99-TF V3.0**（⭐V3R 原生版 · TF V1/V2/V3 推荐 · 移植 V6.0 原生 ReBAR）](Huananzhi-X99-TF-V3.0-ReBAR-Native/README.md) | 原生（免工具） | ✅ 已实机验证 | [刷写套件][V3R-KIT] |
 | | [**X99-TF V3.0**（初版 · 仅留档）](Huananzhi-X99-TF-V3.0/README.md) | ReBarDxe + 工具 | ✅ 已实机验证 | [刷写套件][V30-KIT] |
-| | [**X99-T8 GAMING V6.0**（同源移植 ReBAR）](Huananzhi-X99-T8-V6.0/README.md) | 原生（免工具） | ⚠️ 未实机测试 | [刷写套件][T8-KIT] |
+| | [**X99-T8 GAMING V6.0**](Huananzhi-X99-T8-V6.0/README.md) | 原生（免工具） | ⚠️ 未实机测试 | [刷写套件][T8-KIT] |
 | | [**X99-T8 GAMING V2.0**（老款初版 · `G3X99916` · 同源移植 ReBAR）](Huananzhi-X99-T8-V2.0/README.md) | 原生（免工具） | ⚠️ 未实机测试 | [刷写套件][T8V20-KIT] |
 | | [**X99-AD3**（10相供电 V1/V2 通用 / V4.4 · 同源移植 ReBAR）](Huananzhi-X99-AD3/README.md) | 原生（免工具） | ✅ 社区已实测 | [刷写套件][AD3-KIT] |
-| | [**X99-AD3 V3.0**（6相供电 · `X9AD3010` · 同源移植 ReBAR）](Huananzhi-X99-AD3-V3.0/README.md) | 原生（免工具） | ⚠️ 未实机测试 | [刷写套件][AD3V3-KIT] |
+| | [**X99-AD3 V3.0**（6相供电 · `X9AD3010`）](Huananzhi-X99-AD3-V3.0/README.md) | 原生（免工具） | ⚠️ 未实机测试 | [刷写套件][AD3V3-KIT] |
 | | [**X99-BD3**（`V1.35` / `X9BD3011`）](Huananzhi-X99-BD3/README.md) | 原生（免工具） | ⚠️ 未实机测试 | [刷写套件][BD3-KIT] |
 | | [**X99-QD4 V1.0**（`H81X9903` · 同源移植 ReBAR）](Huananzhi-X99-QD4/README.md) | 原生（免工具） | ✅ 社区已实测 | [刷写套件][QD4-KIT] |
 | | [**X99-F8 V5.0**（`G3X99916` · 同源移植 ReBAR）](Huananzhi-X99-F8-V5.0/README.md) | 原生（免工具） | ⚠️ 未实机测试 | [刷写套件][F8V50-KIT] |
-| | [**X99-CD4 GAMING V1.0**（`X9CD4002` · 同源移植 ReBAR）](Huananzhi-X99-CD4-GAMING/README.md) | 原生（免工具） | ⚠️ 未实机测试 | [刷写套件][CD4-KIT] |
+| | [**X99-CD4 GAMING V1.0**（`X9CD4002`）](Huananzhi-X99-CD4-GAMING/README.md) | 原生（免工具） | ⚠️ 未实机测试 | [刷写套件][CD4-KIT] |
 | **精粤**<br>(Jingyue) | [**X99M-PLUS D4 V4.1**（`X9MP2009` · 同源移植 ReBAR）](Jingyue-X99M-PLUS-D4-V4.1/README.md) | 原生（免工具） | ⚠️ 未实机测试 | [刷写套件][MD4V41-KIT] |
-| | [**X99M-PLUS D4 V5.X**（同源移植 ReBAR）](Jingyue-X99M-PLUS-D4-V5.X/README.md) | 原生（免工具） | ⚠️ 未实机测试 | [刷写套件][X99M-KIT] |
+| | [**X99M-PLUS D4 V5.X**](Jingyue-X99M-PLUS-D4-V5.X/README.md) | 原生（免工具） | ⚠️ 未实机测试 | [刷写套件][X99M-KIT] |
 | | [**X99M-PLUS D3 V3.1 / V4.0**（`X9MP2004` · 同源移植 ReBAR）](Jingyue-X99M-PLUS-D3-V4.0/README.md) | 原生（免工具） | ⚠️ 未实机测试 | [刷写套件][X99MD3-V40-KIT] |
 | | [**X99M-PLUS D3 V4.1 / V4.2**（`X9MP2009` · 同源移植 ReBAR）](Jingyue-X99M-PLUS-D3-V4.1/README.md) | 原生（免工具） | ✅ 社区已实测 | [刷写套件][X99MD3-KIT] |
-| | [**X99-8D3 / 2.5G**（双路主板 · 同源移植 ReBAR）](Jingyue-X99-8D3-2.5G/README.md) | 原生（免工具） | ⚠️ 未实机测试 | [刷写套件][8D3-KIT] |
-| | [**X99-TI D3 PLUS / TI D4 PLUS**（D4 兼容 · 同源移植 ReBAR）](Jingyue-X99-TI-D3-PLUS-TI-D4-PLUS/README.md) | 原生（免工具） | ✅ 社区已实测 | [刷写套件][TID3-KIT] |
-| | [**X99M GAMING D3/ARGB**（同源移植 ReBAR）](Jingyue-X99M-GAMING-D3-ARGB/README.md) | 原生（免工具） | ⚠️ 未实机测试 | [刷写套件][MGD3-KIT] |
-| | [**X99M GAMING D4**（`X9MPA002` · 同源移植 ReBAR）](Jingyue-X99M-GAMING-D4/README.md) | 原生（免工具） | ⚠️ 未实机测试 | [刷写套件][MGD4-KIT] |
+| | [**X99-8D3 / 2.5G**（双路主板）](Jingyue-X99-8D3-2.5G/README.md) | 原生（免工具） | ⚠️ 未实机测试 | [刷写套件][8D3-KIT] |
+| | [**X99-TI D3 PLUS / TI D4 PLUS**（D4 兼容）](Jingyue-X99-TI-D3-PLUS-TI-D4-PLUS/README.md) | 原生（免工具） | ✅ 社区已实测 | [刷写套件][TID3-KIT] |
+| | [**X99M GAMING D3/ARGB**](Jingyue-X99M-GAMING-D3-ARGB/README.md) | 原生（免工具） | ⚠️ 未实机测试 | [刷写套件][MGD3-KIT] |
+| | [**X99M GAMING D4**（`X9MPA002`）](Jingyue-X99M-GAMING-D4/README.md) | 原生（免工具） | ⚠️ 未实机测试 | [刷写套件][MGD4-KIT] |
 | | [**X99M-H D3**（`X99H8816` · 重定位原生 ReBAR）](Jingyue-X99M-H-D3/README.md) | 原生（免工具） | ⚠️ 未实机测试 | [刷写套件][MHD3-KIT] |
 | **昂迅**<br>(Angxun) | [**X99-XD3**](Angxun-X99-XD3/README.md) | 原生（免工具） | ✅ 社区已实测 | [刷写套件][XD3-KIT] |
-| | [**X99-2D3 V1.02**（同源移植 ReBAR）](Angxun-X99-2D3-V1.02/README.md) | 原生（免工具） | ⚠️ 未实机测试 | [刷写套件][2D3-KIT] |
-| | [**X99-DD31 V1.1**（双路主板 · 同源移植 ReBAR）](Angxun-X99-DD31-V1.1/README.md) | 原生（免工具） | ✅ 社区已实测 | [刷写套件][DD31-KIT] |
+| | [**X99-2D3 V1.02**](Angxun-X99-2D3-V1.02/README.md) | 原生（免工具） | ⚠️ 未实机测试 | [刷写套件][2D3-KIT] |
+| | [**X99-DD31 V1.1**（双路主板）](Angxun-X99-DD31-V1.1/README.md) | 原生（免工具） | ✅ 社区已实测 | [刷写套件][DD31-KIT] |
 | | [**X99-DD41 V1.0**（双路主板 / `X9D41005` · 同源移植 ReBAR）](Angxun-X99-DD41-V1.0/README.md) | 原生（免工具） | ⚠️ 未实机测试 | [刷写套件][DD41-KIT] |
-| | [**X99-P8D3**（`V2.2` / `XP8D3005` · 同源移植 ReBAR）](Angxun-X99-P8D3/README.md) | 原生（免工具） | ⚠️ 未实机测试 | [刷写套件][P8D3-KIT] |
-| | [**X99-P3**（`V5.23` / `X99P3005` · 同源移植 ReBAR）](Angxun-X99-P3/README.md) | 原生（免工具） | ⚠️ 未实机测试 | [刷写套件][AXP3-KIT] |
-| | [**X99M-DM3 V3.2**（`X9DM3008` · 同源移植 ReBAR）](Angxun-X99M-DM3-V3.2/README.md) | 原生（免工具） | ⚠️ 未实机测试 | [刷写套件][AXDM3-KIT] |
+| | [**X99-P8D3**（`V2.2` / `XP8D3005`）](Angxun-X99-P8D3/README.md) | 原生（免工具） | ⚠️ 未实机测试 | [刷写套件][P8D3-KIT] |
+| | [**X99-P3**（`V5.23` / `X99P3005`）](Angxun-X99-P3/README.md) | 原生（免工具） | ⚠️ 未实机测试 | [刷写套件][AXP3-KIT] |
+| | [**X99M-DM3 V3.2**（`X9DM3008`）](Angxun-X99M-DM3-V3.2/README.md) | 原生（免工具） | ⚠️ 未实机测试 | [刷写套件][AXDM3-KIT] |
 | **科脑**<br>(KOENAO) | [**X99D4M4**（`ZX-X99D4M4 V1.13`）](Koenao-X99D4M4/README.md) | 原生（免工具） | ⚠️ 未实机测试 | [刷写套件][D4M4-KIT] |
 | | [**X99-EV3**（`ZX-99EV3 V1.51` · 同源移植 ReBAR）](Koenao-X99-EV3/README.md) | 原生（免工具） | ⚠️ 未实机测试 | [刷写套件][EV3-KIT] |
 | | [**X99-D3M4**（`X99M4005`）](Koenao-X99-D3M4/README.md) | 原生（免工具） | ⚠️ 未实机测试 | [刷写套件][D3M4-KIT] |
 | **劲鲨**<br>(JINGSHA) | [**X99-8D3**（双路主板 / `KLX99017` · 同源移植 ReBAR）](Jingsha-X99-8D3/README.md) | 原生（免工具） | ⚠️ 未实机测试 | [刷写套件][JS8D3-KIT] |
 | | [**X99-D8I+**（`X99-D007` · 同源移植 ReBAR）](Jingsha-X99-D8I-PLUS/README.md) | 原生（免工具） | ⚠️ 未实机测试 | [刷写套件][D8I-KIT] |
 | | [**X99 V1.0**（`KLX99018` · 同源移植 ReBAR + `Js8d3MpAll`）](Jingsha-X99-V1.0/README.md) | 原生（免工具） | ⚠️ 未实机测试 | [刷写套件][JSV10-KIT] |
-| **火神革命**<br>(HSGM) | [**X99-PF7**](HSGM-X99-PF7/README.md) | 原生（免工具）/ ReBarDxe 双版 | ✅ 社区已实测 | [刷写套件][PF7-KIT] |
+| **火神革命**<br>(HSGM) | [**X99-PF7**（NATIVE 版同源移植 ReBAR）](HSGM-X99-PF7/README.md) | 原生（免工具）/ ReBarDxe 双版 | ✅ 社区已实测 | [刷写套件][PF7-KIT] |
 | **黑金刚**<br>(KINGBOX) | [**X99 Ultra D4**（`X9UD4001` · 仅 8MB BIOS 区）](Kingbox-X99-Ultra-D4/README.md) | 原生（免工具） | ⚠️ 未实机测试 | [刷写套件][KBUD4-KIT] |
 | | [**X99 D3**（`X9UD3001` · 仅 8MB BIOS 区）](Kingbox-X99-D3/README.md) | 原生（免工具） | ⚠️ 未实机测试 | [刷写套件][KBD3-KIT] |
 | **梅捷**<br>(SOYO) | [**SY-X99E-D3**（`X9P31003`）](Soyo-X99E-D3/README.md) | 原生（免工具） | ⚠️ 未实机测试 | [刷写套件][X99ED3-KIT] |
