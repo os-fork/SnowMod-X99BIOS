@@ -3,13 +3,13 @@
 > **适用主板**：华南金牌 **X99-QD4 V1.0**（单路 LGA2011-3，16MB SPI 芯片，`$FID = H81X9903`）｜**验证状态**：✅ 社区已实测（[Issue #5](https://github.com/snow930/SnowMod-X99BIOS/issues/5)：`E5-2660 v3` 微码 `0x0`，满载全核 `3.27 GHz`，GPU-Z 原生 `Resizable BAR = Enabled`、`BAR1 = 8192 MB`）  
 > **快速入口**：[📥 下载一键刷写套件](https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-QD4-V1.0/X99-QD4-flash-kit.zip)
 
-基于华南金牌 **X99-QD4 V1.0** 原厂 16MB 固件 [`bak/QD4V10.bin`](bak/QD4V10.bin)（2022-10-10）深度定制，完整保留原厂 IFD/ME、SMBIOS/DMI 及硬件驱动。追求**免外挂工具、开箱即用**：刷入后即可在双语 BIOS 中直接调节三路负压与全核鸡血，并原生支持 Resizable BAR。
+基于华南金牌 **X99-QD4 V1.0** 原厂 16MB 固件 [`bak/QD4V10.bin`](bak/QD4V10.bin)（2022-10-10）深度定制，完整保留原厂 IFD/ME、SMBIOS/DMI 及硬件驱动。追求**免外挂工具、开箱即用**：刷入后即可在 BIOS 的中英对照与批注菜单中直接调节三路负压与全核鸡血，并原生支持 Resizable BAR。
 
 ---
 
 ## ✨ 刷完能带来什么？
 
-* **全中文双语界面（0 缺字）**：菜单与右侧帮助全量汉化，保留 `[Original English]` 原名对照，关键项补充实际生效说明。
+* **专为玩家重构的中英对照与批注菜单**：左栏精简专业中文，右栏首行置顶 `[Original English Name]` 英文原名对照，关键项补充 `[本固件]` 实效批注；内置 `SimSun 16px` 点阵字库，全固件 0 缺字。
 * **E5 v3 全核鸡血 + IA/CLR 独立降压**：免外挂 EFI 驱动，内置实机验证稳健的经典 `A134C001` 引擎（搭配原厂未改动的 `PpmInitialize`），直接在 BIOS 中调节核心（IA）、缓存（CLR）负压与倍频，默认 `0 mV` 零风险起步；插 E5 v4 也可直插使用。
 * **自带原生 ReBAR（免工具）**：移植同源原生 `PciBus` 并绑定 `大于 4G 地址解码`，清 CMOS 后开箱生效，**不需要再运行 `ReBarState.exe`**。
 * **开箱稳定性优化**：默认调优 C-State（C2 封装限制、关闭 C3/C6）、关闭 PCIe ASPM/L1 节能与 MemTest 快速开机，降低降压待机冻屏及掉卡风险。
@@ -84,7 +84,7 @@
    * 来源：官网 `X99-QD4V1.022-10-10.rar` → <https://www.huananzhi.com/attach/Drive/X99-QDDrive/X99-QD4V1.022-10-10.rar>（`$FID = H81X9903`，BIOS 版本 `5.11` / 日期 `2022-10-10`）。
    * `QD4ZH.ROM` 前 8 MB（`0x00000000–0x007FFFFF`，IFD + Intel ME）与 [`bak/QD4V10.bin`](bak/QD4V10.bin) 逐字节一致；
    * 完整保留原厂 `DAF4BF89` SMBIOS 静态表 Type 0（`American Megatrends Inc.` / `5.11` / `10/10/2022`）与 Type 2 厂商/型号（`HUANANZHI / X99-QD4`）；`SnowModBrandDxe` 仅在 `ReadyToBoot` 更新 BIOS Brand/Version（`SnowMod-X99BIOS (AMI)` / `SnowMod-QD4-12` / `12/07/2026`）、Type 1 产品名（`X99-QD4 (SnowMod-X99BIOS)`）、Type 2 Version（`V1.0 / SnowMod-12`）与首条 Type 11 OEM 串。
-2. **中英双语界面 + SimSun 16px 点阵字库（0 缺字）**
+2. **中英对照与批注菜单 + SimSun 16px 点阵字库**
    * 左栏精简中文，右栏帮助首行保留 `[Original English]`；`Setup` 左栏 547 / 帮助 127、`Platform` 左栏 4310 / 帮助 862、`AMITSE` 152 条全部汉化；
    * 注入 **918 字形**（103 半角 + 815 宽字形）`SimSun 16px` 1bpp `SimpleFont` 点阵字库，经 `x99_bios_localize.py verify` 验证 **0 缺字、0 空白点阵、0 术语黑名单命中、格式符 100% 一致**。
 3. **经典 `A134C001` 全动态鸡血 + IA/CLR 独立负压 + 完整保留原厂 `PpmInitialize`**

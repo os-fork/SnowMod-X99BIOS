@@ -3,13 +3,13 @@
 > **适用主板**：昂迅 X99-P8D3 V2.2（单路 LGA2011-3，16 MB SPI Flash） ｜ **验证状态**：⚠️ 暂未实机测试
 > **快速入口**：[📥 下载一键刷写套件](https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-P8D3/X99-P8D3-flash-kit.zip)
 
-基于昂迅 **X99-P8D3 V2.2** 原厂 16 MB 固件 [`bak/XP8D3005.bin`](bak/XP8D3005.bin)（`12/30/2025`）深度定制，完整保留原厂 IFD/ME、Type 2 主板标识与硬件驱动，提供中英双语界面、E5 v3 全动态鸡血、三路独立负压、PCU CSR RAPL 同步及原生 ReBAR。
+基于昂迅 **X99-P8D3 V2.2** 原厂 16 MB 固件 [`bak/XP8D3005.bin`](bak/XP8D3005.bin)（`12/30/2025`）深度定制，完整保留原厂 IFD/ME、Type 2 主板标识与硬件驱动，提供中英对照与批注菜单、E5 v3 全动态鸡血、三路独立负压、PCU CSR RAPL 同步及原生 ReBAR。
 
 ---
 
 ## ✨ 刷完能带来什么？
 
-- **完整中英双语界面（0 缺字）**：完整汉化 `AMITSE`、`Setup` 与 `Platform` 核心交互菜单，嵌入 `919` 字形 `SimSun 16px` 点阵字库，经校验 0 缺字、0 空白点阵、0 术语黑名单命中。
+- **专为玩家重构的中英对照与批注菜单**：左栏精简专业中文，右栏首行置顶 `[Original English Name]` 英文原名对照，关键项补充 `[本固件]` 实效批注；嵌入 `919` 字形 `SimSun 16px` 点阵字库，经校验 0 缺字、0 空白点阵、0 术语黑名单命中。
 - **E5 v3 全核鸡血 + IA/CLR/SA 三路负压 + 功耗墙解耦**：内置 `A134C001` v5 全动态引擎，支持核心（IA）、环形总线（CLR）与系统代理（SA）三路 `5–110 mV` 独立负压，并同步 PCU CSR 与 `PpmInitialize` 解耦（默认兜底 `220W/250W`，上限 `300W/350W`）；插 E5 v4 自动保留调压并跳过倍频解锁。
 - **原厂原生 Resizable BAR**：原厂 `PciBus` 已原生支持 ReBAR 并完成重定位适配，默认启用 `Above 4G` 与 `Re-Size BAR Support` 并关闭 `CSM`，无需运行 `ReBarState.exe` 与 `ReBarDxe`。
 - **开箱即用稳定性调优**：默认开启超频总开关、默认负压 `0 mV` 零风险起步，封装 C 状态默认设为 `C2` 并关闭 `C3/C6` 防止低负载掉压冻屏，同时解锁隐藏超频菜单（原厂已开放内存时序）；另附原版默认版镜像兼容无 GOP 老显卡。
@@ -90,7 +90,7 @@
 1. **原厂基底完整保留（IFD / ME / SMBIOS / 硬件驱动）**：
    - `P8D3ZH.ROM` 前 8 MB（`0x00000000–0x007FFFFF`，IFD + Intel ME）与 [`bak/XP8D3005.bin`](bak/XP8D3005.bin) 逐字节一致；
    - 完整保留原厂 `DAF4BF89` SMBIOS Type 2 厂商/型号（`INTEL / X99-P8D3`），`SnowModBrandDxe` 仅在 `ReadyToBoot` 更新 BIOS Brand/Version（`SnowMod-XP8D3-005`）与 Type 2 Version。
-2. **中英双语界面 + SimSun 16px 点阵字库（0 缺字）**：
+2. **中英对照与批注菜单 + SimSun 16px 点阵字库**：
    - 完整汉化 `AMITSE`、`Setup` 与 `Platform` 核心交互菜单，注入 **919 字形**（103 半角 + 816 宽字形）`SimSun 16px` 1bpp `SimpleFont` 点阵字库，经 `x99_bios_localize.py verify` 验证 **0 缺字、0 空白点阵、0 术语黑名单命中**。
 3. **`A134C001` v5 全动态鸡血 + 三路负压 + PCU CSR RAPL 同步 + `PpmInitialize` 解耦**：
    - 针对本板 `IntelSetup`（总长 **`0x17CB`**，`OverClocking Feature = 0x161E`、`Core Max OC Ratio = 0x1640`、`Core Voltage Offset = 0x1644`、`CLR Max OC Ratio = 0x167B`、`CLR Voltage Offset = 0x167F`）注入 `A134C001` v5 驱动（`DEPEX = VariableWriteArch AND CpuCsrAccess`）；
@@ -105,7 +105,7 @@
 7. **四重默认存储全同步**：
    - 默认配置：`OverClocking Feature = Enabled`、`Overclocking Lock = Disabled`、`Above 4G = Enabled`、`Re-Size BAR = Enabled`、`CSM = Disabled`、`S3 = Disabled`、`CPU C State = Enabled`、`Package C State limit = C2`、`CPU C3/C6 = Disabled`、`Bi-directional PROCHOT# = Enabled`、`MemTest = Disabled`。
 8. **原版默认版（`P8D3ZH_DEF_8M.bin` / `P8D3ZH_DEF.ROM`）**：
-   - 完整保留全部魔改功能（双语界面 + SimSun 16px 字库、`A134C001`/三路调压、微码精简、原生 ReBAR、隐藏菜单解锁与品牌印记），同时将四重默认存储**全量恢复为原厂默认设置**（默认开启 CSM、关闭 Above 4G/ReBAR 等），专为**关闭 CSM 后无法显示的老显卡 / 无 GOP 显卡**提供开箱兼容。
+   - 完整保留全部魔改功能（中英对照与批注界面 + SimSun 16px 字库、`A134C001`/三路调压、微码精简、原生 ReBAR、隐藏菜单解锁与品牌印记），同时将四重默认存储**全量恢复为原厂默认设置**（默认开启 CSM、关闭 Above 4G/ReBAR 等），专为**关闭 CSM 后无法显示的老显卡 / 无 GOP 显卡**提供开箱兼容。
 
 </details>
 

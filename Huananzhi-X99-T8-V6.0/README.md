@@ -4,7 +4,7 @@
 > **验证状态**：⚠️ 暂未实机测试  
 > **快速入口**：[📦 下载 Release 刷写套件 (X99-T8-V60-flash-kit.zip)](https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-T8-V6.0/X99-T8-V60-flash-kit.zip)
 
-基于华南金牌官网最新 **X99-T8 GAMING V6.0** 官方 BIOS `T8V60.bin`（2026-04-17，`$FID = HN368001`）深度定制。保留 V6.0 原厂全部硬件特性与原生 ReBAR，加入中英双语界面、动态 E5 v3 全核鸡血、IA/CLR/SA 三路负压（`A134C001` v5）以及隐藏超频与内存菜单解锁。
+基于华南金牌官网最新 **X99-T8 GAMING V6.0** 官方 BIOS `T8V60.bin`（2026-04-17，`$FID = HN368001`）深度定制。保留 V6.0 原厂全部硬件特性与原生 ReBAR，加入中英对照与批注菜单、动态 E5 v3 全核鸡血、IA/CLR/SA 三路负压（`A134C001` v5）以及隐藏超频与内存菜单解锁。
 
 ---
 
@@ -13,7 +13,7 @@
 - **E5 v3 全核动态鸡血 + E5 v4 直插兼容**：精准清理 `0x306F2` 微码并保留 E5 v4 微码，开机自动解锁全核睿频（默认 `0` 自动满血，也可在菜单手动限频）并放宽功耗墙，插 E5 v4 自动跳过倍频解锁。
 - **三路独立负压调节 + 隐藏菜单解锁**：内置 `A134C001` v5 引擎（保留原厂未改动的 `PpmInitialize`），支持核心（IA）、环形总线（CLR）与非核心/系统代理（SA）独立负压调节（`-5 ~ -110 mV`，`5 mV` 步进，默认 `0 mV` 起步），并解锁 Xeon E5 被隐藏的`超频功能总开关`、`页面策略/内存训练`与`XE 倍频限制`菜单。
 - **V6.0 官方原生 Resizable BAR（免工具）**：启用官方 V6.0 `PciBus` 原生 ReBAR 引擎，默认开启 `Above 4G` 与 `Re-Size BAR 显存智取`、关闭 CSM，清 CMOS 后开箱生效，**无需运行 `ReBarState.exe`**。
-- **中英双语界面 + 0 缺字点阵**：完整汉化含 V6.0 新版快捷键提示（`F3 / F4 / <K> / <M>`）在内的菜单与帮助，右栏首行置顶英文对照，内置 `SimSun 16px` 字库 0 缺字。
+- **专为玩家重构的中英对照与批注菜单**：左栏精简专业中文，右栏首行置顶 `[Original English Name]` 英文原名对照，关键项补充 `[本固件]` 实效批注；完整覆盖含 V6.0 新版快捷键提示（`F3 / F4 / <K> / <M>`）在内的菜单与帮助；内置 `SimSun 16px` 字库，全固件 0 缺字。
 - **完整保留 V6.0 原厂新特性 + Win11 旁路脚本**：保留 TPM 1.2/2.0/TCM、SmartFan IV 温控、S5 RTC 定时开机与 NVMe 信息页，并附带微软签名级 Win11 24H2/25H2 微码安全旁路脚本 `WIN11_MCUPDATE_TOGGLE.bat`。
 
 ---
@@ -108,7 +108,7 @@ A：
    - 从 `FV_BB` 与 FIT 表中仅彻底移除 `0x306F2`（Haswell-EP 正式版微码），完整保留 `0x306F1`、`0x406F0` 与 **`0x406F1` rev `0x0B00002E`（Broadwell-EP E5 v4 正式版）**。
 4. **官方原生 Resizable BAR（免 `ReBarState.exe`）**：
    - 启用 V6.0 `PciBus` 内置 PCIe Extended Capability `0x15` 原生 ReBAR 引擎，默认开启 `Re-Size BAR 显存智取` 与 `Above 4G Decoding`、关闭 `CSM Support`，清 CMOS 后开箱生效。
-5. **专业中英双语界面 + 同源 16px 点阵 0 缺字字库**：
+5. **中英对照与批注菜单 + 同源 16px 点阵字库**：
    - 完整汉化 `Setup`、`PlatformSetup` 与 `AMITSE`（含 V6.0 新版 `F3 / F4 / <K> / <M>` 快捷键提示），右栏 Help 首行置顶 `[Original English Name]` 并附 `[本固件]` 生效说明；
    - `AMITSE` 嵌入同源 `SimSun 16px` 1bpp 点阵字库（`103` 窄 + `807` 宽），全固件 **0 缺字**。
 6. **四处开箱即用默认值全同步**（`FV_NVRAM`、`9221315B`、`FE612B72 ($SPF)` 及 `Setup`/`Platform` IFR）：

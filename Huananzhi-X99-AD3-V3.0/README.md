@@ -1,15 +1,15 @@
 # 华南金牌 X99-AD3 V3.0（6 相供电版）（定制版 BIOS）
 
-> **适用主板**：华南金牌 X99-AD3 V3.0（6 相供电版）（单路 LGA2011-3 DDR3，16MB SPI 芯片，`$FID = X9AD3010`）｜**验证状态**：⚠️ 暂未实机测试  
+> **适用主板**：华南金牌 X99-AD3 V3.0（6 相供电版）（单路 LGA2011-3 DDR3，16MB SPI 芯片，`$FID = X9AD3010`）｜**验证状态**：✅ 社区已实测（[Issue #7](https://github.com/snow930/SnowMod-X99BIOS/issues/7)：`E5-2696 v3` + AMD Radeon AI PRO R9700 32GB + Ubuntu Linux，`AfuEfix64.efi` 刷入 `AD3V3ZH.ROM` 开箱点亮，原生 32G ReBAR 直接生效，`BAR=32768M`）  
 > **快速入口**：[📦 下载一键刷写套件](https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-AD3-V3.0/X99-AD3-V3.0-flash-kit.zip)
 
-基于华南金牌官网 `X99-AD3 V3.0` 官方包 [`X99AD3-V4.52023-11-21.rar`](http://www.huananzhi.com/attach/Drive/X99-AD3Drive/X99AD3-V4.52023-11-21.rar)（`增加Resizable BAR_S3_010_2023-11-21`，`$FID = X9AD3010`，SMBIOS `HUANANZHI / X99-AD3 / V4.5 / HNZ-202311212023`）深度定制，完整保留原厂 IFD/ME、硬件驱动与原厂板卡型号。追求**免外挂工具、开箱即用**：刷入后即可在双语 BIOS 中直接调节 IA/CLR/SA 三路独立负压与全核鸡血，并原生支持 Resizable BAR。
+基于华南金牌官网 `X99-AD3 V3.0` 官方包 [`X99AD3-V4.52023-11-21.rar`](http://www.huananzhi.com/attach/Drive/X99-AD3Drive/X99AD3-V4.52023-11-21.rar)（`增加Resizable BAR_S3_010_2023-11-21`，`$FID = X9AD3010`，SMBIOS `HUANANZHI / X99-AD3 / V4.5 / HNZ-202311212023`）深度定制，完整保留原厂 IFD/ME、硬件驱动与原厂板卡型号。追求**免外挂工具、开箱即用**：刷入后即可在 BIOS 的中英对照与批注菜单中直接调节 IA/CLR/SA 三路独立负压与全核鸡血，并原生支持 Resizable BAR。
 
 ---
 
 ## ✨ 刷完能带来什么？
 
-* **全中文双语界面（0 缺字）**：菜单与右侧帮助全量汉化，保留 `[Original English]` 原名对照，关键项补充实际生效说明。
+* **专为玩家重构的中英对照与批注菜单**：左栏精简专业中文，右栏首行置顶 `[Original English Name]` 英文原名对照，关键项补充 `[本固件]` 实效批注；内置 `SimSun 16px` 点阵字库，全固件 0 缺字。
 * **E5 v3 全核鸡血 + IA/CLR/SA 独立降压**：免外挂 EFI 驱动，内置 `A134C001` v5 引擎（搭配原厂未改动的 `PpmInitialize` 避免锁频风险），直接在 BIOS 中调节核心（IA）、缓存（CLR）、非核心/系统代理（SA）负压（`5–110 mV`）与功耗墙/倍频，默认 `0 mV` 零风险起步；插 E5 v4 也可直插使用。
 * **原厂原生 ReBAR 开箱即用（免工具）**：保留原厂原生 `PciBus` ReBAR 引擎，默认开启 `大于 4G 地址解码` 与 `Resizable BAR 支持` 并关闭 `CSM`，清 CMOS 后直接生效，**不需要再运行 `ReBarState.exe`**。
 * **解锁隐藏菜单 + 开箱稳定性优化**：解锁 `超频设置`、`页面策略`、`内存训练`、`XE 倍频限制`（及 `内存时序与电压手动调节`），默认调优 C-State（C2 封装限制、关闭 C3/C6）、关闭 PCIe ASPM/L1 节能与 MemTest 快速开机，降低降压待机冻屏及掉卡风险。
@@ -20,7 +20,7 @@
 ## ⚠️ 刷前必看（3 条红线）
 
 > [!CAUTION]
-> 1. **核对主板型号与未实测提示**：本固件**仅限 6 相供电版 X99-AD3 V3.0**（16MB SPI Flash）；**10 相供电版 V1 / V2 请使用 [`Huananzhi-X99-AD3/`](../Huananzhi-X99-AD3/README.md)，严禁混刷！** 本固件 **⚠️ 暂未实机测试**（已完成全部 FV/FFS 校验和、LZMA 流回环、点阵字库、四重默认存储、原厂 IFD/ME 逐字节一致校验及 DXE 审计，尚待实机反馈），首次刷写请务必保留备份并建议备好编程器。
+> 1. **核对主板型号与实测说明**：本固件**仅限 6 相供电版 X99-AD3 V3.0**（16MB SPI Flash）；**10 相供电版 V1 / V2 请使用 [`Huananzhi-X99-AD3/`](../Huananzhi-X99-AD3/README.md)，严禁混刷！** 本版已在社区玩家实机验证通过（[Issue #7](https://github.com/snow930/SnowMod-X99BIOS/issues/7)：`E5-2696 v3` + AMD R9700 32GB + Ubuntu Linux，通过 UEFI Shell `AfuEfix64.efi AD3V3ZH.ROM /P /B /N /X` 刷入甜点版，开箱点亮且原生 32G ReBAR 直接生效，`rocm-smi` 与本地推理压测正常），首次刷写仍请务必保留原厂备份。
 > 2. **刷写前先选对版本（脚本会让你二选一）**：
 >    * 选 **`[1]` 甜点默认版**（`AD3V3ZH_8M.bin`）：显卡支持纯 UEFI/GOP 且系统为 GPT 分区，选这个**开箱即开原生 ReBAR**。
 >    * 选 **`[2]` 原版默认版**（`AD3V3ZH_DEF_8M.bin`）：**老显卡、矿卡、无 GOP 显卡，或不确定自己显卡/系统支不支持纯 UEFI**，强烈选这个！全部魔改功能都在，只是默认保留原厂 CSM 开启，**保证先安全亮机不黑屏**，进 BIOS 后再按需调整。
@@ -36,6 +36,7 @@
 2. 右键 **`FLASH_WINDOWS_AD3V3_BIOS_ONLY.bat`** → **以管理员身份运行**。
 3. 按提示输入 **`1`**（甜点版）或 **`2`**（原版默认版），核对主板信息后输入 **`Y`**；脚本会先自动备份原 BIOS 为 `BACKUP_BIOS_PRE_AD3V3.BIN`（校验 `8,388,608` 字节），再写入固件（FPT 提示时按 **`Y`**）并自动回读比对校验。
    * 如需整片 16MB 刷写可用 `FLASH_WINDOWS_AD3V3_FULL.bat`；DOS 环境可引导进 FreeDOS 运行 `X_AD3V3.bat`。
+   * Linux 无头/服务器环境如遇 `flashrom` 被原厂 5.11 SMM 保护拦截，可通过 UEFI Shell 使用 AMI `AfuEfix64.efi AD3V3ZH.ROM /P /B /N /X` 刷写（社区已实测通过）。
 
 ### 第二步：清 CMOS 并按需调节降压
 
@@ -92,7 +93,7 @@ A：
    * `AD3V3ZH.ROM` 与 `AD3V3ZH_DEF.ROM` 前 8MB（`0x00000000–0x007FFFFF`，IFD + Intel ME）与 [`bak/X9AD3010.bin`](bak/X9AD3010.bin) 逐字节一致；
    * `AMITSE.efi` 顶底栏更新为 `SnowMod-X99BIOS`（保留 `%04x` / `%x.%02x.%04x` 格式符并重算 PE CheckSum），保留原厂开机 Splash Logo (`7BB28B99`)；
    * `SnowModBrandDxe` (`5A90D301`, `4,184 B`) 在 `ReadyToBoot` 更新 Type 0（`SnowMod-AD3V3-V10` / `12/08/2026`）、Type 1、Type 2 Version（`V4.5 / SnowMod-V10`）与首条 Type 11 OEM 串，**完整保留 Type 2 原厂主板厂商与型号**。
-2. **中英双语界面 + SimSun 16px 点阵字库（0 缺字）**
+2. **中英对照与批注菜单 + SimSun 16px 点阵字库**
    * 完整汉化 `AMITSE`、`Setup` 与 `Platform` 三大模块，保留 `x-UEFI-AMI` 语言包逐字节原样，右栏帮助首行保留 `[Original English Name]` 对照并补充 `[本固件]` 实效说明；
    * 从零构建 **907 字形**（103 半角 + 804 宽字形）`SimSun 16px` 1bpp `SimpleFont` 点阵字库，经 `x99_bios_localize.py verify` 验证 **0 缺字、0 空白点阵、0 术语黑名单命中、格式符 100% 一致**。
 3. **`A134C001` v5 全动态鸡血 + IA/CLR/SA 独立负压 + 原厂未改动 `PpmInitialize`**

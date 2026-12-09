@@ -6,14 +6,14 @@
 >
 > **快速入口**：[📦 下载一键刷写套件 (`X99M-PLUS-D4-flash-kit.zip`)](https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99M-PLUS-D4-V5.X/X99M-PLUS-D4-flash-kit.zip)
 
-基于精粤官网 **2024-06-14 版 X99M PLUS D4 V5.X 原厂底包** [`bak/JGINYUE_X99M.bin`](bak/JGINYUE_X99M.bin) 深度定制的开箱即用双语全动态鸡血 BIOS。刷入后摆脱官方鸡血包固定 `-30 mV` 不可调的限制，直接在中文 BIOS 菜单内调节核心、缓存与 SA 三路负压、倍频及功耗墙，并自带原生 Resizable BAR。
+基于精粤官网 **2024-06-14 版 X99M PLUS D4 V5.X 原厂底包** [`bak/JGINYUE_X99M.bin`](bak/JGINYUE_X99M.bin) 深度定制的开箱即用中英对照与批注菜单的全动态鸡血 BIOS。刷入后摆脱官方鸡血包固定 `-30 mV` 不可调的限制，直接在中文 BIOS 菜单内调节核心、缓存与 SA 三路负压、倍频及功耗墙，并自带原生 Resizable BAR。
 
 ---
 
 ## ✨ 刷完能带来什么？
 
 - **全动态鸡血 + IA / CLR / SA 三路独立降压**：用 `A134C001` v5 动态引擎替换官方固定 `-30 mV` 静态驱动 `Ser8989_DXETurboHack`（保留原厂未改动的 `PpmInitialize`），直接在菜单内分别调节 **IA（CPU 核心）**、**CLR（环形总线/缓存）** 与 **SA（非核心/系统代理）** 独立负压（`5–110 mV`，默认 `0 mV` 起步），同步 IFR PL1/PL2 与 PCU CSR 功耗墙；插 E5 v4 时自动跳过倍频解锁并保留降压功能。
-- **全中文/双语界面，清晰 0 缺字**：完整汉化 `AMITSE`、`Setup` 与 `Platform` 菜单，保留 `F3 / F4` 热键体系并嵌入 SimSun 16px 点阵字库（全固件 0 缺字），右栏帮助首行置顶英文原名并补充实效说明。
+- **专为玩家重构的中英对照与批注菜单**：左栏精简专业中文，右栏首行置顶 `[Original English Name]` 英文原名对照，关键项补充 `[本固件]` 实效批注；保留 `F3 / F4` 热键体系并嵌入 `SimSun 16px` 点阵字库（全固件 0 缺字）。
 - **原生 Resizable BAR 开箱即用（免工具）**：主板原厂 `PciBus` 已原生内置 Resizable BAR 引擎，默认开启 `大于 4G 地址解码` 与 `Resizable BAR 支持` 并关闭 `CSM 兼容支持`，清 CMOS 后直接生效，**不需要运行 `ReBarState.exe`**。
 - **解锁隐藏菜单 + 稳定性默认调优**：解除 `超频设置`、`页面策略 / 内存训练`、`XE 倍频限制` 的隐藏限制；默认开启 `C2` 封装状态并禁用 `C3/C6`、S3 休眠与多余 PCIe ASPM/L1 节能，降低大幅降压轻载冻屏与掉压风险。
 - **保留原厂底层 + Win11 防蓝屏脚本**：前 8 MB（IFD/ME）与官网原版逐字节一致，完整保留 SmartFan 温控、NVMe/TPM 栈及原厂驱动；随附 `WIN11_MCUPDATE_TOGGLE.bat` 一键安全旁路系统微码更新。
@@ -24,7 +24,7 @@
 
 > [!CAUTION]
 > 1. **本版本当前为 `⚠️ 暂未实机测试`**：请务必在刷写前核对主板型号确认为 **精粤 X99M-PLUS D4 V5.X**（单路 LGA2011-3，DDR4，16 MB SPI Flash），切勿跨型号刷写；建议先备份原片或自备编程器应急。
-> 2. **刷写脚本交互选择 `[1]` 甜点默认版 vs `[2]` 原版默认版（`_DEF`）**：运行刷写脚本时会提示选择版本——**现代支持 UEFI 的显卡请选 `[1]`（甜点默认版）**，默认关闭 CSM 并开启 Above 4G/ReBAR 与鸡血能效优化；如果您使用的是**关闭 CSM 后无法显示的老显卡 / 无 GOP 亮机卡**，请选择 **`[2]`（原版默认版 `X99MZH_DEF_8M.bin` / `X99MZH_DEF.ROM`）**，它会完整保留双语字库、鸡血调压、菜单解锁等全部魔改功能，但恢复原厂默认开关（默认开启 CSM、关闭 Above 4G/ReBAR）。
+> 2. **刷写脚本交互选择 `[1]` 甜点默认版 vs `[2]` 原版默认版（`_DEF`）**：运行刷写脚本时会提示选择版本——**现代支持 UEFI 的显卡请选 `[1]`（甜点默认版）**，默认关闭 CSM 并开启 Above 4G/ReBAR 与鸡血能效优化；如果您使用的是**关闭 CSM 后无法显示的老显卡 / 无 GOP 亮机卡**，请选择 **`[2]`（原版默认版 `X99MZH_DEF_8M.bin` / `X99MZH_DEF.ROM`）**，它会完整保留 SimSun 16px 点阵字库、鸡血调压、菜单解锁等全部魔改功能，但恢复原厂默认开关（默认开启 CSM、关闭 Above 4G/ReBAR）。
 > 3. **优先使用 8 MB 纯 BIOS 区刷写脚本（[`FLASH_WINDOWS_X99M_BIOS_ONLY.bat`](FLASH_WINDOWS_X99M_BIOS_ONLY.bat)）**：仅刷写后 8 MB BIOS 区，不动主板原厂前 8 MB IFD/ME 区域，风险最低且自动备份并回读校验；请将目录置于**纯英文短路径**（如 `C:\X99M\`）再以管理员身份运行，刷写期间切勿断电。
 
 ---
@@ -86,7 +86,7 @@
    - 来源：<https://jginyue.com.cn/index/Article/show/cat_id/48/id/76>，套件内原厂底包 `JGINYUE_X99M.bin`，`$FID = X9MP2014`，SMBIOS `JGINYUE / X99M-PLUS D4 / V5.3 / MB-202401172024`，并同步集成 `JX_BIOS.bin` 的 `0x306F2` 微码清理与 FIT 更新，按 [X99-TF V3R 魔改版](../Huananzhi-X99-TF-V3.0-ReBAR-Native/README.md) 体系深度定制。
    - `X99MZH.ROM` 前 8 MB（`0x00000000–0x007FFFFF`，Flash Descriptor / IFD + Intel ME）与官网原版 `JGINYUE_X99M.bin` 逐字节一致；
    - 后 8 MB BIOS 区完整保留原厂 `DAF4BF89` SMBIOS 静态数据（`JGINYUE / X99M-PLUS D4 / V5.3 / MB-202401172024`）、`Logo.bmp`、NCT5532D SmartFan 温控、NVMe 配置栈、TPM 1.2/2.0 协议栈及全部原厂 UEFI 驱动，并随附精粤官网套件原版 `fparts.txt`（9,290 字节）。
-2. **完整中英双语界面 + 同源 16px 点阵 0 缺字字库**
+2. **中英对照与批注菜单 + 同源 16px 点阵字库**
    - 基于原厂英文 `AMITSE`（169 条，保留 `F3 / F4` 热键体系）、`Setup`（993 条）与 `Platform`（5,722 条）完整汉化，右栏帮助首行置顶 `[Original English Name]` 英文原名对照，并在超频、调压、C-State、Above 4G、ReBAR、CSM 及 PCIe ASPM/L1 选项中补充 `[本固件]` 实际生效说明；
    - 在保留原厂 `AMITSE` 执行代码的前提下嵌入同源 `SimSun 16px` 1bpp 点阵字库（`103` 窄 + `811` 宽，共 `914` 字形），经校验覆盖全部 3 个模块全部 `908` 个去重字符，**全固件 0 缺字**。
 3. **`A134C001` v5 全动态菜单联动鸡血与 IA/CLR/SA 三路独立负压引擎（替换原厂固定 -30 mV 静态驱动）**

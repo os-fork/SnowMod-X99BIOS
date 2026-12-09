@@ -6,14 +6,14 @@
 >
 > **快速入口**：[📦 下载一键刷写套件 (`X99M-PLUS-D3-flash-kit.zip`)](https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99M-PLUS-D3-V4.1/X99M-PLUS-D3-flash-kit.zip)
 
-基于精粤官网 **2024-07-03 版 `X99M PLUS D3(V4.1)` 主板套件原厂未鸡血底包** [`bak/JGINYUE_X99M.bin`](bak/JGINYUE_X99M.bin) 深度定制的开箱即用双语全动态鸡血 BIOS。支持在中文菜单直接调节核心与缓存负压、倍频与内存时序，并移植了原生 Resizable BAR（与`大于 4G 地址解码`单开关联动，免运行工具）。
+基于精粤官网 **2024-07-03 版 `X99M PLUS D3(V4.1)` 主板套件原厂未鸡血底包** [`bak/JGINYUE_X99M.bin`](bak/JGINYUE_X99M.bin) 深度定制的开箱即用中英对照与批注菜单的全动态鸡血 BIOS。支持在中文菜单直接调节核心与缓存负压、倍频与内存时序，并移植了原生 Resizable BAR（与`大于 4G 地址解码`单开关联动，免运行工具）。
 
 ---
 
 ## ✨ 刷完能带来什么？
 
 - **全动态鸡血 + IA / CLR 两路独立降压**：用 `A134C001` 动态引擎取代官方固定不可调的 `Ser8989_DXETurboHack`，直接在菜单里分别对 **IA（CPU 核心）** 与 **CLR（环形总线/缓存）** 设置 `20–110 mV` 独立负压降压（默认 `0 mV` 起步），并自动放宽功耗墙；插 E5 v4 时自动跳过倍频解锁并保留降压功能。
-- **全中文/双语界面，清晰 0 缺字**：完整汉化 `AMITSE`、`Setup` 与 `Platform` 菜单，嵌入 SimSun 16px 点阵字库（0 缺字、0 空白点阵），右栏帮助首行置顶英文原名并补充实效说明。
+- **专为玩家重构的中英对照与批注菜单**：左栏精简专业中文，右栏首行置顶 `[Original English Name]` 英文原名对照，关键项补充 `[本固件]` 实效批注；嵌入 `SimSun 16px` 点阵字库（0 缺字、0 空白点阵）。
 - **移植原生 Resizable BAR，单开关开箱即用（免 `ReBarState.exe`）**：移植同源 `X9MP2014` 原生 `PciBus` ReBAR 引擎并与 **`大于 4G 地址解码`** 绑定联动（默认启用并禁用 `CSM`），清 CMOS 后进系统直接生效，**BIOS 里没有独立 ReBAR 选项属正常设计**。
 - **解锁隐藏超频与内存时序菜单 + 稳定性调优**：解除 `超频功能总开关`、`页面策略`、`内存训练`、`XE 倍频限制` 的隐藏限制，并直接在内存配置内开放 **`内存时序与电压手动调节`**；默认开启 `C2` 封装状态并禁用 `C3/C6` 与多余 PCIe 节能，降低大幅降压轻载掉压冻屏概率。
 - **保留原厂底层 + 配套 Win11 微码旁路脚本**：前 8 MB（IFD/ME）与官方底包逐字节一致，完整保留原厂备份 NVRAM 分区、SmartFan 温控与板载网卡/Wi-Fi/声卡驱动；随附 `WIN11_MCUPDATE_TOGGLE.bat` 安全旁路系统微码更新。
@@ -88,7 +88,7 @@
    - 来源：<https://www.jginyue.com.cn/index/Article/show/cat_id/48/id/69>，套件内目录 `x99 plus d3 v4.2`，原厂未鸡血底包 `JGINYUE_X99M.bin`，`$FID = X9MP2009`，SMBIOS `JGINYUE / X99M-PLUS D3 / V4.2 / MB-2023042532023`。
    - `X99MD3ZH.ROM` 前 8 MB（`0x00000000–0x007FFFFF`，Flash Descriptor / IFD + Intel ME）与官方 `JGINYUE_X99M.bin` 逐字节一致，完整保留原厂备份 NVRAM 分区 `FV[1]`（`0x840000–0x87FFFF`）；
    - 后 8 MB BIOS 区完整保留原厂 `DAF4BF89` SMBIOS 静态数据（`JGINYUE / X99M-PLUS D3 / V4.2 / MB-2023042532023`）、开机 Logo、NCT5532D SmartFan 智能温控、NVMe 协议栈、TPM 1.2/2.0 及原厂板载网卡 / Wi-Fi / 音频驱动，随附精粤官网 2024-07-03 套件原版 `fptw64.exe` 与 `fparts.txt`。
-2. **中英双语界面 + 同源 SimSun 16px 点阵字库（0 缺字）**
+2. **中英对照与批注菜单 + 同源 SimSun 16px 点阵字库**
    - 完整汉化 `AMITSE`（`B1DA0ADF`，167 条）、`Setup`（`899407D7`，991 条）与 `Platform`（`abbce13d`，5,722 条）三大核心交互模块，保留 `x-UEFI-AMI` 语言包逐字节原样，右栏帮助首行置顶 `[Original English Name]` 对照并在超频、调压、C-State、Above 4G/ReBAR、CSM 与 ASPM 选项附 `[本固件]` 实效说明；
    - 在保留原厂 `AMITSE` 执行代码的前提下嵌入 `SimSun 16px` 1bpp `SimpleFont` 点阵字库（`103` 窄 + `821` 宽，共 `924` 字形，去重覆盖 `916` 码位），经校验**全固件 0 缺字、0 空白点阵、0 术语黑名单命中**。
 3. **`A134C001` 全动态菜单联动鸡血 + IA / CLR 独立负压引擎（取代官方固定静态 `Ser8989_DXETurboHack`）**

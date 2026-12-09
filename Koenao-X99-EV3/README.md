@@ -4,13 +4,13 @@
 > **验证状态**：⚠️ 暂未实机测试（已完成完整固件结构、校验和、字库、`$SPF`/NVAR 默认值与指令级重定位静态校验，尚待实机上电反馈）
 > **快速入口**：[📦 下载整合刷写包（Release Zip）](https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-EV3-V1.51/X99-EV3-flash-kit.zip) · [📄 官方原厂底包备份](bak/ZX-99EV3_V1.51.rom)
 
-本定制版 BIOS 基于 e5450.com 收录的 **`ZX-99EV3 V1.51`（`$FID: A9EV3403`, Build `03/31/2023`）** 原厂 16 MB 底包 [`bak/ZX-99EV3_V1.51.rom`](bak/ZX-99EV3_V1.51.rom) 深度定制，提供**完整中英双语界面、E5 v3 动态全核睿频与核/环/SA 三路独立降压（`A134C001` v5）、移植原生 Resizable BAR 以及隐藏超频与内存时序菜单全解锁**，同时完整保留原厂 IFD/ME、温控与网卡/声卡驱动。
+本定制版 BIOS 基于 e5450.com 收录的 **`ZX-99EV3 V1.51`（`$FID: A9EV3403`, Build `03/31/2023`）** 原厂 16 MB 底包 [`bak/ZX-99EV3_V1.51.rom`](bak/ZX-99EV3_V1.51.rom) 深度定制，提供**中英对照与批注菜单、E5 v3 动态全核睿频与核/环/SA 三路独立降压（`A134C001` v5）、移植原生 Resizable BAR 以及隐藏超频与内存时序菜单全解锁**，同时完整保留原厂 IFD/ME、温控与网卡/声卡驱动。
 
 ---
 
 ## ✨ 刷完能带来什么？
 
-- **完整中英双语界面**：全面汉化 `AMITSE`、`Setup` 与 `Platform` 菜单及帮助说明（保留英文原名对照），嵌入 SimSun 16px 点阵字库，零缺失字形。
+- **专为玩家重构的中英对照与批注菜单**：左栏精简专业中文，右栏首行置顶 `[Original English Name]` 英文原名对照，关键项补充 `[本固件]` 实效批注；嵌入 `SimSun 16px` 点阵字库，零缺失字形。
 - **E5 v3 动态全核鸡血 + 核/环/SA 三路独立降压**：注入 `A134C001` v5 DXE 驱动（保留原厂未改动的 `PpmInitialize`），自动解锁全核最高睿频并同步 IFR PL1/PL2 与 PCU CSR 功耗墙（默认 `PL1=220W / PL2=250W`），可在 BIOS 中直接设置 Core / Ring / SA 降压（`5–110 mV`）与倍频。
 - **开箱支持原生 Resizable BAR（无需 `ReBarState.exe`）**：已移植实机验证的原生 ReBAR `PciBus` 驱动并与 `大于 4G 地址解码` 单开关联动，甜点版默认已开启纯 UEFI 与 ReBAR。
 - **隐藏超频与 `0x0081` 内存时序全解锁**：开放超频设置、页面策略、内存训练、XE 倍频限制等隐藏子菜单，并新增直达 `Memory Timings & Voltage Override` 调节内存命令率与主副时序。
@@ -22,7 +22,7 @@
 
 > [!CAUTION]
 > 1. **核对主板型号与硬件版本**：请务必确认主板为 **科脑 / PlexHD / Atermiter `ZX-99EV3`（`V1.51` / `A9EV3403` 基座，16 MB SPI Flash）**。本固件目前 **⚠️ 暂未实机测试**，刷写前务必保证供电稳定、勿在高负载下操作，并建议保留备份或编程器以防万一。
-> 2. **按显卡新旧选择 `[1]` 甜点默认版或 `[2]` 原版默认版（`_DEF`）**：运行刷写脚本时需交互选择版本——**现代支持 UEFI GOP 的显卡请选 `[1]` 甜点默认版**（默认关闭 CSM、开启 Above 4G/ReBAR 与鸡血/C-State/ASPM 调优）；**老显卡 / 无 GOP 亮机卡请选 `[2]` 原版默认版（`EV3ZH_DEF_8M.bin` / `EV3ZH_DEF.ROM`）**，它会恢复默认开启 CSM、关闭 Above 4G/ReBAR 以防黑屏，同时完整保留双语界面、鸡血调压、微码精简、原生 ReBAR 与菜单解锁等全部魔改功能。
+> 2. **按显卡新旧选择 `[1]` 甜点默认版或 `[2]` 原版默认版（`_DEF`）**：运行刷写脚本时需交互选择版本——**现代支持 UEFI GOP 的显卡请选 `[1]` 甜点默认版**（默认关闭 CSM、开启 Above 4G/ReBAR 与鸡血/C-State/ASPM 调优）；**老显卡 / 无 GOP 亮机卡请选 `[2]` 原版默认版（`EV3ZH_DEF_8M.bin` / `EV3ZH_DEF.ROM`）**，它会恢复默认开启 CSM、关闭 Above 4G/ReBAR 以防黑屏，同时完整保留中英对照与批注界面、鸡血调压、微码精简、原生 ReBAR 与菜单解锁等全部魔改功能。
 > 3. **优先使用仅刷 8 MB BIOS 区脚本**：Windows 下强烈推荐优先运行 **`FLASH_WINDOWS_EV3_BIOS_ONLY.bat`**，仅覆盖 8 MB BIOS 区域，完全不动主板原厂 IFD 与 Intel ME 分区，安全性最高。
 
 ---
@@ -80,7 +80,7 @@
 1. **原厂硬件基座完整保留（含 `V1.31` / `V1.51` 对比说明）**
    - 经核对早期 `V1.31 (KLX99109)` 与最新 `V1.51 (A9EV3403)` 的 IFD 分区、Intel ME (`11.0.9.1`)、`NCT5532D` Super I/O、声卡 `Azalia` 与 `IntelSetup (0x17CA)` 硬件基座一致，且 `V1.51` 新增了 Realtek UEFI UNDI 驱动（`8D59EBC8`）并更新了固件结构，故统一基于最新 `V1.51` 原厂底包 [`bak/ZX-99EV3_V1.51.rom`](bak/ZX-99EV3_V1.51.rom) 定制。
    - 完整保留原厂 `0x000000..0x7FFFFF`（IFD + Intel ME）、`FV_NVRAM` 边界结构、板载 SMBIOS/DMI (`DAF4BF89`)、开机 Logo (`Logo.bmp`)、`NCT5532D` SmartFan 温控、Realtek UEFI UNDI (`8D59EBC8`) 及原厂声卡/USB/NVMe 驱动；仅重打包 `FV_MAIN` (`0x890000..0xD90000`)、清理 `0x306F2` 微码 (`FV_BB` + `FIT`) 并同步更新默认存储。
-2. **中英双语界面与 SimSun 16px 点阵字库（零缺字）**
+2. **中英对照与批注菜单 + SimSun 16px 点阵字库**
    - 完整汉化 `AMITSE` (`B1DA0ADF`, 152 条)、`Setup` (`899407D7`, 左栏 471 条 / 帮助 111 条) 与 `Platform` (`ABBCE13D`, 左栏 4,080 条 / 帮助 862 条)，保留 `[Original English Name]` 英文原名对照与 `[本固件]` 实效说明。
    - 在 `AMITSE` 中从零构建嵌入 **SimSun 16px 1bpp `SimpleFontPkg`**（`narrow=103`, `wide=796`，共 `899` 个字形），经独立校验覆盖全固件全部字符，**0 缺失字形**、**0 机翻黑名单词**。
 3. **动态全核睿频解锁（`A134C001` v5 E5 v3 鸡血 DXE 驱动）**
@@ -100,7 +100,7 @@
      - 原版默认版（`EV3ZH_DEF_*`）：四重默认存储全量恢复为原厂默认设置（默认开启 CSM、关闭 Above 4G/ReBAR 等），完整保留上述全部魔改功能。
 8. **致谢**
    - 感谢 [e5450.com](https://e5450.com/socket-2011-3/plexhd-x99/) 收录并提供 `ZX-99EV3` 全系列原厂固件与硬件资料。
-   - 延续本仓库 [SnowMod-X99BIOS](https://github.com/snow930/SnowMod-X99BIOS) 的双语汉化、字体嵌入、鸡血驱动与原生 ReBAR 移植标准构建规范。
+   - 延续本仓库 [SnowMod-X99BIOS](https://github.com/snow930/SnowMod-X99BIOS) 的中英对照与批注汉化、字体嵌入、鸡血驱动与原生 ReBAR 移植标准构建规范。
 
 </details>
 

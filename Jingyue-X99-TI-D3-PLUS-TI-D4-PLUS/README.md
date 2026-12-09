@@ -10,14 +10,14 @@
 >
 > **快速入口**：[📦 下载一键刷写套件 (`X99-TI-D3-PLUS-flash-kit.zip`)](https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-TI-D3-PLUS/X99-TI-D3-PLUS-flash-kit.zip)
 
-基于精粤官网 **2025-08-14 版 X99-TI D3 PLUS 原厂底包** [`bak/J99TI302.bin`](bak/J99TI302.bin) 深度定制的开箱即用双语全动态鸡血 BIOS。刷入后告别固定不可调的鸡血驱动，直接在中文 BIOS 菜单里自由调节核心与缓存负压、倍频与内存时序，并开箱支持原生 Resizable BAR。
+基于精粤官网 **2025-08-14 版 X99-TI D3 PLUS 原厂底包** [`bak/J99TI302.bin`](bak/J99TI302.bin) 深度定制的开箱即用中英对照与批注菜单的全动态鸡血 BIOS。刷入后告别固定不可调的鸡血驱动，直接在中文 BIOS 菜单里自由调节核心与缓存负压、倍频与内存时序，并开箱支持原生 Resizable BAR。
 
 ---
 
 ## ✨ 刷完能带来什么？
 
 - **全动态鸡血 + IA / CLR 两路独立降压**：用 `A134C001` 动态引擎取代固定参数的旧驱动，支持在菜单里分别对 **IA（CPU 核心）** 与 **CLR（环形总线/缓存）** 设置 `20–110 mV` 独立负压降压（默认 `0 mV` 起步），并自动放宽功耗墙；换插 E5 v4 处理器时也会自动跳过倍频解锁并保留降压功能。
-- **全中文/双语界面，清晰 0 缺字**：完整汉化 `AMITSE`、`Setup` 与 `Platform` 菜单，嵌入 SimSun 16px 点阵字库（0 缺字、0 空白点阵），右栏帮助首行置顶英文原名对照并附带实效说明。
+- **专为玩家重构的中英对照与批注菜单**：左栏精简专业中文，右栏首行置顶 `[Original English Name]` 英文原名对照，关键项补充 `[本固件]` 实效批注；嵌入 `SimSun 16px` 点阵字库（0 缺字、0 空白点阵）。
 - **原生 Resizable BAR 开箱即用（免工具）**：启用官方原厂 `PciBus` 原生 ReBAR，默认开启 `Above 4G Decoding` 与 `Re-Size BAR Support` 并关闭 `CSM`，清 CMOS 后直接生效，**不需要再运行 `ReBarState.exe`**。
 - **解锁隐藏超频与内存时序菜单 + 稳定性调优**：解除 `超频功能总开关`、`页面策略`、`内存训练`、`XE 倍频限制` 的隐藏限制，并直接在内存配置内开放 **`内存时序与电压手动调节`**；默认开启 `C2` 封装状态并关闭 `C3/C6` 与多余 PCIe 节能，降低大幅降压轻载掉压冻屏概率。
 - **完整保留原厂底层 + Win11 安全旁路脚本**：前 8 MB（IFD/ME）与官方底包逐字节一致，完整保留原厂安全启动、SmartFan 温控与板载网卡/Wi-Fi/声卡驱动；随附 `WIN11_MCUPDATE_TOGGLE.bat` 安全旁路系统微码更新。
@@ -28,7 +28,7 @@
 
 > [!CAUTION]
 > 1. **核对主板型号与硬件规格**：本套件适用 **精粤 X99-TI D3 PLUS**（单路 LGA2011-3 DDR3，16 MB SPI Flash，底包 `J99TI302`），并兼容 **精粤 X99-TI D4 PLUS**（可直接刷入本固件正常使用，社区已实测）；切勿刷入其他型号，跨型号刷写前请务必留存原厂备份。
->    - **现代支持 UEFI 的显卡请选 `[1]`（甜点默认版）**，默认关闭 CSM 并开启 Above 4G/ReBAR 与鸡血能效优化；如果您使用的是**关闭 CSM 后无法显示的老显卡 / 无 GOP 亮机卡**，请选择 **`[2]`（原版默认版 `TID3ZH_DEF_8M.bin` / `TID3ZH_DEF.ROM`）**，它会完整保留双语字库、鸡血调压、菜单解锁等全部魔改功能，但恢复原厂默认开关（默认开启 CSM、关闭 Above 4G/ReBAR）。
+>    - **现代支持 UEFI 的显卡请选 `[1]`（甜点默认版）**，默认关闭 CSM 并开启 Above 4G/ReBAR 与鸡血能效优化；如果您使用的是**关闭 CSM 后无法显示的老显卡 / 无 GOP 亮机卡**，请选择 **`[2]`（原版默认版 `TID3ZH_DEF_8M.bin` / `TID3ZH_DEF.ROM`）**，它会完整保留 SimSun 16px 点阵字库、鸡血调压、菜单解锁等全部魔改功能，但恢复原厂默认开关（默认开启 CSM、关闭 Above 4G/ReBAR）。
 >    - 如需尝试 SA 非核心调压，可选 **`[3]` `v5` 试验版（`TID3ZH_V5_8M.bin` / `TID3ZH_V5.ROM`，⚠️ 暂未实机测试）**：升级 `A134C001` v5（支持 IA/CLR/SA 三路 `[-]` 负压 `5–110 mV` + PCU CSR `0x0A0040E8/EC`，保留原厂 `PpmInitialize`）；默认稳妥推荐仍为社区已实测的 `[1]` 主版。
 > 3. **优先使用 8 MB 纯 BIOS 区刷写脚本（[`FLASH_WINDOWS_TID3_BIOS_ONLY.bat`](FLASH_WINDOWS_TID3_BIOS_ONLY.bat)）**：仅覆写后 8 MB BIOS 区，不动主板原厂前 8 MB IFD/ME 区域，风险最低，且自带硬件预检、自动备份与回读校验；请将目录解压到**纯英文短路径**（如 `D:\TID3\`）以管理员身份运行，刷写期间切勿断电。
 
@@ -90,7 +90,7 @@
    - 来源：<https://www.jginyue.com.cn/index/Article/show/cat_id/48/id/184>（`增加安全启动功能（原BIOS版本）`，底包 `J99TI302.bin`，`$FID = J99TI302`，SMBIOS `JGINYUE / X99-TI D3 PLUS / 5.11 / 08/14/2025`）。
    - `TID3ZH.ROM` 前 8 MB（`0x00000000–0x007FFFFF`，Flash Descriptor / IFD + Intel ME）与官方 `J99TI302.bin` 逐字节一致；
    - 后 8 MB BIOS 区完整保留原厂 `DAF4BF89` SMBIOS 静态数据（`JGINYUE / X99-TI D3 PLUS / 5.11 / 08/14/2025`）、开机 Logo、NCT5532D SmartFan 智能温控、NVMe 协议栈、Secure Boot 安全启动及原厂板载网卡 / Wi-Fi / 音频驱动，随附精粤官网套件原版 `fpt.exe` 与 `fparts.txt`。
-2. **中英双语界面 + 同源 SimSun 16px 点阵字库（0 缺字）**
+2. **中英对照与批注菜单 + 同源 SimSun 16px 点阵字库**
    - 完整汉化 `AMITSE`（`B1DA0ADF`，160 条）、`Setup`（`899407D7`，761 条）与 `Platform`（`abbce13d`，5,714 条）三大核心交互模块，保留 `x-UEFI-AMI` 语言包逐字节原样，右栏帮助首行置顶 `[Original English Name]` 对照并在超频、调压、C-State、Above 4G、ReBAR 与 CSM 选项附 `[本固件]` 实效说明；
    - 在保留原厂 `AMITSE` 执行代码的前提下嵌入 `SimSun 16px` 1bpp `SimpleFont` 点阵字库（`103` 窄 + `807` 宽，共 `910` 字形，覆盖去重字符 `902` 个），经校验**全固件 0 缺字、0 空白点阵、0 术语黑名单命中**。
 3. **`A134C001` 全动态菜单联动鸡血 + IA / CLR 独立负压引擎**

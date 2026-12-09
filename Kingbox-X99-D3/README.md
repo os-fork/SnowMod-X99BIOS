@@ -4,12 +4,12 @@
 > **验证状态**：⚠️ 暂未实机测试
 > **快速入口**：[📦 下载一键刷写套件 (Kingbox-X99-D3-flash-kit.zip)](https://github.com/snow930/SnowMod-X99BIOS/releases/download/Kingbox-X99-D3/Kingbox-X99-D3-flash-kit.zip)
 
-基于黑金刚 X99 D3 原厂 8 MB 纯 BIOS Region 底包 [`bak/X9UD3001_8M.rom`](bak/X9UD3001_8M.rom) 深度定制。**不用手动外挂 EFI 驱动**，刷完即可在全中文 0 缺字界面里直接调核心/缓存/SA 三路降压与全核鸡血，并原生支持 ReBAR 开箱即用。
+基于黑金刚 X99 D3 原厂 8 MB 纯 BIOS Region 底包 [`bak/X9UD3001_8M.rom`](bak/X9UD3001_8M.rom) 深度定制。**不用手动外挂 EFI 驱动**，刷完即可在全中文界面里直接调核心/缓存/SA 三路降压与全核鸡血，并原生支持 ReBAR 开箱即用。
 
 ## ✨ 刷完能带来什么？
 
 - ⚡ **E5 v3 全核鸡血 + 三路独立降压（v5）**：内置 `A134C001` v5 鸡血引擎，支持 **核心（IA）/ 缓存（CLR）/ 系统代理（SA）** 三路独立负压（`5–110 mV`），并同步放宽功耗墙；同时保留 E5 v4 微码，插 v4 CPU 也能正常使用。
-- 🌐 **中英双语 + 0 缺字清晰点阵**：全套菜单彻底汉化并重做 913 字形 `SimSun 16px` 点阵字库，无乱码、无缺字、无术语错译，并保留 SnowMod 图形 Logo 与三层品牌印记。
+- 🌐 **专为玩家重构的中英对照与批注菜单**：左栏精简专业中文，右栏首行置顶 `[Original English Name]` 英文原名对照，关键项补充 `[本固件]` 实效批注；重做 913 字形 `SimSun 16px` 点阵字库，无乱码、无缺字、无术语错译，并保留 SnowMod 图形 Logo 与三层品牌印记。
 - 🚀 **原厂原生 ReBAR 开箱即用**：保留原厂原生 `PciBus` ReBAR 引擎并默认开启，清 CMOS 后自动生效，**不需要运行 `ReBarState.exe`**。
 - 🔓 **解锁隐藏超频菜单（含防灰显）**：解除 `超频设置` 隐藏与灰显限制，同步开放 `页面策略`、`内存训练`、`XE 倍频限制` 等进阶菜单。
 - 🛡️ **开箱甜点调优 + 8 MB 纯区安全刷写**：默认关闭 CSM、优化 C2 状态与 PCIe ASPM/L1 稳定性；因为原厂底包为 8 MB 纯 BIOS Region，本套件只刷写 8 MB BIOS 区，完整保留你主板原有的 IFD 与 ME。
@@ -20,7 +20,7 @@
 > 1. **未实机测试提醒 & 核对型号**：本固件 **⚠️ 暂未实机测试**（已完成全部校验和、LZMA 流、点阵字库、`audit-ffs` 与 `capstone` 反汇编审计，尚待实机反馈）。刷写有风险，请务必确认主板为 **黑金刚 KINGBOX X99 D3（`$FID = X9UD3001`）**，并在刷前准备好稳定电源。
 > 2. **刷写时选 `[1]` 还是 `[2]`？**：运行脚本时会让你选择版本：
 >    - **`[1]` 甜点默认版（`KBD3ZH_8M.bin`，现代显卡推荐）**：默认关闭 CSM、开启 Above 4G 与原生 ReBAR，并启用鸡血/C-State/ASPM 调优。
->    - **`[2]` 原版默认版（`KBD3ZH_DEF_8M.bin`，老显卡兼容）**：保留全部魔改功能与双语菜单，但把默认设置恢复为原厂默认（默认开启 CSM、关闭 Above 4G/ReBAR），**专为关闭 CSM 后黑屏的老显卡 / 无 GOP 显卡准备**。
+>    - **`[2]` 原版默认版（`KBD3ZH_DEF_8M.bin`，老显卡兼容）**：保留全部魔改功能及中英对照与批注菜单，但把默认设置恢复为原厂默认（默认开启 CSM、关闭 Above 4G/ReBAR），**专为关闭 CSM 后黑屏的老显卡 / 无 GOP 显卡准备**。
 > 3. **仅提供 8 MB BIOS 区镜像（绝对不动 IFD/ME）**：本板原厂底包为 8 MB 纯 BIOS Region（不含 IFD/ME/GbE），因此本套件**仅提供 8 MB 镜像（`KBD3ZH_8M.bin` / `KBD3ZH_DEF_8M.bin`）与 `-bios` 刷写脚本**。请解压到纯英文短路径后，右键以管理员身份运行 **`FLASH_WINDOWS_KBD3_BIOS_ONLY.bat`**（会自动校验 `8388608` 字节、备份原片并在刷后回读校验）。
 
 ## 🚀 三步刷写与上手
@@ -82,7 +82,7 @@
    - 完整保留原厂静态 SMBIOS (`DAF4BF89`)、SIO 监控 (`GenericSio` / `SioDxeInit` / `NCT5532DPeiInit`) 与原生 `PciBus`；
    - `AMITSE.efi` 顶底栏更新为 `SnowMod-X99BIOS`（重算 PE CheckSum 并保留 `%04x` / `%x.%02x.%04x`）；开机 Logo (`7BB28B99`) 将 `brand_logo.bmp` 等比超采样重渲染为匹配原厂规格的 **`1920×1080 24bpp BI_RGB`** 纯黑底 SnowMod 图形 Logo；
    - `SnowModBrandDxe` (`5A90D301`) 在 `ReadyToBoot` 更新 Type 0（`SnowMod-X99BIOS (AMI)` / `SnowMod-X99D3-V10` / `12/05/2026`）、Type 1（`X99Ultra-D3 (SnowMod-X99BIOS)`）、Type 2 Version（`V1.0 / SnowMod-V10`）与首条 Type 11 OEM 串，**保留 Type 2 原厂厂商与型号（`KINGBOX / X99Ultra-D3`）**。
-2. **中英双语界面 + SimSun 16px 点阵字库（0 缺字）**
+2. **中英对照与批注菜单 + SimSun 16px 点阵字库**
    - `Setup` 左栏 `678` / 帮助 `155`、`Platform` 左栏 `4310` / 帮助 `868`、`AMITSE` `160` 条全部汉化；
    - 从零构建 **913 字形**（103 半角 + 810 宽字形）`SimSun 16px` 1bpp `SimpleFont` 点阵字库，经 `x99_bios_localize.py verify` 验证 **0 缺字、0 空白点阵、0 术语黑名单命中、格式符 100% 一致**。
 3. **`A134C001` v5 全动态鸡血 + 三路负压 + PCU CSR RAPL 同步 + `PpmInitialize` 解耦**

@@ -6,7 +6,7 @@
 > [!IMPORTANT]
 > **Scope: port only V6's most useful Native ReBAR, leave everything else (relative to this repo's modded `V3.0`) untouched**  
 > The original plan was to build a version on the V6.0 base compatible with legacy V3.0 TF boards, but testing showed far too many pitfalls and a much larger change surface than expected, with poor return on investment, so **that route was dropped**.  
-> This build therefore **ports only V6's most useful feature, Native ReBAR**, and keeps the long-term hardware-proven `V3.0` base intact. The goal is **out-of-the-box operation**: after flashing, `Load Optimized Defaults` turns ReBAR on automatically with **no `ReBarState.exe`**, and afterwards you **only adjust voltage offsets as needed** — everything else stays at default. Here the `V3.0` base means **this repository's bilingual modded `V3.0`** (already carrying localization / all-core OC unlock / IA·CLR voltage offsets / ReBAR), not the factory original.
+> This build therefore **ports only V6's most useful feature, Native ReBAR**, and keeps the long-term hardware-proven `V3.0` base intact. The goal is **out-of-the-box operation**: after flashing, `Load Optimized Defaults` turns ReBAR on automatically with **no `ReBarState.exe`**, and afterwards you **only adjust voltage offsets as needed** — everything else stays at default. Here the `V3.0` base means **this repository's Chinese–English reference-and-annotation modded `V3.0`** (already carrying localization / all-core OC unlock / IA·CLR voltage offsets / ReBAR), not the factory original.
 
 > [!WARNING]
 > **Mind the offset sign: `Offset Prefix` must be `-` (negative); positive values do nothing**  
@@ -21,7 +21,7 @@
 > - **Prefer 8 MB Region Flash**: Use [`FLASH_WINDOWS_V3R_BIOS_ONLY.bat`](FLASH_WINDOWS_V3R_BIOS_ONLY.bat) (includes SMBIOS board pre-check, 8 MB partition size guard, and read-back verification). To roll back to the stock BIOS at any time, copy [`bak/TFV30JX.bin`](bak/TFV30JX.bin) to the kit root and run `fptw64.exe -f TFV30JX.bin`.
 
 
-> **Stock-Defaults Variant (`TFZH_V3R_DEF_8M.bin` / `TFZH_V3R_DEF.ROM`)**: Keeps 100% of modded features (bilingual UI + SimSun 16px font, `A134C001` turbo/undervolt, `0x306F2` microcode cleanup, native ReBAR, hidden menu unlocks) while **restoring all 4 default storages to stock `bak/` defaults** (CSM Enabled, Above 4G/ReBAR Disabled, etc.). Use this if an older GPU without UEFI GOP fails to display with CSM disabled. Both Windows and DOS flash scripts offer interactive variant selection.
+> **Stock-Defaults Variant (`TFZH_V3R_DEF_8M.bin` / `TFZH_V3R_DEF.ROM`)**: Keeps 100% of modded features (Chinese–English reference & annotation UI + SimSun 16px font, `A134C001` turbo/undervolt, `0x306F2` microcode cleanup, native ReBAR, hidden menu unlocks) while **restoring all 4 default storages to stock `bak/` defaults** (CSM Enabled, Above 4G/ReBAR Disabled, etc.). Use this if an older GPU without UEFI GOP fails to display with CSM disabled. Both Windows and DOS flash scripts offer interactive variant selection.
 
 ---
 
@@ -50,7 +50,7 @@ All 8 shots below were taken on a real **HUANANZHI X99-TF V3.0** running the **`
    - Identical V3.0 IFD + ME (`0x000000..0x7FFFFF`) and `FV_BB` (`0xD90000..0x1000000`);
    - Keeps **2021/04/30 Realtek UEFI UNDI (`8D59EBC8`)** (boots cleanly with Ethernet cable plugged in + Above 4G + ReBAR + CSM Off);
    - Keeps **`NCT5532D` Super I/O telemetry** (`NCT5532DPeiInit` / `SioDxeInit` / `SBPEI`, full temperature & FanControl PWM support);
-   - Keeps full **NVMe stack** (`Nvme` + `NvmeSmm` + `NvmeDynamicSetup`), newer E5 v4 microcode (`0x406F1 rev 0x0B000038`), **SnowMod v5 `A134C001`** (IA/CLR/SA 3-domain `5–110 mV` undervolt with `[-]` default prefix, IFR PL1/PL2 priority + `220W/250W` fallback + PCU CSR `0x0A0040E8/EC` sync + `PpmInitialize` 3-site bypass + `Form 0x3C0`/`CPU C State` unlocked; `SnowModBrandDxe` updated to `SnowMod-TF-V3R-v5`), and the bilingual UI + `SimSun 16px` font (0 missing glyphs).
+   - Keeps full **NVMe stack** (`Nvme` + `NvmeSmm` + `NvmeDynamicSetup`), newer E5 v4 microcode (`0x406F1 rev 0x0B000038`), **SnowMod v5 `A134C001`** (IA/CLR/SA 3-domain `5–110 mV` undervolt with `[-]` default prefix, IFR PL1/PL2 priority + `220W/250W` fallback + PCU CSR `0x0A0040E8/EC` sync + `PpmInitialize` 3-site bypass + `Form 0x3C0`/`CPU C State` unlocked; `SnowModBrandDxe` updated to `SnowMod-TF-V3R-v5`), and the Chinese–English reference & annotation UI + `SimSun 16px` font (0 missing glyphs).
 2. **Transplanted V6.0 Native Resizable BAR (`PciBus` `3C1DE39F`) + Dedicated BIOS Switch**:
    - Extracted from stock `TFV60.bin` and relocated to V3.0's `IntelSetup` (`6091 B`) and `Setup` (`83 B`) layouts;
    - **New independent BIOS switch `显存智取支持 (ReBAR)` / `Re-Size BAR Support`** under `Advanced → PCI Subsystem Settings`, placed directly below `大于 4G 地址解码` (`Above 4G Decoding`), default `Enabled`, stored at `Setup+0x20`. ReBAR only takes effect when `Above 4G Decoding` is also enabled;

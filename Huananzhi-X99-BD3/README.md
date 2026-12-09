@@ -4,7 +4,7 @@
 > **验证状态**：⚠️ 暂未实机测试  
 > **快速入口**：[📦 下载 Release 刷写套件 (X99-BD3-flash-kit.zip)](https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-BD3/X99-BD3-flash-kit.zip)
 
-基于华南金牌 **X99-BD3 V1.35** 原厂 16 MB 固件 [`bak/X9BD3011.bin`](bak/X9BD3011.bin)（`$FID = X9BD3011`，2023-11-18）深度定制。集成了 **SnowMod v5** 动态 E5 v3 鸡血与 IA/CLR/SA 三路负压、功耗墙 PCU CSR 同步、隐藏超频菜单解锁、原厂原生 Resizable BAR 开箱启用以及中英双语 0 缺字界面。
+基于华南金牌 **X99-BD3 V1.35** 原厂 16 MB 固件 [`bak/X9BD3011.bin`](bak/X9BD3011.bin)（`$FID = X9BD3011`，2023-11-18）深度定制。集成了 **SnowMod v5** 动态 E5 v3 鸡血与 IA/CLR/SA 三路负压、功耗墙 PCU CSR 同步、隐藏超频菜单解锁、原厂原生 Resizable BAR 开箱启用以及中英对照与批注菜单。
 
 ---
 
@@ -13,7 +13,7 @@
 - **E5 v3 全核动态鸡血 + E5 v4 直插兼容**：精准清理 `0x306F2` 微码并保留 E5 v4 微码与 `MPDT`，支持菜单自由限频，动态放宽功耗墙并解除 `PpmInitialize` 覆写锁死，插 E5 v4 自动跳过倍频解锁。
 - **三路独立负压调节（SnowMod v5）**：支持核心（IA）、环形总线（CLR）与非核心/系统代理（SA）三路独立负压降压（`5–110 mV`，`5 mV` 步进），默认 `0 mV` 零风险起步且**`偏移符号` 已默认设为 `[-]`**；同时解锁隐藏超频菜单（原厂已开放内存时序调节）。
 - **原厂原生 Resizable BAR 开箱启用（免工具）**：保留原厂原生 `PciBus` ReBAR 引擎，默认开启 `Above 4G` 与 `Re-Size BAR`、关闭 CSM，清 CMOS 后直接生效，**无需运行 `ReBarState.exe`**。
-- **中英双语界面 + 0 缺字点阵**：完整汉化交互菜单与帮助，内置 `SimSun 16px` 点阵字库 0 缺字，并保留原厂 SMBIOS 机型识别。
+- **专为玩家重构的中英对照与批注菜单**：左栏精简专业中文，右栏首行置顶 `[Original English Name]` 英文原名对照，关键项补充 `[本固件]` 实效批注；内置 `SimSun 16px` 点阵字库，全固件 0 缺字，并保留原厂 SMBIOS 机型识别。
 - **Win11 微码安全旁路**：附带 `WIN11_MCUPDATE_TOGGLE.bat`，微软官方签名替换方案规避 Win11 24H2/25H2 删微码蓝屏修复循环。
 
 ---
@@ -98,7 +98,7 @@ A：
 1. **原厂基底完整保留（IFD / ME / SMBIOS / 硬件驱动）**
    - `BD3ZH.ROM` 前 8 MB（`0x00000000–0x007FFFFF`，IFD + Intel ME）与 [`bak/X9BD3011.bin`](bak/X9BD3011.bin) 逐字节一致；
    - 完整保留原厂 `DAF4BF89` SMBIOS Type 2 厂商/型号（`HUANANZHI / X99-BD3`），`SnowModBrandDxe` 仅在 `ReadyToBoot` 更新 BIOS Brand/Version（`SnowMod-X99BD3-135`）与 Type 2 Version（`V1.35 / SnowMod-135`）。
-2. **中英双语界面 + SimSun 16px 点阵字库（0 缺字）**
+2. **中英对照与批注菜单 + SimSun 16px 点阵字库**
    - 完整汉化 `AMITSE`、`Setup` 与 `Platform` 核心交互菜单，注入 **915 字形**（103 半角 + 812 宽字形）`SimSun 16px` 1bpp `SimpleFont` 点阵字库，经 `x99_bios_localize.py verify` 验证 **0 缺字、0 空白点阵、0 术语黑名单命中**。
 3. **`A134C001` v5 全动态鸡血 + 三路负压 + PCU CSR RAPL 同步 + `PpmInitialize` 解耦**
    - 针对本板 `IntelSetup`（总长 **`0x17CB`**，`OverClocking Feature = 0x161E`、`Core Max OC Ratio = 0x1640`、`Core Voltage Offset = 0x1644`、`CLR Max OC Ratio = 0x167B`、`CLR Voltage Offset = 0x167F`）注入 `A134C001` v5 驱动（`DEPEX = VariableWriteArch AND CpuCsrAccess`）；

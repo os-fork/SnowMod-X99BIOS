@@ -6,14 +6,14 @@
 >
 > **快速入口**：[📦 下载一键刷写套件 (`X99-8D3-2.5G-flash-kit.zip`)](https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-8D3-2.5G/X99-8D3-2.5G-flash-kit.zip)
 
-基于精粤官方 **X99-8D3/2.5G（`J9984301`）** 原厂 16 MB 固件 [`bak/J9984301.bin`](bak/J9984301.bin) 深度定制的开箱即用双语全动态鸡血 BIOS。刷入后无需外挂 EFI 驱动，直接在 BIOS 中文菜单里就能调节两颗 CPU 的核心、缓存与系统代理（IA/CLR/SA）三路独立负压降压，并自带原生 Resizable BAR。
+基于精粤官方 **X99-8D3/2.5G（`J9984301`）** 原厂 16 MB 固件 [`bak/J9984301.bin`](bak/J9984301.bin) 深度定制的开箱即用中英对照与批注菜单的全动态鸡血 BIOS。刷入后无需外挂 EFI 驱动，直接在 BIOS 中文菜单里就能调节两颗 CPU 的核心、缓存与系统代理（IA/CLR/SA）三路独立负压降压，并自带原生 Resizable BAR。
 
 ---
 
 ## ✨ 刷完能带来什么？
 
 - **双路全核鸡血 + IA / CLR / SA 三路独立降压**：内置 `A134C001` v5 主驱动与专属双路伴随驱动 [`src/J8d3MpAll.efi`](src/J8d3MpAll.efi)（保留原厂未改动的 `PpmInitialize`），自动把两颗 CPU（Socket 0 与 Socket 1）的倍频墙、功耗墙（含双路 PCU CSR `0x0A0040E8/EC`）以及 **IA（核心）/ CLR（环形总线/缓存）/ SA（非核心/系统代理）** 独立负压（`5` 至 `110 mV`）同步一致，告别外挂 EFI。
-- **全中文/双语界面，清晰 0 缺字**：完整汉化菜单并嵌入 SimSun 16px 点阵字库，保留精粤双路专有风扇、双 2.5G 网卡与电源唤醒控制，所有提示文字 0 缺字显示。
+- **专为玩家重构的中英对照与批注菜单**：左栏精简专业中文，右栏首行置顶 `[Original English Name]` 英文原名对照，关键项补充 `[本固件]` 实效批注；嵌入 `SimSun 16px` 点阵字库，保留精粤双路专有风扇、双 2.5G 网卡与电源唤醒控制，所有提示文字 0 缺字显示。
 - **原生 Resizable BAR 开箱即用（免工具）**：主板原厂 `PciBus` 已原生支持 Resizable BAR，本版默认启用 `Above 4G` 与 `Re-Size BAR Support` 并关闭 `CSM`，清 CMOS 后自动生效，**不需要再运行 `ReBarState.exe`**。
 - **解锁隐藏菜单 + 降压防冻屏调优**：解锁被原厂隐藏的超频设置、内存页面策略/训练和 XE 倍频限制；默认设为封装 `C2` 状态并关闭 `C3/C6`，降低大幅降压后轻载待机掉压重启或冻屏的概率。
 - **保留原厂底层 + Win11 防蓝屏脚本**：前 8 MB（IFD/ME）与官方原片逐字节一致，完整保留板载双 2.5G 网卡、声卡与智能温控；随附 `WIN11_MCUPDATE_TOGGLE.bat` 一键安全旁路系统热加载微码。
@@ -94,7 +94,7 @@
 2. **原生 Resizable BAR + 纯 UEFI 开箱即用（免工具）**
    - 经反汇编确认原厂 `PciBus`（`3C1DE39F`）已原生内置 PCIe Ext Cap `0x15`（读取 `Setup+0x34` Above 4G 与 `Setup+0x35` Re-Size BAR Support），无需注入额外 `ReBarDxe` 或在系统下运行工具。
    - 默认值四路全同步（`FV_NVRAM` + `StdDefaults/9221315B` + `AMITSE $SPF` + `Setup`/`Platform` IFR）：**Above 4G Decoding = Enabled**、**Re-Size BAR Support = Enabled**、**CSM Support = Disabled**。
-3. **全中文/双语界面 + SimSun 16px 字库（0 缺字）**
+3. **中英对照与批注菜单 + SimSun 16px 字库**
    - 完整汉化 `AMITSE`（150 条）、`Setup`（836 条）与 `Platform`（5,852 条），保留并汉化精粤 X99-8D3/2.5G 专有菜单项（NCT5532D Super IO 智能风扇、新启动项策略、RTC 定时唤醒、PCH 断电后状态、双 2.5G 板载网卡 1/2 控制等）。
    - 向 `AMITSE` 注入合并自仓库全系 ROM 的 SimSun 16px 点阵字库（103 个半角 + 802 个全角字模，全串 0 缺字），并同步修正 `.rsrc` 与 `.reloc` PE 节表。
 4. **解锁原厂隐藏菜单并优化默认能效/稳定性**

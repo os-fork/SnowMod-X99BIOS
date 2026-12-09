@@ -3,13 +3,13 @@
 > **适用主板**：昂迅 X99-DD41 V1.0 双路（16 MB SPI Flash） ｜ **验证状态**：⚠️ 暂未实机测试
 > **快速入口**：[📥 下载一键刷写套件](https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-DD41-V1.0/X99-DD41-flash-kit.zip)
 
-基于昂迅官网 **X99-DD41 V1.0** 原厂套件 [`bak/X9D41005.bin`](bak/X9D41005.bin)（`2024-06-02`）深度定制，完整保留原厂 IFD/ME、SMBIOS/DMI 硬件标识、TPM 1.2/2.0 协议栈与内存/PCIe 原厂调校参数，提供双语界面、双路全动态鸡血、三路负压、功耗墙解耦与单开关原生 ReBAR。
+基于昂迅官网 **X99-DD41 V1.0** 原厂套件 [`bak/X9D41005.bin`](bak/X9D41005.bin)（`2024-06-02`）深度定制，完整保留原厂 IFD/ME、SMBIOS/DMI 硬件标识、TPM 1.2/2.0 协议栈与内存/PCIe 原厂调校参数，提供中英对照与批注界面、双路全动态鸡血、三路负压、功耗墙解耦与单开关原生 ReBAR。
 
 ---
 
 ## ✨ 刷完能带来什么？
 
-- **完整中英双语界面（0 缺字）**：完整汉化原厂英文菜单并嵌入同源 `SimSun 16px` 点阵字库（`917` 字形），右栏附英文原名对照与 `[本固件]` 生效说明，全固件 0 缺字、无空白点阵。
+- **专为玩家重构的中英对照与批注菜单**：左栏精简专业中文，右栏首行置顶 `[Original English Name]` 英文原名对照，关键项补充 `[本固件]` 实效批注；嵌入同源 `SimSun 16px` 点阵字库（`917` 字形），全固件 0 缺字、无空白点阵。
 - **双路全动态 E5 v3 鸡血 + IA/CLR/SA 三路负压 & 功耗墙解耦**：内置 `A134C001` v5 主引擎与 `Dd41MpAll` 双路同步驱动，支持核心（IA）、环形总线（CLR）与系统代理（SA）三路 `5–110 mV` 独立负压，并解耦 `PpmInitialize` 覆写使 PL1/PL2（默认兜底 `220W/250W`，上限 `300W/350W`）可按菜单生效；插 E5 v4 自动跳过倍频解锁并保留调压。
 - **单开关原生 Resizable BAR**：移植同源 `X99-DD31` 原生 `PciBus` ReBAR 引擎并绑定至 `Above 4G Decoding`（菜单内无单独 ReBAR 项属正常设计），开箱默认开启并关闭 `CSM`，无需运行 `ReBarState.exe`。
 - **开箱即用稳定性调优**：默认开启超频总开关、默认负压 `0 mV` 零风险起步，封装 C 状态默认设为 `C2` 并关闭 `C3/C6`、关闭 ASPM/L1/MemTest 并解锁隐藏超频与内存菜单；另附原版默认版镜像兼容无 GOP 老显卡。
@@ -94,7 +94,7 @@
 1. **原厂基底 + 完整保留 IFD/ME/DMI/SMBIOS 静态表**：
    - `DD41ZH.ROM` 前 8 MB（Flash Descriptor / IFD + Intel ME）与官网原版 `X9D41005.bin` 逐字节一致；
    - 后 8 MB BIOS 区完整保留原厂 `DAF4BF89` SMBIOS 静态数据（`INTEL / X99-DD41 / V1.0 / MB-202406022024`，逐字节未改动）与全部原厂 UEFI 驱动，并随附官方原版 `fparts.txt`（9,290 字节）。
-2. **完整中英双语界面 + 同源 16px 点阵 0 缺字字库**：
+2. **中英对照与批注菜单 + 同源 16px 点阵字库**：
    - 基于原厂英文 `AMITSE`（169 条）、`Setup`（975 条）与 `Platform`（5,721 条）完整汉化，右栏帮助首行置顶 `[Original English Name]` 英文原名对照，并在超频、调压、C-State、Above 4G、ReBAR、CSM、ASPM 等关键选项补充 **`[本固件]`** 实际生效说明；
    - 在保留原厂 `AMITSE` 执行代码的前提下嵌入同源 `SimSun 16px` 1bpp 点阵字库（`103` 窄 + `814` 宽，共 `917` 字形），经校验覆盖全部 3 个模块全部词条，**全固件 0 缺字**、0 空白点阵、0 机翻黑名单命中。
 3. **`A134C001` v5 + `Dd41MpAll` 双路全动态菜单联动鸡血与三路负压引擎**：
@@ -129,7 +129,7 @@
    - `Above 4G Decoding = Enabled`（`Setup 0x0048 = 1`）、`CSM Support = Disabled`（`Setup 0x0074 = 0`）、`ACPI Sleep State (S3) = Suspend Disabled`（`Setup 0x002A = 0`）
    - `PCH DMI ASPM = Disabled`（`0x01B5 = 0`）、`PCIe Root Port 1~8 L1 Substates = Disabled`（`0x0281..0x0288 = 0`）、`MemTest = Disable`（`0x11EF = 0`）、`Command Timing = Auto`（`0x1245 = 0`）、`Bi-directional PROCHOT# = Bidirectional (normal input response)`（`0x13C8 = 2`）
 8. **原版默认版（`DD41ZH_DEF_8M.bin` / `DD41ZH_DEF.ROM`）**：
-   - 完整保留全部魔改功能（双语界面 + SimSun 16px 字库、`A134C001`/双路调压、微码精简、原生 ReBAR、隐藏菜单解锁与品牌印记），同时将四重默认存储**全量恢复为原厂默认设置**（默认开启 CSM、关闭 Above 4G/ReBAR 等），专为**关闭 CSM 后无法显示的老显卡 / 无 GOP 显卡**提供开箱兼容。
+   - 完整保留全部魔改功能（中英对照与批注界面 + SimSun 16px 字库、`A134C001`/双路调压、微码精简、原生 ReBAR、隐藏菜单解锁与品牌印记），同时将四重默认存储**全量恢复为原厂默认设置**（默认开启 CSM、关闭 Above 4G/ReBAR 等），专为**关闭 CSM 后无法显示的老显卡 / 无 GOP 显卡**提供开箱兼容。
 9. **`SnowMod-X99BIOS` 三层品牌印记**：
    - **Setup 界面**：`AMITSE.efi` PE `.text` 内两段硬编码 UTF-16LE 常量串原位覆写为 `SnowMod-X99BIOS | Aptio Setup Utility (C) %04x AMI` / `SnowMod-X99BIOS | Aptio V %x.%02x.%04x (C) %04x AMI`（保留 `%04x`、`%x.%02x.%04x` 占位符，尾部 `0x00` 补齐），并重算 PE CheckSum；`AMITSE #23` 开机提示改为 `SnowMod-X99BIOS | 按 <DEL> 进入 BIOS，按 <F7> 进入启动菜单`；`Setup Main` 的 `BIOS Version` 运行期由 SMBIOS Type 0 显示 `SnowMod-DD41-V1.0`；
    - **系统内 SMBIOS**：注入 `SnowModBrandDxe`（`5A90D301-99B1-4C53-A100-536E6F774D6F`，DEPEX 依赖 `EFI_SMBIOS_PROTOCOL`），在 `ReadyToBoot` 通过 `GetNext + UpdateString` 更新 Type 0 Str 1/2/3、Type 1 Str 2/3、**Type 2 仅 Str 3**（保留原厂 `INTEL / X99-DD41` 厂商与型号）与首条 Type 11；`DAF4BF89` 静态表逐字节未改动；

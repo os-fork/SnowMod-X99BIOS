@@ -3,13 +3,13 @@
 > **适用主板**：华南金牌 **X99-F8 V5.0**（单路 LGA2011-3，16MB SPI 芯片，`$FID = G3X99916`）｜**验证状态**：⚠️ 暂未实机测试  
 > **快速入口**：[📥 下载一键刷写套件](https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-F8-V5.0/X99-F8-V5.0-flash-kit.zip)
 
-基于华南金牌 **X99-F8 V5.0** 原厂 16MB 固件 [`bak/99F8V50.bin`](bak/99F8V50.bin) 深度定制，完整保留原厂 IFD/ME 与硬件驱动。刷入后即可直接获得**全中文双语菜单、E5 v3 动态鸡血 + 三路独立降压、原生 ReBAR 与开箱稳定性优化**，无需外挂 EFI 驱动。
+基于华南金牌 **X99-F8 V5.0** 原厂 16MB 固件 [`bak/99F8V50.bin`](bak/99F8V50.bin) 深度定制，完整保留原厂 IFD/ME 与硬件驱动。刷入后即可直接获得**中英对照与批注菜单、E5 v3 动态鸡血 + 三路独立降压、原生 ReBAR 与开箱稳定性优化**，无需外挂 EFI 驱动。
 
 ---
 
 ## ✨ 刷完能带来什么？
 
-* **全中文双语界面（0 缺字）**：菜单与右侧帮助全量汉化，保留 `[Original English]` 原名对照，关键项补充实际生效说明。
+* **专为玩家重构的中英对照与批注菜单**：左栏精简专业中文，右栏首行置顶 `[Original English Name]` 英文原名对照，关键项补充 `[本固件]` 实效批注；内置 `SimSun 16px` 点阵字库，全固件 0 缺字。
 * **E5 v3 全核鸡血 + 三路独立降压**：免外挂驱动，内置 `A134C001` v5 引擎，直接在 BIOS 中调节核心（IA）、缓存（CLR）、非核心（SA）负压（`5–110 mV`）与倍频，默认 `0 mV` 稳妥起步；插 E5 v4 也可直插使用并支持动态调压。
 * **自带原生 ReBAR（免工具）**：从同源 `TF V3R` 移植原生 `PciBus` 并绑定 `大于 4G 地址解码`，清 CMOS 后开箱生效，**不需要再运行 `ReBarState.exe`**。
 * **开箱稳定性优化 + SnowMod 品牌定制**：默认调优 C-State（C2 封装限制、关闭 C3/C6）、关闭 PCIe ASPM/L1 节能与 MemTest 快速开机，并替换 `1200×900` 线性灰度开机 Logo。
@@ -84,7 +84,7 @@
    * `F8ZH_V50.ROM` 前 8 MB（`0x00000000–0x007FFFFF`，IFD + Intel ME）与 [`bak/99F8V50.bin`](bak/99F8V50.bin) 逐字节一致（`[:0x800000]` SHA-256 = `8cd381afd7f950487aa63fe9ede608f3c95430ae275e73352e274571a5cd425a`）；
    * `AMITSE.efi` 顶底栏更新为 `SnowMod-X99BIOS`（重算 PE CheckSum 并保留 `%04x` / `%x.%02x.%04x`）；开机 Logo (`7BB28B99`) 替换为 `1200×900 8bpp` 线性灰度 SnowMod Logo；
    * `SnowModBrandDxe` (`5A90D301`) 在 `ReadyToBoot` 更新 Type 0（`SnowMod-X99BIOS (AMI)` / `SnowMod-X99F8-V50` / `12/05/2026`）、Type 1（`X99-F8 (SnowMod-X99BIOS)`）、Type 2 Version（`V5.0 / SnowMod-X99F8-V50`）与首条 Type 11 OEM 串，**完整保留 Type 2 原厂厂商与型号（`HUANANZHI / X99-F8 GAMING`）**。
-2. **中英双语界面 + SimSun 16px 点阵字库（0 缺字）**
+2. **中英对照与批注菜单 + SimSun 16px 点阵字库**
    * 左栏精简中文，右栏帮助首行保留 `[Original English]`；`Setup` 左栏 `542` / 帮助 `127`、`Platform` 左栏 `4035` / 帮助 `862`、`AMITSE` `139` 条全部汉化；
    * 从零构建 **906 字形**（103 半角 + 803 宽字形）`SimSun 16px` 1bpp `SimpleFont` 点阵字库，经 `x99_bios_localize.py verify` 验证 **0 缺字、0 空白点阵、0 术语黑名单命中、格式符 100% 一致**。
 3. **`A134C001` v5 全动态鸡血 + 三路负压 + PCU CSR RAPL 同步 + `PpmInitialize` 解耦**

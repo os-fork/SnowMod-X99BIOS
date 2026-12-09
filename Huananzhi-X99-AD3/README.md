@@ -4,7 +4,7 @@
 > **验证状态**：✅ 社区已实测（社区实机反馈超频/鸡血、原生 ReBAR 及内存时序手动调节均正常）  
 > **快速入口**：[📦 下载 Release 刷写套件 (X99-AD3-flash-kit.zip)](https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-AD3-V4.4/X99-AD3-flash-kit.zip)
 
-基于华南金牌官网 **X99-AD3 V4.4（2023-03-01）** 原厂镜像 `AD3V44.bin`（`$FID = X9AD3008`）深度定制。集成了全动态 E5 v3 鸡血、IA/CLR 双路负压、隐藏超频与内存时序手动调节菜单、移植原生 Resizable BAR（直接与 `大于 4G 地址解码` 联动，免 `ReBarState.exe`）以及中英双语 0 缺字界面。
+基于华南金牌官网 **X99-AD3 V4.4（2023-03-01）** 原厂镜像 `AD3V44.bin`（`$FID = X9AD3008`）深度定制。集成了全动态 E5 v3 鸡血、IA/CLR 双路负压、隐藏超频与内存时序手动调节菜单、移植原生 Resizable BAR（直接与 `大于 4G 地址解码` 联动，免 `ReBarState.exe`）以及中英对照与批注菜单。
 
 ---
 
@@ -13,7 +13,7 @@
 - **E5 v3 全核动态鸡血 + E5 v4 直插兼容**：精准清理 `0x306F2` 微码并保留 E5 v4 微码与 `MPDT`，支持菜单自由限频、未锁定时放宽功耗墙，插 E5 v4 自动跳过倍频解锁。
 - **两路独立负压 + 内存时序与电压手动调节**：支持核心（IA）与环形总线（CLR）独立负压（`20–110 mV`，`5 mV` 步进），并在 `内存配置` 中新增 **`内存时序与电压手动调节`** 菜单（进入后将 `DIMM 配置文件` 设为 `手动` 即可调节命令率、主副时序与电压）。
 - **移植原生 Resizable BAR（单开关联动，免 `ReBarState.exe`）**：直接绑定至 **`大于 4G 地址解码`**（默认启用、CSM 默认关闭），清 CMOS 后进系统自动开启 ReBAR；**BIOS 菜单里不另设单独的 ReBAR 选项属正常设计**。
-- **中英双语界面 + 0 缺字点阵**：左栏精简中文、右栏首行置顶 `[Original English Name]` 与 `[本固件]` 说明，内置 `SimSun 16px` 字库 0 缺字。
+- **专为玩家重构的中英对照与批注菜单**：左栏精简专业中文，右栏首行置顶 `[Original English Name]` 英文原名对照，关键项补充 `[本固件]` 实效批注；内置 `SimSun 16px` 字库，全固件 0 缺字。
 - **Win11 微码安全旁路**：附带 `WIN11_MCUPDATE_TOGGLE.bat`，微软官方签名替换方案规避 Win11 24H2/25H2 删微码蓝屏修复循环。
 
 ---
@@ -101,7 +101,7 @@ A：
 1. **原厂基底完整保留（IFD / ME / SMBIOS / 硬件驱动）**
    - `AD3ZH.ROM` 前 8 MB（`0x00000000–0x007FFFFF`，Flash Descriptor / IFD + Intel ME）与官方 `AD3V44.bin` 逐字节一致；
    - 后 8 MB BIOS 区完整保留原厂 `DAF4BF89` SMBIOS 静态数据（`HUANANZHI / X99-AD3 / V4.4 / HNZ-202303012023`）、开机 Logo、`NCT5532D` SmartFan 智能温控、NVMe 协议栈、TPM 1.2/2.0、`RtkUndiDxe`（`32d4b2dd`）板载千兆网卡及原厂声卡/USB 驱动。
-2. **中英双语界面 + 同源 SimSun 16px 点阵字库（0 缺字）**
+2. **中英对照与批注菜单 + 同源 SimSun 16px 点阵字库**
    - 完整汉化 `AMITSE`（`B1DA0ADF`，161 条）、`Setup`（`899407D7`，左栏 679 条 / 帮助 153 条）与 `Platform`（`ABBCE13D`，左栏 4,314 条 / 帮助 863 条）三大核心交互模块，保留 `x-UEFI-AMI` 语言包逐字节原样，右栏帮助首行置顶 `[Original English Name]` 对照并在超频、调压、C-State、Above 4G/ReBAR、CSM 与 ASPM 选项附 `[本固件]` 实效说明；
    - 在保留原厂 `AMITSE` 执行代码的前提下嵌入 `SimSun 16px` 1bpp `SimpleFont` 点阵字库（`103` 窄 + `814` 宽，共 `917` 字形），经校验**全固件 0 缺字、0 空白点阵、0 术语黑名单命中**。
 3. **`A134C001` 全动态菜单联动鸡血与 IA / CLR 独立负压引擎**

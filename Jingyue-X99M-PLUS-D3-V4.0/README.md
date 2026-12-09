@@ -6,14 +6,14 @@
 >
 > **快速入口**：[📦 下载一键刷写套件 (`X99M-PLUS-D3-V4.0-flash-kit.zip`)](https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99M-PLUS-D3-V4.0/X99M-PLUS-D3-V4.0-flash-kit.zip)
 
-基于精粤 **X99M-PLUS D3 V3.1 / V4.0** 原厂镜像 [`bak/X9D33104.bin`](bak/X9D33104.bin) 按 **SnowMod v5** 体系深度定制的开箱即用双语全动态鸡血 BIOS。支持在中文菜单直接调节 **IA / CLR / SA 三路独立负压**，并移植了原生 Resizable BAR（与`大于 4G 地址解码`单开关联动，免运行工具）。
+基于精粤 **X99M-PLUS D3 V3.1 / V4.0** 原厂镜像 [`bak/X9D33104.bin`](bak/X9D33104.bin) 按 **SnowMod v5** 体系深度定制的开箱即用中英对照与批注菜单的全动态鸡血 BIOS。支持在中文菜单直接调节 **IA / CLR / SA 三路独立负压**，并移植了原生 Resizable BAR（与`大于 4G 地址解码`单开关联动，免运行工具）。
 
 ---
 
 ## ✨ 刷完能带来什么？
 
 - **全动态鸡血 + IA / CLR / SA 三路独立降压（SnowMod v5）**：移除旧版静态固定负压驱动 `XFModE5-30Dxe`，改用 `A134C001` v5 动态引擎，直接在菜单调节 **IA（CPU 核心）**、**CLR（环形总线/缓存）** 与 **SA（非核心/系统代理）** 三路独立负压（`5–110 mV`，SA 自动探测芯片支持情况并安全跳过屏蔽步进），配合 PCU CSR RAPL 同步解除功耗墙锁定；插 E5 v4 时自动跳过倍频解锁并保留降压调节。
-- **全中文/双语界面，清晰 0 缺字**：完整汉化 `AMITSE`、`Setup` 与 `Platform` 菜单，嵌入 SimSun 16px 点阵字库（0 缺字、0 空白点阵），右栏帮助首行置顶英文原名并补充实效说明。
+- **专为玩家重构的中英对照与批注菜单**：左栏精简专业中文，右栏首行置顶 `[Original English Name]` 英文原名对照，关键项补充 `[本固件]` 实效批注；嵌入 `SimSun 16px` 点阵字库（0 缺字、0 空白点阵）。
 - **移植原生 Resizable BAR，单开关开箱即用（免 `ReBarState.exe`）**：移植同源 `X9MP2014` 原生 `PciBus` ReBAR 引擎并与 **`大于 4G 地址解码`** 绑定联动（默认启用并禁用 `CSM`），清 CMOS 后进系统直接生效，**BIOS 里没有独立 ReBAR 选项属正常设计**。
 - **解锁隐藏菜单 + 修复原厂错位 `FIT` 表**：解除 `超频功能总开关`、`页面策略`、`内存训练`、`XE 倍频限制` 隐藏限制并直接插入 **`内存时序与电压手动调节`**；修复原厂错位的微码 `FIT` 指针，并默认启用 `C2` 封装状态、禁用 `C3/C6` 与多余 PCIe 节能，降低大幅降压轻载冻屏风险。
 - **保留原厂底层 + 品牌印记 + Win11 微码安全旁路**：前 8 MB（IFD/ME）与原厂底包逐字节一致，保留板载网卡/声卡/温控与 SnowMod 三层品牌印记；随附 `WIN11_MCUPDATE_TOGGLE.bat` 一键旁路系统微码更新。
@@ -24,7 +24,7 @@
 
 > [!CAUTION]
 > 1. **务必区分硬件版本（V3.1/V4.0 vs V4.1/V4.2）且本版 `⚠️ 暂未实机测试`**：本套件仅适配 **精粤 X99M-PLUS D3 V3.1 / V4.0（`$FID = X9MP2004`，`2022-02-23`，仅含单 NVRAM 区）**；如果您的主板是后期的 **V4.1 / V4.2（`$FID = X9MP2009`，`2024-07-03`）**，请改用 [`Jingyue-X99M-PLUS-D3-V4.1/`](../Jingyue-X99M-PLUS-D3-V4.1/README.md)。当前版本尚待实机上电反馈，刷前请务必留存原厂备份或准备编程器应急。
-> 2. **刷写脚本交互选择 `[1]` 甜点默认版 vs `[2]` 原版默认版（`_DEF`）**：运行刷写脚本时会提示选择版本——**现代支持 UEFI 的显卡请选 `[1]`（甜点默认版）**，默认关闭 CSM 并开启 Above 4G（联动 ReBAR）与鸡血能效优化；如果您使用的是**关闭 CSM 后无法显示的老显卡 / 无 GOP 亮机卡**，请选择 **`[2]`（原版默认版 `X99MD3ZH_V40_DEF_8M.bin` / `X99MD3ZH_V40_DEF.ROM`）**，它会完整保留双语字库、鸡血调压、菜单解锁等全部魔改功能，但恢复原厂默认开关（默认开启 CSM、关闭 Above 4G/ReBAR）。
+> 2. **刷写脚本交互选择 `[1]` 甜点默认版 vs `[2]` 原版默认版（`_DEF`）**：运行刷写脚本时会提示选择版本——**现代支持 UEFI 的显卡请选 `[1]`（甜点默认版）**，默认关闭 CSM 并开启 Above 4G（联动 ReBAR）与鸡血能效优化；如果您使用的是**关闭 CSM 后无法显示的老显卡 / 无 GOP 亮机卡**，请选择 **`[2]`（原版默认版 `X99MD3ZH_V40_DEF_8M.bin` / `X99MD3ZH_V40_DEF.ROM`）**，它会完整保留 SimSun 16px 点阵字库、鸡血调压、菜单解锁等全部魔改功能，但恢复原厂默认开关（默认开启 CSM、关闭 Above 4G/ReBAR）。
 > 3. **优先使用 8 MB 纯 BIOS 区刷写脚本（[`FLASH_WINDOWS_X99MD3_V40_BIOS_ONLY.bat`](FLASH_WINDOWS_X99MD3_V40_BIOS_ONLY.bat)）**：仅覆写后 8 MB BIOS 区，不动主板原厂前 8 MB IFD/ME 区域，风险最低，且自带硬件预检、自动备份、8 MB 大小拦截与 `fc /b` 回读校验；请将目录解压到**纯英文短路径**（如 `D:\X99MD3_V40\`）再以管理员身份运行，刷写期间切勿断电。
 
 ---
@@ -90,7 +90,7 @@
    - `X99MD3ZH_V40.ROM` 前 8 MB（`0x00000000–0x007FFFFF`，Flash Descriptor / IFD + Intel ME）与 [`bak/X9D33104.bin`](bak/X9D33104.bin) 逐字节一致；
    - 完整保留原厂 `DAF4BF89` SMBIOS 静态表（`JGINYUE / X99M-PLUS D3 / V3.1`）、NCT5532D SmartFan 智能温控、NVMe 协议栈、TPM 1.2/2.0 及原厂板载网卡 / 音频驱动；
    - 通过 `SnowModBrandDxe`（`5A90D301`，`ReadyToBoot`）、`AMITSE.efi` 顶底栏补丁与 `800×600 8bpp` SnowMod 开机 Logo 实现统一品牌印记，同时**严格保留 SMBIOS Type 2 原厂厂商与型号**（仅更新 Type 2 Version 为 `V3.1/V4.0 / SnowMod-V40`）。
-2. **中英双语界面 + 同源 SimSun 16px 点阵字库（0 缺字）**
+2. **中英对照与批注菜单 + 同源 SimSun 16px 点阵字库**
    - 完整汉化 `AMITSE`（`158` 条）、`Setup`（`693` 左侧 + `155` 帮助）与 `Platform`（`4,094` 左侧 + `860` 帮助），保留 `x-UEFI-AMI` 语言包逐字节原样，右栏帮助首行置顶 `[Original English Name]` 对照并在超频、调压、功耗墙、C-State、Above 4G/ReBAR、CSM 与 ASPM 选项附 `[本固件]` 实效说明；
    - 在保留原厂 `AMITSE` 执行代码的前提下嵌入 `SimSun 16px` 1bpp `SimpleFont` 点阵字库（`103` 窄 + `815` 宽，共 `918` 字形），经 `x99_bios_localize.py verify` 验证 **0 缺字、0 空白点阵、0 术语黑名单命中**。
 3. **`A134C001` v5 全动态鸡血 + IA/CLR/SA 三路负压 + PCU CSR RAPL 同步（取代旧版 `XFModE5-30Dxe`）**

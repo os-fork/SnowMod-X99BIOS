@@ -9,7 +9,7 @@
 
 ## ✨ 刷完能带来什么？
 
-- **完整中文界面（0 缺字）**：完整保留底包汉化与内置 16px 点阵字库，并在核心超频、调压、C-State 等关键项右栏补充 `[本固件]` 实际生效说明，全固件 0 缺字。
+- **专为玩家重构的中英对照与批注菜单**：左栏精简专业中文，右栏首行置顶 `[Original English Name]` 英文原名对照，关键项补充 `[本固件]` 实效批注；保留底包中文界面与内置 16px 点阵字库，全固件 0 缺字。
 - **E5 v3 全核鸡血 + PowerCut 功耗墙欺骗 + IA/CLR 独立负压**：内置 `A134C001` 全动态引擎与三重门控 `PowerCut` 功耗墙解锁（18 核 FPU 满载更稳），核心（IA）与环形总线（CLR）可独立设定负压（`20–110 mV`）；插 E5 v4 自动跳过倍频解锁与 PowerCut 并保留动态调压。
 - **官方原生 Resizable BAR**：底包 `PciBus` 已原生支持 ReBAR，固件内默认启用 `Above 4G` 与 `Resizable BAR` 并关闭 `CSM`，无需运行 `ReBarState.exe`，清 CMOS 后依然有效。
 - **开箱即用稳定性调优**：默认开启超频总开关、默认负压 `0 mV` 零风险起步，封装 C 状态恢复与原厂一致的 `C0/C1` 并关闭 `C3/C6` 防止低负载掉压冻屏，同时解锁隐藏超频与内存菜单；另附原版默认版镜像兼容无 GOP 老显卡。
@@ -108,7 +108,7 @@
    - `Above 4G Decoding = Enabled`（`0x0048 = 1`）、`Re-Size BAR Support = Enabled`（`0x0049 = 1`）、`CSM Support = Disabled`（`0x0075 = 0`）
    - `ACPI Sleep State (S3) = Disabled`（`0x002A = 0`）
 6. **原版默认版（`XD3ZH_DEF_8M.bin` / `XD3ZH_DEF.ROM`）**：
-   - 完整保留全部魔改功能（双语界面 + SimSun 16px 字库、`A134C001`/双路调压、微码精简、原生 ReBAR、隐藏菜单解锁与品牌印记），同时将四重默认存储**全量恢复为原厂默认设置**（默认开启 CSM、关闭 Above 4G/ReBAR 等），专为**关闭 CSM 后无法显示的老显卡 / 无 GOP 显卡**提供开箱兼容。
+   - 完整保留全部魔改功能（中英对照与批注界面 + SimSun 16px 字库、`A134C001`/双路调压、微码精简、原生 ReBAR、隐藏菜单解锁与品牌印记），同时将四重默认存储**全量恢复为原厂默认设置**（默认开启 CSM、关闭 Above 4G/ReBAR 等），专为**关闭 CSM 后无法显示的老显卡 / 无 GOP 显卡**提供开箱兼容。
 7. **解锁隐藏超频与内存菜单（`Platform` IFR）**：
    - 解除 Xeon E5 非 K 处理器下对 **`超频功能总开关`（`OverClocking Feature`，Form `0x03F0`）** 的 `SUPPRESS_IF` 隐藏限制（`OverclockingSupport == 0 → 0xFF`），确保至强处理器在 `Intel 平台设置` 下可直接进入核心/环形总线倍频与调压菜单；
    - 同步解除 **`页面策略 / 内存训练`（`Page Policy / Memory Training`，Form `0x007D`）** 与 **`XE 倍频限制`（`XE Ratio Limit`，Form `0x0381`）** 的隐藏限制。

@@ -6,14 +6,14 @@
 >
 > **快速入口**：[📦 下载一键刷写套件 (`X99M-GAMING-D3-ARGB-flash-kit.zip`)](https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99M-GAMING-D3-ARGB/X99M-GAMING-D3-ARGB-flash-kit.zip)
 
-基于精粤官网 **`X9MPS007` 版原厂未鸡血底包** [`bak/X9MPS007.bin`](bak/X9MPS007.bin) 深度定制的开箱即用双语全动态鸡血 BIOS。相比官方固定参数不可调的鸡血包，本版支持直接在中文菜单调节核心、缓存与 SA 三路负压、倍频与时序，并默认启用原生 Resizable BAR。
+基于精粤官网 **`X9MPS007` 版原厂未鸡血底包** [`bak/X9MPS007.bin`](bak/X9MPS007.bin) 深度定制的开箱即用中英对照与批注菜单的全动态鸡血 BIOS。相比官方固定参数不可调的鸡血包，本版支持直接在中文菜单调节核心、缓存与 SA 三路负压、倍频与时序，并默认启用原生 Resizable BAR。
 
 ---
 
 ## ✨ 刷完能带来什么？
 
 - **全动态鸡血 + IA / CLR / SA 三路独立降压**：注入 `A134C001` v5 动态引擎替代官方固定不可调的 `Ser8989_DXETurboHack`（完整保留原厂未改动的 `PpmInitialize`），直接在菜单里分别调节 **IA（CPU 核心）**、**CLR（环形总线/缓存）** 与 **SA（非核心/系统代理）** 独立负压（`5–110 mV`，默认 `0 mV` 起步），并同步 IFR PL1/PL2 与 PCU CSR 功耗墙；插 E5 v4 时自动跳过倍频解锁并保留降压调节。
-- **全中文/双语界面，清晰 0 缺字**：完整汉化 `AMITSE`、`Setup` 与 `Platform` 模块，嵌入 SimSun 16px 点阵字库（0 缺字、0 空白点阵），右栏帮助首行置顶英文原名并补充实效说明。
+- **专为玩家重构的中英对照与批注菜单**：左栏精简专业中文，右栏首行置顶 `[Original English Name]` 英文原名对照，关键项补充 `[本固件]` 实效批注；嵌入 `SimSun 16px` 点阵字库（0 缺字、0 空白点阵）。
 - **原生 Resizable BAR 开箱即用（免工具）**：主板原厂 `PciBus` 已原生内置 Resizable BAR 引擎，本版默认启用 `Above 4G Decoding` 与 `Re-Size BAR Support` 并禁用 `CSM`，清 CMOS 后直接生效，**无需运行 `ReBarState.exe`**。
 - **解锁隐藏超频菜单 + 稳定性默认调优**：解除 `超频功能总开关` 与 `至尊版 (XE) 倍频限制` 的隐藏限制（并保留原厂已开放的内存时序调节菜单）；默认启用 `C2` 封装状态、禁用 `C3/C6` 与多余 PCIe 节能，减少大幅降压轻载掉压冻屏问题。
 - **保留原厂底层 + Win11 微码安全旁路**：前 8 MB（IFD/ME）与官方底包逐字节一致，完整保留原厂 NVRAM、SmartFan 温控与板载网卡 / ARGB / 音频驱动；随附 `WIN11_MCUPDATE_TOGGLE.bat` 一键旁路系统微码热更新。
@@ -24,7 +24,7 @@
 
 > [!CAUTION]
 > 1. **本版本当前为 `⚠️ 暂未实机测试`**：刷写前请务必核对主板型号为 **精粤 X99M GAMING D3/ARGB**（单路 LGA2011-3 DDR3，16 MB SPI Flash），切勿跨型号刷写，建议保留原厂备份或自备编程器应急。
-> 2. **刷写脚本交互选择 `[1]` 甜点默认版 vs `[2]` 原版默认版（`_DEF`）**：运行刷写脚本时会提示选择版本——**现代支持 UEFI 的显卡请选 `[1]`（甜点默认版）**，默认关闭 CSM 并开启 Above 4G/ReBAR 与鸡血能效优化；如果您使用的是**关闭 CSM 后无法显示的老显卡 / 无 GOP 亮机卡**，请选择 **`[2]`（原版默认版 `MGD3ZH_DEF_8M.bin` / `MGD3ZH_DEF.ROM`）**，它会完整保留双语字库、鸡血调压、菜单解锁等全部魔改功能，但恢复原厂默认开关（默认开启 CSM、关闭 Above 4G/ReBAR）。
+> 2. **刷写脚本交互选择 `[1]` 甜点默认版 vs `[2]` 原版默认版（`_DEF`）**：运行刷写脚本时会提示选择版本——**现代支持 UEFI 的显卡请选 `[1]`（甜点默认版）**，默认关闭 CSM 并开启 Above 4G/ReBAR 与鸡血能效优化；如果您使用的是**关闭 CSM 后无法显示的老显卡 / 无 GOP 亮机卡**，请选择 **`[2]`（原版默认版 `MGD3ZH_DEF_8M.bin` / `MGD3ZH_DEF.ROM`）**，它会完整保留 SimSun 16px 点阵字库、鸡血调压、菜单解锁等全部魔改功能，但恢复原厂默认开关（默认开启 CSM、关闭 Above 4G/ReBAR）。
 > 3. **优先使用 8 MB 纯 BIOS 区刷写脚本（[`FLASH_WINDOWS_MGD3_BIOS_ONLY.bat`](FLASH_WINDOWS_MGD3_BIOS_ONLY.bat)）**：仅刷写后 8 MB BIOS 区，不动主板原厂前 8 MB IFD/ME 区域，风险最低，且自带硬件预检、自动备份与回读校验；请将目录解压到**纯英文短路径**（如 `D:\MGD3\`）再以管理员身份运行，刷写期间切勿断电。
 
 ---
@@ -86,7 +86,7 @@
    - 来源：<https://www.jginyue.com.cn/public/upload/0f/aa2669f2a5699785579ea50132c4b5.rar>，套件内原厂未鸡血底包 `原版BIOS\EFI\BOOT\X9MPS007.bin`，`$FID = X9MPS007`，SMBIOS `JGINYUE / X99M GAMING D3/ARGB / V3.1 / MB-202603182026` / `5.11` / `03/18/2026`。
    - `MGD3ZH.ROM` 前 8 MB（`0x00000000–0x007FFFFF`，Flash Descriptor / IFD + Intel ME）与官方 `X9MPS007.bin` 逐字节一致，完整保留原厂 NVRAM 分区 `FV[0]`（`0x800000–0x83FFFF`）；
    - 后 8 MB BIOS 区完整保留原厂 `DAF4BF89` SMBIOS 静态数据（`JGINYUE / X99M GAMING D3/ARGB / V3.1 / MB-202603182026`）、开机 Logo、NCT5532D SmartFan 智能温控、NVMe 协议栈、TPM 2.0 及原厂板载网卡 / ARGB / 音频驱动。
-2. **中英双语界面 + 同源 SimSun 16px 点阵字库（0 缺字）**
+2. **中英对照与批注菜单 + 同源 SimSun 16px 点阵字库**
    - 完整汉化 `AMITSE`（`B1DA0ADF`，165 条）、`Setup`（`899407D7`，679 条左栏 + 155 条帮助）与 `Platform`（`abbce13d`，4,310 条左栏 + 868 条帮助）三大核心交互模块，保留 `x-UEFI-AMI` 语言包逐字节原样，右栏帮助首行置顶 `[Original English Name]` 对照并在超频、调压、C-State、Above 4G、ReBAR、CSM、S3 与 ASPM 选项附 `[本固件]` 实效说明；
    - 在保留原厂 `AMITSE` 执行代码的前提下嵌入 `SimSun 16px` 1bpp `SimpleFont` 点阵字库（`103` 窄 + `811` 宽，共 `914` 字形），经校验**全固件 0 缺字、0 空白点阵、0 术语黑名单命中**。
 3. **`A134C001` v5 全动态菜单联动鸡血 + IA / CLR / SA 三路独立负压引擎（取代官方套件固定 `Ser8989_DXETurboHack`）**
