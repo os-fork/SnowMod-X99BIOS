@@ -1,10 +1,10 @@
 # 科脑 / PlexHD X99-EV3 V1.23（定制版 BIOS）
 
-> **适用主板**：科脑 / PlexHD / Atermiter `ZX-99EV3 V1.23`（`$FID: GHX99014`，16 MB SPI Flash；不同于后期 `V1.51 / A9EV3403` 基座，请勿混刷）
+> **适用主板**：科脑 / PlexHD / Atermiter `ZX-99EV3 V1.23`（基于实机备份的华南 `X99-TF` 通刷底包，`$FID: GHX99014` / `2019-10-28` / Intel ME `9.1.37.1002`，**非科脑原厂底包**；不同于后期 `V1.51 / A9EV3403`，请勿混刷）
 > **验证状态**：⚠️ 暂未实机测试（已完成完整固件结构、校验和、字库、`$SPF`/NVAR 四重默认值与指令级重定位静态校验，尚待实机上电反馈）
-> **快速入口**：[📦 下载整合刷写包（Release Zip）](https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-EV3-V1.23/X99-EV3-V1.23-flash-kit.zip) · [📄 官方原厂底包备份](bak/ZX-99EV3_V1.23.bin)
+> **快速入口**：[📦 下载整合刷写包（Release Zip）](https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-EV3-V1.23/X99-EV3-V1.23-flash-kit.zip) · [📄 实机底包备份（X99-TF / GHX99014）](bak/ZX-99EV3_V1.23.bin)
 
-本定制版 BIOS 基于实机备份的 **`ZX-99EV3 V1.23`（`$FID: GHX99014`）** 原厂 16 MB 底包 [`bak/ZX-99EV3_V1.23.bin`](bak/ZX-99EV3_V1.23.bin) 深度定制，提供**中英对照与批注菜单、E5 v3 动态全核睿频与核/环/SA 三路独立降压（`A134C001` v5 + `PpmInitialize` 三点防覆写补丁）、移植原生 Resizable BAR 以及隐藏超频菜单全解锁**，同时完整保留原厂 IFD/ME、温控与网卡/声卡驱动。
+本定制版 BIOS 基于 `ZX-99EV3 V1.23` 实机备份底包 [`bak/ZX-99EV3_V1.23.bin`](bak/ZX-99EV3_V1.23.bin) 深度定制（**经校验该实机底包实际为早期华南金牌 `HUANANZHI X99-TF` 通刷固件：`$FID: GHX99014`、编译日期 `2019-10-28`、Intel ME `9.1.37.1002`、SMBIOS Type 2 `HUANANZHI / X99-TF`，并非科脑官方原厂 `ZX-99EV3` 底包**），提供**中英对照与批注菜单、E5 v3 动态全核睿频与核/环/SA 三路独立降压（`A134C001` v5 + `PpmInitialize` 三点防覆写补丁）、移植原生 Resizable BAR 以及隐藏超频菜单全解锁**，同时完整保留底包 IFD/ME、温控与网卡/声卡驱动。
 
 ---
 
@@ -21,7 +21,7 @@
 ## ⚠️ 刷前必看
 
 > [!CAUTION]
-> 1. **核对主板型号与硬件版本**：请务必确认主板为 **科脑 / PlexHD / Atermiter `ZX-99EV3 V1.23`（`$FID: GHX99014`，16 MB SPI Flash）**。`V1.23` 与 [`Koenao-X99-EV3/`](../Koenao-X99-EV3/README.md) 的 `V1.51 (A9EV3403)` 固件基座不同，**严禁混刷**！本固件目前 **⚠️ 暂未实机测试**，刷写前务必保证供电稳定、勿在高负载下操作，并建议保留备份或编程器以防万一。
+> 1. **核对主板型号与硬件版本**：请务必确认主板为 **科脑 / PlexHD / Atermiter `ZX-99EV3 V1.23`（16 MB SPI Flash）**。本固件采用实机通刷的 **华南 `HUANANZHI X99-TF`（`$FID: GHX99014`，`2019-10-28`，ME `9.1.37.1002`）** 16 MB 底包基座（**并非科脑自研/官方原厂底包**），与 [`Koenao-X99-EV3/`](../Koenao-X99-EV3/README.md) 的 `V1.51 (A9EV3403)` 固件基座不同，**严禁混刷**！本固件目前 **⚠️ 暂未实机测试**，刷写前务必先备份当前可点亮的完整固件，保证供电稳定、勿在高负载下操作，并建议备好编程器以防万一。
 > 2. **按显卡新旧选择 `[1]` 甜点默认版或 `[2]` 原版默认版（`_DEF`）**：运行刷写脚本时需交互选择版本——**现代支持 UEFI GOP 的显卡请选 `[1]` 甜点默认版**（默认关闭 CSM、开启 Above 4G/ReBAR 与鸡血/C-State/ASPM/L1 Substates 调优）；**老显卡 / 无 GOP 亮机卡请选 `[2]` 原版默认版（`EV3V123ZH_DEF_8M.bin` / `EV3V123ZH_DEF.ROM`）**，它会恢复默认开启 CSM、关闭 Above 4G/ReBAR 等原厂默认值以防黑屏，同时完整保留中英对照与批注界面、鸡血调压、微码精简、原生 ReBAR 与菜单解锁等全部魔改功能。
 > 3. **优先使用仅刷 8 MB BIOS 区脚本**：Windows 下强烈推荐优先运行 **`FLASH_WINDOWS_EV3_V123_BIOS_ONLY.bat`**，仅覆盖 8 MB BIOS 区域，完全不动主板原厂 IFD 与 Intel ME 分区，安全性最高。
 
@@ -65,9 +65,9 @@
 - **Q：为什么 BIOS 里“大于 4G 地址解码”下面没有单独的 `Re-Size BAR` 选项？GPU-Z 显示 `Disabled` 怎么办？**
   - **这是正常现象，并非漏加 ReBAR**：`ZX-99EV3 V1.23` 原厂菜单与 `$SPF` 中未预留独立的 `Re-Size BAR Support` 控件，因此在 `高级 → PCI 子系统设置` 中 **`大于 4G 地址解码` 下方直接就是 `SR-IOV 支持`**。
   - 本固件已将原生 `Re-Size BAR` 直接绑定至 **`大于 4G 地址解码`（`Setup[0x3A]`）单开关联动**（无需 `ReBarState.exe`，且 `SR-IOV` 保持默认关闭）。只要确认 **`大于 4G 地址解码` = `启用`** 且 **`CSM 兼容支持` = `禁用`**，进系统用 GPU-Z 即可看到 `Resizable BAR: Enabled`；若个别老设备需要关闭 ReBAR，只需将 `大于 4G 地址解码` 改为 `禁用` 即可。
-- **Q：怎么回退到刷机前或官方原厂底包？**
+- **Q：怎么回退到刷机前或本次实机备份底包？**
   - **回退到刷机前备份**：以管理员身份在当前目录执行 `fptw64.exe -f BACKUP_BIOS_PRE_EV3_V123.BIN -bios` 即可还原 8 MB BIOS 区（若此前使用 `FULL` 脚本则备份为 `BACKUP_PRE_EV3_V123.BIN`）。
-  - **回退到官方原厂底包**：将 [`bak/ZX-99EV3_V1.23.bin`](bak/ZX-99EV3_V1.23.bin) 复制到同级目录并执行 `fptw64.exe -f ZX-99EV3_V1.23.bin`（或配合 CH341A / XGecu 等编程器写入）。
+  - **回退到本次实机备份底包（`X99-TF / GHX99014`）**：将 [`bak/ZX-99EV3_V1.23.bin`](bak/ZX-99EV3_V1.23.bin) 复制到同级目录并执行 `fptw64.exe -f ZX-99EV3_V1.23.bin`（或配合 CH341A / XGecu 等编程器写入）。
   - **恢复 Windows 原版 Intel 微码**：再次以管理员身份运行 **`WIN11_MCUPDATE_TOGGLE.bat`** 并按 **`R`** 即可无损还原。
 
 ---
@@ -78,8 +78,8 @@
 <summary>⚙️ 点击展开：底层架构与魔改技术详情</summary>
 
 1. **原厂硬件基座完整保留 & 品牌印记**
-   - 完整保留原厂 `0x000000..0x7FFFFF`（IFD + Intel ME）、`FV_NVRAM` 边界结构、板载 SMBIOS/DMI (`DAF4BF89 @ 0xA724B0`)、开机 Logo (`7BB28B99`) 及原厂温控/网卡/声卡/USB/NVMe 驱动。
-   - 在 `AMITSE.efi` (`B1DA0ADF`) 原位修补硬编码顶/底栏并重算 PE CheckSum（`0x00063357`），同时注入 `SnowModBrandDxe`（`5A90D301`，版本 `SnowMod-EV3-V123`）在 `ReadyToBoot` 同步 SMBIOS Type 0/1/2 Str 3/11（完整保留 Type 2 原厂厂商与型号）。
+   - 经静态解析确认，实机备份底包 `ZX-99EV3_V1.23.bin` 实际源自早期 **`HUANANZHI X99-TF` 通刷固件**（`$FID: GHX99014`，Build `2019-10-28`，Intel ME `9.1.37.1002`，SMBIOS `HUANANZHI / X99-TF`），并非科脑官方原厂 `ZX-99EV3` 底包。本固件完整保留底包 `0x000000..0x7FFFFF`（IFD + Intel ME）、`FV_NVRAM` 边界结构、板载 SMBIOS/DMI (`DAF4BF89 @ 0xA724B0`)、开机 Logo (`7BB28B99`) 及温控/网卡/声卡/USB/NVMe 驱动。
+   - 在 `AMITSE.efi` (`B1DA0ADF`) 原位修补硬编码顶/底栏并重算 PE CheckSum（`0x00063357`），同时注入 `SnowModBrandDxe`（`5A90D301`，版本 `SnowMod-EV3-V123`）在 `ReadyToBoot` 同步 SMBIOS Type 0/1/2 Str 3/11（完整保留底包 Type 2 厂商 `HUANANZHI` 与型号 `X99-TF`）。
 2. **中英对照与批注菜单 + SimSun 16px 点阵字库**
    - 完整汉化 `AMITSE` (`B1DA0ADF`, 135 条)、`Setup` (`899407D7`, 左栏 538 条 / 帮助 117 条) 与 `Platform` (`ABBCE13D`, 左栏 4,308 条 / 帮助 858 条)，保留 `[Original English Name]` 英文原名对照与 `[本固件]` 实效说明。
    - 在 `AMITSE` 中从零构建嵌入 **SimSun 16px 1bpp `SimpleFontPkg`**（`narrow=103`, `wide=798`，共 `901` 个字形），经独立校验覆盖全固件全部字符，**0 缺失字形**、**0 机翻黑名单词**。
@@ -116,12 +116,12 @@ Koenao-X99-EV3-V1.23/
 ├─ fpt.exe / fptw64.exe / fparts.txt / idrvdll32e.DLL / pmxdll32e.DLL
 ├─ README.md                            # 本说明文档
 └─ bak/
-   └─ ZX-99EV3_V1.23.bin                # 原厂 ZX-99EV3 V1.23 16MB 底包（GHX99014）
+   └─ ZX-99EV3_V1.23.bin                # 实机备份 16MB 底包（实际为 HUANANZHI X99-TF / GHX99014，2019-10-28）
 ```
 
 | 文件 | 大小 | 说明 | MD5 | SHA-256 |
 | :--- | :--- | :--- | :--- | :--- |
-| [`bak/ZX-99EV3_V1.23.bin`](bak/ZX-99EV3_V1.23.bin) | `16,777,216` 字节 (`16MB`) | 原厂 `ZX-99EV3 V1.23` 16MB 底包备份（`GHX99014`） | `b394548826538050b18e185216d9962c` | `0339f4ff092b4fb4d90615061c5cf9bd69cc2261bc7bb0a62c2f346312c46e9c` |
+| [`bak/ZX-99EV3_V1.23.bin`](bak/ZX-99EV3_V1.23.bin) | `16,777,216` 字节 (`16MB`) | 实机备份 16MB 底包（实际为 `HUANANZHI X99-TF` / `$FID: GHX99014`，`2019-10-28`，非科脑原厂底包） | `b394548826538050b18e185216d9962c` | `0339f4ff092b4fb4d90615061c5cf9bd69cc2261bc7bb0a62c2f346312c46e9c` |
 | `EV3V123ZH.ROM` | `16,777,216` 字节 (`16MB`) | 魔改 16MB 完整镜像（前 8MB IFD/ME 与原厂逐字节一致） | `342d8ec9be936547e6d284bf87ec95d7` | `8139bcc578304f31819b776a081a34c5a3d1e6e4f6a7359c92848f10fb90d292` |
 | `EV3V123ZH_DEF.ROM` | `16,777,216` 字节 (`16MB`) | 原版默认版 16MB 完整镜像（前 8MB 原厂 IFD/ME，保持原厂默认设置，老显卡兼容） | `e997aa47acb38f8eab07675ba7d636b5` | `2fe28763727a6d756a3816b74cfa88aa3c76b64a6a5d5d5269cb09e97339c4c1` |
 | `EV3V123ZH_8M.bin` | `8,388,608` 字节 (`8MB`) | 魔改 8MB 纯 BIOS 区（`0x800000..0xFFFFFF`，Windows 下 FPT `-bios` 推荐） | `88ce103ac8e237fa771bce106703ee79` | `c9cc85357277c7345d9bfb1458af142a012fd2ab5ea576134ef9c6d2d7a6fb0d` |

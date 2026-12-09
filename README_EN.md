@@ -318,7 +318,7 @@ All version labels in this repository (`V3.0` / `V3R` / …) refer to **this rep
       <td><a href="https://snow930.github.io/boards/koenao-x99d4m4/#checkin">Check-in</a></td>
     </tr>
     <tr>
-      <td><a href="Koenao-X99-EV3-V1.23/README.md"><strong>X99-EV3 V1.23</strong> (<code>ZX-99EV3 V1.23</code> / <code>GHX99014</code> · same-source ReBAR)</a></td>
+      <td><a href="Koenao-X99-EV3-V1.23/README.md"><strong>X99-EV3 V1.23</strong> (<code>ZX-99EV3 V1.23</code> · cross-flashed <code>X99-TF / GHX99014</code> base · same-source ReBAR)</a></td>
       <td>Native (no tool)</td>
       <td>⚠️ Untested</td>
       <td><a href="https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-EV3-V1.23/X99-EV3-V1.23-flash-kit.zip">Flash Kit</a></td>
@@ -628,7 +628,7 @@ All version labels in this repository (`V3.0` / `V3R` / …) refer to **this rep
 **Koenao-X99-EV3-V1.23** — [`Koenao-X99-EV3-V1.23/`](Koenao-X99-EV3-V1.23/README.md), images `EV3V123ZH.ROM` / `EV3V123ZH_8M.bin` (`SnowMod-EV3-V123`)
 - Board: KOENAO / PlexHD X99-EV3 (`ZX-99EV3 V1.23` / `GHX99014`) Motherboard
 - Download: [8MB image][EV3V123-8M] · [16MB image][EV3V123-16M] · [Flash Kit][EV3V123-KIT] (⚠️ untested on real hardware)
-- Base: stock `ZX-99EV3_V1.23.bin`; `0x306F2 rev 0x3D` microcode removed (preserving `MPDT`), E5 v4 `0x406F1 rev 0x0B00002E` preserved
+- Base: real-machine backup `ZX-99EV3_V1.23.bin` (actually `HUANANZHI X99-TF` / `$FID: GHX99014`, `2019-10-28`, ME `9.1.37.1002` — not an official KOENAO factory ROM); `0x306F2 rev 0x3D` microcode removed (preserving `MPDT`), E5 v4 `0x406F1 rev 0x0B00002E` preserved
 - ReBAR: native `PciBus` transplanted from `TF_V3R`, relocated for `Setup (0x72)`, and bound directly to `Above 4G Decoding` (`Setup[0x3A]`) — no separate `Re-Size BAR` menu item in stock `ZX-99EV3_V1.23.bin`; `Above 4G` is Enabled and `CSM` is Disabled by default, verify in GPU-Z without `ReBarState.exe`
 - Highlights: full Chinese–English reference & annotation UI + SimSun 16px bitmap font (901 glyphs) + `A134C001` v5 (`IntelSetup=0x17CB`, 3-rail IA/CLR/SA `[-]` undervolt + PCU CSR `0x0A0040E8/EC` + 3 `PpmInitialize` patches) + unlocked `OverClocking Feature`/`Page Policy`/`Memory Training`/`XE Ratio Limit` (`0x0081` memory timings already open in stock) + 4-store defaults synced (with `EV3V123ZH_DEF*` stock-default companion)
 
