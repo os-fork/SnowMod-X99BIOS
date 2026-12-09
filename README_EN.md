@@ -297,7 +297,7 @@ All version labels in this repository (`V3.0` / `V3R` / …) refer to **this rep
   </tbody>
 </table>
 
-#### KOENAO (3)
+#### KOENAO (4)
 
 <table>
   <thead>
@@ -316,6 +316,13 @@ All version labels in this repository (`V3.0` / `V3R` / …) refer to **this rep
       <td>⚠️ Untested</td>
       <td><a href="https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-D4M4-V1.13/X99-D4M4-flash-kit.zip">Flash Kit</a></td>
       <td><a href="https://snow930.github.io/boards/koenao-x99d4m4/#checkin">Check-in</a></td>
+    </tr>
+    <tr>
+      <td><a href="Koenao-X99-EV3-V1.23/README.md"><strong>X99-EV3 V1.23</strong> (<code>ZX-99EV3 V1.23</code> / <code>GHX99014</code> · same-source ReBAR)</a></td>
+      <td>Native (no tool)</td>
+      <td>⚠️ Untested</td>
+      <td><a href="https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-EV3-V1.23/X99-EV3-V1.23-flash-kit.zip">Flash Kit</a></td>
+      <td><a href="https://snow930.github.io/boards/koenao-x99-ev3-v1-23/#checkin">Check-in</a></td>
     </tr>
     <tr>
       <td><a href="Koenao-X99-EV3/README.md"><strong>X99-EV3</strong> (<code>ZX-99EV3 V1.51</code> · same-source ReBAR)</a></td>
@@ -618,6 +625,13 @@ All version labels in this repository (`V3.0` / `V3R` / …) refer to **this rep
 - ReBAR: stock native `PciBus` enabled out-of-the-box (no `ReBarState.exe`)
 - Highlights: full Chinese–English reference & annotation UI + SimSun 16px bitmap font + `A134C001` v5 (`IntelSetup=0x17CA`, 3-rail IA/CLR/SA `[-]` undervolt + PCU CSR `0x0A0040E8/EC`, stock `PpmInitialize` untouched) + unlocked `OverClocking Feature`/`Page Policy`/`Memory Training`/`XE Ratio Limit` & `Memory Timings & Voltage Override`
 
+**Koenao-X99-EV3-V1.23** — [`Koenao-X99-EV3-V1.23/`](Koenao-X99-EV3-V1.23/README.md), images `EV3V123ZH.ROM` / `EV3V123ZH_8M.bin` (`SnowMod-EV3-V123`)
+- Board: KOENAO / PlexHD X99-EV3 (`ZX-99EV3 V1.23` / `GHX99014`) Motherboard
+- Download: [8MB image][EV3V123-8M] · [16MB image][EV3V123-16M] · [Flash Kit][EV3V123-KIT] (⚠️ untested on real hardware)
+- Base: stock `ZX-99EV3_V1.23.bin`; `0x306F2 rev 0x3D` microcode removed (preserving `MPDT`), E5 v4 `0x406F1 rev 0x0B00002E` preserved
+- ReBAR: native `PciBus` transplanted from `TF_V3R`, relocated for `Setup (0x72)`, and bound directly to `Above 4G Decoding` (`Setup[0x3A]`) — no separate `Re-Size BAR` menu item in stock `ZX-99EV3_V1.23.bin`; `Above 4G` is Enabled and `CSM` is Disabled by default, verify in GPU-Z without `ReBarState.exe`
+- Highlights: full Chinese–English reference & annotation UI + SimSun 16px bitmap font (901 glyphs) + `A134C001` v5 (`IntelSetup=0x17CB`, 3-rail IA/CLR/SA `[-]` undervolt + PCU CSR `0x0A0040E8/EC` + 3 `PpmInitialize` patches) + unlocked `OverClocking Feature`/`Page Policy`/`Memory Training`/`XE Ratio Limit` (`0x0081` memory timings already open in stock) + 4-store defaults synced (with `EV3V123ZH_DEF*` stock-default companion)
+
 **Koenao-X99-EV3** — [`Koenao-X99-EV3/`](Koenao-X99-EV3/README.md), images `EV3ZH.ROM` / `EV3ZH_8M.bin`
 - Board: KOENAO / PlexHD X99-EV3 (`ZX-99EV3 V1.51` / `A9EV3403`) Motherboard
 - Download: [8MB image][EV3-8M] · [16MB image][EV3-16M] · [Flash Kit][EV3-KIT] (⚠️ untested on real hardware)
@@ -830,6 +844,9 @@ All version labels in this repository (`V3.0` / `V3R` / …) refer to **this rep
 [D4M4-8M]: https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-D4M4-V1.13/D4M4ZH_8M.bin
 [D4M4-16M]: https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-D4M4-V1.13/D4M4ZH.ROM
 [D4M4-KIT]: https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-D4M4-V1.13/X99-D4M4-flash-kit.zip
+[EV3V123-8M]: https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-EV3-V1.23/EV3V123ZH_8M.bin
+[EV3V123-16M]: https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-EV3-V1.23/EV3V123ZH.ROM
+[EV3V123-KIT]: https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-EV3-V1.23/X99-EV3-V1.23-flash-kit.zip
 [EV3-8M]: https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-EV3-V1.51/EV3ZH_8M.bin
 [EV3-16M]: https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-EV3-V1.51/EV3ZH.ROM
 [EV3-KIT]: https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-EV3-V1.51/X99-EV3-flash-kit.zip
