@@ -66,14 +66,14 @@
 
 1. **原厂硬件基座 & SnowMod 品牌印记**
    - 前 8 MB IFD/ME（`0x000000..0x7FFFFF`）与原厂 [`bak/ZX99D3.rom`](bak/ZX99D3.rom) 逐字节一致；完整保留 `NCT6796DPeiInit`、`GenericSio`、`SioDxeInit`、板载网卡/声卡驱动与静态 SMBIOS (`DAF4BF89`)。
-   - `AMITSE.efi` (`B1DA0ADF`) 顶/底栏 PE 与 `.rsrc` 更新为 `SnowMod-X99BIOS`（重算 PE CheckSum）；注入 `SnowModBrandDxe` (`5A90D301`, `SnowMod-XD3201-V10`) 更新 SMBIOS Type 0/1/2 Str 3/11（保留 Type 2 Str 1/2）。
+   - `AMITSE.efi` (`B1DA0ADF`) 顶/底栏 PE 与 `.rsrc` 更新为 `SnowMod-X99BIOS`（重算 PE CheckSum）；注入 `SnowModBrandDxe` (`5A90D301`, `SnowMod-XD3201-V11`) 更新 SMBIOS Type 0/1/2 Str 3/11（保留 Type 2 Str 1/2）。
 2. **`A134C001` v5 + `PpmInitialize` 三点防覆写**
    - 针对本板 `IntelSetup`（总长 `0x17CA`：`OverClocking Feature=0x161E`、`Core Max OC=0x1640`、`Core Offset/Prefix=0x1644/0x1646`、`CLR Max OC=0x167B`、`CLR Offset/Prefix=0x167F/0x1681`、`CLR Min=0x17A6`、`SA Offset/Prefix=0x1684/0x1686`、`PL1=0x13B5/0x13B7`、`PL2=0x13BB/0x13BC`）注入 `A134C001` v5（`VariableWrite AND CpuCsrAccess` DEPEX）。
    - `PpmInitialize` (`3FFCAE95`) 精确命中并修补 3 处 `1.0x/1.2x` 功耗墙覆写与 `ExitPmAuth` `0x0A0040EC[31]` 锁死。
 3. **原生 ReBAR + IFR 解锁与 `$SPF` 偏移平移 + 四重默认值**
    - 原厂 `PciBus` (`3C1DE39F`) 已内置原生 ReBAR（读取 `Setup[0x36]/[0x37]`），保持零改动。
    - 解锁 `0x03F0`、`0x007D`、`0x007E`、`0x0381`，并在 `Form 0x0004` 插入 15 字节 `EFI_IFR_REF` 打开 **`0x0081`（内存时序与电压手动调节）**，同步将 `$SPF` (`FE612B72`) 中 2,111 个 Platform IFR 指针与长度表 (`0x7D23C..0x7D264`) 平移 `+15` 字节。
-   - 同步 `FV[0]` + `FV[1]` `StdDefaults`（主/备双 NVRAM 镜像）+ `9221315B`（跳过 6 字节副 `Setup`）+ `$SPF`（含 `ReBAR` `ndef=2`、`CSM/Storage/Video` `ndef=1` 显式表项）+ `Setup/Platform` IFR（含显式 `0x5B` `EFI_IFR_DEFAULT`、反向 `Overclocking Lock = 1` 与 `OpROM = UEFI`）。
+   - 同步 `FV[0]` + `FV[1]` `StdDefaults`（主/备双 NVRAM 镜像）及 `FV[1]` 活跃 `Setup`/`IntelSetup` 链表尾节点（确保刷后首次不清空 CMOS 开机即生效）+ `9221315B`（跳过 6 字节副 `Setup`）+ `$SPF`（含 `ReBAR` `ndef=2`、`CSM/Storage/Video` `ndef=1` 显式表项）+ `Setup/Platform` IFR（含显式 `0x5B` `EFI_IFR_DEFAULT`、反向 `Overclocking Lock = 1` 与 `OpROM = UEFI`）。
 4. **精准微码清理**
    - 移除 `0x000306F2 rev 0x43`，保留 `0x0406F0`、`0x0406F1 rev 0x0B000036`（E5 v4）、`0x0306F0`、`0x0306F1` 与 `MPDT` (`0xEDF7F0`)，清除 `FIT[5]`。
 
@@ -100,10 +100,10 @@ Koenao-ZX-X99D3-V2.0-X99D3201/
 
 | 文件 | 大小 (Bytes) | 说明 | MD5 | SHA-256 |
 |---|---:|---|---|---|
-| **`XD3201ZH.ROM`** | `16,777,216` | 甜点版 16MB 完整镜像 | `953a8544b731940b802d79228149b4b8` | `47157cf8aae13ce2fa485cccf27a50f6fac8df4bb71fb553223b1cccfa6767c0` |
-| **`XD3201ZH_8M.bin`** | `8,388,608` | 甜点版 8MB 纯 BIOS Region | `2cf7edfbdbb7da178e4e2adcaadf3ce5` | `3952985d3514889024b51b2244f22b653a0cd0f37a9344cbc2cc6882d1c83df7` |
-| **`XD3201ZH_DEF.ROM`** | `16,777,216` | 原版默认版 16MB 完整镜像（老显卡兼容） | `4a3ce7745a78ebf42952aa4c84add872` | `c077d68112bd15ca2d8ddd89457851e3b1a0ec13a01bb3eda21c426ca80dee31` |
-| **`XD3201ZH_DEF_8M.bin`** | `8,388,608` | 原版默认版 8MB 纯 BIOS 区（老显卡兼容） | `69a310b55777269f8cd98b37a87e8311` | `1366399f33695fb9eb9340be812bfbce4f54a750fae58efb8b20f797f17684f5` |
+| **`XD3201ZH.ROM`** | `16,777,216` | 甜点版 16MB 完整镜像 | `854b0b5361ce5bb9c4dc0078c0e31f99` | `da3cd895b685e00211f0cfb6597c5fc4bb09228f3ec12e8e213e77f84b2506ac` |
+| **`XD3201ZH_8M.bin`** | `8,388,608` | 甜点版 8MB 纯 BIOS Region | `fceb5186d79a919f412c78a5a085633e` | `cccdb4083c522d7adddc4aa8a7e9239417b1ef7bd6e7b19262460e1087432fe4` |
+| **`XD3201ZH_DEF.ROM`** | `16,777,216` | 原版默认版 16MB 完整镜像（老显卡兼容） | `e7208127fbfa67758644838656a2fb85` | `bc96e70631d2bc830b00138b3443cca116f0ea5f0cc90aa7473de8052100bd43` |
+| **`XD3201ZH_DEF_8M.bin`** | `8,388,608` | 原版默认版 8MB 纯 BIOS 区（老显卡兼容） | `93a5846cbc9b2cc801d8241344f21475` | `f70df56bf6742b77c596ccb8c08dd81ece71d2c48920b04fc1abd1a4d863479c` |
 | [`bak/ZX99D3.rom`](bak/ZX99D3.rom) | `16,777,216` | 原厂 16MB 备份底包（`X99D3201`） | `3dc2fa7ca9cfd6b0e32feab217650893` | `d4f53b634dd4f627cd298f3c7f5d5e537d713907e671323496d054eae4218d85` |
 
 </details>
