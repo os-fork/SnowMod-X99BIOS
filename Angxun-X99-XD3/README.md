@@ -72,6 +72,12 @@
 - **Q：进系统后 GPU-Z 里 Resizable BAR 仍然显示 `Disabled` 怎么办？**
   - 请确认显卡与驱动支持 ReBAR（如 RTX 30/40、RX 6000/7000、Intel Arc 等），且系统为纯 UEFI 引导（`CSM` 已关闭、系统盘为 GPT 分区）。
   - 检查 BIOS 中 `大于 4G 地址解码` 与 `Resizable BAR 支持` 均为 `启用`；本版为原生 ReBAR，无需且不要再运行 `ReBarState.exe`。
+  - **NVIDIA Turing 架构显卡（GTX 16xx / RTX 20xx / CMP 30HX / CMP 40HX）特别说明**：Turing 显卡原厂 VBIOS 未暴露 PCIe Extended Capability `0x15`（Resizable BAR），即便主板端 `Above 4G`、`Re-Size BAR Support` 已开启且关闭 `CSM`，GPU-Z 仍会显示 `Resizable BAR enabled in BIOS: No` 与 `BAR1: 64 MB`。此类显卡需自行注入 [`terminatorul/NvStrapsReBar`](https://github.com/terminatorul/NvStrapsReBar) 才可开启：
+    1. 用 **UEFITool 0.28.0（非 NE 版）** 打开 `XD3ZH_8M.bin`，定位 `PciBus`（GUID `3C1DE39F-D207-408A-AACC-731CFB7F1DD7`）所在的 `FV_MAIN` 卷（末尾预留约 `1.71 MB` 空闲空间），右键该卷最后一个模块（`SnowModBrandDxe`）→ `Insert after...` 插入 **`NvStrapsReBar.ffs`**（约 13.3 KB）并另存为新镜像（如 `XD3ZH_8M_NvStraps.bin`）。
+    2. 以管理员身份运行命令行备份并仅刷写 8 MB BIOS 区：`fptw64.exe -d BACKUP_BIOS_PRE_NVSTRAPS.BIN -bios`，再执行 `fptw64.exe -f XD3ZH_8M_NvStraps.bin -bios`。
+    3. 进 Windows 后以管理员身份运行 `NvStrapsReBar.exe`（依次输入 `E` → `S` → `Q`；若重启后未生效可再试 `P` 手动设置 PCI 侧 BAR 大小），并用 [NVIDIA Profile Inspector](https://github.com/Orbmu2k/nvidiaProfileInspector) 导入 Turing ReBAR 配置（`rBAR - Feature = 1`、`rBAR - Options = 1`、`rBAR - Size Limit = 0`；CMP 30HX 也可使用 [`ngthaihoc/CMP30HXmodtoGEN2`](https://github.com/ngthaihoc/CMP30HXmodtoGEN2) 的 `Setup_ReBar_CMP30HX.bat` 自动完成该步与配置文件持久化）。
+    4. 重启后通过 GPU-Z `Advanced → PCIe Resizable BAR` 或 `nvidia-smi -q -d memory` 核验 **`BAR1`** 是否已放大（如 6 GB 显存通常为 `8192 MiB`；`BAR0` 保持 `16 MB` 属正常）。
+    5. **注意事项**：修改任意 BIOS 设置后 `NvStrapsReBar` 会自动失效需在系统内重设；更换/加装显卡前请先关闭 `NvStrapsReBar`；若因 BAR 尺寸不兼容导致无法点亮，清 CMOS（或在 BIOS 将年份回调一年）即可自动失效恢复。
 - **Q：怎么回退到刷机前或原汉化底包？**
   - **回退到刷机前备份（推荐）**：以管理员身份打开命令行进入套件目录，使用自动生成的备份文件执行 `fptw64.exe -f BACKUP_BIOS_PRE_XD3.BIN -bios`。
   - **回退到原汉化底包**：将 [`bak/X9XD3003_ZH_16M.bin`](bak/X9XD3003_ZH_16M.bin) 复制到套件根目录并执行 `fptw64.exe -f X9XD3003_ZH_16M.bin`。

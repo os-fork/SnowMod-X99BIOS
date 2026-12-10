@@ -87,3 +87,5 @@ jobs:
           package_and_upload "Koenao-ZX-X99D3-V2.0" "Koenao-ZX-X99D3-V2.0" "Koenao-ZX-X99D3-V2.0-flash-kit.zip"
           package_and_upload "Koenao-ZX-X99D3-V2.0-X99D3201" "Koenao-ZX-X99D3-V2.0-X99D3201" "Koenao-ZX-X99D3-V2.0-X99D3201-flash-kit.zip"
           package_and_upload "Angxun-X99-A3-V1.2" "Angxun-X99-A3-V1.2" "Angxun-X99-A3-V1.2-flash-kit.zip"
+          package_and_upload "Koenao-X99-EV3-V2.0" "Koenao-X99-EV3-V2.0" "Koenao-X99-EV3-V2.0-flash-kit.zip"
+          package_and_upload "Huananzhi-X99-F8D-V2.0" "Huananzhi-X99-F8D-V2.0" "Huananzhi-X99-F8D-V2.0-flash-kit.zip"

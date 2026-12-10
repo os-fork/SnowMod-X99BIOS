@@ -30,7 +30,7 @@
 ### ✨ Key Features
 
 * 🌐 **Player-Focused Chinese–English Reference & Annotation UI**: concise professional Chinese in the left pane; the right pane pins `[Original English Name]` on the first line with `[本固件]` practical notes. Newer and flagship builds (AD3, 2D3, DD31, JGINYUE, KOENAO, etc.) embed a SimSun 16px bitmap font with zero missing glyphs.
-* ⚡ **Dynamic Turbo Unlock + 3-Rail IA/CLR/SA Undervolt**: **35 builds** (including all untested boards, the new `X99-TF V6.0`, `X99-A3 V1.2`, and `ZX-X99D3 V2.0` (`JX9D3205` &amp; `X99D3201`), plus hardware-validated `TF V3R` / `BD3` / `F8`, etc.) default to **`A134C001` v5** (with dual-socket boards `Angxun-X99-DD41-V1.0`, `Jingyue-X99-8D3-2.5G`, `Jingsha-X99-8D3`, `Jingsha-X99-V1.0` pairing `Dd41MpAll` / `J8d3MpAll` / `Js8d3MpAll` companion drivers), enabling direct BIOS-level **IA (Core)**, **CLR (Ring/Cache)**, and **Uncore (SA)** `[-]` negative voltage offsets (`5–110 mV`) plus IFR PL1/PL2 & PCU CSR `0x0A0040E8/EC` power-limit sync. The **8 previously hardware/community-verified boards** (`X99-TF V3.0` initial build, `X99-AD3`, `X99M-PLUS D3 V4.1`, `X99-TI D3/D4 PLUS`, `X99-XD3`, `X99-DD31 V1.1`, `X99-PF7`, `X99-QD4`) keep their proven classic **`A134C001`** (`IA/CLR` undervolt) as the primary build to avoid regressions like [Issue #5](https://github.com/snow930/SnowMod-X99BIOS/issues/5); except `X99-QD4` (classic only), the other 7 also provide optional `*_V5_8M.bin` / `*_V5.ROM` variants (⚠️ untested on real hardware).
+* ⚡ **Dynamic Turbo Unlock + 3-Rail IA/CLR/SA Undervolt**: **37 builds** (including all untested boards, the new `X99-TF V6.0`, `X99-A3 V1.2`, `ZX-X99D3 V2.0`, `ZX-99EV3 V2.0`, and `X99-F8D V2.0`, plus hardware-validated `TF V3R` / `BD3` / `F8`, etc.) default to **`A134C001` v5** (with dual-socket boards `Huananzhi-X99-F8D-V2.0`, `Angxun-X99-DD41-V1.0`, `Jingyue-X99-8D3-2.5G`, `Jingsha-X99-8D3`, `Jingsha-X99-V1.0` pairing `F8dv2MpAll` / `Dd41MpAll` / `J8d3MpAll` / `Js8d3MpAll` companion drivers), enabling direct BIOS-level **IA (Core)**, **CLR (Ring/Cache)**, and **Uncore (SA)** `[-]` negative voltage offsets (`5–110 mV`) plus IFR PL1/PL2 & PCU CSR `0x0A0040E8/EC` power-limit sync. The **8 previously hardware/community-verified boards** (`X99-TF V3.0` initial build, `X99-AD3`, `X99M-PLUS D3 V4.1`, `X99-TI D3/D4 PLUS`, `X99-XD3`, `X99-DD31 V1.1`, `X99-PF7`, `X99-QD4`) keep their proven classic **`A134C001`** (`IA/CLR` undervolt) as the primary build to avoid regressions like [Issue #5](https://github.com/snow930/SnowMod-X99BIOS/issues/5); except `X99-QD4` (classic only), the other 7 also provide optional `*_V5_8M.bin` / `*_V5.ROM` variants (⚠️ untested on real hardware).
 * 🔓 **Hidden OC & Memory Menus Unlocked**: Exposes `OverClocking Feature`, `Page Policy`, `Memory Training`, `XE Ratio Limit`, and `Memory Timings & Voltage Override`, with PCIe ASPM/L1 and memory stability defaults tuned on supported boards.
 * 🚀 **Native ReBAR First**: Most builds keep or transplant the native `PciBus` engine linked to `Above 4G Decoding` (no `ReBarState.exe` needed, survives CMOS clear); legacy bases (`X99-TF V3.0` initial build, `X99-PF7`) use `ReBarDxe + ReBarState.exe`.
 * 🛠️ **Microcode Cleanup & One-Click Flash Kits**: Newer builds clean redundant Haswell-EP (`0x306F2`) microcode and update the FIT table (preserving Broadwell-EP V4 microcode). Every board directory bundles both 16MB `.ROM` and 8MB `*_8M.bin` images, FPT tools, `*_BIOS_ONLY.bat` / `*_FULL.bat`, `WIN11_MCUPDATE_TOGGLE.bat`, and a `bak/` folder with the stock/base image.
@@ -56,7 +56,7 @@
 All version labels in this repository (`V3.0` / `V3R` / …) refer to **this repository's modded builds**, not factory vendor revisions:
 
 * **Firmware images**: `<BoardCode>ZH[_Ver].ROM` (full 16MB) and `<BoardCode>ZH[_Ver]_8M.bin` (8MB BIOS region only, recommended), e.g., `TFZH_V3R.ROM` / `TFZH_V3R_8M.bin`.
-  * **Stock-Defaults Variant (`*_DEF.ROM` / `*_DEF_8M.bin`)**: All 43 boards also ship a companion **`_DEF`** variant — preserving 100% of modded features (Chinese–English reference & annotation UI + SimSun 16px font, `A134C001`/dual-socket undervolt, `0x306F2` microcode cleanup, native ReBAR, hidden menu unlocks) while **restoring all 4 default storages to stock defaults** (CSM Enabled, Above 4G/ReBAR Disabled, etc.) for **legacy GPUs without UEFI GOP** that fail to display when CSM is disabled. Both Windows and DOS flash scripts provide interactive variant selection.
+  * **Stock-Defaults Variant (`*_DEF.ROM` / `*_DEF_8M.bin`)**: All 45 boards also ship a companion **`_DEF`** variant — preserving 100% of modded features (Chinese–English reference & annotation UI + SimSun 16px font, `A134C001`/dual-socket undervolt, `0x306F2` microcode cleanup, native ReBAR, hidden menu unlocks) while **restoring all 4 default storages to stock defaults** (CSM Enabled, Above 4G/ReBAR Disabled, etc.) for **legacy GPUs without UEFI GOP** that fail to display when CSM is disabled. Both Windows and DOS flash scripts provide interactive variant selection.
 * **Flash kits**: `X99-<Model>-flash-kit.zip` (`*_BIOS_ONLY.bat` flashes the 8MB BIOS region; `*_FULL.bat` / `FLASH_WINDOWS.bat` flashes full 16MB).
 * **ReBAR modes**:
   * **Native (no tool)**: Native `PciBus` engine, automatically active when `Above 4G Decoding` is enabled.
@@ -65,9 +65,9 @@ All version labels in this repository (`V3.0` / `V3R` / …) refer to **this rep
 
 ---
 
-### 📋 Supported Motherboards (10 Brands / 43 Models)
+### 📋 Supported Motherboards (10 Brands / 45 Models)
 
-#### HUANANZHI (10)
+#### HUANANZHI (11)
 
 <table>
   <thead>
@@ -142,6 +142,13 @@ All version labels in this repository (`V3.0` / `V3R` / …) refer to **this rep
       <td>⚠️ Untested</td>
       <td><a href="https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-F8-V5.0/X99-F8-V5.0-flash-kit.zip">Flash Kit</a></td>
       <td><a href="https://snow930.github.io/boards/huananzhi-x99-f8-v5-0/#checkin">Check-in</a></td>
+    </tr>
+    <tr>
+      <td><a href="Huananzhi-X99-F8D-V2.0/README.md"><strong>X99-F8D V2.0 Dual-Socket</strong> (<code>F8DV27 / X9F8D006</code> · dual-socket sync + ported <code>F8DV311</code> native ReBAR)</a></td>
+      <td>Native (no tool)</td>
+      <td>⚠️ Untested</td>
+      <td><a href="https://github.com/snow930/SnowMod-X99BIOS/releases/download/Huananzhi-X99-F8D-V2.0/Huananzhi-X99-F8D-V2.0-flash-kit.zip">Flash Kit</a></td>
+      <td><a href="https://github.com/snow930/SnowMod-X99BIOS/discussions/new?category=%E5%AE%9E%E6%B5%8B%E6%89%93%E5%8D%A1-board-check-in&amp;title=%5BX99%20Check-in%5D%20Huananzhi%20X99-F8D%20V2.0%20%28X9F8D006%29">Check-in</a></td>
     </tr>
     <tr>
       <td><a href="Huananzhi-X99-CD4-GAMING/README.md"><strong>X99-CD4 GAMING V1.0</strong> (<code>X9CD4002</code>)</a></td>
@@ -304,7 +311,7 @@ All version labels in this repository (`V3.0` / `V3R` / …) refer to **this rep
   </tbody>
 </table>
 
-#### KOENAO (6)
+#### KOENAO (7)
 
 <table>
   <thead>
@@ -337,6 +344,13 @@ All version labels in this repository (`V3.0` / `V3R` / …) refer to **this rep
       <td>⚠️ Untested</td>
       <td><a href="https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-EV3-V1.51/X99-EV3-flash-kit.zip">Flash Kit</a></td>
       <td><a href="https://snow930.github.io/boards/koenao-x99-ev3/#checkin">Check-in</a></td>
+    </tr>
+    <tr>
+      <td><a href="Koenao-X99-EV3-V2.0/README.md"><strong>X99-EV3 V2.0</strong> (<code>ZX-99EV3 V2.0 / 99EV3408</code> · stock native ReBAR + <code>0x0081</code> memory menu)</a></td>
+      <td>Native (no tool)</td>
+      <td>⚠️ Untested</td>
+      <td><a href="https://github.com/snow930/SnowMod-X99BIOS/releases/download/Koenao-X99-EV3-V2.0/Koenao-X99-EV3-V2.0-flash-kit.zip">Flash Kit</a></td>
+      <td><a href="https://github.com/snow930/SnowMod-X99BIOS/discussions/new?category=%E5%AE%9E%E6%B5%8B%E6%89%93%E5%8D%A1-board-check-in&amp;title=%5BX99%20Check-in%5D%20Koenao%20ZX-99EV3%20V2.0%20%2899EV3408%29">Check-in</a></td>
     </tr>
     <tr>
       <td><a href="Koenao-X99-D3M4/README.md"><strong>X99-D3M4</strong> (<code>X99M4005</code>)</a></td>
@@ -835,6 +849,20 @@ All version labels in this repository (`V3.0` / `V3R` / …) refer to **this rep
 - ReBAR: stock native `PciBus` (`Setup[0x36]` / `Setup[0x37]`) enabled out-of-the-box (no `ReBarState.exe`)
 - Highlights: full Chinese–English reference & annotation UI + SimSun 16px bitmap font (904 glyphs) + `A134C001` v5 (`IntelSetup=0x17CA`, 3-rail IA/CLR/SA `[-]` undervolt + PCU CSR + 3 `PpmInitialize` patches) + `Form 0x0081` entry inserted with 2,111 `$SPF` pointers shifted + `0x03F0`/`0x007D`/`0x007E`/`0x0381` unlocked + dual NVRAM & 4-store defaults synced (incl. `_DEF` variant) + SnowMod branding (`AMITSE` bars + `SnowModBrandDxe`)
 
+**Koenao-X99-EV3-V2.0** — [`Koenao-X99-EV3-V2.0/`](Koenao-X99-EV3-V2.0/README.md), images `EV3V2ZH.ROM` / `EV3V2ZH_8M.bin`
+- Board: KOENAO ZX-99EV3 V2.0 (`$FID = 99EV3408`, 2024-08-29 stock release, SIO `NCT5532D`)
+- Download: [8MB image][EV3V2-8M] · [16MB image][EV3V2-16M] · [Flash Kit][EV3V2-KIT] (⚠️ untested on real hardware)
+- Base: stock `ZX-99EV3_V2.0.rom`; `FV_BB` & E5 v4 `0x0B000036` microcode preserved untouched (already free of `0x306F2`)
+- ReBAR: stock native `PciBus` (`Setup[0x1D]` / `Setup[0x1E]`) enabled out-of-the-box (no `ReBarState.exe`)
+- Highlights: full Chinese–English reference & annotation UI + SimSun 16px bitmap font (915 glyphs) + `A134C001` v5 (`IntelSetup=0x17CA`, 3-rail IA/CLR/SA `[-]` undervolt + PCU CSR + 3 `PpmInitialize` patches) + `Form 0x0081` entry inserted with 2,111 `$SPF` pointers shifted + `0x03F0`/`0x007D`/`0x007E`/`0x0381` unlocked + dual NVRAM & 4-store defaults synced (incl. `_DEF` variant) + 3-layer SnowMod branding
+
+**Huananzhi-X99-F8D-V2.0** — [`Huananzhi-X99-F8D-V2.0/`](Huananzhi-X99-F8D-V2.0/README.md), images `F8DV2ZH.ROM` / `F8DV2ZH_8M.bin`
+- Board: HUANANZHI X99-F8D V2.0 Dual-Socket (`$FID = X9F8D006`, 2023-03-22 stock `F8DV27.bin`)
+- Download: [8MB image][F8DV2-8M] · [16MB image][F8DV2-16M] · [Flash Kit][F8DV2-KIT] (⚠️ untested on real hardware)
+- Base: stock `F8DV27.bin` (SMBIOS `HUANANZHI / X99-F8D / V2.7`, preserving stock `GenericSio` / `SioDxeInit` / `RTLG+RTLA` DSDT); `0x306F2` removed with `FIT`/`MPDT` updated, `0x406F1 rev 0x0B000038` preserved
+- ReBAR: native `PciBus` ported from same-vendor `F8DV311` (`Setup` `0x7E → 0x7D`, 33 `[rsi+off]` reads relocated & bound to `Setup[0x48] Above 4G Decoding`, no `ReBarState.exe`)
+- Highlights: full Chinese–English reference & annotation UI + SimSun 16px bitmap font (916 glyphs) + `A134C001` v5 & `F8dv2MpAll` dual-socket dynamic turbo/undervolt (`IntelSetup=0x17CB`, 3-rail IA/CLR/SA `[-]` undervolt + PCU CSR + 3 `PpmInitialize` patches) + `0x03F0`/`0x007D`/`0x007E`/`0x0381` unlocked + `Form 0x0081` inserted with 2,114 `$SPF` offsets shifted + 4-store defaults synced (preserving `Setup[0x73] Lan Wake up Control = Enabled`, disabling DMI ASPM/RP L1 Substates/C3/C6, incl. `_DEF` variant) + 3-layer SnowMod branding
+
 </details>
 
 <!-- Release download links -->
@@ -965,6 +993,12 @@ All version labels in this repository (`V3.0` / `V3R` / …) refer to **this rep
 [XD3201-8M]: https://github.com/snow930/SnowMod-X99BIOS/releases/download/Koenao-ZX-X99D3-V2.0-X99D3201/XD3201ZH_8M.bin
 [XD3201-16M]: https://github.com/snow930/SnowMod-X99BIOS/releases/download/Koenao-ZX-X99D3-V2.0-X99D3201/XD3201ZH.ROM
 [XD3201-KIT]: https://github.com/snow930/SnowMod-X99BIOS/releases/download/Koenao-ZX-X99D3-V2.0-X99D3201/Koenao-ZX-X99D3-V2.0-X99D3201-flash-kit.zip
+[EV3V2-8M]: https://github.com/snow930/SnowMod-X99BIOS/releases/download/Koenao-X99-EV3-V2.0/EV3V2ZH_8M.bin
+[EV3V2-16M]: https://github.com/snow930/SnowMod-X99BIOS/releases/download/Koenao-X99-EV3-V2.0/EV3V2ZH.ROM
+[EV3V2-KIT]: https://github.com/snow930/SnowMod-X99BIOS/releases/download/Koenao-X99-EV3-V2.0/Koenao-X99-EV3-V2.0-flash-kit.zip
+[F8DV2-8M]: https://github.com/snow930/SnowMod-X99BIOS/releases/download/Huananzhi-X99-F8D-V2.0/F8DV2ZH_8M.bin
+[F8DV2-16M]: https://github.com/snow930/SnowMod-X99BIOS/releases/download/Huananzhi-X99-F8D-V2.0/F8DV2ZH.ROM
+[F8DV2-KIT]: https://github.com/snow930/SnowMod-X99BIOS/releases/download/Huananzhi-X99-F8D-V2.0/Huananzhi-X99-F8D-V2.0-flash-kit.zip
 
 ---
 
