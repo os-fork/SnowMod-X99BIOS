@@ -30,7 +30,7 @@
 ### ✨ Snow X99 核心特性
 
 * 🌐 **专为玩家重构的中英对照与批注菜单**：左栏精简专业中文，右栏首行置顶 `[Original English Name]` 英文原名对照，关键项补充 `[本固件]` 实效批注；主力及新近定制型号（如 AD3、2D3、DD31、精粤全系、科脑全系等）均内置 `SimSun 16px` 点阵字库，全固件 0 缺字。
-* ⚡ **全动态鸡血 + IA/CLR/SA 三路独立调压**：仓库中 **35 套方案**（含全部未实机测试板、新增 `X99-TF V6.0` / `X99-A3 V1.2` / `ZX-X99D3 V2.0`（含 `JX9D3205` 与 `X99D3201`）及已实机升级的 `TF V3R` / `BD3` / `F8` 等）默认搭载 **`A134C001` v5** 全动态睿频与三路调压引擎（双路主板 `DD41 V1.0` / `精粤 8D3/2.5G` / `劲鲨 8D3` / `劲鲨 X99 V1.0` 搭配 `Dd41MpAll` / `J8d3MpAll` / `Js8d3MpAll` 同步伴随驱动），支持在 BIOS 菜单内直接调节 **CPU 核心（IA）**、**缓存/环形总线（CLR）** 与 **非核心/系统代理（SA）** 三路 `[-]` 负压（`5–110 mV`）以及 IFR PL1/PL2 + PCU CSR `0x0A0040E8/EC` 功耗墙同步。**其余 8 款此前已获实机/社区稳定性验证的主板**（`X99-TF V3.0 初版`、`X99-AD3`、`X99M-PLUS D3 V4.1`、`X99-TI D3/D4 PLUS`、`X99-XD3`、`X99-DD31 V1.1`、`X99-PF7`、`X99-QD4`）主镜像保留原实测版经典 **`A134C001`**（`IA/CLR` 双路独立负压，规避 [Issue #5](https://github.com/snow930/SnowMod-X99BIOS/issues/5) 等潜在回归风险）；其中除 `X99-QD4` 仅保留纯实测版外，其余 7 款均在各自目录与 Windows 刷写脚本中额外提供可选 `*_V5_8M.bin` / `*_V5.ROM`（⚠️ 暂未实机测试）。
+* ⚡ **全动态鸡血（动态北桥 + 三路 Offset 负压 + 功耗控制）**：默认采用**动态北桥（Dynamic Uncore，`MSR 0x620` 保留低频下限）**，配合 **EIST / C-States 动态变频**与 **IA / CLR / SA 三路 Offset 动态负压**，兼顾轻载低功耗待机与重载核心 TDP 余量；仓库中 **35 套方案**（含全部未实机测试板、新增 `X99-TF V6.0` / `X99-A3 V1.2` / `ZX-X99D3 V2.0`（含 `JX9D3205` 与 `X99D3201`）及已实机升级的 `TF V3R` / `BD3` / `F8` 等）默认搭载 **`A134C001` v5** 全动态睿频与三路调压引擎（双路主板 `DD41 V1.0` / `精粤 8D3/2.5G` / `劲鲨 8D3` / `劲鲨 X99 V1.0` 搭配 `Dd41MpAll` / `J8d3MpAll` / `Js8d3MpAll` 同步伴随驱动），支持在 BIOS 菜单内直接调节 **CPU 核心（IA）**、**缓存/环形总线（CLR）** 与 **非核心/系统代理（SA）** 三路 `[-]` 负压（`5–110 mV`）以及 IFR PL1/PL2 + PCU CSR `0x0A0040E8/EC` 功耗墙同步。**其余 8 款此前已获实机/社区稳定性验证的主板**（`X99-TF V3.0 初版`、`X99-AD3`、`X99M-PLUS D3 V4.1`、`X99-TI D3/D4 PLUS`、`X99-XD3`、`X99-DD31 V1.1`、`X99-PF7`、`X99-QD4`）主镜像保留原实测版经典 **`A134C001`**（`IA/CLR` 双路独立负压，规避 [Issue #5](https://github.com/snow930/SnowMod-X99BIOS/issues/5) 等潜在回归风险）；其中除 `X99-QD4` 仅保留纯实测版外，其余 7 款均在各自目录与 Windows 刷写脚本中额外提供可选 `*_V5_8M.bin` / `*_V5.ROM`（⚠️ 暂未实机测试）。详见下方 [⚡ 深度原理与方案对比](#power-limit-deep-dive)。
 * 🔓 **隐藏超频与内存菜单解锁**：开放 `OverClocking Feature`、`Page Policy`、`Memory Training`、`XE Ratio Limit` 及 `Memory Timings & Voltage Override` 等隐藏选项，部分型号同步调优 PCIe ASPM/L1 与内存稳定性默认值。
 * 🚀 **原生 ReBAR 为主（免工具）**：绝大多数型号保留或移植官方原生 `PciBus` 引擎，配合 `Above 4G Decoding` 开箱自动启用 Resizable BAR，清 CMOS 不失效；少数早期基底（`X99-TF V3.0` 初版、`X99-PF7`）采用 `ReBarDxe + ReBarState.exe` 方案。
 * 🛠️ **微码精简与一键刷写套件**：多款型号已清理冗余 Haswell-EP（`0x306F2`）微码并同步更新 FIT 表（保留 Broadwell-EP V4 微码）；全系目录均随附 16MB `.ROM` 与 8MB `*_8M.bin` 双固件、FPT 工具、`*_BIOS_ONLY.bat` / `*_FULL.bat` 一键脚本及 `WIN11_MCUPDATE_TOGGLE.bat`（Win11 微码开关），`bak/` 目录保留原厂/初始底包供校验与回退。
@@ -1008,6 +1008,69 @@
 
 ---
 
+<a id="power-limit-deep-dive"></a>
+
+## ⚡ 深度原理：E5 熔丝功耗墙、动态北桥与社区“一键鸡血”对比
+
+不少用户在接触 X99 魔改固件时会有一个疑问：既然 E5-2600 v3/v4 的 TDP 写死在 CPU 熔丝里，单纯拉高 BIOS 功耗墙并不能直接突破上限，那国内社区流行的“一键鸡血”、各类“功耗欺骗”以及常说的“动态鸡血”究竟是怎么工作的？与 **SnowMod-X99BIOS** 的方案又有哪些区别？
+
+### 1. 底层原理：为什么只拉高 `PL1 / PL2` 破不了熔丝墙？
+
+Haswell-EP（E5 v3）和 Broadwell-EP（E5 v4）采用**片内集成调压器（FIVR）**架构。主板 VRM 提供单一主输入电压 `VCCIN`（约 1.8V–1.9V），并通过检流电路将输入电流汇总为 `IMON` 信号，经由 **SVID** 总线实时汇报给 CPU 内部的电源控制单元（PCU）。PCU 算出封装功耗后，会同时对照两道上限：
+
+- **软上限**：BIOS 或系统写入 `MSR 0x610`（及 MMIO / PCU CSR）的 `PL1 / PL2`。
+- **硬上限**：出厂烧死在 CPU 硅片熔丝里的 **Fused TDP**（例如 E5-2696 v3 为 145W）。
+
+对于锁频的 E5-2600 v3/v4，PCU 在稳态负载下遵循软硬取严原则。单纯在 BIOS 里把 `PL1 / PL2` 拉到 `220W / 250W` 甚至 `4095W`，只能解除主板原厂 BIOS 较保守的软墙，无法直接突破 CPU 熔丝硬墙；一旦跑 AVX2 或 FPU 满载，真实功耗撞上熔丝 TDP，CPU 依然会降频。
+
+### 2. 国内社区最流行的“一键鸡血”是怎么做的？
+
+国内贴吧、B 站和各类工具箱里流传的“一键鸡血”，大幅降低了 E5 v3 解锁全核睿频的上手门槛。它的底层做法通常是把 **“解锁全核睿频 + 固定降压 + CPU 侧功耗欺骗”** 打包进同一套流程：
+
+1. **移除微码暴露接口**：删除 BIOS 里的 `06F2` 微码（并在 Windows 下屏蔽 `mcupdate_GenuineIntel.dll`），使 Haswell-EP 保留未封堵的 OC Mailbox（`MSR 0x150`）接口（该接口的电压控制机制详见 [Plundervolt 论文](https://plundervolt.com/doc/plundervolt.pdf)）。
+2. **注入固定降压驱动**：注入预编译、参数预设好的 PEI 或 DXE 驱动（早期常见写死 `-50mV/-70mV` 的现成 `.ffs`，后来演进为用 [S3TurboTool](https://miyconst.github.io/hardware/cpu/intel/2023/11/18/tbu-s3turbotool.html) 替换 `PchS3Peim` 或追加 DXE 驱动，或通过 [Mi899](https://github.com/miyconst/Mi899) 刷入预制鸡血 BIOS）。
+3. **配合开启 CPU 侧 SVID/FIVR 功耗欺骗**：即 [freecableguy/v3x4](https://github.com/freecableguy/v3x4) 中的 `PowerCut`，在 [S3TurboTool 文档](https://github.com/Koshak1013/HuananzhiX99_BIOS_mods/blob/master/README.md) 中常被称为 `SVID/FIVR bug`。其原理是禁用 CPU 的动态 SVID 遥测，让 PCU 读不到真实高功耗，从而绕过熔丝 TDP 触发的降频；部分早期偏激进的版本（如 [v3x4 Releases 中的 `pc1.9v` 变体](https://github.com/freecableguy/v3x4/releases)）还会同时启用固定 `1.90V` 的 `VCCIN`。
+
+至于社区偶尔提到的另外两种“功耗欺骗”：通过 BIOS 改写主板 PWM 的 **IMON 斜率/偏移量**，主要适用于采用可编程数字 PWM 的大厂主板，在国产 X99 主板（PWM 型号较杂且不同批次可能换料）上较难做通用适配；而直接动烙铁改主板检流电阻的硬改方案，在普通玩家社区里几乎很少见。
+
+### 3. 顺带厘清：社区常说的“动态鸡血”到底指什么？
+
+中文 X99 社区里常说的“动态鸡血”，绝大多数时候核心指的是**动态北桥（Dynamic Uncore / Ring）**，即对 `MSR 0x620`（`MSR_UNCORE_RATIO_LIMIT`）的不同处理方式：
+
+- **早期定频北桥（Static Uncore）**：写 `MSR 0x620` 时把 Uncore 的 `Min Ratio` 和 `Max Ratio` 一起锁死在最大值（如 `0x1E1E`）。优点是内存与 L3 延迟最低，但待机功耗偏高；且满载时北桥会与核心争抢 Package TDP，反而容易把核心全核睿频顶下来。
+- **动态北桥（Dynamic Uncore）**：保留 `Min` 在 `12x`（`0x0C` / 1.2GHz）附近、只把 `Max` 拉高，让北桥频率随负载动态升降——轻载/待机时回落到 1.2GHz 附近显著降低功耗与发热；重载/烤机时不死磕最高北桥频，给核心让出更多功耗墙余量，往往能让全核睿频稳得更高。
+
+由于社区叫法并不完全统一，“动态鸡血”有时也会顺带涵盖另外两层含义：**保留 EIST / C-States 的动态变频**（待机能降频、满载全核拉满，区别于定频锁核）以及 **Offset 动态降压**（保留 PCU 调压曲线并施加负向偏移，区别于定压 Override）。**SnowMod-X99BIOS 的“全动态”默认同时兼顾这三层机制**，并在本仓库文档与方案说明中明确区分标注为 `动态北桥 (Dynamic Uncore)` 与 `Offset 动态负压`。
+
+### 4. 传统“一键鸡血”的不便之处与 SnowMod-X99BIOS 的改进
+
+从底层破墙机制来看，SnowMod-X99BIOS 的 `A134C001.efi` 同样基于 Haswell-EP 的 `MSR 0x150` 接口，但传统一键鸡血在日常使用和多板维护上有几个比较明显的不便之处，这也是本方案重构交互和架构的原因：
+
+- **降压参数固化在驱动里，微调与容错不太方便**
+  传统方案多把降压幅度和驱动一起打包写死，遇到体质偏紧的 CPU 时，若预设降压过低导致不开机或蓝屏，无法在 BIOS 里直接回调，往往需要重新打包刷写甚至借助编程器恢复。本方案将 **IA（核心）、CLR（缓存/环形总线）、SA（系统代理）三路 Offset 负压（5–110 mV）** 全部开放到双语 IFR 菜单中，先通过降压从物理上降低真实功耗与发热（$P \propto C \cdot V^2 \cdot f$），调得过激时清 CMOS 即可恢复。
+- **各项机制打包在一起，缺少独立控制与状态区分**
+  不少二次流转的成品鸡血包并未标明内部参数细节（如是否锁死定频北桥、是否启用固定高压 `VCCIN`），用户较难预判待机功耗表现，也容易遇到 S3 睡眠唤醒后状态不一致的问题（连 [ThrottleStop](https://www.techpowerup.com/download/techpowerup-throttlestop/?version=7.4) 也专门为此加入了唤醒后自动重开 PowerCut 的机制）。本方案将 **动态北桥（Dynamic Uncore）+ 三路 Offset 降压（治本）+ IFR 可配 `PL1 / PL2` 与 PCU CSR `0x0A0040E8/EC` 功耗墙同步（兼容 E5-1600 v3）+ Haswell-EP `PowerCut`（`MSR 0x150` `0x80000013`）** 清晰分层，并在已验证主板与众测主板间做好驱动版本隔离，兼顾多款国产主板的通用性与稳定性。
+- **单点解锁之外，平台级体验仍需自行补齐**
+  传统一键工具主要聚焦删微码与注入鸡血驱动，而本方案在同一套固件中一并整合了中英对照批注菜单、原生 ReBAR、IIO MMIO 大显存资源分配，以及刷写前的强制备份与校验流程，减少反复拆包拼凑的成本。
+
+### 5. 方案横向对比
+
+| 维度 | SnowMod-X99BIOS（本方案） | 社区主流“一键鸡血”包 | 大厂 BIOS 改 IMON 欺骗 |
+| :--- | :--- | :--- | :--- |
+| **核心原理** | 动态北桥 + 三路 Offset 负压 + 可配软墙 + CPU 侧 `PowerCut` | 删微码 + 固定降压驱动 + SVID/FIVR 欺骗 | 改写数字 PWM 的 IMON 斜率 / 偏移 |
+| **北桥策略** | **默认动态北桥（Dynamic Uncore，`MSR 0x620`）** | 视具体驱动而定（部分早期包锁死定频北桥） | 不涉及北桥策略 |
+| **E5 v3 表现** | 全核满血 + FPU 不降频，待机与满载发热更低 | 可全核满血，参数固定 | 有效（仅限支持的数字 PWM） |
+| **E5 v4 表现** | 无法破熔丝墙（OC Mailbox 已封死） | 无法破熔丝墙 | **有效**（依赖特定大厂主板） |
+| **国产 X99 通用性** | **极高**（纯 CPU 寄存器，不挑 PWM） | 高（但驱动版本与参数组合较杂） | **极低**（寨板 PWM 杂且常换料） |
+| **可调性与容错** | **BIOS IFR 实时可调，清 CMOS 即恢复** | 参数写死在驱动内，不稳需重刷或用编程器 | 依赖隐藏菜单，设错易不开机 |
+| **功耗读数与保护** | 开 `PowerCut` 后读数失真；不破坏硬件 OCP | 含 `PowerCut` 时读数失真；固定 `VCCIN` 待机功耗偏高 | 读数按比例缩水；保留硬件 OCP |
+
+> [!WARNING]
+> **使用边界与安全提醒**
+> 1. **关于 E5 v4（Broadwell-EP）**：Intel 已在 v4 上从微码与硬件层面封死了 OC Mailbox 接口，**无论是本方案还是社区一键鸡血，都无法靠通用 BIOS 寄存器破解 v4 的熔丝功耗墙**。
+> 2. **关于供电散热与监控读数**：只要启用了 `PowerCut` 绕过熔丝 TDP，AIDA64 / HWiNFO 显示的封装功耗就会失真，此时**主板 VRM 的相数、MOS 规格与散热风道就成了实际上的功耗上限**。开启 `PowerCut` 时，建议务必配合负压降压和良好的供电散热，避免在供电薄弱的入门主板上长期满载拷机。
+
+---
 ## ❤️ 支持项目 | Support This Project
 
 如果本项目对您有所帮助，欢迎自愿支持项目的持续维护。赞助将用于固件研究、硬件测试、兼容性验证、中英对照文档完善及后续维护。
