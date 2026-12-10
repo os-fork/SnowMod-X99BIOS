@@ -10,7 +10,7 @@
 ## ✨ 刷完能带来什么？
 
 * **专为玩家重构的中英对照与批注菜单**：左栏精简专业中文，右栏首行置顶 `[Original English Name]` 英文原名对照，关键项补充 `[本固件]` 实效批注；内置 `SimSun 16px` 点阵字库，全固件 0 缺字。
-* **E5 v3 全核鸡血 + IA/CLR/SA 独立降压**：免外挂 EFI 驱动，内置 `A134C001` v5 引擎（搭配原厂未改动的 `PpmInitialize` 避免锁频风险），直接在 BIOS 中调节核心（IA）、缓存（CLR）、非核心/系统代理（SA）负压（`5–110 mV`）与功耗墙/倍频，默认 `0 mV` 零风险起步；插 E5 v4 也可直插使用。
+* **E5 v3 全核鸡血 + IA/CLR/SA 独立降压**：免外挂 EFI 驱动，内置 `A134C001` v5 引擎（配合 `PpmInitialize` 3 点安全补丁防止锁死功耗墙与倍频），直接在 BIOS 中调节核心（IA）、缓存（CLR）、非核心/系统代理（SA）负压（`5–110 mV`）与功耗墙/倍频，默认 `0 mV` 零风险起步；插 E5 v4 也可直插使用。
 * **自带原生 ReBAR（单开关联动，免工具）**：移植同源 `X9MP2009` 原生 `PciBus` 并绑定至 **`大于 4G 地址解码`**，清 CMOS 后开箱生效，**不需要运行 `ReBarState.exe`**（BIOS 菜单里没有独立 ReBAR 选项属正常设计）。
 * **解锁隐藏菜单 + 开箱稳定性优化**：解锁 `超频设置`、`页面策略`、`内存训练`、`XE 倍频限制`（及 `内存时序与电压手动调节`），默认调优 C-State（C2 封装限制、关闭 C3/C6）、关闭 PCIe ASPM/L1 节能与 MemTest 快速开机，降低降压待机冻屏及掉卡风险。
 * **配套 Win11 防蓝屏微码开关**：附带微软签名级微码旁路脚本，完美适配 Win11 24H2 / 25H2。
@@ -98,9 +98,9 @@ A：
 2. **中英对照与批注菜单 + SimSun 16px 点阵字库**
    * 完整汉化 `AMITSE`、`Setup` 与 `Platform` 三大模块，保留 `x-UEFI-AMI` 语言包逐字节原样，右栏帮助首行保留 `[Original English Name]` 对照并补充 `[本固件]` 实效说明；
    * 从零构建 **910 字形**（103 半角 + 807 宽字形）`SimSun 16px` 1bpp `SimpleFont` 点阵字库，经 `x99_bios_localize.py verify` 验证 **0 缺字、0 空白点阵、0 术语黑名单命中、格式符 100% 一致**。
-3. **`A134C001` v5 全动态鸡血 + IA/CLR/SA 独立负压 + 原厂未改动 `PpmInitialize`**
+3. **`A134C001` v5 全动态鸡血 + IA/CLR/SA 独立负压 + `PpmInitialize` 3 点补丁**
    * 针对本板 `IntelSetup`（总长 **`0x17CB`** 字节：`OverClocking Feature = 0x161E`、`PL1/PL2 = 0x13B5/0x13BC`、`Core Max OC Ratio = 0x1640`、`Core Voltage Offset/Prefix = 0x1644/0x1646`、`CLR Max OC Ratio = 0x167B`、`CLR Voltage Offset/Prefix = 0x167F/0x1681`、`Uncore (SA) = 0x1684/0x1686`、`CLR Min Ratio = 0x17A7`）注入 `A134C001` v5 驱动（`11,264 B` PE），支持全动态睿频解锁、PL1/PL2 IFR 读取 + PCU CSR `0x0A0040E8/EC` 同步与 IA / CLR / SA 三路 `[-]` 独立负压（`5–110 mV`，`5 mV` 步进）；
-   * **完整保留原厂未改动的 `PpmInitialize (3FFCAE95)`**，规避部分主板上修改 `PpmInitialize` 引发的 `12x (1.2 GHz)` 锁频问题。
+   * 已对 **`PpmInitialize (3FFCAE95)`** 应用 3 点安全补丁并重算 PE OptionalHeader `CheckSum`，防止 `ExitPmAuth` 锁死功耗墙与 PCU CSR。
 4. **隐藏超频与内存时序菜单解锁（`$SPF` `+15` 精确平移）**
    * 解除 Xeon E5 下 `OverClocking Feature (0x03F0)`、`Page Policy (0x007D)`、`Memory Training (0x007E)` 与 `XE Ratio Limit (0x0381)` 的 `SUPPRESS_IF` 隐藏限制；
    * 在 `Memory Configuration (0x0004)` 内插入 15 字节 `EFI_IFR_REF`（`0x0081 Memory Timings & Voltage Override`）入口，并同步将 `$SPF (FE612B72)` 内全部 **`2,110` 处** `Platform` IFR 偏移（`>= 0x22214`）精确平移 `+15` 字节。
@@ -136,10 +136,10 @@ Jingyue-X99M-PLUS-D4-V4.1/
 
 | 文件 | 大小 (Bytes) | 说明 | MD5 | SHA-256 |
 |---|---:|---|---|---|
-| **`MD4V41ZH_8M.bin`** | `8,388,608` | 魔改 8MB 纯 BIOS 区（`0x800000–0xFFFFFF`，Windows `-bios` 首选） | `123fcab0353224d893bd96ec9f127533` | `995dbb3e6f59c04d4b8c976ee7cda9b2f3dcec4682908eb3828e7e4c02447af4` |
-| **`MD4V41ZH_DEF_8M.bin`** | `8,388,608` | 原版默认版 8MB 纯 BIOS 区（保持原厂默认设置，老显卡/无 GOP 兼容） | `e4a744b308da0dc5ef9625f3db067caf` | `ae2973d0b726817a4faf33da68847566fd889cbf16bc993d4ea9164c936cf495` |
-| **`MD4V41ZH.ROM`** | `16,777,216` | 魔改 16MB 完整镜像（前 8MB IFD/ME 与原厂逐字节一致） | `a8c0fefc5662dd5c0c98b39b6c407db6` | `ab72a99644134592941388d4adca4a1e17dee9512c5dfb96c99e41e3a34284e1` |
-| **`MD4V41ZH_DEF.ROM`** | `16,777,216` | 原版默认版 16MB 完整镜像（前 8MB 原厂 IFD/ME，保持原厂默认设置，老显卡兼容） | `c916ee568c44dedcf074c6e894cff791` | `3059d4e80c1eafa30e797d98ec6946561ee3c537e98d4fa939a5ff86cbd2c926` |
+| **`MD4V41ZH_8M.bin`** | `8,388,608` | 魔改 8MB 纯 BIOS 区（`0x800000–0xFFFFFF`，Windows `-bios` 首选） | `1fa619230e9be9280440668316b67e23` | `9b5ebc67d4ec75f0721f8841f53d4a16b968a07da73c276b568c61b960acbb2a` |
+| **`MD4V41ZH_DEF_8M.bin`** | `8,388,608` | 原版默认版 8MB 纯 BIOS 区（保持原厂默认设置，老显卡/无 GOP 兼容） | `411d4c4e49b0c19f00223bdf42f6d46a` | `2b9595250db0ce76301e7674f5c862a3fe0624b6db4d6053695c7fd03b7778a2` |
+| **`MD4V41ZH.ROM`** | `16,777,216` | 魔改 16MB 完整镜像（前 8MB IFD/ME 与原厂逐字节一致） | `fe93078caa55eaa8b776ba2d8ed58d52` | `e20b12af841d75afa3b59f326f87da8dc3da1b22c3e40f8f3fb823882b62a363` |
+| **`MD4V41ZH_DEF.ROM`** | `16,777,216` | 原版默认版 16MB 完整镜像（前 8MB 原厂 IFD/ME，保持原厂默认设置，老显卡兼容） | `441d4e1bca0a1c19593c93b0c0fe7127` | `4db5e03e819e66edc6b146e2b3d3afd4d7910bf6888478746df344f8dfa2cce6` |
 | [`bak/JGINYUE_X99M.bin`](bak/JGINYUE_X99M.bin) | `16,777,216` | 原厂 16MB 底包（`X9MP2009`，2022-06-15） | `1f7e630b4ffb5c9d8c18561857261495` | `30c2072cd3be9c2aa9fd2fad1d81d6f3c8c6f6620e157731a52d4d5ce08950f9` |
 
 </details>

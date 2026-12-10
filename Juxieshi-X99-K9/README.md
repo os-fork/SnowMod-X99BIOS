@@ -10,7 +10,7 @@
 ## ✨ 刷完能带来什么？
 
 * **专为玩家重构的中英对照与批注菜单**：左栏精简专业中文，右栏首行置顶 `[Original English Name]` 英文原名对照，关键项补充 `[本固件]` 实效批注；内置 `SimSun 16px` 点阵字库，全固件 0 缺字。
-* **E5 v3 全核鸡血 + IA/CLR/SA 独立降压**：免外挂 EFI 驱动，内置可重定位 `A134C001` v4 引擎（搭配原厂未改动的 `PpmInitialize` 避免锁频风险），直接在 BIOS 中调节核心（IA）、缓存（CLR）、非核心（SA）负压（`5–110 mV`，`5 mV` 步进）与功耗墙/倍频，默认 `0 mV` 零风险起步；插 E5 v4 也可直插使用。
+* **E5 v3 全核鸡血 + IA/CLR/SA 独立降压**：免外挂 EFI 驱动，内置`A134C001` v5 引擎（配合 `PpmInitialize` 3 点安全补丁防止锁死功耗墙与倍频），直接在 BIOS 中调节核心（IA）、缓存（CLR）、非核心（SA）负压（`5–110 mV`，`5 mV` 步进）与功耗墙/倍频，默认 `0 mV` 零风险起步；插 E5 v4 也可直插使用。
 * **原厂原生 ReBAR 开箱即用（免工具）**：保留原厂原生 `PciBus` ReBAR 引擎，默认开启 `大于 4G 地址解码` 与 `Resizable BAR 支持` 并关闭 `CSM`，清 CMOS 后直接生效，**不需要再运行 `ReBarState.exe`**。
 * **解锁隐藏菜单 + 开箱稳定性优化**：解锁 `超频设置`、`页面策略`、`内存训练`、`XE 倍频限制`（及 `内存时序与电压手动调节`），默认调优 C-State（C2 封装限制、关闭 C3/C6）、关闭 PCIe ASPM/L1 节能与 MemTest 快速开机，降低降压待机冻屏及掉卡风险。
 * **配套 Win11 防蓝屏微码开关**：附带微软签名级微码旁路脚本，完美适配 Win11 24H2 / 25H2。
@@ -95,9 +95,9 @@ A：
 2. **中英对照与批注菜单 + SimSun 16px 点阵字库**
    * 完整汉化 `AMITSE`、`Setup` 与 `Platform` 三大模块，保留 `x-UEFI-AMI` 语言包逐字节原样，右栏帮助首行保留 `[Original English Name]` 对照并补充 `[本固件]` 实效说明；
    * 从零构建 **911 字形**（103 半角 + 808 宽字形）`SimSun 16px` 1bpp `SimpleFont` 点阵字库，经 `x99_bios_localize.py verify` 验证 **0 缺字、0 空白点阵、0 术语黑名单命中、格式符 100% 一致**。
-3. **可重定位 `A134C001` v4 全动态鸡血 + IA/CLR/SA 独立负压 + 原厂未改动 `PpmInitialize`**
-   * 针对本板 `IntelSetup`（总长 **`0x17EC`** 字节：`OverClocking Feature = 0x163F`、`PL1/PL2 = 0x13D6/0x13DD`、`Core Max OC Ratio = 0x1661`、`Core Voltage Offset/Prefix = 0x1665/0x1667`、`CLR Max OC Ratio = 0x169C`、`CLR Voltage Offset/Prefix = 0x16A0/0x16A2`、`Uncore (SA) = 0x16A5/0x16A7`、`CLR Min Ratio = 0x17C8`）注入可重定位 `A134C001` v4 驱动，支持全动态睿频解锁、PL1/PL2 IFR 读取与 IA / CLR / SA 三路 `[-]` 独立负压（`5–110 mV`，`5 mV` 步进），全部通过 `audit_dxe_driver.py audit-ffs` 审计；
-   * **完整保留原厂未改动的 `PpmInitialize (3FFCAE95)`**，规避部分主板上修改 `PpmInitialize` 引发的 `12x (1.2 GHz)` 锁频问题。
+3. **`A134C001` v5 全动态鸡血 + IA/CLR/SA 独立负压 + `PpmInitialize` 3 点补丁**
+   * 针对本板 `IntelSetup`（总长 **`0x17EC`** 字节：`OverClocking Feature = 0x163F`、`PL1/PL2 = 0x13D6/0x13DD`、`Core Max OC Ratio = 0x1661`、`Core Voltage Offset/Prefix = 0x1665/0x1667`、`CLR Max OC Ratio = 0x169C`、`CLR Voltage Offset/Prefix = 0x16A0/0x16A2`、`Uncore (SA) = 0x16A5/0x16A7`、`CLR Min Ratio = 0x17C8`）注入`A134C001` v5 驱动，支持全动态睿频解锁、PL1/PL2 IFR 读取与 IA / CLR / SA 三路 `[-]` 独立负压（`5–110 mV`，`5 mV` 步进），全部通过 `audit_dxe_driver.py audit-ffs` 审计；
+   * 已对 **`PpmInitialize (3FFCAE95)`** 应用 3 点安全补丁并重算 PE OptionalHeader `CheckSum`，防止 `ExitPmAuth` 锁死功耗墙与 PCU CSR。
 4. **隐藏超频菜单解锁（原厂已开放内存时序）**
    * 解除 Xeon E5 下 `OverClocking Feature (0x03F0)`、`Page Policy (0x007D)`、`Memory Training (0x007E)` 与 `XE Ratio Limit (0x0381)` 的 `SUPPRESS_IF` 隐藏限制；
    * 本板原厂 `Memory Timings & Voltage Override (0x0081)` 已原生开放，**未插入 15 字节 `EFI_IFR_REF`**，故 `$SPF (FE612B72)` 仅同步默认值而无需指针平移。
@@ -133,10 +133,10 @@ Juxieshi-X99-K9/
 
 | 文件 | 大小 (Bytes) | 说明 | MD5 | SHA-256 |
 |---|---:|---|---|---|
-| **`K9D4ZH_8M.bin`** | `8,388,608` | 魔改 8MB 纯 BIOS 区（`0x800000–0xFFFFFF`，Windows `-bios` 首选） | `081b7c0a100d2eaf921644151061b005` | `1ce3be630ea5e3557eba9fcd18deaf231e0866aef33f9908e8ff4bc5f400e866` |
-| **`K9D4ZH_DEF_8M.bin`** | `8,388,608` | 原版默认版 8MB 纯 BIOS 区（保持原厂默认设置，老显卡/无 GOP 兼容） | `6d18aa4103d633cf3eb10b1131279d9c` | `03d0e5484f5c77e38b01a8535a90c581747cc81734a8d32dd379a4b49c13a787` |
-| **`K9D4ZH.ROM`** | `16,777,216` | 魔改 16MB 完整镜像（前 8MB IFD/ME 与原厂逐字节一致） | `9d210e2adc610c2bcef09a27d444ddeb` | `f3e4036624861d2c6be61ac345f921d1275b67826646bac84ddfe3069209ec07` |
-| **`K9D4ZH_DEF.ROM`** | `16,777,216` | 原版默认版 16MB 完整镜像（前 8MB 原厂 IFD/ME，保持原厂默认设置，老显卡兼容） | `222722441f7e7a49a36ea3f6447c76ce` | `8c788fdc140b33972b2657c9a7416f566c283d09c84a0fe4bf56d06f2a09db5f` |
+| **`K9D4ZH_8M.bin`** | `8,388,608` | 魔改 8MB 纯 BIOS 区（`0x800000–0xFFFFFF`，Windows `-bios` 首选） | `cd1f1bd0b399dd6cf0a60ee470550ae3` | `e0d75422c7b5dd7192f3ed8a2b9fb8db79b86f25106f5f124ab77eff41b5711b` |
+| **`K9D4ZH_DEF_8M.bin`** | `8,388,608` | 原版默认版 8MB 纯 BIOS 区（保持原厂默认设置，老显卡/无 GOP 兼容） | `4a5276cd71e9f0d395653e5abc1135bb` | `5948b68c08e2b31a19da2a33d2aa8a74216b978c5096ffbfe2d56bb09f92a2a2` |
+| **`K9D4ZH.ROM`** | `16,777,216` | 魔改 16MB 完整镜像（前 8MB IFD/ME 与原厂逐字节一致） | `c1b07227e965055c191549d538351414` | `030122966fdedc3451e511ae8d871a0f30fdf4456a223f4146eb8f8fbe0385d8` |
+| **`K9D4ZH_DEF.ROM`** | `16,777,216` | 原版默认版 16MB 完整镜像（前 8MB 原厂 IFD/ME，保持原厂默认设置，老显卡兼容） | `fe4e2c10c3ce9fed193fe1869bcaf0c6` | `6a91c0aef1e1b65c28bcb022b7f5be8d27ad7c391473e229046676575255e5ee` |
 | [`bak/X99K9D450.bin`](bak/X99K9D450.bin) | `16,777,216` | 原厂 16MB 底包（`X9XK9008`，2025-05-05） | `d0002b68b7d0823fc06983bdde20fbb8` | `743e3b15a83282961127db3ad8aba03579d335095144e2f553e7221eace717d8` |
 
 </details>

@@ -121,12 +121,12 @@ Jingsha-X99-8D3/
 
 | 文件 | 大小 (Bytes) | 说明 | MD5 | SHA-256 |
 |---|---:|---|---|---|
-| **`JS8D3ZH_8M.bin`** | `8,388,608` | 魔改 8MB 纯 BIOS 区（`0x800000–0xFFFFFF`，Windows `-bios` 首选） | `67a6efcde724304e67c9f5b076fa6eaa` | `a20ee82ccf15dfaa01269238ec00256c9a6f70c2c6590d913ba0a220b711c855` |
-| **`JS8D3ZH_DEF_8M.bin`** | `8,388,608` | 原版默认版 8MB 纯 BIOS 区（保持原厂默认设置，老显卡/无 GOP 兼容） | `b6e7226bd3710d8d07aed1bfb3d179be` | `ca121ac13c99fe4a5da486beb5486240face04db8987ea2ed37f5489fcde3010` |
-| **`JS8D3ZH.ROM`** | `16,777,216` | 魔改 16MB 完整镜像（前 8MB IFD/ME 与原厂逐字节一致） | `01e3f1b586709a8815ee67fed17ce0df` | `4117c7b43c6e761e26dfc4bd2949edc6c4854f5e500db3334696f4b2dc82d768` |
-| **`JS8D3ZH_DEF.ROM`** | `16,777,216` | 原版默认版 16MB 完整镜像（前 8MB 原厂 IFD/ME，保持原厂默认设置，老显卡兼容） | `d93ba924923e2205d24493776919c049` | `79ac01237d529cb852b4ce4e4cccecaf38a0a5e6df0e2e2d7b70550de7854d13` |
+| **`JS8D3ZH_8M.bin`** | `8,388,608` | 魔改 8MB 纯 BIOS 区（`0x800000–0xFFFFFF`，Windows `-bios` 首选） | `5005f1fbed25f6156ba2077a5a17a5b0` | `237dca27de7196f28d75c164e9a811177729ec53e771eac96c0931067fd0518c` |
+| **`JS8D3ZH_DEF_8M.bin`** | `8,388,608` | 原版默认版 8MB 纯 BIOS 区（保持原厂默认设置，老显卡/无 GOP 兼容） | `c3397acc0d5134cf590e66ef94872726` | `eca9d9bed8ff36b199a93c07879862df68ba575348fac5da7cbad8f00271bc8e` |
+| **`JS8D3ZH.ROM`** | `16,777,216` | 魔改 16MB 完整镜像（前 8MB IFD/ME 与原厂逐字节一致） | `f6f3285b84ab298955e4c78be6d50ced` | `0665739a4a5c3f3e75615fc086346c8103a16e7835aa5dfc8f47d06c3aed41a2` |
+| **`JS8D3ZH_DEF.ROM`** | `16,777,216` | 原版默认版 16MB 完整镜像（前 8MB 原厂 IFD/ME，保持原厂默认设置，老显卡兼容） | `7e055e69d6dd2eabf138f0ae03676377` | `7971dd12321a3122ccaaef89ae2c09c3ef28310d92065f0d825d6bff725659ca` |
 | [`bak/X99-8D3.rom`](bak/X99-8D3.rom) | `16,777,216` | 原厂 16MB 底包 | `dd29d32cffb7727fe6d673cacd638e4b` | `21458135c0be8a4b323fde563d9dfc6cb477dbb05c77fe9447883e2d8a943dee` |
-| [`src/A134C001.efi`](src/A134C001.efi) | `11,264` | Socket 0 主驱动（`A134C001` v5 + PCU CSR） | `ec67691f0385a515a41511326931dbd8` | `c8764c3c80eddc964e49673d814fc25e64d93e92d93375ee34a76e2c9f228365` |
+| [`src/A134C001.efi`](src/A134C001.efi) | `11,264` | Socket 0 主驱动（`A134C001` v5 + PCU CSR） | `d758ad4b355d40e4285c7ae0591e3f0a` | `f30525de523cdf9a0b6c4887aa1ba3ab52a3fe6bd86d4bfe54a13877ea04ff03` |
 | [`src/Js8d3MpAll.efi`](src/Js8d3MpAll.efi) | `7,680` | 双路 Socket 1 伴随驱动（AP MSR + BSP CSR） | `e76ddffd2fdec082454768c83646b407` | `dee5a65ece3f1d7984f3f58e59b950db2f2094e9b8d00c05162d146e624cbeef` |
 
 </details>

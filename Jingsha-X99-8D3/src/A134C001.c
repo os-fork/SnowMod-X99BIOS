@@ -322,14 +322,19 @@ static void ApplyTurbo(const u8 *s)
      * PpmInitialize skip re-programming. */
     __writemsr(0x1AFUL, FillTurboRatio(msr1af, ratio) | (1ULL << 63));
 
-    mn = (u32)(msr620 & 0xFFULL);
-    mx = (u32)((msr620 >> 8) & 0xFFULL);
-    if (clrMax >= 8U && clrMax <= 0x4FU && clrMax > mx) mx = clrMax;
+    /* MSR 0x620 (MSR_UNCORE_RATIO_LIMIT): [6:0] = MAX_RATIO, [14:8] = MIN_RATIO. */
+    mx = (u32)(msr620 & 0x7FULL);
+    mn = (u32)((msr620 >> 8) & 0x7FULL);
+    if (mx == 0U) mx = 0x1EU;
+    if (clrMax >= 8U && clrMax <= 0x4FU) mx = clrMax;
     if (clrMin != 0x0CU) {                           /* 0x0C = "Auto" default */
         u32 cm = clrMin & 0xFFU;
-        if (cm >= 8U && cm <= 0x4FU && cm < mn) mn = cm;
+        if (cm >= 8U && cm <= 0x4FU) mn = cm;
+    } else if (mn == 0U) {
+        mn = 0x0CU;
     }
-    msr620 = (msr620 & ~0xFFFFULL) | (u64)mn | ((u64)mx << 8);
+    if (mn > mx) mn = mx;
+    msr620 = (msr620 & ~0x7FFFULL) | (u64)(mx & 0x7FU) | ((u64)(mn & 0x7FU) << 8);
     __writemsr(0x620UL, msr620);
 }
 

@@ -139,8 +139,8 @@ Jingyue-X99-TI-D3-PLUS/
 | **`TID3ZH_DEF_8M.bin`** | `8,388,608` | 原版默认版 8MB 纯 BIOS 区（保持原厂默认设置，老显卡/无 GOP 兼容） | `54788f54ed9ed1ff65f3205490289252` | `5a18d564fc69dc4f266664f80c2cbd2bca9cf2009d2bc0c25e0ec1fb63a7332b` |
 | **`TID3ZH.ROM`** | `16,777,216` | 魔改 16MB 完整镜像（前 8MB IFD/ME 与原厂逐字节一致） | `6e46d42649d6e13d85e4ada447333b56` | `b29946ce857e90baff47f6ee0b780343e8364e3bb7989f2c97483ad7446ac927` |
 | **`TID3ZH_DEF.ROM`** | `16,777,216` | 原版默认版 16MB 完整镜像（前 8MB 原厂 IFD/ME，保持原厂默认设置，老显卡兼容） | `311de8b916c2d85db0ec44490ba382ae` | `fa4aae12cd698b7028b0e1bfa2c6e4c10833baeb8e8746c9ec8df74301ddeeba` |
-| **`TID3ZH_V5_8M.bin`** | `8,388,608` | **可选 `v5` 试验版（⚠️ 暂未实机测试）**：升级 `A134C001` v5（IA/CLR/SA 三路 `5–110 mV` + PCU CSR） | `70f286d3eeb13e851f78b68c10746787` | `84292179f37ec7a3c0d1d0382ade128dbfaaa32ced36a1e4f02f9261c6a8503e` |
-| **`TID3ZH_V5.ROM`** | `16,777,216` | **可选 `v5` 试验版（⚠️ 暂未实机测试）**：16MB 完整镜像（同上，前 8MB 原厂 IFD/ME） | `f20ee160a44835132ce101c8e31c107d` | `de613339f8cc60a5323707390e19b66721621be2ae08ef1d6e33ba97eeb848dd` |
+| **`TID3ZH_V5_8M.bin`** | `8,388,608` | **可选 `v5` 试验版（⚠️ 暂未实机测试）**：升级 `A134C001` v5（IA/CLR/SA 三路 `5–110 mV` + PCU CSR） | `f4abe48a8e58104d7dce6d60b3dde0f1` | `4d1b246f936963bae95eb9b1a18f6e3dbab6e2dfa2892d0d6b039c978aa1aba1` |
+| **`TID3ZH_V5.ROM`** | `16,777,216` | **可选 `v5` 试验版（⚠️ 暂未实机测试）**：16MB 完整镜像（同上，前 8MB 原厂 IFD/ME） | `6a30b4b706a10a8b980956240dee4641` | `e6a997a8ed250f53ea24c33ce9c30c7d86ad3c7b4b48a10b8a89403c1a7a5c31` |
 | [`bak/J99TI302.bin`](bak/J99TI302.bin) | `16,777,216` | 官方原厂 16MB 底包（`J99TI302`，2025-08-14） | `f6fe5d276a0d533bc4494b1c265683aa` | `ca3b97a78a903281a332311357864b1a2facd35bdb4649c156fcb9ea3e526a20` |
 
 </details>

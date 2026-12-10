@@ -98,10 +98,10 @@ Koenao-X99-EV3-V2.0/
 
 | 文件 | 大小 (Bytes) | 说明 | MD5 | SHA-256 |
 |---|---:|---|---|---|
-| **`EV3V2ZH.ROM`** | `16,777,216` | 甜点版 16MB 完整镜像 | `1de919c612e5dafa7655e36d9de2547e` | `7a82808fe990666e7bcd53e3e719e8c74263a2995732b6960a5fceac0c07a8be` |
-| **`EV3V2ZH_8M.bin`** | `8,388,608` | 甜点版 8MB 纯 BIOS Region | `1a3b366fda2a487ac90be6c39587044f` | `f9c7618c56e06b276ea498b54d2336375629f1ba0a4e3663fc5dd771c5285723` |
-| **`EV3V2ZH_DEF.ROM`** | `16,777,216` | 原版默认版 16MB 完整镜像（老显卡兼容） | `e3ae4cf3dadb2374566cec71e1ca9f13` | `aaf942a4c505250fc1b70a5525359bedcc227cc4ed87e6a3e6bbe0a9366379ac` |
-| **`EV3V2ZH_DEF_8M.bin`** | `8,388,608` | 原版默认版 8MB 纯 BIOS 区（老显卡兼容） | `18c99a2a0b6709d94165a9b03ac20e94` | `400000597bf8adfbd05b94a06ee75a7c6014996467442f795057bd80171e788d` |
+| **`EV3V2ZH.ROM`** | `16,777,216` | 甜点版 16MB 完整镜像 | `c91e2b2ca2fe6c9877ed9919385dd7eb` | `90324eaaf9ff9a9a786397ed690369c71c62379d764228d490a7db419e48d3f9` |
+| **`EV3V2ZH_8M.bin`** | `8,388,608` | 甜点版 8MB 纯 BIOS Region | `7ee9cd23a70b5ffd4a420a057a64370b` | `f5b6bd50f6ea1347ff197d2de7690c90df7f3b863f13dca728d0a9df4573ec21` |
+| **`EV3V2ZH_DEF.ROM`** | `16,777,216` | 原版默认版 16MB 完整镜像（老显卡兼容） | `f3363575151991f79af994149bb5a16f` | `1f27f1499953c24c651c0dfd831624816e49437e50aafe9066f361c6f02db5ed` |
+| **`EV3V2ZH_DEF_8M.bin`** | `8,388,608` | 原版默认版 8MB 纯 BIOS 区（老显卡兼容） | `7ad621e11aa58018864ecb60ecd5da0b` | `dcbaf259ce68c1bcaf6f9293c1830d6a8d8279be749a64b3d1f66bc8251ca6f2` |
 | [`bak/ZX-99EV3_V2.0.rom`](bak/ZX-99EV3_V2.0.rom) | `16,777,216` | 原厂 16MB 底包（`99EV3408`） | `57df71ed31e82dfde4d856b25106b397` | `1dbdc07afb687ae321a6a3710f63772370552630f679a4070b0d4e82dd5fb33c` |
 
 </details>

@@ -28,6 +28,8 @@ Angxun-X99-DD31-V1.1/src/*.obj
 Angxun-X99-DD41-V1.0/src/*.obj
 Jingyue-X99-8D3-2.5G/src/*.obj
 Jingsha-X99-8D3/src/*.obj
+__pycache__/
+*.py[cod]
 
 # ---- Local-only archived board directories ----
 Huananzhi-X99-TF-V3.0/

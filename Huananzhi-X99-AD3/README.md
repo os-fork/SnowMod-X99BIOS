@@ -154,8 +154,8 @@ Huananzhi-X99-AD3/
 | **`AD3ZH_DEF_8M.bin`** | `8,388,608` | 原版默认版 8MB 纯 BIOS 区（保持原厂默认设置，老显卡/无 GOP 兼容） | `a2aeeb4c1984a5993918d7a3a64f5977` | `2d142192b8f15e6068dc20ef93c72b2bc53f6e352dcd171998edf9c521cd8766` |
 | **`AD3ZH.ROM`** | `16,777,216` | 魔改 16MB 完整镜像（前 8MB IFD/ME 与原厂逐字节一致） | `8022d35f60da092227d8cd3c9e33fea5` | `6a7790680cc7a599a32599ba9473a838c2dbd02f835f0a719055a2d76fd601b9` |
 | **`AD3ZH_DEF.ROM`** | `16,777,216` | 原版默认版 16MB 完整镜像（前 8MB 原厂 IFD/ME，保持原厂默认设置，老显卡兼容） | `8233665680db32f7b760344afede7350` | `e1040f892428e322b34ac36fa7c17b2aeadda0dea72a98bf07de97b53a1e0ef1` |
-| **`AD3ZH_V5_8M.bin`** | `8,388,608` | **可选 `v5` 试验版（⚠️ 暂未实机测试）**：升级 `A134C001` v5（IA/CLR/SA 三路 `5–110 mV` + PCU CSR） | `831c5654b7ebb4b64544d3fe1f4fbd90` | `93371461d1718b832235d76a6550d44dbd22ab4fdbf8add25f720fc6b3a0ef26` |
-| **`AD3ZH_V5.ROM`** | `16,777,216` | **可选 `v5` 试验版（⚠️ 暂未实机测试）**：16MB 完整镜像（同上，前 8MB 原厂 IFD/ME） | `e9fabca23ff980520c261758c6bf5464` | `5868d3c3705e68cf45f903c1bf84a9fb392114ebed088e755c63a9de7926ea34` |
+| **`AD3ZH_V5_8M.bin`** | `8,388,608` | **可选 `v5` 试验版（⚠️ 暂未实机测试）**：升级 `A134C001` v5（IA/CLR/SA 三路 `5–110 mV` + PCU CSR） | `764b3288c3de5d63176f848ae56f5f15` | `7bcc09b70240e801f9b0a6698d192d7b8d837ede6e4fa4fccd983d7f1ab193e1` |
+| **`AD3ZH_V5.ROM`** | `16,777,216` | **可选 `v5` 试验版（⚠️ 暂未实机测试）**：16MB 完整镜像（同上，前 8MB 原厂 IFD/ME） | `1a86813990db255b32a5d3d520d17920` | `e392cafdf6844fd8603974f940442eb3dae00c5783b142124edc0e52e2d60199` |
 | [`bak/AD3V44.bin`](bak/AD3V44.bin) | `16,777,216` | 官方原厂 16MB 底包（`X9AD3008`，2023-03-01） | `be755fc9775ca79f8f4ce800417c08f2` | `7df684454181f8fa439e59be0a57c95dc10f0fa78922988997c772cbab395fe6` |
 
 </details>

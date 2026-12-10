@@ -135,12 +135,12 @@ Jingyue-X99M-PLUS-D3-V4.1/
 
 | 文件 | 大小 (Bytes) | 说明 | MD5 | SHA-256 |
 |---|---:|---|---|---|
-| **`X99MD3ZH_8M.bin`** | `8,388,608` | 魔改 8MB 纯 BIOS 区（`0x800000–0xFFFFFF`，Windows 下 `-bios` 首选） | `d9656dd9d8186eb49da61303474f4188` | `2e0724d9a9f2d2d0a665c5c245d9f75625206f515e84910d2addddb77a91cae1` |
+| **`X99MD3ZH_8M.bin`** | `8,388,608` | 魔改 8MB 纯 BIOS 区（`0x800000–0xFFFFFF`，Windows 下 `-bios` 首选） | `22f97dfc98f09a93cb7d4ffef29ee748` | `3a2aad41f8b816baaf3d8b0aca20b449f9647cae340de4adfa5814f9c57eb3d8` |
 | **`X99MD3ZH_DEF_8M.bin`** | `8,388,608` | 原版默认版 8MB 纯 BIOS 区（保持原厂默认设置，老显卡/无 GOP 兼容） | `f005c55fa276c348a2137d45557c723e` | `fb3d729ee32327425e2d2de214e5f6ba560d5a72342559ee49ccbc9f7966197a` |
-| **`X99MD3ZH.ROM`** | `16,777,216` | 魔改 16MB 完整镜像（前 8MB IFD/ME 与原厂逐字节一致） | `6f477ad5499f25a649521e8b638c9035` | `8ef82783dd2a80bee444be8ead3e8f87c38299e13522059c48ad9809996c8610` |
+| **`X99MD3ZH.ROM`** | `16,777,216` | 魔改 16MB 完整镜像（前 8MB IFD/ME 与原厂逐字节一致） | `2939863260e68c5f45971b2df838ad3c` | `4b77912d3ecaa4cf1031ff2042edc7f22eac1ac64d5d233e085f2bbd88736748` |
 | **`X99MD3ZH_DEF.ROM`** | `16,777,216` | 原版默认版 16MB 完整镜像（前 8MB 原厂 IFD/ME，保持原厂默认设置，老显卡兼容） | `f9e2fc2feb4e4fa5e473692844e13af2` | `d35fe5ba2af8858f0491c3584f46abd1a5610c9a690de86dce3f9c1866d686e3` |
-| **`X99MD3ZH_V5_8M.bin`** | `8,388,608` | 可选 `A134C001` v5 8MB 纯 BIOS 区（IA/CLR/SA 三路负压 + PCU CSR，⚠️ 暂未实机测试） | `b0f5df02473620d2454cf6548cc12cc5` | `bbfdf5cbc4fdbadfabe047b2a47aea7c6693c898af5f97ff3823e6d25a83023e` |
-| **`X99MD3ZH_V5.ROM`** | `16,777,216` | 可选 `A134C001` v5 16MB 完整镜像（前 8MB 原厂 IFD/ME + v5 BIOS 区，⚠️ 暂未实机测试） | `60bceec314149fc0591dab4260f06e05` | `42f849bdff59c5c782fbe6115e1d7444e7568237a84ff3cf176673d2ed4917b0` |
+| **`X99MD3ZH_V5_8M.bin`** | `8,388,608` | 可选 `A134C001` v5 8MB 纯 BIOS 区（IA/CLR/SA 三路负压 + PCU CSR，⚠️ 暂未实机测试） | `eaf900639001c564f467a933c7f6600b` | `03795a89d39a1f6a7ec757d48687065fc1ff4864d806ffaf15cbc17782203073` |
+| **`X99MD3ZH_V5.ROM`** | `16,777,216` | 可选 `A134C001` v5 16MB 完整镜像（前 8MB 原厂 IFD/ME + v5 BIOS 区，⚠️ 暂未实机测试） | `12c37291be15b5740adc474a5bc09cf4` | `a20f22e67a37de653edb201a45dfacaea8caa76cf4fbc88ae37544a3a5afe551` |
 | [`bak/JGINYUE_X99M.bin`](bak/JGINYUE_X99M.bin) | `16,777,216` | 官方原厂 16MB 底包（`X9MP2009`，2024-07-03 套件） | `a3be99fb46aaf7d32822b8fc7b7e89c8` | `f2608a749e1efbf34f296f34278513f3a8044e56f12b453eaa4bef34915d66d4` |
 
 </details>

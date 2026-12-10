@@ -100,10 +100,10 @@ Koenao-ZX-X99D3-V2.0-X99D3201/
 
 | 文件 | 大小 (Bytes) | 说明 | MD5 | SHA-256 |
 |---|---:|---|---|---|
-| **`XD3201ZH.ROM`** | `16,777,216` | 甜点版 16MB 完整镜像 | `854b0b5361ce5bb9c4dc0078c0e31f99` | `da3cd895b685e00211f0cfb6597c5fc4bb09228f3ec12e8e213e77f84b2506ac` |
-| **`XD3201ZH_8M.bin`** | `8,388,608` | 甜点版 8MB 纯 BIOS Region | `fceb5186d79a919f412c78a5a085633e` | `cccdb4083c522d7adddc4aa8a7e9239417b1ef7bd6e7b19262460e1087432fe4` |
-| **`XD3201ZH_DEF.ROM`** | `16,777,216` | 原版默认版 16MB 完整镜像（老显卡兼容） | `e7208127fbfa67758644838656a2fb85` | `bc96e70631d2bc830b00138b3443cca116f0ea5f0cc90aa7473de8052100bd43` |
-| **`XD3201ZH_DEF_8M.bin`** | `8,388,608` | 原版默认版 8MB 纯 BIOS 区（老显卡兼容） | `93a5846cbc9b2cc801d8241344f21475` | `f70df56bf6742b77c596ccb8c08dd81ece71d2c48920b04fc1abd1a4d863479c` |
+| **`XD3201ZH.ROM`** | `16,777,216` | 甜点版 16MB 完整镜像 | `9d56f4aceb43508465cfcc80c283c301` | `49f17113c8bbf976e6855f3c73ef2fa0ae84539958d1babe2fbb567f4c937340` |
+| **`XD3201ZH_8M.bin`** | `8,388,608` | 甜点版 8MB 纯 BIOS Region | `585e213e1e0689bf97057213c5b25d42` | `8f820a3030862ce00a8ed45319ba96cd5a1a487d93cc1f7f5df7413ce6f2df49` |
+| **`XD3201ZH_DEF.ROM`** | `16,777,216` | 原版默认版 16MB 完整镜像（老显卡兼容） | `42006377b73f4338dd7c174c07fb553b` | `83eac80c2f6e71ee3bf43f70ca9cfdaa5cc57bd0bfd2add0e5b77a962783626b` |
+| **`XD3201ZH_DEF_8M.bin`** | `8,388,608` | 原版默认版 8MB 纯 BIOS 区（老显卡兼容） | `f0dc3d67d422c5286f0c512780f839f4` | `f3418382759376453b9471842c44ca79a91ce43b10f2ff6c5eed8a422531d4eb` |
 | [`bak/ZX99D3.rom`](bak/ZX99D3.rom) | `16,777,216` | 原厂 16MB 备份底包（`X99D3201`） | `3dc2fa7ca9cfd6b0e32feab217650893` | `d4f53b634dd4f627cd298f3c7f5d5e537d713907e671323496d054eae4218d85` |
 
 </details>

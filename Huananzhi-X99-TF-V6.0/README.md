@@ -11,7 +11,7 @@
 ## ✨ 刷完能带来什么？
 
 - **E5 v3 全核动态鸡血 + E5 v4 直插兼容**：精准清理 `0x306F2` 微码并保留 `0x406F1`（rev `0x0B00002E`，Broadwell-EP E5 v4 正式版），开机自动解锁全核睿频（默认 `0` 自动满血，也可在菜单手动限频）并放宽功耗墙，插 E5 v4 自动跳过倍频解锁。
-- **三路独立负压调节 + 隐藏菜单解锁**：内置 `A134C001` v5 引擎（**`PpmInitialize` 保持原厂未改动，与 `X99-T8 V6.0` 一致**），支持核心（IA）、环形总线（CLR）与非核心/系统代理（SA）独立负压调节（`-5 ~ -110 mV`，`5 mV` 步进，默认 `0 mV` 起步），并解锁 Xeon E5 被隐藏的 `超频功能总开关`、`页面策略 / 内存训练` 与 `XE 倍频限制` 菜单。
+- **三路独立负压调节 + 隐藏菜单解锁**：内置 `A134C001` v5 引擎（配合 `PpmInitialize` 3 点补丁解除功耗墙锁定，与 `X99-T8 V6.0` 一致），支持核心（IA）、环形总线（CLR）与非核心/系统代理（SA）独立负压调节（`-5 ~ -110 mV`，`5 mV` 步进，默认 `0 mV` 起步），并解锁 Xeon E5 被隐藏的 `超频功能总开关`、`页面策略 / 内存训练` 与 `XE 倍频限制` 菜单。
 - **V6.0 官方原生 Resizable BAR（免工具）**：启用 V6.0 `PciBus` 原生 ReBAR 引擎（`Setup[0x42] Above 4G` / `Setup[0x43] Re-Size BAR`），甜点版（`TFZH_V60`）默认开启 `Above 4G` 与 `Re-Size BAR 显存智取`、关闭 CSM，并把 **`Storage / Video / Other PCI OpROM` 全部设为 `UEFI`**，清 CMOS 后开箱生效，**无需运行 `ReBarState.exe`**。
 - **专为玩家重构的中英对照与批注菜单**：左栏精简专业中文，右栏首行置顶 `[Original English Name]` 英文原名对照，关键项补充 `[本固件]` 实效批注；内置同源 `SimSun 16px` 点阵字库，全固件 **0 缺字**。
 - **完整保留 V6.0 原厂特性 + Win11 旁路脚本**：原厂 `DAF4BF89` SMBIOS 静态数据（`HUANANZHI / X99-TF / V6.0 / HNZ-202604172026`）与主板 DMI 标识保持不变，TPM / SmartFan / RTC 定时开机 / NVMe 信息页等 V6.0 原厂功能模块全部保留，并附带微软签名级 Win11 24H2/25H2 微码安全旁路脚本 `WIN11_MCUPDATE_TOGGLE.bat`。
@@ -103,7 +103,7 @@ A：
    - 随附官网 X99-TF V6.0 版 `fparts.txt`（覆盖 `W25Q128`、`EN25QX128A`、`FM25W128`、`XM25QH128D`、`GD25Q128E` 等 16 MB SPI 芯片）。
 2. **`A134C001` v5 全动态菜单联动鸡血与 IA/CLR/SA 三路独立负压引擎**：
    - 完整重定位适配 V6.0 `IntelSetup` 结构体（`DataSize = 0x17A4`、`OverClocking Feature = 0x15F8`、`Core Max OC Ratio = 0x161A`、`Core Voltage Offset = 0x161E/0x1620`、`CLR Max OC Ratio = 0x1655`、`CLR Voltage Offset = 0x1659/0x165B`、`CLR Min Ratio = 0x1780`、`Overclocking Lock = 0x13B6`）；
-   - **`PpmInitialize` 保持原厂未改动**（与 `X99-T8 V6.0` 一致），因此 RAPL/功耗墙的覆盖保护**完全依赖 `A134C001` v5 自身的 `MSR 0x610` RMW（保留 `Tau`/`Clamp`、禁设 `Lock`）+ PCU CSR `0x0A0040E8/EC` 同步**，该路径**仍需实机验证**（⚠️ 暂未实机测试）；
+   - 已对 `PpmInitialize`（`sigB`）应用 3 点安全补丁并重算 PE `CheckSum`，解除 `ExitPmAuth` 功耗墙锁定与 CSR 覆写，使 `A134C001` v5 的 `MSR 0x610` RMW + PCU CSR `0x0A0040E8/EC` 设置稳定生效（⚠️ 暂未实机测试）；
    - **总闸门**：绑定 `超频功能总开关`（默认 `启用`），设为 `禁用` 即可一键跳过全部调压与鸡血修改；
    - **IA / CLR / SA 三路独立负压**：动态读取核心/环形总线/SA 偏移设置，独立写入 `MSR 0x150` Plane 0 / Plane 2 / Plane 3（Domain 3 先以 `0x80000310` 探测再写 `0x80000311`，支持 `-5 ~ -110 mV`，`5 mV` 步进，默认 `0 mV` 零风险）；
    - **SDM 标准硬件自检**：严格按 `wrmsr(0x8B, 0) → cpuid(1) → rdmsr(0x8B)` 检测，仅当 `CPUID == 0x306F2` 且 `MSR 0x8B == 0` 时执行 Haswell-EP 全核睿频解锁；更换 E5 v4 等带微码 CPU 时自动跳过倍频解锁；
@@ -157,10 +157,10 @@ Huananzhi-X99-TF-V6.0/
 
 | 文件 | 大小 (Bytes) | MD5 | SHA-256 |
 |---|---:|---|---|
-| **`TFZH_V60.ROM`** | 16,777,216 | `248d36abc2c7d2d326e7f07f941446f1` | `e1f3282db45bf59020a88212c2924439786b55f2f98f9489fdcbca4c86bd9d68` |
-| **`TFZH_V60_8M.bin`** | 8,388,608 | `06e024831ae7663480080e000588413c` | `c98b14972d2117b48bfea04932edcab9b32b6911c21fc3057828e9c7fd2ba5dd` |
-| **`TFZH_V60_DEF.ROM`** | 16,777,216 | `94db3577390699e4695c5cd8599bec1d` | `ccbe7ad4bc29a17a813c05fe87d99991bed6f27a7a09e0cf62aeeb3a4e514910` |
-| **`TFZH_V60_DEF_8M.bin`** | 8,388,608 | `0c00a7948f9466901d8cdcf947f4320d` | `35aa95a58f335f297c92bf7586da0ff352a029077207b29049d3af30449457e2` |
+| **`TFZH_V60.ROM`** | 16,777,216 | `da45d4b1d920e0cbea5944e26041ddde` | `43bf434329d60f4a2fb3062b09b4ed5cf5a3c0504b2f68aece95defc9de212e2` |
+| **`TFZH_V60_8M.bin`** | 8,388,608 | `cd2632d5f3ab56421b876ac4a3e9b106` | `0248ecb94356d89d0e6aec97c8377b398330111bf95c929f48d4f002f41f6dd4` |
+| **`TFZH_V60_DEF.ROM`** | 16,777,216 | `8a38e16ddf44f10534b975ab86888435` | `7ee102ca47bbc512f6f6442fdb136dc787728f621e641611d940f449aa755de8` |
+| **`TFZH_V60_DEF_8M.bin`** | 8,388,608 | `42f884da78bf0bc17850cd2a3a69e1f9` | `0c970d5da0d394a03ce9bdd28a2e74ce0c213169e24dd4083bdd87bfccb1821f` |
 | `bak/TFV60.bin` | 16,777,216 | `e2548f8e26887df3bce619cd26a44cf2` | `ed70ab6b5318c7c030ef6600974a3f5768cff0d344ee4f3b102f14126d36a6c2` |
 
 > 校验方式（Windows PowerShell）：`Get-FileHash .\TFZH_V60_8M.bin -Algorithm SHA256`。刷写前建议先核对 `*_8M.bin` 的 MD5 / SHA-256 是否与上表一致。
