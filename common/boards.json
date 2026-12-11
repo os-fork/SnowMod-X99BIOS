@@ -5487,7 +5487,7 @@
         "enabled": false
       },
       "ppm": {
-        "strategy": "patched_3site",
+        "strategy": "orig_stock",
         "sig": "sigB"
       },
       "setup": {
@@ -5530,11 +5530,11 @@
       },
       "brand": {
         "brand_vendor": "SnowMod-X99BIOS (AMI)",
-        "brand_tag": "SnowMod-D4M4",
-        "brand_bios_date": "12/02/2026",
+        "brand_tag": "SnowMod-D4M4-V2",
+        "brand_bios_date": "12/11/2026",
         "brand_sys_product": "X99D4M4 (SnowMod-X99BIOS)",
-        "brand_bb_version": "V1.13 / SnowMod-D4M4",
-        "brand_oem_string": "SnowMod-X99BIOS | Build: SnowMod-D4M4 | https://github.com/snow930/SnowMod-X99BIOS"
+        "brand_bb_version": "V1.13 / SnowMod-D4M4-V2",
+        "brand_oem_string": "SnowMod-X99BIOS | Build: SnowMod-D4M4-V2 | https://github.com/snow930/SnowMod-X99BIOS"
       },
       "flash_precheck": {
         "fid": "X99M4004",

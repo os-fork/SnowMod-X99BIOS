@@ -42,7 +42,7 @@ FALLBACK_MSVC_BIN = pathlib.Path(r"C:\Users\nanxi\AppData\Local\Programs\msvc\bi
 
 G_A134_LE = uuid.UUID(ac.GUID_A134).bytes_le
 G_PPM_LE = uuid.UUID(ac.GUID_PPM).bytes_le
-G_PAD_LE = b"\x00" * 16
+G_PAD_LE = b"\xFF" * 16
 
 # 7 community-verified Classic primary boards: keep primary/DEF/NATIVE on Classic A134 & Orig Ppm
 CLASSIC_BOARDS = {
@@ -53,6 +53,11 @@ CLASSIC_BOARDS = {
     "Huananzhi-X99-QD4",
     "Jingyue-X99-TI-D3-PLUS-TI-D4-PLUS",
     "Jingyue-X99M-PLUS-D3-V4.1",
+}
+
+# v5 boards that must retain unmodified stock PpmInitialize (e.g. README / stability policy)
+ORIG_PPM_BOARDS = {
+    "Koenao-X99D4M4",
 }
 
 # Verified 5 IntelSetup struct offset profiles (100% matched across all 45 boards' IFR + StdDefaults)
@@ -155,10 +160,10 @@ DIAG_OVERRIDES: dict[str, str] = {
     "Koenao-X99-EV3-V1.23": "Ev3vA134Dig",
 }
 
-A134_DEPEX = bytes.fromhex(
-    "02665e3ff6cc46d4119a380090273fc14d"
-    "020067835f509a3a438cbb852078197814"
-    "0308"
+A134_DEPEX = (
+    b"\x02" + uuid.UUID("665e3ff6-46cc-11d4-9a38-0090273fc14d").bytes_le
+    + b"\x02" + uuid.UUID("0067835f-9a50-433a-8cbb-852078197814").bytes_le
+    + b"\x03\x08"
 )
 
 
@@ -464,30 +469,22 @@ def sync_nvram(buf: bytearray, bak8: bytes, is_def: bool) -> list[str]:
                 actions.append(f"Synced FV{fv_idx} StdDefaults from FV{1 - fv_idx}")
                 _, _, a_vars = find_stddef_longest(bytes(buf), act_s)
 
-        # 2) Compute StdDefaults deltas (bak vs current active StdDefaults) and apply to ALL active Setup/IntelSetup tails
+        # 2) Reset ALL active Setup/IntelSetup tails in full to active StdDefaults
+        # (prevents any dump-donor personal BIOS overrides from surviving in active NVRAM tails)
         for nm in ("Setup", "IntelSetup"):
-            if nm not in b_vars or nm not in a_vars:
+            if nm not in a_vars:
                 continue
-            _, b_data = b_vars[nm]
             _, a_data = a_vars[nm]
-            if len(b_data) != len(a_data):
-                continue
-            deltas = [(idx, a_data[idx]) for idx in range(len(b_data)) if b_data[idx] != a_data[idx]]
-            if not deltas:
-                continue
             for _, tail, tsz in ac.nvar_tail(bytes(buf), act_s, act_s + 0x40000, nm.encode() + b"\x00"):
                 attr = buf[tail + 9]
                 hdr = 10 if (attr & 0x08) else (11 + len(nm) + 1)
                 dlen = tsz - hdr
                 if dlen != len(a_data):
                     continue
-                changed_bytes = 0
-                for off_i, target_val in deltas:
-                    if buf[tail + hdr + off_i] != target_val:
-                        buf[tail + hdr + off_i] = target_val
-                        changed_bytes += 1
+                changed_bytes = sum(1 for i in range(len(a_data)) if buf[tail + hdr + i] != a_data[i])
                 if changed_bytes:
-                    actions.append(f"FV{fv_idx} {nm} tail@0x{tail:05X} synced {changed_bytes}B")
+                    buf[tail + hdr : tail + tsz] = a_data
+                    actions.append(f"FV{fv_idx} {nm} tail@0x{tail:05X} reset to StdDefaults ({changed_bytes}B)")
     return actions
 
 
@@ -595,8 +592,8 @@ def main() -> int:
                         replace_or_relocate_ffs(buf, G_A134_LE, new_ffs)
                         changes.append(f"A134C001({intel_size:#x},{diag_tag})")
 
-                # 2. PpmInitialize convergence (all v5 / v5_opt; Classic primary stays Orig)
-                if kind in ("v5", "v5_opt"):
+                # 2. PpmInitialize convergence (all v5 / v5_opt except ORIG_PPM_BOARDS; Classic stays Orig)
+                if kind in ("v5", "v5_opt") and bdir.name not in ORIG_PPM_BOARDS:
                     cur_ppm = mods[ac.GUID_PPM]
                     new_ppm_pe, ppm_changed = patch_ppm_pe(cur_ppm["pe"])
                     if ppm_changed:
@@ -631,15 +628,18 @@ def main() -> int:
                     raise AssertionError(f"Post container errors on {path8}: {p_errs}")
                 if kind in ("v5", "v5_opt"):
                     a_chk, _, _ = ac.pe_checksum_valid(p_mods[ac.GUID_A134]["pe"])
-                    p_chk, _, _ = ac.pe_checksum_valid(p_mods[ac.GUID_PPM]["pe"])
-                    if not a_chk or not p_chk:
-                        raise AssertionError(f"PE checksum invalid after patch on {path8}: a={a_chk}, p={p_chk}")
+                    if not a_chk:
+                        raise AssertionError(f"A134 PE checksum invalid after patch on {path8}")
                     pa = ac.analyze_a134(p_mods[ac.GUID_A134]["pe"])
-                    pp = ac.analyze_ppm(baks[ac.GUID_PPM]["pe"], p_mods[ac.GUID_PPM]["pe"])
                     if pa["msr620_swap"]:
                         raise AssertionError(f"Post msr620_swap=True on {path8}")
-                    if not pp["patched"]:
-                        raise AssertionError(f"Post PpmInitialize not patched on {path8}")
+                    if bdir.name not in ORIG_PPM_BOARDS:
+                        p_chk, _, _ = ac.pe_checksum_valid(p_mods[ac.GUID_PPM]["pe"])
+                        if not p_chk:
+                            raise AssertionError(f"PPM PE checksum invalid after patch on {path8}")
+                        pp = ac.analyze_ppm(baks[ac.GUID_PPM]["pe"], p_mods[ac.GUID_PPM]["pe"])
+                        if not pp["patched"]:
+                            raise AssertionError(f"Post PpmInitialize not patched on {path8}")
 
                 if post_bytes != orig_8m:
                     total_modified += 1

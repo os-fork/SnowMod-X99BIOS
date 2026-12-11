@@ -35,7 +35,7 @@ GUID_BRAND = "5A90D301-99B1-4C53-A100-536E6F774D6F"
 GUID_PPM = "3FFCAE95-23CF-4967-94F5-16352F68E43B"
 GUID_PCIBUS = "3C1DE39F-D207-408A-AACC-731CFB7F1DD7"
 
-EXCLUDED_DIRS = {".git", ".github", "assets", "common", "docs", "tools"}
+EXCLUDED_DIRS = {".git", ".github", "assets", "common", "docs", "tools", "x99-bios--skills"}
 
 
 def fmt_guid(b: bytes) -> str:
@@ -141,6 +141,26 @@ def extract_modules(buf8: bytes) -> tuple[dict[str, dict], list[str]]:
         if not fv_header_checksum_ok(buf8, fv_s, fv_hl):
             errors.append(f"FV checksum != 0 @ 0x{fv_s:06X}")
         fv_sub = buf8[fv_s : fv_s + fv_l]
+        # Validate raw FFS integrity: PAD GUIDs and FFS data alignment
+        f_pos = fv_hl
+        while f_pos + 24 <= fv_l:
+            f_pos = (f_pos + 7) & ~7
+            if f_pos + 24 > fv_l or fv_sub[f_pos : f_pos + 24] == b"\xff" * 24:
+                break
+            f_guid = fv_sub[f_pos : f_pos + 16]
+            f_type = fv_sub[f_pos + 0x12]
+            f_attr = fv_sub[f_pos + 0x13]
+            f_sz = struct.unpack("<I", fv_sub[f_pos + 0x14 : f_pos + 0x17] + b"\x00")[0]
+            if f_sz < 24 or f_pos + f_sz > fv_l:
+                errors.append(f"Invalid FFS size @ 0x{fv_s + f_pos:06X}")
+                break
+            if f_type == 0xF0 and f_guid != b"\xff" * 16:
+                errors.append(f"Invalid PAD GUID {fmt_guid(f_guid)} @ 0x{fv_s + f_pos:06X}")
+            align_idx = (f_attr >> 3) & 7
+            req_align = (1, 16, 128, 512, 1024, 4096, 32768, 65536)[align_idx]
+            if (f_pos + 24) % req_align != 0:
+                errors.append(f"Unaligned FFS {fmt_guid(f_guid)} @ 0x{fv_s + f_pos:06X} (req={req_align})")
+            f_pos += f_sz
         for fpos, fguid, _, fbody in iter_ffs(fv_sub, fv_hl):
             secs = parse_sections(fbody)
             for item in secs:
@@ -268,8 +288,8 @@ def _find_stddef_longest(buf8: bytes, rs: int) -> dict[str, bytes]:
     return {}
 
 
-def audit_nvram(bak8: bytes, mod8: bytes) -> dict:
-    """Compare active NVRAM FV (FV0 vs FV1) and active Setup/IntelSetup tails against StdDefaults deltas."""
+def audit_nvram(bak8: bytes, mod8: bytes, is_def: bool = False) -> dict:
+    """Compare active NVRAM FV (FV0 vs FV1) and active Setup/IntelSetup tails against full StdDefaults."""
     ffs0 = mod8[0x48 + 0x17] if mod8[0x28:0x2C] == b"_FVH" else 0
     ffs1 = mod8[0x40048 + 0x17] if mod8[0x40028:0x4002C] == b"_FVH" else 0
     active_fvs = []
@@ -283,18 +303,13 @@ def audit_nvram(bak8: bytes, mod8: bytes) -> dict:
     for fv_idx, start, end in active_fvs:
         fv_diff = sum(1 for a, b in zip(bak8[start:end], mod8[start:end]) if a != b)
         details.append(f"FV{fv_idx}(active,diff={fv_diff}B)")
-        if fv_diff == 0:
+        if (not is_def) and fv_diff == 0:
             issues.append(f"Active FV{fv_idx} untouched (0B diff vs bak)")
             continue
-        b_vars = _find_stddef_longest(bak8, start)
         m_vars = _find_stddef_longest(mod8, start)
         for var_tag, var_name in [(b"Setup\x00", "Setup"), (b"IntelSetup\x00", "IntelSetup")]:
-            b_sd = b_vars.get(var_name, b"")
             m_sd = m_vars.get(var_name, b"")
-            if len(b_sd) != len(m_sd) or not m_sd:
-                continue
-            deltas = [i for i in range(len(m_sd)) if b_sd[i] != m_sd[i]]
-            if not deltas:
+            if not m_sd:
                 continue
             for _, tail, tsz in nvar_tail(mod8, start, end, var_tag):
                 if tail not in range(start, end):
@@ -302,11 +317,14 @@ def audit_nvram(bak8: bytes, mod8: bytes) -> dict:
                 hdr = 10 if (mod8[tail + 9] & 0x08) else (11 + len(var_tag))
                 td = mod8[tail + hdr : tail + tsz]
                 if len(td) != len(m_sd):
+                    issues.append(
+                        f"FV{fv_idx} active {var_name} tail @0x{tail:05X} len {len(td)} != StdDefaults {len(m_sd)}"
+                    )
                     continue
-                unsynced = [i for i in deltas if td[i] != m_sd[i]]
+                unsynced = [i for i in range(len(m_sd)) if td[i] != m_sd[i]]
                 if unsynced:
                     issues.append(
-                        f"FV{fv_idx} active {var_name} tail @0x{tail:05X} missing {len(unsynced)}B StdDefaults sync"
+                        f"FV{fv_idx} active {var_name} tail @0x{tail:05X} differs {len(unsynced)}B from StdDefaults"
                     )
     return {
         "ffs0": ffs0,
@@ -450,6 +468,10 @@ def audit_board(bdir: pathlib.Path) -> BoardAudit:
     errs.extend(mod_errs)
 
     a134 = analyze_a134(mods[GUID_A134]["pe"])
+    depex = mods[GUID_A134].get("depex") or b""
+    bad_g1 = uuid.UUID("665e3ff6-46cc-11d4-9a38-0090273fc14d").bytes_le
+    if len(depex) >= 18 and depex[1:17] != bad_g1:
+        errs.append(f"A134 DEPEX invalid GUID endianness: {depex.hex()}")
     ppm = analyze_ppm(baks[GUID_PPM]["pe"], mods[GUID_PPM]["pe"])
     nvram = audit_nvram(bak8, mod8)
 
@@ -466,6 +488,9 @@ def audit_board(bdir: pathlib.Path) -> BoardAudit:
             for g, lbl in [(GUID_A134, "A134"), (GUID_PPM, "Ppm"), (GUID_PCIBUS, "PciBus")]:
                 if (mods.get(g, {}).get("pe")) != (dmods.get(g, {}).get("pe")):
                     mismatches.append(lbl)
+            def_nv = audit_nvram(bak8, def8, is_def=True)
+            if def_nv["issues"]:
+                mismatches.append("NV_TAIL")
             def_parity = "OK" if not mismatches else f"DIFF({','.join(mismatches)})"
 
     # Optional _V5 check
@@ -549,8 +574,8 @@ def format_markdown(results: list[BoardAudit]) -> str:
         "",
         "1. **`A134C001` `MSR 0x620` 修复与 `v5-C` 统一发布**",
         "   - 全部 `v5` 主镜像、`_DEF` 镜像与可选 `*_V5` 镜像已统一使用修复 `[6:0]=MAX_RATIO` / `[14:8]=MIN_RATIO` 后的 C 编译版 `v5-C` 构建（含 `Soyo-X99E-D3` 独立 `SoyoA134Dig` 诊断变量，以及 6 款早期 `v5-early` 升级）。",
-        "2. **活跃 NVRAM（`FV0/FV1` 与链表尾节点）全同步**",
-        "   - 全部 45 款主板活跃 `FV0/FV1` 的 `StdDefaults` 与 `Setup`/`IntelSetup` 活跃尾节点均已核对收敛，首刷即可直接生效无需依赖清 CMOS。",
+        "2. **活跃 NVRAM（`FV0/FV1` 与链表尾节点）全同步与归零恢复**",
+        "   - 全部 45 款主板活跃 `FV0/FV1` 的 `StdDefaults` 与 `Setup`/`IntelSetup` 活跃尾节点均已全量恢复并对齐 `StdDefaults`（清除实机备份尾节点残留的旧机历史设置，0 字节差异），首刷即可按干净默认生效无需依赖清 CMOS。",
         "3. **`PpmInitialize` 与 PE CheckSum 统一收口**",
         "   - 全部 38 款 `v5` 主镜像及 7 个可选 `*_V5` 镜像已统一应用 3 点补丁并重算 PE OptionalHeader `CheckSum`；仅 7 款经典已验证主镜像保留原厂 `PpmInitialize` 与 Classic `A134C001`。",
         "4. **使用 `tools/SNOWMOD_DIAG.bat` 打通实机反馈闭环**",

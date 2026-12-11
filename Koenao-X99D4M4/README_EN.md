@@ -93,7 +93,8 @@ This modded BIOS is built from the **KOENAO X99D4M4 (`ZX-X99D4M4 V1.13`, `$FID: 
    - Keeps stock native `PciBus` untouched with no third-party replacement, no `ReBarDxe` injection, and **no `ReBarState.exe` required**, enabling `Above 4G Decoding` and `Re-Size BAR Support` and disabling `CSM Support` (pure UEFI boot) by default.
 6. **Hidden Overclocking & Memory Timings Menus Fully Unlocked**
    - Unlocked hidden submenus: `OverClocking Feature` (overclocking master switch), `Page Policy`, `Memory Training`, and `XE Ratio Limit`.
-   - Kept stock `Memory Map` (`0x008A`) inside `Memory Configuration` (`0x007A`) while adding direct access to **`Memory Timings & Voltage Override` (`0x0081`)** to adjust memory Command Rate (1N/2N/3N), primary timings (`tCL`/`tRCD`/`tRP`/`tRAS`), secondary timings, and DIMM voltages; synchronized all `2,111` shifted `Platform` IFR offsets (`+15` bytes) in `$SPF` (`FE612B72`).
+   - Kept stock `Memory Map` (`0x008A`) inside `Memory Configuration` (`0x007A`) while adding direct access to **`Memory Timings & Voltage Override` (`0x0081`)** to adjust memory Command Rate (1N/2N/3N), primary timings (`tCL`/`tRCD`/`tRP`/`tRAS`), secondary timings, and DIMM voltages; synchronized all `2,111` shifted `Platform` IFR offsets (`+15` bytes) and updated the `Platform` FormSet length field at `$SPF + 0x762A4` (`0x32882 → 0x32891`).
+   - **`SnowMod-D4M4-V2` Fix Notes**: Fixed stale `$SPF + 0x762A4` FormSet length causing Setup entry hang/failure, restored unmodified stock `PpmInitialize` while removing the invalid `00000000` PAD, fixed 16-byte alignment for `17088572` in `FV[2]`, and fixed `A134C001` little-endian `DEPEX`.
 7. **Full 4-Store Default Synchronization (Including Power-Management Stability Presets)**
    - Synchronized `FV_NVRAM StdDefaults`, `9221315B`, `FE612B72 ($SPF)`, and `Setup`/`Platform` IFR default option flags:
      - Sweet-Spot Defaults Edition: `Above 4G Decoding = Enabled`, `Re-Size BAR Support = Enabled`, `CSM Support = Disabled`, `OverClocking Feature = Enabled`, `Overclocking Lock = Disabled`, `Package C State limit = C2 state`, `CPU C3 report = Disabled`, `CPU C6 report = Disabled`, `PCH DMI ASPM = Disabled`, `PCIe ASPM / L1 Substates = Disabled`, `S3 Suspend = Disabled` (reduces driver-drop risk under high-load turbo/undervolt or light sleep).
@@ -126,9 +127,9 @@ Koenao-X99D4M4/
 | File | Size | Description | MD5 | SHA-256 |
 | :--- | :--- | :--- | :--- | :--- |
 | [`bak/X99D4M4.ROM`](bak/X99D4M4.ROM) | `16,777,216` bytes (`16MB`) | Official/stock 16MB full base image backup (`X99M4004`) | `be54a67067be40407e3c471a7e393621` | `383d618828c9de9202b06f4d3247f1a583b6cc3a45ce16514092ddd2ba40d522` |
-| `D4M4ZH.ROM` | `16,777,216` bytes (`16MB`) | Modded 16MB full image (first 8MB IFD/ME byte-identical to stock) | `f37a168865817398b529962e82d5a531` | `eb2f58edaac02104590c8ab8dab4601cb1a6094f77ff237488e0e5e67f8f5b9f` |
-| `D4M4ZH_DEF.ROM` | `16,777,216` bytes (`16MB`) | Stock-defaults 16MB full image (first 8MB stock IFD/ME, keeps stock defaults, legacy GPU compatible) | `3eab24bb7c17d586cd0d2b8abea1586f` | `e6e60aaeac4ac7e19fe3d6fcb163136bcdf353a081bdaccd8d5790a0233b1a40` |
-| `D4M4ZH_8M.bin` | `8,388,608` bytes (`8MB`) | Modded 8MB BIOS-only region (`0x800000..0xFFFFFF`, recommended for Windows FPT `-bios`) | `ee68f8d202457e408516db2a955181da` | `c1f1f1e6774d8dbdb273df78d6cdb536c08a0788deb27de4d1ed7f00a0ad333c` |
-| `D4M4ZH_DEF_8M.bin` | `8,388,608` bytes (`8MB`) | Stock-defaults 8MB BIOS-only region (keeps stock defaults, legacy/non-GOP GPU compatible) | `66a21b4182270d8b09a05e7b20e0e0cc` | `b46baec1e1235f93464dd57667ad7594a57ae0b829861f210f25f5e91f8a6763` |
+| `D4M4ZH.ROM` | `16,777,216` bytes (`16MB`) | Modded 16MB full image (first 8MB IFD/ME byte-identical to stock) | `d27e6bef3bbdd4b276951ec3a7c926fd` | `493e90173a9e746078c5d719c3bf6bec6f1a60becc72778c98012aef874885ad` |
+| `D4M4ZH_DEF.ROM` | `16,777,216` bytes (`16MB`) | Stock-defaults 16MB full image (first 8MB stock IFD/ME, keeps stock defaults, legacy GPU compatible) | `559f2574d1d7252c1e95f2f607fc06b1` | `557a9889f19cf1a2f957a26d0aa66823b6bdcaeacecdfb8078b0a5587f837568` |
+| `D4M4ZH_8M.bin` | `8,388,608` bytes (`8MB`) | Modded 8MB BIOS-only region (`0x800000..0xFFFFFF`, recommended for Windows FPT `-bios`) | `01153efdccbea3e5cff36b3c70006e94` | `836e8d1f1eb026975e0f9e72ee2faee7291c5ed8c1b245bf2f6baceaea6682e8` |
+| `D4M4ZH_DEF_8M.bin` | `8,388,608` bytes (`8MB`) | Stock-defaults 8MB BIOS-only region (keeps stock defaults, legacy/non-GOP GPU compatible) | `4acc88321ebd9a668dc4be125680381d` | `4aa70b8f9085089e09d945493f843b589411141e3b8ba3b5d2eab312c8e64c43` |
 
 </details>

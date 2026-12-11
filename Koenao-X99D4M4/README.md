@@ -93,7 +93,8 @@
    - 本固件保持原厂原生 `PciBus` 不做第三方替换，无需注入 `ReBarDxe`，也**无需运行 `ReBarState.exe`**，默认即启用 `Above 4G Decoding`、`Re-Size BAR Support` 并默认禁用 `CSM Support`（纯 UEFI 引导）。
 6. **隐藏超频与内存时序菜单全部解锁**
    - 解锁 `OverClocking Feature`（超频总开关）、`Page Policy`、`Memory Training` 与 `XE Ratio Limit` 隐藏子菜单。
-   - 在 `Memory Configuration` (`0x007A`) 内保留原版 `Memory Map` (`0x008A`) 的同时，新增直达 **`Memory Timings & Voltage Override` (`0x0081`)** 入口，可在 BIOS 中直接调节内存命令率 (1N/2N/3N)、主时序 (`tCL`/`tRCD`/`tRP`/`tRAS`)、副时序与内存电压；同步修正 `$SPF` (`FE612B72`) 内全部 `2,111` 处后移的 `Platform` 控件 IFR 偏移（`+15` 字节）。
+   - 在 `Memory Configuration` (`0x007A`) 内保留原版 `Memory Map` (`0x008A`) 的同时，新增直达 **`Memory Timings & Voltage Override` (`0x0081`)** 入口，可在 BIOS 中直接调节内存命令率 (1N/2N/3N)、主时序 (`tCL`/`tRCD`/`tRP`/`tRAS`)、副时序与内存电压；同步修正 `$SPF` (`FE612B72`) 内全部 `2,111` 处后移的 `Platform` 控件 IFR 偏移（`+15` 字节）及 `$SPF + 0x762A4` 处的 `Platform` FormSet 包长度（`0x32882 → 0x32891`）。
+   - **`SnowMod-D4M4-V2` 修复记录**：修复 `$SPF + 0x762A4` 长度未同步导致无法进 BIOS 设置、恢复原厂未改动 `PpmInitialize` 并清除错误 `00000000` PAD 填充、修复 `FV[2]` 内 `17088572` 16 字节对齐与 `A134C001` 小端序 `DEPEX`。
 7. **四重默认存储全同步（含电源管理稳定性预设）**
    - 同步更新 `FV_NVRAM StdDefaults`、`9221315B`、`FE612B72 ($SPF)` 与 `Setup`/`Platform` IFR 默认选项标志：
      - 甜点默认版：`Above 4G Decoding = Enabled`、`Re-Size BAR Support = Enabled`、`CSM Support = Disabled`、`OverClocking Feature = Enabled`、`Overclocking Lock = Disabled`、`Package C State limit = C2 state`、`CPU C3 report = Disabled`、`CPU C6 report = Disabled`、`PCH DMI ASPM = Disabled`、`PCIe ASPM / L1 Substates = Disabled`、`S3 Suspend = Disabled`（降低鸡血降压高负载或浅休眠掉驱动风险）。
@@ -126,9 +127,9 @@ Koenao-X99D4M4/
 | 文件 | 大小 | 说明 | MD5 | SHA-256 |
 | :--- | :--- | :--- | :--- | :--- |
 | [`bak/X99D4M4.ROM`](bak/X99D4M4.ROM) | `16,777,216` 字节 (`16MB`) | 官方/原厂 16MB 完整底包备份（`X99M4004`） | `be54a67067be40407e3c471a7e393621` | `383d618828c9de9202b06f4d3247f1a583b6cc3a45ce16514092ddd2ba40d522` |
-| `D4M4ZH.ROM` | `16,777,216` 字节 (`16MB`) | 魔改 16MB 完整镜像（前 8MB IFD/ME 与原厂逐字节一致） | `f37a168865817398b529962e82d5a531` | `eb2f58edaac02104590c8ab8dab4601cb1a6094f77ff237488e0e5e67f8f5b9f` |
-| `D4M4ZH_DEF.ROM` | `16,777,216` 字节 (`16MB`) | 原版默认版 16MB 完整镜像（前 8MB 原厂 IFD/ME，保持原厂默认设置，老显卡兼容） | `3eab24bb7c17d586cd0d2b8abea1586f` | `e6e60aaeac4ac7e19fe3d6fcb163136bcdf353a081bdaccd8d5790a0233b1a40` |
-| `D4M4ZH_8M.bin` | `8,388,608` 字节 (`8MB`) | 魔改 8MB 纯 BIOS 区（`0x800000..0xFFFFFF`，Windows 下 FPT `-bios` 推荐） | `ee68f8d202457e408516db2a955181da` | `c1f1f1e6774d8dbdb273df78d6cdb536c08a0788deb27de4d1ed7f00a0ad333c` |
-| `D4M4ZH_DEF_8M.bin` | `8,388,608` 字节 (`8MB`) | 原版默认版 8MB 纯 BIOS 区（保持原厂默认设置，老显卡/无 GOP 兼容） | `66a21b4182270d8b09a05e7b20e0e0cc` | `b46baec1e1235f93464dd57667ad7594a57ae0b829861f210f25f5e91f8a6763` |
+| `D4M4ZH.ROM` | `16,777,216` 字节 (`16MB`) | 魔改 16MB 完整镜像（前 8MB IFD/ME 与原厂逐字节一致） | `d27e6bef3bbdd4b276951ec3a7c926fd` | `493e90173a9e746078c5d719c3bf6bec6f1a60becc72778c98012aef874885ad` |
+| `D4M4ZH_DEF.ROM` | `16,777,216` 字节 (`16MB`) | 原版默认版 16MB 完整镜像（前 8MB 原厂 IFD/ME，保持原厂默认设置，老显卡兼容） | `559f2574d1d7252c1e95f2f607fc06b1` | `557a9889f19cf1a2f957a26d0aa66823b6bdcaeacecdfb8078b0a5587f837568` |
+| `D4M4ZH_8M.bin` | `8,388,608` 字节 (`8MB`) | 魔改 8MB 纯 BIOS 区（`0x800000..0xFFFFFF`，Windows 下 FPT `-bios` 推荐） | `01153efdccbea3e5cff36b3c70006e94` | `836e8d1f1eb026975e0f9e72ee2faee7291c5ed8c1b245bf2f6baceaea6682e8` |
+| `D4M4ZH_DEF_8M.bin` | `8,388,608` 字节 (`8MB`) | 原版默认版 8MB 纯 BIOS 区（保持原厂默认设置，老显卡/无 GOP 兼容） | `4acc88321ebd9a668dc4be125680381d` | `4aa70b8f9085089e09d945493f843b589411141e3b8ba3b5d2eab312c8e64c43` |
 
 </details>
