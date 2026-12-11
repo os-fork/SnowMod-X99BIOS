@@ -7,6 +7,9 @@ on:
     branches: ["main"]
     paths:
       - "README.md"
+      - "README_EN.md"
+      - "CHANGELOG.md"
+      - "CHANGELOG_EN.md"
       - "*/README.md"
   workflow_dispatch:
 

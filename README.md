@@ -11,7 +11,7 @@
 
   <p>
     <strong>系列简称</strong>：<strong>Snow X99</strong> ｜ <strong>GitHub 仓库</strong>：<a href="https://github.com/snow930/SnowMod-X99BIOS">snow930/SnowMod-X99BIOS</a> ｜ <strong>官网门户</strong>：<a href="https://snow930.github.io/">snow930.github.io</a>（<a href="https://snow930.github.io/boards/">固件库</a> · <a href="https://snow930.github.io/guides/">教程</a> · <a href="https://snow930.github.io/changelog/">更新公告</a>）<br>
-    English version: <a href="README_EN.md">README_EN.md</a>
+    更新记录：<a href="CHANGELOG.md">CHANGELOG.md</a> ｜ English version: <a href="README_EN.md">README_EN.md</a>
   </p>
 
   <p>
@@ -34,6 +34,18 @@
 * 🔓 **隐藏超频与内存菜单解锁**：开放 `OverClocking Feature`、`Page Policy`、`Memory Training`、`XE Ratio Limit` 及 `Memory Timings & Voltage Override` 等隐藏选项，部分型号同步调优 PCIe ASPM/L1 与内存稳定性默认值。
 * 🚀 **原生 ReBAR 为主（免工具）**：绝大多数型号保留或移植官方原生 `PciBus` 引擎，配合 `Above 4G Decoding` 开箱自动启用 Resizable BAR，清 CMOS 不失效；少数早期基底（`X99-TF V3.0` 初版、`X99-PF7`）采用 `ReBarDxe + ReBarState.exe` 方案。
 * 🛠️ **微码精简与一键刷写套件**：多款型号已清理冗余 Haswell-EP（`0x306F2`）微码并同步更新 FIT 表（保留 Broadwell-EP V4 微码）；全系目录均随附 16MB `.ROM` 与 8MB `*_8M.bin` 双固件、FPT 工具、`*_BIOS_ONLY.bat` / `*_FULL.bat` 一键脚本及 `WIN11_MCUPDATE_TOGGLE.bat`（Win11 微码开关），`bak/` 目录保留原厂/初始底包供校验与回退。
+
+---
+
+### 📢 最近更新
+
+* **2026-12-11（全仓收敛与修复）**：全部 **38 款 `v5` 主镜像**、`_DEF` 及 **7 个可选 `*_V5` 镜像**升级至修复 `MSR 0x620` 动态北桥字节序的 `A134C001` v5-C，统一 `PpmInitialize` 3 点补丁与 PE 校验和，并完成全系 **45 款主板**活跃 NVRAM 同步（`v5` 用户建议按需重刷 8MB BIOS 区；7 款已验证 Classic 主镜像运行稳定无需重刷）。
+* **2026-12-11（新增主板与工具）**：新增 [华南金牌 X99-F8D V2.0 双路](Huananzhi-X99-F8D-V2.0/README.md) 与 [科脑 ZX-99EV3 V2.0](Koenao-X99-EV3-V2.0/README.md)；新增 Windows 免 UEFI Shell 诊断脚本 [`tools/SNOWMOD_DIAG.bat`](tools/SNOWMOD_DIAG.bat)，并在下方补充 E5 熔丝功耗墙与动态北桥深度对比。
+* **2026-12-10**：新增 [科脑 ZX-X99D3 V2.0（`X99D3201`）](Koenao-ZX-X99D3-V2.0-X99D3201/README.md)、[科脑 ZX-X99D3 V2.0](Koenao-ZX-X99D3-V2.0/README.md) 与 [昂迅 X99-A3 V1.2](Angxun-X99-A3-V1.2/README.md)。
+* **2026-12-09**：新增 [科脑 X99-EV3 V1.23](Koenao-X99-EV3-V1.23/README.md)；标记 [华南金牌 X99-AD3 V3.0](Huananzhi-X99-AD3-V3.0/README.md) 为 `✅ 社区已实测`。
+* **2026-12-07 ～ 12-08**：全系新增 `_DEF` 原版默认伴随版（开启 CSM 兼容无 GOP 老显卡）；批量新增 13 款主板，并将 `X99-TF V3R` 等升级至 `SnowMod v5`。
+
+> 👉 [查看完整更新记录（CHANGELOG.md）](CHANGELOG.md) ｜ [官网更新公告 ↗](https://snow930.github.io/changelog/) ｜ [全仓收敛审计基线](docs/CONVERGENCE_MATRIX.md)
 
 ---
 

@@ -11,7 +11,7 @@
 
   <p>
     <strong>Series</strong>: <strong>Snow X99</strong> ｜ <strong>GitHub</strong>: <a href="https://github.com/snow930/SnowMod-X99BIOS">snow930/SnowMod-X99BIOS</a> ｜ <strong>Portal</strong>: <a href="https://snow930.github.io/">snow930.github.io</a> (<a href="https://snow930.github.io/boards/">Boards</a> · <a href="https://snow930.github.io/guides/">Guides</a> · <a href="https://snow930.github.io/changelog/">Changelog</a>)<br>
-    中文说明: <a href="README.md">README.md</a>
+    Changelog: <a href="CHANGELOG_EN.md">CHANGELOG_EN.md</a> ｜ 中文说明: <a href="README.md">README.md</a>
   </p>
 
   <p>
@@ -34,6 +34,18 @@
 * 🔓 **Hidden OC & Memory Menus Unlocked**: Exposes `OverClocking Feature`, `Page Policy`, `Memory Training`, `XE Ratio Limit`, and `Memory Timings & Voltage Override`, with PCIe ASPM/L1 and memory stability defaults tuned on supported boards.
 * 🚀 **Native ReBAR First**: Most builds keep or transplant the native `PciBus` engine linked to `Above 4G Decoding` (no `ReBarState.exe` needed, survives CMOS clear); legacy bases (`X99-TF V3.0` initial build, `X99-PF7`) use `ReBarDxe + ReBarState.exe`.
 * 🛠️ **Microcode Cleanup & One-Click Flash Kits**: Newer builds clean redundant Haswell-EP (`0x306F2`) microcode and update the FIT table (preserving Broadwell-EP V4 microcode). Every board directory bundles both 16MB `.ROM` and 8MB `*_8M.bin` images, FPT tools, `*_BIOS_ONLY.bat` / `*_FULL.bat`, `WIN11_MCUPDATE_TOGGLE.bat`, and a `bak/` folder with the stock/base image.
+
+---
+
+### 📢 Recent Updates
+
+* **2026-12-11 (Convergence & Fixes)**: Rebuilt all **38 `v5` primary images**, `_DEF` variants, and **7 optional `*_V5` builds** with `A134C001` v5-C (`MSR 0x620` Dynamic Uncore fix), unified 3-site `PpmInitialize` patches + PE CheckSum, and active NVRAM sync across all **45 boards** (`v5` users are advised to re-flash the 8MB BIOS region when convenient; the 7 verified Classic builds need no re-flash if stable).
+* **2026-12-11 (New Boards & Diagnostics)**: Added [HUANANZHI X99-F8D V2.0 Dual-Socket](Huananzhi-X99-F8D-V2.0/README.md) and [KOENAO ZX-99EV3 V2.0](Koenao-X99-EV3-V2.0/README.md), added Windows runtime diagnostic script [`tools/SNOWMOD_DIAG.bat`](tools/SNOWMOD_DIAG.bat), and published the E5 fused TDP / dynamic uncore deep dive.
+* **2026-12-10**: Added [KOENAO ZX-X99D3 V2.0 (`X99D3201`)](Koenao-ZX-X99D3-V2.0-X99D3201/README.md), [KOENAO ZX-X99D3 V2.0](Koenao-ZX-X99D3-V2.0/README.md), and [Angxun X99-A3 V1.2](Angxun-X99-A3-V1.2/README.md).
+* **2026-12-09**: Added [KOENAO X99-EV3 V1.23](Koenao-X99-EV3-V1.23/README.md) and marked [HUANANZHI X99-AD3 V3.0](Huananzhi-X99-AD3-V3.0/README.md) as `✅ Community-tested`.
+* **2026-12-07 – 12-08**: Added `_DEF` stock-defaults variants (CSM Enabled for non-GOP legacy GPUs) across all boards, added 13 new boards, and upgraded `X99-TF V3R` and others to `SnowMod v5`.
+
+> 👉 [View Full Changelog (CHANGELOG_EN.md)](CHANGELOG_EN.md) ｜ [Portal Changelog ↗](https://snow930.github.io/changelog/) ｜ [Convergence Audit Matrix](docs/CONVERGENCE_MATRIX.md)
 
 ---
 
