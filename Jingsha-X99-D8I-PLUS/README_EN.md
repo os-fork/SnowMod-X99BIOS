@@ -79,7 +79,7 @@ This custom BIOS is deeply built on the stock JINGSHA **X99-D8I+** 16 MB firmwar
 
 1. **Stock Base Fully Preserved (IFD / ME / SMBIOS / Hardware Drivers)**
    - The first 8 MB (`0x00000000–0x007FFFFF`, IFD + Intel ME) of `D8IZH.ROM` is byte-for-byte identical to [`bak/Jingsha_X99-D8I-PLUS_orig.rom`](bak/Jingsha_X99-D8I-PLUS_orig.rom) (original filename `劲鲨 X99-d8i+2020原bios.rom`, `$FID = X99-D007`, platform string `Ver: X99-D8I 007` / date `10/17/2020`);
-   - Fully preserves stock `DAF4BF89` SMBIOS Type 2 manufacturer/model (`JINGSHA / X99-D8I`); `SnowModBrandDxe` only updates BIOS Brand/Version (`SnowMod-JSD8I-007`) and Type 2 Version at `ReadyToBoot`.
+   - Fully preserves stock `DAF4BF89` SMBIOS Type 2 manufacturer/model (`JINGSHA / X99-D8I`); `SnowModBrandDxe` only updates BIOS Brand/Version (`SnowMod-JSD8I-V2`) and Type 2 Version at `ReadyToBoot`.
 2. **Chinese–English Reference & Annotation Menus + SimSun 16px Bitmap Font**
    - Fully localized core interactive menus in `AMITSE`, `Setup`, and `Platform`, injecting a **906-glyph** (103 narrow + 803 wide) `SimSun 16px` 1bpp `SimpleFont` bitmap font, verified via `x99_bios_localize.py verify` with **0 missing glyphs, 0 blank glyphs, and 0 glossary blacklist hits**.
 3. **`A134C001` v5 Fully Dynamic Turbo Unlock + 3-Rail Undervolt + PCU CSR RAPL Sync + `PpmInitialize` Decoupling**
@@ -89,6 +89,7 @@ This custom BIOS is deeply built on the stock JINGSHA **X99-D8I+** 16 MB firmwar
    - Stock `PciBus` lacked the ExtCap `0x15` ReBAR branch, so native `PciBus (3C1DE39F)` was transplanted from homologous `Koenao-X99D4M4` and instruction-level relocated to this board's `Setup(0x55)` / `IntelSetup(0x17A4)` / `Above 4G (0x1D)`; `Above 4G Decoding` defaults to `Enabled` and `CSM` to `Disabled`, enabling native ReBAR out of the box (no `ReBarDxe` or `ReBarState.exe`).
 5. **All Hidden OC & `0x0081` Memory Timings Unlocked + `$SPF` Offset Sync**
    - Unlocked `OverClocking Feature (0x03F0)`, `Page Policy (0x007D)`, `Memory Training (0x007E)`, and `XE Ratio Limit (0x0381)`, inserted a 15 B `REF` to expose **`Memory Timings & Voltage Override (0x0081)`**, and verified exact `+15` shifting of **2,028** pointers in `$SPF (FE612B72)`.
+   - **`SnowMod-JSD8I-V2` Fix Note**: Synced `Platform` FormSet package length at `$SPF + 0x755F0` (`204720 → 204735`, `+15`), fixed `A134C001` little-endian `DEPEX`, normalized PAD GUIDs, and aligned `FV_MAIN` `17088572` to 16 bytes.
 6. **Precision Microcode Cleanup (Preserves `0x406F1` & `MPDT`)**
    - Removed 2 copies of `0x000306F2` microcode and compacted forward, retaining `0x000306F0/1`, `0x000406F0`, **E5 v4 `0x000406F1 rev 0x0B000021`** (2017-03-01), and `MPDT`, with `FIT` updated in sync.
 7. **Full 4-Store Default Sync**
@@ -120,10 +121,10 @@ Jingsha-X99-D8I-PLUS/
 
 | File | Size (Bytes) | Description | MD5 | SHA-256 |
 |---|---:|---|---|---|
-| **`D8IZH_8M.bin`** | `8,388,608` | Modded 8MB BIOS-only region (`0x800000–0xFFFFFF`, preferred for Windows `-bios`) | `97b6104444015bf613d0f17ebd42dbd0` | `2952ac5a7220e47a253dac33d7cd0a3eb5993b837c98498e1dfa77ffc79b7128` |
-| **`D8IZH_DEF_8M.bin`** | `8,388,608` | Stock-defaults 8MB BIOS-only region (retains stock defaults for legacy/non-GOP GPUs) | `d85b344aede6f19705687993c54b00b2` | `73e2877cc07a5d58e2284144c2a7377fb5cb0b8102036b1a41b59db8f088fc7c` |
-| **`D8IZH.ROM`** | `16,777,216` | Modded 16MB full image (first 8MB IFD/ME byte-identical to stock) | `2451013c4e1cd6e71cc962922190fe63` | `afcb3d3c3abeb18344f95cc12bcc8c61cf90add1cd8b52b18ca23d68f2804143` |
-| **`D8IZH_DEF.ROM`** | `16,777,216` | Stock-defaults 16MB full image (first 8MB stock IFD/ME, stock defaults for legacy GPUs) | `9a60708f98a8586680814d5278bd859d` | `507f4081611046d5edd7b9f3efe66a15459998354c6a927787f5cf267a186a09` |
+| **`D8IZH_8M.bin`** | `8,388,608` | Modded 8MB BIOS-only region (`0x800000–0xFFFFFF`, preferred for Windows `-bios`) | `eef6edda71637c0366d8c54d2f8afc28` | `b8e96fb9b1cf18ce4d43eca28aee6683eadd9fdeb0100710202536127f438ab1` |
+| **`D8IZH_DEF_8M.bin`** | `8,388,608` | Stock-defaults 8MB BIOS-only region (retains stock defaults for legacy/non-GOP GPUs) | `6221491163fc137ddf37d68c36b7e651` | `458cdefec5178ebd7dc38edbb33c971640ef0c060025e1f996b30de3ec0936a1` |
+| **`D8IZH.ROM`** | `16,777,216` | Modded 16MB full image (first 8MB IFD/ME byte-identical to stock) | `abe929064abc92f49b7b810c51465a5f` | `e6d630ede8b6f25f9c11502784591f051c23a003cce74fd4f59762aa5d89abb2` |
+| **`D8IZH_DEF.ROM`** | `16,777,216` | Stock-defaults 16MB full image (first 8MB stock IFD/ME, stock defaults for legacy GPUs) | `0487e8981a083d8a8e0ad77888d5569c` | `e2b1421f4283b54f94981d2df9cbe2c339c1806e0126e45f2976e86f327a8005` |
 | [`bak/Jingsha_X99-D8I-PLUS_orig.rom`](bak/Jingsha_X99-D8I-PLUS_orig.rom) | `16,777,216` | Stock 16MB base image | `8fbd40849bc15feeccd3418a71c4ccd9` | `a2cefde0e7007df9dd4f9400b68fcb1d023e629aa3af6221e00c1ecf27fb4fa2` |
 
 </details>

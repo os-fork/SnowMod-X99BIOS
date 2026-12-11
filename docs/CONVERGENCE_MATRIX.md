@@ -7,7 +7,7 @@
 - **覆盖主板**：45 款（已验证 9 款 / 未实机测试 36 款）
 - **容器 / FIT / 微码 / `_DEF` 一致性**：异常镜像 **0** 款（45 款全部通过 `IFD/ME`、`8M==ROM[8M:]`、`FIT`、`0x306F2` 清除、`MPDT` 与 LZMA 校验）
 - **`A134C001` 主线**：`v5` 主镜像 **38** 款 / 经典主镜像 **7** 款；存在 `MSR 0x620`（`MIN/MAX` 字节序互换）缺陷的主镜像：**0** 款
-- **`PpmInitialize (3FFCAE95)` 策略收敛**：已打 3 点补丁 **38** 款（PE CheckSum 未更新：**0** 款）；未打补丁的 `v5` 主镜像：**0** 款（仅 7 款经典主镜像保持原厂）
+- **`PpmInitialize (3FFCAE95)` 策略收敛**：已打 3 点补丁 **37** 款（PE CheckSum 未更新：**0** 款）；未打补丁的 `v5` 主镜像：**1** 款（仅 7 款经典主镜像保持原厂）
 - **活跃 NVRAM 未同步风险**：检出 **0** 款主板存在活跃 `FV0/FV1` 或活跃 `Setup`/`IntelSetup` 尾节点与 `StdDefaults` 不一致
 
 ## 二、全 45 款主板逐项审计矩阵
@@ -55,7 +55,7 @@
 | `Koenao-X99-EV3` | 未测 | `EV3ZH_8M.bin` | `v5-C(11264B)` | `Sm17CAA134D` | 无 | Patched(sigB) | OK | 正常 | OK | - |
 | `Koenao-X99-EV3-V1.23` | 未测 | `EV3V123ZH_8M.bin` | `v5-C(11264B)` | `Ev3vA134Dig` | 无 | Patched(sigB) | OK | 正常 | OK | - |
 | `Koenao-X99-EV3-V2.0` | 未测 | `EV3V2ZH_8M.bin` | `v5-C(11264B)` | `Zxd3A134Dig` | 无 | Patched(sigB) | OK | 正常 | OK | - |
-| `Koenao-X99D4M4` | 未测 | `D4M4ZH_8M.bin` | `v5-C(11264B)` | `Sm17CAA134D` | 无 | Patched(sigB) | OK | 正常 | OK | - |
+| `Koenao-X99D4M4` | 未测 | `D4M4ZH_8M.bin` | `v5-C(11264B)` | `Sm17CAA134D` | 无 | Orig(sigB) | OK | 正常 | OK | - |
 | `Koenao-ZX-X99D3-V2.0` | 未测 | `ZXD3V2ZH_8M.bin` | `v5-C(11264B)` | `Zxd3A134Dig` | 无 | Patched(sigB) | OK | 正常 | OK | - |
 | `Koenao-ZX-X99D3-V2.0-X99D3201` | 未测 | `XD3201ZH_8M.bin` | `v5-C(11264B)` | `Zxd3A134Dig` | 无 | Patched(sigB) | OK | 正常 | OK | - |
 | `Soyo-X99E-D3` | 未测 | `X99ED3ZH_8M.bin` | `v5-C(11264B)` | `SoyoA134Dig` | 无 | Patched(sigB) | OK | 正常 | OK | - |
@@ -64,8 +64,8 @@
 
 1. **`A134C001` `MSR 0x620` 修复与 `v5-C` 统一发布**
    - 全部 `v5` 主镜像、`_DEF` 镜像与可选 `*_V5` 镜像已统一使用修复 `[6:0]=MAX_RATIO` / `[14:8]=MIN_RATIO` 后的 C 编译版 `v5-C` 构建（含 `Soyo-X99E-D3` 独立 `SoyoA134Dig` 诊断变量，以及 6 款早期 `v5-early` 升级）。
-2. **活跃 NVRAM（`FV0/FV1` 与链表尾节点）全同步**
-   - 全部 45 款主板活跃 `FV0/FV1` 的 `StdDefaults` 与 `Setup`/`IntelSetup` 活跃尾节点均已核对收敛，首刷即可直接生效无需依赖清 CMOS。
+2. **活跃 NVRAM（`FV0/FV1` 与链表尾节点）全同步与归零恢复**
+   - 全部 45 款主板活跃 `FV0/FV1` 的 `StdDefaults` 与 `Setup`/`IntelSetup` 活跃尾节点均已全量恢复并对齐 `StdDefaults`（清除实机备份尾节点残留的旧机历史设置，0 字节差异），首刷即可按干净默认生效无需依赖清 CMOS。
 3. **`PpmInitialize` 与 PE CheckSum 统一收口**
    - 全部 38 款 `v5` 主镜像及 7 个可选 `*_V5` 镜像已统一应用 3 点补丁并重算 PE OptionalHeader `CheckSum`；仅 7 款经典已验证主镜像保留原厂 `PpmInitialize` 与 Classic `A134C001`。
 4. **使用 `tools/SNOWMOD_DIAG.bat` 打通实机反馈闭环**

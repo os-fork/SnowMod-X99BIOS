@@ -133,10 +133,10 @@ Huananzhi-X99-CD4-GAMING/
 
 | File | Size (Bytes) | Description | MD5 | SHA-256 |
 |---|---:|---|---|---|
-| **`CD4ZH_8M.bin`** | `8,388,608` | Modded 8MB BIOS-only region (`0x800000–0xFFFFFF`, preferred for Windows `-bios`) | `f93c05eb7623b89b84c2223790d44ee4` | `ba73b08494f88c84a57f789f6c1c8c4d612fb978654303ba3897c40d27cd49d9` |
-| **`CD4ZH_DEF_8M.bin`** | `8,388,608` | Stock-defaults 8MB BIOS-only region (retains stock defaults for legacy/non-GOP GPUs) | `f0bf72b9ff14a2fa0547e117a92f8851` | `fb1df003ef8b2db44a5d8cca3ee200c52e8a8e1709d9c3bbb29773a6d47418ae` |
-| **`CD4ZH.ROM`** | `16,777,216` | Modded 16MB full image (first 8MB IFD/ME byte-identical to stock) | `15560a1f2538985fd1be11f0b19f8ba4` | `f901d6142a6ac6602d8a75315b20a178081a8477c6d6beeb831e2a9d6afde7f4` |
-| **`CD4ZH_DEF.ROM`** | `16,777,216` | Stock-defaults 16MB full image (first 8MB stock IFD/ME, stock defaults for legacy GPUs) | `c54ad8ce9e36810a758ac902fac44908` | `0450768a1f1862e9f9678f80568949a8bd576047bbe26dc90395b1ddb9ebccd1` |
+| **`CD4ZH_8M.bin`** | `8,388,608` | Modded 8MB BIOS-only region (`0x800000–0xFFFFFF`, preferred for Windows `-bios`) | `3630e03fbbfeb8cc3987e047251b8e06` | `ae2c08d16291caa9702d89233cd7a34f5933a922a164337ab90bbfee543b0740` |
+| **`CD4ZH_DEF_8M.bin`** | `8,388,608` | Stock-defaults 8MB BIOS-only region (retains stock defaults for legacy/non-GOP GPUs) | `0e39efc6a15f34806a65502275b97a85` | `d999b484527d7746bae2319f18f5d7027e021d66c13b36313bae32f8b4ed539c` |
+| **`CD4ZH.ROM`** | `16,777,216` | Modded 16MB full image (first 8MB IFD/ME byte-identical to stock) | `533846abdeed7e31b34941fbec94b0ba` | `14d10701b973cb89b2d5efac2f99a1f720d425ca2dcaeeabdcc4cce884a280dd` |
+| **`CD4ZH_DEF.ROM`** | `16,777,216` | Stock-defaults 16MB full image (first 8MB stock IFD/ME, stock defaults for legacy GPUs) | `a7834ad918d032b58c32b9e7cb21fda7` | `19861ad0493699d92e35dcbb7ed91b20d8d7284a1f6afcfc7588d366e6493e62` |
 | [`bak/X9CD4002.bin`](bak/X9CD4002.bin) | `16,777,216` | Stock 16MB base image (`X9CD4002`, 2025-02-12) | `c43835925809543ee5ad0c710faf2d18` | `cc3787f7e7c5dd216dd4240abf20f42bb9e4e6860da5e4b7d6a8a14e3c8723eb` |
 
 </details>

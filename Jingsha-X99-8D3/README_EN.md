@@ -79,7 +79,7 @@ This custom BIOS is deeply built on the stock JINGSHA **X99-8D3 Dual-Socket** 16
 
 1. **Stock Base Fully Preserved (IFD / ME / SMBIOS / Hardware Drivers)**
    - The first 8 MB (`0x00000000–0x007FFFFF`, IFD + Intel ME) of `JS8D3ZH.ROM` is byte-for-byte identical to [`bak/X99-8D3.rom`](bak/X99-8D3.rom) (`$FID = KLX99017`, BIOS date `09/10/2019`);
-   - Fully preserves stock `DAF4BF89` SMBIOS Type 2 manufacturer/model (`X99-D3`); `SnowModBrandDxe` only updates BIOS Brand/Version (`SnowMod-JS8D3-017`) and Type 2 Version (`1.0 / SnowMod-JS8D3-017`) at `ReadyToBoot`.
+   - Fully preserves stock `DAF4BF89` SMBIOS Type 2 manufacturer/model (`X99-D3`); `SnowModBrandDxe` only updates BIOS Brand/Version (`SnowMod-JS8D3-V2`) and Type 2 Version (`1.0 / SnowMod-JS8D3-V2`) at `ReadyToBoot`.
 2. **Chinese–English Reference & Annotation Menus + SimSun 16px Bitmap Font**
    - Fully localized core interactive menus in `AMITSE`, `Setup`, and `Platform`, injecting a **909-glyph** (103 narrow + 806 wide) `SimSun 16px` 1bpp `SimpleFont` bitmap font, verified via `x99_bios_localize.py verify` with **0 missing glyphs, 0 blank glyphs, and 0 glossary blacklist hits**.
 3. **Dual-Socket Dynamic Turbo Unlock + Socket 1 Companion Driver + Dual-Socket PCU CSR Sync (`A134C001` v5 + [`src/Js8d3MpAll.efi`](src/Js8d3MpAll.efi))**
@@ -89,6 +89,7 @@ This custom BIOS is deeply built on the stock JINGSHA **X99-8D3 Dual-Socket** 16
    - Stock `PciBus` lacked the ExtCap `0x15` ReBAR branch, so native `PciBus (3C1DE39F)` was transplanted from homologous `Koenao-X99D4M4` and relocated for `Setup(0x70)` / `IntelSetup(0x17CB)` / `Above 4G & ReBAR (0x39)`; `Above 4G Decoding` defaults to `Enabled` and `CSM` to `Disabled` in BIOS, enabling native ReBAR out of the box (no `ReBarDxe` or `ReBarState.exe`).
 5. **All Hidden OC & `0x0081` Memory Timings Unlocked + `$SPF` Offset Sync**
    - Unlocked `OverClocking Feature (0x03F0)`, `Page Policy (0x007D)`, `Memory Training (0x007E)`, and `XE Ratio Limit (0x0381)`, inserted a 15 B `REF` to expose **`Memory Timings & Voltage Override (0x0081)`**, and verified exact `+15` shifting of **2,110** pointers in `$SPF (FE612B72)`.
+   - **`SnowMod-JS8D3-V2` Fix Note**: Synced `Platform` FormSet package length at `$SPF + 0x78318` (`206924 → 206939`, `+15`), fixed `A134C001` little-endian `DEPEX`, synced active NVRAM tails, and aligned `FV_MAIN` `17088572` to 16 bytes.
 6. **Precision Microcode Cleanup (Preserves `0x406F1` & `MPDT`)**
    - Removed 2 copies of `0x000306F2` microcode and compacted forward, retaining `0x000306F0/1`, `0x000406F0`, **E5 v4 `0x000406F1 rev 0x0B000021`** (2017-03-01), and `MPDT`, with `FIT` updated in sync.
 7. **Full 4-Store Default Sync**
@@ -121,10 +122,10 @@ Jingsha-X99-8D3/
 
 | File | Size (Bytes) | Description | MD5 | SHA-256 |
 |---|---:|---|---|---|
-| **`JS8D3ZH_8M.bin`** | `8,388,608` | Modded 8MB BIOS-only region (`0x800000–0xFFFFFF`, preferred for Windows `-bios`) | `5005f1fbed25f6156ba2077a5a17a5b0` | `237dca27de7196f28d75c164e9a811177729ec53e771eac96c0931067fd0518c` |
-| **`JS8D3ZH_DEF_8M.bin`** | `8,388,608` | Stock-defaults 8MB BIOS-only region (retains stock defaults for legacy/non-GOP GPUs) | `c3397acc0d5134cf590e66ef94872726` | `eca9d9bed8ff36b199a93c07879862df68ba575348fac5da7cbad8f00271bc8e` |
-| **`JS8D3ZH.ROM`** | `16,777,216` | Modded 16MB full image (first 8MB IFD/ME byte-identical to stock) | `f6f3285b84ab298955e4c78be6d50ced` | `0665739a4a5c3f3e75615fc086346c8103a16e7835aa5dfc8f47d06c3aed41a2` |
-| **`JS8D3ZH_DEF.ROM`** | `16,777,216` | Stock-defaults 16MB full image (first 8MB stock IFD/ME, stock defaults for legacy GPUs) | `7e055e69d6dd2eabf138f0ae03676377` | `7971dd12321a3122ccaaef89ae2c09c3ef28310d92065f0d825d6bff725659ca` |
+| **`JS8D3ZH_8M.bin`** | `8,388,608` | Modded 8MB BIOS-only region (`0x800000–0xFFFFFF`, preferred for Windows `-bios`) | `35486d58f6b0cce5499d05dd512e2eb8` | `47c103b47208a23a4ca3530bf988f9a2c16967fb86e3671036e0016ca5b99141` |
+| **`JS8D3ZH_DEF_8M.bin`** | `8,388,608` | Stock-defaults 8MB BIOS-only region (retains stock defaults for legacy/non-GOP GPUs) | `7ace95e2bef92ddf2841ed8824815812` | `3eb9157e2a7060175be399eecbd6ff75a740c36238c2a9238d3a49887ae2762a` |
+| **`JS8D3ZH.ROM`** | `16,777,216` | Modded 16MB full image (first 8MB IFD/ME byte-identical to stock) | `6ebe51c336ea401718545bf6af793029` | `30f2dc38dc5412c00ae92a739675117b526241adeae30603bdfe919aa9af0bb8` |
+| **`JS8D3ZH_DEF.ROM`** | `16,777,216` | Stock-defaults 16MB full image (first 8MB stock IFD/ME, stock defaults for legacy GPUs) | `4149d56d300e9567d86357d56b7e9426` | `c33f85842a82636fe5ef92840cb5566a177a0eb894fec69bdcc268e974deaebb` |
 | [`bak/X99-8D3.rom`](bak/X99-8D3.rom) | `16,777,216` | Stock 16MB base image | `dd29d32cffb7727fe6d673cacd638e4b` | `21458135c0be8a4b323fde563d9dfc6cb477dbb05c77fe9447883e2d8a943dee` |
 | [`src/A134C001.efi`](src/A134C001.efi) | `11,264` | Socket 0 main driver (`A134C001` v5 + PCU CSR) | `d758ad4b355d40e4285c7ae0591e3f0a` | `f30525de523cdf9a0b6c4887aa1ba3ab52a3fe6bd86d4bfe54a13877ea04ff03` |
 | [`src/Js8d3MpAll.efi`](src/Js8d3MpAll.efi) | `7,680` | Dual-socket Socket 1 companion driver (AP MSR + BSP CSR) | `e76ddffd2fdec082454768c83646b407` | `dee5a65ece3f1d7984f3f58e59b950db2f2094e9b8d00c05162d146e624cbeef` |

@@ -34,8 +34,11 @@ GUID_MPALL = "425CA10D-E3B7-0A4F-9C3D-5E7A1B2C4D6E"
 GUID_BRAND = "5A90D301-99B1-4C53-A100-536E6F774D6F"
 GUID_PPM = "3FFCAE95-23CF-4967-94F5-16352F68E43B"
 GUID_PCIBUS = "3C1DE39F-D207-408A-AACC-731CFB7F1DD7"
+GUID_SPF = "FE612B72-203C-47B1-8560-A66D946EB371"
+GUID_PLAT = "ABBCE13D-E25A-4D9F-A1F9-2F7710786892"
+FORMSET_PLAT_LE = uuid.UUID("EC87D643-EBA4-4BB5-A1E5-3F3E36B20DA9").bytes_le
 
-EXCLUDED_DIRS = {".git", ".github", "assets", "common", "docs", "tools", "x99-bios--skills"}
+EXCLUDED_DIRS = {".git", ".github", "assets", "common", "docs", "tools", "x99-bios--skills", "Huananzhi-X99-TF-V3.0"}
 
 
 def fmt_guid(b: bytes) -> str:
@@ -141,6 +144,14 @@ def extract_modules(buf8: bytes) -> tuple[dict[str, dict], list[str]]:
         if not fv_header_checksum_ok(buf8, fv_s, fv_hl):
             errors.append(f"FV checksum != 0 @ 0x{fv_s:06X}")
         fv_sub = buf8[fv_s : fv_s + fv_l]
+        ext_off = struct.unpack_from("<H", fv_sub, 0x34)[0]
+        if ext_off:
+            if ext_off < fv_hl or ext_off + 20 > fv_l:
+                errors.append(f"Invalid FvExtHeader off=0x{ext_off:X} @ 0x{fv_s:06X}")
+            else:
+                ext_sz = struct.unpack_from("<I", fv_sub, ext_off + 16)[0]
+                if ext_sz < 20 or ext_off + ext_sz > fv_l:
+                    errors.append(f"Corrupt FvExtHeader size=0x{ext_sz:X} @ 0x{fv_s:06X}")
         # Validate raw FFS integrity: PAD GUIDs and FFS data alignment
         f_pos = fv_hl
         while f_pos + 24 <= fv_l:
@@ -415,17 +426,91 @@ class BoardAudit:
     opt_v5: str = "-"
 
 
+def _plat_formset_len(pe: bytes | None) -> int | None:
+    if not pe:
+        return None
+    for i in range(len(pe) - 22):
+        if pe[i + 3] == 0x02 and pe[i + 4] == 0x0E and pe[i + 6 : i + 22] == FORMSET_PLAT_LE:
+            return struct.unpack_from("<I", pe, i)[0] & 0xFFFFFF
+    return None
+
+
+def check_spf_integrity(bak8: bytes, mod8: bytes, baks: dict[str, dict], mods: dict[str, dict]) -> list[str]:
+    errs: list[str] = []
+
+    def _inspect_spf(buf8: bytes):
+        for fv_s, fv_l, fv_hl, _ in parse_fvs(buf8):
+            fv_sub = buf8[fv_s : fv_s + fv_l]
+            for _, fguid, _, fbody in iter_ffs(fv_sub, fv_hl):
+                if fmt_guid(fguid) == GUID_SPF:
+                    secs = parse_sections(fbody)
+                    lz = next((d for t, d in secs if t == 0x02 and len(d) >= 20 and d[:16] == GUID_LZMA), None)
+                    raw18 = next((d for t, d in secs if t == 0x18), None)
+                    inner_secs = None
+                    exp_len = None
+                    if lz:
+                        attr = struct.unpack_from("<H", lz, 18)[0]
+                        if (attr & 0x01) == 0:
+                            errs.append("$SPF LZMA missing PROCESSING_REQUIRED attr")
+                        doff = struct.unpack_from("<H", lz, 16)[0]
+                        pl = lz[doff - 4 :]
+                        exp_len = struct.unpack_from("<Q", pl, 5)[0]
+                        if exp_len in (0, 0xFFFFFFFFFFFFFFFF):
+                            errs.append(f"$SPF LZMA invalid exp_len=0x{exp_len:X}")
+                        try:
+                            dec = lzma_decompress_efi(pl)
+                            if exp_len not in (0, 0xFFFFFFFFFFFFFFFF) and len(dec) != exp_len:
+                                errs.append(f"$SPF LZMA len mismatch {len(dec)} != {exp_len}")
+                            inner_secs = parse_sections(dec)
+                            raw18 = next((d for t, d in inner_secs if t == 0x18), None)
+                        except Exception as exc:
+                            errs.append(f"$SPF LZMA decompress failed: {exc}")
+                    return raw18, inner_secs, secs
+        return None, None, None
+
+    b_raw18, b_in, _ = _inspect_spf(bak8)
+    m_raw18, m_in, _ = _inspect_spf(mod8)
+    if b_raw18 is None and m_raw18 is None:
+        return errs
+    if m_raw18 is None or m_raw18[16:20] != b"$SPF":
+        errs.append("$SPF missing 0x18 FreeformSubtypeGuid section or $SPF signature")
+        return errs
+    if b_in is not None and m_in is not None:
+        b_types = [t for t, _ in b_in if isinstance(t, int)]
+        m_types = [t for t, _ in m_in if isinstance(t, int)]
+        if b_types != m_types:
+            errs.append(f"$SPF inner section layout mismatch: {m_types} != bak {b_types}")
+
+    b_plen = _plat_formset_len(baks.get(GUID_PLAT, {}).get("pe"))
+    m_plen = _plat_formset_len(mods.get(GUID_PLAT, {}).get("pe"))
+    if b_plen and m_plen and b_plen != m_plen:
+        b_spf = b_raw18[16:]
+        m_spf = m_raw18[16:]
+        sig = b"\x01\x00\x00\x00" + struct.pack("<I", b_plen) + b"\x02\x00\x00\x00\x19\x00\x00\x00\x68\x00\x00\x00"
+        idx = b_spf.find(sig)
+        if idx != -1:
+            cur = struct.unpack_from("<I", m_spf, idx + 4)[0]
+            if cur != m_plen:
+                errs.append(f"$SPF Platform FormSet len @+0x{idx + 4 + 16:X} stale ({cur} != {m_plen})")
+    return errs
+
+
 def find_primary_8m(bdir: pathlib.Path) -> pathlib.Path:
     cands = [
         p
         for p in sorted(bdir.glob("*_8M.bin"))
-        if "_DEF_" not in p.name and "_V5_" not in p.name and "_NATIVE" not in p.name
+        if not p.name.upper().startswith("BACKUP_")
+        and "_DEF_" not in p.name
+        and "_V5_" not in p.name
+        and "_NATIVE" not in p.name
     ]
     if not cands:
         cands = [
             p
             for p in sorted(bdir.glob("*_8M.bin"))
-            if "_DEF_" not in p.name and "_V5_" not in p.name
+            if not p.name.upper().startswith("BACKUP_")
+            and "_DEF_" not in p.name
+            and "_V5_" not in p.name
         ]
     return cands[0]
 
@@ -466,6 +551,7 @@ def audit_board(bdir: pathlib.Path) -> BoardAudit:
     mods, mod_errs = extract_modules(mod8)
     baks, _ = extract_modules(bak8)
     errs.extend(mod_errs)
+    errs.extend(check_spf_integrity(bak8, mod8, baks, mods))
 
     a134 = analyze_a134(mods[GUID_A134]["pe"])
     depex = mods[GUID_A134].get("depex") or b""
@@ -481,6 +567,10 @@ def audit_board(bdir: pathlib.Path) -> BoardAudit:
     if def_8m_path.exists():
         def8 = def_8m_path.read_bytes()
         dmods, derrs = extract_modules(def8)
+        derrs.extend(check_spf_integrity(bak8, def8, baks, dmods))
+        d_dep = dmods[GUID_A134].get("depex") or b""
+        if len(d_dep) >= 18 and d_dep[1:17] != bad_g1:
+            derrs.append("A134_DEPEX")
         if derrs:
             def_parity = f"ERR({len(derrs)})"
         else:
@@ -499,13 +589,18 @@ def audit_board(bdir: pathlib.Path) -> BoardAudit:
     if v5_list:
         v5_parts = []
         for vp8 in v5_list:
-            vmods, verrs = extract_modules(vp8.read_bytes())
+            v8 = vp8.read_bytes()
+            vmods, verrs = extract_modules(v8)
+            verrs.extend(check_spf_integrity(bak8, v8, baks, vmods))
+            v_dep = vmods[GUID_A134].get("depex") or b""
+            if len(v_dep) >= 18 and v_dep[1:17] != bad_g1:
+                verrs.append("A134_DEPEX")
             if verrs:
                 v5_parts.append(f"{vp8.name}:ERR({len(verrs)})")
             else:
                 va = analyze_a134(vmods[GUID_A134]["pe"])
                 vp = analyze_ppm(baks[GUID_PPM]["pe"], vmods[GUID_PPM]["pe"])
-                v5_nv = audit_nvram(bak8, vp8.read_bytes())
+                v5_nv = audit_nvram(bak8, v8)
                 cs = "OK" if vp["csum_ok"] else "BAD"
                 nv_s = "OK" if not v5_nv["issues"] else "NVRAM_ERR"
                 v5_parts.append(

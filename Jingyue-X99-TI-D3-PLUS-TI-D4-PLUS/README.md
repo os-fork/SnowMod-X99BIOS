@@ -100,6 +100,7 @@
 4. **解锁全部隐藏超频与内存时序菜单（`Platform` IFR）**
    - 解除 Xeon E5 处理器下对 **`超频功能总开关` (`OverClocking Feature`, `0x03F0`)**、**`页面策略` (`Page Policy`, `0x007D`)**、**`内存训练` (`Memory Training`, `0x007E`)** 及 **`至尊版 (XE) 倍频限制` (`XE Ratio Limit`, `0x0381`)** 的 `SUPPRESS_IF` 隐藏限制；
    - 在 `内存配置` (`0x0004`) 内直接插入 **`内存时序与电压手动调节` (`Memory Timings & Voltage Override`, `0x0081`)** 入口，可直接调节命令率 (`1N/2N/3N`)、主时序 (`tCL/tRCD/tRP/tRAS`)、副时序与内存电压，并同步将 `$SPF` (`fe612b72`) 内全部 `2,111` 处后移的 `Platform` IFR 偏移精确平移 `+15` 字节。
+   - **`SnowMod-TID3-V2` 修复记录**：同步修复 `$SPF + 0x76E90` 处 `Platform` FormSet 包长度（`207012 → 207027`，`+15`）及精准 LZMA 解压长度（`_V5` 同步修复 `A134C001` DEPEX 与 PAD GUID）。
 5. **精准微码清理（兼容 E5 v3 鸡血与 E5 v4 直插）**
    - 从 `FV[2]` 微码区 `17088572`（`0xEA1BA8`）与 `FIT[5]`（`0xD90050`）中仅移除 Haswell-EP **`0x000306F2 rev 0x43`** 微码，完整保留末尾 `MPDT` 结构、`0x000306F0`、`0x000306F1`、`0x000406F0` 与 **`0x000406F1 rev 0x0B000036`（Broadwell-EP E5 v4 正式版）**。
 6. **官方原生 Resizable BAR 开箱即用（免 `ReBarDxe` 与 `ReBarState.exe`）**
@@ -135,12 +136,12 @@ Jingyue-X99-TI-D3-PLUS/
 
 | 文件 | 大小 (Bytes) | 说明 | MD5 | SHA-256 |
 |---|---:|---|---|---|
-| **`TID3ZH_8M.bin`** | `8,388,608` | 魔改 8MB 纯 BIOS 区（`0x800000–0xFFFFFF`，Windows 下 `-bios` 首选） | `831f2a780cb99450dc546f1089b6405a` | `dcacd8aebb255107d601d72323c230f3169868cb42a2fe57dc6d9f8b3788c630` |
-| **`TID3ZH_DEF_8M.bin`** | `8,388,608` | 原版默认版 8MB 纯 BIOS 区（保持原厂默认设置，老显卡/无 GOP 兼容） | `54788f54ed9ed1ff65f3205490289252` | `5a18d564fc69dc4f266664f80c2cbd2bca9cf2009d2bc0c25e0ec1fb63a7332b` |
-| **`TID3ZH.ROM`** | `16,777,216` | 魔改 16MB 完整镜像（前 8MB IFD/ME 与原厂逐字节一致） | `6e46d42649d6e13d85e4ada447333b56` | `b29946ce857e90baff47f6ee0b780343e8364e3bb7989f2c97483ad7446ac927` |
-| **`TID3ZH_DEF.ROM`** | `16,777,216` | 原版默认版 16MB 完整镜像（前 8MB 原厂 IFD/ME，保持原厂默认设置，老显卡兼容） | `311de8b916c2d85db0ec44490ba382ae` | `fa4aae12cd698b7028b0e1bfa2c6e4c10833baeb8e8746c9ec8df74301ddeeba` |
-| **`TID3ZH_V5_8M.bin`** | `8,388,608` | **可选 `v5` 试验版（⚠️ 暂未实机测试）**：升级 `A134C001` v5（IA/CLR/SA 三路 `5–110 mV` + PCU CSR） | `f4abe48a8e58104d7dce6d60b3dde0f1` | `4d1b246f936963bae95eb9b1a18f6e3dbab6e2dfa2892d0d6b039c978aa1aba1` |
-| **`TID3ZH_V5.ROM`** | `16,777,216` | **可选 `v5` 试验版（⚠️ 暂未实机测试）**：16MB 完整镜像（同上，前 8MB 原厂 IFD/ME） | `6a30b4b706a10a8b980956240dee4641` | `e6a997a8ed250f53ea24c33ce9c30c7d86ad3c7b4b48a10b8a89403c1a7a5c31` |
+| **`TID3ZH_8M.bin`** | `8,388,608` | 魔改 8MB 纯 BIOS 区（`0x800000–0xFFFFFF`，Windows 下 `-bios` 首选） | `f7686f84a246ec64e36556a4fefb970c` | `3f786fc5de57f39aedb218e5289087e14964e663d5e76695cd0089a023c3afc0` |
+| **`TID3ZH_DEF_8M.bin`** | `8,388,608` | 原版默认版 8MB 纯 BIOS 区（保持原厂默认设置，老显卡/无 GOP 兼容） | `aab2afbf4120d26066c6fdf21f7005b7` | `9ddf6e9b7680c700cd0790b60a5920d8b8a482739b4e1878102f286fe0591da4` |
+| **`TID3ZH.ROM`** | `16,777,216` | 魔改 16MB 完整镜像（前 8MB IFD/ME 与原厂逐字节一致） | `386ee3e09e79e72d8a2fa6dee5ef0681` | `e7be282a830e3023b7e543379944899d1abe75c8b72722de5013be32fe2fe7e4` |
+| **`TID3ZH_DEF.ROM`** | `16,777,216` | 原版默认版 16MB 完整镜像（前 8MB 原厂 IFD/ME，保持原厂默认设置，老显卡兼容） | `f95423cd6e6be147e8fbf410ab72c0c9` | `5741ec8a60611d8fbe8f4be98480f7877f75d07b47fa12f9c28bced286855ca2` |
+| **`TID3ZH_V5_8M.bin`** | `8,388,608` | **可选 `v5` 试验版（⚠️ 暂未实机测试）**：升级 `A134C001` v5（IA/CLR/SA 三路 `5–110 mV` + PCU CSR） | `ca94e05c4487ba37e0ce3ecbe0a169e1` | `f1a78adf4cd4914873aebdfb71e45c73f6a05a5a14acdbd99531d7b0aef1ffd1` |
+| **`TID3ZH_V5.ROM`** | `16,777,216` | **可选 `v5` 试验版（⚠️ 暂未实机测试）**：16MB 完整镜像（同上，前 8MB 原厂 IFD/ME） | `f91cd147aee325b0d254f2adf002a976` | `f0928c6b0ef80c025c4a90d63b81da39bbc1d613bf5de25979a4d28c79a3c43f` |
 | [`bak/J99TI302.bin`](bak/J99TI302.bin) | `16,777,216` | 官方原厂 16MB 底包（`J99TI302`，2025-08-14） | `f6fe5d276a0d533bc4494b1c265683aa` | `ca3b97a78a903281a332311357864b1a2facd35bdb4649c156fcb9ea3e526a20` |
 
 </details>

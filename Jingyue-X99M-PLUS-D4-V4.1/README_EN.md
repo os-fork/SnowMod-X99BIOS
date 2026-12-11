@@ -94,7 +94,7 @@ Deeply customized from the non-turbo-unlocked stock base image `JGINYUE_X99M.bin
 1. **Stock Base & `SnowMod-X99BIOS` Branding (IFD / ME / SMBIOS)**
    * The lower 8MB (`0x00000000–0x007FFFFF`, IFD + Intel ME) of both `MD4V41ZH.ROM` and `MD4V41ZH_DEF.ROM` is byte-for-byte identical to [`bak/JGINYUE_X99M.bin`](bak/JGINYUE_X99M.bin);
    * `AMITSE.efi` top/bottom banners updated to `SnowMod-X99BIOS` (preserving `%04x` / `%x.%02x.%04x` format specifiers with recalculated PE CheckSum), preserving the stock boot Splash Logo (`7BB28B99`);
-   * `SnowModBrandDxe` (`5A90D301`, `4,184 B`) updates Type 0 (`SnowMod-MD4V41-V10` / `12/08/2026`), Type 1, Type 2 Version (`V4.1 / SnowMod-V10`), and the first Type 11 OEM string at `ReadyToBoot`, **strictly preserving Type 2 stock board manufacturer and product name**.
+   * `SnowModBrandDxe` (`5A90D301`, `4,184 B`) updates Type 0 (`SnowMod-MD4V41-V11` / `12/11/2026`), Type 1, Type 2 Version (`V4.1 / SnowMod-V11`), and the first Type 11 OEM string at `ReadyToBoot`, **strictly preserving Type 2 stock board manufacturer and product name**.
 2. **Chinese–English Reference & Annotation Menu + SimSun 16px Bitmap Font**
    * Fully localized `AMITSE`, `Setup`, and `Platform` modules while keeping the `x-UEFI-AMI` language pack byte-for-byte intact; the first line of the right-pane help retains `[Original English Name]` with `[本固件]` practical notes;
    * Built a **910-glyph** (103 narrow + 807 wide glyphs) `SimSun 16px` 1bpp `SimpleFont` bitmap font from scratch, verified via `x99_bios_localize.py verify` with **0 missing glyphs, 0 blank glyphs, 0 glossary blacklist hits, and 100% format-specifier match**.
@@ -104,6 +104,7 @@ Deeply customized from the non-turbo-unlocked stock base image `JGINYUE_X99M.bin
 4. **Hidden OC & Memory Timings Menu Unlock (`$SPF` `+15` Exact Shift)**
    * Removed `SUPPRESS_IF` restrictions under Xeon E5 for `OverClocking Feature (0x03F0)`, `Page Policy (0x007D)`, `Memory Training (0x007E)`, and `XE Ratio Limit (0x0381)`;
    * Inserted a 15-byte `EFI_IFR_REF` (`0x0081 Memory Timings & Voltage Override`) entry inside `Memory Configuration (0x0004)` and shifted all **`2,110`** `Platform` IFR offsets (`>= 0x22214`) inside `$SPF (FE612B72)` by exactly `+15` bytes.
+   * **`SnowMod-MD4V41-V11` Fix Note**: Synced `Platform` FormSet package length at `$SPF + 0x7AB98` (`207019 → 207034`, `+15`), fixed `A134C001` little-endian `DEPEX`, normalized PAD GUIDs, and aligned `FV_MAIN` `17088572` to 16 bytes.
 5. **Precision Microcode Cleanup (E5 v3 Turbo Unlock & E5 v4 Drop-In Compatible, `MPDT` Preserved)**
    * Removed only Haswell-EP `0x000306F2 rev 0x3D` from `FV[2]` `17088572`, compacted upward preserving `0x0306F1 (0x80000013)`, `0x0406F0 (0x00000014)`, and **E5 v4 `0x0406F1 rev 0x0B000038`**, while keeping the trailing `MPDT` and all non-microcode `FIT` entries intact (preserving the stock convention `FIT[0].C_V = 0`).
 6. **Transplanted Sibling Native `PciBus` Resizable BAR Engine (Path B: Linked to `大于 4G 地址解码` / `Above 4G Decoding`)**
@@ -136,10 +137,10 @@ Jingyue-X99M-PLUS-D4-V4.1/
 
 | File | Size (Bytes) | Description | MD5 | SHA-256 |
 |---|---:|---|---|---|
-| **`MD4V41ZH_8M.bin`** | `8,388,608` | Modded 8MB pure BIOS region (`0x800000–0xFFFFFF`, primary for Windows `-bios`) | `1fa619230e9be9280440668316b67e23` | `9b5ebc67d4ec75f0721f8841f53d4a16b968a07da73c276b568c61b960acbb2a` |
-| **`MD4V41ZH_DEF_8M.bin`** | `8,388,608` | Stock-default 8MB pure BIOS region (stock defaults kept, legacy/non-GOP GPU compatible) | `411d4c4e49b0c19f00223bdf42f6d46a` | `2b9595250db0ce76301e7674f5c862a3fe0624b6db4d6053695c7fd03b7778a2` |
-| **`MD4V41ZH.ROM`** | `16,777,216` | Modded 16MB full image (lower 8MB IFD/ME byte-for-byte identical to stock) | `fe93078caa55eaa8b776ba2d8ed58d52` | `e20b12af841d75afa3b59f326f87da8dc3da1b22c3e40f8f3fb823882b62a363` |
-| **`MD4V41ZH_DEF.ROM`** | `16,777,216` | Stock-default 16MB full image (lower 8MB stock IFD/ME, stock defaults kept, legacy GPU compatible) | `441d4e1bca0a1c19593c93b0c0fe7127` | `4db5e03e819e66edc6b146e2b3d3afd4d7910bf6888478746df344f8dfa2cce6` |
+| **`MD4V41ZH_8M.bin`** | `8,388,608` | Modded 8MB pure BIOS region (`0x800000–0xFFFFFF`, primary for Windows `-bios`) | `fdefcb3fb4345ab39133e8a362bdf0f0` | `e9524f498d39ec0be4c2945a8fced2e7a6595251809bddac9e31089f10de9953` |
+| **`MD4V41ZH_DEF_8M.bin`** | `8,388,608` | Stock-default 8MB pure BIOS region (stock defaults kept, legacy/non-GOP GPU compatible) | `e8c66ebca323687fedb04af0b1376b07` | `3dee3c5ce08e463ef445be55bb7eda05d30a5499e6e0da87a7798791ebb6c650` |
+| **`MD4V41ZH.ROM`** | `16,777,216` | Modded 16MB full image (lower 8MB IFD/ME byte-for-byte identical to stock) | `3d76f1ff19248a03449b3ae1f46dafdc` | `3295ce7dbd239e0e32d4ce571c89dcc404543f95d75e721c2faabf7fc601f84c` |
+| **`MD4V41ZH_DEF.ROM`** | `16,777,216` | Stock-default 16MB full image (lower 8MB stock IFD/ME, stock defaults kept, legacy GPU compatible) | `2f832361f164e3e28b8aefabae99ac06` | `937535f3f77dcd50b57d67d1b4876a6c11cc1a04e49c32b8eaaa9d9825a9d97d` |
 | [`bak/JGINYUE_X99M.bin`](bak/JGINYUE_X99M.bin) | `16,777,216` | Stock 16MB base image (`X9MP2009`, 2022-06-15) | `1f7e630b4ffb5c9d8c18561857261495` | `30c2072cd3be9c2aa9fd2fad1d81d6f3c8c6f6620e157731a52d4d5ce08950f9` |
 
 </details>

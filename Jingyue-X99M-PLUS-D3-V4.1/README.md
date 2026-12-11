@@ -98,6 +98,7 @@
 4. **解锁全部隐藏超频与内存时序菜单（`Platform` IFR）**
    - 解除 Xeon E5 处理器下对 **`超频功能总开关` (`OverClocking Feature`, `0x03F0`)**、**`页面策略` (`Page Policy`, `0x007D`)**、**`内存训练` (`Memory Training`, `0x007E`)** 及 **`至尊版 (XE) 倍频限制` (`XE Ratio Limit`, `0x0381`)** 的 `SUPPRESS_IF` 隐藏限制；
    - 在 `内存配置` (`0x0004`) 内直接插入 **`内存时序与电压手动调节` (`Memory Timings & Voltage Override`, `0x0081`)** 入口，可直接调节命令率 (`1N/2N/3N`)、主时序 (`tCL/tRCD/tRP/tRAS`)、副时序与内存电压，并同步将 `$SPF` (`fe612b72`) 内全部 `2,110` 处后移的 `Platform` IFR 偏移精确平移 `+15` 字节。
+   - **`SnowMod-X99MD3-V2` 修复记录**：同步修复 `$SPF + 0x7AB98` 处 `Platform` FormSet 包长度（`207019 → 207034`，`+15`）、活跃 NVRAM 尾节点同步与 `FV_MAIN` `17088572` 16 字节对齐。
 5. **精准微码清理（兼容 E5 v3 鸡血与 E5 v4 直插，保留 `MPDT`）**
    - 从 `FV[3]` 微码区 `17088572`（`0xE8DCC8`）中移除 Haswell-EP **`0x000306F2 rev 0x3D`**（`0x8400` B），将 `0x000406F0` 与 **`0x000406F1 rev 0x0B000038`（Broadwell-EP E5 v4 正式版）** 前移对齐并同步更新 `FIT[2..4]`（`0xD90000`），**完整保留末尾 `MPDT` 结构（`0xEADCE0`）** 与 `0x000306F1` 微码。
 6. **移植官方原生 `PciBus` Resizable BAR 引擎（与`大于 4G 地址解码`单开关联动，免 `ReBarDxe` 与 `ReBarState.exe`）**
@@ -135,12 +136,12 @@ Jingyue-X99M-PLUS-D3-V4.1/
 
 | 文件 | 大小 (Bytes) | 说明 | MD5 | SHA-256 |
 |---|---:|---|---|---|
-| **`X99MD3ZH_8M.bin`** | `8,388,608` | 魔改 8MB 纯 BIOS 区（`0x800000–0xFFFFFF`，Windows 下 `-bios` 首选） | `22f97dfc98f09a93cb7d4ffef29ee748` | `3a2aad41f8b816baaf3d8b0aca20b449f9647cae340de4adfa5814f9c57eb3d8` |
-| **`X99MD3ZH_DEF_8M.bin`** | `8,388,608` | 原版默认版 8MB 纯 BIOS 区（保持原厂默认设置，老显卡/无 GOP 兼容） | `f005c55fa276c348a2137d45557c723e` | `fb3d729ee32327425e2d2de214e5f6ba560d5a72342559ee49ccbc9f7966197a` |
-| **`X99MD3ZH.ROM`** | `16,777,216` | 魔改 16MB 完整镜像（前 8MB IFD/ME 与原厂逐字节一致） | `2939863260e68c5f45971b2df838ad3c` | `4b77912d3ecaa4cf1031ff2042edc7f22eac1ac64d5d233e085f2bbd88736748` |
-| **`X99MD3ZH_DEF.ROM`** | `16,777,216` | 原版默认版 16MB 完整镜像（前 8MB 原厂 IFD/ME，保持原厂默认设置，老显卡兼容） | `f9e2fc2feb4e4fa5e473692844e13af2` | `d35fe5ba2af8858f0491c3584f46abd1a5610c9a690de86dce3f9c1866d686e3` |
-| **`X99MD3ZH_V5_8M.bin`** | `8,388,608` | 可选 `A134C001` v5 8MB 纯 BIOS 区（IA/CLR/SA 三路负压 + PCU CSR，⚠️ 暂未实机测试） | `eaf900639001c564f467a933c7f6600b` | `03795a89d39a1f6a7ec757d48687065fc1ff4864d806ffaf15cbc17782203073` |
-| **`X99MD3ZH_V5.ROM`** | `16,777,216` | 可选 `A134C001` v5 16MB 完整镜像（前 8MB 原厂 IFD/ME + v5 BIOS 区，⚠️ 暂未实机测试） | `12c37291be15b5740adc474a5bc09cf4` | `a20f22e67a37de653edb201a45dfacaea8caa76cf4fbc88ae37544a3a5afe551` |
+| **`X99MD3ZH_8M.bin`** | `8,388,608` | 魔改 8MB 纯 BIOS 区（`0x800000–0xFFFFFF`，Windows 下 `-bios` 首选） | `9900858181d5743f50bbdc55fd0eef02` | `91369e94f334af28fde5b6ed76464e37effb949cf5f3b2f8d8d771174fee05ef` |
+| **`X99MD3ZH_DEF_8M.bin`** | `8,388,608` | 原版默认版 8MB 纯 BIOS 区（保持原厂默认设置，老显卡/无 GOP 兼容） | `dc4ac43c18a98902472bfcacbc08b879` | `dc52c61ab0f809a83410b8965459e75808223ed83721ff38d3cba6819c3b2276` |
+| **`X99MD3ZH.ROM`** | `16,777,216` | 魔改 16MB 完整镜像（前 8MB IFD/ME 与原厂逐字节一致） | `2ce45cb36493db51f1e3f3fa6bc511e6` | `87dc330f6be6fcedc665c202623e2c33765401e16d68468c37a9f2050f60e662` |
+| **`X99MD3ZH_DEF.ROM`** | `16,777,216` | 原版默认版 16MB 完整镜像（前 8MB 原厂 IFD/ME，保持原厂默认设置，老显卡兼容） | `9d42065a8510da72acbde101c80fe491` | `4cf8440580eccaa738a8f00f5d29f6a855b5c7653cf9d41b605398aacee94927` |
+| **`X99MD3ZH_V5_8M.bin`** | `8,388,608` | 可选 `A134C001` v5 8MB 纯 BIOS 区（IA/CLR/SA 三路负压 + PCU CSR，⚠️ 暂未实机测试） | `16082e9fa5c7717593fcbb5e737f67f5` | `2ef280570b1aad76820c1070d3a990c6ae74f0aba4373e3db8cc9c4b183e05f6` |
+| **`X99MD3ZH_V5.ROM`** | `16,777,216` | 可选 `A134C001` v5 16MB 完整镜像（前 8MB 原厂 IFD/ME + v5 BIOS 区，⚠️ 暂未实机测试） | `e14e5c2c8f277a7b146e151467d1a78a` | `f93de9bff079e17e3be48d84d2ed59178f1ded9a05df19d681520e414a59049e` |
 | [`bak/JGINYUE_X99M.bin`](bak/JGINYUE_X99M.bin) | `16,777,216` | 官方原厂 16MB 底包（`X9MP2009`，2024-07-03 套件） | `a3be99fb46aaf7d32822b8fc7b7e89c8` | `f2608a749e1efbf34f296f34278513f3a8044e56f12b453eaa4bef34915d66d4` |
 
 </details>

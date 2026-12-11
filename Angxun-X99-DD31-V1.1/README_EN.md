@@ -161,8 +161,8 @@ Angxun-X99-DD31-V1.1/
 | **`DD31ZH_DEF_8M.bin`** | 8,388,608 | `e8d28209636e8f75813fb06e61ec33b2` | `d88835afa58b97d1b2f109a40fa0b76573da96294f70b52e2b43b496e1952d47` |
 | **`DD31ZH.ROM`** | 16,777,216 | `38bc9c9ed25715273345d20e2cc4c8f1` | `dcdc78808607467d9ae1ab1a45b7903a2a2ab45466981898b57620a835095454` |
 | **`DD31ZH_DEF.ROM`** | 16,777,216 | `6a2cea84d9d2740bd26afa77047d1757` | `cec1697f3b549411109570aefedfd88c9bd26e9341dfc140b85e647e7138d0ca` |
-| **`DD31ZH_V5_8M.bin`** | 8,388,608 (v5 experimental ⚠️ untested) | `aa723548fefbad15506e0bde8642dff5` | `c8f7d82fc0db75fc18c3337ea8ae1e0f2a42bec497fde2dc7e09a51abfc2122c` |
-| **`DD31ZH_V5.ROM`** | 16,777,216 (v5 experimental ⚠️ untested) | `30506f37e20d953c65261a2bc3eff09f` | `de18d2eb23c88f07fb21982653ec90a6a1155e452c934112c20497f1f8ae7e15` |
+| **`DD31ZH_V5_8M.bin`** | 8,388,608 (v5 experimental ⚠️ untested) | `76cf7c68dba80fb98d71ad3e947e951c` | `3c58af349ef0a142be6f346221a8239f637b693b56ce3ba320448a408623fe9e` |
+| **`DD31ZH_V5.ROM`** | 16,777,216 (v5 experimental ⚠️ untested) | `6e99d4caf7dde2ec8be7973a6f3eb5ad` | `f59efd9dac71e913929f8e5bd37c7634858bd9a0460c90d13322087beb5c04b2` |
 | [`bak/X9D31005.bin`](bak/X9D31005.bin) | 16,777,216 | `5782d68006bc1cf2a19d79864dd55338` | `f1ce7916baea89fed55af963fe91571c1d1ab38e18a971051067e12c6498fa5b` |
 
 </details>

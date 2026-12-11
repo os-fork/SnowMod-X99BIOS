@@ -63,13 +63,14 @@
 
 1. **原厂硬件基座 & SnowMod 三层品牌印记**
    - 前 8 MB IFD/ME（`0x000000..0x7FFFFF`）与整个 `FV_BB`（`0xDA0000..0xFFFFFF`）与原厂 [`bak/ZX-99EV3_V2.0.rom`](bak/ZX-99EV3_V2.0.rom) 逐字节一致；完整保留 `NCT5532D` Super I/O、板载网卡/声卡驱动与静态 SMBIOS (`DAF4BF89`)。
-   - `AMITSE.efi` (`B1DA0ADF`) 顶/底栏 PE 与 `.rsrc` 更新为 `SnowMod-X99BIOS`（重算 PE CheckSum）；开机 Logo (`7BB28B99`) 更新为匹配原厂 `568×151 1bpp` 灰度 BMP；注入 `SnowModBrandDxe` (`5A90D301`, `SnowMod-EV3-V2.0`) 更新 SMBIOS Type 0/1/2/11。
+   - `AMITSE.efi` (`B1DA0ADF`) 顶/底栏 PE 与 `.rsrc` 更新为 `SnowMod-X99BIOS`（重算 PE CheckSum）；开机 Logo (`7BB28B99`) 更新为匹配原厂 `568×151 1bpp` 灰度 BMP；注入 `SnowModBrandDxe` (`5A90D301`, `SnowMod-EV3-V2.1`) 更新 SMBIOS Type 0/1/2/11。
 2. **`A134C001` v5 + `PpmInitialize` 三点防覆写**
    - 针对本板 `IntelSetup`（总长 `0x17CA`：`OverClocking Feature=0x161E`、`Core Max OC=0x1640`、`Core Offset/Prefix=0x1644/0x1646`、`CLR Max OC=0x167B`、`CLR Offset/Prefix=0x167F/0x1681`、`CLR Min=0x17A6`、`SA Offset/Prefix=0x1684/0x1686`、`PL1=0x13B5/0x13B7`、`PL2=0x13BB/0x13BC`）注入 `A134C001` v5（`VariableWrite AND CpuCsrAccess` DEPEX）。
    - `PpmInitialize` (`3FFCAE95`) 精确匹配并修补 3 处 `1.0x/1.2x` 功耗墙覆写与 `ExitPmAuth` `0x0A0040EC[31]` 锁死。
 3. **原生 ReBAR + IFR 解锁与 `$SPF` 偏移平移 + 四重默认值**
    - 原厂 `PciBus` (`3C1DE39F`) 已内置原生 ReBAR（ExtCap `0x15 @ 0xD6C2`，读取 `Setup[0x1D]` / `Setup[0x1E]`），保持零改动。
    - 解锁 `0x03F0`（`12 06 D4 13 00 00 → FF 00`）、`0x007D`、`0x007E`、`0x0381`，并在 `Form 0x0004` 插入 15 字节 `EFI_IFR_REF` 打开 **`0x0081`（内存时序与电压手动调节）**，同步将 `$SPF` (`FE612B72`) 中 2,111 个 Platform IFR 指针与长度表 (`0x761BC`) 平移 `+15` 字节。
+   - **`SnowMod-EV3-V2.1` 修复记录**：恢复 `$SPF` (`FE612B72`) 内部缺失的 `0x18` Freeform Subtype GUID 节头与 `0x15` UI 节封装并写入精确 LZMA 解压长度，同步修正 `A134C001` 小端序 `DEPEX` 与活跃 NVRAM 尾节点。
    - 同步 `FV[0]/FV[1] StdDefaults` 及活跃 `Setup`/`IntelSetup` 尾节点（精确跳过 6 字节副 `Setup`）、`9221315B`、`$SPF` 与 `Setup/Platform` IFR（甜点版开启 `Above 4G` / `Re-Size BAR`、关闭 `CSM`、OpROM `UEFI`、开启 `OverClocking Feature`、禁用 `Overclocking Lock`、预设 `C2` 与禁用 `C3/C6`/`PCH DMI ASPM`）。
 4. **原厂微码核查**
    - 原厂 `FV_BB` 与 `FIT` 已不含 `0x000306F2` 微码，仅含 `0x000406F0`、`0x000406F1 rev 0x0B000036`（E5 v4）、`0x000306F0`、`0x000306F1` 与 `MPDT`，直接完整保留。
@@ -98,10 +99,10 @@ Koenao-X99-EV3-V2.0/
 
 | 文件 | 大小 (Bytes) | 说明 | MD5 | SHA-256 |
 |---|---:|---|---|---|
-| **`EV3V2ZH.ROM`** | `16,777,216` | 甜点版 16MB 完整镜像 | `c91e2b2ca2fe6c9877ed9919385dd7eb` | `90324eaaf9ff9a9a786397ed690369c71c62379d764228d490a7db419e48d3f9` |
-| **`EV3V2ZH_8M.bin`** | `8,388,608` | 甜点版 8MB 纯 BIOS Region | `7ee9cd23a70b5ffd4a420a057a64370b` | `f5b6bd50f6ea1347ff197d2de7690c90df7f3b863f13dca728d0a9df4573ec21` |
-| **`EV3V2ZH_DEF.ROM`** | `16,777,216` | 原版默认版 16MB 完整镜像（老显卡兼容） | `f3363575151991f79af994149bb5a16f` | `1f27f1499953c24c651c0dfd831624816e49437e50aafe9066f361c6f02db5ed` |
-| **`EV3V2ZH_DEF_8M.bin`** | `8,388,608` | 原版默认版 8MB 纯 BIOS 区（老显卡兼容） | `7ad621e11aa58018864ecb60ecd5da0b` | `dcbaf259ce68c1bcaf6f9293c1830d6a8d8279be749a64b3d1f66bc8251ca6f2` |
+| **`EV3V2ZH.ROM`** | `16,777,216` | 甜点版 16MB 完整镜像 | `8a8760c6bbbd5c9f4c458e6aa16d7276` | `6af72a75928c24d4b3dbe95f7544dffff9402f768a270f3254ef9db3484f89dd` |
+| **`EV3V2ZH_8M.bin`** | `8,388,608` | 甜点版 8MB 纯 BIOS Region | `8cf90ac2f7742ef020386fc7e3b05a8b` | `3483a457c1c5753030bf3adc40951d7db2b4e355ed314e42d5b40da2342064a1` |
+| **`EV3V2ZH_DEF.ROM`** | `16,777,216` | 原版默认版 16MB 完整镜像（老显卡兼容） | `14cfed8142db620db81cfbfc66b0448f` | `58288b14dfc86783dc32ffce05cc194d6144dced73f7d1f67486ff7afd869844` |
+| **`EV3V2ZH_DEF_8M.bin`** | `8,388,608` | 原版默认版 8MB 纯 BIOS 区（老显卡兼容） | `cd69fb555e9ac4f9d269376826963eeb` | `0c5826eff0cf0e9b0bb19d70b3fa3198f96575b1df98da533fddd30bab8931ea` |
 | [`bak/ZX-99EV3_V2.0.rom`](bak/ZX-99EV3_V2.0.rom) | `16,777,216` | 原厂 16MB 底包（`99EV3408`） | `57df71ed31e82dfde4d856b25106b397` | `1dbdc07afb687ae321a6a3710f63772370552630f679a4070b0d4e82dd5fb33c` |
 
 </details>

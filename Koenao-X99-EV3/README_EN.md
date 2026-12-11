@@ -94,6 +94,7 @@ This modded BIOS is deeply customized from the **`ZX-99EV3 V1.51` (`$FID: A9EV34
 6. **Hidden Overclocking & Memory Timings Menus Fully Unlocked**
    - Unlocked hidden submenus: `OverClocking Feature`, `Page Policy`, `Memory Training`, and `XE Ratio Limit`.
    - Kept stock `Memory Map` inside `Memory Configuration` while adding direct access to **`Memory Timings & Voltage Override` (`0x0081`)** to adjust memory Command Rate (1N/2N/3N), primary timings (`tCL`/`tRCD`/`tRP`/`tRAS`), secondary timings, and DIMM voltages; synchronized all `2,113` shifted `Platform` IFR offsets (`+15` bytes) in `$SPF` (`FE612B72`).
+   - **`SnowMod-EV3-V2` Fix Note**: Synced `Platform` FormSet package length at `$SPF + 0x75E54` (`206978 → 206993`, `+15`), fixed `A134C001` little-endian `DEPEX`, normalized PAD GUIDs, aligned `FV_MAIN` `17088572` to 16 bytes, and synced active NVRAM tails.
 7. **Full 4-Store Default Synchronization (Including Stock Active List Tail Nodes & Stability Presets)**
    - Synchronized `FV_NVRAM StdDefaults` (including active NVRAM list tail nodes `Setup @0x80AB07` / `IntelSetup @0x810D74`), `9221315B`, `FE612B72 ($SPF)`, and `Setup`/`Platform` IFR default option flags:
      - Sweet-Spot Defaults Edition: `Above 4G Decoding = Enabled` (linked native ReBAR on), `CSM Support = Disabled`, `Storage / Video / Other PCI OpROM = UEFI`, `ACPI Sleep State = Suspend Disabled`, `OverClocking Feature = Enabled`, `Overclocking Lock = Disable`, `CPU C State = Enable`, `Package C State limit = C2 state`, `CPU C3 report = Disable`, `CPU C6 report = Disable`, `PCH DMI ASPM = Disabled`, `PCIe Root Port 1~8 L1 Substates = Disabled`, `MemTest = Disable`, `Command Timing = Auto`.
@@ -126,9 +127,9 @@ Koenao-X99-EV3/
 | File | Size | Description | MD5 | SHA-256 |
 | :--- | :--- | :--- | :--- | :--- |
 | [`bak/ZX-99EV3_V1.51.rom`](bak/ZX-99EV3_V1.51.rom) | `16,777,216` bytes (`16MB`) | Stock `ZX-99EV3 V1.51` 16MB base image backup (`A9EV3403`) | `a7030e1c38acf8245fcc83eb81bfcaa6` | `375734107e30855a40ab459a4d63aeda12cb10788d9ebc22f7767f0487a6d756` |
-| `EV3ZH.ROM` | `16,777,216` bytes (`16MB`) | Modded 16MB full image (first 8MB IFD/ME byte-identical to stock) | `2d08be82e419d055f9a15f2dfe48ed67` | `9ddf07dcf18166d0ee22aafcab734be25268e1e6496f8f4bc80b37b9a287ffe1` |
-| `EV3ZH_DEF.ROM` | `16,777,216` bytes (`16MB`) | Stock-defaults 16MB full image (first 8MB stock IFD/ME, keeps stock defaults, legacy GPU compatible) | `f9d5ab4ed378cbe279913164dc5cbc84` | `32a7e8e699dda6fbb81e9415c1f9f6f71e4e130fa423371b8486ccfb994bec7c` |
-| `EV3ZH_8M.bin` | `8,388,608` bytes (`8MB`) | Modded 8MB BIOS-only region (`0x800000..0xFFFFFF`, recommended for Windows FPT `-bios`) | `e97fa858030be0b63be39aa7b4c8efd8` | `995b3a1e23b8db13ac336b5103272c7bc5290f81411e409f710fd88cdbe59b94` |
-| `EV3ZH_DEF_8M.bin` | `8,388,608` bytes (`8MB`) | Stock-defaults 8MB BIOS-only region (keeps stock defaults, legacy/non-GOP GPU compatible) | `d7ad09687c148d11c4ec0810d904242f` | `63d96fc50466d5d74b6dacb217856b7049cc8f7b56b4f58555119d89d05bdb37` |
+| `EV3ZH.ROM` | `16,777,216` bytes (`16MB`) | Modded 16MB full image (first 8MB IFD/ME byte-identical to stock) | `9b2e7331adffcd74daa594460e1714b7` | `29ba3bbc0ed1f1c4b0881a7872f8ae2b2dc1e312e2334bd7bff5232aa8ba862e` |
+| `EV3ZH_DEF.ROM` | `16,777,216` bytes (`16MB`) | Stock-defaults 16MB full image (first 8MB stock IFD/ME, keeps stock defaults, legacy GPU compatible) | `fba085b0f4710a94aa6cd5ea12d760d4` | `b50c73189402e222c1a43c42f9f6ccdc50d80b260a6bd733bb416f27a8199c9b` |
+| `EV3ZH_8M.bin` | `8,388,608` bytes (`8MB`) | Modded 8MB BIOS-only region (`0x800000..0xFFFFFF`, recommended for Windows FPT `-bios`) | `d34424d634b502a4eb5ab33b5aa3e6b9` | `4b6b48e97d42fe77b01a3e9e8943e4443c32248658b69c8c3a4596fa65665bc1` |
+| `EV3ZH_DEF_8M.bin` | `8,388,608` bytes (`8MB`) | Stock-defaults 8MB BIOS-only region (keeps stock defaults, legacy/non-GOP GPU compatible) | `2f626a5ed3e753ee0ab570b4c1a3267d` | `1972f5f862d92f8a1a1dd127ab67474284319d51f511893b3c6a0369a14e07e9` |
 
 </details>

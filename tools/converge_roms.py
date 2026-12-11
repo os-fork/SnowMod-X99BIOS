@@ -42,6 +42,7 @@ FALLBACK_MSVC_BIN = pathlib.Path(r"C:\Users\nanxi\AppData\Local\Programs\msvc\bi
 
 G_A134_LE = uuid.UUID(ac.GUID_A134).bytes_le
 G_PPM_LE = uuid.UUID(ac.GUID_PPM).bytes_le
+G_SPF_LE = uuid.UUID(ac.GUID_SPF).bytes_le
 G_PAD_LE = b"\xFF" * 16
 
 # 7 community-verified Classic primary boards: keep primary/DEF/NATIVE on Classic A134 & Orig Ppm
@@ -171,6 +172,14 @@ def find_msvc_tool(name: str) -> str:
     found = shutil.which(name)
     if found:
         return found
+    for vs_root in (
+        pathlib.Path(r"C:\Program Files (x86)\Microsoft Visual Studio"),
+        pathlib.Path(r"C:\Program Files\Microsoft Visual Studio"),
+    ):
+        if vs_root.is_dir():
+            cands = sorted(vs_root.glob(f"*/*/VC/Tools/MSVC/*/bin/Hostx64/x64/{name}"), reverse=True)
+            if cands:
+                return str(cands[0])
     cand = FALLBACK_MSVC_BIN / name
     if cand.exists():
         return str(cand)
@@ -332,6 +341,35 @@ def update_fv_checksum(buf: bytearray, fv_s: int, fv_hl: int) -> None:
     struct.pack_into("<H", buf, fv_s + 0x32, (0x10000 - s) & 0xFFFF)
 
 
+def lzma_compress_efi_with_hdr(inner_stream: bytes, orig_lzma_pl: bytes | None = None) -> bytes:
+    """Compress inner_stream with explicit 64-bit uncompressed size matching EDK2/AMI LZMA."""
+    if orig_lzma_pl and len(orig_lzma_pl) >= 5:
+        prop = orig_lzma_pl[0]
+        dict_size = struct.unpack_from("<I", orig_lzma_pl, 1)[0]
+        lc = prop % 9
+        rem = prop // 9
+        lp = rem % 5
+        pb = rem // 5
+    else:
+        prop, dict_size, lc, lp, pb = 0x5D, 0x01000000, 3, 0, 2
+    filt = [{
+        "id": lzma.FILTER_LZMA1,
+        "dict_size": dict_size,
+        "lc": lc,
+        "lp": lp,
+        "pb": pb,
+        "mode": lzma.MODE_NORMAL,
+        "nice_len": 64,
+        "mf": lzma.MF_BT4,
+    }]
+    raw = lzma.compress(inner_stream, format=lzma.FORMAT_RAW, filters=filt)
+    out = bytes([prop]) + struct.pack("<IQ", dict_size, len(inner_stream)) + raw
+    dec = ac.lzma_decompress_efi(out)
+    if dec != inner_stream:
+        raise AssertionError("LZMA round-trip mismatch")
+    return out
+
+
 def rebuild_ppm_body_with_pe(orig_body: bytes, new_pe: bytes) -> bytes:
     secs = ac.parse_sections(orig_body)
     direct = [(st, sd) for st, sd in secs if isinstance(st, int) and st != 0x02]
@@ -404,7 +442,6 @@ def replace_or_relocate_ffs(buf: bytearray, target_guid: bytes, new_ffs: bytes) 
         # Either larger than existing slot OR gap in (8, 16) too small for FFS_PAD:
         # Turn entire old slot into FFS_PAD and append new_ffs at trailing free 0xFF region.
         app_rel = (last_end + 7) & ~7
-        # Scan backward from end of FV to make sure trailing region really is free 0xFF
         if app_rel + new_aligned > fv_l:
             raise RuntimeError(f"Insufficient FV free space @ 0x{fv_s:X}: need {new_aligned}, have {fv_l - app_rel}")
         if buf[fv_s + app_rel : fv_s + app_rel + new_aligned] != b"\xFF" * new_aligned:
@@ -414,6 +451,186 @@ def replace_or_relocate_ffs(buf: bytearray, target_guid: bytes, new_ffs: bytes) 
         update_fv_checksum(buf, fv_s, fv_hl)
         return
     raise KeyError(f"FFS GUID {ac.fmt_guid(target_guid)} not found in image")
+
+
+def fix_spf_in_rom(buf: bytearray, bak8: bytes, mods: dict, baks: dict) -> list[str]:
+    """Repair $SPF inner section layout (0x18+0x15), Platform FormSet length (+15), and LZMA header."""
+    actions: list[str] = []
+
+    def _find_spf_ffs(raw_buf: bytes):
+        for fv_s, fv_l, fv_hl, _ in ac.parse_fvs(raw_buf):
+            fv_sub = raw_buf[fv_s : fv_s + fv_l]
+            for fpos, fguid, ft, fbody in ac.iter_ffs(fv_sub, fv_hl):
+                if fguid == G_SPF_LE:
+                    return fv_s + fpos, ft, fv_sub[fpos + 0x13], fbody
+        return None
+
+    b_hit = _find_spf_ffs(bak8)
+    m_hit = _find_spf_ffs(bytes(buf))
+    if not b_hit or not m_hit:
+        return actions
+
+    _, _, _, b_fb = b_hit
+    _, m_ft, m_attr, m_fb = m_hit
+
+    def _decode_spf_ffs(fb: bytes):
+        secs = ac.parse_sections(fb)
+        lz = next((d for t, d in secs if t == 0x02 and len(d) >= 20 and d[:16] == ac.GUID_LZMA), None)
+        if lz:
+            doff = struct.unpack_from("<H", lz, 16)[0]
+            pl = lz[doff - 4 :]
+            dec = ac.lzma_decompress_efi(pl)
+            dsecs = [(t, d) for t, d in ac.parse_sections(dec) if isinstance(t, int)]
+            return True, lz[:20], pl, dec, dsecs
+        dsecs = [(t, d) for t, d in secs if isinstance(t, int)]
+        return False, None, None, b"", dsecs
+
+    b_lzma, b_lzhdr, b_pl, b_dec, b_dsecs = _decode_spf_ffs(b_fb)
+    m_lzma, m_lzhdr, m_pl, m_dec, m_dsecs = _decode_spf_ffs(m_fb)
+
+    b_sec18 = next((d for t, d in b_dsecs if t == 0x18), None)
+    if b_sec18 is None:
+        return actions
+    b_spf_body = b_sec18[16:]
+
+    m_sec18 = next((d for t, d in m_dsecs if t == 0x18), None)
+    need_rebuild = False
+    if m_sec18 is None:
+        # Missing 0x18 / 0x15 wrapper (e.g. EV3-V2.0, F8D-V2.0): m_dec is raw $SPF body
+        if not m_dec.startswith(b"$SPF"):
+            raise RuntimeError("Unexpected $SPF payload without $SPF header")
+        m_spf_body = bytearray(m_dec)
+        # Reconstruct exact inner sections from bak (0x18 with 16B subtype GUID + 0x15 UI)
+        m_dsecs = [(t, d) for t, d in b_dsecs]
+        actions.append("$SPF(restored 0x18+0x15)")
+        need_rebuild = True
+    else:
+        m_spf_body = bytearray(m_sec18[16:])
+        b_types = [t for t, _ in b_dsecs]
+        m_types = [t for t, _ in m_dsecs]
+        if b_types != m_types:
+            m_dsecs = [(t, d) for t, d in b_dsecs]
+            actions.append("$SPF(restored secs)")
+            need_rebuild = True
+
+    # Check Platform FormSet length sync (+15)
+    b_plen = ac._plat_formset_len(baks.get(ac.GUID_PLAT, {}).get("pe"))
+    m_plen = ac._plat_formset_len(mods.get(ac.GUID_PLAT, {}).get("pe"))
+    if b_plen and m_plen and b_plen != m_plen:
+        sig = b"\x01\x00\x00\x00" + struct.pack("<I", b_plen) + b"\x02\x00\x00\x00\x19\x00\x00\x00\x68\x00\x00\x00"
+        idx = b_spf_body.find(sig)
+        if idx != -1:
+            cur_val = struct.unpack_from("<I", m_spf_body, idx + 4)[0]
+            if cur_val != m_plen:
+                struct.pack_into("<I", m_spf_body, idx + 4, m_plen)
+                actions.append(f"$SPF(len:{cur_val}->{m_plen}@+0x{idx + 4 + 16:X})")
+                need_rebuild = True
+
+    if m_lzma and m_pl:
+        exp_sz = struct.unpack_from("<Q", m_pl, 5)[0]
+        if exp_sz != len(m_dec):
+            actions.append("$SPF(lzma_len)")
+            need_rebuild = True
+
+    if not need_rebuild:
+        return actions
+
+    new_sec18_data = b_sec18[:16] + bytes(m_spf_body)
+    new_dsecs = [(t, new_sec18_data if t == 0x18 else d) for t, d in m_dsecs]
+    if m_lzma:
+        inner_stream = build_sections(new_dsecs)
+        comp = lzma_compress_efi_with_hdr(inner_stream, b_pl or m_pl)
+        lzhdr = bytearray(b_lzhdr if b_lzhdr else m_lzhdr)
+        # Ensure PROCESSING_REQUIRED (0x01) is set in GuidedSection Attributes
+        attr_val = struct.unpack_from("<H", lzhdr, 18)[0] | 0x01
+        struct.pack_into("<H", lzhdr, 18, attr_val)
+        new_body = build_sections([(0x02, bytes(lzhdr) + comp)])
+    else:
+        new_body = build_sections(new_dsecs)
+
+    new_ffs = build_ffs(G_SPF_LE, m_ft, m_attr, new_body, state=0xF8)
+    replace_or_relocate_ffs(buf, G_SPF_LE, new_ffs)
+    return actions
+
+
+def normalize_fvs_pads_and_alignment(buf: bytearray) -> list[str]:
+    """Ensure all FFS_PAD GUIDs are FF..FF and all aligned FFS satisfy (rel+24) % req_align == 0."""
+    actions: list[str] = []
+    for fv_s, fv_l, fv_hl, _ in ac.parse_fvs(bytes(buf)):
+        fv_sub = bytes(buf[fv_s : fv_s + fv_l])
+        entries = []
+        f_pos = fv_hl
+        has_unaligned = False
+        bad_pads = 0
+        while f_pos + 24 <= fv_l:
+            f_pos = (f_pos + 7) & ~7
+            if f_pos + 24 > fv_l or fv_sub[f_pos : f_pos + 24] == b"\xFF" * 24:
+                break
+            fg = fv_sub[f_pos : f_pos + 16]
+            ft = fv_sub[f_pos + 0x12]
+            fa = fv_sub[f_pos + 0x13]
+            fsz = struct.unpack("<I", fv_sub[f_pos + 0x14 : f_pos + 0x17] + b"\x00")[0]
+            if fsz < 24 or f_pos + fsz > fv_l:
+                raise RuntimeError(f"Corrupt FFS size {fsz} @ 0x{fv_s + f_pos:06X}")
+            entries.append((f_pos, fg, ft, fa, fv_sub[f_pos : f_pos + fsz]))
+            if ft == 0xF0:
+                if fg != G_PAD_LE:
+                    bad_pads += 1
+            else:
+                req_align = (1, 16, 128, 512, 1024, 4096, 32768, 65536)[(fa >> 3) & 7]
+                if (f_pos + 24) % req_align != 0:
+                    has_unaligned = True
+            f_pos += fsz
+
+        if not has_unaligned and bad_pads == 0:
+            continue
+
+        if not has_unaligned:
+            # In-place normalize invalid PAD GUIDs to FFFFFFFF-...
+            for e_pos, fg, ft, _, raw in entries:
+                if ft == 0xF0 and fg != G_PAD_LE:
+                    buf[fv_s + e_pos : fv_s + e_pos + len(raw)] = build_ffs_pad(len(raw))
+            update_fv_checksum(buf, fv_s, fv_hl)
+            actions.append(f"FV@0x{fv_s:X}:norm_pad({bad_pads})")
+            continue
+
+        # Repack FV cleanly while preserving leading FvExtHeader PAD (at fv_hl) and FIXED FFS offsets if feasible
+        out = bytearray(fv_sub[:fv_hl])
+        start_idx = 0
+        if entries and entries[0][0] == fv_hl and entries[0][2] == 0xF0:
+            # Keep leading FvExtHeader wrapper PAD body verbatim (FvExtHeader lives at ext_off=0x60 inside it!)
+            lead_raw = bytearray(entries[0][4])
+            if lead_raw[:16] != G_PAD_LE:
+                lead_raw[:16] = G_PAD_LE
+                lead_raw[0x10] = ffs_hdr_checksum(lead_raw[:24])
+            out += lead_raw
+            start_idx = 1
+
+        for e_pos, fg, ft, fa, raw in entries[start_idx:]:
+            if ft == 0xF0:
+                continue
+            out += b"\xFF" * ((-len(out)) & 7)
+            # Preserve FFS_ATTRIB_FIXED (0x04) offset if gap allows a valid PAD
+            if (fa & 0x04) and len(out) <= e_pos:
+                gap = e_pos - len(out)
+                if gap >= 24:
+                    out += build_ffs_pad(gap)
+            req_align = (1, 16, 128, 512, 1024, 4096, 32768, 65536)[(fa >> 3) & 7]
+            rem = (len(out) + 24) % req_align
+            if rem != 0:
+                delta = req_align - rem
+                while delta < 24:
+                    delta += req_align
+                out += build_ffs_pad(delta)
+            out += raw
+
+        if len(out) > fv_l:
+            raise RuntimeError(f"FV@0x{fv_s:X} overflowed during alignment repack ({len(out)} > {fv_l})")
+        out += b"\xFF" * (fv_l - len(out))
+        buf[fv_s : fv_s + fv_l] = out
+        update_fv_checksum(buf, fv_s, fv_hl)
+        actions.append(f"FV@0x{fv_s:X}:repack_align(pads={bad_pads})")
+    return actions
 
 
 def find_stddef_longest(buf8: bytes, rs: int) -> tuple[int, int, dict[str, tuple[int, bytes]]]:
@@ -513,6 +730,8 @@ def find_target_8ms(bdir: pathlib.Path) -> list[tuple[pathlib.Path, str]]:
     is_classic_board = bdir.name in CLASSIC_BOARDS
     targets: list[tuple[pathlib.Path, str]] = []
     for p in sorted(bdir.glob("*_8M.bin")):
+        if p.name.upper().startswith("BACKUP_"):
+            continue
         if "_V5_8M.bin" in p.name:
             targets.append((p, "v5_opt"))
         elif is_classic_board:
@@ -557,11 +776,9 @@ def main() -> int:
                 buf = bytearray(orig_8m)
                 changes: list[str] = []
 
-                mods, errs = ac.extract_modules(bytes(buf))
-                if errs:
-                    raise RuntimeError(f"Pre-existing error in {path8}: {errs}")
+                mods, _ = ac.extract_modules(bytes(buf))
 
-                # 1. A134C001 convergence (all v5 / v5_opt except already clean F8D-V2.0 9728B)
+                # 1. A134C001 convergence (PE + little-endian DEPEX)
                 if kind in ("v5", "v5_opt"):
                     cur_a134 = mods[ac.GUID_A134]
                     cur_info = ac.analyze_a134(cur_a134["pe"])
@@ -575,7 +792,7 @@ def main() -> int:
                         clean_prefix = re.sub(r"[^A-Za-z0-9]", "", bdir.name)[:5]
                         diag_tag = f"{clean_prefix}A134Dig"
                     cur_chk_ok, _, _ = ac.pe_checksum_valid(cur_a134["pe"])
-                    needs_a134 = (
+                    needs_recompile = (
                         cur_info["msr620_swap"]
                         or cur_info["gen"].startswith("v5-early")
                         or cur_info["diag"] != diag_tag
@@ -583,21 +800,28 @@ def main() -> int:
                     )
                     # Keep Huananzhi-X99-F8D-V2.0 clean 9728B untouched
                     if bdir.name == "Huananzhi-X99-F8D-V2.0" and not cur_info["msr620_swap"] and cur_info["diag"] == "F8dv2A134Dig" and cur_chk_ok:
-                        needs_a134 = False
-                    if needs_a134:
-                        new_pe = compile_a134(intel_size, diag_tag, compiled_cache, tmp_dir)
+                        needs_recompile = False
+                    needs_depex = (cur_a134.get("depex") != A134_DEPEX)
+                    if needs_recompile or needs_depex:
+                        new_pe = (
+                            compile_a134(intel_size, diag_tag, compiled_cache, tmp_dir)
+                            if needs_recompile
+                            else cur_a134["pe"]
+                        )
                         ui = "A134C001\x00".encode("utf-16le")
                         body = build_sections([(0x13, A134_DEPEX), (0x10, new_pe), (0x15, ui)])
                         new_ffs = build_ffs(G_A134_LE, 0x07, 0x00, body, state=0xF8)
                         replace_or_relocate_ffs(buf, G_A134_LE, new_ffs)
-                        changes.append(f"A134C001({intel_size:#x},{diag_tag})")
+                        if needs_recompile:
+                            changes.append(f"A134C001({intel_size:#x},{diag_tag})")
+                        if needs_depex:
+                            changes.append("A134_DEPEX")
 
                 # 2. PpmInitialize convergence (all v5 / v5_opt except ORIG_PPM_BOARDS; Classic stays Orig)
                 if kind in ("v5", "v5_opt") and bdir.name not in ORIG_PPM_BOARDS:
                     cur_ppm = mods[ac.GUID_PPM]
                     new_ppm_pe, ppm_changed = patch_ppm_pe(cur_ppm["pe"])
                     if ppm_changed:
-                        # Find original FFS type & attr cleanly
                         orig_ftype, orig_attr, orig_body = 0x07, 0x00, b""
                         for fv_s, fv_l, fv_hl, _ in ac.parse_fvs(bytes(buf)):
                             fv_sub = bytes(buf[fv_s : fv_s + fv_l])
@@ -612,10 +836,18 @@ def main() -> int:
                         replace_or_relocate_ffs(buf, G_PPM_LE, new_ffs)
                         changes.append(f"PpmInit({len(new_ppm_pe)}B+csum)")
 
-                # 3. NVRAM active region & tail-node convergence
+                # 3. $SPF container & Platform FormSet length sync (+15)
+                spf_actions = fix_spf_in_rom(buf, bak8, mods, baks)
+                changes.extend(spf_actions)
+
+                # 4. NVRAM active region & tail-node convergence
                 is_def = "_DEF_" in path8.name
                 nv_actions = sync_nvram(buf, bak8, is_def=is_def)
                 changes.extend(nv_actions)
+
+                # 5. Normalize all FV PAD GUIDs (FF..FF) and FFS alignment (17088572 16B)
+                fv_actions = normalize_fvs_pads_and_alignment(buf)
+                changes.extend(fv_actions)
 
                 # Validate post-converged 8M in-memory BEFORE touching disk
                 post_bytes = bytes(buf)
@@ -624,12 +856,18 @@ def main() -> int:
                 if not fit_ok:
                     raise AssertionError(f"FIT check failed on {path8}: {fit_msg}")
                 p_mods, p_errs = ac.extract_modules(post_bytes)
+                p_errs.extend(ac.check_spf_integrity(bak8, post_bytes, baks, p_mods))
                 if p_errs:
                     raise AssertionError(f"Post container errors on {path8}: {p_errs}")
+                nv_chk = ac.audit_nvram(bak8, post_bytes, is_def=is_def)
+                if nv_chk["issues"]:
+                    raise AssertionError(f"Post NVRAM errors on {path8}: {nv_chk['issues']}")
                 if kind in ("v5", "v5_opt"):
                     a_chk, _, _ = ac.pe_checksum_valid(p_mods[ac.GUID_A134]["pe"])
                     if not a_chk:
                         raise AssertionError(f"A134 PE checksum invalid after patch on {path8}")
+                    if p_mods[ac.GUID_A134].get("depex") != A134_DEPEX:
+                        raise AssertionError(f"A134 DEPEX invalid after patch on {path8}")
                     pa = ac.analyze_a134(p_mods[ac.GUID_A134]["pe"])
                     if pa["msr620_swap"]:
                         raise AssertionError(f"Post msr620_swap=True on {path8}")

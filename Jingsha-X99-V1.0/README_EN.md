@@ -94,7 +94,7 @@ Deeply customized from the JINGSHA `X99 V1.0` stock 2023 new-revision base image
 1. **Stock Base & `SnowMod-X99BIOS` Branding (IFD / ME / SMBIOS)**
    * The lower 8MB (`0x00000000–0x007FFFFF`, IFD + Intel ME) of both `JSV10ZH.ROM` and `JSV10ZH_DEF.ROM` is byte-for-byte identical to [`bak/jingsha_x99_orig.bin`](bak/jingsha_x99_orig.bin);
    * `AMITSE.efi` top/bottom banners updated to `SnowMod-X99BIOS` (preserving `%04x` / `%x.%02x.%04x` format specifiers with recalculated PE CheckSum), preserving the stock boot Splash Logo (`7BB28B99`);
-   * `SnowModBrandDxe` (`5A90D301`, `4,184 B`) updates Type 0 (`SnowMod-JSV1010` / `12/08/2026`), Type 1, Type 2 Version (`V1.0 / SnowMod-V10`), and the first Type 11 OEM string at `ReadyToBoot`, **strictly preserving Type 2 stock board manufacturer and product name**.
+   * `SnowModBrandDxe` (`5A90D301`, `4,184 B`) updates Type 0 (`SnowMod-JSV1010-V2` / `12/11/2026`), Type 1, Type 2 Version (`V1.0 / SnowMod-V2`), and the first Type 11 OEM string at `ReadyToBoot`, **strictly preserving Type 2 stock board manufacturer and product name**.
 2. **Chinese–English Reference & Annotation Menu + SimSun 16px Bitmap Font**
    * Fully localized `AMITSE`, `Setup`, and `Platform` modules while keeping the `x-UEFI-AMI` language pack byte-for-byte intact; the first line of the right-pane help retains `[Original English Name]` with `[本固件]` practical notes;
    * Built a **914-glyph** (103 narrow + 811 wide glyphs) `SimSun 16px` 1bpp `SimpleFont` bitmap font from scratch, verified via `x99_bios_localize.py verify` with **0 missing glyphs, 0 blank glyphs, 0 glossary blacklist hits, and 100% format-specifier match**.
@@ -104,6 +104,7 @@ Deeply customized from the JINGSHA `X99 V1.0` stock 2023 new-revision base image
 4. **Hidden OC & Memory Timings Menu Unlock (`$SPF` `+15` Exact Shift)**
    * Removed `SUPPRESS_IF` restrictions under Xeon E5 for `OverClocking Feature (0x03F0)`, `Page Policy (0x007D)`, `Memory Training (0x007E)`, and `XE Ratio Limit (0x0381)`;
    * Inserted a 15-byte `EFI_IFR_REF` (`0x0081 Memory Timings & Voltage Override`) entry inside `Memory Configuration (0x0004)` and shifted all `Platform` IFR offsets (`>= 0x221A6`) inside `$SPF (FE612B72)` by exactly `+15` bytes.
+   * **`SnowMod-JSV1010-V2` Fix Note**: Synced `Platform` FormSet package length at `$SPF + 0x78318` (`206924 → 206939`, `+15`), fixed `A134C001` little-endian `DEPEX`, normalized PAD GUIDs, and aligned `FV_MAIN` `17088572` to 16 bytes.
 5. **Precision Microcode Cleanup (E5 v3 Turbo Unlock & E5 v4 Drop-In Compatible, `MPDT` Preserved)**
    * Removed 3 `0x000306F2` microcode entries (`0x3A`/`0xF05`/`0x49`) and compacted upward, preserving `0x0406F0`/`0x0306F1`/`0x0306F4`/`0x0306F3` and **E5 v4 `0x0406F1 rev 0x0B000021`**, while keeping the trailing `MPDT` and all non-microcode `FIT` entries intact.
 6. **Native `PciBus` Resizable BAR Engine (Path B: Linked to `大于 4G 地址解码` / `Above 4G Decoding`)**
@@ -136,10 +137,10 @@ Jingsha-X99-V1.0/
 
 | File | Size (Bytes) | Description | MD5 | SHA-256 |
 |---|---:|---|---|---|
-| **`JSV10ZH_8M.bin`** | `8,388,608` | Modded 8MB pure BIOS region (`0x800000–0xFFFFFF`, primary for Windows `-bios`) | `13e010d6703ead1ccde29a01fa538242` | `e4f1fa7cb4d08155e9004bcf519d88434af561ac61a9aae3537e185412466736` |
-| **`JSV10ZH_DEF_8M.bin`** | `8,388,608` | Stock-default 8MB pure BIOS region (stock defaults kept, legacy/non-GOP GPU compatible) | `3f470b77fb65e3d3c4175ea857f50372` | `bccae4f79be622ef036f63ca3cfe8376bafa272cfe05ac0dda3558250e8b14e4` |
-| **`JSV10ZH.ROM`** | `16,777,216` | Modded 16MB full image (lower 8MB IFD/ME byte-for-byte identical to stock) | `721212086a7fc6507db86fa350a41f96` | `114664460dc77ec25ac799cd2fda779a22119a407516a8e2d54a7e837d8016f5` |
-| **`JSV10ZH_DEF.ROM`** | `16,777,216` | Stock-default 16MB full image (lower 8MB stock IFD/ME, stock defaults kept, legacy GPU compatible) | `87fa387eae6064d0efedcdee170438a3` | `71a403278507915250e7b73e97b3404d09498115988dcfe8482f5595b9900805` |
+| **`JSV10ZH_8M.bin`** | `8,388,608` | Modded 8MB pure BIOS region (`0x800000–0xFFFFFF`, primary for Windows `-bios`) | `0bebce0b30bd5358c1dafbb7f8ad710f` | `dd30fdbdc7d6f4f1b76d2df7f9762fa7f862fc38dee1b4f93e94b57df4e513e0` |
+| **`JSV10ZH_DEF_8M.bin`** | `8,388,608` | Stock-default 8MB pure BIOS region (stock defaults kept, legacy/non-GOP GPU compatible) | `98b285d00ca9c7ae1b9001e19f6590e7` | `2ff064f6b50d4ddea25bd41accef044c4a7ae91e60985c3f2cc464ce9e5a3a07` |
+| **`JSV10ZH.ROM`** | `16,777,216` | Modded 16MB full image (lower 8MB IFD/ME byte-for-byte identical to stock) | `9ca83cb94521e534e62153d9bb5b07be` | `a2f76f110ec55b50eb1463b8b89c821f662b04ed9c21dbaf56da7b020ab2c4b6` |
+| **`JSV10ZH_DEF.ROM`** | `16,777,216` | Stock-default 16MB full image (lower 8MB stock IFD/ME, stock defaults kept, legacy GPU compatible) | `1d1e4d6d4149f9a9a5f444d3589e7ea3` | `1bfe8a9ec08d51ca35f8169ff4de3d6460430a54a02866cde8a33aa680d3e29b` |
 | [`bak/jingsha_x99_orig.bin`](bak/jingsha_x99_orig.bin) | `16,777,216` | Stock 16MB base image (`KLX99018`, 2023-04-21) | `317f4f488b2a55b13beba918e4932970` | `75e969fe379af247292e9537aff5d4d007619b9061222f3344d5ee1f60690a1b` |
 
 </details>

@@ -94,7 +94,7 @@ A：
 1. **原厂基底与 `SnowMod-X99BIOS` 品牌印记（IFD / ME / SMBIOS）**
    * `MD4V41ZH.ROM` 与 `MD4V41ZH_DEF.ROM` 前 8MB（`0x00000000–0x007FFFFF`，IFD + Intel ME）与 [`bak/JGINYUE_X99M.bin`](bak/JGINYUE_X99M.bin) 逐字节一致；
    * `AMITSE.efi` 顶底栏更新为 `SnowMod-X99BIOS`（保留 `%04x` / `%x.%02x.%04x` 格式符并重算 PE CheckSum），保留原厂开机 Splash Logo (`7BB28B99`)；
-   * `SnowModBrandDxe` (`5A90D301`, `4,184 B`) 在 `ReadyToBoot` 更新 Type 0（`SnowMod-MD4V41-V10` / `12/08/2026`）、Type 1、Type 2 Version（`V4.1 / SnowMod-V10`）与首条 Type 11 OEM 串，**完整保留 Type 2 原厂主板厂商与型号**。
+   * `SnowModBrandDxe` (`5A90D301`, `4,184 B`) 在 `ReadyToBoot` 更新 Type 0（`SnowMod-MD4V41-V11` / `12/11/2026`）、Type 1、Type 2 Version（`V4.1 / SnowMod-V11`）与首条 Type 11 OEM 串，**完整保留 Type 2 原厂主板厂商与型号**。
 2. **中英对照与批注菜单 + SimSun 16px 点阵字库**
    * 完整汉化 `AMITSE`、`Setup` 与 `Platform` 三大模块，保留 `x-UEFI-AMI` 语言包逐字节原样，右栏帮助首行保留 `[Original English Name]` 对照并补充 `[本固件]` 实效说明；
    * 从零构建 **910 字形**（103 半角 + 807 宽字形）`SimSun 16px` 1bpp `SimpleFont` 点阵字库，经 `x99_bios_localize.py verify` 验证 **0 缺字、0 空白点阵、0 术语黑名单命中、格式符 100% 一致**。
@@ -104,6 +104,7 @@ A：
 4. **隐藏超频与内存时序菜单解锁（`$SPF` `+15` 精确平移）**
    * 解除 Xeon E5 下 `OverClocking Feature (0x03F0)`、`Page Policy (0x007D)`、`Memory Training (0x007E)` 与 `XE Ratio Limit (0x0381)` 的 `SUPPRESS_IF` 隐藏限制；
    * 在 `Memory Configuration (0x0004)` 内插入 15 字节 `EFI_IFR_REF`（`0x0081 Memory Timings & Voltage Override`）入口，并同步将 `$SPF (FE612B72)` 内全部 **`2,110` 处** `Platform` IFR 偏移（`>= 0x22214`）精确平移 `+15` 字节。
+   * **`SnowMod-MD4V41-V11` 修复记录**：同步修复 `$SPF + 0x7AB98` 处 `Platform` FormSet 包长度（`207019 → 207034`，`+15`）、`A134C001` 小端序 `DEPEX`、PAD GUID 规范化及 `FV_MAIN` `17088572` 16 字节对齐。
 5. **精准微码清理（兼容 E5 v3 鸡血与 E5 v4 直插，保留 `MPDT`）**
    * 从 `FV[2]` `17088572` 中仅移除 Haswell-EP `0x000306F2 rev 0x3D`，紧凑前移保留 `0x0306F1 (0x80000013)`、`0x0406F0 (0x00000014)` 与 **E5 v4 `0x0406F1 rev 0x0B000038`**，完整保留末尾 `MPDT` 与全部非微码 `FIT` 条目（保持 `FIT[0].C_V = 0` 原厂约定）。
 6. **移植同源原生 `PciBus` Resizable BAR 引擎（路径 B：与`大于 4G 地址解码`联动）**
@@ -136,10 +137,10 @@ Jingyue-X99M-PLUS-D4-V4.1/
 
 | 文件 | 大小 (Bytes) | 说明 | MD5 | SHA-256 |
 |---|---:|---|---|---|
-| **`MD4V41ZH_8M.bin`** | `8,388,608` | 魔改 8MB 纯 BIOS 区（`0x800000–0xFFFFFF`，Windows `-bios` 首选） | `1fa619230e9be9280440668316b67e23` | `9b5ebc67d4ec75f0721f8841f53d4a16b968a07da73c276b568c61b960acbb2a` |
-| **`MD4V41ZH_DEF_8M.bin`** | `8,388,608` | 原版默认版 8MB 纯 BIOS 区（保持原厂默认设置，老显卡/无 GOP 兼容） | `411d4c4e49b0c19f00223bdf42f6d46a` | `2b9595250db0ce76301e7674f5c862a3fe0624b6db4d6053695c7fd03b7778a2` |
-| **`MD4V41ZH.ROM`** | `16,777,216` | 魔改 16MB 完整镜像（前 8MB IFD/ME 与原厂逐字节一致） | `fe93078caa55eaa8b776ba2d8ed58d52` | `e20b12af841d75afa3b59f326f87da8dc3da1b22c3e40f8f3fb823882b62a363` |
-| **`MD4V41ZH_DEF.ROM`** | `16,777,216` | 原版默认版 16MB 完整镜像（前 8MB 原厂 IFD/ME，保持原厂默认设置，老显卡兼容） | `441d4e1bca0a1c19593c93b0c0fe7127` | `4db5e03e819e66edc6b146e2b3d3afd4d7910bf6888478746df344f8dfa2cce6` |
+| **`MD4V41ZH_8M.bin`** | `8,388,608` | 魔改 8MB 纯 BIOS 区（`0x800000–0xFFFFFF`，Windows `-bios` 首选） | `fdefcb3fb4345ab39133e8a362bdf0f0` | `e9524f498d39ec0be4c2945a8fced2e7a6595251809bddac9e31089f10de9953` |
+| **`MD4V41ZH_DEF_8M.bin`** | `8,388,608` | 原版默认版 8MB 纯 BIOS 区（保持原厂默认设置，老显卡/无 GOP 兼容） | `e8c66ebca323687fedb04af0b1376b07` | `3dee3c5ce08e463ef445be55bb7eda05d30a5499e6e0da87a7798791ebb6c650` |
+| **`MD4V41ZH.ROM`** | `16,777,216` | 魔改 16MB 完整镜像（前 8MB IFD/ME 与原厂逐字节一致） | `3d76f1ff19248a03449b3ae1f46dafdc` | `3295ce7dbd239e0e32d4ce571c89dcc404543f95d75e721c2faabf7fc601f84c` |
+| **`MD4V41ZH_DEF.ROM`** | `16,777,216` | 原版默认版 16MB 完整镜像（前 8MB 原厂 IFD/ME，保持原厂默认设置，老显卡兼容） | `2f832361f164e3e28b8aefabae99ac06` | `937535f3f77dcd50b57d67d1b4876a6c11cc1a04e49c32b8eaaa9d9825a9d97d` |
 | [`bak/JGINYUE_X99M.bin`](bak/JGINYUE_X99M.bin) | `16,777,216` | 原厂 16MB 底包（`X9MP2009`，2022-06-15） | `1f7e630b4ffb5c9d8c18561857261495` | `30c2072cd3be9c2aa9fd2fad1d81d6f3c8c6f6620e157731a52d4d5ce08950f9` |
 
 </details>

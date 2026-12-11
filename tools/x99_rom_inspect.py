@@ -198,7 +198,7 @@ def verify_image(path: pathlib.Path, bak_path: pathlib.Path | None = None) -> di
         if len(full) == 0x1000000 and len(bak_full) == 0x1000000:
             if full[:0x800000] != bak_full[:0x800000]:
                 errors.append("IFD/ME (0x000000..0x7FFFFF) mismatch vs bak")
-        nv = ac.audit_nvram(bak8, buf8)
+        nv = ac.audit_nvram(bak8, buf8, is_def=("_DEF" in path.name))
         errors.extend(nv["issues"])
 
     fit_ok, fit_msg = ac.check_fit_and_ucode(buf8)

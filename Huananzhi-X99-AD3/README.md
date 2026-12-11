@@ -111,6 +111,7 @@ A：
 4. **解锁全部隐藏超频与内存时序菜单（`Platform` IFR）**
    - 解除 Xeon E5 处理器下对 **`超频功能总开关` (`OverClocking Feature`, `0x03F0`)**（`OverclockingSupport == 0 → 0xFF`）、**`页面策略` (`Page Policy`, `0x007D`)**、**`内存训练` (`Memory Training`, `0x007E`)** 及 **`至尊版 (XE) 倍频限制` (`XE Ratio Limit`, `0x0381`)** 的 `SUPPRESS_IF` 隐藏限制；
    - 在 `内存配置` (`0x0004`) 内直接插入 **`内存时序与电压手动调节` (`Memory Timings & Voltage Override`, `0x0081`)** 入口，可直接调节命令率 (`1N/2N/3N`)、主时序 (`tCL/tRCD/tRP/tRAS`)、副时序与内存电压（进入该菜单后需先将 **`DIMM 配置文件`** 从 `禁用` 改为 `手动` 才会展开各项时序与电压选项），并同步将 `$SPF` (`fe612b72`) 内全部 `2,113` 处后移的 `Platform` IFR 偏移精确平移 `+15` 字节。
+   - **`SnowMod-AD3-V2` 修复记录**：同步修复 `$SPF + 0x7A4F0` 处 `Platform` FormSet 包长度（`207106 → 207121`，`+15`）及精准 LZMA 解压长度。
 5. **精准微码清理（兼容 E5 v3 鸡血与 E5 v4 直插，保留 `MPDT`）**
    - 从 `FV[2]` 微码区 `17088572`（`0xE91118`）中移除 Haswell-EP **`0x000306F2 rev 0x3D`**（`0x8400` B），将 `0x000406F0`（`0xE99930`）与 **`0x000406F1 rev 0x0B000038`（`0xEA1530`，Broadwell-EP E5 v4 正式版）** 前移对齐并同步更新 `FIT[1..3]`（`0xD90000`），**完整保留末尾 `MPDT` 结构（`0xEB1130`）** 与 `0x000306F1` 微码。
 6. **移植原生 `PciBus` Resizable BAR 引擎（与`大于 4G 地址解码`单开关联动，免 `ReBarState.exe`）**
@@ -150,12 +151,12 @@ Huananzhi-X99-AD3/
 
 | 文件 | 大小 (Bytes) | 说明 | MD5 | SHA-256 |
 |---|---:|---|---|---|
-| **`AD3ZH_8M.bin`** | `8,388,608` | 魔改 8MB 纯 BIOS 区（`0x800000–0xFFFFFF`，Windows 下 `-bios` 首选） | `c5fa49fea7804b31d67150f77b5206d7` | `e1d84cdedf0f007f2cf85e698bd096a2f2861e746a4b79939fa2287459d0f8a1` |
-| **`AD3ZH_DEF_8M.bin`** | `8,388,608` | 原版默认版 8MB 纯 BIOS 区（保持原厂默认设置，老显卡/无 GOP 兼容） | `a2aeeb4c1984a5993918d7a3a64f5977` | `2d142192b8f15e6068dc20ef93c72b2bc53f6e352dcd171998edf9c521cd8766` |
-| **`AD3ZH.ROM`** | `16,777,216` | 魔改 16MB 完整镜像（前 8MB IFD/ME 与原厂逐字节一致） | `8022d35f60da092227d8cd3c9e33fea5` | `6a7790680cc7a599a32599ba9473a838c2dbd02f835f0a719055a2d76fd601b9` |
-| **`AD3ZH_DEF.ROM`** | `16,777,216` | 原版默认版 16MB 完整镜像（前 8MB 原厂 IFD/ME，保持原厂默认设置，老显卡兼容） | `8233665680db32f7b760344afede7350` | `e1040f892428e322b34ac36fa7c17b2aeadda0dea72a98bf07de97b53a1e0ef1` |
-| **`AD3ZH_V5_8M.bin`** | `8,388,608` | **可选 `v5` 试验版（⚠️ 暂未实机测试）**：升级 `A134C001` v5（IA/CLR/SA 三路 `5–110 mV` + PCU CSR） | `764b3288c3de5d63176f848ae56f5f15` | `7bcc09b70240e801f9b0a6698d192d7b8d837ede6e4fa4fccd983d7f1ab193e1` |
-| **`AD3ZH_V5.ROM`** | `16,777,216` | **可选 `v5` 试验版（⚠️ 暂未实机测试）**：16MB 完整镜像（同上，前 8MB 原厂 IFD/ME） | `1a86813990db255b32a5d3d520d17920` | `e392cafdf6844fd8603974f940442eb3dae00c5783b142124edc0e52e2d60199` |
+| **`AD3ZH_8M.bin`** | `8,388,608` | 魔改 8MB 纯 BIOS 区（`0x800000–0xFFFFFF`，Windows 下 `-bios` 首选） | `b6c66f295b57abee5fb5f6c763b6495c` | `3acae5a75da65f6b3a82247fe6d16cf51e160e508e8793d80f9c138cf740dbac` |
+| **`AD3ZH_DEF_8M.bin`** | `8,388,608` | 原版默认版 8MB 纯 BIOS 区（保持原厂默认设置，老显卡/无 GOP 兼容） | `1dda1cc2c977e6d9c90d77cd59514fa7` | `b75172b965aaeeecad9409511219107282d1e9e39ecf922b1e88e3e59239fa31` |
+| **`AD3ZH.ROM`** | `16,777,216` | 魔改 16MB 完整镜像（前 8MB IFD/ME 与原厂逐字节一致） | `edf82874134c36d2664bcf5f2813f935` | `33fb205310ab8f4f826658aed8ff52223c922b72e26c18e2e14c22d46df6ea7e` |
+| **`AD3ZH_DEF.ROM`** | `16,777,216` | 原版默认版 16MB 完整镜像（前 8MB 原厂 IFD/ME，保持原厂默认设置，老显卡兼容） | `f4e105bd72eae22798c17ec3709a8303` | `e2a2149b7fe7fd21684a521d0b1ed71beb039c1c298bcad0b02082445228f127` |
+| **`AD3ZH_V5_8M.bin`** | `8,388,608` | **可选 `v5` 试验版（⚠️ 暂未实机测试）**：升级 `A134C001` v5（IA/CLR/SA 三路 `5–110 mV` + PCU CSR） | `32a6ee174a10882dda328fcffd90288a` | `07b967dc0650976f59af4c28e80815161ebe6dacfcf24ed43669d984d37b9db9` |
+| **`AD3ZH_V5.ROM`** | `16,777,216` | **可选 `v5` 试验版（⚠️ 暂未实机测试）**：16MB 完整镜像（同上，前 8MB 原厂 IFD/ME） | `e2cf5f58ab8e209424a32d884bb0e1a1` | `3966541c4f8c52d8c385ad4b73ac0e0a05e3bd4a5a0ced2e3664d11c303f3398` |
 | [`bak/AD3V44.bin`](bak/AD3V44.bin) | `16,777,216` | 官方原厂 16MB 底包（`X9AD3008`，2023-03-01） | `be755fc9775ca79f8f4ce800417c08f2` | `7df684454181f8fa439e59be0a57c95dc10f0fa78922988997c772cbab395fe6` |
 
 </details>

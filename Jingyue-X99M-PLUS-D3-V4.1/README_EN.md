@@ -98,6 +98,7 @@ A dynamic all-core turbo unlock BIOS deeply customized from the official JGINYUE
 4. **All Hidden OC & Memory Timings Menus Unlocked (`Platform` IFR)**
    - Removed `SUPPRESS_IF` hidden restrictions under Xeon E5 CPUs for **`超频功能总开关` (`OverClocking Feature`, `0x03F0`)**, **`页面策略` (`Page Policy`, `0x007D`)**, **`内存训练` (`Memory Training`, `0x007E`)**, and **`至尊版 (XE) 倍频限制` (`XE Ratio Limit`, `0x0381`)**;
    - Directly inserted the **`内存时序与电压手动调节` (`Memory Timings & Voltage Override`, `0x0081`)** entry inside `内存配置` (`0x0004`) to allow manual tuning of Command Rate (`1N/2N/3N`), primary timings (`tCL/tRCD/tRP/tRAS`), secondary timings, and DRAM voltage, while shifting all `2,110` displaced `Platform` IFR offsets inside `$SPF` (`fe612b72`) by `+15` bytes.
+   - **`SnowMod-X99MD3-V2` Fix Note**: Synced `Platform` FormSet package length at `$SPF + 0x7AB98` (`207019 → 207034`, `+15`), synced active NVRAM tails, and aligned `FV_MAIN` `17088572` to 16 bytes.
 5. **Precision Microcode Cleanup (E5 v3 Turbo Unlock & E5 v4 Drop-In Compatible, `MPDT` Preserved)**
    - Removed Haswell-EP **`0x000306F2 rev 0x3D`** (`0x8400` B) from `FV[3]` microcode region `17088572` (`0xE8DCC8`), shifted `0x000406F0` and **`0x000406F1 rev 0x0B000038` (Broadwell-EP E5 v4 production microcode)** upward and updated `FIT[2..4]` (`0xD90000`), **fully preserving the trailing `MPDT` structure (`0xEADCE0`)** and `0x000306F1` microcode.
 6. **Transplanted Official Native `PciBus` Resizable BAR Engine (Single-Toggle Linked to `大于 4G 地址解码` / `Above 4G Decoding`, No `ReBarDxe` or `ReBarState.exe`)**
@@ -135,12 +136,12 @@ Jingyue-X99M-PLUS-D3-V4.1/
 
 | File | Size (Bytes) | Description | MD5 | SHA-256 |
 |---|---:|---|---|---|
-| **`X99MD3ZH_8M.bin`** | `8,388,608` | Modded 8MB pure BIOS region (`0x800000–0xFFFFFF`, primary for Windows `-bios`) | `22f97dfc98f09a93cb7d4ffef29ee748` | `3a2aad41f8b816baaf3d8b0aca20b449f9647cae340de4adfa5814f9c57eb3d8` |
-| **`X99MD3ZH_DEF_8M.bin`** | `8,388,608` | Stock-default 8MB pure BIOS region (stock defaults kept, legacy/non-GOP GPU compatible) | `f005c55fa276c348a2137d45557c723e` | `fb3d729ee32327425e2d2de214e5f6ba560d5a72342559ee49ccbc9f7966197a` |
-| **`X99MD3ZH.ROM`** | `16,777,216` | Modded 16MB full image (lower 8MB IFD/ME byte-for-byte identical to stock) | `2939863260e68c5f45971b2df838ad3c` | `4b77912d3ecaa4cf1031ff2042edc7f22eac1ac64d5d233e085f2bbd88736748` |
-| **`X99MD3ZH_DEF.ROM`** | `16,777,216` | Stock-default 16MB full image (lower 8MB stock IFD/ME, stock defaults kept, legacy GPU compatible) | `f9e2fc2feb4e4fa5e473692844e13af2` | `d35fe5ba2af8858f0491c3584f46abd1a5610c9a690de86dce3f9c1866d686e3` |
-| **`X99MD3ZH_V5_8M.bin`** | `8,388,608` | Optional `A134C001` v5 8MB pure BIOS region (3-rail IA/CLR/SA undervolt + PCU CSR, ⚠️ untested on real hardware) | `eaf900639001c564f467a933c7f6600b` | `03795a89d39a1f6a7ec757d48687065fc1ff4864d806ffaf15cbc17782203073` |
-| **`X99MD3ZH_V5.ROM`** | `16,777,216` | Optional `A134C001` v5 16MB full image (lower 8MB stock IFD/ME + v5 BIOS region, ⚠️ untested on real hardware) | `12c37291be15b5740adc474a5bc09cf4` | `a20f22e67a37de653edb201a45dfacaea8caa76cf4fbc88ae37544a3a5afe551` |
+| **`X99MD3ZH_8M.bin`** | `8,388,608` | Modded 8MB pure BIOS region (`0x800000–0xFFFFFF`, primary for Windows `-bios`) | `9900858181d5743f50bbdc55fd0eef02` | `91369e94f334af28fde5b6ed76464e37effb949cf5f3b2f8d8d771174fee05ef` |
+| **`X99MD3ZH_DEF_8M.bin`** | `8,388,608` | Stock-default 8MB pure BIOS region (stock defaults kept, legacy/non-GOP GPU compatible) | `dc4ac43c18a98902472bfcacbc08b879` | `dc52c61ab0f809a83410b8965459e75808223ed83721ff38d3cba6819c3b2276` |
+| **`X99MD3ZH.ROM`** | `16,777,216` | Modded 16MB full image (lower 8MB IFD/ME byte-for-byte identical to stock) | `2ce45cb36493db51f1e3f3fa6bc511e6` | `87dc330f6be6fcedc665c202623e2c33765401e16d68468c37a9f2050f60e662` |
+| **`X99MD3ZH_DEF.ROM`** | `16,777,216` | Stock-default 16MB full image (lower 8MB stock IFD/ME, stock defaults kept, legacy GPU compatible) | `9d42065a8510da72acbde101c80fe491` | `4cf8440580eccaa738a8f00f5d29f6a855b5c7653cf9d41b605398aacee94927` |
+| **`X99MD3ZH_V5_8M.bin`** | `8,388,608` | Optional `A134C001` v5 8MB pure BIOS region (3-rail IA/CLR/SA undervolt + PCU CSR, ⚠️ untested on real hardware) | `16082e9fa5c7717593fcbb5e737f67f5` | `2ef280570b1aad76820c1070d3a990c6ae74f0aba4373e3db8cc9c4b183e05f6` |
+| **`X99MD3ZH_V5.ROM`** | `16,777,216` | Optional `A134C001` v5 16MB full image (lower 8MB stock IFD/ME + v5 BIOS region, ⚠️ untested on real hardware) | `e14e5c2c8f277a7b146e151467d1a78a` | `f93de9bff079e17e3be48d84d2ed59178f1ded9a05df19d681520e414a59049e` |
 | [`bak/JGINYUE_X99M.bin`](bak/JGINYUE_X99M.bin) | `16,777,216` | Official stock 16MB base image (`X9MP2009`, 2024-07-03 package) | `a3be99fb46aaf7d32822b8fc7b7e89c8` | `f2608a749e1efbf34f296f34278513f3a8044e56f12b453eaa4bef34915d66d4` |
 
 </details>

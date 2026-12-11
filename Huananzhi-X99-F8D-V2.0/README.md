@@ -98,17 +98,18 @@
    - 移除 `17088572` (`0xE91118`) 内 `0x306F2` rev `0x3D`（`0x8400` B），紧凑前移 `0x406F0` / `0x406F1`，完整保留 `0x306F1`、`0x406F0`、`0x406F1` (E5 v4) 与 `MPDT`，并同步更新 `FIT` (`0xD90000`) 指针。
 5. **隐藏菜单解锁与 `$SPF` 同步**：
    - 解锁 `0x03F0 OverClocking Feature`（`12 06 DA 13 FF 00`）、`0x007D Page Policy`、`0x007E Memory Training` 与 `0x0381 XE Ratio Limit`；并在 `Form 0x4`（`0x38A4C`）补回原厂遗漏的 `Form 0x81 内存时序与电压手动调节` 入口，`FE612B72 ($SPF)` 内 `2,114` 条 IFR 偏移自动 `+15` 平移。
+   - **`SnowMod-F8D-V2.1` 修复记录**：恢复 `$SPF` (`FE612B72`) 内部缺失的 `0x18` Freeform Subtype GUID 节头与 `0x15` UI 节封装并写入精确 LZMA 解压长度，同步修正 `A134C001` 小端序 `DEPEX`。
 
 | 文件 | 大小 (Bytes) | MD5 | SHA-256 |
 |---|---:|---|---|
-| **`F8DV2ZH_8M.bin`** | 8,388,608 | `85685e9c1967ebcd9f1979830b32ab7d` | `b567c1671dd021ce04065a06e98ece88fa4f95dbcb17148c85d90f1a65d0f36f` |
-| **`F8DV2ZH_DEF_8M.bin`** | 8,388,608 | `2beb1f87fbbbaaf6ab820b08cf5461fd` | `f5df589c69a22f444974c341239b06cc370c6ae32de39ece91fea8699147369f` |
-| **`F8DV2ZH.ROM`** | 16,777,216 | `c2837ac508000c33dbd8369af3105b4e` | `c2c43bb97e09ccd17bc1647f77300b045336ad19de25525f74207b389dc96421` |
-| **`F8DV2ZH_DEF.ROM`** | 16,777,216 | `8d70fc748e0cc4a85e2780669cba9e9d` | `a7955294f536fd3a6e3ae37e8cddd8a9f3319022571e87305506d185defb6d94` |
+| **`F8DV2ZH_8M.bin`** | 8,388,608 | `7bc3fe0e8debb32689e5882f915c7728` | `241918d0637bf82d3fda6fbabad0ed548ea501d45ad644ada46a144310f15a00` |
+| **`F8DV2ZH_DEF_8M.bin`** | 8,388,608 | `4f3083713655b3c2132ef918d9d6ebf4` | `9a2cfd7152423953e03bde4a9391321fa78607faaad6cec4a6e40f5476f214a8` |
+| **`F8DV2ZH.ROM`** | 16,777,216 | `31f4ea445535e3ce402590c37be97aee` | `0d010273b511b93ebd6d5909021c18586429e37bb2b370a7b447edc24b16a668` |
+| **`F8DV2ZH_DEF.ROM`** | 16,777,216 | `8a5e0a95605c7765b5ea026f5df79670` | `93751322f7cd9423d8f0ab3c80e38fb1f5495468879ccf706577711fd6ecb5ed` |
 | [`bak/F8DV27.bin`](bak/F8DV27.bin) | 16,777,216 | `ff1890bd5dd163b29a25ff2a17cff29b` | `b83be0b49c0bfc036a9fa4d5c4491375f190edb485be444ddc1f61bcd4395e30` |
 | `src/A134C001.efi` | 9,728 | `1ac3725e7cf7d31a7a66a66ab7b7475e` | `85bb9e6b8ab3052e151c5a78792bc8aa7b8719a8e37aab184387b8118fee0335` |
 | `src/F8dv2MpAll.efi` | 5,632 | `bd114c3f3a7ef73e7a5110ef6c815a2f` | `aad341ad689ca0e51f86156fa58fb2eedf77e795f80a2acec69716179692f238` |
-| `src/SnowModBrandDxe.efi` | 2,560 | `d464d9d667fa979b8d5e34f59cd3eb3e` | `a204d290eccc02326f7d74c401caca81706f55b3341ee5475c153c8adaff0ac3` |
+| `src/SnowModBrandDxe.efi` | 4,096 | `28798f0cfd745abf0248717428c2ddcd` | `51f645a21787f7a7b29300dd7ca2b7d0358221e1ac7fb194f4f379693b2dab19` |
 | `fparts.txt` | 9,857 | `98e6115a9af61d0e3ccbd4d92bad7177` | `85692f7cfe2488c15329660461bc79991288ca917df36703d08e972ac11cf9f` |
 | `fpt.exe` | 688,816 | `ba1f937958ddf06165b5323332b86414` | `96f4785b1488b9b2dbe7a33aa32fcadceb79ef7f28d0296bb183355fc002598b` |
 | `fptw64.exe` | 1,325,016 | `7ca20261da7995b382c11a15b2171553` | `b7e942e903f5f6bba84c3e9294edc8cc097c1173ca249a41a4cca1ab9e15a697` |

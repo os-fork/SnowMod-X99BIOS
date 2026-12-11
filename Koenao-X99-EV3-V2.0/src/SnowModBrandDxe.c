@@ -15,11 +15,11 @@
  * ==========================================================================*/
 
 #define BRAND_VENDOR      "SnowMod-X99BIOS (AMI)"
-#define BRAND_TAG         "SnowMod-EV3-V2.0"
+#define BRAND_TAG         "SnowMod-EV3-V2.1"
 #define BRAND_BIOS_DATE   "12/11/2026"
 #define BRAND_SYS_PRODUCT "ZX-99EV3 V2.0 (SnowMod-X99BIOS)"
-#define BRAND_BB_VERSION  "V2.0 / 99EV3408"
-#define BRAND_OEM_STRING  "SnowMod-X99BIOS | Build: SnowMod-EV3-V2.0 | https://github.com/snow930/SnowMod-X99BIOS"
+#define BRAND_BB_VERSION  "V2.0 / SnowMod-EV3-V2.1"
+#define BRAND_OEM_STRING  "SnowMod-X99BIOS | Build: SnowMod-EV3-V2.1 | https://github.com/snow930/SnowMod-X99BIOS"
 
 typedef unsigned long long u64;
 typedef unsigned int       u32;

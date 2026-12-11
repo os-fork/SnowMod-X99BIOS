@@ -9,11 +9,11 @@
  * ==========================================================================*/
 
 #define BRAND_VENDOR      "SnowMod-X99BIOS (AMI)"
-#define BRAND_TAG         "SnowMod-F8D-V2.0"
+#define BRAND_TAG         "SnowMod-F8D-V2.1"
 #define BRAND_BIOS_DATE   "12/11/2026"
 #define BRAND_SYS_PRODUCT "X99-F8D V2.0 (SnowMod-X99BIOS)"
-#define BRAND_BB_VERSION  "V2.0 / X9F8D006"
-#define BRAND_OEM_STRING  "SnowMod-X99BIOS | Build: SnowMod-F8D-V2.0 | https://github.com/snow930/SnowMod-X99BIOS"
+#define BRAND_BB_VERSION  "V2.0 / SnowMod-F8D-V2.1"
+#define BRAND_OEM_STRING  "SnowMod-X99BIOS | Build: SnowMod-F8D-V2.1 | https://github.com/snow930/SnowMod-X99BIOS"
 
 typedef unsigned long long u64;
 typedef unsigned int       u32;

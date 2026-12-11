@@ -188,7 +188,7 @@ OEM_GENERIC_PRODUCT_OK = {
 
 
 def _extract_brand_fields(brand_pe: bytes) -> dict:
-    strs = [s.decode("ascii", "ignore") for s in re.findall(rb"[A-Za-z0-9][A-Za-z0-9 \-_/\.\(\)\|:]{3,120}", brand_pe)]
+    strs = [s.decode("ascii", "ignore") for s in re.findall(rb"[A-Za-z0-9][A-Za-z0-9 \-_/\.\(\)\|:\+]{3,120}", brand_pe)]
     vendor = next((s for s in strs if "SnowMod-X99BIOS (" in s), "SnowMod-X99BIOS (AMI)")
     oem = next((s for s in strs if "SnowMod-X99BIOS | Build:" in s), "")
     tag = ""

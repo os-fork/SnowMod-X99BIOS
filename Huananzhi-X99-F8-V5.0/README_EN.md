@@ -81,7 +81,7 @@ Deeply customized based on the stock HUANANZHI **X99-F8 V5.0** 16MB firmware [`b
 <summary>⚙️ Click to expand: Low-level architecture & mod technical details (SnowMod v5 / Native PciBus / Defaults Sync)</summary>
 
 1. **Stock Base & Branding (IFD / ME / SMBIOS / Logo)**
-   * The first 8 MB (`0x00000000–0x007FFFFF`, IFD + Intel ME) of `F8ZH_V50.ROM` is byte-for-byte identical to [`bak/99F8V50.bin`](bak/99F8V50.bin) (`[:0x800000]` SHA-256 = `9efaa4f02274b88113289ae0a0153b58fdc7c5bbf84a2c6d076de1830510c4d7`);
+   * The first 8 MB (`0x00000000–0x007FFFFF`, IFD + Intel ME) of `F8ZH_V50.ROM` is byte-for-byte identical to [`bak/99F8V50.bin`](bak/99F8V50.bin) (`[:0x800000]` SHA-256 = `de5219ae879d959c9fd9b7a42ca7f3dc83fe353ab717fd91e22ac11fe76f5cd4`);
    * `AMITSE.efi` top/bottom banners updated to `SnowMod-X99BIOS` (PE CheckSum recalculated, preserving `%04x` / `%x.%02x.%04x`); boot Logo (`7BB28B99`) replaced with a `1200×900 8bpp` linear-grayscale SnowMod Logo;
    * `SnowModBrandDxe` (`5A90D301`) updates Type 0 (`SnowMod-X99BIOS (AMI)` / `SnowMod-X99F8-V50` / `12/05/2026`), Type 1 (`X99-F8 (SnowMod-X99BIOS)`), Type 2 Version (`V5.0 / SnowMod-X99F8-V50`), and the first Type 11 OEM string at `ReadyToBoot`, **fully preserving stock Type 2 vendor/model (`HUANANZHI / X99-F8 GAMING`)**.
 2. **Chinese–English Reference & Annotation Menus + SimSun 16px Bitmap Font**
@@ -125,10 +125,10 @@ Huananzhi-X99-F8-V5.0/
 
 | File | Size (Bytes) | Description | MD5 | SHA-256 |
 |---|---:|---|---|---|
-| **`F8ZH_V50_8M.bin`** | `8,388,608` | Modded 8MB BIOS-only region (`0x800000–0xFFFFFF`, preferred for Windows `-bios`) | `869d39c2362551c2aace25552a6b0d88` | `db8aa6e57f7cd5c1e238deb8cec9213f03dc809153c8e8059dcb841909f303fe` |
-| **`F8ZH_V50_DEF_8M.bin`** | `8,388,608` | Stock-defaults 8MB BIOS-only region (retains stock defaults for legacy/non-GOP GPUs) | `8b7a96443e977b3747623b185b43971e` | `aafefd44af3c958a04cdfba03892d53a4600e235a89f815339f576806954df81` |
-| **`F8ZH_V50.ROM`** | `16,777,216` | Modded 16MB full image (first 8MB IFD/ME byte-identical to stock) | `c063dd5c2a1a60b7e0c3412568239735` | `9efaa4f02274b88113289ae0a0153b58fdc7c5bbf84a2c6d076de1830510c4d7` |
-| **`F8ZH_V50_DEF.ROM`** | `16,777,216` | Stock-defaults 16MB full image (first 8MB stock IFD/ME, stock defaults for legacy GPUs) | `368f4887efb35a2987e47d5d20c5d9fe` | `bcad0103bf9dc2c0b03023c9c6bc2670b09bb035b5f32143aa1165fe1e640848` |
+| **`F8ZH_V50_8M.bin`** | `8,388,608` | Modded 8MB BIOS-only region (`0x800000–0xFFFFFF`, preferred for Windows `-bios`) | `276ef4ef6657aee3de10d0cac8ea6d5e` | `35a13eb44ff36ac09145309a909d2dbd587a0daad8b2daed001e6e55c5eb6794` |
+| **`F8ZH_V50_DEF_8M.bin`** | `8,388,608` | Stock-defaults 8MB BIOS-only region (retains stock defaults for legacy/non-GOP GPUs) | `bc0f21bd4b2c2ed34574667a10ce9de3` | `698b1d4a49d4f8070d9ee4e7a468f249703ecd00bb92c209328ef66906c2e2b4` |
+| **`F8ZH_V50.ROM`** | `16,777,216` | Modded 16MB full image (first 8MB IFD/ME byte-identical to stock) | `37102f855fcb6acf0ea112dcc0a2933f` | `de5219ae879d959c9fd9b7a42ca7f3dc83fe353ab717fd91e22ac11fe76f5cd4` |
+| **`F8ZH_V50_DEF.ROM`** | `16,777,216` | Stock-defaults 16MB full image (first 8MB stock IFD/ME, stock defaults for legacy GPUs) | `8ba925a4603e41474e65ba9643c7ec5c` | `50b26c8d900a0a22f9dcb7d0944ce13b5028ed88930f288e342976785fc24f1b` |
 | [`bak/99F8V50.bin`](bak/99F8V50.bin) | `16,777,216` | Stock 16MB base image (`G3X99916`) | `0779c56835c60a7ba796efcf933a6124` | `b4ff1c496cec146c2c1dfd191759e81f6c377eb6f4e904d7d098a2725f93c44f` |
 
 </details>

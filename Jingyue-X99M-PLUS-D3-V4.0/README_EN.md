@@ -100,6 +100,7 @@ A dynamic all-core turbo unlock BIOS deeply customized under the **SnowMod v5** 
 4. **All Hidden OC & Memory Timings Menus Unlocked (`Platform` IFR)**
    - Removed `SUPPRESS_IF` hidden restrictions under Xeon E5 CPUs for **`超频功能总开关` (`OverClocking Feature`, `0x03F0`)**, **`页面策略` (`Page Policy`, `0x007D`)**, **`内存训练` (`Memory Training`, `0x007E`)**, and **`至尊版 (XE) 倍频限制` (`XE Ratio Limit`, `0x0381`)**;
    - Directly inserted the **`内存时序与电压手动调节` (`Memory Timings & Voltage Override`, `0x0081`)** entry inside `内存配置` (`0x0004`), and shifted all displaced `Platform` IFR offset pointers inside `$SPF` (`fe612b72`) by exactly `+15` bytes.
+   - **`SnowMod-X99MD3-V40-V2` Fix Note**: Synced `Platform` FormSet package length at `$SPF + 0x7AB98` (`207019 → 207034`, `+15`), fixed `A134C001` little-endian `DEPEX`, and normalized PAD GUIDs.
 5. **Fixed Misaligned Stock `FIT` Pointers (Preserving `0x406F1` & `MPDT`)**
    - Stock `X9D33104.bin` already removed `0x000306F2`, but `FIT[3..4]` (`0xD90000`) retained stale un-updated pointers (pointing to `0xFFE9E8C0` and `0xFFEA64C0`); this firmware fixes `FIT[1..3]` to point accurately to `0x0306F1` (`0xFFE8DCC0`), `0x0406F0` (`0xFFE964C0`), and **`0x0406F1 rev 0x0B000038` (`0xFFE9E0C0`, E5 v4 production)** and clears `FIT[4]`, fully preserving the trailing `MPDT` structure (`0xEA58C4`).
 6. **Transplanted Official Native `PciBus` Resizable BAR Engine (Single-Toggle Linked to `大于 4G 地址解码` / `Above 4G Decoding`, No `ReBarDxe` or `ReBarState.exe`)**
@@ -134,10 +135,10 @@ Jingyue-X99M-PLUS-D3-V4.0/
 
 | File | Size (Bytes) | Description | MD5 | SHA-256 |
 |---|---:|---|---|---|
-| **`X99MD3ZH_V40_8M.bin`** | `8,388,608` | Modded 8MB pure BIOS region (`0x800000–0xFFFFFF`, primary for Windows `-bios`) | `86e2b53f0391e209d5c8481f37d8fa76` | `6df01c96c58b735d33ec2ff65a54536a233e0d2de8d77b9a8f4581c808a9787d` |
-| **`X99MD3ZH_V40_DEF_8M.bin`** | `8,388,608` | Stock-default 8MB pure BIOS region (stock defaults kept, legacy/non-GOP GPU compatible) | `b01f25e752d3a4d76db9f7bcc81f70b8` | `6805b4af3983626ccbee7cdf0119768d0fdbe9547de2e47091909e0e3dc19666` |
-| **`X99MD3ZH_V40.ROM`** | `16,777,216` | Modded 16MB full image (lower 8MB IFD/ME byte-for-byte identical to stock) | `667a9e640a612839084098b9c8f813cb` | `9baf9a33403aa0124a604192a667aa07876bc35dbb2a9d09437d62e3ae7bc136` |
-| **`X99MD3ZH_V40_DEF.ROM`** | `16,777,216` | Stock-default 16MB full image (lower 8MB stock IFD/ME, stock defaults kept, legacy GPU compatible) | `92d841e65ced9797bb6897748869bad9` | `2cadcd02f69aa40382d0ed19534063f949990dc295c9385c6e44bb58b26c53a3` |
+| **`X99MD3ZH_V40_8M.bin`** | `8,388,608` | Modded 8MB pure BIOS region (`0x800000–0xFFFFFF`, primary for Windows `-bios`) | `3015b78e14a689985f30dda65e54e7a6` | `d7f57c287179bd8ef300dd11461841236bee6effb764c84938c378592000e11e` |
+| **`X99MD3ZH_V40_DEF_8M.bin`** | `8,388,608` | Stock-default 8MB pure BIOS region (stock defaults kept, legacy/non-GOP GPU compatible) | `8bd7b0656dcfa16d38c6caa6fbe817d2` | `d13e2eb6d8346b4d3a2934ed0fa60abc5473eaabe5eafcccec4d4cc499ad7445` |
+| **`X99MD3ZH_V40.ROM`** | `16,777,216` | Modded 16MB full image (lower 8MB IFD/ME byte-for-byte identical to stock) | `55b8d6426c84d1ec958bdb3b257de65b` | `6e4b882652f173e2c32738f9773a7528248bd38cbaf70f1efeffbb3a9df8ec19` |
+| **`X99MD3ZH_V40_DEF.ROM`** | `16,777,216` | Stock-default 16MB full image (lower 8MB stock IFD/ME, stock defaults kept, legacy GPU compatible) | `c86ffadfe81c1912dd948fa1aca75516` | `59683babcc986590901c0933add0377f3d5711c2fa1e23d66f12b8d3cd3f0b48` |
 | [`bak/X9D33104.bin`](bak/X9D33104.bin) | `16,777,216` | Stock 16MB base image (`X9MP2004`, 2022-02-23) | `ed8090667dff16c98bef003e1b4f59c8` | `d1f50deb2fe6ab199e957fcfaa001e2945b165de3738f2ea6d050806f330b308` |
 
 </details>

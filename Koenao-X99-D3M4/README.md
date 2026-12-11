@@ -79,7 +79,7 @@
 
 1. **原厂基底完整保留（IFD / ME / SMBIOS / 硬件驱动）**
    - `D3M4ZH.ROM` 前 8 MB（`0x00000000–0x007FFFFF`，IFD + Intel ME）与 [`bak/X99D3M4_dump.bin`](bak/X99D3M4_dump.bin)（`$FID = X99M4005`，BIOS 版本 `5.11` / 日期 `03/06/2024`）逐字节一致；
-   - 完整保留原厂 `DAF4BF89` SMBIOS Type 2 厂商/型号，`SnowModBrandDxe` 仅在 `ReadyToBoot` 更新 BIOS Brand/Version（`SnowMod-D3M4-005`）与 Type 2 Version。
+   - 完整保留原厂 `DAF4BF89` SMBIOS Type 2 厂商/型号，`SnowModBrandDxe` 仅在 `ReadyToBoot` 更新 BIOS Brand/Version（`SnowMod-D3M4-V2`）与 Type 2 Version。
 2. **中英对照与批注菜单 + SimSun 16px 点阵字库**
    - 完整汉化 `AMITSE`、`Setup` 与 `Platform` 核心交互菜单，注入 **888 字形**（103 半角 + 785 宽字形）`SimSun 16px` 1bpp `SimpleFont` 点阵字库，经 `x99_bios_localize.py verify` 验证 **0 缺字、0 空白点阵、0 术语黑名单命中**。
 3. **`A134C001` v5 全动态鸡血 + 三路负压 + PCU CSR RAPL 同步 + `PpmInitialize` 解耦**
@@ -88,6 +88,7 @@
 4. **全隐藏超频与 `0x0081` 内存时序解锁 + `$SPF` 偏移同步**
    - 解锁 `OverClocking Feature (0x03F0)`、`Page Policy (0x007D)`、`Memory Training (0x007E)`、`XE Ratio Limit (0x0381)`；
    - 在 `Platform` IFR 插入 15 B `EFI_IFR_REF` 开放原厂不可达的 **`Memory Timings & Voltage Override (0x0081)`**，并已对 `AMITSE $SPF (FE612B72)` 内 **2,187 处** `Platform` IFR 指针精确执行 `+15` 平移校验（单调递增且 100% 命中合法 opcode 边界）。
+   - **`SnowMod-D3M4-V2` 修复记录**：同步修复 `$SPF + 0x761C4` 处 `Platform` FormSet 包长度（`206978 → 206993`，`+15`）、`A134C001` 小端序 `DEPEX`、清理无效 PAD GUID 及活跃 NVRAM 尾节点全同步。
 5. **精准微码清理（保留 `0x406F1` 与 `MPDT`）**
    - 仅移除末条 `0x000306F2` 微码并同步更新 `FIT`，保留 `0x000306F0/1`、`0x000406F0` 与 **E5 v4 `0x000406F1 rev 0x0B000036`**（2019-03-02）及 `MPDT`。
 6. **原厂原生 `PciBus` Resizable BAR 开箱启用（路径 A）**
@@ -121,10 +122,10 @@ Koenao-X99-D3M4/
 
 | 文件 | 大小 (Bytes) | 说明 | MD5 | SHA-256 |
 |---|---:|---|---|---|
-| **`D3M4ZH_8M.bin`** | `8,388,608` | 魔改 8MB 纯 BIOS 区（`0x800000–0xFFFFFF`，Windows `-bios` 首选） | `832e700546ce8d9b01b084f93b6e8e48` | `6b089988db1392f78e6fa9763faa978ca2dbdb038d4527cfba9cfc3562e4bba7` |
-| **`D3M4ZH_DEF_8M.bin`** | `8,388,608` | 原版默认版 8MB 纯 BIOS 区（保持原厂默认设置，老显卡/无 GOP 兼容） | `485df4dc5e965aed45d73f45c204514e` | `bb73a04fe8af6f05123b7cb46c4dc17e78c016d1a842f8f26d07e0570ea4a027` |
-| **`D3M4ZH.ROM`** | `16,777,216` | 魔改 16MB 完整镜像（前 8MB IFD/ME 与原厂逐字节一致） | `82ac087fa3f57fa12937a9f79bf8213e` | `f5bdcdff455581c620bafee40d765594c42316de9dd635b5bc4bb40574ac2e10` |
-| **`D3M4ZH_DEF.ROM`** | `16,777,216` | 原版默认版 16MB 完整镜像（前 8MB 原厂 IFD/ME，保持原厂默认设置，老显卡兼容） | `de22768a94160404c6529d73af137b65` | `66d3b46f79d5b619a0ebdb68c6ce8dd8ca386a120e03c862bc7b6b5d7932fb75` |
+| **`D3M4ZH_8M.bin`** | `8,388,608` | 魔改 8MB 纯 BIOS 区（`0x800000–0xFFFFFF`，Windows `-bios` 首选） | `892e963f40bdd2f528135b88c05f0f0a` | `e93817ec5219b6101eb3e2929052e959f5db301b7da7159ba60c16066aec999f` |
+| **`D3M4ZH_DEF_8M.bin`** | `8,388,608` | 原版默认版 8MB 纯 BIOS 区（保持原厂默认设置，老显卡/无 GOP 兼容） | `62954e63caf81bff66051f5177ba3a24` | `f75858f7d52ec80c3844387011f621f0da14ab1498192f516af99e475c2b9b07` |
+| **`D3M4ZH.ROM`** | `16,777,216` | 魔改 16MB 完整镜像（前 8MB IFD/ME 与原厂逐字节一致） | `90f9b0e11c36881c4dacb0a4897dfdff` | `d1d88eb70522e3591d5767ef06055fa7804aed7cc4cf8fdd6b9c894b6218e2ac` |
+| **`D3M4ZH_DEF.ROM`** | `16,777,216` | 原版默认版 16MB 完整镜像（前 8MB 原厂 IFD/ME，保持原厂默认设置，老显卡兼容） | `991877e5f356faa6114630741ca6d4f3` | `29f9b94621fd70cd27ee22bacafe65c8619feae01852643688f8034e564352fa` |
 | [`bak/X99D3M4_dump.bin`](bak/X99D3M4_dump.bin) | `16,777,216` | 原厂 16MB 底包 | `74ba47493916b43838b174c2ddf3d645` | `86346ab4ebef455070440ef825da928e86d43068c386c799ae9fe3e5e1edceff` |
 
 </details>

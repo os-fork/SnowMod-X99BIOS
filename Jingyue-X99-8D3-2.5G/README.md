@@ -129,12 +129,12 @@ Jingyue-X99-8D3-2.5G/
 
 | 文件 | 大小（字节） | MD5 | SHA-256 | 说明 |
 | :--- | ---: | :--- | :--- | :--- |
-| [`8D3ZH.ROM`](8D3ZH.ROM) | `16,777,216` | `03883782a899c419332f049757056957` | `eaff30a129bcdd90a01d54a9e185c88bf684044fab06fa1a0f9a189073eb0ae8` | 完整 16 MB 魔改镜像（编程器 / DOS 全片刷写） |
-| [`8D3ZH_DEF.ROM`](8D3ZH_DEF.ROM) | `16,777,216` | `aa8c2b1557caa0e9adef52c9b8f92629` | `f19f403b6ccde9c97dd938aa5ad09a0fe62d80dc9fe21dfa9276cb7a6a57e8ed` | 原版默认版 16MB 完整镜像（前 8MB 原厂 IFD/ME，保持原厂默认设置，老显卡兼容） |
-| [`8D3ZH_8M.bin`](8D3ZH_8M.bin) | `8,388,608` | `5b054603df59febf5d6b99cf9ec84aaa` | `b4a55b6b5e402814a6b4645ebeb0b59b405ed416103cb1937ad6937504c4d66a` | 后 8 MB 纯 BIOS 区域镜像（Windows 下推荐 `-bios`） |
-| [`8D3ZH_DEF_8M.bin`](8D3ZH_DEF_8M.bin) | `8,388,608` | `1edb96c2e3ab7dcc48328f24b3ac9d59` | `baa4e833062a282d2bde5c184fa2461a9cc185237aaee5100ae3429b4df08860` | 原版默认版 8MB 纯 BIOS 区（保持原厂默认设置，老显卡/无 GOP 兼容） |
+| [`8D3ZH.ROM`](8D3ZH.ROM) | `16,777,216` | `8c02ff382ecefca61b89125fb331f387` | `fdf8556416388f8735e99b1f0ef330f9810076b78cc79da657db86e8dcf385bf` | 完整 16 MB 魔改镜像（编程器 / DOS 全片刷写） |
+| [`8D3ZH_DEF.ROM`](8D3ZH_DEF.ROM) | `16,777,216` | `24f3cb563088c9e5b5f6fba42f01f8f0` | `70d220585e8ebfbbffa8652dcba9e9fe70fbe97b0c20f4920db6db6be030d52b` | 原版默认版 16MB 完整镜像（前 8MB 原厂 IFD/ME，保持原厂默认设置，老显卡兼容） |
+| [`8D3ZH_8M.bin`](8D3ZH_8M.bin) | `8,388,608` | `33ba2bb8b566fecff0e66690e7a43740` | `1de13a26bb8e035bd495d8416734233f6eb07b8b63263f45e4b05c2c46226bf0` | 后 8 MB 纯 BIOS 区域镜像（Windows 下推荐 `-bios`） |
+| [`8D3ZH_DEF_8M.bin`](8D3ZH_DEF_8M.bin) | `8,388,608` | `17d49c7bb3f66847723473eb307209ba` | `b3826304381cac7bd4270ae34bf42ff36a062f3ca00a68aaacb3623f39d6d67c` | 原版默认版 8MB 纯 BIOS 区（保持原厂默认设置，老显卡/无 GOP 兼容） |
 | [`bak/J9984301.bin`](bak/J9984301.bin) | `16,777,216` | `e824f4e33f5718364b96df0311179707` | `8ec1eb8f3868b6058e61ad06cf05fde2f40a7adde92aa0b84d4a8757d8f5a07e` | 精粤原厂 `J9984301`（2024-09-20）备份镜像 |
-| [`src/J8d3MpAll.efi`](src/J8d3MpAll.efi) | `6,656` | `3c7b10ffc20e63474af293d773f1a081` | `fb5974ca28a040e45f5e3e72b33182a411e5f14c275ae4b182fa58b10034926b` | 双路 Socket 1 同步驱动（PE 校验和 `0x0000708D`） |
+| [`src/J8d3MpAll.efi`](src/J8d3MpAll.efi) | `7,680` | `3c7b10ffc20e63474af293d773f1a081` | `fb5974ca28a040e45f5e3e72b33182a411e5f14c275ae4b182fa58b10034926b` | 双路 Socket 1 同步驱动（PE 校验和 `0x0000708D`） |
 
 **配套脚本与工具说明**：
 - [`FLASH_WINDOWS_8D3_BIOS_ONLY.bat`](FLASH_WINDOWS_8D3_BIOS_ONLY.bat)：**Windows 管理员推荐**（先备份原厂 BIOS 到 `BACKUP_BIOS_PRE_8D3.BIN`，再通过 `fptw64.exe -bios` 仅刷入 `8D3ZH_8M.bin` 或 `8D3ZH_DEF_8M.bin`，不触碰 ME/IFD）。

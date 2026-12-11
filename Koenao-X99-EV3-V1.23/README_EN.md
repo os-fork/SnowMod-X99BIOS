@@ -122,9 +122,9 @@ Koenao-X99-EV3-V1.23/
 | File | Size | Description | MD5 | SHA-256 |
 | :--- | :--- | :--- | :--- | :--- |
 | [`bak/ZX-99EV3_V1.23.bin`](bak/ZX-99EV3_V1.23.bin) | `16,777,216` bytes (`16MB`) | Hardware-dumped 16MB base image (actually `HUANANZHI X99-TF` / `$FID: GHX99014`, `2019-10-28`, not KOENAO factory base) | `b394548826538050b18e185216d9962c` | `0339f4ff092b4fb4d90615061c5cf9bd69cc2261bc7bb0a62c2f346312c46e9c` |
-| `EV3V123ZH.ROM` | `16,777,216` bytes (`16MB`) | Modded 16MB full image (first 8MB IFD/ME byte-identical to stock) | `2d3c2f28f418210eda1effd2f27add3a` | `f8c25e6600bebdc4b794a439e6b65027666d1bc2a3774fa81992ebeb7b97462f` |
-| `EV3V123ZH_DEF.ROM` | `16,777,216` bytes (`16MB`) | Stock-defaults 16MB full image (first 8MB stock IFD/ME, keeps stock defaults, legacy GPU compatible) | `155a02141ead77ecdd93ca5e4485a0e8` | `190c16a337fee25d78033d195aad584891a1b826f72851371a9d505536cd7f5b` |
-| `EV3V123ZH_8M.bin` | `8,388,608` bytes (`8MB`) | Modded 8MB BIOS-only region (`0x800000..0xFFFFFF`, recommended for Windows FPT `-bios`) | `4ed85e7ce89b70800ce13d29293ae8ea` | `d57fecfb2f6ca30851429606b700f0497cdc2ab5127ae2a66dfb71576c09dc14` |
-| `EV3V123ZH_DEF_8M.bin` | `8,388,608` bytes (`8MB`) | Stock-defaults 8MB BIOS-only region (keeps stock defaults, legacy/non-GOP GPU compatible) | `01bff80c3f06984c6275bd6ca7f2f529` | `475414f0970a03072ba694679af7e181f965be32c79979f1e3b71e5e033bc510` |
+| `EV3V123ZH.ROM` | `16,777,216` bytes (`16MB`) | Modded 16MB full image (first 8MB IFD/ME byte-identical to stock) | `d0117bb1d3c61c7f1d9d61b4553ca1af` | `410c6ef0d80704c9e5bfe3dba5019eaccd3f84a316693b10633cde35b13d710d` |
+| `EV3V123ZH_DEF.ROM` | `16,777,216` bytes (`16MB`) | Stock-defaults 16MB full image (first 8MB stock IFD/ME, keeps stock defaults, legacy GPU compatible) | `1be3c028d82035bb4c8e6803868f1452` | `48d3b7e8c62d358fe05d0adc06120eeb4c989d286a6c75dc497ffc1eb98e81bc` |
+| `EV3V123ZH_8M.bin` | `8,388,608` bytes (`8MB`) | Modded 8MB BIOS-only region (`0x800000..0xFFFFFF`, recommended for Windows FPT `-bios`) | `4551b01dbc127d304e9981e2c33e717b` | `b470799843ff1cbdee81aeaefd991671080d6e126fb307204ba9aef22903ccd8` |
+| `EV3V123ZH_DEF_8M.bin` | `8,388,608` bytes (`8MB`) | Stock-defaults 8MB BIOS-only region (keeps stock defaults, legacy/non-GOP GPU compatible) | `9ba9bcc4aa41fd6f0b25be0239a9bb1f` | `032a5e1b182a4093981eaddfd5d8221ccefbeca71610468a4faee11b65b242f5` |
 
 </details>

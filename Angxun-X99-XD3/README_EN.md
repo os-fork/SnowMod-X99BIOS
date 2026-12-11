@@ -154,8 +154,8 @@ Angxun-X99-XD3/
 | **`XD3ZH_DEF_8M.bin`** | 8,388,608 | `4717f792d985e975828b88037098071f` | `aa954155457791f76818203969ad070f1d781d87eaf897801e7f71d5569c8e45` |
 | **`XD3ZH.ROM`** | 16,777,216 | `2d7404f895af4d0bb535276cb225c48d` | `d63f331e71819dcd454ec3a8312a9a916e6a16369a987a02d81615858053e4d8` |
 | **`XD3ZH_DEF.ROM`** | 16,777,216 | `cb7ad30b6e86d2d641c6fa724fdecbfc` | `596e1c5518e55c4ebec0378544310f489f258444c912541784205fe8d57640a6` |
-| **`XD3ZH_V5_8M.bin`** | 8,388,608 (v5 experimental ⚠️ untested) | `f46ae0e4214b97c12ed2c127ce2bd598` | `a1c76d328a5b7c1d586070853e1d23c88b5fc8a83f6e9f0f1b9e30d4dd0b34ea` |
-| **`XD3ZH_V5.ROM`** | 16,777,216 (v5 experimental ⚠️ untested) | `0617d9637672bbf79d8a65e4ad7969fb` | `0314958a6d01052137e362e9774fbfc854a28db275ef75c0a46e99affac1ef80` |
+| **`XD3ZH_V5_8M.bin`** | 8,388,608 (v5 experimental ⚠️ untested) | `86aa21d42bdfc58d855ac55952815b68` | `88d3cf87f97ce04eede11cef5dde5acca5f45bbba3405a0ed2dbbf902ecf50c6` |
+| **`XD3ZH_V5.ROM`** | 16,777,216 (v5 experimental ⚠️ untested) | `cbd3919ab6b30c8e9ac1dbb520f78132` | `64813fd4ff7eb8030389de053089f4e42cab9bda018bf4ae4e552c4bb09bb9f6` |
 | [`bak/X9XD3003_ZH_16M.bin`](bak/X9XD3003_ZH_16M.bin) | 16,777,216 | `3eae0638019b24f40311fcc36a4629c3` | `db1ed70886abff3ef781e964ddb2d4af69406cedefc78393a744fccbfbf3a0d5` |
 
 </details>

@@ -94,6 +94,7 @@
 6. **隐藏超频与内存时序菜单全部解锁**
    - 解锁 `OverClocking Feature`（超频设置）、`Page Policy`（页面策略）、`Memory Training`（内存训练）与 `XE Ratio Limit`（XE 倍频限制）隐藏子菜单。
    - 在 `Memory Configuration` 内保留原版 `Memory Map` 的同时，新增直达 **`Memory Timings & Voltage Override` (`0x0081`)** 入口，可在 BIOS 中直接调节内存命令率 (1N/2N/3N)、主时序 (`tCL`/`tRCD`/`tRP`/`tRAS`)、副时序与内存电压；同步修正 `$SPF` (`FE612B72`) 内全部 `2,113` 处后移的 `Platform` 控件 IFR 偏移（`+15` 字节）。
+   - **`SnowMod-EV3-V2` 修复记录**：同步修复 `$SPF + 0x75E54` 处 `Platform` FormSet 包长度（`206978 → 206993`，`+15`）、`A134C001` 小端序 `DEPEX`、清理无效 PAD GUID、`FV_MAIN` `17088572` 16 字节对齐及活跃 NVRAM 尾节点全同步。
 7. **四重默认存储全同步（含原厂活跃链表尾节点 & 稳定性预设）**
    - 同步更新 `FV_NVRAM StdDefaults`（含活跃 NVRAM 链表尾节点 `Setup @0x80AB07` / `IntelSetup @0x810D74`）、`9221315B`、`FE612B72 ($SPF)` 与 `Setup`/`Platform` IFR 默认选项标志：
      - 甜点默认版：`Above 4G Decoding = Enabled`（联动开启原生 ReBAR）、`CSM Support = Disabled`、`Storage / Video / Other PCI OpROM = UEFI`、`ACPI Sleep State = Suspend Disabled`、`OverClocking Feature = Enabled`、`Overclocking Lock = Disable`、`CPU C State = Enable`、`Package C State limit = C2 state`、`CPU C3 report = Disable`、`CPU C6 report = Disable`、`PCH DMI ASPM = Disabled`、`PCIe Root Port 1~8 L1 Substates = Disabled`、`MemTest = Disable`、`Command Timing = Auto`。
@@ -126,9 +127,9 @@ Koenao-X99-EV3/
 | 文件 | 大小 | 说明 | MD5 | SHA-256 |
 | :--- | :--- | :--- | :--- | :--- |
 | [`bak/ZX-99EV3_V1.51.rom`](bak/ZX-99EV3_V1.51.rom) | `16,777,216` 字节 (`16MB`) | 原厂 `ZX-99EV3 V1.51` 16MB 底包备份（`A9EV3403`） | `a7030e1c38acf8245fcc83eb81bfcaa6` | `375734107e30855a40ab459a4d63aeda12cb10788d9ebc22f7767f0487a6d756` |
-| `EV3ZH.ROM` | `16,777,216` 字节 (`16MB`) | 魔改 16MB 完整镜像（前 8MB IFD/ME 与原厂逐字节一致） | `2d08be82e419d055f9a15f2dfe48ed67` | `9ddf07dcf18166d0ee22aafcab734be25268e1e6496f8f4bc80b37b9a287ffe1` |
-| `EV3ZH_DEF.ROM` | `16,777,216` 字节 (`16MB`) | 原版默认版 16MB 完整镜像（前 8MB 原厂 IFD/ME，保持原厂默认设置，老显卡兼容） | `f9d5ab4ed378cbe279913164dc5cbc84` | `32a7e8e699dda6fbb81e9415c1f9f6f71e4e130fa423371b8486ccfb994bec7c` |
-| `EV3ZH_8M.bin` | `8,388,608` 字节 (`8MB`) | 魔改 8MB 纯 BIOS 区（`0x800000..0xFFFFFF`，Windows 下 FPT `-bios` 推荐） | `e97fa858030be0b63be39aa7b4c8efd8` | `995b3a1e23b8db13ac336b5103272c7bc5290f81411e409f710fd88cdbe59b94` |
-| `EV3ZH_DEF_8M.bin` | `8,388,608` 字节 (`8MB`) | 原版默认版 8MB 纯 BIOS 区（保持原厂默认设置，老显卡/无 GOP 兼容） | `d7ad09687c148d11c4ec0810d904242f` | `63d96fc50466d5d74b6dacb217856b7049cc8f7b56b4f58555119d89d05bdb37` |
+| `EV3ZH.ROM` | `16,777,216` 字节 (`16MB`) | 魔改 16MB 完整镜像（前 8MB IFD/ME 与原厂逐字节一致） | `9b2e7331adffcd74daa594460e1714b7` | `29ba3bbc0ed1f1c4b0881a7872f8ae2b2dc1e312e2334bd7bff5232aa8ba862e` |
+| `EV3ZH_DEF.ROM` | `16,777,216` 字节 (`16MB`) | 原版默认版 16MB 完整镜像（前 8MB 原厂 IFD/ME，保持原厂默认设置，老显卡兼容） | `fba085b0f4710a94aa6cd5ea12d760d4` | `b50c73189402e222c1a43c42f9f6ccdc50d80b260a6bd733bb416f27a8199c9b` |
+| `EV3ZH_8M.bin` | `8,388,608` 字节 (`8MB`) | 魔改 8MB 纯 BIOS 区（`0x800000..0xFFFFFF`，Windows 下 FPT `-bios` 推荐） | `d34424d634b502a4eb5ab33b5aa3e6b9` | `4b6b48e97d42fe77b01a3e9e8943e4443c32248658b69c8c3a4596fa65665bc1` |
+| `EV3ZH_DEF_8M.bin` | `8,388,608` 字节 (`8MB`) | 原版默认版 8MB 纯 BIOS 区（保持原厂默认设置，老显卡/无 GOP 兼容） | `2f626a5ed3e753ee0ab570b4c1a3267d` | `1972f5f862d92f8a1a1dd127ab67474284319d51f511893b3c6a0369a14e07e9` |
 
 </details>

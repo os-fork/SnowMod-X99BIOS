@@ -111,6 +111,7 @@ Deeply customized from the stock image **`AD3V44.bin`** inside HUANANZHI's offic
 4. **All Hidden Overclocking & Memory Timing Menus Unlocked (`Platform` IFR)**
    - Removes `SUPPRESS_IF` restrictions for Xeon E5 CPUs on **`超频功能总开关` (`OverClocking Feature`, `0x03F0`)** (`OverclockingSupport == 0 → 0xFF`), **`页面策略` (`Page Policy`, `0x007D`)**, **`内存训练` (`Memory Training`, `0x007E`)**, and **`至尊版 (XE) 倍频限制` (`XE Ratio Limit`, `0x0381`)**;
    - Directly inserts the **`内存时序与电压手动调节` (`Memory Timings & Voltage Override`, `0x0081`)** entry inside `内存配置` (`Memory Configuration`, `0x0004`), allowing manual adjustment of Command Rate (`1N/2N/3N`), primary timings (`tCL/tRCD/tRP/tRAS`), secondary timings, and DRAM voltage (after entering, change **`DIMM 配置文件`** / `DIMM profile` from `禁用` to `手动` to expose all timing and voltage items), and accurately shifts all `2,113` subsequent `Platform` IFR offsets inside `$SPF` (`fe612b72`) by `+15` bytes.
+   - **`SnowMod-AD3-V2` Fix Note**: Synced `Platform` FormSet package length at `$SPF + 0x7A4F0` (`207106 → 207121`, `+15`) with exact LZMA uncompressed length.
 5. **Precision Microcode Cleanup (E5 v3 Turbo Unlock & E5 v4 Drop-In Compatible, `MPDT` Preserved)**
    - Removes Haswell-EP **`0x000306F2 rev 0x3D`** (`0x8400` B) from the `FV[2]` microcode region `17088572` (`0xE91118`), shifts and aligns `0x000406F0` (`0xE99930`) and **`0x000406F1 rev 0x0B000038` (`0xEA1530`, Broadwell-EP E5 v4 production)**, updates `FIT[1..3]` (`0xD90000`), and **completely preserves the trailing `MPDT` structure (`0xEB1130`)** and `0x000306F1` microcode.
 6. **Transplanted Native `PciBus` Resizable BAR Engine (Single-Switch Linked to `大于 4G 地址解码`, No `ReBarState.exe`)**
@@ -150,12 +151,12 @@ Huananzhi-X99-AD3/
 
 | File | Size (Bytes) | Description | MD5 | SHA-256 |
 |---|---:|---|---|---|
-| **`AD3ZH_8M.bin`** | `8,388,608` | Modded 8MB BIOS-only region (`0x800000–0xFFFFFF`, preferred for `-bios` in Windows) | `c5fa49fea7804b31d67150f77b5206d7` | `e1d84cdedf0f007f2cf85e698bd096a2f2861e746a4b79939fa2287459d0f8a1` |
-| **`AD3ZH_DEF_8M.bin`** | `8,388,608` | Stock-defaults 8MB BIOS-only region (factory defaults, legacy/non-GOP GPU compatible) | `a2aeeb4c1984a5993918d7a3a64f5977` | `2d142192b8f15e6068dc20ef93c72b2bc53f6e352dcd171998edf9c521cd8766` |
-| **`AD3ZH.ROM`** | `16,777,216` | Modded 16MB full image (first 8MB IFD/ME byte-identical to factory) | `8022d35f60da092227d8cd3c9e33fea5` | `6a7790680cc7a599a32599ba9473a838c2dbd02f835f0a719055a2d76fd601b9` |
-| **`AD3ZH_DEF.ROM`** | `16,777,216` | Stock-defaults 16MB full image (first 8MB factory IFD/ME, stock defaults, legacy GPU compatible) | `8233665680db32f7b760344afede7350` | `e1040f892428e322b34ac36fa7c17b2aeadda0dea72a98bf07de97b53a1e0ef1` |
-| **`AD3ZH_V5_8M.bin`** | `8,388,608` | **Optional `v5` experimental (⚠️ not yet hardware-tested)**: upgrades `A134C001` v5 (3-rail IA/CLR/SA `5–110 mV` + PCU CSR) | `764b3288c3de5d63176f848ae56f5f15` | `7bcc09b70240e801f9b0a6698d192d7b8d837ede6e4fa4fccd983d7f1ab193e1` |
-| **`AD3ZH_V5.ROM`** | `16,777,216` | **Optional `v5` experimental (⚠️ not yet hardware-tested)**: 16MB full image (same as above, first 8MB factory IFD/ME) | `1a86813990db255b32a5d3d520d17920` | `e392cafdf6844fd8603974f940442eb3dae00c5783b142124edc0e52e2d60199` |
+| **`AD3ZH_8M.bin`** | `8,388,608` | Modded 8MB BIOS-only region (`0x800000–0xFFFFFF`, preferred for `-bios` in Windows) | `b6c66f295b57abee5fb5f6c763b6495c` | `3acae5a75da65f6b3a82247fe6d16cf51e160e508e8793d80f9c138cf740dbac` |
+| **`AD3ZH_DEF_8M.bin`** | `8,388,608` | Stock-defaults 8MB BIOS-only region (factory defaults, legacy/non-GOP GPU compatible) | `1dda1cc2c977e6d9c90d77cd59514fa7` | `b75172b965aaeeecad9409511219107282d1e9e39ecf922b1e88e3e59239fa31` |
+| **`AD3ZH.ROM`** | `16,777,216` | Modded 16MB full image (first 8MB IFD/ME byte-identical to factory) | `edf82874134c36d2664bcf5f2813f935` | `33fb205310ab8f4f826658aed8ff52223c922b72e26c18e2e14c22d46df6ea7e` |
+| **`AD3ZH_DEF.ROM`** | `16,777,216` | Stock-defaults 16MB full image (first 8MB factory IFD/ME, stock defaults, legacy GPU compatible) | `f4e105bd72eae22798c17ec3709a8303` | `e2a2149b7fe7fd21684a521d0b1ed71beb039c1c298bcad0b02082445228f127` |
+| **`AD3ZH_V5_8M.bin`** | `8,388,608` | **Optional `v5` experimental (⚠️ not yet hardware-tested)**: upgrades `A134C001` v5 (3-rail IA/CLR/SA `5–110 mV` + PCU CSR) | `32a6ee174a10882dda328fcffd90288a` | `07b967dc0650976f59af4c28e80815161ebe6dacfcf24ed43669d984d37b9db9` |
+| **`AD3ZH_V5.ROM`** | `16,777,216` | **Optional `v5` experimental (⚠️ not yet hardware-tested)**: 16MB full image (same as above, first 8MB factory IFD/ME) | `e2cf5f58ab8e209424a32d884bb0e1a1` | `3966541c4f8c52d8c385ad4b73ac0e0a05e3bd4a5a0ced2e3664d11c303f3398` |
 | [`bak/AD3V44.bin`](bak/AD3V44.bin) | `16,777,216` | Official factory 16MB base dump (`X9AD3008`, 2023-03-01) | `be755fc9775ca79f8f4ce800417c08f2` | `7df684454181f8fa439e59be0a57c95dc10f0fa78922988997c772cbab395fe6` |
 
 </details>

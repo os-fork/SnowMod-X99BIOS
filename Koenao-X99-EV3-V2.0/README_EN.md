@@ -63,13 +63,14 @@ Deeply customized from the KOENAO `ZX-99EV3 V2.0` stock 16 MB firmware [`bak/ZX-
 
 1. **Stock Hardware Base & SnowMod 3-Layer Branding**
    - The first 8 MB IFD/ME (`0x000000..0x7FFFFF`) and entire `FV_BB` (`0xDA0000..0xFFFFFF`) are byte-for-byte identical to stock [`bak/ZX-99EV3_V2.0.rom`](bak/ZX-99EV3_V2.0.rom); completely preserves `NCT5532D` Super I/O, onboard LAN/audio drivers, and static SMBIOS (`DAF4BF89`).
-   - `AMITSE.efi` (`B1DA0ADF`) header/footer bars in PE and `.rsrc` updated to `SnowMod-X99BIOS` (PE CheckSum recalculated); boot Logo (`7BB28B99`) updated to a matching `568×151 1bpp` grayscale BMP; injected `SnowModBrandDxe` (`5A90D301`, `SnowMod-EV3-V2.0`) to update SMBIOS Type 0/1/2/11.
+   - `AMITSE.efi` (`B1DA0ADF`) header/footer bars in PE and `.rsrc` updated to `SnowMod-X99BIOS` (PE CheckSum recalculated); boot Logo (`7BB28B99`) updated to a matching `568×151 1bpp` grayscale BMP; injected `SnowModBrandDxe` (`5A90D301`, `SnowMod-EV3-V2.1`) to update SMBIOS Type 0/1/2/11.
 2. **`A134C001` v5 + 3-Site `PpmInitialize` Anti-Overwrite**
    - Injected `A134C001` v5 (`VariableWrite AND CpuCsrAccess` DEPEX) targeting this board's `IntelSetup` (total length `0x17CA`: `OverClocking Feature=0x161E`, `Core Max OC=0x1640`, `Core Offset/Prefix=0x1644/0x1646`, `CLR Max OC=0x167B`, `CLR Offset/Prefix=0x167F/0x1681`, `CLR Min=0x17A6`, `SA Offset/Prefix=0x1684/0x1686`, `PL1=0x13B5/0x13B7`, `PL2=0x13BB/0x13BC`).
    - `PpmInitialize` (`3FFCAE95`) precisely matched and patched at 3 sites against `1.0x/1.2x` power-limit overwrites and `ExitPmAuth` `0x0A0040EC[31]` locking.
 3. **Native ReBAR + IFR Unlocks & `$SPF` Offset Shifting + 4-Store Defaults**
    - Stock `PciBus` (`3C1DE39F`) already includes native ReBAR (ExtCap `0x15 @ 0xD6C2`, reading `Setup[0x1D]` / `Setup[0x1E]`) and is left untouched.
    - Unlocked `0x03F0` (`12 06 D4 13 00 00 → FF 00`), `0x007D`, `0x007E`, and `0x0381`, inserted a 15-byte `EFI_IFR_REF` in `Form 0x0004` to expose **`0x0081` (Memory Timings & Voltage Override)**, and shifted 2,111 Platform IFR pointers and the length table (`0x761BC`) in `$SPF` (`FE612B72`) by `+15` bytes.
+   - **`SnowMod-EV3-V2.1` Fix Note**: Restored missing `0x18` Freeform Subtype GUID and `0x15` UI section wrappers inside `$SPF` (`FE612B72`) with exact LZMA uncompressed length, fixed `A134C001` little-endian `DEPEX`, and synced active NVRAM tails.
    - Synchronized `FV[0]/FV[1] StdDefaults` plus active `Setup`/`IntelSetup` tail nodes (precisely skipping the 6-byte shadow `Setup`), `9221315B`, `$SPF`, and `Setup/Platform` IFR (Sweet-Spot edition enables `Above 4G` / `Re-Size BAR`, disables `CSM`, sets OpROM `UEFI`, enables `OverClocking Feature`, disables `Overclocking Lock`, presets `C2`, and disables `C3/C6`/`PCH DMI ASPM`).
 4. **Stock Microcode Verification**
    - Stock `FV_BB` and `FIT` already contain no `0x000306F2` microcode, holding only `0x000406F0`, `0x000406F1 rev 0x0B000036` (E5 v4), `0x000306F0`, `0x000306F1`, and `MPDT`, which are kept completely intact.
@@ -98,10 +99,10 @@ Koenao-X99-EV3-V2.0/
 
 | File | Size (Bytes) | Description | MD5 | SHA-256 |
 |---|---:|---|---|---|
-| **`EV3V2ZH.ROM`** | `16,777,216` | Sweet-Spot 16MB full image | `c91e2b2ca2fe6c9877ed9919385dd7eb` | `90324eaaf9ff9a9a786397ed690369c71c62379d764228d490a7db419e48d3f9` |
-| **`EV3V2ZH_8M.bin`** | `8,388,608` | Sweet-Spot 8MB BIOS-only Region | `7ee9cd23a70b5ffd4a420a057a64370b` | `f5b6bd50f6ea1347ff197d2de7690c90df7f3b863f13dca728d0a9df4573ec21` |
-| **`EV3V2ZH_DEF.ROM`** | `16,777,216` | Stock-defaults 16MB full image (legacy GPU compatible) | `f3363575151991f79af994149bb5a16f` | `1f27f1499953c24c651c0dfd831624816e49437e50aafe9066f361c6f02db5ed` |
-| **`EV3V2ZH_DEF_8M.bin`** | `8,388,608` | Stock-defaults 8MB BIOS-only region (legacy GPU compatible) | `7ad621e11aa58018864ecb60ecd5da0b` | `dcbaf259ce68c1bcaf6f9293c1830d6a8d8279be749a64b3d1f66bc8251ca6f2` |
+| **`EV3V2ZH.ROM`** | `16,777,216` | Sweet-Spot 16MB full image | `8a8760c6bbbd5c9f4c458e6aa16d7276` | `6af72a75928c24d4b3dbe95f7544dffff9402f768a270f3254ef9db3484f89dd` |
+| **`EV3V2ZH_8M.bin`** | `8,388,608` | Sweet-Spot 8MB BIOS-only Region | `8cf90ac2f7742ef020386fc7e3b05a8b` | `3483a457c1c5753030bf3adc40951d7db2b4e355ed314e42d5b40da2342064a1` |
+| **`EV3V2ZH_DEF.ROM`** | `16,777,216` | Stock-defaults 16MB full image (legacy GPU compatible) | `14cfed8142db620db81cfbfc66b0448f` | `58288b14dfc86783dc32ffce05cc194d6144dced73f7d1f67486ff7afd869844` |
+| **`EV3V2ZH_DEF_8M.bin`** | `8,388,608` | Stock-defaults 8MB BIOS-only region (legacy GPU compatible) | `cd69fb555e9ac4f9d269376826963eeb` | `0c5826eff0cf0e9b0bb19d70b3fa3198f96575b1df98da533fddd30bab8931ea` |
 | [`bak/ZX-99EV3_V2.0.rom`](bak/ZX-99EV3_V2.0.rom) | `16,777,216` | Stock 16MB base image (`99EV3408`) | `57df71ed31e82dfde4d856b25106b397` | `1dbdc07afb687ae321a6a3710f63772370552630f679a4070b0d4e82dd5fb33c` |
 
 </details>

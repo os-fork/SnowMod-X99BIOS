@@ -29,6 +29,8 @@ def hash_file(path: pathlib.Path) -> tuple[str, str, int]:
 def collect_board_files(bdir: pathlib.Path) -> dict[str, tuple[str, str, int]]:
     out: dict[str, tuple[str, str, int]] = {}
     for p in list(bdir.glob("*.ROM")) + list(bdir.glob("*_8M.bin")):
+        if p.name.upper().startswith("BACKUP_"):
+            continue
         out[p.name] = hash_file(p)
     src_dir = bdir / "src"
     if src_dir.is_dir():
@@ -58,8 +60,8 @@ def sync_markdown(md_path: pathlib.Path, files: dict[str, tuple[str, str, int]])
         md5_val, sha_val, sz = files[matched_name]
         new_line = MD5_RE.sub(md5_val, line)
         new_line = SHA_RE.sub(sha_val, new_line)
-        # Also keep src/A134C001.efi byte size accurate if present on table row
-        if matched_name == "src/A134C001.efi":
+        # Also keep src/*.efi byte size accurate if present on table row
+        if matched_name.startswith("src/") and matched_name.endswith(".efi"):
             new_line = re.sub(r"\b\d{1,2},\d{3}\b", f"{sz:,}", new_line)
         if new_line != line:
             lines[idx] = new_line

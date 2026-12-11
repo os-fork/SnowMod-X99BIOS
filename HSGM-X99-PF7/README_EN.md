@@ -148,17 +148,17 @@ HSGM-X99-PF7/
 | File | Size (Bytes) | MD5 | SHA-256 |
 |---|---:|---|---|
 | **`PF7ZH_8M.bin`** | 8,388,608 | `5ed8cbcef2f24d2be55c901b578608fc` | `8574256d769f8fbd4087bea762aaaac41308fe7265a129bf2d0d2cf48fba9a16` |
-| **`PF7ZH_DEF_8M.bin`** | 8,388,608 | `260bc294f38f755cc418a3494befacbc` | `7be6bf73ba4400b357a207ad9f0f76c55231b475c83cb24645849994e023b392` |
+| **`PF7ZH_DEF_8M.bin`** | 8,388,608 | `9451ff891e067d47d70aaf9e59ab75a5` | `6ebb3a9e8b917f837bff4f7719ec83cd2e27fa68e09589a656caf393e1318cf0` |
 | **`PF7ZH.ROM`** | 16,777,216 | `cb1ef6b2c3a9c129417dec905ec70a4e` | `55e97d3de7fee42287bec1046deae31ddb5f5f64e348773710bb77ccbebd654a` |
-| **`PF7ZH_DEF.ROM`** | 16,777,216 | `7ac73908ceb493c2d8646dd8e92e1aa9` | `3dece1af7fcac8740eafb2bf9cce50caeda61f7706cd3028ec9b567c4966181f` |
+| **`PF7ZH_DEF.ROM`** | 16,777,216 | `3fd9fb0066b74fa64c15222949ed21a2` | `8f078996554a4a64e946471b83a14c25d4de2d36fa7c835f000652e5d71e7b85` |
 | **`PF7ZH_NATIVE_8M.bin`** | 8,388,608 | `24e4fa660bf349c485a022213811bb1a` | `4b525f25e98d2be8e57bece44eaf3e9066f7ca495b968044b58d41c810d2b686` |
-| **`PF7ZH_NATIVE_DEF_8M.bin`** | 8,388,608 | `6d791d5edc81beeb18765ea46fbe920e` | `730d6ffe172b5ea966af16dd020e8a36de6af7524669007591978915d843ed4c` |
+| **`PF7ZH_NATIVE_DEF_8M.bin`** | 8,388,608 | `688dfa7487bfae54f6ce9869033e28da` | `617d10d51c30cfb155d3a54d9fa997379429acced634d54f6c1d73fcfcb9dc8d` |
 | **`PF7ZH_NATIVE.ROM`** | 16,777,216 | `40c7988a05b602b58ea9009313cb78ac` | `e8b65d7ec3a5fbe0d5c8547ddffbf16031c11a11a82a94d7ca334f507e09e4fe` |
-| **`PF7ZH_NATIVE_DEF.ROM`** | 16,777,216 | `d396002b45b04a8cead2465914e4c4fe` | `c84b1179d3c9c08fdcd4f3a8b9c6238eb7ab4ec6d65b242710c03793c0835c36` |
-| **`PF7ZH_V5_8M.bin`** | 8,388,608 (v5 experimental ⚠️ untested) | `5e8de65901fd19caba6718da9de61d06` | `c96ea0e491e067472b20903f3efadfb975baa2de7527f498b4bf2de099353e55` |
-| **`PF7ZH_V5.ROM`** | 16,777,216 (v5 experimental ⚠️ untested) | `b4ad3d17d2aab733a8751b8c1dc98328` | `9fc45f49516127b65190f24fc26bda112f9cf5b9cb0515d78e4a11e815b60d8f` |
-| **`PF7ZH_NATIVE_V5_8M.bin`** | 8,388,608 (v5 experimental ⚠️ untested) | `a9f3ba7bb61dac867dac1f20e8990545` | `817e3533f252af5a7362c6651cca243cd622259ed2779b0db242328a1e619584` |
-| **`PF7ZH_NATIVE_V5.ROM`** | 16,777,216 (v5 experimental ⚠️ untested) | `ef7b1a4073c96eefeef31d3255b349f2` | `feed6844581808ee5e728762dcda8f8787f363699acdadcd398091e8dc190e1c` |
+| **`PF7ZH_NATIVE_DEF.ROM`** | 16,777,216 | `0a8fd48abf9da9eb984b526eb947d22a` | `fab93f0c78b1b96a4f73a97b11281629e8c24eaa170cf33ef5c213d7139c8316` |
+| **`PF7ZH_V5_8M.bin`** | 8,388,608 (v5 experimental ⚠️ untested) | `228f2f4bbdde70721a4ab4a41963b1b4` | `7ce6a369f45af034bde5b02b37696791e8a356b994ad02e6595284a5c27862ae` |
+| **`PF7ZH_V5.ROM`** | 16,777,216 (v5 experimental ⚠️ untested) | `37772d58f28cd2e5fafcf9377d834cac` | `1a5f8ab4839ec8b72474ca858ab7fe1adf1a5e8a2d453a368b4aedaa48272825` |
+| **`PF7ZH_NATIVE_V5_8M.bin`** | 8,388,608 (v5 experimental ⚠️ untested) | `90656f1b0c4289272c73e4015d90efdf` | `3b15554ca7b302852cc12de0a28e1d05785f4a5becf18c59815b5381f1c3b7c6` |
+| **`PF7ZH_NATIVE_V5.ROM`** | 16,777,216 (v5 experimental ⚠️ untested) | `cc5bacf0b368e8f78194ac70d39c8ab1` | `beab3d4698e7e7aaf617744c9aed2dd55f49e7b0946ed9cbe7ae2ab8a085cfef` |
 | [`bak/火神革命X99_PF7_ZH_16M.rom`](bak/火神革命X99_PF7_ZH_16M.rom) | 16,777,216 | `fbf57795d7b1e7a485ce62be4cd17007` | `632fbe04aaaee3c679e19e4b0da9de357d9815eabd9b415d9743d0c9853cf888` |
 
 </details>

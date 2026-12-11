@@ -133,10 +133,10 @@ Angxun-X99M-DM3-V3.2/
 
 | File | Size (Bytes) | Description | MD5 | SHA-256 |
 |---|---:|---|---|---|
-| **`AXDM3ZH_8M.bin`** | `8,388,608` | Modded 8MB BIOS-only region (`0x800000–0xFFFFFF`, preferred for Windows `-bios`) | `e45a14dd830341346ae295b4823115f7` | `24b3ecff8a6aa6f354812eb989939937967a98678443e8812db4b21c5be3326c` |
-| **`AXDM3ZH_DEF_8M.bin`** | `8,388,608` | Stock-defaults 8MB BIOS-only region (factory defaults, legacy/non-GOP GPU compatible) | `3d85d23dc282fa9ea32424f2c342ada8` | `bcf9cce15b6811938a667effd701ac06a5567ce744d75f2196bb944ec987809c` |
-| **`AXDM3ZH.ROM`** | `16,777,216` | Modded 16MB full image (first 8MB IFD/ME byte-identical to factory) | `f9530d8123ecab56ec54867cee922d48` | `26a968030b8923905f51fc252378d490cfb04ceec914fa0664da587b3abc70e5` |
-| **`AXDM3ZH_DEF.ROM`** | `16,777,216` | Stock-defaults 16MB full image (first 8MB factory IFD/ME, stock defaults, legacy GPU compatible) | `4aad6453d464ff0e72bd4cc46728f6f9` | `f769ab6584864a0b4c71c0b9e736642e05a2110374f1baac8b0b44dabf0f02d0` |
+| **`AXDM3ZH_8M.bin`** | `8,388,608` | Modded 8MB BIOS-only region (`0x800000–0xFFFFFF`, preferred for Windows `-bios`) | `9d9aa26cbffdf800aa9e7fb750727a0f` | `687ce939718e2a317af66cc65aa8c5f0073671fd414cc208493628a45735fcc4` |
+| **`AXDM3ZH_DEF_8M.bin`** | `8,388,608` | Stock-defaults 8MB BIOS-only region (factory defaults, legacy/non-GOP GPU compatible) | `ebd42f7a592fa322ebd0885fb1942dfe` | `1b87945eea5c5706ef21c48793f8ccb1adbfeb8657dbb0ebbc5334475fa1f158` |
+| **`AXDM3ZH.ROM`** | `16,777,216` | Modded 16MB full image (first 8MB IFD/ME byte-identical to factory) | `db0395df35b6066f729b5344fe200a9b` | `6b455c80563b9968af0639722239f28d5c0faad2457e017cb15ea9ea4c163f7c` |
+| **`AXDM3ZH_DEF.ROM`** | `16,777,216` | Stock-defaults 16MB full image (first 8MB factory IFD/ME, stock defaults, legacy GPU compatible) | `857df02287ece85c52679e86b0a416cf` | `116be4bf3e90e8b0619a0d8b3da9e2b8f327ba67335ee4fd906b8c10754f38e6` |
 | [`bak/X9DM3008.bin`](bak/X9DM3008.bin) | `16,777,216` | Factory 16MB base dump (`X9DM3008`, 2024-07-19) | `88ead35f85ee9054fc23866c6522b6f4` | `75debd9bf304d2df75f48cf555c2c0c365a444ecad11d8bba2f8f504109204e8` |
 
 </details>

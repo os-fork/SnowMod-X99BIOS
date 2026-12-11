@@ -100,6 +100,7 @@ A dynamic all-core turbo unlock BIOS deeply customized from the official JGINYUE
 4. **All Hidden OC & Memory Timings Menus Unlocked (`Platform` IFR)**
    - Removed `SUPPRESS_IF` hidden restrictions under Xeon E5 CPUs for **`超频功能总开关` (`OverClocking Feature`, `0x03F0`)**, **`页面策略` (`Page Policy`, `0x007D`)**, **`内存训练` (`Memory Training`, `0x007E`)**, and **`至尊版 (XE) 倍频限制` (`XE Ratio Limit`, `0x0381`)**;
    - Directly inserted the **`内存时序与电压手动调节` (`Memory Timings & Voltage Override`, `0x0081`)** entry inside `内存配置` (`0x0004`) to allow manual tuning of Command Rate (`1N/2N/3N`), primary timings (`tCL/tRCD/tRP/tRAS`), secondary timings, and DRAM voltage, while shifting all `2,111` displaced `Platform` IFR offsets inside `$SPF` (`fe612b72`) by `+15` bytes.
+   - **`SnowMod-TID3-V2` Fix Note**: Synced `Platform` FormSet package length at `$SPF + 0x76E90` (`207012 → 207027`, `+15`) with exact LZMA uncompressed length (plus `A134C001` DEPEX and PAD GUID fixes on `_V5`).
 5. **Precision Microcode Cleanup (E5 v3 Turbo Unlock & E5 v4 Drop-In Compatible)**
    - Removed only Haswell-EP **`0x000306F2 rev 0x43`** microcode from `FV[2]` microcode region `17088572` (`0xEA1BA8`) and `FIT[5]` (`0xD90050`), preserving the trailing `MPDT` structure, `0x000306F0`, `0x000306F1`, `0x000406F0`, and **`0x000406F1 rev 0x0B000036` (Broadwell-EP E5 v4 production microcode)**.
 6. **Official Native Resizable BAR Out of the Box (No `ReBarDxe` or `ReBarState.exe`)**
@@ -135,12 +136,12 @@ Jingyue-X99-TI-D3-PLUS/
 
 | File | Size (Bytes) | Description | MD5 | SHA-256 |
 |---|---:|---|---|---|
-| **`TID3ZH_8M.bin`** | `8,388,608` | Modded 8MB pure BIOS region (`0x800000–0xFFFFFF`, primary for Windows `-bios`) | `831f2a780cb99450dc546f1089b6405a` | `dcacd8aebb255107d601d72323c230f3169868cb42a2fe57dc6d9f8b3788c630` |
-| **`TID3ZH_DEF_8M.bin`** | `8,388,608` | Stock-default 8MB pure BIOS region (stock defaults kept, legacy/non-GOP GPU compatible) | `54788f54ed9ed1ff65f3205490289252` | `5a18d564fc69dc4f266664f80c2cbd2bca9cf2009d2bc0c25e0ec1fb63a7332b` |
-| **`TID3ZH.ROM`** | `16,777,216` | Modded 16MB full image (lower 8MB IFD/ME byte-for-byte identical to stock) | `6e46d42649d6e13d85e4ada447333b56` | `b29946ce857e90baff47f6ee0b780343e8364e3bb7989f2c97483ad7446ac927` |
-| **`TID3ZH_DEF.ROM`** | `16,777,216` | Stock-default 16MB full image (lower 8MB stock IFD/ME, stock defaults kept, legacy GPU compatible) | `311de8b916c2d85db0ec44490ba382ae` | `fa4aae12cd698b7028b0e1bfa2c6e4c10833baeb8e8746c9ec8df74301ddeeba` |
-| **`TID3ZH_V5_8M.bin`** | `8,388,608` | **Optional `v5` experimental (⚠️ untested on real hardware)**: upgraded to `A134C001` v5 (3-rail IA/CLR/SA `5–110 mV` + PCU CSR) | `f4abe48a8e58104d7dce6d60b3dde0f1` | `4d1b246f936963bae95eb9b1a18f6e3dbab6e2dfa2892d0d6b039c978aa1aba1` |
-| **`TID3ZH_V5.ROM`** | `16,777,216` | **Optional `v5` experimental (⚠️ untested on real hardware)**: 16MB full image (same as above, lower 8MB stock IFD/ME) | `6a30b4b706a10a8b980956240dee4641` | `e6a997a8ed250f53ea24c33ce9c30c7d86ad3c7b4b48a10b8a89403c1a7a5c31` |
+| **`TID3ZH_8M.bin`** | `8,388,608` | Modded 8MB pure BIOS region (`0x800000–0xFFFFFF`, primary for Windows `-bios`) | `f7686f84a246ec64e36556a4fefb970c` | `3f786fc5de57f39aedb218e5289087e14964e663d5e76695cd0089a023c3afc0` |
+| **`TID3ZH_DEF_8M.bin`** | `8,388,608` | Stock-default 8MB pure BIOS region (stock defaults kept, legacy/non-GOP GPU compatible) | `aab2afbf4120d26066c6fdf21f7005b7` | `9ddf6e9b7680c700cd0790b60a5920d8b8a482739b4e1878102f286fe0591da4` |
+| **`TID3ZH.ROM`** | `16,777,216` | Modded 16MB full image (lower 8MB IFD/ME byte-for-byte identical to stock) | `386ee3e09e79e72d8a2fa6dee5ef0681` | `e7be282a830e3023b7e543379944899d1abe75c8b72722de5013be32fe2fe7e4` |
+| **`TID3ZH_DEF.ROM`** | `16,777,216` | Stock-default 16MB full image (lower 8MB stock IFD/ME, stock defaults kept, legacy GPU compatible) | `f95423cd6e6be147e8fbf410ab72c0c9` | `5741ec8a60611d8fbe8f4be98480f7877f75d07b47fa12f9c28bced286855ca2` |
+| **`TID3ZH_V5_8M.bin`** | `8,388,608` | **Optional `v5` experimental (⚠️ untested on real hardware)**: upgraded to `A134C001` v5 (3-rail IA/CLR/SA `5–110 mV` + PCU CSR) | `ca94e05c4487ba37e0ce3ecbe0a169e1` | `f1a78adf4cd4914873aebdfb71e45c73f6a05a5a14acdbd99531d7b0aef1ffd1` |
+| **`TID3ZH_V5.ROM`** | `16,777,216` | **Optional `v5` experimental (⚠️ untested on real hardware)**: 16MB full image (same as above, lower 8MB stock IFD/ME) | `f91cd147aee325b0d254f2adf002a976` | `f0928c6b0ef80c025c4a90d63b81da39bbc1d613bf5de25979a4d28c79a3c43f` |
 | [`bak/J99TI302.bin`](bak/J99TI302.bin) | `16,777,216` | Official stock 16MB base image (`J99TI302`, 2025-08-14) | `f6fe5d276a0d533bc4494b1c265683aa` | `ca3b97a78a903281a332311357864b1a2facd35bdb4649c156fcb9ea3e526a20` |
 
 </details>

@@ -79,7 +79,7 @@ This modded BIOS is crafted from the KOENAO **X99-D3M4** stock 16 MB firmware [`
 
 1. **Full Preservation of Stock Base (IFD / ME / SMBIOS / Hardware Drivers)**
    - The first 8 MB (`0x00000000–0x007FFFFF`, IFD + Intel ME) of `D3M4ZH.ROM` is byte-for-byte identical to [`bak/X99D3M4_dump.bin`](bak/X99D3M4_dump.bin) (`$FID = X99M4005`, BIOS Version `5.11` / Date `03/06/2024`);
-   - Completely preserves stock `DAF4BF89` SMBIOS Type 2 vendor/model; `SnowModBrandDxe` updates only BIOS Brand/Version (`SnowMod-D3M4-005`) and Type 2 Version at `ReadyToBoot`.
+   - Completely preserves stock `DAF4BF89` SMBIOS Type 2 vendor/model; `SnowModBrandDxe` updates only BIOS Brand/Version (`SnowMod-D3M4-V2`) and Type 2 Version at `ReadyToBoot`.
 2. **Chinese–English Reference & Annotation Menus + SimSun 16px Bitmap Font**
    - Fully localized core interactive menus in `AMITSE`, `Setup`, and `Platform`, injecting an **888-glyph** (103 half-width + 785 wide glyphs) `SimSun 16px` 1bpp `SimpleFont` bitmap font verified by `x99_bios_localize.py verify` with **0 missing glyphs, 0 blank bitmaps, and 0 terminology blacklist hits**.
 3. **`A134C001` v5 Full Dynamic Turbo + 3-Rail Undervolting + PCU CSR RAPL Sync + `PpmInitialize` Decoupling**
@@ -88,6 +88,7 @@ This modded BIOS is crafted from the KOENAO **X99-D3M4** stock 16 MB firmware [`
 4. **Full Hidden Overclocking & `0x0081` Memory Timings Unlock + `$SPF` Offset Synchronization**
    - Unlocked `OverClocking Feature (0x03F0)`, `Page Policy (0x007D)`, `Memory Training (0x007E)`, and `XE Ratio Limit (0x0381)`;
    - Inserted a 15 B `EFI_IFR_REF` in `Platform` IFR to expose the stock-unreachable **`Memory Timings & Voltage Override (0x0081)`**, and precisely shifted and verified **2,187** `Platform` IFR pointers by `+15` inside `AMITSE $SPF (FE612B72)` (strictly monotonic and 100% aligned to valid opcode boundaries).
+   - **`SnowMod-D3M4-V2` Fix Note**: Synced `Platform` FormSet package length at `$SPF + 0x761C4` (`206978 → 206993`, `+15`), fixed `A134C001` little-endian `DEPEX`, normalized PAD GUIDs, and synced active NVRAM tails.
 5. **Precision Microcode Cleanup (Preserves `0x406F1` & `MPDT`)**
    - Removed only the trailing `0x000306F2` microcode and updated `FIT` accordingly, retaining `0x000306F0/1`, `0x000406F0`, **E5 v4 `0x000406F1 rev 0x0B000036`** (2019-03-02), and `MPDT`.
 6. **Stock Native `PciBus` Resizable BAR Enabled Out of the Box (Path A)**
@@ -121,10 +122,10 @@ Koenao-X99-D3M4/
 
 | File | Size (Bytes) | Description | MD5 | SHA-256 |
 |---|---:|---|---|---|
-| **`D3M4ZH_8M.bin`** | `8,388,608` | Modded 8MB BIOS-only region (`0x800000–0xFFFFFF`, preferred for Windows `-bios`) | `832e700546ce8d9b01b084f93b6e8e48` | `6b089988db1392f78e6fa9763faa978ca2dbdb038d4527cfba9cfc3562e4bba7` |
-| **`D3M4ZH_DEF_8M.bin`** | `8,388,608` | Stock-defaults 8MB BIOS-only region (keeps stock defaults, legacy/non-GOP GPU compatible) | `485df4dc5e965aed45d73f45c204514e` | `bb73a04fe8af6f05123b7cb46c4dc17e78c016d1a842f8f26d07e0570ea4a027` |
-| **`D3M4ZH.ROM`** | `16,777,216` | Modded 16MB full image (first 8MB IFD/ME byte-identical to stock) | `82ac087fa3f57fa12937a9f79bf8213e` | `f5bdcdff455581c620bafee40d765594c42316de9dd635b5bc4bb40574ac2e10` |
-| **`D3M4ZH_DEF.ROM`** | `16,777,216` | Stock-defaults 16MB full image (first 8MB stock IFD/ME, keeps stock defaults, legacy GPU compatible) | `de22768a94160404c6529d73af137b65` | `66d3b46f79d5b619a0ebdb68c6ce8dd8ca386a120e03c862bc7b6b5d7932fb75` |
+| **`D3M4ZH_8M.bin`** | `8,388,608` | Modded 8MB BIOS-only region (`0x800000–0xFFFFFF`, preferred for Windows `-bios`) | `892e963f40bdd2f528135b88c05f0f0a` | `e93817ec5219b6101eb3e2929052e959f5db301b7da7159ba60c16066aec999f` |
+| **`D3M4ZH_DEF_8M.bin`** | `8,388,608` | Stock-defaults 8MB BIOS-only region (keeps stock defaults, legacy/non-GOP GPU compatible) | `62954e63caf81bff66051f5177ba3a24` | `f75858f7d52ec80c3844387011f621f0da14ab1498192f516af99e475c2b9b07` |
+| **`D3M4ZH.ROM`** | `16,777,216` | Modded 16MB full image (first 8MB IFD/ME byte-identical to stock) | `90f9b0e11c36881c4dacb0a4897dfdff` | `d1d88eb70522e3591d5767ef06055fa7804aed7cc4cf8fdd6b9c894b6218e2ac` |
+| **`D3M4ZH_DEF.ROM`** | `16,777,216` | Stock-defaults 16MB full image (first 8MB stock IFD/ME, keeps stock defaults, legacy GPU compatible) | `991877e5f356faa6114630741ca6d4f3` | `29f9b94621fd70cd27ee22bacafe65c8619feae01852643688f8034e564352fa` |
 | [`bak/X99D3M4_dump.bin`](bak/X99D3M4_dump.bin) | `16,777,216` | Stock 16MB base image | `74ba47493916b43838b174c2ddf3d645` | `86346ab4ebef455070440ef825da928e86d43068c386c799ae9fe3e5e1edceff` |
 
 </details>

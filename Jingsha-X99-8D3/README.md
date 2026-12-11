@@ -79,7 +79,7 @@
 
 1. **原厂基底完整保留（IFD / ME / SMBIOS / 硬件驱动）**
    - `JS8D3ZH.ROM` 前 8 MB（`0x00000000–0x007FFFFF`，IFD + Intel ME）与 [`bak/X99-8D3.rom`](bak/X99-8D3.rom)（`$FID = KLX99017`，BIOS 日期 `09/10/2019`）逐字节一致；
-   - 完整保留原厂 `DAF4BF89` SMBIOS Type 2 厂商/型号（`X99-D3`），`SnowModBrandDxe` 仅在 `ReadyToBoot` 更新 BIOS Brand/Version（`SnowMod-JS8D3-017`）与 Type 2 Version（`1.0 / SnowMod-JS8D3-017`）。
+   - 完整保留原厂 `DAF4BF89` SMBIOS Type 2 厂商/型号（`X99-D3`），`SnowModBrandDxe` 仅在 `ReadyToBoot` 更新 BIOS Brand/Version（`SnowMod-JS8D3-V2`）与 Type 2 Version（`1.0 / SnowMod-JS8D3-V2`）。
 2. **中英对照与批注菜单 + SimSun 16px 点阵字库**
    - 完整汉化 `AMITSE`、`Setup` 与 `Platform` 核心交互菜单，注入 **909 字形**（103 半角 + 806 宽字形）`SimSun 16px` 1bpp `SimpleFont` 点阵字库，经 `x99_bios_localize.py verify` 验证 **0 缺字、0 空白点阵、0 术语黑名单命中**。
 3. **双路全动态鸡血 + Socket 1 伴随驱动 + 双路 PCU CSR 同步（`A134C001` v5 + [`src/Js8d3MpAll.efi`](src/Js8d3MpAll.efi)）**
@@ -89,6 +89,7 @@
    - 原厂 `PciBus` 不含 ExtCap `0x15` ReBAR 分支，已从同源 `Koenao-X99D4M4` 移植原生 `PciBus (3C1DE39F)` 并重定位 `Setup(0x70)` / `IntelSetup(0x17CB)` / `Above 4G & ReBAR (0x39)`；BIOS 中 `Above 4G Decoding` 默认 `Enabled` 且禁用 `CSM`，开箱自动激活原生 ReBAR（免 `ReBarDxe` 与 `ReBarState.exe`）。
 5. **全隐藏超频与 `0x0081` 内存时序解锁 + `$SPF` 偏移同步**
    - 解锁 `OverClocking Feature (0x03F0)`、`Page Policy (0x007D)`、`Memory Training (0x007E)`、`XE Ratio Limit (0x0381)`，插入 15 B `REF` 开放 **`Memory Timings & Voltage Override (0x0081)`**，并已对 `$SPF (FE612B72)` 内 **2,110 处**指针精确 `+15` 平移校验。
+   - **`SnowMod-JS8D3-V2` 修复记录**：同步修复 `$SPF + 0x78318` 处 `Platform` FormSet 包长度（`206924 → 206939`，`+15`）、`A134C001` 小端序 `DEPEX`、活跃 NVRAM 尾节点同步及 `FV_MAIN` `17088572` 16 字节对齐。
 6. **精准微码清理（保留 `0x406F1` 与 `MPDT`）**
    - 移除 2 份 `0x000306F2` 微码并紧凑前移，保留 `0x000306F0/1`、`0x000406F0` 与 **E5 v4 `0x000406F1 rev 0x0B000021`**（2017-03-01）及 `MPDT`，同步维护 `FIT`。
 7. **四重默认存储全同步**
@@ -121,10 +122,10 @@ Jingsha-X99-8D3/
 
 | 文件 | 大小 (Bytes) | 说明 | MD5 | SHA-256 |
 |---|---:|---|---|---|
-| **`JS8D3ZH_8M.bin`** | `8,388,608` | 魔改 8MB 纯 BIOS 区（`0x800000–0xFFFFFF`，Windows `-bios` 首选） | `5005f1fbed25f6156ba2077a5a17a5b0` | `237dca27de7196f28d75c164e9a811177729ec53e771eac96c0931067fd0518c` |
-| **`JS8D3ZH_DEF_8M.bin`** | `8,388,608` | 原版默认版 8MB 纯 BIOS 区（保持原厂默认设置，老显卡/无 GOP 兼容） | `c3397acc0d5134cf590e66ef94872726` | `eca9d9bed8ff36b199a93c07879862df68ba575348fac5da7cbad8f00271bc8e` |
-| **`JS8D3ZH.ROM`** | `16,777,216` | 魔改 16MB 完整镜像（前 8MB IFD/ME 与原厂逐字节一致） | `f6f3285b84ab298955e4c78be6d50ced` | `0665739a4a5c3f3e75615fc086346c8103a16e7835aa5dfc8f47d06c3aed41a2` |
-| **`JS8D3ZH_DEF.ROM`** | `16,777,216` | 原版默认版 16MB 完整镜像（前 8MB 原厂 IFD/ME，保持原厂默认设置，老显卡兼容） | `7e055e69d6dd2eabf138f0ae03676377` | `7971dd12321a3122ccaaef89ae2c09c3ef28310d92065f0d825d6bff725659ca` |
+| **`JS8D3ZH_8M.bin`** | `8,388,608` | 魔改 8MB 纯 BIOS 区（`0x800000–0xFFFFFF`，Windows `-bios` 首选） | `35486d58f6b0cce5499d05dd512e2eb8` | `47c103b47208a23a4ca3530bf988f9a2c16967fb86e3671036e0016ca5b99141` |
+| **`JS8D3ZH_DEF_8M.bin`** | `8,388,608` | 原版默认版 8MB 纯 BIOS 区（保持原厂默认设置，老显卡/无 GOP 兼容） | `7ace95e2bef92ddf2841ed8824815812` | `3eb9157e2a7060175be399eecbd6ff75a740c36238c2a9238d3a49887ae2762a` |
+| **`JS8D3ZH.ROM`** | `16,777,216` | 魔改 16MB 完整镜像（前 8MB IFD/ME 与原厂逐字节一致） | `6ebe51c336ea401718545bf6af793029` | `30f2dc38dc5412c00ae92a739675117b526241adeae30603bdfe919aa9af0bb8` |
+| **`JS8D3ZH_DEF.ROM`** | `16,777,216` | 原版默认版 16MB 完整镜像（前 8MB 原厂 IFD/ME，保持原厂默认设置，老显卡兼容） | `4149d56d300e9567d86357d56b7e9426` | `c33f85842a82636fe5ef92840cb5566a177a0eb894fec69bdcc268e974deaebb` |
 | [`bak/X99-8D3.rom`](bak/X99-8D3.rom) | `16,777,216` | 原厂 16MB 底包 | `dd29d32cffb7727fe6d673cacd638e4b` | `21458135c0be8a4b323fde563d9dfc6cb477dbb05c77fe9447883e2d8a943dee` |
 | [`src/A134C001.efi`](src/A134C001.efi) | `11,264` | Socket 0 主驱动（`A134C001` v5 + PCU CSR） | `d758ad4b355d40e4285c7ae0591e3f0a` | `f30525de523cdf9a0b6c4887aa1ba3ab52a3fe6bd86d4bfe54a13877ea04ff03` |
 | [`src/Js8d3MpAll.efi`](src/Js8d3MpAll.efi) | `7,680` | 双路 Socket 1 伴随驱动（AP MSR + BSP CSR） | `e76ddffd2fdec082454768c83646b407` | `dee5a65ece3f1d7984f3f58e59b950db2f2094e9b8d00c05162d146e624cbeef` |

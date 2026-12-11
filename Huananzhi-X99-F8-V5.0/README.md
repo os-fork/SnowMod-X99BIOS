@@ -81,7 +81,7 @@
 <summary>⚙️ 点击展开：底层架构与魔改技术详情（SnowMod v5 / 原生 PciBus / 默认值同步）</summary>
 
 1. **原厂基底与品牌印记（IFD / ME / SMBIOS / Logo）**
-   * `F8ZH_V50.ROM` 前 8 MB（`0x00000000–0x007FFFFF`，IFD + Intel ME）与 [`bak/99F8V50.bin`](bak/99F8V50.bin) 逐字节一致（`[:0x800000]` SHA-256 = `9efaa4f02274b88113289ae0a0153b58fdc7c5bbf84a2c6d076de1830510c4d7`）；
+   * `F8ZH_V50.ROM` 前 8 MB（`0x00000000–0x007FFFFF`，IFD + Intel ME）与 [`bak/99F8V50.bin`](bak/99F8V50.bin) 逐字节一致（`[:0x800000]` SHA-256 = `de5219ae879d959c9fd9b7a42ca7f3dc83fe353ab717fd91e22ac11fe76f5cd4`）；
    * `AMITSE.efi` 顶底栏更新为 `SnowMod-X99BIOS`（重算 PE CheckSum 并保留 `%04x` / `%x.%02x.%04x`）；开机 Logo (`7BB28B99`) 替换为 `1200×900 8bpp` 线性灰度 SnowMod Logo；
    * `SnowModBrandDxe` (`5A90D301`) 在 `ReadyToBoot` 更新 Type 0（`SnowMod-X99BIOS (AMI)` / `SnowMod-X99F8-V50` / `12/05/2026`）、Type 1（`X99-F8 (SnowMod-X99BIOS)`）、Type 2 Version（`V5.0 / SnowMod-X99F8-V50`）与首条 Type 11 OEM 串，**完整保留 Type 2 原厂厂商与型号（`HUANANZHI / X99-F8 GAMING`）**。
 2. **中英对照与批注菜单 + SimSun 16px 点阵字库**
@@ -125,10 +125,10 @@ Huananzhi-X99-F8-V5.0/
 
 | 文件 | 大小 (Bytes) | 说明 | MD5 | SHA-256 |
 |---|---:|---|---|---|
-| **`F8ZH_V50_8M.bin`** | `8,388,608` | 魔改 8MB 纯 BIOS 区（`0x800000–0xFFFFFF`，Windows `-bios` 首选） | `869d39c2362551c2aace25552a6b0d88` | `db8aa6e57f7cd5c1e238deb8cec9213f03dc809153c8e8059dcb841909f303fe` |
-| **`F8ZH_V50_DEF_8M.bin`** | `8,388,608` | 原版默认版 8MB 纯 BIOS 区（保持原厂默认设置，老显卡/无 GOP 兼容） | `8b7a96443e977b3747623b185b43971e` | `aafefd44af3c958a04cdfba03892d53a4600e235a89f815339f576806954df81` |
-| **`F8ZH_V50.ROM`** | `16,777,216` | 魔改 16MB 完整镜像（前 8MB IFD/ME 与原厂逐字节一致） | `c063dd5c2a1a60b7e0c3412568239735` | `9efaa4f02274b88113289ae0a0153b58fdc7c5bbf84a2c6d076de1830510c4d7` |
-| **`F8ZH_V50_DEF.ROM`** | `16,777,216` | 原版默认版 16MB 完整镜像（前 8MB 原厂 IFD/ME，保持原厂默认设置，老显卡兼容） | `368f4887efb35a2987e47d5d20c5d9fe` | `bcad0103bf9dc2c0b03023c9c6bc2670b09bb035b5f32143aa1165fe1e640848` |
+| **`F8ZH_V50_8M.bin`** | `8,388,608` | 魔改 8MB 纯 BIOS 区（`0x800000–0xFFFFFF`，Windows `-bios` 首选） | `276ef4ef6657aee3de10d0cac8ea6d5e` | `35a13eb44ff36ac09145309a909d2dbd587a0daad8b2daed001e6e55c5eb6794` |
+| **`F8ZH_V50_DEF_8M.bin`** | `8,388,608` | 原版默认版 8MB 纯 BIOS 区（保持原厂默认设置，老显卡/无 GOP 兼容） | `bc0f21bd4b2c2ed34574667a10ce9de3` | `698b1d4a49d4f8070d9ee4e7a468f249703ecd00bb92c209328ef66906c2e2b4` |
+| **`F8ZH_V50.ROM`** | `16,777,216` | 魔改 16MB 完整镜像（前 8MB IFD/ME 与原厂逐字节一致） | `37102f855fcb6acf0ea112dcc0a2933f` | `de5219ae879d959c9fd9b7a42ca7f3dc83fe353ab717fd91e22ac11fe76f5cd4` |
+| **`F8ZH_V50_DEF.ROM`** | `16,777,216` | 原版默认版 16MB 完整镜像（前 8MB 原厂 IFD/ME，保持原厂默认设置，老显卡兼容） | `8ba925a4603e41474e65ba9643c7ec5c` | `50b26c8d900a0a22f9dcb7d0944ce13b5028ed88930f288e342976785fc24f1b` |
 | [`bak/99F8V50.bin`](bak/99F8V50.bin) | `16,777,216` | 原厂 16MB 底包（`G3X99916`） | `0779c56835c60a7ba796efcf933a6124` | `b4ff1c496cec146c2c1dfd191759e81f6c377eb6f4e904d7d098a2725f93c44f` |
 
 </details>

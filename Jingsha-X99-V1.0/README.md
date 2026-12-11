@@ -94,7 +94,7 @@ A：
 1. **原厂基底与 `SnowMod-X99BIOS` 品牌印记（IFD / ME / SMBIOS）**
    * `JSV10ZH.ROM` 与 `JSV10ZH_DEF.ROM` 前 8MB（`0x00000000–0x007FFFFF`，IFD + Intel ME）与 [`bak/jingsha_x99_orig.bin`](bak/jingsha_x99_orig.bin) 逐字节一致；
    * `AMITSE.efi` 顶底栏更新为 `SnowMod-X99BIOS`（保留 `%04x` / `%x.%02x.%04x` 格式符并重算 PE CheckSum），保留原厂开机 Splash Logo (`7BB28B99`)；
-   * `SnowModBrandDxe` (`5A90D301`, `4,184 B`) 在 `ReadyToBoot` 更新 Type 0（`SnowMod-JSV1010` / `12/08/2026`）、Type 1、Type 2 Version（`V1.0 / SnowMod-V10`）与首条 Type 11 OEM 串，**完整保留 Type 2 原厂主板厂商与型号**。
+   * `SnowModBrandDxe` (`5A90D301`, `4,184 B`) 在 `ReadyToBoot` 更新 Type 0（`SnowMod-JSV1010-V2` / `12/11/2026`）、Type 1、Type 2 Version（`V1.0 / SnowMod-V2`）与首条 Type 11 OEM 串，**完整保留 Type 2 原厂主板厂商与型号**。
 2. **中英对照与批注菜单 + SimSun 16px 点阵字库**
    * 完整汉化 `AMITSE`、`Setup` 与 `Platform` 三大模块，保留 `x-UEFI-AMI` 语言包逐字节原样，右栏帮助首行保留 `[Original English Name]` 对照并补充 `[本固件]` 实效说明；
    * 从零构建 **914 字形**（103 半角 + 811 宽字形）`SimSun 16px` 1bpp `SimpleFont` 点阵字库，经 `x99_bios_localize.py verify` 验证 **0 缺字、0 空白点阵、0 术语黑名单命中、格式符 100% 一致**。
@@ -104,6 +104,7 @@ A：
 4. **隐藏超频与内存时序菜单解锁（`$SPF` `+15` 精确平移）**
    * 解除 Xeon E5 下 `OverClocking Feature (0x03F0)`、`Page Policy (0x007D)`、`Memory Training (0x007E)` 与 `XE Ratio Limit (0x0381)` 的 `SUPPRESS_IF` 隐藏限制；
    * 在 `Memory Configuration (0x0004)` 内插入 15 字节 `EFI_IFR_REF`（`0x0081 Memory Timings & Voltage Override`）入口，并同步将 `$SPF (FE612B72)` 内全部 `Platform` IFR 偏移（`>= 0x221A6`）精确平移 `+15` 字节。
+   * **`SnowMod-JSV1010-V2` 修复记录**：同步修复 `$SPF + 0x78318` 处 `Platform` FormSet 包长度（`206924 → 206939`，`+15`）、`A134C001` 小端序 `DEPEX`、清理无效 PAD GUID 并完成 `FV_MAIN` `17088572` 16 字节对齐。
 5. **精准微码清理（兼容 E5 v3 鸡血与 E5 v4 直插，保留 `MPDT`）**
    * 移除 3 份 `0x000306F2` 微码（`0x3A`/`0xF05`/`0x49`）并紧凑前移，保留 `0x0406F0`/`0x0306F1`/`0x0306F4`/`0x0306F3` 与 **E5 v4 `0x0406F1 rev 0x0B000021`**，完整保留末尾 `MPDT` 与全部非微码 `FIT` 条目。
 6. **原生 `PciBus` Resizable BAR 引擎（路径 B：与`大于 4G 地址解码`联动）**
@@ -136,10 +137,10 @@ Jingsha-X99-V1.0/
 
 | 文件 | 大小 (Bytes) | 说明 | MD5 | SHA-256 |
 |---|---:|---|---|---|
-| **`JSV10ZH_8M.bin`** | `8,388,608` | 魔改 8MB 纯 BIOS 区（`0x800000–0xFFFFFF`，Windows `-bios` 首选） | `13e010d6703ead1ccde29a01fa538242` | `e4f1fa7cb4d08155e9004bcf519d88434af561ac61a9aae3537e185412466736` |
-| **`JSV10ZH_DEF_8M.bin`** | `8,388,608` | 原版默认版 8MB 纯 BIOS 区（保持原厂默认设置，老显卡/无 GOP 兼容） | `3f470b77fb65e3d3c4175ea857f50372` | `bccae4f79be622ef036f63ca3cfe8376bafa272cfe05ac0dda3558250e8b14e4` |
-| **`JSV10ZH.ROM`** | `16,777,216` | 魔改 16MB 完整镜像（前 8MB IFD/ME 与原厂逐字节一致） | `721212086a7fc6507db86fa350a41f96` | `114664460dc77ec25ac799cd2fda779a22119a407516a8e2d54a7e837d8016f5` |
-| **`JSV10ZH_DEF.ROM`** | `16,777,216` | 原版默认版 16MB 完整镜像（前 8MB 原厂 IFD/ME，保持原厂默认设置，老显卡兼容） | `87fa387eae6064d0efedcdee170438a3` | `71a403278507915250e7b73e97b3404d09498115988dcfe8482f5595b9900805` |
+| **`JSV10ZH_8M.bin`** | `8,388,608` | 魔改 8MB 纯 BIOS 区（`0x800000–0xFFFFFF`，Windows `-bios` 首选） | `0bebce0b30bd5358c1dafbb7f8ad710f` | `dd30fdbdc7d6f4f1b76d2df7f9762fa7f862fc38dee1b4f93e94b57df4e513e0` |
+| **`JSV10ZH_DEF_8M.bin`** | `8,388,608` | 原版默认版 8MB 纯 BIOS 区（保持原厂默认设置，老显卡/无 GOP 兼容） | `98b285d00ca9c7ae1b9001e19f6590e7` | `2ff064f6b50d4ddea25bd41accef044c4a7ae91e60985c3f2cc464ce9e5a3a07` |
+| **`JSV10ZH.ROM`** | `16,777,216` | 魔改 16MB 完整镜像（前 8MB IFD/ME 与原厂逐字节一致） | `9ca83cb94521e534e62153d9bb5b07be` | `a2f76f110ec55b50eb1463b8b89c821f662b04ed9c21dbaf56da7b020ab2c4b6` |
+| **`JSV10ZH_DEF.ROM`** | `16,777,216` | 原版默认版 16MB 完整镜像（前 8MB 原厂 IFD/ME，保持原厂默认设置，老显卡兼容） | `1d1e4d6d4149f9a9a5f444d3589e7ea3` | `1bfe8a9ec08d51ca35f8169ff4de3d6460430a54a02866cde8a33aa680d3e29b` |
 | [`bak/jingsha_x99_orig.bin`](bak/jingsha_x99_orig.bin) | `16,777,216` | 原厂 16MB 底包（`KLX99018`，2023-04-21） | `317f4f488b2a55b13beba918e4932970` | `75e969fe379af247292e9537aff5d4d007619b9061222f3344d5ee1f60690a1b` |
 
 </details>

@@ -157,10 +157,10 @@ Huananzhi-X99-TF-V6.0/
 
 | File | Size (Bytes) | MD5 | SHA-256 |
 |---|---:|---|---|
-| **`TFZH_V60.ROM`** | 16,777,216 | `da45d4b1d920e0cbea5944e26041ddde` | `43bf434329d60f4a2fb3062b09b4ed5cf5a3c0504b2f68aece95defc9de212e2` |
-| **`TFZH_V60_8M.bin`** | 8,388,608 | `cd2632d5f3ab56421b876ac4a3e9b106` | `0248ecb94356d89d0e6aec97c8377b398330111bf95c929f48d4f002f41f6dd4` |
-| **`TFZH_V60_DEF.ROM`** | 16,777,216 | `8a38e16ddf44f10534b975ab86888435` | `7ee102ca47bbc512f6f6442fdb136dc787728f621e641611d940f449aa755de8` |
-| **`TFZH_V60_DEF_8M.bin`** | 8,388,608 | `42f884da78bf0bc17850cd2a3a69e1f9` | `0c970d5da0d394a03ce9bdd28a2e74ce0c213169e24dd4083bdd87bfccb1821f` |
+| **`TFZH_V60.ROM`** | 16,777,216 | `939ddeefdd039fea4ebcbaf2478c86eb` | `907fcb70c0c842c7a84a5495469accf5e2b624d857ae9221b68132c9fd83f5cf` |
+| **`TFZH_V60_8M.bin`** | 8,388,608 | `db7adaca967256105930a5f2085c88ad` | `a1492f6402f946ab03dc7a89bec6da133dd589bfa371aabcd1bbb1580068beda` |
+| **`TFZH_V60_DEF.ROM`** | 16,777,216 | `3b83abf871182995fa4f73a087c6e22d` | `e97a1cbd7535244cba222a97bd4c5d6293baa6a6808b1207cc2c5a3db0b3a92c` |
+| **`TFZH_V60_DEF_8M.bin`** | 8,388,608 | `98825e349a91167cc84eab5bf4e3e676` | `92daa97642ba931528a044c798875f11cf0683cb5536e418fcb708271fac7d97` |
 | `bak/TFV60.bin` | 16,777,216 | `e2548f8e26887df3bce619cd26a44cf2` | `ed70ab6b5318c7c030ef6600974a3f5768cff0d344ee4f3b102f14126d36a6c2` |
 
 > Verification command (Windows PowerShell): `Get-FileHash .\TFZH_V60_8M.bin -Algorithm SHA256`. Verify that the MD5 / SHA-256 of `*_8M.bin` matches the table above before flashing.

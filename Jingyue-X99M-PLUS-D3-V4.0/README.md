@@ -100,6 +100,7 @@
 4. **解锁全部隐藏超频与内存时序菜单（`Platform` IFR）**
    - 解除 Xeon E5 处理器下对 **`超频功能总开关` (`OverClocking Feature`, `0x03F0`)**、**`页面策略` (`Page Policy`, `0x007D`)**、**`内存训练` (`Memory Training`, `0x007E`)** 及 **`至尊版 (XE) 倍频限制` (`XE Ratio Limit`, `0x0381`)** 的 `SUPPRESS_IF` 隐藏限制；
    - 在 `内存配置` (`0x0004`) 内直接插入 **`内存时序与电压手动调节` (`Memory Timings & Voltage Override`, `0x0081`)** 入口，并同步将 `$SPF` (`fe612b72`) 内全部后移的 `Platform` IFR 偏移指针精确平移 `+15` 字节。
+   - **`SnowMod-X99MD3-V40-V2` 修复记录**：同步修复 `$SPF + 0x7AB98` 处 `Platform` FormSet 包长度（`207019 → 207034`，`+15`）、`A134C001` 小端序 `DEPEX` 与 PAD GUID 规范化。
 5. **修复原厂错位 `FIT` 指针（保留 `0x406F1` 与 `MPDT`）**
    - 原厂 `X9D33104.bin` 已移除 `0x000306F2`，但 `FIT[3..4]`（`0xD90000`）仍残存未更新的旧指针（指向 `0xFFE9E8C0` 与 `0xFFEA64C0`）；本固件已修复 `FIT[1..3]` 精确指向 `0x0306F1`（`0xFFE8DCC0`）、`0x0406F0`（`0xFFE964C0`）与 **`0x0406F1 rev 0x0B000038`（`0xFFE9E0C0`，E5 v4 正式版）** 并清空 `FIT[4]`，完整保留末尾 `MPDT` 结构（`0xEA58C4`）。
 6. **移植官方原生 `PciBus` Resizable BAR 引擎（与`大于 4G 地址解码`单开关联动，免 `ReBarDxe` 与 `ReBarState.exe`）**
@@ -134,10 +135,10 @@ Jingyue-X99M-PLUS-D3-V4.0/
 
 | 文件 | 大小 (Bytes) | 说明 | MD5 | SHA-256 |
 |---|---:|---|---|---|
-| **`X99MD3ZH_V40_8M.bin`** | `8,388,608` | 魔改 8MB 纯 BIOS 区（`0x800000–0xFFFFFF`，Windows `-bios` 首选） | `86e2b53f0391e209d5c8481f37d8fa76` | `6df01c96c58b735d33ec2ff65a54536a233e0d2de8d77b9a8f4581c808a9787d` |
-| **`X99MD3ZH_V40_DEF_8M.bin`** | `8,388,608` | 原版默认版 8MB 纯 BIOS 区（保持原厂默认设置，老显卡/无 GOP 兼容） | `b01f25e752d3a4d76db9f7bcc81f70b8` | `6805b4af3983626ccbee7cdf0119768d0fdbe9547de2e47091909e0e3dc19666` |
-| **`X99MD3ZH_V40.ROM`** | `16,777,216` | 魔改 16MB 完整镜像（前 8MB IFD/ME 与原厂逐字节一致） | `667a9e640a612839084098b9c8f813cb` | `9baf9a33403aa0124a604192a667aa07876bc35dbb2a9d09437d62e3ae7bc136` |
-| **`X99MD3ZH_V40_DEF.ROM`** | `16,777,216` | 原版默认版 16MB 完整镜像（前 8MB 原厂 IFD/ME，保持原厂默认设置，老显卡兼容） | `92d841e65ced9797bb6897748869bad9` | `2cadcd02f69aa40382d0ed19534063f949990dc295c9385c6e44bb58b26c53a3` |
+| **`X99MD3ZH_V40_8M.bin`** | `8,388,608` | 魔改 8MB 纯 BIOS 区（`0x800000–0xFFFFFF`，Windows `-bios` 首选） | `3015b78e14a689985f30dda65e54e7a6` | `d7f57c287179bd8ef300dd11461841236bee6effb764c84938c378592000e11e` |
+| **`X99MD3ZH_V40_DEF_8M.bin`** | `8,388,608` | 原版默认版 8MB 纯 BIOS 区（保持原厂默认设置，老显卡/无 GOP 兼容） | `8bd7b0656dcfa16d38c6caa6fbe817d2` | `d13e2eb6d8346b4d3a2934ed0fa60abc5473eaabe5eafcccec4d4cc499ad7445` |
+| **`X99MD3ZH_V40.ROM`** | `16,777,216` | 魔改 16MB 完整镜像（前 8MB IFD/ME 与原厂逐字节一致） | `55b8d6426c84d1ec958bdb3b257de65b` | `6e4b882652f173e2c32738f9773a7528248bd38cbaf70f1efeffbb3a9df8ec19` |
+| **`X99MD3ZH_V40_DEF.ROM`** | `16,777,216` | 原版默认版 16MB 完整镜像（前 8MB 原厂 IFD/ME，保持原厂默认设置，老显卡兼容） | `c86ffadfe81c1912dd948fa1aca75516` | `59683babcc986590901c0933add0377f3d5711c2fa1e23d66f12b8d3cd3f0b48` |
 | [`bak/X9D33104.bin`](bak/X9D33104.bin) | `16,777,216` | 原厂 16MB 底包（`X9MP2004`，2022-02-23） | `ed8090667dff16c98bef003e1b4f59c8` | `d1f50deb2fe6ab199e957fcfaa001e2945b165de3738f2ea6d050806f330b308` |
 
 </details>
