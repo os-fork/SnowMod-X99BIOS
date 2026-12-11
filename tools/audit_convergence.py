@@ -35,7 +35,7 @@ GUID_BRAND = "5A90D301-99B1-4C53-A100-536E6F774D6F"
 GUID_PPM = "3FFCAE95-23CF-4967-94F5-16352F68E43B"
 GUID_PCIBUS = "3C1DE39F-D207-408A-AACC-731CFB7F1DD7"
 
-EXCLUDED_DIRS = {".git", ".github", "assets", "docs", "tools"}
+EXCLUDED_DIRS = {".git", ".github", "assets", "common", "docs", "tools"}
 
 
 def fmt_guid(b: bytes) -> str:

@@ -36,8 +36,8 @@ import uuid
 import audit_convergence as ac
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-TEMPLATE_C = ROOT / "Angxun-X99-DD41-V1.0" / "src" / "A134C001.c"
-CHKSTK_ASM = ROOT / "Huananzhi-X99-F8D-V2.0" / "src" / "chkstk.asm"
+TEMPLATE_C = ROOT / "common" / "src" / "A134C001.c"
+CHKSTK_ASM = ROOT / "common" / "src" / "chkstk.asm"
 FALLBACK_MSVC_BIN = pathlib.Path(r"C:\Users\nanxi\AppData\Local\Programs\msvc\bin\Hostx64\x64")
 
 G_A134_LE = uuid.UUID(ac.GUID_A134).bytes_le
@@ -190,39 +190,11 @@ def recompute_pe_checksum(pe: bytes) -> bytes:
     return bytes(buf)
 
 
-def build_a134_c_source(intel_size: int, diag_tag: str) -> str:
+def build_a134_defs(intel_size: int, diag_tag: str) -> list[str]:
     profile = INTEL_SETUP_PROFILES[intel_size]
-    src = TEMPLATE_C.read_text(encoding="utf-8")
-    for macro, val in profile.items():
-        src, n = re.subn(
-            rf"^(#define\s+{macro}\s+)0x[0-9A-Fa-f]+U",
-            rf"\g<1>0x{val:04X}U",
-            src,
-            flags=re.MULTILINE,
-        )
-        if n != 1:
-            raise ValueError(f"Failed to update macro {macro} in template (matches={n})")
-
-    # Parameterize diag tag & buffer length cleanly
-    old_block = (
-        "    u16 name[12];\n"
-        "    static const char tag[] = \"Dd41A134Dig\";\n"
-        "    int i;\n"
-        "    if (rt == 0 || rt->SetVariable == 0) return;\n"
-        "    for (i = 0; i < 12; i++) name[i] = (u16)(u8)tag[i];"
-    )
-    tag_len = len(diag_tag) + 1
-    new_block = (
-        f"    u16 name[{tag_len}];\n"
-        f"    static const char tag[] = \"{diag_tag}\";\n"
-        "    int i;\n"
-        "    if (rt == 0 || rt->SetVariable == 0) return;\n"
-        f"    for (i = 0; i < {tag_len}; i++) name[i] = (u16)(u8)tag[i];"
-    )
-    if old_block not in src:
-        raise ValueError("SetDiag template block not found in A134C001.c")
-    src = src.replace(old_block, new_block, 1)
-    return src
+    defs = [f"/D{macro}=0x{val:04X}U" for macro, val in profile.items()]
+    defs.append(f'/DDIAG_VAR_NAME="{diag_tag}"')
+    return defs
 
 
 def compile_a134(
@@ -244,7 +216,7 @@ def compile_a134(
     asm_dst = sub / "chkstk.asm"
     asm_dst.write_bytes(CHKSTK_ASM.read_bytes())
     c_dst = sub / "A134C001.c"
-    c_dst.write_text(build_a134_c_source(intel_size, diag_tag), encoding="utf-8")
+    c_dst.write_text(TEMPLATE_C.read_text(encoding="utf-8"), encoding="utf-8")
 
     obj_chk = sub / "chkstk.obj"
     obj_c = sub / "A134C001.obj"
@@ -254,7 +226,7 @@ def compile_a134(
         [ml64, "/nologo", "/c", f"/Fo{obj_chk}", str(asm_dst)],
         [
             cl, "/nologo", "/c", "/O1", "/Gs999999", "/kernel", "/Zl", "/GS-",
-            "/D_AMD64_", f"/Fo{obj_c}", str(c_dst),
+            "/D_AMD64_", *build_a134_defs(intel_size, diag_tag), f"/Fo{obj_c}", str(c_dst),
         ],
         [
             link, "/nologo", "/SUBSYSTEM:EFI_BOOT_SERVICE_DRIVER,5.0",

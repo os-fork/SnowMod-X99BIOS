@@ -76,12 +76,185 @@ for ($idx = 0; $idx -lt $BannerLines.Count; $idx++) {
 }
 Write-Host $Sep -ForegroundColor Cyan
 
+# ---------- Read-Only Environment & Hardware Pre-Check ----------
+$BoardPrecheck = @{
+    Board                = 'Huananzhi-X99-QD4'
+    Fid                  = 'H81X9903'
+    SharedFidSiblings    = @()
+    ExpectedMemory       = 'DDR4'
+    ExpectedSockets      = 1
+    ExpectedProductRegex = 'X99'
+    DangerProductRegex   = ''
+    DangerVersionRegex   = ''
+    DangerBiosDate       = ''
+    PcbCheckNote         = ''
+}
+
+Write-Host '[只读环境体检与智能推荐 / Read-Only Environment Pre-Check]' -ForegroundColor Cyan
+$BootMode = 'Unknown'
+try {
+    $peType = (Get-ItemProperty -Path 'HKLM:\SYSTEM\CurrentControlSet\Control' -Name 'PEFirmwareType' -ErrorAction SilentlyContinue).PEFirmwareType
+    if ($peType -eq 2) { $BootMode = 'UEFI' }
+    elseif ($peType -eq 1) { $BootMode = 'Legacy' }
+} catch {}
+if ($BootMode -eq 'Unknown') {
+    try {
+        $bcd = (& bcdedit /enum '{current}' 2>$null) -join "`n"
+        if ($bcd -match 'winload\.efi') { $BootMode = 'UEFI' }
+        elseif ($bcd -match 'winload\.exe') { $BootMode = 'Legacy' }
+    } catch {}
+}
+
+$DiskStyle = 'Unknown'
+$DiskInfoStr = 'Unknown'
+try {
+    $sysDrive = $env:SystemDrive.TrimEnd(':')
+    $part = Get-Partition -DriveLetter $sysDrive -ErrorAction Stop
+    $disk = Get-Disk -Number $part.DiskNumber -ErrorAction Stop
+    $DiskStyle = [string]$disk.PartitionStyle
+    $DiskInfoStr = "Disk #$($disk.Number) ($DiskStyle) - $($disk.Model)"
+} catch {
+    try {
+        $ld = Get-CimInstance -Query "ASSOCIATORS OF {Win32_LogicalDisk.DeviceID='$($env:SystemDrive)'} WHERE AssocClass=Win32_LogicalDiskToPartition" -ErrorAction Stop | Select-Object -First 1
+        if ($ld) {
+            if ($ld.Type -match 'GPT') { $DiskStyle = 'GPT' } else { $DiskStyle = 'MBR' }
+            $DiskInfoStr = "Disk #$($ld.DiskIndex) ($DiskStyle)"
+        }
+    } catch {}
+}
+$IsUefiGpt = ($BootMode -eq 'UEFI' -and $DiskStyle -eq 'GPT')
+$IsLegacyOrMbr = ($BootMode -eq 'Legacy' -or $DiskStyle -eq 'MBR')
+
+$BbManuf = ''; $BbProd = ''; $BbVer = ''; $BiosVer = ''; $BiosDate = ''
+try {
+    $b = Get-CimInstance Win32_BaseBoard -ErrorAction Stop
+    $s = Get-CimInstance Win32_BIOS -ErrorAction Stop
+    $BbManuf = [string]$b.Manufacturer; $BbProd = [string]$b.Product; $BbVer = [string]$b.Version
+    $BiosVer = [string]$s.SMBIOSBIOSVersion
+    if ($s.ReleaseDate) { $BiosDate = $s.ReleaseDate.ToString('yyyy-MM-dd') }
+    Write-Host ('  主板 Board   : ' + $BbManuf + ' ' + $BbProd + '  Rev. ' + $BbVer) -ForegroundColor White
+    Write-Host ('  BIOS 版本    : ' + $BiosVer + '  (' + $(if ($BiosDate) { $BiosDate } else { 'N/A' }) + ')') -ForegroundColor White
+} catch {
+    Write-Host '  主板 Board   : (无法读取 WMI SMBIOS 信息)' -ForegroundColor DarkGray
+}
+
+$SocketCount = 0; $CpuSummary = 'Unknown'
+try {
+    $cpus = @(Get-CimInstance Win32_Processor -ErrorAction Stop)
+    $SocketCount = $cpus.Count
+    if ($SocketCount -gt 0) { $CpuSummary = "$SocketCount x $($cpus[0].Name.Trim())" }
+} catch {}
+$MemType = 'Unknown'; $MemSummary = 'Unknown'
+try {
+    $mems = @(Get-CimInstance Win32_PhysicalMemory -ErrorAction Stop)
+    if ($mems.Count -gt 0) {
+        $totalGb = [math]::Round((($mems | Measure-Object -Property Capacity -Sum).Sum) / 1GB, 0)
+        $types = @($mems | ForEach-Object { if ($_.SMBIOSMemoryType -eq 26) { 'DDR4' } elseif ($_.SMBIOSMemoryType -eq 24) { 'DDR3' } elseif ($_.MemoryType -eq 24) { 'DDR3' } elseif ($_.MemoryType -eq 26) { 'DDR4' } else { '' } } | Where-Object { $_ } | Select-Object -Unique)
+        if ($types.Count -eq 1) { $MemType = $types[0] } elseif ($types.Count -gt 1) { $MemType = ($types -join '/') }
+        $MemSummary = "$MemType ${totalGb}GB ($($mems.Count) DIMMs)"
+    }
+} catch {}
+Write-Host ('  CPU / 内存   : ' + $CpuSummary + ' | ' + $MemSummary) -ForegroundColor White
+
+$GpuNames = @()
+try {
+    $gpus = @(Get-CimInstance Win32_VideoController -ErrorAction Stop)
+    foreach ($g in $gpus) { if ($g.Name) { $GpuNames += $g.Name.Trim() } }
+} catch {}
+Write-Host ('  显卡 GPU     : ' + $(if ($GpuNames.Count -gt 0) { $GpuNames -join ' + ' } else { 'Unknown' })) -ForegroundColor White
+
+$BootColor = if ($IsUefiGpt) { 'Green' } elseif ($IsLegacyOrMbr) { 'Red' } else { 'Yellow' }
+Write-Host ('  引导 / 磁盘  : ' + $BootMode + ' | ' + $DiskInfoStr) -ForegroundColor $BootColor
+
+$HwIds = @()
+try {
+    $pnp = @(Get-CimInstance Win32_PnPEntity -Filter "PNPClass='System' OR PNPClass='Net'" -ErrorAction Stop)
+    foreach ($dev in $pnp) {
+        if ($dev.PNPDeviceID -match '^PCI\\VEN_(8086|10EC)&DEV_([0-9A-F]{4})') {
+            if ($Matches[2] -match '^8D4' -or $dev.Name -match 'LPC|C610|X99|Realtek|Intel\(R\) Ethernet|2\.5GbE|GBE') {
+                $HwIds += "$($dev.Name) [$($Matches[1]):$($Matches[2])]"
+            }
+        }
+    }
+} catch {}
+if ($HwIds.Count -gt 0) {
+    Write-Host ('  芯片组/网卡  : ' + (($HwIds | Select-Object -Unique | Select-Object -First 3) -join ' ; ')) -ForegroundColor DarkCyan
+}
+Write-Host ''
+
+if ($IsLegacyOrMbr) {
+    Write-Host '  [!] 引导预警 / BOOT COMPATIBILITY WARNING:' -ForegroundColor Red
+    Write-Host "      当前系统为 $BootMode + $DiskStyle 模式！" -ForegroundColor Yellow
+    Write-Host '      若选择 [1] 甜点版（默认关闭 CSM），刷完重启将直接进入 BIOS 找不到系统引导，老无 GOP 显卡还可能黑屏！' -ForegroundColor Red
+    Write-Host '      => 强烈建议优先选择 [2] _DEF 原版默认版（保持 CSM 开启），或先用 mbr2gpt 转换 GPT 并启用 UEFI 后再切甜点版。' -ForegroundColor Green
+    Write-Host ''
+} elseif ($IsUefiGpt) {
+    Write-Host '  [OK] 当前为 UEFI + GPT 引导，满足甜点版纯 UEFI 与原生 ReBAR 前置条件；若显卡支持 UEFI GOP，推荐选 [1] 甜点版。' -ForegroundColor Green
+    Write-Host ''
+} else {
+    Write-Host '  [i] 未能确认引导模式/分区表：若不确定显卡是否支持 UEFI GOP 或系统盘是否为 GPT，建议先选 [2] _DEF 保底亮机。' -ForegroundColor Yellow
+    Write-Host ''
+}
+
+# ---------- WMI/SMBIOS & Hardware Cross-Check ----------
+$HwRiskLevel = 'OK'
+$HwRiskReasons = @()
+$CombinedVer = "$BbVer $BiosVer".Trim()
+$IsGenericProd = ($BbProd -eq '' -or $BbProd -match 'Default string|To be filled|^INTEL$|^X99$|^X99M$')
+if ($BoardPrecheck.SharedFidSiblings.Count -gt 0) {
+    Write-Host ('  [共 $FID 提示] 本板 $FID (' + $BoardPrecheck.Fid + ') 与以下主板共用：' + ($BoardPrecheck.SharedFidSiblings -join '、')) -ForegroundColor Yellow
+    Write-Host '                 刷写前请务必确认 PCB 丝印型号完全一致，切勿混刷！' -ForegroundColor Yellow
+}
+if ($BoardPrecheck.DangerProductRegex -and $BbProd -and ($BbProd -match $BoardPrecheck.DangerProductRegex)) {
+    $HwRiskLevel = 'HIGH'
+    $HwRiskReasons += "检测到 SMBIOS 主板型号 '$BbProd' 属于不兼容的同族/共 FID 型号！"
+}
+if ($BoardPrecheck.DangerVersionRegex -and $CombinedVer -and ($CombinedVer -match $BoardPrecheck.DangerVersionRegex)) {
+    $HwRiskLevel = 'HIGH'
+    $HwRiskReasons += "检测到当前版本信息 '$CombinedVer' 疑似为不兼容硬件批次（如 V1/V2/V3 与 V6.0 互刷风险）！"
+}
+if ($BoardPrecheck.DangerBiosDate -and $BiosDate -eq $BoardPrecheck.DangerBiosDate) {
+    $HwRiskLevel = 'HIGH'
+    $HwRiskReasons += "检测到当前 BIOS 日期 '$BiosDate' 疑似属于不兼容批次固件！"
+}
+if ($BoardPrecheck.ExpectedMemory -ne 'ANY' -and $MemType -in @('DDR3','DDR4') -and $MemType -ne $BoardPrecheck.ExpectedMemory) {
+    $HwRiskLevel = 'HIGH'
+    $HwRiskReasons += "检测到当前系统内存为 $MemType，但本固件适用 $($BoardPrecheck.ExpectedMemory) 主板！"
+}
+if ($BoardPrecheck.ExpectedSockets -eq 1 -and $SocketCount -gt 1) {
+    $HwRiskLevel = 'HIGH'
+    $HwRiskReasons += "检测到当前为 $SocketCount 路多处理器系统，而本固件为单路主板固件！"
+}
+if ($HwRiskLevel -eq 'OK' -and $BoardPrecheck.ExpectedProductRegex -and -not $IsGenericProd -and ($BbProd -notmatch $BoardPrecheck.ExpectedProductRegex)) {
+    $HwRiskLevel = 'WARN'
+    $HwRiskReasons += "当前 SMBIOS 型号 '$BbProd' 与目标主板预期不完全一致（若原厂底包或其它魔改固件修改过 DMI 请人工核对 PCB 丝印）。"
+}
+if ($BoardPrecheck.PcbCheckNote) {
+    $noteColor = if ($HwRiskLevel -eq 'HIGH') { 'Red' } else { 'Yellow' }
+    Write-Host ('  [PCB 核对] ' + $BoardPrecheck.PcbCheckNote) -ForegroundColor $noteColor
+}
+if ($HwRiskLevel -eq 'HIGH') {
+    Write-Host '  [高危冲突 WARNING] 硬件交叉检测发现高危不匹配：' -ForegroundColor Red
+    foreach ($r in $HwRiskReasons) { Write-Host ('    - ' + $r) -ForegroundColor Red }
+} elseif ($HwRiskLevel -eq 'WARN') {
+    Write-Host '  [型号核对提示] ' -ForegroundColor Yellow
+    foreach ($r in $HwRiskReasons) { Write-Host ('    - ' + $r) -ForegroundColor Yellow }
+}
+Write-Host ''
 # ---------- Variant Selection ----------
 Write-Host '[请选择刷写版本 / Select Firmware Variant]' -ForegroundColor Yellow
 foreach ($v in $Variants) {
     $hdrColor = 'Cyan'
     if ([int]$v.Key % 2 -eq 1) { $hdrColor = 'Green' }
-    Write-Host ('  ' + $v.Label) -ForegroundColor $hdrColor
+    $recTag = ''
+    $isDefVar = ($v.Img -match '_DEF(_|\.)')
+    if ($IsLegacyOrMbr -and $isDefVar) {
+        $recTag = '  << [推荐: Legacy/MBR 防黑屏不进系统]'
+        $hdrColor = 'Yellow'
+    } elseif ($IsUefiGpt -and ($v.Key -eq '1' -or $v.Img -match '_NATIVE_8M')) {
+        $recTag = '  << [推荐: UEFI+GPT 匹配]'
+    }
+    Write-Host ('  ' + $v.Label + $recTag) -ForegroundColor $hdrColor
     foreach ($d in $v.Desc) {
         Write-Host ('      ' + $d) -ForegroundColor Gray
     }
@@ -102,6 +275,16 @@ if ($null -eq $Selected) {
 }
 $TargetImg = $Selected.Img
 Write-Host ('已选择镜像 / Selected image: ' + $TargetImg) -ForegroundColor Green
+if ($IsLegacyOrMbr -and ($TargetImg -notmatch '_DEF(_|\.)')) {
+    Write-Host ''
+    Write-Host '[警告] 当前为 Legacy/MBR 系统，所选镜像默认关闭 CSM！刷完重启大概率直接进 BIOS 找不到系统引导。' -ForegroundColor Red
+    Write-Host -NoNewline '确认仍要继续刷入此关闭 CSM 的版本? 输入 Y 继续，其他键取消 [Y/N]: ' -ForegroundColor Yellow
+    $CsmAck = Read-Host
+    if ("$CsmAck".Trim().ToUpperInvariant() -ne 'Y') {
+        Write-Host '已取消刷写，请重新运行并选择 [2] _DEF 版本 / Cancelled.' -ForegroundColor DarkYellow
+        Wait-KeyExit 0
+    }
+}
 Write-Host ''
 
 # ---------- Required Files ----------
@@ -117,26 +300,6 @@ if ($Missing.Count -gt 0) {
     Write-Host '请确保解压完整目录后再运行本脚本 / Extract the full kit before running.' -ForegroundColor Yellow
     Wait-KeyExit 1
 }
-
-# ---------- Hardware Pre-Check ----------
-Write-Host '[环境检测 / Hardware Pre-Check]' -ForegroundColor Cyan
-try {
-    $b = Get-CimInstance Win32_BaseBoard -ErrorAction Stop
-    $s = Get-CimInstance Win32_BIOS -ErrorAction Stop
-    Write-Host -NoNewline '  主板 Board : ' -ForegroundColor Gray
-    Write-Host ($b.Manufacturer + ' ' + $b.Product + '  Rev. ' + $b.Version) -ForegroundColor White
-    Write-Host -NoNewline '  BIOS 版本  : ' -ForegroundColor Gray
-    Write-Host $s.SMBIOSBIOSVersion -ForegroundColor White
-    Write-Host -NoNewline '  BIOS 日期  : ' -ForegroundColor Gray
-    if ($s.ReleaseDate) {
-        Write-Host $s.ReleaseDate.ToString('yyyy-MM-dd') -ForegroundColor White
-    } else {
-        Write-Host 'N/A' -ForegroundColor DarkGray
-    }
-} catch {
-    Write-Host '  (无法读取 WMI 主板信息 / Unable to query WMI SMBIOS info)' -ForegroundColor DarkGray
-}
-Write-Host ''
 
 # ---------- Compatibility & Safety Notices ----------
 if ($NoticeLines.Count -gt 0) {
@@ -172,6 +335,18 @@ $Ack = Read-Host
 if ("$Ack".Trim().ToUpperInvariant() -ne 'Y') {
     Write-Host '已取消刷写 / Flashing cancelled.' -ForegroundColor DarkYellow
     Wait-KeyExit 0
+}
+if ($HwRiskLevel -eq 'HIGH') {
+    Write-Host ''
+    Write-Host '[高危防误刷二次确认 / SECONDARY CONFIRMATION REQUIRED]' -ForegroundColor Red
+    foreach ($r in $HwRiskReasons) { Write-Host ('  * ' + $r) -ForegroundColor Red }
+    if ($BoardPrecheck.PcbCheckNote) { Write-Host ('  * ' + $BoardPrecheck.PcbCheckNote) -ForegroundColor Yellow }
+    Write-Host -NoNewline '若确认硬件丝印无误并强行继续，请输入 CONFIRM (全大写)，其他键中止: ' -ForegroundColor Red
+    $Ack2 = Read-Host
+    if ("$Ack2".Trim() -cne 'CONFIRM') {
+        Write-Host '已安全中止刷写 / Aborted on secondary hardware guard.' -ForegroundColor DarkYellow
+        Wait-KeyExit 0
+    }
 }
 
 # ---------- [1/3] Backup ----------

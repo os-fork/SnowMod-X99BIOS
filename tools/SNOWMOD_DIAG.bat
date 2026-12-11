@@ -181,7 +181,9 @@ if ($FirmwareType -ne 'UEFI') {
         $guidA134 = '{A134C001-0001-4C34-9A00-000000000001}'
         $a134Names = @(
             'TFV3RA134Dg','Sm17ECA134D','Sm17A4A134D','Sm17CBA134D','Sm17CAA134D','Sm17C5A134D',
-            'Dd41A134Dig','Js8d3A134Dig','F8V50A134Dg','A3v1A134Dig','Zxd3A134Dig','Md3A134Dig','X9Ud4A134Dig'
+            'Dd41A134Dig','Js8d3A134Dig','F8V50A134Dg','F8dv2A134Dig','A3v1A134Dig','Zxd3A134Dig',
+            'Md3A134Dig','Mhd3A134Dig','X9Ud4A134Dig','SoyoA134Dig','P8d3A134Dig','Bd3A134Dig',
+            'D8iA134Dig','D3m4A134Dig','Ev3vA134Dig'
         )
         $foundA134 = $false
         foreach ($vn in $a134Names) {
@@ -211,7 +213,7 @@ if ($FirmwareType -ne 'UEFI') {
         }
 
         $guidMp = '{425CA10D-E3B7-0A4F-9C3D-5E7A1B2C4D6E}'
-        foreach ($pfx in @('Dd41','Dd31','J8d3','Js8d3')) {
+        foreach ($pfx in @('Dd41','Dd31','F8dv2','J8d3','Js8d3')) {
             $dig = [UefiDiag]::ReadVar("${pfx}Dig", $guidMp)
             if ($null -ne $dig -and $dig.Length -ge 1) {
                 Add-Line ("  MpAll (${pfx}Dig) : 0x{0:X2}" -f $dig[0]) 'Green'
