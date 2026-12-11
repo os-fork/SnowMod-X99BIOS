@@ -56,7 +56,7 @@
 3. **一键刷写**：解压后**右键以管理员身份运行 `*_BIOS_ONLY.bat`**（仅刷 8MB BIOS 区，保留原机 ME/MAC 且风险最低），重启进 BIOS 载入默认设置即可。
 
 > ✅ **玩家实测打卡与反馈入口**：刷入成功或遇到任何问题？欢迎反馈你的实机配置与点亮结果，帮助将 `⚠️ 未实机测试` 升级为 `✅ 社区已实测`！
-> - **免登录图文打卡（推荐，无需 GitHub 账号）**：点击下表对应主板的 **「打卡反馈」** 直达官网主板页底部免登录打卡区（支持直接粘贴/上传截图），或浏览 [待实测主板招募墙](https://snow930.github.io/community/#untested-boards-title)
+> - **免登录图文打卡（推荐，无需 GitHub 账号）**：进入 Windows 后可运行套件内的 [`SNOWMOD_DIAG.bat`](tools/SNOWMOD_DIAG.bat)（只读生成脱敏硬件/微码/ReBAR/`*Dig` 体检摘要并自动复制剪贴板），再点击下表对应主板的 **「打卡反馈」** 直达官网主板页底部免登录打卡区粘贴提交，或浏览 [待实测主板招募墙](https://snow930.github.io/community/#untested-boards-title)
 > - **GitHub Discussions（上传 `.zip` 备份/日志）**：[提交实测打卡贴 ↗](https://github.com/snow930/SnowMod-X99BIOS/discussions/new?category=%E5%AE%9E%E6%B5%8B%E6%89%93%E5%8D%A1-board-check-in&title=%5BX99+%E5%AE%9E%E6%B5%8B%E6%89%93%E5%8D%A1%5D+%E4%B8%BB%E6%9D%BF%E5%93%81%E7%89%8C%E4%B8%8E%E5%9E%8B%E5%8F%B7+%28%24FID%29&body=%23%23+%E4%B8%BB%E6%9D%BF%E4%B8%8E%E5%9B%BA%E4%BB%B6%0A-+%E4%B8%BB%E6%9D%BF%EF%BC%9A%0A-+FID%EF%BC%9A%0A-+%E5%9B%BA%E4%BB%B6%E9%A1%B5%EF%BC%9Ahttps%3A%2F%2Fsnow930.github.io%2Fboards%2F%0A%0A%23%23+%E5%AE%9E%E6%B5%8B%E9%85%8D%E7%BD%AE%0A-+CPU%EF%BC%9A%0A-+%E5%86%85%E5%AD%98%EF%BC%9A%E5%93%81%E7%89%8C+%2F+%E5%9E%8B%E5%8F%B7+%2F+%E5%AE%B9%E9%87%8F+%2F+%E9%A2%91%E7%8E%87+%2F+%E6%8F%92%E6%A7%BD%0A-+%E6%98%BE%E5%8D%A1%EF%BC%9A%0A-+%E7%94%B5%E6%BA%90%E4%B8%8E%E6%95%A3%E7%83%AD%EF%BC%9A%0A%0A%23%23+%E5%AE%9E%E6%B5%8B%E7%BB%93%E6%9E%9C%0A-+%E5%88%B7%E5%86%99%E6%96%B9%E5%BC%8F%E4%B8%8E%E5%8E%9F%E5%8E%82+BIOS+%E5%A4%87%E4%BB%BD%E6%83%85%E5%86%B5%EF%BC%9A%0A-+%E7%82%B9%E4%BA%AE%E7%BB%93%E6%9E%9C%EF%BC%9A%0A-+%E5%85%A8%E6%A0%B8%E7%9D%BF%E9%A2%91+%2F+%E9%99%8D%E5%8E%8B+%2F+ReBAR+%E7%AD%89%E5%8A%9F%E8%83%BD%E9%AA%8C%E8%AF%81%EF%BC%9A%0A-+%E7%A8%B3%E5%AE%9A%E6%80%A7%E6%B5%8B%E8%AF%95%E4%B8%8E%E8%B7%91%E5%88%86%EF%BC%9A%0A-+%E9%97%AE%E9%A2%98%E4%B8%8E%E6%97%A5%E5%BF%97%EF%BC%9A%E5%8F%AF%E5%B0%86+BIOS+%E5%A4%87%E4%BB%BD%E3%80%81%E9%85%8D%E7%BD%AE%E6%88%96%E6%97%A5%E5%BF%97%E6%89%93%E5%8C%85%E4%B8%BA+.zip+%E4%B8%8A%E4%BC%A0)（支持直接拖拽截图与备份压缩包）
 > - **提交原厂 BIOS 求适配**：[发起求适配贴 ↗](https://github.com/snow930/SnowMod-X99BIOS/discussions/new?category=%E9%80%82%E9%85%8D%E9%9C%80%E6%B1%82-board-requests&title=%5B%E6%B1%82%E9%80%82%E9%85%8D%5D+%E4%B8%BB%E6%9D%BF%E5%93%81%E7%89%8C%E4%B8%8E%E5%9E%8B%E5%8F%B7+%28%24FID%29&body=%23%23+%E4%B8%BB%E6%9D%BF%E4%BF%A1%E6%81%AF%0A-+%E5%93%81%E7%89%8C%E4%B8%8E%E5%9E%8B%E5%8F%B7%EF%BC%9A%0A-+FID%EF%BC%88%E5%A6%82%E5%B7%B2%E6%9C%89%EF%BC%89%EF%BC%9A%0A-+PCB+%E5%9E%8B%E5%8F%B7%E4%B8%8E%E7%89%88%E6%9C%AC%EF%BC%9A%E8%AF%B7%E6%8F%90%E4%BE%9B+PCB+%E4%B8%9D%E5%8D%B0%E5%8F%8A%E6%B8%85%E6%99%B0%E7%85%A7%E7%89%87%0A-+CPU+%2F+%E5%86%85%E5%AD%98+%2F+%E6%98%BE%E5%8D%A1%E9%85%8D%E7%BD%AE%EF%BC%9A%0A%0A%23%23+%E5%8E%9F%E5%8E%82+BIOS%0A-+%E5%8E%9F%E5%8E%82+BIOS+%E7%89%88%E6%9C%AC%E4%B8%8E%E4%B8%8B%E8%BD%BD%E5%9C%B0%E5%9D%80%EF%BC%9A%0A-+%E5%8E%9F%E5%8E%82+BIOS+%E6%96%87%E4%BB%B6%EF%BC%9A%E8%AF%B7%E6%89%93%E5%8C%85%E4%B8%BA+.zip+%E5%90%8E%E4%B8%8A%E4%BC%A0%0A-+%E5%BD%93%E5%89%8D+BIOS+%E5%AD%98%E5%9C%A8%E7%9A%84%E9%97%AE%E9%A2%98%EF%BC%9A%0A%0A%23%23+%E5%A4%87%E4%BB%BD%E4%B8%8E%E9%80%82%E9%85%8D%E9%9C%80%E6%B1%82%0A-+%E6%98%AF%E5%90%A6%E5%B7%B2%E4%BD%BF%E7%94%A8%E7%BC%96%E7%A8%8B%E5%99%A8%E5%AE%8C%E6%95%B4%E5%A4%87%E4%BB%BD%EF%BC%9A%0A-+%E5%A4%87%E4%BB%BD%E6%96%87%E4%BB%B6%EF%BC%9A%E8%AF%B7%E6%89%93%E5%8C%85%E4%B8%BA+.zip+%E5%90%8E%E4%B8%8A%E4%BC%A0%EF%BC%8C%E5%88%B7%E5%86%99%E5%89%8D%E5%8A%A1%E5%BF%85%E4%BF%9D%E7%95%99%E5%8E%9F%E5%8E%82%E5%A4%87%E4%BB%BD%0A-+%E5%B8%8C%E6%9C%9B%E9%80%82%E9%85%8D%E7%9A%84%E5%8A%9F%E8%83%BD%EF%BC%9A%0A-+%E5%85%B6%E4%BB%96%E8%AF%B4%E6%98%8E%E4%B8%8E%E6%97%A5%E5%BF%97%EF%BC%9A) ｜ **Bug / 异常反馈**：[提交 GitHub Issue ↗](https://github.com/snow930/SnowMod-X99BIOS/issues/new)
 > - **图形化固件检索 & 教程站**：[固件库](https://snow930.github.io/boards/) · [防变砖图文教程](https://snow930.github.io/guides/) · [更新公告](https://snow930.github.io/changelog/)
@@ -104,7 +104,7 @@
       <td>原生（免工具）</td>
       <td>⚠️ 未实机测试</td>
       <td><a href="https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-TF-V6.0/X99-TF-V60-flash-kit.zip">刷写套件</a></td>
-      <td><a href="https://github.com/snow930/SnowMod-X99BIOS/discussions/new?category=%E5%AE%9E%E6%B5%8B%E6%89%93%E5%8D%A1-board-check-in&amp;title=%5BX99%20%E5%AE%9E%E6%B5%8B%E6%89%93%E5%8D%A1%5D%20%E5%8D%8E%E5%8D%97%E9%87%91%E7%89%8C%20X99-TF%20V6.0%20%28HN368001%29&amp;body=%23%23%20%E4%B8%BB%E6%9D%BF%E4%B8%8E%E5%9B%BA%E4%BB%B6%0A-%20%E4%B8%BB%E6%9D%BF%EF%BC%9A%E5%8D%8E%E5%8D%97%E9%87%91%E7%89%8C%20X99-TF%20V6.0%EF%BC%88FID%20%3D%20HN368001%EF%BC%89%0A-%20%E5%9B%BA%E4%BB%B6%E9%A1%B5%EF%BC%9Ahttps%3A%2F%2Fsnow930.github.io%2Fboards%2Fhuananzhi-x99-tf-v6-0%2F%0A%0A%23%23%20%E5%AE%9E%E6%B5%8B%E7%BB%93%E6%9E%9C%0A-%20%E9%85%8D%E7%BD%AE%E4%B8%8E%E7%82%B9%E4%BA%AE%E7%BB%93%E6%9E%9C%EF%BC%9A%0A-%20%E5%85%A8%E6%A0%B8%E7%9D%BF%E9%A2%91%20%2F%20%E9%99%8D%E5%8E%8B%20%2F%20ReBAR%EF%BC%9A%0A">打卡反馈</a></td>
+      <td><a href="https://snow930.github.io/boards/huananzhi-x99-tf-v6-0/#checkin">打卡反馈</a></td>
     </tr>
     <tr>
       <td><a href="Huananzhi-X99-T8-V6.0/README.md"><strong>X99-T8 GAMING V6.0</strong></a></td>
@@ -160,7 +160,7 @@
       <td>原生（免工具）</td>
       <td>⚠️ 未实机测试</td>
       <td><a href="https://github.com/snow930/SnowMod-X99BIOS/releases/download/Huananzhi-X99-F8D-V2.0/Huananzhi-X99-F8D-V2.0-flash-kit.zip">刷写套件</a></td>
-      <td><a href="https://github.com/snow930/SnowMod-X99BIOS/discussions/new?category=%E5%AE%9E%E6%B5%8B%E6%89%93%E5%8D%A1-board-check-in&amp;title=%5BX99%20%E5%AE%9E%E6%B5%8B%E6%89%93%E5%8D%A1%5D%20%E5%8D%8E%E5%8D%97%E9%87%91%E7%89%8C%20X99-F8D%20V2.0%20%28X9F8D006%29">打卡反馈</a></td>
+      <td><a href="https://snow930.github.io/boards/huananzhi-x99-f8d-v2-0/#checkin">打卡反馈</a></td>
     </tr>
     <tr>
       <td><a href="Huananzhi-X99-CD4-GAMING/README.md"><strong>X99-CD4 GAMING V1.0</strong>（<code>X9CD4002</code>）</a></td>
@@ -318,7 +318,7 @@
       <td>原生（免工具）</td>
       <td>⚠️ 未实机测试</td>
       <td><a href="https://github.com/snow930/SnowMod-X99BIOS/releases/download/Angxun-X99-A3-V1.2/Angxun-X99-A3-V1.2-flash-kit.zip">刷写套件</a></td>
-      <td><a href="https://github.com/snow930/SnowMod-X99BIOS/discussions/new?category=%E5%AE%9E%E6%B5%8B%E6%89%93%E5%8D%A1-board-check-in&amp;title=%5BX99%20%E5%AE%9E%E6%B5%8B%E6%89%93%E5%8D%A1%5D%20%E6%98%82%E8%BF%85%20X99-A3%20V1.2%20%28X99A3004%29&amp;body=%23%23%20%E4%B8%BB%E6%9D%BF%E4%B8%8E%E5%9B%BA%E4%BB%B6%0A-%20%E4%B8%BB%E6%9D%BF%EF%BC%9A%E6%98%82%E8%BF%85%20X99-A3%20V1.2%EF%BC%88FID%20%3D%20X99A3004%EF%BC%89%0A%0A%23%23%20%E5%AE%9E%E6%B5%8B%E7%BB%93%E6%9E%9C%0A-%20%E9%85%8D%E7%BD%AE%E4%B8%8E%E7%82%B9%E4%BA%AE%E7%BB%93%E6%9E%9C%EF%BC%9A%0A-%20%E5%85%A8%E6%A0%B8%E7%9D%BF%E9%A2%91%20%2F%20%E9%99%8D%E5%8E%8B%20%2F%20ReBAR%EF%BC%9A%0A">打卡反馈</a></td>
+      <td><a href="https://snow930.github.io/boards/angxun-x99-a3-v1-2/#checkin">打卡反馈</a></td>
     </tr>
   </tbody>
 </table>
@@ -362,7 +362,7 @@
       <td>原生（免工具）</td>
       <td>⚠️ 未实机测试</td>
       <td><a href="https://github.com/snow930/SnowMod-X99BIOS/releases/download/Koenao-X99-EV3-V2.0/Koenao-X99-EV3-V2.0-flash-kit.zip">刷写套件</a></td>
-      <td><a href="https://github.com/snow930/SnowMod-X99BIOS/discussions/new?category=%E5%AE%9E%E6%B5%8B%E6%89%93%E5%8D%A1-board-check-in&amp;title=%5BX99%20%E5%AE%9E%E6%B5%8B%E6%89%93%E5%8D%A1%5D%20%E7%A7%91%E8%84%91%20ZX-99EV3%20V2.0%20%2899EV3408%29">打卡反馈</a></td>
+      <td><a href="https://snow930.github.io/boards/koenao-x99-ev3-v2-0/#checkin">打卡反馈</a></td>
     </tr>
     <tr>
       <td><a href="Koenao-X99-D3M4/README.md"><strong>X99-D3M4</strong>（<code>X99M4005</code>）</a></td>
@@ -376,14 +376,14 @@
       <td>原生（免工具）</td>
       <td>⚠️ 未实机测试</td>
       <td><a href="https://github.com/snow930/SnowMod-X99BIOS/releases/download/Koenao-ZX-X99D3-V2.0/Koenao-ZX-X99D3-V2.0-flash-kit.zip">刷写套件</a></td>
-      <td><a href="https://github.com/snow930/SnowMod-X99BIOS/discussions/new?category=%E5%AE%9E%E6%B5%8B%E6%89%93%E5%8D%A1-board-check-in&amp;title=%5BX99%20%E5%AE%9E%E6%B5%8B%E6%89%93%E5%8D%A1%5D%20%E7%A7%91%E8%84%91%20ZX-X99D3%20V2.0%20%28JX9D3205%29&amp;body=%23%23%20%E4%B8%BB%E6%9D%BF%E4%B8%8E%E5%9B%BA%E4%BB%B6%0A-%20%E4%B8%BB%E6%9D%BF%EF%BC%9A%E7%A7%91%E8%84%91%20ZX-X99D3%20V2.0%EF%BC%88FID%20%3D%20JX9D3205%EF%BC%89%0A%0A%23%23%20%E5%AE%9E%E6%B5%8B%E7%BB%93%E6%9E%9C%0A-%20%E9%85%8D%E7%BD%AE%E4%B8%8E%E7%82%B9%E4%BA%AE%E7%BB%93%E6%9E%9C%EF%BC%9A%0A-%20%E5%85%A8%E6%A0%B8%E7%9D%BF%E9%A2%91%20%2F%20%E9%99%8D%E5%8E%8B%20%2F%20ReBAR%EF%BC%9A%0A">打卡反馈</a></td>
+      <td><a href="https://snow930.github.io/boards/koenao-zx-x99d3-v2-0/#checkin">打卡反馈</a></td>
     </tr>
     <tr>
       <td><a href="Koenao-ZX-X99D3-V2.0-X99D3201/README.md"><strong>ZX-X99D3 V2.0 (X99D3201)</strong>（2025-10-13 原厂版 · 原厂原生 ReBAR + <code>0x0081</code> 时序菜单）</a></td>
       <td>原生（免工具）</td>
       <td>⚠️ 未实机测试</td>
       <td><a href="https://github.com/snow930/SnowMod-X99BIOS/releases/download/Koenao-ZX-X99D3-V2.0-X99D3201/Koenao-ZX-X99D3-V2.0-X99D3201-flash-kit.zip">刷写套件</a></td>
-      <td><a href="https://github.com/snow930/SnowMod-X99BIOS/discussions/new?category=%E5%AE%9E%E6%B5%8B%E6%89%93%E5%8D%A1-board-check-in&amp;title=%5BX99%20%E5%AE%9E%E6%B5%8B%E6%89%93%E5%8D%A1%5D%20%E7%A7%91%E8%84%91%20ZX-X99D3%20V2.0%20%28X99D3201%29&amp;body=%23%23%20%E4%B8%BB%E6%9D%BF%E4%B8%8E%E5%9B%BA%E4%BB%B6%0A-%20%E4%B8%BB%E6%9D%BF%EF%BC%9A%E7%A7%91%E8%84%91%20ZX-X99D3%20V2.0%EF%BC%88FID%20%3D%20X99D3201%EF%BC%89%0A%0A%23%23%20%E5%AE%9E%E6%B5%8B%E7%BB%93%E6%9E%9C%0A-%20%E9%85%8D%E7%BD%AE%E4%B8%8E%E7%82%B9%E4%BA%AE%E7%BB%93%E6%9E%9C%EF%BC%9A%0A-%20%E5%85%A8%E6%A0%B8%E7%9D%BF%E9%A2%91%20%2F%20%E9%99%8D%E5%8E%8B%20%2F%20ReBAR%EF%BC%9A%0A">打卡反馈</a></td>
+      <td><a href="https://snow930.github.io/boards/koenao-zx-x99d3-v2-0-x99d3201/#checkin">打卡反馈</a></td>
     </tr>
   </tbody>
 </table>
