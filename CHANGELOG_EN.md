@@ -6,6 +6,13 @@ Because each motherboard's one-click flash kit (`*-flash-kit.zip`) is updated in
 
 ---
 
+## 2026-12-19
+
+### ✅ Community Check-in: HUANANZHI `Huananzhi-X99-8M-T-V1.3` Promoted to `✅ Community-tested`
+
+* **HUANANZHI `Huananzhi-X99-8M-T-V1.3` promoted to `✅ Community-tested`** ([README](Huananzhi-X99-8M-T-V1.3/README_EN.md)): GitHub user [qianyexiuci](https://github.com/snow930/SnowMod-X99BIOS/discussions/65) check-in (`E5 2666 V3` + ADATA DDR3 2133MHz 8G×2 (running at 1866MHz) + AMD RX570 4G, Windows 10 22H2 UEFI, Sweet-Spot Default): booted normally, all-core turbo, GPU-Z Resizable BAR enabled.
+* Verification status only — **no BIOS image changes**; existing users do not need to re-flash.
+
 ## 2026-12-16
 
 ### 🆕 Batch Added 3 Motherboards (Issues #42 / #55 / #57, 69 Boards Total)

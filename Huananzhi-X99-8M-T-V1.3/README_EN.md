@@ -1,7 +1,7 @@
 # HUANANZHI X99-8M-T V1.3 (`X98MT005` Modded BIOS)
 
 > **Supported Motherboard**: HUANANZHI `X99-8M-T V1.3` (`$FID = X98MT005`, `12/01/2022` factory base, ME `9.1.30.1008` / `PCHSTRP0 = 0x0020D7A2` / DDR3 / `NCT5532D` + `ALC897`, 16 MB SPI Flash)
-> **Verification Status**: ⚠️ Not yet hardware-tested (full firmware structure, checksums, font, `$SPF`/NVAR 4-store defaults, `UEFIExtract`, and `audit-ffs` static audits passed; real-hardware power-on feedback pending)
+> **Verification Status**: ✅ Community-tested (GitHub user [qianyexiuci](https://github.com/snow930/SnowMod-X99BIOS/discussions/65) check-in: E5 2666 V3 + ADATA DDR3 2133MHz 8G×2 (running at 1866MHz) + AMD RX570 4G, Windows 10 22H2 UEFI, Sweet-Spot Default booted, all-core turbo, GPU-Z Resizable BAR enabled)  
 > **Quick Entry**: [📦 Download One-Click Flash Kit (Huananzhi-X99-8M-T-V1.3-flash-kit.zip)](https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-8M-T-V1.3/Huananzhi-X99-8M-T-V1.3-flash-kit.zip) · [📄 Stock Base Backup](bak/8MTV13.bin) ｜ [中文说明](README.md)
 
 Deeply customized from the official HUANANZHI `X99-8M-T V1.3` (`12/01/2022`, ALC897, Graphic Logo) stock 16 MB firmware [`bak/8MTV13.bin`](bak/8MTV13.bin) (`$FID = X98MT005`). Preserves the stock graphic boot logo, `NCT5532D` Super I/O, and `ALC897` audio initialization while adding native ReBAR, bilingual Chinese menus, and v5.1 3-rail undervolting + all-core turbo.
@@ -21,7 +21,7 @@ Deeply customized from the official HUANANZHI `X99-8M-T V1.3` (`12/01/2022`, ALC
 ## ⚠️ Must-Read Before Flashing
 
 > [!CAUTION]
-> 1. **Untested Notice & Strict Batch Verification**: This firmware is **⚠️ not yet hardware-tested** (all checksums, LZMA streams, bitmap font checks, 4-store default synchronization, `UEFIExtract`, and `audit-ffs` static audits passed; real-hardware feedback is pending). Before flashing, confirm your board PCB silkscreen reads **HUANANZHI `X99-8M-T V1.3` (DDR3, `$FID = X98MT005`, `12/01/2022`, ME `9.1.30.1008`)**. **NEVER cross-flash onto DDR4 `X99-8M-F` or other HUANANZHI X99 boards!**
+> 1. **Verify Motherboard Model & Community-Tested Notice**: Strictly for **HUANANZHI X99-8M-T V1.3** (DDR3, `$FID = X98MT005`, `12/01/2022`, ME `9.1.30.1008`). Now **✅ Community-tested**; although all checksums, LZMA streams, bitmap font checks, 4-store default synchronization, `UEFIExtract`, and `audit-ffs` static audits have passed, still verify your exact board model and keep a stock backup. **NEVER cross-flash onto DDR4 X99-8M-F or other HUANANZHI X99 boards!**
 > 2. **Choose `[1]` or `[2]` When Flashing?**:
 >    - **`[1]` Sweet-Spot Defaults Edition (`8MTZH_8M.bin` / `8MTZH.ROM`, recommended for modern UEFI GPUs)**: Disables CSM, enables Above 4G and native ReBAR by default, and applies turbo/C-State/ASPM tuning.
 >    - **`[2]` Stock-Defaults Edition (`8MTZH_DEF_8M.bin` / `8MTZH_DEF.ROM`, legacy GPU / mining-card compatibility)**: Keeps all modded features and Chinese–English reference menus while restoring all 4 default stores to stock factory defaults (CSM enabled, Above 4G/ReBAR disabled)—**specifically prepared for legacy GPUs / non-GOP GPUs that black-screen when CSM is disabled**.

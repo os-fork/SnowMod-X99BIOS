@@ -57,6 +57,7 @@
 
 > 以下每条为固定长度摘要（正文 ≤ 80 字），完整更新见 [CHANGELOG.md](CHANGELOG.md)。
 
+* **2026-12-19**：华南金牌 X99-8M-T V1.3 晋级社区已实测；仅更新验证状态。
 * **2026-12-16**：新增华南 X99-T8 V7.0、精粤 X99-8D4/2.5G V1.41、巨械师 X99-V9S，全仓 69 款。
 * **2026-12-15**：新增华南 X99-F8D PLUS V1.2 双路、华南 X99-T8D V2.4 双路，全仓 66 款。
 * **2026-12-15**：新增火神革命 X99-S680、科脑 ZX-X99D3T V1.01、ZX-X99D3 V1.2、华南 X99-TF V1.0，全仓 64 款。
@@ -123,7 +124,7 @@
     <tr>
       <td><a href="Huananzhi-X99-8M-T-V1.3/README.md"><strong>X99-8M-T V1.3</strong>（<code>X98MT005</code> · 2022-12-01 DDR3 · 同源移植 ReBAR + <code>0x0081</code>）</a></td>
       <td>原生（免工具）</td>
-      <td>⚠️ 未实机测试</td>
+      <td>✅ 社区已实测</td>
       <td><a href="https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-8M-T-V1.3/Huananzhi-X99-8M-T-V1.3-flash-kit.zip">刷写套件</a></td>
       <td><a href="https://snow930.github.io/boards/huananzhi-x99-8m-t-v1-3/#checkin">打卡反馈</a></td>
     </tr>

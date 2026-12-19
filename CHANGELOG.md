@@ -6,6 +6,13 @@
 
 ---
 
+## 2026-12-19
+
+### ✅ 社区实测同步：华南金牌 `Huananzhi-X99-8M-T-V1.3` 晋级 `✅ 社区已实测`
+
+* **华南金牌 `Huananzhi-X99-8M-T-V1.3` 晋级 `✅ 社区已实测`**（[说明](Huananzhi-X99-8M-T-V1.3/README.md)）：GitHub 玩家 [qianyexiuci](https://github.com/snow930/SnowMod-X99BIOS/discussions/65) 实测打卡（`E5 2666 V3` + 威刚 DDR3 2133MHz 8G×2（运行 1866MHz）+ AMD RX570 4G，Win10 22H2 UEFI，甜点默认版）：正常点亮，全核睿频，GPU-Z Resizable BAR 已启用。
+* 本次仅更新验证状态，**不涉及 BIOS 镜像改动**，已刷机用户无需重刷。
+
 ## 2026-12-16
 
 ### 🆕 批量新增 3 款主板适配（Issue #42 / #55 / #57，全仓扩至 69 款）

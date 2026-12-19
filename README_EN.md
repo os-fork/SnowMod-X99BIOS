@@ -57,6 +57,7 @@
 
 > Each entry is a one-line summary (body ≤ 120 characters); see [CHANGELOG_EN.md](CHANGELOG_EN.md) for full details.
 
+* **2026-12-19**: HUANANZHI X99-8M-T V1.3 promoted to Community-tested; verification status only.
 * **2026-12-16**: Added HUANANZHI X99-T8 V7.0, JGINYUE X99-8D4/2.5G V1.41, and MACHINIST X99-V9S (Issues #42 / #55 / #57); 69 boards.
 * **2026-12-15**: Added HUANANZHI X99-F8D PLUS V1.2 Dual-Socket and HUANANZHI X99-T8D V2.4 Dual-Socket; 66 boards total.
 * **2026-12-15**: Added HSGM X99-S680, KOENAO ZX-X99D3T V1.01, KOENAO ZX-X99D3 V1.2, and HUANANZHI X99-TF V1.0; 64 boards total.
@@ -123,7 +124,7 @@ All version labels in this repository (`V3.0` / `V3R` / …) refer to **this rep
     <tr>
       <td><a href="Huananzhi-X99-8M-T-V1.3/README_EN.md"><strong>X99-8M-T V1.3</strong> (<code>X98MT005</code> · 2022-12-01 DDR3 · ported ReBAR + <code>0x0081</code>)</a></td>
       <td>Native (no tool)</td>
-      <td>⚠️ Untested</td>
+      <td>✅ Community-tested</td>
       <td><a href="https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-8M-T-V1.3/Huananzhi-X99-8M-T-V1.3-flash-kit.zip">Flash Kit</a></td>
       <td><a href="https://snow930.github.io/boards/huananzhi-x99-8m-t-v1-3/#checkin">Check-in</a></td>
     </tr>

@@ -2462,7 +2462,7 @@
     },
     {
       "board": "Huananzhi-X99-8M-T-V1.3",
-      "status": "untested",
+      "status": "community",
       "fid": "X98MT005",
       "bak_file": "bak/8MTV13.bin",
       "bak_size": 16777216,

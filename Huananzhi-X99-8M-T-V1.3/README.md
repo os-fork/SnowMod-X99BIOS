@@ -1,7 +1,7 @@
 # 华南金牌 HUANANZHI X99-8M-T V1.3（`X98MT005` 定制版 BIOS）
 
 > **适用主板**：华南金牌 HUANANZHI `X99-8M-T V1.3`（`$FID = X98MT005`，`12/01/2022` 原厂底包，ME `9.1.30.1008` / `PCHSTRP0 = 0x0020D7A2` / DDR3 / `NCT5532D` + `ALC897`，16 MB SPI Flash）
-> **验证状态**：⚠️ 暂未实机测试（已完成完整固件结构、校验和、字库、`$SPF`/NVAR 四重默认值、`UEFIExtract` 与 `audit-ffs` 静态审计，尚待实机上电反馈）
+> **验证状态**：✅ 社区已实测（GitHub 玩家 [qianyexiuci](https://github.com/snow930/SnowMod-X99BIOS/discussions/65) 实测打卡：E5 2666 V3 + 威刚 DDR3 2133MHz 8G×2（运行 1866MHz）+ AMD RX570 4G，Win10 22H2 UEFI，甜点默认版点亮，全核睿频，GPU-Z Resizable BAR 已启用）  
 > **快速入口**：[📦 下载一键刷写套件 (Huananzhi-X99-8M-T-V1.3-flash-kit.zip)](https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-8M-T-V1.3/Huananzhi-X99-8M-T-V1.3-flash-kit.zip) · [📄 原厂底包备份](bak/8MTV13.bin) ｜ [English](README_EN.md)
 
 基于华南官方 `X99-8M-T V1.3 22-12-1 图形LOGO ALC897` 原厂 16 MB 底包 [`bak/8MTV13.bin`](bak/8MTV13.bin)（`$FID = X98MT005`）深度定制。完整保留原厂图形开机 Logo、`NCT5532D` 温控与 `ALC897` 声卡初始化，无需外挂 `ReBarDxe` 即可享受原生 ReBAR、中文对照菜单与 v5.1 三路负压鸡血。
@@ -21,7 +21,7 @@
 ## ⚠️ 刷前必看
 
 > [!CAUTION]
-> 1. **未实机测试提醒 & 严格核对硬件批次**：本固件 **⚠️ 暂未实机测试**（已完成全部校验和、LZMA 流、点阵字库、四重默认存储与 `UEFIExtract` / `audit-ffs` 静态审计，尚待实机反馈）。刷前请确认主板 PCB 丝印为 **华南金牌 `X99-8M-T V1.3`（DDR3 内存，`$FID = X98MT005`，`12/01/2022`，ME `9.1.30.1008`）**！**严禁刷入 DDR4 版 `X99-8M-F` 或其他华南 X99 主板**！
+> 1. **核对主板型号与社区实测提醒**：本固件仅限 **华南金牌 X99-8M-T V1.3**（DDR3 内存，`$FID = X98MT005`，`12/01/2022`，ME `9.1.30.1008`）使用。当前已获 **✅ 社区已实测**，虽已完成全部校验和、LZMA 流、点阵字库、四重默认存储与 `UEFIExtract` / `audit-ffs` 静态审计，仍请核对主板型号并做好原片备份！**严禁刷入 DDR4 版 `X99-8M-F` 或其他华南 X99 主板**！
 > 2. **刷写时选 `[1]` 还是 `[2]`？**：
 >    - **`[1]` 甜点默认版（`8MTZH_8M.bin` / `8MTZH.ROM`，现代 UEFI 显卡推荐）**：默认关闭 CSM、开启 Above 4G 与原生 ReBAR，并启用鸡血/C-State/ASPM 调优。
 >    - **`[2]` 原版默认版（`8MTZH_DEF_8M.bin` / `8MTZH_DEF.ROM`，老显卡 / 矿卡兼容）**：保留全部魔改功能及中英对照菜单，仅将四重默认存储恢复为原厂默认（开启 CSM、关闭 Above 4G/ReBAR），**专为关闭 CSM 黑屏的老显卡 / 无 GOP 显卡准备**。
