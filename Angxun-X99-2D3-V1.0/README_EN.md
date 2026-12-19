@@ -1,5 +1,7 @@
 # ANGXUN X99-2D3 V1.0 (Dual-Socket) — SnowMod-X99BIOS Modded Bilingual BIOS (`SnowMod-2D3V10-v5.1`)
 
+> **Quick Entry**: [📦 Download One-Click Flash Kit](https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-2D3-V1.0/Angxun-X99-2D3-V1.0-flash-kit.zip) ｜ [中文说明](README.md)
+
 > [!WARNING]
 > **⚠️ Not hardware-tested yet**: Passed all static & dual-socket audits (`x99_rom_inspect verify`, `x99_bios_localize verify`, `audit-ffs 425CA10D/5A90D301/5A90D302`, `UEFIExtract` 0 warnings). Back up your stock BIOS before flashing.
 

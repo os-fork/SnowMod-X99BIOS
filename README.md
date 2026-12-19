@@ -161,14 +161,14 @@
       <td><a href="Huananzhi-X99-BD4-V1.35/README.md"><strong>X99-BD4 V1.35</strong>（<code>X9BD4006</code> · DDR4）</a></td>
       <td>原生（免工具）</td>
       <td>⚠️ 未实机测试</td>
-      <td><a href="Huananzhi-X99-BD4-V1.35/README.md">刷写套件</a></td>
+      <td><a href="https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-BD4-V1.35/Huananzhi-X99-BD4-V1.35-flash-kit.zip">刷写套件</a></td>
       <td><a href="https://github.com/snow930/SnowMod-X99BIOS/discussions">打卡反馈</a></td>
     </tr>
     <tr>
       <td><a href="Huananzhi-X99-CH8-V3.0/README.md"><strong>X99-CH8 V3.0</strong>（<code>G3X99018</code> · DDR4 · AST2300/2400）</a></td>
       <td>原生（免工具）</td>
       <td>⚠️ 未实机测试</td>
-      <td><a href="Huananzhi-X99-CH8-V3.0/README.md">刷写套件</a></td>
+      <td><a href="https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-CH8-V3.0/Huananzhi-X99-CH8-V3.0-flash-kit.zip">刷写套件</a></td>
       <td><a href="https://github.com/snow930/SnowMod-X99BIOS/discussions">打卡反馈</a></td>
     </tr>
     <tr>
@@ -245,7 +245,7 @@
       <td><a href="Huananzhi-X99-TF-V7.0/README.md"><strong>X99-TF V7.0</strong>（<code>HN368206</code> · 2026-09-11）</a></td>
       <td>原生（免工具）</td>
       <td>⚠️ 未实机测试</td>
-      <td><a href="Huananzhi-X99-TF-V7.0/README.md">刷写套件</a></td>
+      <td><a href="https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-TF-V7.0/Huananzhi-X99-TF-V7.0-flash-kit.zip">刷写套件</a></td>
       <td><a href="https://github.com/snow930/SnowMod-X99BIOS/discussions">打卡反馈</a></td>
     </tr>
   </tbody>
@@ -317,14 +317,14 @@
       <td><a href="Jingyue-X99-9D3/README.md"><strong>X99-9D3 V1.0</strong>（<code>X99D3003</code> · DDR3 · C612）</a></td>
       <td>原生（免工具）</td>
       <td>⚠️ 未实机测试</td>
-      <td><a href="Jingyue-X99-9D3/README.md">刷写套件</a></td>
+      <td><a href="https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-9D3/Jingyue-X99-9D3-flash-kit.zip">刷写套件</a></td>
       <td><a href="https://github.com/snow930/SnowMod-X99BIOS/discussions">打卡反馈</a></td>
     </tr>
     <tr>
       <td><a href="Jingyue-X99-TITANIUM-D3-V1.21/README.md"><strong>X99 TITANIUM D3 大板 V1.21</strong>（<code>X99H8816</code> · DDR3）</a></td>
       <td>原生（免工具）</td>
       <td>⚠️ 未实机测试</td>
-      <td><a href="Jingyue-X99-TITANIUM-D3-V1.21/README.md">刷写套件</a></td>
+      <td><a href="https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-TITANIUM-D3-V1.21/Jingyue-X99-TITANIUM-D3-V1.21-flash-kit.zip">刷写套件</a></td>
       <td><a href="https://github.com/snow930/SnowMod-X99BIOS/discussions">打卡反馈</a></td>
     </tr>
     <tr>
@@ -338,7 +338,7 @@
       <td><a href="Jingyue-X99M-GAMING-D4-ARGB/README.md"><strong>X99M GAMING D4/ARGB V3.1</strong>（<code>X9MPA005</code> · DDR4 · C612）</a></td>
       <td>原生（免工具）</td>
       <td>⚠️ 未实机测试</td>
-      <td><a href="Jingyue-X99M-GAMING-D4-ARGB/README.md">刷写套件</a></td>
+      <td><a href="https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99M-GAMING-D4-ARGB/Jingyue-X99M-GAMING-D4-ARGB-flash-kit.zip">刷写套件</a></td>
       <td><a href="https://github.com/snow930/SnowMod-X99BIOS/discussions">打卡反馈</a></td>
     </tr>
     <tr>
@@ -417,7 +417,7 @@
       <td><a href="Angxun-X99-2D3-V1.0/README.md"><strong>X99-2D3 V1.0</strong>（<code>X92D3002</code> · DDR3 · 双路 C612）</a></td>
       <td>原生（免工具）</td>
       <td>⚠️ 未实机测试</td>
-      <td><a href="Angxun-X99-2D3-V1.0/README.md">刷写套件</a></td>
+      <td><a href="https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-2D3-V1.0/Angxun-X99-2D3-V1.0-flash-kit.zip">刷写套件</a></td>
       <td><a href="https://github.com/snow930/SnowMod-X99BIOS/discussions">打卡反馈</a></td>
     </tr>
     <tr>

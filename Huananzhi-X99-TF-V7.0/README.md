@@ -1,5 +1,7 @@
 # 华南金牌 HUANANZHI X99-TF V7.0 — SnowMod-X99BIOS 魔改双语中文 BIOS（`SnowMod-TFV70-v5.1`）
 
+> **快速入口**：[📦 下载一键刷写套件](https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-TF-V7.0/Huananzhi-X99-TF-V7.0-flash-kit.zip)
+
 > [!WARNING]
 > **⚠️ 未实机测试**：本固件已通过全部静态结构与校验检查（`x99_rom_inspect verify`、`x99_bios_localize verify`、`audit-ffs`、`UEFIExtract` 0 告警），刷前请先备份原机 BIOS。
 >

@@ -161,14 +161,14 @@ All version labels in this repository (`V3.0` / `V3R` / …) refer to **this rep
       <td><a href="Huananzhi-X99-BD4-V1.35/README_EN.md"><strong>X99-BD4 V1.35</strong> (<code>X9BD4006</code> · DDR4)</a></td>
       <td>Native (no tool)</td>
       <td>⚠️ Untested</td>
-      <td><a href="Huananzhi-X99-BD4-V1.35/README_EN.md">Flash Kit</a></td>
+      <td><a href="https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-BD4-V1.35/Huananzhi-X99-BD4-V1.35-flash-kit.zip">Flash Kit</a></td>
       <td><a href="https://github.com/snow930/SnowMod-X99BIOS/discussions">Check-in</a></td>
     </tr>
     <tr>
       <td><a href="Huananzhi-X99-CH8-V3.0/README_EN.md"><strong>X99-CH8 V3.0</strong> (<code>G3X99018</code> · DDR4 · AST2300/2400)</a></td>
       <td>Native (no tool)</td>
       <td>⚠️ Untested</td>
-      <td><a href="Huananzhi-X99-CH8-V3.0/README_EN.md">Flash Kit</a></td>
+      <td><a href="https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-CH8-V3.0/Huananzhi-X99-CH8-V3.0-flash-kit.zip">Flash Kit</a></td>
       <td><a href="https://github.com/snow930/SnowMod-X99BIOS/discussions">Check-in</a></td>
     </tr>
     <tr>
@@ -245,7 +245,7 @@ All version labels in this repository (`V3.0` / `V3R` / …) refer to **this rep
       <td><a href="Huananzhi-X99-TF-V7.0/README_EN.md"><strong>X99-TF V7.0</strong> (<code>HN368206</code> · 2026-09-11)</a></td>
       <td>Native (no tool)</td>
       <td>⚠️ Untested</td>
-      <td><a href="Huananzhi-X99-TF-V7.0/README_EN.md">Flash Kit</a></td>
+      <td><a href="https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-TF-V7.0/Huananzhi-X99-TF-V7.0-flash-kit.zip">Flash Kit</a></td>
       <td><a href="https://github.com/snow930/SnowMod-X99BIOS/discussions">Check-in</a></td>
     </tr>
   </tbody>
@@ -317,14 +317,14 @@ All version labels in this repository (`V3.0` / `V3R` / …) refer to **this rep
       <td><a href="Jingyue-X99-9D3/README_EN.md"><strong>X99-9D3 V1.0</strong> (<code>X99D3003</code> · DDR3 · C612)</a></td>
       <td>Native (no tool)</td>
       <td>⚠️ Untested</td>
-      <td><a href="Jingyue-X99-9D3/README_EN.md">Flash Kit</a></td>
+      <td><a href="https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-9D3/Jingyue-X99-9D3-flash-kit.zip">Flash Kit</a></td>
       <td><a href="https://github.com/snow930/SnowMod-X99BIOS/discussions">Check-in</a></td>
     </tr>
     <tr>
       <td><a href="Jingyue-X99-TITANIUM-D3-V1.21/README_EN.md"><strong>X99 TITANIUM D3 ATX V1.21</strong> (<code>X99H8816</code> · DDR3)</a></td>
       <td>Native (no tool)</td>
       <td>⚠️ Untested</td>
-      <td><a href="Jingyue-X99-TITANIUM-D3-V1.21/README_EN.md">Flash Kit</a></td>
+      <td><a href="https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-TITANIUM-D3-V1.21/Jingyue-X99-TITANIUM-D3-V1.21-flash-kit.zip">Flash Kit</a></td>
       <td><a href="https://github.com/snow930/SnowMod-X99BIOS/discussions">Check-in</a></td>
     </tr>
     <tr>
@@ -338,7 +338,7 @@ All version labels in this repository (`V3.0` / `V3R` / …) refer to **this rep
       <td><a href="Jingyue-X99M-GAMING-D4-ARGB/README_EN.md"><strong>X99M GAMING D4/ARGB V3.1</strong> (<code>X9MPA005</code> · DDR4 · C612)</a></td>
       <td>Native (no tool)</td>
       <td>⚠️ Untested</td>
-      <td><a href="Jingyue-X99M-GAMING-D4-ARGB/README_EN.md">Flash Kit</a></td>
+      <td><a href="https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99M-GAMING-D4-ARGB/Jingyue-X99M-GAMING-D4-ARGB-flash-kit.zip">Flash Kit</a></td>
       <td><a href="https://github.com/snow930/SnowMod-X99BIOS/discussions">Check-in</a></td>
     </tr>
     <tr>
@@ -417,7 +417,7 @@ All version labels in this repository (`V3.0` / `V3R` / …) refer to **this rep
       <td><a href="Angxun-X99-2D3-V1.0/README_EN.md"><strong>X99-2D3 V1.0</strong> (<code>X92D3002</code> · DDR3 · Dual C612)</a></td>
       <td>Native (no tool)</td>
       <td>⚠️ Untested</td>
-      <td><a href="Angxun-X99-2D3-V1.0/README_EN.md">Flash Kit</a></td>
+      <td><a href="https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-2D3-V1.0/Angxun-X99-2D3-V1.0-flash-kit.zip">Flash Kit</a></td>
       <td><a href="https://github.com/snow930/SnowMod-X99BIOS/discussions">Check-in</a></td>
     </tr>
     <tr>

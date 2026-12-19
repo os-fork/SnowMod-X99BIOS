@@ -1,5 +1,7 @@
 # 昂寻 ANGXUN X99-2D3 V1.0（双路）— SnowMod-X99BIOS 魔改双语中文 BIOS（`SnowMod-2D3V10-v5.1`）
 
+> **快速入口**：[📦 下载一键刷写套件](https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-2D3-V1.0/Angxun-X99-2D3-V1.0-flash-kit.zip)
+
 > [!WARNING]
 > **⚠️ 未实机测试**：本固件已通过全部静态结构与双路驱动审计（`x99_rom_inspect verify`、`x99_bios_localize verify`、`audit-ffs 425CA10D/5A90D301/5A90D302`、`UEFIExtract` 0 告警），刷前请先备份原机 BIOS。
 >
