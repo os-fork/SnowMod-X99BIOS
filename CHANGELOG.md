@@ -13,6 +13,17 @@
 * **华南金牌 `Huananzhi-X99-8M-T-V1.3` 晋级 `✅ 社区已实测`**（[说明](Huananzhi-X99-8M-T-V1.3/README.md)）：GitHub 玩家 [qianyexiuci](https://github.com/snow930/SnowMod-X99BIOS/discussions/65) 实测打卡（`E5 2666 V3` + 威刚 DDR3 2133MHz 8G×2（运行 1866MHz）+ AMD RX570 4G，Win10 22H2 UEFI，甜点默认版）：正常点亮，全核睿频，GPU-Z Resizable BAR 已启用。
 * 本次仅更新验证状态，**不涉及 BIOS 镜像改动**，已刷机用户无需重刷。
 
+### 🐛 28 款主板默认 `Core / CLR / SA` 偏移符号统一为 `[-]`；23 款安全主板注入 `SnowModGopLogoDxe`
+
+* **28 款主板默认 `Core / CLR / SA` 偏移符号统一为 `[-]`**：将 28 款主板 `Core / CLR / SA` 三路电压偏移的 `偏移符号` 默认值统一设为 `[-]`（负号），免去进 BIOS 手动改选。涉及：`Aigo-X99L-D3`、`Angxun-X99-2D3-V1.02`、`Angxun-X99-DD31-V1.1`、`Angxun-X99-DD41-V1.0`、`Angxun-X99-P8D3`、`Angxun-X99-XD3`、`Angxun-X99-XD4`、`HSGM-X99-PF7`、`HSGM-X99-YF3`、`Huananzhi-X99-8M-T-V1.3`、`Huananzhi-X99-AD3`、`Huananzhi-X99-BD3`、`Huananzhi-X99-F8D-PLUS-V1.3`、`Huananzhi-X99-F8D-V2.0`、`Huananzhi-X99-QD4`、`Jingsha-X99-D8I-PLUS`、`Jingyue-X99-8D3-2.5G`、`Jingyue-X99-TI-D3-PLUS-TI-D4-PLUS`、`Jingyue-X99-TITANIUM-D4-V1.21`、`Jingyue-X99M-GAMING-D3-ARGB`、`Jingyue-X99M-PLUS-D3-V4.0`、`Jingyue-X99M-PLUS-D3-V4.1`、`Jingyue-X99M-PLUS-D4-V5.X`、`Koenao-X99-EV3`、`Koenao-X99-EV3-V1.23`、`Koenao-X99-EV3-V2.0`、`Koenao-X99D4M4`、`Koenao-ZX-X99D3-V1.5`。
+* **23 款安全主板注入 `SnowModGopLogoDxe`**：为 23 款安全主板注入 `SnowModGopLogoDxe`（`5A90D302`）高分自适应开机 Logo 驱动，相关镜像重建并同步 README 校验值。
+
+### 🐛 16 块受损主板 `AMITSE` 字符串恢复；14 款安全主板注入 `SnowModGopLogoDxe`；校验器加固
+
+* **16 块受损主板 `AMITSE` `en-US` 字符串包恢复**：恢复 16 款主板被截断的 `AMITSE` `en-US` 字符串包（补齐 `Enabled` / `Disabled` / `Yes` / `No` 等核心字符串），相关镜像重建并同步 README 校验值。涉及：`Aigo-X99L-D3`、`Angxun-X99-DS3-V4.0`、`Angxun-X99-DS4-V1.6`、`HSGM-X99-S680`、`Huananzhi-X99-4MT-PLUS-V1.0`、`Huananzhi-X99-8M-T-V1.3`、`Huananzhi-X99-F8D-PLUS-V1.2`、`Huananzhi-X99-T8D-V2.4`、`Huananzhi-X99-TF-V1.0`、`Jingyue-X99M-PLUS-D3-V5.1`、`Jingyue-X99M-PLUS-V1.0`、`Juxieshi-X99-K9-D3`、`Koenao-ZX-X99D3-V1.2`、`Koenao-ZX-X99D3-V1.5`、`Koenao-ZX-X99D3T-V1.01`、`Yingjie-ZX-X99D3M-V2.1`。
+* **14 款安全主板注入 `SnowModGopLogoDxe`**：为 14 款安全主板注入 `SnowModGopLogoDxe`（`5A90D302`）高分自适应开机 Logo 驱动；`tools/inject_goplogo.py` 同时支持原位 `PAD` 替换冲突的 `B62EFBBB` OEM Badging 提供者，并优先在含 `AMITSE` 的 FV 注入。
+* **校验器加固**：`tools/x99_bios_localize.py` 新增 `AMITSE` `en-US` 字符串包完整性校验（条目数 ≥100 且 `Enabled` / `Disabled` / `Yes` / `No` 核心字符串齐全）。
+
 ## 2026-12-16
 
 ### 🆕 批量新增 3 款主板适配（Issue #42 / #55 / #57，全仓扩至 69 款）

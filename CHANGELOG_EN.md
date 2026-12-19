@@ -13,6 +13,17 @@ Because each motherboard's one-click flash kit (`*-flash-kit.zip`) is updated in
 * **HUANANZHI `Huananzhi-X99-8M-T-V1.3` promoted to `✅ Community-tested`** ([README](Huananzhi-X99-8M-T-V1.3/README_EN.md)): GitHub user [qianyexiuci](https://github.com/snow930/SnowMod-X99BIOS/discussions/65) check-in (`E5 2666 V3` + ADATA DDR3 2133MHz 8G×2 (running at 1866MHz) + AMD RX570 4G, Windows 10 22H2 UEFI, Sweet-Spot Default): booted normally, all-core turbo, GPU-Z Resizable BAR enabled.
 * Verification status only — **no BIOS image changes**; existing users do not need to re-flash.
 
+### 🐛 28 Boards: Default `Core / CLR / SA` Offset Prefix Set to `[-]`; `SnowModGopLogoDxe` Injected on 23 Safe Boards
+
+* **28 boards: default `Core / CLR / SA` offset prefix set to `[-]`**: sets the default `偏移符号` (`Offset Prefix`) for the three voltage-offset rails to `[-]` (negative) so undervolts apply without manually switching the prefix. Boards: `Aigo-X99L-D3`, `Angxun-X99-2D3-V1.02`, `Angxun-X99-DD31-V1.1`, `Angxun-X99-DD41-V1.0`, `Angxun-X99-P8D3`, `Angxun-X99-XD3`, `Angxun-X99-XD4`, `HSGM-X99-PF7`, `HSGM-X99-YF3`, `Huananzhi-X99-8M-T-V1.3`, `Huananzhi-X99-AD3`, `Huananzhi-X99-BD3`, `Huananzhi-X99-F8D-PLUS-V1.3`, `Huananzhi-X99-F8D-V2.0`, `Huananzhi-X99-QD4`, `Jingsha-X99-D8I-PLUS`, `Jingyue-X99-8D3-2.5G`, `Jingyue-X99-TI-D3-PLUS-TI-D4-PLUS`, `Jingyue-X99-TITANIUM-D4-V1.21`, `Jingyue-X99M-GAMING-D3-ARGB`, `Jingyue-X99M-PLUS-D3-V4.0`, `Jingyue-X99M-PLUS-D3-V4.1`, `Jingyue-X99M-PLUS-D4-V5.X`, `Koenao-X99-EV3`, `Koenao-X99-EV3-V1.23`, `Koenao-X99-EV3-V2.0`, `Koenao-X99D4M4`, `Koenao-ZX-X99D3-V1.5`.
+* **`SnowModGopLogoDxe` injected on 23 safe boards**: injects the `SnowModGopLogoDxe` (`5A90D302`) adaptive high-resolution boot logo driver on 23 safe boards, with affected images rebuilt and README hashes updated.
+
+### 🐛 16 Boards: Truncated `AMITSE` Strings Restored; `SnowModGopLogoDxe` Injected on 14 Safe Boards; Validator Hardened
+
+* **16 boards: truncated `AMITSE` `en-US` string package restored**: restores the truncated `AMITSE` `en-US` strings (`Enabled` / `Disabled` / `Yes` / `No` core strings restored), with affected images rebuilt and README hashes updated. Boards: `Aigo-X99L-D3`, `Angxun-X99-DS3-V4.0`, `Angxun-X99-DS4-V1.6`, `HSGM-X99-S680`, `Huananzhi-X99-4MT-PLUS-V1.0`, `Huananzhi-X99-8M-T-V1.3`, `Huananzhi-X99-F8D-PLUS-V1.2`, `Huananzhi-X99-T8D-V2.4`, `Huananzhi-X99-TF-V1.0`, `Jingyue-X99M-PLUS-D3-V5.1`, `Jingyue-X99M-PLUS-V1.0`, `Juxieshi-X99-K9-D3`, `Koenao-ZX-X99D3-V1.2`, `Koenao-ZX-X99D3-V1.5`, `Koenao-ZX-X99D3T-V1.01`, `Yingjie-ZX-X99D3M-V2.1`.
+* **`SnowModGopLogoDxe` injected on 14 safe boards**: injects the `SnowModGopLogoDxe` (`5A90D302`) adaptive high-resolution boot logo driver on 14 safe boards; `tools/inject_goplogo.py` also pads conflicting `B62EFBBB` OEM badging providers in place and prefers the FV containing `AMITSE`.
+* **Validator hardened**: `tools/x99_bios_localize.py` now checks `AMITSE` `en-US` string package integrity (at least 100 strings and the `Enabled` / `Disabled` / `Yes` / `No` core strings).
+
 ## 2026-12-16
 
 ### 🆕 Batch Added 3 Motherboards (Issues #42 / #55 / #57, 69 Boards Total)
