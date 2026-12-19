@@ -48,6 +48,11 @@ SHARED_FID_GROUPS: dict[str, list[str]] = {
     "X99H8816": [
         "Jingyue-X99M-H-D3",
         "Jingyue-X99-TITANIUM-D4-V1.21",
+        "Jingyue-X99-TITANIUM-D3-V1.21",
+    ],
+    "HN368206": [
+        "Huananzhi-X99-T8-V7.0",
+        "Huananzhi-X99-TF-V7.0",
     ],
     "G3X99911": [
         "HSGM-X99-PF7",
@@ -61,6 +66,69 @@ SHARED_FID_GROUPS: dict[str, list[str]] = {
 
 # Curated safety cross-check rules per board (merged into common/boards.json)
 CURATED_BOARD_META: dict[str, dict] = {
+    "Jingyue-X99M-GAMING-D4-ARGB": {
+        "expected_memory": "DDR4",
+        "expected_sockets": 1,
+        "expected_product_regex": r"GAMING D4|X9MPA",
+        "danger_product_regex": r"GAMING D3|X99M-PLUS|X99-9D3|TITANIUM",
+        "danger_version_regex": r"X9MPS|X9MP2|X99D3|X99H8",
+        "danger_bios_date": "",
+        "pcb_check_note": "请核对 PCB 丝印为精粤 X99M GAMING D4/ARGB V3.1（DDR4，$FID=X9MPA005，2026-01-13，正统 C612 / SPS 3.1.3.72，NCT5532D，16MB SPI）；严禁与 DDR3 版 X99M GAMING D3/ARGB (X9MPS007) 或旧版 X99M GAMING D4 混刷！",
+    },
+    "Jingyue-X99-9D3": {
+        "expected_memory": "DDR3",
+        "expected_sockets": 1,
+        "expected_product_regex": r"X99-9D3|X99D3",
+        "danger_product_regex": r"GAMING D4|GAMING D3|8D3|8D4|TITANIUM",
+        "danger_version_regex": r"X9MPA|X9MPS|X99H8",
+        "danger_bios_date": "",
+        "pcb_check_note": "请核对 PCB 丝印为精粤 X99-9D3 V1.0（DDR3，$FID=X99D3003，2025-04-15，正统 C612 / SPS 3.1.3.72，NCT5532D，16MB SPI）；严禁与 X99-8D3、X99M GAMING 或其它批次混刷！",
+    },
+    "Huananzhi-X99-BD4-V1.35": {
+        "expected_memory": "DDR4",
+        "expected_sockets": 1,
+        "expected_product_regex": r"X99-BD4|X9BD4",
+        "danger_product_regex": r"X99-BD3|X99-QD4|X99-TF|X99-T8|X99-F8",
+        "danger_version_regex": r"X9BD3|H81X99|GHX99|G3X99",
+        "danger_bios_date": "",
+        "pcb_check_note": "请核对 PCB 丝印为华南金牌 X99-BD4 V1.35（DDR4，$FID=X9BD4006，2023-11-18，8系桥 / ME 9.1.30.1008，NCT5532D，16MB SPI）；严禁与 DDR3 版 X99-BD3 (X9BD3011) 或其它版本混刷！",
+    },
+    "Jingyue-X99-TITANIUM-D3-V1.21": {
+        "expected_memory": "DDR3",
+        "expected_sockets": 1,
+        "expected_product_regex": r"TITANIUM D3|X99H8816",
+        "danger_product_regex": r"TITANIUM D4|X99M-H D3|TI D3 PLUS|TI D4 PLUS",
+        "danger_version_regex": r"J99TI|X9MPA|X9MPS",
+        "danger_bios_date": "",
+        "pcb_check_note": "请核对 PCB 丝印为精粤 X99 TITANIUM D3 V1.21（DDR3，$FID=X99H8816，2023-10-16，8系桥 / ME 9.1.30.1008，16MB SPI）；严禁与同 FID 的 TITANIUM D4 V1.21 或 X99M-H D3 混刷！",
+    },
+    "Huananzhi-X99-TF-V7.0": {
+        "expected_memory": "ANY",
+        "expected_sockets": 1,
+        "expected_product_regex": r"X99-TF|HN368",
+        "danger_product_regex": r"X99-T8|X99-F8|X99-T8D|X99-QD4",
+        "danger_version_regex": r"G3X99916|HN368001|X9T8D003|T8V20",
+        "danger_bios_date": "",
+        "pcb_check_note": "请核对 PCB 丝印为华南金牌 X99-TF V7.0（$FID=HN368206，2026-09-11，8系桥 / ME 9.1.40.1000，16MB SPI）；严禁与同 FID 的 X99-T8 V7.0 或旧版 TF V1.0/V3.0/V6.0 混刷！",
+    },
+    "Huananzhi-X99-CH8-V3.0": {
+        "expected_memory": "DDR4",
+        "expected_sockets": 1,
+        "expected_product_regex": r"X99-CH8|G3X99018",
+        "danger_product_regex": r"X99-TF|X99-T8|X99-F8|X99-BD|X99-QD4",
+        "danger_version_regex": r"G3X99916|HN368|X9BD|H81X99",
+        "danger_bios_date": "",
+        "pcb_check_note": "请核对 PCB 丝印为华南金牌 X99-CH8 V3.0（DDR4，$FID=G3X99018，2022-08-27，8系桥 / ME 9.1.40.1000，AST2300/2400 兼容，16MB SPI）；严禁与 X99-TF/T8/F8/BD4 等混刷！",
+    },
+    "Angxun-X99-2D3-V1.0": {
+        "expected_memory": "DDR3",
+        "expected_sockets": 2,
+        "expected_product_regex": r"X99-2D3|X92D3002",
+        "danger_product_regex": r"DD41|8D4|F8D|T8D",
+        "danger_version_regex": r"X92D3006",
+        "danger_bios_date": "",
+        "pcb_check_note": "请核对 PCB 丝印为双路 X99-2D3 V1.0（DDR3，$FID=X92D3002，2025-05-06，C612 / SPS 3.1.3.72，16MB SPI）；严禁与单路版 X99-2D3 V1.02 (X92D3006) 混刷！",
+    },
     "Huananzhi-X99-TF-V3.0-ReBAR-Native": {
         "expected_memory": "ANY",
         "expected_sockets": 1,
@@ -403,6 +471,7 @@ STRICT_MEMORY_BOARDS: dict[str, str] = {
 }
 
 DUAL_SOCKET_BOARDS = {
+    "Angxun-X99-2D3-V1.0",
     "Angxun-X99-DD31-V1.1",
     "Angxun-X99-DD41-V1.0",
     "Huananzhi-X99-F8D-PLUS-V1.2",

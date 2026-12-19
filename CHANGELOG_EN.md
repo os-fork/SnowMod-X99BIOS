@@ -8,6 +8,18 @@ Because each motherboard's one-click flash kit (`*-flash-kit.zip`) is updated in
 
 ## 2026-12-19
 
+### 🆕 Batch Added 7 Motherboards (76 Boards Total, incl. Dual-Socket `Angxun-X99-2D3-V1.0`)
+
+* **New boards (all built on `SnowMod v5.1`, `A134C001 v5.1`, 3-site `PpmInitialize` patch, `A134S3Pei`, stock native `PciBus` ReBAR, hidden menu unlocks, 4-way default sync incl. `$SPF` & 3-rail `Offset Prefix = [-]`, `SnowModBrandDxe` + `SnowModGopLogoDxe`, `SimSun 16px` 0-missing-glyph bilingual UI, and `_DEF` stock-defaults variants)**:
+  * **[JGINYUE X99M GAMING D4/ARGB V3.1](Jingyue-X99M-GAMING-D4-ARGB/README_EN.md)** (`$FID = X9MPA005`, `2026-01-13` DDR4, C612 / `SPS 3.1.3.72`);
+  * **[JGINYUE X99-9D3 V1.0](Jingyue-X99-9D3/README_EN.md)** (`$FID = X99D3003`, `2025-04-15` DDR3, C612 / `SPS 3.1.3.72`);
+  * **[JGINYUE X99 TITANIUM D3 ATX V1.21](Jingyue-X99-TITANIUM-D3-V1.21/README_EN.md)** (`$FID = X99H8816`, `2023-10-16` DDR3, 8-series `ME 9.1.30.1008`);
+  * **[HUANANZHI X99-BD4 V1.35](Huananzhi-X99-BD4-V1.35/README_EN.md)** (`$FID = X9BD4006`, `2023-11-18` DDR4, 8-series `ME 9.1.30.1008`);
+  * **[HUANANZHI X99-TF V7.0](Huananzhi-X99-TF-V7.0/README_EN.md)** (`$FID = HN368206`, `2026-09-11`, 8-series `ME 9.1.40.1000`);
+  * **[HUANANZHI X99-CH8 V3.0](Huananzhi-X99-CH8-V3.0/README_EN.md)** (`$FID = G3X99018`, `2022-08-27` DDR4, AST2300/2400 compatible, 8-series `ME 9.1.40.1000`);
+  * **[ANGXUN X99-2D3 V1.0 (Dual-Socket)](Angxun-X99-2D3-V1.0/README_EN.md)** (`$FID = X92D3002`, `2025-05-06` DDR3 dual-socket, C612 / `SPS 3.1.3.72`, `X99MpAll` v5.1 companion DXE).
+* **Tooling fixes**: added `Angxun-X99-2D3-V1.0` to `DUAL_SOCKET_BOARDS`, curated all 7 boards in `CURATED_BOARD_META`, and updated `SHARED_FID_GROUPS` (`X99H8816`, `HN368206`) in `tools/board_pipeline.py`.
+
 ### ✅ Community Check-in: HUANANZHI `Huananzhi-X99-8M-T-V1.3` Promoted to `✅ Community-tested`
 
 * **HUANANZHI `Huananzhi-X99-8M-T-V1.3` promoted to `✅ Community-tested`** ([README](Huananzhi-X99-8M-T-V1.3/README_EN.md)): GitHub user [qianyexiuci](https://github.com/snow930/SnowMod-X99BIOS/discussions/65) check-in (`E5 2666 V3` + ADATA DDR3 2133MHz 8G×2 (running at 1866MHz) + AMD RX570 4G, Windows 10 22H2 UEFI, Sweet-Spot Default): booted normally, all-core turbo, GPU-Z Resizable BAR enabled.

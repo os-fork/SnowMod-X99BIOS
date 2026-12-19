@@ -8,6 +8,18 @@
 
 ## 2026-12-19
 
+### 🆕 批量新增 7 款主板适配（全仓扩至 76 款，含双路 `Angxun-X99-2D3-V1.0`）
+
+* **新增主板（均为 `SnowMod v5.1`、`A134C001 v5.1`、`PpmInitialize` 3 点补丁、`A134S3Pei`、原厂原生 `PciBus` ReBAR、隐藏菜单解锁、4 重默认同步含 `$SPF` 与三路 `Offset Prefix = [-]`、`SnowModBrandDxe` + `SnowModGopLogoDxe`、`SimSun 16px` 0 缺字汉化与 `_DEF` 原版默认伴随版）**：
+  * **[精粤 X99M GAMING D4/ARGB V3.1](Jingyue-X99M-GAMING-D4-ARGB/README.md)**（`$FID = X9MPA005` · `2026-01-13` DDR4 · C612 / `SPS 3.1.3.72`）；
+  * **[精粤 X99-9D3 V1.0](Jingyue-X99-9D3/README.md)**（`$FID = X99D3003` · `2025-04-15` DDR3 · C612 / `SPS 3.1.3.72`）；
+  * **[精粤 X99 TITANIUM D3 大板 V1.21](Jingyue-X99-TITANIUM-D3-V1.21/README.md)**（`$FID = X99H8816` · `2023-10-16` DDR3 · 8 系桥 `ME 9.1.30.1008`）；
+  * **[华南金牌 X99-BD4 V1.35](Huananzhi-X99-BD4-V1.35/README.md)**（`$FID = X9BD4006` · `2023-11-18` DDR4 · 8 系桥 `ME 9.1.30.1008`）；
+  * **[华南金牌 X99-TF V7.0](Huananzhi-X99-TF-V7.0/README.md)**（`$FID = HN368206` · `2026-09-11` · 8 系桥 `ME 9.1.40.1000`）；
+  * **[华南金牌 X99-CH8 V3.0](Huananzhi-X99-CH8-V3.0/README.md)**（`$FID = G3X99018` · `2022-08-27` DDR4 · AST2300/2400 兼容 · 8 系桥 `ME 9.1.40.1000`）；
+  * **[昂寻 X99-2D3 V1.0（双路）](Angxun-X99-2D3-V1.0/README.md)**（`$FID = X92D3002` · `2025-05-06` DDR3 双路 · C612 / `SPS 3.1.3.72` · 注入 `X99MpAll` v5.1 伴随驱动）。
+* **工具链修复**：将 `Angxun-X99-2D3-V1.0` 加入 `tools/board_pipeline.py` 的 `DUAL_SOCKET_BOARDS`，补充 7 款新板至 `CURATED_BOARD_META`，并补齐 `SHARED_FID_GROUPS` 中 `X99H8816` 与 `HN368206` 分组。
+
 ### ✅ 社区实测同步：华南金牌 `Huananzhi-X99-8M-T-V1.3` 晋级 `✅ 社区已实测`
 
 * **华南金牌 `Huananzhi-X99-8M-T-V1.3` 晋级 `✅ 社区已实测`**（[说明](Huananzhi-X99-8M-T-V1.3/README.md)）：GitHub 玩家 [qianyexiuci](https://github.com/snow930/SnowMod-X99BIOS/discussions/65) 实测打卡（`E5 2666 V3` + 威刚 DDR3 2133MHz 8G×2（运行 1866MHz）+ AMD RX570 4G，Win10 22H2 UEFI，甜点默认版）：正常点亮，全核睿频，GPU-Z Resizable BAR 已启用。

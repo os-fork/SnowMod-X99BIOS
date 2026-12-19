@@ -70,7 +70,7 @@
 本仓库所有 `V3R` 等版本号均指**本仓库魔改版**，并非主板厂商原厂版本号：
 
 * **固件镜像**：`<主板代号>ZH[_版本].ROM`（16MB 整片固件）与 `<主板代号>ZH[_版本]_8M.bin`（8MB 纯 BIOS 区，推荐优先刷写），例如 `TFZH_V3R.ROM` / `TFZH_V3R_8M.bin`。
-  * **原版默认版（`*_DEF.ROM` / `*_DEF_8M.bin`）**：仓库全部 69 款主板均额外提供 **`_DEF`** 伴随版——完整保留 SimSun 16px 点阵字库、`A134C001`/双路调压、微码精简、原生 ReBAR 与隐藏菜单解锁等全部魔改功能，同时**将四重默认存储全量恢复为原厂默认设置**（默认开启 CSM、关闭 Above 4G/ReBAR 等），专为**关闭 CSM 后无法显示的老显卡 / 无 GOP 显卡**提供开箱兼容。运行任意 `FLASH_WINDOWS_*.bat` 或 DOS `X_*.bat` 均可交互选择甜点默认版或原版默认版。
+  * **原版默认版（`*_DEF.ROM` / `*_DEF_8M.bin`）**：仓库全部 76 款主板均额外提供 **`_DEF`** 伴随版——完整保留 SimSun 16px 点阵字库、`A134C001`/双路调压、微码精简、原生 ReBAR 与隐藏菜单解锁等全部魔改功能，同时**将四重默认存储全量恢复为原厂默认设置**（默认开启 CSM、关闭 Above 4G/ReBAR 等），专为**关闭 CSM 后无法显示的老显卡 / 无 GOP 显卡**提供开箱兼容。运行任意 `FLASH_WINDOWS_*.bat` 或 DOS `X_*.bat` 均可交互选择甜点默认版或原版默认版。
 * **一键刷写套件**：`X99-<型号>-flash-kit.zip`（`*_BIOS_ONLY.bat` 仅刷 8MB BIOS 区；`*_FULL.bat` / `FLASH_WINDOWS.bat` 整片 16MB 刷写）。
 * **ReBAR 方案**：
   * **原生（免工具）**：原生 `PciBus` 引擎，联动 `Above 4G Decoding` 开机自动生效。
@@ -79,7 +79,7 @@
 
 ---
 
-### 📋 支持主板一览（共 11 品牌 / 69 款主板）
+### 📋 支持主板一览（共 11 品牌 / 76 款主板）
 
 #### 华南金牌 (Huananzhi)（19）
 
@@ -158,6 +158,20 @@
       <td><a href="https://snow930.github.io/boards/huananzhi-x99-bd3/#checkin">打卡反馈</a></td>
     </tr>
     <tr>
+      <td><a href="Huananzhi-X99-BD4-V1.35/README.md"><strong>X99-BD4 V1.35</strong>（<code>X9BD4006</code> · DDR4）</a></td>
+      <td>原生（免工具）</td>
+      <td>⚠️ 未实机测试</td>
+      <td><a href="Huananzhi-X99-BD4-V1.35/README.md">刷写套件</a></td>
+      <td><a href="https://github.com/snow930/SnowMod-X99BIOS/discussions">打卡反馈</a></td>
+    </tr>
+    <tr>
+      <td><a href="Huananzhi-X99-CH8-V3.0/README.md"><strong>X99-CH8 V3.0</strong>（<code>G3X99018</code> · DDR4 · AST2300/2400）</a></td>
+      <td>原生（免工具）</td>
+      <td>⚠️ 未实机测试</td>
+      <td><a href="Huananzhi-X99-CH8-V3.0/README.md">刷写套件</a></td>
+      <td><a href="https://github.com/snow930/SnowMod-X99BIOS/discussions">打卡反馈</a></td>
+    </tr>
+    <tr>
       <td><a href="Huananzhi-X99-QD4/README.md"><strong>X99-QD4 V1.0</strong>（<code>H81X9903</code> · 同源移植 ReBAR）</a></td>
       <td>原生（免工具）</td>
       <td>✅ 社区已实测</td>
@@ -227,6 +241,13 @@
       <td><a href="https://github.com/snow930/SnowMod-X99BIOS/releases/download/T8V70/Huananzhi-X99-T8-V7.0-flash-kit.zip">刷写套件</a></td>
       <td><a href="https://snow930.github.io/boards/huananzhi-x99-t8-v7-0/#checkin">打卡反馈</a></td>
     </tr>
+    <tr>
+      <td><a href="Huananzhi-X99-TF-V7.0/README.md"><strong>X99-TF V7.0</strong>（<code>HN368206</code> · 2026-09-11）</a></td>
+      <td>原生（免工具）</td>
+      <td>⚠️ 未实机测试</td>
+      <td><a href="Huananzhi-X99-TF-V7.0/README.md">刷写套件</a></td>
+      <td><a href="https://github.com/snow930/SnowMod-X99BIOS/discussions">打卡反馈</a></td>
+    </tr>
   </tbody>
 </table>
 
@@ -293,11 +314,32 @@
       <td><a href="https://snow930.github.io/boards/jingyue-x99-titanium-d4-v1-21/#checkin">打卡反馈</a></td>
     </tr>
     <tr>
+      <td><a href="Jingyue-X99-9D3/README.md"><strong>X99-9D3 V1.0</strong>（<code>X99D3003</code> · DDR3 · C612）</a></td>
+      <td>原生（免工具）</td>
+      <td>⚠️ 未实机测试</td>
+      <td><a href="Jingyue-X99-9D3/README.md">刷写套件</a></td>
+      <td><a href="https://github.com/snow930/SnowMod-X99BIOS/discussions">打卡反馈</a></td>
+    </tr>
+    <tr>
+      <td><a href="Jingyue-X99-TITANIUM-D3-V1.21/README.md"><strong>X99 TITANIUM D3 大板 V1.21</strong>（<code>X99H8816</code> · DDR3）</a></td>
+      <td>原生（免工具）</td>
+      <td>⚠️ 未实机测试</td>
+      <td><a href="Jingyue-X99-TITANIUM-D3-V1.21/README.md">刷写套件</a></td>
+      <td><a href="https://github.com/snow930/SnowMod-X99BIOS/discussions">打卡反馈</a></td>
+    </tr>
+    <tr>
       <td><a href="Jingyue-X99M-GAMING-D3-ARGB/README.md"><strong>X99M GAMING D3/ARGB</strong></a></td>
       <td>原生（免工具）</td>
       <td>✅ 社区已实测</td>
       <td><a href="https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99M-GAMING-D3-ARGB/X99M-GAMING-D3-ARGB-flash-kit.zip">刷写套件</a></td>
       <td><a href="https://snow930.github.io/boards/jingyue-x99m-gaming-d3-argb/#checkin">打卡反馈</a></td>
+    </tr>
+    <tr>
+      <td><a href="Jingyue-X99M-GAMING-D4-ARGB/README.md"><strong>X99M GAMING D4/ARGB V3.1</strong>（<code>X9MPA005</code> · DDR4 · C612）</a></td>
+      <td>原生（免工具）</td>
+      <td>⚠️ 未实机测试</td>
+      <td><a href="Jingyue-X99M-GAMING-D4-ARGB/README.md">刷写套件</a></td>
+      <td><a href="https://github.com/snow930/SnowMod-X99BIOS/discussions">打卡反馈</a></td>
     </tr>
     <tr>
       <td><a href="Jingyue-X99M-GAMING-D4/README.md"><strong>X99M GAMING D4</strong>（<code>X9MPA002</code>）</a></td>
@@ -370,6 +412,13 @@
       <td>⚠️ 未实机测试</td>
       <td><a href="https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-2D3-V1.02/X99-2D3-flash-kit.zip">刷写套件</a></td>
       <td><a href="https://snow930.github.io/boards/angxun-x99-2d3-v1-02/#checkin">打卡反馈</a></td>
+    </tr>
+    <tr>
+      <td><a href="Angxun-X99-2D3-V1.0/README.md"><strong>X99-2D3 V1.0</strong>（<code>X92D3002</code> · DDR3 · 双路 C612）</a></td>
+      <td>原生（免工具）</td>
+      <td>⚠️ 未实机测试</td>
+      <td><a href="Angxun-X99-2D3-V1.0/README.md">刷写套件</a></td>
+      <td><a href="https://github.com/snow930/SnowMod-X99BIOS/discussions">打卡反馈</a></td>
     </tr>
     <tr>
       <td><a href="Angxun-X99-DD31-V1.1/README.md"><strong>X99-DD31 V1.1</strong>（双路主板）</a></td>
