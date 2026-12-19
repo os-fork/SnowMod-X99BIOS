@@ -178,6 +178,12 @@ typedef struct {
 #ifndef OFF_SVID_VOLT_MV
 #define OFF_SVID_VOLT_MV      (OFF_SVID_SUPPORT + 1U)
 #endif
+#ifndef OFF_PP0_CUR_EN
+#define OFF_PP0_CUR_EN        (OFF_OC_FEATURE - 0x12U)
+#endif
+#ifndef OFF_PP0_CUR_LIM
+#define OFF_PP0_CUR_LIM       (OFF_PL1_VAL - 3U)
+#endif
 #ifndef DIAG_VAR_NAME
 #define DIAG_VAR_NAME         "Dd41A134Dig"
 #endif
@@ -200,6 +206,8 @@ typedef struct {
 #define DIAG_TAU610     0x00000800U
 #define DIAG_SVID_DIS   0x00001000U
 #define DIAG_SVID_VR    0x00002000U
+#define DIAG_CUR601     0x00004000U
+#define DIAG_XE_BYPASS  0x00008000U
 
 /* Non-zero sentinel keeps this array in .data with a real RawSize (no .bss). */
 static u8  gSetup[INTEL_SETUP_SIZE] = { 0xA5 };
@@ -333,24 +341,12 @@ static u64 FillTurboRatio(u64 msr, u32 ratio)
     return msr;
 }
 
-static void ApplyTurbo(const u8 *s)
+static void ApplyRingRatio(const u8 *s)
 {
-    u64 msr1ad = __readmsr(0x1ADUL);
-    u64 msr1ae = __readmsr(0x1AEUL);
-    u64 msr1af = __readmsr(0x1AFUL);
     u64 msr620 = __readmsr(0x620UL);
-    u32 ratio = MaxTurboRatio(msr1ad);
-    u32 ocRatio = (u32)s[OFF_CORE_MAX_RATIO];
     u32 clrMax = (u32)s[OFF_CLR_MAX_RATIO];
     u32 clrMin = (u32)s[OFF_CLR_MIN_RATIO];
     u32 mn, mx;
-
-    if (ratio == 0U) ratio = 0x1EU;
-    if (ocRatio >= 8U && ocRatio <= 0x4FU) ratio = ocRatio;
-
-    __writemsr(0x1ADUL, FillTurboRatio(msr1ad, ratio));
-    __writemsr(0x1AEUL, FillTurboRatio(msr1ae, ratio));
-    __writemsr(0x1AFUL, FillTurboRatio(msr1af, ratio) | (1ULL << 63));
 
     /* MSR 0x620 (MSR_UNCORE_RATIO_LIMIT): [6:0] = MAX_RATIO, [14:8] = MIN_RATIO. */
     mx = (u32)(msr620 & 0x7FULL);
@@ -366,6 +362,42 @@ static void ApplyTurbo(const u8 *s)
     if (mn > mx) mn = mx;
     msr620 = (msr620 & ~0x7FFFULL) | (u64)(mx & 0x7FU) | ((u64)(mn & 0x7FU) << 8);
     __writemsr(0x620UL, msr620);
+}
+
+static void ApplyTurbo(const u8 *s)
+{
+    u64 msr1ad = __readmsr(0x1ADUL);
+    u64 msr1ae = __readmsr(0x1AEUL);
+    u64 msr1af = __readmsr(0x1AFUL);
+    u32 ratio = MaxTurboRatio(msr1ad);
+    u32 ocRatio = (u32)s[OFF_CORE_MAX_RATIO];
+
+    if (ratio == 0U) ratio = 0x1EU;
+    if (ocRatio >= 8U && ocRatio <= 0x4FU) ratio = ocRatio;
+
+    __writemsr(0x1ADUL, FillTurboRatio(msr1ad, ratio));
+    __writemsr(0x1AEUL, FillTurboRatio(msr1ae, ratio));
+    __writemsr(0x1AFUL, FillTurboRatio(msr1af, ratio) | (1ULL << 63));
+
+    ApplyRingRatio(s);
+}
+
+/* -------------------------------------------------- MSR 0x601 (PP0 ICC) --- */
+static void ApplyCurrentLimit(const u8 *s, u32 *diag)
+{
+    u16 curLim;
+    u64 msr601;
+
+    if (s[OFF_PP0_CUR_EN] != 1U) return;
+    curLim = Rd16(s + OFF_PP0_CUR_LIM);
+    if (curLim == 0U || curLim > 0x1FFFU) return;
+
+    msr601 = __readmsr(0x601UL);
+    if ((msr601 & (1ULL << 31)) != 0ULL) return;
+
+    msr601 = (msr601 & ~0x1FFFULL) | (u64)(curLim & 0x1FFFU);
+    __writemsr(0x601UL, msr601);
+    *diag |= DIAG_CUR601;
 }
 
 /* ------------------------------------------------------------ 0x610 RMW --- */
@@ -500,7 +532,7 @@ efi_status_t EFIAPI EfiDriverEntry(void *ImageHandle, system_table_t *SystemTabl
     uptr size;
     u32 attr = 0;
     u32 diag = 0;
-    u32 cpuidEax = 0, ucodeEdx = 0;
+    u32 cpuidEax = 0, ucodeEdx = 0, ocBins = 0;
     int gate = 0;
     int regs[4];
     u64 ucode;
@@ -532,6 +564,7 @@ efi_status_t EFIAPI EfiDriverEntry(void *ImageHandle, system_table_t *SystemTabl
     }
 
     msr194 = __readmsr(0x194UL);
+    ocBins = (u32)((msr194 >> 17) & 7ULL);
     if ((msr194 & (1ULL << 20)) != 0ULL) {
         __writemsr(0x194UL, msr194 & ~(1ULL << 20));
         msr194 = __readmsr(0x194UL);
@@ -545,8 +578,14 @@ efi_status_t EFIAPI EfiDriverEntry(void *ImageHandle, system_table_t *SystemTabl
     if (cpuidEax == 0x000306F2U && ucodeEdx == 0U) {
         gate = 1;
         diag |= MC_GATE_OK;
-        ApplyTurbo(gSetup);
-        diag |= DIAG_TURBO;
+        if (ocBins == 7U) {
+            /* Fully unlocked XE/16xx v3: leave 0x1AD..0x1AF & 0x1AF[63] to PpmInitialize. */
+            ApplyRingRatio(gSetup);
+            diag |= DIAG_XE_BYPASS;
+        } else {
+            ApplyTurbo(gSetup);
+            diag |= DIAG_TURBO;
+        }
     }
 
     if (gSetup[OFF_CORE_VOLT_NEG] == 1U) {
@@ -566,6 +605,7 @@ efi_status_t EFIAPI EfiDriverEntry(void *ImageHandle, system_table_t *SystemTabl
     }
 
     ApplySvidConfig(gSetup, &diag);
+    ApplyCurrentLimit(gSetup, &diag);
 
     {
         u32 pl1Raw = 0U, pl2Raw = 0U, tauRaw = 0U;
@@ -573,9 +613,11 @@ efi_status_t EFIAPI EfiDriverEntry(void *ImageHandle, system_table_t *SystemTabl
         ApplyCsrRapl(SystemTable->BootServices, pl1Raw, pl2Raw, tauRaw, &diag);
     }
 
-    msr194 = __readmsr(0x194UL);
-    __writemsr(0x194UL, msr194 | (1ULL << 20));
-    diag |= DIAG_OCLOCK;
+    if (ocBins != 7U) {
+        msr194 = __readmsr(0x194UL);
+        __writemsr(0x194UL, msr194 | (1ULL << 20));
+        diag |= DIAG_OCLOCK;
+    }
     if (gate == 0) diag |= 0x40000000U;
 
     gDiag = diag;
