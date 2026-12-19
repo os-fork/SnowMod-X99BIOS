@@ -138,10 +138,10 @@ Jingyue-X99M-PLUS-D3-V5.1/
 
 | File | Size (Bytes) | Description | MD5 | SHA-256 |
 |---|---:|---|---|---|
-| **`JYMPD3V5ZH_8M.bin`** | `8,388,608` | Modded 8MB BIOS-only region (`0x800000–0xFFFFFF`, preferred for Windows `-bios`) | `64f16ac3c5106e663b0430da039adda8` | `6517e2473cc9e8c6a2321d0ad30b6ec6ba35151496fa1c901f9a200a392a6b04` |
-| **`JYMPD3V5ZH_DEF_8M.bin`** | `8,388,608` | Stock-defaults 8MB BIOS-only region (retains stock defaults for legacy/non-GOP GPUs) | `89546951feb994e83c79d5b9bfd1c8e0` | `abc8f4dd6fae79a9b5e1de4e9400979d96241d0023fcc70e647c87659621654c` |
-| **`JYMPD3V5ZH.ROM`** | `16,777,216` | Modded 16MB full image (first 8MB IFD/ME byte-identical to stock) | `2460b15f84a8bc275529aba876817cef` | `618cf88617ad0772114db5e17a5755b0f1ccbe7fd275074421965acf931d3b30` |
-| **`JYMPD3V5ZH_DEF.ROM`** | `16,777,216` | Stock-defaults 16MB full image (first 8MB stock IFD/ME, stock defaults for legacy GPUs) | `39dc4d629861b171146a428a3294efaf` | `8403ecd183cab64e349a6ac16625f58943b3c0fdf88fbb9b6317e828529d3fde` |
+| **`JYMPD3V5ZH_8M.bin`** | `8,388,608` | Modded 8MB BIOS-only region (`0x800000–0xFFFFFF`, preferred for Windows `-bios`) | `9366116824d9dce675e8d2d4cd68203f` | `13e624b2fd0431a051f668b79eef73dd24c629e41b63bce8015a8c82f39e56ef` |
+| **`JYMPD3V5ZH_DEF_8M.bin`** | `8,388,608` | Stock-defaults 8MB BIOS-only region (retains stock defaults for legacy/non-GOP GPUs) | `bd367b6c54b84717fb23ea88f745929e` | `bb518334410cd2351e54229e213666df532500c1ab5ed3f83976b560cbb08a2f` |
+| **`JYMPD3V5ZH.ROM`** | `16,777,216` | Modded 16MB full image (first 8MB IFD/ME byte-identical to stock) | `5919a185140b770e31564f955385ed7a` | `368bd5a38313c3fc9a36829160cb5ad572bb8a778fc1ccc50f39cd72240265f1` |
+| **`JYMPD3V5ZH_DEF.ROM`** | `16,777,216` | Stock-defaults 16MB full image (first 8MB stock IFD/ME, stock defaults for legacy GPUs) | `1cca0fced75e1096bb254cf0693656e6` | `823b599770b2f7114d02b69b269f32cb52724d07acb91f8ee76824e9b91948e4` |
 | [`bak/X9MP2014_D3.bin`](bak/X9MP2014_D3.bin) | `16,777,216` | Stock 16MB base image (`X9MP2014`, 2024-01-17) | `c4ccfc0d73a3cd41106fb363f7f04139` | `6baddf6a433b04dd4d500bf84fae270f4c4ba9bc18d98883c6b97471bdea917f` |
 
 </details>

@@ -139,10 +139,10 @@ Huananzhi-X99-4MT-PLUS-V1.0/
 
 | File | Size (Bytes) | Description | MD5 | SHA-256 |
 |---|---:|---|---|---|
-| **`X94TPZH_8M.bin`** | `8,388,608` | Modded 8MB BIOS-only region (`0x800000–0xFFFFFF`, preferred for Windows `-bios`) | `EBA002D4A41BD765169616C278F1FF5F` | `E1FBD0DE16EB1D64B96F7AFB627FB3D3005E6C4C57ED6A25B208F4314D257C36` |
-| **`X94TPZH_DEF_8M.bin`** | `8,388,608` | Stock-defaults 8MB BIOS-only region (retains stock defaults for legacy/non-GOP GPUs) | `7A510DBCF5920DFACB97800DDA3ED6EB` | `F8C82E1A9677757C0018B3B5A424F64874B97C7E3A73B39691AB0DDAB33A5887` |
-| **`X94TPZH.ROM`** | `16,777,216` | Modded 16MB full image (first 8MB IFD/SPS byte-identical to stock) | `AF4E695F5C83248EA6CFC1FBE5A7087F` | `3C0F26538A8FE2E77EAA7FADFAB8128FAA6CD1D25E3CEE3A950BE75D2A51FA0C` |
-| **`X94TPZH_DEF.ROM`** | `16,777,216` | Stock-defaults 16MB full image (first 8MB stock IFD/SPS, stock defaults for legacy GPUs) | `B5CA57972311D7C878AF1E046588F247` | `71879221771BCE6C20432B54BD052696FC2B9F27098B5EEA7BA0DD1D4F7FDD15` |
+| **`X94TPZH_8M.bin`** | `8,388,608` | Modded 8MB BIOS-only region (`0x800000–0xFFFFFF`, preferred for Windows `-bios`) | `44be82e6e1ad7c243a7876f9a56b6f7b` | `f8eeb295564e75f8d2a8cb281fb74a248a750bf13b5de1bfaf89a9bd72ddc8fa` |
+| **`X94TPZH_DEF_8M.bin`** | `8,388,608` | Stock-defaults 8MB BIOS-only region (retains stock defaults for legacy/non-GOP GPUs) | `a5173bb81fdab89f42a3d0412946b22e` | `89431db4bbdd0bd21ba6bc34cebb7d860d7934fcd087bf8b899f0eca953e3353` |
+| **`X94TPZH.ROM`** | `16,777,216` | Modded 16MB full image (first 8MB IFD/SPS byte-identical to stock) | `a299cc01f36b83903c979bb0da1ea707` | `91efb7ae7c465cf12e86a44e56b8e872b355d40354ad6c1b2472671e4a59dfdd` |
+| **`X94TPZH_DEF.ROM`** | `16,777,216` | Stock-defaults 16MB full image (first 8MB stock IFD/SPS, stock defaults for legacy GPUs) | `a7cf319aee1e03df6d98e462e1ca0051` | `a2be56b0c786a2445f9821704f8fac0482eb001024c64087b43171aa914ec00b` |
 | [`bak/X94TP001.bin`](bak/X94TP001.bin) | `16,777,216` | Stock 16MB base image (`X94TP001`, 2024-12-26) | `BAFA30018440B85FACEF0CB989C09C48` | `EE91B7FDD3BD666C92F99A8400AEAF30A11869743451871AB406429FB343D522` |
 
 </details>

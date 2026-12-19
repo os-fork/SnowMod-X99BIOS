@@ -138,10 +138,10 @@ Jingyue-X99M-PLUS-D3-V5.1/
 
 | 文件 | 大小 (Bytes) | 说明 | MD5 | SHA-256 |
 |---|---:|---|---|---|
-| **`JYMPD3V5ZH_8M.bin`** | `8,388,608` | 魔改 8MB 纯 BIOS 区（`0x800000–0xFFFFFF`，Windows `-bios` 首选） | `64f16ac3c5106e663b0430da039adda8` | `6517e2473cc9e8c6a2321d0ad30b6ec6ba35151496fa1c901f9a200a392a6b04` |
-| **`JYMPD3V5ZH_DEF_8M.bin`** | `8,388,608` | 原版默认版 8MB 纯 BIOS 区（保持原厂默认设置，老显卡/无 GOP 兼容） | `89546951feb994e83c79d5b9bfd1c8e0` | `abc8f4dd6fae79a9b5e1de4e9400979d96241d0023fcc70e647c87659621654c` |
-| **`JYMPD3V5ZH.ROM`** | `16,777,216` | 魔改 16MB 完整镜像（前 8MB IFD/ME 与原厂逐字节一致） | `2460b15f84a8bc275529aba876817cef` | `618cf88617ad0772114db5e17a5755b0f1ccbe7fd275074421965acf931d3b30` |
-| **`JYMPD3V5ZH_DEF.ROM`** | `16,777,216` | 原版默认版 16MB 完整镜像（前 8MB 原厂 IFD/ME，保持原厂默认设置，老显卡兼容） | `39dc4d629861b171146a428a3294efaf` | `8403ecd183cab64e349a6ac16625f58943b3c0fdf88fbb9b6317e828529d3fde` |
+| **`JYMPD3V5ZH_8M.bin`** | `8,388,608` | 魔改 8MB 纯 BIOS 区（`0x800000–0xFFFFFF`，Windows `-bios` 首选） | `9366116824d9dce675e8d2d4cd68203f` | `13e624b2fd0431a051f668b79eef73dd24c629e41b63bce8015a8c82f39e56ef` |
+| **`JYMPD3V5ZH_DEF_8M.bin`** | `8,388,608` | 原版默认版 8MB 纯 BIOS 区（保持原厂默认设置，老显卡/无 GOP 兼容） | `bd367b6c54b84717fb23ea88f745929e` | `bb518334410cd2351e54229e213666df532500c1ab5ed3f83976b560cbb08a2f` |
+| **`JYMPD3V5ZH.ROM`** | `16,777,216` | 魔改 16MB 完整镜像（前 8MB IFD/ME 与原厂逐字节一致） | `5919a185140b770e31564f955385ed7a` | `368bd5a38313c3fc9a36829160cb5ad572bb8a778fc1ccc50f39cd72240265f1` |
+| **`JYMPD3V5ZH_DEF.ROM`** | `16,777,216` | 原版默认版 16MB 完整镜像（前 8MB 原厂 IFD/ME，保持原厂默认设置，老显卡兼容） | `1cca0fced75e1096bb254cf0693656e6` | `823b599770b2f7114d02b69b269f32cb52724d07acb91f8ee76824e9b91948e4` |
 | [`bak/X9MP2014_D3.bin`](bak/X9MP2014_D3.bin) | `16,777,216` | 原厂 16MB 底包（`X9MP2014`，2024-01-17） | `c4ccfc0d73a3cd41106fb363f7f04139` | `6baddf6a433b04dd4d500bf84fae270f4c4ba9bc18d98883c6b97471bdea917f` |
 
 </details>

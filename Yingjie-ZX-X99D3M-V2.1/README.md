@@ -102,10 +102,10 @@ Yingjie-ZX-X99D3M-V2.1/
 
 | 文件 | 大小 (Bytes) | 说明 | MD5 | SHA-256 |
 |---|---:|---|---|---|
-| **`YJD3MZH.ROM`** | `16,777,216` | 甜点版 16MB 完整镜像 | `0a41235f4fec1bc4ea4fa35b33ede381` | `1bd2938fe77560ed6bfd48a166095dd845ab2679c3bda7d18f6c120f15f88440` |
-| **`YJD3MZH_8M.bin`** | `8,388,608` | 甜点版 8MB 纯 BIOS Region | `9e86647ee046bac563c69935148ae2c6` | `452ff483cf4fb83f51910588d2c57159948cd178706597594a7e0635cb6825ff` |
-| **`YJD3MZH_DEF.ROM`** | `16,777,216` | 原版默认版 16MB 完整镜像（老显卡兼容） | `5053c5ca6f75f2f7f1650d7bff58fac6` | `0aa7f55473e68d4d7989c66c057ac647d0b0eb387711806c6544c3b95b64991e` |
-| **`YJD3MZH_DEF_8M.bin`** | `8,388,608` | 原版默认版 8MB 纯 BIOS 区（老显卡兼容） | `eba83efc78decf90b27484d4e63605dc` | `d5fa4d22227feeee63bc5e46e128a4166ff31ce533d55f918222b60be9dba9a8` |
+| **`YJD3MZH.ROM`** | `16,777,216` | 甜点版 16MB 完整镜像 | `aece00e2a6b8448a69c2b2de2d3d6a74` | `6fd13b5afab9ec6992dc8f668488bf048fafe242b82d8f4131ab4b680d59171c` |
+| **`YJD3MZH_8M.bin`** | `8,388,608` | 甜点版 8MB 纯 BIOS Region | `7c6bbf7cef715cf39817dd0dd24b4ac5` | `828e272b5b406ff7a9d91c192fce370b8032143d6c5b7a9469ade6ee107dd10c` |
+| **`YJD3MZH_DEF.ROM`** | `16,777,216` | 原版默认版 16MB 完整镜像（老显卡兼容） | `1fb56cf0e4b0bb8f7c734e9e72f92ae0` | `b6f8fd55e4ac659493ab3f7a0a99f3322864bd0cee73d77cea5bfafc7856ea30` |
+| **`YJD3MZH_DEF_8M.bin`** | `8,388,608` | 原版默认版 8MB 纯 BIOS 区（老显卡兼容） | `77c8d74c90642902a9767dc09bdeefea` | `db4e1bc55acdbac6fab4a895b328781fddfacad5dc5dd71f18233293153fe6ab` |
 | [`bak/yijieX99D3MBIOS.rom`](bak/yijieX99D3MBIOS.rom) | `16,777,216` | 原厂 16MB 备份底包（`9D3MR202`） | `ed610f48362115eeca91c6aab09a6b7f` | `203c9d029749b93d3f0b66c2f2c2d99272b243e64ef49797595d36e1f7b44506` |
 
 </details>

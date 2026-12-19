@@ -98,10 +98,10 @@ Huananzhi-X99-8M-T-V1.3/
 
 | File | Size (Bytes) | Description | MD5 | SHA-256 |
 |---|---:|---|---|---|
-| **`8MTZH.ROM`** | `16,777,216` | Sweet-Spot 16MB full image | `d3ad27ac9b183409124abdb39d341e1b` | `e453cdaa1a7d458b16512a5859c6387cf6a865ff7a595faf5e8d6446d7bb0b1c` |
-| **`8MTZH_8M.bin`** | `8,388,608` | Sweet-Spot 8MB BIOS-only Region | `0bdcd9eaa06b4d2395e6ae80ba4a0d82` | `f5a96cd3ab2a02725004df0a2d3c0db7153ccdfc67990c52e15a37279b0ff527` |
-| **`8MTZH_DEF.ROM`** | `16,777,216` | Stock-defaults 16MB full image (legacy GPU compatible) | `d44af2c841f9b382848990046f59b897` | `150a1cc837f8a1b26f0130d60d983c180bd5f63272fc01af1e0a3c9a1acbb096` |
-| **`8MTZH_DEF_8M.bin`** | `8,388,608` | Stock-defaults 8MB BIOS-only region (legacy GPU compatible) | `df3ed21c1f71899a080ef8a9f2560f2f` | `73b960ddb5a8df737b65617546d4e06942f9671e3384fc023d6ee4befbb62d3c` |
+| **`8MTZH.ROM`** | `16,777,216` | Sweet-Spot 16MB full image | `0f47e11cffcd136172b36dac4f866322` | `8d84ed4c1d1f963aff6cce29612f2de7268acec87b4d32d7e2136cde3cf6fd7d` |
+| **`8MTZH_8M.bin`** | `8,388,608` | Sweet-Spot 8MB BIOS-only Region | `8f3de3314a8557f12ba859eff5e63820` | `637e571cbf5e97a29ab64e707ef5b85c5bcdc9959bfd84cae99ca12604d6e7fc` |
+| **`8MTZH_DEF.ROM`** | `16,777,216` | Stock-defaults 16MB full image (legacy GPU compatible) | `e490aca09b3992a01feda460ebba0889` | `efe685a85b061f66b54642f6903184465ff33702967b5563aae5696780e93c69` |
+| **`8MTZH_DEF_8M.bin`** | `8,388,608` | Stock-defaults 8MB BIOS-only region (legacy GPU compatible) | `0d10957764d0c4244072610e8cea9ef5` | `5789b77fdef3f843effdee1834d54df70aadbacda828d5f01fcf25eb98f3d0ba` |
 | [`bak/8MTV13.bin`](bak/8MTV13.bin) | `16,777,216` | Stock 16MB base image (`X98MT005`) | `d6891fa9de5b152aa62641e237bbeddb` | `4d227726d2fd216845742d536b49d8cc7c664e16ef792310f028758879c645f8` |
 
 </details>

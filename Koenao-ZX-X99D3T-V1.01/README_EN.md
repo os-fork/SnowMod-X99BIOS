@@ -153,10 +153,10 @@ Koenao-ZX-X99D3T-V1.01/
 
 | File | Size (Bytes) | Description | MD5 | SHA-256 |
 |---|---:|---|---|---|
-| **`ZXD3T101ZH_8M.bin`** | `8,388,608` | Modded 8MB BIOS-only region (`0x800000–0xFFFFFF`, preferred for Windows `-bios`) | `7D564A476B8F9F71548A16CFD4069651` | `08418DE4B390B4C1F8829E24D1F283BD7239B56DD2779170519BA5B25B6BA5A2` |
-| **`ZXD3T101ZH_DEF_8M.bin`** | `8,388,608` | Stock-defaults 8MB BIOS-only region (retains stock defaults for legacy/non-GOP GPUs) | `7E95C31EADE9B2B5880AC49699B31F94` | `35D137EAD2B4F8D74FE926825B65274D528BEAE79872194B5CFA122F033441B0` |
-| **`ZXD3T101ZH.ROM`** | `16,777,216` | Modded 16MB full image (first 8MB IFD/ME byte-identical to stock) | `203160CDF71B1BAFBB96F0651626A515` | `E730148AB212062CD25FE85C865ECAC1DC06A4397594A1E9FF4EB62788AEC130` |
-| **`ZXD3T101ZH_DEF.ROM`** | `16,777,216` | Stock-defaults 16MB full image (first 8MB stock IFD/ME, stock defaults for legacy GPUs) | `0A8A42FF28A7C1F912D649E56AD89F29` | `D942DE0D249B969F2F9D3F608E706BE91E608BA3A8FF9EA72CCBAEA93E094CB2` |
+| **`ZXD3T101ZH_8M.bin`** | `8,388,608` | Modded 8MB BIOS-only region (`0x800000–0xFFFFFF`, preferred for Windows `-bios`) | `4b759e2dc48bb82b3146fdec53d17751` | `87136fd4f680719785187ccedd4063dcf4275607d33a0dff79f7924d4e33bc54` |
+| **`ZXD3T101ZH_DEF_8M.bin`** | `8,388,608` | Stock-defaults 8MB BIOS-only region (retains stock defaults for legacy/non-GOP GPUs) | `d8f18e546f8e07216d7caeec9e30fe59` | `65f878a2b27aed0441a58b441df5acbe04580294425718d3002a3942e5cb9aa4` |
+| **`ZXD3T101ZH.ROM`** | `16,777,216` | Modded 16MB full image (first 8MB IFD/ME byte-identical to stock) | `ea537afd0f5860384b56c330b6dc97c6` | `e5a66c00016c90bcb9fbd849e02d8d9396fe9f615bae157c56966f9c5e6ae5aa` |
+| **`ZXD3T101ZH_DEF.ROM`** | `16,777,216` | Stock-defaults 16MB full image (first 8MB stock IFD/ME, stock defaults for legacy GPUs) | `fc831448e8719ece476ec3f409ef6bb2` | `54e0b41f935361505fe2bec73b7cf18b23b8e6f5362931fd764dc028ee0f261d` |
 | [`bak/x99.rom`](bak/x99.rom) | `16,777,216` | Stock 16MB base image (`$FID = X993T001`, 2020-07-02) | `69FB86E236D5726A3105344E4C2AF881` | `AA68BB880E8D136A83956A6CD8FB9C33C5C87C83ECC39F0212B876470E6A0A5F` |
 
 </details>

@@ -36,6 +36,9 @@ import audit_dxe_driver as ad
 import converge_roms as cr
 
 GUID_LOGO_BMP = uuid.UUID("7BB28B99-61BB-11D5-9A5D-0090273FC14D").bytes_le
+GUID_BADGING_STR = "B62EFBBB-3923-4CB9-A6E8-DB818E828A80"
+GUID_BADGING = uuid.UUID(GUID_BADGING_STR).bytes_le
+GUID_AMITSE_LE = uuid.UUID("B1DA0ADF-4F77-4070-A88E-BFFE1C60529A").bytes_le
 GUID_GOPLOGO_LE = uuid.UUID(ac.GUID_GOPLOGO).bytes_le
 
 
@@ -95,18 +98,21 @@ def inject_into_8m(orig_8m: bytes, bak8: bytes, new_ffs: bytes, pe_bytes: bytes,
     if len(fvs) < 2:
         raise RuntimeError(f"Unexpected FV count: {len(fvs)}")
 
-    # 1. Remove 7BB28B99 in-place with exact-size FFS_PAD if present
+    # 1. Remove 7BB28B99 (and conflicting B62EFBBB OEM badging provider) in-place with exact-size FFS_PAD if present
     main_fv = None
+    amitse_fv = None
     already_present = False
     for fv_s, fv_l, fv_hl, _ in fvs:
         fv_sub = bytes(buf[fv_s : fv_s + fv_l])
         for fpos, fg, _ft, _fb in ac.iter_ffs(fv_sub, fv_hl):
-            if fg == GUID_LOGO_BMP:
+            if fg == GUID_LOGO_BMP or fg == GUID_BADGING:
                 sz = struct.unpack_from("<I", fv_sub, fpos + 20)[0] & 0xFFFFFF
                 pad_ffs = cr.build_ffs_pad(sz)
                 assert len(pad_ffs) == sz
                 buf[fv_s + fpos : fv_s + fpos + sz] = pad_ffs
                 main_fv = (fv_s, fv_l, fv_hl)
+            elif fg == GUID_AMITSE_LE:
+                amitse_fv = (fv_s, fv_l, fv_hl)
             elif fg == GUID_GOPLOGO_LE:
                 already_present = True
                 main_fv = (fv_s, fv_l, fv_hl)
@@ -115,8 +121,8 @@ def inject_into_8m(orig_8m: bytes, bak8: bytes, new_ffs: bytes, pe_bytes: bytes,
         cr.replace_or_relocate_ffs(buf, GUID_GOPLOGO_LE, new_ffs)
     else:
         if main_fv is None:
-            # Fallback to FV[1]
-            main_fv = (fvs[1][0], fvs[1][1], fvs[1][2])
+            # Prefer the FV containing AMITSE instead of assuming FV[1] (which may be NVRAM backup)
+            main_fv = amitse_fv if amitse_fv is not None else (fvs[1][0], fvs[1][1], fvs[1][2])
         fv_s, fv_l, fv_hl = main_fv
         fv_sub = bytes(buf[fv_s : fv_s + fv_l])
         used_end = find_fv_used_end(fv_sub, fv_hl)
@@ -146,6 +152,8 @@ def inject_into_8m(orig_8m: bytes, bak8: bytes, new_ffs: bytes, pe_bytes: bytes,
         raise AssertionError("SnowModGopLogoDxe missing or PE mismatch after injection")
     if "7BB28B99-61BB-11D5-9A5D-0090273FC14D" in mods:
         raise AssertionError("Legacy 7BB28B99 Logo.bmp still present")
+    if GUID_BADGING_STR in mods:
+        raise AssertionError(f"Conflicting {GUID_BADGING_STR} OEM badging driver still present")
 
     return post_8m
 

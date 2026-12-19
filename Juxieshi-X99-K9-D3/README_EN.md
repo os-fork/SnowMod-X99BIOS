@@ -139,10 +139,10 @@ Juxieshi-X99-K9-D3/
 
 | File | Size (Bytes) | Description | MD5 | SHA-256 |
 |---|---:|---|---|---|
-| **`JXK9D3ZH_8M.bin`** | `8,388,608` | Modded 8MB BIOS-only region (`0x800000–0xFFFFFF`, preferred for Windows `-bios`) | `6CE024905CB5AF9560C09975767B689F` | `083DE21423AA9A3C755ADF6A77C7537ED8ABA75FE04327E9DF80E698550C0366` |
-| **`JXK9D3ZH_DEF_8M.bin`** | `8,388,608` | Stock-defaults 8MB BIOS-only region (retains stock defaults for legacy/non-GOP GPUs) | `E707BD401A0A615B412AD475877DC003` | `749C24028C059E59F14209A787E7404DA9600F03B38FBD8F90F64C072B55172A` |
-| **`JXK9D3ZH.ROM`** | `16,777,216` | Modded 16MB full image (first 8MB IFD/SPS byte-identical to stock) | `DCFABBD9EB7E5ACB45B791F502727647` | `199BE2E07A735091310046290DEE54AF1D14B1D4AC45FCBB8C67B48120A933AD` |
-| **`JXK9D3ZH_DEF.ROM`** | `16,777,216` | Stock-defaults 16MB full image (first 8MB stock IFD/SPS, stock defaults for legacy GPUs) | `0064D67EBF472F6C7569754D193F9ED6` | `3F7682D740CF5E49BC1259E914E3F847C01CD4CCA9B999919679EC463619BBDC` |
+| **`JXK9D3ZH_8M.bin`** | `8,388,608` | Modded 8MB BIOS-only region (`0x800000–0xFFFFFF`, preferred for Windows `-bios`) | `fa2a3f997290ebdc1d42271b44bf15eb` | `ef601ac5470270391dc89bbac927190a7833775f1d456a83124ba699c6bbe0d6` |
+| **`JXK9D3ZH_DEF_8M.bin`** | `8,388,608` | Stock-defaults 8MB BIOS-only region (retains stock defaults for legacy/non-GOP GPUs) | `4211c2af7fd53ec3fcac91431f9274b6` | `f69d8706c2b3d541c36af4175f3b02c64f563861cfac358962a1c2a95eade8d3` |
+| **`JXK9D3ZH.ROM`** | `16,777,216` | Modded 16MB full image (first 8MB IFD/SPS byte-identical to stock) | `b598769d5b255a7d49246ec708fa0702` | `e10d0134ab71c5b2871729dfe1bdfbe1f2dce89bdbb3bdba2476b3a2b9bc8d9b` |
+| **`JXK9D3ZH_DEF.ROM`** | `16,777,216` | Stock-defaults 16MB full image (first 8MB stock IFD/SPS, stock defaults for legacy GPUs) | `fb368fa40897f187017dbcc61d516be7` | `cfb7bb8ae5961cfe4fb21e8f214099607d6e0973c9c2296677f56fe10802140b` |
 | [`bak/X9XK9007.bin`](bak/X9XK9007.bin) | `16,777,216` | Stock 16MB base image (`X9XK9007`, 2023-12-25) | `464977114D51A69828AAEF06E69D480D` | `98C88144BB185F1B347258127014D0C983AB1F7C289EEA7C679E6A9EFD9F39E5` |
 
 </details>

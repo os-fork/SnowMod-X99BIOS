@@ -182,6 +182,18 @@ def verify_localization(buf8: bytes) -> dict:
         pkgs = parse_hii_strings(pe)
         en = pkgs.get("en-US", [])
         str_counts[lbl] = len(en)
+        if lbl == "AMITSE":
+            if len(en) < 100:
+                issues.append(f"AMITSE en-US string package truncated: only {len(en)} strings (expected >= 100)")
+            en_vals = {s.strip() for s in en}
+            for core_lbl, cands in [
+                ("Enabled", {"启用", "Enabled"}),
+                ("Disabled", {"禁用", "Disabled"}),
+                ("Yes", {"是", "Yes"}),
+                ("No", {"否", "No"}),
+            ]:
+                if not (en_vals & cands):
+                    issues.append(f"AMITSE en-US missing required core string {core_lbl} ({sorted(cands)})")
         for s in en:
             for ch in s:
                 if ord(ch) >= 0x80:
