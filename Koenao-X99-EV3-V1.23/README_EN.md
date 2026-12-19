@@ -129,9 +129,9 @@ Koenao-X99-EV3-V1.23/
 | File | Size | Description | MD5 | SHA-256 |
 | :--- | :--- | :--- | :--- | :--- |
 | [`bak/ZX-99EV3_V1.23.bin`](bak/ZX-99EV3_V1.23.bin) | `16,777,216` bytes (`16MB`) | Hardware-dumped 16MB base image (actually `HUANANZHI X99-TF` / `$FID: GHX99014`, `2019-10-28`, not KOENAO factory base) | `b394548826538050b18e185216d9962c` | `0339f4ff092b4fb4d90615061c5cf9bd69cc2261bc7bb0a62c2f346312c46e9c` |
-| `EV3V123ZH.ROM` | `16,777,216` bytes (`16MB`) | Modded 16MB full image (`v5.3`, first 8MB IFD/ME byte-identical to stock) | `ad02838dc09b7efcf0b830d1f5574ee6` | `e2dbacc880a1bfeb7a2046dc5fc54a5286ebf52cce1d400f60ceafba931d471a` |
+| `EV3V123ZH.ROM` | `16,777,216` bytes (`16MB`) | Modded 16MB full image (`v5.3`, first 8MB IFD/ME byte-identical to stock) | `59e00e1febea76ce302fffbfb024213d` | `77dda8cd77c2a84f86c8f6a010427083008dcf8d4bffcb74e2c4bc63f44c1d90` |
 | `EV3V123ZH_DEF.ROM` | `16,777,216` bytes (`16MB`) | Stock-defaults 16MB full image (`v5.3`, first 8MB stock IFD/ME, keeps stock defaults, legacy GPU compatible) | `38a1b1fdbc697bedf1e491f10db11d47` | `650a50e7f8c96625472ef8b5a39646173ad86acb7781fbc815727c0eeecef669` |
-| `EV3V123ZH_8M.bin` | `8,388,608` bytes (`8MB`) | Modded 8MB BIOS-only region (`v5.3`, `0x800000..0xFFFFFF`, recommended for Windows FPT `-bios`) | `fb10ffd105d681829f2c883385a4d397` | `477d1328895af2e8a00e3e7fddf07d08e408d9814b834d28a6ca2a1271fd6e89` |
+| `EV3V123ZH_8M.bin` | `8,388,608` bytes (`8MB`) | Modded 8MB BIOS-only region (`v5.3`, `0x800000..0xFFFFFF`, recommended for Windows FPT `-bios`) | `fcbbc881bcc6980ba33367c731b4329e` | `e34aa96913a9cfc3c281cf58899f94305481696cbe6cbb92c7213d1a78861338` |
 | `EV3V123ZH_DEF_8M.bin` | `8,388,608` bytes (`8MB`) | Stock-defaults 8MB BIOS-only region (`v5.3`, keeps stock defaults, legacy/non-GOP GPU compatible) | `221f05c9bd7eb12f4b6e04afca5366a4` | `42d77db515464ccdbe12bbf1e64872ceb9eb9ec41d29f3a2f675fd98d2b6c34c` |
 
 </details>

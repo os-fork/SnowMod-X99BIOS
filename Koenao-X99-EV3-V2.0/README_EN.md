@@ -103,10 +103,10 @@ Koenao-X99-EV3-V2.0/
 
 | File | Size (Bytes) | Description | MD5 | SHA-256 |
 |---|---:|---|---|---|
-| **`EV3V2ZH.ROM`** | `16,777,216` | Sweet-Spot 16MB full image | `7ba5f114db2be41e0b8fbd89d248b9b2` | `41785600250622cac8c84cdf3f83ceef4cf5530444615900fa5a82354b9c1b88` |
-| **`EV3V2ZH_8M.bin`** | `8,388,608` | Sweet-Spot 8MB BIOS-only Region | `4e707bd68c5760f70cf079176fc7841d` | `ed2c14ce1ed5fb5b2c228653bb62984e1719aba97941c8d01b84fa8efeec8b31` |
-| **`EV3V2ZH_DEF.ROM`** | `16,777,216` | Stock-defaults 16MB full image (legacy GPU compatible) | `6e8567fec7b5b183b748857f54235ee6` | `73b886dd3fc9edbf77cd65b9c76d3bfcfbf0e590ebceec8508d8ed60d11d66e3` |
-| **`EV3V2ZH_DEF_8M.bin`** | `8,388,608` | Stock-defaults 8MB BIOS-only region (legacy GPU compatible) | `2bb1c14d47a01b8a2bea116f43990605` | `4697059c630bfbdf654609b595c75035be27c4853d5d01051abb6d4ea906f271` |
+| **`EV3V2ZH.ROM`** | `16,777,216` | Sweet-Spot 16MB full image | `60a44e27d3769c973f7991dd9a261b26` | `51b1943c30ed9c9a784c6182bd474633986d7935f03188dd25d486eeeb1a1f9c` |
+| **`EV3V2ZH_8M.bin`** | `8,388,608` | Sweet-Spot 8MB BIOS-only Region | `f902c4ed2f16772abfff547e3774cbab` | `66a7745e2b8fb01c1f4a597fdec4b524277e03ae20a7d546de35221df646d276` |
+| **`EV3V2ZH_DEF.ROM`** | `16,777,216` | Stock-defaults 16MB full image (legacy GPU compatible) | `a3c17c3b6f280bde240ddcdd3fc7c5f9` | `b22c6813f52ab7759a03db4015923f2167fc7f9ce976c12b65b85d242f2cc213` |
+| **`EV3V2ZH_DEF_8M.bin`** | `8,388,608` | Stock-defaults 8MB BIOS-only region (legacy GPU compatible) | `efef147f1c2fe81111f45593ab6b258a` | `4a9bf5e083731f661092988c66e37c7b7ff2783823d8a0c95fca0f3605181455` |
 | [`bak/ZX-99EV3_V2.0.rom`](bak/ZX-99EV3_V2.0.rom) | `16,777,216` | Stock 16MB base image (`99EV3408`) | `57df71ed31e82dfde4d856b25106b397` | `1dbdc07afb687ae321a6a3710f63772370552630f679a4070b0d4e82dd5fb33c` |
 
 </details>

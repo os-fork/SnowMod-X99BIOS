@@ -133,9 +133,9 @@ Jingyue-X99-8D3-2.5G/
 
 | File | Size (Bytes) | MD5 | SHA-256 | Description |
 | :--- | ---: | :--- | :--- | :--- |
-| [`8D3ZH.ROM`](8D3ZH.ROM) | `16,777,216` | `da2ef6c2cad7a251c7979dee456033a4` | `8fc9ec720c8f8e032e6ebb66e3bc2b42efcd679b1724a1950a423271bf53ac6f` | Full 16 MB modded image (programmer / DOS full-chip flash) |
+| [`8D3ZH.ROM`](8D3ZH.ROM) | `16,777,216` | `90212ea0886df65662730fef5aaa79a0` | `85e099939837845ac65761087d1b311540e7014fb2070bf596c0783b6dd59cab` | Full 16 MB modded image (programmer / DOS full-chip flash) |
 | [`8D3ZH_DEF.ROM`](8D3ZH_DEF.ROM) | `16,777,216` | `2770a541fad6407e0d14013a1d5dd272` | `bb6e8738127fdbf4f5d0c097c1ddba3b7dc16220bc66de8ccf1f7b51b2696758` | Stock-default 16MB full image (lower 8MB stock IFD/ME, stock defaults kept, legacy GPU compatible) |
-| [`8D3ZH_8M.bin`](8D3ZH_8M.bin) | `8,388,608` | `892d32bfd5c26a6982738b6ad062cb79` | `2f58c116402eb76342539a419d349069867b7a8877cd729226f9ccf7f91c9137` | Upper 8 MB pure BIOS region image (recommended for Windows `-bios`) |
+| [`8D3ZH_8M.bin`](8D3ZH_8M.bin) | `8,388,608` | `8a4e04aaf9ea2192dc6c4f9c90c8ddcf` | `8583fc0c18add65f3523c3582f35ce8140f978b41a546b9c7ffda1f7ea70f487` | Upper 8 MB pure BIOS region image (recommended for Windows `-bios`) |
 | [`8D3ZH_DEF_8M.bin`](8D3ZH_DEF_8M.bin) | `8,388,608` | `86003eec4e3bbf2c594f1cf25d4d2806` | `b9053691d215284ea3e95c393c720aa67a6300e9a6f56e600091c88276d6eea4` | Stock-default 8MB pure BIOS region (stock defaults kept, legacy/non-GOP GPU compatible) |
 | [`bak/J9984301.bin`](bak/J9984301.bin) | `16,777,216` | `e824f4e33f5718364b96df0311179707` | `8ec1eb8f3868b6058e61ad06cf05fde2f40a7adde92aa0b84d4a8757d8f5a07e` | JGINYUE stock `J9984301` (2024-09-20) backup image |
 | [`src/J8d3MpAll.efi`](src/J8d3MpAll.efi) | `7,680` | `4db194ba165200d679225c51da476f2a` | `7711455a6376ab7e4e3bfcfa613d212500a2d9b68632198c58bdefa1fb30eaed` | Dual-socket Socket 1 sync driver (PE CheckSum `0x0000708D`) |
