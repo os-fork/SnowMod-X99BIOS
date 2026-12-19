@@ -58,7 +58,7 @@
 > 以下仅保留 2026-12-19 的最近更新，完整历史见 [CHANGELOG.md](CHANGELOG.md)。
 
 * **2026-12-19（社区实测同步：华南金牌 X99-8M-T V1.3）**：[华南金牌 X99-8M-T V1.3](Huananzhi-X99-8M-T-V1.3/README.md) 晋级 `✅ 社区已实测`（GitHub 玩家 [qianyexiuci](https://github.com/snow930/SnowMod-X99BIOS/discussions/65) 实测打卡：`E5 2666 V3` + 威刚 DDR3 2133MHz 8G×2（运行 1866MHz）+ AMD RX570 4G，Win10 22H2 UEFI，甜点默认版点亮，全核睿频，GPU-Z Resizable BAR 已启用）；本次仅更新验证状态，不涉及 BIOS 镜像改动，已刷机用户无需重刷。
-* **2026-12-19（28 款主板默认 Core / CLR / SA 偏移符号统一为 `[-]`，23 款安全主板注入 `SnowModGopLogoDxe`）**：将 28 款主板 `Core / CLR / SA` 三路电压偏移的 `偏移符号` 默认值统一设为 `[-]`（负号），免去进 BIOS 手动改选。涉及：`Aigo-X99L-D3`、`Angxun-X99-2D3-V1.02`、`Angxun-X99-DD31-V1.1`、`Angxun-X99-DD41-V1.0`、`Angxun-X99-P8D3`、`Angxun-X99-XD3`、`Angxun-X99-XD4`、`HSGM-X99-PF7`、`HSGM-X99-YF3`、`Huananzhi-X99-8M-T-V1.3`、`Huananzhi-X99-AD3`、`Huananzhi-X99-BD3`、`Huananzhi-X99-F8D-PLUS-V1.3`、`Huananzhi-X99-F8D-V2.0`、`Huananzhi-X99-QD4`、`Jingsha-X99-D8I-PLUS`、`Jingyue-X99-8D3-2.5G`、`Jingyue-X99-TI-D3-PLUS-TI-D4-PLUS`、`Jingyue-X99-TITANIUM-D4-V1.21`、`Jingyue-X99M-GAMING-D3-ARGB`、`Jingyue-X99M-PLUS-D3-V4.0`、`Jingyue-X99M-PLUS-D3-V4.1`、`Jingyue-X99M-PLUS-D4-V5.X`、`Koenao-X99-EV3`、`Koenao-X99-EV3-V1.23`、`Koenao-X99-EV3-V2.0`、`Koenao-X99D4M4`、`Koenao-ZX-X99D3-V1.5`。同时为 23 款安全主板注入 `SnowModGopLogoDxe`（`5A90D302`）高分自适应开机 Logo 驱动，相关镜像重建并同步 README 校验值。
+* **2026-12-19（28 款主板默认 Core / CLR / SA 偏移符号统一为 `[-]`，23 款安全主板注入 `SnowModGopLogoDxe`）**：将 28 款主板 `Core / CLR / SA` 三路电压偏移的 `偏移符号` 默认值统一设为 `[-]`（负号），免去进 BIOS 手动改选。涉及：`Aigo-X99L-D3`、`Angxun-X99-2D3`、`Angxun-X99-DD31-V1.1`、`Angxun-X99-DD41-V1.0`、`Angxun-X99-P8D3`、`Angxun-X99-XD3`、`Angxun-X99-XD4`、`HSGM-X99-PF7`、`HSGM-X99-YF3`、`Huananzhi-X99-8M-T-V1.3`、`Huananzhi-X99-AD3`、`Huananzhi-X99-BD3`、`Huananzhi-X99-F8D-PLUS-V1.3`、`Huananzhi-X99-F8D-V2.0`、`Huananzhi-X99-QD4`、`Jingsha-X99-D8I-PLUS`、`Jingyue-X99-8D3-2.5G`、`Jingyue-X99-TI-D3-PLUS-TI-D4-PLUS`、`Jingyue-X99-TITANIUM-D4-V1.21`、`Jingyue-X99M-GAMING-D3-ARGB`、`Jingyue-X99M-PLUS-D3-V4.0`、`Jingyue-X99M-PLUS-D3-V4.1`、`Jingyue-X99M-PLUS-D4-V5.X`、`Koenao-X99-EV3`、`Koenao-X99-EV3-V1.23`、`Koenao-X99-EV3-V2.0`、`Koenao-X99D4M4`、`Koenao-ZX-X99D3-V1.5`。同时为 23 款安全主板注入 `SnowModGopLogoDxe`（`5A90D302`）高分自适应开机 Logo 驱动，相关镜像重建并同步 README 校验值。
 * **2026-12-19（16 块受损主板 `AMITSE` 字符串恢复，14 款安全主板注入 `SnowModGopLogoDxe`，校验器加固）**：恢复 16 款主板被截断的 `AMITSE` `en-US` 字符串包（补齐 `Enabled` / `Disabled` / `Yes` / `No` 等核心字符串），相关镜像重建并同步 README 校验值。涉及：`Aigo-X99L-D3`、`Angxun-X99-DS3-V4.0`、`Angxun-X99-DS4-V1.6`、`HSGM-X99-S680`、`Huananzhi-X99-4MT-PLUS-V1.0`、`Huananzhi-X99-8M-T-V1.3`、`Huananzhi-X99-F8D-PLUS-V1.2`、`Huananzhi-X99-T8D-V2.4`、`Huananzhi-X99-TF-V1.0`、`Jingyue-X99M-PLUS-D3-V5.1`、`Jingyue-X99M-PLUS-V1.0`、`Juxieshi-X99-K9-D3`、`Koenao-ZX-X99D3-V1.2`、`Koenao-ZX-X99D3-V1.5`、`Koenao-ZX-X99D3T-V1.01`、`Yingjie-ZX-X99D3M-V2.1`。为 14 款安全主板注入 `SnowModGopLogoDxe`（`5A90D302`）高分自适应开机 Logo 驱动；`tools/inject_goplogo.py` 同时支持原位 `PAD` 替换冲突的 `B62EFBBB` OEM Badging 提供者，并优先在含 `AMITSE` 的 FV 注入。`tools/x99_bios_localize.py` 新增 `AMITSE` `en-US` 字符串包完整性校验（条目数 ≥100 且 `Enabled` / `Disabled` / `Yes` / `No` 核心字符串齐全）。
 
 > 👉 [查看完整更新记录（CHANGELOG.md）](CHANGELOG.md) ｜ [官网更新公告 ↗](https://snow930.github.io/changelog/) ｜ [全仓收敛审计基线](docs/CONVERGENCE_MATRIX.md)
@@ -407,14 +407,14 @@
       <td><a href="https://snow930.github.io/boards/angxun-x99-xd4/#checkin">打卡反馈</a></td>
     </tr>
     <tr>
-      <td><a href="Angxun-X99-2D3-V1.02/README.md"><strong>X99-2D3 V1.02</strong></a></td>
+      <td><a href="Angxun-X99-2D3/README.md"><strong>X99-2D3</strong>（V1.02 · <code>X92D3006</code> · DDR3 · 双路 C612）</a></td>
       <td>原生（免工具）</td>
       <td>⚠️ 未实机测试</td>
       <td><a href="https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-2D3-V1.02/X99-2D3-flash-kit.zip">刷写套件</a></td>
       <td><a href="https://snow930.github.io/boards/angxun-x99-2d3-v1-02/#checkin">打卡反馈</a></td>
     </tr>
     <tr>
-      <td><a href="Angxun-X99-2D3-V1.0/README.md"><strong>X99-2D3 V1.0</strong>（<code>X92D3002</code> · DDR3 · 双路 C612）</a></td>
+      <td><a href="Angxun-X99-2D3-V1.0/README.md"><strong>X99-2D3 V1.0</strong>（早期 · <code>X92D3002</code> · DDR3 · 双路 C612）</a></td>
       <td>原生（免工具）</td>
       <td>⚠️ 未实机测试</td>
       <td><a href="https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-2D3-V1.0/Angxun-X99-2D3-V1.0-flash-kit.zip">刷写套件</a></td>
@@ -830,12 +830,12 @@
 - ReBAR：官方原生 `PciBus`（免工具）
 - 亮点：主镜像保留已实测全动态经典 `A134C001`（`IntelSetup=0x17EC`）+ IA/CLR 独立调压 + 原生 ReBAR + 解锁隐藏超频/降压与内存菜单；另附可选 `XD3ZH_V5.ROM` / `XD3ZH_V5_8M.bin`（v5 IA/CLR/SA 三路负压 + PCU CSR `0x0A0040E8/EC`，保留原厂 `PpmInitialize`，⚠️ 暂未实机测试）
 
-**Angxun-X99-2D3-V1.02** — [`Angxun-X99-2D3-V1.02/`](Angxun-X99-2D3-V1.02/README.md)，镜像 `2D3ZH.ROM` / `2D3ZH_8M.bin`
-- 主板：昂迅 X99-2D3 V1.02 主板
+**Angxun-X99-2D3** — [`Angxun-X99-2D3/`](Angxun-X99-2D3/README.md)，镜像 `2D3ZH.ROM` / `2D3ZH_8M.bin`
+- 主板：昂迅 X99-2D3 V1.02 双路主板（新版干净官网底包）
 - 下载：[8MB 镜像][2D3-8M] · [16MB 镜像][2D3-16M] · [完整刷写套件（一键刷写）][2D3-KIT]（⚠️ 暂未实机测试）
-- 基底：官方 `X92D3006.bin`（V1.02 TPM，2026-07-08）；E5 v4 微码保留 `0x0B000038`
+- 基底：官方 `X92D3006.bin`（V1.02 TPM，2026-07-08，C612 / `SPS 3.1.3.72`）；E5 v4 微码保留 `0x0B000038`
 - ReBAR：官方原生 `PciBus`（免工具）
-- 亮点：中英对照与批注菜单 + 16px 点阵字库 + `A134C001` v5（`IntelSetup=0x17EC`，IA/CLR/SA 三路 `[-]` 负压 + PCU CSR `0x0A0040E8/EC`，保留原厂 `PpmInitialize`）+ 解锁隐藏超频/内存菜单
+- 亮点：中英对照与批注菜单 + 16px 点阵字库 + `A134C001` v5.1（`IntelSetup=0x17EC`，IA/CLR/SA 三路 `[-]` 负压 + PCU CSR `0x0A0040E8/EC`，`PpmInitialize` 3 点补丁）+ `2D3MpAll` 双路同步 + 解锁隐藏超频/内存菜单
 
 **Angxun-X99-DD31-V1.1** — [`Angxun-X99-DD31-V1.1/`](Angxun-X99-DD31-V1.1/README.md)，镜像 `DD31ZH.ROM` / `DD31ZH_8M.bin`
 - 主板：昂迅 X99-DD31 V1.1 双路主板
@@ -1326,7 +1326,7 @@
 >   - **单开关绑定原生基底**（华南 AD3 10 相版 / QD4 / F8 V5.0 / T8 V2.0、精粤 X99M-PLUS D3 V4.0 & V4.1 / D4 V4.1、昂迅 DD41、科脑 EV3 V1.51、劲鲨 8D3 / D8I+ 等）：原厂菜单表无独立 ReBAR 控件，原生 ReBAR 已直接绑定至 **`大于 4G 地址解码`**，下方无独立 ReBAR 选项属正常设计。
 >   - **外挂 `ReBarDxe` 例外机型**：仅 **`科脑 EV3 V1.23`** 与 **`火神革命 PF7` 原版**（`PF7ZH`）采用 `ReBarDxe + ReBarState.exe`（清 CMOS 后需在系统内重跑工具；`PF7ZH_NATIVE` 亦为原生单开关绑定）。
 > - **C-State 与 S3 唤醒默认值**：多数华南 / 精粤 / 科脑 / 劲鲨甜点版默认 `封装 C 状态限制 = C2 状态`；昂迅 `X99-XD3` 等个别基底默认保持原厂 `C0/C1 状态`（均关闭 C3/C6）。支持 S3 的主板已在 `高级 → ACPI 电源设置 → ACPI 睡眠状态`（`[ACPI Settings]` / `[ACPI Sleep State]`）默认开启 `S3 (挂起到内存)`，唤醒时由 `A134S3Pei` 自动恢复全部睿频、负压与功耗墙状态。
-> - **双路主板同步边界**：双路型号（华南 F8D 系列 / T8D V2.4、精粤 8D3、昂迅 DD31 / DD41、劲鲨 8D3 / X99 V1.0）菜单路径与单路一致，**只需在 BIOS 中设置一次**，伴随驱动（`*MpAll`）会自动将**全核睿频、动态北桥、IA/CLR/SA 三路负压与 PL1/PL2/Tau** 同步应用到 Socket 0 与 Socket 1 两颗 CPU；双路平台满载功耗较高，**不建议关闭 SVID**（当前 `*MpAll` 亦仅同步倍频、负压与功耗墙，不含 SVID 功耗欺骗同步，且 `A134S3Pei` 仅在 Socket 0 上执行）。
+> - **双路主板同步边界**：双路型号（华南 F8D 系列 / T8D V2.4、精粤 8D3、昂迅 2D3 V1.02 & V1.0 / DD31 / DD41、劲鲨 8D3 / X99 V1.0）菜单路径与单路一致，**只需在 BIOS 中设置一次**，伴随驱动（`*MpAll`）会自动将**全核睿频、动态北桥、IA/CLR/SA 三路负压与 PL1/PL2/Tau** 同步应用到 Socket 0 与 Socket 1 两颗 CPU；双路平台满载功耗较高，**不建议关闭 SVID**（当前 `*MpAll` 亦仅同步倍频、负压与功耗墙，不含 SVID 功耗欺骗同步，且 `A134S3Pei` 仅在 Socket 0 上执行）。
 > - **少数保留原厂 `PpmInitialize` 的主板**：华南 `X99-QD4`、科脑 `X99D4M4`、昂迅 `X99M-DM3 V3.2` 为避免特定基底锁频 `1.2 GHz` 保留了原厂 `PpmInitialize`，功耗墙表现请以进系统后 HWiNFO 实测为准。
 
 > [!CAUTION]

@@ -6,6 +6,15 @@
 
 ---
 
+## 2026-12-20
+
+### 🐛 双路修复与目录规范化：`Angxun-X99-2D3`（V1.02）补齐 `2D3MpAll` 双路伴随驱动并纠偏单/双路标注
+
+* **根因排查**：逐项比对确认 `Angxun-X99-2D3-V1.0`（`$FID = X92D3002`，`2025-05-06`）与原 `Angxun-X99-2D3-V1.02`（现重命名为 **`Angxun-X99-2D3`**，说明内标注 `V1.02`，`$FID = X92D3006`，`2026-07-08`）前 8 MB IFD/ME 100% 逐字节相同（均为 C612 / `SPS 3.1.3.72`），310 个 FFS 模块完全一一对应，同属昂迅双路 **X99-2D3** 主板的前后两个官方 BIOS 版本；此前仓库误将 `V1.02` 标为单路（`sockets: 1`，缺 `*MpAll`）。
+* **镜像修复**：基于 `common/src/X99MpAll.c`（`INTEL_SETUP_SIZE=0x17EC`、`MP_VAR_PREFIX="2D3"`、`MP_ENABLE_SA_CSR=1`）编译并追加注入 **`2D3MpAll`（`425CA10D`）** 至 `Angxun-X99-2D3` 的 `2D3ZH` 甜点版与 `2D3ZH_DEF` 原版默认版，已通过 `audit-ffs 425CA10D`、`x99_rom_inspect verify` 与 `UEFIExtract` 校验。
+* **配置与文档纠偏**：将目录由 `Angxun-X99-2D3-V1.02` 重命名为 `Angxun-X99-2D3`（`V1.02` 写入说明，保留既有 Release 标签 `X99-2D3-V1.02` 以防外链失效），加入 `DUAL_SOCKET_BOARDS`、`common/boards.json` 与 `manifest.json` 同步为 `sockets: 2` / `2D3MpAll` 及新哈希，修正两板 `.bat` 预检与 README/根表/Changelog 中的“单路 vs 双路”错误及“昂寻→昂迅”译名。保留 `Angxun-X99-2D3-V1.0` 目录作为早期 `X92D3002` 修订版分支。
+* **重刷建议**：使用 `Angxun-X99-2D3`（V1.02）的双路玩家建议重刷本次新版镜像以获得 Socket 1 鸡血/负压/功耗墙同步。
+
 ## 2026-12-19
 
 ### 🆕 批量新增 7 款主板适配（全仓扩至 76 款，含双路 `Angxun-X99-2D3-V1.0`）
@@ -17,7 +26,7 @@
   * **[华南金牌 X99-BD4 V1.35](Huananzhi-X99-BD4-V1.35/README.md)**（`$FID = X9BD4006` · `2023-11-18` DDR4 · 8 系桥 `ME 9.1.30.1008`）；
   * **[华南金牌 X99-TF V7.0](Huananzhi-X99-TF-V7.0/README.md)**（`$FID = HN368206` · `2026-09-11` · 8 系桥 `ME 9.1.40.1000`）；
   * **[华南金牌 X99-CH8 V3.0](Huananzhi-X99-CH8-V3.0/README.md)**（`$FID = G3X99018` · `2022-08-27` DDR4 · AST2300/2400 兼容 · 8 系桥 `ME 9.1.40.1000`）；
-  * **[昂寻 X99-2D3 V1.0（双路）](Angxun-X99-2D3-V1.0/README.md)**（`$FID = X92D3002` · `2025-05-06` DDR3 双路 · C612 / `SPS 3.1.3.72` · 注入 `X99MpAll` v5.1 伴随驱动）。
+  * **[昂迅 X99-2D3 V1.0（双路 · 早期修订版）](Angxun-X99-2D3-V1.0/README.md)**（`$FID = X92D3002` · `2025-05-06` DDR3 双路 · C612 / `SPS 3.1.3.72` · 注入 `X99MpAll` v5.1 伴随驱动）。
 * **工具链修复**：将 `Angxun-X99-2D3-V1.0` 加入 `tools/board_pipeline.py` 的 `DUAL_SOCKET_BOARDS`，补充 7 款新板至 `CURATED_BOARD_META`，并补齐 `SHARED_FID_GROUPS` 中 `X99H8816` 与 `HN368206` 分组。
 
 ### ✅ 社区实测同步：华南金牌 `Huananzhi-X99-8M-T-V1.3` 晋级 `✅ 社区已实测`
@@ -27,7 +36,7 @@
 
 ### 🐛 28 款主板默认 `Core / CLR / SA` 偏移符号统一为 `[-]`；23 款安全主板注入 `SnowModGopLogoDxe`
 
-* **28 款主板默认 `Core / CLR / SA` 偏移符号统一为 `[-]`**：将 28 款主板 `Core / CLR / SA` 三路电压偏移的 `偏移符号` 默认值统一设为 `[-]`（负号），免去进 BIOS 手动改选。涉及：`Aigo-X99L-D3`、`Angxun-X99-2D3-V1.02`、`Angxun-X99-DD31-V1.1`、`Angxun-X99-DD41-V1.0`、`Angxun-X99-P8D3`、`Angxun-X99-XD3`、`Angxun-X99-XD4`、`HSGM-X99-PF7`、`HSGM-X99-YF3`、`Huananzhi-X99-8M-T-V1.3`、`Huananzhi-X99-AD3`、`Huananzhi-X99-BD3`、`Huananzhi-X99-F8D-PLUS-V1.3`、`Huananzhi-X99-F8D-V2.0`、`Huananzhi-X99-QD4`、`Jingsha-X99-D8I-PLUS`、`Jingyue-X99-8D3-2.5G`、`Jingyue-X99-TI-D3-PLUS-TI-D4-PLUS`、`Jingyue-X99-TITANIUM-D4-V1.21`、`Jingyue-X99M-GAMING-D3-ARGB`、`Jingyue-X99M-PLUS-D3-V4.0`、`Jingyue-X99M-PLUS-D3-V4.1`、`Jingyue-X99M-PLUS-D4-V5.X`、`Koenao-X99-EV3`、`Koenao-X99-EV3-V1.23`、`Koenao-X99-EV3-V2.0`、`Koenao-X99D4M4`、`Koenao-ZX-X99D3-V1.5`。
+* **28 款主板默认 `Core / CLR / SA` 偏移符号统一为 `[-]`**：将 28 款主板 `Core / CLR / SA` 三路电压偏移的 `偏移符号` 默认值统一设为 `[-]`（负号），免去进 BIOS 手动改选。涉及：`Aigo-X99L-D3`、`Angxun-X99-2D3`、`Angxun-X99-DD31-V1.1`、`Angxun-X99-DD41-V1.0`、`Angxun-X99-P8D3`、`Angxun-X99-XD3`、`Angxun-X99-XD4`、`HSGM-X99-PF7`、`HSGM-X99-YF3`、`Huananzhi-X99-8M-T-V1.3`、`Huananzhi-X99-AD3`、`Huananzhi-X99-BD3`、`Huananzhi-X99-F8D-PLUS-V1.3`、`Huananzhi-X99-F8D-V2.0`、`Huananzhi-X99-QD4`、`Jingsha-X99-D8I-PLUS`、`Jingyue-X99-8D3-2.5G`、`Jingyue-X99-TI-D3-PLUS-TI-D4-PLUS`、`Jingyue-X99-TITANIUM-D4-V1.21`、`Jingyue-X99M-GAMING-D3-ARGB`、`Jingyue-X99M-PLUS-D3-V4.0`、`Jingyue-X99M-PLUS-D3-V4.1`、`Jingyue-X99M-PLUS-D4-V5.X`、`Koenao-X99-EV3`、`Koenao-X99-EV3-V1.23`、`Koenao-X99-EV3-V2.0`、`Koenao-X99D4M4`、`Koenao-ZX-X99D3-V1.5`。
 * **23 款安全主板注入 `SnowModGopLogoDxe`**：为 23 款安全主板注入 `SnowModGopLogoDxe`（`5A90D302`）高分自适应开机 Logo 驱动，相关镜像重建并同步 README 校验值。
 
 ### 🐛 16 块受损主板 `AMITSE` 字符串恢复；14 款安全主板注入 `SnowModGopLogoDxe`；校验器加固

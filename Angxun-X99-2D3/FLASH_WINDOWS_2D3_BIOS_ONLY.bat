@@ -74,16 +74,16 @@ Write-Host $Sep -ForegroundColor Cyan
 
 # ---------- Read-Only Environment & Hardware Pre-Check ----------
 $BoardPrecheck = @{
-    Board                = 'Angxun-X99-2D3-V1.02'
+    Board                = 'Angxun-X99-2D3'
     Fid                  = 'X92D3006'
     SharedFidSiblings    = @()
     ExpectedMemory       = 'DDR3'
-    ExpectedSockets      = 1
-    ExpectedProductRegex = ''
-    DangerProductRegex   = ''
-    DangerVersionRegex   = ''
+    ExpectedSockets      = 2
+    ExpectedProductRegex = 'X99-2D3|X92D3006'
+    DangerProductRegex   = 'DD41|8D4|F8D|T8D'
+    DangerVersionRegex   = 'X92D3002'
     DangerBiosDate       = ''
-    PcbCheckNote         = ''
+    PcbCheckNote         = '请核对 PCB 丝印为双路 X99-2D3 V1.02（新版干净官网底包，DDR3，$FID=X92D3006，2026-07-08，C612 / SPS 3.1.3.72，16MB SPI）；与早期 V1.0 (X92D3002，2025-05-06) 同属双路 X99-2D3 系列，仍建议按 PCB/原厂 $FID 对号刷写，切勿混刷！'
 }
 
 Write-Host '[只读环境体检与智能推荐 / Read-Only Environment Pre-Check]' -ForegroundColor Cyan

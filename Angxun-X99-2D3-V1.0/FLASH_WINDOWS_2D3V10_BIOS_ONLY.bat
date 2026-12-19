@@ -83,7 +83,7 @@ $BoardPrecheck = @{
     DangerProductRegex   = 'DD41|8D4|F8D|T8D'
     DangerVersionRegex   = 'X92D3006'
     DangerBiosDate       = ''
-    PcbCheckNote         = '请核对 PCB 丝印为双路 X99-2D3 V1.0（DDR3，$FID=X92D3002，2025-05-06，C612 / SPS 3.1.3.72，16MB SPI）；严禁与单路版 X99-2D3 V1.02 (X92D3006) 混刷！'
+    PcbCheckNote         = '请核对 PCB 丝印为双路 X99-2D3 V1.0（早期修订版，DDR3，$FID=X92D3002，2025-05-06，C612 / SPS 3.1.3.72，16MB SPI）；与 V1.02 (X92D3006，2026-07-08) 同属双路 X99-2D3 系列，仍建议按 PCB/原厂 $FID 对号刷写，切勿混刷！'
 }
 
 Write-Host '[只读环境体检与智能推荐 / Read-Only Environment Pre-Check]' -ForegroundColor Cyan

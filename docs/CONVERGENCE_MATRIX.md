@@ -16,7 +16,7 @@
 |---|---|---|---|---|---|---|---|---|---|---|
 | `Aigo-X99-D3MAX` | 未测 | `D3MAXZH_8M.bin` | `v5-C(11776B)` | `Dd41A134Dig` | 无 | Patched(sigA) | OK | 正常 | OK | - |
 | `Aigo-X99L-D3` | 未测 | `X99LD3ZH_8M.bin` | `v5-C(11776B)` | `AgldA134Dig` | 无 | Patched(sigB) | OK | 正常 | OK | - |
-| `Angxun-X99-2D3-V1.02` | 未测 | `2D3ZH_8M.bin` | `v5-C(11776B)` | `Sm17ECA134D` | 无 | Patched(sigA) | OK | 正常 | OK | - |
+| `Angxun-X99-2D3` | 未测 | `2D3ZH_8M.bin` | `v5-C(11776B)` | `Sm17ECA134D` | 无 | Patched(sigA) | OK | 正常 | OK | - |
 | `Angxun-X99-A3-V1.2` | 未测 | `A3V12ZH_8M.bin` | `v5-C(11776B)` | `A3v1A134Dig` | 无 | Patched(sigA) | OK | 正常 | OK | - |
 | `Angxun-X99-DD31-V1.1` | 社区 | `DD31ZH_8M.bin` | `v5-C(11776B)` | `AngxuA134Dig` | 无 | Patched(sigA) | OK | 正常 | OK | - |
 | `Angxun-X99-DD41-V1.0` | 未测 | `DD41ZH_8M.bin` | `v5-C(11776B)` | `Dd41A134Dig` | 无 | Patched(sigA) | OK | 正常 | OK | - |

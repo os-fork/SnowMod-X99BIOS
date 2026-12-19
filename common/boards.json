@@ -536,7 +536,7 @@
         "danger_product_regex": "DD41|8D4|F8D|T8D",
         "danger_version_regex": "X92D3006",
         "danger_bios_date": "",
-        "pcb_check_note": "请核对 PCB 丝印为双路 X99-2D3 V1.0（DDR3，$FID=X92D3002，2025-05-06，C612 / SPS 3.1.3.72，16MB SPI）；严禁与单路版 X99-2D3 V1.02 (X92D3006) 混刷！",
+        "pcb_check_note": "请核对 PCB 丝印为双路 X99-2D3 V1.0（早期修订版，DDR3，$FID=X92D3002，2025-05-06，C612 / SPS 3.1.3.72，16MB SPI）；与 V1.02 (X92D3006，2026-07-08) 同属双路 X99-2D3 系列，仍建议按 PCB/原厂 $FID 对号刷写，切勿混刷！",
         "static_smbios_sample": [
           "American Megatrends Inc.",
           "5.11",
@@ -557,7 +557,7 @@
       }
     },
     {
-      "board": "Angxun-X99-2D3-V1.02",
+      "board": "Angxun-X99-2D3",
       "status": "untested",
       "fid": "X92D3006",
       "bak_file": "bak/X92D3006.bin",
@@ -575,7 +575,7 @@
         ]
       },
       "flash_script_prefix": "2D3",
-      "sockets": 1,
+      "sockets": 2,
       "a134": {
         "primary_gen": "v5-C",
         "diag_tag": "Sm17ECA134D",
@@ -603,7 +603,10 @@
         }
       },
       "mp_all": {
-        "enabled": false
+        "enabled": true,
+        "module_name": "2D3MpAll",
+        "var_prefix": "2D3",
+        "has_sa_csr": true
       },
       "ppm": {
         "strategy": "patched_3site",
@@ -668,12 +671,12 @@
         "fid": "X92D3006",
         "shared_fid_siblings": [],
         "expected_memory": "DDR3",
-        "expected_sockets": 1,
-        "expected_product_regex": "",
-        "danger_product_regex": "",
-        "danger_version_regex": "",
+        "expected_sockets": 2,
+        "expected_product_regex": "X99-2D3|X92D3006",
+        "danger_product_regex": "DD41|8D4|F8D|T8D",
+        "danger_version_regex": "X92D3002",
         "danger_bios_date": "",
-        "pcb_check_note": "",
+        "pcb_check_note": "请核对 PCB 丝印为双路 X99-2D3 V1.02（新版干净官网底包，DDR3，$FID=X92D3006，2026-07-08，C612 / SPS 3.1.3.72，16MB SPI）；与早期 V1.0 (X92D3002，2025-05-06) 同属双路 X99-2D3 系列，仍建议按 PCB/原厂 $FID 对号刷写，切勿混刷！",
         "static_smbios_sample": [
           "American Megatrends Inc.",
           "5.11",

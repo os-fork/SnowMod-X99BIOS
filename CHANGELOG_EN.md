@@ -6,6 +6,15 @@ Because each motherboard's one-click flash kit (`*-flash-kit.zip`) is updated in
 
 ---
 
+## 2026-12-20
+
+### 🐛 Dual-Socket Fix & Folder Rename: `Angxun-X99-2D3` (V1.02) Adds `2D3MpAll` Companion DXE & Fixes Labeling
+
+* **Root cause**: Binary comparison confirmed `Angxun-X99-2D3-V1.0` (`$FID = X92D3002`, `2025-05-06`) and the former `Angxun-X99-2D3-V1.02` (renamed to **`Angxun-X99-2D3`** with `V1.02` noted in docs, `$FID = X92D3006`, `2026-07-08`) share an identical 8 MB IFD/ME region (C612 / `SPS 3.1.3.72`) and identical 310 FFS modules — two official BIOS revisions of the same **dual-socket X99-2D3** motherboard. Previously, `V1.02` was mislabeled as single-socket (`sockets: 1`, missing `*MpAll`).
+* **Image fix**: Compiled **`2D3MpAll` (`425CA10D`)** from `common/src/X99MpAll.c` (`INTEL_SETUP_SIZE=0x17EC`, `MP_VAR_PREFIX="2D3"`, `MP_ENABLE_SA_CSR=1`) and appended it to both `2D3ZH` sweetspot and `2D3ZH_DEF` stock-defaults images (`audit-ffs 425CA10D`, `x99_rom_inspect verify`, and `UEFIExtract` all pass).
+* **Metadata & docs**: Renamed folder `Angxun-X99-2D3-V1.02` → `Angxun-X99-2D3` (`V1.02` kept in descriptions; existing Release tag `X99-2D3-V1.02` preserved to avoid broken links), added to `DUAL_SOCKET_BOARDS`, updated `common/boards.json` & `manifest.json` (`sockets: 2`, `2D3MpAll`, new hashes), and corrected `.bat` pre-check notes and README/matrix wording across both `Angxun-X99-2D3` (V1.02) and preserved early-revision `Angxun-X99-2D3-V1.0` (`X92D3002`).
+* **Re-flash advice**: Dual-socket `X99-2D3` (V1.02) users should re-flash the updated build to enable Socket 1 turbo/undervolt/power-limit sync.
+
 ## 2026-12-19
 
 ### 🆕 Batch Added 7 Motherboards (76 Boards Total, incl. Dual-Socket `Angxun-X99-2D3-V1.0`)
@@ -27,7 +36,7 @@ Because each motherboard's one-click flash kit (`*-flash-kit.zip`) is updated in
 
 ### 🐛 28 Boards: Default `Core / CLR / SA` Offset Prefix Set to `[-]`; `SnowModGopLogoDxe` Injected on 23 Safe Boards
 
-* **28 boards: default `Core / CLR / SA` offset prefix set to `[-]`**: sets the default `偏移符号` (`Offset Prefix`) for the three voltage-offset rails to `[-]` (negative) so undervolts apply without manually switching the prefix. Boards: `Aigo-X99L-D3`, `Angxun-X99-2D3-V1.02`, `Angxun-X99-DD31-V1.1`, `Angxun-X99-DD41-V1.0`, `Angxun-X99-P8D3`, `Angxun-X99-XD3`, `Angxun-X99-XD4`, `HSGM-X99-PF7`, `HSGM-X99-YF3`, `Huananzhi-X99-8M-T-V1.3`, `Huananzhi-X99-AD3`, `Huananzhi-X99-BD3`, `Huananzhi-X99-F8D-PLUS-V1.3`, `Huananzhi-X99-F8D-V2.0`, `Huananzhi-X99-QD4`, `Jingsha-X99-D8I-PLUS`, `Jingyue-X99-8D3-2.5G`, `Jingyue-X99-TI-D3-PLUS-TI-D4-PLUS`, `Jingyue-X99-TITANIUM-D4-V1.21`, `Jingyue-X99M-GAMING-D3-ARGB`, `Jingyue-X99M-PLUS-D3-V4.0`, `Jingyue-X99M-PLUS-D3-V4.1`, `Jingyue-X99M-PLUS-D4-V5.X`, `Koenao-X99-EV3`, `Koenao-X99-EV3-V1.23`, `Koenao-X99-EV3-V2.0`, `Koenao-X99D4M4`, `Koenao-ZX-X99D3-V1.5`.
+* **28 boards: default `Core / CLR / SA` offset prefix set to `[-]`**: sets the default `偏移符号` (`Offset Prefix`) for the three voltage-offset rails to `[-]` (negative) so undervolts apply without manually switching the prefix. Boards: `Aigo-X99L-D3`, `Angxun-X99-2D3`, `Angxun-X99-DD31-V1.1`, `Angxun-X99-DD41-V1.0`, `Angxun-X99-P8D3`, `Angxun-X99-XD3`, `Angxun-X99-XD4`, `HSGM-X99-PF7`, `HSGM-X99-YF3`, `Huananzhi-X99-8M-T-V1.3`, `Huananzhi-X99-AD3`, `Huananzhi-X99-BD3`, `Huananzhi-X99-F8D-PLUS-V1.3`, `Huananzhi-X99-F8D-V2.0`, `Huananzhi-X99-QD4`, `Jingsha-X99-D8I-PLUS`, `Jingyue-X99-8D3-2.5G`, `Jingyue-X99-TI-D3-PLUS-TI-D4-PLUS`, `Jingyue-X99-TITANIUM-D4-V1.21`, `Jingyue-X99M-GAMING-D3-ARGB`, `Jingyue-X99M-PLUS-D3-V4.0`, `Jingyue-X99M-PLUS-D3-V4.1`, `Jingyue-X99M-PLUS-D4-V5.X`, `Koenao-X99-EV3`, `Koenao-X99-EV3-V1.23`, `Koenao-X99-EV3-V2.0`, `Koenao-X99D4M4`, `Koenao-ZX-X99D3-V1.5`.
 * **`SnowModGopLogoDxe` injected on 23 safe boards**: injects the `SnowModGopLogoDxe` (`5A90D302`) adaptive high-resolution boot logo driver on 23 safe boards, with affected images rebuilt and README hashes updated.
 
 ### 🐛 16 Boards: Truncated `AMITSE` Strings Restored; `SnowModGopLogoDxe` Injected on 14 Safe Boards; Validator Hardened

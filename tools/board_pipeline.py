@@ -127,7 +127,16 @@ CURATED_BOARD_META: dict[str, dict] = {
         "danger_product_regex": r"DD41|8D4|F8D|T8D",
         "danger_version_regex": r"X92D3006",
         "danger_bios_date": "",
-        "pcb_check_note": "请核对 PCB 丝印为双路 X99-2D3 V1.0（DDR3，$FID=X92D3002，2025-05-06，C612 / SPS 3.1.3.72，16MB SPI）；严禁与单路版 X99-2D3 V1.02 (X92D3006) 混刷！",
+        "pcb_check_note": "请核对 PCB 丝印为双路 X99-2D3 V1.0（早期修订版，DDR3，$FID=X92D3002，2025-05-06，C612 / SPS 3.1.3.72，16MB SPI）；与 V1.02 (X92D3006，2026-07-08) 同属双路 X99-2D3 系列，仍建议按 PCB/原厂 $FID 对号刷写，切勿混刷！",
+    },
+    "Angxun-X99-2D3": {
+        "expected_memory": "DDR3",
+        "expected_sockets": 2,
+        "expected_product_regex": r"X99-2D3|X92D3006",
+        "danger_product_regex": r"DD41|8D4|F8D|T8D",
+        "danger_version_regex": r"X92D3002",
+        "danger_bios_date": "",
+        "pcb_check_note": "请核对 PCB 丝印为双路 X99-2D3 V1.02（新版干净官网底包，DDR3，$FID=X92D3006，2026-07-08，C612 / SPS 3.1.3.72，16MB SPI）；与早期 V1.0 (X92D3002，2025-05-06) 同属双路 X99-2D3 系列，仍建议按 PCB/原厂 $FID 对号刷写，切勿混刷！",
     },
     "Huananzhi-X99-TF-V3.0-ReBAR-Native": {
         "expected_memory": "ANY",
@@ -412,7 +421,7 @@ CURATED_BOARD_META: dict[str, dict] = {
 
 STRICT_MEMORY_BOARDS: dict[str, str] = {
     "Aigo-X99-D3MAX": "DDR3",
-    "Angxun-X99-2D3-V1.02": "DDR3",
+    "Angxun-X99-2D3": "DDR3",
     "Angxun-X99-DD31-V1.1": "DDR3",
     "Angxun-X99-DD41-V1.0": "DDR4",
     "Angxun-X99-P3": "DDR4",
@@ -471,6 +480,7 @@ STRICT_MEMORY_BOARDS: dict[str, str] = {
 }
 
 DUAL_SOCKET_BOARDS = {
+    "Angxun-X99-2D3",
     "Angxun-X99-2D3-V1.0",
     "Angxun-X99-DD31-V1.1",
     "Angxun-X99-DD41-V1.0",
@@ -485,7 +495,7 @@ DUAL_SOCKET_BOARDS = {
 
 # Boards where base product regex shouldn't warn on generic OEM/rebadged SMBIOS
 OEM_GENERIC_PRODUCT_OK = {
-    "Angxun-X99-2D3-V1.02",
+    "Angxun-X99-2D3",
     "Angxun-X99-A3-V1.2",
     "Angxun-X99-DD31-V1.1",
     "Angxun-X99-DD41-V1.0",

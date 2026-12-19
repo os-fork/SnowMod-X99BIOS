@@ -3,14 +3,16 @@
 > **适用主板**：昂迅 X99-2D3 V1.02（16 MB SPI Flash） ｜ **验证状态**：⚠️ 暂未实机测试
 > **快速入口**：[📥 下载一键刷写套件](https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-2D3-V1.02/X99-2D3-flash-kit.zip)
 
-基于昂迅官网最新 **X99-2D3 V1.02** 官方 BIOS [`bak/X92D3006.bin`](bak/X92D3006.bin)（`2026-07-08`），按 [X99-TF V3R 魔改版](../Huananzhi-X99-TF-V3.0-ReBAR-Native/README.md) 体系深度定制，完整保留原厂 IFD/ME、硬件配置、开机 LOGO 与 TPM 1.2/2.0 协议栈，为单路 X99-2D3 提供开箱即用的汉化界面、全核鸡血、IA/CLR/SA 三路独立降压与原生 ReBAR。
+基于昂迅官网最新 **X99-2D3 V1.02** 官方 BIOS [`bak/X92D3006.bin`](bak/X92D3006.bin)（`2026-07-08`），按 [X99-TF V3R 魔改版](../Huananzhi-X99-TF-V3.0-ReBAR-Native/README.md) 体系深度定制，完整保留原厂 IFD/ME、硬件配置、开机 LOGO 与 TPM 1.2/2.0 协议栈，为**双路 X99-2D3**（C612 / `SPS 3.1.3.72` / 8× DDR3）提供开箱即用的汉化界面、全核鸡血、IA/CLR/SA 三路独立降压、双路 `2D3MpAll` 伴随同步与原生 ReBAR。
+
+> **与 `Angxun-X99-2D3-V1.0` 的关系**：本目录为 **X99-2D3 双路主板新版干净官网底包**（`$FID = X92D3006`，`2026-07-08`）；仓内 [`Angxun-X99-2D3-V1.0`](../Angxun-X99-2D3-V1.0/README.md) 为同一双路主板的早期修订版（`$FID = X92D3002`，`2025-05-06`）。两版前 8MB IFD/ME 完全相同，但仍建议按 PCB 丝印与原厂 `$FID` 对号刷写，切勿盲目混刷。
 
 ---
 
 ## ✨ 刷完能带来什么？
 
 - **专为玩家重构的中英对照与批注菜单**：左栏精简专业中文，右栏首行置顶 `[Original English Name]` 英文原名对照，关键项补充 `[本固件]` 实效批注；嵌入同源 `SimSun 16px` 点阵字库，经校验 0 缺字、0 空白点阵。
-- **E5 v3 全核鸡血 + IA/CLR/SA 三路独立负压**：内置 `A134C001` v5 全动态引擎（配合 `PpmInitialize` 3 点安全补丁防止锁死功耗墙与倍频），默认开启总开关；插 E5 v3 自动解锁全核最高睿频，核心（IA）、环形总线（CLR）与非核心/系统代理（SA）可独立设定负压（`5–110 mV`），插 E5 v4 则自动跳过倍频解锁并保留动态调压。
+- **E5 v3 全核鸡血 + IA/CLR/SA 三路独立负压 + 双路 `2D3MpAll` 同步**：内置 `A134C001` v5.1 全动态引擎（配合 `PpmInitialize` 3 点安全补丁防止锁死功耗墙与倍频）与 `2D3MpAll` 双路伴随驱动（`425CA10D`，在 DXE 期抢在 `ExitPmAuth` 前同步 Socket 1），默认开启总开关；只需在 BIOS 中设置一次即可同步双路 CPU。插 E5 v3 自动解锁全核最高睿频，核心（IA）、环形总线（CLR）与非核心/系统代理（SA）可独立设定负压（`5–110 mV`），插 E5 v4 则自动跳过倍频解锁并保留动态调压。
 - **官方原生 Resizable BAR**：原厂 `PciBus` 已原生支持 ReBAR，固件内默认启用 `Above 4G` 与 `Resizable BAR` 并关闭 `CSM`，无需运行 `ReBarState.exe`，清 CMOS 后依然有效。
 - **开箱即用稳定性调优**：默认开启超频总开关、默认负压 `0 mV` 零风险起步，封装 C 状态默认设为 `C2` 并关闭 `C3/C6` 防止低负载掉压冻屏，同时解锁隐藏超频与内存菜单；另附原版默认版镜像兼容无 GOP 老显卡。
 - **Win10/11 微码安全旁路**：配套 `WIN10_11_MCUPDATE_TOGGLE.bat`，采用微软原厂 WHQL 签名文件占位替代，避免直接删文件引发的开机修复循环。
@@ -31,7 +33,7 @@
 
 ### 第 1 步：一键刷入（Windows）
 
-1. 将解压后的 `Angxun-X99-2D3-V1.02` 文件夹放到**纯英文短路径**下（例如 `D:\2D3\`）。
+1. 将解压后的 `Angxun-X99-2D3` 文件夹放到**纯英文短路径**下（例如 `D:\2D3\`）。
 2. 右键 **`FLASH_WINDOWS_2D3_BIOS_ONLY.bat`** → **以管理员身份运行**（脚本会自动备份 `BACKUP_BIOS_PRE_2D3.BIN`）。
 3. 按提示输入 **`1`**（甜点默认版 `2D3ZH_8M.bin`）或 **`2`**（原版默认版 `2D3ZH_DEF_8M.bin`），FPT 提示确认时按 **`Y`** 等待完成即可。
 
@@ -127,7 +129,7 @@
 <summary>📦 点击展开：目录文件清单与 MD5 / SHA-256 校验值</summary>
 
 ```text
-Angxun-X99-2D3-V1.02/
+Angxun-X99-2D3/
 ├─ 2D3ZH_8M.bin                      # 8MB BIOS 区镜像（推荐首选，不动原厂 IFD/ME）
 ├─ 2D3ZH_DEF_8M.bin                  # 原版默认版 8MB BIOS 区（保持原厂默认，老显卡兼容）
 ├─ 2D3ZH.ROM                         # 16MB 完整镜像（原厂 IFD/ME + 魔改 BIOS 区）
@@ -144,10 +146,10 @@ Angxun-X99-2D3-V1.02/
 
 | 文件 | 大小 (Bytes) | MD5 | SHA-256 |
 |---|---:|---|---|
-| **`2D3ZH_8M.bin`** | 8,388,608 | `cb11dc1be3b843ad1474122beb42506a` | `c2bcd453e712dd8168ad973acd595745f2c26b1951537b43558fce0ea8b751ca` |
-| **`2D3ZH_DEF_8M.bin`** | 8,388,608 | `7a1c963ff4ad049741c6046cd5b6d7e7` | `a9467ac396fe18b5a76208e1f20bacb45e2d24ffbb16c3bb54c10a4e9554ea60` |
-| **`2D3ZH.ROM`** | 16,777,216 | `04fb019eab329fc23a066cbe86862109` | `49182b3f5e8368e70f4f0c67c35c7051f18a97f71b430ef56cbef38179594393` |
-| **`2D3ZH_DEF.ROM`** | 16,777,216 | `81a01bdb080fa69134979f8a792351f5` | `a2f84c3d0609bb36d946b7bd5462ec3d73c70741825e2b76b4d44efbc15849c3` |
+| **`2D3ZH_8M.bin`** | 8,388,608 | `a703b3ccbdca460f56523a38729b42e1` | `fe149e6bafb8e491a79fb817714f0ea7cd155ccf845b77056381d7980685bb28` |
+| **`2D3ZH_DEF_8M.bin`** | 8,388,608 | `48a5f2785faa59827fe50441fa434bb6` | `e57c85289119c6100be2de88dea6ac61d8dac59dcccdbfa0b28e72da77c0bd8a` |
+| **`2D3ZH.ROM`** | 16,777,216 | `7835cdd0a243fb3397322aa5b5c75343` | `e3ca9437b228377c456604f0011a10ed26790745598ae557044cf056469bf0e9` |
+| **`2D3ZH_DEF.ROM`** | 16,777,216 | `6bfc1e1b795ebaa0efea390ac14cf18f` | `6b8cea4bc50bfbb1fc686d58e0f4eff537b3b15c0be754dd4435b69c0507ef35` |
 | [`bak/X92D3006.bin`](bak/X92D3006.bin) | 16,777,216 | `0671b228dbb6f59eef0e6c5ddfbc4b67` | `064491b0ea9a2d800861f9d04fa54afbb147660ad551958005adb53646d49f7d` |
 
 </details>

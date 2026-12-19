@@ -3,14 +3,16 @@
 > **Supported Board**: Angxun X99-2D3 V1.02 (16 MB SPI Flash) ｜ **Verification Status**: ⚠️ Not yet hardware-tested  
 > **Quick Entry**: [📥 Download One-Click Flash Kit](https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-2D3-V1.02/X99-2D3-flash-kit.zip) ｜ [中文说明](README.md)
 
-Deeply customized from Angxun's latest official **X99-2D3 V1.02** BIOS [`bak/X92D3006.bin`](bak/X92D3006.bin) (`2026-07-08`) following the [X99-TF V3R Mod](../Huananzhi-X99-TF-V3.0-ReBAR-Native/README.md) architecture. Completely preserves the factory IFD/ME, hardware configuration, boot LOGO, and TPM 1.2/2.0 stack, delivering an out-of-the-box localized UI, all-core turbo unlock, independent IA/CLR/SA 3-rail undervolting, and native ReBAR for the single-socket X99-2D3.
+Deeply customized from Angxun's latest official **X99-2D3 V1.02** BIOS [`bak/X92D3006.bin`](bak/X92D3006.bin) (`2026-07-08`) following the [X99-TF V3R Mod](../Huananzhi-X99-TF-V3.0-ReBAR-Native/README.md) architecture. Completely preserves the factory IFD/ME, hardware configuration, boot LOGO, and TPM 1.2/2.0 stack, delivering an out-of-the-box localized UI, all-core turbo unlock, independent IA/CLR/SA 3-rail undervolting, dual-socket `2D3MpAll` companion sync, and native ReBAR for the **dual-socket X99-2D3** (C612 / `SPS 3.1.3.72` / 8× DDR3).
+
+> **Relation to `Angxun-X99-2D3-V1.0`**: This directory is the **latest clean factory release** (`$FID = X92D3006`, `2026-07-08`); [`Angxun-X99-2D3-V1.0`](../Angxun-X99-2D3-V1.0/README_EN.md) is the earlier revision (`$FID = X92D3002`, `2025-05-06`) of the same dual-socket X99-2D3 motherboard. Both share the exact same first 8 MB IFD/ME region, but please still match your PCB silkscreen / stock `$FID` before flashing.
 
 ---
 
 ## ✨ What Does This Flash Bring?
 
 - **Player-Focused Chinese–English Reference & Annotation UI**: Concise professional Chinese in the left pane; the right pane pins `[Original English Name]` on the top line, with practical `[本固件]` ("This Firmware") notes on key items. Embeds the same-lineage `SimSun 16px` bitmap font, verified with 0 missing glyphs and 0 blank bitmaps.
-- **E5 v3 All-Core Turbo Unlock + IA/CLR/SA 3-Rail Independent Undervolting**: Built-in `A134C001` v5 full-dynamic engine (paired with the 3-site `PpmInitialize` safety patch to prevent power-limit and multiplier lockups), enabled by default. Automatically unlocks max all-core turbo on E5 v3 CPUs with independent Core (IA), Ring/Cache (CLR), and Uncore/System Agent (SA) negative offsets (`5–110 mV`); automatically skips multiplier unlock on E5 v4 CPUs while keeping dynamic voltage tuning.
+- **E5 v3 All-Core Turbo Unlock + IA/CLR/SA 3-Rail Independent Undervolting + Dual-Socket `2D3MpAll` Sync**: Built-in `A134C001` v5.1 full-dynamic engine (paired with the 3-site `PpmInitialize` safety patch to prevent power-limit and multiplier lockups) plus the `2D3MpAll` companion DXE (`425CA10D`, syncing Socket 1 in DXE before `ExitPmAuth`), enabled by default. Configure once in BIOS to sync both sockets. Automatically unlocks max all-core turbo on E5 v3 CPUs with independent Core (IA), Ring/Cache (CLR), and Uncore/System Agent (SA) negative offsets (`5–110 mV`); automatically skips multiplier unlock on E5 v4 CPUs while keeping dynamic voltage tuning.
 - **Official Native Resizable BAR**: Stock `PciBus` already supports ReBAR natively; the firmware enables `Above 4G` and `Resizable BAR` while disabling `CSM` by default. No `ReBarState.exe` needed, and it survives CMOS clears.
 - **Out-of-the-Box Stability Tuning**: Master OC switch enabled and voltage offsets set to `0 mV` by default for zero-risk startup; Package C-State limited to `C2` with `C3/C6` disabled to prevent low-load droop freezes; hidden OC and memory menus unlocked. Includes a Stock-Defaults edition image for legacy GPUs without GOP.
 - **Win10/11 Microcode Safe Bypass**: Bundled with `WIN10_11_MCUPDATE_TOGGLE.bat`, using a Microsoft WHQL-signed placeholder replacement to avoid Automatic Repair boot loops caused by deleting system files directly.
@@ -31,7 +33,7 @@ Deeply customized from Angxun's latest official **X99-2D3 V1.02** BIOS [`bak/X92
 
 ### Step 1: One-Click Flash (Windows)
 
-1. Place the extracted `Angxun-X99-2D3-V1.02` folder in a **short ASCII-only path** (e.g., `D:\2D3\`).
+1. Place the extracted `Angxun-X99-2D3` folder in a **short ASCII-only path** (e.g., `D:\2D3\`).
 2. Right-click **`FLASH_WINDOWS_2D3_BIOS_ONLY.bat`** → **Run as administrator** (the script automatically backs up `BACKUP_BIOS_PRE_2D3.BIN`).
 3. Enter **`1`** (Sweet-Spot edition `2D3ZH_8M.bin`) or **`2`** (Stock-Defaults edition `2D3ZH_DEF_8M.bin`) when prompted, press **`Y`** when FPT asks for confirmation, and wait for completion.
 
@@ -127,7 +129,7 @@ Deeply customized from Angxun's latest official **X99-2D3 V1.02** BIOS `X92D3006
 <summary>📦 Click to expand: Directory File Manifest & MD5 / SHA-256 Checksums</summary>
 
 ```text
-Angxun-X99-2D3-V1.02/
+Angxun-X99-2D3/
 ├─ 2D3ZH_8M.bin                      # 8MB BIOS region image (recommended, preserves factory IFD/ME)
 ├─ 2D3ZH_DEF_8M.bin                  # Stock-defaults 8MB BIOS region (stock defaults, legacy GPU compatible)
 ├─ 2D3ZH.ROM                         # 16MB full image (factory IFD/ME + modded BIOS region)
@@ -144,10 +146,10 @@ Angxun-X99-2D3-V1.02/
 
 | File | Size (Bytes) | MD5 | SHA-256 |
 |---|---:|---|---|
-| **`2D3ZH_8M.bin`** | 8,388,608 | `cb11dc1be3b843ad1474122beb42506a` | `c2bcd453e712dd8168ad973acd595745f2c26b1951537b43558fce0ea8b751ca` |
-| **`2D3ZH_DEF_8M.bin`** | 8,388,608 | `7a1c963ff4ad049741c6046cd5b6d7e7` | `a9467ac396fe18b5a76208e1f20bacb45e2d24ffbb16c3bb54c10a4e9554ea60` |
-| **`2D3ZH.ROM`** | 16,777,216 | `04fb019eab329fc23a066cbe86862109` | `49182b3f5e8368e70f4f0c67c35c7051f18a97f71b430ef56cbef38179594393` |
-| **`2D3ZH_DEF.ROM`** | 16,777,216 | `81a01bdb080fa69134979f8a792351f5` | `a2f84c3d0609bb36d946b7bd5462ec3d73c70741825e2b76b4d44efbc15849c3` |
+| **`2D3ZH_8M.bin`** | 8,388,608 | `a703b3ccbdca460f56523a38729b42e1` | `fe149e6bafb8e491a79fb817714f0ea7cd155ccf845b77056381d7980685bb28` |
+| **`2D3ZH_DEF_8M.bin`** | 8,388,608 | `48a5f2785faa59827fe50441fa434bb6` | `e57c85289119c6100be2de88dea6ac61d8dac59dcccdbfa0b28e72da77c0bd8a` |
+| **`2D3ZH.ROM`** | 16,777,216 | `7835cdd0a243fb3397322aa5b5c75343` | `e3ca9437b228377c456604f0011a10ed26790745598ae557044cf056469bf0e9` |
+| **`2D3ZH_DEF.ROM`** | 16,777,216 | `6bfc1e1b795ebaa0efea390ac14cf18f` | `6b8cea4bc50bfbb1fc686d58e0f4eff537b3b15c0be754dd4435b69c0507ef35` |
 | [`bak/X92D3006.bin`](bak/X92D3006.bin) | 16,777,216 | `0671b228dbb6f59eef0e6c5ddfbc4b67` | `064491b0ea9a2d800861f9d04fa54afbb147660ad551958005adb53646d49f7d` |
 
 </details>

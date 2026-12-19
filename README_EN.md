@@ -58,7 +58,7 @@
 > Only the most recent 2026-12-19 updates are shown below; see [CHANGELOG_EN.md](CHANGELOG_EN.md) for the full history.
 
 * **2026-12-19 (Community Check-in: HUANANZHI X99-8M-T V1.3)**: [HUANANZHI X99-8M-T V1.3](Huananzhi-X99-8M-T-V1.3/README_EN.md) promoted to `✅ Community-tested` (GitHub user [qianyexiuci](https://github.com/snow930/SnowMod-X99BIOS/discussions/65) check-in: `E5 2666 V3` + ADATA DDR3 2133MHz 8G×2 (running at 1866MHz) + AMD RX570 4G, Windows 10 22H2 UEFI, Sweet-Spot Default booted, all-core turbo, GPU-Z Resizable BAR enabled); verification status only — no BIOS image changes, existing users do not need to re-flash.
-* **2026-12-19 (28 boards: default Core / CLR / SA offset prefix set to `[-]`, `SnowModGopLogoDxe` injected on 23 safe boards)**: sets the default `偏移符号` (`Offset Prefix`) for the three voltage-offset rails to `[-]` (negative) so undervolts apply without manually switching the prefix. Boards: `Aigo-X99L-D3`, `Angxun-X99-2D3-V1.02`, `Angxun-X99-DD31-V1.1`, `Angxun-X99-DD41-V1.0`, `Angxun-X99-P8D3`, `Angxun-X99-XD3`, `Angxun-X99-XD4`, `HSGM-X99-PF7`, `HSGM-X99-YF3`, `Huananzhi-X99-8M-T-V1.3`, `Huananzhi-X99-AD3`, `Huananzhi-X99-BD3`, `Huananzhi-X99-F8D-PLUS-V1.3`, `Huananzhi-X99-F8D-V2.0`, `Huananzhi-X99-QD4`, `Jingsha-X99-D8I-PLUS`, `Jingyue-X99-8D3-2.5G`, `Jingyue-X99-TI-D3-PLUS-TI-D4-PLUS`, `Jingyue-X99-TITANIUM-D4-V1.21`, `Jingyue-X99M-GAMING-D3-ARGB`, `Jingyue-X99M-PLUS-D3-V4.0`, `Jingyue-X99M-PLUS-D3-V4.1`, `Jingyue-X99M-PLUS-D4-V5.X`, `Koenao-X99-EV3`, `Koenao-X99-EV3-V1.23`, `Koenao-X99-EV3-V2.0`, `Koenao-X99D4M4`, `Koenao-ZX-X99D3-V1.5`. Also injects the `SnowModGopLogoDxe` (`5A90D302`) adaptive high-resolution boot logo driver on 23 safe boards, with affected images rebuilt and README hashes updated.
+* **2026-12-19 (28 boards: default Core / CLR / SA offset prefix set to `[-]`, `SnowModGopLogoDxe` injected on 23 safe boards)**: sets the default `偏移符号` (`Offset Prefix`) for the three voltage-offset rails to `[-]` (negative) so undervolts apply without manually switching the prefix. Boards: `Aigo-X99L-D3`, `Angxun-X99-2D3`, `Angxun-X99-DD31-V1.1`, `Angxun-X99-DD41-V1.0`, `Angxun-X99-P8D3`, `Angxun-X99-XD3`, `Angxun-X99-XD4`, `HSGM-X99-PF7`, `HSGM-X99-YF3`, `Huananzhi-X99-8M-T-V1.3`, `Huananzhi-X99-AD3`, `Huananzhi-X99-BD3`, `Huananzhi-X99-F8D-PLUS-V1.3`, `Huananzhi-X99-F8D-V2.0`, `Huananzhi-X99-QD4`, `Jingsha-X99-D8I-PLUS`, `Jingyue-X99-8D3-2.5G`, `Jingyue-X99-TI-D3-PLUS-TI-D4-PLUS`, `Jingyue-X99-TITANIUM-D4-V1.21`, `Jingyue-X99M-GAMING-D3-ARGB`, `Jingyue-X99M-PLUS-D3-V4.0`, `Jingyue-X99M-PLUS-D3-V4.1`, `Jingyue-X99M-PLUS-D4-V5.X`, `Koenao-X99-EV3`, `Koenao-X99-EV3-V1.23`, `Koenao-X99-EV3-V2.0`, `Koenao-X99D4M4`, `Koenao-ZX-X99D3-V1.5`. Also injects the `SnowModGopLogoDxe` (`5A90D302`) adaptive high-resolution boot logo driver on 23 safe boards, with affected images rebuilt and README hashes updated.
 * **2026-12-19 (16 boards: truncated `AMITSE` strings restored, `SnowModGopLogoDxe` injected on 14 safe boards, validator hardened)**: restores the truncated `AMITSE` `en-US` strings (`Enabled` / `Disabled` / `Yes` / `No` core strings restored), with affected images rebuilt and README hashes updated. Boards: `Aigo-X99L-D3`, `Angxun-X99-DS3-V4.0`, `Angxun-X99-DS4-V1.6`, `HSGM-X99-S680`, `Huananzhi-X99-4MT-PLUS-V1.0`, `Huananzhi-X99-8M-T-V1.3`, `Huananzhi-X99-F8D-PLUS-V1.2`, `Huananzhi-X99-T8D-V2.4`, `Huananzhi-X99-TF-V1.0`, `Jingyue-X99M-PLUS-D3-V5.1`, `Jingyue-X99M-PLUS-V1.0`, `Juxieshi-X99-K9-D3`, `Koenao-ZX-X99D3-V1.2`, `Koenao-ZX-X99D3-V1.5`, `Koenao-ZX-X99D3T-V1.01`, `Yingjie-ZX-X99D3M-V2.1`. Also injects the `SnowModGopLogoDxe` (`5A90D302`) adaptive high-resolution boot logo driver on 14 safe boards; `tools/inject_goplogo.py` pads conflicting `B62EFBBB` OEM badging providers in place and prefers the FV containing `AMITSE`. `tools/x99_bios_localize.py` now checks `AMITSE` `en-US` string package integrity (at least 100 strings and the `Enabled` / `Disabled` / `Yes` / `No` core strings).
 
 > 👉 [View Full Changelog (CHANGELOG_EN.md)](CHANGELOG_EN.md) ｜ [Portal Changelog ↗](https://snow930.github.io/changelog/) ｜ [Convergence Audit Matrix](docs/CONVERGENCE_MATRIX.md)
@@ -407,14 +407,14 @@ All version labels in this repository (`V3.0` / `V3R` / …) refer to **this rep
       <td><a href="https://snow930.github.io/boards/angxun-x99-xd4/#checkin">Check-in</a></td>
     </tr>
     <tr>
-      <td><a href="Angxun-X99-2D3-V1.02/README_EN.md"><strong>X99-2D3 V1.02</strong></a></td>
+      <td><a href="Angxun-X99-2D3/README_EN.md"><strong>X99-2D3</strong> (V1.02 · <code>X92D3006</code> · DDR3 · Dual C612)</a></td>
       <td>Native (no tool)</td>
       <td>⚠️ Untested</td>
       <td><a href="https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-2D3-V1.02/X99-2D3-flash-kit.zip">Flash Kit</a></td>
       <td><a href="https://snow930.github.io/boards/angxun-x99-2d3-v1-02/#checkin">Check-in</a></td>
     </tr>
     <tr>
-      <td><a href="Angxun-X99-2D3-V1.0/README_EN.md"><strong>X99-2D3 V1.0</strong> (<code>X92D3002</code> · DDR3 · Dual C612)</a></td>
+      <td><a href="Angxun-X99-2D3-V1.0/README_EN.md"><strong>X99-2D3 V1.0</strong> (Early · <code>X92D3002</code> · DDR3 · Dual C612)</a></td>
       <td>Native (no tool)</td>
       <td>⚠️ Untested</td>
       <td><a href="https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-2D3-V1.0/Angxun-X99-2D3-V1.0-flash-kit.zip">Flash Kit</a></td>
@@ -830,12 +830,12 @@ All version labels in this repository (`V3.0` / `V3R` / …) refer to **this rep
 - ReBAR: stock native `PciBus` (no tool)
 - Highlights: primary image keeps community-tested classic `A134C001` (`IntelSetup=0x17EC`, IA/CLR undervolt) + native ReBAR + hidden OC/Memory menus unhidden; optional `XD3ZH_V5.ROM` / `XD3ZH_V5_8M.bin` (v5 3-rail IA/CLR/SA undervolt + PCU CSR `0x0A0040E8/EC`, stock `PpmInitialize` untouched, ⚠️ untested on real hardware) included
 
-**Angxun-X99-2D3-V1.02** — [`Angxun-X99-2D3-V1.02/`](Angxun-X99-2D3-V1.02/README_EN.md), images `2D3ZH.ROM` / `2D3ZH_8M.bin`
-- Board: ANGXUN X99-2D3 V1.02 Motherboard
+**Angxun-X99-2D3** — [`Angxun-X99-2D3/`](Angxun-X99-2D3/README_EN.md), images `2D3ZH.ROM` / `2D3ZH_8M.bin`
+- Board: ANGXUN X99-2D3 V1.02 Dual-Socket Motherboard (latest clean factory base)
 - Download: [8MB image][2D3-8M] · [16MB image][2D3-16M] · [Flash Kit][2D3-KIT] (⚠️ untested on real hardware)
-- Base: stock `X92D3006.bin` (V1.02 TPM, 2026-07-08); E5 v4 microcode kept at `0x0B000038`
+- Base: stock `X92D3006.bin` (V1.02 TPM, 2026-07-08, C612 / `SPS 3.1.3.72`); E5 v4 microcode kept at `0x0B000038`
 - ReBAR: stock native `PciBus` (no tool)
-- Highlights: full Chinese–English reference & annotation UI + 16px bitmap font + `A134C001` v5 (`IntelSetup=0x17EC`, 3-rail IA/CLR/SA `[-]` undervolt + PCU CSR `0x0A0040E8/EC`, stock `PpmInitialize` untouched) + hidden OC/Memory menus unhidden
+- Highlights: full Chinese–English reference & annotation UI + 16px bitmap font + `A134C001` v5.1 (`IntelSetup=0x17EC`, 3-rail IA/CLR/SA `[-]` undervolt + PCU CSR `0x0A0040E8/EC`, 3-site `PpmInitialize` patch) + `2D3MpAll` dual-socket sync + hidden OC/Memory menus unhidden
 
 **Angxun-X99-DD31-V1.1** — [`Angxun-X99-DD31-V1.1/`](Angxun-X99-DD31-V1.1/README_EN.md), images `DD31ZH.ROM` / `DD31ZH_8M.bin`
 - Board: ANGXUN X99-DD31 V1.1 Dual-Socket Motherboard
