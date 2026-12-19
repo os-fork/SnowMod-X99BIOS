@@ -55,33 +55,11 @@
 
 ### 📢 Recent Updates
 
-> Each entry is a one-line summary (body ≤ 120 characters); see [CHANGELOG_EN.md](CHANGELOG_EN.md) for full details.
+> Only the most recent 2026-12-19 updates are shown below; see [CHANGELOG_EN.md](CHANGELOG_EN.md) for the full history.
 
-* **2026-12-19**: HUANANZHI X99-8M-T V1.3 promoted to Community-tested; verification status only.
-* **2026-12-19**: 28 boards: default Core/CLR/SA offset prefix set to [-]; SnowModGopLogoDxe injected on 23 safe boards.
-* **2026-12-19**: 16 boards: truncated AMITSE strings restored; SnowModGopLogoDxe injected on 14 safe boards.
-* **2026-12-16**: Added HUANANZHI X99-T8 V7.0, JGINYUE X99-8D4/2.5G V1.41, and MACHINIST X99-V9S (Issues #42 / #55 / #57); 69 boards.
-* **2026-12-15**: Added HUANANZHI X99-F8D PLUS V1.2 Dual-Socket and HUANANZHI X99-T8D V2.4 Dual-Socket; 66 boards total.
-* **2026-12-15**: Added HSGM X99-S680, KOENAO ZX-X99D3T V1.01, KOENAO ZX-X99D3 V1.2, and HUANANZHI X99-TF V1.0; 64 boards total.
-* **2026-12-15**: Added 6 native-ReBAR single-socket boards (JGINYUE X99M-PLUS D3 V5.1 and more); 60 boards total.
-* **2026-12-15**: HUANANZHI X99-BD3 promoted to Community-tested; verification status only.
-* **2026-12-15**: Added HUANANZHI X99-AD4 V2.3; 54 boards total.
-* **2026-12-15**: JGINYUE X99-8D3/2.5G and HUANANZHI X99-TF V6.0 promoted to Community-tested; 7 detail lines fixed.
-* **2026-12-15**: KINGBOX X99 Ultra D3 and MACHINIST F-X9D-D4 promoted to Community-tested.
-* **2026-12-15**: Fixed the TFZH_V3R `$SPF` offset; retired the X99-TF V1.1 subproject; 53 boards total.
-* **2026-12-14**: JINGSHA X99-D8I+ / X99-D8I v5.3 POST 79 fixed and Community-tested; 3-board MPDT fix.
-* **2026-12-14**: HUANANZHI X99-F8D PLUS V1.3 Dual-Socket and KINGBOX X99 Ultra D4 Community-tested; microcode toggle script titles fixed.
-* **2026-12-14**: Added HUANANZHI X99-TF V1.1, X99-8M-T V1.3, KOENAO ZX-X99D3 V1.5, and aigo X99L D3 V1.0; 54 boards total.
-* **2026-12-14**: Added YINGJIE ZX-X99D3M V2.1 (Issue #24); 50 boards total.
-* **2026-12-14**: Added HSGM X99-YF3; 49 boards total.
-* **2026-12-14**: Added HUANANZHI X99-F8D PLUS V1.3 Dual-Socket, ANGXUN X99-XD4 V2.0, and JGINYUE X99 TITANIUM D4 V1.21; 48 boards total.
-* **2026-12-13**: 7 boards promoted to Community-tested; FM25W128 added to 13 fparts.txt files.
-* **2026-12-12**: All 45 boards unified on SnowMod v5.1.
-* **2026-12-11**: Full-repo convergence and fixes: A134C001 v5-C, 3-site PpmInitialize patch, NVRAM sync.
-* **2026-12-11**: Added HUANANZHI X99-F8D V2.0 Dual-Socket, KOENAO ZX-99EV3 V2.0, and SNOWMOD_DIAG.bat.
-* **2026-12-10**: Added KOENAO ZX-X99D3 V2.0 (X99D3201), KOENAO ZX-X99D3 V2.0, and Angxun X99-A3 V1.2.
-* **2026-12-09**: Added KOENAO X99-EV3 V1.23; HUANANZHI X99-AD3 V3.0 marked Community-tested.
-* **2026-12-07 – 12-08**: Added _DEF stock-defaults variants across all boards, 13 new boards, and SnowMod v5 upgrades.
+* **2026-12-19 (Community Check-in: HUANANZHI X99-8M-T V1.3)**: [HUANANZHI X99-8M-T V1.3](Huananzhi-X99-8M-T-V1.3/README_EN.md) promoted to `✅ Community-tested` (GitHub user [qianyexiuci](https://github.com/snow930/SnowMod-X99BIOS/discussions/65) check-in: `E5 2666 V3` + ADATA DDR3 2133MHz 8G×2 (running at 1866MHz) + AMD RX570 4G, Windows 10 22H2 UEFI, Sweet-Spot Default booted, all-core turbo, GPU-Z Resizable BAR enabled); verification status only — no BIOS image changes, existing users do not need to re-flash.
+* **2026-12-19 (28 boards: default Core / CLR / SA offset prefix set to `[-]`, `SnowModGopLogoDxe` injected on 23 safe boards)**: sets the default `偏移符号` (`Offset Prefix`) for the three voltage-offset rails to `[-]` (negative) so undervolts apply without manually switching the prefix. Boards: `Aigo-X99L-D3`, `Angxun-X99-2D3-V1.02`, `Angxun-X99-DD31-V1.1`, `Angxun-X99-DD41-V1.0`, `Angxun-X99-P8D3`, `Angxun-X99-XD3`, `Angxun-X99-XD4`, `HSGM-X99-PF7`, `HSGM-X99-YF3`, `Huananzhi-X99-8M-T-V1.3`, `Huananzhi-X99-AD3`, `Huananzhi-X99-BD3`, `Huananzhi-X99-F8D-PLUS-V1.3`, `Huananzhi-X99-F8D-V2.0`, `Huananzhi-X99-QD4`, `Jingsha-X99-D8I-PLUS`, `Jingyue-X99-8D3-2.5G`, `Jingyue-X99-TI-D3-PLUS-TI-D4-PLUS`, `Jingyue-X99-TITANIUM-D4-V1.21`, `Jingyue-X99M-GAMING-D3-ARGB`, `Jingyue-X99M-PLUS-D3-V4.0`, `Jingyue-X99M-PLUS-D3-V4.1`, `Jingyue-X99M-PLUS-D4-V5.X`, `Koenao-X99-EV3`, `Koenao-X99-EV3-V1.23`, `Koenao-X99-EV3-V2.0`, `Koenao-X99D4M4`, `Koenao-ZX-X99D3-V1.5`. Also injects the `SnowModGopLogoDxe` (`5A90D302`) adaptive high-resolution boot logo driver on 23 safe boards, with affected images rebuilt and README hashes updated.
+* **2026-12-19 (16 boards: truncated `AMITSE` strings restored, `SnowModGopLogoDxe` injected on 14 safe boards, validator hardened)**: restores the truncated `AMITSE` `en-US` strings (`Enabled` / `Disabled` / `Yes` / `No` core strings restored), with affected images rebuilt and README hashes updated. Boards: `Aigo-X99L-D3`, `Angxun-X99-DS3-V4.0`, `Angxun-X99-DS4-V1.6`, `HSGM-X99-S680`, `Huananzhi-X99-4MT-PLUS-V1.0`, `Huananzhi-X99-8M-T-V1.3`, `Huananzhi-X99-F8D-PLUS-V1.2`, `Huananzhi-X99-T8D-V2.4`, `Huananzhi-X99-TF-V1.0`, `Jingyue-X99M-PLUS-D3-V5.1`, `Jingyue-X99M-PLUS-V1.0`, `Juxieshi-X99-K9-D3`, `Koenao-ZX-X99D3-V1.2`, `Koenao-ZX-X99D3-V1.5`, `Koenao-ZX-X99D3T-V1.01`, `Yingjie-ZX-X99D3M-V2.1`. Also injects the `SnowModGopLogoDxe` (`5A90D302`) adaptive high-resolution boot logo driver on 14 safe boards; `tools/inject_goplogo.py` pads conflicting `B62EFBBB` OEM badging providers in place and prefers the FV containing `AMITSE`. `tools/x99_bios_localize.py` now checks `AMITSE` `en-US` string package integrity (at least 100 strings and the `Enabled` / `Disabled` / `Yes` / `No` core strings).
 
 > 👉 [View Full Changelog (CHANGELOG_EN.md)](CHANGELOG_EN.md) ｜ [Portal Changelog ↗](https://snow930.github.io/changelog/) ｜ [Convergence Audit Matrix](docs/CONVERGENCE_MATRIX.md)
 

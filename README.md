@@ -55,33 +55,11 @@
 
 ### 📢 最近更新
 
-> 以下每条为固定长度摘要（正文 ≤ 80 字），完整更新见 [CHANGELOG.md](CHANGELOG.md)。
+> 以下仅保留 2026-12-19 的最近更新，完整历史见 [CHANGELOG.md](CHANGELOG.md)。
 
-* **2026-12-19**：华南金牌 X99-8M-T V1.3 晋级社区已实测；仅更新验证状态。
-* **2026-12-19**：28 款主板默认 Core/CLR/SA 偏移符号改为 [-]，23 款安全板注入 SnowModGopLogoDxe。
-* **2026-12-19**：16 块受损主板 AMITSE 字符串恢复，14 款安全板注入 SnowModGopLogoDxe。
-* **2026-12-16**：新增华南 X99-T8 V7.0、精粤 X99-8D4/2.5G V1.41、巨械师 X99-V9S，全仓 69 款。
-* **2026-12-15**：新增华南 X99-F8D PLUS V1.2 双路、华南 X99-T8D V2.4 双路，全仓 66 款。
-* **2026-12-15**：新增火神革命 X99-S680、科脑 ZX-X99D3T V1.01、ZX-X99D3 V1.2、华南 X99-TF V1.0，全仓 64 款。
-* **2026-12-15**：新增 6 款原生 ReBAR 单路主板（精粤 X99M-PLUS D3 V5.1 等），全仓 60 款。
-* **2026-12-15**：华南金牌 X99-BD3 晋级社区已实测；仅更新验证状态。
-* **2026-12-15**：新增华南金牌 X99-AD4 V2.3，全仓 54 款。
-* **2026-12-15**：精粤 X99-8D3/2.5G、华南金牌 X99-TF V6.0 晋级社区已实测，并修正 7 款详情行。
-* **2026-12-15**：黑金刚 X99 Ultra D3、巨械师 F-X9D-D4 晋级社区已实测。
-* **2026-12-15**：修复 TFZH_V3R `$SPF` 偏移；关闭 X99-TF V1.1 子项目，全仓 53 款。
-* **2026-12-14**：劲鲨 X99-D8I+ / X99-D8I v5.3 修复 POST 79 并晋级实测；全仓 3 板 MPDT 修复。
-* **2026-12-14**：华南 X99-F8D PLUS V1.3 双路、黑金刚 X99 Ultra D4 晋级社区已实测；修正微码开关脚本标题。
-* **2026-12-14**：新增华南 X99-TF V1.1、X99-8M-T V1.3、科脑 ZX-X99D3 V1.5、爱国者 X99L D3 V1.0，全仓 54 款。
-* **2026-12-14**：新增鹰捷 ZX-X99D3M V2.1（Issue #24），全仓 50 款。
-* **2026-12-14**：新增火神革命 X99-YF3，全仓 49 款。
-* **2026-12-14**：新增 3 款：华南 X99-F8D PLUS V1.3 双路、昂迅 X99-XD4 V2.0、精粤 X99 TITANIUM D4 V1.21，全仓 48 款。
-* **2026-12-13**：7 款主板晋级社区已实测；13 个 fparts.txt 补全 FM25W128。
-* **2026-12-12**：全仓 45 款主板统一升级 SnowMod v5.1。
-* **2026-12-11**：全仓收敛与修复：A134C001 v5-C、PpmInitialize 3 点补丁、全系 NVRAM 同步。
-* **2026-12-11**：新增华南 X99-F8D V2.0 双路、科脑 ZX-99EV3 V2.0 及 SNOWMOD_DIAG.bat。
-* **2026-12-10**：新增科脑 ZX-X99D3 V2.0（X99D3201 版）、ZX-X99D3 V2.0、昂迅 X99-A3 V1.2。
-* **2026-12-09**：新增科脑 X99-EV3 V1.23；华南 X99-AD3 V3.0 晋级社区已实测。
-* **2026-12-07 ～ 12-08**：全系新增 _DEF 原版默认版，批量新增 13 款主板，升级 SnowMod v5。
+* **2026-12-19（社区实测同步：华南金牌 X99-8M-T V1.3）**：[华南金牌 X99-8M-T V1.3](Huananzhi-X99-8M-T-V1.3/README.md) 晋级 `✅ 社区已实测`（GitHub 玩家 [qianyexiuci](https://github.com/snow930/SnowMod-X99BIOS/discussions/65) 实测打卡：`E5 2666 V3` + 威刚 DDR3 2133MHz 8G×2（运行 1866MHz）+ AMD RX570 4G，Win10 22H2 UEFI，甜点默认版点亮，全核睿频，GPU-Z Resizable BAR 已启用）；本次仅更新验证状态，不涉及 BIOS 镜像改动，已刷机用户无需重刷。
+* **2026-12-19（28 款主板默认 Core / CLR / SA 偏移符号统一为 `[-]`，23 款安全主板注入 `SnowModGopLogoDxe`）**：将 28 款主板 `Core / CLR / SA` 三路电压偏移的 `偏移符号` 默认值统一设为 `[-]`（负号），免去进 BIOS 手动改选。涉及：`Aigo-X99L-D3`、`Angxun-X99-2D3-V1.02`、`Angxun-X99-DD31-V1.1`、`Angxun-X99-DD41-V1.0`、`Angxun-X99-P8D3`、`Angxun-X99-XD3`、`Angxun-X99-XD4`、`HSGM-X99-PF7`、`HSGM-X99-YF3`、`Huananzhi-X99-8M-T-V1.3`、`Huananzhi-X99-AD3`、`Huananzhi-X99-BD3`、`Huananzhi-X99-F8D-PLUS-V1.3`、`Huananzhi-X99-F8D-V2.0`、`Huananzhi-X99-QD4`、`Jingsha-X99-D8I-PLUS`、`Jingyue-X99-8D3-2.5G`、`Jingyue-X99-TI-D3-PLUS-TI-D4-PLUS`、`Jingyue-X99-TITANIUM-D4-V1.21`、`Jingyue-X99M-GAMING-D3-ARGB`、`Jingyue-X99M-PLUS-D3-V4.0`、`Jingyue-X99M-PLUS-D3-V4.1`、`Jingyue-X99M-PLUS-D4-V5.X`、`Koenao-X99-EV3`、`Koenao-X99-EV3-V1.23`、`Koenao-X99-EV3-V2.0`、`Koenao-X99D4M4`、`Koenao-ZX-X99D3-V1.5`。同时为 23 款安全主板注入 `SnowModGopLogoDxe`（`5A90D302`）高分自适应开机 Logo 驱动，相关镜像重建并同步 README 校验值。
+* **2026-12-19（16 块受损主板 `AMITSE` 字符串恢复，14 款安全主板注入 `SnowModGopLogoDxe`，校验器加固）**：恢复 16 款主板被截断的 `AMITSE` `en-US` 字符串包（补齐 `Enabled` / `Disabled` / `Yes` / `No` 等核心字符串），相关镜像重建并同步 README 校验值。涉及：`Aigo-X99L-D3`、`Angxun-X99-DS3-V4.0`、`Angxun-X99-DS4-V1.6`、`HSGM-X99-S680`、`Huananzhi-X99-4MT-PLUS-V1.0`、`Huananzhi-X99-8M-T-V1.3`、`Huananzhi-X99-F8D-PLUS-V1.2`、`Huananzhi-X99-T8D-V2.4`、`Huananzhi-X99-TF-V1.0`、`Jingyue-X99M-PLUS-D3-V5.1`、`Jingyue-X99M-PLUS-V1.0`、`Juxieshi-X99-K9-D3`、`Koenao-ZX-X99D3-V1.2`、`Koenao-ZX-X99D3-V1.5`、`Koenao-ZX-X99D3T-V1.01`、`Yingjie-ZX-X99D3M-V2.1`。为 14 款安全主板注入 `SnowModGopLogoDxe`（`5A90D302`）高分自适应开机 Logo 驱动；`tools/inject_goplogo.py` 同时支持原位 `PAD` 替换冲突的 `B62EFBBB` OEM Badging 提供者，并优先在含 `AMITSE` 的 FV 注入。`tools/x99_bios_localize.py` 新增 `AMITSE` `en-US` 字符串包完整性校验（条目数 ≥100 且 `Enabled` / `Disabled` / `Yes` / `No` 核心字符串齐全）。
 
 > 👉 [查看完整更新记录（CHANGELOG.md）](CHANGELOG.md) ｜ [官网更新公告 ↗](https://snow930.github.io/changelog/) ｜ [全仓收敛审计基线](docs/CONVERGENCE_MATRIX.md)
 
