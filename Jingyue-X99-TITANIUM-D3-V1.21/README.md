@@ -13,7 +13,7 @@
 - **南桥 / ME**：8系拆机桥 (ME 9.1.30.1008, PCHSTRP0=0x20D7A2)
 - **Super-I/O**：`未知/原厂默认`
 - **`IntelSetup` / `Setup`**：`0x17A4` / `0x6C`
-- **ReBAR 方案**：原厂原生 `PciBus` Resizable BAR
+- **ReBAR 方案**：同源移植原生 `PciBus` Resizable BAR（原地 `PAD` 替换旧模块，`FV[2]` 尾部注入）
 - **归档底包**：`bak/JGINYUE_X99TD3.bin`（16 MB）
 
 ## 主要特性

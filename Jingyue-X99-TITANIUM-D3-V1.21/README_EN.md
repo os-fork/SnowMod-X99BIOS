@@ -11,7 +11,7 @@
 - **PCH / ME**: 8系拆机桥 (ME 9.1.30.1008, PCHSTRP0=0x20D7A2)
 - **Super-I/O**: `未知/原厂默认`
 - **`IntelSetup` / `Setup`**: `0x17A4` / `0x6C`
-- **ReBAR**: Native stock `PciBus` Resizable BAR
+- **ReBAR**: Transplanted native `PciBus` Resizable BAR (old module replaced with `PAD`, new module appended in `FV[2]`)
 - **Archived Stock**: `bak/JGINYUE_X99TD3.bin` (16 MB)
 
 ## Image Checksums
