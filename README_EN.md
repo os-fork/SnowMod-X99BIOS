@@ -10,7 +10,7 @@
   <p>🌐 <strong>Chinese–English Reference & Annotation UI</strong> · ⚡ <strong>Dynamic All-Core Turbo &amp; IA/CLR/SA 3-Rail Undervolt</strong> · 🔓 <strong>Hidden Menus Unlocked</strong> · 🚀 <strong>Native ReBAR Out-of-the-Box</strong> · 🛠️ <strong>One-Click Flash Kits</strong></p>
 
   <p>
-    <strong>Series</strong>: <strong>Snow X99</strong> ｜ <strong>GitHub</strong>: <a href="https://github.com/snow930/SnowMod-X99BIOS">snow930/SnowMod-X99BIOS</a> ｜ <strong>Portal</strong>: <a href="https://snow930.github.io/">snow930.github.io</a> (<a href="https://snow930.github.io/boards/">Boards</a> · <a href="https://snow930.github.io/guides/">Guides</a> · <a href="https://snow930.github.io/changelog/">Changelog</a>) ｜ <strong>QQ Group</strong>: <code>1137521727</code><br>
+    <strong>Series</strong>: <strong>Snow X99</strong> ｜ <strong>GitHub</strong>: <a href="https://github.com/snow930/SnowMod-X99BIOS">snow930/SnowMod-X99BIOS</a> ｜ <strong>Safe Flasher</strong>: <a href="https://github.com/snow930/SnowMod-X99-Safe-Flasher">SnowMod Helper</a> (<a href="https://github.com/snow930/SnowMod-X99-Safe-Flasher/releases">Beta Releases</a>) ｜ <strong>Portal</strong>: <a href="https://snow930.github.io/">snow930.github.io</a> (<a href="https://snow930.github.io/boards/">Boards</a> · <a href="https://snow930.github.io/guides/">Guides</a> · <a href="https://snow930.github.io/changelog/">Changelog</a>) ｜ <strong>QQ Group</strong>: <code>1137521727</code><br>
     Changelog: <a href="CHANGELOG_EN.md">CHANGELOG_EN.md</a> ｜ 中文说明: <a href="README.md">README.md</a>
   </p>
 
@@ -39,7 +39,7 @@
 
 ### 🚀 Complete 4-Step Setup Workflow
 
-1. **[Step 1 | Flash BIOS & Clear CMOS](#step-1-flash)**: Verify your board revision & `$FID` below (**HUANANZHI X99-TF V1/V2/V3 must NEVER cross-flash with V6.0**), download `*-flash-kit.zip`, and run **`*_BIOS_ONLY.bat` as Administrator** (`[1]` Sweet-Spot for modern UEFI GPUs, or `[2]` `_DEF` for non-GOP/legacy/MBR setups), then clear CMOS or load Optimized Defaults.
+1. **[Step 1 | Flash BIOS & Clear CMOS](#step-1-flash)**: Verify your board revision & `$FID` below (**HUANANZHI X99-TF V1/V2/V3 must NEVER cross-flash with V6.0**), use the standalone **[SnowMod Helper GUI Flasher (Beta)](https://github.com/snow930/SnowMod-X99-Safe-Flasher/releases)** for guided safety checks, or download `*-flash-kit.zip` and run **`*_BIOS_ONLY.bat` as Administrator** (`[1]` Sweet-Spot for modern UEFI GPUs, or `[2]` `_DEF` for non-GOP/legacy/MBR setups), then clear CMOS or load Optimized Defaults.
 2. **[Step 2 | BIOS Undervolt, Power Limits & SVID](#step-2-bios-tuning)**: Enter **`Intel 平台设置`** (`[IntelRCSetup]`) to set IA/CLR/SA negative offsets (**verify Prefix is `[-]`**), and optionally raise `PL1/PL2`, `Long Dur Time Window`, or disable `SVID` per your VRM capability (note: stock `v5.1` disables power spoofing by default, so initial FPU clocks run lower than community S3-mod packs — see details below).
 3. **[Step 3 | Windows Microcode Bypass (E5 v3 Required)](#step-3-windows-microcode)**: Run **`WIN10_11_MCUPDATE_TOGGLE.bat` as Administrator**, press `Y` to enable the Microsoft-signed bypass, and reboot (**NEVER manually delete the DLL**; skip for E5 v4).
 4. **[Step 4 | Verify & Stress-Test (Full Load + Idle)](#step-4-stress-test)**: Confirm microcode bypass, all-core turbo, undervolt, and ReBAR via `SNOWMOD_DIAG.bat` / HWiNFO / GPU-Z, then validate stability under **Cinebench / AIDA64 FPU load AND daily idle/transient/S3 sleep switching**.
@@ -1289,7 +1289,9 @@ All version labels in this repository (`V3.0` / `V3R` / …) refer to **this rep
 2. **Pick the right variant**:
    - **`[1]` Sweet-Spot Primary Build** (default for most users): Ships with pure UEFI (CSM disabled), native ReBAR, and C2 stability defaults — ideal for modern UEFI-GOP GPUs with GPT UEFI OS installs.
    - **`[2]` Stock-Defaults Companion Build (`*_DEF`)**: Retains 100% of modded features (dynamic turbo, 3-domain undervolt, native ReBAR engine) while keeping factory BIOS defaults (CSM enabled, Above 4G/ReBAR disabled) for **non-GOP legacy/mining GPUs or Legacy MBR OS drives**.
-3. **Flash as Administrator**: Extract `*-flash-kit.zip` to a **short ASCII path** (e.g. `D:\X99_BIOS\`), **right-click `*_BIOS_ONLY.bat` → Run as Administrator** (flashes only the 8 MB BIOS region with auto-backup and SHA-256 read-back verification, preserving stock IFD/ME/MAC; use `*_FULL.bat` only when a full 16 MB flash is required).
+3. **Choose a flashing method (either option)**:
+   - **Option A | [SnowMod Helper (GUI Safe Flasher, Beta)](https://github.com/snow930/SnowMod-X99-Safe-Flasher)**: Standalone Windows desktop app ([download from Releases](https://github.com/snow930/SnowMod-X99-Safe-Flasher/releases)) with a guarded pipeline (read-only inspection → auto board matching & SHA-256 verification → dual-read backup → 7 safety gates → read-back verification), plus menu presets and boot logo customization (currently in `Beta`; report app bugs in its own repo).
+   - **Option B | Offline Batch Kit (`*-flash-kit.zip`, stable fallback)**: Download the board's `*-flash-kit.zip` from the table above, extract it to a **short ASCII path** (e.g. `D:\X99_BIOS\`), and **right-click `*_BIOS_ONLY.bat` → Run as Administrator** (flashes only the 8 MB BIOS region with auto-backup and SHA-256 read-back verification, preserving stock IFD/ME/MAC; use `*_FULL.bat` only when a full 16 MB flash is required).
 4. **Clear CMOS / Load Defaults**: After flashing, power off and clear CMOS (battery removal or jumper), or boot into BIOS and execute **`Load Optimized Defaults`** → Save & Exit to purge stale NVRAM entries.
 
 <a id="step-2-bios-tuning"></a>

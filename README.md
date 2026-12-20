@@ -10,7 +10,7 @@
   <p>🌐 <strong>中英对照与批注菜单</strong> · ⚡ <strong>全动态鸡血与 IA/CLR/SA 三路独立调压</strong> · 🔓 <strong>隐藏菜单解锁</strong> · 🚀 <strong>原生 ReBAR 开箱即用</strong> · 🛠️ <strong>一键刷写套件</strong></p>
 
   <p>
-    <strong>系列简称</strong>：<strong>Snow X99</strong> ｜ <strong>GitHub 仓库</strong>：<a href="https://github.com/snow930/SnowMod-X99BIOS">snow930/SnowMod-X99BIOS</a> ｜ <strong>官网门户</strong>：<a href="https://snow930.github.io/">snow930.github.io</a>（<a href="https://snow930.github.io/boards/">固件库</a> · <a href="https://snow930.github.io/guides/">教程</a> · <a href="https://snow930.github.io/changelog/">更新公告</a>） ｜ <strong>QQ 交流群</strong>：<code>1137521727</code><br>
+    <strong>系列简称</strong>：<strong>Snow X99</strong> ｜ <strong>GitHub 仓库</strong>：<a href="https://github.com/snow930/SnowMod-X99BIOS">snow930/SnowMod-X99BIOS</a> ｜ <strong>安全刷写工具</strong>：<a href="https://github.com/snow930/SnowMod-X99-Safe-Flasher">SnowMod 助手</a>（<a href="https://github.com/snow930/SnowMod-X99-Safe-Flasher/releases">Beta 下载</a>） ｜ <strong>官网门户</strong>：<a href="https://snow930.github.io/">snow930.github.io</a>（<a href="https://snow930.github.io/boards/">固件库</a> · <a href="https://snow930.github.io/guides/">教程</a> · <a href="https://snow930.github.io/changelog/">更新公告</a>） ｜ <strong>QQ 交流群</strong>：<code>1137521727</code><br>
     更新记录：<a href="CHANGELOG.md">CHANGELOG.md</a> ｜ English version: <a href="README_EN.md">README_EN.md</a>
   </p>
 
@@ -39,7 +39,7 @@
 
 ### 🚀 完整上手流程（4 步走）
 
-1. **[Step 1｜刷写 BIOS 与清 CMOS](#step-1-flash)**：在下表核对主板型号与批次（**华南 TF V1/V2/V3 严禁与 V6.0 互刷**），下载 `*-flash-kit.zip`，管理员运行 **`*_BIOS_ONLY.bat`**（现代卡选 `[1]` 甜点版，老卡/无 GOP/MBR 系统选 `[2]` `_DEF` 版），刷完断电清 CMOS 或载入优化默认。
+1. **[Step 1｜刷写 BIOS 与清 CMOS](#step-1-flash)**：在下表核对主板型号与批次（**华南 TF V1/V2/V3 严禁与 V6.0 互刷**），可选用独立工具 **[SnowMod 助手（GUI 安全刷写，Beta）](https://github.com/snow930/SnowMod-X99-Safe-Flasher/releases)** 自动匹配体检，或下载 `*-flash-kit.zip` 管理员运行 **`*_BIOS_ONLY.bat`**（现代卡选 `[1]` 甜点版，老卡/无 GOP/MBR 系统选 `[2]` `_DEF` 版），刷完断电清 CMOS 或载入优化默认。
 2. **[Step 2｜BIOS 超频降压与功耗 / SVID 设置](#step-2-bios-tuning)**：进 **`Intel 平台设置`** 调节 IA/CLR/SA 负压（**确认符号为 `[-]`**），按主板供电能力决定是否放宽 `PL1/PL2`、`长期功耗时间窗口` 或关闭 `SVID`（注：本版默认走安全熔丝 TDP、未默认开启社区 S3 鸡血的功耗欺骗，故初始单烤 FPU 频率更保守，详见下方说明）。
 3. **[Step 3｜Windows 微码安全旁路（E5 v3 必做）](#step-3-windows-microcode)**：管理员运行套件内 **`WIN10_11_MCUPDATE_TOGGLE.bat`** 按 `Y` 启用微软签名旁路并重启（**严禁手动删 DLL**；E5 v4 无需执行）。
 4. **[Step 4｜系统验证与满载 / 轻载稳定性测试](#step-4-stress-test)**：用 `SNOWMOD_DIAG.bat` / HWiNFO / GPU-Z 确认微码旁路、全核睿频、负压与 ReBAR 生效，再做 **Cinebench / AIDA64 FPU 满载 + 日常轻载/待机/睡眠切换** 双向稳态测试。
@@ -1289,7 +1289,9 @@
 2. **选对默认变体**：
    - **`[1]` 甜点默认版**（主镜像，绝大多数用户首选）：默认开启纯 UEFI（关 `CSM`）、原生 ReBAR 与 C2 稳压预设，适合近十年支持 UEFI GOP 且系统盘为 GPT 的主板/显卡组合。
    - **`[2]` 原版默认版（`*_DEF`）**：完整保留全动态鸡血、三路负压与原生 ReBAR 引擎，但保留原厂默认配置（开启 `CSM`、关闭 `Above 4G`/ReBAR），专为**无 UEFI GOP 老卡/矿卡或 Legacy MBR 老系统**安全亮机设计。
-3. **管理员一键刷写**：将 `*-flash-kit.zip` 解压到**纯英文短路径**（如 `D:\X99_BIOS\`），**右键以管理员身份运行 `*_BIOS_ONLY.bat`**（仅刷 8 MB BIOS 区，自动备份当前固件并做 SHA-256 回读校验，不动原厂 IFD/ME/MAC；仅在确需整片更新时使用 `*_FULL.bat`）。
+3. **选择刷写方式（二选一）**：
+   - **方式 A｜[SnowMod 助手（GUI 安全刷写，Beta 推荐尝试）](https://github.com/snow930/SnowMod-X99-Safe-Flasher)**：独立维护的 Windows 桌面工具（[前往 Releases 下载](https://github.com/snow930/SnowMod-X99-Safe-Flasher/releases)），内置「只读体检 → 自动匹配固件与 SHA-256 校验 → 强制双读备份 → 7 项安全护栏 → 回读校验」流水线，并支持可视化菜单预设与开机 Logo 修改（目前处于 `Beta` 测试期，如遇软件 Bug 请在工具仓反馈）。
+   - **方式 B｜离线批处理套件（`*-flash-kit.zip`，稳定备选）**：在下表下载对应主板的 `*-flash-kit.zip` 解压到**纯英文短路径**（如 `D:\X99_BIOS\`），**右键以管理员身份运行 `*_BIOS_ONLY.bat`**（仅刷 8 MB BIOS 区，自动备份当前固件并做 SHA-256 回读校验，不动原厂 IFD/ME/MAC；仅在确需整片更新时使用 `*_FULL.bat`）。
 4. **清 CMOS / 载入默认值**：刷写完成后关机断电扣电池或短接清 CMOS，或开机进 BIOS 执行 **`Load Optimized Defaults`** 并保存重启，清除旧版 NVRAM 变量残留。
 
 <a id="step-2-bios-tuning"></a>
