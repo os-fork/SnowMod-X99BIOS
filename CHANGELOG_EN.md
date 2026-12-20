@@ -8,6 +8,12 @@ Because each motherboard's one-click flash kit (`*-flash-kit.zip`) is updated in
 
 ## 2026-12-20
 
+### 🔧 Fix `Koenao-X99Z-V102` Hidden `PCI Subsystem Settings` (Above 4G Decoding) Submenu
+
+* **Root cause**: In `Koenao-X99Z-V102` (`Setup` module `899407D7-99FE-43D8-9A21-79EC328CAC21`), the `Form 0x2712` (`Advanced`) goto entry targeting `Form 0x272D` (`PCI Subsystem Settings`, containing `Above 4G Decoding @ Setup[0x3A]`) was wrapped in a stock `SUPPRESS_IF (UINT64(1) == UINT64(1))`, preventing `_DEF` stock-default users from manually enabling `Above 4G Decoding` in BIOS Setup.
+* **Fix**: Patched the `SUPPRESS_IF` condition at `0x8FA4` to always-false (`UINT64(1) == UINT64(0)`), rebuilt `X99ZZH_8M.bin` / `X99ZZH.ROM` and `X99ZZH_DEF_8M.bin` / `X99ZZH_DEF.ROM`, synced README/manifest checksums, and verified all builds with `x99_rom_inspect.py verify`, `x99_bios_localize.py verify`, and `UEFIExtract` (0 warnings).
+* **Re-flash advice**: Recommended for `_DEF` users who need manual `Above 4G Decoding` access; optional for sweet-spot users whose native ReBAR is already active.
+
 ### 🆕 Batch Added 7 Unique-`$FID` Motherboards (85 Boards Total) & 12-Request Binary Dedup
 
 * **Deduplication**: Verified all 12 community-supplied stock dumps; excluded 5 duplicates/already-covered entries (`Juxieshi-X99-K9-D3` matches `X9XK9007` SHA-256 byte-for-byte, `Jingyue-X99-TITANIUM-D3-V1.21` `id/81` matches `X99H8816` byte-for-byte and `id/65` holds older builds, `Angxun-X99-DS3-V4.0` matches version/date, `Jingyue-X99M-PLUS-V1.0` already exists with dead link, `Jingsha-X99-D8I` is explicitly covered by `D8I-PLUS`).

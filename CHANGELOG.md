@@ -8,6 +8,12 @@
 
 ## 2026-12-20
 
+### 🔧 修复 `Koenao-X99Z-V102` 高级菜单隐藏 `PCI 子系统设置`（Above 4G Decoding 入口）
+
+* **问题根因**：`Koenao-X99Z-V102`（科脑 / 巨械师 X99Z V102）的 `Setup` 模块（`899407D7-99FE-43D8-9A21-79EC328CAC21`）中，`Form 0x2712`（`高级`）指向 `Form 0x272D`（`PCI 子系统设置`，内含 `大于 4G 地址解码 @ Setup[0x3A]`）的跳转项被原厂 `SUPPRESS_IF (UINT64(1) == UINT64(1))` 隐藏，导致刷写 `_DEF` 原版默认版的玩家无法在 BIOS 菜单中手动开启 `Above 4G Decoding`。
+* **修复内容**：将 `Setup` 解压后 `0x8FA4` 处的隐藏条件改为恒假（`UINT64(1) == UINT64(0)`），同步重打包 `X99ZZH_8M.bin` / `X99ZZH.ROM` 与 `X99ZZH_DEF_8M.bin` / `X99ZZH_DEF.ROM` 并更新校验值；全 4 份镜像均通过 `x99_rom_inspect.py verify`、`x99_bios_localize.py verify` 与 `UEFIExtract` 0 告警终检。
+* **是否需要重刷**：使用 `_DEF` 版且需要手动切换 `Above 4G Decoding` 的玩家建议重刷；使用甜点版且已正常开启原生 ReBAR 的玩家按需升级即可。
+
 ### 🆕 批量新增 7 款独立 `$FID` 主板（全仓扩至 85 款）& 12 款社区需求去重
 
 * **去重结果**：逐包校验 12 款社区提供链接的原厂底包后，确认 5 款重复/已通用直接排除（`Juxieshi-X99-K9-D3` 与仓库 `X9XK9007` SHA-256 逐字节一致、`Jingyue-X99-TITANIUM-D3-V1.21` `id/81` 与仓库 `X99H8816` 逐字节一致且 `id/65` 为旧版、`Angxun-X99-DS3-V4.0` 同版同日、`Jingyue-X99M-PLUS-V1.0` 已收录且旧链 404、`Jingsha-X99-D8I` 已在 `D8I-PLUS` 明确通用）。
