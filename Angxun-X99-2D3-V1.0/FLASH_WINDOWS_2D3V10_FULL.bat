@@ -1,7 +1,7 @@
 @echo off
 setlocal
 set "FLASH_BAT=%~f0"
-title X99-2D3V10 V1.0 (X92D3V10006) - Full 16MB Flash (Stock IFD/ME + Modded BIOS)
+title X99-2D3V10 V1.0 (X92D3002) - Full 16MB Flash (Stock IFD/ME + Modded BIOS)
 fltmc >nul 2>&1
 if errorlevel 1 (
     powershell -NoProfile -Command "Start-Process -FilePath $env:FLASH_BAT -Verb RunAs"
@@ -30,13 +30,13 @@ function Wait-KeyExit {
 }
 
 $BannerLines = @(
-    'X99-2D3V10 V1.0 (X92D3V10006) - 整片刷写魔改版（16MB FD+ME+BIOS）'
-    'X99-2D3V10 V1.0 (X92D3V10006) - Full 16MB Flash (Stock IFD/ME + Modded BIOS)'
-    '刷写镜像 / Image: 2D3V10V10ZH.ROM / 2D3V10V10ZH_DEF.ROM （前 8MB 与官方原厂底包一致，后 8MB 为魔改 BIOS）'
+    'X99-2D3V10 V1.0 (X92D3002) - 整片刷写魔改版（16MB FD+ME+BIOS）'
+    'X99-2D3V10 V1.0 (X92D3002) - Full 16MB Flash (Stock IFD/ME + Modded BIOS)'
+    '刷写镜像 / Image: 2D3V10ZH.ROM / 2D3V10ZH_DEF.ROM （前 8MB 与官方原厂底包一致，后 8MB 为魔改 BIOS）'
 )
 $Variants = @(
-    @{ Key = '1'; Label = '[1] 甜点默认版 / Sweet-spot Defaults (2D3V10V10ZH.ROM)'; Desc = @('默认关闭 CSM、开启 Above 4G/ReBAR 及鸡血/C-State/ASPM 调优（现代 UEFI 显卡推荐）'); Img = '2D3V10V10ZH.ROM' }
-    @{ Key = '2'; Label = '[2] 原版默认版 / Stock Defaults      (2D3V10V10ZH_DEF.ROM)'; Desc = @('保持原厂默认设置（老显卡/无 GOP 兼容防黑屏，保留全部魔改功能与菜单解锁）'); Img = '2D3V10V10ZH_DEF.ROM' }
+    @{ Key = '1'; Label = '[1] 甜点默认版 / Sweet-spot Defaults (2D3V10ZH.ROM)'; Desc = @('默认关闭 CSM、开启 Above 4G/ReBAR 及鸡血/C-State/ASPM 调优（现代 UEFI 显卡推荐）'); Img = '2D3V10ZH.ROM' }
+    @{ Key = '2'; Label = '[2] 原版默认版 / Stock Defaults      (2D3V10ZH_DEF.ROM)'; Desc = @('保持原厂默认设置（老显卡/无 GOP 兼容防黑屏，保留全部魔改功能与菜单解锁）'); Img = '2D3V10ZH_DEF.ROM' }
 )
 $MenuPrompt = '请输入选项编号 [1/2] (其他键退出): '
 $NoticeLines = @(

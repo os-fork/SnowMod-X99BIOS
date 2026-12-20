@@ -1,23 +1,23 @@
 @echo off
 cls
 echo ============================================================
-echo  X99-2D3V10 V1.0 (X92D3V10006)  -  BIOS FLASH (DOS / official FPT)
-echo  Image: 2D3V10V10ZH.ROM / 2D3V10V10ZH_DEF.ROM
+echo  X99-2D3V10 V1.0 (X92D3002)  -  BIOS FLASH (DOS / official FPT)
+echo  Image: 2D3V10ZH.ROM / 2D3V10ZH_DEF.ROM
 echo ============================================================
 
 echo Select Firmware Variant:
-echo   [1] Sweet-spot Defaults (2D3V10V10ZH.ROM) - CSM Off, Above 4G/ReBAR On
-echo   [2] Stock Defaults      (2D3V10V10ZH_DEF.ROM) - Legacy GPU / No-GOP Compatible
+echo   [1] Sweet-spot Defaults (2D3V10ZH.ROM) - CSM Off, Above 4G/ReBAR On
+echo   [2] Stock Defaults      (2D3V10ZH_DEF.ROM) - Legacy GPU / No-GOP Compatible
 echo.
 choice /C:12
 if errorlevel 2 goto sel_2
 if errorlevel 1 goto sel_1
 goto end
 :sel_1
-set TARGET_IMG=2D3V10V10ZH.ROM
+set TARGET_IMG=2D3V10ZH.ROM
 goto sel_done
 :sel_2
-set TARGET_IMG=2D3V10V10ZH_DEF.ROM
+set TARGET_IMG=2D3V10ZH_DEF.ROM
 :sel_done
 if not exist %TARGET_IMG% goto img_missing
 echo Selected image: %TARGET_IMG%

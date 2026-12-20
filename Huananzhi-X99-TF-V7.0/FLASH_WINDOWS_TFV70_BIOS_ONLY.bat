@@ -32,15 +32,13 @@ function Wait-KeyExit {
 $BannerLines = @(
     '华南金牌 X99-TF V7.0 - 刷写魔改 8MB BIOS 区（推荐）'
     'HUANANZHI X99-TF V7.0 (ME 9.1.40 / PCHSTRP0=0020D483) (HN368206) - Flash Modded BIOS Region 8MB'
-    '镜像 Image: TFV70ZH_8M.bin / TFV70ZH_DEF_8M.bin / TFV70EN_8M.bin / TFV70EN_DEF_8M.bin'
+    '镜像 Image: TFV70ZH_8M.bin / TFV70ZH_DEF_8M.bin'
 )
 $Variants = @(
     @{ Key = '1'; Label = '[1] 双语甜点版 / Bilingual Sweet-spot (TFV70ZH_8M.bin)'; Desc = @('中英对照字库 + 默认关闭 CSM、开启 Above 4G/ReBAR 与 S3/C-State/ASPM 调优（推荐）'); Img = 'TFV70ZH_8M.bin' }
     @{ Key = '2'; Label = '[2] 双语原版默认 / Bilingual Stock DEF (TFV70ZH_DEF_8M.bin)'; Desc = @('中英对照字库 + 保持原厂默认设置（老显卡/无 GOP 兼容防黑屏）'); Img = 'TFV70ZH_DEF_8M.bin' }
-    @{ Key = '3'; Label = '[3] 纯英文甜点版 / English Sweet-spot (TFV70EN_8M.bin)'; Desc = @('Pure English UI + CSM Off, Above 4G/ReBAR On, S3/C-State/ASPM tuned'); Img = 'TFV70EN_8M.bin' }
-    @{ Key = '4'; Label = '[4] 纯英文原版默认 / English Stock DEF (TFV70EN_DEF_8M.bin)'; Desc = @('Pure English UI + Stock defaults (CSM On, safe for legacy/no-GOP GPU)'); Img = 'TFV70EN_DEF_8M.bin' }
 )
-$MenuPrompt = '请输入选项编号 [1/2/3/4] (其他键退出): '
+$MenuPrompt = '请输入选项编号 [1/2] (其他键退出): '
 $NoticeLines = @(
     '[重要兼容性提示 / Compatibility Notice]'
     '  1. 本固件基于 华南金牌 X99-TF V7.0 原厂底包 (HN368206, 2026-09-11) 定制'

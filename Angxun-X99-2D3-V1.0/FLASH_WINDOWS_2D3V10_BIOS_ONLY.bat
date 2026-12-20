@@ -1,7 +1,7 @@
 @echo off
 setlocal
 set "FLASH_BAT=%~f0"
-title X99-2D3V10 V1.0 (X92D3V10006) - Flash Modded BIOS Region (8MB Only)
+title X99-2D3V10 V1.0 (X92D3002) - Flash Modded BIOS Region (8MB Only)
 fltmc >nul 2>&1
 if errorlevel 1 (
     powershell -NoProfile -Command "Start-Process -FilePath $env:FLASH_BAT -Verb RunAs"
@@ -30,18 +30,18 @@ function Wait-KeyExit {
 }
 
 $BannerLines = @(
-    'X99-2D3V10 V1.0 (X92D3V10006) - 刷写魔改版 8MB BIOS 区（推荐方式）'
-    'X99-2D3V10 V1.0 (X92D3V10006) - Flash Modded BIOS Region (8MB Only)'
-    '刷写镜像 / Image: 2D3V10V10ZH_8M.bin / 2D3V10V10ZH_DEF_8M.bin （仅 BIOS 区，保留原厂 IFD / ME）'
+    'X99-2D3V10 V1.0 (X92D3002) - 刷写魔改版 8MB BIOS 区（推荐方式）'
+    'X99-2D3V10 V1.0 (X92D3002) - Flash Modded BIOS Region (8MB Only)'
+    '刷写镜像 / Image: 2D3V10ZH_8M.bin / 2D3V10ZH_DEF_8M.bin （仅 BIOS 区，保留原厂 IFD / ME）'
 )
 $Variants = @(
-    @{ Key = '1'; Label = '[1] 甜点默认版 / Sweet-spot Defaults (2D3V10V10ZH_8M.bin)'; Desc = @('默认关闭 CSM、开启 Above 4G/ReBAR 及鸡血/C-State/ASPM 调优（现代 UEFI 显卡推荐）'); Img = '2D3V10V10ZH_8M.bin' }
-    @{ Key = '2'; Label = '[2] 原版默认版 / Stock Defaults      (2D3V10V10ZH_DEF_8M.bin)'; Desc = @('保持原厂默认设置（老显卡/无 GOP 兼容防黑屏，保留全部魔改功能与菜单解锁）'); Img = '2D3V10V10ZH_DEF_8M.bin' }
+    @{ Key = '1'; Label = '[1] 甜点默认版 / Sweet-spot Defaults (2D3V10ZH_8M.bin)'; Desc = @('默认关闭 CSM、开启 Above 4G/ReBAR 及鸡血/C-State/ASPM 调优（现代 UEFI 显卡推荐）'); Img = '2D3V10ZH_8M.bin' }
+    @{ Key = '2'; Label = '[2] 原版默认版 / Stock Defaults      (2D3V10ZH_DEF_8M.bin)'; Desc = @('保持原厂默认设置（老显卡/无 GOP 兼容防黑屏，保留全部魔改功能与菜单解锁）'); Img = '2D3V10ZH_DEF_8M.bin' }
 )
 $MenuPrompt = '请输入选项编号 [1/2] (其他键退出): '
 $NoticeLines = @(
     '说明 / Note: 本脚本仅覆盖 8MB BIOS 区域，完全不动主板原厂 IFD 与 ME。'
-    '如需回退到官方原厂底包，可使用 bak\X92D3V10006.bin 或刷写前自动备份文件恢复。'
+    '如需回退到官方原厂底包，可使用 bak\X92D3002.bin 或刷写前自动备份文件恢复。'
     ''
     '[警告 / WARNING] 刷写期间切勿断电或重启，建议接入稳定电源/UPS！'
 )
