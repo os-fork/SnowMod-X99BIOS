@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-19T16:31:11.093Z",
+  "generatedAt": "2026-12-20T07:00:11.871Z",
   "source": "snow930/SnowMod-X99BIOS common/boards.json + GitHub Releases asset digests",
-  "boardCount": 76,
+  "boardCount": 78,
   "boards": [
     {
       "id": "Aigo-X99-D3MAX",
@@ -2350,6 +2350,47 @@
       ]
     },
     {
+      "id": "Jingyue-X99M-PLUS-D3-ARGB",
+      "name": "Jingyue-X99M-PLUS-D3-ARGB",
+      "fid": "X9MP2016",
+      "status": "untested",
+      "sockets": 1,
+      "expectedMemory": "DDR3",
+      "expectedProductRegex": "X99M-PLUS D3|X99M",
+      "sharedFidSiblings": [],
+      "pcbCheckNote": "",
+      "variants": [
+        {
+          "name": "JYMPD3AZH_8M.bin",
+          "role": "bios_8m_primary",
+          "size": 8388608,
+          "sha256": "735d7bf773fdf7c6d4319b21adfcc1c37e3d2b4b0df3aa30f9d2095dd4553f76",
+          "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/JYMPD3A/JYMPD3AZH_8M.bin"
+        },
+        {
+          "name": "JYMPD3AZH_DEF_8M.bin",
+          "role": "bios_8m_default",
+          "size": 8388608,
+          "sha256": "8d5a1e6e20a47fcfe2c9293ecd0ffd5bd9ec0e7d6c7c967e15e4ff2390ca2b8a",
+          "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/JYMPD3A/JYMPD3AZH_DEF_8M.bin"
+        },
+        {
+          "name": "JYMPD3AZH.ROM",
+          "role": "full_rom",
+          "size": 16777216,
+          "sha256": "6d1ac6724b86ae94136072ce108ff17b61427c4a384931d5e6685281bfa11bdd",
+          "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/JYMPD3A/JYMPD3AZH.ROM"
+        },
+        {
+          "name": "JYMPD3AZH_DEF.ROM",
+          "role": "full_rom",
+          "size": 16777216,
+          "sha256": "3ffb934b1ae614070bfd780fcb27bed510b942d38cac9da412f40bed34cd4cfb",
+          "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/JYMPD3A/JYMPD3AZH_DEF.ROM"
+        }
+      ]
+    },
+    {
       "id": "Jingyue-X99M-PLUS-D4-V4.1",
       "name": "Jingyue-X99M-PLUS-D4-V4.1",
       "fid": "X9MP2009",
@@ -2896,6 +2937,47 @@
           "size": 16777216,
           "sha256": "637672709192ed50feead81c752ebc23a0345f124769d8615e6fe7d7ce5545a1",
           "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-D4M4-V1.13/D4M4ZH_DEF.ROM"
+        }
+      ]
+    },
+    {
+      "id": "Koenao-X99Z-V102",
+      "name": "Koenao-X99Z-V102",
+      "fid": "C612RD23",
+      "status": "untested",
+      "sockets": 1,
+      "expectedMemory": "ANY",
+      "expectedProductRegex": "X99Z|C612RD2",
+      "sharedFidSiblings": [],
+      "pcbCheckNote": "请核对主板为 科脑 / 巨械师 MACHINIST X99Z V102（$FID=C612RD23，SMBIOS=MACHINIST X99Z V102 / C612RD24，2020-11-02，非 C612 8 系桥 ME 9.1.37.1002，NCT5532D，16MB SPI）；严禁与 X99-S680、X99-K9 或其他科脑/巨械师型号混刷！",
+      "variants": [
+        {
+          "name": "X99ZZH_8M.bin",
+          "role": "bios_8m_primary",
+          "size": 8388608,
+          "sha256": "654bbfdcbc20c5b700e0ea368ca1f66935d9b26874239be185af8c3283cec3f6",
+          "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99Z-V102/X99ZZH_8M.bin"
+        },
+        {
+          "name": "X99ZZH_DEF_8M.bin",
+          "role": "bios_8m_default",
+          "size": 8388608,
+          "sha256": "c43c9ef3ec3ca01d0494f3193c2961f85a871e745dbb392c1cb86ae0c0f12fad",
+          "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99Z-V102/X99ZZH_DEF_8M.bin"
+        },
+        {
+          "name": "X99ZZH.ROM",
+          "role": "full_rom",
+          "size": 16777216,
+          "sha256": "8b0656bf6eab93bad47716d1ab1f35e3a50b2f123f03f6baec9ad33e71986cdc",
+          "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99Z-V102/X99ZZH.ROM"
+        },
+        {
+          "name": "X99ZZH_DEF.ROM",
+          "role": "full_rom",
+          "size": 16777216,
+          "sha256": "496438bb902140c4d9ff3f9657dd220aa5af7ae467417d4216f4097c768d1e3f",
+          "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99Z-V102/X99ZZH_DEF.ROM"
         }
       ]
     },
