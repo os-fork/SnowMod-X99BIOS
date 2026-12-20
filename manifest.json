@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-20T16:28:16.550Z",
+  "generatedAt": "2026-12-20T17:18:47.000Z",
   "source": "snow930/SnowMod-X99BIOS common/boards.json + GitHub Releases asset digests",
-  "boardCount": 85,
+  "boardCount": 86,
   "boards": [
     {
       "id": "Aigo-X99-D3MAX",
@@ -2046,6 +2046,47 @@
           "size": 16777216,
           "sha256": "5a3cad48ae6c82473f390149e7be5a5fc13b20454659f0273b5b10a3b527298e",
           "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-9D3/J9D3ZH_DEF.ROM"
+        }
+      ]
+    },
+    {
+      "id": "Jingyue-X99-GAMING9",
+      "name": "Jingyue-X99-GAMING9",
+      "fid": "X9GM9001",
+      "status": "untested",
+      "sockets": 1,
+      "expectedMemory": "DDR3/DDR4",
+      "expectedProductRegex": "X99-GAMING9|X9GM9",
+      "sharedFidSiblings": [],
+      "pcbCheckNote": "请核对 PCB 丝印为精粤 X99 GAMING9 大板（V2.0，2*DDR4+4*DDR3 混插，$FID=X9GM9001，2023-02-10，正统 C612 / SPS 3.1.3.72，NCT5532D，16MB SPI）；严禁与精粤 X99M/9D3/8D3/8D4/TITANIUM/X99I-SERVER 等混刷！",
+      "variants": [
+        {
+          "name": "GM9ZH_8M.bin",
+          "role": "bios_8m_primary",
+          "size": 8388608,
+          "sha256": "13e46b596a5f2fafe69d306fc767e0e66575c0fe967715e7ec1c7bb39637ba42",
+          "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-GAMING9/GM9ZH_8M.bin"
+        },
+        {
+          "name": "GM9ZH_DEF_8M.bin",
+          "role": "bios_8m_default",
+          "size": 8388608,
+          "sha256": "63e47c7e5440e659d1abb2fccf9c9b7823f66d62158df628028af997e1e3ad68",
+          "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-GAMING9/GM9ZH_DEF_8M.bin"
+        },
+        {
+          "name": "GM9ZH.ROM",
+          "role": "full_rom",
+          "size": 16777216,
+          "sha256": "71253b0d53120062f675b583af3f51a25ce9187de7bf9fc299df03888f102647",
+          "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-GAMING9/GM9ZH.ROM"
+        },
+        {
+          "name": "GM9ZH_DEF.ROM",
+          "role": "full_rom_default",
+          "size": 16777216,
+          "sha256": "3496498468384ed7a2c49d712abc42efebd731f6783b3e8c1fd711cbe848b72f",
+          "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-GAMING9/GM9ZH_DEF.ROM"
         }
       ]
     },

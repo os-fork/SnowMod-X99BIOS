@@ -144,3 +144,4 @@ jobs:
           package_and_upload "Jingyue-X99I-SERVER" "Jingyue-X99I-SERVER" "Jingyue-X99I-SERVER-flash-kit.zip"
           package_and_upload "Jingyue-X99M-D-D3" "Jingyue-X99M-D-D3" "Jingyue-X99M-D-D3-flash-kit.zip"
           package_and_upload "Angxun-X99-XD4-V2.12" "Angxun-X99-XD4-V2.12" "Angxun-X99-XD4-V2.12-flash-kit.zip"
+          package_and_upload "X99-GAMING9" "Jingyue-X99-GAMING9" "Jingyue-X99-GAMING9-flash-kit.zip"

@@ -6,6 +6,14 @@ Because each motherboard's one-click flash kit (`*-flash-kit.zip`) is updated in
 
 ---
 
+## 2026-12-21
+
+### 🆕 Added `Jingyue-X99-GAMING9` (86 Boards Total)
+
+* **Stock baseline**: Built from the clean factory restore image `JGINYUE_X99M.bin` inside JGINYUE's official `2024-06-22` archive (`id/64`; the two older links are 404). Unique `$FID = X9GM9001` (`2023-02-10`), genuine **C612** (`PCHSTRP0=0x41209783`, `SPS 3.1.3.72`), `NCT5532D`, ATX `V2.0` (`DDR3/DDR4`), `Setup=0x7D` / `IntelSetup=0x17CB`.
+* **Key mods (`SnowMod-GM9-v5.1`)**: Removed `0x306F2:0x3D` while preserving E5 v4 `0x406F1:0xB000038`, `MPDT`, and `FIT`; injected `A134C001 v5.1` (`Gm9A134Dig`) + 3-site `PpmInitialize` (`sigB`) + `A134S3Pei`; stock `PciBus` (`0x7F79`) matches `MR9D-PLUS-V2.1` byte-for-byte (no native ReBAR), so transplanted `F8D-V2.0` native `PciBus` bound to `Above 4G` offset `0x48`; unlocked 2 hidden `Platform` IFR checks; synced 4-way sweet-spot defaults (`FV[0]` + LZMA `9221315B` + `$SPF` + `IFR`, including inverted `Overclocking Lock = Disabled` at `0x13DC=1`, plus `_DEF` companion); 3-layer branding (`AMITSE` pre-`.rsrc` banners, `SnowModBrandDxe`, `SnowModGopLogoDxe`) + `SimSun 16px` bilingual localization (915 glyphs, 0 missing, 0 blacklist hits). All 4 images passed `x99_bios_localize`, `x99_rom_inspect`, and `UEFIExtract` (0 warnings).
+* **Status**: `⚠️ Untested` ([details](Jingyue-X99-GAMING9/README_EN.md)).
+
 ## 2026-12-20
 
 ### 🔧 Fix `Koenao-X99Z-V102` Hidden `PCI Subsystem Settings` (Above 4G Decoding) Submenu

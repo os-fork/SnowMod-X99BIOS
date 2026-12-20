@@ -6,6 +6,14 @@
 
 ---
 
+## 2026-12-21
+
+### 🆕 新增 `Jingyue-X99-GAMING9`（全仓扩至 86 款）
+
+* **底包与硬件基线**：基于精粤官网 `2024-06-22` 包内干净原厂还原镜像 `JGINYUE_X99M.bin`（`id/64`，另两个旧链接已 404），独立 `$FID = X9GM9001`（`2023-02-10`），正统 **C612**（`PCHSTRP0=0x41209783`，`SPS 3.1.3.72`），`NCT5532D`，`DDR3/DDR4` 混插大板 `V2.0`，`Setup=0x7D` / `IntelSetup=0x17CB`。
+* **核心魔改（`SnowMod-GM9-v5.1`）**：精准移除 `0x306F2:0x3D` 并保留 E5 v4 `0x406F1:0xB000038` 与 `MPDT`/`FIT`；注入 `A134C001 v5.1`（`Gm9A134Dig`）+ `PpmInitialize` 三点防覆写（`sigB`）+ `A134S3Pei`；原厂 `PciBus`（`0x7F79`）与 `MR9D-PLUS-V2.1` 逐字节一致（非原生 ReBAR），已同源移植 `F8D-V2.0` 原生 `PciBus` 并绑定 `Above 4G` 偏移 `0x48`；解锁 `Platform` 隐藏菜单（2 处）；四重默认存储（`FV[0]` + `9221315B` LZMA + `$SPF` + `IFR`）同步甜点默认（`Overclocking Lock = Disabled` 反向逻辑 `0x13DC=1`，同步产出 `_DEF` 伴随版）；三层品牌印记（`AMITSE` `.rsrc` 前双横幅、`SnowModBrandDxe`、`SnowModGopLogoDxe`）+ `SimSun 16px` 0 缺字双语汉化（915 字模，0 黑名单），全部通过 `x99_bios_localize`、`x99_rom_inspect` 与 `UEFIExtract` 0 告警终检。
+* **验证状态**：`⚠️ 未实机测试`（[详情](Jingyue-X99-GAMING9/README.md)）。
+
 ## 2026-12-20
 
 ### 🔧 修复 `Koenao-X99Z-V102` 高级菜单隐藏 `PCI 子系统设置`（Above 4G Decoding 入口）
