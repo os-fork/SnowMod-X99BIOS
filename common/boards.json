@@ -4026,9 +4026,9 @@
         ]
       },
       "rebar": {
-        "strategy": "native_stock_pcibus",
+        "strategy": "native_transplanted_pcibus",
         "has_rebar_dxe": false,
-        "pcibus_modified": false
+        "pcibus_modified": true
       },
       "microcode": {
         "strategy": "remove_0x306F2_keep_v4_mpdt",
@@ -7001,9 +7001,9 @@
         ]
       },
       "rebar": {
-        "strategy": "native_stock_pcibus",
+        "strategy": "native_transplanted_pcibus",
         "has_rebar_dxe": false,
-        "pcibus_modified": false
+        "pcibus_modified": true
       },
       "microcode": {
         "strategy": "remove_0x306F2_keep_v4_mpdt",

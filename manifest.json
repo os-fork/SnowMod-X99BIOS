@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-20T08:17:00.904Z",
+  "generatedAt": "2026-12-20T16:28:16.550Z",
   "source": "snow930/SnowMod-X99BIOS common/boards.json + GitHub Releases asset digests",
   "boardCount": 85,
   "boards": [
@@ -1199,28 +1199,28 @@
           "name": "CH8ZH_8M.bin",
           "role": "bios_8m_primary",
           "size": 8388608,
-          "sha256": "6b7796c608f07fa32968c6c79998e64018fff48462fe85d6840c6d56355581ae",
+          "sha256": "915813404e4993515bbf580877c49d224c0c8f96ec8fcfcdd2dc52ad46d3272d",
           "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-CH8-V3.0/CH8ZH_8M.bin"
         },
         {
           "name": "CH8ZH_DEF_8M.bin",
           "role": "bios_8m_default",
           "size": 8388608,
-          "sha256": "12066d6c5f59eea2aa39ed602e67e3981599d52b897cceae33d689e99cfeb682",
+          "sha256": "a998c6a6681ac20d58b71c2a85b4c39e8d5a4053ff5eac5755ecd2c3c954bbf0",
           "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-CH8-V3.0/CH8ZH_DEF_8M.bin"
         },
         {
           "name": "CH8ZH.ROM",
           "role": "full_rom",
           "size": 16777216,
-          "sha256": "a30966ead562a33fce073d3bedd97b93bd4686cfd6a78881d4e1109b5791ab7f",
+          "sha256": "1eb2ec8f205b57e37955c271a8be12acdb4c70b90e7cdb701becd3c7741fe20f",
           "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-CH8-V3.0/CH8ZH.ROM"
         },
         {
           "name": "CH8ZH_DEF.ROM",
           "role": "full_rom",
           "size": 16777216,
-          "sha256": "024bc9b33dfab16a236241216363a87dd328066fbc546269acd1726fe03ffd8b",
+          "sha256": "9a8fcac0b0e6d6c1e109cf2736ec635b2a625381f5edab59a366f08ff606554a",
           "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-CH8-V3.0/CH8ZH_DEF.ROM"
         }
       ]
@@ -2108,28 +2108,28 @@
           "name": "TID3ZH_8M.bin",
           "role": "bios_8m_primary",
           "size": 8388608,
-          "sha256": "383d15beb840a25b5ce47dff1d53b9006776dcdbd6453e9501ca56ed0d7a1667",
+          "sha256": "558747b3bfcbae7d2b2d931f86bee200480680f0f8e24cb4af08c7dad0d56db0",
           "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-TITANIUM-D3-V1.21/TID3ZH_8M.bin"
         },
         {
           "name": "TID3ZH_DEF_8M.bin",
           "role": "bios_8m_default",
           "size": 8388608,
-          "sha256": "6fa3e16cfe5fcb150caab29ff476ac1330873f2c7e2aeddac3bfbc2487e82cac",
+          "sha256": "7ca33d67de77428faef6c8b4125d7ac9e2303fec55aba183a6643a38568a60ae",
           "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-TITANIUM-D3-V1.21/TID3ZH_DEF_8M.bin"
         },
         {
           "name": "TID3ZH.ROM",
           "role": "full_rom",
           "size": 16777216,
-          "sha256": "8ca32403cd0f4d12d676e545470a747623dde4c684129af976cf187b7e5c57b3",
+          "sha256": "87b5e7005f68d9a261d6ce379a48eb869e1cafff7e6b9757e210e8e6fb3b2291",
           "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-TITANIUM-D3-V1.21/TID3ZH.ROM"
         },
         {
           "name": "TID3ZH_DEF.ROM",
           "role": "full_rom",
           "size": 16777216,
-          "sha256": "eff9e20b78619efdca10cd1111836e09959d00742fc53b7e3066ecd12cc226e5",
+          "sha256": "d01c702c326e99b8a8367aa94bb4ee7c68d9799b4f98442da9d49b1b98b57376",
           "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-TITANIUM-D3-V1.21/TID3ZH_DEF.ROM"
         }
       ]
