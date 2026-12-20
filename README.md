@@ -55,8 +55,10 @@
 
 ### 📢 最近更新
 
-> 以下仅保留 2026-12-19 的最近更新，完整历史见 [CHANGELOG.md](CHANGELOG.md)。
+> 以下仅保留最近更新（2026-12-19 ~ 2026-12-20），完整历史见 [CHANGELOG.md](CHANGELOG.md)。
 
+* **2026-12-20（新增 `Koenao-X99Z-V102` + Discussions #58/#59/#62 核验与去重）**：基于 [Discussion #58](https://github.com/snow930/SnowMod-X99BIOS/discussions/58) 上传底包新增 **[科脑 / 巨械师 X99Z V102](Koenao-X99Z-V102/README.md)**（`$FID = C612RD23`，`ME 9.1.37.1002`，移植 `HSGM-X99-S680` 原生 ReBAR，`SnowMod v5.1` + `A134S3Pei` + `SnowModGopLogoDxe`），全仓扩至 **78 款**；核验 **[Discussion #59](https://github.com/snow930/SnowMod-X99BIOS/discussions/59)（精粤 `X99M PRO D3`）** 原厂底包与 [`Jingyue-X99M-PLUS-D4-V4.1`](Jingyue-X99M-PLUS-D4-V4.1/README.md) **100% 逐字节相同**（MD5 `1F7E630B4FFB5C9D8C18561857261495`）；核验 **[Discussion #62](https://github.com/snow930/SnowMod-X99BIOS/discussions/62)（巨械师 `X99-K9 D4 V5.1` `X9XK9007`）** 与 [`Juxieshi-X99-K9-D3`](Juxieshi-X99-K9-D3/README.md) 310 个 FFS 模块中有 **309 个逐字节相同**（仅 `DAF4BF89` SMBIOS 型号不同），已同步说明。
+* **2026-12-20（社区实测同步：精粤 X99 TITANIUM D4 大板 V1.01 / V1.21）**：[精粤 X99 TITANIUM D4 大板 V1.21](Jingyue-X99-TITANIUM-D4-V1.21/README.md) 晋级 `✅ 社区已实测`（GitHub 玩家 [Zhyupe2468](https://github.com/snow930/SnowMod-X99BIOS/discussions/61) 实测打卡：V1.01 原厂板通刷成功，确认与 V1.21 同 `$FID = X99H8816` 且 ME 校验完全一致；`E5 2690 v3` + DDR4 12G（8+4）+ GT 720/P106-100，甜点默认版点亮，动态全核 3.5GHz，IA `-60 mV` / CLR `-50 mV` / SA `-30 mV` 稳定运行；`Above 4G` 已开启，混插内存建议保持 CR 2T）；本次仅更新验证状态，不涉及 BIOS 镜像改动，已刷机用户无需重刷。
 * **2026-12-19（社区实测同步：华南金牌 X99-8M-T V1.3）**：[华南金牌 X99-8M-T V1.3](Huananzhi-X99-8M-T-V1.3/README.md) 晋级 `✅ 社区已实测`（GitHub 玩家 [qianyexiuci](https://github.com/snow930/SnowMod-X99BIOS/discussions/65) 实测打卡：`E5 2666 V3` + 威刚 DDR3 2133MHz 8G×2（运行 1866MHz）+ AMD RX570 4G，Win10 22H2 UEFI，甜点默认版点亮，全核睿频，GPU-Z Resizable BAR 已启用）；本次仅更新验证状态，不涉及 BIOS 镜像改动，已刷机用户无需重刷。
 * **2026-12-19（28 款主板默认 Core / CLR / SA 偏移符号统一为 `[-]`，23 款安全主板注入 `SnowModGopLogoDxe`）**：将 28 款主板 `Core / CLR / SA` 三路电压偏移的 `偏移符号` 默认值统一设为 `[-]`（负号），免去进 BIOS 手动改选。涉及：`Aigo-X99L-D3`、`Angxun-X99-2D3`、`Angxun-X99-DD31-V1.1`、`Angxun-X99-DD41-V1.0`、`Angxun-X99-P8D3`、`Angxun-X99-XD3`、`Angxun-X99-XD4`、`HSGM-X99-PF7`、`HSGM-X99-YF3`、`Huananzhi-X99-8M-T-V1.3`、`Huananzhi-X99-AD3`、`Huananzhi-X99-BD3`、`Huananzhi-X99-F8D-PLUS-V1.3`、`Huananzhi-X99-F8D-V2.0`、`Huananzhi-X99-QD4`、`Jingsha-X99-D8I-PLUS`、`Jingyue-X99-8D3-2.5G`、`Jingyue-X99-TI-D3-PLUS-TI-D4-PLUS`、`Jingyue-X99-TITANIUM-D4-V1.21`、`Jingyue-X99M-GAMING-D3-ARGB`、`Jingyue-X99M-PLUS-D3-V4.0`、`Jingyue-X99M-PLUS-D3-V4.1`、`Jingyue-X99M-PLUS-D4-V5.X`、`Koenao-X99-EV3`、`Koenao-X99-EV3-V1.23`、`Koenao-X99-EV3-V2.0`、`Koenao-X99D4M4`、`Koenao-ZX-X99D3-V1.5`。同时为 23 款安全主板注入 `SnowModGopLogoDxe`（`5A90D302`）高分自适应开机 Logo 驱动，相关镜像重建并同步 README 校验值。
 * **2026-12-19（16 块受损主板 `AMITSE` 字符串恢复，14 款安全主板注入 `SnowModGopLogoDxe`，校验器加固）**：恢复 16 款主板被截断的 `AMITSE` `en-US` 字符串包（补齐 `Enabled` / `Disabled` / `Yes` / `No` 等核心字符串），相关镜像重建并同步 README 校验值。涉及：`Aigo-X99L-D3`、`Angxun-X99-DS3-V4.0`、`Angxun-X99-DS4-V1.6`、`HSGM-X99-S680`、`Huananzhi-X99-4MT-PLUS-V1.0`、`Huananzhi-X99-8M-T-V1.3`、`Huananzhi-X99-F8D-PLUS-V1.2`、`Huananzhi-X99-T8D-V2.4`、`Huananzhi-X99-TF-V1.0`、`Jingyue-X99M-PLUS-D3-V5.1`、`Jingyue-X99M-PLUS-V1.0`、`Juxieshi-X99-K9-D3`、`Koenao-ZX-X99D3-V1.2`、`Koenao-ZX-X99D3-V1.5`、`Koenao-ZX-X99D3T-V1.01`、`Yingjie-ZX-X99D3M-V2.1`。为 14 款安全主板注入 `SnowModGopLogoDxe`（`5A90D302`）高分自适应开机 Logo 驱动；`tools/inject_goplogo.py` 同时支持原位 `PAD` 替换冲突的 `B62EFBBB` OEM Badging 提供者，并优先在含 `AMITSE` 的 FV 注入。`tools/x99_bios_localize.py` 新增 `AMITSE` `en-US` 字符串包完整性校验（条目数 ≥100 且 `Enabled` / `Disabled` / `Yes` / `No` 核心字符串齐全）。
@@ -79,7 +81,7 @@
 
 ---
 
-### 📋 支持主板一览（共 11 品牌 / 76 款主板）
+### 📋 支持主板一览（共 11 品牌 / 78 款主板）
 
 #### 华南金牌 (Huananzhi)（19）
 
@@ -265,7 +267,7 @@
   </thead>
   <tbody>
     <tr>
-      <td><a href="Jingyue-X99M-PLUS-D4-V4.1/README.md"><strong>X99M-PLUS D4 V4.1</strong>（<code>X9MP2009</code> · 同源移植 ReBAR）</a></td>
+      <td><a href="Jingyue-X99M-PLUS-D4-V4.1/README.md"><strong>X99M-PLUS D4 V4.1</strong>（<code>X9MP2009</code> · 同源移植 ReBAR · 兼容 <code>X99M PRO D3</code>）</a></td>
       <td>原生（免工具）</td>
       <td>⚠️ 未实机测试</td>
       <td><a href="https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99M-PLUS-D4-V4.1/X99M-PLUS-D4-V4.1-flash-kit.zip">刷写套件</a></td>
@@ -307,9 +309,9 @@
       <td><a href="https://snow930.github.io/boards/jingyue-x99-ti-d3-plus-ti-d4-plus/#checkin">打卡反馈</a></td>
     </tr>
     <tr>
-      <td><a href="Jingyue-X99-TITANIUM-D4-V1.21/README.md"><strong>X99 TITANIUM D4 大板 V1.21</strong>（<code>X99H8816</code> · 2023-12-06 原生 ReBAR 底包）</a></td>
+      <td><a href="Jingyue-X99-TITANIUM-D4-V1.21/README.md"><strong>X99 TITANIUM D4 大板 V1.21 / V1.01</strong>（<code>X99H8816</code> · 2023-12-06 原生 ReBAR 底包）</a></td>
       <td>原生（免工具）</td>
-      <td>⚠️ 未实机测试</td>
+      <td>✅ 社区已实测</td>
       <td><a href="https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-TITANIUM-D4-V1.21/X99-TITANIUM-D4-V1.21-flash-kit.zip">刷写套件</a></td>
       <td><a href="https://snow930.github.io/boards/jingyue-x99-titanium-d4-v1-21/#checkin">打卡反馈</a></td>
     </tr>
@@ -486,7 +488,7 @@
   </tbody>
 </table>
 
-#### 科脑 (KOENAO)（10）
+#### 科脑 (KOENAO)（11）
 
 <table>
   <thead>
@@ -568,6 +570,13 @@
       <td>⚠️ 未实机测试</td>
       <td><a href="https://github.com/snow930/SnowMod-X99BIOS/releases/download/ZXD3V12/Koenao-ZX-X99D3-V1.2-flash-kit.zip">刷写套件</a></td>
       <td><a href="https://snow930.github.io/boards/koenao-zx-x99d3-v1-2/#checkin">打卡反馈</a></td>
+    </tr>
+    <tr>
+      <td><a href="Koenao-X99Z-V102/README.md"><strong>X99Z V102</strong>（<code>C612RD23</code> · 科脑/巨械师 <code>MACHINIST</code> · <code>ME 9.1.37</code> · 移植原生 ReBAR）</a></td>
+      <td>原生（免工具）</td>
+      <td>⚠️ 未实机测试</td>
+      <td><a href="https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99Z-V102/Koenao-X99Z-V102-flash-kit.zip">刷写套件</a></td>
+      <td><a href="https://github.com/snow930/SnowMod-X99BIOS/discussions/58">打卡反馈</a></td>
     </tr>
   </tbody>
 </table>
@@ -727,7 +736,7 @@
       <td><a href="https://snow930.github.io/boards/juxieshi-f-x9d-d4/#checkin">打卡反馈</a></td>
     </tr>
     <tr>
-      <td><a href="Juxieshi-X99-K9-D3/README.md"><strong>X99-K9-D3 V1.0</strong>（<code>X9XK9007</code> · DDR3 · C612 服务器南桥）</a></td>
+      <td><a href="Juxieshi-X99-K9-D3/README.md"><strong>X99-K9-D3 V1.0</strong>（<code>X9XK9007</code> · C612 · 同源兼容 K9 D4 V5.1）</a></td>
       <td>原生（免工具）</td>
       <td>⚠️ 未实机测试</td>
       <td><a href="https://github.com/snow930/SnowMod-X99BIOS/releases/download/JXK9D3/Juxieshi-X99-K9-D3-flash-kit.zip">刷写套件</a></td>

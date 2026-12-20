@@ -1,6 +1,6 @@
 # 精粤 JGINYUE X99 TITANIUM D4 大板 V1.21（定制版 BIOS）
 
-> **适用主板**：精粤 JGINYUE X99 TITANIUM D4 大板 V1.21（单路 LGA2011-3 DDR4，桌面 8 系芯片组 ME，`$FID = X99H8816`，`2023-12-06` 原厂还原底包，16 MB SPI Flash） ｜ **验证状态**：⚠️ 暂未实机测试
+> **适用主板**：精粤 JGINYUE X99 TITANIUM D4 大板 V1.21 / V1.01（单路 LGA2011-3 DDR4，桌面 8 系芯片组 ME，`$FID = X99H8816`，`2023-12-06` 原厂还原底包，16 MB SPI Flash） ｜ **验证状态**：✅ 社区已实测（GitHub 玩家 [Zhyupe2468](https://github.com/snow930/SnowMod-X99BIOS/discussions/61) 实测打卡：V1.01 原厂板通刷成功，ME 与 `$FID` 完全一致；`E5 2690 v3` + DDR4 12G（8+4）+ GT 720/P106-100，甜点默认版点亮，动态全核 3.5GHz，IA `-60 mV` / CLR `-50 mV` / SA `-30 mV` 稳定运行；`Above 4G` 已开启，混插内存建议保持 CR 2T）
 > **快速入口**：[📥 下载一键刷写套件](https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-TITANIUM-D4-V1.21/X99-TITANIUM-D4-V1.21-flash-kit.zip) ｜ [English](README_EN.md)
 
 基于精粤官网 **X99 TITANIUM D4 大板 V1.21** 套件（`2024-05-08` 包内 `1.bios还原U盘自动刷` 原厂还原底包 [`bak/JGINYUE_X99M.bin`](bak/JGINYUE_X99M.bin)，`$FID = X99H8816`，SMBIOS `Intel / JGINYUE X99 TITANIUM D4`，`12/06/2023`）深度定制，完整保留原厂 IFD/ME、SMBIOS/DMI 硬件标识与板载硬件驱动；提供中英对照与批注菜单、`A134C001` v5.1 全动态鸡血与三路负压、功耗墙解耦、S3 唤醒恢复与原厂原生 Resizable BAR。
@@ -20,7 +20,7 @@
 ## ⚠️ 刷前必看
 
 > [!CAUTION]
-> 1. **严格核对版本，严禁与共 `$FID` 的其他精粤板混刷**：`$FID = X99H8816` 为精粤部分 8 系/9 系桌面南桥公版共用代号。本固件仅适用 **精粤 X99 TITANIUM D4 大板 V1.21（DDR4，`12/06/2023` 原生 ReBAR 底包，16 MB SPI Flash）**，**严禁刷入 DDR3 的 `X99M-H D3` 或 `X99-TI D3/D4 PLUS`（`J99TI302`）**！本版已完成全部静态与容器/对齐/字库校验，**暂未在真实 X99 TITANIUM D4 大板 V1.21 实机测试**，请务必先做好备份。
+> 1. **严格核对版本，严禁与共 `$FID` 的其他精粤板混刷**：`$FID = X99H8816` 为精粤部分 8 系/9 系桌面南桥公版共用代号。本固件仅适用 **精粤 X99 TITANIUM D4 大板 V1.21 / V1.01（DDR4，`12/06/2023` 原生 ReBAR 底包，16 MB SPI Flash；V1.01 已社区实测与 V1.21 的 `$FID` 及 ME 校验一致并通刷成功）**，**严禁刷入 DDR3 的 `X99M-H D3` 或 `X99-TI D3/D4 PLUS`（`J99TI302`）**！本版已获 **✅ 社区已实测**，刷前仍请务必核对型号并做好备份。
 > 2. **按显卡选择 `[1]` 或 `[2]`**：
 >    - 现代支持 UEFI GOP 的显卡 + GPT 系统盘请选 **`[1]` 甜点默认版**（`TID4ZH_8M.bin`，默认关 CSM、开 Above 4G/原生 ReBAR）；
 >    - 老显卡、无 GOP 亮机卡或 MBR 引导，请选 **`[2]` 原版默认版**（`TID4ZH_DEF_8M.bin`，保留全部魔改功能与菜单解锁但四重默认恢复原厂设置）。

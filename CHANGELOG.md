@@ -8,6 +8,17 @@
 
 ## 2026-12-20
 
+### 🆕 新增 `Koenao-X99Z-V102`（全仓扩至 78 款）& Discussions #58/#59/#62 核验去重
+
+* **新增主板（[Discussion #58](https://github.com/snow930/SnowMod-X99BIOS/discussions/58)）**：**[科脑 / 巨械师 X99Z V102](Koenao-X99Z-V102/README.md)**（`$FID = C612RD23`，SMBIOS `MACHINIST X99Z V102 / C612RD24`，`2020-11-02`，实证为非 C612 8 系桥 `ME 9.1.37.1002`，`NCT5532D`）。采用 `SnowMod v5.1`（`A134C001 v5.1` + `PpmInitialize` 3 点补丁 + `A134S3Pei` S3 恢复）、同源移植 `HSGM-X99-S680` 原生 ReBAR `PciBus`（原厂 `PciBus` 68,704 B 逐字节一致，绑定 `Setup[0x3A]`）、18 处隐藏菜单解锁、LZMA 版 `9221315B` 嵌套 `StdDefaults` 同步、`SnowModBrandDxe` + `SnowModGopLogoDxe`（`5A90D302`）、`SimSun 16px` `885` 字形 0 缺字汉化与 `_DEF` 伴随版。
+* **去重核验（[Discussion #59](https://github.com/snow930/SnowMod-X99BIOS/discussions/59)）**：精粤 `X99M PRO D3` 附件原厂 `JGINYUE_X99M.bin`（`$FID = X9MP2009`，`06/15/2022`，MD5 `1F7E630B4FFB5C9D8C18561857261495`）与 [`Jingyue-X99M-PLUS-D4-V4.1`](Jingyue-X99M-PLUS-D4-V4.1/README.md) **100% 逐字节相同**，无需重复建板，已补注兼容。
+* **去重核验（[Discussion #62](https://github.com/snow930/SnowMod-X99BIOS/discussions/62)）**：巨械师 `X99-K9 D4 V5.1` 官网底包 `X9XK9007.bin`（`2023-12-25`，MD5 `42937D6AF595DC84F233E61255004DC5`）与 [`Juxieshi-X99-K9-D3`](Juxieshi-X99-K9-D3/README.md) 的 310 个 FFS 模块中有 **309 个逐字节相同**（仅 `DAF4BF89` SMBIOS 型号不同，前 8MB IFD/SPS 完全一致），已在 `K9` 与 `K9-D3` 双边 README 补注 `X9XK9008` 兼容性提示与 `X9XK9007` 通刷指引。
+
+### ✅ 社区实测同步：精粤 `Jingyue-X99-TITANIUM-D4-V1.21`（兼容 V1.01）晋级 `✅ 社区已实测`
+
+* **精粤 `Jingyue-X99-TITANIUM-D4-V1.21` 晋级 `✅ 社区已实测`**（[说明](Jingyue-X99-TITANIUM-D4-V1.21/README.md)）：GitHub 玩家 [Zhyupe2468](https://github.com/snow930/SnowMod-X99BIOS/discussions/61) 实测打卡（V1.01 原厂板通刷成功，`$FID = X99H8816` 与 ME 校验和与 V1.21 完全一致；`E5 2690 v3` + DDR4 12G（8+4）+ GT 720/P106-100，甜点默认版点亮，动态全核 3.5GHz，IA `-60 mV` / CLR `-50 mV` / SA `-30 mV` 稳定运行；`Above 4G` 已开启，混插内存建议保持 CR 2T）。
+* 本次仅更新验证状态与 V1.01 兼容说明，**不涉及 BIOS 镜像改动**，已刷机用户无需重刷。
+
 ### 🆕 新增主板适配：精粤 `Jingyue-X99M-PLUS-D3-ARGB`（全仓扩至 77 款）
 
 * **新增主板**：**[精粤 X99M-PLUS D3 ARGB](Jingyue-X99M-PLUS-D3-ARGB/README.md)**（`$FID = X9MP2016` · SMBIOS `X99M PLUS D3/ARGB` / `V5.31` / `2024-03-22` · 单路四通道 DDR3 · 非 C612 8 系桌面拆机桥 Intel ME `9.1.30.1008` · 6×5V 3 针 ARGB · 本板原厂无 S3 睡眠模块，不开启 S3）。

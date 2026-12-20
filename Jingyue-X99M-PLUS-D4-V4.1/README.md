@@ -1,6 +1,6 @@
 # 精粤 JGINYUE X99M-PLUS D4 V4.1（定制版 BIOS）
 
-> **适用主板**：精粤 JGINYUE X99M-PLUS D4 V4.1（单路 LGA2011-3 DDR4，16MB SPI 芯片，`$FID = X9MP2009`）｜**验证状态**：⚠️ 暂未实机测试  
+> **适用主板**：精粤 JGINYUE X99M-PLUS D4 V4.1（单路 LGA2011-3 DDR4，16MB SPI 芯片，`$FID = X9MP2009`；**同时兼容精粤 `X99M PRO D3`**：经 [Discussion #59](https://github.com/snow930/SnowMod-X99BIOS/discussions/59) 核验，两者官网原厂底包 `JGINYUE_X99M.bin` MD5 `1F7E630B4FFB5C9D8C18561857261495` **100% 逐字节相同**）｜**验证状态**：⚠️ 暂未实机测试  
 > **快速入口**：[📦 下载一键刷写套件](https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99M-PLUS-D4-V4.1/X99M-PLUS-D4-V4.1-flash-kit.zip)
 
 基于精粤官网 `X99M PLUS D4 (V4.1)` 官方套件 [`7d8c4a8dedd8d77737d4b052ae1eef.rar`](https://www.jginyue.com.cn/index/Article/show/cat_id/48/id/70) 内原厂未鸡血底包 `JGINYUE_X99M.bin`（`$FID = X9MP2009`，SMBIOS `JGINYUE / X99M / 06/15/2022`）深度定制，完整保留原厂 IFD/ME、硬件驱动与原厂板卡型号。追求**免外挂工具、开箱即用**：刷入后即可在 BIOS 的中英对照与批注菜单中直接调节 IA/CLR/SA 三路独立负压与全核鸡血，并原生支持 Resizable BAR。

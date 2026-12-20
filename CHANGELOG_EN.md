@@ -8,6 +8,17 @@ Because each motherboard's one-click flash kit (`*-flash-kit.zip`) is updated in
 
 ## 2026-12-20
 
+### 🆕 New Board: `Koenao-X99Z-V102` (78 Boards Total) & Discussions #58/#59/#62 Audit/Dedup
+
+* **New board ([Discussion #58](https://github.com/snow930/SnowMod-X99BIOS/discussions/58))**: **[Koenao / MACHINIST X99Z V102](Koenao-X99Z-V102/README_EN.md)** (`$FID = C612RD23`, SMBIOS `MACHINIST X99Z V102 / C612RD24`, `2020-11-02`, verified non-C612 `ME 9.1.37.1002`, `NCT5532D`). Ships `SnowMod v5.1` (`A134C001 v5.1` + 3-site `PpmInitialize` + `A134S3Pei`), ported `HSGM-X99-S680` native ReBAR `PciBus` (stock `68,704 B` byte-identical, bound to `Setup[0x3A]`), 18 hidden menu unlocks, LZMA-wrapped `9221315B` nested `StdDefaults` sync, `SnowModBrandDxe` + `SnowModGopLogoDxe` (`5A90D302`), `SimSun 16px` `885`-glyph 0-missing-glyph bilingual UI, and `_DEF` companion.
+* **Dedup ([Discussion #59](https://github.com/snow930/SnowMod-X99BIOS/discussions/59))**: `JGINYUE X99M PRO D3` stock `JGINYUE_X99M.bin` (`$FID = X9MP2009`, `06/15/2022`, MD5 `1F7E630B4FFB5C9D8C18561857261495`) is **100% byte-identical** to [`Jingyue-X99M-PLUS-D4-V4.1`](Jingyue-X99M-PLUS-D4-V4.1/README_EN.md); annotated compatibility instead of duplicating.
+* **Dedup ([Discussion #62](https://github.com/snow930/SnowMod-X99BIOS/discussions/62))**: `MACHINIST X99-K9 D4 V5.1` official `X9XK9007.bin` (`2023-12-25`, MD5 `42937D6AF595DC84F233E61255004DC5`) matches [`Juxieshi-X99-K9-D3`](Juxieshi-X99-K9-D3/README_EN.md) on **309/310 FFS modules** (only `DAF4BF89` SMBIOS model string differs; identical first 8MB IFD/SPS); cross-referenced on both `K9` and `K9-D3` READMEs.
+
+### ✅ Community Check-in: JGINYUE `Jingyue-X99-TITANIUM-D4-V1.21` (V1.01 Compatible) Promoted to `✅ Community-tested`
+
+* **JGINYUE `Jingyue-X99-TITANIUM-D4-V1.21` promoted to `✅ Community-tested`** ([README](Jingyue-X99-TITANIUM-D4-V1.21/README_EN.md)): GitHub user [Zhyupe2468](https://github.com/snow930/SnowMod-X99BIOS/discussions/61) check-in (V1.01 stock board cross-flashed cleanly with identical `$FID = X99H8816` and ME checksum; `E5 2690 v3` + DDR4 12G (8+4) + GT 720/P106-100, Sweet-Spot Default booted, dynamic all-core 3.5 GHz, IA `-60 mV` / CLR `-50 mV` / SA `-30 mV` stable; `Above 4G` enabled, keep CR 2T for mixed RAM).
+* Verification status & V1.01 compatibility note only — **no BIOS image changes**; existing users do not need to re-flash.
+
 ### 🆕 New Board Support: JGINYUE `Jingyue-X99M-PLUS-D3-ARGB` (77 Boards Total)
 
 * **New board**: **[JGINYUE X99M-PLUS D3 ARGB](Jingyue-X99M-PLUS-D3-ARGB/README_EN.md)** (`$FID = X9MP2016`, SMBIOS `X99M PLUS D3/ARGB` / `V5.31` / `2024-03-22`, single-socket quad-channel DDR3, non-C612 8-series desktop PCH Intel ME `9.1.30.1008`, 6×5V 3-pin ARGB; no stock S3 sleep module, S3 stays disabled).

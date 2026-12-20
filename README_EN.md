@@ -55,8 +55,10 @@
 
 ### 📢 Recent Updates
 
-> Only the most recent 2026-12-19 updates are shown below; see [CHANGELOG_EN.md](CHANGELOG_EN.md) for the full history.
+> Only the most recent updates (2026-12-19 ~ 2026-12-20) are shown below; see [CHANGELOG_EN.md](CHANGELOG_EN.md) for the full history.
 
+* **2026-12-20 (New `Koenao-X99Z-V102` + Discussions #58/#59/#62 Audit & Dedup)**: Added **[Koenao / MACHINIST X99Z V102](Koenao-X99Z-V102/README_EN.md)** from [Discussion #58](https://github.com/snow930/SnowMod-X99BIOS/discussions/58) (`$FID = C612RD23`, `ME 9.1.37.1002`, ported `HSGM-X99-S680` native ReBAR, `SnowMod v5.1` + `A134S3Pei` + `SnowModGopLogoDxe`, **78 boards total**); verified **[Discussion #59](https://github.com/snow930/SnowMod-X99BIOS/discussions/59) (`JGINYUE X99M PRO D3`)** stock BIOS is **100% byte-identical** to [`Jingyue-X99M-PLUS-D4-V4.1`](Jingyue-X99M-PLUS-D4-V4.1/README_EN.md) (MD5 `1F7E630B4FFB5C9D8C18561857261495`); verified **[Discussion #62](https://github.com/snow930/SnowMod-X99BIOS/discussions/62) (`MACHINIST X99-K9 D4 V5.1` `X9XK9007`)** matches [`Juxieshi-X99-K9-D3`](Juxieshi-X99-K9-D3/README_EN.md) on **309/310 FFS modules** (only `DAF4BF89` SMBIOS model string differs).
+* **2026-12-20 (Community Check-in: JGINYUE X99 TITANIUM D4 ATX V1.01 / V1.21)**: [JGINYUE X99 TITANIUM D4 ATX V1.21](Jingyue-X99-TITANIUM-D4-V1.21/README_EN.md) promoted to `✅ Community-tested` (GitHub user [Zhyupe2468](https://github.com/snow930/SnowMod-X99BIOS/discussions/61) check-in: V1.01 stock board cross-flashed cleanly with identical `$FID = X99H8816` and ME checksum; `E5 2690 v3` + DDR4 12G (8+4) + GT 720/P106-100, Sweet-Spot Default booted, dynamic all-core 3.5 GHz, IA `-60 mV` / CLR `-50 mV` / SA `-30 mV` stable; `Above 4G` enabled, keep CR 2T for mixed RAM); verification status only — no BIOS image changes, existing users do not need to re-flash.
 * **2026-12-19 (Community Check-in: HUANANZHI X99-8M-T V1.3)**: [HUANANZHI X99-8M-T V1.3](Huananzhi-X99-8M-T-V1.3/README_EN.md) promoted to `✅ Community-tested` (GitHub user [qianyexiuci](https://github.com/snow930/SnowMod-X99BIOS/discussions/65) check-in: `E5 2666 V3` + ADATA DDR3 2133MHz 8G×2 (running at 1866MHz) + AMD RX570 4G, Windows 10 22H2 UEFI, Sweet-Spot Default booted, all-core turbo, GPU-Z Resizable BAR enabled); verification status only — no BIOS image changes, existing users do not need to re-flash.
 * **2026-12-19 (28 boards: default Core / CLR / SA offset prefix set to `[-]`, `SnowModGopLogoDxe` injected on 23 safe boards)**: sets the default `偏移符号` (`Offset Prefix`) for the three voltage-offset rails to `[-]` (negative) so undervolts apply without manually switching the prefix. Boards: `Aigo-X99L-D3`, `Angxun-X99-2D3`, `Angxun-X99-DD31-V1.1`, `Angxun-X99-DD41-V1.0`, `Angxun-X99-P8D3`, `Angxun-X99-XD3`, `Angxun-X99-XD4`, `HSGM-X99-PF7`, `HSGM-X99-YF3`, `Huananzhi-X99-8M-T-V1.3`, `Huananzhi-X99-AD3`, `Huananzhi-X99-BD3`, `Huananzhi-X99-F8D-PLUS-V1.3`, `Huananzhi-X99-F8D-V2.0`, `Huananzhi-X99-QD4`, `Jingsha-X99-D8I-PLUS`, `Jingyue-X99-8D3-2.5G`, `Jingyue-X99-TI-D3-PLUS-TI-D4-PLUS`, `Jingyue-X99-TITANIUM-D4-V1.21`, `Jingyue-X99M-GAMING-D3-ARGB`, `Jingyue-X99M-PLUS-D3-V4.0`, `Jingyue-X99M-PLUS-D3-V4.1`, `Jingyue-X99M-PLUS-D4-V5.X`, `Koenao-X99-EV3`, `Koenao-X99-EV3-V1.23`, `Koenao-X99-EV3-V2.0`, `Koenao-X99D4M4`, `Koenao-ZX-X99D3-V1.5`. Also injects the `SnowModGopLogoDxe` (`5A90D302`) adaptive high-resolution boot logo driver on 23 safe boards, with affected images rebuilt and README hashes updated.
 * **2026-12-19 (16 boards: truncated `AMITSE` strings restored, `SnowModGopLogoDxe` injected on 14 safe boards, validator hardened)**: restores the truncated `AMITSE` `en-US` strings (`Enabled` / `Disabled` / `Yes` / `No` core strings restored), with affected images rebuilt and README hashes updated. Boards: `Aigo-X99L-D3`, `Angxun-X99-DS3-V4.0`, `Angxun-X99-DS4-V1.6`, `HSGM-X99-S680`, `Huananzhi-X99-4MT-PLUS-V1.0`, `Huananzhi-X99-8M-T-V1.3`, `Huananzhi-X99-F8D-PLUS-V1.2`, `Huananzhi-X99-T8D-V2.4`, `Huananzhi-X99-TF-V1.0`, `Jingyue-X99M-PLUS-D3-V5.1`, `Jingyue-X99M-PLUS-V1.0`, `Juxieshi-X99-K9-D3`, `Koenao-ZX-X99D3-V1.2`, `Koenao-ZX-X99D3-V1.5`, `Koenao-ZX-X99D3T-V1.01`, `Yingjie-ZX-X99D3M-V2.1`. Also injects the `SnowModGopLogoDxe` (`5A90D302`) adaptive high-resolution boot logo driver on 14 safe boards; `tools/inject_goplogo.py` pads conflicting `B62EFBBB` OEM badging providers in place and prefers the FV containing `AMITSE`. `tools/x99_bios_localize.py` now checks `AMITSE` `en-US` string package integrity (at least 100 strings and the `Enabled` / `Disabled` / `Yes` / `No` core strings).
@@ -79,7 +81,7 @@ All version labels in this repository (`V3.0` / `V3R` / …) refer to **this rep
 
 ---
 
-### 📋 Supported Motherboards (11 Brands / 69 Models)
+### 📋 Supported Motherboards (11 Brands / 78 Models)
 
 #### HUANANZHI (19)
 
@@ -265,7 +267,7 @@ All version labels in this repository (`V3.0` / `V3R` / …) refer to **this rep
   </thead>
   <tbody>
     <tr>
-      <td><a href="Jingyue-X99M-PLUS-D4-V4.1/README_EN.md"><strong>X99M-PLUS D4 V4.1</strong> (<code>X9MP2009</code> · same-source ReBAR)</a></td>
+      <td><a href="Jingyue-X99M-PLUS-D4-V4.1/README_EN.md"><strong>X99M-PLUS D4 V4.1</strong> (<code>X9MP2009</code> · same-source ReBAR · compatible w/ <code>X99M PRO D3</code>)</a></td>
       <td>Native (no tool)</td>
       <td>⚠️ Untested</td>
       <td><a href="https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99M-PLUS-D4-V4.1/X99M-PLUS-D4-V4.1-flash-kit.zip">Flash Kit</a></td>
@@ -307,9 +309,9 @@ All version labels in this repository (`V3.0` / `V3R` / …) refer to **this rep
       <td><a href="https://snow930.github.io/boards/jingyue-x99-ti-d3-plus-ti-d4-plus/#checkin">Check-in</a></td>
     </tr>
     <tr>
-      <td><a href="Jingyue-X99-TITANIUM-D4-V1.21/README_EN.md"><strong>X99 TITANIUM D4 ATX V1.21</strong> (<code>X99H8816</code> · 2023-12-06 native ReBAR stock base)</a></td>
+      <td><a href="Jingyue-X99-TITANIUM-D4-V1.21/README_EN.md"><strong>X99 TITANIUM D4 ATX V1.21 / V1.01</strong> (<code>X99H8816</code> · 2023-12-06 native ReBAR stock base)</a></td>
       <td>Native (no tool)</td>
-      <td>⚠️ Untested</td>
+      <td>✅ Community-tested</td>
       <td><a href="https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-TITANIUM-D4-V1.21/X99-TITANIUM-D4-V1.21-flash-kit.zip">Flash Kit</a></td>
       <td><a href="https://snow930.github.io/boards/jingyue-x99-titanium-d4-v1-21/#checkin">Check-in</a></td>
     </tr>
@@ -486,7 +488,7 @@ All version labels in this repository (`V3.0` / `V3R` / …) refer to **this rep
   </tbody>
 </table>
 
-#### KOENAO (10)
+#### KOENAO (11)
 
 <table>
   <thead>
@@ -568,6 +570,13 @@ All version labels in this repository (`V3.0` / `V3R` / …) refer to **this rep
       <td>⚠️ Untested</td>
       <td><a href="https://github.com/snow930/SnowMod-X99BIOS/releases/download/ZXD3V12/Koenao-ZX-X99D3-V1.2-flash-kit.zip">Flash Kit</a></td>
       <td><a href="https://snow930.github.io/boards/koenao-zx-x99d3-v1-2/#checkin">Check-in</a></td>
+    </tr>
+    <tr>
+      <td><a href="Koenao-X99Z-V102/README_EN.md"><strong>X99Z V102</strong> (<code>C612RD23</code> · Koenao/<code>MACHINIST</code> · <code>ME 9.1.37</code> · ported native ReBAR)</a></td>
+      <td>Native (no tool)</td>
+      <td>⚠️ Untested</td>
+      <td><a href="https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99Z-V102/Koenao-X99Z-V102-flash-kit.zip">Flash Kit</a></td>
+      <td><a href="https://github.com/snow930/SnowMod-X99BIOS/discussions/58">Check-in</a></td>
     </tr>
   </tbody>
 </table>
@@ -727,7 +736,7 @@ All version labels in this repository (`V3.0` / `V3R` / …) refer to **this rep
       <td><a href="https://snow930.github.io/boards/juxieshi-f-x9d-d4/#checkin">Check-in</a></td>
     </tr>
     <tr>
-      <td><a href="Juxieshi-X99-K9-D3/README_EN.md"><strong>X99-K9-D3 V1.0</strong> (<code>X9XK9007</code> · DDR3 · C612 Server PCH)</a></td>
+      <td><a href="Juxieshi-X99-K9-D3/README_EN.md"><strong>X99-K9-D3 V1.0</strong> (<code>X9XK9007</code> · C612 · shares base w/ K9 D4 V5.1)</a></td>
       <td>Native (no tool)</td>
       <td>⚠️ Untested</td>
       <td><a href="https://github.com/snow930/SnowMod-X99BIOS/releases/download/JXK9D3/Juxieshi-X99-K9-D3-flash-kit.zip">Flash Kit</a></td>

@@ -1,6 +1,7 @@
 # MACHINIST X99-K9 (D4) (Modded BIOS)
 
-> **Supported Motherboard**: MACHINIST X99-K9 (D4) V5.2 (LGA2011-3 DDR4, C612 PCH / SPS 3.1.3.72, 16MB SPI Flash, `$FID = X9XK9008`) | **Verification Status**: ⚠️ Not yet hardware-tested  
+> **Supported Motherboard**: MACHINIST X99-K9 (D4) V5.2 (LGA2011-3 DDR4, C612 PCH / SPS 3.1.3.72, 16MB SPI Flash, `$FID = X9XK9008`) | **Verification Status**: ⚠️ Not yet hardware-tested ([Discussion #67](https://github.com/snow930/SnowMod-X99BIOS/discussions/67) confirmed POST into BIOS only; full validation pending)  
+> **Compatibility Note**: Per [Discussion #62](https://github.com/snow930/SnowMod-X99BIOS/discussions/62), this kit uses support-provided `X9XK9008` (V5.2, `2025-05-05`). If your `X99-K9 D4` ships with official `X9XK9007` (V5.1, `2023-12-25`) or encounters issues on `X9XK9008`, use [`Juxieshi-X99-K9-D3`](../Juxieshi-X99-K9-D3/README_EN.md) instead (309/310 FFS modules byte-identical; only `DAF4BF89` SMBIOS model string differs, identical first 8MB IFD/SPS).  
 > **Quick Entry**: [📦 Download One-Click Flash Kit](https://github.com/snow930/SnowMod-X99BIOS/releases/download/Juxieshi-X99-K9/Juxieshi-X99-K9-flash-kit.zip) ｜ [中文说明](README.md)
 
 Deeply customized based on the MACHINIST `X99-K9 D4` stock image `X99K9D450.bin` (`$FID = X9XK9008`, SMBIOS `MACHINST / X99-K9 / V5.2 / MB-202505052025`, 2025-05-05), with stock IFD/ME, hardware drivers, and factory board vendor/model completely preserved. Built for **out-of-the-box use without external EFI tools**: after flashing, you can directly adjust IA/CLR/SA three-rail undervolting and all-core turbo unlock right inside the BIOS Chinese–English reference-and-annotation menus, with native Resizable BAR enabled out of the box.

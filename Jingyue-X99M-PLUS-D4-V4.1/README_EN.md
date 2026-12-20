@@ -1,6 +1,6 @@
 # JGINYUE X99M-PLUS D4 V4.1 (Custom BIOS)
 
-> **Supported Motherboard**: JGINYUE X99M-PLUS D4 V4.1 (Single-Socket LGA2011-3 DDR4, 16MB SPI chip, `$FID = X9MP2009`) ｜ **Verification Status**: ⚠️ Untested on real hardware  
+> **Supported Motherboard**: JGINYUE X99M-PLUS D4 V4.1 (Single-Socket LGA2011-3 DDR4, 16MB SPI chip, `$FID = X9MP2009`; **also compatible with JGINYUE `X99M PRO D3`**: per [Discussion #59](https://github.com/snow930/SnowMod-X99BIOS/discussions/59), official stock `JGINYUE_X99M.bin` MD5 `1F7E630B4FFB5C9D8C18561857261495` is **100% byte-identical**) ｜ **Verification Status**: ⚠️ Untested on real hardware  
 > **Quick Entry**: [📦 Download One-Click Flash Kit](https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99M-PLUS-D4-V4.1/X99M-PLUS-D4-V4.1-flash-kit.zip) ｜ [中文说明](README.md)
 
 Deeply customized based on the non-turbo-unlocked stock base image `JGINYUE_X99M.bin` inside the official JGINYUE `X99M PLUS D4 (V4.1)` package [`7d8c4a8dedd8d77737d4b052ae1eef.rar`](https://www.jginyue.com.cn/index/Article/show/cat_id/48/id/70) (`$FID = X9MP2009`, SMBIOS `JGINYUE / X99M / 06/15/2022`), fully preserving the stock IFD/ME, hardware drivers, and original motherboard model strings. Designed to be **tool-free and ready out of the box**: once flashed, you can directly tune independent IA/CLR/SA 3-rail undervolting and all-core turbo unlock in the BIOS Chinese–English reference & annotation menu, with native Resizable BAR support included.

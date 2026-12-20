@@ -1,6 +1,6 @@
 # JGINYUE X99 TITANIUM D4 ATX V1.21 (Custom BIOS)
 
-> **Supported Motherboard**: JGINYUE X99 TITANIUM D4 ATX V1.21 (Single-Socket LGA2011-3 DDR4, 8-series desktop ME, `$FID = X99H8816`, `2023-12-06` stock base, 16 MB SPI Flash) ｜ **Verification Status**: ⚠️ Untested on real hardware
+> **Supported Motherboard**: JGINYUE X99 TITANIUM D4 ATX V1.21 / V1.01 (Single-Socket LGA2011-3 DDR4, 8-series desktop ME, `$FID = X99H8816`, `2023-12-06` stock base, 16 MB SPI Flash) ｜ **Verification Status**: ✅ Community-tested (GitHub user [Zhyupe2468](https://github.com/snow930/SnowMod-X99BIOS/discussions/61) check-in: V1.01 cross-flashed cleanly with identical `$FID` & ME checksum; `E5 2690 v3` + DDR4 12G (8+4) + GT 720/P106-100, Sweet-Spot Default booted, dynamic all-core 3.5 GHz, IA `-60 mV` / CLR `-50 mV` / SA `-30 mV` stable; `Above 4G` enabled, keep CR 2T for mixed RAM)
 > **Quick Entry**: [📥 Download One-Click Flash Kit](https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-TITANIUM-D4-V1.21/X99-TITANIUM-D4-V1.21-flash-kit.zip) ｜ [中文说明](README.md)
 
 Deeply customized from the official JGINYUE **X99 TITANIUM D4 ATX V1.21** stock BIOS [`bak/JGINYUE_X99M.bin`](bak/JGINYUE_X99M.bin) (`2024-05-08` package, `$FID = X99H8816`, SMBIOS `Intel / JGINYUE X99 TITANIUM D4`, `12/06/2023`), preserving stock IFD/ME, SMBIOS/DMI, and onboard hardware drivers; features Chinese–English reference & annotation UI, `A134C001` v5.1 dynamic all-core turbo unlock, 3-rail undervolting, power-limit decoupling, S3 resume persistence, and stock native Resizable BAR.
@@ -19,7 +19,7 @@ Deeply customized from the official JGINYUE **X99 TITANIUM D4 ATX V1.21** stock 
 ## ⚠️ Must-Read Before Flashing
 
 > [!CAUTION]
-> 1. **Check Board Model — NEVER Cross-Flash Shared-FID Boards**: `$FID = X99H8816` is shared across several JGINYUE 8/9-series desktop-PCH boards. Strictly for **JGINYUE X99 TITANIUM D4 ATX V1.21 (DDR4, `12/06/2023` native ReBAR stock base, 16 MB SPI Flash)**. **NEVER flash onto DDR3 `X99M-H D3` or `X99-TI D3/D4 PLUS` (`J99TI302`)**. Untested on real hardware — back up first.
+> 1. **Check Board Model — NEVER Cross-Flash Shared-FID Boards**: `$FID = X99H8816` is shared across several JGINYUE 8/9-series desktop-PCH boards. Strictly for **JGINYUE X99 TITANIUM D4 ATX V1.21 / V1.01 (DDR4, `12/06/2023` native ReBAR stock base, 16 MB SPI Flash; V1.01 community-confirmed compatible with identical `$FID` & ME checksum)**. **NEVER flash onto DDR3 `X99M-H D3` or `X99-TI D3/D4 PLUS` (`J99TI302`)**. Now **✅ Community-tested** — still verify board model and back up first.
 > 2. **Choose `[1]` or `[2]`**: Modern UEFI GOP + GPT → **`[1]` Sweet-Spot (`TID4ZH_8M.bin`)**; legacy/non-GOP GPUs or MBR → **`[2]` Stock-Defaults (`TID4ZH_DEF_8M.bin`)**.
 > 3. **Flash 8 MB BIOS Region First**: Run **`FLASH_WINDOWS_TID4_BIOS_ONLY.bat`** as Administrator (leaves stock IFD/ME untouched). For SPI programmer clips, always write the full 16 MB `.ROM`.
 > 4. **Prevent Garbled Chinese BIOS Text**: On `_DEF` or with CSM enabled, **never enable `Above 4G Decoding` while `Video = Legacy`**. Switch `CSM → Video` to `UEFI`, save & reboot, disable `CSM`, then enable `Above 4G` / `ReBAR`.

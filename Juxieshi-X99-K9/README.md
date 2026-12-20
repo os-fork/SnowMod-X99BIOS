@@ -1,6 +1,7 @@
 # 巨械师 MACHINIST X99-K9 (D4)（定制版 BIOS）
 
-> **适用主板**：巨械师 MACHINIST X99-K9 (D4) V5.2（LGA2011-3 DDR4，C612 南桥 / SPS 3.1.3.72，16MB SPI 芯片，`$FID = X9XK9008`）｜**验证状态**：⚠️ 暂未实机测试  
+> **适用主板**：巨械师 MACHINIST X99-K9 (D4) V5.2（LGA2011-3 DDR4，C612 南桥 / SPS 3.1.3.72，16MB SPI 芯片，`$FID = X9XK9008`）｜**验证状态**：⚠️ 暂未实机测试（[Discussion #67](https://github.com/snow930/SnowMod-X99BIOS/discussions/67) 反馈编程器直写甜点版可点亮进 BIOS，完整功能验证待补齐）  
+> **兼容性提示**：据 [Discussion #62](https://github.com/snow930/SnowMod-X99BIOS/discussions/62) 反馈，本包基于客服版 `X9XK9008`（V5.2，`2025-05-05`），若你的 `X99-K9 D4` 原厂为官网版 `X9XK9007`（V5.1，`2023-12-25`）或刷入 `X9XK9008` 遇兼容性问题，请改用同源底包的 [`Juxieshi-X99-K9-D3`](../Juxieshi-X99-K9-D3/README.md)（309/310 FFS 模块逐字节相同，仅 `DAF4BF89` SMBIOS 型号不同，前 8MB IFD/SPS 完全一致）。  
 > **快速入口**：[📦 下载一键刷写套件](https://github.com/snow930/SnowMod-X99BIOS/releases/download/Juxieshi-X99-K9/Juxieshi-X99-K9-flash-kit.zip)
 
 基于巨械师 `X99-K9 D4` 原厂包 `X99K9D450.bin`（`$FID = X9XK9008`，SMBIOS `MACHINST / X99-K9 / V5.2 / MB-202505052025`，2025-05-05）深度定制，完整保留原厂 IFD/ME、硬件驱动与原厂板卡型号。追求**免外挂工具、开箱即用**：刷入后即可在 BIOS 的中英对照与批注菜单中直接调节 IA/CLR/SA 三路负压与全核鸡血，并原生支持 Resizable BAR。

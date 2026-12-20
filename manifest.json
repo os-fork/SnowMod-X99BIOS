@@ -2015,7 +2015,7 @@
       "id": "Jingyue-X99-TITANIUM-D4-V1.21",
       "name": "Jingyue-X99-TITANIUM-D4-V1.21",
       "fid": "X99H8816",
-      "status": "untested",
+      "status": "community",
       "sockets": 1,
       "expectedMemory": "DDR4",
       "expectedProductRegex": "TITANIUM\\s*D4",

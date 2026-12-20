@@ -4,7 +4,7 @@
 
 ## 一、核心收敛指标汇总
 
-- **覆盖主板**：69 款（已验证 25 款 / 未实机测试 44 款）
+- **覆盖主板**：69 款（已验证 26 款 / 未实机测试 43 款）
 - **容器 / FIT / 微码 / `_DEF` 一致性**：异常镜像 **0** 款（69 款全部通过 `IFD/ME`、`8M==ROM[8M:]`、`FIT`、`0x306F2` 清除、`MPDT` 与 LZMA 校验）
 - **`A134C001` 主线**：`v5` 主镜像 **69** 款 / 经典主镜像 **0** 款；存在 `MSR 0x620`（`MIN/MAX` 字节序互换）缺陷的主镜像：**0** 款
 - **`PpmInitialize (3FFCAE95)` 策略收敛**：已打 3 点补丁 **66** 款（PE CheckSum 未更新：**0** 款）；保留原厂 `PpmInitialize` 的 `v5.1` 主镜像：**3** 款（`Angxun-X99M-DM3-V3.2`、`Huananzhi-X99-QD4`、`Koenao-X99D4M4`）
@@ -55,7 +55,7 @@
 | `Jingyue-X99-8D3-2.5G` | 社区 | `8D3ZH_8M.bin` | `v5-C(11776B)` | `Sm17C5A134D` | 无 | Patched(sigB) | OK | 正常 | OK | - |
 | `Jingyue-X99-8D4-2.5G-V1.41` | 未测 | `JY8D4ZH_8M.bin` | `v5-C(11776B)` | `Jy8d4A134Dig` | 无 | Patched(sigB) | OK | 正常 | OK | - |
 | `Jingyue-X99-TI-D3-PLUS-TI-D4-PLUS` | 社区 | `TID3ZH_8M.bin` | `v5-C(11776B)` | `JingyA134Dig` | 无 | Patched(sigB) | OK | 正常 | OK | - |
-| `Jingyue-X99-TITANIUM-D4-V1.21` | 未测 | `TID4ZH_8M.bin` | `v5-C(11776B)` | `Tid4A134Dig` | 无 | Patched(sigB) | OK | 正常 | OK | - |
+| `Jingyue-X99-TITANIUM-D4-V1.21` | 社区 | `TID4ZH_8M.bin` | `v5-C(11776B)` | `Tid4A134Dig` | 无 | Patched(sigB) | OK | 正常 | OK | - |
 | `Jingyue-X99M-GAMING-D3-ARGB` | 社区 | `MGD3ZH_8M.bin` | `v5-C(11776B)` | `Sm17ECA134D` | 无 | Patched(sigA) | OK | 正常 | OK | - |
 | `Jingyue-X99M-GAMING-D4` | 未测 | `MGD4ZH_8M.bin` | `v5-C(11776B)` | `Dd41A134Dig` | 无 | Patched(sigA) | OK | 正常 | OK | - |
 | `Jingyue-X99M-H-D3` | 未测 | `MHD3ZH_8M.bin` | `v5-C(11776B)` | `Mhd3A134Dig` | 无 | Patched(sigB) | OK | 正常 | OK | - |
@@ -93,4 +93,4 @@
 3. **`PpmInitialize` 与 PE CheckSum 统一收口**
    - 全部 66 款适用主板主镜像已统一应用 3 点补丁并重算 PE OptionalHeader `CheckSum`；仅 3 款特殊兼容性主板（`Angxun-X99M-DM3-V3.2`、`Huananzhi-X99-QD4`、`Koenao-X99D4M4`）保留原厂 `PpmInitialize` 搭配 `A134C001` v5.1。
 4. **使用 `tools/SNOWMOD_DIAG.bat` 打通实机反馈闭环**
-   - 玩家在 Windows 下以管理员运行 `tools/SNOWMOD_DIAG.bat` 即可免 UEFI Shell 读取 `*A134D`/`*Dig`/`*Log` 运行态变量、GPT/UEFI 与 `mcupdate` 旁路状态，用于加速完成剩余 44 款未实机主板的验证。
+   - 玩家在 Windows 下以管理员运行 `tools/SNOWMOD_DIAG.bat` 即可免 UEFI Shell 读取 `*A134D`/`*Dig`/`*Log` 运行态变量、GPT/UEFI 与 `mcupdate` 旁路状态，用于加速完成剩余 43 款未实机主板的验证。

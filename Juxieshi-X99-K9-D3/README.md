@@ -1,6 +1,6 @@
 # 巨械师 MACHINIST X99-K9-D3 V1.0（定制版 BIOS）
 
-> **适用主板**：巨械师 MACHINIST X99-K9-D3 V1.0（单路 LGA2011-3 DDR3，正统 C612 服务器南桥 `SPS 3.1.3.72`，16MB SPI 芯片，`$FID = X9XK9007`，`2023-12-25`，`NCT5532D`）｜**验证状态**：⚠️ 暂未实机测试（欢迎刷入实测打卡反馈！）  
+> **适用主板**：巨械师 MACHINIST X99-K9-D3 V1.0（单路 LGA2011-3 DDR3，正统 C612 服务器南桥 `SPS 3.1.3.72`，16MB SPI 芯片，`$FID = X9XK9007`，`2023-12-25`，`NCT5532D`；**同源兼容巨械师 `X99-K9 D4 V5.1`（`$FID = X9XK9007`）**：经 [Discussion #62](https://github.com/snow930/SnowMod-X99BIOS/discussions/62) 核验，310 个 FFS 模块中有 **309 个逐字节相同**，仅 `DAF4BF89` SMBIOS 型号字符串不同，前 8MB IFD/SPS 完全一致）｜**验证状态**：⚠️ 暂未实机测试（欢迎刷入实测打卡反馈！）  
 > **快速入口**：[📦 下载一键刷写套件](https://github.com/snow930/SnowMod-X99BIOS/releases/download/JXK9D3/Juxieshi-X99-K9-D3-flash-kit.zip) ｜ [English Version](README_EN.md)
 
 基于巨械师官方原版包 `X99-K9-D3.zip`（`原BIOS/X9XK9007.bin`，GitHub Discussion #48/#30 征集）内原厂底包 [`bak/X9XK9007.bin`](bak/X9XK9007.bin)（`$FID = X9XK9007`，SMBIOS `JUXIESHI / X99-K9 D3 / V1.0 / MB-202312252023`，`2023-12-25`）深度定制，完整保留原厂前 8MB IFD/SPS (`3.1.3.72`)、原厂图形开机 Logo、硬件驱动与原厂板卡型号。追求**免外挂工具、开箱即用**：刷入后即可在 BIOS 的中英对照与批注菜单中直接调节 IA/CLR/SA 三路独立负压与全核鸡血，并原生支持 Resizable BAR 与 S3 休眠唤醒全状态恢复。
