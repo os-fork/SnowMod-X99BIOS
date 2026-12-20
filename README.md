@@ -57,6 +57,7 @@
 
 > 以下仅保留最近更新（2026-12-19 ~ 2026-12-20），完整历史见 [CHANGELOG.md](CHANGELOG.md)。
 
+* **2026-12-20（批量新增 7 款独立 `$FID` 主板，全仓扩至 85 款）**：完成 12 款社区需求原厂底包二进制去重（排除 `K9-D3` / `TITANIUM-D3` / `DS3-V4.0` / `X99M-PLUS V1.0` / `D8I` 5 款重复或已通用项），并按 SnowMod v5.1 标准批量新增 7 款独立底包：**[爱国者 X99M D4 MAX V1.0](Aigo-X99M-D4-MAX-V1.0/README.md)**（`X9MDM001`）、**[科脑 ZX-D3M V1.2](Koenao-ZX-D3M-V1.2/README.md)**（`99D3M005`）、**[巨械师 X99-MR9D PLUS V2.1](Juxieshi-X99-MR9D-PLUS-V2.1/README.md)**（`X9D48002` · 移植 `F8D-V2.0` 原生 ReBAR）、**[华南 X99-CD3 GAMING V1.0](Huananzhi-X99-CD3-GAMING/README.md)**（`X9CDG002`）、**[精粤 X99I-SERVER](Jingyue-X99I-SERVER/README.md)**（`X990A006` · 移植重定位原生 ReBAR）、**[精粤 X99M-D D3 V1.0](Jingyue-X99M-D-D3/README.md)**（`X99VG002`）、**[昂迅 X99-XD4 V2.12](Angxun-X99-XD4-V2.12/README.md)**（`X9XD4006` · 2026-06-05 新版），全 14 份镜像通过 `x99_bios_localize`、`x99_rom_inspect` 与 `UEFIExtract` 0 告警终检。
 * **2026-12-20（新增 `Koenao-X99Z-V102` + Discussions #58/#59/#62 核验与去重）**：基于 [Discussion #58](https://github.com/snow930/SnowMod-X99BIOS/discussions/58) 上传底包新增 **[科脑 / 巨械师 X99Z V102](Koenao-X99Z-V102/README.md)**（`$FID = C612RD23`，`ME 9.1.37.1002`，移植 `HSGM-X99-S680` 原生 ReBAR，`SnowMod v5.1` + `A134S3Pei` + `SnowModGopLogoDxe`），全仓扩至 **78 款**；核验 **[Discussion #59](https://github.com/snow930/SnowMod-X99BIOS/discussions/59)（精粤 `X99M PRO D3`）** 原厂底包与 [`Jingyue-X99M-PLUS-D4-V4.1`](Jingyue-X99M-PLUS-D4-V4.1/README.md) **100% 逐字节相同**（MD5 `1F7E630B4FFB5C9D8C18561857261495`）；核验 **[Discussion #62](https://github.com/snow930/SnowMod-X99BIOS/discussions/62)（巨械师 `X99-K9 D4 V5.1` `X9XK9007`）** 与 [`Juxieshi-X99-K9-D3`](Juxieshi-X99-K9-D3/README.md) 310 个 FFS 模块中有 **309 个逐字节相同**（仅 `DAF4BF89` SMBIOS 型号不同），已同步说明。
 * **2026-12-20（社区实测同步：精粤 X99 TITANIUM D4 大板 V1.01 / V1.21）**：[精粤 X99 TITANIUM D4 大板 V1.21](Jingyue-X99-TITANIUM-D4-V1.21/README.md) 晋级 `✅ 社区已实测`（GitHub 玩家 [Zhyupe2468](https://github.com/snow930/SnowMod-X99BIOS/discussions/61) 实测打卡：V1.01 原厂板通刷成功，确认与 V1.21 同 `$FID = X99H8816` 且 ME 校验完全一致；`E5 2690 v3` + DDR4 12G（8+4）+ GT 720/P106-100，甜点默认版点亮，动态全核 3.5GHz，IA `-60 mV` / CLR `-50 mV` / SA `-30 mV` 稳定运行；`Above 4G` 已开启，混插内存建议保持 CR 2T）；本次仅更新验证状态，不涉及 BIOS 镜像改动，已刷机用户无需重刷。
 * **2026-12-19（社区实测同步：华南金牌 X99-8M-T V1.3）**：[华南金牌 X99-8M-T V1.3](Huananzhi-X99-8M-T-V1.3/README.md) 晋级 `✅ 社区已实测`（GitHub 玩家 [qianyexiuci](https://github.com/snow930/SnowMod-X99BIOS/discussions/65) 实测打卡：`E5 2666 V3` + 威刚 DDR3 2133MHz 8G×2（运行 1866MHz）+ AMD RX570 4G，Win10 22H2 UEFI，甜点默认版点亮，全核睿频，GPU-Z Resizable BAR 已启用）；本次仅更新验证状态，不涉及 BIOS 镜像改动，已刷机用户无需重刷。
@@ -81,9 +82,9 @@
 
 ---
 
-### 📋 支持主板一览（共 11 品牌 / 78 款主板）
+### 📋 支持主板一览（共 11 品牌 / 85 款主板）
 
-#### 华南金牌 (Huananzhi)（19）
+#### 华南金牌 (Huananzhi)（20）
 
 <table>
   <thead>
@@ -209,6 +210,13 @@
       <td><a href="https://snow930.github.io/boards/huananzhi-x99-cd4-gaming/#checkin">打卡反馈</a></td>
     </tr>
     <tr>
+      <td><a href="Huananzhi-X99-CD3-GAMING/README.md"><strong>X99-CD3 GAMING V1.0</strong>（<code>X9CDG002</code> · DDR3 · C612）</a></td>
+      <td>原生（免工具）</td>
+      <td>⚠️ 未实机测试</td>
+      <td><a href="https://github.com/snow930/SnowMod-X99BIOS/releases/download/Huananzhi-X99-CD3-GAMING/Huananzhi-X99-CD3-GAMING-flash-kit.zip">刷写套件</a></td>
+      <td><a href="https://snow930.github.io/boards/huananzhi-x99-cd3-gaming/#checkin">打卡反馈</a></td>
+    </tr>
+    <tr>
       <td><a href="Huananzhi-X99-4MT-PLUS-V1.0/README.md"><strong>X99-4MT PLUS V1.0</strong>（<code>X94TP001</code> · C612 服务器南桥）</a></td>
       <td>原生（免工具）</td>
       <td>⚠️ 未实机测试</td>
@@ -253,7 +261,7 @@
   </tbody>
 </table>
 
-#### 精粤 (Jingyue)（13）
+#### 精粤 (Jingyue)（15）
 
 <table>
   <thead>
@@ -379,6 +387,20 @@
       <td><a href="https://snow930.github.io/boards/jingyue-x99m-plus-v1-0/#checkin">打卡反馈</a></td>
     </tr>
     <tr>
+      <td><a href="Jingyue-X99I-SERVER/README.md"><strong>X99I-SERVER</strong>（<code>X990A006</code> · 8系桥 · 移植原生 ReBAR）</a></td>
+      <td>原生（免工具）</td>
+      <td>⚠️ 未实机测试</td>
+      <td><a href="https://github.com/snow930/SnowMod-X99BIOS/releases/download/Jingyue-X99I-SERVER/Jingyue-X99I-SERVER-flash-kit.zip">刷写套件</a></td>
+      <td><a href="https://snow930.github.io/boards/jingyue-x99i-server/#checkin">打卡反馈</a></td>
+    </tr>
+    <tr>
+      <td><a href="Jingyue-X99M-D-D3/README.md"><strong>X99M-D D3 V1.0</strong>（<code>X99VG002</code> · DDR3 · 8系桥）</a></td>
+      <td>原生（免工具）</td>
+      <td>⚠️ 未实机测试</td>
+      <td><a href="https://github.com/snow930/SnowMod-X99BIOS/releases/download/Jingyue-X99M-D-D3/Jingyue-X99M-D-D3-flash-kit.zip">刷写套件</a></td>
+      <td><a href="https://snow930.github.io/boards/jingyue-x99m-d-d3/#checkin">打卡反馈</a></td>
+    </tr>
+    <tr>
       <td><a href="Jingyue-X99-8D4-2.5G-V1.41/README.md"><strong>X99-8D4/2.5G 双路大板 V1.41</strong>（<code>J9984402</code> · 双路 DDR4 · <code>Jy8d4MpAll</code>）</a></td>
       <td>原生（免工具）</td>
       <td>⚠️ 未实机测试</td>
@@ -388,7 +410,7 @@
   </tbody>
 </table>
 
-#### 昂迅 (Angxun)（11）
+#### 昂迅 (Angxun)（12）
 
 <table>
   <thead>
@@ -414,6 +436,13 @@
       <td>⚠️ 未实机测试</td>
       <td><a href="https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-XD4-V2.0/X99-XD4-flash-kit.zip">刷写套件</a></td>
       <td><a href="https://snow930.github.io/boards/angxun-x99-xd4/#checkin">打卡反馈</a></td>
+    </tr>
+    <tr>
+      <td><a href="Angxun-X99-XD4-V2.12/README.md"><strong>X99-XD4 V2.12</strong>（<code>X9XD4006</code> · 2026-06-05 · DDR4 · C612）</a></td>
+      <td>原生（免工具）</td>
+      <td>⚠️ 未实机测试</td>
+      <td><a href="https://github.com/snow930/SnowMod-X99BIOS/releases/download/Angxun-X99-XD4-V2.12/Angxun-X99-XD4-V2.12-flash-kit.zip">刷写套件</a></td>
+      <td><a href="https://snow930.github.io/boards/angxun-x99-xd4-v2-12/#checkin">打卡反馈</a></td>
     </tr>
     <tr>
       <td><a href="Angxun-X99-2D3/README.md"><strong>X99-2D3</strong>（V1.02 · <code>X92D3006</code> · DDR3 · 双路 C612）</a></td>
@@ -488,7 +517,7 @@
   </tbody>
 </table>
 
-#### 科脑 (KOENAO)（11）
+#### 科脑 (KOENAO)（12）
 
 <table>
   <thead>
@@ -577,6 +606,13 @@
       <td>⚠️ 未实机测试</td>
       <td><a href="https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99Z-V102/Koenao-X99Z-V102-flash-kit.zip">刷写套件</a></td>
       <td><a href="https://github.com/snow930/SnowMod-X99BIOS/discussions/58">打卡反馈</a></td>
+    </tr>
+    <tr>
+      <td><a href="Koenao-ZX-D3M-V1.2/README.md"><strong>ZX-D3M V1.2</strong>（<code>99D3M005</code> · DDR3 · 8系桥）</a></td>
+      <td>原生（免工具）</td>
+      <td>⚠️ 未实机测试</td>
+      <td><a href="https://github.com/snow930/SnowMod-X99BIOS/releases/download/Koenao-ZX-D3M-V1.2/Koenao-ZX-D3M-V1.2-flash-kit.zip">刷写套件</a></td>
+      <td><a href="https://snow930.github.io/boards/koenao-zx-d3m-v1-2/#checkin">打卡反馈</a></td>
     </tr>
   </tbody>
 </table>
@@ -708,7 +744,7 @@
   </tbody>
 </table>
 
-#### 巨械师 (MACHINIST)（4）
+#### 巨械师 (MACHINIST)（5）
 
 <table>
   <thead>
@@ -749,10 +785,17 @@
       <td><a href="https://github.com/snow930/SnowMod-X99BIOS/releases/download/JXV9S/Juxieshi-X99-V9S-flash-kit.zip">刷写套件</a></td>
       <td><a href="https://snow930.github.io/boards/juxieshi-x99-v9s/#checkin">打卡反馈</a></td>
     </tr>
+    <tr>
+      <td><a href="Juxieshi-X99-MR9D-PLUS-V2.1/README.md"><strong>X99-MR9D PLUS V2.1</strong>（<code>X9D48002</code> · ALC897 · 移植原生 ReBAR）</a></td>
+      <td>原生（免工具）</td>
+      <td>⚠️ 未实机测试</td>
+      <td><a href="https://github.com/snow930/SnowMod-X99BIOS/releases/download/Juxieshi-X99-MR9D-PLUS-V2.1/Juxieshi-X99-MR9D-PLUS-V2.1-flash-kit.zip">刷写套件</a></td>
+      <td><a href="https://snow930.github.io/boards/juxieshi-x99-mr9d-plus-v2-1/#checkin">打卡反馈</a></td>
+    </tr>
   </tbody>
 </table>
 
-#### 爱国者 (aigo)（2）
+#### 爱国者 (aigo)（3）
 
 <table>
   <thead>
@@ -778,6 +821,13 @@
       <td>⚠️ 未实机测试</td>
       <td><a href="https://github.com/snow930/SnowMod-X99BIOS/releases/download/Aigo-X99L-D3/Aigo-X99L-D3-flash-kit.zip">刷写套件</a></td>
       <td><a href="https://snow930.github.io/boards/aigo-x99l-d3/#checkin">打卡反馈</a></td>
+    </tr>
+    <tr>
+      <td><a href="Aigo-X99M-D4-MAX-V1.0/README.md"><strong>X99M D4 MAX V1.0</strong>（<code>X9MDM001</code> · DDR4 · C612）</a></td>
+      <td>原生（免工具）</td>
+      <td>⚠️ 未实机测试</td>
+      <td><a href="https://github.com/snow930/SnowMod-X99BIOS/releases/download/Aigo-X99M-D4-MAX-V1.0/Aigo-X99M-D4-MAX-V1.0-flash-kit.zip">刷写套件</a></td>
+      <td><a href="https://snow930.github.io/boards/aigo-x99m-d4-max-v1-0/#checkin">打卡反馈</a></td>
     </tr>
   </tbody>
 </table>

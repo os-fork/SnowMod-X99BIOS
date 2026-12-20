@@ -8,6 +8,18 @@
 
 ## 2026-12-20
 
+### 🆕 批量新增 7 款独立 `$FID` 主板（全仓扩至 85 款）& 12 款社区需求去重
+
+* **去重结果**：逐包校验 12 款社区提供链接的原厂底包后，确认 5 款重复/已通用直接排除（`Juxieshi-X99-K9-D3` 与仓库 `X9XK9007` SHA-256 逐字节一致、`Jingyue-X99-TITANIUM-D3-V1.21` `id/81` 与仓库 `X99H8816` 逐字节一致且 `id/65` 为旧版、`Angxun-X99-DS3-V4.0` 同版同日、`Jingyue-X99M-PLUS-V1.0` 已收录且旧链 404、`Jingsha-X99-D8I` 已在 `D8I-PLUS` 明确通用）。
+* **新增 7 款主板（均含 `SnowMod v5.1`、`A134C001 v5.1` + `PpmInitialize` 三点防覆写 + `A134S3Pei`、`AMITSE`/`SnowModBrandDxe`/`SnowModGopLogoDxe` 三层品牌印记、`SimSun 16px` 0 缺字双语汉化、`_DEF` 伴随版，全部通过 `x99_bios_localize`、`x99_rom_inspect` 与 `UEFIExtract` 0 告警终检，当前均 ⚠️ 未实机测试）**：
+  * **[爱国者 aigo X99M D4 MAX V1.0](Aigo-X99M-D4-MAX-V1.0/README.md)**（`$FID = X9MDM001`，`2024-06-05`，C612，原厂原生 ReBAR，启用 S3）
+  * **[科脑 KOENAO ZX-D3M V1.2](Koenao-ZX-D3M-V1.2/README.md)**（`$FID = 99D3M005`，`2023-10-25`，8 系桥 `0x0020D783`，原厂原生 ReBAR，原厂无 S3 选项）
+  * **[巨械师 MACHINIST X99-MR9D PLUS V2.1 (ALC897)](Juxieshi-X99-MR9D-PLUS-V2.1/README.md)**（`$FID = X9D48002`，`2022-06-25`，C612，移植 `F8D-V2.0` 原生 ReBAR 绑定 `0x48`，启用 S3）
+  * **[华南金牌 HUANANZHI X99-CD3 GAMING V1.0](Huananzhi-X99-CD3-GAMING/README.md)**（`$FID = X9CDG002`，`2025-02-12`，C612，原厂原生 ReBAR，原厂无 S3 选项，**禁刷同日期 CD4 `X9CD4002`**）
+  * **[精粤 JGINYUE X99I-SERVER](Jingyue-X99I-SERVER/README.md)**（`$FID = X990A006`，`2022-04-26`，8 系桥 `0x0020D783`，移植重定位 `F8D-V2.0` 原生 ReBAR `Setup=0x87/+7/+8` 绑定 `0x50`，启用 S3）
+  * **[精粤 JGINYUE X99M-D D3 V1.0](Jingyue-X99M-D-D3/README.md)**（`$FID = X99VG002`，`2023-10-27`，8 系桥 `0x0020D7A2`，原厂原生 ReBAR，解除 `OverClocking Feature` `Uint64 1` 锁，原厂无 S3 选项）
+  * **[昂迅 ANGXUN X99-XD4 V2.12](Angxun-X99-XD4-V2.12/README.md)**（`$FID = X9XD4006`，`2026-06-05`，C612，原厂原生 ReBAR，原厂无 S3 选项，独立单列保留旧版 `V2.0 X9XD4001`）
+
 ### 🆕 新增 `Koenao-X99Z-V102`（全仓扩至 78 款）& Discussions #58/#59/#62 核验去重
 
 * **新增主板（[Discussion #58](https://github.com/snow930/SnowMod-X99BIOS/discussions/58)）**：**[科脑 / 巨械师 X99Z V102](Koenao-X99Z-V102/README.md)**（`$FID = C612RD23`，SMBIOS `MACHINIST X99Z V102 / C612RD24`，`2020-11-02`，实证为非 C612 8 系桥 `ME 9.1.37.1002`，`NCT5532D`）。采用 `SnowMod v5.1`（`A134C001 v5.1` + `PpmInitialize` 3 点补丁 + `A134S3Pei` S3 恢复）、同源移植 `HSGM-X99-S680` 原生 ReBAR `PciBus`（原厂 `PciBus` 68,704 B 逐字节一致，绑定 `Setup[0x3A]`）、18 处隐藏菜单解锁、LZMA 版 `9221315B` 嵌套 `StdDefaults` 同步、`SnowModBrandDxe` + `SnowModGopLogoDxe`（`5A90D302`）、`SimSun 16px` `885` 字形 0 缺字汉化与 `_DEF` 伴随版。

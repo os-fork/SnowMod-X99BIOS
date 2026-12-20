@@ -8,6 +8,18 @@ Because each motherboard's one-click flash kit (`*-flash-kit.zip`) is updated in
 
 ## 2026-12-20
 
+### 🆕 Batch Added 7 Unique-`$FID` Motherboards (85 Boards Total) & 12-Request Binary Dedup
+
+* **Deduplication**: Verified all 12 community-supplied stock dumps; excluded 5 duplicates/already-covered entries (`Juxieshi-X99-K9-D3` matches `X9XK9007` SHA-256 byte-for-byte, `Jingyue-X99-TITANIUM-D3-V1.21` `id/81` matches `X99H8816` byte-for-byte and `id/65` holds older builds, `Angxun-X99-DS3-V4.0` matches version/date, `Jingyue-X99M-PLUS-V1.0` already exists with dead link, `Jingsha-X99-D8I` is explicitly covered by `D8I-PLUS`).
+* **7 new boards (`SnowMod v5.1`, `A134C001 v5.1` + 3-site `PpmInitialize` + `A134S3Pei`, 3-layer `AMITSE`/`SnowModBrandDxe`/`SnowModGopLogoDxe` branding, `SimSun 16px` 0-missing-glyph bilingual UI, `_DEF` companion; all 14 images passed `x99_bios_localize`, `x99_rom_inspect`, and `UEFIExtract` 0 warnings; all currently ⚠️ untested)**:
+  * **[aigo X99M D4 MAX V1.0](Aigo-X99M-D4-MAX-V1.0/README_EN.md)** (`$FID = X9MDM001`, `2024-06-05`, C612, native stock ReBAR, S3 enabled)
+  * **[KOENAO ZX-D3M V1.2](Koenao-ZX-D3M-V1.2/README_EN.md)** (`$FID = 99D3M005`, `2023-10-25`, 8-series `0x0020D783`, native stock ReBAR, no stock S3 option)
+  * **[MACHINIST X99-MR9D PLUS V2.1 (ALC897)](Juxieshi-X99-MR9D-PLUS-V2.1/README_EN.md)** (`$FID = X9D48002`, `2022-06-25`, C612, transplanted `F8D-V2.0` native ReBAR bound to `0x48`, S3 enabled)
+  * **[HUANANZHI X99-CD3 GAMING V1.0](Huananzhi-X99-CD3-GAMING/README_EN.md)** (`$FID = X9CDG002`, `2025-02-12`, C612, native stock ReBAR, no stock S3 option; **do not flash CD4 `X9CD4002`**)
+  * **[JGINYUE X99I-SERVER](Jingyue-X99I-SERVER/README_EN.md)** (`$FID = X990A006`, `2022-04-26`, 8-series `0x0020D783`, transplanted & relocated `F8D-V2.0` native ReBAR `Setup=0x87/+7/+8` bound to `0x50`, S3 enabled)
+  * **[JGINYUE X99M-D D3 V1.0](Jingyue-X99M-D-D3/README_EN.md)** (`$FID = X99VG002`, `2023-10-27`, 8-series `0x0020D7A2`, native stock ReBAR, unlocked `OverClocking Feature` `Uint64 1`, no stock S3 option)
+  * **[ANGXUN X99-XD4 V2.12](Angxun-X99-XD4-V2.12/README_EN.md)** (`$FID = X9XD4006`, `2026-06-05`, C612, native stock ReBAR, no stock S3 option; standalone entry preserving `V2.0 X9XD4001`)
+
 ### 🆕 New Board: `Koenao-X99Z-V102` (78 Boards Total) & Discussions #58/#59/#62 Audit/Dedup
 
 * **New board ([Discussion #58](https://github.com/snow930/SnowMod-X99BIOS/discussions/58))**: **[Koenao / MACHINIST X99Z V102](Koenao-X99Z-V102/README_EN.md)** (`$FID = C612RD23`, SMBIOS `MACHINIST X99Z V102 / C612RD24`, `2020-11-02`, verified non-C612 `ME 9.1.37.1002`, `NCT5532D`). Ships `SnowMod v5.1` (`A134C001 v5.1` + 3-site `PpmInitialize` + `A134S3Pei`), ported `HSGM-X99-S680` native ReBAR `PciBus` (stock `68,704 B` byte-identical, bound to `Setup[0x3A]`), 18 hidden menu unlocks, LZMA-wrapped `9221315B` nested `StdDefaults` sync, `SnowModBrandDxe` + `SnowModGopLogoDxe` (`5A90D302`), `SimSun 16px` `885`-glyph 0-missing-glyph bilingual UI, and `_DEF` companion.
