@@ -363,6 +363,13 @@
       <td><a href="https://snow930.github.io/boards/jingyue-x99m-plus-d3-v5-1/#checkin">打卡反馈</a></td>
     </tr>
     <tr>
+      <td><a href="Jingyue-X99M-PLUS-D3-ARGB/README.md"><strong>X99M-PLUS D3 ARGB</strong>（<code>X9MP2016</code> · DDR3 · <code>V5.31</code> · 无 S3）</a></td>
+      <td>原生（免工具）</td>
+      <td>⚠️ 未实机测试</td>
+      <td><a href="Jingyue-X99M-PLUS-D3-ARGB/">仓库目录</a></td>
+      <td><a href="Jingyue-X99M-PLUS-D3-ARGB/README.md">详情说明</a></td>
+    </tr>
+    <tr>
       <td><a href="Jingyue-X99M-PLUS-V1.0/README.md"><strong>X99M-PLUS V1.0</strong>（<code>X9MPS002</code> · C612 服务器南桥）</a></td>
       <td>原生（免工具）</td>
       <td>⚠️ 未实机测试</td>

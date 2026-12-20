@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "board_count": 76,
+  "board_count": 77,
   "shared_fid_groups": {
     "G3X99916": [
       "Huananzhi-X99-F8-V5.0",
@@ -412,6 +412,146 @@
       }
     },
     {
+      "board": "Angxun-X99-2D3",
+      "status": "untested",
+      "fid": "X92D3006",
+      "bak_file": "bak/X92D3006.bin",
+      "bak_size": 16777216,
+      "images": {
+        "primary_8m": "2D3ZH_8M.bin",
+        "def_8m": "2D3ZH_DEF_8M.bin",
+        "all_8m": [
+          "2D3ZH_8M.bin",
+          "2D3ZH_DEF_8M.bin"
+        ],
+        "all_rom": [
+          "2D3ZH.ROM",
+          "2D3ZH_DEF.ROM"
+        ]
+      },
+      "flash_script_prefix": "2D3",
+      "sockets": 2,
+      "a134": {
+        "primary_gen": "v5-C",
+        "diag_tag": "Sm17ECA134D",
+        "has_opt_v5": false,
+        "intel_setup_size": "0x17EC",
+        "intel_setup_offsets": {
+          "INTEL_SETUP_SIZE": "0x17EC",
+          "OFF_OC_FEATURE": "0x163F",
+          "OFF_CORE_MAX_RATIO": "0x1661",
+          "OFF_CORE_VOLT_MV": "0x1665",
+          "OFF_CORE_VOLT_NEG": "0x1667",
+          "OFF_PL1_EN": "0x13D8",
+          "OFF_PL1_VAL": "0x13D6",
+          "OFF_PL1_TIME_WIN": "0x13D9",
+          "OFF_PL2_EN": "0x13DC",
+          "OFF_PL2_VAL": "0x13DD",
+          "OFF_CLR_MAX_RATIO": "0x169C",
+          "OFF_CLR_VOLT_MV": "0x16A0",
+          "OFF_CLR_VOLT_NEG": "0x16A2",
+          "OFF_CLR_MIN_RATIO": "0x17C8",
+          "OFF_SA_VOLT_MV": "0x16A5",
+          "OFF_SA_VOLT_NEG": "0x16A7",
+          "OFF_SVID_SUPPORT": "0x16AE",
+          "OFF_SVID_VOLT_MV": "0x16AF"
+        }
+      },
+      "mp_all": {
+        "enabled": true,
+        "module_name": "2D3MpAll",
+        "var_prefix": "2D3",
+        "has_sa_csr": true
+      },
+      "ppm": {
+        "strategy": "patched_3site",
+        "sig": "sigA"
+      },
+      "setup": {
+        "setup_size": "0x7E",
+        "sweetspot_deltas": [
+          {
+            "offset": "0x48",
+            "stock": 0,
+            "sweetspot": 1
+          },
+          {
+            "offset": "0x49",
+            "stock": 0,
+            "sweetspot": 1
+          },
+          {
+            "offset": "0x75",
+            "stock": 1,
+            "sweetspot": 0
+          },
+          {
+            "offset": "0x7B",
+            "stock": 2,
+            "sweetspot": 1
+          },
+          {
+            "offset": "0x7C",
+            "stock": 2,
+            "sweetspot": 1
+          }
+        ]
+      },
+      "rebar": {
+        "strategy": "native_stock_pcibus",
+        "has_rebar_dxe": false,
+        "pcibus_modified": false
+      },
+      "microcode": {
+        "strategy": "remove_0x306F2_keep_v4_mpdt",
+        "removed": [
+          "0x306F2:0x3D"
+        ],
+        "kept": [
+          "0x306F1:0x80000013",
+          "0x406F0:0x14",
+          "0x406F1:0xB000038"
+        ],
+        "has_mpdt": true
+      },
+      "brand": {
+        "brand_vendor": "SnowMod-X99BIOS (AMI)",
+        "brand_tag": "SnowMod-2D3-v5.1",
+        "brand_bios_date": "12/12/2026",
+        "brand_sys_product": "X99-2D3 (SnowMod-X99BIOS)",
+        "brand_bb_version": "V1.02 / SnowMod-2D3-v5.1",
+        "brand_oem_string": "SnowMod-X99BIOS | Build: SnowMod-2D3-v5.1 | https://github.com/snow930/SnowMod-X99BIOS"
+      },
+      "flash_precheck": {
+        "fid": "X92D3006",
+        "shared_fid_siblings": [],
+        "expected_memory": "DDR3",
+        "expected_sockets": 2,
+        "expected_product_regex": "X99-2D3|X92D3006",
+        "danger_product_regex": "DD41|8D4|F8D|T8D",
+        "danger_version_regex": "X92D3002",
+        "danger_bios_date": "",
+        "pcb_check_note": "请核对 PCB 丝印为双路 X99-2D3 V1.02（新版干净官网底包，DDR3，$FID=X92D3006，2026-07-08，C612 / SPS 3.1.3.72，16MB SPI）；与早期 V1.0 (X92D3002，2025-05-06) 同属双路 X99-2D3 系列，仍建议按 PCB/原厂 $FID 对号刷写，切勿混刷！",
+        "static_smbios_sample": [
+          "American Megatrends Inc.",
+          "5.11",
+          "07/08/2026",
+          "INTEL",
+          "Default string",
+          "Default string",
+          "Default string",
+          "Default string",
+          "INTEL",
+          "X99-2D3",
+          "V1.02",
+          "MB-202607082026",
+          "Default string",
+          "Default string",
+          "Default string"
+        ]
+      }
+    },
+    {
       "board": "Angxun-X99-2D3-V1.0",
       "status": "untested",
       "fid": "X92D3002",
@@ -550,146 +690,6 @@
           "X99-2D3",
           "V1.0",
           "MB-202505062025",
-          "Default string",
-          "Default string",
-          "Default string"
-        ]
-      }
-    },
-    {
-      "board": "Angxun-X99-2D3",
-      "status": "untested",
-      "fid": "X92D3006",
-      "bak_file": "bak/X92D3006.bin",
-      "bak_size": 16777216,
-      "images": {
-        "primary_8m": "2D3ZH_8M.bin",
-        "def_8m": "2D3ZH_DEF_8M.bin",
-        "all_8m": [
-          "2D3ZH_8M.bin",
-          "2D3ZH_DEF_8M.bin"
-        ],
-        "all_rom": [
-          "2D3ZH.ROM",
-          "2D3ZH_DEF.ROM"
-        ]
-      },
-      "flash_script_prefix": "2D3",
-      "sockets": 2,
-      "a134": {
-        "primary_gen": "v5-C",
-        "diag_tag": "Sm17ECA134D",
-        "has_opt_v5": false,
-        "intel_setup_size": "0x17EC",
-        "intel_setup_offsets": {
-          "INTEL_SETUP_SIZE": "0x17EC",
-          "OFF_OC_FEATURE": "0x163F",
-          "OFF_CORE_MAX_RATIO": "0x1661",
-          "OFF_CORE_VOLT_MV": "0x1665",
-          "OFF_CORE_VOLT_NEG": "0x1667",
-          "OFF_PL1_EN": "0x13D8",
-          "OFF_PL1_VAL": "0x13D6",
-          "OFF_PL1_TIME_WIN": "0x13D9",
-          "OFF_PL2_EN": "0x13DC",
-          "OFF_PL2_VAL": "0x13DD",
-          "OFF_CLR_MAX_RATIO": "0x169C",
-          "OFF_CLR_VOLT_MV": "0x16A0",
-          "OFF_CLR_VOLT_NEG": "0x16A2",
-          "OFF_CLR_MIN_RATIO": "0x17C8",
-          "OFF_SA_VOLT_MV": "0x16A5",
-          "OFF_SA_VOLT_NEG": "0x16A7",
-          "OFF_SVID_SUPPORT": "0x16AE",
-          "OFF_SVID_VOLT_MV": "0x16AF"
-        }
-      },
-      "mp_all": {
-        "enabled": true,
-        "module_name": "2D3MpAll",
-        "var_prefix": "2D3",
-        "has_sa_csr": true
-      },
-      "ppm": {
-        "strategy": "patched_3site",
-        "sig": "sigA"
-      },
-      "setup": {
-        "setup_size": "0x7E",
-        "sweetspot_deltas": [
-          {
-            "offset": "0x48",
-            "stock": 0,
-            "sweetspot": 1
-          },
-          {
-            "offset": "0x49",
-            "stock": 0,
-            "sweetspot": 1
-          },
-          {
-            "offset": "0x75",
-            "stock": 1,
-            "sweetspot": 0
-          },
-          {
-            "offset": "0x7B",
-            "stock": 2,
-            "sweetspot": 1
-          },
-          {
-            "offset": "0x7C",
-            "stock": 2,
-            "sweetspot": 1
-          }
-        ]
-      },
-      "rebar": {
-        "strategy": "native_stock_pcibus",
-        "has_rebar_dxe": false,
-        "pcibus_modified": false
-      },
-      "microcode": {
-        "strategy": "remove_0x306F2_keep_v4_mpdt",
-        "removed": [
-          "0x306F2:0x3D"
-        ],
-        "kept": [
-          "0x306F1:0x80000013",
-          "0x406F0:0x14",
-          "0x406F1:0xB000038"
-        ],
-        "has_mpdt": true
-      },
-      "brand": {
-        "brand_vendor": "SnowMod-X99BIOS (AMI)",
-        "brand_tag": "SnowMod-2D3-v5.1",
-        "brand_bios_date": "12/12/2026",
-        "brand_sys_product": "X99-2D3 (SnowMod-X99BIOS)",
-        "brand_bb_version": "V1.02 / SnowMod-2D3-v5.1",
-        "brand_oem_string": "SnowMod-X99BIOS | Build: SnowMod-2D3-v5.1 | https://github.com/snow930/SnowMod-X99BIOS"
-      },
-      "flash_precheck": {
-        "fid": "X92D3006",
-        "shared_fid_siblings": [],
-        "expected_memory": "DDR3",
-        "expected_sockets": 2,
-        "expected_product_regex": "X99-2D3|X92D3006",
-        "danger_product_regex": "DD41|8D4|F8D|T8D",
-        "danger_version_regex": "X92D3002",
-        "danger_bios_date": "",
-        "pcb_check_note": "请核对 PCB 丝印为双路 X99-2D3 V1.02（新版干净官网底包，DDR3，$FID=X92D3006，2026-07-08，C612 / SPS 3.1.3.72，16MB SPI）；与早期 V1.0 (X92D3002，2025-05-06) 同属双路 X99-2D3 系列，仍建议按 PCB/原厂 $FID 对号刷写，切勿混刷！",
-        "static_smbios_sample": [
-          "American Megatrends Inc.",
-          "5.11",
-          "07/08/2026",
-          "INTEL",
-          "Default string",
-          "Default string",
-          "Default string",
-          "Default string",
-          "INTEL",
-          "X99-2D3",
-          "V1.02",
-          "MB-202607082026",
           "Default string",
           "Default string",
           "Default string"
@@ -7321,6 +7321,143 @@
           "Default string",
           "JGINYUE",
           "Default string",
+          "Default string",
+          "Default string",
+          "Default string"
+        ]
+      }
+    },
+    {
+      "board": "Jingyue-X99M-PLUS-D3-ARGB",
+      "status": "untested",
+      "fid": "X9MP2016",
+      "bak_file": "bak/X9MP2016_D3A.bin",
+      "bak_size": 16777216,
+      "images": {
+        "primary_8m": "JYMPD3AZH_8M.bin",
+        "def_8m": "JYMPD3AZH_DEF_8M.bin",
+        "all_8m": [
+          "JYMPD3AZH_8M.bin",
+          "JYMPD3AZH_DEF_8M.bin"
+        ],
+        "all_rom": [
+          "JYMPD3AZH.ROM",
+          "JYMPD3AZH_DEF.ROM"
+        ]
+      },
+      "flash_script_prefix": "JYMPD3A",
+      "sockets": 1,
+      "a134": {
+        "primary_gen": "v5-C",
+        "diag_tag": "Sm17CBA134D",
+        "has_opt_v5": false,
+        "intel_setup_size": "0x17CB",
+        "intel_setup_offsets": {
+          "INTEL_SETUP_SIZE": "0x17CB",
+          "OFF_OC_FEATURE": "0x161E",
+          "OFF_CORE_MAX_RATIO": "0x1640",
+          "OFF_CORE_VOLT_MV": "0x1644",
+          "OFF_CORE_VOLT_NEG": "0x1646",
+          "OFF_PL1_EN": "0x13B7",
+          "OFF_PL1_VAL": "0x13B5",
+          "OFF_PL1_TIME_WIN": "0x13B8",
+          "OFF_PL2_EN": "0x13BB",
+          "OFF_PL2_VAL": "0x13BC",
+          "OFF_CLR_MAX_RATIO": "0x167B",
+          "OFF_CLR_VOLT_MV": "0x167F",
+          "OFF_CLR_VOLT_NEG": "0x1681",
+          "OFF_CLR_MIN_RATIO": "0x17A7",
+          "OFF_SA_VOLT_MV": "0x1684",
+          "OFF_SA_VOLT_NEG": "0x1686",
+          "OFF_SVID_SUPPORT": "0x168D",
+          "OFF_SVID_VOLT_MV": "0x168E"
+        }
+      },
+      "mp_all": {
+        "enabled": false
+      },
+      "ppm": {
+        "strategy": "patched_3site",
+        "sig": "sigA"
+      },
+      "setup": {
+        "setup_size": "0x7E",
+        "sweetspot_deltas": [
+          {
+            "offset": "0x47",
+            "stock": 0,
+            "sweetspot": 1
+          },
+          {
+            "offset": "0x48",
+            "stock": 0,
+            "sweetspot": 1
+          },
+          {
+            "offset": "0x74",
+            "stock": 1,
+            "sweetspot": 0
+          },
+          {
+            "offset": "0x7A",
+            "stock": 2,
+            "sweetspot": 1
+          },
+          {
+            "offset": "0x7B",
+            "stock": 2,
+            "sweetspot": 1
+          }
+        ]
+      },
+      "rebar": {
+        "strategy": "native_stock_pcibus",
+        "has_rebar_dxe": false,
+        "pcibus_modified": false
+      },
+      "microcode": {
+        "strategy": "remove_0x306F2_keep_v4_mpdt",
+        "removed": [
+          "0x306F2:0x3D"
+        ],
+        "kept": [
+          "0x306F1:0x80000013",
+          "0x406F0:0x14",
+          "0x406F1:0xB000038"
+        ],
+        "has_mpdt": true
+      },
+      "brand": {
+        "brand_vendor": "SnowMod-X99BIOS (AMI)",
+        "brand_tag": "SnowMod-JYMPD3A-v5.1",
+        "brand_bios_date": "12/20/2026",
+        "brand_sys_product": "X99M-PLUS D3 ARGB (SnowMod-X99BIOS)",
+        "brand_bb_version": "V5.31 / SnowMod-v5.1",
+        "brand_oem_string": "SnowMod-X99BIOS | Build: SnowMod-JYMPD3A-v5.1 | https://github.com/snow930/SnowMod-X99BIOS"
+      },
+      "flash_precheck": {
+        "fid": "X9MP2016",
+        "shared_fid_siblings": [],
+        "expected_memory": "ANY",
+        "expected_sockets": 1,
+        "expected_product_regex": "X99M",
+        "danger_product_regex": "",
+        "danger_version_regex": "",
+        "danger_bios_date": "",
+        "pcb_check_note": "",
+        "static_smbios_sample": [
+          "American Megatrends Inc.",
+          "5.11",
+          "03/22/2024",
+          "JGINYUE",
+          "Default string",
+          "Default string",
+          "Default string",
+          "Default string",
+          "JGINYUE",
+          "X99M PLUS D3/ARGB",
+          "V5.31",
+          "MB-202403222024",
           "Default string",
           "Default string",
           "Default string"

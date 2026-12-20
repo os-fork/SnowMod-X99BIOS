@@ -363,6 +363,13 @@ All version labels in this repository (`V3.0` / `V3R` / …) refer to **this rep
       <td><a href="https://snow930.github.io/boards/jingyue-x99m-plus-d3-v5-1/#checkin">Check-in</a></td>
     </tr>
     <tr>
+      <td><a href="Jingyue-X99M-PLUS-D3-ARGB/README_EN.md"><strong>X99M-PLUS D3 ARGB</strong> (<code>X9MP2016</code> · DDR3 · <code>V5.31</code> · no S3)</a></td>
+      <td>Native (no tool)</td>
+      <td>⚠️ Untested</td>
+      <td><a href="Jingyue-X99M-PLUS-D3-ARGB/">Repo Dir</a></td>
+      <td><a href="Jingyue-X99M-PLUS-D3-ARGB/README_EN.md">Docs</a></td>
+    </tr>
+    <tr>
       <td><a href="Jingyue-X99M-PLUS-V1.0/README_EN.md"><strong>X99M-PLUS V1.0</strong> (<code>X9MPS002</code> · C612 Server PCH)</a></td>
       <td>Native (no tool)</td>
       <td>⚠️ Untested</td>

@@ -8,6 +8,11 @@
 
 ## 2026-12-20
 
+### 🆕 新增主板适配：精粤 `Jingyue-X99M-PLUS-D3-ARGB`（全仓扩至 77 款）
+
+* **新增主板**：**[精粤 X99M-PLUS D3 ARGB](Jingyue-X99M-PLUS-D3-ARGB/README.md)**（`$FID = X9MP2016` · SMBIOS `X99M PLUS D3/ARGB` / `V5.31` / `2024-03-22` · 单路四通道 DDR3 · 非 C612 8 系桌面拆机桥 Intel ME `9.1.30.1008` · 6×5V 3 针 ARGB · 本板原厂无 S3 睡眠模块，不开启 S3）。
+* **核心特性**：基于 `SnowMod v5.1`、`A134C001 v5.1`（`IntelSetup = 0x17CB`、`Sm17CBA134D`）+ `PpmInitialize` 3 点防覆写补丁、原厂原生 `PciBus` ReBAR（甜点版开箱即用，免 `ReBarState.exe`）、隐藏超频/C-State 菜单解锁、精确剔除 `0x306F2` 并保留 E5 v4 `0x0406F1 rev 0x0B000038` 与末尾 `MPDT`、`FV[0] StdDefaults` + `9221315B` + IFR 默认值同步、`SnowModBrandDxe` + `SnowModGopLogoDxe`（原地等长 `PAD` 替换 `7BB28B99`）、`SimSun 16px` 900 字形 0 缺字汉化与 `_DEF` 原版默认伴随版。
+
 ### 🐛 双路修复与目录规范化：`Angxun-X99-2D3`（V1.02）补齐 `2D3MpAll` 双路伴随驱动并纠偏单/双路标注
 
 * **根因排查**：逐项比对确认 `Angxun-X99-2D3-V1.0`（`$FID = X92D3002`，`2025-05-06`）与原 `Angxun-X99-2D3-V1.02`（现重命名为 **`Angxun-X99-2D3`**，说明内标注 `V1.02`，`$FID = X92D3006`，`2026-07-08`）前 8 MB IFD/ME 100% 逐字节相同（均为 C612 / `SPS 3.1.3.72`），310 个 FFS 模块完全一一对应，同属昂迅双路 **X99-2D3** 主板的前后两个官方 BIOS 版本；此前仓库误将 `V1.02` 标为单路（`sockets: 1`，缺 `*MpAll`）。

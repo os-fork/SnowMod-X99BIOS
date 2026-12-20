@@ -8,6 +8,11 @@ Because each motherboard's one-click flash kit (`*-flash-kit.zip`) is updated in
 
 ## 2026-12-20
 
+### 🆕 New Board Support: JGINYUE `Jingyue-X99M-PLUS-D3-ARGB` (77 Boards Total)
+
+* **New board**: **[JGINYUE X99M-PLUS D3 ARGB](Jingyue-X99M-PLUS-D3-ARGB/README_EN.md)** (`$FID = X9MP2016`, SMBIOS `X99M PLUS D3/ARGB` / `V5.31` / `2024-03-22`, single-socket quad-channel DDR3, non-C612 8-series desktop PCH Intel ME `9.1.30.1008`, 6×5V 3-pin ARGB; no stock S3 sleep module, S3 stays disabled).
+* **Key features**: `SnowMod v5.1`, `A134C001 v5.1` (`IntelSetup = 0x17CB`, `Sm17CBA134D`) + 3-site `PpmInitialize` anti-overwrite patch, stock native `PciBus` ReBAR (out-of-the-box on Sweet-Spot, no `ReBarState.exe`), hidden OC/C-State menu unlocks, precision `0x306F2` removal preserving E5 v4 `0x0406F1 rev 0x0B000038` and trailing `MPDT`, `FV[0] StdDefaults` + `9221315B` + IFR default sync, `SnowModBrandDxe` + `SnowModGopLogoDxe` (exact-size `PAD` replacing `7BB28B99`), `SimSun 16px` 900-glyph 0-missing-glyph bilingual UI, and `_DEF` stock-defaults companion.
+
 ### 🐛 Dual-Socket Fix & Folder Rename: `Angxun-X99-2D3` (V1.02) Adds `2D3MpAll` Companion DXE & Fixes Labeling
 
 * **Root cause**: Binary comparison confirmed `Angxun-X99-2D3-V1.0` (`$FID = X92D3002`, `2025-05-06`) and the former `Angxun-X99-2D3-V1.02` (renamed to **`Angxun-X99-2D3`** with `V1.02` noted in docs, `$FID = X92D3006`, `2026-07-08`) share an identical 8 MB IFD/ME region (C612 / `SPS 3.1.3.72`) and identical 310 FFS modules — two official BIOS revisions of the same **dual-socket X99-2D3** motherboard. Previously, `V1.02` was mislabeled as single-socket (`sockets: 1`, missing `*MpAll`).
