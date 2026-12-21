@@ -55,8 +55,10 @@
 
 ### 📢 Recent Updates
 
-> Only the most recent updates (2026-12-19 ~ 2026-12-20) are shown below; see [CHANGELOG_EN.md](CHANGELOG_EN.md) for the full history.
+> Only the most recent updates (2026-12-19 ~ 2026-12-21) are shown below; see [CHANGELOG_EN.md](CHANGELOG_EN.md) for the full history.
 
+* **2026-12-21 (Community Check-in: KOENAO / MACHINIST X99Z V102, ANGXUN X99-DS3 V4.0, JGINYUE X99M-G D4/ARGB V2.3)**: [KOENAO / MACHINIST X99Z V102](Koenao-X99Z-V102/README_EN.md), [ANGXUN X99-DS3 V4.0](Angxun-X99-DS3-V4.0/README_EN.md), and [JGINYUE X99M-G D4/ARGB V2.3](Jingyue-X99M-G-D4-ARGB-V2.3/README_EN.md) promoted to `✅ Community-tested` (Bilibili video [BV1mQCqz5ExC](https://www.bilibili.com/video/BV1mQCqz5ExC) comments: [EalenH](https://www.bilibili.com/video/BV1mQCqz5ExC#reply323853507809) flashed and OK — previously reported missing `_DEF` ReBAR option passed after the update; [DPP8425](https://www.bilibili.com/video/BV1mQCqz5ExC#reply323820049297) succeeded, −100 mV stable; [三三三工鸟](https://www.bilibili.com/video/BV1mQCqz5ExC#reply323859640257) booted successfully with only low power readings, corrected board to JGINYUE X99M-G D4/ARGB (official id/302)); verification status only — no BIOS image changes, existing users do not need to re-flash.
+* **2026-12-21 (Community Check-in: JGINYUE X99M GAMING D4/ARGB V3.1)**: [JGINYUE X99M GAMING D4/ARGB V3.1](Jingyue-X99M-GAMING-D4-ARGB/README_EN.md) promoted to `✅ Community-tested` (GitHub user [abbahhawwass](https://github.com/snow930/SnowMod-X99BIOS/discussions/69) check-in: `E5-2690 v3` + 2×8GB DDR4-2400 (DIMM_B1 / D1) + Intel Arc A770, Windows 11 26200 UEFI, Sweet-Spot Default booted, full-load all-core 3.5 GHz (% Processor Performance 134.6%), GPU-Z Resizable BAR enabled; also reported abnormal RAPL power readings and PawnIO MSR read `0xC0000096`); verification status only — no BIOS image changes, existing users do not need to re-flash.
 * **2026-12-21 (Added `Jingyue-X99-GAMING9`; 86 boards total)**: Built from the clean factory restore image `JGINYUE_X99M.bin` inside JGINYUE's official `2024-06-22` archive: **[JGINYUE X99 GAMING9 ATX V2.0](Jingyue-X99-GAMING9/README_EN.md)** (unique `$FID = X9GM9001`, `2023-02-10`, genuine C612 / `SPS 3.1.3.72`, `DDR3/DDR4`, transplanted `F8D-V2.0` native `PciBus` ReBAR bound to `0x48`, `SnowMod v5.1` + `A134S3Pei` + 3-layer branding + `SimSun 16px` 0-missing-glyph UI + `_DEF` companion). All 4 images passed `x99_bios_localize`, `x99_rom_inspect`, and `UEFIExtract` (0 warnings; currently `⚠️ Untested`).
 * **2026-12-20 (Batch added 7 new unique-`$FID` boards; 85 boards total)**: After binary deduplication of 12 community-requested stock dumps (excluding `K9-D3`, `TITANIUM-D3`, `DS3-V4.0`, `X99M-PLUS V1.0`, and `D8I` as exact duplicates or already covered), batch-added 7 SnowMod v5.1 boards: **[aigo X99M D4 MAX V1.0](Aigo-X99M-D4-MAX-V1.0/README_EN.md)** (`X9MDM001`), **[KOENAO ZX-D3M V1.2](Koenao-ZX-D3M-V1.2/README_EN.md)** (`99D3M005`), **[MACHINIST X99-MR9D PLUS V2.1](Juxieshi-X99-MR9D-PLUS-V2.1/README_EN.md)** (`X9D48002`, transplanted `F8D-V2.0` native ReBAR), **[HUANANZHI X99-CD3 GAMING V1.0](Huananzhi-X99-CD3-GAMING/README_EN.md)** (`X9CDG002`), **[JGINYUE X99I-SERVER](Jingyue-X99I-SERVER/README_EN.md)** (`X990A006`, transplanted & relocated native ReBAR), **[JGINYUE X99M-D D3 V1.0](Jingyue-X99M-D-D3/README_EN.md)** (`X99VG002`), and **[ANGXUN X99-XD4 V2.12](Angxun-X99-XD4-V2.12/README_EN.md)** (`X9XD4006`, 2026-06-05). All 14 images passed `x99_bios_localize`, `x99_rom_inspect`, and `UEFIExtract` (0 warnings).
 * **2026-12-20 (New `Koenao-X99Z-V102` + Discussions #58/#59/#62 Audit & Dedup)**: Added **[Koenao / MACHINIST X99Z V102](Koenao-X99Z-V102/README_EN.md)** from [Discussion #58](https://github.com/snow930/SnowMod-X99BIOS/discussions/58) (`$FID = C612RD23`, `ME 9.1.37.1002`, ported `HSGM-X99-S680` native ReBAR, `SnowMod v5.1` + `A134S3Pei` + `SnowModGopLogoDxe`, **85 boards total**); verified **[Discussion #59](https://github.com/snow930/SnowMod-X99BIOS/discussions/59) (`JGINYUE X99M PRO D3`)** stock BIOS is **100% byte-identical** to [`Jingyue-X99M-PLUS-D4-V4.1`](Jingyue-X99M-PLUS-D4-V4.1/README_EN.md) (MD5 `1F7E630B4FFB5C9D8C18561857261495`); verified **[Discussion #62](https://github.com/snow930/SnowMod-X99BIOS/discussions/62) (`MACHINIST X99-K9 D4 V5.1` `X9XK9007`)** matches [`Juxieshi-X99-K9-D3`](Juxieshi-X99-K9-D3/README_EN.md) on **309/310 FFS modules** (only `DAF4BF89` SMBIOS model string differs).
@@ -348,7 +350,7 @@ All version labels in this repository (`V3.0` / `V3R` / …) refer to **this rep
     <tr>
       <td><a href="Jingyue-X99M-GAMING-D4-ARGB/README_EN.md"><strong>X99M GAMING D4/ARGB V3.1</strong> (<code>X9MPA005</code> · DDR4 · C612)</a></td>
       <td>Native (no tool)</td>
-      <td>⚠️ Untested</td>
+      <td>✅ Community-tested</td>
       <td><a href="https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99M-GAMING-D4-ARGB/Jingyue-X99M-GAMING-D4-ARGB-flash-kit.zip">Flash Kit</a></td>
       <td><a href="https://github.com/snow930/SnowMod-X99BIOS/discussions">Check-in</a></td>
     </tr>
@@ -411,7 +413,7 @@ All version labels in this repository (`V3.0` / `V3R` / …) refer to **this rep
     <tr>
       <td><a href="Jingyue-X99M-G-D4-ARGB-V2.3/README_EN.md"><strong>X99M-G D4/ARGB V2.3</strong> (<code>X99MG007</code> · DDR4 · <code>NCT5532D</code>)</a></td>
       <td>Native (no tool)</td>
-      <td>⚠️ Untested</td>
+      <td>✅ Community-tested</td>
       <td><a href="https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99M-G-D4-ARGB-V2.3/Jingyue-X99M-G-D4-ARGB-V2.3-flash-kit.zip">Flash Kit</a></td>
       <td><a href="https://github.com/snow930/SnowMod-X99BIOS/discussions">Check-in</a></td>
     </tr>
@@ -525,7 +527,7 @@ All version labels in this repository (`V3.0` / `V3R` / …) refer to **this rep
     <tr>
       <td><a href="Angxun-X99-DS3-V4.0/README_EN.md"><strong>X99-DS3 V4.0</strong> (<code>X9DS3009</code> · 2026-06-30 · DDR3)</a></td>
       <td>Native (no tool)</td>
-      <td>⚠️ Untested</td>
+      <td>✅ Community-tested</td>
       <td><a href="https://github.com/snow930/SnowMod-X99BIOS/releases/download/AXDS3/Angxun-X99-DS3-V4.0-flash-kit.zip">Flash Kit</a></td>
       <td><a href="https://snow930.github.io/boards/angxun-x99-ds3-v4-0/#checkin">Check-in</a></td>
     </tr>
@@ -618,7 +620,7 @@ All version labels in this repository (`V3.0` / `V3R` / …) refer to **this rep
     <tr>
       <td><a href="Koenao-X99Z-V102/README_EN.md"><strong>X99Z V102</strong> (<code>C612RD23</code> · Koenao/<code>MACHINIST</code> · <code>ME 9.1.37</code> · ported native ReBAR)</a></td>
       <td>Native (no tool)</td>
-      <td>⚠️ Untested</td>
+      <td>✅ Community-tested</td>
       <td><a href="https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99Z-V102/Koenao-X99Z-V102-flash-kit.zip">Flash Kit</a></td>
       <td><a href="https://github.com/snow930/SnowMod-X99BIOS/discussions/58">Check-in</a></td>
     </tr>
@@ -669,7 +671,7 @@ All version labels in this repository (`V3.0` / `V3R` / …) refer to **this rep
   </tbody>
 </table>
 
-#### HSGM (4)
+#### HSGM (5)
 
 <table>
   <thead>
@@ -709,6 +711,13 @@ All version labels in this repository (`V3.0` / `V3R` / …) refer to **this rep
       <td>⚠️ Untested</td>
       <td><a href="https://github.com/snow930/SnowMod-X99BIOS/releases/download/HSS680/HSGM-X99-S680-flash-kit.zip">Flash Kit</a></td>
       <td><a href="https://snow930.github.io/boards/hsgm-x99-s680/#checkin">Check-in</a></td>
+    </tr>
+    <tr>
+      <td><a href="HSGM-X99-CF4/README_EN.md"><strong>X99-CF4</strong> (<code>G3X99907</code> · DDR4 · ported native ReBAR)</a></td>
+      <td>Native (no tool)</td>
+      <td>⚠️ Untested</td>
+      <td><a href="https://github.com/snow930/SnowMod-X99BIOS/releases/download/HSGM-X99-CF4/HSGM-X99-CF4-flash-kit.zip">Flash Kit</a></td>
+      <td><a href="https://github.com/snow930/SnowMod-X99BIOS/discussions">Check-in</a></td>
     </tr>
   </tbody>
 </table>

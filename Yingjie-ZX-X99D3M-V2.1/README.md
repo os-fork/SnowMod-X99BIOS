@@ -2,9 +2,9 @@
 
 > **适用主板**：鹰捷 YINGJIE `ZX-X99D3M V2.1`（`$FID = 9D3MR202`，2026-01-29 原厂底包，8 系拆机桥 ME `9.1.37.1002` / `PCHSTRP0 = 0x0020D783` / DDR3 四通道，16 MB SPI Flash）
 > **验证状态**：⚠️ 暂未实机测试（已完成完整固件结构、校验和、字库、`$SPF`/NVAR 四重默认值与指令级静态审计，尚待实机上电反馈）
-> **快速入口**：[📦 下载一键刷写套件 (Yingjie-ZX-X99D3M-V2.1-flash-kit.zip)](https://github.com/snow930/SnowMod-X99BIOS/releases/download/Yingjie-ZX-X99D3M-V2.1/Yingjie-ZX-X99D3M-V2.1-flash-kit.zip) · [📄 原厂 16MB 底包备份](bak/yijieX99D3MBIOS.rom) · [🔗 需求来源 Issue #24](https://github.com/snow930/SnowMod-X99BIOS/issues/24)
+> **快速入口**：[📦 下载一键刷写套件 (Yingjie-ZX-X99D3M-V2.1-flash-kit.zip)](https://github.com/snow930/SnowMod-X99BIOS/releases/download/Yingjie-ZX-X99D3M-V2.1/Yingjie-ZX-X99D3M-V2.1-flash-kit.zip) · [📄 原厂 16MB 公包底包](bak/9D3MR202.bin) · [🔗 需求来源 Issue #24](https://github.com/snow930/SnowMod-X99BIOS/issues/24)
 
-基于 [Issue #24](https://github.com/snow930/SnowMod-X99BIOS/issues/24) 用户提供的鹰捷 `ZX-X99D3M V2.1` 原厂 16 MB 完整备份 [`bak/yijieX99D3MBIOS.rom`](bak/yijieX99D3MBIOS.rom)（`$FID = 9D3MR202`，2026-01-29）深度定制。**保留原机四通道 DDR3 内存布线与 PCIe/显示通道初始化，免去跨刷科脑导致的通道丢失与 DP 无输出问题**，刷完即可在全中文界面里直接调核心/缓存/SA 三路降压与全核鸡血，并原生支持 ReBAR 开箱即用。
+基于 [Issue #24](https://github.com/snow930/SnowMod-X99BIOS/issues/24) 机型并升级采用官方纯净无 IO 公包 `ZX-X99D3M V2.1` [`bak/9D3MR202.bin`](bak/9D3MR202.bin)（`$FID = 9D3MR202`，2026-01-29，未初始化出厂 ME `9.1.37.1002`，与原备份 `IFD`/`FV_MAIN`/`FV_BB` 逐字节一致）深度定制。**保留原机四通道 DDR3 内存布线与 PCIe/显示通道初始化，免去跨刷科脑导致的通道丢失与 DP 无输出问题**，刷完即可在全中文界面里直接调核心/缓存/SA 三路降压与全核鸡血，并原生支持 ReBAR 开箱即用。
 
 ---
 
@@ -65,7 +65,7 @@
 <summary>⚙️ 点击展开：底层架构与魔改技术详情</summary>
 
 1. **原厂硬件基座 & SnowMod 品牌印记**
-   - 前 8 MB IFD/ME（`0x000000..0x7FFFFF`）与原厂 [`bak/yijieX99D3MBIOS.rom`](bak/yijieX99D3MBIOS.rom) 逐字节一致；完整保留原机 `SioDxeInit`、`GenericSio`、板载网卡/声卡驱动与静态 SMBIOS (`DAF4BF89`)。
+   - 前 8 MB IFD/ME（`0x000000..0x7FFFFF`）与原厂纯净公包 [`bak/9D3MR202.bin`](bak/9D3MR202.bin) 逐字节一致（未初始化出厂 ME `9.1.37.1002`，与原备份仅 ME 运行区 74 KB 初始 `0xFF` 及 NVRAM 差异，8 MB BIOS 区哈希不变）；完整保留原机 `SioDxeInit`、`GenericSio`、板载网卡/声卡驱动与静态 SMBIOS (`DAF4BF89`)。
    - `AMITSE.efi` (`B1DA0ADF`) 顶/底栏 PE 与 `.rsrc` 更新为 `SnowMod-X99BIOS`（重算 PE CheckSum）；注入 `SnowModBrandDxe` (`5A90D301`, `SnowMod-YJD3M-v5.1`) 更新 SMBIOS Type 0/1/2 Str 3/11（保留 Type 2 Str 1/2）。
    - `GraphicsConsole` (`43E7ABDD`) 与 `CsmVideo` (`29CF55F8`) Mode 0 统一从 `640×480` 补丁对齐为 `800×600`。
 2. **`A134C001` v5-C + `PpmInitialize` 三点防覆写 + `A134S3Pei`**
@@ -97,15 +97,15 @@ Yingjie-ZX-X99D3M-V2.1/
 ├─ fpt.exe / fptw64.exe / fparts.txt / idrvdll32e.DLL / pmxdll32e.DLL
 ├─ README.md / README_EN.md
 └─ bak/
-   └─ yijieX99D3MBIOS.rom              # 原厂 16MB 备份底包（$FID = 9D3MR202，2026-01-29）
+   └─ 9D3MR202.bin                      # 原厂 16MB 纯净无IO公包底包（$FID = 9D3MR202，2026-01-29）
 ```
 
 | 文件 | 大小 (Bytes) | 说明 | MD5 | SHA-256 |
 |---|---:|---|---|---|
-| **`YJD3MZH.ROM`** | `16,777,216` | 甜点版 16MB 完整镜像 | `aece00e2a6b8448a69c2b2de2d3d6a74` | `6fd13b5afab9ec6992dc8f668488bf048fafe242b82d8f4131ab4b680d59171c` |
+| **`YJD3MZH.ROM`** | `16,777,216` | 甜点版 16MB 完整镜像 | `dd3fd8bf404f14fc48c753b88cf7b507` | `10687cf54081a41986438dc3f7f28619de0a6be68cb1dde37781ddb4a57aa839` |
 | **`YJD3MZH_8M.bin`** | `8,388,608` | 甜点版 8MB 纯 BIOS Region | `7c6bbf7cef715cf39817dd0dd24b4ac5` | `828e272b5b406ff7a9d91c192fce370b8032143d6c5b7a9469ade6ee107dd10c` |
-| **`YJD3MZH_DEF.ROM`** | `16,777,216` | 原版默认版 16MB 完整镜像（老显卡兼容） | `1fb56cf0e4b0bb8f7c734e9e72f92ae0` | `b6f8fd55e4ac659493ab3f7a0a99f3322864bd0cee73d77cea5bfafc7856ea30` |
+| **`YJD3MZH_DEF.ROM`** | `16,777,216` | 原版默认版 16MB 完整镜像（老显卡兼容） | `7d571dbd05300e45126067019a8163c4` | `75feb3551f4549f0bcf8c741f1c5b14968bb34f962c2ba6c98cc0eda8f53b6dd` |
 | **`YJD3MZH_DEF_8M.bin`** | `8,388,608` | 原版默认版 8MB 纯 BIOS 区（老显卡兼容） | `77c8d74c90642902a9767dc09bdeefea` | `db4e1bc55acdbac6fab4a895b328781fddfacad5dc5dd71f18233293153fe6ab` |
-| [`bak/yijieX99D3MBIOS.rom`](bak/yijieX99D3MBIOS.rom) | `16,777,216` | 原厂 16MB 备份底包（`9D3MR202`） | `ed610f48362115eeca91c6aab09a6b7f` | `203c9d029749b93d3f0b66c2f2c2d99272b243e64ef49797595d36e1f7b44506` |
+| [`bak/9D3MR202.bin`](bak/9D3MR202.bin) | `16,777,216` | 原厂 16MB 纯净无IO公包底包（`9D3MR202`） | `65530bb730ebb4acb9df340b949dff05` | `dd079da8b5b3b8b20784dad6221ce198c507af88147ebb774b565d722365d76b` |
 
 </details>

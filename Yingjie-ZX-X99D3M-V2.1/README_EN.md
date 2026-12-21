@@ -2,9 +2,9 @@
 
 > **Supported Motherboard**: YINGJIE `ZX-X99D3M V2.1` (`$FID = 9D3MR202`, 2026-01-29 factory base, 8-series chipset ME `9.1.37.1002` / `PCHSTRP0 = 0x0020D783` / Quad-channel DDR3, 16 MB SPI Flash)
 > **Verification Status**: ⚠️ Not yet hardware-tested (full firmware structure, checksums, font, `$SPF`/NVAR 4-store defaults, and instruction-level static audits passed; real-hardware power-on feedback pending)
-> **Quick Entry**: [📦 Download One-Click Flash Kit (Yingjie-ZX-X99D3M-V2.1-flash-kit.zip)](https://github.com/snow930/SnowMod-X99BIOS/releases/download/Yingjie-ZX-X99D3M-V2.1/Yingjie-ZX-X99D3M-V2.1-flash-kit.zip) · [📄 Stock 16MB Base Backup](bak/yijieX99D3MBIOS.rom) · [🔗 Requested in Issue #24](https://github.com/snow930/SnowMod-X99BIOS/issues/24) ｜ [中文说明](README.md)
+> **Quick Entry**: [📦 Download One-Click Flash Kit (Yingjie-ZX-X99D3M-V2.1-flash-kit.zip)](https://github.com/snow930/SnowMod-X99BIOS/releases/download/Yingjie-ZX-X99D3M-V2.1/Yingjie-ZX-X99D3M-V2.1-flash-kit.zip) · [📄 Stock 16MB Official Base](bak/9D3MR202.bin) · [🔗 Requested in Issue #24](https://github.com/snow930/SnowMod-X99BIOS/issues/24) ｜ [中文说明](README.md)
 
-Deeply customized from the YINGJIE `ZX-X99D3M V2.1` stock 16 MB hardware dump [`bak/yijieX99D3MBIOS.rom`](bak/yijieX99D3MBIOS.rom) (`$FID = 9D3MR202`, 2026-01-29) submitted in [Issue #24](https://github.com/snow930/SnowMod-X99BIOS/issues/24). **Preserves your board's native quad-channel DDR3 memory routing and PCIe/display initialization**—eliminating the missing-channel and DisplayPort issues caused by cross-flashing Koenao firmware—while enabling full Chinese UI, 3-rail undervolting, all-core turbo unlock, and native ReBAR out of the box.
+Deeply customized from the official clean no-IO `ZX-X99D3M V2.1` factory package [`bak/9D3MR202.bin`](bak/9D3MR202.bin) (`$FID = 9D3MR202`, 2026-01-29, uninitialized factory ME `9.1.37.1002`, byte-identical `IFD`/`FV_MAIN`/`FV_BB` vs original user dump) for [Issue #24](https://github.com/snow930/SnowMod-X99BIOS/issues/24). **Preserves your board's native quad-channel DDR3 memory routing and PCIe/display initialization**—eliminating the missing-channel and DisplayPort issues caused by cross-flashing Koenao firmware—while enabling full Chinese UI, 3-rail undervolting, all-core turbo unlock, and native ReBAR out of the box.
 
 ---
 
@@ -65,7 +65,7 @@ Deeply customized from the YINGJIE `ZX-X99D3M V2.1` stock 16 MB hardware dump [`
 <summary>⚙️ Click to expand: Low-Level Architecture & Modding Technical Details</summary>
 
 1. **Stock Hardware Base & SnowMod Branding**
-   - The first 8 MB IFD/ME (`0x000000..0x7FFFFF`) is byte-for-byte identical to stock [`bak/yijieX99D3MBIOS.rom`](bak/yijieX99D3MBIOS.rom); completely preserves `SioDxeInit`, `GenericSio`, onboard LAN/audio drivers, and static SMBIOS (`DAF4BF89`).
+   - The first 8 MB IFD/ME (`0x000000..0x7FFFFF`) is byte-for-byte identical to the clean official factory package [`bak/9D3MR202.bin`](bak/9D3MR202.bin) (uninitialized factory ME `9.1.37.1002`; differs from the old user dump only in 74 KB ME runtime region and NVRAM, 8 MB BIOS region hashes unchanged); completely preserves `SioDxeInit`, `GenericSio`, onboard LAN/audio drivers, and static SMBIOS (`DAF4BF89`).
    - `AMITSE.efi` (`B1DA0ADF`) header/footer bars in PE and `.rsrc` updated to `SnowMod-X99BIOS` (PE CheckSum recalculated); injected `SnowModBrandDxe` (`5A90D301`, `SnowMod-YJD3M-v5.1`) to update SMBIOS Type 0/1/2 Str 3/11 (preserving Type 2 Str 1/2).
    - `GraphicsConsole` (`43E7ABDD`) and `CsmVideo` (`29CF55F8`) Mode 0 patched from `640×480` to `800×600`.
 2. **`A134C001` v5-C + 3-Site `PpmInitialize` Anti-Overwrite + `A134S3Pei`**
@@ -97,15 +97,15 @@ Yingjie-ZX-X99D3M-V2.1/
 ├─ fpt.exe / fptw64.exe / fparts.txt / idrvdll32e.DLL / pmxdll32e.DLL
 ├─ README.md / README_EN.md
 └─ bak/
-   └─ yijieX99D3MBIOS.rom              # Stock 16MB backup base image ($FID = 9D3MR202, 2026-01-29)
+   └─ 9D3MR202.bin                      # Clean factory 16MB no-IO official base image ($FID = 9D3MR202, 2026-01-29)
 ```
 
 | File | Size (Bytes) | Description | MD5 | SHA-256 |
 |---|---:|---|---|---|
-| **`YJD3MZH.ROM`** | `16,777,216` | Sweet-Spot 16MB full image | `aece00e2a6b8448a69c2b2de2d3d6a74` | `6fd13b5afab9ec6992dc8f668488bf048fafe242b82d8f4131ab4b680d59171c` |
+| **`YJD3MZH.ROM`** | `16,777,216` | Sweet-Spot 16MB full image | `dd3fd8bf404f14fc48c753b88cf7b507` | `10687cf54081a41986438dc3f7f28619de0a6be68cb1dde37781ddb4a57aa839` |
 | **`YJD3MZH_8M.bin`** | `8,388,608` | Sweet-Spot 8MB BIOS-only Region | `7c6bbf7cef715cf39817dd0dd24b4ac5` | `828e272b5b406ff7a9d91c192fce370b8032143d6c5b7a9469ade6ee107dd10c` |
-| **`YJD3MZH_DEF.ROM`** | `16,777,216` | Stock-defaults 16MB full image (legacy GPU compatible) | `1fb56cf0e4b0bb8f7c734e9e72f92ae0` | `b6f8fd55e4ac659493ab3f7a0a99f3322864bd0cee73d77cea5bfafc7856ea30` |
+| **`YJD3MZH_DEF.ROM`** | `16,777,216` | Stock-defaults 16MB full image (legacy GPU compatible) | `7d571dbd05300e45126067019a8163c4` | `75feb3551f4549f0bcf8c741f1c5b14968bb34f962c2ba6c98cc0eda8f53b6dd` |
 | **`YJD3MZH_DEF_8M.bin`** | `8,388,608` | Stock-defaults 8MB BIOS-only region (legacy GPU compatible) | `77c8d74c90642902a9767dc09bdeefea` | `db4e1bc55acdbac6fab4a895b328781fddfacad5dc5dd71f18233293153fe6ab` |
-| [`bak/yijieX99D3MBIOS.rom`](bak/yijieX99D3MBIOS.rom) | `16,777,216` | Stock 16MB backup base image (`9D3MR202`) | `ed610f48362115eeca91c6aab09a6b7f` | `203c9d029749b93d3f0b66c2f2c2d99272b243e64ef49797595d36e1f7b44506` |
+| [`bak/9D3MR202.bin`](bak/9D3MR202.bin) | `16,777,216` | Clean factory 16MB no-IO base image (`9D3MR202`) | `65530bb730ebb4acb9df340b949dff05` | `dd079da8b5b3b8b20784dad6221ce198c507af88147ebb774b565d722365d76b` |
 
 </details>

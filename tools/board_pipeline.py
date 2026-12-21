@@ -76,6 +76,15 @@ CURATED_BOARD_META: dict[str, dict] = {
         "danger_bios_date": "",
         "pcb_check_note": "请核对 PCB 丝印为精粤 X99M-G D4/ARGB V2.3（DDR4，$FID=X99MG007，2025-10-31，NCT5532D，16MB SPI）；严禁与 X99M GAMING D4/ARGB (X9MPA005) 或其他版本混刷！",
     },
+    "HSGM-X99-CF4": {
+        "expected_memory": "DDR4",
+        "expected_sockets": 1,
+        "expected_product_regex": r"X99|CF4|HSGM",
+        "danger_product_regex": r"X99-TF|X99-F8|X99-T8|X99-S680|X99-PF4|X99-PF7|X99-YF3",
+        "danger_version_regex": r"G3X99911|G3X99916|HN368|FLX99",
+        "danger_bios_date": "",
+        "pcb_check_note": "火神革命 (HSGM) X99-CF4（DDR4，$FID=G3X99907，2020-10-12，8系桥 ME 9.1.40.1000，16MB SPI）；严禁与 PF4/PF7/YF3 (G3X99911) 或 S680 (FLX99011) 混刷！",
+    },
     "HSGM-X99-PF4": {
         "expected_memory": "DDR4",
         "expected_sockets": 1,

@@ -55,8 +55,10 @@
 
 ### 📢 最近更新
 
-> 以下仅保留最近更新（2026-12-19 ~ 2026-12-20），完整历史见 [CHANGELOG.md](CHANGELOG.md)。
+> 以下仅保留最近更新（2026-12-19 ~ 2026-12-21），完整历史见 [CHANGELOG.md](CHANGELOG.md)。
 
+* **2026-12-21（社区实测同步：科脑/巨械师 X99Z V102、昂迅 X99-DS3 V4.0、精粤 X99M-G D4/ARGB V2.3）**：[科脑 / 巨械师 X99Z V102](Koenao-X99Z-V102/README.md)、[昂迅 X99-DS3 V4.0](Angxun-X99-DS3-V4.0/README.md)、[精粤 X99M-G D4/ARGB V2.3](Jingyue-X99M-G-D4-ARGB-V2.3/README.md) 晋级 `✅ 社区已实测`（B 站视频 [BV1mQCqz5ExC](https://www.bilibili.com/video/BV1mQCqz5ExC) 评论区：[EalenH](https://www.bilibili.com/video/BV1mQCqz5ExC#reply323853507809) 已经刷上了，目前没问题（前一天曾反馈 `_DEF` 缺 ReBAR 选项，更新后已通过）；[DPP8425](https://www.bilibili.com/video/BV1mQCqz5ExC#reply323820049297) 成功了，负压 100 稳稳的；[三三三工鸟](https://www.bilibili.com/video/BV1mQCqz5ExC#reply323859640257) 成功吃上（仅功耗读数偏低），22:38 更正实际主板为精粤 X99M-G D4/ARGB（官网 id/302））；本次仅更新验证状态，不涉及 BIOS 镜像改动，已刷机用户无需重刷。
+* **2026-12-21（社区实测同步：精粤 X99M GAMING D4/ARGB V3.1）**：[精粤 X99M GAMING D4/ARGB V3.1](Jingyue-X99M-GAMING-D4-ARGB/README.md) 晋级 `✅ 社区已实测`（GitHub 玩家 [abbahhawwass](https://github.com/snow930/SnowMod-X99BIOS/discussions/69) 实测打卡：`E5-2690 v3` + 2×8GB DDR4-2400（DIMM_B1 / D1）+ Intel Arc A770，Windows 11 26200 UEFI，甜点默认版点亮，满载全核 3.5GHz（% Processor Performance 134.6%），GPU-Z Resizable BAR 已启用；另反馈刷后 RAPL 功耗读数异常、PawnIO 读 MSR 报 `0xC0000096`）；本次仅更新验证状态，不涉及 BIOS 镜像改动，已刷机用户无需重刷。
 * **2026-12-21（新增 `Jingyue-X99-GAMING9`，全仓扩至 86 款）**：基于精粤官网 `2024-06-22` 包内干净原厂底包 `JGINYUE_X99M.bin` 新增 **[精粤 X99 GAMING9 大板 V2.0](Jingyue-X99-GAMING9/README.md)**（独立 `$FID = X9GM9001`，`2023-02-10`，正统 C612 / `SPS 3.1.3.72`，`DDR3/DDR4`，同源移植 `F8D-V2.0` 原生 `PciBus` ReBAR 绑定 `0x48`，`SnowMod v5.1` + `A134S3Pei` + 三层品牌印记 + `SimSun 16px` 0 缺字汉化 + `_DEF` 伴随版），全部 4 份镜像通过 `x99_bios_localize`、`x99_rom_inspect` 与 `UEFIExtract` 0 告警终检（当前 `⚠️ 未实机测试`）。
 * **2026-12-20（批量新增 7 款独立 `$FID` 主板，全仓扩至 85 款）**：完成 12 款社区需求原厂底包二进制去重（排除 `K9-D3` / `TITANIUM-D3` / `DS3-V4.0` / `X99M-PLUS V1.0` / `D8I` 5 款重复或已通用项），并按 SnowMod v5.1 标准批量新增 7 款独立底包：**[爱国者 X99M D4 MAX V1.0](Aigo-X99M-D4-MAX-V1.0/README.md)**（`X9MDM001`）、**[科脑 ZX-D3M V1.2](Koenao-ZX-D3M-V1.2/README.md)**（`99D3M005`）、**[巨械师 X99-MR9D PLUS V2.1](Juxieshi-X99-MR9D-PLUS-V2.1/README.md)**（`X9D48002` · 移植 `F8D-V2.0` 原生 ReBAR）、**[华南 X99-CD3 GAMING V1.0](Huananzhi-X99-CD3-GAMING/README.md)**（`X9CDG002`）、**[精粤 X99I-SERVER](Jingyue-X99I-SERVER/README.md)**（`X990A006` · 移植重定位原生 ReBAR）、**[精粤 X99M-D D3 V1.0](Jingyue-X99M-D-D3/README.md)**（`X99VG002`）、**[昂迅 X99-XD4 V2.12](Angxun-X99-XD4-V2.12/README.md)**（`X9XD4006` · 2026-06-05 新版），全 14 份镜像通过 `x99_bios_localize`、`x99_rom_inspect` 与 `UEFIExtract` 0 告警终检。
 * **2026-12-20（新增 `Koenao-X99Z-V102` + Discussions #58/#59/#62 核验与去重）**：基于 [Discussion #58](https://github.com/snow930/SnowMod-X99BIOS/discussions/58) 上传底包新增 **[科脑 / 巨械师 X99Z V102](Koenao-X99Z-V102/README.md)**（`$FID = C612RD23`，`ME 9.1.37.1002`，移植 `HSGM-X99-S680` 原生 ReBAR，`SnowMod v5.1` + `A134S3Pei` + `SnowModGopLogoDxe`），全仓扩至 **78 款**；核验 **[Discussion #59](https://github.com/snow930/SnowMod-X99BIOS/discussions/59)（精粤 `X99M PRO D3`）** 原厂底包与 [`Jingyue-X99M-PLUS-D4-V4.1`](Jingyue-X99M-PLUS-D4-V4.1/README.md) **100% 逐字节相同**（MD5 `1F7E630B4FFB5C9D8C18561857261495`）；核验 **[Discussion #62](https://github.com/snow930/SnowMod-X99BIOS/discussions/62)（巨械师 `X99-K9 D4 V5.1` `X9XK9007`）** 与 [`Juxieshi-X99-K9-D3`](Juxieshi-X99-K9-D3/README.md) 310 个 FFS 模块中有 **309 个逐字节相同**（仅 `DAF4BF89` SMBIOS 型号不同），已同步说明。
@@ -348,7 +350,7 @@
     <tr>
       <td><a href="Jingyue-X99M-GAMING-D4-ARGB/README.md"><strong>X99M GAMING D4/ARGB V3.1</strong>（<code>X9MPA005</code> · DDR4 · C612）</a></td>
       <td>原生（免工具）</td>
-      <td>⚠️ 未实机测试</td>
+      <td>✅ 社区已实测</td>
       <td><a href="https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99M-GAMING-D4-ARGB/Jingyue-X99M-GAMING-D4-ARGB-flash-kit.zip">刷写套件</a></td>
       <td><a href="https://github.com/snow930/SnowMod-X99BIOS/discussions">打卡反馈</a></td>
     </tr>
@@ -411,7 +413,7 @@
     <tr>
       <td><a href="Jingyue-X99M-G-D4-ARGB-V2.3/README.md"><strong>X99M-G D4/ARGB V2.3</strong>（<code>X99MG007</code> · DDR4 · <code>NCT5532D</code>）</a></td>
       <td>原生（免工具）</td>
-      <td>⚠️ 未实机测试</td>
+      <td>✅ 社区已实测</td>
       <td><a href="https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99M-G-D4-ARGB-V2.3/Jingyue-X99M-G-D4-ARGB-V2.3-flash-kit.zip">刷写套件</a></td>
       <td><a href="https://github.com/snow930/SnowMod-X99BIOS/discussions">打卡反馈</a></td>
     </tr>
@@ -525,7 +527,7 @@
     <tr>
       <td><a href="Angxun-X99-DS3-V4.0/README.md"><strong>X99-DS3 V4.0</strong>（<code>X9DS3009</code> · 2026-06-30 · DDR3）</a></td>
       <td>原生（免工具）</td>
-      <td>⚠️ 未实机测试</td>
+      <td>✅ 社区已实测</td>
       <td><a href="https://github.com/snow930/SnowMod-X99BIOS/releases/download/AXDS3/Angxun-X99-DS3-V4.0-flash-kit.zip">刷写套件</a></td>
       <td><a href="https://snow930.github.io/boards/angxun-x99-ds3-v4-0/#checkin">打卡反馈</a></td>
     </tr>
@@ -618,7 +620,7 @@
     <tr>
       <td><a href="Koenao-X99Z-V102/README.md"><strong>X99Z V102</strong>（<code>C612RD23</code> · 科脑/巨械师 <code>MACHINIST</code> · <code>ME 9.1.37</code> · 移植原生 ReBAR）</a></td>
       <td>原生（免工具）</td>
-      <td>⚠️ 未实机测试</td>
+      <td>✅ 社区已实测</td>
       <td><a href="https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99Z-V102/Koenao-X99Z-V102-flash-kit.zip">刷写套件</a></td>
       <td><a href="https://github.com/snow930/SnowMod-X99BIOS/discussions/58">打卡反馈</a></td>
     </tr>
@@ -669,7 +671,7 @@
   </tbody>
 </table>
 
-#### 火神革命 (HSGM)（4）
+#### 火神革命 (HSGM)（5）
 
 <table>
   <thead>
@@ -709,6 +711,13 @@
       <td>⚠️ 未实机测试</td>
       <td><a href="https://github.com/snow930/SnowMod-X99BIOS/releases/download/HSS680/HSGM-X99-S680-flash-kit.zip">刷写套件</a></td>
       <td><a href="https://snow930.github.io/boards/hsgm-x99-s680/#checkin">打卡反馈</a></td>
+    </tr>
+    <tr>
+      <td><a href="HSGM-X99-CF4/README.md"><strong>X99-CF4</strong>（<code>G3X99907</code> · DDR4 · 同源移植原生 ReBAR）</a></td>
+      <td>原生（免工具）</td>
+      <td>⚠️ 未实机测试</td>
+      <td><a href="https://github.com/snow930/SnowMod-X99BIOS/releases/download/HSGM-X99-CF4/HSGM-X99-CF4-flash-kit.zip">刷写套件</a></td>
+      <td><a href="https://github.com/snow930/SnowMod-X99BIOS/discussions">打卡反馈</a></td>
     </tr>
   </tbody>
 </table>

@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "board_count": 88,
+  "board_count": 89,
   "shared_fid_groups": {
     "G3X99916": [
       "Huananzhi-X99-F8-V5.0",
@@ -1248,7 +1248,7 @@
     },
     {
       "board": "Angxun-X99-DS3-V4.0",
-      "status": "untested",
+      "status": "community",
       "fid": "X9DS3009",
       "bak_file": "bak/X9DS3009.bin",
       "bak_size": 16777216,
@@ -2339,6 +2339,148 @@
           "MB-202407192024",
           "Default string",
           "Default string"
+        ]
+      }
+    },
+    {
+      "board": "HSGM-X99-CF4",
+      "status": "untested",
+      "fid": "G3X99907",
+      "bak_file": "bak/HSGM_CF4_stock.rom",
+      "bak_size": 16777216,
+      "images": {
+        "primary_8m": "CF4ZH_8M.bin",
+        "def_8m": "CF4ZH_DEF_8M.bin",
+        "all_8m": [
+          "CF4ZH_8M.bin",
+          "CF4ZH_DEF_8M.bin"
+        ],
+        "all_rom": [
+          "CF4ZH.ROM",
+          "CF4ZH_DEF.ROM"
+        ]
+      },
+      "flash_script_prefix": "CF4",
+      "sockets": 1,
+      "a134": {
+        "primary_gen": "v5-C",
+        "diag_tag": "Cf4A134Dig",
+        "has_opt_v5": false,
+        "intel_setup_size": "0x17CB",
+        "intel_setup_offsets": {
+          "INTEL_SETUP_SIZE": "0x17CB",
+          "OFF_OC_FEATURE": "0x161E",
+          "OFF_CORE_MAX_RATIO": "0x1640",
+          "OFF_CORE_VOLT_MV": "0x1644",
+          "OFF_CORE_VOLT_NEG": "0x1646",
+          "OFF_PL1_EN": "0x13B7",
+          "OFF_PL1_VAL": "0x13B5",
+          "OFF_PL1_TIME_WIN": "0x13B8",
+          "OFF_PL2_EN": "0x13BB",
+          "OFF_PL2_VAL": "0x13BC",
+          "OFF_CLR_MAX_RATIO": "0x167B",
+          "OFF_CLR_VOLT_MV": "0x167F",
+          "OFF_CLR_VOLT_NEG": "0x1681",
+          "OFF_CLR_MIN_RATIO": "0x17A7",
+          "OFF_SA_VOLT_MV": "0x1684",
+          "OFF_SA_VOLT_NEG": "0x1686",
+          "OFF_SVID_SUPPORT": "0x168D",
+          "OFF_SVID_VOLT_MV": "0x168E"
+        }
+      },
+      "mp_all": {
+        "enabled": false
+      },
+      "ppm": {
+        "strategy": "patched_3site",
+        "sig": "sigA"
+      },
+      "setup": {
+        "setup_size": "0x57",
+        "sweetspot_deltas": [
+          {
+            "offset": "0x1E",
+            "stock": 0,
+            "sweetspot": 1
+          },
+          {
+            "offset": "0x4A",
+            "stock": 1,
+            "sweetspot": 0
+          },
+          {
+            "offset": "0x4E",
+            "stock": 0,
+            "sweetspot": 2
+          },
+          {
+            "offset": "0x4F",
+            "stock": 0,
+            "sweetspot": 1
+          },
+          {
+            "offset": "0x50",
+            "stock": 2,
+            "sweetspot": 1
+          },
+          {
+            "offset": "0x51",
+            "stock": 2,
+            "sweetspot": 1
+          }
+        ]
+      },
+      "rebar": {
+        "strategy": "native_transplanted_pcibus",
+        "has_rebar_dxe": false,
+        "pcibus_modified": true
+      },
+      "microcode": {
+        "strategy": "remove_0x306F2_keep_v4_mpdt",
+        "removed": [
+          "0x306F2:0x3D"
+        ],
+        "kept": [
+          "0x306F1:0x80000013",
+          "0x406F0:0x14",
+          "0x406F1:0xB00002E"
+        ],
+        "has_mpdt": true
+      },
+      "brand": {
+        "brand_vendor": "SnowMod-X99BIOS (AMI)",
+        "brand_tag": "SnowMod-CF4-v5.1",
+        "brand_bios_date": "12/21/2026",
+        "brand_sys_product": "X99-CF4 (SnowMod-X99BIOS)",
+        "brand_bb_version": "G3X99907 / SnowMod-v5.1",
+        "brand_oem_string": "SnowMod-X99BIOS | Build: SnowMod-CF4-v5.1 | https://github.com/snow930/SnowMod-X99BIOS"
+      },
+      "flash_precheck": {
+        "fid": "G3X99907",
+        "shared_fid_siblings": [],
+        "expected_memory": "DDR4",
+        "expected_sockets": 1,
+        "expected_product_regex": "X99|CF4|HSGM",
+        "danger_product_regex": "X99-TF|X99-F8|X99-T8|X99-S680|X99-PF4|X99-PF7|X99-YF3",
+        "danger_version_regex": "G3X99911|G3X99916|HN368|FLX99",
+        "danger_bios_date": "",
+        "pcb_check_note": "火神革命 (HSGM) X99-CF4（DDR4，$FID=G3X99907，2020-10-12，8系桥 ME 9.1.40.1000，16MB SPI）；严禁与 PF4/PF7/YF3 (G3X99911) 或 S680 (FLX99011) 混刷！",
+        "static_smbios_sample": [
+          "American Megatrends Inc.",
+          "5.11",
+          "10/12/2020",
+          "HSGM",
+          "X99",
+          "Default string",
+          "HSGM",
+          "X99",
+          "Default string",
+          "Default string",
+          "Default string",
+          "Default string",
+          "Default string",
+          "Default string",
+          "J1A1"
         ]
       }
     },
@@ -7738,7 +7880,7 @@
     },
     {
       "board": "Jingyue-X99M-G-D4-ARGB-V2.3",
-      "status": "untested",
+      "status": "community",
       "fid": "X99MG007",
       "bak_file": "bak/X99MG007.bin",
       "bak_size": 16777216,
@@ -8154,7 +8296,7 @@
     },
     {
       "board": "Jingyue-X99M-GAMING-D4-ARGB",
-      "status": "untested",
+      "status": "community",
       "fid": "X9MPA005",
       "bak_file": "bak/X9MPA005.bin",
       "bak_size": 16777216,
@@ -11033,7 +11175,7 @@
     },
     {
       "board": "Koenao-X99Z-V102",
-      "status": "untested",
+      "status": "community",
       "fid": "C612RD23",
       "bak_file": "bak/C612RD24R.BIN",
       "bak_size": 16777216,
@@ -12144,7 +12286,7 @@
       "board": "Yingjie-ZX-X99D3M-V2.1",
       "status": "untested",
       "fid": "9D3MR202",
-      "bak_file": "bak/yijieX99D3MBIOS.rom",
+      "bak_file": "bak/9D3MR202.bin",
       "bak_size": 16777216,
       "images": {
         "primary_8m": "YJD3MZH_8M.bin",
