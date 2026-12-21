@@ -194,9 +194,10 @@ static int WaitRunBusy(void)
 static u32 EncodeNegMv(u32 mv)
 {
     u32 units, field;
-    if (mv < 5U || mv > 110U) return 0U;
+    if (mv < 5U || mv > 1000U) return 0U;
     units = (mv * 1024U + 500U) / 1000U;
-    if (units == 0U || units > 1023U) return 0U;
+    if (units == 0U) return 0U;
+    if (units > 1023U) units = 1023U;          /* 11-bit signed guard: [-1023, -1] */
     field = (0x800U - units) & 0x7FFU;
     return field << 21;
 }
@@ -269,26 +270,12 @@ static u32 MaxTurboWord(u32 w)
     return best;
 }
 
-static void ApplyTurbo(const u8 *s)
+static void ApplyRingRatio(const u8 *s)
 {
-    u32 lo1ad, hi1ad, lo620, hi620;
-    u32 b0, b1, ratio, fill;
-    u32 ocRatio = (u32)s[OFF_CORE_MAX_RATIO];
+    u32 lo620, hi620;
     u32 clrMax = (u32)s[OFF_CLR_MAX_RATIO];
     u32 clrMin = (u32)s[OFF_CLR_MIN_RATIO];
     u32 mn, mx;
-
-    ReadMsrParts(0x1ADU, &lo1ad, &hi1ad);
-    b0 = MaxTurboWord(lo1ad);
-    b1 = MaxTurboWord(hi1ad);
-    ratio = (b0 >= b1) ? b0 : b1;
-    if (ratio == 0U) ratio = 0x1EU;
-    if (ocRatio >= 8U && ocRatio <= 0x4FU) ratio = ocRatio;
-
-    fill = (ratio & 0xFFU) * 0x01010101U;
-    WriteMsrParts(0x1ADU, fill, fill);
-    WriteMsrParts(0x1AEU, fill, fill);
-    WriteMsrParts(0x1AFU, fill, fill | 0x80000000U);
 
     ReadMsrParts(0x620U, &lo620, &hi620);
     mx = lo620 & 0x7FU;
@@ -304,6 +291,27 @@ static void ApplyTurbo(const u8 *s)
     if (mn > mx) mn = mx;
     lo620 = (lo620 & ~0x7FFFU) | (mx & 0x7FU) | ((mn & 0x7FU) << 8);
     WriteMsrParts(0x620U, lo620, hi620);
+}
+
+static void ApplyTurbo(const u8 *s)
+{
+    u32 lo1ad, hi1ad;
+    u32 b0, b1, ratio, fill;
+    u32 ocRatio = (u32)s[OFF_CORE_MAX_RATIO];
+
+    ReadMsrParts(0x1ADU, &lo1ad, &hi1ad);
+    b0 = MaxTurboWord(lo1ad);
+    b1 = MaxTurboWord(hi1ad);
+    ratio = (b0 >= b1) ? b0 : b1;
+    if (ratio == 0U) ratio = 0x1EU;
+    if (ocRatio >= 8U && ocRatio <= 0x4FU) ratio = ocRatio;
+
+    fill = (ratio & 0xFFU) * 0x01010101U;
+    WriteMsrParts(0x1ADU, fill, fill);
+    WriteMsrParts(0x1AEU, fill, fill);
+    WriteMsrParts(0x1AFU, fill, fill | 0x80000000U);
+
+    ApplyRingRatio(s);
 }
 
 static u32 EncodeTau7(u32 sec, u32 timeUnit)
@@ -444,7 +452,13 @@ efi_status_t EFIAPI PeiEntry(void *FileHandle, const pei_services_t **PeiService
     __cpuid(regs, 1);
     ReadMsrParts(0x8BU, &ucLo, &ucHi);
     if ((u32)regs[0] == 0x000306F2U && ucHi == 0U) {
-        ApplyTurbo(setup);
+        u32 ocBins = (msr194Lo >> 17) & 7U;
+        if (ocBins == 7U) {
+            /* Fully unlocked XE/16xx v3: leave 0x1AD..0x1AF & 0x1AF[63] untouched. */
+            ApplyRingRatio(setup);
+        } else {
+            ApplyTurbo(setup);
+        }
     }
 
     if ((msr194Lo & (1U << 20)) == 0U) {

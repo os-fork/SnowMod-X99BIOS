@@ -3,14 +3,14 @@
 > **适用主板**：昂迅 ANGXUN X99-XD4 V2.0（单路 LGA2011-3 DDR4，C612 SPS `3.72.0.0`，`$FID = X9XD4001`，`2025-01-04`，16 MB SPI Flash） ｜ **验证状态**：⚠️ 暂未实机测试
 > **快速入口**：[📥 下载一键刷写套件](https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-XD4-V2.0/X99-XD4-flash-kit.zip) ｜ [English](README_EN.md)
 
-基于昂迅官网 **X99-XD4 V2.0** 官方原厂底包 [`bak/X9XD4001.bin`](bak/X9XD4001.bin)（`$FID = X9XD4001`，`2025-01-04`）深度定制，完整保留原厂 IFD/ME、SMBIOS/DMI（`INTEL / X99-XD4 / V2.0`）与板载硬件驱动；提供中英对照与批注菜单、`A134C001` v5.1 全动态鸡血与三路负压、功耗墙解耦、S3 唤醒恢复与原厂原生 Resizable BAR。
+基于昂迅官网 **X99-XD4 V2.0** 官方原厂底包 [`bak/X9XD4001.bin`](bak/X9XD4001.bin)（`$FID = X9XD4001`，`2025-01-04`）深度定制，完整保留原厂 IFD/ME、SMBIOS/DMI（`INTEL / X99-XD4 / V2.0`）与板载硬件驱动；提供中英对照与批注菜单、`A134C001` v5.4 全动态鸡血与三路负压（已支持不锁倍频 XE CPU 自动放行、MSR `0x601` 电流墙同步并解除 `-110 mV` 负压上限）、功耗墙解耦、S3 唤醒恢复与原厂原生 Resizable BAR。
 
 ---
 
 ## ✨ 刷完能带来什么？
 
 - **专为玩家重构的中英对照与批注菜单**：基于原厂英文 `AMITSE`、`Setup` 与 `Platform` 汉化，右栏帮助置顶 `[Original English Name]` 英文原名对照与 **`[本固件]`** 实效批注；嵌入同源 `SimSun 16px` 点阵字库（`103` 窄 + `809` 宽，共 `912` 字形），**0 缺字**、无空白点阵。
-- **全动态 E5 v3 鸡血 + IA/CLR/SA 三路负压 & 功耗墙解耦**：内置 `A134C001` v5.1 主引擎与 `A134S3Pei` S3 唤醒恢复驱动，支持核心（IA）、环形总线（CLR）与系统代理（SA）三路 `5–110 mV` 独立负压，并解耦 `PpmInitialize` 覆写使 PL1/PL2（默认 `Auto` 按出厂熔丝 TDP 运行，手动上限 `300W/350W`）可按菜单生效；插 E5 v4 自动跳过倍频解锁并保留调压。
+- **全动态 E5 v3 鸡血 + 不锁倍频 XE 放行 + 三路负压 & 功耗墙解耦**：内置 `A134C001` v5.4 主引擎与 `A134S3Pei` v5.4 S3 唤醒恢复驱动，**自动识别不锁倍频 `E5-16xx v3 / i7-5xxx`（`ocBins == 7`）放行 `MSR 0x1AF` 与 `OC_LOCK` 交还原厂 `PpmInitialize` 处理 `XE 倍频限制`**，同步 `MSR 0x601` 电流墙（`Current Config`/`Current Limitation`）；支持核心（IA）、环形总线（CLR）与系统代理（SA）三路独立负压（**已解除人为 `-110 mV` 上限**，保留 OC Mailbox 11 位硬件防溢出保护；建议从 `40~60 mV` 起步、每步 `5 mV`，过激不开机断电清 CMOS 即可恢复），并解耦 `PpmInitialize` 覆写使 PL1/PL2（默认 `Auto` 按出厂熔丝 TDP 运行，手动上限 `300W/350W`）可按菜单生效；插 E5 v4 自动跳过倍频解锁并保留调压。
 - **原厂原生 Resizable BAR 开箱即用（免工具）**：原厂 `PciBus`（`69,376 B`，与社区已实测的 `Angxun-X99-XD3` 逐字节一致）原生内置 PCIe ExtCap `0x15` ReBAR 支持；甜点版默认开启 `Above 4G Decoding`、`Re-Size BAR Support` 与 `UEFI OpROM` 并关闭 `CSM`，无需运行 `ReBarState.exe`。
 - **微码精简 + 隐藏菜单解锁与稳定调优**：仅移除 `17088572` 实微码区内的 `0x306F2`（保留 E5 v4 `0x0406F1` 与 `MPDT`，同步更新 `FIT`）；解锁 `OverClocking Feature`、`Page Policy`、`Memory Training`、`XE Ratio Limit` 与 `Memory Timings & Voltage Override`；甜点版默认开启超频、封装 `C2`、禁用 `C3`/`C6`/`DMI ASPM`/`PCIe RP L1 Substates`/`MemTest`。
 - **Win10/11 微码安全旁路**：配套 `WIN10_11_MCUPDATE_TOGGLE.bat`，采用微软原厂 WHQL 签名文件占位替代。
@@ -60,17 +60,17 @@
 <details>
 <summary>⚙️ 点击展开：底层架构与校验值</summary>
 
-1. **驱动与偏移适配（`A134C001` v5.1 + `A134S3Pei`）**：
-   - `IntelSetup` `0x17EC` 字节（`OC_FEATURE=0x163F`、`CORE_MV=0x1665`、`CLR_MV=0x16A0`、`SA_MV=0x16A5`），诊断变量 `Xd4A134Dig`；`FV[2]` 注入 32 位 XIP `A134S3Pei`；`PpmInitialize` (`3FFCAE95`, `15,040 B` `sigA`) 应用 3 点补丁并保留外层 `0x13 DXE_DEPEX`。
+1. **驱动与偏移适配（`A134C001` v5.4 + `A134S3Pei` v5.4）**：
+   - `IntelSetup` `0x17EC` 字节（`OC_FEATURE=0x163F`、`CORE_MV=0x1665`、`CLR_MV=0x16A0`、`SA_MV=0x16A5`、`OFF_PP0_CUR_EN=0x162D`、`OFF_PP0_CUR_LIM=0x13D3`），诊断变量 `Xd4A134Dig`；自动识别不锁倍频 XE CPU（`ocBins == 7`）放行 `0x1AD..0x1AF` 与 `OC_LOCK`；解除 `-110 mV` 人为负压上限并保留 OC Mailbox 11 位防溢出保护（`<= 1000 mV` / `[-1023, -1]`）；`FV[2]` 注入 32 位 XIP `A134S3Pei`（基址 `0xFFEB39F8`，同样支持 `ocBins == 7` 放行与无 `-110 mV` 限制负压）；`PpmInitialize` (`3FFCAE95`, `15,040 B` `sigA`) 应用 3 点补丁并保留外层 `0x13 DXE_DEPEX`。
 2. **微码清理与品牌印记**：
    - 从 `FV[2]` 实微码 `17088572` 移除 `0x306F2` rev `0x3D`（`0x8400` B），保留 E5 v4 `0x0406F1`（rev `0xB000038`）与 `MPDT`，更新 `FIT`；`AMITSE` 顶底栏与开机热键（`<DEL> / <F11>`）原位更新；注入 `SnowModBrandDxe`（`SnowMod-XD4-v5.1`，保留原厂 Type 2 `INTEL / X99-XD4`）。
 
 | 文件 | 大小 (Bytes) | MD5 | SHA-256 |
 |---|---:|---|---|
-| **`XD4ZH_8M.bin`** | 8,388,608 | `bf854ea754fa6430c6b23982007b3a10` | `bd515b5436833f40c8ea82e7bc020cdc9b4a1f715960c00b14cbca77b3e85e4f` |
-| **`XD4ZH_DEF_8M.bin`** | 8,388,608 | `312f872cd5e731c7315158f0dc1d53f0` | `9fea50b84c2e50ed2e471592252a02f0520ac662a59f37e7388248b297218da3` |
-| **`XD4ZH.ROM`** | 16,777,216 | `833613f8a2ebece4d7b9ae9eec059f53` | `46b68517b9373b6305a21f188b5db3c0e3344c2519aa274726984ed05a59a03c` |
-| **`XD4ZH_DEF.ROM`** | 16,777,216 | `8bd10ed1b39d71faf24432bab1262737` | `608d4eb0f8d4f783f439942ca2a93bb2c48b03c5a87a818ea3334195e6f2c35e` |
+| **`XD4ZH_8M.bin`** | 8,388,608 | `340fff9e24337b8b5493ec7569db9688` | `8a292b3bb7234142679f94d259cfa00ac712667fb047c75f3f6ac8f68a4bca58` |
+| **`XD4ZH_DEF_8M.bin`** | 8,388,608 | `fcd7dab2d8d7bf1bdb518099f9a81ecf` | `88d19d466c12269c34298ba9498781bebe6ed144d147c46d83815826e1d4f3ad` |
+| **`XD4ZH.ROM`** | 16,777,216 | `7ccb8074d6b85b4fc1e63e2a94d88f65` | `1e1b2d7ac4f2c47287444ed9405e9363173d00129d1c0e03efbd18033790f445` |
+| **`XD4ZH_DEF.ROM`** | 16,777,216 | `4ebb05e101280a6b9748adc77a9b5fe1` | `ee3dbad48a2b8e2ae0848cb7e5cb4435bde94d7a00be4a67d81dba5b9703b4c1` |
 | [`bak/X9XD4001.bin`](bak/X9XD4001.bin) | 16,777,216 | `b8c604d9970de3fe37c001e6965e1007` | `7fdc9b388386dd6f53573ecc545a7f195127e0da92828d207811306b0d563a95` |
 | `fparts.txt` | 9,857 | `98e6115a9af61d0e3ccbd4d92bad7177` | `85692f7cfe2488c15329660461bc79991288ca917df36703d08e972ac11cf9f` |
 | `fpt.exe` | 688,816 | `ba1f937958ddf06165b5323332b86414` | `96f4785b1488b9b2dbe7a33aa32fcadceb79ef7f28d0296bb183355fc002598b` |

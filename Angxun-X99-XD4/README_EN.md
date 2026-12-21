@@ -3,14 +3,14 @@
 > **Supported Motherboard**: ANGXUN X99-XD4 V2.0 (Single-Socket LGA2011-3 DDR4, C612 SPS `3.72.0.0`, `$FID = X9XD4001`, `2025-01-04`, 16 MB SPI Flash) ｜ **Verification Status**: ⚠️ Untested on real hardware
 > **Quick Entry**: [📥 Download One-Click Flash Kit](https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-XD4-V2.0/X99-XD4-flash-kit.zip) ｜ [中文说明](README.md)
 
-Deeply customized from the official ANGXUN **X99-XD4 V2.0** stock BIOS [`bak/X9XD4001.bin`](bak/X9XD4001.bin) (`$FID = X9XD4001`, `2025-01-04`), preserving stock IFD/ME, SMBIOS/DMI (`INTEL / X99-XD4 / V2.0`), and onboard drivers; features Chinese–English reference & annotation UI, `A134C001` v5.1 dynamic all-core turbo unlock, 3-rail undervolting, power-limit decoupling, S3 resume persistence, and stock native Resizable BAR.
+Deeply customized from the official ANGXUN **X99-XD4 V2.0** stock BIOS [`bak/X9XD4001.bin`](bak/X9XD4001.bin) (`$FID = X9XD4001`, `2025-01-04`), preserving stock IFD/ME, SMBIOS/DMI (`INTEL / X99-XD4 / V2.0`), and onboard drivers; features Chinese–English reference & annotation UI, `A134C001` v5.4 dynamic all-core turbo unlock (with unlocked XE CPU `ocBins == 7` bypass, MSR `0x601` sync, and removed `-110 mV` artificial undervolt cap), 3-rail undervolting, power-limit decoupling, S3 resume persistence, and stock native Resizable BAR.
 
 ---
 
 ## ✨ What You Get After Flashing
 
 - **Chinese–English Reference & Annotation UI**: Localized `AMITSE`, `Setup`, and `Platform` with `[Original English Name]` and **`[本固件]`** notes plus embedded `SimSun 16px` font (`103` narrow + `809` wide, `912` glyphs total, **0 missing glyphs**).
-- **Dynamic E5 v3 Turbo Unlock + 3-Rail IA/CLR/SA Undervolt & S3 Resume**: `A134C001` v5.1 + `A134S3Pei` (`5–110 mV` undervolting, `PpmInitialize` 3-site decoupled PL1/PL2 with `Auto` fused TDP default and `300W/350W` manual clamp).
+- **Dynamic E5 v3 Turbo Unlock + Unlocked XE Bypass + 3-Rail Undervolt & S3 Resume**: `A134C001` v5.4 + `A134S3Pei` v5.4 (auto-bypasses `MSR 0x1AD..0x1AF` and `OC_LOCK` for unlocked `E5-16xx v3 / i7-5xxx` CPUs where `ocBins == 7`, syncs `MSR 0x601` current limit, removes the artificial `-110 mV` undervolt cap while keeping the 11-bit OC Mailbox signed overflow guard `<= 1000 mV` — start at `40~60 mV` and clear CMOS if unstable; `PpmInitialize` 3-site decoupled PL1/PL2 with `Auto` fused TDP default and `300W/350W` manual clamp).
 - **Stock Native Resizable BAR**: Stock `PciBus` (`69,376 B`, byte-identical to community-verified `Angxun-X99-XD3`) with ExtCap `0x15`; Sweet-Spot defaults `Above 4G = Enabled`, `Re-Size BAR = Enabled`, `CSM = Disabled`, `OpROM = UEFI`.
 - **Microcode Cleanup & Hidden Menu Unlocks**: Removed `0x306F2` while preserving E5 v4 `0x0406F1`, `MPDT`, and `FIT`; unlocked `OverClocking Feature`, `Page Policy`, `Memory Training`, `XE Ratio Limit`, and `Memory Timings & Voltage Override`.
 
@@ -39,14 +39,14 @@ Deeply customized from the official ANGXUN **X99-XD4 V2.0** stock BIOS [`bak/X9X
 <details>
 <summary>⚙️ Click to expand: Architecture & Checksums</summary>
 
-- `A134C001` v5.1 (`IntelSetup 0x17EC`, `Xd4A134Dig`) + `A134S3Pei` (`FV[2]`) + `PpmInitialize` (`3FFCAE95`, `15,040 B` `sigA`) 3-site patch + `SnowModBrandDxe` (`SnowMod-XD4-v5.1`) + `AMITSE` banners (`<DEL> / <F11>`).
+- `A134C001` v5.4 (`IntelSetup 0x17EC`, `Xd4A134Dig`, `OFF_PP0_CUR_EN=0x162D`, `OFF_PP0_CUR_LIM=0x13D3`, `ocBins == 7` XE bypass, `-110 mV` cap removed with `<= 1000 mV` 11-bit guard) + `A134S3Pei` v5.4 (`FV[2]`, XIP base `0xFFEB39F8`) + `PpmInitialize` (`3FFCAE95`, `15,040 B` `sigA`) 3-site patch + `SnowModBrandDxe` (`SnowMod-XD4-v5.1`) + `AMITSE` banners (`<DEL> / <F11>`).
 
 | File | Size (Bytes) | MD5 | SHA-256 |
 |---|---:|---|---|
-| **`XD4ZH_8M.bin`** | 8,388,608 | `bf854ea754fa6430c6b23982007b3a10` | `bd515b5436833f40c8ea82e7bc020cdc9b4a1f715960c00b14cbca77b3e85e4f` |
-| **`XD4ZH_DEF_8M.bin`** | 8,388,608 | `312f872cd5e731c7315158f0dc1d53f0` | `9fea50b84c2e50ed2e471592252a02f0520ac662a59f37e7388248b297218da3` |
-| **`XD4ZH.ROM`** | 16,777,216 | `833613f8a2ebece4d7b9ae9eec059f53` | `46b68517b9373b6305a21f188b5db3c0e3344c2519aa274726984ed05a59a03c` |
-| **`XD4ZH_DEF.ROM`** | 16,777,216 | `8bd10ed1b39d71faf24432bab1262737` | `608d4eb0f8d4f783f439942ca2a93bb2c48b03c5a87a818ea3334195e6f2c35e` |
+| **`XD4ZH_8M.bin`** | 8,388,608 | `340fff9e24337b8b5493ec7569db9688` | `8a292b3bb7234142679f94d259cfa00ac712667fb047c75f3f6ac8f68a4bca58` |
+| **`XD4ZH_DEF_8M.bin`** | 8,388,608 | `fcd7dab2d8d7bf1bdb518099f9a81ecf` | `88d19d466c12269c34298ba9498781bebe6ed144d147c46d83815826e1d4f3ad` |
+| **`XD4ZH.ROM`** | 16,777,216 | `7ccb8074d6b85b4fc1e63e2a94d88f65` | `1e1b2d7ac4f2c47287444ed9405e9363173d00129d1c0e03efbd18033790f445` |
+| **`XD4ZH_DEF.ROM`** | 16,777,216 | `4ebb05e101280a6b9748adc77a9b5fe1` | `ee3dbad48a2b8e2ae0848cb7e5cb4435bde94d7a00be4a67d81dba5b9703b4c1` |
 | [`bak/X9XD4001.bin`](bak/X9XD4001.bin) | 16,777,216 | `b8c604d9970de3fe37c001e6965e1007` | `7fdc9b388386dd6f53573ecc545a7f195127e0da92828d207811306b0d563a95` |
 | `fparts.txt` | 9,857 | `98e6115a9af61d0e3ccbd4d92bad7177` | `85692f7cfe2488c15329660461bc79991288ca917df36703d08e972ac11cf9f` |
 | `fpt.exe` | 688,816 | `ba1f937958ddf06165b5323332b86414` | `96f4785b1488b9b2dbe7a33aa32fcadceb79ef7f28d0296bb183355fc002598b` |

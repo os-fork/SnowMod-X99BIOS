@@ -240,9 +240,10 @@ static int WaitRunBusy(void)
 static u32 EncodeNegMv(u32 mv)
 {
     u32 units, field;
-    if (mv < 5U || mv > 110U) return 0U;
+    if (mv < 5U || mv > 1000U) return 0U;
     units = (mv * 1024U + 500U) / 1000U;      /* 60 mV -> 61 */
-    if (units == 0U || units > 1023U) return 0U;
+    if (units == 0U) return 0U;
+    if (units > 1023U) units = 1023U;          /* 11-bit signed guard: [-1023, -1] */
     field = (0x800U - units) & 0x7FFU;         /* negative -> two's complement */
     return field << 21;
 }
