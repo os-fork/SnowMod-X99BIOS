@@ -85,7 +85,7 @@
 
 ---
 
-### 📋 支持主板一览（共 11 品牌 / 88 款主板）
+### 📋 支持主板一览（共 11 品牌 / 89 款主板）
 
 #### 华南金牌 (Huananzhi)（23）
 
@@ -602,6 +602,13 @@
       <td>⚠️ 未实机测试</td>
       <td><a href="https://github.com/snow930/SnowMod-X99BIOS/releases/download/Koenao-ZX-X99D3-V1.5/Koenao-ZX-X99D3-V1.5-flash-kit.zip">刷写套件</a></td>
       <td><a href="https://snow930.github.io/boards/koenao-zx-x99d3-v1-5/#checkin">打卡反馈</a></td>
+    </tr>
+    <tr>
+      <td><a href="Koenao-X99-KLX99115/README.md"><strong>X99 (KLX99115)</strong>（<code>KLX99115</code> · 16MB · 科脑系未知丝印 · 原生 ReBAR + <code>0x0081</code> + FIT 修复）</a></td>
+      <td>原生（免工具）</td>
+      <td>⚠️ 未实机测试</td>
+      <td><a href="https://github.com/snow930/SnowMod-X99BIOS/releases/download/Koenao-X99-KLX99115/Koenao-X99-KLX99115-flash-kit.zip">刷写套件</a></td>
+      <td>—</td>
     </tr>
     <tr>
       <td><a href="Koenao-ZX-X99D3T-V1.01/README.md"><strong>ZX-X99D3T V1.01</strong>（<code>X993T001</code> · DDR3 · 移植原生 ReBAR + <code>0x0081</code>）</a></td>

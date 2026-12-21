@@ -76,6 +76,15 @@ CURATED_BOARD_META: dict[str, dict] = {
         "danger_bios_date": "",
         "pcb_check_note": "请核对 PCB 丝印为精粤 X99M-G D4/ARGB V2.3（DDR4，$FID=X99MG007，2025-10-31，NCT5532D，16MB SPI）；严禁与 X99M GAMING D4/ARGB (X9MPA005) 或其他版本混刷！",
     },
+    "Koenao-X99-KLX99115": {
+        "expected_memory": "Unknown",
+        "expected_sockets": 1,
+        "expected_product_regex": r"X99|KLX99115|KLX99",
+        "danger_product_regex": r"X99-TF|X99-F8|X99-T8|X99-QD4|X99M-PLUS|X99-9D3|X99-8D3",
+        "danger_version_regex": r"KLX99109|KLX99117|99EV3408|X99M4005|JX9D3205|X99D3201|G3X99|HN368",
+        "danger_bios_date": "",
+        "pcb_check_note": "科脑系 X99（$FID=KLX99115，2024-12-03，8系桥 ME 9.1.37.1002，PCHSTRP0=0x0020D783，NCT5532D，16MB SPI，原厂 SMBIOS 为通用 INTEL/X99）；严禁与 KLX99109 / KLX99117 / 99EV3408 / X99M4005 / JX9D3205 等混刷！",
+    },
     "HSGM-X99-CF4": {
         "expected_memory": "DDR4",
         "expected_sockets": 1,

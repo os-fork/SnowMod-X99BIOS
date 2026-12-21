@@ -604,6 +604,13 @@ All version labels in this repository (`V3.0` / `V3R` / …) refer to **this rep
       <td><a href="https://snow930.github.io/boards/koenao-zx-x99d3-v1-5/#checkin">Check-in</a></td>
     </tr>
     <tr>
+      <td><a href="Koenao-X99-KLX99115/README_EN.md"><strong>X99 (KLX99115)</strong> (<code>KLX99115</code> · 16MB · Koenao-family TBD PCB · native ReBAR + <code>0x0081</code> + FIT fix)</a></td>
+      <td>Native (no tool)</td>
+      <td>⚠️ Untested</td>
+      <td><a href="https://github.com/snow930/SnowMod-X99BIOS/releases/download/Koenao-X99-KLX99115/Koenao-X99-KLX99115-flash-kit.zip">Flash Kit</a></td>
+      <td>—</td>
+    </tr>
+    <tr>
       <td><a href="Koenao-ZX-X99D3T-V1.01/README_EN.md"><strong>ZX-X99D3T V1.01</strong> (<code>X993T001</code> · DDR3 · ported native ReBAR + <code>0x0081</code>)</a></td>
       <td>Native (no tool)</td>
       <td>⚠️ Untested</td>
