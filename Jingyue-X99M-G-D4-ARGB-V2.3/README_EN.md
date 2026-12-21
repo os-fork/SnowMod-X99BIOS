@@ -1,6 +1,6 @@
 # JGINYUE X99M-G D4/ARGB V2.3 — SnowMod-X99BIOS v5.4
 
-> ⚠️ **Not yet hardware-tested** | Please report stability, sensor, and ReBAR results in [GitHub Discussions](https://github.com/snow930/SnowMod-X99BIOS/discussions).
+> ✅ **Community-tested** | Bilibili user [三三三工鸟](https://www.bilibili.com/video/BV1mQCqz5ExC#reply323859640257) reported success on 12-21 20:03 (only low power readings); corrected the board to JGINYUE X99M-G D4/ARGB at 22:38 (official id/302). Please report stability, sensor, and ReBAR results in [GitHub Discussions](https://github.com/snow930/SnowMod-X99BIOS/discussions).
 
 ## 1. Board & Stock Image Info
 

@@ -1,6 +1,6 @@
 # 精粤 X99M-G D4/ARGB V2.3 — SnowMod-X99BIOS v5.4
 
-> ⚠️ **未实机测试**｜欢迎刷写实机后前往 [GitHub Discussions](https://github.com/snow930/SnowMod-X99BIOS/discussions) 反馈稳定性与传感器/ReBAR 表现。
+> ✅ **社区已实测**｜B 站网友 [三三三工鸟](https://www.bilibili.com/video/BV1mQCqz5ExC#reply323859640257) 12-21 20:03 反馈成功吃上（仅功耗读数偏低）；22:38 更正实际主板为精粤 X99M-G D4/ARGB（官网 id/302）。欢迎前往 [GitHub Discussions](https://github.com/snow930/SnowMod-X99BIOS/discussions) 反馈稳定性与传感器/ReBAR 表现。
 
 ## 1. 主板与底包信息
 

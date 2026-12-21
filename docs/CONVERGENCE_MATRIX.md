@@ -4,7 +4,7 @@
 
 ## 一、核心收敛指标汇总
 
-- **覆盖主板**：69 款（已验证 26 款 / 未实机测试 43 款）
+- **覆盖主板**：69 款（已验证 27 款 / 未实机测试 42 款）
 - **容器 / FIT / 微码 / `_DEF` 一致性**：异常镜像 **0** 款（69 款全部通过 `IFD/ME`、`8M==ROM[8M:]`、`FIT`、`0x306F2` 清除、`MPDT` 与 LZMA 校验）
 - **`A134C001` 主线**：`v5` 主镜像 **69** 款 / 经典主镜像 **0** 款；存在 `MSR 0x620`（`MIN/MAX` 字节序互换）缺陷的主镜像：**0** 款
 - **`PpmInitialize (3FFCAE95)` 策略收敛**：已打 3 点补丁 **66** 款（PE CheckSum 未更新：**0** 款）；保留原厂 `PpmInitialize` 的 `v5.1` 主镜像：**3** 款（`Angxun-X99M-DM3-V3.2`、`Huananzhi-X99-QD4`、`Koenao-X99D4M4`）
@@ -20,7 +20,7 @@
 | `Angxun-X99-A3-V1.2` | 未测 | `A3V12ZH_8M.bin` | `v5-C(11776B)` | `A3v1A134Dig` | 无 | Patched(sigA) | OK | 正常 | OK | - |
 | `Angxun-X99-DD31-V1.1` | 社区 | `DD31ZH_8M.bin` | `v5-C(11776B)` | `AngxuA134Dig` | 无 | Patched(sigA) | OK | 正常 | OK | - |
 | `Angxun-X99-DD41-V1.0` | 未测 | `DD41ZH_8M.bin` | `v5-C(11776B)` | `Dd41A134Dig` | 无 | Patched(sigA) | OK | 正常 | OK | - |
-| `Angxun-X99-DS3-V4.0` | 未测 | `AXDS3ZH_8M.bin` | `v5-C(11776B)` | `Sm17CBA134D` | 无 | Patched(sigA) | OK | 正常 | OK | - |
+| `Angxun-X99-DS3-V4.0` | 社区 | `AXDS3ZH_8M.bin` | `v5-C(11776B)` | `Sm17CBA134D` | 无 | Patched(sigA) | OK | 正常 | OK | - |
 | `Angxun-X99-DS4-V1.6` | 未测 | `AXDS4ZH_8M.bin` | `v5-C(11776B)` | `Sm17CBA134D` | 无 | Patched(sigA) | OK | 正常 | OK | - |
 | `Angxun-X99-P3` | 未测 | `AXP3ZH_8M.bin` | `v5-C(11776B)` | `Dd41A134Dig` | 无 | Patched(sigA) | OK | 正常 | OK | - |
 | `Angxun-X99-P8D3` | 未测 | `P8D3ZH_8M.bin` | `v5-C(11776B)` | `P8d3A134Dig` | 无 | Patched(sigA) | OK | 正常 | OK | - |
@@ -93,4 +93,4 @@
 3. **`PpmInitialize` 与 PE CheckSum 统一收口**
    - 全部 66 款适用主板主镜像已统一应用 3 点补丁并重算 PE OptionalHeader `CheckSum`；仅 3 款特殊兼容性主板（`Angxun-X99M-DM3-V3.2`、`Huananzhi-X99-QD4`、`Koenao-X99D4M4`）保留原厂 `PpmInitialize` 搭配 `A134C001` v5.1。
 4. **使用 `tools/SNOWMOD_DIAG.bat` 打通实机反馈闭环**
-   - 玩家在 Windows 下以管理员运行 `tools/SNOWMOD_DIAG.bat` 即可免 UEFI Shell 读取 `*A134D`/`*Dig`/`*Log` 运行态变量、GPT/UEFI 与 `mcupdate` 旁路状态，用于加速完成剩余 43 款未实机主板的验证。
+   - 玩家在 Windows 下以管理员运行 `tools/SNOWMOD_DIAG.bat` 即可免 UEFI Shell 读取 `*A134D`/`*Dig`/`*Log` 运行态变量、GPT/UEFI 与 `mcupdate` 旁路状态，用于加速完成剩余 42 款未实机主板的验证。

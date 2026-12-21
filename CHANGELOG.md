@@ -20,6 +20,18 @@
 * **核心魔改（`SnowMod-GM9-v5.1`）**：精准移除 `0x306F2:0x3D` 并保留 E5 v4 `0x406F1:0xB000038` 与 `MPDT`/`FIT`；注入 `A134C001 v5.1`（`Gm9A134Dig`）+ `PpmInitialize` 三点防覆写（`sigB`）+ `A134S3Pei`；原厂 `PciBus`（`0x7F79`）与 `MR9D-PLUS-V2.1` 逐字节一致（非原生 ReBAR），已同源移植 `F8D-V2.0` 原生 `PciBus` 并绑定 `Above 4G` 偏移 `0x48`；解锁 `Platform` 隐藏菜单（2 处）；四重默认存储（`FV[0]` + `9221315B` LZMA + `$SPF` + `IFR`）同步甜点默认（`Overclocking Lock = Disabled` 反向逻辑 `0x13DC=1`，同步产出 `_DEF` 伴随版）；三层品牌印记（`AMITSE` `.rsrc` 前双横幅、`SnowModBrandDxe`、`SnowModGopLogoDxe`）+ `SimSun 16px` 0 缺字双语汉化（915 字模，0 黑名单），全部通过 `x99_bios_localize`、`x99_rom_inspect` 与 `UEFIExtract` 0 告警终检。
 * **验证状态**：`⚠️ 未实机测试`（[详情](Jingyue-X99-GAMING9/README.md)）。
 
+### ✅ 社区实测同步：精粤 `Jingyue-X99M-GAMING-D4-ARGB` 晋级 `✅ 社区已实测`
+
+* **精粤 `Jingyue-X99M-GAMING-D4-ARGB` 晋级 `✅ 社区已实测`**（[说明](Jingyue-X99M-GAMING-D4-ARGB/README.md)）：GitHub 玩家 [abbahhawwass](https://github.com/snow930/SnowMod-X99BIOS/discussions/69) 实测打卡（`E5-2690 v3` + 2×8GB DDR4-2400（DIMM_B1 / D1）+ Intel Arc A770，Windows 11 26200 UEFI，甜点默认版 / `_DEF` 原版默认版）：正常点亮，满载实测全核 3.5GHz（% Processor Performance 134.6%），GPU-Z Resizable BAR 已启用；另反馈刷后 RAPL 功耗读数异常（PKG 1.5W / DRAM 7.7W）、PawnIO 读 MSR 报 `0xC0000096`。
+* 本次仅更新验证状态，**不涉及 BIOS 镜像改动**，已刷机用户无需重刷。
+
+### ✅ 社区实测同步（B 站评论区）：科脑 / 巨械师 X99Z V102、昂迅 X99-DS3 V4.0、精粤 X99M-G D4/ARGB V2.3 晋级 `✅ 社区已实测`
+
+* **科脑 / 巨械师 X99Z V102 晋级 `✅ 社区已实测`**（[说明](Koenao-X99Z-V102/README.md)）：B 站网友 [EalenH](https://www.bilibili.com/video/BV1mQCqz5ExC#reply323853507809) 12-21 21:34 评论「已经刷上了，目前没问题」（前一天曾反馈 `_DEF` 缺 ReBAR 选项，更新后已通过）。
+* **昂迅 X99-DS3 V4.0 晋级 `✅ 社区已实测`**（[说明](Angxun-X99-DS3-V4.0/README.md)）：B 站网友 [DPP8425](https://www.bilibili.com/video/BV1mQCqz5ExC#reply323820049297) 12-21 14:49 评论：成功了，负压 100 稳稳的。
+* **精粤 X99M-G D4/ARGB V2.3 晋级 `✅ 社区已实测`**（[说明](Jingyue-X99M-G-D4-ARGB-V2.3/README.md)）：B 站网友 [三三三工鸟](https://www.bilibili.com/video/BV1mQCqz5ExC#reply323859640257) 12-21 20:03 反馈成功吃上（仅功耗读数偏低），22:38 更正实际主板为精粤 X99M-G D4/ARGB（官网 `id/302`）。
+* 本次仅更新验证状态，**不涉及 BIOS 镜像改动**，已刷机用户无需重刷。
+
 ## 2026-12-20
 
 ### 🔧 修复 `Koenao-X99Z-V102` 高级菜单隐藏 `PCI 子系统设置`（Above 4G Decoding 入口）

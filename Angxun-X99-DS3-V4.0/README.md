@@ -1,6 +1,6 @@
 # 昂迅 ANGXUN X99-DS3 V4.0（定制版 BIOS）
 
-> **适用主板**：昂迅 ANGXUN X99-DS3 V4.0（单路 LGA2011-3 DDR3，非 C612 8 系桌面拆机桥 Intel ME `9.1.30.1008`，16MB SPI 芯片，`$FID = X9DS3009`，`2026-06-30`，`NCT5532D`）｜**验证状态**：⚠️ 暂未实机测试（欢迎刷入实测打卡反馈！）  
+> **适用主板**：昂迅 ANGXUN X99-DS3 V4.0（单路 LGA2011-3 DDR3，非 C612 8 系桌面拆机桥 Intel ME `9.1.30.1008`，16MB SPI 芯片，`$FID = X9DS3009`，`2026-06-30`，`NCT5532D`）｜**验证状态**：✅ 社区已实测（B 站网友 [DPP8425](https://www.bilibili.com/video/BV1mQCqz5ExC#reply323820049297) 12-21 14:49 评论：成功了，负压 100 稳稳的）  
 > **快速入口**：[📦 下载一键刷写套件](https://github.com/snow930/SnowMod-X99BIOS/releases/download/AXDS3/Angxun-X99-DS3-V4.0-flash-kit.zip) ｜ [English Version](README_EN.md)
 
 基于最新官方 `X9DS3009`（`2026-06-30`）底包 —— GitHub Discussion #50 上传包 `X9DS3009.zip`（[`X9DS3009.bin`](bak/X9DS3009.bin)，`$FID = X9DS3009`，SMBIOS `INTEL / X99 DS3 / V4.0 / MB-202606302026`）深度定制，完整保留原厂前 8MB IFD/ME（Intel ME `9.1.30.1008`）、原厂图形开机 Logo、硬件驱动与原厂板卡型号，并采用 `FV_MAIN` 零挪动原地 `PAD (0xF0)` 封装。追求**免外挂工具、开箱即用**：刷入后即可在 BIOS 的中英对照与批注菜单中直接调节 IA/CLR/SA 三路独立负压与全核鸡血，并原生支持 Resizable BAR 与 S3 休眠唤醒全状态恢复。

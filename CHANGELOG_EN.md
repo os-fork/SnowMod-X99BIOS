@@ -20,6 +20,18 @@ Because each motherboard's one-click flash kit (`*-flash-kit.zip`) is updated in
 * **Key mods (`SnowMod-GM9-v5.1`)**: Removed `0x306F2:0x3D` while preserving E5 v4 `0x406F1:0xB000038`, `MPDT`, and `FIT`; injected `A134C001 v5.1` (`Gm9A134Dig`) + 3-site `PpmInitialize` (`sigB`) + `A134S3Pei`; stock `PciBus` (`0x7F79`) matches `MR9D-PLUS-V2.1` byte-for-byte (no native ReBAR), so transplanted `F8D-V2.0` native `PciBus` bound to `Above 4G` offset `0x48`; unlocked 2 hidden `Platform` IFR checks; synced 4-way sweet-spot defaults (`FV[0]` + LZMA `9221315B` + `$SPF` + `IFR`, including inverted `Overclocking Lock = Disabled` at `0x13DC=1`, plus `_DEF` companion); 3-layer branding (`AMITSE` pre-`.rsrc` banners, `SnowModBrandDxe`, `SnowModGopLogoDxe`) + `SimSun 16px` bilingual localization (915 glyphs, 0 missing, 0 blacklist hits). All 4 images passed `x99_bios_localize`, `x99_rom_inspect`, and `UEFIExtract` (0 warnings).
 * **Status**: `⚠️ Untested` ([details](Jingyue-X99-GAMING9/README_EN.md)).
 
+### ✅ Community Check-in: JGINYUE `Jingyue-X99M-GAMING-D4-ARGB` Promoted to `✅ Community-tested`
+
+* **JGINYUE `Jingyue-X99M-GAMING-D4-ARGB` promoted to `✅ Community-tested`** ([README](Jingyue-X99M-GAMING-D4-ARGB/README_EN.md)): GitHub user [abbahhawwass](https://github.com/snow930/SnowMod-X99BIOS/discussions/69) check-in (`E5-2690 v3` + 2×8GB DDR4-2400 (DIMM_B1 / D1) + Intel Arc A770, Windows 11 26200 UEFI, Sweet-Spot Default / `_DEF` Stock Defaults): booted normally, full-load all-core 3.5 GHz (% Processor Performance 134.6%), GPU-Z Resizable BAR enabled; also reported post-flash RAPL power-reading anomalies (PKG 1.5W / DRAM 7.7W) and PawnIO MSR read `0xC0000096`.
+* Verification status only — **no BIOS image changes**; existing users do not need to re-flash.
+
+### ✅ Community Check-in (Bilibili comments): KOENAO / MACHINIST X99Z V102, ANGXUN X99-DS3 V4.0, JGINYUE X99M-G D4/ARGB V2.3 Promoted to `✅ Community-tested`
+
+* **KOENAO / MACHINIST X99Z V102 promoted to `✅ Community-tested`** ([README](Koenao-X99Z-V102/README_EN.md)): Bilibili user [EalenH](https://www.bilibili.com/video/BV1mQCqz5ExC#reply323853507809) comment at 12-21 21:34: flashed, no issues so far (previously reported missing `_DEF` ReBAR option passed after the update).
+* **ANGXUN X99-DS3 V4.0 promoted to `✅ Community-tested`** ([README](Angxun-X99-DS3-V4.0/README_EN.md)): Bilibili user [DPP8425](https://www.bilibili.com/video/BV1mQCqz5ExC#reply323820049297) comment at 12-21 14:49: succeeded, −100 mV stable.
+* **JGINYUE X99M-G D4/ARGB V2.3 promoted to `✅ Community-tested`** ([README](Jingyue-X99M-G-D4-ARGB-V2.3/README_EN.md)): Bilibili user [三三三工鸟](https://www.bilibili.com/video/BV1mQCqz5ExC#reply323859640257) reported success at 12-21 20:03 (only low power readings); corrected the board to JGINYUE X99M-G D4/ARGB at 22:38 (official `id/302`).
+* Verification status only — **no BIOS image changes**; existing users do not need to re-flash.
+
 ## 2026-12-20
 
 ### 🔧 Fix `Koenao-X99Z-V102` Hidden `PCI Subsystem Settings` (Above 4G Decoding) Submenu
