@@ -145,3 +145,5 @@ jobs:
           package_and_upload "Jingyue-X99M-D-D3" "Jingyue-X99M-D-D3" "Jingyue-X99M-D-D3-flash-kit.zip"
           package_and_upload "Angxun-X99-XD4-V2.12" "Angxun-X99-XD4-V2.12" "Angxun-X99-XD4-V2.12-flash-kit.zip"
           package_and_upload "X99-GAMING9" "Jingyue-X99-GAMING9" "Jingyue-X99-GAMING9-flash-kit.zip"
+          package_and_upload "X99M-G-D4-ARGB-V2.3" "Jingyue-X99M-G-D4-ARGB-V2.3" "Jingyue-X99M-G-D4-ARGB-V2.3-flash-kit.zip"
+          package_and_upload "HSGM-X99-PF4" "HSGM-X99-PF4" "HSGM-X99-PF4-flash-kit.zip"

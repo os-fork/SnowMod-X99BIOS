@@ -8,6 +8,12 @@
 
 ## 2026-12-21
 
+### 🆕 新增 `Jingyue-X99M-G-D4-ARGB-V2.3` 与 `HSGM-X99-PF4`（全仓扩至 88 款）
+
+* **[精粤 X99M-G D4/ARGB V2.3](Jingyue-X99M-G-D4-ARGB-V2.3/README.md)**：基于精粤官网“原版BIOS” `X99MG007.bin`（`$FID = X99MG007`，`2025-10-31`，`NCT5532D`）；移除 `0x306F2` 并保留 E5 v4 `0x406F1`/`MPDT`/`FIT`，注入 `A134C001 v5.4` + `PpmInitialize` 三点防覆写 + `A134S3Pei`，保留原厂原生 ReBAR `PciBus`（甜点版默认开 `0x47/0x48`），三层品牌印记 + `SimSun 16px` 0 缺字汉化 + `_DEF` 伴随版。
+* **[火神革命 X99-PF4](HSGM-X99-PF4/README.md)**（回应 [Discussion #68](https://github.com/snow930/SnowMod-X99BIOS/discussions/68)）：基于社区原厂镜像 `HSGM_PF4.rom`（`$FID = G3X99911`，`2021-06-28`，与 `PF7`/`YF3` 共享 FID）；针对 CR 锁定 3T 诉求补插 `Form 0x0004 → Form 0x0081` 入口并同步 `$SPF`（2,112 处偏移 + `CONTROL_INFO` + `PageParentID`），解锁 `Command Timing (1N/2N/3N)` / `CAS Latency` / 内存电压；核实 `ECC Support (0x11FF)` 原厂未被锁死（默认 `Auto`）；移植同源 `YF3` 原生 ReBAR `PciBus`（`0x53` / `0x1E/0x1E`）；同步注入 `A134C001 v5.4` + `PpmInitialize` + `A134S3Pei`、三层品牌印记、`SimSun 16px` 0 缺字汉化及 `_DEF` 伴随版。
+* **验证状态**：两款均 `⚠️ 未实机测试`，4 份成品镜像全部通过 `x99_rom_inspect.py verify`、`x99_bios_localize.py verify` 与 `UEFIExtract` 校验。
+
 ### 🆕 新增 `Jingyue-X99-GAMING9`（全仓扩至 86 款）
 
 * **底包与硬件基线**：基于精粤官网 `2024-06-22` 包内干净原厂还原镜像 `JGINYUE_X99M.bin`（`id/64`，另两个旧链接已 404），独立 `$FID = X9GM9001`（`2023-02-10`），正统 **C612**（`PCHSTRP0=0x41209783`，`SPS 3.1.3.72`），`NCT5532D`，`DDR3/DDR4` 混插大板 `V2.0`，`Setup=0x7D` / `IntelSetup=0x17CB`。

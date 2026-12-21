@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "generatedAt": "2026-12-20T17:18:47.000Z",
   "source": "snow930/SnowMod-X99BIOS common/boards.json + GitHub Releases asset digests",
-  "boardCount": 86,
+  "boardCount": 88,
   "boards": [
     {
       "id": "Aigo-X99-D3MAX",
@@ -3565,6 +3565,91 @@
           "size": 16777216,
           "sha256": "b6f8fd55e4ac659493ab3f7a0a99f3322864bd0cee73d77cea5bfafc7856ea30",
           "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/Yingjie-ZX-X99D3M-V2.1/YJD3MZH_DEF.ROM"
+        }
+      ]
+    },
+    {
+      "id": "Jingyue-X99M-G-D4-ARGB-V2.3",
+      "name": "Jingyue-X99M-G-D4-ARGB-V2.3",
+      "fid": "X99MG007",
+      "status": "untested",
+      "sockets": 1,
+      "expectedMemory": "DDR4",
+      "expectedProductRegex": "X99M-G|X99MG",
+      "sharedFidSiblings": [],
+      "pcbCheckNote": "请核对 PCB 丝印为精粤 X99M-G D4/ARGB V2.3（DDR4，$FID=X99MG007，2025-10-31，NCT5532D，16MB SPI）；严禁与 X99M GAMING D4/ARGB (X9MPA005) 或其他版本混刷！",
+      "variants": [
+        {
+          "name": "MGV23ZH_8M.bin",
+          "role": "bios_8m_primary",
+          "size": 8388608,
+          "sha256": "88b9b40246fcce173391e5e055cb4af25611537f952189ba43c7f485ff4021ee",
+          "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99M-G-D4-ARGB-V2.3/MGV23ZH_8M.bin"
+        },
+        {
+          "name": "MGV23ZH_DEF_8M.bin",
+          "role": "bios_8m_default",
+          "size": 8388608,
+          "sha256": "a10e5017f55865239b8ed0aabbd31f1f29b0c24a304ffc9d57dbdb8138549217",
+          "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99M-G-D4-ARGB-V2.3/MGV23ZH_DEF_8M.bin"
+        },
+        {
+          "name": "MGV23ZH.ROM",
+          "role": "full_16m_primary",
+          "size": 16777216,
+          "sha256": "f5e52ed6a4f2ede5e64dc80d7a30602d611418c149c5f206cb8e6b77f442e77f",
+          "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99M-G-D4-ARGB-V2.3/MGV23ZH.ROM"
+        },
+        {
+          "name": "MGV23ZH_DEF.ROM",
+          "role": "full_16m_default",
+          "size": 16777216,
+          "sha256": "820b5006cafb074e216329af293b1d6865e9dcabf450a5cd6c18602fbfaab345",
+          "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99M-G-D4-ARGB-V2.3/MGV23ZH_DEF.ROM"
+        }
+      ]
+    },
+    {
+      "id": "HSGM-X99-PF4",
+      "name": "HSGM-X99-PF4",
+      "fid": "G3X99911",
+      "status": "untested",
+      "sockets": 1,
+      "expectedMemory": "DDR4",
+      "expectedProductRegex": "X99|PF4|HSGM",
+      "sharedFidSiblings": [
+        "HSGM-X99-PF7",
+        "HSGM-X99-YF3"
+      ],
+      "pcbCheckNote": "火神革命 (HSGM) X99-PF4（DDR4，$FID=G3X99911，2021-06-28，16MB SPI）；与同 FID 的 PF7/YF3 共组，请务必确认主板为火神革命 X99-PF4！",
+      "variants": [
+        {
+          "name": "PF4ZH_8M.bin",
+          "role": "bios_8m_primary",
+          "size": 8388608,
+          "sha256": "ccd1120ca5742b097ea1b00179da09c4882beb85b8dc16c5de7f1d91ac03b28b",
+          "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/HSGM-X99-PF4/PF4ZH_8M.bin"
+        },
+        {
+          "name": "PF4ZH_DEF_8M.bin",
+          "role": "bios_8m_default",
+          "size": 8388608,
+          "sha256": "8c02924add84a1512069cba190844c845a64106689a2f74e8219c7755d3e6ea5",
+          "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/HSGM-X99-PF4/PF4ZH_DEF_8M.bin"
+        },
+        {
+          "name": "PF4ZH.ROM",
+          "role": "full_16m_primary",
+          "size": 16777216,
+          "sha256": "c827857dba0bd66c4aeb0db1645ab0b420d5fded1f3afeb81a210aea9786b8ca",
+          "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/HSGM-X99-PF4/PF4ZH.ROM"
+        },
+        {
+          "name": "PF4ZH_DEF.ROM",
+          "role": "full_16m_default",
+          "size": 16777216,
+          "sha256": "edd7390fa54913c7d919856e0924fc4bdbf45ed5ae2eeec979351e5b40de799f",
+          "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/HSGM-X99-PF4/PF4ZH_DEF.ROM"
         }
       ]
     }

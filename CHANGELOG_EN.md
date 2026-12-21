@@ -8,6 +8,12 @@ Because each motherboard's one-click flash kit (`*-flash-kit.zip`) is updated in
 
 ## 2026-12-21
 
+### 🆕 Added `Jingyue-X99M-G-D4-ARGB-V2.3` & `HSGM-X99-PF4` (88 Boards Total)
+
+* **[JGINYUE X99M-G D4/ARGB V2.3](Jingyue-X99M-G-D4-ARGB-V2.3/README_EN.md)**: Built from official stock `X99MG007.bin` (`$FID = X99MG007`, `2025-10-31`, `NCT5532D`); removed `0x306F2` while preserving `0x406F1`/`MPDT`/`FIT`, injected `A134C001 v5.4` + 3-site `PpmInitialize` + `A134S3Pei`, kept stock native ReBAR `PciBus` (`0x47/0x48` enabled on sweetspot), 3-layer branding + `SimSun 16px` 0-missing-glyph Chinese UI + `_DEF` companion.
+* **[HSGM X99-PF4](HSGM-X99-PF4/README_EN.md)** ([Discussion #68](https://github.com/snow930/SnowMod-X99BIOS/discussions/68)): Built from community stock `HSGM_PF4.rom` (`$FID = G3X99911`, `2021-06-28`, shared FID with `PF7`/`YF3`); restored the missing `Form 0x0004 -> Form 0x0081` entry and synced `$SPF` (2,112 shifted pointers + `CONTROL_INFO` + `PageParentID`) to unlock `Command Timing (1N/2N/3N)`, `CAS Latency`, and memory voltage; verified `ECC Support (0x11FF)` is unlocked (default `Auto`); transplanted verified same-source `YF3` native ReBAR `PciBus` (`0x53` / `0x1E/0x1E`); injected `A134C001 v5.4` + 3-site `PpmInitialize` + `A134S3Pei`, 3-layer branding, `SimSun 16px` 0-missing-glyph Chinese UI, and `_DEF` companion.
+* **Status**: Both `⚠️ Untested`; all 4 images passed `x99_rom_inspect.py verify`, `x99_bios_localize.py verify`, and `UEFIExtract`.
+
 ### 🆕 Added `Jingyue-X99-GAMING9` (86 Boards Total)
 
 * **Stock baseline**: Built from the clean factory restore image `JGINYUE_X99M.bin` inside JGINYUE's official `2024-06-22` archive (`id/64`; the two older links are 404). Unique `$FID = X9GM9001` (`2023-02-10`), genuine **C612** (`PCHSTRP0=0x41209783`, `SPS 3.1.3.72`), `NCT5532D`, ATX `V2.0` (`DDR3/DDR4`), `Setup=0x7D` / `IntelSetup=0x17CB`.

@@ -55,6 +55,7 @@ SHARED_FID_GROUPS: dict[str, list[str]] = {
         "Huananzhi-X99-TF-V7.0",
     ],
     "G3X99911": [
+        "HSGM-X99-PF4",
         "HSGM-X99-PF7",
         "HSGM-X99-YF3",
     ],
@@ -66,6 +67,24 @@ SHARED_FID_GROUPS: dict[str, list[str]] = {
 
 # Curated safety cross-check rules per board (merged into common/boards.json)
 CURATED_BOARD_META: dict[str, dict] = {
+    "Jingyue-X99M-G-D4-ARGB-V2.3": {
+        "expected_memory": "DDR4",
+        "expected_sockets": 1,
+        "expected_product_regex": r"X99M-G|X99MG",
+        "danger_product_regex": r"GAMING D3|X99M-PLUS|X99-9D3|TITANIUM|X99M-D D3",
+        "danger_version_regex": r"X9MPS|X9MP2|X99D3|X99H8|X99VG",
+        "danger_bios_date": "",
+        "pcb_check_note": "请核对 PCB 丝印为精粤 X99M-G D4/ARGB V2.3（DDR4，$FID=X99MG007，2025-10-31，NCT5532D，16MB SPI）；严禁与 X99M GAMING D4/ARGB (X9MPA005) 或其他版本混刷！",
+    },
+    "HSGM-X99-PF4": {
+        "expected_memory": "DDR4",
+        "expected_sockets": 1,
+        "expected_product_regex": r"X99|PF4|HSGM",
+        "danger_product_regex": r"X99-TF|X99-F8|X99-T8|X99-S680",
+        "danger_version_regex": r"G3X99916|HN368|FLX99",
+        "danger_bios_date": "",
+        "pcb_check_note": "火神革命 (HSGM) X99-PF4（DDR4，$FID=G3X99911，2021-06-28，16MB SPI）；与同 FID 的 PF7/YF3 共组，请务必确认主板为火神革命 X99-PF4！",
+    },
     "Jingyue-X99M-GAMING-D4-ARGB": {
         "expected_memory": "DDR4",
         "expected_sockets": 1,
