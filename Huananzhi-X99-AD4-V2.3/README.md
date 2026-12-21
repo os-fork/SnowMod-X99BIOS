@@ -10,7 +10,7 @@
 ## ✨ 刷完能带来什么？
 
 * **专为玩家重构的中英对照与批注菜单**：左栏精简专业中文，右栏首行置顶 `[Original English Name]` 英文原名对照，关键项补充 `[本固件]` 实效批注（完整补齐 NCT5532D 智能风扇、串口重定向、TPM、硬盘安全与 AMITSE 快捷键说明）；内置 `SimSun 16px` 点阵字库（`927` 字形），全固件 0 缺字。
-* **E5 v3 全核鸡血 + IA/CLR/SA 独立降压 + S3 休眠恢复 (`SnowMod v5.1`)**：免外挂 EFI 驱动，内置 `A134C001` v5.1 引擎（搭配 `PpmInitialize` 3 点防覆写补丁确保功耗墙与频段不被覆写锁定）以及 32 位 XIP `A134S3Pei` S3 唤醒恢复驱动，直接在 BIOS 中调节核心（IA）、缓存（CLR）、非核心/系统代理（SA）负压（`5–110 mV`）与功耗墙/倍频，默认 `0 mV` 零风险起步；插 E5 v4 也可直插使用。
+* **E5 v3 全核鸡血 + IA/CLR/SA 独立降压 + S3 休眠恢复 (`SnowMod v5.4`)**：免外挂 EFI 驱动，内置 `A134C001` v5.4 引擎（搭配 `PpmInitialize` 3 点防覆写补丁确保功耗墙与频段不被覆写锁定）以及 32 位 XIP `A134S3Pei` S3 唤醒恢复驱动，自动识别不锁倍频 XE / 16xx v3（`ocBins == 7`）放行 `0x1AD..0x1AF` 与 `OC_LOCK`、支持 `MSR 0x601` 电流限制同步，并解除 `-110 mV` 人为负压上限（保留 OC Mailbox 11 位防溢出保护 `<= 1000 mV`）；默认 `0 mV` 零风险起步，插 E5 v4 也可直插使用。
 * **原厂原生 ReBAR 开箱即用（免工具）**：保留原厂原生 `PciBus` ReBAR 引擎（已反汇编实证读取 `Setup[0x48]` / `Setup[0x49]`），甜点版默认开启 `大于 4G 地址解码` 与 `Resizable BAR 支持` 并关闭 `CSM`，清 CMOS 后直接生效，**不需要再运行 `ReBarState.exe`**。
 * **解锁隐藏菜单 + 开箱稳定性优化**：解锁 `超频设置`、`页面策略`、`内存训练`、`XE 倍频限制`（原厂已原生开放 `内存时序与电压手动调节`），默认调优 C-State（C2 封装限制、关闭 C3/C6）、关闭 PCIe ASPM/L1 节能与 MemTest 快速开机，降低降压待机冻屏及掉卡风险。
 * **配套 Win10/11 防蓝屏微码开关**：附带微软签名级微码旁路脚本，完美适配 Win10/11。
@@ -100,9 +100,9 @@ A：
 2. **中英对照与批注菜单 + SimSun 16px 点阵字库**
    * 完整汉化 `AMITSE`、`Setup`（154/154 帮助全覆盖）与 `Platform`（868/868 帮助全覆盖）三大模块，保留 `x-UEFI-AMI` 语言包逐字节原样，右栏帮助首行保留 `[Original English Name]` 对照并补充 `[本固件]` 实效说明与 `[Above 4G Decoding]` 防乱码警示；
    * 从零构建 **927 字形**（103 半角 + 824 宽字形）`SimSun 16px` 1bpp `SimpleFont` 点阵字库，经 `x99_bios_localize.py verify` 验证 **0 缺字、0 空白点阵、0 术语黑名单命中、格式符 100% 一致**。
-3. **`A134C001` v5.1 + `A134S3Pei` S3 唤醒恢复 + `PpmInitialize` 3 点补丁**
-   * 针对本板 `IntelSetup`（总长 **`0x17EC`** 字节：`OverClocking Feature = 0x163F`、`PL1/PL2 = 0x13D6/0x13DD`、`PL1 Tau = 0x13D9`、`Core Max OC Ratio = 0x1661`、`Core Voltage Offset/Prefix = 0x1665/0x1667`、`CLR Max OC Ratio = 0x169C`、`CLR Voltage Offset/Prefix = 0x16A0/0x16A2`、`Uncore (SA) = 0x16A5/0x16A7`、`SVID = 0x16AE/0x16AF`、`CLR Min Ratio = 0x17C8`）注入 `A134C001` v5.1 驱动（诊断变量 `Sm17ECA134D`），支持全动态睿频解锁、Auto 熔丝 TDP + PCU CSR `0x0A0040E8/EC` 同步与 IA / CLR / SA 三路 `[-]` 独立负压（`5–110 mV`）；
-   * 在 `FV[2]` 拆分 `VTF` 前空闲 `PAD`（`@0xEB38B0`）注入 32 位 XIP PEI 驱动 `A134S3Pei`（`ImageBase = 0xFFEB3908`），实现 S3 休眠唤醒后全状态无感恢复；
+3. **`A134C001` v5.4 + `A134S3Pei` v5.4 S3 唤醒恢复 + `PpmInitialize` 3 点补丁**
+   * 针对本板 `IntelSetup`（总长 **`0x17EC`** 字节：`OverClocking Feature = 0x163F`、`PL1/PL2 = 0x13D6/0x13DD`、`PL1 Tau = 0x13D9`、`Core Max OC Ratio = 0x1661`、`Core Voltage Offset/Prefix = 0x1665/0x1667`、`CLR Max OC Ratio = 0x169C`、`CLR Voltage Offset/Prefix = 0x16A0/0x16A2`、`Uncore (SA) = 0x16A5/0x16A7`、`SVID = 0x16AE/0x16AF`、`CLR Min Ratio = 0x17C8`、`OFF_PP0_CUR_EN = 0x162D`、`OFF_PP0_CUR_LIM = 0x13D3`）注入 `A134C001` v5.4 驱动（诊断变量 `Sm17ECA134D`），自动识别不锁倍频 XE / 16xx v3 CPU（`ocBins == 7`）放行 `0x1AD..0x1AF` 与 `OC_LOCK`，支持 `MSR 0x601` 电流限制同步、全动态睿频解锁、Auto 熔丝 TDP + PCU CSR `0x0A0040E8/EC` 同步与 IA / CLR / SA 三路 `[-]` 独立负压（已解除 `-110 mV` 人为负压上限并保留 OC Mailbox 11 位防溢出保护 `<= 1000 mV` / `[-1023, -1]`）；
+   * 在 `FV[2]` 拆分 `VTF` 前空闲 `PAD`（`@0xEB38B0`）注入 32 位 XIP PEI 驱动 `A134S3Pei` v5.4（`ImageBase = 0xFFEB3908`，同样支持 `ocBins == 7` 放行与无 `-110 mV` 限制负压），实现 S3 休眠唤醒后全状态无感恢复；
    * 对 `PpmInitialize (3FFCAE95)`（`sigA`，`15,040 B`）应用 3 点防覆写补丁并重算 PE OptionalHeader `CheckSum`（保留外层 `108 B DXE_DEPEX`）。
 4. **隐藏超频菜单解锁（原厂已开放内存时序）**
    * 解除 Xeon E5 下 `OverClocking Feature (0x03F0)`、`Page Policy (0x007D)`、`Memory Training (0x007E)` 与 `XE Ratio Limit (0x0381)` 的 `SUPPRESS_IF` 隐藏限制；
@@ -139,10 +139,10 @@ Huananzhi-X99-AD4-V2.3/
 
 | 文件 | 大小 (Bytes) | 说明 | MD5 | SHA-256 |
 |---|---:|---|---|---|
-| **`AD4V23ZH_8M.bin`** | `8,388,608` | 魔改 8MB 纯 BIOS 区（`0x800000–0xFFFFFF`，Windows `-bios` 首选） | `c9c6f06c538a6aa2d4fe9c706fd5ab10` | `3dabbe9efe71b5e680dbe82ca5cc3ef37d8b08087d185feb195d6e4696472761` |
-| **`AD4V23ZH_DEF_8M.bin`** | `8,388,608` | 原版默认版 8MB 纯 BIOS 区（保持原厂默认设置，老显卡/无 GOP 兼容） | `561fa0c6bb922f04275bf500f1765134` | `d1764f98be9b98bf5dbaec29eabdf23c17369e2db1f8a9d55d35d4bdd96fdb15` |
-| **`AD4V23ZH.ROM`** | `16,777,216` | 魔改 16MB 完整镜像（前 8MB IFD/SPS 与原厂逐字节一致） | `541034107985aa056c1f245c2c3962fa` | `c42c942dc8bbf7cb7bb06df59c9ae2573481e214d7d1a59bed2342dddc37f262` |
-| **`AD4V23ZH_DEF.ROM`** | `16,777,216` | 原版默认版 16MB 完整镜像（前 8MB 原厂 IFD/SPS，保持原厂默认设置，老显卡兼容） | `ae9ea3bb545df70d687b855cfdd33ba3` | `7c820de9a07d71a3d06897ad07024c26a89c2ac801f24d8dafb920783e12d167` |
+| **`AD4V23ZH_8M.bin`** | `8,388,608` | 魔改 8MB 纯 BIOS 区（`0x800000–0xFFFFFF`，Windows `-bios` 首选） | `4b69886298f021d28699ac03f3ae6ab7` | `f19a5edce59533387c92c7ea273ce823d3b2fe9e9eea1eb259ffa7cd3e677c4d` |
+| **`AD4V23ZH_DEF_8M.bin`** | `8,388,608` | 原版默认版 8MB 纯 BIOS 区（保持原厂默认设置，老显卡/无 GOP 兼容） | `0904a0b5972fa69c3e4f6dbabceb5c7a` | `8725d7bf6d20b7c8d2fd121948d9374bd289dfdb0d9351414d93930d408d3f91` |
+| **`AD4V23ZH.ROM`** | `16,777,216` | 魔改 16MB 完整镜像（前 8MB IFD/SPS 与原厂逐字节一致） | `f906e94ca7dc5054465ac2e6e3c3a82d` | `de084615b891cc22083286b00ba3c14a8a8691d7c267bbb23c7badc978bdd6be` |
+| **`AD4V23ZH_DEF.ROM`** | `16,777,216` | 原版默认版 16MB 完整镜像（前 8MB 原厂 IFD/SPS，保持原厂默认设置，老显卡兼容） | `d2bb216d106e770c5ccbe41ba82cd330` | `d1b03d62515e301a235fef98321bafa2596ce3586cb9997a5575533bde2ba034` |
 | [`bak/X9AD4010.bin`](bak/X9AD4010.bin) | `16,777,216` | 原厂 16MB 底包（`X9AD4010`，2023-11-21） | `0994b4510fd2fe89638b9dc70e7eae6f` | `2ab9bcb2198d1e2fd740f841491388bebd38b02b343cd85977579f768d23967f` |
 
 </details>

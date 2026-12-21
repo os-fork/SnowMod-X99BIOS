@@ -994,28 +994,28 @@
           "name": "AD4V23ZH_8M.bin",
           "role": "bios_8m_primary",
           "size": 8388608,
-          "sha256": "3dabbe9efe71b5e680dbe82ca5cc3ef37d8b08087d185feb195d6e4696472761",
+          "sha256": "f19a5edce59533387c92c7ea273ce823d3b2fe9e9eea1eb259ffa7cd3e677c4d",
           "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-AD4-V2.3/AD4V23ZH_8M.bin"
         },
         {
           "name": "AD4V23ZH_DEF_8M.bin",
           "role": "bios_8m_default",
           "size": 8388608,
-          "sha256": "d1764f98be9b98bf5dbaec29eabdf23c17369e2db1f8a9d55d35d4bdd96fdb15",
+          "sha256": "8725d7bf6d20b7c8d2fd121948d9374bd289dfdb0d9351414d93930d408d3f91",
           "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-AD4-V2.3/AD4V23ZH_DEF_8M.bin"
         },
         {
           "name": "AD4V23ZH.ROM",
           "role": "full_rom",
           "size": 16777216,
-          "sha256": "c42c942dc8bbf7cb7bb06df59c9ae2573481e214d7d1a59bed2342dddc37f262",
+          "sha256": "de084615b891cc22083286b00ba3c14a8a8691d7c267bbb23c7badc978bdd6be",
           "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-AD4-V2.3/AD4V23ZH.ROM"
         },
         {
           "name": "AD4V23ZH_DEF.ROM",
           "role": "full_rom",
           "size": 16777216,
-          "sha256": "7c820de9a07d71a3d06897ad07024c26a89c2ac801f24d8dafb920783e12d167",
+          "sha256": "d1b03d62515e301a235fef98321bafa2596ce3586cb9997a5575533bde2ba034",
           "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-AD4-V2.3/AD4V23ZH_DEF.ROM"
         }
       ]
