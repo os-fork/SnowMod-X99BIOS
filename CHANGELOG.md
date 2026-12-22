@@ -6,6 +6,16 @@
 
 ---
 
+## 2026-12-22
+
+### 🔧 修复火神革命 `CF4 / PF4 / PF7 / YF3` 原厂 `UncoreInitPeim` 硬编码命令时序 `3N`（方案 B）
+
+* **问题根因**：群友实测反馈 `HSGM-X99-YF3` 在 BIOS `Form 0x0081` 将“命令时序（Command Timing）”设为 `1N / 2N` 后进系统仍只认 `3N`。反汇编确认**原厂底包 `UncoreInitPeim`（`D71C8BA4-4AF2-4D0D-B1BA-F2409F0C20D3`，偏移 `0x8E261`）硬编码了 `mov byte ptr [esi+0x3d5], 3`**，无视 `IntelSetup+0x1245` 菜单设置。全仓排查确认同系 4 块主板（`HSGM-X99-CF4`、`HSGM-X99-PF4`、`HSGM-X99-PF7`、`HSGM-X99-YF3`）均受影响（`HSGM-X99-S680` 正常，同时彻底根治 `PF4` [Discussion #68](https://github.com/snow930/SnowMod-X99BIOS/discussions/68) 的 CR 锁定 3T 问题）。
+* **修复内容（方案 B）**：在 4 块主板全部 **20 份镜像**（10 个 `.ROM` + 10 个 `_8M.bin`，含 `PF7ZH_NATIVE` 与全部 `_DEF` 版）的 `UncoreInitPeim` `.text` 尾部空隙 `0x926C0` 注入 27 字节 Trampoline 桩代码，并在 `0x8E261` 跳转调用：**BIOS 选 `自动 (0)`（或非法值 `>3`）仍安全回退原厂 `3N` 保底兼容；手动选择 `1N / 2N / 3N` 真正按设定生效**。
+* **验证与升级建议**：全部 10 份 `.ROM` 已通过前 8 MB 原厂逐字节一致性核对、Capstone 反汇编核验及 `x99_rom_inspect.py verify`（`0` 告警），各板 README 与 MD5/SHA-256 校验值已同步。**需要手动调节 `1N / 2N` 命令时序的玩家请重刷最新版**；满足于 `3N` 的用户无需重刷。
+
+---
+
 ## 2026-12-21
 
 ### 🆕 新增 `Jingyue-X99M-G-D4-ARGB-V2.3` 与 `HSGM-X99-PF4`（全仓扩至 88 款）

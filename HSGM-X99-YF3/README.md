@@ -99,6 +99,7 @@
 4. **隐藏超频菜单解锁 + Form `0x0081` 入口与 `$SPF` 同步**
    * 解锁 `OverClocking Feature (0x03F0)`、`Page Policy (0x007D)`、`Memory Training (0x007E)` 与 `XE Ratio Limit (0x0381)` 的隐藏限制；
    * 在 `Platform` IFR 的 `内存配置 (Form 0x0004)` 中插入 15 字节 `EFI_IFR_REF`（`Target = Form 0x0081`，`QID = 0x2852`，保留外层 `0x13 DXE_DEPEX`），同步平移 `$SPF (FE612B72)` 内 2,112 处 `ControlPtr`、更新 `IfrInfo` 长度（`207024 -> 207039`）、追加 `Form 0x0081` `CONTROL_INFO`（`[77/96]`）并修正 `PageParentID` 为 `0x0004`。
+   * **解除原厂 `UncoreInitPeim` 命令时序（Command Timing）`3N` 硬编码锁（2026-12-22 修复，方案 B）**：针对实机反馈“菜单选 `1N / 2N` 进系统仍只认 `3N`”，反汇编确认原厂 `UncoreInitPeim`（`0x8E261`）直接硬编码 `mov byte ptr [esi+0x3d5], 3`。本版通过 `.text` 尾部 `0x926C0` Trampoline 补丁动态读取 `IntelSetup+0x1245`：**`自动 (0)`（或非法值 `>3`）仍安全回退 `3N` 保底兼容；手动选择 `1N / 2N / 3N` 按玩家设定真实生效**。
 5. **精准微码清理（兼容 E5 v3 鸡血与 E5 v4，保留 `MPDT`）**
    * 移除 `0x000306F2 rev 0x3D`，保留 `0x0306F1 (0x80000013)`、`0x0406F0 (0x00000014)` 与 **E5 v4 `0x0406F1 rev 0x0B000038`**，`MPDT` 完整保留并同步维护 `FIT`。
 6. **原生 `PciBus` Resizable BAR 开箱启用（同源移植）**
@@ -130,10 +131,10 @@ HSGM-X99-YF3/
 
 | 文件 | 大小 (Bytes) | 说明 | MD5 | SHA-256 |
 |---|---:|---|---|---|
-| **`YF3ZH_8M.bin`** | `8,388,608` | 魔改 8MB 纯 BIOS 区（`0x800000–0xFFFFFF`，Windows `-bios` 首选） | `e0600ede4b870991e5f8e77d53299d53` | `d460584fb2b832587ad17ef4c8ae10da89818c4cacddeb4f9b9cd3a2111e42b2` |
-| **`YF3ZH_DEF_8M.bin`** | `8,388,608` | 原版默认版 8MB 纯 BIOS 区（保持原厂默认设置，老显卡/无 GOP 兼容） | `a2e9054f8956d7b65e41337f3c3e915f` | `41fa8f5d527d65ae028c2136c00d045f3524e8e7760369374e8828640f035c7b` |
-| **`YF3ZH.ROM`** | `16,777,216` | 魔改 16MB 完整镜像（前 8MB IFD/ME 与原厂逐字节一致） | `9bb313e8cb5b5e201f8970e0b4519f5e` | `f8f901a161fb59b1ad22b4da90639c9b16f9b17c2a7ab1b79379ba38d044543b` |
-| **`YF3ZH_DEF.ROM`** | `16,777,216` | 原版默认版 16MB 完整镜像（前 8MB 原厂 IFD/ME，保持原厂默认设置，老显卡兼容） | `d951dfa21fdcea645af416ebca84f60a` | `07226fa45768312998784f6703d01d165f2b4b68bd4025bc8ed66deb17d9750e` |
+| **`YF3ZH_8M.bin`** | `8,388,608` | 魔改 8MB 纯 BIOS 区（`0x800000–0xFFFFFF`，Windows `-bios` 首选） | `bf9373da7925f181ea52491153b4aca7` | `08f346486191e62a31d136311189a05f8f05813731ce2a526b3b3e576d60e42a` |
+| **`YF3ZH_DEF_8M.bin`** | `8,388,608` | 原版默认版 8MB 纯 BIOS 区（保持原厂默认设置，老显卡/无 GOP 兼容） | `5a06ba8b2b301177ef5b9d0a887e8dbc` | `fe40b42d5b84102af77cbfea4f1210b7e64bb7b501ac1a6f5dda99572500948d` |
+| **`YF3ZH.ROM`** | `16,777,216` | 魔改 16MB 完整镜像（前 8MB IFD/ME 与原厂逐字节一致） | `e49874b2deda455fcd299f63fefe0866` | `cb23b57e949ab5446614df2674933819cf8e38ab35037fb5ff9afaf4814d30f0` |
+| **`YF3ZH_DEF.ROM`** | `16,777,216` | 原版默认版 16MB 完整镜像（前 8MB 原厂 IFD/ME，保持原厂默认设置，老显卡兼容） | `6dec85e14e3afd5a78eacb9fb0944a96` | `62ac8fdb155983f4cc279b48f2ff946956b304c0f6ac4456830f200aa3c1c2b0` |
 | [`bak/X99YF3.bin`](bak/X99YF3.bin) | `16,777,216` | 原厂 16MB 底包（`G3X99911`，`2021-06-28`） | `dfe48c0ae50056f9c78f54b1bc80eced` | `21f3e9ffcf88e8701661c49f6b756dd5264760427e79c8cf86c3bd5870da8a57` |
 
 </details>

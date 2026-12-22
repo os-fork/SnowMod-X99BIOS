@@ -6,6 +6,16 @@ Because each motherboard's one-click flash kit (`*-flash-kit.zip`) is updated in
 
 ---
 
+## 2026-12-22
+
+### 🔧 Fixed Factory `UncoreInitPeim` Hardcoded `3N` Command Timing on HSGM `CF4 / PF4 / PF7 / YF3` (Plan B)
+
+* **Root cause**: Community feedback on `HSGM-X99-YF3` reported that selecting `1N / 2N` Command Timing in `Form 0x0081` still booted at `3N`. Disassembly confirmed that **stock `UncoreInitPeim` (`D71C8BA4-4AF2-4D0D-B1BA-F2409F0C20D3`, offset `0x8E261`) hardcoded `mov byte ptr [esi+0x3d5], 3`**, completely ignoring `IntelSetup+0x1245`. A repo-wide audit found all 4 homologous HSGM boards (`HSGM-X99-CF4`, `HSGM-X99-PF4`, `HSGM-X99-PF7`, `HSGM-X99-YF3`) affected (`HSGM-X99-S680` reads `0x1245` properly; this also resolves the underlying root cause for `PF4` [Discussion #68](https://github.com/snow930/SnowMod-X99BIOS/discussions/68)).
+* **Fix (Plan B)**: Patched all **20 images** (10 `.ROM` + 10 `_8M.bin`, including `PF7ZH_NATIVE` and all `_DEF` variants) with a 27-byte `.text` trampoline stub at `0x926C0` jumped from `0x8E261`: **`Auto (0)` (or invalid `>3`) safely falls back to `3N` for compatibility, while manual `1N / 2N / 3N` genuinely takes effect**.
+* **Verification & upgrade advice**: All 10 `.ROM` files passed stock first-8 MB byte-identity checks, Capstone disassembly verification, and `x99_rom_inspect.py verify` (0 errors); per-board READMEs and MD5/SHA-256 checksums are synced. **Users who want manual `1N / 2N` Command Timing should re-flash**; users satisfied with `3N` do not need to re-flash.
+
+---
+
 ## 2026-12-21
 
 ### 🆕 Added `Jingyue-X99M-G-D4-ARGB-V2.3` & `HSGM-X99-PF4` (88 Boards Total)

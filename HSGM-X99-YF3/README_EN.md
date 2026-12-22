@@ -99,6 +99,7 @@ Deeply customized based on the stock HSGM **X99-YF3** English 16MB firmware [`ba
 4. **Hidden OC Menu Unlock + Form `0x0081` & `$SPF` Synchronization**
    * Unlocked `OverClocking Feature (0x03F0)`, `Page Policy (0x007D)`, `Memory Training (0x007E)`, and `XE Ratio Limit (0x0381)`;
    * Inserted the 15-byte `EFI_IFR_REF` (`Target = Form 0x0081`, `QID = 0x2852`, preserving outer `0x13 DXE_DEPEX`) inside `Memory Configuration (Form 0x0004)` in `Platform` IFR, shifted 2,112 `ControlPtr` offsets in `$SPF (FE612B72)`, updated `IfrInfo` (`207024 -> 207039`), appended `Form 0x0081` `CONTROL_INFO` (`[77/96]`), and updated `PageParentID` to `0x0004`.
+   * **Factory `UncoreInitPeim` Command Timing `3N` Lock Fix (2026-12-22, Plan B)**: Following hardware feedback that `1N / 2N` in BIOS still booted as `3N`, disassembly confirmed stock `UncoreInitPeim` (`0x8E261`) hardcoded `mov byte ptr [esi+0x3d5], 3`. Patched via a `.text` trampoline at `0x926C0` to read `IntelSetup+0x1245`: **`Auto (0)` (or invalid `>3`) safely falls back to `3N`, while manual `1N / 2N / 3N` genuinely takes effect**.
 5. **Precision Microcode Cleanup (Supports E5 v3 Turbo Unlock & E5 v4, Preserves `MPDT`)**
    * Removed `0x000306F2 rev 0x3D`, keeping `0x0306F1 (0x80000013)`, `0x0406F0 (0x00000014)`, and **E5 v4 `0x0406F1 rev 0x0B000038`**, with `MPDT` fully preserved and `FIT` updated in sync.
 6. **Native `PciBus` Resizable BAR Enabled Out of the Box (Homologous Transplant)**
@@ -130,10 +131,10 @@ HSGM-X99-YF3/
 
 | File | Size (Bytes) | Description | MD5 | SHA-256 |
 |---|---:|---|---|---|
-| **`YF3ZH_8M.bin`** | `8,388,608` | Modded 8MB BIOS-only region (`0x800000–0xFFFFFF`, preferred for Windows `-bios`) | `e0600ede4b870991e5f8e77d53299d53` | `d460584fb2b832587ad17ef4c8ae10da89818c4cacddeb4f9b9cd3a2111e42b2` |
-| **`YF3ZH_DEF_8M.bin`** | `8,388,608` | Stock-defaults 8MB BIOS-only region (retains stock defaults for legacy/non-GOP GPUs) | `a2e9054f8956d7b65e41337f3c3e915f` | `41fa8f5d527d65ae028c2136c00d045f3524e8e7760369374e8828640f035c7b` |
-| **`YF3ZH.ROM`** | `16,777,216` | Modded 16MB full image (first 8MB IFD/ME byte-identical to stock) | `9bb313e8cb5b5e201f8970e0b4519f5e` | `f8f901a161fb59b1ad22b4da90639c9b16f9b17c2a7ab1b79379ba38d044543b` |
-| **`YF3ZH_DEF.ROM`** | `16,777,216` | Stock-defaults 16MB full image (first 8MB stock IFD/ME, stock defaults for legacy GPUs) | `d951dfa21fdcea645af416ebca84f60a` | `07226fa45768312998784f6703d01d165f2b4b68bd4025bc8ed66deb17d9750e` |
+| **`YF3ZH_8M.bin`** | `8,388,608` | Modded 8MB BIOS-only region (`0x800000–0xFFFFFF`, preferred for Windows `-bios`) | `bf9373da7925f181ea52491153b4aca7` | `08f346486191e62a31d136311189a05f8f05813731ce2a526b3b3e576d60e42a` |
+| **`YF3ZH_DEF_8M.bin`** | `8,388,608` | Stock-defaults 8MB BIOS-only region (retains stock defaults for legacy/non-GOP GPUs) | `5a06ba8b2b301177ef5b9d0a887e8dbc` | `fe40b42d5b84102af77cbfea4f1210b7e64bb7b501ac1a6f5dda99572500948d` |
+| **`YF3ZH.ROM`** | `16,777,216` | Modded 16MB full image (first 8MB IFD/ME byte-identical to stock) | `e49874b2deda455fcd299f63fefe0866` | `cb23b57e949ab5446614df2674933819cf8e38ab35037fb5ff9afaf4814d30f0` |
+| **`YF3ZH_DEF.ROM`** | `16,777,216` | Stock-defaults 16MB full image (first 8MB stock IFD/ME, stock defaults for legacy GPUs) | `6dec85e14e3afd5a78eacb9fb0944a96` | `62ac8fdb155983f4cc279b48f2ff946956b304c0f6ac4456830f200aa3c1c2b0` |
 | [`bak/X99YF3.bin`](bak/X99YF3.bin) | `16,777,216` | Stock 16MB base image (`G3X99911`, `2021-06-28`) | `dfe48c0ae50056f9c78f54b1bc80eced` | `21f3e9ffcf88e8701661c49f6b756dd5264760427e79c8cf86c3bd5870da8a57` |
 
 </details>

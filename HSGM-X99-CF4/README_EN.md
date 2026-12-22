@@ -18,6 +18,7 @@
 - **Ported Native Resizable BAR (`PciBus`)**: Stock `CF4` `PciBus` (68,800 B) differs from `HSGM-X99-PF4` stock by 1 single byte (`@0xE3A7`: `0x57` vs `0x53`). Ported `PF4` native ReBAR `PciBus` (69,440 B), patched `GetVariable("Setup")` buffer size `@0xE5D4` to `0x57`, and verified via disassembly that `Above 4G` and `ReBAR` both bind to `Setup[0x1E]` (enabled by default in Sweet-Spot edition, no `ReBarState.exe` needed).
 - **Microcode, `A134C001` v5-C & `A134S3Pei`**: Removed `0x000306F2 rev 0x3D` (preserving `0x306F1`/`0x406F0`/`0x406F1 rev 0x0B00002E`, `MPDT`, and `FIT`); injected `A134C001` v5-C (`IntelSetup = 0x17CB`) with 3-site `PpmInitialize` (`sigA`) anti-overwrite patch and 32-bit XIP `A134S3Pei` in `FV[3]`.
 - **Hidden Menus & `Form 0x0081` + `$SPF` Sync**: Unlocked `0x03F0`, `0x007D`, `0x007E`, `0x0381`; inserted `EFI_IFR_REF` (`QID=0x2852`) to `Form 0x0081` (*Memory Timings & Voltage Override*) inside `Form 0x0004`, shifting 2,112 `$SPF` pointers and syncing `CONTROL_INFO` / `PageParentID`.
+- **Factory `UncoreInitPeim` Command Timing `3N` Lock Fix (2026-12-22, Plan B)**: Stock `UncoreInitPeim` (`0x8E261`) hardcoded `mov byte ptr [esi+0x3d5], 3`, ignoring BIOS Command Timing settings. Patched via a `.text` trampoline at `0x926C0` to read `IntelSetup+0x1245`: **`Auto (0)` (or invalid `>3`) safely falls back to `3N` for compatibility, while manual `1N / 2N / 3N` genuinely takes effect**.
 - **4-Store Defaults, `_DEF` Edition, Branding & Localization**: Sweet-Spot disables CSM, unifies OpROMs to UEFI, enables Above 4G/ReBAR/S3/C2, sets `Core/CLR/SA` prefix to `[-]` (`0 mV`), and disables C3/C6 & `PCH DMI ASPM`. Includes `CF4ZH_DEF` (stock defaults for non-GOP legacy GPUs), `AMITSE` banners, `SnowModBrandDxe` (`5A90D301`), `SnowModGopLogoDxe` (`5A90D302`), and `SimSun 16px` bilingual Chinese UI (901 glyphs, 0 missing).
 
 > [!CAUTION]
@@ -27,10 +28,10 @@
 
 | File | Size | MD5 | SHA-256 |
 | :--- | :--- | :--- | :--- |
-| **`CF4ZH.ROM`** | `16,777,216 B` | `ac0ebfef8d554376c3cf97abdff7ccb3` | `25d06e0a49a4844e3046f6151838fdb935fd7d7b54505c9c7e1b2dc8088b88b2` |
-| **`CF4ZH_8M.bin`** | `8,388,608 B` | `9e724d7d224a90f4e14c1d541f81d25f` | `3b5dc613f44e60cf30e434ebda894b2ef0cfb29ff9cc2b6452caf9792635e586` |
-| **`CF4ZH_DEF.ROM`** | `16,777,216 B` | `bf786f9ac645af702c0dc96fbef67976` | `a93d56443fde3b44becceebd10e7bf1a37c62bd0f8d63a0311f9a7c9893269a8` |
-| **`CF4ZH_DEF_8M.bin`** | `8,388,608 B` | `5a642a3352d42643718c4a7b98e302db` | `9d0e3a0c97daef58406e85cb6c9182ffc3455f322dc230790625335abe48304e` |
+| **`CF4ZH.ROM`** | `16,777,216 B` | `97e5e9c74514fb4406ef0d707f1fd2b8` | `84931fa17b5b3d9b1c82dc0a77079dcfdad1683efa6df3e4660a485581b0f734` |
+| **`CF4ZH_8M.bin`** | `8,388,608 B` | `93bc2ce5722841f57d7c07fd8e778dc1` | `cde9bbf54d82e16003db0c0616257a56c3f2af1d69abb9a6219a1ab3ae68e8fc` |
+| **`CF4ZH_DEF.ROM`** | `16,777,216 B` | `c9545161ede741e405d92cf63bf524d1` | `3baef6141cc07596e7768de77224ce3076f9f259493b1b807ecfe9fc289b3f40` |
+| **`CF4ZH_DEF_8M.bin`** | `8,388,608 B` | `199d230ad73c5ae2013e1d5c5fb15409` | `496c859636dda8f64ee131173afb458ea5523b01d73a82f284969be02811ecfd` |
 | [`bak/HSGM_CF4_stock.rom`](bak/HSGM_CF4_stock.rom) | `16,777,216 B` | `cb601aca69132866bf3b073594877a8b` | `ee4ee05ec822b4029aafcfdfc660bba7e6f37f153bae81a10d30a3da641abe00` |
 
 ## 4. Flashing Instructions

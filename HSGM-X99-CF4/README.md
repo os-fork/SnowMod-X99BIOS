@@ -18,6 +18,7 @@
 - **移植同源原生 Resizable BAR (`PciBus`)**：`CF4` 原厂 `PciBus`（`68,800 B`）与 `HSGM-X99-PF4` 原厂仅相差 1 字节（`Setup` 长度 `@0xE3A7: 0x57 vs 0x53`）。本固件移植 `PF4` 原生 ReBAR `PciBus`（`69,440 B`），将 `GetVariable("Setup")` 缓冲精确修补为 `0x57`（`@0xE5D4`），反汇编确认 `Above 4G` 与 `ReBAR` 均绑定 `Setup[0x1E]`，甜点版默认开启，无需 `ReBarState.exe`。
 - **微码清理、`A134C001` v5-C 与 `A134S3Pei`**：仅移除 `0x000306F2 rev 0x3D`（保留 `0x306F1`/`0x406F0`/`0x406F1 rev 0x0B00002E`、`MPDT` 与 `FIT`）；注入 `A134C001` v5-C（`IntelSetup = 0x17CB`）并应用 `PpmInitialize`（`sigA`）三点防覆写补丁；在 `FV[3]` 空闲槽位注入 32 位 XIP `A134S3Pei`。
 - **解锁隐藏菜单与 `Form 0x0081` + `$SPF` 同步**：解锁 `0x03F0`、`0x007D`、`0x007E`、`0x0381`，在 `Form 0x0004` 插入指向 **`Form 0x0081`（内存时序与电压手动调节）** 的 `EFI_IFR_REF`（`QID=0x2852`），同步平移 `$SPF` 2,112 处偏移指针并补齐 `CONTROL_INFO` 与 `PageParentID`。
+- **解除原厂 `UncoreInitPeim` 命令时序（Command Timing）`3N` 硬编码锁（2026-12-22 修复，方案 B）**：排查发现原厂 `UncoreInitPeim`（`0x8E261`）直接硬编码 `mov byte ptr [esi+0x3d5], 3`，无视 BIOS 菜单设置。本版通过 `.text` 尾部 `0x926C0` Trampoline 补丁动态读取 `IntelSetup+0x1245`：**选 `自动 (0)`（或非法值 `>3`）仍安全回退原厂 `3N` 保底兼容；手动选 `1N / 2N / 3N` 按玩家设定真实生效**。
 - **四重默认同步 + `_DEF` 伴随版 + 品牌双语汉化**：甜点版默认关闭 CSM、OpROM 统一 UEFI、开启 Above 4G/ReBAR/S3/C2 封装 C 状态、`Core/CLR/SA` 偏移符号默认 `[-]` (`0 mV`)、禁用 C3/C6 与 `PCH DMI ASPM`；`CF4ZH_DEF` 全量恢复原厂默认以兼容无 GOP 老显卡。内置 `AMITSE` 顶底栏、`SnowModBrandDxe` (`5A90D301`)、`SnowModGopLogoDxe` (`5A90D302`) 与 `SimSun 16px` 双语汉化（901 字形，0 缺字）。
 
 > [!CAUTION]
@@ -27,10 +28,10 @@
 
 | 文件 | 大小 | MD5 | SHA-256 |
 | :--- | :--- | :--- | :--- |
-| **`CF4ZH.ROM`** | `16,777,216 B` | `ac0ebfef8d554376c3cf97abdff7ccb3` | `25d06e0a49a4844e3046f6151838fdb935fd7d7b54505c9c7e1b2dc8088b88b2` |
-| **`CF4ZH_8M.bin`** | `8,388,608 B` | `9e724d7d224a90f4e14c1d541f81d25f` | `3b5dc613f44e60cf30e434ebda894b2ef0cfb29ff9cc2b6452caf9792635e586` |
-| **`CF4ZH_DEF.ROM`** | `16,777,216 B` | `bf786f9ac645af702c0dc96fbef67976` | `a93d56443fde3b44becceebd10e7bf1a37c62bd0f8d63a0311f9a7c9893269a8` |
-| **`CF4ZH_DEF_8M.bin`** | `8,388,608 B` | `5a642a3352d42643718c4a7b98e302db` | `9d0e3a0c97daef58406e85cb6c9182ffc3455f322dc230790625335abe48304e` |
+| **`CF4ZH.ROM`** | `16,777,216 B` | `97e5e9c74514fb4406ef0d707f1fd2b8` | `84931fa17b5b3d9b1c82dc0a77079dcfdad1683efa6df3e4660a485581b0f734` |
+| **`CF4ZH_8M.bin`** | `8,388,608 B` | `93bc2ce5722841f57d7c07fd8e778dc1` | `cde9bbf54d82e16003db0c0616257a56c3f2af1d69abb9a6219a1ab3ae68e8fc` |
+| **`CF4ZH_DEF.ROM`** | `16,777,216 B` | `c9545161ede741e405d92cf63bf524d1` | `3baef6141cc07596e7768de77224ce3076f9f259493b1b807ecfe9fc289b3f40` |
+| **`CF4ZH_DEF_8M.bin`** | `8,388,608 B` | `199d230ad73c5ae2013e1d5c5fb15409` | `496c859636dda8f64ee131173afb458ea5523b01d73a82f284969be02811ecfd` |
 | [`bak/HSGM_CF4_stock.rom`](bak/HSGM_CF4_stock.rom) | `16,777,216 B` | `cb601aca69132866bf3b073594877a8b` | `ee4ee05ec822b4029aafcfdfc660bba7e6f37f153bae81a10d30a3da641abe00` |
 
 ## 4. 刷写说明

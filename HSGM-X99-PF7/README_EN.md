@@ -103,6 +103,7 @@ Deeply customized from the already-localized firmware `火神革命X99_PF7_ZH_16
    - Removes the `SUPPRESS_IF` restriction for non-K Xeon E5 CPUs on **`超频设置` (`OverClocking Feature`, Form `0x03F0`)** so Xeon CPUs can access core/ring multiplier and voltage menus directly;
    - Adds the **`内存时序与电压手动调节` (`Memory Timings & Voltage Override`, Form `0x0081`)** submenu entry under `内存配置` (Form `0x0004`) and syncs the `$SPF` static menu cache (switch `DIMM profile` from `Disabled` to `MANUAL` to unlock timing & voltage controls);
    - Also removes hidden restrictions on **`页面策略 / 内存训练` (`Page Policy / Memory Training`)** and **`XE 倍频限制` (`XE Ratio Limit`)**.
+   - **Factory `UncoreInitPeim` Command Timing `3N` Lock Fix (2026-12-22, Plan B)**: Stock `UncoreInitPeim` (`0x8E261`) hardcoded `mov byte ptr [esi+0x3d5], 3`, ignoring BIOS Command Timing settings. All editions (`PF7ZH`, `PF7ZH_NATIVE`, and `_DEF`) are now patched via a `.text` trampoline at `0x926C0` to read `IntelSetup+0x1245`: **`Auto (0)` (or invalid `>3`) safely falls back to `3N`, while manual `1N / 2N / 3N` genuinely takes effect**.
 5. **Resizable BAR Support (Dual Editions Available)**:
    - **`PF7ZH.ROM` / `PF7ZH_8M.bin` (`ReBarDxe` + `ReBarState.exe` Edition)**: Preserves stock `PciBus` and injects `ReBarDxe` (`A8EE1777-A4F5-4345-9DA4-13742084D31E`); run the bundled `ReBarState.exe` in Windows and enter `32` to enable ReBAR;
    - **`PF7ZH_NATIVE.ROM` / `PF7ZH_NATIVE_8M.bin` (New: Native `PciBus` Edition)**: Removes `ReBarDxe`, transplants the same-lineage native ReBAR `PciBus` (`3C1DE39F`), and binds ReBAR to `大于 4G 地址解码` (`Above 4G Decoding`, `Setup[0x1E]`), enabled by default with `CSM` disabled — **active out of the box after clearing CMOS without running `ReBarState.exe`**.
@@ -147,14 +148,14 @@ HSGM-X99-PF7/
 
 | File | Size (Bytes) | MD5 | SHA-256 |
 |---|---:|---|---|
-| **`PF7ZH_8M.bin`** | 8,388,608 | `9543f385acf04e402e63da52de772e09` | `31d7a1be4f058c4c20e952615d4aa21b5598a4174a69807fb3bb729227867dcf` |
-| **`PF7ZH_DEF_8M.bin`** | 8,388,608 | `f05eab5752037d0d627b5bd42373f5ad` | `14666b672451a6a3446effc8815afdfb1b9951183d89e226687d18a2810a5717` |
-| **`PF7ZH.ROM`** | 16,777,216 | `8cf9802f1d80509d6f5e09ba50e5615f` | `de62ea0dbe4c1d8d4425e972b02fe070fb0c8c8c3342a7bad65ccbb0a6ea331f` |
-| **`PF7ZH_DEF.ROM`** | 16,777,216 | `22b91876057184c7235d2bfcdcd9a358` | `c5607482c9ddecfbcea427b96e9d64d7ca33f0b508f29798de89cc147fe50bc6` |
-| **`PF7ZH_NATIVE_8M.bin`** | 8,388,608 | `01371d58f8cb65669df6db6027b3666b` | `95a896ae2884e1568e01f592c64570edb896c7741fc95a34d6d36c4c76bb327e` |
-| **`PF7ZH_NATIVE_DEF_8M.bin`** | 8,388,608 | `8f878bf0fb7feb5da35f06c873d5d30e` | `8e3332db5b180bb24bf924529e1ef3b68f2a1b977e396dbca851bf8e6ba78fb5` |
-| **`PF7ZH_NATIVE.ROM`** | 16,777,216 | `efc7ecef4f8e71888f728149476cef35` | `7ae6cb227ff897fb8bec6b6d2ee878867d6dc408282f3e9b5fb5e1d90e8c3aea` |
-| **`PF7ZH_NATIVE_DEF.ROM`** | 16,777,216 | `45f3a96892c2af6d5cd7cdff372af041` | `a5176c4c6aa6f495610e0b4da57719b44a9525f881b58115125835bfcb01453a` |
+| **`PF7ZH_8M.bin`** | 8,388,608 | `835719c1c9a855475a5e535cecbded66` | `aedf77ce8586facc1e311a84e248dd96e2dd4d74cdd1810d5afff0f0891037f3` |
+| **`PF7ZH_DEF_8M.bin`** | 8,388,608 | `49d01e4fb827f535df18dea033203ce2` | `255270004bceb8becece9690e5deef95d5fb2e86c6c011bec9d9d4fe7fefb2ea` |
+| **`PF7ZH.ROM`** | 16,777,216 | `f5567c57e895f025567a4e44441657f3` | `282e1b04e4a264ba9ed6518bcd79a751db482e8a09d7683af64ce2cb92467522` |
+| **`PF7ZH_DEF.ROM`** | 16,777,216 | `0ffa574b5bb03232760562d053c0f18b` | `84ae4a5ef48dd32cf7a149f5fa8cdac77fb0b037e97d25de9367fa02ccbdc187` |
+| **`PF7ZH_NATIVE_8M.bin`** | 8,388,608 | `1c6129816dad1114afcac38e47f62f9e` | `4ab404b888a820be3d6439054421ed1d66fbccbdd92a37ce123d252d5ce9128a` |
+| **`PF7ZH_NATIVE_DEF_8M.bin`** | 8,388,608 | `6413461e7390de0e7be8755780dbd110` | `17d6c579befe6633cd8d97bd4594509c7b5a200aa59249c63abdfeb3bd68e7de` |
+| **`PF7ZH_NATIVE.ROM`** | 16,777,216 | `45209e6e7266d275e8488716d028f4b9` | `390be484e582841c45c1a0357b7c93bc8150dc736748dda5c443b7ac9b851a65` |
+| **`PF7ZH_NATIVE_DEF.ROM`** | 16,777,216 | `efd646ac752c3f9a745d5dad9afd307b` | `3c9affa38af233bdd59754ee30f8155228baa13523077947457e976308a95764` |
 | [`bak/火神革命X99_PF7_ZH_16M.rom`](bak/火神革命X99_PF7_ZH_16M.rom) | 16,777,216 | `fbf57795d7b1e7a485ce62be4cd17007` | `632fbe04aaaee3c679e19e4b0da9de357d9815eabd9b415d9743d0c9853cf888` |
 
 </details>

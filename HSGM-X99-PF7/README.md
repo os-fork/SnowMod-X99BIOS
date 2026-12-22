@@ -103,6 +103,7 @@
    - 解除 Xeon E5 非 K 处理器下对 **`超频设置`（`OverClocking Feature`，Form `0x03F0`）** 的 `SUPPRESS_IF` 隐藏限制，使至强 CPU 可直接进入核心/环形总线倍频与调压菜单；
    - 在 `内存配置`（Form `0x0004`）内新增 **`内存时序与电压手动调节`（Form `0x0081`）** 入口并同步 `$SPF` 静态菜单缓存（将 `DIMM 配置文件` 从 `禁用` 切为 `MANUAL` 即可调节时序与电压）；
    - 同步解除 **`页面策略 / 内存训练`（`Page Policy / Memory Training`）** 与 **`XE 倍频限制`（`XE Ratio Limit`）** 的隐藏限制。
+   - **解除原厂 `UncoreInitPeim` 命令时序（Command Timing）`3N` 硬编码锁（2026-12-22 修复，方案 B）**：排查发现原厂 `UncoreInitPeim`（`0x8E261`）直接硬编码 `mov byte ptr [esi+0x3d5], 3`，无视 BIOS 菜单设置。本版（含 `PF7ZH` 与 `PF7ZH_NATIVE` 及其 `_DEF` 版）通过 `.text` 尾部 `0x926C0` Trampoline 补丁动态读取 `IntelSetup+0x1245`：**`自动 (0)`（或非法值 `>3`）仍安全回退 `3N` 保底兼容；手动选 `1N / 2N / 3N` 按玩家设定真实生效**。
 5. **Resizable BAR 支持（双版本可选）**：
    - **`PF7ZH.ROM` / `PF7ZH_8M.bin`（`ReBarDxe` + `ReBarState.exe` 版）**：保留原厂 `PciBus` 并注入 `ReBarDxe`（`A8EE1777-A4F5-4345-9DA4-13742084D31E`），进 Windows 运行随附的 `ReBarState.exe` 输入 `32` 即可启用 ReBAR；
    - **`PF7ZH_NATIVE.ROM` / `PF7ZH_NATIVE_8M.bin`（新增：原生 `PciBus` 版）**：移除 `ReBarDxe`，移植同源原生 ReBAR 版 `PciBus`（`3C1DE39F`）并将 ReBAR 绑定至 `大于 4G 地址解码`（`Setup[0x1E]`），默认已开启且禁用 `CSM`，**清 CMOS 后开箱自动生效，无需运行 `ReBarState.exe`**。
@@ -147,14 +148,14 @@ HSGM-X99-PF7/
 
 | 文件 | 大小 (Bytes) | MD5 | SHA-256 |
 |---|---:|---|---|
-| **`PF7ZH_8M.bin`** | 8,388,608 | `9543f385acf04e402e63da52de772e09` | `31d7a1be4f058c4c20e952615d4aa21b5598a4174a69807fb3bb729227867dcf` |
-| **`PF7ZH_DEF_8M.bin`** | 8,388,608 | `f05eab5752037d0d627b5bd42373f5ad` | `14666b672451a6a3446effc8815afdfb1b9951183d89e226687d18a2810a5717` |
-| **`PF7ZH.ROM`** | 16,777,216 | `8cf9802f1d80509d6f5e09ba50e5615f` | `de62ea0dbe4c1d8d4425e972b02fe070fb0c8c8c3342a7bad65ccbb0a6ea331f` |
-| **`PF7ZH_DEF.ROM`** | 16,777,216 | `22b91876057184c7235d2bfcdcd9a358` | `c5607482c9ddecfbcea427b96e9d64d7ca33f0b508f29798de89cc147fe50bc6` |
-| **`PF7ZH_NATIVE_8M.bin`** | 8,388,608 | `01371d58f8cb65669df6db6027b3666b` | `95a896ae2884e1568e01f592c64570edb896c7741fc95a34d6d36c4c76bb327e` |
-| **`PF7ZH_NATIVE_DEF_8M.bin`** | 8,388,608 | `8f878bf0fb7feb5da35f06c873d5d30e` | `8e3332db5b180bb24bf924529e1ef3b68f2a1b977e396dbca851bf8e6ba78fb5` |
-| **`PF7ZH_NATIVE.ROM`** | 16,777,216 | `efc7ecef4f8e71888f728149476cef35` | `7ae6cb227ff897fb8bec6b6d2ee878867d6dc408282f3e9b5fb5e1d90e8c3aea` |
-| **`PF7ZH_NATIVE_DEF.ROM`** | 16,777,216 | `45f3a96892c2af6d5cd7cdff372af041` | `a5176c4c6aa6f495610e0b4da57719b44a9525f881b58115125835bfcb01453a` |
+| **`PF7ZH_8M.bin`** | 8,388,608 | `835719c1c9a855475a5e535cecbded66` | `aedf77ce8586facc1e311a84e248dd96e2dd4d74cdd1810d5afff0f0891037f3` |
+| **`PF7ZH_DEF_8M.bin`** | 8,388,608 | `49d01e4fb827f535df18dea033203ce2` | `255270004bceb8becece9690e5deef95d5fb2e86c6c011bec9d9d4fe7fefb2ea` |
+| **`PF7ZH.ROM`** | 16,777,216 | `f5567c57e895f025567a4e44441657f3` | `282e1b04e4a264ba9ed6518bcd79a751db482e8a09d7683af64ce2cb92467522` |
+| **`PF7ZH_DEF.ROM`** | 16,777,216 | `0ffa574b5bb03232760562d053c0f18b` | `84ae4a5ef48dd32cf7a149f5fa8cdac77fb0b037e97d25de9367fa02ccbdc187` |
+| **`PF7ZH_NATIVE_8M.bin`** | 8,388,608 | `1c6129816dad1114afcac38e47f62f9e` | `4ab404b888a820be3d6439054421ed1d66fbccbdd92a37ce123d252d5ce9128a` |
+| **`PF7ZH_NATIVE_DEF_8M.bin`** | 8,388,608 | `6413461e7390de0e7be8755780dbd110` | `17d6c579befe6633cd8d97bd4594509c7b5a200aa59249c63abdfeb3bd68e7de` |
+| **`PF7ZH_NATIVE.ROM`** | 16,777,216 | `45209e6e7266d275e8488716d028f4b9` | `390be484e582841c45c1a0357b7c93bc8150dc736748dda5c443b7ac9b851a65` |
+| **`PF7ZH_NATIVE_DEF.ROM`** | 16,777,216 | `efd646ac752c3f9a745d5dad9afd307b` | `3c9affa38af233bdd59754ee30f8155228baa13523077947457e976308a95764` |
 | [`bak/火神革命X99_PF7_ZH_16M.rom`](bak/火神革命X99_PF7_ZH_16M.rom) | 16,777,216 | `fbf57795d7b1e7a485ce62be4cd17007` | `632fbe04aaaee3c679e19e4b0da9de357d9815eabd9b415d9743d0c9853cf888` |
 
 </details>
