@@ -8,6 +8,12 @@
 
 ## 2026-12-22
 
+### ⚡ 华南金牌 `X99-TF V3.0` 升级至 `SnowMod-X99BIOS v5.4` 并统一命名（原 `V3R`）
+
+* **升级与命名统一**：将本机实机基线主板统一由 `Huananzhi-X99-TF-V3.0-ReBAR-Native`（`V3R`）重命名为 **`Huananzhi-X99-TF-V3.0`**（镜像 `TFZH_V30.ROM` / `TFZH_V30_8M.bin` / `TFZH_V30_DEF.ROM` / `TFZH_V30_DEF_8M.bin`，刷写脚本 `FLASH_WINDOWS_V30_*.bat`，Release Tag `X99-TF-V3.0`，诊断变量 `TFV30A134Dg`），并同步升级至 **`A134C001 v5.4` + `A134S3Pei v5.4` + `SnowModBrandDxe v5.4`**（`SnowMod-TF-V30-v5.4`，`12/22/2026`）。
+* **核心特性**：自动识别不锁倍频 XE / 16xx v3 CPU（`ocBins == 7`）放行 `0x1AD..0x1AF` 与 `OC_LOCK`、支持 `MSR 0x601` PP0 电流限制直控、解除 `-110 mV` 人为负压上限（保留 OC Mailbox 11 位防溢出保护 `<= 1000 mV`）；完整保留原生 ReBAR `PciBus` 与 `V3.0` 硬件底座。
+* **校验结果**：两套 `.ROM` 均通过 `x99_rom_inspect.py verify`（`$FID=G3X99916`、`FIT ok`、`MPDT=True`）、`x99_bios_localize.py verify`（`965` 字形、`0` 缺字）、`outer DXE_DEPEX` 保留性、XIP 基址（`0xFFE93768`）及 PE CheckSum 校验。
+
 ### ⚡ 7 块 `FormId: 0x3F0` 已解锁主板统一升级至 `SnowMod-X99BIOS v5.4`
 
 * **升级范围**：在上一批 11 块 `FormId: 0x3F0` 解锁主板中，`MGD4A`、`HSGM-X99-CF4`、`HSGM-X99-PF4`、`Koenao-X99-KLX99115` 已为 `v5.4`；本次将剩余 **7 块 `v5.1` 主板**（共 **14 份 `.ROM` + 14 份 `_8M.bin`**）全部统一升级至 **`A134C001 v5.4` + `A134S3Pei v5.4` + `SnowModBrandDxe v5.4`**（`12/22/2026`）：`Angxun-X99-2D3-V1.0`、`Huananzhi-X99-CH8-V3.0`、`Huananzhi-X99-TF-V7.0`、`Jingyue-X99-9D3`、`Jingyue-X99-GAMING9`、`Jingyue-X99-TITANIUM-D3-V1.21`、`Koenao-X99Z-V102`。

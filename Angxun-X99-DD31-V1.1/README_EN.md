@@ -3,7 +3,7 @@
 > **Supported Board**: Angxun X99-DD31 V1.1 Dual-Socket (16 MB SPI Flash) ｜ **Verification Status**: ✅ Community-tested  
 > **Quick Entry**: [📥 Download One-Click Flash Kit](https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-DD31-V1.1/X99-DD31-flash-kit.zip) ｜ [中文说明](README.md)
 
-Deeply customized from Angxun's official **X99-DD31 V1.1** "High-Benchmark Cross-Flash" BIOS [`bak/X9D31005.bin`](bak/X9D31005.bin) (`2026-01-23`) following the [X99-TF V3R Mod](../Huananzhi-X99-TF-V3.0-ReBAR-Native/README.md) architecture. Completely preserves factory IFD/ME, high-benchmark factory tuning parameters, boot LOGO, and TPM 1.2/2.0 stack. Community-verified on real hardware with **dual Xeon E5-2696 v3** CPUs (all-core 3.6 GHz + `-70 mV` undervolt stable on both sockets).
+Deeply customized from Angxun's official **X99-DD31 V1.1** "High-Benchmark Cross-Flash" BIOS [`bak/X9D31005.bin`](bak/X9D31005.bin) (`2026-01-23`) following the [X99-TF V3.0 Mod](../Huananzhi-X99-TF-V3.0/README.md) architecture. Completely preserves factory IFD/ME, high-benchmark factory tuning parameters, boot LOGO, and TPM 1.2/2.0 stack. Community-verified on real hardware with **dual Xeon E5-2696 v3** CPUs (all-core 3.6 GHz + `-70 mV` undervolt stable on both sockets).
 
 ---
 
@@ -87,7 +87,7 @@ Deeply customized from Angxun's official **X99-DD31 V1.1** "High-Benchmark Cross
 <details>
 <summary>⚙️ Click to expand: Low-Level Architecture & Modding Details</summary>
 
-Deeply customized from Angxun's official **X99-DD31 V1.1** "High-Benchmark Cross-Flash" BIOS `X9D31005.bin` (`X99DD31V1.1_005_高跑分互刷_2026-1-23`, `$FID = X9D31005`, SMBIOS `INTEL / X99-DD31 / V1.1 / MB-202601232026`, build date `01/23/2026`, source: <http://angxunmb.com/web/userfiles/download/X99DD31V1.1_005_-E9-AB-98-E8-B7-91-E5-88-86-E4-BA-92-E5-88-B7_2026-1-23.rar>) following the [X99-TF V3R Mod](../Huananzhi-X99-TF-V3.0-ReBAR-Native/README.md) architecture, completely preserving factory IFD/ME, SMBIOS/DMI, boot LOGO, high-benchmark factory tuning parameters, TPM 1.2/2.0 stack, and native `PciBus` Resizable BAR.
+Deeply customized from Angxun's official **X99-DD31 V1.1** "High-Benchmark Cross-Flash" BIOS `X9D31005.bin` (`X99DD31V1.1_005_高跑分互刷_2026-1-23`, `$FID = X9D31005`, SMBIOS `INTEL / X99-DD31 / V1.1 / MB-202601232026`, build date `01/23/2026`, source: <http://angxunmb.com/web/userfiles/download/X99DD31V1.1_005_-E9-AB-98-E8-B7-91-E5-88-86-E4-BA-92-E5-88-B7_2026-1-23.rar>) following the [X99-TF V3.0 Mod](../Huananzhi-X99-TF-V3.0/README.md) architecture, completely preserving factory IFD/ME, SMBIOS/DMI, boot LOGO, high-benchmark factory tuning parameters, TPM 1.2/2.0 stack, and native `PciBus` Resizable BAR.
 
 1. **Factory Base + Full High-Benchmark Hardware Config & DMI/IFD/ME Preservation**:
    - The first 8 MB (Flash Descriptor / IFD + Intel ME) of `DD31ZH.ROM` is byte-for-byte identical to the official `X9D31005.bin`;

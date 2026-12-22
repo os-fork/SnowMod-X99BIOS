@@ -93,7 +93,7 @@
 4. **精准微码清理与兼容性保留**
    - 从 `FV_BB` 微码区 (`0xEC0360..0xEC8B60`) 与 `FIT[5]` (`0xD90050`) 移除 Haswell-EP `0x000306F2 rev 0x43` 微码，**完整保留末尾 `MPDT` 结构** (`0xEC8B60`) 及 `0x000406F1 rev 0x0B000036`（Broadwell-EP E5 v4）、`0x000406F0`、`0x000306F0`、`0x000306F1` 微码。
 5. **移植原生 Resizable BAR `PciBus` 引擎（与`大于 4G 地址解码`单开关联动，免 `ReBarState.exe`）**
-   - 从本仓库实机验证的 [`Huananzhi-X99-TF-V3.0-ReBAR-Native/`](../Huananzhi-X99-TF-V3.0-ReBAR-Native/README.md) 移植官方原生 ReBAR `PciBus` (`3C1DE39F`) 模块并完成针对本板 `Setup (0x4F)` / `IntelSetup (0x17CA)` 结构的二进制偏移重定位；
+   - 从本仓库实机验证的 [`Huananzhi-X99-TF-V3.0/`](../Huananzhi-X99-TF-V3.0/README.md) 移植官方原生 ReBAR `PciBus` (`3C1DE39F`) 模块并完成针对本板 `Setup (0x4F)` / `IntelSetup (0x17CA)` 结构的二进制偏移重定位；
    - 将 `Re-Size BAR Support` 直接绑定至 **`大于 4G 地址解码`（`Setup[0x17]`）**，默认启用 `Above 4G Decoding` 并默认禁用 `CSM Support`，开机即自动激活原生 Resizable BAR。
 6. **隐藏超频与内存时序菜单全部解锁**
    - 解锁 `OverClocking Feature`（超频设置）、`Page Policy`（页面策略）、`Memory Training`（内存训练）与 `XE Ratio Limit`（XE 倍频限制）隐藏子菜单。

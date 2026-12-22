@@ -11,7 +11,7 @@
 
 * **专为玩家重构的中英对照与批注菜单**：左栏精简专业中文，右栏首行置顶 `[Original English Name]` 英文原名对照，关键项补充 `[本固件]` 实效批注；内置 `SimSun 16px` 点阵字库，全固件 0 缺字。
 * **E5 v3 全核鸡血 + 三路独立降压**：免外挂驱动，内置 `A134C001` v5 引擎，直接在 BIOS 中调节核心（IA）、缓存（CLR）、非核心（SA）负压（`5–110 mV`）与倍频，默认 `0 mV` 稳妥起步；插 E5 v4 也可直插使用并支持动态调压。
-* **自带原生 ReBAR（免工具）**：从同源 `TF V3R` 移植原生 `PciBus` 并绑定 `大于 4G 地址解码`，清 CMOS 后开箱生效，**不需要再运行 `ReBarState.exe`**。
+* **自带原生 ReBAR（免工具）**：从同源 `TF V3.0` 移植原生 `PciBus` 并绑定 `大于 4G 地址解码`，清 CMOS 后开箱生效，**不需要再运行 `ReBarState.exe`**。
 * **开箱稳定性优化 + SnowMod 品牌定制**：默认调优 C-State（C2 封装限制、关闭 C3/C6）、关闭 PCIe ASPM/L1 节能与 MemTest 快速开机，并替换 `1200×900` 线性灰度开机 Logo。
 * **配套 Win10/11 防蓝屏微码开关**：附带微软签名级微码旁路脚本，完美适配 Win10/11。
 
@@ -102,7 +102,7 @@
 5. **精准微码清理（兼容 E5 v3 鸡血与 E5 v4，保留 `MPDT`）**
    * 移除 `0x000306F2 rev 0x3D`，保留 `0x0306F1 (0x80000013)`、`0x0406F0 (0x00000014)` 与 **E5 v4 `0x0406F1 rev 0x0B000038`**，`MPDT` 完整保留并同步维护 `FIT`（保持 `C_V=0`）。
 6. **原生 `PciBus` Resizable BAR 开箱启用（路径 B：同源移植与重定位）**
-   * 从同源 `Huananzhi-X99-TF-V3.0-ReBAR-Native` 移植原生 ReBAR `PciBus (3C1DE39F)` 并重定位 `PE+0xE710: mov al, byte ptr [rsi + 0x1e]`，将 ReBAR 开关直接绑定至本板 `Above 4G Decoding (Setup+0x1E)`，默认开启且禁用 `CSM`，免 `ReBarState.exe`。
+   * 从同源 `Huananzhi-X99-TF-V3.0` 移植原生 ReBAR `PciBus (3C1DE39F)` 并重定位 `PE+0xE710: mov al, byte ptr [rsi + 0x1e]`，将 ReBAR 开关直接绑定至本板 `Above 4G Decoding (Setup+0x1E)`，默认开启且禁用 `CSM`，免 `ReBarState.exe`。
 7. **四重默认存储全同步**
    * `FV[0] StdDefaults` + `9221315B` + `$SPF (FE612B72)` + `Setup/Platform IFR` 同步甜点配置：`OverClocking Feature = Enabled`、`Overclocking Lock = Disabled`（反向 `raw=1`）、`Above 4G = Enabled`、`CSM = Disabled`、`ACPI Sleep State = Suspend Disabled`、`Package C State limit = C2`、`CPU C3/C6 = Disabled`、`PCH DMI ASPM = Disabled`、`PCIe L1 Substates = Disabled`、`MemTest = Disabled`、`Command Timing = Auto`、`Bi-directional PROCHOT# = Enabled`、`IA/CLR/SA Offset Prefix = [-]`。
 

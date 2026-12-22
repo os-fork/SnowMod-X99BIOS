@@ -87,7 +87,7 @@ A dynamic all-core turbo unlock BIOS deeply customized from the official JGINYUE
 <summary>⚙️ Click to expand: Low-Level Architecture & Mod Technical Details</summary>
 
 1. **Stock Base + Full Preservation of Hardware Config & DMI/IFD/ME**
-   - Source: <https://jginyue.com.cn/index/Article/show/cat_id/48/id/76>, stock base `JGINYUE_X99M.bin` inside the package, `$FID = X9MP2014`, SMBIOS `JGINYUE / X99M-PLUS D4 / V5.3 / MB-202401172024`, integrated with `JX_BIOS.bin`'s `0x306F2` microcode cleanup and FIT update, deeply customized following the [X99-TF V3R Mod](../Huananzhi-X99-TF-V3.0-ReBAR-Native/README.md) architecture.
+   - Source: <https://jginyue.com.cn/index/Article/show/cat_id/48/id/76>, stock base `JGINYUE_X99M.bin` inside the package, `$FID = X9MP2014`, SMBIOS `JGINYUE / X99M-PLUS D4 / V5.3 / MB-202401172024`, integrated with `JX_BIOS.bin`'s `0x306F2` microcode cleanup and FIT update, deeply customized following the [X99-TF V3.0 Mod](../Huananzhi-X99-TF-V3.0/README.md) architecture.
    - The lower 8 MB (`0x00000000–0x007FFFFF`, Flash Descriptor / IFD + Intel ME) of `X99MZH.ROM` is byte-for-byte identical to the official `JGINYUE_X99M.bin`;
    - The upper 8 MB BIOS region preserves stock `DAF4BF89` SMBIOS static data (`JGINYUE / X99M-PLUS D4 / V5.3 / MB-202401172024`), `Logo.bmp`, NCT5532D SmartFan control, NVMe configuration stack, TPM 1.2/2.0 protocol stack, and all stock UEFI drivers, bundled with the original `fparts.txt` (`9,290` bytes) from JGINYUE's official package.
 2. **Chinese–English Reference & Annotation Menu + Same-Origin 16px Bitmap Font**

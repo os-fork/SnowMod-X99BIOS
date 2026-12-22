@@ -11,7 +11,7 @@ Deeply customized based on the stock HUANANZHI **X99-F8 V5.0** 16MB firmware [`b
 
 * **Player-Focused Chinese–English Reference & Annotation Menus**: Concise professional Chinese in the left pane, `[Original English Name]` pinned on the first line of the right-pane help, and practical `[本固件]` notes on key items; includes a built-in `SimSun 16px` bitmap font with 0 missing glyphs across the entire firmware.
 * **E5 v3 All-Core Turbo Unlock + 3-Rail Independent Undervolting**: No external driver required — built-in `A134C001` v5 engine lets you directly adjust Core (IA), Ring/Cache (CLR), and Uncore (SA) negative voltage offsets (`5–110 mV`) and multipliers in BIOS, starting safely at `0 mV`; E5 v4 CPUs also work drop-in with dynamic voltage tuning supported.
-* **Built-In Native ReBAR (No Tool Needed)**: Transplanted native `PciBus` from the homologous `TF V3R` and linked it to `大于 4G 地址解码` (`Above 4G Decoding`) — works out of the box after clearing CMOS, with **no need to run `ReBarState.exe`**.
+* **Built-In Native ReBAR (No Tool Needed)**: Transplanted native `PciBus` from the homologous `TF V3.0` and linked it to `大于 4G 地址解码` (`Above 4G Decoding`) — works out of the box after clearing CMOS, with **no need to run `ReBarState.exe`**.
 * **Out-of-the-Box Stability Tuning + SnowMod Branding**: Pre-tuned C-State defaults (C2 Package limit, C3/C6 disabled), PCIe ASPM/L1 power-saving disabled, and fast boot with MemTest disabled, plus a replacement `1200×900` linear-grayscale boot Logo.
 * **Win10/11 Anti-BSOD Microcode Toggle Included**: Bundles a Microsoft-signed microcode bypass script, fully compatible with Win10/11.
 
@@ -102,7 +102,7 @@ Deeply customized based on the stock HUANANZHI **X99-F8 V5.0** 16MB firmware [`b
 5. **Precision Microcode Cleanup (Supports E5 v3 Turbo Unlock & E5 v4, Preserves `MPDT`)**
    * Removed `0x000306F2 rev 0x3D`, keeping `0x0306F1 (0x80000013)`, `0x0406F0 (0x00000014)`, and **E5 v4 `0x0406F1 rev 0x0B000038`**, with `MPDT` fully preserved and `FIT` updated in sync (keeping `C_V=0`).
 6. **Native `PciBus` Resizable BAR Enabled Out of the Box (Path B: Homologous Port & Relocation)**
-   * Transplanted native ReBAR `PciBus (3C1DE39F)` from homologous `Huananzhi-X99-TF-V3.0-ReBAR-Native` and relocated `PE+0xE710: mov al, byte ptr [rsi + 0x1e]`, binding the ReBAR switch directly to `Above 4G Decoding (Setup+0x1E)`, enabled by default with `CSM` disabled — no `ReBarState.exe` needed.
+   * Transplanted native ReBAR `PciBus (3C1DE39F)` from homologous `Huananzhi-X99-TF-V3.0` and relocated `PE+0xE710: mov al, byte ptr [rsi + 0x1e]`, binding the ReBAR switch directly to `Above 4G Decoding (Setup+0x1E)`, enabled by default with `CSM` disabled — no `ReBarState.exe` needed.
 7. **Full 4-Store Default Sync**
    * `FV[0] StdDefaults` + `9221315B` + `$SPF (FE612B72)` + `Setup/Platform IFR` synced to sweet-spot defaults: `OverClocking Feature = Enabled`, `Overclocking Lock = Disabled` (inverted `raw=1`), `Above 4G = Enabled`, `CSM = Disabled`, `ACPI Sleep State = Suspend Disabled`, `Package C State limit = C2`, `CPU C3/C6 = Disabled`, `PCH DMI ASPM = Disabled`, `PCIe L1 Substates = Disabled`, `MemTest = Disabled`, `Command Timing = Auto`, `Bi-directional PROCHOT# = Enabled`, `IA/CLR/SA Offset Prefix = [-]`.
 

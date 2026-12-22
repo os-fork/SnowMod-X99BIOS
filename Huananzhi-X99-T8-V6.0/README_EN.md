@@ -97,7 +97,7 @@ A:
 <details>
 <summary>⚙️ Click to expand: Low-level architecture & mod technical details</summary>
 
-Deeply customized following the [X99-TF V3R Mod](../Huananzhi-X99-TF-V3.0-ReBAR-Native/README.md) architecture based on the official HUANANZHI **X99-T8 GAMING V6.0** BIOS `T8V60.bin` (2026-04-17, `$FID = HN368001`, source: <https://www.huananzhi.com/list_6/648.html>):
+Deeply customized following the [X99-TF V3.0 Mod](../Huananzhi-X99-TF-V3.0/README.md) architecture based on the official HUANANZHI **X99-T8 GAMING V6.0** BIOS `T8V60.bin` (2026-04-17, `$FID = HN368001`, source: <https://www.huananzhi.com/list_6/648.html>):
 
 1. **Stock Base + Full Preservation of `X99-T8` Hardware & DMI Identifiers**:
    - The first 8 MB (Flash Descriptor / IFD + Intel ME) of `T8ZH_V60.ROM` is byte-for-byte identical to official stock `T8V60.bin` (fully preserving V6.0 PCH Straps and Winbond `EF 40 18` / EON `1C 71 18` SPI VSCC tables);

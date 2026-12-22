@@ -12,7 +12,7 @@ Deeply customized from the official HUANANZHI `X99-8M-T V1.3` (`12/01/2022`, ALC
 
 - ⚡ **E5 v3 All-Core Turbo Unlock + 3-Rail Independent Undervolting (`v5.1`)**: Built-in `A134C001` v5-C turbo engine with the 3-site `PpmInitialize` anti-overwrite patch (plus `A134S3Pei`), supporting independent **Core (IA) / Ring-Cache (CLR) / System Agent (SA)** `[-]` negative offsets (`5–110 mV`), and syncing IFR PL1/PL2 and PCU CSR power limits; also preserves E5 v4 `0x0406F1` microcode.
 - 🌐 **Enthusiast-Focused Chinese–English Reference & Annotation Menus**: Concise professional Chinese in the left pane, `[Original English Name]` pinned at the top of the right-hand help pane, and `[本固件]` practical firmware notes on key items; built-in `907`-glyph `SimSun 16px` bitmap font from scratch with 0 missing glyphs and 0 blacklisted terminology hits, plus custom `SnowMod-X99BIOS` header/footer bars and SMBIOS branding.
-- 🚀 **Native ReBAR Out of the Box**: Transplanted native `PciBus` ReBAR engine from `X99-TF V3R` with `Setup` buffer size (`0x7D`) and both `Above 4G` / `ReBAR` policy reads relocated to `Setup[0x47]` and enabled by default—**no need to run `ReBarState.exe`**.
+- 🚀 **Native ReBAR Out of the Box**: Transplanted native `PciBus` ReBAR engine from `X99-TF V3.0` with `Setup` buffer size (`0x7D`) and both `Above 4G` / `ReBAR` policy reads relocated to `Setup[0x47]` and enabled by default—**no need to run `ReBarState.exe`**.
 - 🔓 **Hidden Overclocking & Memory Menus Unlocked**: Unlocks both `SuppressIf` and `GrayOutIf` gates on `OverClocking Feature` (`0x03F0`), unlocks `Page Policy` (`0x007D`), `Memory Training` (`0x007E`), and `XE Ratio Limit` (`0x0381`), and inserts **`Memory Timings & Voltage Override` (`0x0081`)** into `Memory Configuration` (`0x0004`) with full `$SPF` synchronization.
 - 🛡️ **Out-of-the-Box Sweet-Spot Tuning + Dual Variant Choice**: The Sweet-Spot edition disables CSM by default, unifies OpROMs to UEFI, sets inverted `Overclocking Lock` to Disabled, sets Package C State to `C2`, and disables `C3/C6` and `PCH DMI ASPM`; Also includes the **`8MTZH_DEF`** Stock-Defaults companion edition, compatible with **non-GOP / legacy GPUs**.
 
@@ -70,7 +70,7 @@ Deeply customized from the official HUANANZHI `X99-8M-T V1.3` (`12/01/2022`, ALC
    - Injected `A134C001` v5-C targeting `IntelSetup` (`0x17CB` layout) with little-endian DEPEX.
    - Patched `PpmInitialize` (`3FFCAE95`, `sigB` 15,008 B) at all 3 sites; injected 32-bit XIP `A134S3Pei` (`ImageBase=0xFFEADD48`; `Setup[0x2A]` kept at `0` because stock IFR only exposes `Suspend Disabled`).
 3. **Transplanted Native ReBAR + IFR Unlocks & `$SPF` Sync + 4-Store Defaults**
-   - Transplanted `TF V3R` native `PciBus` (`3C1DE39F`), relocated `Setup` buffer size (`0x53 -> 0x7D`), remapped all 33 `Setup` offsets, and bound both `Above 4G` and `ReBAR` reads to `Setup[0x47]`.
+   - Transplanted `TF V3.0` native `PciBus` (`3C1DE39F`), relocated `Setup` buffer size (`0x53 -> 0x7D`), remapped all 33 `Setup` offsets, and bound both `Above 4G` and `ReBAR` reads to `Setup[0x47]`.
    - Unlocked `0x03F0` (including `GrayOutIf`), `0x007D`, `0x007E`, and `0x0381`, inserted 15B `EFI_IFR_REF` (`QID=0x2852`) for `Form 0x0081` (`Memory Timings & Voltage Override`) and synchronized `$SPF` `IfrInfo`, `CONTROL_INFO`, and `PageParentID`; synced all 4 default stores (including inverted `Overclocking Lock = 1`).
 4. **Precision Microcode Cleanup**
    - Removed `0x000306F2 rev 0x3D`, keeping `0x0306F1`, `0x0406F0`, **E5 v4 `0x0406F1 rev 0x0B000038`**, `MPDT`, and `FIT`.

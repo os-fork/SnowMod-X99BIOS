@@ -101,7 +101,7 @@
    * 移除 `0x000306F2 rev 0x0000003D`，保留 `0x0306F1 (0x80000013)`、`0x0406F0 (0x00000014)` 与 **E5 v4 `0x0406F1 rev 0x0B000038`**（2019-06-18）；
    * 微码区紧凑前移（`0x17C00` 之后全 `0xFF`），`MPDT` 原位保留，`FIT` 同步为 `0xFFE7BBA0 / 0xFFE843A0 / 0xFFE8BFA0` + 1 个空槽（全 `0xFF`）；`FIT[0]` 的 `C_V=0` 原厂约定未改。
 6. **原生 `PciBus` Resizable BAR 开箱启用（路径 B：同源移植）**
-   * 本板原厂 `PciBus (3C1DE39F)` 与华南 `TF V3.0` / 火神 `PF7` **逐字节相同**，反汇编确认**不含 PCIe ExtCap `0x15` 分支（即无原生 ReBAR）**，故移植 `TF V3R` 已验证的同源原生 `PciBus`（弃用外挂 `ReBarDxe`）；
+   * 本板原厂 `PciBus (3C1DE39F)` 与华南 `TF V3.0` / 火神 `PF7` **逐字节相同**，反汇编确认**不含 PCIe ExtCap `0x15` 分支（即无原生 ReBAR）**，故移植 `TF V3.0` 已验证的同源原生 `PciBus`（弃用外挂 `ReBarDxe`）；
    * 移植体直接读取本板 `Setup (0x53)` 与 `IntelSetup (0x17CB)`，并将 ReBAR 策略字节**绑定至 `Above 4G Decoding = 0x1E`**：`Setup`/`Platform` 与 `TF V3.0` 的 IFR 变量映射逐项一致（`Setup 70/70`、`Platform 4742/4742`，0 差异）。
 7. **四重默认存储全同步**
    * `FV_NVRAM StdDefaults` + `9221315B` 模板 + `$SPF` + `Setup/Platform IFR` 同步为甜点配置：`OverClocking Feature = Enabled`、`Overclocking Lock = Disabled`（反向逻辑 `RAW=1`）、`Above 4G = Enabled`、`CSM = Disabled`、`ACPI Sleep State = Suspend Disabled`、`CPU C State = Enabled`、`Package C State limit = C2`、`CPU C3/C6 = Disabled`、`PCH DMI ASPM = Disabled`、`PCIe Root Port 1~8 L1 Substates = Disabled`、`MemTest = Disabled`、`Command Timing = Auto`、`Bi-directional PROCHOT# = Enabled`。

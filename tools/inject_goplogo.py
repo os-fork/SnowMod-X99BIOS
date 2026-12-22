@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
 Build SnowModGopLogoDxe.efi from common/src/SnowModGopLogoDxe.c and inject it
-into one or more SnowMod-X99BIOS board ROM / 8M pairs (e.g. V3R + V3R_DEF).
+into one or more SnowMod-X99BIOS board ROM / 8M pairs (e.g. TF-V3.0 + TF-V3.0_DEF).
 
 Behavior per target (zero changes to AMITSE / GraphicsConsole / ConSplitter / FIT):
   1. Replace legacy 7BB28B99 (Logo.bmp) in-place with an exact-size FFS_PAD (0xF0),
@@ -12,7 +12,7 @@ Behavior per target (zero changes to AMITSE / GraphicsConsole / ConSplitter / FI
      $SPF / NVRAM / audit-ffs checks before writing to disk.
 
 Usage:
-    python tools/inject_goplogo.py --board Huananzhi-X99-TF-V3.0-ReBAR-Native
+    python tools/inject_goplogo.py --board Huananzhi-X99-TF-V3.0
 """
 
 from __future__ import annotations

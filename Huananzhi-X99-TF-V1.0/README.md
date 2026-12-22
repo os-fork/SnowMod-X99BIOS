@@ -11,7 +11,7 @@
 
 - ⚡ **E5 v3 全核鸡血 + 三路独立降压 + S3 唤醒恢复（v5.1）**：内置 `A134C001` v5.1 鸡血/调压引擎（诊断变量 `Sm17CBA134D`）以及 32 位 XIP `A134S3Pei` S3 唤醒恢复驱动，支持 **核心（IA）/ 缓存（CLR）/ 非核心系统代理（SA）** 三路独立 `[-]` 负压（`5–110 mV`），同步功耗墙与倍频调节；甜点版默认启用 S3 休眠唤醒恢复（`Setup[0x0A]=2`），`_DEF` 恢复原厂默认设置。
 - 🌐 **专为玩家重构的中英对照与批注菜单**：左栏精简专业中文，右栏首行置顶 `[Original English Name]` 英文原名对照，关键项补充 `[本固件]` 实效批注；从零构建 **`898` 字形**（`103` 半角 + `795` 宽字形）`SimSun 16px` 点阵字库，0 缺字、0 术语黑名单命中，并定制 `SnowMod-X99BIOS` 顶底栏与 SMBIOS 品牌印记。
-- 🚀 **原生 ReBAR 开箱即用（免外挂工具）**：移植自 `Huananzhi-X99-TF-V3.0-ReBAR-Native` 的原生 ReBAR `PciBus` 驱动（`Setup=0x53`，绑定 `Above 4G Decoding = Setup[0x1E]`）；甜点版默认开启 `Above 4G` 与 `ReBAR` 并关闭 `CSM`，清 CMOS 后直接生效，**无需运行 `ReBarState.exe`**。
+- 🚀 **原生 ReBAR 开箱即用（免外挂工具）**：移植自 `Huananzhi-X99-TF-V3.0` 的原生 ReBAR `PciBus` 驱动（`Setup=0x53`，绑定 `Above 4G Decoding = Setup[0x1E]`）；甜点版默认开启 `Above 4G` 与 `ReBAR` 并关闭 `CSM`，清 CMOS 后直接生效，**无需运行 `ReBarState.exe`**。
 - 🧹 **基底净化与 FIT 修复**：将原机第三方 `XFMod`（`98171327`）干净清除并回填 `PAD`，修复 `2021` 年残缺的 `FIT[3]` / `FIT[4]`（`0xFFE8ADB0`，`FIT[4]` 清零 `0xFF`）；解锁隐藏超频/页面策略/内存训练/XE 倍频菜单，补齐 `Form 0x0081`（内存时序与电压手动调节）并同步 `$SPF` 的 `IfrInfo` / `CONTROL_INFO` / `PageParentID`。
 - 🛡️ **开箱甜点调优 + 双版选择**：甜点版同步 `CPU C2` 封装限制、禁用 `C3/C6` 与 PCIe ASPM/L1、关闭快速开机自检中的内存测试项目；另提供 **`TFV10ZH_DEF_8M.bin` / `TFV10ZH_DEF.ROM`** 原版默认伴随版（保留原厂默认设置与 CSM 开启），兼容 **老显卡 / 无 GOP 显卡**。
 - 🧬 **微码策略**：原厂 `tfjix30.bin` 中已移除 `0x0306F2`，本版完整保留 `0x0306F1`、`0x0406F0` 与 E5 v4 `0x0406F1`，兼顾 E5 v3 鸡血与 E5 v4 直插。
@@ -102,7 +102,7 @@ A：
    * 针对本板 `IntelSetup`（总长 **`0x17CB`**，诊断变量 `Sm17CBA134D`）注入 `A134C001` v5.1，支持全核睿频解锁与 IA / CLR / SA 三路独立 `[-]` 负压（`5–110 mV`），并同步 PL1/PL2 与 PCU CSR 功耗墙；
    * 注入 32 位 XIP `A134S3Pei` 驱动，甜点版启用 S3 休眠唤醒恢复（`Setup[0x0A]=2`），`_DEF` 恢复原厂默认设置；`has_s3_option=true`。
 3. **移植原生 ReBAR `PciBus` + `Form 0x0081` 解锁与 `$SPF` 同步**
-   * 移植 `Huananzhi-X99-TF-V3.0-ReBAR-Native` 的原生 ReBAR `PciBus`（`Setup=0x53`，绑定 `Above 4G Decoding @ Setup[0x1E]`）；四重默认存储同步启用 `Above 4G` / `ReBAR`、禁用 `CSM`、OpROM 统一为 UEFI，清 CMOS 后无需 `ReBarState.exe`；
+   * 移植 `Huananzhi-X99-TF-V3.0` 的原生 ReBAR `PciBus`（`Setup=0x53`，绑定 `Above 4G Decoding @ Setup[0x1E]`）；四重默认存储同步启用 `Above 4G` / `ReBAR`、禁用 `CSM`、OpROM 统一为 UEFI，清 CMOS 后无需 `ReBarState.exe`；
    * 解锁隐藏超频/页面策略/内存训练/XE 倍频菜单；补齐 `Form 0x0081`（内存时序与电压手动调节）并同步 `$SPF` 的 `IfrInfo`、`CONTROL_INFO` 与 `PageParentID`；
    * 同步 `FV[0] StdDefaults`、`9221315B`、`$SPF` 与 `Setup/Platform IFR` 四重默认存储；甜点版同步 `CPU C2` 限制、禁用 `C3/C6` 与 PCIe ASPM/L1，`_DEF` 恢复原厂默认设置。
 4. **中英对照菜单与 SimSun 16px 点阵字库**

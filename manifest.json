@@ -1235,7 +1235,7 @@
       "expectedProductRegex": "X99-F8",
       "sharedFidSiblings": [
         "Huananzhi-X99-T8-V2.0",
-        "Huananzhi-X99-TF-V3.0-ReBAR-Native"
+        "Huananzhi-X99-TF-V3.0"
       ],
       "pcbCheckNote": "G3X99916 为 X99-F8 V5.0 / X99-T8 V2.0 / X99-TF V3.0 共用 $FID，请确认主板为 X99-F8 V5.0 (DDR4)！",
       "variants": [
@@ -1443,7 +1443,7 @@
       "expectedProductRegex": "X99-T8",
       "sharedFidSiblings": [
         "Huananzhi-X99-F8-V5.0",
-        "Huananzhi-X99-TF-V3.0-ReBAR-Native"
+        "Huananzhi-X99-TF-V3.0"
       ],
       "pcbCheckNote": "G3X99916 为 X99-T8 V2.0 / X99-F8 V5.0 / X99-TF V3.0 共用 $FID；本板仅限 DDR3 初版 X99-T8 V2.0，严禁刷入 V6.0！",
       "variants": [
@@ -1674,13 +1674,13 @@
       ]
     },
     {
-      "id": "Huananzhi-X99-TF-V3.0-ReBAR-Native",
-      "name": "Huananzhi-X99-TF-V3.0-ReBAR-Native",
+      "id": "Huananzhi-X99-TF-V3.0",
+      "name": "Huananzhi-X99-TF-V3.0",
       "fid": "G3X99916",
       "status": "verified",
       "sockets": 1,
       "expectedMemory": "ANY",
-      "expectedProductRegex": "X99-TF|TF-V3R",
+      "expectedProductRegex": "X99-TF|TF-V30|TF-V3R",
       "sharedFidSiblings": [
         "Huananzhi-X99-F8-V5.0",
         "Huananzhi-X99-T8-V2.0"
@@ -1688,32 +1688,32 @@
       "pcbCheckNote": "请务必肉眼核对主板 PCB 丝印为 X99-TF V1.0 / V1.1 / V2.0 / V3.0！严禁刷入 X99-TF V6.0，也勿刷入共 $FID(G3X99916) 的 X99-F8 / X99-T8！",
       "variants": [
         {
-          "name": "TFZH_V3R_8M.bin",
+          "name": "TFZH_V30_8M.bin",
           "role": "bios_8m_primary",
           "size": 8388608,
-          "sha256": "2a7d0a24f33c59c41bdac55c0e93fabcd6512b89144b39d56cdd836f93009e35",
-          "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-TF-V3R-ReBAR-Native/TFZH_V3R_8M.bin"
+          "sha256": "489a06d623b92f72337242b0ee05ee6ade357b214e79faba96a5be625397f900",
+          "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-TF-V3.0/TFZH_V30_8M.bin"
         },
         {
-          "name": "TFZH_V3R_DEF_8M.bin",
+          "name": "TFZH_V30_DEF_8M.bin",
           "role": "bios_8m_default",
           "size": 8388608,
-          "sha256": "99b545688f9926e27b06117a6d8cdf996b5e2b20bfd3dbecbecb070582b01812",
-          "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-TF-V3R-ReBAR-Native/TFZH_V3R_DEF_8M.bin"
+          "sha256": "2fa23c326231e7a0c6ddf05762ca60ea78f474be3a6c41500231541afda57db9",
+          "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-TF-V3.0/TFZH_V30_DEF_8M.bin"
         },
         {
-          "name": "TFZH_V3R.ROM",
+          "name": "TFZH_V30.ROM",
           "role": "full_rom",
           "size": 16777216,
-          "sha256": "126d2168b36d7c73881246443c69d6a2f018b5437d871cbaf4acce7a41e99c15",
-          "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-TF-V3R-ReBAR-Native/TFZH_V3R.ROM"
+          "sha256": "621b8040566b128325727910f28535201312258ff41b5dda3ee7491a4f87e0c1",
+          "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-TF-V3.0/TFZH_V30.ROM"
         },
         {
-          "name": "TFZH_V3R_DEF.ROM",
+          "name": "TFZH_V30_DEF.ROM",
           "role": "full_rom",
           "size": 16777216,
-          "sha256": "6821fc5430b25c099e9d2bb0214fe32030d471bd9528eaf2890413b80ba97105",
-          "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-TF-V3R-ReBAR-Native/TFZH_V3R_DEF.ROM"
+          "sha256": "cdb2cd520ac1329153424158a7c6cf42fd828b673dfb47ed0422d70e11b23bca",
+          "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-TF-V3.0/TFZH_V30_DEF.ROM"
         }
       ]
     },

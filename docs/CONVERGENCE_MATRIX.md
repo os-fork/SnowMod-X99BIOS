@@ -47,7 +47,7 @@
 | `Huananzhi-X99-T8-V7.0` | 未测 | `T8V70ZH_8M.bin` | `v5-C(11776B)` | `HnT8v70A134Dig` | 无 | Patched(sigB) | OK | 正常 | OK | - |
 | `Huananzhi-X99-T8D-V2.4` | 未测 | `T8DV24ZH_8M.bin` | `v5-C(11776B)` | `Sm17CBA134D` | 无 | Patched(sigB) | OK | 正常 | OK | - |
 | `Huananzhi-X99-TF-V1.0` | 未测 | `TFV10ZH_8M.bin` | `v5-C(11776B)` | `Sm17CBA134D` | 无 | Patched(sigB) | OK | 正常 | OK | - |
-| `Huananzhi-X99-TF-V3.0-ReBAR-Native` | 自测 | `TFZH_V3R_8M.bin` | `v5-C(11776B)` | `TFV3RA134Dg` | 无 | Patched(sigA) | OK | 正常 | OK | - |
+| `Huananzhi-X99-TF-V3.0` | 自测 | `TFZH_V30_8M.bin` | `v5-C(11776B)` | `TFV30A134Dg` | 无 | Patched(sigA) | OK | 正常 | OK | - |
 | `Huananzhi-X99-TF-V6.0` | 社区 | `TFZH_V60_8M.bin` | `v5-C(11776B)` | `Sm17A4A134D` | 无 | Patched(sigB) | OK | 正常 | OK | - |
 | `Jingsha-X99-8D3` | 未测 | `JS8D3ZH_8M.bin` | `v5-C(11776B)` | `Js8d3A134Dig` | 无 | Patched(sigB) | OK | 正常 | OK | - |
 | `Jingsha-X99-D8I-PLUS` | 社区 | `D8IZH_8M.bin` | `v5-C(11776B)` | `D8iA134Dig` | 无 | Patched(sigB) | OK | 正常 | OK | - |

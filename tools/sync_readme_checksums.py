@@ -44,7 +44,7 @@ def sync_markdown(md_path: pathlib.Path, files: dict[str, tuple[str, str, int]])
     lines = text.splitlines(keepends=True)
     updated_lines = 0
 
-    # Sort longest names first so e.g. TFZH_V3R_DEF_8M.bin matches before TFZH_V3R_8M.bin
+    # Sort longest names first so e.g. TFZH_V30_DEF_8M.bin matches before TFZH_V30_8M.bin
     names = sorted(files.keys(), key=len, reverse=True)
 
     for idx, line in enumerate(lines):

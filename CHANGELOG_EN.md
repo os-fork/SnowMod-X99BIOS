@@ -8,6 +8,12 @@ Because each motherboard's one-click flash kit (`*-flash-kit.zip`) is updated in
 
 ## 2026-12-22
 
+### ⚡ Upgraded HUANANZHI `X99-TF V3.0` to `SnowMod-X99BIOS v5.4` and Unified Naming (formerly `V3R`)
+
+* **Upgrade & Rename**: Unified the hardware-verified baseline board from `Huananzhi-X99-TF-V3.0-ReBAR-Native` (`V3R`) to **`Huananzhi-X99-TF-V3.0`** (images `TFZH_V30.ROM`, `TFZH_V30_8M.bin`, `TFZH_V30_DEF.ROM`, `TFZH_V30_DEF_8M.bin`, flash scripts `FLASH_WINDOWS_V30_*.bat`, Release tag `X99-TF-V3.0`, diagnostic variable `TFV30A134Dg`), and upgraded to **`A134C001 v5.4` + `A134S3Pei v5.4` + `SnowModBrandDxe v5.4`** (`SnowMod-TF-V30-v5.4`, `12/22/2026`).
+* **Features**: XE / 16xx v3 (`ocBins == 7`) OC bypass for `0x1AD..0x1AF` and `OC_LOCK`, direct `MSR 0x601` PP0 current limit control, and removal of the `-110 mV` artificial undervolt cap (keeping the OC Mailbox 11-bit overflow guard `<= 1000 mV`), while preserving the native ReBAR `PciBus` engine and proven `V3.0` hardware base.
+* **Verification**: Both `.ROM` images passed `x99_rom_inspect.py verify` (`$FID=G3X99916`, `FIT ok`, `MPDT=True`), `x99_bios_localize.py verify` (`965` glyphs, `0` missing), `outer DXE_DEPEX` preservation, XIP base (`0xFFE93768`), and PE CheckSum checks.
+
 ### ⚡ Upgraded 7 `FormId: 0x3F0`-Unlocked Boards to `SnowMod-X99BIOS v5.4`
 
 * **Scope**: Of the 11 boards from the `FormId: 0x3F0` unlock batch, `MGD4A`, `HSGM-X99-CF4`, `HSGM-X99-PF4`, and `Koenao-X99-KLX99115` were already on `v5.4`; this upgrades the remaining **7 `v5.1` boards** (**14 `.ROM` + 14 `_8M.bin`**) to **`A134C001 v5.4` + `A134S3Pei v5.4` + `SnowModBrandDxe v5.4`** (`12/22/2026`): `Angxun-X99-2D3-V1.0`, `Huananzhi-X99-CH8-V3.0`, `Huananzhi-X99-TF-V7.0`, `Jingyue-X99-9D3`, `Jingyue-X99-GAMING9`, `Jingyue-X99-TITANIUM-D3-V1.21`, and `Koenao-X99Z-V102`.

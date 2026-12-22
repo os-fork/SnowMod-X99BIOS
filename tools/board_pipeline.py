@@ -35,7 +35,7 @@ SHARED_FID_GROUPS: dict[str, list[str]] = {
     "G3X99916": [
         "Huananzhi-X99-F8-V5.0",
         "Huananzhi-X99-T8-V2.0",
-        "Huananzhi-X99-TF-V3.0-ReBAR-Native",
+        "Huananzhi-X99-TF-V3.0",
     ],
     "HN368001": [
         "Huananzhi-X99-T8-V6.0",
@@ -184,10 +184,10 @@ CURATED_BOARD_META: dict[str, dict] = {
         "danger_bios_date": "",
         "pcb_check_note": "请核对 PCB 丝印为双路 X99-2D3 V1.02（新版干净官网底包，DDR3，$FID=X92D3006，2026-07-08，C612 / SPS 3.1.3.72，16MB SPI）；与早期 V1.0 (X92D3002，2025-05-06) 同属双路 X99-2D3 系列，仍建议按 PCB/原厂 $FID 对号刷写，切勿混刷！",
     },
-    "Huananzhi-X99-TF-V3.0-ReBAR-Native": {
+    "Huananzhi-X99-TF-V3.0": {
         "expected_memory": "ANY",
         "expected_sockets": 1,
-        "expected_product_regex": r"X99-TF|TF-V3R",
+        "expected_product_regex": r"X99-TF|TF-V30|TF-V3R",
         "danger_product_regex": r"X99-F8|X99-T8",
         "danger_version_regex": r"V6\.?0|TF-?V60|HN368001",
         "danger_bios_date": "2026-04-17",

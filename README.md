@@ -75,7 +75,7 @@
 
 本仓库所有 `V3R` 等版本号均指**本仓库魔改版**，并非主板厂商原厂版本号：
 
-* **固件镜像**：`<主板代号>ZH[_版本].ROM`（16MB 整片固件）与 `<主板代号>ZH[_版本]_8M.bin`（8MB 纯 BIOS 区，推荐优先刷写），例如 `TFZH_V3R.ROM` / `TFZH_V3R_8M.bin`。
+* **固件镜像**：`<主板代号>ZH[_版本].ROM`（16MB 整片固件）与 `<主板代号>ZH[_版本]_8M.bin`（8MB 纯 BIOS 区，推荐优先刷写），例如 `TFZH_V30.ROM` / `TFZH_V30_8M.bin`。
   * **原版默认版（`*_DEF.ROM` / `*_DEF_8M.bin`）**：仓库全部 88 款主板均额外提供 **`_DEF`** 伴随版——完整保留 SimSun 16px 点阵字库、`A134C001`/双路调压、微码精简、原生 ReBAR 与隐藏菜单解锁等全部魔改功能，同时**将四重默认存储全量恢复为原厂默认设置**（默认开启 CSM、关闭 Above 4G/ReBAR 等），专为**关闭 CSM 后无法显示的老显卡 / 无 GOP 显卡**提供开箱兼容。运行任意 `FLASH_WINDOWS_*.bat` 或 DOS `X_*.bat` 均可交互选择甜点默认版或原版默认版。
 * **一键刷写套件**：`X99-<型号>-flash-kit.zip`（`*_BIOS_ONLY.bat` 仅刷 8MB BIOS 区；`*_FULL.bat` / `FLASH_WINDOWS.bat` 整片 16MB 刷写）。
 * **ReBAR 方案**：
@@ -101,11 +101,11 @@
   </thead>
   <tbody>
     <tr>
-      <td><a href="Huananzhi-X99-TF-V3.0-ReBAR-Native/README.md"><strong>X99-TF V3.0</strong>（⭐V3R 原生版 · 实测兼容 TF V1.0/V1.1/V2.0/V3.0 · 移植 V6.0 原生 ReBAR）</a></td>
+      <td><a href="Huananzhi-X99-TF-V3.0/README.md"><strong>X99-TF V3.0</strong>（⭐V3.0 原生版 · 实测兼容 TF V1.0/V1.1/V2.0/V3.0 · 移植 V6.0 原生 ReBAR）</a></td>
       <td>原生（免工具）</td>
       <td>✅ 已实机验证</td>
-      <td><a href="https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-TF-V3R-ReBAR-Native/X99-TF-V3R-flash-kit.zip">刷写套件</a></td>
-      <td><a href="https://snow930.github.io/boards/huananzhi-x99-tf-v3-0-rebar-native/#checkin">打卡反馈</a></td>
+      <td><a href="https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-TF-V3.0/X99-TF-V3.0-flash-kit.zip">刷写套件</a></td>
+      <td><a href="https://snow930.github.io/boards/huananzhi-x99-tf-v3-0/#checkin">打卡反馈</a></td>
     </tr>
     <tr>
       <td><a href="Huananzhi-X99-8M-T-V1.3/README.md"><strong>X99-8M-T V1.3</strong>（<code>X98MT005</code> · 2022-12-01 DDR3 · 同源移植 ReBAR + <code>0x0081</code>）</a></td>
@@ -906,12 +906,12 @@
 <details>
 <summary>🔍 点击展开：各主板详细基底、微码、镜像直链与调优清单</summary>
 
-**⭐ Huananzhi-X99-TF-V3.0-ReBAR-Native**（`V3R`）— [`Huananzhi-X99-TF-V3.0-ReBAR-Native/`](Huananzhi-X99-TF-V3.0-ReBAR-Native/README.md)，镜像 `TFZH_V3R.ROM` / `TFZH_V3R_8M.bin`
+**⭐ Huananzhi-X99-TF-V3.0**（`V3.0`）— [`Huananzhi-X99-TF-V3.0/`](Huananzhi-X99-TF-V3.0/README.md)，镜像 `TFZH_V30.ROM` / `TFZH_V30_8M.bin`
 - 主板：华南金牌 X99-TF V3.0 主板（实测兼容 TF V1.0/V1.1/V2.0，禁刷 V6）
-- 下载：[8MB 镜像][V3R-8M] · [16MB 镜像][V3R-16M] · [完整刷写套件（一键刷写）][V3R-KIT]
+- 下载：[8MB 镜像][V30-8M] · [16MB 镜像][V30-16M] · [完整刷写套件（一键刷写）][V30-KIT]
 - 基底：`TFV30JX.bin` + 移植官方 `TFV60` 的 `PciBus`；E5 v4 微码保留 `0x0B000038`
 - ReBAR：原生引擎，开机自动生效；`高级 → PCI 子系统设置` 内有独立开关，免 `ReBarState.exe`
-- 亮点：完整保留 V3.0 网卡 / NVMe / NCT5532D 风扇温度监控，已升级 **SnowMod v5**（`A134C001` v5 IA/CLR/SA 三路 `5–110 mV` 负压、默认 `[-]` 符号、IFR PL1/PL2 + PCU CSR `0x0A0040E8/EC` 同步、`PpmInitialize` 3 点防锁、解锁 `Form 0x3C0`/`CPU C State`，实机诊断 `TFV3RA134Dg = 0x000013BE`）并同步 V6.0 PCIe L1/ASPM 与内存稳定性默认项
+- 亮点：完整保留 V3.0 网卡 / NVMe / NCT5532D 风扇温度监控，已升级 **SnowMod v5.4**（`A134C001` v5.4 + `A134S3Pei` v5.4，XE / 16xx v3 放行、`MSR 0x601` PP0 电流限制直控、解除 `-110 mV` 负压上限、默认 `[-]` 符号、IFR PL1/PL2 + PCU CSR `0x0A0040E8/EC` 同步、`PpmInitialize` 3 点防锁、解锁 `Form 0x3C0`/`CPU C State`）并同步 V6.0 PCIe L1/ASPM 与内存稳定性默认项
 
 **Huananzhi-X99-TF-V6.0** — [`Huananzhi-X99-TF-V6.0/`](Huananzhi-X99-TF-V6.0/README.md)，镜像 `TFZH_V60.ROM` / `TFZH_V60_8M.bin`
 - 主板：华南金牌 X99-TF V6.0（`$FID = HN368001`，2026-04-17，Intel C612，16 MB SPI Flash；**与 X99-TF V1/V2/V3 硬件设计不同，严禁互刷**）
@@ -967,7 +967,7 @@
 - 下载：[8MB 镜像][PF7-8M] · [16MB 镜像][PF7-16M] · [完整刷写套件（一键刷写）][PF7-KIT]
 - 基底：汉化底包 `火神革命X99_PF7_ZH_16M.rom`（2021-06-28）；E5 v4 微码保留 `0x0B000038`
 - ReBAR：`PF7ZH_NATIVE` 版已移植同源原生 `PciBus` 并绑定 `Above 4G`（免 `ReBarState.exe`，⚠️ 暂未实机测试）；原 `PF7ZH` 版保留 `ReBarDxe` + `ReBarState.exe`（清 CMOS 后需重新运行工具）
-- 亮点：按 TF V3.0 / V3R 体系集成经典 `A134C001`（`IntelSetup=0x17CB`，IA/CLR 独立调压）+ 双方案 ReBAR（主镜像保留已实测设置）；另附可选 `PF7ZH_V5*` / `PF7ZH_NATIVE_V5*`（v5 IA/CLR/SA 三路负压 + PCU CSR `0x0A0040E8/EC`，保留原厂 `PpmInitialize`，⚠️ 暂未实机测试）
+- 亮点：按 TF V3.0 体系集成经典 `A134C001`（`IntelSetup=0x17CB`，IA/CLR 独立调压）+ 双方案 ReBAR（主镜像保留已实测设置）；另附可选 `PF7ZH_V5*` / `PF7ZH_NATIVE_V5*`（v5 IA/CLR/SA 三路负压 + PCU CSR `0x0A0040E8/EC`，保留原厂 `PpmInitialize`，⚠️ 暂未实机测试）
 
 **HSGM-X99-YF3** — [`HSGM-X99-YF3/`](HSGM-X99-YF3/README.md)，镜像 `YF3ZH.ROM` / `YF3ZH_8M.bin`
 - 主板：火神革命 X99-YF3 主板（`$FID = G3X99911`）
@@ -1036,7 +1036,7 @@
 - 主板：科脑 / PlexHD X99-EV3（`ZX-99EV3 V1.51` / `A9EV3403`）主板
 - 下载：[8MB 镜像][EV3-8M] · [16MB 镜像][EV3-16M] · [完整刷写套件（一键刷写）][EV3-KIT]（✅ 社区已实测）
 - 基底：原厂 `ZX-99EV3_V1.51.rom`（2023-03-31）；清理 `0x306F2 rev 0x43` 微码（保留 `MPDT`），保留 `0x406F1 rev 0x0B000036`
-- ReBAR：移植 `TF_V3R` 原生 `PciBus`（直接绑定至 `大于 4G 地址解码 / Above 4G Decoding` 单开关联动：BIOS 菜单中“大于 4G 地址解码”下方无独立 ReBAR 选项属正常设计，默认已开启且禁用 CSM，进系统看 GPU-Z 即可验证，免 `ReBarState.exe`）
+- ReBAR：移植 `TF_V3.0` 原生 `PciBus`（直接绑定至 `大于 4G 地址解码 / Above 4G Decoding` 单开关联动：BIOS 菜单中“大于 4G 地址解码”下方无独立 ReBAR 选项属正常设计，默认已开启且禁用 CSM，进系统看 GPU-Z 即可验证，免 `ReBarState.exe`）
 - 亮点：中英对照与批注菜单 + SimSun 16px 点阵字库 + `A134C001` v5（`IntelSetup=0x17CA`，IA/CLR/SA 三路 `[-]` 负压 + PCU CSR `0x0A0040E8/EC`，保留原厂 `PpmInitialize`）+ 解锁 `OverClocking Feature`/`Page Policy`/`Memory Training`/`XE Ratio Limit` 及 `Memory Timings & Voltage Override`
 
 **Huananzhi-X99-BD3** — [`Huananzhi-X99-BD3/`](Huananzhi-X99-BD3/README.md)，镜像 `BD3ZH.ROM` / `BD3ZH_8M.bin`
@@ -1050,7 +1050,7 @@
 - 主板：华南金牌 X99-QD4 V1.0（`H81X9903`）主板
 - 下载：[8MB 镜像][QD4-8M] · [16MB 镜像][QD4-16M] · [完整刷写套件（一键刷写）][QD4-KIT]（✅ 社区实机验证：`E5-2660 v3` 鸡血 + 原生 ReBAR 均正常）
 - 基底：官网 `X99-QD4V1.022-10-10.rar` 内 `QD4V10.bin`（2022-10-10）；移除 `0x306F2` 并维护 `FIT`/`MPDT`，E5 v4 微码保留 `0x0B000038`
-- ReBAR：移植同源原生 `PciBus`（`TF V3R` 同源；该板原厂 `PciBus` 与 `TF V3.0`/`PF7` 逐字节相同且不含 ExtCap `0x15`，故走路径 B），直接绑定至 `大于 4G 地址解码 / Above 4G Decoding` 单开关联动：BIOS 菜单中“大于 4G 地址解码”下方无独立 ReBAR 选项属正常设计，默认已开启且禁用 CSM，进系统看 GPU-Z 即可验证，免 `ReBarState.exe`
+- ReBAR：移植同源原生 `PciBus`（`TF V3.0` 同源；该板原厂 `PciBus` 与 `TF V3.0`/`PF7` 逐字节相同且不含 ExtCap `0x15`，故走路径 B），直接绑定至 `大于 4G 地址解码 / Above 4G Decoding` 单开关联动：BIOS 菜单中“大于 4G 地址解码”下方无独立 ReBAR 选项属正常设计，默认已开启且禁用 CSM，进系统看 GPU-Z 即可验证，免 `ReBarState.exe`
 - 亮点：中英对照与批注菜单 + SimSun 16px 点阵字库（918 字形）+ 经典 `A134C001` 动态鸡血/IA·CLR 负压 + 原厂 `PpmInitialize` 完整保留（规避 1.2 GHz 锁频）+ 解锁隐藏超频菜单（原厂已开放 `0x0081` 内存时序，`$SPF` 零改动）+ 四重默认同步
 
 **Angxun-X99-P8D3** — [`Angxun-X99-P8D3/`](Angxun-X99-P8D3/README.md)，镜像 `P8D3ZH.ROM` / `P8D3ZH_8M.bin`
@@ -1085,7 +1085,7 @@
 - 主板：华南金牌 X99-F8 V5.0（`G3X99916`）主板
 - 下载：[8MB 镜像][F8V50-8M] · [16MB 镜像][F8V50-16M] · [完整刷写套件（一键刷写）][F8V50-KIT]（⚠️ 暂未实机测试）
 - 基底：原厂 `99F8V50.bin`（`G3X99916`，SMBIOS `HUANANZHI / X99-F8 GAMING`）；移除 `0x306F2` 并维护 `FIT`/`MPDT`，E5 v4 微码保留 `0x0B000038`
-- ReBAR：移植同源 `TF V3R` 原生 `PciBus` 并重定位 `Setup[0x1E]`（绑定 `Above 4G Decoding`，默认开启且禁用 CSM，免 `ReBarState.exe`）
+- ReBAR：移植同源 `TF V3.0` 原生 `PciBus` 并重定位 `Setup[0x1E]`（绑定 `Above 4G Decoding`，默认开启且禁用 CSM，免 `ReBarState.exe`）
 - 亮点：中英对照与批注菜单 + SimSun 16px 点阵字库（906 字形）+ `A134C001` v5（`IntelSetup=0x17CB`，IA/CLR/SA 三路 `[-]` 负压 + PCU CSR `0x0A0040E8/EC` + `PpmInitialize` 3 补丁）+ SnowMod 三层品牌印记 + 解锁隐藏超频菜单与四重默认同步
 
 **Kingbox-X99-Ultra-D4** — [`Kingbox-X99-Ultra-D4/`](Kingbox-X99-Ultra-D4/README.md)，镜像 `KBUD4ZH_8M.bin`
@@ -1245,9 +1245,9 @@
 </details>
 
 <!-- Release 下载链接 -->
-[V3R-8M]: https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-TF-V3R-ReBAR-Native/TFZH_V3R_8M.bin
-[V3R-16M]: https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-TF-V3R-ReBAR-Native/TFZH_V3R.ROM
-[V3R-KIT]: https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-TF-V3R-ReBAR-Native/X99-TF-V3R-flash-kit.zip
+[V30-8M]: https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-TF-V3.0/TFZH_V30_8M.bin
+[V30-16M]: https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-TF-V3.0/TFZH_V30.ROM
+[V30-KIT]: https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-TF-V3.0/X99-TF-V3.0-flash-kit.zip
 [T8-8M]: https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-T8-V6.0/T8ZH_V60_8M.bin
 [T8-16M]: https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-T8-V6.0/T8ZH_V60.ROM
 [T8-KIT]: https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-T8-V6.0/X99-T8-V60-flash-kit.zip
@@ -1437,7 +1437,7 @@
 > **不同品牌 / 原厂基底的菜单入口与细节差异说明**
 > - **电源管理与 RAPL 入口位置**：绝大多数华南、精粤、科脑、劲鲨主板中，`高级电源管理配置` 直接位于 **`Intel 平台设置`** 一级列表下；少数早期底包（或沿用原汉化底包的型号，如早期昂迅 `X99-XD3`）可能归在 `处理器配置` 下或写作 `电源管理配置`，只需对照右栏首行 **`[Advanced Power Management Configuration]` / `[SOCKET RAPL Config]`** 即可快速定位。
 > - **ReBAR 独立开关的有无与例外机型（`高级 → PCI 子系统设置`）**：
->   - **双开关原生基底**（华南 TF V3R / TF V6.0 / T8 V6.0 / AD3 V3.0、精粤 TI D3 PLUS / X99M-PLUS D4 V5.X、昂迅 XD3 / P3 / A3 V1.2、科脑 ZX-X99D3 V2.0 / EV3 V2.0 等）：同时可见 `大于 4G 地址解码` 与 `显存智取支持 (ReBAR)`。
+>   - **双开关原生基底**（华南 TF V3.0 / TF V6.0 / T8 V6.0 / AD3 V3.0、精粤 TI D3 PLUS / X99M-PLUS D4 V5.X、昂迅 XD3 / P3 / A3 V1.2、科脑 ZX-X99D3 V2.0 / EV3 V2.0 等）：同时可见 `大于 4G 地址解码` 与 `显存智取支持 (ReBAR)`。
 >   - **单开关绑定原生基底**（华南 AD3 10 相版 / QD4 / F8 V5.0 / T8 V2.0、精粤 X99M-PLUS D3 V4.0 & V4.1 / D4 V4.1、昂迅 DD41、科脑 EV3 V1.51、劲鲨 8D3 / D8I+ 等）：原厂菜单表无独立 ReBAR 控件，原生 ReBAR 已直接绑定至 **`大于 4G 地址解码`**，下方无独立 ReBAR 选项属正常设计。
 >   - **外挂 `ReBarDxe` 例外机型**：仅 **`科脑 EV3 V1.23`** 与 **`火神革命 PF7` 原版**（`PF7ZH`）采用 `ReBarDxe + ReBarState.exe`（清 CMOS 后需在系统内重跑工具；`PF7ZH_NATIVE` 亦为原生单开关绑定）。
 > - **C-State 与 S3 唤醒默认值**：多数华南 / 精粤 / 科脑 / 劲鲨甜点版默认 `封装 C 状态限制 = C2 状态`；昂迅 `X99-XD3` 等个别基底默认保持原厂 `C0/C1 状态`（均关闭 C3/C6）。支持 S3 的主板已在 `高级 → ACPI 电源设置 → ACPI 睡眠状态`（`[ACPI Settings]` / `[ACPI Sleep State]`）默认开启 `S3 (挂起到内存)`，唤醒时由 `A134S3Pei` 自动恢复全部睿频、负压与功耗墙状态。

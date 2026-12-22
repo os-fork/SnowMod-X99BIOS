@@ -1,7 +1,7 @@
 @echo off
 setlocal
 set "FLASH_BAT=%~f0"
-title X99-TF V3.0 - Full 16MB Flash V3R
+title X99-TF V3.0 - Full 16MB Flash V3.0
 fltmc >nul 2>&1
 if errorlevel 1 (
     powershell -NoProfile -Command "Start-Process -FilePath $env:FLASH_BAT -Verb RunAs"
@@ -30,19 +30,19 @@ function Wait-KeyExit {
 }
 
 $BannerLines = @(
-    '华南金牌 X99-TF V3.0 - 整片刷写 V3R 16MB FD 加 ME 加 BIOS'
-    'HUANANZHI X99-TF V3.0 - Full 16MB Flash, V3R'
-    '镜像 Image: TFZH_V3R.ROM / TFZH_V3R_DEF.ROM  V3.0 稳定基底 加 原生 ReBAR'
+    '华南金牌 X99-TF V3.0 - 整片刷写 V3.0 16MB FD 加 ME 加 BIOS'
+    'HUANANZHI X99-TF V3.0 - Full 16MB Flash, V3.0'
+    '镜像 Image: TFZH_V30.ROM / TFZH_V30_DEF.ROM  V3.0 稳定基底 加 原生 ReBAR'
 )
 $Variants = @(
-    @{ Key = '1'; Label = '[1] 甜点默认版 / Sweet-spot Defaults (TFZH_V3R.ROM)'; Desc = @('默认关闭 CSM、开启 Above 4G/ReBAR 及鸡血/C-State/ASPM 调优（现代 UEFI 显卡推荐）'); Img = 'TFZH_V3R.ROM' }
-    @{ Key = '2'; Label = '[2] 原版默认版 / Stock Defaults      (TFZH_V3R_DEF.ROM)'; Desc = @('保持原厂默认设置（老显卡/无 GOP 兼容防黑屏，保留全部魔改功能与菜单解锁）'); Img = 'TFZH_V3R_DEF.ROM' }
+    @{ Key = '1'; Label = '[1] 甜点默认版 / Sweet-spot Defaults (TFZH_V30.ROM)'; Desc = @('默认关闭 CSM、开启 Above 4G/ReBAR 及鸡血/C-State/ASPM 调优（现代 UEFI 显卡推荐）'); Img = 'TFZH_V30.ROM' }
+    @{ Key = '2'; Label = '[2] 原版默认版 / Stock Defaults      (TFZH_V30_DEF.ROM)'; Desc = @('保持原厂默认设置（老显卡/无 GOP 兼容防黑屏，保留全部魔改功能与菜单解锁）'); Img = 'TFZH_V30_DEF.ROM' }
 )
 $MenuPrompt = '请输入选项编号 [1/2] (其他键退出): '
 $NoticeLines = @(
     '[重要提示 / Important Notice]'
-    '  1. 普通用户请优先使用 FLASH_WINDOWS_V3R_BIOS_ONLY.bat 仅刷 8MB BIOS 区'
-    '     Regular users should use FLASH_WINDOWS_V3R_BIOS_ONLY.bat instead.'
+    '  1. 普通用户请优先使用 FLASH_WINDOWS_V3.0_BIOS_ONLY.bat 仅刷 8MB BIOS 区'
+    '     Regular users should use FLASH_WINDOWS_V3.0_BIOS_ONLY.bat instead.'
     '  2. 本脚本仅限 PCB 丝印为 X99-TF V3.0 且已解锁 FD 与 ME 写保护的主板'
     '     Only for X99-TF V3.0 with unlocked FD and ME write protection.'
     '     未解锁的主板 FPT 会报 Error 280，属正常硬件保护，请改用 8MB 脚本'
@@ -56,7 +56,7 @@ $DoneLines = @(
     '请重启并清 CMOS，或在 BIOS 中按 F9 加载默认设置再按 F10 保存'
     '本版已移植原生 PciBus ReBAR，清 CMOS 后无需再运行 ReBarState.exe'
 )
-$BackupFile = 'BACKUP_PRE_V3R.BIN'
+$BackupFile = 'BACKUP_PRE_V3.0.BIN'
 $InitialBackupFile = 'BACKUP_INITIAL_FULL_16M.BIN'
 $ExpectedSize = 16777216
 $VerifyTmp = 'VERIFY_TMP_16M.BIN'

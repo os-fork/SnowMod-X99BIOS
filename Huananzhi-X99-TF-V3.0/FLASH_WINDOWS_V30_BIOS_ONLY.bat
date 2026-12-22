@@ -1,7 +1,7 @@
 @echo off
 setlocal
 set "FLASH_BAT=%~f0"
-title X99-TF V3.0 - Flash V3R BIOS Region 8MB
+title X99-TF V3.0 - Flash V3.0 BIOS Region 8MB
 fltmc >nul 2>&1
 if errorlevel 1 (
     powershell -NoProfile -Command "Start-Process -FilePath $env:FLASH_BAT -Verb RunAs"
@@ -30,13 +30,13 @@ function Wait-KeyExit {
 }
 
 $BannerLines = @(
-    '华南金牌 X99-TF V3.0 - 刷写 V3R 8MB BIOS 区 / 推荐方式'
-    'HUANANZHI X99-TF V3.0 - Flash V3R BIOS Region, 8MB Only'
-    '镜像 Image: TFZH_V3R_8M.bin / TFZH_V3R_DEF_8M.bin  保留 V3.0 原厂 FD 与 ME'
+    '华南金牌 X99-TF V3.0 - 刷写 V3.0 8MB BIOS 区 / 推荐方式'
+    'HUANANZHI X99-TF V3.0 - Flash V3.0 BIOS Region, 8MB Only'
+    '镜像 Image: TFZH_V30_8M.bin / TFZH_V30_DEF_8M.bin  保留 V3.0 原厂 FD 与 ME'
 )
 $Variants = @(
-    @{ Key = '1'; Label = '[1] 甜点默认版 / Sweet-spot Defaults (TFZH_V3R_8M.bin)'; Desc = @('默认关闭 CSM、开启 Above 4G/ReBAR 及鸡血/C-State/ASPM 调优（现代 UEFI 显卡推荐）'); Img = 'TFZH_V3R_8M.bin' }
-    @{ Key = '2'; Label = '[2] 原版默认版 / Stock Defaults      (TFZH_V3R_DEF_8M.bin)'; Desc = @('保持原厂默认设置（老显卡/无 GOP 兼容防黑屏，保留全部魔改功能与菜单解锁）'); Img = 'TFZH_V3R_DEF_8M.bin' }
+    @{ Key = '1'; Label = '[1] 甜点默认版 / Sweet-spot Defaults (TFZH_V30_8M.bin)'; Desc = @('默认关闭 CSM、开启 Above 4G/ReBAR 及鸡血/C-State/ASPM 调优（现代 UEFI 显卡推荐）'); Img = 'TFZH_V30_8M.bin' }
+    @{ Key = '2'; Label = '[2] 原版默认版 / Stock Defaults      (TFZH_V30_DEF_8M.bin)'; Desc = @('保持原厂默认设置（老显卡/无 GOP 兼容防黑屏，保留全部魔改功能与菜单解锁）'); Img = 'TFZH_V30_DEF_8M.bin' }
 )
 $MenuPrompt = '请输入选项编号 [1/2] (其他键退出): '
 $NoticeLines = @(
@@ -54,7 +54,7 @@ $DoneLines = @(
     '请重启并清 CMOS，或在 BIOS 中按 F9 加载默认设置再按 F10 保存'
     '本版已移植原生 PciBus ReBAR，清 CMOS 后无需再运行 ReBarState.exe'
 )
-$BackupFile = 'BACKUP_BIOS_PRE_V3R.BIN'
+$BackupFile = 'BACKUP_BIOS_PRE_V30.BIN'
 $InitialBackupFile = 'BACKUP_INITIAL_BIOS_8M.BIN'
 $ExpectedSize = 8388608
 $VerifyTmp = 'VERIFY_TMP_8M.BIN'
@@ -78,12 +78,12 @@ Write-Host $Sep -ForegroundColor Cyan
 
 # ---------- Read-Only Environment & Hardware Pre-Check ----------
 $BoardPrecheck = @{
-    Board                = 'Huananzhi-X99-TF-V3.0-ReBAR-Native'
+    Board                = 'Huananzhi-X99-TF-V3.0'
     Fid                  = 'G3X99916'
     SharedFidSiblings    = @('Huananzhi-X99-F8-V5.0', 'Huananzhi-X99-T8-V2.0')
     ExpectedMemory       = 'ANY'
     ExpectedSockets      = 1
-    ExpectedProductRegex = 'X99-TF|TF-V3R'
+    ExpectedProductRegex = 'X99-TF|TF-V30|TF-V3.0'
     DangerProductRegex   = 'X99-F8|X99-T8'
     DangerVersionRegex   = 'V6\.?0|TF-?V60|HN368001'
     DangerBiosDate       = '2026-04-17'

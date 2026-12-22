@@ -12,7 +12,7 @@
 
 - ⚡ **E5 v3 全核鸡血 + 三路独立降压（v5.1）**：内置 `A134C001` v5-C 鸡血引擎并应用 `PpmInitialize` 三点防覆写补丁（附 `A134S3Pei` XIP 驱动），支持 **核心（IA）/ 缓存（CLR）/ 系统代理（SA）** 三路独立 `[-]` 负压（`5–110 mV`），并同步 IFR PL1/PL2 与 PCU CSR 功耗墙；同时保留 E5 v4 `0x0406F1` 微码。
 - 🌐 **专为玩家重构的中英对照与批注菜单**：左栏精简专业中文，右栏首行置顶 `[Original English Name]` 英文原名对照，关键项补充 `[本固件]` 实效批注；从零构建 `907` 字形 `SimSun 16px` 点阵字库，0 缺字、0 术语黑名单词，并定制 `SnowMod-X99BIOS` 顶底栏与 SMBIOS 品牌印记。
-- 🚀 **原生 ReBAR 开箱即用**：同源移植 `X99-TF V3R` 原生 `PciBus` ReBAR 引擎，重定位 `Setup` 缓冲长度（`0x7D`）及 `Above 4G` / `ReBAR` 两条策略读取至 `Setup[0x47]` 并默认开启，清 CMOS 后自动生效，**无需运行 `ReBarState.exe`**。
+- 🚀 **原生 ReBAR 开箱即用**：同源移植 `X99-TF V3.0` 原生 `PciBus` ReBAR 引擎，重定位 `Setup` 缓冲长度（`0x7D`）及 `Above 4G` / `ReBAR` 两条策略读取至 `Setup[0x47]` 并默认开启，清 CMOS 后自动生效，**无需运行 `ReBarState.exe`**。
 - 🔓 **解锁隐藏超频与内存菜单**：同时解除 `超频设置`（`0x03F0`）外层隐藏与灰显门控，解锁 `页面策略`（`0x007D`）、`内存训练`（`0x007E`）与 `XE 倍频限制`（`0x0381`），并在 `内存设置`（`0x0004`）中插入 **`内存时序与电压手动调节`（`0x0081`）** 入口及 `$SPF` 全指针同步。
 - 🛡️ **开箱甜点调优 + 双版选择**：甜点版默认关闭 CSM、OpROM 统一为 UEFI、将反向 `Overclocking Lock` 设为禁用、封装 C 状态设为 `C2`、禁用 `C3/C6` 与 `PCH DMI ASPM`；另提供 **`8MTZH_DEF`** 原版默认伴随版，兼容 **老显卡 / 无 GOP 显卡**。
 
@@ -70,7 +70,7 @@
    - 针对本板 `IntelSetup`（总长 `0x17CB`）注入 `A134C001` v5-C（`VariableWrite AND CpuCsrAccess` 小端序 DEPEX）。
    - `PpmInitialize` (`3FFCAE95`, `sigB` 15,008 B) 精确命中并修补 3 处防覆写与锁死点（重算 PE CheckSum）；在 `FV[2]` VTF 前注入 `A134S3Pei`（`ImageBase=0xFFEADD48`；因原厂 `Setup` IFR `ACPI Sleep State` 仅开放 `Suspend Disabled`，`Setup[0x2A]` 保持 `0`）。
 3. **同源移植原生 ReBAR + IFR 解锁与 `$SPF` 同步 + 四重默认值**
-   - 移植 `TF V3R` 原生 `PciBus`（`3C1DE39F`），重定位 `Setup` 缓冲长度 `0x53 -> 0x7D`、完整映射全部 33 个 `Setup` 偏移并把 `Above 4G` 与 `ReBAR` 双策略同时绑定至 `Setup[0x47]`。
+   - 移植 `TF V3.0` 原生 `PciBus`（`3C1DE39F`），重定位 `Setup` 缓冲长度 `0x53 -> 0x7D`、完整映射全部 33 个 `Setup` 偏移并把 `Above 4G` 与 `ReBAR` 双策略同时绑定至 `Setup[0x47]`。
    - 解锁 `0x03F0`（含 `GrayOutIf`）、`0x007D`、`0x007E`、`0x0381`，在 `Form 0x0004` 插入 15 字节 `EFI_IFR_REF`（`QID=0x2852`）打开 **`0x0081`（内存时序与电压手动调节）** 并同步更新 `$SPF` `IfrInfo`、`CONTROL_INFO` 与 `PageParentID`，四重默认存储全部 0 差异同步（含反向 `Overclocking Lock = 1`）。
 4. **精准微码清理**
    - 移除 `0x000306F2 rev 0x3D`，保留 `0x0306F1`、`0x0406F0` 与 **E5 v4 `0x0406F1 rev 0x0B000038`**、`MPDT` 与 `FIT`。

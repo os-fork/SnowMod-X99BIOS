@@ -99,7 +99,7 @@ A：
 <details>
 <summary>⚙️ 点击展开：底层架构与魔改技术详情</summary>
 
-按 [X99-TF V3R 魔改版](../Huananzhi-X99-TF-V3.0-ReBAR-Native/README.md) 体系，基于华南金牌 **X99-TF V6.0** 官方 BIOS `TFV60.bin`（2026-04-17，`$FID = HN368001`）深度定制：
+按 [X99-TF V3.0 魔改版](../Huananzhi-X99-TF-V3.0/README.md) 体系，基于华南金牌 **X99-TF V6.0** 官方 BIOS `TFV60.bin`（2026-04-17，`$FID = HN368001`）深度定制：
 
 1. **原厂基底 + 完整保留 `X99-TF V6.0` 硬件与 DMI 标识**：
    - `TFZH_V60.ROM` 前 8 MB（Flash Descriptor / IFD + Intel ME）与官网原版 `TFV60.bin` **逐字节一致**（已校验），`TFZH_V60_8M.bin` 严格等于 `TFZH_V60.ROM[0x800000:]`；

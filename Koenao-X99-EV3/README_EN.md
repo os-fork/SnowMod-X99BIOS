@@ -93,7 +93,7 @@ This modded BIOS is deeply customized from the **`ZX-99EV3 V1.51` (`$FID: A9EV34
 4. **Precision Microcode Cleanup & Compatibility Preservation**
    - Removed Haswell-EP `0x000306F2 rev 0x43` microcode from the `FV_BB` microcode region (`0xEC0360..0xEC8B60`) and `FIT[5]` (`0xD90050`), **completely preserving the trailing `MPDT` structure** (`0xEC8B60`) plus `0x000406F1 rev 0x0B000036` (Broadwell-EP E5 v4), `0x000406F0`, `0x000306F0`, and `0x000306F1`.
 5. **Transplanted Native Resizable BAR `PciBus` Engine (Single-Switch Linked to `大于 4G 地址解码`, No `ReBarState.exe`)**
-   - Transplanted the official native ReBAR `PciBus` (`3C1DE39F`) module from the hardware-verified [`Huananzhi-X99-TF-V3.0-ReBAR-Native/`](../Huananzhi-X99-TF-V3.0-ReBAR-Native/README.md) in this repository and performed binary offset relocation for this board's `Setup (0x4F)` / `IntelSetup (0x17CA)` layout;
+   - Transplanted the official native ReBAR `PciBus` (`3C1DE39F`) module from the hardware-verified [`Huananzhi-X99-TF-V3.0/`](../Huananzhi-X99-TF-V3.0/README.md) in this repository and performed binary offset relocation for this board's `Setup (0x4F)` / `IntelSetup (0x17CA)` layout;
    - Bound `Re-Size BAR Support` directly to **`大于 4G 地址解码` (`Setup[0x17]`)**, enabling `Above 4G Decoding` and disabling `CSM Support` by default so native Resizable BAR activates automatically at boot.
 6. **Hidden Overclocking & Memory Timings Menus Fully Unlocked**
    - Unlocked hidden submenus: `OverClocking Feature`, `Page Policy`, `Memory Training`, and `XE Ratio Limit`.

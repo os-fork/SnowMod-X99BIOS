@@ -3,7 +3,7 @@
 > **Supported Board**: Angxun X99-2D3 V1.02 (16 MB SPI Flash) ｜ **Verification Status**: ⚠️ Not yet hardware-tested  
 > **Quick Entry**: [📥 Download One-Click Flash Kit](https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-2D3-V1.02/X99-2D3-flash-kit.zip) ｜ [中文说明](README.md)
 
-Deeply customized from Angxun's latest official **X99-2D3 V1.02** BIOS [`bak/X92D3006.bin`](bak/X92D3006.bin) (`2026-07-08`) following the [X99-TF V3R Mod](../Huananzhi-X99-TF-V3.0-ReBAR-Native/README.md) architecture. Completely preserves the factory IFD/ME, hardware configuration, boot LOGO, and TPM 1.2/2.0 stack, delivering an out-of-the-box localized UI, all-core turbo unlock, independent IA/CLR/SA 3-rail undervolting, dual-socket `2D3MpAll` companion sync, and native ReBAR for the **dual-socket X99-2D3** (C612 / `SPS 3.1.3.72` / 8× DDR3).
+Deeply customized from Angxun's latest official **X99-2D3 V1.02** BIOS [`bak/X92D3006.bin`](bak/X92D3006.bin) (`2026-07-08`) following the [X99-TF V3.0 Mod](../Huananzhi-X99-TF-V3.0/README.md) architecture. Completely preserves the factory IFD/ME, hardware configuration, boot LOGO, and TPM 1.2/2.0 stack, delivering an out-of-the-box localized UI, all-core turbo unlock, independent IA/CLR/SA 3-rail undervolting, dual-socket `2D3MpAll` companion sync, and native ReBAR for the **dual-socket X99-2D3** (C612 / `SPS 3.1.3.72` / 8× DDR3).
 
 > **Relation to `Angxun-X99-2D3-V1.0`**: This directory is the **latest clean factory release** (`$FID = X92D3006`, `2026-07-08`); [`Angxun-X99-2D3-V1.0`](../Angxun-X99-2D3-V1.0/README_EN.md) is the earlier revision (`$FID = X92D3002`, `2025-05-06`) of the same dual-socket X99-2D3 motherboard. Both share the exact same first 8 MB IFD/ME region, but please still match your PCB silkscreen / stock `$FID` before flashing.
 
@@ -91,7 +91,7 @@ Deeply customized from Angxun's latest official **X99-2D3 V1.02** BIOS [`bak/X92
 <details>
 <summary>⚙️ Click to expand: Low-Level Architecture & Modding Details</summary>
 
-Deeply customized from Angxun's latest official **X99-2D3 V1.02** BIOS `X92D3006.bin` (`X99-2D3V1.02_TPM_006_LOW_SCORE_2026-7-8`, `$FID = X92D3006`, SMBIOS `INTEL / X99-2D3 / V1.02 / MB-202607082026`, build date `07/08/2026`, source: <http://angxunmb.com/web/userfiles/download/X99-2D3V1.02_TPM_006_LOW_SCORE_2026-7-8.rar>) following the [X99-TF V3R Mod](../Huananzhi-X99-TF-V3.0-ReBAR-Native/README.md) architecture, completely preserving factory IFD/ME, SMBIOS/DMI, boot LOGO, TPM 1.2/2.0 stack, and native `PciBus` Resizable BAR.
+Deeply customized from Angxun's latest official **X99-2D3 V1.02** BIOS `X92D3006.bin` (`X99-2D3V1.02_TPM_006_LOW_SCORE_2026-7-8`, `$FID = X92D3006`, SMBIOS `INTEL / X99-2D3 / V1.02 / MB-202607082026`, build date `07/08/2026`, source: <http://angxunmb.com/web/userfiles/download/X99-2D3V1.02_TPM_006_LOW_SCORE_2026-7-8.rar>) following the [X99-TF V3.0 Mod](../Huananzhi-X99-TF-V3.0/README.md) architecture, completely preserving factory IFD/ME, SMBIOS/DMI, boot LOGO, TPM 1.2/2.0 stack, and native `PciBus` Resizable BAR.
 
 1. **Factory Base + Full Hardware Config & DMI/IFD/ME Preservation**:
    - The first 8 MB (Flash Descriptor / IFD + Intel ME) of `2D3ZH.ROM` is byte-for-byte identical to the official `X92D3006.bin`;

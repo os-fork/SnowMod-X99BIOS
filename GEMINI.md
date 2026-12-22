@@ -9,8 +9,8 @@
 
 # 本机基准参考 BIOS
 
-`g:\DOWNS\X99-BIOS\repo\Huananzhi-X99-TF-V3.0-ReBAR-Native` 是**本机实机在用的 BIOS**（含 `TFZH_V3R.ROM` / `TFZH_V3R_8M.bin` 等完整调试与实测产物），本机调试与验证最为方便。
-在分析、移植、排查或对比其他主板固件时，**优先以 `Huananzhi-X99-TF-V3.0-ReBAR-Native` 作为首选参照基线进行对比**。
+`g:\DOWNS\X99-BIOS\repo\Huananzhi-X99-TF-V3.0` 是**本机实机在用的 BIOS**（含 `TFZH_V30.ROM` / `TFZH_V30_8M.bin` 等完整调试与实测产物），本机调试与验证最为方便。
+在分析、移植、排查或对比其他主板固件时，**优先以 `Huananzhi-X99-TF-V3.0` 作为首选参照基线进行对比**。
 
 # README 主板一览表格规范
 

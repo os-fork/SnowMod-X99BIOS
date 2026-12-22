@@ -80,7 +80,7 @@ Write-Host $Sep -ForegroundColor Cyan
 $BoardPrecheck = @{
     Board                = 'Huananzhi-X99-F8-V5.0'
     Fid                  = 'G3X99916'
-    SharedFidSiblings    = @('Huananzhi-X99-T8-V2.0', 'Huananzhi-X99-TF-V3.0-ReBAR-Native')
+    SharedFidSiblings    = @('Huananzhi-X99-T8-V2.0', 'Huananzhi-X99-TF-V3.0')
     ExpectedMemory       = 'DDR4'
     ExpectedSockets      = 1
     ExpectedProductRegex = 'X99-F8'

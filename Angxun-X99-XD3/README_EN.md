@@ -3,7 +3,7 @@
 > **Supported Board**: Angxun X99-XD3 V2.11 (16 MB SPI Flash) ｜ **Verification Status**: ✅ Community-tested  
 > **Quick Entry**: [📥 Download One-Click Flash Kit](https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-XD3-V2.11/X99-XD3-flash-kit.zip) ｜ [中文说明](README.md)
 
-Deeply customized from the already-localized **X99-XD3** BIOS base [`bak/X9XD3003_ZH_16M.bin`](bak/X9XD3003_ZH_16M.bin) (`V2.11 / MB-202605072026`) following the [X99-TF V3R Mod](../Huananzhi-X99-TF-V3.0-ReBAR-Native/README.md) architecture. Completely preserves the base localization, bitmap font, boot LOGO, and factory IFD/ME, while adding PowerCut power-limit spoofing, full-dynamic turbo unlock, independent IA/CLR undervolting, and native ReBAR.
+Deeply customized from the already-localized **X99-XD3** BIOS base [`bak/X9XD3003_ZH_16M.bin`](bak/X9XD3003_ZH_16M.bin) (`V2.11 / MB-202605072026`) following the [X99-TF V3.0 Mod](../Huananzhi-X99-TF-V3.0/README.md) architecture. Completely preserves the base localization, bitmap font, boot LOGO, and factory IFD/ME, while adding PowerCut power-limit spoofing, full-dynamic turbo unlock, independent IA/CLR undervolting, and native ReBAR.
 
 ---
 
@@ -93,7 +93,7 @@ Deeply customized from the already-localized **X99-XD3** BIOS base [`bak/X9XD300
 <details>
 <summary>⚙️ Click to expand: Low-Level Architecture & Modding Details</summary>
 
-Deeply customized from the already-localized **X99-XD3** BIOS base `X9XD3003_ZH_16M.bin` (`$FID = X9XD3003`, SMBIOS `INTEL / X99-XD3 / V2.11 / MB-202605072026`) following the [X99-TF V3R Mod](../Huananzhi-X99-TF-V3.0-ReBAR-Native/README.md) architecture, completely preserving the base localized UI, bitmap font, boot LOGO, factory IFD/ME, and SMBIOS/DMI info.
+Deeply customized from the already-localized **X99-XD3** BIOS base `X9XD3003_ZH_16M.bin` (`$FID = X9XD3003`, SMBIOS `INTEL / X99-XD3 / V2.11 / MB-202605072026`) following the [X99-TF V3.0 Mod](../Huananzhi-X99-TF-V3.0/README.md) architecture, completely preserving the base localized UI, bitmap font, boot LOGO, factory IFD/ME, and SMBIOS/DMI info.
 
 1. **Factory Base + Full Localization & DMI/IFD/ME Preservation**:
    - The first 8 MB (Flash Descriptor / IFD + Intel ME) of `XD3ZH.ROM` is byte-for-byte identical to the base `X9XD3003_ZH_16M.bin`;

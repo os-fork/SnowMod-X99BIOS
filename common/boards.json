@@ -5,7 +5,7 @@
     "G3X99916": [
       "Huananzhi-X99-F8-V5.0",
       "Huananzhi-X99-T8-V2.0",
-      "Huananzhi-X99-TF-V3.0-ReBAR-Native"
+      "Huananzhi-X99-TF-V3.0"
     ],
     "HN368001": [
       "Huananzhi-X99-T8-V6.0",
@@ -4471,7 +4471,7 @@
         "fid": "G3X99916",
         "shared_fid_siblings": [
           "Huananzhi-X99-T8-V2.0",
-          "Huananzhi-X99-TF-V3.0-ReBAR-Native"
+          "Huananzhi-X99-TF-V3.0"
         ],
         "expected_memory": "DDR4",
         "expected_sockets": 1,
@@ -5178,7 +5178,7 @@
         "fid": "G3X99916",
         "shared_fid_siblings": [
           "Huananzhi-X99-F8-V5.0",
-          "Huananzhi-X99-TF-V3.0-ReBAR-Native"
+          "Huananzhi-X99-TF-V3.0"
         ],
         "expected_memory": "DDR3",
         "expected_sockets": 1,
@@ -5790,29 +5790,29 @@
       }
     },
     {
-      "board": "Huananzhi-X99-TF-V3.0-ReBAR-Native",
+      "board": "Huananzhi-X99-TF-V3.0",
       "status": "verified",
       "fid": "G3X99916",
       "bak_file": "bak/TFV30JX.bin",
       "bak_size": 16777216,
       "images": {
-        "primary_8m": "TFZH_V3R_8M.bin",
-        "def_8m": "TFZH_V3R_DEF_8M.bin",
+        "primary_8m": "TFZH_V30_8M.bin",
+        "def_8m": "TFZH_V30_DEF_8M.bin",
         "all_8m": [
           "BACKUP_INITIAL_BIOS_8M.BIN",
-          "TFZH_V3R_8M.bin",
-          "TFZH_V3R_DEF_8M.bin"
+          "TFZH_V30_8M.bin",
+          "TFZH_V30_DEF_8M.bin"
         ],
         "all_rom": [
-          "TFZH_V3R.ROM",
-          "TFZH_V3R_DEF.ROM"
+          "TFZH_V30.ROM",
+          "TFZH_V30_DEF.ROM"
         ]
       },
-      "flash_script_prefix": "V3R",
+      "flash_script_prefix": "V30",
       "sockets": 1,
       "a134": {
         "primary_gen": "v5-C",
-        "diag_tag": "TFV3RA134Dg",
+        "diag_tag": "TFV30A134Dg",
         "has_opt_v5": false,
         "intel_setup_size": "0x17CB",
         "intel_setup_offsets": {
@@ -5898,11 +5898,11 @@
       },
       "brand": {
         "brand_vendor": "SnowMod-X99BIOS (AMI)",
-        "brand_tag": "SnowMod-TF-V3R-v5.1",
-        "brand_bios_date": "12/12/2026",
+        "brand_tag": "SnowMod-TF-V30-v5.4",
+        "brand_bios_date": "12/22/2026",
         "brand_sys_product": "X99-TF (SnowMod-X99BIOS)",
-        "brand_bb_version": "V3.0 / SnowMod-V3R-v5.1",
-        "brand_oem_string": "SnowMod-X99BIOS | Build: SnowMod-TF-V3R-v5.1 | https://github.com/snow930/SnowMod-X99BIOS"
+        "brand_bb_version": "V3.0 / SnowMod-V30-v5.4",
+        "brand_oem_string": "SnowMod-X99BIOS | Build: SnowMod-TF-V30-v5.4 | https://github.com/snow930/SnowMod-X99BIOS"
       },
       "flash_precheck": {
         "fid": "G3X99916",
@@ -5912,7 +5912,7 @@
         ],
         "expected_memory": "ANY",
         "expected_sockets": 1,
-        "expected_product_regex": "X99-TF|TF-V3R",
+        "expected_product_regex": "X99-TF|TF-V30|TF-V3R",
         "danger_product_regex": "X99-F8|X99-T8",
         "danger_version_regex": "V6\\.?0|TF-?V60|HN368001",
         "danger_bios_date": "2026-04-17",

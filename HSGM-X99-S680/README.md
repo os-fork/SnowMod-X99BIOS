@@ -3,7 +3,7 @@
 > **适用主板**：HSGM X99-S680（单路 LGA2011-3 DDR3，非 C612 8 系桌面拆机桥 `ME 9.1.37.1002`，16MB SPI 芯片，`$FID = FLX99011`，`2022-05-07`，`NCT5532D`）｜**验证状态**：⚠️ 暂未实机测试（欢迎刷入实测打卡反馈！）  
 > **快速入口**：[📦 下载一键刷写套件](https://github.com/snow930/SnowMod-X99BIOS/releases/download/HSS680/HSGM-X99-S680-flash-kit.zip) ｜ [English Version](README_EN.md)
 
-基于 GitHub Discussion #56 上传包 `x99s680.zip` 内原厂底包 [`bak/x99s680.rom`](bak/x99s680.rom)（`$FID = FLX99011`，`2022-05-07`，16MB）深度定制，完整保留原厂前 8MB IFD/ME（`ME 9.1.37.1002`）、原厂图形开机 Logo、硬件驱动与原厂板卡型号。追求**免外挂工具、开箱即用**：刷入后即可在 BIOS 的中英对照与批注菜单中直接调节 IA/CLR/SA 三路独立负压与全核鸡血，并通过移植自 `Huananzhi-X99-TF-V3.0-ReBAR-Native` 的原生 `PciBus` ReBAR 引擎支持 Resizable BAR，配合 `A134S3Pei` 实现 S3 休眠唤醒全状态恢复。
+基于 GitHub Discussion #56 上传包 `x99s680.zip` 内原厂底包 [`bak/x99s680.rom`](bak/x99s680.rom)（`$FID = FLX99011`，`2022-05-07`，16MB）深度定制，完整保留原厂前 8MB IFD/ME（`ME 9.1.37.1002`）、原厂图形开机 Logo、硬件驱动与原厂板卡型号。追求**免外挂工具、开箱即用**：刷入后即可在 BIOS 的中英对照与批注菜单中直接调节 IA/CLR/SA 三路独立负压与全核鸡血，并通过移植自 `Huananzhi-X99-TF-V3.0` 的原生 `PciBus` ReBAR 引擎支持 Resizable BAR，配合 `A134S3Pei` 实现 S3 休眠唤醒全状态恢复。
 
 ---
 
@@ -11,7 +11,7 @@
 
 * **专为玩家重构的中英对照与批注菜单**：左栏精简专业中文，右栏帮助首行置顶 `[Original English Name]` 英文原名对照，关键项补充 `[本固件]` 实效批注；内置 `SimSun 16px` 点阵字库（`891` 字形：`103` 窄字形 + `788` 宽字形），全固件 `missing_glyphs=0`、格式符 100% 保留、脏误译黑名单 0 命中。
 * **E5 v3 全核鸡血 + IA/CLR/SA 独立降压 + S3 休眠恢复 (`SnowMod v5.1`)**：免外挂 EFI 驱动，内置 `A134C001` v5.1 引擎（诊断变量 `Sm17CBA134D`，针对本板 `IntelSetup` 总长 `0x17CB` 适配）以及 32 位 XIP `A134S3Pei` S3 唤醒恢复驱动，直接在 BIOS 中调节核心（IA）、缓存（CLR）、非核心/系统代理（SA）负压（`5–110 mV`）与功耗墙/倍频，默认 `0 mV` 零风险起步；插 E5 v4 也可直插使用。
-* **移植原生 ReBAR 开箱即用（免工具）**：移植 `Huananzhi-X99-TF-V3.0-ReBAR-Native` 的原生 ReBAR `PciBus` 引擎（重定位 `Setup=0x72`，绑定至 `Above 4G Decoding @ Setup[0x3A]`），甜点版默认开启 `大于 4G 地址解码` 与 `Resizable BAR 支持` 并关闭 `CSM`，清 CMOS 后直接生效，**不需要再运行 `ReBarState.exe`**。
+* **移植原生 ReBAR 开箱即用（免工具）**：移植 `Huananzhi-X99-TF-V3.0` 的原生 ReBAR `PciBus` 引擎（重定位 `Setup=0x72`，绑定至 `Above 4G Decoding @ Setup[0x3A]`），甜点版默认开启 `大于 4G 地址解码` 与 `Resizable BAR 支持` 并关闭 `CSM`，清 CMOS 后直接生效，**不需要再运行 `ReBarState.exe`**。
 * **隐藏菜单解锁 + NVRAM 清理 + 开箱稳定性优化**：解锁隐藏超频/内存菜单；本板 `0x0081` 内存时序与电压手动调节原厂已原生开放，无需额外插入 15 字节 `EFI_IFR_REF`；甜点版默认开启 `ACPI Sleep State = S3`；实机提取遗留的脏 NVRAM 已清理为单一有效 `StdDefaults`（`FV[0]` 重建，`FV[1]` 清空为 `0xFF`）。
 * **配套 Win10/11 防蓝屏微码开关**：附带微软签名级微码旁路脚本 `WIN10_11_MCUPDATE_TOGGLE.bat`，完美适配 Win10/11。
 
@@ -110,7 +110,7 @@ A：
 5. **微码组合（支持 E5 v3 鸡血与 E5 v4 直插）**
    * 固件内微码：`0x0406F1 (rev=0xB000040)`、`0x0406F0 (rev=0x14)`、`0x0306F1 (rev=0x14)`。
 6. **移植原生 `PciBus` Resizable BAR 开箱启用（路径 A）**
-   * 移植 `Huananzhi-X99-TF-V3.0-ReBAR-Native` 的原生 ReBAR `PciBus` 引擎，重定位 `Setup=0x72`（`pcie_shift = 28`），绑定至 `Above 4G Decoding @ Setup[0x3A]`，并同步策略表 `policy_map`（`14→14`、`49→77`、`64→92`、`30→58`、`32→58`、`31→59`）；
+   * 移植 `Huananzhi-X99-TF-V3.0` 的原生 ReBAR `PciBus` 引擎，重定位 `Setup=0x72`（`pcie_shift = 28`），绑定至 `Above 4G Decoding @ Setup[0x3A]`，并同步策略表 `policy_map`（`14→14`、`49→77`、`64→92`、`30→58`、`32→58`、`31→59`）；
    * 默认存储同步将 `Above 4G Decoding`、`Resizable BAR 支持` 设为启用并关闭 `CSM`，清 CMOS 后无需 `ReBarState.exe`。
 7. **默认存储同步 + `_DEF` 原版默认伴随版**
    * 甜点版默认：`Above 4G Decoding = Enabled`、`Resizable BAR 支持 = Enabled`、`CSM Support = Disabled`、`ACPI Sleep State = S3`；

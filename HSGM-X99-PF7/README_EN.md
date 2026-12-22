@@ -83,7 +83,7 @@ Deeply customized from the already-localized HSGM X99-PF7 firmware [`bak/火神�
 <details>
 <summary>⚙️ Click to expand: Low-Level Architecture & Modding Details</summary>
 
-Deeply customized from the already-localized firmware `火神革命X99_PF7_ZH_16M.rom` (SMBIOS ID `HSGM`, AMI Aptio V `5.11`, `$FID = G3X99911`, build date `06/28/2021`) following the [X99-TF V3R Mod](../Huananzhi-X99-TF-V3.0-ReBAR-Native/README.md) architecture.
+Deeply customized from the already-localized firmware `火神革命X99_PF7_ZH_16M.rom` (SMBIOS ID `HSGM`, AMI Aptio V `5.11`, `$FID = G3X99911`, build date `06/28/2021`) following the [X99-TF V3.0 Mod](../Huananzhi-X99-TF-V3.0/README.md) architecture.
 
 1. **Zero Changes to Factory Hardware Regions + Full Preservation of Base Chinese UI & Bitmap Font**:
    - The first 8 MB (`0x00000000–0x007FFFFF`, Flash Descriptor / IFD + Intel ME) of `PF7ZH.ROM` is byte-for-byte identical to the base `火神革命X99_PF7_ZH_16M.rom`;
