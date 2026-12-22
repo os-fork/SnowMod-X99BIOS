@@ -8,6 +8,14 @@ Because each motherboard's one-click flash kit (`*-flash-kit.zip`) is updated in
 
 ## 2026-12-22
 
+### ✅ Community Verification: `Huananzhi-X99-TF-V7.0` Promoted to `Community-tested` & Boot Logo Fix
+
+* **HUANANZHI `Huananzhi-X99-TF-V7.0` verified on real hardware** (thanks to lcz.me user [Pitt](https://lcz.me/topic/3799/16) in [分享一个B站挺火的X99-TF 定制BIOS](https://lcz.me/topic/3799/16) for real-hardware testing and helping troubleshoot and verify the boot logo issue).
+* **Boot logo fix (commit `3a126c6`)**:
+  * Removed the nested `05CA020B` stock logo on `Huananzhi-X99-TF-V7.0` to resolve custom boot logo display issues.
+  * Audited and replaced stock static logos across **21 boards** repo-wide (added `tools/inject_static_logo.py`).
+* **Re-flash advice**: This docs update only syncs the community verification status; existing users only need to re-flash if they want the updated boot logo display.
+
 ### ✅ Community Verification: `HSGM-X99-YF3` Promoted to `Community-tested` & Repo-Wide Microcode Bypass Advisory Update
 
 * **HSGM `HSGM-X99-YF3` verified on real hardware** (thanks to QQ group member **小手不要抖**):

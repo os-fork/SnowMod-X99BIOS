@@ -1849,7 +1849,7 @@
       "id": "Huananzhi-X99-TF-V7.0",
       "name": "Huananzhi-X99-TF-V7.0",
       "fid": "HN368206",
-      "status": "untested",
+      "status": "community",
       "sockets": 1,
       "expectedMemory": "ANY",
       "expectedProductRegex": "X99-TF|HN368",

@@ -57,6 +57,7 @@
 
 > 以下仅保留最近更新（2026-12-21 ~ 2026-12-22），完整历史见 [CHANGELOG.md](CHANGELOG.md)。
 
+* **2026-12-22（社区实测同步：华南金牌 X99-TF V7.0 & 开机 Logo 修复）**：[华南金牌 X99-TF V7.0](Huananzhi-X99-TF-V7.0/README.md) 晋级 `✅ 社区已实测`（感谢抡锤者论坛网友 [Pitt](https://lcz.me/topic/3799/16) 上机实测并协助排查验证开机 Logo 问题）。配合提交 `3a126c6` 移除 `TF-V7.0` 嵌套 `05CA020B` 原厂 Logo，并同步替换全仓 21 块主板的原厂静态 Logo；仅希望同步更新开机 Logo 显示的玩家可按需重刷。
 * **2026-12-22（社区实测同步：火神革命 X99-YF3 & 全仓微码旁路建议调整）**：[火神革命 X99-YF3](HSGM-X99-YF3/README.md) 晋级 `✅ 社区已实测`（感谢 QQ 群友 **小手不要抖** 实机验证：`E5-2696 v3` 12 核 24 线程全核 `3.7 GHz` 稳定鸡血、`1N` 命令时序生效，并对比新旧 BIOS 实测发现开启 `WIN10_11_MCUPDATE_TOGGLE.bat` 微码旁路会使内存延迟由约 `71–71.9 ns` 升至 `83 ns`）。据此同步将全仓文档、脚本与诊断工具建议统一调整为：**刷入后先观察鸡血是否已生效，已生效则无需运行微码开关；仅未生效时再运行旁路**。本次不涉及 BIOS 镜像改动，已刷机用户无需重刷。
 * **2026-12-22（全仓隐藏菜单彻底清零 + 7 块主板升级 `v5.4`）**：全仓复扫 91 块主板，定位并修复 20 块主板的遗留锁定菜单（`0x03F0` / `0x007D` / `0x007E` / `0x0381`）或缺失的 `Form 0x0081` 内存时序电压入口；同步将其中 7 块未升级主板升级至 `SnowMod-X99BIOS v5.4`（`A134C001 v5.4` + `A134S3Pei v5.4` + `SnowModBrandDxe v5.4`），全仓复扫 0 锁定、0 缺失。
 * **2026-12-22（华南金牌 `X99-TF V3.0` 升级 `v5.4` 并统一命名）**：将本机基线主板由 `V3R`（`Huananzhi-X99-TF-V3.0-ReBAR-Native`）统一命名为 [`Huananzhi-X99-TF-V3.0`](Huananzhi-X99-TF-V3.0/README.md)（`TFZH_V30.ROM` / `TFZH_V30_8M.bin`），并升级至 `SnowMod-X99BIOS v5.4`（支持 XE OC 放行、`MSR 0x601` 电流直控、解除 `-110 mV` 人为负压上限，完整保留原生 ReBAR）。
@@ -258,7 +259,7 @@
     <tr>
       <td><a href="Huananzhi-X99-TF-V7.0/README.md"><strong>X99-TF V7.0</strong>（<code>HN368206</code> · 2026-09-11）</a></td>
       <td>原生（免工具）</td>
-      <td>⚠️ 未实机测试</td>
+      <td>✅ 社区已实测</td>
       <td><a href="https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-TF-V7.0/Huananzhi-X99-TF-V7.0-flash-kit.zip">刷写套件</a></td>
       <td><a href="https://github.com/snow930/SnowMod-X99BIOS/discussions">打卡反馈</a></td>
     </tr>

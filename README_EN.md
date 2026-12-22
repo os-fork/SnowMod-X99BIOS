@@ -57,6 +57,7 @@
 
 > Only the most recent updates (2026-12-21 ~ 2026-12-22) are shown below; see [CHANGELOG_EN.md](CHANGELOG_EN.md) for the full history.
 
+* **2026-12-22 (Community Check-in: HUANANZHI X99-TF V7.0 & Boot Logo Fix)**: [HUANANZHI X99-TF V7.0](Huananzhi-X99-TF-V7.0/README_EN.md) promoted to `✅ Community-tested` (thanks to lcz.me user [Pitt](https://lcz.me/topic/3799/16) for real-hardware testing and helping troubleshoot/verify the boot logo issue). Accompanied by commit `3a126c6`, which removed the nested `05CA020B` stock logo on `TF-V7.0` and replaced stock static logos across 21 boards; re-flashing is optional for users who want the updated boot logo display.
 * **2026-12-22 (Community Check-in: HSGM X99-YF3 & Repo-Wide Microcode Bypass Advisory Update)**: [HSGM X99-YF3](HSGM-X99-YF3/README_EN.md) promoted to `✅ Community-tested` (thanks to QQ group member **小手不要抖**: verified `E5-2696 v3` 12C/24T all-core `3.7 GHz` turbo unlock, `1N` Command Timing working, and confirmed across old and new BIOSes that enabling `WIN10_11_MCUPDATE_TOGGLE.bat` increases memory latency from ~`71–71.9 ns` to `83 ns`). Accordingly, all docs, scripts, and diagnostics across the repo now recommend: **check whether all-core turbo is already active first; skip the microcode toggle if it works, and run it only if turbo fails to activate**. Documentation/script update only — no BIOS image changes, existing users do not need to re-flash.
 * **2026-12-22 (Eliminated All Hidden BIOS Menus Across the Repo + 7 Boards Upgraded to `v5.4`)**: A full 91-board re-scan identified and fixed remaining locked menus (`0x03F0` / `0x007D` / `0x007E` / `0x0381`) or missing `Form 0x0081` memory timings/voltage entries on 20 boards, and upgraded the 7 non-v5.4 boards to `SnowMod-X99BIOS v5.4` (`A134C001 v5.4` + `A134S3Pei v5.4` + `SnowModBrandDxe v5.4`). Repo-wide re-scan confirmed 0 locked and 0 missing.
 * **2026-12-22 (HUANANZHI `X99-TF V3.0` Upgraded to `v5.4` & Naming Unified)**: Unified the hardware-verified baseline board from `V3R` (`Huananzhi-X99-TF-V3.0-ReBAR-Native`) to [`Huananzhi-X99-TF-V3.0`](Huananzhi-X99-TF-V3.0/README_EN.md) (`TFZH_V30.ROM` / `TFZH_V30_8M.bin`), and upgraded to `SnowMod-X99BIOS v5.4` (XE OC bypass, direct `MSR 0x601` current limit control, `-110 mV` undervolt cap removed, native ReBAR preserved).
@@ -258,7 +259,7 @@ All version labels in this repository (`V3.0` / `V3R` / …) refer to **this rep
     <tr>
       <td><a href="Huananzhi-X99-TF-V7.0/README_EN.md"><strong>X99-TF V7.0</strong> (<code>HN368206</code> · 2026-09-11)</a></td>
       <td>Native (no tool)</td>
-      <td>⚠️ Untested</td>
+      <td>✅ Community-tested</td>
       <td><a href="https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-TF-V7.0/Huananzhi-X99-TF-V7.0-flash-kit.zip">Flash Kit</a></td>
       <td><a href="https://github.com/snow930/SnowMod-X99BIOS/discussions">Check-in</a></td>
     </tr>

@@ -6087,7 +6087,7 @@
     },
     {
       "board": "Huananzhi-X99-TF-V7.0",
-      "status": "untested",
+      "status": "community",
       "fid": "HN368206",
       "bak_file": "bak/99tfv70.bin",
       "bak_size": 16777216,

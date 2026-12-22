@@ -2,9 +2,10 @@
 
 > **快速入口**：[📦 下载一键刷写套件](https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-TF-V7.0/Huananzhi-X99-TF-V7.0-flash-kit.zip)
 
+> [!NOTE]
+> **✅ 社区已实测**：本固件已由抡锤者论坛网友 [Pitt](https://lcz.me/topic/3799/16) 上机实测通过并协助验证开机 Logo 修复（静态结构、字库与 `UEFIExtract` 0 告警校验均已通过）；刷前仍请先备份原机 BIOS。
+
 > [!WARNING]
-> **⚠️ 未实机测试**：本固件已通过全部静态结构与校验检查（`x99_rom_inspect verify`、`x99_bios_localize verify`、`audit-ffs`、`UEFIExtract` 0 告警），刷前请先备份原机 BIOS。
->
 > **适用范围红线**：请核对 PCB 丝印为华南金牌 X99-TF V7.0（$FID=HN368206，2026-09-11，8系桥 / ME 9.1.40.1000，16MB SPI）；严禁与同 FID 的 X99-T8 V7.0 或旧版 TF V1.0/V3.0/V6.0 混刷！
 
 ## 原厂底包基线
