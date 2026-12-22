@@ -1,7 +1,7 @@
 @echo off
 setlocal
 set "FLASH_BAT=%~f0"
-title HSGM X99-PF4 - Flash Modded BIOS Region 8MB
+title Koenao X99 (KLX99115) - Flash Modded BIOS Region 8MB
 fltmc >nul 2>&1
 if errorlevel 1 (
     powershell -NoProfile -Command "Start-Process -FilePath $env:FLASH_BAT -Verb RunAs"
@@ -30,31 +30,31 @@ function Wait-KeyExit {
 }
 
 $BannerLines = @(
-    '精粤 HSGM X99-PF4 (X9PF4001) - 刷写魔改 8MB BIOS 区（推荐）'
-    'HSGM X99-PF4 (X9PF4001) - Flash Modded BIOS Region 8MB'
-    '镜像 Image: PF4ZH_8M.bin / PF4ZH_DEF_8M.bin  保留原厂 IFD 与 ME'
+    '科脑系 X99 (KLX99115) - 刷写魔改 8MB BIOS 区（推荐）'
+    'Koenao X99 (KLX99115) - Flash Modded BIOS Region 8MB'
+    '镜像 Image: KL115ZH_8M.bin / KL115ZH_DEF_8M.bin  保留原厂 IFD 与 ME'
 )
 $Variants = @(
-    @{ Key = '1'; Label = '[1] 甜点默认版 / Sweet-spot Defaults (PF4ZH_8M.bin)'; Desc = @('默认关闭 CSM、开启 Above 4G/ReBAR 及鸡血/C-State/ASPM 调优（现代 UEFI 显卡推荐）'); Img = 'PF4ZH_8M.bin' }
-    @{ Key = '2'; Label = '[2] 原版默认版 / Stock Defaults      (PF4ZH_DEF_8M.bin)'; Desc = @('保持原厂默认设置（老显卡/无 GOP 兼容防黑屏，保留全部魔改功能与菜单解锁）'); Img = 'PF4ZH_DEF_8M.bin' }
+    @{ Key = '1'; Label = '[1] 甜点默认版 / Sweet-spot Defaults (KL115ZH_8M.bin)'; Desc = @('默认关闭 CSM、开启 Above 4G/ReBAR 及鸡血/C-State/ASPM 调优（现代 UEFI 显卡推荐）'); Img = 'KL115ZH_8M.bin' }
+    @{ Key = '2'; Label = '[2] 原版默认版 / Stock Defaults      (KL115ZH_DEF_8M.bin)'; Desc = @('保持原厂默认设置（老显卡/无 GOP 兼容防黑屏，保留全部魔改功能与菜单解锁）'); Img = 'KL115ZH_DEF_8M.bin' }
 )
 $MenuPrompt = '请输入选项编号 [1/2] (其他键退出): '
 $NoticeLines = @(
     '[重要兼容性提示 / Compatibility Notice]'
-    '  1. 本固件基于精粤官网 HSGM X99-PF4 原厂底包 (X9PF4001, 2023-02-10) 定制'
-    '     Built for HSGM X99-PF4 (16MB SPI Flash).'
+    '  1. 本固件基于科脑系 X99 原厂底包 (KLX99115, 2024-12-03) 定制'
+    '     Built for Koenao-X99-KLX99115 (16MB SPI Flash).'
     '  2. 仅覆盖 8MB BIOS 区域，完全不动主板原厂 IFD 与 ME'
     '     Only overwrites 8MB BIOS region; keeps stock IFD and ME intact.'
     '  3. 刷写期间切勿断电或重启，建议接入稳定电源或 UPS'
     '     Do NOT power off or reboot during flashing. Use a UPS if possible.'
 )
-$AckPrompt = '确认主板为火神革命 X99-PF4 并继续? 输入 Y 确认，其他键退出 [Y/N]: '
+$AckPrompt = '确认主板为科脑系 X99 (KLX99115) 并继续? 输入 Y 确认，其他键退出 [Y/N]: '
 $DoneLines = @(
     '刷写与回读校验全部完成'
     '请重启并清 CMOS，或在 BIOS 中按 F3 加载优化默认值再按 F4 保存'
-    '本版采用同源移植重定位 F8D-V2.0 原生 PciBus Resizable BAR（Setup=0x7D, 绑定 Above 4G 偏移 0x48），清 CMOS 后无需运行 ReBarState.exe'
+    '本版保留原厂原生 PciBus Resizable BAR（Setup[0x1D] Above 4G / Setup[0x1E] Re-Size BAR），清 CMOS 后无需运行 ReBarState.exe'
 )
-$BackupFile = 'BACKUP_BIOS_PRE_PF4.BIN'
+$BackupFile = 'BACKUP_BIOS_PRE_KL115.BIN'
 $InitialBackupFile = 'BACKUP_INITIAL_BIOS_8M.BIN'
 $ExpectedSize = 8388608
 $VerifyTmp = 'VERIFY_TMP_8M.BIN'
