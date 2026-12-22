@@ -33,7 +33,7 @@ Deeply customized based on the official HUANANZHI **X99-F8D PLUS V1.3** stock BI
 
 1. Extract to a **short ASCII-only path** (e.g., `D:\F8DP\`), right-click **`FLASH_WINDOWS_F8DP_BIOS_ONLY.bat`** → **Run as administrator**, select **`1`** (or **`2`**), and confirm with **`Y`**. (Full 16 MB: `FLASH_WINDOWS_F8DP_FULL.bat`; DOS: `X_F8DP.bat`.)
 2. Power off and clear CMOS (or press `F3` → `F4` in BIOS), then tune **`Intel 平台设置 → 超频设置`** (`F8dpMpAll` automatically syncs to both CPUs). **`偏移符号` (`Offset Prefix`) MUST be `[-]`**.
-3. Windows 10/11 users running E5 v3 turbo unlock should run **`WIN10_11_MCUPDATE_TOGGLE.bat`** as Administrator and press **`Y`**.
+3. Check **CPU-Z / HWiNFO** first to see if all-core turbo is already active: **if it is already active, do NOT run this toggle** (enabling the bypass can add ~`11–12 ns` RAM latency). Only if turbo fails to activate, right-click [`WIN10_11_MCUPDATE_TOGGLE.bat`](WIN10_11_MCUPDATE_TOGGLE.bat) → **Run as administrator**, press **`Y`**, and reboot (run again and press **`R`** anytime to restore losslessly; **NEVER delete `System32\mcupdate_GenuineIntel.dll` manually**, or Win10/11 will enter an automatic repair BSOD loop). E5 v4 or Linux / ESXi users can skip this step.
 
 > [!CAUTION]
 > **⚡ v5.1 VRM & Power Delivery Safety Warning**: `v5.1` defaults `PL1 / PL2` to **`Auto`** (CPU factory fused TDP) and **`PL1 Tau` to `1 s`**. Raising PL1/PL2 wattage and extending `PL1 Tau` (e.g., `56 s`) increases heat rapidly — never stress weak or poorly cooled VRMs blindly.

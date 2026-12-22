@@ -861,7 +861,7 @@
       "id": "HSGM-X99-YF3",
       "name": "HSGM-X99-YF3",
       "fid": "G3X99911",
-      "status": "untested",
+      "status": "community",
       "sockets": 1,
       "expectedMemory": "ANY",
       "expectedProductRegex": "X99",

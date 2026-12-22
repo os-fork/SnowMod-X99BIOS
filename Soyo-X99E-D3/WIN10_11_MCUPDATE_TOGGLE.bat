@@ -62,11 +62,17 @@ $IsBypassed = ($IntelHash -eq $AmdHash)
 
 if (-not $IsBypassed) {
     Write-Host '[当前状态 / Current Status]' -ForegroundColor Cyan
-    Write-Host '  官方 Intel 微码生效中（会阻止 0x306F2 全核鸡血解锁）' -ForegroundColor Yellow
-    Write-Host '  STOCK INTEL MICROCODE ACTIVE - blocks Haswell-EP all-core turbo' -ForegroundColor Gray
+    Write-Host '  官方 Intel 微码生效中（部分系统会阻止 0x306F2 全核鸡血解锁）' -ForegroundColor Yellow
+    Write-Host '  STOCK INTEL MICROCODE ACTIVE - may block Haswell-EP all-core turbo' -ForegroundColor Gray
     Write-Host ''
-    Write-Host '按 Y 启用微码安全旁路（解锁全核鸡血），按其他键退出。' -ForegroundColor Yellow
-    Write-Host 'Press [Y] to ENABLE Safe Microcode Bypass, or any other key to exit.' -ForegroundColor DarkGray
+    Write-Host '  [建议] 请先用 CPU-Z / HWiNFO 确认全核鸡血是否已生效：' -ForegroundColor Cyan
+    Write-Host '         已生效则无需运行本开关（开启旁路可能导致内存延迟增加约 11~12 ns）；' -ForegroundColor Cyan
+    Write-Host '         仅当进系统后鸡血未生效时，再按 Y 启用微码旁路。' -ForegroundColor Cyan
+    Write-Host '  [Tip]  Check CPU-Z/HWiNFO first: if all-core turbo is already active, skip this' -ForegroundColor DarkCyan
+    Write-Host '         toggle (bypass may add ~11-12 ns RAM latency). Press [Y] ONLY if needed.' -ForegroundColor DarkCyan
+    Write-Host ''
+    Write-Host '仅在鸡血未生效时按 Y 启用微码安全旁路，按其他键退出。' -ForegroundColor Yellow
+    Write-Host 'Press [Y] ONLY if turbo is not active, or any other key to exit.' -ForegroundColor DarkGray
     Write-Host -NoNewline '请选择 / Select [Y/N]: ' -ForegroundColor Yellow
     $Choice = Read-Host
     if ("$Choice".Trim().ToUpperInvariant() -ne 'Y') {

@@ -323,7 +323,7 @@ if (Test-Path -LiteralPath $IntelDll) {
     if ($hAmd -and $hIntel -eq $hAmd) {
         Add-Line ('  mcupdate    : BYPASSED (已启用 AMD 签名占位旁路, orig backup=' + (Test-Path -LiteralPath $SysBak) + ')') 'Green'
     } else {
-        Add-Line ('  mcupdate    : STOCK ACTIVE (原版 Intel 微码加载器启用中; E5 v3 鸡血需运行 WIN10_11_MCUPDATE_TOGGLE.bat)') 'Yellow'
+        Add-Line ('  mcupdate    : STOCK ACTIVE (原版 Intel 微码加载器启用中; 若 E5 v3 鸡血已生效则无需旁路，仅未生效时运行 WIN10_11_MCUPDATE_TOGGLE.bat)') 'Yellow'
     }
 } else {
     Add-Line '  mcupdate    : MISSING (mcupdate_GenuineIntel.dll 不存在，Win10/11 存在修复循环风险!)' 'Red'

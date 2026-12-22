@@ -77,6 +77,65 @@ struct _pei_services_t {
     pei_get_boot_mode_fn GetBootMode; /* +0x28 */
 };
 
+#ifdef SNOWMOD_DYNAMIC_CFG
+#pragma pack(push, 1)
+typedef struct {
+    u8  magic[8];          /* "SNOWCFG1" */
+    u16 version;           /* 1 */
+    u16 struct_size;       /* 52 */
+    u16 intel_setup_size;  /* e.g. 0x17EC */
+    u16 off_oc_feature;
+    u16 off_core_max_ratio;
+    u16 off_core_volt_mv;
+    u16 off_core_volt_neg;
+    u16 off_pl1_en;
+    u16 off_pl1_val;
+    u16 off_pl1_time_win;
+    u16 off_pl2_en;
+    u16 off_pl2_val;
+    u16 off_clr_max_ratio;
+    u16 off_clr_volt_mv;
+    u16 off_clr_volt_neg;
+    u16 off_clr_min_ratio;
+    u16 off_sa_volt_mv;
+    u16 off_sa_volt_neg;
+    u16 off_svid_support;  /* 0xFFFF = skip */
+    u16 off_svid_volt_mv;  /* 0xFFFF = skip */
+    u16 off_pp0_cur_en;    /* 0xFFFF = skip */
+    u16 off_pp0_cur_lim;   /* 0xFFFF = skip */
+    u16 flags;             /* bit0: mp_enable_sa_csr */
+} snowmod_cfg_t;
+#pragma pack(pop)
+
+static const volatile snowmod_cfg_t gSnowCfg = {
+    { 'S','N','O','W','C','F','G','1' },
+    1U, (u16)sizeof(snowmod_cfg_t),
+    0x17ECU, 0x163FU, 0x1661U, 0x1665U, 0x1667U,
+    0x13D8U, 0x13D6U, 0x13D9U, 0x13DCU, 0x13DDU,
+    0x169CU, 0x16A0U, 0x16A2U, 0x17C8U,
+    0x16A5U, 0x16A7U, 0x16AEU, 0x16AFU,
+    0x162DU, 0x13D3U, 0x0001U
+};
+
+#define INTEL_SETUP_SIZE      ((u32)gSnowCfg.intel_setup_size)
+#define OFF_OC_FEATURE        ((u32)gSnowCfg.off_oc_feature)
+#define OFF_CORE_MAX_RATIO    ((u32)gSnowCfg.off_core_max_ratio)
+#define OFF_CORE_VOLT_MV      ((u32)gSnowCfg.off_core_volt_mv)
+#define OFF_CORE_VOLT_NEG     ((u32)gSnowCfg.off_core_volt_neg)
+#define OFF_PL1_EN            ((u32)gSnowCfg.off_pl1_en)
+#define OFF_PL1_VAL           ((u32)gSnowCfg.off_pl1_val)
+#define OFF_PL1_TIME_WIN      ((u32)gSnowCfg.off_pl1_time_win)
+#define OFF_PL2_EN            ((u32)gSnowCfg.off_pl2_en)
+#define OFF_PL2_VAL           ((u32)gSnowCfg.off_pl2_val)
+#define OFF_CLR_MAX_RATIO     ((u32)gSnowCfg.off_clr_max_ratio)
+#define OFF_CLR_VOLT_MV       ((u32)gSnowCfg.off_clr_volt_mv)
+#define OFF_CLR_VOLT_NEG      ((u32)gSnowCfg.off_clr_volt_neg)
+#define OFF_CLR_MIN_RATIO     ((u32)gSnowCfg.off_clr_min_ratio)
+#define OFF_SA_VOLT_MV        ((u32)gSnowCfg.off_sa_volt_mv)
+#define OFF_SA_VOLT_NEG       ((u32)gSnowCfg.off_sa_volt_neg)
+#define OFF_SVID_SUPPORT      ((u32)gSnowCfg.off_svid_support)
+#define OFF_SVID_VOLT_MV      ((u32)gSnowCfg.off_svid_volt_mv)
+#else
 #ifndef INTEL_SETUP_SIZE
 #define INTEL_SETUP_SIZE      0x17CBU
 #endif
@@ -131,6 +190,7 @@ struct _pei_services_t {
 #ifndef OFF_SVID_VOLT_MV
 #define OFF_SVID_VOLT_MV      (OFF_SVID_SUPPORT + 1U)
 #endif
+#endif /* SNOWMOD_DYNAMIC_CFG */
 
 #define DOMAIN_IA   0U
 #define DOMAIN_CLR  2U
@@ -233,6 +293,10 @@ static u32 EncodeVccinU2_10(u32 mv)
 
 static void ApplySvidConfig(const u8 *s)
 {
+#ifdef SNOWMOD_DYNAMIC_CFG
+    u32 cfgSize = INTEL_SETUP_SIZE;
+    if (OFF_SVID_SUPPORT >= cfgSize || OFF_SVID_VOLT_MV + 2U > cfgSize) return;
+#endif
     u8 svidSup = s[OFF_SVID_SUPPORT];
     u16 svidMv = Rd16(s + OFF_SVID_VOLT_MV);
     u32 data, lo, hi, i;
@@ -416,7 +480,11 @@ efi_status_t EFIAPI PeiEntry(void *FileHandle, const pei_services_t **PeiService
     u32 bootMode = 0U;
     pei_read_only_var2_ppi_t *var2 = 0;
     u32 size;
+#ifdef SNOWMOD_DYNAMIC_CFG
+    u8 setup[0x2000U];
+#else
     u8 setup[INTEL_SETUP_SIZE];
+#endif
     u16 varName[11];
     static const char tag[] = "IntelSetup";
     u32 msr194Lo, msr194Hi, ucLo, ucHi;
@@ -437,6 +505,9 @@ efi_status_t EFIAPI PeiEntry(void *FileHandle, const pei_services_t **PeiService
 
     for (i = 0U; i < 11U; i++) varName[i] = (u16)(u8)tag[i];
     size = INTEL_SETUP_SIZE;
+#ifdef SNOWMOD_DYNAMIC_CFG
+    if (size == 0U || size > sizeof(setup)) return EFI_SUCCESS;
+#endif
     if (var2->GetVariable(var2, varName, &gIntelSetupGuid, 0, &size, setup) != EFI_SUCCESS ||
         size != INTEL_SETUP_SIZE) {
         return EFI_SUCCESS;

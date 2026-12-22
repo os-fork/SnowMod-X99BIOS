@@ -8,6 +8,15 @@ Because each motherboard's one-click flash kit (`*-flash-kit.zip`) is updated in
 
 ## 2026-12-22
 
+### ✅ Community Verification: `HSGM-X99-YF3` Promoted to `Community-tested` & Repo-Wide Microcode Bypass Advisory Update
+
+* **HSGM `HSGM-X99-YF3` verified on real hardware** (thanks to QQ group member **小手不要抖**):
+  * Verified `E5-2696 v3` (12C/24T) hits stable all-core `3.7 GHz` turbo without enabling the Windows microcode bypass, and the `1N` Command Timing patch works as expected.
+  * Confirmed across both old and new BIOSes that enabling `WIN10_11_MCUPDATE_TOGGLE.bat` increases memory latency from ~**`71–71.9 ns`** to **`83 ns`** (+~`11–12 ns`).
+* **Repo-wide docs, scripts, and diagnostic advisory updated**:
+  * Updated root `README.md` / `README_EN.md`, board `README.md` / `README_EN.md` files, all 91 `WIN10_11_MCUPDATE_TOGGLE.bat` scripts, and `tools/SNOWMOD_DIAG.bat` to recommend: **check CPU-Z / HWiNFO first — skip the microcode toggle if all-core turbo is already active; run it only if turbo fails to activate**.
+  * Verification status, documentation, and helper script prompt update only — no BIOS image changes, existing users do not need to re-flash.
+
 ### 🔧 Eliminated All Hidden BIOS Menus Across the Repo (20 Boards: Unlocked `0x03F0`/`0x007D`/`0x007E`/`0x0381` & Restored `0x0081`) + 7 Boards Upgraded to `SnowMod-X99BIOS v5.4`
 
 * **Root cause**: User feedback reported hidden overclocking menus on `Jingyue-X99M-G-D4-ARGB-V2.3`. A full 91-board scan (all variants) identified **20 boards** with remaining locked menus or missing `Form 0x0081` entries:

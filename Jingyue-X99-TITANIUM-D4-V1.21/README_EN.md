@@ -30,7 +30,7 @@ Deeply customized from the official JGINYUE **X99 TITANIUM D4 ATX V1.21** stock 
 
 1. Extract to a **short ASCII path** (`D:\TID4\`), run **`FLASH_WINDOWS_TID4_BIOS_ONLY.bat`** as Administrator, choose **`1`** (or **`2`**), confirm with **`Y`**. (Full 16 MB: `FLASH_WINDOWS_TID4_FULL.bat`; DOS: `X_TID4.bat`.)
 2. Clear CMOS (or `F3` → `F4` in BIOS) and tune **`Intel 平台设置 → 超频设置`** (`偏移符号` MUST be `[-]`).
-3. Windows 10/11 E5 v3 users: run **`WIN10_11_MCUPDATE_TOGGLE.bat`** as Administrator and press **`Y`**.
+3. Check **CPU-Z / HWiNFO** first to see if all-core turbo is already active: **if it is already active, do NOT run this toggle** (enabling the bypass can add ~`11–12 ns` RAM latency). Only if turbo fails to activate, right-click [`WIN10_11_MCUPDATE_TOGGLE.bat`](WIN10_11_MCUPDATE_TOGGLE.bat) → **Run as administrator**, press **`Y`**, and reboot (run again and press **`R`** anytime to restore losslessly; **NEVER delete `System32\mcupdate_GenuineIntel.dll` manually**, or Win10/11 will enter an automatic repair BSOD loop). E5 v4 or Linux / ESXi users can skip this step.
 
 ---
 

@@ -1,6 +1,6 @@
 # HSGM X99-YF3 (Custom BIOS)
 
-> **Supported Motherboard**: HSGM **X99-YF3** (Single-Socket LGA2011-3, 16MB SPI Flash, `$FID = G3X99911`, `2021-06-28`) ｜ **Verification Status**: ⚠️ Untested on real hardware  
+> **Supported Motherboard**: HSGM **X99-YF3** (Single-Socket LGA2011-3, 16MB SPI Flash, `$FID = G3X99911`, `2021-06-28`) ｜ **Verification Status**: ✅ Community-tested (Thanks to QQ group member **小手不要抖**: verified `E5-2696 v3` 12C/24T all-core `3.7 GHz` turbo, `1N` Command Timing working, and discovered that enabling the Windows microcode bypass increases memory latency from ~71 ns to ~83 ns)  
 > **Quick Entry**: [📦 Download One-Click Flash Kit](https://github.com/snow930/SnowMod-X99BIOS/releases/download/HSGM-X99-YF3/HSGM-X99-YF3-flash-kit.zip) ｜ [中文说明](README.md)
 
 Deeply customized based on the stock HSGM **X99-YF3** English 16MB firmware [`bak/X99YF3.bin`](bak/X99YF3.bin), with stock IFD/ME and hardware drivers fully preserved. Once flashed, you immediately get **Chinese–English reference & annotation menus, E5 v3 dynamic all-core turbo unlock + 3-rail independent undervolting + S3 resume persistence, transplanted native ReBAR, and out-of-the-box stability tuning**, without any external EFI driver.
@@ -20,7 +20,7 @@ Deeply customized based on the stock HSGM **X99-YF3** English 16MB firmware [`ba
 ## ⚠️ Must-Read Before Flashing (4 Red Lines)
 
 > [!CAUTION]
-> 1. **Verify Motherboard Model & Revision**: Strictly for **HSGM X99-YF3** (16MB SPI Flash, `$FID = G3X99911`, `2021-06-28`, SMBIOS `HSGM / X99`). Although it shares the same `G3X99911` underlying driver architecture with `HSGM-X99-PF7`, always confirm your board is **X99-YF3** — NEVER cross-flash onto other brands or different `$FID` batches. All containers, bitmap font, defaults, and disassembly audits have passed, though it is **untested on real hardware**; always keep a backup on your first flash.
+> 1. **Verify Motherboard Model & Revision**: Strictly for **HSGM X99-YF3** (16MB SPI Flash, `$FID = G3X99911`, `2021-06-28`, SMBIOS `HSGM / X99`). Although it shares the same `G3X99911` underlying driver architecture with `HSGM-X99-PF7`, always confirm your board is **X99-YF3** — NEVER cross-flash onto other brands or different `$FID` batches. All containers, bitmap font, defaults, and disassembly audits have passed, and the build is **community-verified on real hardware** by QQ group member **小手不要抖** (`E5-2696 v3` turbo unlock and `1N` Command Timing confirmed working); always keep a stock backup on your first flash.
 > 2. **Pick the Right Variant Before Flashing (Interactive Choice in Script)**:
 >    * Choose **`[1]` Sweet-Spot Default** (`YF3ZH_8M.bin`): If your GPU supports pure UEFI/GOP and your OS drive uses GPT partitioning, choose this for **native ReBAR enabled out of the box**.
 >    * Choose **`[2]` Stock-Defaults Variant** (`YF3ZH_DEF_8M.bin`): **For older GPUs, mining cards, non-GOP GPUs, or if you are unsure whether your GPU/OS supports pure UEFI**, strongly choose this! It keeps 100% of all modded features, only leaving stock CSM enabled by default so **it is guaranteed to POST and display without a black screen**; you can adjust settings in BIOS afterward.
@@ -57,8 +57,8 @@ Deeply customized based on the stock HSGM **X99-YF3** English 16MB firmware [`ba
 > [!CAUTION]
 > **⚡ v5.1 VRM & Power Delivery Safety Warning (Mandatory Read)**: `v5.1` keeps `PL1 / PL2` at **`Auto`** by default (**CPU factory fused TDP** `1.0x / 1.2x`) with **`PL1 Time Window (Tau)` defaulting to `1 s`**. **If you want higher clocks during single FPU / AVX2 stress tests, you must manually raise both the power limits (PL1 / PL2 wattage) and the duration window (`PL1 Tau`, e.g., `56 s`) in BIOS**, which significantly raises clocks, power draw, and heat. **On X99 motherboards with weak VRM cooling, no direct airflow, or aging MOSFETs, NEVER blindly extend PL1 Tau or disable SVID for prolonged stress tests — doing so risks burning out the VRM!** Air-cooled or older/budget boards should keep the default `1 s` window and `SVID = Enabled` (or manually cap PL1/PL2 lower).
 
-### Step 3: Enable Win10/11 Microcode Toggle (Required Only for E5 v3 Turbo Unlock)
-1. Once in Windows, right-click [`WIN10_11_MCUPDATE_TOGGLE.bat`](WIN10_11_MCUPDATE_TOGGLE.bat) → **Run as administrator**, and press **`Y`** to enable the Microsoft-signed microcode bypass (to restore the official microcode later, run it again and press **`R`**).
+### Step 3: Optional Optional Win10/11 Microcode Toggle (Required Only for E5 v3 Turbo Unlock)
+1. Check **CPU-Z / HWiNFO** first to see if all-core turbo is already active: **if it is already active, do NOT run this toggle** (enabling the bypass can add ~`11–12 ns` RAM latency). Only if turbo fails to activate, right-click [`WIN10_11_MCUPDATE_TOGGLE.bat`](WIN10_11_MCUPDATE_TOGGLE.bat) → **Run as administrator**, press **`Y`**, and reboot (run again and press **`R`** anytime to restore losslessly; **NEVER delete `System32\mcupdate_GenuineIntel.dll` manually**, or Win10/11 will enter an automatic repair BSOD loop). E5 v4 or Linux / ESXi users can skip this step.
    > **NEVER manually delete** `System32\mcupdate_GenuineIntel.dll` — Win10/11 will enter an automatic repair BSOD loop!
 2. **Reboot your PC** and open **GPU-Z / CPU-Z / HWiNFO** to verify all-core turbo, 3-rail undervolting, and Resizable BAR are active (**no need to run `ReBarState.exe`**).
 

@@ -33,7 +33,7 @@
 
 1. 解压到**纯英文短路径**（如 `C:\X99Z\`），以管理员身份运行 **`FLASH_WINDOWS_X99Z_BIOS_ONLY.bat`**，选 **`1`**（甜点版）或 **`2`**（原版默认版），核对预检后输入 **`Y`**。（整片 16MB 用 `FLASH_WINDOWS_X99Z_FULL.bat`；DOS 下用 `X_X99Z.bat` / `X_X99Z_NOBACKUP.bat`；编程器整片写 `X99ZZH.ROM` / `X99ZZH_DEF.ROM`。）
 2. 刷完重启后**清一次 CMOS**（或进 BIOS 按 `F3` 加载优化默认值再按 `F4` 保存）。默认负压为 `0 mV`，`偏移符号` 预设为 **`[-]`**；进入 **`Intel 平台设置 → 超频设置`** 按需调节（`5–110 mV`，`5 mV` 步进）。
-3. Win10/11 下以管理员身份运行 **`WIN10_11_MCUPDATE_TOGGLE.bat`** 按 **`Y`** 启用微软签名微码旁路。本版无需运行 `ReBarState.exe`。
+3. 先用 **CPU-Z / HWiNFO** 检查全核睿频（鸡血）是否已生效：**已生效则无需运行**（实测开启微码旁路可能导致内存延迟增加约 `11–12 ns`）；仅当鸡血未生效时，再右键以管理员身份运行 [`WIN10_11_MCUPDATE_TOGGLE.bat`](WIN10_11_MCUPDATE_TOGGLE.bat) 按 **`Y`** 启用微软签名微码旁路并重启（随时可再次运行按 **`R`** 无损还原；**切勿手动直接删除 `System32\mcupdate_GenuineIntel.dll`**，否则 Win10/11 会进开机修复蓝屏循环）。若使用 E5 v4 或 Linux / ESXi 宿主机可跳过本步。
 
 > [!CAUTION]
 > **⚡ v5.4 供电与散热安全警告**：`v5.4` 默认 `PL1 / PL2 = Auto`（CPU 出厂熔丝 TDP），`PL1 Tau` 默认 `1s`。若单烤 FPU/AVX2 需手动调高功耗上限并拉长 `Tau`，供电散热较弱或老化主板严禁盲目拉长窗口或关闭 SVID 长时间烤机！

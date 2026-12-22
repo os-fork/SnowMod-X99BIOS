@@ -4,7 +4,7 @@
 
 ## 一、核心收敛指标汇总
 
-- **覆盖主板**：69 款（已验证 27 款 / 未实机测试 42 款）
+- **覆盖主板**：69 款（已验证 28 款 / 未实机测试 41 款）
 - **容器 / FIT / 微码 / `_DEF` 一致性**：异常镜像 **0** 款（69 款全部通过 `IFD/ME`、`8M==ROM[8M:]`、`FIT`、`0x306F2` 清除、`MPDT` 与 LZMA 校验）
 - **`A134C001` 主线**：`v5` 主镜像 **69** 款 / 经典主镜像 **0** 款；存在 `MSR 0x620`（`MIN/MAX` 字节序互换）缺陷的主镜像：**0** 款
 - **`PpmInitialize (3FFCAE95)` 策略收敛**：已打 3 点补丁 **66** 款（PE CheckSum 未更新：**0** 款）；保留原厂 `PpmInitialize` 的 `v5.1` 主镜像：**3** 款（`Angxun-X99M-DM3-V3.2`、`Huananzhi-X99-QD4`、`Koenao-X99D4M4`）
@@ -29,7 +29,7 @@
 | `Angxun-X99M-DM3-V3.2` | 未测 | `AXDM3ZH_8M.bin` | `v5-C(11776B)` | `Js8d3A134Dig` | 无 | Orig(sigA) | OK | 正常 | OK | - |
 | `HSGM-X99-PF7` | 社区 | `PF7ZH_8M.bin` | `v5-C(11776B)` | `HSGMXA134Dig` | 无 | Patched(sigA) | OK | 正常 | OK | - |
 | `HSGM-X99-S680` | 未测 | `HSS680ZH_8M.bin` | `v5-C(11776B)` | `Sm17CBA134D` | 无 | Patched(sigB) | OK | 正常 | OK | - |
-| `HSGM-X99-YF3` | 未测 | `YF3ZH_8M.bin` | `v5-C(11776B)` | `HSGMYA134Dig` | 无 | Patched(sigA) | OK | 正常 | OK | - |
+| `HSGM-X99-YF3` | 社区 | `YF3ZH_8M.bin` | `v5-C(11776B)` | `HSGMYA134Dig` | 无 | Patched(sigA) | OK | 正常 | OK | - |
 | `Huananzhi-X99-4MT-PLUS-V1.0` | 未测 | `X94TPZH_8M.bin` | `v5-C(11776B)` | `Sm17ECA134D` | 无 | Patched(sigA) | OK | 正常 | OK | - |
 | `Huananzhi-X99-8M-T-V1.3` | 社区 | `8MTZH_8M.bin` | `v5-C(11776B)` | `H8mtA134Dig` | 无 | Patched(sigB) | OK | 正常 | OK | - |
 | `Huananzhi-X99-AD3` | 社区 | `AD3ZH_8M.bin` | `v5-C(11776B)` | `HuanaA134Dig` | 无 | Patched(sigB) | OK | 正常 | OK | - |

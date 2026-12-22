@@ -150,6 +150,61 @@ typedef struct {
     CPU_CSR_WRITE  WriteCpuCsr;
 } EFI_CPU_CSR_ACCESS_PROTOCOL;
 
+#ifdef SNOWMOD_DYNAMIC_CFG
+#pragma pack(push, 1)
+typedef struct {
+    u8  magic[8];          /* "SNOWCFG1" */
+    u16 version;           /* 1 */
+    u16 struct_size;       /* 52 */
+    u16 intel_setup_size;  /* e.g. 0x17EC */
+    u16 off_oc_feature;
+    u16 off_core_max_ratio;
+    u16 off_core_volt_mv;
+    u16 off_core_volt_neg;
+    u16 off_pl1_en;
+    u16 off_pl1_val;
+    u16 off_pl1_time_win;
+    u16 off_pl2_en;
+    u16 off_pl2_val;
+    u16 off_clr_max_ratio;
+    u16 off_clr_volt_mv;
+    u16 off_clr_volt_neg;
+    u16 off_clr_min_ratio;
+    u16 off_sa_volt_mv;
+    u16 off_sa_volt_neg;
+    u16 off_svid_support;  /* 0xFFFF = skip */
+    u16 off_svid_volt_mv;  /* 0xFFFF = skip */
+    u16 off_pp0_cur_en;    /* 0xFFFF = skip */
+    u16 off_pp0_cur_lim;   /* 0xFFFF = skip */
+    u16 flags;             /* bit0: mp_enable_sa_csr */
+} snowmod_cfg_t;
+#pragma pack(pop)
+
+static const volatile snowmod_cfg_t gSnowCfg = {
+    { 'S','N','O','W','C','F','G','1' },
+    1U, (u16)sizeof(snowmod_cfg_t),
+    0x17ECU, 0x163FU, 0x1661U, 0x1665U, 0x1667U,
+    0x13D8U, 0x13D6U, 0x13D9U, 0x13DCU, 0x13DDU,
+    0x169CU, 0x16A0U, 0x16A2U, 0x17C8U,
+    0x16A5U, 0x16A7U, 0x16AEU, 0x16AFU,
+    0x162DU, 0x13D3U, 0x0001U
+};
+
+#define INTEL_SETUP_SIZE   ((uptr)gSnowCfg.intel_setup_size)
+#define OFF_OC_FEATURE     ((uptr)gSnowCfg.off_oc_feature)
+#define OFF_CORE_VOLT_MV   ((uptr)gSnowCfg.off_core_volt_mv)
+#define OFF_CORE_VOLT_NEG  ((uptr)gSnowCfg.off_core_volt_neg)
+#define OFF_CLR_VOLT_MV    ((uptr)gSnowCfg.off_clr_volt_mv)
+#define OFF_CLR_VOLT_NEG   ((uptr)gSnowCfg.off_clr_volt_neg)
+#define OFF_SA_VOLT_MV     ((uptr)gSnowCfg.off_sa_volt_mv)
+#define OFF_SA_VOLT_NEG    ((uptr)gSnowCfg.off_sa_volt_neg)
+#ifndef MP_VAR_PREFIX
+#define MP_VAR_PREFIX      "Snow"
+#endif
+#ifndef MP_ENABLE_SA_CSR
+#define MP_ENABLE_SA_CSR   1
+#endif
+#else
 #ifndef INTEL_SETUP_SIZE
 #define INTEL_SETUP_SIZE   0x17ECULL
 #endif
@@ -180,6 +235,7 @@ typedef struct {
 #ifndef MP_ENABLE_SA_CSR
 #define MP_ENABLE_SA_CSR   1
 #endif
+#endif /* SNOWMOD_DYNAMIC_CFG */
 
 #define OC_DOMAIN_IA       0U
 #define OC_DOMAIN_CLR      2U
@@ -401,7 +457,8 @@ static int ReadSetupOffsets(runtime_services_t *rt, boot_services_t *bs,
     u16 varName[sizeof(vtag)];
     u8 *buf = 0;
     u32 attrs = 0;
-    uptr size = INTEL_SETUP_SIZE;
+    uptr cfgSize = INTEL_SETUP_SIZE;
+    uptr size = cfgSize;
     efi_status_t status;
     int ocEnabled = 0;
     uptr i;
@@ -410,15 +467,16 @@ static int ReadSetupOffsets(runtime_services_t *rt, boot_services_t *bs,
     *clrEncOut  = 0U;
     *saEncOut   = 0U;
     if (rt == 0 || rt->GetVariable == 0) return 0;
+    if (cfgSize == 0U || cfgSize > 0x4000U) return 0;
 
     for (i = 0; i < sizeof(vtag); i++) varName[i] = (u16)(u8)vtag[i];
 
-    if (bs->AllocatePool(EFI_LOADER_DATA, INTEL_SETUP_SIZE, (void **)&buf) != EFI_SUCCESS || buf == 0) {
+    if (bs->AllocatePool(EFI_LOADER_DATA, cfgSize, (void **)&buf) != EFI_SUCCESS || buf == 0) {
         return 0;
     }
 
     status = rt->GetVariable(varName, &gIntelSetupGuid, &attrs, &size, buf);
-    if (status == EFI_SUCCESS && size >= INTEL_SETUP_SIZE && buf[OFF_OC_FEATURE] == 1U) {
+    if (status == EFI_SUCCESS && size >= cfgSize && buf[OFF_OC_FEATURE] == 1U) {
         u16 coreMv  = *(u16 *)(buf + OFF_CORE_VOLT_MV);
         u8  coreNeg = buf[OFF_CORE_VOLT_NEG];
         u16 clrMv   = *(u16 *)(buf + OFF_CLR_VOLT_MV);
@@ -581,7 +639,11 @@ static int RunSync(system_table_t *st, u8 phase)
     }
 
 #if MP_ENABLE_SA_CSR
+#ifdef SNOWMOD_DYNAMIC_CFG
+    if (payload.ApplyTurboAndLimits && (gSnowCfg.flags & 1U) != 0U) {
+#else
     if (payload.ApplyTurboAndLimits) {
+#endif
         u32 pl1Raw = (u32)(payload.Msr610 & 0x7FFFU);
         u32 pl2Raw = (u32)((payload.Msr610 >> 32) & 0x7FFFU);
         u32 tauRaw = (u32)((payload.Msr610 >> 17) & 0x7FU);

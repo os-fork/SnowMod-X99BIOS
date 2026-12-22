@@ -30,7 +30,7 @@
 ### ✨ Snow X99 核心特性
 
 * 🌐 **专为玩家重构的中英对照与批注菜单**：左栏精简专业中文，右栏首行置顶 `[Original English Name]` 英文原名对照，关键项补充 `[本固件]` 实效批注；主力及新近定制型号（如 AD3、2D3、DD31、精粤全系、科脑全系等）均内置 `SimSun 16px` 点阵字库，全固件 0 缺字。
-* ⚡ **全动态鸡血（动态北桥 + 三路 Offset 负压 + 功耗与 S3 唤醒控制）**：默认采用**动态北桥（Dynamic Uncore，`MSR 0x620` 保留低频下限）**，配合 **EIST / C-States 动态变频**与 **IA / CLR / SA 三路 Offset 动态负压**，兼顾轻载低功耗待机与重载核心 TDP 余量；（含此前 7 款已验证主板 `X99-AD3`、`X99M-PLUS D3 V4.1`、`X99-TI D3/D4 PLUS`、`X99-XD3`、`X99-DD31 V1.1`、`X99-PF7`、`X99-QD4`）；全仓 **86 款主板**已统一升级至 **`SnowMod v5.1`**（`A134C001` v5.1 + `A134S3Pei` 32 位 XIP S3 唤醒恢复驱动 + 统一 `PpmInitialize` 3 点补丁，仅 `X99-QD4`、`X99D4M4` 与 `X99M-DM3 V3.2` 按实机兼容性保留原厂 `PpmInitialize`；双路主板 `F8D PLUS V1.2/V1.3` / `F8D V2.0` / `T8D V2.4` / `DD41 V1.0` / `DD31 V1.1` / `精粤 8D3/2.5G` / `精粤 8D4/2.5G` / `劲鲨 8D3` / `劲鲨 X99 V1.0` 搭配同步升级 `Tau` 镜像的 `*MpAll` 伴随驱动），支持在 BIOS 菜单内直接调节 **CPU 核心（IA）**、**缓存/环形总线（CLR）** 与 **非核心/系统代理（SA）** 三路 `[-]` 负压（`5–110 mV`）、IFR `PL1 / PL2`（默认与原厂一致为 **`Auto`**，实际按 CPU 出厂熔丝 TDP 运行；手动指定时上限钳位 `300W / 350W`）、**`PL1 Tau` 长期功耗时间窗口（`1–56s`）**与 **`SVID` 通信直控**，并在支持 S3 的主板上默认开启 S3 唤醒全状态恢复。全仓库收敛基线见 [docs/CONVERGENCE_MATRIX.md](docs/CONVERGENCE_MATRIX.md)，详见下方 [⚡ 深度原理与方案对比](#power-limit-deep-dive)。
+* ⚡ **全动态鸡血（动态北桥 + 三路 Offset 负压 + 功耗与 S3 唤醒控制）**：默认采用**动态北桥（Dynamic Uncore，`MSR 0x620` 保留低频下限）**，配合 **EIST / C-States 动态变频**与 **IA / CLR / SA 三路 Offset 动态负压**，兼顾轻载低功耗待机与重载核心 TDP 余量；（含此前 7 款已验证主板 `X99-AD3`、`X99M-PLUS D3 V4.1`、`X99-TI D3/D4 PLUS`、`X99-XD3`、`X99-DD31 V1.1`、`X99-PF7`、`X99-QD4`）；全仓 **91 款主板**均已收敛至 **`SnowMod v5.1+`**（主力及近期更新型号已升级至 **`v5.4`**）（`A134C001` v5.1 + `A134S3Pei` 32 位 XIP S3 唤醒恢复驱动 + 统一 `PpmInitialize` 3 点补丁，仅 `X99-QD4`、`X99D4M4` 与 `X99M-DM3 V3.2` 按实机兼容性保留原厂 `PpmInitialize`；双路主板 `F8D PLUS V1.2/V1.3` / `F8D V2.0` / `T8D V2.4` / `DD41 V1.0` / `DD31 V1.1` / `精粤 8D3/2.5G` / `精粤 8D4/2.5G` / `劲鲨 8D3` / `劲鲨 X99 V1.0` 搭配同步升级 `Tau` 镜像的 `*MpAll` 伴随驱动），支持在 BIOS 菜单内直接调节 **CPU 核心（IA）**、**缓存/环形总线（CLR）** 与 **非核心/系统代理（SA）** 三路 `[-]` 负压（`5–110 mV`）、IFR `PL1 / PL2`（默认与原厂一致为 **`Auto`**，实际按 CPU 出厂熔丝 TDP 运行；手动指定时上限钳位 `300W / 350W`）、**`PL1 Tau` 长期功耗时间窗口（`1–56s`）**与 **`SVID` 通信直控**，并在支持 S3 的主板上默认开启 S3 唤醒全状态恢复。全仓库收敛基线见 [docs/CONVERGENCE_MATRIX.md](docs/CONVERGENCE_MATRIX.md)，详见下方 [⚡ 深度原理与方案对比](#power-limit-deep-dive)。
 * 🔓 **隐藏超频与内存菜单解锁**：开放 `OverClocking Feature`、`Page Policy`、`Memory Training`、`XE Ratio Limit` 及 `Memory Timings & Voltage Override` 等隐藏选项，部分型号同步调优 PCIe ASPM/L1 与内存稳定性默认值。
 * 🚀 **原生 ReBAR 为主（免工具）**：绝大多数型号保留或移植官方原生 `PciBus` 引擎，配合 `Above 4G Decoding` 开箱自动启用 Resizable BAR，清 CMOS 不失效；少数早期基底（`X99-TF V3.0` 初版、`X99-PF7`）采用 `ReBarDxe + ReBarState.exe` 方案。
 * 🛠️ **微码精简与一键刷写套件**：多款型号已清理冗余 Haswell-EP（`0x306F2`）微码并同步更新 FIT 表（保留 Broadwell-EP V4 微码）；全系目录均随附 16MB `.ROM` 与 8MB `*_8M.bin` 双固件、FPT 工具、`*_BIOS_ONLY.bat` / `*_FULL.bat` 一键脚本及 `WIN10_11_MCUPDATE_TOGGLE.bat`（Win10/11 微码开关），`bak/` 目录保留原厂/初始底包供校验与回退。
@@ -41,8 +41,8 @@
 
 1. **[Step 1｜刷写 BIOS 与清 CMOS](#step-1-flash)**：在下表核对主板型号与批次（**华南 TF V1/V2/V3 严禁与 V6.0 互刷**），可选用独立工具 **[SnowMod 助手（GUI 安全刷写，Beta）](https://github.com/snow930/SnowMod-X99-Safe-Flasher/releases)** 自动匹配体检，或下载 `*-flash-kit.zip` 管理员运行 **`*_BIOS_ONLY.bat`**（现代卡选 `[1]` 甜点版，老卡/无 GOP/MBR 系统选 `[2]` `_DEF` 版），刷完断电清 CMOS 或载入优化默认。
 2. **[Step 2｜BIOS 超频降压与功耗 / SVID 设置](#step-2-bios-tuning)**：进 **`Intel 平台设置`** 调节 IA/CLR/SA 负压（**确认符号为 `[-]`**），按主板供电能力决定是否放宽 `PL1/PL2`、`长期功耗时间窗口` 或关闭 `SVID`（注：本版默认走安全熔丝 TDP、未默认开启社区 S3 鸡血的功耗欺骗，故初始单烤 FPU 频率更保守，详见下方说明）。
-3. **[Step 3｜Windows 微码安全旁路（E5 v3 必做）](#step-3-windows-microcode)**：管理员运行套件内 **`WIN10_11_MCUPDATE_TOGGLE.bat`** 按 `Y` 启用微软签名旁路并重启（**严禁手动删 DLL**；E5 v4 无需执行）。
-4. **[Step 4｜系统验证与满载 / 轻载稳定性测试](#step-4-stress-test)**：用 `SNOWMOD_DIAG.bat` / HWiNFO / GPU-Z 确认微码旁路、全核睿频、负压与 ReBAR 生效，再做 **Cinebench / AIDA64 FPU 满载 + 日常轻载/待机/睡眠切换** 双向稳态测试。
+3. **[Step 3｜Windows 微码安全旁路（按需执行｜仅 E5 v3 鸡血未生效时）](#step-3-windows-microcode)**：**先用 CPU-Z / HWiNFO 检查全核鸡血是否已生效，已生效则无需运行**（实测开启旁路可能导致内存延迟增加约 `11–12 ns`）；仅未生效时再管理员运行套件内 **`WIN10_11_MCUPDATE_TOGGLE.bat`** 按 `Y` 启用并重启（**严禁手动删 DLL**；E5 v4 无需执行）。
+4. **[Step 4｜系统验证与满载 / 轻载稳定性测试](#step-4-stress-test)**：用 `SNOWMOD_DIAG.bat` / HWiNFO / GPU-Z 确认全核睿频、负压与 ReBAR 生效（以及微码状态），再做 **Cinebench / AIDA64 FPU 满载 + 日常轻载/待机/睡眠切换** 双向稳态测试。
 
 > ✅ **玩家实测打卡与反馈入口**：刷入成功或遇到任何问题？欢迎反馈你的实机配置与点亮结果，帮助将 `⚠️ 未实机测试` 升级为 `✅ 社区已实测`！
 > - **免登录图文打卡（推荐，无需 GitHub 账号）**：进入 Windows 后可运行套件内的 [`SNOWMOD_DIAG.bat`](tools/SNOWMOD_DIAG.bat)（只读生成脱敏硬件/微码/ReBAR/`*Dig` 体检摘要并自动复制剪贴板），再点击下表对应主板的 **「打卡反馈」** 直达官网主板页底部免登录打卡区粘贴提交，或浏览 [待实测主板招募墙](https://snow930.github.io/community/#untested-boards-title)
@@ -55,17 +55,18 @@
 
 ### 📢 最近更新
 
-> 以下仅保留最近更新（2026-12-19 ~ 2026-12-21），完整历史见 [CHANGELOG.md](CHANGELOG.md)。
+> 以下仅保留最近更新（2026-12-21 ~ 2026-12-22），完整历史见 [CHANGELOG.md](CHANGELOG.md)。
 
+* **2026-12-22（社区实测同步：火神革命 X99-YF3 & 全仓微码旁路建议调整）**：[火神革命 X99-YF3](HSGM-X99-YF3/README.md) 晋级 `✅ 社区已实测`（感谢 QQ 群友 **小手不要抖** 实机验证：`E5-2696 v3` 12 核 24 线程全核 `3.7 GHz` 稳定鸡血、`1N` 命令时序生效，并对比新旧 BIOS 实测发现开启 `WIN10_11_MCUPDATE_TOGGLE.bat` 微码旁路会使内存延迟由约 `71–71.9 ns` 升至 `83 ns`）。据此同步将全仓文档、脚本与诊断工具建议统一调整为：**刷入后先观察鸡血是否已生效，已生效则无需运行微码开关；仅未生效时再运行旁路**。本次不涉及 BIOS 镜像改动，已刷机用户无需重刷。
+* **2026-12-22（全仓隐藏菜单彻底清零 + 7 块主板升级 `v5.4`）**：全仓复扫 91 块主板，定位并修复 20 块主板的遗留锁定菜单（`0x03F0` / `0x007D` / `0x007E` / `0x0381`）或缺失的 `Form 0x0081` 内存时序电压入口；同步将其中 7 块未升级主板升级至 `SnowMod-X99BIOS v5.4`（`A134C001 v5.4` + `A134S3Pei v5.4` + `SnowModBrandDxe v5.4`），全仓复扫 0 锁定、0 缺失。
+* **2026-12-22（华南金牌 `X99-TF V3.0` 升级 `v5.4` 并统一命名）**：将本机基线主板由 `V3R`（`Huananzhi-X99-TF-V3.0-ReBAR-Native`）统一命名为 [`Huananzhi-X99-TF-V3.0`](Huananzhi-X99-TF-V3.0/README.md)（`TFZH_V30.ROM` / `TFZH_V30_8M.bin`），并升级至 `SnowMod-X99BIOS v5.4`（支持 XE OC 放行、`MSR 0x601` 电流直控、解除 `-110 mV` 人为负压上限，完整保留原生 ReBAR）。
+* **2026-12-22（7 块 `FormId: 0x3F0` 已解锁主板升级 `v5.4`）**：将 `Angxun-X99-2D3-V1.0`、`Huananzhi-X99-CH8-V3.0`、`Huananzhi-X99-TF-V7.0`、`Jingyue-X99-9D3`、`Jingyue-X99-GAMING9`、`Jingyue-X99-TITANIUM-D3-V1.21`、`Koenao-X99Z-V102` 统一升级至 `SnowMod-X99BIOS v5.4`。
+* **2026-12-22（修复 11 块主板隐藏「超频功能总开关」`FormId: 0x3F0` + `MGD4A` 升级 `v5.4`）**：解除 11 块主板 `Platform Setup` 中 `OverClocking Feature`（`FormId: 0x3F0`）的原厂隐藏条件，并同步将 [`Jingyue-X99M-GAMING-D4-ARGB`](Jingyue-X99M-GAMING-D4-ARGB/README.md) 升级至 `v5.4`。
+* **2026-12-22（新增 `Koenao-X99E3-V1.4` 与 `Koenao-X99-KLX99115`，全仓扩至 91 款）**：新增 [科脑 X99E3 V1.4](Koenao-X99E3-V1.4/README.md)（`$FID = X99P3003`，`v5.4`）与 [科脑 X99-KLX99115](Koenao-X99-KLX99115/README.md)（`$FID = KLX99115`，FIT 修复），全仓主板达 91 款。
+* **2026-12-22（火神革命 `CF4 / PF4 / PF7 / YF3` 统一升级 `v5.4` 并修复原厂 `3N` 命令时序硬编码）**：通过 `UncoreInitPeim` 方案 B 补丁解除 4 块主板原厂硬编码 `3N` 命令时序（`Auto` 回退 `3N`，手动 `1N / 2N / 3N` 真正生效），并统一升级至 `SnowMod-X99BIOS v5.4`。
 * **2026-12-21（社区实测同步：科脑/巨械师 X99Z V102、昂迅 X99-DS3 V4.0、精粤 X99M-G D4/ARGB V2.3）**：[科脑 / 巨械师 X99Z V102](Koenao-X99Z-V102/README.md)、[昂迅 X99-DS3 V4.0](Angxun-X99-DS3-V4.0/README.md)、[精粤 X99M-G D4/ARGB V2.3](Jingyue-X99M-G-D4-ARGB-V2.3/README.md) 晋级 `✅ 社区已实测`（B 站视频 [BV1mQCqz5ExC](https://www.bilibili.com/video/BV1mQCqz5ExC) 评论区：[EalenH](https://www.bilibili.com/video/BV1mQCqz5ExC#reply323853507809) 已经刷上了，目前没问题（前一天曾反馈 `_DEF` 缺 ReBAR 选项，更新后已通过）；[DPP8425](https://www.bilibili.com/video/BV1mQCqz5ExC#reply323820049297) 成功了，负压 100 稳稳的；[三三三工鸟](https://www.bilibili.com/video/BV1mQCqz5ExC#reply323859640257) 成功吃上（仅功耗读数偏低），22:38 更正实际主板为精粤 X99M-G D4/ARGB（官网 id/302））；本次仅更新验证状态，不涉及 BIOS 镜像改动，已刷机用户无需重刷。
 * **2026-12-21（社区实测同步：精粤 X99M GAMING D4/ARGB V3.1）**：[精粤 X99M GAMING D4/ARGB V3.1](Jingyue-X99M-GAMING-D4-ARGB/README.md) 晋级 `✅ 社区已实测`（GitHub 玩家 [abbahhawwass](https://github.com/snow930/SnowMod-X99BIOS/discussions/69) 实测打卡：`E5-2690 v3` + 2×8GB DDR4-2400（DIMM_B1 / D1）+ Intel Arc A770，Windows 11 26200 UEFI，甜点默认版点亮，满载全核 3.5GHz（% Processor Performance 134.6%），GPU-Z Resizable BAR 已启用；另反馈刷后 RAPL 功耗读数异常、PawnIO 读 MSR 报 `0xC0000096`）；本次仅更新验证状态，不涉及 BIOS 镜像改动，已刷机用户无需重刷。
-* **2026-12-21（新增 `Jingyue-X99-GAMING9`，全仓扩至 86 款）**：基于精粤官网 `2024-06-22` 包内干净原厂底包 `JGINYUE_X99M.bin` 新增 **[精粤 X99 GAMING9 大板 V2.0](Jingyue-X99-GAMING9/README.md)**（独立 `$FID = X9GM9001`，`2023-02-10`，正统 C612 / `SPS 3.1.3.72`，`DDR3/DDR4`，同源移植 `F8D-V2.0` 原生 `PciBus` ReBAR 绑定 `0x48`，`SnowMod v5.1` + `A134S3Pei` + 三层品牌印记 + `SimSun 16px` 0 缺字汉化 + `_DEF` 伴随版），全部 4 份镜像通过 `x99_bios_localize`、`x99_rom_inspect` 与 `UEFIExtract` 0 告警终检（当前 `⚠️ 未实机测试`）。
-* **2026-12-20（批量新增 7 款独立 `$FID` 主板，全仓扩至 85 款）**：完成 12 款社区需求原厂底包二进制去重（排除 `K9-D3` / `TITANIUM-D3` / `DS3-V4.0` / `X99M-PLUS V1.0` / `D8I` 5 款重复或已通用项），并按 SnowMod v5.1 标准批量新增 7 款独立底包：**[爱国者 X99M D4 MAX V1.0](Aigo-X99M-D4-MAX-V1.0/README.md)**（`X9MDM001`）、**[科脑 ZX-D3M V1.2](Koenao-ZX-D3M-V1.2/README.md)**（`99D3M005`）、**[巨械师 X99-MR9D PLUS V2.1](Juxieshi-X99-MR9D-PLUS-V2.1/README.md)**（`X9D48002` · 移植 `F8D-V2.0` 原生 ReBAR）、**[华南 X99-CD3 GAMING V1.0](Huananzhi-X99-CD3-GAMING/README.md)**（`X9CDG002`）、**[精粤 X99I-SERVER](Jingyue-X99I-SERVER/README.md)**（`X990A006` · 移植重定位原生 ReBAR）、**[精粤 X99M-D D3 V1.0](Jingyue-X99M-D-D3/README.md)**（`X99VG002`）、**[昂迅 X99-XD4 V2.12](Angxun-X99-XD4-V2.12/README.md)**（`X9XD4006` · 2026-06-05 新版），全 14 份镜像通过 `x99_bios_localize`、`x99_rom_inspect` 与 `UEFIExtract` 0 告警终检。
-* **2026-12-20（新增 `Koenao-X99Z-V102` + Discussions #58/#59/#62 核验与去重）**：基于 [Discussion #58](https://github.com/snow930/SnowMod-X99BIOS/discussions/58) 上传底包新增 **[科脑 / 巨械师 X99Z V102](Koenao-X99Z-V102/README.md)**（`$FID = C612RD23`，`ME 9.1.37.1002`，移植 `HSGM-X99-S680` 原生 ReBAR，`SnowMod v5.1` + `A134S3Pei` + `SnowModGopLogoDxe`），全仓扩至 **78 款**；核验 **[Discussion #59](https://github.com/snow930/SnowMod-X99BIOS/discussions/59)（精粤 `X99M PRO D3`）** 原厂底包与 [`Jingyue-X99M-PLUS-D4-V4.1`](Jingyue-X99M-PLUS-D4-V4.1/README.md) **100% 逐字节相同**（MD5 `1F7E630B4FFB5C9D8C18561857261495`）；核验 **[Discussion #62](https://github.com/snow930/SnowMod-X99BIOS/discussions/62)（巨械师 `X99-K9 D4 V5.1` `X9XK9007`）** 与 [`Juxieshi-X99-K9-D3`](Juxieshi-X99-K9-D3/README.md) 310 个 FFS 模块中有 **309 个逐字节相同**（仅 `DAF4BF89` SMBIOS 型号不同），已同步说明。
-* **2026-12-20（社区实测同步：精粤 X99 TITANIUM D4 大板 V1.01 / V1.21）**：[精粤 X99 TITANIUM D4 大板 V1.21](Jingyue-X99-TITANIUM-D4-V1.21/README.md) 晋级 `✅ 社区已实测`（GitHub 玩家 [Zhyupe2468](https://github.com/snow930/SnowMod-X99BIOS/discussions/61) 实测打卡：V1.01 原厂板通刷成功，确认与 V1.21 同 `$FID = X99H8816` 且 ME 校验完全一致；`E5 2690 v3` + DDR4 12G（8+4）+ GT 720/P106-100，甜点默认版点亮，动态全核 3.5GHz，IA `-60 mV` / CLR `-50 mV` / SA `-30 mV` 稳定运行；`Above 4G` 已开启，混插内存建议保持 CR 2T）；本次仅更新验证状态，不涉及 BIOS 镜像改动，已刷机用户无需重刷。
-* **2026-12-19（社区实测同步：华南金牌 X99-8M-T V1.3）**：[华南金牌 X99-8M-T V1.3](Huananzhi-X99-8M-T-V1.3/README.md) 晋级 `✅ 社区已实测`（GitHub 玩家 [qianyexiuci](https://github.com/snow930/SnowMod-X99BIOS/discussions/65) 实测打卡：`E5 2666 V3` + 威刚 DDR3 2133MHz 8G×2（运行 1866MHz）+ AMD RX570 4G，Win10 22H2 UEFI，甜点默认版点亮，全核睿频，GPU-Z Resizable BAR 已启用）；本次仅更新验证状态，不涉及 BIOS 镜像改动，已刷机用户无需重刷。
-* **2026-12-19（28 款主板默认 Core / CLR / SA 偏移符号统一为 `[-]`，23 款安全主板注入 `SnowModGopLogoDxe`）**：将 28 款主板 `Core / CLR / SA` 三路电压偏移的 `偏移符号` 默认值统一设为 `[-]`（负号），免去进 BIOS 手动改选。涉及：`Aigo-X99L-D3`、`Angxun-X99-2D3`、`Angxun-X99-DD31-V1.1`、`Angxun-X99-DD41-V1.0`、`Angxun-X99-P8D3`、`Angxun-X99-XD3`、`Angxun-X99-XD4`、`HSGM-X99-PF7`、`HSGM-X99-YF3`、`Huananzhi-X99-8M-T-V1.3`、`Huananzhi-X99-AD3`、`Huananzhi-X99-BD3`、`Huananzhi-X99-F8D-PLUS-V1.3`、`Huananzhi-X99-F8D-V2.0`、`Huananzhi-X99-QD4`、`Jingsha-X99-D8I-PLUS`、`Jingyue-X99-8D3-2.5G`、`Jingyue-X99-TI-D3-PLUS-TI-D4-PLUS`、`Jingyue-X99-TITANIUM-D4-V1.21`、`Jingyue-X99M-GAMING-D3-ARGB`、`Jingyue-X99M-PLUS-D3-V4.0`、`Jingyue-X99M-PLUS-D3-V4.1`、`Jingyue-X99M-PLUS-D4-V5.X`、`Koenao-X99-EV3`、`Koenao-X99-EV3-V1.23`、`Koenao-X99-EV3-V2.0`、`Koenao-X99D4M4`、`Koenao-ZX-X99D3-V1.5`。同时为 23 款安全主板注入 `SnowModGopLogoDxe`（`5A90D302`）高分自适应开机 Logo 驱动，相关镜像重建并同步 README 校验值。
-* **2026-12-19（16 块受损主板 `AMITSE` 字符串恢复，14 款安全主板注入 `SnowModGopLogoDxe`，校验器加固）**：恢复 16 款主板被截断的 `AMITSE` `en-US` 字符串包（补齐 `Enabled` / `Disabled` / `Yes` / `No` 等核心字符串），相关镜像重建并同步 README 校验值。涉及：`Aigo-X99L-D3`、`Angxun-X99-DS3-V4.0`、`Angxun-X99-DS4-V1.6`、`HSGM-X99-S680`、`Huananzhi-X99-4MT-PLUS-V1.0`、`Huananzhi-X99-8M-T-V1.3`、`Huananzhi-X99-F8D-PLUS-V1.2`、`Huananzhi-X99-T8D-V2.4`、`Huananzhi-X99-TF-V1.0`、`Jingyue-X99M-PLUS-D3-V5.1`、`Jingyue-X99M-PLUS-V1.0`、`Juxieshi-X99-K9-D3`、`Koenao-ZX-X99D3-V1.2`、`Koenao-ZX-X99D3-V1.5`、`Koenao-ZX-X99D3T-V1.01`、`Yingjie-ZX-X99D3M-V2.1`。为 14 款安全主板注入 `SnowModGopLogoDxe`（`5A90D302`）高分自适应开机 Logo 驱动；`tools/inject_goplogo.py` 同时支持原位 `PAD` 替换冲突的 `B62EFBBB` OEM Badging 提供者，并优先在含 `AMITSE` 的 FV 注入。`tools/x99_bios_localize.py` 新增 `AMITSE` `en-US` 字符串包完整性校验（条目数 ≥100 且 `Enabled` / `Disabled` / `Yes` / `No` 核心字符串齐全）。
+* **2026-12-21（新增 `HSGM-X99-CF4`、`Jingyue-X99M-G-D4-ARGB-V2.3`、`HSGM-X99-PF4`、`Jingyue-X99-GAMING9`，同步升级 `Yingjie-ZX-X99D3M-V2.1`）**：新增 [火神革命 X99-CF4](HSGM-X99-CF4/README.md)、[精粤 X99M-G D4/ARGB V2.3](Jingyue-X99M-G-D4-ARGB-V2.3/README.md)、[火神革命 X99-PF4](HSGM-X99-PF4/README.md) 与 [精粤 X99 GAMING9 大板 V2.0](Jingyue-X99-GAMING9/README.md)，并同步将 [英杰 ZX-X99D3M V2.1](Yingjie-ZX-X99D3M-V2.1/README.md) 升级至干净原厂 `9D3MR202` ME 底包。
 
 > 👉 [查看完整更新记录（CHANGELOG.md）](CHANGELOG.md) ｜ [官网更新公告 ↗](https://snow930.github.io/changelog/) ｜ [全仓收敛审计基线](docs/CONVERGENCE_MATRIX.md)
 
@@ -76,7 +77,7 @@
 本仓库所有 `V3R` 等版本号均指**本仓库魔改版**，并非主板厂商原厂版本号：
 
 * **固件镜像**：`<主板代号>ZH[_版本].ROM`（16MB 整片固件）与 `<主板代号>ZH[_版本]_8M.bin`（8MB 纯 BIOS 区，推荐优先刷写），例如 `TFZH_V30.ROM` / `TFZH_V30_8M.bin`。
-  * **原版默认版（`*_DEF.ROM` / `*_DEF_8M.bin`）**：仓库全部 88 款主板均额外提供 **`_DEF`** 伴随版——完整保留 SimSun 16px 点阵字库、`A134C001`/双路调压、微码精简、原生 ReBAR 与隐藏菜单解锁等全部魔改功能，同时**将四重默认存储全量恢复为原厂默认设置**（默认开启 CSM、关闭 Above 4G/ReBAR 等），专为**关闭 CSM 后无法显示的老显卡 / 无 GOP 显卡**提供开箱兼容。运行任意 `FLASH_WINDOWS_*.bat` 或 DOS `X_*.bat` 均可交互选择甜点默认版或原版默认版。
+  * **原版默认版（`*_DEF.ROM` / `*_DEF_8M.bin`）**：仓库全部 91 款主板均额外提供 **`_DEF`** 伴随版——完整保留 SimSun 16px 点阵字库、`A134C001`/双路调压、微码精简、原生 ReBAR 与隐藏菜单解锁等全部魔改功能，同时**将四重默认存储全量恢复为原厂默认设置**（默认开启 CSM、关闭 Above 4G/ReBAR 等），专为**关闭 CSM 后无法显示的老显卡 / 无 GOP 显卡**提供开箱兼容。运行任意 `FLASH_WINDOWS_*.bat` 或 DOS `X_*.bat` 均可交互选择甜点默认版或原版默认版。
 * **一键刷写套件**：`X99-<型号>-flash-kit.zip`（`*_BIOS_ONLY.bat` 仅刷 8MB BIOS 区；`*_FULL.bat` / `FLASH_WINDOWS.bat` 整片 16MB 刷写）。
 * **ReBAR 方案**：
   * **原生（免工具）**：原生 `PciBus` 引擎，联动 `Above 4G Decoding` 开机自动生效。
@@ -708,7 +709,7 @@
     <tr>
       <td><a href="HSGM-X99-YF3/README.md"><strong>X99-YF3</strong>（<code>G3X99911</code> · 同源移植 ReBAR）</a></td>
       <td>原生（免工具）</td>
-      <td>⚠️ 未实机测试</td>
+      <td>✅ 社区已实测</td>
       <td><a href="https://github.com/snow930/SnowMod-X99BIOS/releases/download/HSGM-X99-YF3/HSGM-X99-YF3-flash-kit.zip">刷写套件</a></td>
       <td><a href="https://snow930.github.io/boards/hsgm-x99-yf3/#checkin">打卡反馈</a></td>
     </tr>
@@ -971,7 +972,7 @@
 
 **HSGM-X99-YF3** — [`HSGM-X99-YF3/`](HSGM-X99-YF3/README.md)，镜像 `YF3ZH.ROM` / `YF3ZH_8M.bin`
 - 主板：火神革命 X99-YF3 主板（`$FID = G3X99911`）
-- 下载：[8MB 镜像][YF3-8M] · [16MB 镜像][YF3-16M] · [完整刷写套件（一键刷写）][YF3-KIT]（⚠️ 暂未实机测试）
+- 下载：[8MB 镜像][YF3-8M] · [16MB 镜像][YF3-16M] · [完整刷写套件（一键刷写）][YF3-KIT]（✅ 社区已实测：感谢 QQ 群友 **小手不要抖** 实测 `E5-2696 v3` 鸡血与 `1N` 时序通过）
 - 基底：原厂英文 16MB 底包 `X99YF3.bin`（2021-06-28，SMBIOS `HSGM / X99`）；清理脏 NVRAM 链表、移除 `0x306F2` 并维护 `FIT`/`MPDT`，E5 v4 微码保留 `0x0B000038`
 - ReBAR：同源移植 `G3X99911`（`HSGM-X99-PF7 NATIVE`）原生 `PciBus` 并绑定 `Above 4G Decoding`（`Setup+0x1E`，免 `ReBarState.exe`）
 - 亮点：中英对照与批注菜单 + SimSun 16px 点阵字库（900 字形）+ `A134C001` v5.1（`IntelSetup=0x17CB`，IA/CLR/SA 三路 `[-]` 负压 + PCU CSR + `PpmInitialize` 3 补丁 + `A134S3Pei` S3 恢复）+ 解锁 `0x03F0`/`0x007D`/`0x007E`/`0x0381` 并补回 `Form 0x0081` 时序菜单（`$SPF` 同步 2,112 处偏移）+ 四重默认同步（含 `_DEF` 伴随版）+ SnowMod 顶底栏与 SMBIOS 印记
@@ -1487,12 +1488,14 @@
 
 <a id="step-3-windows-microcode"></a>
 
-### Step 3｜Windows 微码安全旁路（E5 v3 必做，否则进系统掉鸡血）
+### Step 3｜Windows 微码安全旁路（按需执行：先看鸡血是否已生效）
 
-> [!WARNING]
-> 即使 BIOS 已删除 `0x306F2` 微码，Windows 开机仍会通过 `System32\mcupdate_GenuineIntel.dll` 动态重新注入新版微码，导致进系统后全核睿频与 OC Mailbox 调压失效或异常。**E5 v4（Broadwell-EP）用户无需执行此步**。
+> [!NOTE]
+> **强烈建议先观察鸡血是否已生效**：刷入 BIOS 进 Windows 后，先用 **CPU-Z / HWiNFO** 确认全核睿频（鸡血）是否已经生效。
+> - **已生效 → 无需运行** `WIN10_11_MCUPDATE_TOGGLE.bat`（社区玩家 **小手不要抖** 对比新旧 BIOS 实测发现，开启微码旁路可能导致内存延迟由约 `71–71.9 ns` 升至 `83 ns`，增加约 `11–12 ns`）。
+> - **未生效 → 再运行**：部分 Windows 环境会通过 `System32\mcupdate_GenuineIntel.dll` 重新注入新版微码，导致进系统后全核睿频与 OC Mailbox 调压失效，此时再运行本脚本。**E5 v4（Broadwell-EP）用户无需执行此步**。
 
-1. 进入 Windows 后，在套件目录右键 **`WIN10_11_MCUPDATE_TOGGLE.bat`** → **以管理员身份运行**。
+1. **仅当确认全核鸡血未生效时**，在套件目录右键 **`WIN10_11_MCUPDATE_TOGGLE.bat`** → **以管理员身份运行**。
 2. 按提示输入 **`Y`** 启用旁路，脚本会自动利用系统同目录微软 WHQL 签名的 `mcupdate_AuthenticAMD.dll` 原位覆盖 `mcupdate_GenuineIntel.dll`（自动双备份并恢复 `TrustedInstaller` 权限；随时可运行脚本按 **`R`** 一键无损还原）。
 3. **重启电脑**使旁路生效。**严禁手动直接删除或重命名 `mcupdate_GenuineIntel.dll`**，否则 Win10/11 会触发开机蓝屏修复循环。
 
@@ -1502,7 +1505,7 @@
 
 1. **先确认四项基础指标全部生效**：
    - 管理员运行套件内的 [`SNOWMOD_DIAG.bat`](tools/SNOWMOD_DIAG.bat)（或使用 CPU-Z / HWiNFO64 / GPU-Z）核对：
-     1. **微码旁路生效**：`mcupdate` 旁路开启、BIOS 微码版本为 `0x0`（或 Windows 未覆盖新版 `0x306F2` 微码）；
+     1. **微码状态**：BIOS 微码版本为 `0x0`；若鸡血已生效则保持原版 `mcupdate` 即可（仅未生效时才需启用旁路）；
      2. **全核睿频达标**：HWiNFO / CPU-Z 多核负载下全核倍频达到预期上限；
      3. **负压已下发**：`*A134D` / `*Dig` 诊断标志正常，HWiNFO `IA / Ring / SA Voltage Offset` 显示对应负偏移；
      4. **ReBAR 状态**：GPU-Z `Resizable BAR` 显示 `Enabled`（`_DEF` 版或无 GOP 老卡保持关闭属正常）。
@@ -1587,7 +1590,7 @@ Haswell-EP（E5 v3）和 Broadwell-EP（E5 v4）采用**片内集成调压器（
 
 国内贴吧、B 站和各类工具箱里流传的“一键鸡血”，大幅降低了 E5 v3 解锁全核睿频的上手门槛。它的底层做法通常是把 **“解锁全核睿频 + 固定降压 + CPU 侧功耗欺骗”** 打包进同一套流程：
 
-1. **移除微码暴露接口**：删除 BIOS 里的 `06F2` 微码（并在 Windows 下屏蔽 `mcupdate_GenuineIntel.dll`），使 Haswell-EP 保留未封堵的 OC Mailbox（`MSR 0x150`）接口（该接口的电压控制机制详见 [Plundervolt 论文](https://plundervolt.com/doc/plundervolt.pdf)）。
+1. **移除微码暴露接口**：删除 BIOS 里的 `06F2` 微码（部分 Windows 环境还需按需屏蔽 `mcupdate_GenuineIntel.dll`），使 Haswell-EP 保留未封堵的 OC Mailbox（`MSR 0x150`）接口（该接口的电压控制机制详见 [Plundervolt 论文](https://plundervolt.com/doc/plundervolt.pdf)）。
 2. **注入固定降压驱动**：注入预编译、参数预设好的 PEI 或 DXE 驱动（早期常见写死 `-50mV/-70mV` 的现成 `.ffs`，后来演进为用 [S3TurboTool](https://miyconst.github.io/hardware/cpu/intel/2023/11/18/tbu-s3turbotool.html) 替换 `PchS3Peim` 或追加 DXE 驱动，或通过 [Mi899](https://github.com/miyconst/Mi899) 刷入预制鸡血 BIOS）。
 3. **配合开启 CPU 侧 SVID/FIVR 功耗欺骗**：即 [freecableguy/v3x4](https://github.com/freecableguy/v3x4) 中的 `PowerCut`，在 [S3TurboTool 文档](https://github.com/Koshak1013/HuananzhiX99_BIOS_mods/blob/master/README.md) 中常被称为 `SVID/FIVR bug`。其原理是禁用 CPU 的动态 SVID 遥测，让 PCU 读不到真实高功耗，从而绕过熔丝 TDP 触发的降频；部分早期偏激进的版本（如 [v3x4 Releases 中的 `pc1.9v` 变体](https://github.com/freecableguy/v3x4/releases)）还会同时启用固定 `1.90V` 的 `VCCIN`。
 

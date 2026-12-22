@@ -2892,7 +2892,7 @@
     },
     {
       "board": "HSGM-X99-YF3",
-      "status": "untested",
+      "status": "community",
       "fid": "G3X99911",
       "bak_file": "bak/X99YF3.bin",
       "bak_size": 16777216,

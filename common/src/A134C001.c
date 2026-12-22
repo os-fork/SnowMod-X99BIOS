@@ -124,6 +124,70 @@ typedef struct {
 } EFI_CPU_CSR_ACCESS_PROTOCOL;
 
 /* ---- Board-parameterizable IntelSetup field map (default: 0x17EC) ------- */
+#ifdef SNOWMOD_DYNAMIC_CFG
+#pragma pack(push, 1)
+typedef struct {
+    u8  magic[8];          /* "SNOWCFG1" */
+    u16 version;           /* 1 */
+    u16 struct_size;       /* 52 */
+    u16 intel_setup_size;  /* e.g. 0x17EC */
+    u16 off_oc_feature;
+    u16 off_core_max_ratio;
+    u16 off_core_volt_mv;
+    u16 off_core_volt_neg;
+    u16 off_pl1_en;
+    u16 off_pl1_val;
+    u16 off_pl1_time_win;
+    u16 off_pl2_en;
+    u16 off_pl2_val;
+    u16 off_clr_max_ratio;
+    u16 off_clr_volt_mv;
+    u16 off_clr_volt_neg;
+    u16 off_clr_min_ratio;
+    u16 off_sa_volt_mv;
+    u16 off_sa_volt_neg;
+    u16 off_svid_support;  /* 0xFFFF = skip */
+    u16 off_svid_volt_mv;  /* 0xFFFF = skip */
+    u16 off_pp0_cur_en;    /* 0xFFFF = skip */
+    u16 off_pp0_cur_lim;   /* 0xFFFF = skip */
+    u16 flags;             /* bit0: mp_enable_sa_csr */
+} snowmod_cfg_t;
+#pragma pack(pop)
+
+static const volatile snowmod_cfg_t gSnowCfg = {
+    { 'S','N','O','W','C','F','G','1' },
+    1U, (u16)sizeof(snowmod_cfg_t),
+    0x17ECU, 0x163FU, 0x1661U, 0x1665U, 0x1667U,
+    0x13D8U, 0x13D6U, 0x13D9U, 0x13DCU, 0x13DDU,
+    0x169CU, 0x16A0U, 0x16A2U, 0x17C8U,
+    0x16A5U, 0x16A7U, 0x16AEU, 0x16AFU,
+    0x162DU, 0x13D3U, 0x0001U
+};
+
+#define INTEL_SETUP_SIZE      ((uptr)gSnowCfg.intel_setup_size)
+#define OFF_OC_FEATURE        ((uptr)gSnowCfg.off_oc_feature)
+#define OFF_CORE_MAX_RATIO    ((uptr)gSnowCfg.off_core_max_ratio)
+#define OFF_CORE_VOLT_MV      ((uptr)gSnowCfg.off_core_volt_mv)
+#define OFF_CORE_VOLT_NEG     ((uptr)gSnowCfg.off_core_volt_neg)
+#define OFF_PL1_EN            ((uptr)gSnowCfg.off_pl1_en)
+#define OFF_PL1_VAL           ((uptr)gSnowCfg.off_pl1_val)
+#define OFF_PL1_TIME_WIN      ((uptr)gSnowCfg.off_pl1_time_win)
+#define OFF_PL2_EN            ((uptr)gSnowCfg.off_pl2_en)
+#define OFF_PL2_VAL           ((uptr)gSnowCfg.off_pl2_val)
+#define OFF_CLR_MAX_RATIO     ((uptr)gSnowCfg.off_clr_max_ratio)
+#define OFF_CLR_VOLT_MV       ((uptr)gSnowCfg.off_clr_volt_mv)
+#define OFF_CLR_VOLT_NEG      ((uptr)gSnowCfg.off_clr_volt_neg)
+#define OFF_CLR_MIN_RATIO     ((uptr)gSnowCfg.off_clr_min_ratio)
+#define OFF_SA_VOLT_MV        ((uptr)gSnowCfg.off_sa_volt_mv)
+#define OFF_SA_VOLT_NEG       ((uptr)gSnowCfg.off_sa_volt_neg)
+#define OFF_SVID_SUPPORT      ((uptr)gSnowCfg.off_svid_support)
+#define OFF_SVID_VOLT_MV      ((uptr)gSnowCfg.off_svid_volt_mv)
+#define OFF_PP0_CUR_EN        ((uptr)gSnowCfg.off_pp0_cur_en)
+#define OFF_PP0_CUR_LIM       ((uptr)gSnowCfg.off_pp0_cur_lim)
+#ifndef DIAG_VAR_NAME
+#define DIAG_VAR_NAME         "SnowA134Dig"
+#endif
+#else
 #ifndef INTEL_SETUP_SIZE
 #define INTEL_SETUP_SIZE      0x17ECU
 #endif
@@ -187,6 +251,7 @@ typedef struct {
 #ifndef DIAG_VAR_NAME
 #define DIAG_VAR_NAME         "Dd41A134Dig"
 #endif
+#endif /* SNOWMOD_DYNAMIC_CFG */
 
 #define DOMAIN_IA   0U
 #define DOMAIN_CLR  2U
@@ -210,7 +275,11 @@ typedef struct {
 #define DIAG_XE_BYPASS  0x00008000U
 
 /* Non-zero sentinel keeps this array in .data with a real RawSize (no .bss). */
+#ifdef SNOWMOD_DYNAMIC_CFG
+static u8  gSetup[0x2400U] = { 0xA5 };
+#else
 static u8  gSetup[INTEL_SETUP_SIZE] = { 0xA5 };
+#endif
 static u32 gDiag = 0;
 
 static u16 Rd16(const u8 *p) { return (u16)(p[0] | ((u16)p[1] << 8)); }
@@ -286,6 +355,10 @@ static u32 EncodeVccinU2_10(u32 mv)
 
 static void ApplySvidConfig(const u8 *s, u32 *diag)
 {
+#ifdef SNOWMOD_DYNAMIC_CFG
+    uptr cfgSize = INTEL_SETUP_SIZE;
+    if (OFF_SVID_SUPPORT >= cfgSize || OFF_SVID_VOLT_MV + 2U > cfgSize) return;
+#endif
     u8 svidSup = s[OFF_SVID_SUPPORT];
     u16 svidMv = Rd16(s + OFF_SVID_VOLT_MV);
     u64 cmd, resp;
@@ -389,6 +462,10 @@ static void ApplyCurrentLimit(const u8 *s, u32 *diag)
     u16 curLim;
     u64 msr601;
 
+#ifdef SNOWMOD_DYNAMIC_CFG
+    uptr cfgSize = INTEL_SETUP_SIZE;
+    if (OFF_PP0_CUR_EN >= cfgSize || OFF_PP0_CUR_LIM + 2U > cfgSize) return;
+#endif
     if (s[OFF_PP0_CUR_EN] != 1U) return;
     curLim = Rd16(s + OFF_PP0_CUR_LIM);
     if (curLim == 0U || curLim > 0x1FFFU) return;
@@ -551,6 +628,13 @@ efi_status_t EFIAPI EfiDriverEntry(void *ImageHandle, system_table_t *SystemTabl
     for (i = 0; i < 11; i++) varName[i] = (u16)(u8)tag[i];
 
     size = INTEL_SETUP_SIZE;
+#ifdef SNOWMOD_DYNAMIC_CFG
+    if (size == 0U || size > sizeof(gSetup)) {
+        gDiag = 0x80000000U;
+        SetDiag(rt, gDiag);
+        return EFI_SUCCESS;
+    }
+#endif
     status = rt->GetVariable(varName, gGuidTable[0], &attr, &size, gSetup);
     if (status != EFI_SUCCESS || size != (uptr)INTEL_SETUP_SIZE) {
         gDiag = 0x80000000U;
