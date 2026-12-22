@@ -1,4 +1,4 @@
-# HSGM X99-CF4 — SnowMod-X99BIOS v5.1
+# HSGM X99-CF4 — SnowMod-X99BIOS v5.4
 
 > ⚠️ **Not yet hardware-tested** | Adapted from user-supplied 16 MB backup `火神革命CF4备份.rom` (`$FID = G3X99907`, `10/12/2020`). **All 273+195 dirty runtime NVAR entries from the player backup were completely wiped** and rebuilt from clean factory `9221315B` `StdDefaults` (`FV[1]` erased to `0xFF`).
 
@@ -28,10 +28,10 @@
 
 | File | Size | MD5 | SHA-256 |
 | :--- | :--- | :--- | :--- |
-| **`CF4ZH.ROM`** | `16,777,216 B` | `97e5e9c74514fb4406ef0d707f1fd2b8` | `84931fa17b5b3d9b1c82dc0a77079dcfdad1683efa6df3e4660a485581b0f734` |
-| **`CF4ZH_8M.bin`** | `8,388,608 B` | `93bc2ce5722841f57d7c07fd8e778dc1` | `cde9bbf54d82e16003db0c0616257a56c3f2af1d69abb9a6219a1ab3ae68e8fc` |
-| **`CF4ZH_DEF.ROM`** | `16,777,216 B` | `c9545161ede741e405d92cf63bf524d1` | `3baef6141cc07596e7768de77224ce3076f9f259493b1b807ecfe9fc289b3f40` |
-| **`CF4ZH_DEF_8M.bin`** | `8,388,608 B` | `199d230ad73c5ae2013e1d5c5fb15409` | `496c859636dda8f64ee131173afb458ea5523b01d73a82f284969be02811ecfd` |
+| **`CF4ZH.ROM`** | `16,777,216 B` | `6a77cd431117598153ebe4ee04d1b53a` | `0094458560ee61c203a3efb40cfcb9aadd165c43bab33a6bc6a54e06af6f60c2` |
+| **`CF4ZH_8M.bin`** | `8,388,608 B` | `97c1e02d6971f99e98b4f9438520fbd4` | `b11b891b18087602e36eb69ca07dc0453c73339fd0a9d4b24b41df6d1b62ee42` |
+| **`CF4ZH_DEF.ROM`** | `16,777,216 B` | `3808da3535a69574ba84ea517d7e4b8f` | `3bf8757d8bc2be9f6362e8dc9fb2d134a970eb9a821a1afa5455d8e754e9a267` |
+| **`CF4ZH_DEF_8M.bin`** | `8,388,608 B` | `f5aa2d0532d6b3ec500f68af7b567e9f` | `d0747ee7b4435df92940753b83d40216c61eed295fb345cb8581f789a279209b` |
 | [`bak/HSGM_CF4_stock.rom`](bak/HSGM_CF4_stock.rom) | `16,777,216 B` | `cb601aca69132866bf3b073594877a8b` | `ee4ee05ec822b4029aafcfdfc660bba7e6f37f153bae81a10d30a3da641abe00` |
 
 ## 4. Flashing Instructions

@@ -88,11 +88,12 @@
    * `YF3ZH.ROM` 前 8 MB（`0x00000000–0x007FFFFF`，IFD + Intel ME）与 [`bak/X99YF3.bin`](bak/X99YF3.bin) 逐字节一致（`[:0x800000]` SHA-256 = `33616cfa071a9ab75c1903f45a21ee5fb8b4294f427129f858985599a5b360ea`）；
    * 清理原厂实时转储底包 `FV[0]/FV[1]` 中的 698/660 条脏 NVRAM 记录，重建为纯净 `StdDefaults`-only `FV[0]` 并清空 `FV[1]`；
    * `AMITSE.efi` 顶底栏更新为 `SnowMod-X99BIOS`（重算 PE CheckSum 并保留 `%04x` / `%x.%02x.%04x`）；保留原厂开机 Logo (`7BB28B99`)；
-   * `SnowModBrandDxe` (`5A90D301`) 在 `ReadyToBoot` 更新 Type 0（`SnowMod-X99BIOS (AMI)` / `SnowMod-YF3-v5.1` / `12/14/2026`）、Type 1（`X99-YF3 (SnowMod-X99BIOS)`）、Type 2 Version（`YF3 / SnowMod-YF3-v5.1`）与首条 Type 11 OEM 串，**完整保留 Type 2 原厂厂商与型号（`HSGM / X99`）**。
+   * `SnowModBrandDxe` (`5A90D301`) 在 `ReadyToBoot` 更新 Type 0（`SnowMod-X99BIOS (AMI)` / `SnowMod-YF3-v5.4` / `12/22/2026`）、Type 1（`X99-YF3 (SnowMod-X99BIOS)`）、Type 2 Version（`YF3 / SnowMod-YF3-v5.4`）与首条 Type 11 OEM 串，**完整保留 Type 2 原厂厂商与型号（`HSGM / X99`）**。
 2. **中英对照与批注菜单 + SimSun 16px 点阵字库**
    * 左栏精简中文，右栏帮助首行保留 `[Original English]`；`Setup`（左栏 `478` / 帮助 `118`）、`Platform`（左栏 `4310` / 帮助 `862`）、`AMITSE`（`155` 条）全部汉化；
    * 从零构建 **900 字形**（103 半角 + 797 宽字形）`SimSun 16px` 1bpp `SimpleFont` 点阵字库，经 `x99_bios_localize.py verify` 验证 **0 缺字、0 空白点阵、0 术语黑名单命中、格式符 100% 一致**。
-3. **`A134C001` v5.1 全动态鸡血 + 三路负压 + S3 恢复 + `PpmInitialize` 解耦**
+3. **`A134C001` v5.4 全动态鸡血 + 三路负压 + S3 恢复 + `PpmInitialize` 解耦（2026-12-22 统一升级）**
+   * 新增 **`MSR 0x601`（PP0 ICC 电流限制）直控**、**解除 `-110 mV` 负压上限**与 **`XE OC bypass`**，`PL1/PL2` 仍默认 `Auto` 安全起步（手动可设上限 `300W / 350W`）。
    * 针对本板 `IntelSetup`（总长 **`0x17CB`**，`OverClocking Feature = 0x161E`、`Core Max OC Ratio = 0x1640`、`Core Voltage Offset/Prefix = 0x1644/0x1646`、`CLR Max OC Ratio = 0x167B`、`CLR Voltage Offset/Prefix = 0x167F/0x1681`、`CLR Min Ratio = 0x17A7`、`Uncore(SA) Voltage Offset/Prefix = 0x1684/0x1686`、`PL1 = 0x13B5`、`PL2 = 0x13BC`）注入单路 `A134C001` v5-C 驱动（`DEPEX = 665E3FF6... AND 0067835F...`）；
    * 在 `FV[2]` 注入 32 位 XIP `A134S3Pei`（`A134C001-0002-...`，`ImageBase = 0xFFE9BB78`）实现 S3 睡眠唤醒全状态恢复；
    * `PpmInitialize (3FFCAE95)` 完成 `sigA` 三点补丁，解除 `MSR 0xCE[29]` 覆写与 `ExitPmAuth` 锁死（重算 PE CheckSum 并保留外层 `0x13 DXE_DEPEX`）。
@@ -131,10 +132,10 @@ HSGM-X99-YF3/
 
 | 文件 | 大小 (Bytes) | 说明 | MD5 | SHA-256 |
 |---|---:|---|---|---|
-| **`YF3ZH_8M.bin`** | `8,388,608` | 魔改 8MB 纯 BIOS 区（`0x800000–0xFFFFFF`，Windows `-bios` 首选） | `bf9373da7925f181ea52491153b4aca7` | `08f346486191e62a31d136311189a05f8f05813731ce2a526b3b3e576d60e42a` |
-| **`YF3ZH_DEF_8M.bin`** | `8,388,608` | 原版默认版 8MB 纯 BIOS 区（保持原厂默认设置，老显卡/无 GOP 兼容） | `5a06ba8b2b301177ef5b9d0a887e8dbc` | `fe40b42d5b84102af77cbfea4f1210b7e64bb7b501ac1a6f5dda99572500948d` |
-| **`YF3ZH.ROM`** | `16,777,216` | 魔改 16MB 完整镜像（前 8MB IFD/ME 与原厂逐字节一致） | `e49874b2deda455fcd299f63fefe0866` | `cb23b57e949ab5446614df2674933819cf8e38ab35037fb5ff9afaf4814d30f0` |
-| **`YF3ZH_DEF.ROM`** | `16,777,216` | 原版默认版 16MB 完整镜像（前 8MB 原厂 IFD/ME，保持原厂默认设置，老显卡兼容） | `6dec85e14e3afd5a78eacb9fb0944a96` | `62ac8fdb155983f4cc279b48f2ff946956b304c0f6ac4456830f200aa3c1c2b0` |
+| **`YF3ZH_8M.bin`** | `8,388,608` | 魔改 8MB 纯 BIOS 区（`0x800000–0xFFFFFF`，Windows `-bios` 首选） | `8c39770137a23295b0df355960e332a1` | `235a13cdac35172469923adfa8516e4b4b1543ed1d1fa4a100791b86596793e5` |
+| **`YF3ZH_DEF_8M.bin`** | `8,388,608` | 原版默认版 8MB 纯 BIOS 区（保持原厂默认设置，老显卡/无 GOP 兼容） | `58bd3d2f537d20bea90bedbf23500057` | `d63601070933159c271a34837bc46c741bfd3314a79da194ece0da46c8d07c64` |
+| **`YF3ZH.ROM`** | `16,777,216` | 魔改 16MB 完整镜像（前 8MB IFD/ME 与原厂逐字节一致） | `4e7910a65a13a5b4d65f8c1d02e55d75` | `31ad364ba4eec7ae6ad9a3bad098501318344754c1f965f0e7edbbb756cb7e9d` |
+| **`YF3ZH_DEF.ROM`** | `16,777,216` | 原版默认版 16MB 完整镜像（前 8MB 原厂 IFD/ME，保持原厂默认设置，老显卡兼容） | `f3aceea9ad9a3a0baf6691ee1072aedf` | `aa31e996060fa22c404004cc643de5775a1a65c6506dfcdf6d67d21fc2262619` |
 | [`bak/X99YF3.bin`](bak/X99YF3.bin) | `16,777,216` | 原厂 16MB 底包（`G3X99911`，`2021-06-28`） | `dfe48c0ae50056f9c78f54b1bc80eced` | `21f3e9ffcf88e8701661c49f6b756dd5264760427e79c8cf86c3bd5870da8a57` |
 
 </details>

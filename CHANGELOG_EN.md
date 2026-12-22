@@ -8,6 +8,12 @@ Because each motherboard's one-click flash kit (`*-flash-kit.zip`) is updated in
 
 ## 2026-12-22
 
+### ⚡ Unified HSGM `CF4 / PF4 / PF7 / YF3` to `SnowMod-X99BIOS v5.4`
+
+* **`PF7` (incl. `NATIVE` & `_DEF`) and `YF3` (incl. `_DEF`)** upgraded from `v5.2 / v5.1` to **`A134C001 v5.4` + `A134S3Pei v5.4`** (`Pf7A134Dig` / `Yf3A134Dig`, `SnowModBrandDxe` set to `v5.4` / `12/22/2026`), adding **direct `MSR 0x601` (PP0 ICC current limit) control**, **removal of the `-110 mV` undervolt cap**, and **`XE OC bypass`** (`PL1/PL2` remain `Auto` by default for safety; manual up to `300W / 350W`).
+* **`CF4`** already had the `v5.4` engine; aligned its `SnowModBrandDxe` string from `v5.1` to `SnowMod-CF4-v5.4` (`12/22/2026`). **`PF4`** was already full `v5.4`.
+* All **10 `.ROM` + 10 `_8M.bin`** images retain the Plan B `UncoreInitPeim` `3N` Command Timing unlock below, passed `x99_rom_inspect.py verify` (10/10 PASS), and triggered GitHub Releases for all 4 boards.
+
 ### 🔧 Fixed Factory `UncoreInitPeim` Hardcoded `3N` Command Timing on HSGM `CF4 / PF4 / PF7 / YF3` (Plan B)
 
 * **Root cause**: Community feedback on `HSGM-X99-YF3` reported that selecting `1N / 2N` Command Timing in `Form 0x0081` still booted at `3N`. Disassembly confirmed that **stock `UncoreInitPeim` (`D71C8BA4-4AF2-4D0D-B1BA-F2409F0C20D3`, offset `0x8E261`) hardcoded `mov byte ptr [esi+0x3d5], 3`**, completely ignoring `IntelSetup+0x1245`. A repo-wide audit found all 4 homologous HSGM boards (`HSGM-X99-CF4`, `HSGM-X99-PF4`, `HSGM-X99-PF7`, `HSGM-X99-YF3`) affected (`HSGM-X99-S680` reads `0x1245` properly; this also resolves the underlying root cause for `PF4` [Discussion #68](https://github.com/snow930/SnowMod-X99BIOS/discussions/68)).

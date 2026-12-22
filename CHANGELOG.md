@@ -8,6 +8,12 @@
 
 ## 2026-12-22
 
+### ⚡ 火神革命 `CF4 / PF4 / PF7 / YF3` 统一升级 `SnowMod-X99BIOS v5.4`
+
+* **`PF7`（含 `NATIVE` 及 `_DEF`）与 `YF3`（含 `_DEF`）** 由 `v5.2 / v5.1` 升级至 **`A134C001 v5.4` + `A134S3Pei v5.4`**（诊断变量名 `Pf7A134Dig` / `Yf3A134Dig`，`SnowModBrandDxe` 统一为 `v5.4` / `12/22/2026`），同步合入 **`MSR 0x601`（PP0 ICC 电流限制）直控**、**解除 `-110 mV` 负压上限**与 **`XE OC bypass`**（`PL1/PL2` 仍默认 `Auto` 安全起步，手动可设上限 `300W / 350W`）。
+* **`CF4`** 原已内置 `v5.4` 引擎，本次同步将 `SnowModBrandDxe` 标签由 `v5.1` 对齐为 `SnowMod-CF4-v5.4`（`12/22/2026`）；**`PF4`** 原已是完整 `v5.4`。
+* 全部 4 块主板 **10 份 `.ROM` + 10 份 `_8M.bin`** 均保留下文 `UncoreInitPeim` 方案 B `3N` 解锁补丁，并通过 `x99_rom_inspect.py verify`（10/10 PASS），同步触发 4 块主板的 GitHub Release 更新。
+
 ### 🔧 修复火神革命 `CF4 / PF4 / PF7 / YF3` 原厂 `UncoreInitPeim` 硬编码命令时序 `3N`（方案 B）
 
 * **问题根因**：群友实测反馈 `HSGM-X99-YF3` 在 BIOS `Form 0x0081` 将“命令时序（Command Timing）”设为 `1N / 2N` 后进系统仍只认 `3N`。反汇编确认**原厂底包 `UncoreInitPeim`（`D71C8BA4-4AF2-4D0D-B1BA-F2409F0C20D3`，偏移 `0x8E261`）硬编码了 `mov byte ptr [esi+0x3d5], 3`**，无视 `IntelSetup+0x1245` 菜单设置。全仓排查确认同系 4 块主板（`HSGM-X99-CF4`、`HSGM-X99-PF4`、`HSGM-X99-PF7`、`HSGM-X99-YF3`）均受影响（`HSGM-X99-S680` 正常，同时彻底根治 `PF4` [Discussion #68](https://github.com/snow930/SnowMod-X99BIOS/discussions/68) 的 CR 锁定 3T 问题）。
