@@ -2645,7 +2645,7 @@
       "sockets": 1,
       "a134": {
         "primary_gen": "v5-C",
-        "diag_tag": "HSGMXA134Dig",
+        "diag_tag": "Pf7A134Dig",
         "has_opt_v5": false,
         "intel_setup_size": "0x17CB",
         "intel_setup_offsets": {
@@ -2720,11 +2720,11 @@
       },
       "brand": {
         "brand_vendor": "SnowMod-X99BIOS (AMI)",
-        "brand_tag": "SnowMod-PF7-v5.2",
-        "brand_bios_date": "12/13/2026",
+        "brand_tag": "SnowMod-PF7-v5.4",
+        "brand_bios_date": "12/22/2026",
         "brand_sys_product": "X99-PF7 (SnowMod-X99BIOS)",
-        "brand_bb_version": "PF7 / SnowMod-PF7-v5.2",
-        "brand_oem_string": "SnowMod-X99BIOS | Build: SnowMod-PF7-v5.2 | https://github.com/snow930/SnowMod-X99BIOS"
+        "brand_bb_version": "PF7 / SnowMod-PF7-v5.4",
+        "brand_oem_string": "SnowMod-X99BIOS | Build: SnowMod-PF7-v5.4 | https://github.com/snow930/SnowMod-X99BIOS"
       },
       "flash_precheck": {
         "fid": "G3X99911",
@@ -2855,11 +2855,11 @@
       },
       "brand": {
         "brand_vendor": "SnowMod-X99BIOS (AMI)",
-        "brand_tag": "SnowMod-HSS680-v5.1",
-        "brand_bios_date": "12/15/2026",
+        "brand_tag": "SnowMod-HSS680-v5.4",
+        "brand_bios_date": "12/22/2026",
         "brand_sys_product": "X99-S680 (SnowMod-X99BIOS)",
-        "brand_bb_version": "V1.0 / SnowMod-v5.1",
-        "brand_oem_string": "SnowMod-X99BIOS | Build: SnowMod-HSS680-v5.1 | https://github.com/snow930/SnowMod-X99BIOS"
+        "brand_bb_version": "V1.0 / SnowMod-v5.4",
+        "brand_oem_string": "SnowMod-X99BIOS | Build: SnowMod-HSS680-v5.4 | https://github.com/snow930/SnowMod-X99BIOS"
       },
       "flash_precheck": {
         "fid": "FLX99011",
@@ -2912,7 +2912,7 @@
       "sockets": 1,
       "a134": {
         "primary_gen": "v5-C",
-        "diag_tag": "HSGMYA134Dig",
+        "diag_tag": "Yf3A134Dig",
         "has_opt_v5": false,
         "intel_setup_size": "0x17CB",
         "intel_setup_offsets": {
@@ -2987,11 +2987,11 @@
       },
       "brand": {
         "brand_vendor": "SnowMod-X99BIOS (AMI)",
-        "brand_tag": "SnowMod-YF3-v5.1",
-        "brand_bios_date": "12/14/2026",
+        "brand_tag": "SnowMod-YF3-v5.4",
+        "brand_bios_date": "12/22/2026",
         "brand_sys_product": "X99-YF3 (SnowMod-X99BIOS)",
-        "brand_bb_version": "YF3 / SnowMod-YF3-v5.1",
-        "brand_oem_string": "SnowMod-X99BIOS | Build: SnowMod-YF3-v5.1 | https://github.com/snow930/SnowMod-X99BIOS"
+        "brand_bb_version": "YF3 / SnowMod-YF3-v5.4",
+        "brand_oem_string": "SnowMod-X99BIOS | Build: SnowMod-YF3-v5.4 | https://github.com/snow930/SnowMod-X99BIOS"
       },
       "flash_precheck": {
         "fid": "G3X99911",
@@ -3918,11 +3918,11 @@
       },
       "brand": {
         "brand_vendor": "SnowMod-X99BIOS (AMI)",
-        "brand_tag": "SnowMod-X99BD4-v5.1",
-        "brand_bios_date": "12/19/2026",
+        "brand_tag": "SnowMod-X99BD4-v5.4",
+        "brand_bios_date": "12/22/2026",
         "brand_sys_product": "X99-BD4 (SnowMod-X99BIOS)",
-        "brand_bb_version": "V1.35 / SnowMod-X99BD4-v5.1",
-        "brand_oem_string": "SnowMod-X99BIOS | Build: SnowMod-X99BD4-v5.1 | https://github.com/snow930/SnowMod-X99BIOS"
+        "brand_bb_version": "V1.35 / SnowMod-X99BD4-v5.4",
+        "brand_oem_string": "SnowMod-X99BIOS | Build: SnowMod-X99BD4-v5.4 | https://github.com/snow930/SnowMod-X99BIOS"
       },
       "flash_precheck": {
         "fid": "X9BD4006",
@@ -7701,11 +7701,11 @@
       },
       "brand": {
         "brand_vendor": "SnowMod-X99BIOS (AMI)",
-        "brand_tag": "SnowMod-X99IS-v5.1",
-        "brand_bios_date": "12/20/2026",
+        "brand_tag": "SnowMod-X99IS-v5.4",
+        "brand_bios_date": "12/22/2026",
         "brand_sys_product": "X99I-SERVER (SnowMod-X99BIOS)",
-        "brand_bb_version": "V1.0 / SnowMod-v5.1",
-        "brand_oem_string": "SnowMod-X99BIOS | Build: SnowMod-X99IS-v5.1 | https://github.com/snow930/SnowMod-X99BIOS"
+        "brand_bb_version": "V1.0 / SnowMod-v5.4",
+        "brand_oem_string": "SnowMod-X99BIOS | Build: SnowMod-X99IS-v5.4 | https://github.com/snow930/SnowMod-X99BIOS"
       },
       "flash_precheck": {
         "fid": "X990A006",
@@ -7843,11 +7843,11 @@
       },
       "brand": {
         "brand_vendor": "SnowMod-X99BIOS (AMI)",
-        "brand_tag": "SnowMod-X99MD3-v5.1",
-        "brand_bios_date": "12/20/2026",
+        "brand_tag": "SnowMod-X99MD3-v5.4",
+        "brand_bios_date": "12/22/2026",
         "brand_sys_product": "X99M-D D3 V1.0 (SnowMod-X99BIOS)",
-        "brand_bb_version": "V1.0 / SnowMod-v5.1",
-        "brand_oem_string": "SnowMod-X99BIOS | Build: SnowMod-X99MD3-v5.1 | https://github.com/snow930/SnowMod-X99BIOS"
+        "brand_bb_version": "V1.0 / SnowMod-v5.4",
+        "brand_oem_string": "SnowMod-X99BIOS | Build: SnowMod-X99MD3-v5.4 | https://github.com/snow930/SnowMod-X99BIOS"
       },
       "flash_precheck": {
         "fid": "X99VG002",
@@ -10029,11 +10029,11 @@
       },
       "brand": {
         "brand_vendor": "SnowMod-X99BIOS (AMI)",
-        "brand_tag": "SnowMod-MR9DP21-v5.1",
-        "brand_bios_date": "12/20/2026",
+        "brand_tag": "SnowMod-MR9DP21-v5.4",
+        "brand_bios_date": "12/22/2026",
         "brand_sys_product": "X99-MR9D PLUS V2.1 (SnowMod-X99BIOS)",
-        "brand_bb_version": "V2.1 / SnowMod-v5.1",
-        "brand_oem_string": "SnowMod-X99BIOS | Build: SnowMod-MR9DP21-v5.1 | https://github.com/snow930/SnowMod-X99BIOS"
+        "brand_bb_version": "V2.1 / SnowMod-v5.4",
+        "brand_oem_string": "SnowMod-X99BIOS | Build: SnowMod-MR9DP21-v5.4 | https://github.com/snow930/SnowMod-X99BIOS"
       },
       "flash_precheck": {
         "fid": "X9D48002",
@@ -10849,11 +10849,11 @@
       },
       "brand": {
         "brand_vendor": "SnowMod-X99BIOS (AMI)",
-        "brand_tag": "SnowMod-EV3-V123-v5.3",
-        "brand_bios_date": "12/15/2026",
+        "brand_tag": "SnowMod-EV3-V123-v5.4",
+        "brand_bios_date": "12/22/2026",
         "brand_sys_product": "ZX-99EV3 V1.23 (SnowMod-X99BIOS)",
-        "brand_bb_version": "V1.23 / SnowMod-EV3-V123-v5.3",
-        "brand_oem_string": "SnowMod-X99BIOS | Build: SnowMod-EV3-V123-v5.3 | https://github.com/snow930/SnowMod-X99BIOS"
+        "brand_bb_version": "V1.23 / SnowMod-EV3-V123-v5.4",
+        "brand_oem_string": "SnowMod-X99BIOS | Build: SnowMod-EV3-V123-v5.4 | https://github.com/snow930/SnowMod-X99BIOS"
       },
       "flash_precheck": {
         "fid": "GHX99014",
@@ -11719,11 +11719,11 @@
       },
       "brand": {
         "brand_vendor": "SnowMod-X99BIOS (AMI)",
-        "brand_tag": "SnowMod-D3M12-v5.1",
-        "brand_bios_date": "12/20/2026",
+        "brand_tag": "SnowMod-D3M12-v5.4",
+        "brand_bios_date": "12/22/2026",
         "brand_sys_product": "ZX-D3M V1.2 (SnowMod-X99BIOS)",
-        "brand_bb_version": "V1.2 / SnowMod-v5.1",
-        "brand_oem_string": "SnowMod-X99BIOS | Build: SnowMod-D3M12-v5.1 | https://github.com/snow930/SnowMod-X99BIOS"
+        "brand_bb_version": "V1.2 / SnowMod-v5.4",
+        "brand_oem_string": "SnowMod-X99BIOS | Build: SnowMod-D3M12-v5.4 | https://github.com/snow930/SnowMod-X99BIOS"
       },
       "flash_precheck": {
         "fid": "99D3M005",

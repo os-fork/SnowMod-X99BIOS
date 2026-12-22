@@ -84,7 +84,7 @@ This modded BIOS is deeply customized from the `ZX-99EV3 V1.23` hardware-dumped 
 
 1. **Full Preservation of Base Hardware Stack & Branding**
    - Static inspection confirmed that the hardware-dumped base `ZX-99EV3_V1.23.bin` actually originates from an early **`HUANANZHI X99-TF` cross-flash firmware** (`$FID: GHX99014`, Build `2019-10-28`, Intel ME `9.1.37.1002`, SMBIOS `HUANANZHI / X99-TF`), rather than an official KOENAO `ZX-99EV3` base. This firmware preserves the base `0x000000..0x7FFFFF` (IFD + Intel ME), `FV_NVRAM` boundary layout, onboard SMBIOS/DMI (`DAF4BF89 @ 0xA724B0`), boot Logo (`7BB28B99`), and thermal/LAN/audio/USB/NVMe drivers intact.
-   - Patched hardcoded header/footer bars in-place inside `AMITSE.efi` (`B1DA0ADF`), aligned `DataDirectory[2].Size`, and recalculated PE CheckSum (`0x00063357`), and injected `SnowModBrandDxe` (`5A90D301`, version `SnowMod-EV3-V123-v5.3`) to sync SMBIOS Type 0/1/2 Str 3/11 at `ReadyToBoot` (fully preserving base Type 2 manufacturer `HUANANZHI` and model `X99-TF`).
+   - Patched hardcoded header/footer bars in-place inside `AMITSE.efi` (`B1DA0ADF`), aligned `DataDirectory[2].Size`, and recalculated PE CheckSum (`0x00063357`), and injected `SnowModBrandDxe` (`5A90D301`, version `SnowMod-EV3-V123-v5.4`) to sync SMBIOS Type 0/1/2 Str 3/11 at `ReadyToBoot` (fully preserving base Type 2 manufacturer `HUANANZHI` and model `X99-TF`).
 2. **Chinese–English Reference & Annotation Menus + SimSun 16px Bitmap Font**
    - Fully localized `AMITSE` (`B1DA0ADF`, 135 entries), `Setup` (`899407D7`, 538 left-pane / 117 help), and `Platform` (`ABBCE13D`, 4,308 left-pane / 858 help), keeping `[Original English Name]` references and `[本固件]` practical notes.
    - Built from scratch and embedded in `AMITSE` a **SimSun 16px 1bpp `SimpleFontPkg`** (`narrow=103`, `wide=798`, total `901` glyphs), independently verified across all firmware strings with **0 missing glyphs** and **0 machine-translation blacklist words**.
@@ -129,9 +129,9 @@ Koenao-X99-EV3-V1.23/
 | File | Size | Description | MD5 | SHA-256 |
 | :--- | :--- | :--- | :--- | :--- |
 | [`bak/ZX-99EV3_V1.23.bin`](bak/ZX-99EV3_V1.23.bin) | `16,777,216` bytes (`16MB`) | Hardware-dumped 16MB base image (actually `HUANANZHI X99-TF` / `$FID: GHX99014`, `2019-10-28`, not KOENAO factory base) | `b394548826538050b18e185216d9962c` | `0339f4ff092b4fb4d90615061c5cf9bd69cc2261bc7bb0a62c2f346312c46e9c` |
-| `EV3V123ZH.ROM` | `16,777,216` bytes (`16MB`) | Modded 16MB full image (`v5.3`, first 8MB IFD/ME byte-identical to stock) | `e7dee6a652c068768810963d1e9dbe73` | `58629b954d99632ea67d309c26ec225a738349042745da575310a80998ab7e9b` |
-| `EV3V123ZH_DEF.ROM` | `16,777,216` bytes (`16MB`) | Stock-defaults 16MB full image (`v5.3`, first 8MB stock IFD/ME, keeps stock defaults, legacy GPU compatible) | `22bd364c73c5722b1ab1147bce08f24b` | `7838ded7960de2407733d38e2635c345c1d3bae9a7ef42ccaad96f8f9f06d540` |
-| `EV3V123ZH_8M.bin` | `8,388,608` bytes (`8MB`) | Modded 8MB BIOS-only region (`v5.3`, `0x800000..0xFFFFFF`, recommended for Windows FPT `-bios`) | `f58524408279c270d97d09049e47a078` | `c105a63279fafa53e221deaaa0a40efeeb718ccefcd06af85b4981e52c4c12c8` |
-| `EV3V123ZH_DEF_8M.bin` | `8,388,608` bytes (`8MB`) | Stock-defaults 8MB BIOS-only region (`v5.3`, keeps stock defaults, legacy/non-GOP GPU compatible) | `62ff05a145be7f830fad52ba031d2db5` | `9b0d214df7e103672a2d1eed35483775302db58f56dd16ad0633d3996425fe41` |
+| `EV3V123ZH.ROM` | `16,777,216` bytes (`16MB`) | Modded 16MB full image (`v5.3`, first 8MB IFD/ME byte-identical to stock) | `4b200b752e49f5a51ce179c0ac3b1f91` | `3e56385b9f21aa51afb38e189ca8681820813eb7b321b1fc3d594b8b93616524` |
+| `EV3V123ZH_DEF.ROM` | `16,777,216` bytes (`16MB`) | Stock-defaults 16MB full image (`v5.3`, first 8MB stock IFD/ME, keeps stock defaults, legacy GPU compatible) | `fc52437b19b09985351992eda3ef41b9` | `ec3b659a8f4ae0d1bc3df283149e3b0cdc6c7f3a656b8a7ee14cf5b33dac6fd2` |
+| `EV3V123ZH_8M.bin` | `8,388,608` bytes (`8MB`) | Modded 8MB BIOS-only region (`v5.3`, `0x800000..0xFFFFFF`, recommended for Windows FPT `-bios`) | `71329ba5e41cfc38dbec6216c08b9ffc` | `6c0e3669e691a79069c20297daf0631ef753222a5d3dab6ae3c5821ed7449b13` |
+| `EV3V123ZH_DEF_8M.bin` | `8,388,608` bytes (`8MB`) | Stock-defaults 8MB BIOS-only region (`v5.3`, keeps stock defaults, legacy/non-GOP GPU compatible) | `66e1953c5e5319d3f087c7765f060d02` | `528de43f348c021aaf8bf8b22a66bd4b3e605abcf0720d1b1f25c77bd7f2295f` |
 
 </details>

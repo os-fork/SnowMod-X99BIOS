@@ -8,6 +8,16 @@
 
 ## 2026-12-22
 
+### 🔧 全仓隐藏菜单彻底清零（20 块主板解锁 `0x03F0`/`0x007D`/`0x007E`/`0x0381` 与补齐 `0x0081`）+ 7 块主板升级 `SnowMod-X99BIOS v5.4`
+
+* **问题根因**：用户反馈精粤 `X99M-G D4/ARGB V2.3` 的超频等菜单仍被隐藏。全仓扫描 91 块主板全部变体后，共定位 **20 块主板**存在遗留隐藏菜单或缺失入口：
+  * **`0x03F0`（超频功能总开关）+ `0x007D`/`0x007E`/`0x0381` 被锁定（3 块）**：`Jingyue-X99M-G-D4-ARGB-V2.3`、`Koenao-X99E3-V1.4`（`U64(1) → U64(0)`）、`Huananzhi-X99-BD4-V1.35`（`TRUE → FALSE`）；
+  * **`0x007D`（页面策略）/ `0x007E`（内存训练）/ `0x0381`（XE 倍频限制）被锁定（10 块）**：`Angxun-X99-2D3-V1.0`、`HSGM-X99-CF4`、`HSGM-X99-PF4`、`Huananzhi-X99-TF-V7.0`（LZMA BT4 原地零挪动回填）、`Jingyue-X99-9D3`、`Jingyue-X99-TITANIUM-D3-V1.21`、`Jingyue-X99M-GAMING-D4-ARGB`、`Koenao-X99-KLX99115`（`TRUE → FALSE`）；`HSGM-X99-S680`、`Koenao-X99Z-V102`（`EQUAL(1,1) → EQUAL(0,1)`；注：`Koenao-X99-EV3-V1.23` 实为 `NOT_EQUAL(1,1)` 已解锁）；
+  * **`0x007D`/`0x007E`/`0x0381` 被锁定且缺失 `Form 0x0081` 入口（2 块）**：`Huananzhi-X99-CH8-V3.0`、`Jingyue-X99-GAMING9`；
+  * **缺失 `Form 0x0081`（内存时序与电压手动调节）`EFI_IFR_REF` 与 `$SPF` 项（4 块）**：`Jingyue-X99I-SERVER`、`Jingyue-X99M-D-D3`、`Juxieshi-X99-MR9D-PLUS-V2.1`、`Koenao-ZX-D3M-V1.2`。
+* **同步升级 `SnowMod-X99BIOS v5.4`**：将其中 7 块未升级主板（`Huananzhi-X99-BD4-V1.35`、`HSGM-X99-S680`、`Koenao-X99-EV3-V1.23`、`Jingyue-X99I-SERVER`、`Jingyue-X99M-D-D3`、`Juxieshi-X99-MR9D-PLUS-V2.1`、`Koenao-ZX-D3M-V1.2`）升级至 **`A134C001 v5.4` + `A134S3Pei v5.4` + `SnowModBrandDxe v5.4`**（`12/22/2026`），并同步全 20 块主板的 `A134C001 v5.4`、`A134S3Pei v5.4`（及双路 `Angxun-X99-2D3-V1.0` 的 `2D3V10MpAll v5.4`）。
+* **校验结果**：40 份 `_8M.bin` 与 40 份 `.ROM`（甜点版 + `_DEF` 版）全数通过 `x99_rom_inspect.py verify`、`UEFIExtract_win64.exe`（0 告警）、`$SPF` 完整性、DXE 审计、汉化字库与 `outer DXE_DEPEX` 校验；全仓 91 块主板复扫确认 **0 锁定、0 缺失**。
+
 ### ⚡ 华南金牌 `X99-TF V3.0` 升级至 `SnowMod-X99BIOS v5.4` 并统一命名（原 `V3R`）
 
 * **升级与命名统一**：将本机实机基线主板统一由 `Huananzhi-X99-TF-V3.0-ReBAR-Native`（`V3R`）重命名为 **`Huananzhi-X99-TF-V3.0`**（镜像 `TFZH_V30.ROM` / `TFZH_V30_8M.bin` / `TFZH_V30_DEF.ROM` / `TFZH_V30_DEF_8M.bin`，刷写脚本 `FLASH_WINDOWS_V30_*.bat`，Release Tag `X99-TF-V3.0`，诊断变量 `TFV30A134Dg`），并同步升级至 **`A134C001 v5.4` + `A134S3Pei v5.4` + `SnowModBrandDxe v5.4`**（`SnowMod-TF-V30-v5.4`，`12/22/2026`）。

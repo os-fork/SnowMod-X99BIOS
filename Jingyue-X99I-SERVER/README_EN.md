@@ -1,4 +1,4 @@
-# JGINYUE X99I-SERVER — SnowMod-X99BIOS Modded Bilingual BIOS (`SnowMod-X99IS-v5.1`)
+# JGINYUE X99I-SERVER — SnowMod-X99BIOS Modded Bilingual BIOS (`SnowMod-X99IS-v5.4`)
 
 > **Related Docs**: [中文说明](README.md)
 

@@ -95,7 +95,7 @@ A：
 1. **原厂基底与 `SnowMod-X99BIOS` 品牌印记**
    * `HSS680ZH.ROM` 与 `HSS680ZH_DEF.ROM` 前 8MB（`0x00000000–0x007FFFFF`，IFD + `ME 9.1.37.1002`）与 [`bak/x99s680.rom`](bak/x99s680.rom) 逐字节一致；
    * 完整保留原厂图形开机 Logo 与显示模式（`640×480` 模式未改动）；
-   * 品牌信息更新为 `SnowMod-HSS680-v5.1`，系统产品名 `X99-S680 (SnowMod-X99BIOS)`，主板版本 `V1.0 / SnowMod-v5.1`；
+   * 品牌信息更新为 `SnowMod-HSS680-v5.4`，系统产品名 `X99-S680 (SnowMod-X99BIOS)`，主板版本 `V1.0 / SnowMod-v5.4`；
    * 实机提取遗留的脏 NVRAM 已清理为单一有效 `StdDefaults`（`FV[0]` 重建，`FV[1]` 清空为 `0xFF`）。
 2. **中英对照与批注菜单 + SimSun 16px 点阵字库**
    * 完整汉化菜单并保留 `x-UEFI-AMI` 语言包原样，右栏帮助首行保留 `[Original English Name]` 对照并补充 `[本固件]` 实效说明与 `[Above 4G Decoding]` 防乱码警示；
@@ -150,10 +150,10 @@ HSGM-X99-S680/
 
 | 文件 | 大小 (Bytes) | 说明 | MD5 | SHA-256 |
 |---|---:|---|---|---|
-| **`HSS680ZH_8M.bin`** | `8,388,608` | 魔改 8MB 纯 BIOS 区（`0x800000–0xFFFFFF`，Windows `-bios` 首选） | `5123b21eb6e7b14cf988a0742757e8e5` | `cb81211b25961945fa6a0df39761feb9fce83b8afcd68862d703f73926b0e823` |
-| **`HSS680ZH_DEF_8M.bin`** | `8,388,608` | 原版默认版 8MB 纯 BIOS 区（保持原厂默认设置，老显卡/无 GOP 兼容） | `80d9eaafeffc6936727c77a9834ddc92` | `7b7b75e5f2284f31f2bd0cb5ddc0fba4d20e9f9271ab408ebe4040c03a9cabc5` |
-| **`HSS680ZH.ROM`** | `16,777,216` | 魔改 16MB 完整镜像（前 8MB IFD/ME 与原厂逐字节一致） | `e1e92c88f44517e1fc6f2048182c743f` | `1b6d8245c9c7e9a6cadb20f728fa2183370bbc677bcd147a62d8bd49dbb13b6a` |
-| **`HSS680ZH_DEF.ROM`** | `16,777,216` | 原版默认版 16MB 完整镜像（前 8MB 原厂 IFD/ME，保持原厂默认设置，老显卡兼容） | `ad757f8d22cf396a05f82f04a6658b86` | `efa9687d4ddfbf5d5636fa4d470642799e86d35da5e42114355dd23c11e0047b` |
+| **`HSS680ZH_8M.bin`** | `8,388,608` | 魔改 8MB 纯 BIOS 区（`0x800000–0xFFFFFF`，Windows `-bios` 首选） | `5b11e3f21f761fdc358cec7e904e0d6e` | `d47118cf4e958769780db3c90dd829410c1cc4a7c5d05e9a2b0d02c32b8c17c6` |
+| **`HSS680ZH_DEF_8M.bin`** | `8,388,608` | 原版默认版 8MB 纯 BIOS 区（保持原厂默认设置，老显卡/无 GOP 兼容） | `cd6e2d3c873fb925b57c8aec6b573e10` | `7cd2dbbc3142ccacccdbcee70dd40c9ffe2e9d495ea34b2cad6a43ced47ad754` |
+| **`HSS680ZH.ROM`** | `16,777,216` | 魔改 16MB 完整镜像（前 8MB IFD/ME 与原厂逐字节一致） | `67c2bbac92fbb3beb2f59e14ecabc636` | `3a75bbdec3ccad8a590b3e37eb38f40747c61f7a58df1a448d819a26411dd61c` |
+| **`HSS680ZH_DEF.ROM`** | `16,777,216` | 原版默认版 16MB 完整镜像（前 8MB 原厂 IFD/ME，保持原厂默认设置，老显卡兼容） | `10321e1c150f564ba28e8e3a46d1a6fe` | `46cb130599a318cbf16eb951c5f44fb539a082dec47878840a3d08e341e4a027` |
 | [`bak/x99s680.rom`](bak/x99s680.rom) | `16,777,216` | 原厂 16MB 底包（`$FID = FLX99011`，2022-05-07） | `DB1AE0B3E316265C76AC2903E3D34F93` | `A0340F882E8BC75F23E74AE8DCBF0424C5399153CA19B1B40B147D23B3FC8CF4` |
 
 </details>

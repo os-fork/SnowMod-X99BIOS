@@ -28,10 +28,10 @@
 
 | File | Size | MD5 | SHA-256 |
 | :--- | :--- | :--- | :--- |
-| **`CF4ZH.ROM`** | `16,777,216 B` | `ac0044cb06479a25698d18642654541a` | `c381ac255f077a1b8b2640b17b6dc9eae573417467aa6fb256fa57e209b7b281` |
-| **`CF4ZH_8M.bin`** | `8,388,608 B` | `8ee5384e83ac6f315c141bde3ffb4219` | `da82d5b265556db74d2663d0051f2e1d7605adbfc3c674e637c059c7bb8d71a0` |
-| **`CF4ZH_DEF.ROM`** | `16,777,216 B` | `dc9152a4b68abebc2ae11bed2ff43bf0` | `a24137eda98aeed9ce0765ec59096f467b2eb1446e0a50021c1e2d5168de1fef` |
-| **`CF4ZH_DEF_8M.bin`** | `8,388,608 B` | `db3e0a852f1bf168c2340aa91d808801` | `9fbbe462d6a64deda869dd3c4981a8f9dde344f90bdbd5fb6415998eff554a2e` |
+| **`CF4ZH.ROM`** | `16,777,216 B` | `45f72714a8add15cd472e56a83808d3a` | `e380a0505379bf8c3c4e749190bf316697d435d6fb4e1bb62a36b0fa85ff81f4` |
+| **`CF4ZH_8M.bin`** | `8,388,608 B` | `11eb95d78fe41a67abec42acca885227` | `fde6ecab8ed964bf4c96638bc85031eb5d46eea544db039b69fb2836101f13e6` |
+| **`CF4ZH_DEF.ROM`** | `16,777,216 B` | `92e4374448a3d742bbf7429804f69947` | `02cf28ad5464dd495f6655c61fa7e2f4d10a4f6b56a8c5796c68ff4025498a74` |
+| **`CF4ZH_DEF_8M.bin`** | `8,388,608 B` | `40ad80fbbbc786b7bb1ee40dfdd0c7fd` | `1df133d794cf1da15d8836467b43f42b4481ed9a21bd69ece6986401d31c7e5f` |
 | [`bak/HSGM_CF4_stock.rom`](bak/HSGM_CF4_stock.rom) | `16,777,216 B` | `cb601aca69132866bf3b073594877a8b` | `ee4ee05ec822b4029aafcfdfc660bba7e6f37f153bae81a10d30a3da641abe00` |
 
 ## 4. Flashing Instructions

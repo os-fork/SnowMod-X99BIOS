@@ -1,4 +1,4 @@
-# 精粤 JGINYUE X99M-D D3 V1.0 — SnowMod-X99BIOS 魔改双语中文 BIOS（`SnowMod-X99MD3-v5.1`）
+# 精粤 JGINYUE X99M-D D3 V1.0 — SnowMod-X99BIOS 魔改双语中文 BIOS（`SnowMod-X99MD3-v5.4`）
 
 > **相关文档**：[English Version](README_EN.md)
 

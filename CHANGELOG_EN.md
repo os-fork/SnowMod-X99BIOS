@@ -8,6 +8,16 @@ Because each motherboard's one-click flash kit (`*-flash-kit.zip`) is updated in
 
 ## 2026-12-22
 
+### 🔧 Eliminated All Hidden BIOS Menus Across the Repo (20 Boards: Unlocked `0x03F0`/`0x007D`/`0x007E`/`0x0381` & Restored `0x0081`) + 7 Boards Upgraded to `SnowMod-X99BIOS v5.4`
+
+* **Root cause**: User feedback reported hidden overclocking menus on `Jingyue-X99M-G-D4-ARGB-V2.3`. A full 91-board scan (all variants) identified **20 boards** with remaining locked menus or missing `Form 0x0081` entries:
+  * **`0x03F0` (OverClocking Feature) + `0x007D`/`0x007E`/`0x0381` locked (3 boards)**: `Jingyue-X99M-G-D4-ARGB-V2.3`, `Koenao-X99E3-V1.4` (`U64(1) → U64(0)`), and `Huananzhi-X99-BD4-V1.35` (`TRUE → FALSE`).
+  * **`0x007D` (Page Policy) / `0x007E` (Memory Training) / `0x0381` (XE Ratio Limit) locked (10 boards)**: `Angxun-X99-2D3-V1.0`, `HSGM-X99-CF4`, `HSGM-X99-PF4`, `Huananzhi-X99-TF-V7.0` (in-place LZMA BT4 zero-relocation fit), `Jingyue-X99-9D3`, `Jingyue-X99-TITANIUM-D3-V1.21`, `Jingyue-X99M-GAMING-D4-ARGB`, and `Koenao-X99-KLX99115` (`TRUE → FALSE`); `HSGM-X99-S680` and `Koenao-X99Z-V102` (`EQUAL(1,1) → EQUAL(0,1)`; `Koenao-X99-EV3-V1.23` was already `NOT_EQUAL(1,1)` = unlocked).
+  * **`0x007D`/`0x007E`/`0x0381` locked AND `Form 0x0081` missing (2 boards)**: `Huananzhi-X99-CH8-V3.0` and `Jingyue-X99-GAMING9`.
+  * **Missing `Form 0x0081` (Memory Timings & Voltage Override) `EFI_IFR_REF` + `$SPF` entry (4 boards)**: `Jingyue-X99I-SERVER`, `Jingyue-X99M-D-D3`, `Juxieshi-X99-MR9D-PLUS-V2.1`, and `Koenao-ZX-D3M-V1.2`.
+* **Upgraded to `SnowMod-X99BIOS v5.4`**: Upgraded the 7 non-v5.4 boards (`Huananzhi-X99-BD4-V1.35`, `HSGM-X99-S680`, `Koenao-X99-EV3-V1.23`, `Jingyue-X99I-SERVER`, `Jingyue-X99M-D-D3`, `Juxieshi-X99-MR9D-PLUS-V2.1`, `Koenao-ZX-D3M-V1.2`) to **`A134C001 v5.4` + `A134S3Pei v5.4` + `SnowModBrandDxe v5.4`** (`12/22/2026`), and synced `A134C001 v5.4`, `A134S3Pei v5.4` (and dual-socket `2D3V10MpAll v5.4`) across all 20 boards.
+* **Verification**: All 40 `_8M.bin` and 40 `.ROM` images (primary + `_DEF`) passed `x99_rom_inspect.py verify`, `UEFIExtract_win64.exe` (0 warnings), `$SPF` integrity, DXE audit, localization, and `outer DXE_DEPEX` preservation; full 91-board re-scan confirmed **0 locked, 0 missing**.
+
 ### ⚡ Upgraded HUANANZHI `X99-TF V3.0` to `SnowMod-X99BIOS v5.4` and Unified Naming (formerly `V3R`)
 
 * **Upgrade & Rename**: Unified the hardware-verified baseline board from `Huananzhi-X99-TF-V3.0-ReBAR-Native` (`V3R`) to **`Huananzhi-X99-TF-V3.0`** (images `TFZH_V30.ROM`, `TFZH_V30_8M.bin`, `TFZH_V30_DEF.ROM`, `TFZH_V30_DEF_8M.bin`, flash scripts `FLASH_WINDOWS_V30_*.bat`, Release tag `X99-TF-V3.0`, diagnostic variable `TFV30A134Dg`), and upgraded to **`A134C001 v5.4` + `A134S3Pei v5.4` + `SnowModBrandDxe v5.4`** (`SnowMod-TF-V30-v5.4`, `12/22/2026`).

@@ -95,7 +95,7 @@ Deeply customized based on the stock base image `x99s680.rom` inside the GitHub 
 1. **Stock Base & `SnowMod-X99BIOS` Branding**
    * The first 8MB (`0x00000000–0x007FFFFF`, IFD + `ME 9.1.37.1002`) of both `HSS680ZH.ROM` and `HSS680ZH_DEF.ROM` is byte-for-byte identical to [`bak/x99s680.rom`](bak/x99s680.rom);
    * Fully preserves the stock graphical Splash Logo and display mode (`640×480` mode untouched);
-   * Branding updated to `SnowMod-HSS680-v5.1`, system product name `X99-S680 (SnowMod-X99BIOS)`, board version `V1.0 / SnowMod-v5.1`;
+   * Branding updated to `SnowMod-HSS680-v5.4`, system product name `X99-S680 (SnowMod-X99BIOS)`, board version `V1.0 / SnowMod-v5.4`;
    * Dirty NVRAM from the live dump has been cleaned to a single active `StdDefaults` (`FV[0]` rebuilt, `FV[1]` wiped to `0xFF`).
 2. **Chinese–English Reference & Annotation UI + SimSun 16px Bitmap Font**
    * Fully localized menus while keeping `x-UEFI-AMI` byte-for-byte intact; right-pane help retains `[Original English Name]` plus `[本固件]` effective behavior notes and `[Above 4G Decoding]` anti-garble warning;
@@ -150,10 +150,10 @@ HSGM-X99-S680/
 
 | File | Size (Bytes) | Description | MD5 | SHA-256 |
 |---|---:|---|---|---|
-| **`HSS680ZH_8M.bin`** | `8,388,608` | Modded 8MB BIOS-only region (`0x800000–0xFFFFFF`, preferred for Windows `-bios`) | `5123b21eb6e7b14cf988a0742757e8e5` | `cb81211b25961945fa6a0df39761feb9fce83b8afcd68862d703f73926b0e823` |
-| **`HSS680ZH_DEF_8M.bin`** | `8,388,608` | Stock-defaults 8MB BIOS-only region (retains stock defaults for legacy/non-GOP GPUs) | `80d9eaafeffc6936727c77a9834ddc92` | `7b7b75e5f2284f31f2bd0cb5ddc0fba4d20e9f9271ab408ebe4040c03a9cabc5` |
-| **`HSS680ZH.ROM`** | `16,777,216` | Modded 16MB full image (first 8MB IFD/ME byte-identical to stock) | `e1e92c88f44517e1fc6f2048182c743f` | `1b6d8245c9c7e9a6cadb20f728fa2183370bbc677bcd147a62d8bd49dbb13b6a` |
-| **`HSS680ZH_DEF.ROM`** | `16,777,216` | Stock-defaults 16MB full image (first 8MB stock IFD/ME, stock defaults for legacy GPUs) | `ad757f8d22cf396a05f82f04a6658b86` | `efa9687d4ddfbf5d5636fa4d470642799e86d35da5e42114355dd23c11e0047b` |
+| **`HSS680ZH_8M.bin`** | `8,388,608` | Modded 8MB BIOS-only region (`0x800000–0xFFFFFF`, preferred for Windows `-bios`) | `5b11e3f21f761fdc358cec7e904e0d6e` | `d47118cf4e958769780db3c90dd829410c1cc4a7c5d05e9a2b0d02c32b8c17c6` |
+| **`HSS680ZH_DEF_8M.bin`** | `8,388,608` | Stock-defaults 8MB BIOS-only region (retains stock defaults for legacy/non-GOP GPUs) | `cd6e2d3c873fb925b57c8aec6b573e10` | `7cd2dbbc3142ccacccdbcee70dd40c9ffe2e9d495ea34b2cad6a43ced47ad754` |
+| **`HSS680ZH.ROM`** | `16,777,216` | Modded 16MB full image (first 8MB IFD/ME byte-identical to stock) | `67c2bbac92fbb3beb2f59e14ecabc636` | `3a75bbdec3ccad8a590b3e37eb38f40747c61f7a58df1a448d819a26411dd61c` |
+| **`HSS680ZH_DEF.ROM`** | `16,777,216` | Stock-defaults 16MB full image (first 8MB stock IFD/ME, stock defaults for legacy GPUs) | `10321e1c150f564ba28e8e3a46d1a6fe` | `46cb130599a318cbf16eb951c5f44fb539a082dec47878840a3d08e341e4a027` |
 | [`bak/x99s680.rom`](bak/x99s680.rom) | `16,777,216` | Stock 16MB base image (`$FID = FLX99011`, 2022-05-07) | `DB1AE0B3E316265C76AC2903E3D34F93` | `A0340F882E8BC75F23E74AE8DCBF0424C5399153CA19B1B40B147D23B3FC8CF4` |
 
 </details>

@@ -84,7 +84,7 @@
 
 1. **原厂硬件基座完整保留 & 品牌印记**
    - 经静态解析确认，实机备份底包 `ZX-99EV3_V1.23.bin` 实际源自早期 **`HUANANZHI X99-TF` 通刷固件**（`$FID: GHX99014`，Build `2019-10-28`，Intel ME `9.1.37.1002`，SMBIOS `HUANANZHI / X99-TF`），并非科脑官方原厂 `ZX-99EV3` 底包。本固件完整保留底包 `0x000000..0x7FFFFF`（IFD + Intel ME）、`FV_NVRAM` 边界结构、板载 SMBIOS/DMI (`DAF4BF89 @ 0xA724B0`)、开机 Logo (`7BB28B99`) 及温控/网卡/声卡/USB/NVMe 驱动。
-   - 在 `AMITSE.efi` (`B1DA0ADF`) 原位修补硬编码顶/底栏、对齐 `DataDirectory[2].Size` 并重算 PE CheckSum（`0x00063357`），同时注入 `SnowModBrandDxe`（`5A90D301`，版本 `SnowMod-EV3-V123-v5.3`）在 `ReadyToBoot` 同步 SMBIOS Type 0/1/2 Str 3/11（完整保留底包 Type 2 厂商 `HUANANZHI` 与型号 `X99-TF`）。
+   - 在 `AMITSE.efi` (`B1DA0ADF`) 原位修补硬编码顶/底栏、对齐 `DataDirectory[2].Size` 并重算 PE CheckSum（`0x00063357`），同时注入 `SnowModBrandDxe`（`5A90D301`，版本 `SnowMod-EV3-V123-v5.4`）在 `ReadyToBoot` 同步 SMBIOS Type 0/1/2 Str 3/11（完整保留底包 Type 2 厂商 `HUANANZHI` 与型号 `X99-TF`）。
 2. **中英对照与批注菜单 + SimSun 16px 点阵字库**
    - 完整汉化 `AMITSE` (`B1DA0ADF`, 135 条)、`Setup` (`899407D7`, 左栏 538 条 / 帮助 117 条) 与 `Platform` (`ABBCE13D`, 左栏 4,308 条 / 帮助 858 条)，保留 `[Original English Name]` 英文原名对照与 `[本固件]` 实效说明。
    - 在 `AMITSE` 中从零构建嵌入 **SimSun 16px 1bpp `SimpleFontPkg`**（`narrow=103`, `wide=798`，共 `901` 个字形），经独立校验覆盖全固件全部字符，**0 缺失字形**、**0 机翻黑名单词**。
@@ -129,9 +129,9 @@ Koenao-X99-EV3-V1.23/
 | 文件 | 大小 | 说明 | MD5 | SHA-256 |
 | :--- | :--- | :--- | :--- | :--- |
 | [`bak/ZX-99EV3_V1.23.bin`](bak/ZX-99EV3_V1.23.bin) | `16,777,216` 字节 (`16MB`) | 实机备份 16MB 底包（实际为 `HUANANZHI X99-TF` / `$FID: GHX99014`，`2019-10-28`，非科脑原厂底包） | `b394548826538050b18e185216d9962c` | `0339f4ff092b4fb4d90615061c5cf9bd69cc2261bc7bb0a62c2f346312c46e9c` |
-| `EV3V123ZH.ROM` | `16,777,216` 字节 (`16MB`) | 魔改 16MB 完整镜像（`v5.3`，前 8MB IFD/ME 与原厂逐字节一致） | `e7dee6a652c068768810963d1e9dbe73` | `58629b954d99632ea67d309c26ec225a738349042745da575310a80998ab7e9b` |
-| `EV3V123ZH_DEF.ROM` | `16,777,216` 字节 (`16MB`) | 原版默认版 16MB 完整镜像（`v5.3`，前 8MB 原厂 IFD/ME，保持原厂默认设置，老显卡兼容） | `22bd364c73c5722b1ab1147bce08f24b` | `7838ded7960de2407733d38e2635c345c1d3bae9a7ef42ccaad96f8f9f06d540` |
-| `EV3V123ZH_8M.bin` | `8,388,608` 字节 (`8MB`) | 魔改 8MB 纯 BIOS 区（`v5.3`，`0x800000..0xFFFFFF`，Windows 下 FPT `-bios` 推荐） | `f58524408279c270d97d09049e47a078` | `c105a63279fafa53e221deaaa0a40efeeb718ccefcd06af85b4981e52c4c12c8` |
-| `EV3V123ZH_DEF_8M.bin` | `8,388,608` 字节 (`8MB`) | 原版默认版 8MB 纯 BIOS 区（`v5.3`，保持原厂默认设置，老显卡/无 GOP 兼容） | `62ff05a145be7f830fad52ba031d2db5` | `9b0d214df7e103672a2d1eed35483775302db58f56dd16ad0633d3996425fe41` |
+| `EV3V123ZH.ROM` | `16,777,216` 字节 (`16MB`) | 魔改 16MB 完整镜像（`v5.3`，前 8MB IFD/ME 与原厂逐字节一致） | `4b200b752e49f5a51ce179c0ac3b1f91` | `3e56385b9f21aa51afb38e189ca8681820813eb7b321b1fc3d594b8b93616524` |
+| `EV3V123ZH_DEF.ROM` | `16,777,216` 字节 (`16MB`) | 原版默认版 16MB 完整镜像（`v5.3`，前 8MB 原厂 IFD/ME，保持原厂默认设置，老显卡兼容） | `fc52437b19b09985351992eda3ef41b9` | `ec3b659a8f4ae0d1bc3df283149e3b0cdc6c7f3a656b8a7ee14cf5b33dac6fd2` |
+| `EV3V123ZH_8M.bin` | `8,388,608` 字节 (`8MB`) | 魔改 8MB 纯 BIOS 区（`v5.3`，`0x800000..0xFFFFFF`，Windows 下 FPT `-bios` 推荐） | `71329ba5e41cfc38dbec6216c08b9ffc` | `6c0e3669e691a79069c20297daf0631ef753222a5d3dab6ae3c5821ed7449b13` |
+| `EV3V123ZH_DEF_8M.bin` | `8,388,608` 字节 (`8MB`) | 原版默认版 8MB 纯 BIOS 区（`v5.3`，保持原厂默认设置，老显卡/无 GOP 兼容） | `66e1953c5e5319d3f087c7765f060d02` | `528de43f348c021aaf8bf8b22a66bd4b3e605abcf0720d1b1f25c77bd7f2295f` |
 
 </details>

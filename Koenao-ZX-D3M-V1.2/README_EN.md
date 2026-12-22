@@ -1,4 +1,4 @@
-# KOENAO ZX-D3M V1.2 — SnowMod-X99BIOS Modded Bilingual BIOS (`SnowMod-D3M12-v5.1`)
+# KOENAO ZX-D3M V1.2 — SnowMod-X99BIOS Modded Bilingual BIOS (`SnowMod-D3M12-v5.4`)
 
 > **Related Docs**: [中文说明](README.md)
 

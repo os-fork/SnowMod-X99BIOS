@@ -1,4 +1,4 @@
-# 华南金牌 HUANANZHI X99-BD4 V1.35 — SnowMod-X99BIOS 魔改双语中文 BIOS（`SnowMod-X99BD4-v5.1`）
+# 华南金牌 HUANANZHI X99-BD4 V1.35 — SnowMod-X99BIOS 魔改双语中文 BIOS（`SnowMod-X99BD4-v5.4`）
 
 > **快速入口**：[📦 下载一键刷写套件](https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-BD4-V1.35/Huananzhi-X99-BD4-V1.35-flash-kit.zip)
 
