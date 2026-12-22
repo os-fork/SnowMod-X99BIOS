@@ -1,0 +1,42 @@
+# 科脑 X99E3 V1.4（`X99P3003`）— SnowMod-X99BIOS v5.4
+
+> ⚠️ **未实机测试**｜基于 16 MB 编程器备份 `Koenao_X99E3_V1_4_MX25L12833F.BIN`（`$FID = X99P3003`，`02/22/2024`，SMBIOS `INTEL / X99E / V1.0`）适配。**已彻底清洗原备份中残留的 1,505 条运行期脏 NVRAM 变量**，由原厂 `9221315B` 干净工厂模板重建 `FV[0]`。
+
+## 1. 主板与底包信息
+
+| 项目 | 数值 |
+| :--- | :--- |
+| 品牌 / 型号 | 科脑 X99E3 V1.4（`$FID = X99P3003`，单路，DDR3，`NCT5532D`） |
+| `$FID` | `X99P3003`（独立 FID，SMBIOS `INTEL / X99E / V1.0`） |
+| 原厂 BIOS 日期 | `02/22/2024`（8 系桥 `ME 6.0.30.1199` / `PCHSTRP0 = 0x0020D7A2`） |
+| 原厂镜像归档 | [`bak/Koenao_X99E3_V1_4_MX25L12833F.BIN`](bak/Koenao_X99E3_V1_4_MX25L12833F.BIN)（16 MB，`MD5=9819999b95dea97babdd32b1b6e68a8f`） |
+| 前 8 MB (`IFD+ME`) | 逐字节保留原厂 |
+
+## 2. 魔改特性
+
+- **彻底清洗运行期脏 NVRAM**：原备份 `FV[0]`（`0x800000..0x840000`）含 1,505 条运行期 NVAR（占用约 250 KB）。本固件已完全擦除并基于原厂 `9221315B` 重建纯净 `StdDefaults` 单记录激活卷，`0x840000..0x880000` 保持全 `0xFF`。
+- **精准移除 `0x000306F2` 微码并同步 `FIT` / `MPDT`**：从 `FV[2]` 微码 FFS（`17088572`）仅移除 `0x000306F2 (rev 0x3D)`，保留 `0x000306F1 (0x80000013)`、`0x000406F0 (0x14)` 与 E5 v4 `0x000406F1 (0x0B000038)`，`MPDT` 尾标原位锁定，同步更新 `FIT` 指针（4→3 活跃槽位）与校验和。
+- **保留原厂原生 Resizable BAR (`PciBus`)**：原厂 `PciBus`（`69,152 B`，与 `Soyo-X99E-D3` 逐字节一致）已原生支持 ReBAR（`Setup[0x47]` Above 4G / `Setup[0x48]` Re-Size BAR），保持零改动并在甜点版四重默认中同时启用，无需 `ReBarState.exe`。
+- **`A134C001` v5.4 + `PpmInitialize` 三点防覆写 + `A134S3Pei`**：注入 `A134C001` v5-C（`IntelSetup = 0x17CB`，支持三路独立 `[-]` 负压），应用 `PpmInitialize` (`3FFCAE95`) 三点防覆写补丁并在 `FV[2]` 注入 `A134S3Pei`（原厂 `Setup` IFR `ACPI Sleep State` 仅开放 `Suspend Disabled`，保持 `0`）。
+- **插入 `Form 0x0081` 与 `$SPF` 偏移同步**：在 `Form 0x0004` 插入指向 **`Form 0x0081`（内存时序与电压手动调节）** 的 `EFI_IFR_REF`（`QID=0x2852`），同步平移 `$SPF` 2,110 处指针并补齐 `CONTROL_INFO` 与 `PageParentID`（`0x25→0x92`）。
+- **四重默认同步 + `_DEF` 伴随版 + 品牌双语汉化**：甜点版默认关闭 CSM、启动项过滤设为 `UEFI only`、Storage/Video/Other OpROM 设为 UEFI（原厂 Network OpROM 无 UEFI 项，保持 `0 = Do not launch`）、开启 Above 4G/ReBAR/C2 封装 C 状态、`Core/CLR/SA` 偏移符号默认 `[-]` (`0 mV`)、反向 `Overclocking Lock = 1`（Disable）；`X99E3ZH_DEF` 全量恢复原厂默认兼容无 GOP 老显卡。内置 `AMITSE` 顶底栏、`SnowModBrandDxe` (`5A90D301`)、`SnowModGopLogoDxe` (`5A90D302`) 与 `SimSun 16px` 双语汉化（899 字形，0 缺字）。
+
+> [!CAUTION]
+> **避免中文 BIOS 乱码**：使用 `_DEF` 版或开启 CSM 时，**切勿在 `视频 (Video) = 传统模式 (Legacy)` 状态下直接开启 `大于 4G 地址解码`（Above 4G Decoding）**。若已乱码，断电清 CMOS 即可恢复。
+
+## 3. 镜像校验值
+
+| 文件 | 大小 | MD5 | SHA-256 |
+| :--- | :--- | :--- | :--- |
+| **`X99E3ZH.ROM`** | `16,777,216 B` | `2e8449750d4ceba219420288ae021737` | `ca47c7889087d3617135a4d32013ea8ce6ce3c9f1209917ea025f7826f086917` |
+| **`X99E3ZH_8M.bin`** | `8,388,608 B` | `df58922482802430feb77861d461249e` | `ac8e544598321ec45c28955d30e5d824c97a81da602a73b23740598679f45da5` |
+| **`X99E3ZH_DEF.ROM`** | `16,777,216 B` | `cc3ee8ac739f5c65f340d75b63b3fa5a` | `5963f92fcfba070f962920f5069ff65c8583c56ee6efe2e2cd5c7bbdcceaa68f` |
+| **`X99E3ZH_DEF_8M.bin`** | `8,388,608 B` | `edffddce3c864f0c2b76dd73eb26e7fd` | `73fe259172f61fadfd95e508135f85da9f8ab9b931d817dff1d3d5b8c660968f` |
+| [`bak/Koenao_X99E3_V1_4_MX25L12833F.BIN`](bak/Koenao_X99E3_V1_4_MX25L12833F.BIN) | `16,777,216 B` | `9819999b95dea97babdd32b1b6e68a8f` | `54bf9c50777f4f78644236cb0c834b67a5c750f6333a338df7445aa76ea54de8` |
+
+## 4. 刷写说明
+
+- **防混刷提示**：请确认主板为科脑 `X99E3 V1.4`（`$FID = X99P3003`，`02/22/2024`，8 系桥 `ME 6.0.30.1199`，`NCT5532D`，SPI `MX25L12833F`），严禁与 `Soyo X99E-D3 (X9P31003)`、`Angxun X99-P3 (X99P3005)`、`KLX99115` 等混刷！
+- **Windows 刷写**：管理员运行 `FLASH_WINDOWS_X99E3_BIOS_ONLY.bat`（推荐）或 `FLASH_WINDOWS_X99E3_FULL.bat`。无 UEFI GOP 老显卡请选择 `_DEF` 版。
+- **DOS 刷写**：使用 `X_X99E3.bat` 或 `X_X99E3_NOBACKUP.bat`。
+- **编程器**：整片写入 16 MB `X99E3ZH.ROM`（或 `X99E3ZH_DEF.ROM`），刷后断电清 CMOS。

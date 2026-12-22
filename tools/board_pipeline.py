@@ -85,6 +85,15 @@ CURATED_BOARD_META: dict[str, dict] = {
         "danger_bios_date": "",
         "pcb_check_note": "科脑系 X99（$FID=KLX99115，2024-12-03，8系桥 ME 9.1.37.1002，PCHSTRP0=0x0020D783，NCT5532D，16MB SPI，原厂 SMBIOS 为通用 INTEL/X99）；严禁与 KLX99109 / KLX99117 / 99EV3408 / X99M4005 / JX9D3205 等混刷！",
     },
+    "Koenao-X99E3-V1.4": {
+        "expected_memory": "DDR3",
+        "expected_sockets": 1,
+        "expected_product_regex": r"X99E|X99E3|X99P3003",
+        "danger_product_regex": r"X99-TF|X99-F8|X99-T8|X99-QD4|X99M-PLUS|X99-9D3|X99-8D3",
+        "danger_version_regex": r"X9P31003|X99P3005|KLX99115|KLX99109|KLX99117|99EV3408|X99M4005|JX9D3205|X99D3201|G3X99|HN368",
+        "danger_bios_date": "",
+        "pcb_check_note": "科脑 X99E3 V1.4（$FID=X99P3003，2024-02-22，8系桥 ME 6.0.30.1199，PCHSTRP0=0x0020D7A2，NCT5532D，MX25L12833F 16MB SPI，原厂 SMBIOS 为 INTEL/X99E/V1.0）；严禁与 Soyo X99E-D3 (X9P31003) / Angxun X99-P3 (X99P3005) / KLX99115 等混刷！",
+    },
     "HSGM-X99-CF4": {
         "expected_memory": "DDR4",
         "expected_sockets": 1,

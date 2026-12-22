@@ -85,7 +85,7 @@
 
 ---
 
-### 📋 支持主板一览（共 11 品牌 / 89 款主板）
+### 📋 支持主板一览（共 11 品牌 / 91 款主板）
 
 #### 华南金牌 (Huananzhi)（23）
 
@@ -534,7 +534,7 @@
   </tbody>
 </table>
 
-#### 科脑 (KOENAO)（12）
+#### 科脑 (KOENAO)（14）
 
 <table>
   <thead>
@@ -608,6 +608,13 @@
       <td>原生（免工具）</td>
       <td>⚠️ 未实机测试</td>
       <td><a href="https://github.com/snow930/SnowMod-X99BIOS/releases/download/Koenao-X99-KLX99115/Koenao-X99-KLX99115-flash-kit.zip">刷写套件</a></td>
+      <td>—</td>
+    </tr>
+    <tr>
+      <td><a href="Koenao-X99E3-V1.4/README.md"><strong>X99E3 V1.4</strong>（<code>X99P3003</code> · DDR3 · 16MB · 原生 ReBAR + <code>0x0081</code>）</a></td>
+      <td>原生（免工具）</td>
+      <td>⚠️ 未实机测试</td>
+      <td><a href="https://github.com/snow930/SnowMod-X99BIOS/releases/download/Koenao-X99E3-V1.4/Koenao-X99E3-V1.4-flash-kit.zip">刷写套件</a></td>
       <td>—</td>
     </tr>
     <tr>

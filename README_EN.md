@@ -85,7 +85,7 @@ All version labels in this repository (`V3.0` / `V3R` / …) refer to **this rep
 
 ---
 
-### 📋 Supported Motherboards (11 Brands / 86 Models)
+### 📋 Supported Motherboards (11 Brands / 91 Models)
 
 #### HUANANZHI (23)
 
@@ -534,7 +534,7 @@ All version labels in this repository (`V3.0` / `V3R` / …) refer to **this rep
   </tbody>
 </table>
 
-#### KOENAO (12)
+#### KOENAO (14)
 
 <table>
   <thead>
@@ -608,6 +608,13 @@ All version labels in this repository (`V3.0` / `V3R` / …) refer to **this rep
       <td>Native (no tool)</td>
       <td>⚠️ Untested</td>
       <td><a href="https://github.com/snow930/SnowMod-X99BIOS/releases/download/Koenao-X99-KLX99115/Koenao-X99-KLX99115-flash-kit.zip">Flash Kit</a></td>
+      <td>—</td>
+    </tr>
+    <tr>
+      <td><a href="Koenao-X99E3-V1.4/README_EN.md"><strong>X99E3 V1.4</strong> (<code>X99P3003</code> · DDR3 · 16MB · native ReBAR + <code>0x0081</code>)</a></td>
+      <td>Native (no tool)</td>
+      <td>⚠️ Untested</td>
+      <td><a href="https://github.com/snow930/SnowMod-X99BIOS/releases/download/Koenao-X99E3-V1.4/Koenao-X99E3-V1.4-flash-kit.zip">Flash Kit</a></td>
       <td>—</td>
     </tr>
     <tr>

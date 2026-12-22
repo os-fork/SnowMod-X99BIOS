@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "board_count": 90,
+  "board_count": 91,
   "shared_fid_groups": {
     "G3X99916": [
       "Huananzhi-X99-F8-V5.0",
@@ -11319,6 +11319,153 @@
           "X99",
           "Default string",
           "Default string",
+          "Default string",
+          "Default string"
+        ]
+      }
+    },
+    {
+      "board": "Koenao-X99E3-V1.4",
+      "status": "untested",
+      "fid": "X99P3003",
+      "bak_file": "bak/Koenao_X99E3_V1_4_MX25L12833F.BIN",
+      "bak_size": 16777216,
+      "images": {
+        "primary_8m": "X99E3ZH_8M.bin",
+        "def_8m": "X99E3ZH_DEF_8M.bin",
+        "all_8m": [
+          "X99E3ZH_8M.bin",
+          "X99E3ZH_DEF_8M.bin"
+        ],
+        "all_rom": [
+          "X99E3ZH.ROM",
+          "X99E3ZH_DEF.ROM"
+        ]
+      },
+      "flash_script_prefix": "X99E3",
+      "sockets": 1,
+      "a134": {
+        "primary_gen": "v5-C",
+        "diag_tag": "X99E3A134Dg",
+        "has_opt_v5": false,
+        "intel_setup_size": "0x17CB",
+        "intel_setup_offsets": {
+          "INTEL_SETUP_SIZE": "0x17CB",
+          "OFF_OC_FEATURE": "0x161E",
+          "OFF_CORE_MAX_RATIO": "0x1640",
+          "OFF_CORE_VOLT_MV": "0x1644",
+          "OFF_CORE_VOLT_NEG": "0x1646",
+          "OFF_PL1_EN": "0x13B7",
+          "OFF_PL1_VAL": "0x13B5",
+          "OFF_PL1_TIME_WIN": "0x13B8",
+          "OFF_PL2_EN": "0x13BB",
+          "OFF_PL2_VAL": "0x13BC",
+          "OFF_CLR_MAX_RATIO": "0x167B",
+          "OFF_CLR_VOLT_MV": "0x167F",
+          "OFF_CLR_VOLT_NEG": "0x1681",
+          "OFF_CLR_MIN_RATIO": "0x17A7",
+          "OFF_SA_VOLT_MV": "0x1684",
+          "OFF_SA_VOLT_NEG": "0x1686",
+          "OFF_SVID_SUPPORT": "0x168D",
+          "OFF_SVID_VOLT_MV": "0x168E"
+        }
+      },
+      "mp_all": {
+        "enabled": false
+      },
+      "ppm": {
+        "strategy": "patched_3site",
+        "sig": "sigB"
+      },
+      "setup": {
+        "setup_size": "0x7D",
+        "sweetspot_deltas": [
+          {
+            "offset": "0x47",
+            "stock": 0,
+            "sweetspot": 1
+          },
+          {
+            "offset": "0x48",
+            "stock": 0,
+            "sweetspot": 1
+          },
+          {
+            "offset": "0x74",
+            "stock": 1,
+            "sweetspot": 0
+          },
+          {
+            "offset": "0x78",
+            "stock": 0,
+            "sweetspot": 2
+          },
+          {
+            "offset": "0x7A",
+            "stock": 2,
+            "sweetspot": 1
+          },
+          {
+            "offset": "0x7B",
+            "stock": 2,
+            "sweetspot": 1
+          },
+          {
+            "offset": "0x7C",
+            "stock": 2,
+            "sweetspot": 1
+          }
+        ]
+      },
+      "rebar": {
+        "strategy": "native_stock_pcibus",
+        "has_rebar_dxe": false,
+        "pcibus_modified": false
+      },
+      "microcode": {
+        "strategy": "remove_0x306F2_keep_v4_mpdt",
+        "removed": [
+          "0x306F2:0x3D"
+        ],
+        "kept": [
+          "0x306F1:0x80000013",
+          "0x406F0:0x14",
+          "0x406F1:0xB000038"
+        ],
+        "has_mpdt": true
+      },
+      "brand": {
+        "brand_vendor": "SnowMod-X99BIOS (AMI)",
+        "brand_tag": "SnowMod-X99E3-v5.4",
+        "brand_bios_date": "12/22/2026",
+        "brand_sys_product": "X99E3 V1.4 (SnowMod-X99BIOS)",
+        "brand_bb_version": "V1.4 / SnowMod-v5.4",
+        "brand_oem_string": "SnowMod-X99BIOS | Build: SnowMod-X99E3-v5.4 | https://github.com/snow930/SnowMod-X99BIOS"
+      },
+      "flash_precheck": {
+        "fid": "X99P3003",
+        "shared_fid_siblings": [],
+        "expected_memory": "DDR3",
+        "expected_sockets": 1,
+        "expected_product_regex": "X99E|X99E3|X99P3003",
+        "danger_product_regex": "X99-TF|X99-F8|X99-T8|X99-QD4|X99M-PLUS|X99-9D3|X99-8D3",
+        "danger_version_regex": "X9P31003|X99P3005|KLX99115|KLX99109|KLX99117|99EV3408|X99M4005|JX9D3205|X99D3201|G3X99|HN368",
+        "danger_bios_date": "",
+        "pcb_check_note": "科脑 X99E3 V1.4（$FID=X99P3003，2024-02-22，8系桥 ME 6.0.30.1199，PCHSTRP0=0x0020D7A2，NCT5532D，MX25L12833F 16MB SPI，原厂 SMBIOS 为 INTEL/X99E/V1.0）；严禁与 Soyo X99E-D3 (X9P31003) / Angxun X99-P3 (X99P3005) / KLX99115 等混刷！",
+        "static_smbios_sample": [
+          "American Megatrends Inc.",
+          "5.11",
+          "02/22/2024",
+          "INTEL",
+          "X99E",
+          "V1.0",
+          "Default string",
+          "Default string",
+          "Default string",
+          "INTEL",
+          "X99E",
+          "V1.0",
+          "MB-202402222024",
           "Default string",
           "Default string"
         ]
