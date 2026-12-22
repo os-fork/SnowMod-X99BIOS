@@ -8,6 +8,12 @@ Because each motherboard's one-click flash kit (`*-flash-kit.zip`) is updated in
 
 ## 2026-12-22
 
+### ⚡ Upgraded 7 `FormId: 0x3F0`-Unlocked Boards to `SnowMod-X99BIOS v5.4`
+
+* **Scope**: Of the 11 boards from the `FormId: 0x3F0` unlock batch, `MGD4A`, `HSGM-X99-CF4`, `HSGM-X99-PF4`, and `Koenao-X99-KLX99115` were already on `v5.4`; this upgrades the remaining **7 `v5.1` boards** (**14 `.ROM` + 14 `_8M.bin`**) to **`A134C001 v5.4` + `A134S3Pei v5.4` + `SnowModBrandDxe v5.4`** (`12/22/2026`): `Angxun-X99-2D3-V1.0`, `Huananzhi-X99-CH8-V3.0`, `Huananzhi-X99-TF-V7.0`, `Jingyue-X99-9D3`, `Jingyue-X99-GAMING9`, `Jingyue-X99-TITANIUM-D3-V1.21`, and `Koenao-X99Z-V102`.
+* **Features**: XE / 16xx v3 (`ocBins == 7`) OC bypass for `0x1AD..0x1AF` and `OC_LOCK`, direct `MSR 0x601` PP0 current limit control, and removal of the `-110 mV` undervolt cap (keeping the OC Mailbox 11-bit overflow guard `<= 1000 mV`), while preserving the `FormId: 0x3F0` unlock.
+* **Verification**: 14/14 `.ROM` images passed `x99_rom_inspect.py verify`, `x99_bios_localize.py verify`, `outer DXE_DEPEX` preservation, and PE CheckSum checks; also synced `HSGM-X99-CF4`'s `common/boards.json` brand tag to `v5.4`.
+
 ### 🔧 Unlocked Hidden `OverClocking Feature` Menu (`FormId: 0x3F0`) on 11 Boards + `MGD4A` Upgraded to `v5.4`
 
 * **Root cause**: User feedback on `Jingyue-X99M-GAMING-D4-ARGB` (`SnowMod-MGD4A-v5.1`) reported that the overclocking menu was missing under `Intel Platform Setup`. Inspecting `ABBCE13D` (Platform Setup) IFR confirmed that `OverClocking Feature` (`FormId: 0x3F0`) in `FormId: 0x1` was still wrapped by stock `SuppressIf EqIdVal val=0x0`, hiding the entire entry on locked Xeon E5 v3 CPUs.

@@ -8,6 +8,12 @@
 
 ## 2026-12-22
 
+### ⚡ 7 块 `FormId: 0x3F0` 已解锁主板统一升级至 `SnowMod-X99BIOS v5.4`
+
+* **升级范围**：在上一批 11 块 `FormId: 0x3F0` 解锁主板中，`MGD4A`、`HSGM-X99-CF4`、`HSGM-X99-PF4`、`Koenao-X99-KLX99115` 已为 `v5.4`；本次将剩余 **7 块 `v5.1` 主板**（共 **14 份 `.ROM` + 14 份 `_8M.bin`**）全部统一升级至 **`A134C001 v5.4` + `A134S3Pei v5.4` + `SnowModBrandDxe v5.4`**（`12/22/2026`）：`Angxun-X99-2D3-V1.0`、`Huananzhi-X99-CH8-V3.0`、`Huananzhi-X99-TF-V7.0`、`Jingyue-X99-9D3`、`Jingyue-X99-GAMING9`、`Jingyue-X99-TITANIUM-D3-V1.21`、`Koenao-X99Z-V102`。
+* **核心特性**：自动识别不锁倍频 XE / 16xx v3 CPU（`ocBins == 7`）放行 `0x1AD..0x1AF` 与 `OC_LOCK`、支持 `MSR 0x601` PP0 电流限制直控、解除 `-110 mV` 人为负压上限（保留 OC Mailbox 11 位防溢出保护 `<= 1000 mV`）；同时完整保留 `FormId: 0x3F0` 解锁状态。
+* **校验结果**：14/14 份 `.ROM` 均通过 `x99_rom_inspect.py verify`、`x99_bios_localize.py verify`、`outer DXE_DEPEX` 保留性及 PE CheckSum 校验，并同步对齐 `HSGM-X99-CF4` 在 `common/boards.json` 的 `v5.4` 标签。
+
 ### 🔧 修复 11 块主板 BIOS 隐藏「超频功能总开关」菜单（`FormId: 0x3F0` 解锁）+ `MGD4A` 升级 `v5.4`
 
 * **问题根因**：有玩家反馈精粤 `X99M GAMING D4/ARGB`（`SnowMod-MGD4A-v5.1`）在 BIOS `Intel 平台设置` 中找不到超频入口。检查 `ABBCE13D`（Platform Setup）IFR 确认，`FormId: 0x1` 中的「超频功能总开关」（`OverClocking Feature`，`FormId: 0x3F0`）外层仍保留原厂隐藏条件 `SuppressIf EqIdVal val=0x0`（插非不锁倍频 E5 v3 时整项隐藏）。
