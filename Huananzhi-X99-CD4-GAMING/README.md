@@ -137,10 +137,10 @@ Huananzhi-X99-CD4-GAMING/
 
 | 文件 | 大小 (Bytes) | 说明 | MD5 | SHA-256 |
 |---|---:|---|---|---|
-| **`CD4ZH_8M.bin`** | `8,388,608` | 魔改 8MB 纯 BIOS 区（`0x800000–0xFFFFFF`，Windows `-bios` 首选） | `da7adf0a7e23ab30c4c8948bcc737f57` | `53114bf29210d63f0f76caeaab0f3064d7426d3e62c9c56ffb889f39fa7318a1` |
-| **`CD4ZH_DEF_8M.bin`** | `8,388,608` | 原版默认版 8MB 纯 BIOS 区（保持原厂默认设置，老显卡/无 GOP 兼容） | `73e0bffade6899be1c3fddb3e78dafb0` | `f859179b5cf5db01404591fd71b453acdc959bb0d9700c47524dd17e0201e96e` |
-| **`CD4ZH.ROM`** | `16,777,216` | 魔改 16MB 完整镜像（前 8MB IFD/ME 与原厂逐字节一致） | `101c0a367987069783d3d06fe13543a0` | `88616ad54a6aac242de58dd5367185c94ca57a11dccafbf93edd04d7debe2347` |
-| **`CD4ZH_DEF.ROM`** | `16,777,216` | 原版默认版 16MB 完整镜像（前 8MB 原厂 IFD/ME，保持原厂默认设置，老显卡兼容） | `8674edc5f893af9e983c4ba58d089288` | `5838a316176802d6bef7ccb2bd83f1a63aeea1ab9a3cd1045c1c5df79b0284b1` |
+| **`CD4ZH_8M.bin`** | `8,388,608` | 魔改 8MB 纯 BIOS 区（`0x800000–0xFFFFFF`，Windows `-bios` 首选） | `777d230f90536d2812390c002179581e` | `8ee49065af959db3c0e68cc52198041adb1086aaeb82bcb8c3bde46e8bce844b` |
+| **`CD4ZH_DEF_8M.bin`** | `8,388,608` | 原版默认版 8MB 纯 BIOS 区（保持原厂默认设置，老显卡/无 GOP 兼容） | `e1ea6d28f2c835705024f62001aa4463` | `3394917548a6d3c6227a445772009117bd07aad7d0508ab08efedac41821dff4` |
+| **`CD4ZH.ROM`** | `16,777,216` | 魔改 16MB 完整镜像（前 8MB IFD/ME 与原厂逐字节一致） | `ef30c1770f0a56d4e81137a3a45edec2` | `8e11d5d802d7bdede45d49c9c4d8ee80907fab117a6f8ddb62396ad2b41bb2e1` |
+| **`CD4ZH_DEF.ROM`** | `16,777,216` | 原版默认版 16MB 完整镜像（前 8MB 原厂 IFD/ME，保持原厂默认设置，老显卡兼容） | `9d1ef60319b641878f27ef42ecf5a1fe` | `987f75c27842ac9b6a8fe7a9cd98600d16beb2413e20f3aac6a2291ea3818884` |
 | [`bak/X9CD4002.bin`](bak/X9CD4002.bin) | `16,777,216` | 原厂 16MB 底包（`X9CD4002`，2025-02-12） | `c43835925809543ee5ad0c710faf2d18` | `cc3787f7e7c5dd216dd4240abf20f42bb9e4e6860da5e4b7d6a8a14e3c8723eb` |
 
 </details>

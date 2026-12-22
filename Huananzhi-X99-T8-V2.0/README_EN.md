@@ -140,10 +140,10 @@ Huananzhi-X99-T8-V2.0/
 
 | File | Size (Bytes) | Description | MD5 | SHA-256 |
 |---|---:|---|---|---|
-| **`T8V20ZH_8M.bin`** | `8,388,608` | Modded 8MB BIOS-only region (`0x800000–0xFFFFFF`, preferred for Windows `-bios`) | `c91d29cf2890d604c2a72443da78d563` | `906342bad00e8b6ca947fe05894ac3a52acbc451ae0338a26b33249ee60fabd6` |
-| **`T8V20ZH_DEF_8M.bin`** | `8,388,608` | Stock-defaults 8MB BIOS-only region (retains stock defaults for legacy/non-GOP GPUs) | `563f80d97c35b0704f52aef1d09abd0f` | `49c7e7f1313a3d0ecc8641383b44bc14d03128731a4df08a0cd50c926b631f21` |
-| **`T8V20ZH.ROM`** | `16,777,216` | Modded 16MB full image (first 8MB IFD/ME byte-identical to stock) | `f0672ff53622a5de3e3585b8e1122113` | `66a1bd76a526603dee51c12d7f78c5cde7ad91788b3e5bf729c284c6ecde15aa` |
-| **`T8V20ZH_DEF.ROM`** | `16,777,216` | Stock-defaults 16MB full image (first 8MB stock IFD/ME, stock defaults for legacy GPUs) | `125db48061540afda8e52897761b2035` | `92716056a277c3b10043c435ab9a7116e56d9c310811ebb4fe1e5066654de6a3` |
+| **`T8V20ZH_8M.bin`** | `8,388,608` | Modded 8MB BIOS-only region (`0x800000–0xFFFFFF`, preferred for Windows `-bios`) | `0d6321b9bc9ba88711968da2a3b19653` | `0be9f9c675d0c481ac9ddb19c29eb12d611e69dc8d897112a7f25d59ae6ab252` |
+| **`T8V20ZH_DEF_8M.bin`** | `8,388,608` | Stock-defaults 8MB BIOS-only region (retains stock defaults for legacy/non-GOP GPUs) | `a33feca06d26069d970ddc8c2c97f0be` | `deffb9dfb1916ed117d334a2828a030046c555de0198a7a45acd2d10ba591abd` |
+| **`T8V20ZH.ROM`** | `16,777,216` | Modded 16MB full image (first 8MB IFD/ME byte-identical to stock) | `0e117f1d965081c48b40cbcc09e394bb` | `0ae0a23413b3e3a07902baa5ddc1e33e3c2afa7d783a2b8e8d7d30e98bddfa4f` |
+| **`T8V20ZH_DEF.ROM`** | `16,777,216` | Stock-defaults 16MB full image (first 8MB stock IFD/ME, stock defaults for legacy GPUs) | `939728b192f7bd2c792305fba16a4798` | `7213099942884e105509c95aa36b27150726d4de0675d1d7ea9d7a51018ee154` |
 | [`bak/99T8V20.bin`](bak/99T8V20.bin) | `16,777,216` | Stock 16MB base image (`G3X99916`, 2022-10-29) | `e7da87f3e6b5e0ec13e3a4ab79463ec8` | `e370d4da0ca59751286ae1ceb8af6076ad2d7ca171af326eed2c362ddb23aaa7` |
 
 </details>

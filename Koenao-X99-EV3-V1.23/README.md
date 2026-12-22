@@ -129,9 +129,9 @@ Koenao-X99-EV3-V1.23/
 | 文件 | 大小 | 说明 | MD5 | SHA-256 |
 | :--- | :--- | :--- | :--- | :--- |
 | [`bak/ZX-99EV3_V1.23.bin`](bak/ZX-99EV3_V1.23.bin) | `16,777,216` 字节 (`16MB`) | 实机备份 16MB 底包（实际为 `HUANANZHI X99-TF` / `$FID: GHX99014`，`2019-10-28`，非科脑原厂底包） | `b394548826538050b18e185216d9962c` | `0339f4ff092b4fb4d90615061c5cf9bd69cc2261bc7bb0a62c2f346312c46e9c` |
-| `EV3V123ZH.ROM` | `16,777,216` 字节 (`16MB`) | 魔改 16MB 完整镜像（`v5.3`，前 8MB IFD/ME 与原厂逐字节一致） | `4b200b752e49f5a51ce179c0ac3b1f91` | `3e56385b9f21aa51afb38e189ca8681820813eb7b321b1fc3d594b8b93616524` |
-| `EV3V123ZH_DEF.ROM` | `16,777,216` 字节 (`16MB`) | 原版默认版 16MB 完整镜像（`v5.3`，前 8MB 原厂 IFD/ME，保持原厂默认设置，老显卡兼容） | `fc52437b19b09985351992eda3ef41b9` | `ec3b659a8f4ae0d1bc3df283149e3b0cdc6c7f3a656b8a7ee14cf5b33dac6fd2` |
-| `EV3V123ZH_8M.bin` | `8,388,608` 字节 (`8MB`) | 魔改 8MB 纯 BIOS 区（`v5.3`，`0x800000..0xFFFFFF`，Windows 下 FPT `-bios` 推荐） | `71329ba5e41cfc38dbec6216c08b9ffc` | `6c0e3669e691a79069c20297daf0631ef753222a5d3dab6ae3c5821ed7449b13` |
-| `EV3V123ZH_DEF_8M.bin` | `8,388,608` 字节 (`8MB`) | 原版默认版 8MB 纯 BIOS 区（`v5.3`，保持原厂默认设置，老显卡/无 GOP 兼容） | `66e1953c5e5319d3f087c7765f060d02` | `528de43f348c021aaf8bf8b22a66bd4b3e605abcf0720d1b1f25c77bd7f2295f` |
+| `EV3V123ZH.ROM` | `16,777,216` 字节 (`16MB`) | 魔改 16MB 完整镜像（`v5.3`，前 8MB IFD/ME 与原厂逐字节一致） | `1b8366284b281cf381f5e5c9077bc907` | `f651cdc03af8c389b33ae31c3e78424b3adeeb8dc926b9f0c1426ea03861bd02` |
+| `EV3V123ZH_DEF.ROM` | `16,777,216` 字节 (`16MB`) | 原版默认版 16MB 完整镜像（`v5.3`，前 8MB 原厂 IFD/ME，保持原厂默认设置，老显卡兼容） | `880f79a69cba00609a1a8cbd59d63dbb` | `16404fc07054d6301854566a00ac9be34ef0198befff5b800fc9ee6a4ad85f30` |
+| `EV3V123ZH_8M.bin` | `8,388,608` 字节 (`8MB`) | 魔改 8MB 纯 BIOS 区（`v5.3`，`0x800000..0xFFFFFF`，Windows 下 FPT `-bios` 推荐） | `2d41f43b4ed4602bb953a3f5d466274b` | `1cd3359afd3d38258fa23dadd2be19d3fe1079c3584bf10e887d24d3d5165d92` |
+| `EV3V123ZH_DEF_8M.bin` | `8,388,608` 字节 (`8MB`) | 原版默认版 8MB 纯 BIOS 区（`v5.3`，保持原厂默认设置，老显卡/无 GOP 兼容） | `75e0d2a84d408b865439db1afeb90c0a` | `55e19f2a73b4ae60eef7f2cf832706c5963821c28322010d09357a980b021d29` |
 
 </details>

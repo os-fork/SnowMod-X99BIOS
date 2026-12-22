@@ -116,6 +116,26 @@ def inject_into_8m(orig_8m: bytes, bak8: bytes, new_ffs: bytes, pe_bytes: bytes,
             elif fg == GUID_GOPLOGO_LE:
                 already_present = True
                 main_fv = (fv_s, fv_l, fv_hl)
+            elif _ft == 0x01 and b"_FVH" in _fb:
+                # Scan nested FVs stored inside RAW FFS (e.g. AMI ROM Hole 05CA020B)
+                raw_modified = False
+                for sfv_s, sfv_l, sfv_hl, _ in ac.parse_fvs(_fb):
+                    sfv_sub = _fb[sfv_s : sfv_s + sfv_l]
+                    for sfpos, sfg, _sft, _sfb in ac.iter_ffs(sfv_sub, sfv_hl):
+                        if sfg == GUID_LOGO_BMP or sfg == GUID_BADGING:
+                            ssz = struct.unpack_from("<I", _fb, sfv_s + sfpos + 20)[0] & 0xFFFFFF
+                            pad_ffs = cr.build_ffs_pad(ssz)
+                            assert len(pad_ffs) == ssz
+                            abs_off = fv_s + fpos + 24 + sfv_s + sfpos
+                            buf[abs_off : abs_off + ssz] = pad_ffs
+                            raw_modified = True
+                if raw_modified:
+                    sz = struct.unpack_from("<I", fv_sub, fpos + 20)[0] & 0xFFFFFF
+                    fattr = buf[fv_s + fpos + 19]
+                    if fattr & 0x40:
+                        data_sum = sum(buf[fv_s + fpos + 24 : fv_s + fpos + sz])
+                        buf[fv_s + fpos + 17] = (-data_sum) & 0xFF
+                    main_fv = (fv_s, fv_l, fv_hl)
 
     if already_present:
         cr.replace_or_relocate_ffs(buf, GUID_GOPLOGO_LE, new_ffs)
@@ -154,6 +174,10 @@ def inject_into_8m(orig_8m: bytes, bak8: bytes, new_ffs: bytes, pe_bytes: bytes,
         raise AssertionError("Legacy 7BB28B99 Logo.bmp still present")
     if GUID_BADGING_STR in mods:
         raise AssertionError(f"Conflicting {GUID_BADGING_STR} OEM badging driver still present")
+    if GUID_LOGO_BMP in post_8m:
+        raise AssertionError("Legacy 7BB28B99 Logo.bmp still present in ROM (including nested FVs)")
+    if GUID_BADGING in post_8m:
+        raise AssertionError(f"Conflicting {GUID_BADGING_STR} OEM badging driver still present in ROM (including nested FVs)")
 
     return post_8m
 
