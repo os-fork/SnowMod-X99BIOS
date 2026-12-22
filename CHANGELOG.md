@@ -8,6 +8,12 @@
 
 ## 2026-12-22
 
+### 🔧 修复 11 块主板 BIOS 隐藏「超频功能总开关」菜单（`FormId: 0x3F0` 解锁）+ `MGD4A` 升级 `v5.4`
+
+* **问题根因**：有玩家反馈精粤 `X99M GAMING D4/ARGB`（`SnowMod-MGD4A-v5.1`）在 BIOS `Intel 平台设置` 中找不到超频入口。检查 `ABBCE13D`（Platform Setup）IFR 确认，`FormId: 0x1` 中的「超频功能总开关」（`OverClocking Feature`，`FormId: 0x3F0`）外层仍保留原厂隐藏条件 `SuppressIf EqIdVal val=0x0`（插非不锁倍频 E5 v3 时整项隐藏）。
+* **修复内容**：对全仓排查出的 **11 块主板**（含甜点版与 `_DEF` 原版默认伴随版，共 **44 份镜像**）将 `EqIdVal` 比较值原位从 `0x00` 改为 `0xFF`（永不隐藏）：`Jingyue-X99M-GAMING-D4-ARGB`、`Angxun-X99-2D3-V1.0`、`HSGM-X99-CF4`、`HSGM-X99-PF4`、`Huananzhi-X99-CH8-V3.0`、`Huananzhi-X99-TF-V7.0`（含同 FV 零挪动 `PAD` 切分写入）、`Jingyue-X99-9D3`、`Jingyue-X99-GAMING9`、`Jingyue-X99-TITANIUM-D3-V1.21`、`Koenao-X99-KLX99115`、`Koenao-X99Z-V102`。全仓复扫确认 **0 残留**。
+* **`MGD4A` 同步升级 `SnowMod-X99BIOS v5.4`**：`Jingyue-X99M-GAMING-D4-ARGB` 同步编译注入 `A134C001 v5.4`（XE OC bypass、`MSR 0x601` PP0 电流限制直控、解除 `-110 mV` 负压上限）、`A134S3Pei v5.4` 与 `SnowModBrandDxe` / `AMITSE` `SnowMod-MGD4A-v5.4`（`12/22/2026`）。
+
 ### ⚡ 火神革命 `CF4 / PF4 / PF7 / YF3` 统一升级 `SnowMod-X99BIOS v5.4`
 
 * **`PF7`（含 `NATIVE` 及 `_DEF`）与 `YF3`（含 `_DEF`）** 由 `v5.2 / v5.1` 升级至 **`A134C001 v5.4` + `A134S3Pei v5.4`**（诊断变量名 `Pf7A134Dig` / `Yf3A134Dig`，`SnowModBrandDxe` 统一为 `v5.4` / `12/22/2026`），同步合入 **`MSR 0x601`（PP0 ICC 电流限制）直控**、**解除 `-110 mV` 负压上限**与 **`XE OC bypass`**（`PL1/PL2` 仍默认 `Auto` 安全起步，手动可设上限 `300W / 350W`）。

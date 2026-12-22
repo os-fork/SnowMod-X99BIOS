@@ -8401,11 +8401,11 @@
       },
       "brand": {
         "brand_vendor": "SnowMod-X99BIOS (AMI)",
-        "brand_tag": "SnowMod-MGD4A-v5.1",
-        "brand_bios_date": "12/19/2026",
+        "brand_tag": "SnowMod-MGD4A-v5.4",
+        "brand_bios_date": "12/22/2026",
         "brand_sys_product": "X99M GAMING D4/ARGB (SnowMod-X99BIOS)",
-        "brand_bb_version": "V3.1 / SnowMod-MGD4A-v5.1",
-        "brand_oem_string": "SnowMod-X99BIOS | Build: SnowMod-MGD4A-v5.1 | https://github.com/snow930/SnowMod-X99BIOS"
+        "brand_bb_version": "V3.1 / SnowMod-MGD4A-v5.4",
+        "brand_oem_string": "SnowMod-X99BIOS | Build: SnowMod-MGD4A-v5.4 | https://github.com/snow930/SnowMod-X99BIOS"
       },
       "flash_precheck": {
         "fid": "X9MPA005",

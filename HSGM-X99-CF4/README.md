@@ -28,10 +28,10 @@
 
 | 文件 | 大小 | MD5 | SHA-256 |
 | :--- | :--- | :--- | :--- |
-| **`CF4ZH.ROM`** | `16,777,216 B` | `6a77cd431117598153ebe4ee04d1b53a` | `0094458560ee61c203a3efb40cfcb9aadd165c43bab33a6bc6a54e06af6f60c2` |
-| **`CF4ZH_8M.bin`** | `8,388,608 B` | `97c1e02d6971f99e98b4f9438520fbd4` | `b11b891b18087602e36eb69ca07dc0453c73339fd0a9d4b24b41df6d1b62ee42` |
-| **`CF4ZH_DEF.ROM`** | `16,777,216 B` | `3808da3535a69574ba84ea517d7e4b8f` | `3bf8757d8bc2be9f6362e8dc9fb2d134a970eb9a821a1afa5455d8e754e9a267` |
-| **`CF4ZH_DEF_8M.bin`** | `8,388,608 B` | `f5aa2d0532d6b3ec500f68af7b567e9f` | `d0747ee7b4435df92940753b83d40216c61eed295fb345cb8581f789a279209b` |
+| **`CF4ZH.ROM`** | `16,777,216 B` | `ac0044cb06479a25698d18642654541a` | `c381ac255f077a1b8b2640b17b6dc9eae573417467aa6fb256fa57e209b7b281` |
+| **`CF4ZH_8M.bin`** | `8,388,608 B` | `8ee5384e83ac6f315c141bde3ffb4219` | `da82d5b265556db74d2663d0051f2e1d7605adbfc3c674e637c059c7bb8d71a0` |
+| **`CF4ZH_DEF.ROM`** | `16,777,216 B` | `dc9152a4b68abebc2ae11bed2ff43bf0` | `a24137eda98aeed9ce0765ec59096f467b2eb1446e0a50021c1e2d5168de1fef` |
+| **`CF4ZH_DEF_8M.bin`** | `8,388,608 B` | `db3e0a852f1bf168c2340aa91d808801` | `9fbbe462d6a64deda869dd3c4981a8f9dde344f90bdbd5fb6415998eff554a2e` |
 | [`bak/HSGM_CF4_stock.rom`](bak/HSGM_CF4_stock.rom) | `16,777,216 B` | `cb601aca69132866bf3b073594877a8b` | `ee4ee05ec822b4029aafcfdfc660bba7e6f37f153bae81a10d30a3da641abe00` |
 
 ## 4. 刷写说明

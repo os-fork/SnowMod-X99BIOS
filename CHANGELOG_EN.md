@@ -8,6 +8,12 @@ Because each motherboard's one-click flash kit (`*-flash-kit.zip`) is updated in
 
 ## 2026-12-22
 
+### 🔧 Unlocked Hidden `OverClocking Feature` Menu (`FormId: 0x3F0`) on 11 Boards + `MGD4A` Upgraded to `v5.4`
+
+* **Root cause**: User feedback on `Jingyue-X99M-GAMING-D4-ARGB` (`SnowMod-MGD4A-v5.1`) reported that the overclocking menu was missing under `Intel Platform Setup`. Inspecting `ABBCE13D` (Platform Setup) IFR confirmed that `OverClocking Feature` (`FormId: 0x3F0`) in `FormId: 0x1` was still wrapped by stock `SuppressIf EqIdVal val=0x0`, hiding the entire entry on locked Xeon E5 v3 CPUs.
+* **Fix**: Patched the `EqIdVal` byte from `0x00` to `0xFF` (never hidden) across all **11 affected boards** (both sweet-spot and `_DEF` stock-defaults variants, **44 images total**): `Jingyue-X99M-GAMING-D4-ARGB`, `Angxun-X99-2D3-V1.0`, `HSGM-X99-CF4`, `HSGM-X99-PF4`, `Huananzhi-X99-CH8-V3.0`, `Huananzhi-X99-TF-V7.0` (zero-move in-FV `PAD` split), `Jingyue-X99-9D3`, `Jingyue-X99-GAMING9`, `Jingyue-X99-TITANIUM-D3-V1.21`, `Koenao-X99-KLX99115`, and `Koenao-X99Z-V102`. Repo-wide re-scan confirmed **0 remaining** suppressed entries.
+* **`MGD4A` upgraded to `SnowMod-X99BIOS v5.4`**: `Jingyue-X99M-GAMING-D4-ARGB` also received `A134C001 v5.4` (XE OC bypass, direct `MSR 0x601` PP0 current limit control, `-110 mV` undervolt cap removed), `A134S3Pei v5.4`, and `SnowModBrandDxe` / `AMITSE` `SnowMod-MGD4A-v5.4` (`12/22/2026`).
+
 ### ⚡ Unified HSGM `CF4 / PF4 / PF7 / YF3` to `SnowMod-X99BIOS v5.4`
 
 * **`PF7` (incl. `NATIVE` & `_DEF`) and `YF3` (incl. `_DEF`)** upgraded from `v5.2 / v5.1` to **`A134C001 v5.4` + `A134S3Pei v5.4`** (`Pf7A134Dig` / `Yf3A134Dig`, `SnowModBrandDxe` set to `v5.4` / `12/22/2026`), adding **direct `MSR 0x601` (PP0 ICC current limit) control**, **removal of the `-110 mV` undervolt cap**, and **`XE OC bypass`** (`PL1/PL2` remain `Auto` by default for safety; manual up to `300W / 350W`).
