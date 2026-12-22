@@ -102,10 +102,10 @@ Yingjie-ZX-X99D3M-V2.1/
 
 | File | Size (Bytes) | Description | MD5 | SHA-256 |
 |---|---:|---|---|---|
-| **`YJD3MZH.ROM`** | `16,777,216` | Sweet-Spot 16MB full image | `dd3fd8bf404f14fc48c753b88cf7b507` | `10687cf54081a41986438dc3f7f28619de0a6be68cb1dde37781ddb4a57aa839` |
-| **`YJD3MZH_8M.bin`** | `8,388,608` | Sweet-Spot 8MB BIOS-only Region | `7c6bbf7cef715cf39817dd0dd24b4ac5` | `828e272b5b406ff7a9d91c192fce370b8032143d6c5b7a9469ade6ee107dd10c` |
-| **`YJD3MZH_DEF.ROM`** | `16,777,216` | Stock-defaults 16MB full image (legacy GPU compatible) | `7d571dbd05300e45126067019a8163c4` | `75feb3551f4549f0bcf8c741f1c5b14968bb34f962c2ba6c98cc0eda8f53b6dd` |
-| **`YJD3MZH_DEF_8M.bin`** | `8,388,608` | Stock-defaults 8MB BIOS-only region (legacy GPU compatible) | `77c8d74c90642902a9767dc09bdeefea` | `db4e1bc55acdbac6fab4a895b328781fddfacad5dc5dd71f18233293153fe6ab` |
+| **`YJD3MZH.ROM`** | `16,777,216` | Sweet-Spot 16MB full image | `9cd535985e6ca8ccbfe95d0bcea9b04b` | `78629ed9d87074039a495e0e3afd3364857991f7d2b96450c0b8daac3298726e` |
+| **`YJD3MZH_8M.bin`** | `8,388,608` | Sweet-Spot 8MB BIOS-only Region | `e113a124a01240b4c73b7006b659b412` | `aa0feced7cd8341d1675f9c5442b25a282ad759ea92655406ab4210c8ca1a5d5` |
+| **`YJD3MZH_DEF.ROM`** | `16,777,216` | Stock-defaults 16MB full image (legacy GPU compatible) | `ed300351a30d6f93c02a134a8b31774e` | `0a30fc8cfe89831e79dfaa33b970f13d3648fb74cda078ca470f68ff551dbc13` |
+| **`YJD3MZH_DEF_8M.bin`** | `8,388,608` | Stock-defaults 8MB BIOS-only region (legacy GPU compatible) | `e47553ad9a27ba973b2a663795f53a3f` | `e9f01966da18acbd373d7dd618b7b28cb256340aad17ef0531e1528c06c56080` |
 | [`bak/9D3MR202.bin`](bak/9D3MR202.bin) | `16,777,216` | Clean factory 16MB no-IO base image (`9D3MR202`) | `65530bb730ebb4acb9df340b949dff05` | `dd079da8b5b3b8b20784dad6221ce198c507af88147ebb774b565d722365d76b` |
 
 </details>
