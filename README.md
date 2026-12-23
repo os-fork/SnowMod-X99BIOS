@@ -29,11 +29,11 @@
 
 ### ✨ Snow X99 核心特性
 
-* 🌐 **专为玩家重构的中英对照与批注菜单**：左栏精简专业中文，右栏首行置顶 `[Original English Name]` 英文原名对照，关键项补充 `[本固件]` 实效批注；主力及新近定制型号（如 AD3、2D3、DD31、精粤全系、科脑全系等）均内置 `SimSun 16px` 点阵字库，全固件 0 缺字。
-* ⚡ **全动态鸡血（动态北桥 + 三路 Offset 负压 + 不锁倍频 XE 超频接管 + S3 唤醒恢复，`SnowMod v5.5`）**：全仓 **91 款主板**均已统一升级至 **`SnowMod v5.5`**（`A134C001 v5.5` + 32 位 XIP `A134S3Pei v5.5` S3 唤醒恢复驱动 + 双路 `X99MpAll v5.5` + `SnowModBrandDxe v5.5` + 统一 `PpmInitialize` 3 点补丁，仅 `X99-QD4`、`X99D4M4` 与 `X99M-DM3 V3.2` 按实机兼容性保留原厂 `PpmInitialize`）。支持 `ocBins == 7`（E5-1650/1660/1680 v3、i7-5xxx）直接接管 `MSR 0x150`（`MaxOcRatio`、固定电压 Override、`[+]`/`[-]` 偏移，统一 `0x50`/80x 边界）、`MSR 0x601 <= 2040`（255 A）电流上限钳位及 `SmOcSnap` 56 B 运行态快照；**甜点版**四重默认 `Package C State = C0/C1`、`PL1 Ovrd = 启用`、`PL1/PL2 = Auto (1.2x/1.4x TDP)`、`PL1 Tau = 56s`、`Core -30 mV` / `CLR -20 mV` / `SA 0 mV`（`_DEF` 伴随版保持原厂默认 `0 mV / 1.0x/1.2x TDP / 1s`）。全仓库收敛基线见 [docs/CONVERGENCE_MATRIX.md](docs/CONVERGENCE_MATRIX.md)，详见下方 [⚡ 深度原理与方案对比](#power-limit-deep-dive)。
-* 🔓 **隐藏超频与内存菜单解锁**：开放 `OverClocking Feature`、`Page Policy`、`Memory Training`、`XE Ratio Limit` 及 `Memory Timings & Voltage Override` 等隐藏选项，部分型号同步调优 PCIe ASPM/L1 与内存稳定性默认值。
-* 🚀 **原生 ReBAR 为主（免工具）**：绝大多数型号保留或移植官方原生 `PciBus` 引擎，配合 `Above 4G Decoding` 开箱自动启用 Resizable BAR，清 CMOS 不失效；少数早期基底（`X99-TF V3.0` 初版、`X99-PF7`）采用 `ReBarDxe + ReBarState.exe` 方案。
-* 🛠️ **微码精简与一键刷写套件**：多款型号已清理冗余 Haswell-EP（`0x306F2`）微码并同步更新 FIT 表（保留 Broadwell-EP V4 微码）；全系目录均随附 16MB `.ROM` 与 8MB `*_8M.bin` 双固件、FPT 工具、`*_BIOS_ONLY.bat` / `*_FULL.bat` 一键脚本及 `WIN10_11_MCUPDATE_TOGGLE.bat`（Win10/11 微码开关），`bak/` 目录保留原厂/初始底包供校验与回退。
+* 🌐 **全中文 + 英文对照 + 实用批注菜单**：原厂 BIOS 为纯英文菜单，新手很难看懂；本固件提供规范中文菜单，右侧保留英文原名对照并附带实用说明，常用选项一眼看懂，且完整内置中文字库不缺字。
+* ⚡ **免折腾全核鸡血 + 降压降温 + 锁频/不锁频通吃（全仓 91 款已统一升级至 SnowMod v5.5）**：相比原厂锁死多核睿频、还要手动外挂 EFI 鸡血，刷入即可直接解锁 E5 v3 全核满载睿频，并支持在 BIOS 里直接给核心/缓存/内存控制器降压降温，睡眠唤醒后设置也不会失效；同时支持 E5-1650/1660/1680 v3、i7-5xxx 等不锁倍频 CPU 直接拉倍频与调压，双路主板两颗 CPU 也能同步生效。每款主板均提供**甜点版**（已预调稳妥的轻度降压与宽松功耗墙，刷完即用）与 **`_DEF` 原厂默认版**（保留全部功能但恢复原厂默认设置，兼容老显卡）两个版本。技术细节见 [docs/CONVERGENCE_MATRIX.md](docs/CONVERGENCE_MATRIX.md) 与下方 [⚡ 深度原理与方案对比](#power-limit-deep-dive)。
+* 🔓 **解锁原厂隐藏的超频与内存菜单**：把原厂藏起来的超频总开关、内存频率/小参时序、内存电压、倍频限制等选项全部放开，想压内存时序或进阶调校不用再受原厂阉割限制。
+* 🚀 **现代显卡 ReBAR 开箱自动开启**：原厂老 X99 主板普遍不支持 Resizable BAR；本系列绝大多数型号已原生集成支持，搭配现代显卡刷完甜点版即可自动生效（可提升部分游戏帧率，尤其适合 Intel Arc 与较新 A/N 卡），清 CMOS 也不会失效（仅极少数早期旧底板需配合附带小工具开启）。
+* 🛠️ **微码优化与防翻车一键刷写套件**：已清理妨碍 E5 v3 鸡血的冗余微码（完整保留 E5 v4 支持）；每款主板均打包好 Windows 一键刷写脚本（优先只刷 BIOS 区更安全）、微码开关工具以及原厂底包备份，方便新手按步骤安全刷写与回退。
 
 ---
 
