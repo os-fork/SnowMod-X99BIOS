@@ -21,7 +21,7 @@ Deeply customized from `X99P3010.bin` inside Angxun's official `X99-P3 (V1.6)` p
 > [!CAUTION]
 > 1. **Do NOT cross-flash across `X99-P3` revisions!** Angxun ships incompatible chipsets under the same `X99-P3` name:
 >    * **This directory is ONLY for `X99-P3 V1.6` (`$FID = X99P3010`, desktop 8-series PCH / ME 9.1, 2026-03-11)**.
->    * For `V5.23` (C612/X99 server PCH with SPS), use [`Angxun-X99-P3`](../Angxun-X99-P3/README_EN.md).
+>    * For `V5.23` (C612/X99 server PCH with SPS), use [`Angxun-X99-P3-V5.23`](../Angxun-X99-P3-V5.23/README_EN.md).
 >    * For `V9.01` (desktop 8-series PCH / ME 9.1), use [`Angxun-X99-P3-V9.01`](../Angxun-X99-P3-V9.01/README_EN.md).
 >    * Do NOT cross-flash onto `V1.2/V1.4/V1.5/V1.61/V1.62`, `V9.02`, or `P32/P33/P3X` (**instant black screen**).
 > 2. **Untested Notice**: **⚠️ Not yet hardware-tested** (passed `x99_rom_inspect.py verify`, `x99_bios_localize.py verify`, `audit-ffs`, and `UEFIExtract` with 0 BIOS-region warnings). Keep a backup and consider having an SPI programmer ready.

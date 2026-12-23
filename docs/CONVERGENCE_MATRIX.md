@@ -24,7 +24,7 @@
 | `Angxun-X99-DD41-V1.0` | 未测 | `DD41ZH_8M.bin` | `v5.5(14848B)` | `Dd41A134Dig` | 无 | Patched(sigA) | OK | 正常 | OK | - |
 | `Angxun-X99-DS3-V4.0` | 社区 | `AXDS3ZH_8M.bin` | `v5.5(14848B)` | `Sm17CBA134D` | 无 | Patched(sigA) | OK | 正常 | OK | - |
 | `Angxun-X99-DS4-V1.6` | 未测 | `AXDS4ZH_8M.bin` | `v5.5(14848B)` | `Sm17CBA134D` | 无 | Patched(sigA) | OK | 正常 | OK | - |
-| `Angxun-X99-P3` | 未测 | `AXP3ZH_8M.bin` | `v5.5(14848B)` | `Dd41A134Dig` | 无 | Patched(sigA) | OK | 正常 | OK | - |
+| `Angxun-X99-P3-V5.23` | 未测 | `AXP3ZH_8M.bin` | `v5.5(14848B)` | `Dd41A134Dig` | 无 | Patched(sigA) | OK | 正常 | OK | - |
 | `Angxun-X99-P8D3` | 未测 | `P8D3ZH_8M.bin` | `v5.5(14848B)` | `P8d3A134Dig` | 无 | Patched(sigA) | OK | 正常 | OK | - |
 | `Angxun-X99-XD3` | 社区 | `XD3ZH_8M.bin` | `v5.5(14848B)` | `AngxuA134Dig` | 无 | Patched(sigA) | OK | 正常 | OK | - |
 | `Angxun-X99-XD4` | 未测 | `XD4ZH_8M.bin` | `v5.5(14848B)` | `Xd4A134Dig` | 无 | Patched(sigA) | OK | 正常 | OK | - |

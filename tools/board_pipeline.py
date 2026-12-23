@@ -68,7 +68,7 @@ SHARED_FID_GROUPS: dict[str, list[str]] = {
 
 # Curated safety cross-check rules per board (merged into common/boards.json)
 CURATED_BOARD_META: dict[str, dict] = {
-    "Angxun-X99-P3": {
+    "Angxun-X99-P3-V5.23": {
         "expected_memory": "DDR3",
         "expected_sockets": 1,
         "expected_product_regex": r"X99-P3|X99P3005",
@@ -525,7 +525,7 @@ STRICT_MEMORY_BOARDS: dict[str, str] = {
     "Angxun-X99-2D3": "DDR3",
     "Angxun-X99-DD31-V1.1": "DDR3",
     "Angxun-X99-DD41-V1.0": "DDR4",
-    "Angxun-X99-P3": "DDR4",
+    "Angxun-X99-P3-V5.23": "DDR3",
     "Angxun-X99-P8D3": "DDR3",
     "Angxun-X99-XD3": "DDR3",
     "Angxun-X99-XD4": "DDR4",
@@ -600,7 +600,7 @@ OEM_GENERIC_PRODUCT_OK = {
     "Angxun-X99-A3-V1.2",
     "Angxun-X99-DD31-V1.1",
     "Angxun-X99-DD41-V1.0",
-    "Angxun-X99-P3",
+    "Angxun-X99-P3-V5.23",
     "Angxun-X99-P8D3",
     "Angxun-X99-XD3",
     "Angxun-X99M-DM3-V3.2",

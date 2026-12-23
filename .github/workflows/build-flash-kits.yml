@@ -91,7 +91,7 @@ jobs:
           package_and_upload "X99-CD4-GAMING" "Huananzhi-X99-CD4-GAMING" "X99-CD4-GAMING-flash-kit.zip"
           package_and_upload "X99-AD3-V3.0" "Huananzhi-X99-AD3-V3.0" "X99-AD3-V3.0-flash-kit.zip"
           package_and_upload "X99M-PLUS-D4-V4.1" "Jingyue-X99M-PLUS-D4-V4.1" "X99M-PLUS-D4-V4.1-flash-kit.zip"
-          package_and_upload "X99-P3-V5.23" "Angxun-X99-P3" "X99-P3-V5.23-flash-kit.zip"
+          package_and_upload "X99-P3-V5.23" "Angxun-X99-P3-V5.23" "X99-P3-V5.23-flash-kit.zip"
           package_and_upload "X99M-DM3-V3.2" "Angxun-X99M-DM3-V3.2" "X99M-DM3-V3.2-flash-kit.zip"
           package_and_upload "Juxieshi-X99-K9" "Juxieshi-X99-K9" "Juxieshi-X99-K9-flash-kit.zip"
           package_and_upload "Juxieshi-F-X9D-D4" "Juxieshi-F-X9D-D4" "Juxieshi-F-X9D-D4-flash-kit.zip"

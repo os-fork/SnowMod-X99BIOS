@@ -120,7 +120,7 @@ A：
 <summary>📦 点击展开：目录文件清单与 MD5 / SHA-256 校验值</summary>
 
 ```text
-Angxun-X99-P3/
+Angxun-X99-P3-V5.23/
 ├─ AXP3ZH_8M.bin                       # 8MB BIOS 区镜像（推荐首选，不动原厂 IFD/ME）
 ├─ AXP3ZH_DEF_8M.bin                   # 原版默认版 8MB BIOS 区（保持原厂默认，老显卡兼容）
 ├─ AXP3ZH.ROM                          # 16MB 完整镜像（原厂 IFD/ME + 魔改 BIOS 区）

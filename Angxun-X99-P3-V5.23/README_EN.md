@@ -120,7 +120,7 @@ Deeply customized from `X99P3005.bin` inside Angxun's official `X99-P3 (V5.23)` 
 <summary>📦 Click to expand: Directory File Manifest & MD5 / SHA-256 Checksums</summary>
 
 ```text
-Angxun-X99-P3/
+Angxun-X99-P3-V5.23/
 ├─ AXP3ZH_8M.bin                       # 8MB BIOS region image (recommended, preserves factory IFD/ME)
 ├─ AXP3ZH_DEF_8M.bin                   # Stock-defaults 8MB BIOS region (stock defaults, legacy GPU compatible)
 ├─ AXP3ZH.ROM                          # 16MB full image (factory IFD/ME + modded BIOS region)

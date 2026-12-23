@@ -415,12 +415,12 @@
       ]
     },
     {
-      "id": "Angxun-X99-P3",
-      "name": "Angxun-X99-P3",
+      "id": "Angxun-X99-P3-V5.23",
+      "name": "Angxun-X99-P3-V5.23",
       "fid": "X99P3005",
       "status": "untested",
       "sockets": 1,
-      "expectedMemory": "DDR4",
+      "expectedMemory": "DDR3",
       "expectedProductRegex": null,
       "sharedFidSiblings": [],
       "pcbCheckNote": "",

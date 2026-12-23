@@ -78,7 +78,7 @@ Write-Host $Sep -ForegroundColor Cyan
 
 # ---------- Read-Only Environment & Hardware Pre-Check ----------
 $BoardPrecheck = @{
-    Board                = 'Angxun-X99-P3'
+    Board                = 'Angxun-X99-P3-V5.23'
     Fid                  = 'X99P3005'
     SharedFidSiblings    = @()
     ExpectedMemory       = 'DDR3'

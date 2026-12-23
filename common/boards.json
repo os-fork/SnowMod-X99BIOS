@@ -1522,7 +1522,7 @@
       }
     },
     {
-      "board": "Angxun-X99-P3",
+      "board": "Angxun-X99-P3-V5.23",
       "status": "untested",
       "fid": "X99P3005",
       "bak_file": "bak/X99P3005.bin",
