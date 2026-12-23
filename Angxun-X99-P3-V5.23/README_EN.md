@@ -1,5 +1,11 @@
 # Angxun ANGXUN X99-P3 V5.23 (Custom BIOS)
 
+> [!CAUTION]
+> **ANGXUN `X99-P3` has 10+ official revisions spanning incompatible chipsets (C612 server PCH with SPS vs. desktop 8-series PCH with ME 9.1). Cross-flashing causes an immediate black screen — ALWAYS check the exact revision silk-screened on your motherboard PCB before flashing!**
+> * **This page is ONLY for `X99-P3 V5.23`** (C612/X99 server PCH with SPS, `$FID = X99P3005`, DDR3).
+> * Other supported revisions: [`V1.6` (desktop 8-series PCH / ME 9.1, `X99P3010`)](../Angxun-X99-P3-V1.6/README_EN.md) ｜ [`V9.01` (desktop 8-series PCH / ME 9.1, `X99P3002`)](../Angxun-X99-P3-V9.01/README_EN.md).
+> * **Do NOT flash unsupported revisions**: `V1.2/V1.4/V1.5/V1.61/V1.62`, `V9.02`, or `P32/P33/P3X`.
+
 > **Supported Board**: Angxun ANGXUN X99-P3 V5.23 (LGA2011-3 DDR3, C612/X99 server PCH with SPS, 16MB SPI chip, `$FID = X99P3005`) ｜ **Verification Status**: ⚠️ Not yet hardware-tested  
 > **Quick Entry**: [📦 Download One-Click Flash Kit](https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-P3-V5.23/X99-P3-V5.23-flash-kit.zip) ｜ [中文说明](README.md)
 
