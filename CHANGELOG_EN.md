@@ -6,7 +6,18 @@ Because each motherboard's one-click flash kit (`*-flash-kit.zip`) is updated in
 
 ---
 
+## 2026-12-24
+
+### 🆕 Added HUANANZHI `X99-QD4 V3.0` & Renamed V1.0 Directory (98 Boards / 13 Brands, Unified on `SnowMod-X99BIOS v5.5`)
+
+* **HUANANZHI X99-QD4 V3.0** ([README](Huananzhi-X99-QD4-V3.0/README_EN.md)): Official `X99-QD4 V0.1 693H 24-03-09` stock BIOS (`bak/QD4V01.bin`, `$FID = H81X9903`, DDR4, 16 MB SPI, `IntelSetup = 0x17CB`, `Setup = 0x53`). Byte-level diff confirms it shares `$FID` with V1.0 and matches IFD+ME (first 8 MB), NVRAM, FIT, microcode, and 264/266 FFS modules — only `$SGN$` (`03/09/2024 Ver: X99-QD4 693H`) and static SMBIOS (`V0.1 693H`) differ. Preserves stock IFD/ME, `$SGN$`, SMBIOS, and stock `PpmInitialize` (avoids 1.2 GHz clock-lock), and injects V3.0-specific `SnowModBrandDxe v5.5`, `A134C001 v5.5`, `A134S3Pei v5.5`, `SnowModGopLogoDxe`, and same-source native ReBAR `PciBus`. Localized with `SimSun 16px` (0 missing glyphs), shipping sweet-spot + `_DEF` builds (`UEFIExtract` 0 warnings).
+* **Directory Rename**: Renamed `Huananzhi-X99-QD4` to `Huananzhi-X99-QD4-V1.0` ([README](Huananzhi-X99-QD4-V1.0/README_EN.md)), keeping existing image filenames (`QD4ZH*.ROM`/`_8M.bin`) and Release tag (`X99-QD4-V1.0`) backwards-compatible, and synced `common/boards.json`, `shared_fid_groups["H81X9903"]`, CI workflow, and all repo references.
+
 ## 2026-12-23
+
+### 🆕 Added Koenao `ZX-DU99D4 V1.41` Dual-Socket Board (97 Boards / 13 Brands, Unified on `SnowMod-X99BIOS v5.5`)
+
+* **Koenao ZX-DU99D4 V1.41** ([README](Koenao-ZX-DU99D4-V1.41/README_EN.md)): Built on CH341 16 MB full backup (`(09/11/2024)ZX-DU99D4 V1.4`, `$FID = DU994400`), dual-socket DDR4, C612 / `SPS 3.1.3.38`, `IntelSetup = 0x17C5`, `Setup = 0x4E`, no `$SPF`. Stock `PciBus` kept byte-identical (native ReBAR bound to `Setup[0x15]/[0x16]`). Removed `0x306F2` from `FV[3]` keeping E5 v4 `0x406F1` (`0xB00002E`), pinned `MPDT` & synced `FIT`. Injected `A134C001 v5.5` + dual-socket `Du99MpAll v5` + `A134S3Pei v5.5` + 3-site `sigB` `PpmInitialize` patch + `SnowModBrandDxe v5.5` + `SnowModGopLogoDxe` (`AMITSE` `.rsrc` banner preserved untouched). Localized with **`900` glyphs / `0` missing**, shipping sweet-spot + `_DEF` builds (`UEFIExtract` 0 warnings).
 
 ### 🔧 Fixed `ANGXUN X99-P3 V5.23` DDR3 Pre-Check + Added `X99-P3 V1.6` & `V9.01` (96 Boards / 13 Brands)
 

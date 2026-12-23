@@ -112,7 +112,7 @@ Deeply customized based on the stock HUANANZHI **X99-QD4 V1.0** 16MB firmware [`
 <summary>📦 Click to expand: Directory file list & MD5 / SHA-256 checksums</summary>
 
 ```text
-Huananzhi-X99-QD4/
+Huananzhi-X99-QD4-V1.0/
 ├─ QD4ZH_8M.bin                        # 8MB BIOS region image (recommended first choice, keeps stock IFD/ME untouched)
 ├─ QD4ZH_DEF_8M.bin                    # Stock-defaults 8MB BIOS region (keeps stock defaults for legacy GPUs)
 ├─ QD4ZH.ROM                           # 16MB full image (stock IFD/ME + modded BIOS region)

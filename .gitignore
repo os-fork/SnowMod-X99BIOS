@@ -1,5 +1,6 @@
 # ---- FPT / flash-tool backup images (never commit user flash dumps) ----
 BACKUP.BIN
+BACKUP8M.BIN
 BACKUP_*.BIN
 BACKUP_*.bin
 BACKUP_BIOS*.BIN

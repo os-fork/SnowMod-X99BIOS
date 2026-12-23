@@ -186,15 +186,39 @@ if (Test-Path -LiteralPath $BackupFile) {
     Remove-Item -LiteralPath $BackupFile -Force -ErrorAction SilentlyContinue
 }
 Write-Host ''
-Write-Host '[1/3] 正在备份当前 16MB 完整固件 / Backing up full 16MB flash...' -ForegroundColor Cyan
-if ($FptRegionArg) {
-    & .\fptw64.exe -d $BackupFile $FptRegionArg
-} else {
-    & .\fptw64.exe -d $BackupFile
-}
+Write-Host '[1/3] 优先尝试备份当前 16MB 完整固件 / Backing up full 16MB flash...' -ForegroundColor Cyan
+& .\fptw64.exe -d $BackupFile
 if ($LASTEXITCODE -ne 0 -or -not (Test-Path -LiteralPath $BackupFile)) {
+    if (Test-Path -LiteralPath $BackupFile) {
+        Remove-Item -LiteralPath $BackupFile -Force -ErrorAction SilentlyContinue
+    }
+    $Fallback8mBackupFile = $BackupFile -replace '^BACKUP_(?:FULL_)?PRE_', 'BACKUP_BIOS_PRE_'
+    $Initial8mBackupFile = 'BACKUP_INITIAL_BIOS_8M.BIN'
+    $Fallback8mExpectedSize = 8388608
+    if (Test-Path -LiteralPath $Fallback8mBackupFile) {
+        Remove-Item -LiteralPath $Fallback8mBackupFile -Force -ErrorAction SilentlyContinue
+    }
     Write-Host ''
-    Write-Host '[错误 ERROR] 备份失败，已中止刷写 / BACKUP FAILED. Do NOT flash.' -ForegroundColor Red
+    Write-Host '[提示 INFO] 16MB 整片读取失败（可能主板 ME/IFD 区域已锁定），自动回退备份 8MB BIOS 区...' -ForegroundColor Yellow
+    Write-Host '16MB full read failed (ME/IFD likely locked). Falling back to 8MB BIOS region backup...' -ForegroundColor Yellow
+    & .\fptw64.exe -d $Fallback8mBackupFile -bios
+    if ($LASTEXITCODE -eq 0 -and (Test-Path -LiteralPath $Fallback8mBackupFile)) {
+        $Fallback8mSize = (Get-Item -LiteralPath $Fallback8mBackupFile).Length
+        if ($Fallback8mSize -ne $Fallback8mExpectedSize) {
+            Write-Host ''
+            Write-Host ('[高危拦截 ABORT] 8MB 备份大小为 ' + $Fallback8mSize + ' 字节，非标准 ' + $Fallback8mExpectedSize + ' 字节') -ForegroundColor Red
+            Wait-KeyExit 1
+        }
+        if (-not (Test-Path -LiteralPath $Initial8mBackupFile)) {
+            Copy-Item -LiteralPath $Fallback8mBackupFile -Destination $Initial8mBackupFile -Force
+        }
+        Write-Host ('8MB BIOS 区备份校验通过 ' + $Fallback8mExpectedSize.ToString('N0') + ' 字节 / 8MB BIOS backup verified: ' + $Fallback8mBackupFile) -ForegroundColor Green
+        Write-Host '[提示 INFO] 因 16MB 区域已锁定，无法继续整片 16MB 刷写；请改用 *_BIOS_ONLY.bat 仅刷 8MB BIOS 区。' -ForegroundColor Yellow
+        Write-Host '16MB region is locked; aborting full flash. Use *_BIOS_ONLY.bat to flash the 8MB BIOS region.' -ForegroundColor Yellow
+        Wait-KeyExit 1
+    }
+    Write-Host ''
+    Write-Host '[错误 ERROR] 16MB 与 8MB 备份均失败，已中止刷写 / BACKUP FAILED. Do NOT flash.' -ForegroundColor Red
     Wait-KeyExit 1
 }
 

@@ -33,7 +33,7 @@
 
 | 板块 | 说明 | 板块 | 说明 |
 | :--- | :--- | :--- | :--- |
-| [✨ 核心特性](#key-features) | 相对原厂的 5 大改进 | [📋 支持主板一览](#supported-boards) | **96 款主板固件下载** |
+| [✨ 核心特性](#key-features) | 相对原厂的 5 大改进 | [📋 支持主板一览](#supported-boards) | **97 款主板固件下载** |
 | [🚀 新手刷写指南](#quick-start) | 刷前必看 + 抄作业 + 排错 | [🏷️ 文件命名与版本说明](#naming-conventions) | `.ROM` / `_8M` / 甜点 / `_DEF` |
 | [📢 最近更新](#recent-updates) | 最新版本与社区实测 | [📖 详细刷写与调优](#step-1-flash) | 进阶参数与微码说明 |
 | [🖥️ ReBAR 与老卡兼容](#rebar-compat) | 纯 UEFI 与无 GOP 说明 | [⚡ 功耗墙与鸡血原理](#power-limit-deep-dive) | 熔丝墙对比 · [⚠️ 风险提示](#warnings) |
@@ -44,7 +44,7 @@
 
 ### ✨ Snow X99 核心特性
 
-| 改进方向 | 原厂 BIOS | Snow X99 定制版（全仓 96 款已统一升级至 v5.5） |
+| 改进方向 | 原厂 BIOS | Snow X99 定制版（全仓 97 款已统一升级至 v5.5） |
 | :--- | :--- | :--- |
 | 🌐 **中英对照菜单** | 纯英文菜单，新手难上手 | 规范中文菜单 + 右侧英文原名与实用批注，内置完整中文字库不缺字 |
 | ⚡ **鸡血 / 降压 / 超倍频** | 锁多核睿频，需外挂 EFI；不支持直接调压或超倍频 | 刷入即解锁 E5 v3 全核睿频，BIOS 内直接降压降温（睡眠唤醒不失效）；支持不锁倍频 U 拉倍频与正负调压/定压；双路同步生效；提供**甜点版**与 **`_DEF` 原厂默认版**（[收敛基线](docs/CONVERGENCE_MATRIX.md) · [深度原理](#power-limit-deep-dive)） |
@@ -124,6 +124,7 @@
 
 > 以下仅保留最近更新（2026-12-21 ~ 2026-12-23），完整历史见 [CHANGELOG.md](CHANGELOG.md)。
 
+* **2026-12-23（新增科脑 `ZX-DU99D4 V1.41` 双路大板，全仓扩至 97 款）**：新增 [科脑 ZX-DU99D4 V1.41](Koenao-ZX-DU99D4-V1.41/README.md)（`$FID = DU994400`，双路 DDR4，C612 / `SPS 3.1.3.38`，原厂原生 ReBAR，`Du99MpAll v5`，`900` 字形 / `0` 缺字）。
 * **2026-12-23（修复 `X99-P3` DDR3 防呆 + 新增 `X99-P3 V1.6` & `V9.01`，全仓扩至 96 款）**：修正 [昂迅 X99-P3 V5.23](Angxun-X99-P3-V5.23/README.md) 刷写脚本中误标 `DDR4` 的防呆字段并补充跨南桥混刷拦截；新增 [昂迅 X99-P3 V1.6](Angxun-X99-P3-V1.6/README.md)（`$FID = X99P3010`，桌面 8 系南桥 / ME 9.1，`2026-03-11`，`899` 字形）与 [昂迅 X99-P3 V9.01](Angxun-X99-P3-V9.01/README.md)（`$FID = X99P3002`，桌面 8 系南桥 / ME 9.1，`2025-11-19`，`896` 字形），均基于 `v5.5` 全套改造并通过 `x99_rom_inspect` / `x99_bios_localize` / `audit-ffs` 全项校验，三版严格互链防混刷。
 * **2026-12-23（新增 `TG-X99G581`、`Angxun-X99-QD3-V2.0`、`EVGA-X99-FTW-K`，全仓扩至 94 款）**：新增 [TG-X99G581](TG-X99G581/README.md)（Discussion #71，`@cqwoo`，`$FID = X99H8816`，移植精粤 X99M-H D3 原生 ReBAR，`v5.5`）、[昂迅 X99-QD3 V2.0](Angxun-X99-QD3-V2.0/README.md)（官方 `2026-10-13`，`$FID = X9QD3003`，C612 / SPS `3.1.3.72`，原厂原生 ReBAR，`v5.5`）与 [EVGA X99 FTW K (`151-BE-E097`)](EVGA-X99-FTW-K/README.md)（官方 BIOS `2.08`，`$FID = 1ASUX208`，EVGA 定制 3 点 `PpmInitialize` 补丁，保留原厂 `PciBus`，无 `$SPF`，`v5.5`）。三款均完成 `dsh` 并行精译与只读终审，全仓主板达 94 款 / 13 品牌。
 * **2026-12-23（社区实测同步：B 站评论区新增 5 条实机打卡，4 款主板）**：[精粤 X99M-G D4/ARGB V2.3](Jingyue-X99M-G-D4-ARGB-V2.3/README.md) 新增 2 条成功反馈（[你们觉得我应该叫啥](https://www.bilibili.com/video/BV1mQCqz5ExC#reply327751585952) 12-22 07:39「昨天刷了成功点亮」，此前反馈没找到超频总开关；[三三三工鸟](https://www.bilibili.com/video/BV1mQCqz5ExC#reply324009467185) 12-23 16:44「可以，现在一切正常，功耗正常显示」）；[昂迅 X99-XD3](Angxun-X99-XD3/README.md)（[诗歌诗歌剧](https://www.bilibili.com/video/BV1mQCqz5ExC#reply327815908016) 12-22 21:35「昂讯xd3已成功」，23:59 后续追问电压偏高与 AVX2 掉频问题）；[华南金牌 X99-TF V3.0](Huananzhi-X99-TF-V3.0/README.md)（[脑容量](https://www.bilibili.com/video/BV1bi1RzKEr2#reply327849167456) 12-23 09:06「2696v4 调整后 可以了，睿频正常了」）；[科脑 / 巨械师 X99Z V102](Koenao-X99Z-V102/README.md)（[黑夜和远方](https://www.bilibili.com/video/BV1mQCqz5ExC#reply324021472001) 12-23 19:02「已刷上可用」）。本次仅更新验证状态，不涉及 BIOS 镜像改动，已刷机用户无需重刷。
@@ -164,7 +165,7 @@
 
 <a id="supported-boards"></a>
 
-### 📋 支持主板一览（共 13 品牌 / 96 款主板）
+### 📋 支持主板一览（共 13 品牌 / 97 款主板）
 
 #### 华南金牌 (Huananzhi)（23）
 
@@ -257,11 +258,18 @@
       <td><a href="https://github.com/snow930/SnowMod-X99BIOS/discussions">打卡反馈</a></td>
     </tr>
     <tr>
-      <td><a href="Huananzhi-X99-QD4/README.md"><strong>X99-QD4 V1.0</strong>（<code>H81X9903</code> · 同源移植 ReBAR）</a></td>
+      <td><a href="Huananzhi-X99-QD4-V1.0/README.md"><strong>X99-QD4 V1.0</strong>（<code>H81X9903</code> · 同源移植 ReBAR）</a></td>
       <td>原生（免工具）</td>
       <td>✅ 社区已实测</td>
       <td><a href="https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-QD4-V1.0/X99-QD4-flash-kit.zip">刷写套件</a></td>
       <td><a href="https://snow930.github.io/boards/huananzhi-x99-qd4/#checkin">打卡反馈</a></td>
+    </tr>
+    <tr>
+      <td><a href="Huananzhi-X99-QD4-V3.0/README.md"><strong>X99-QD4 V3.0</strong>（<code>H81X9903</code> · 同源移植 ReBAR）</a></td>
+      <td>原生（免工具）</td>
+      <td>⚠️ 未实机测试</td>
+      <td><a href="https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-QD4-V3.0/X99-QD4-V3.0-flash-kit.zip">刷写套件</a></td>
+      <td><a href="https://github.com/snow930/SnowMod-X99BIOS/discussions">打卡反馈</a></td>
     </tr>
     <tr>
       <td><a href="Huananzhi-X99-F8-V5.0/README.md"><strong>X99-F8 V5.0</strong>（<code>G3X99916</code> · 同源移植 ReBAR）</a></td>
@@ -716,6 +724,13 @@
       <td>⚠️ 未实机测试</td>
       <td><a href="https://github.com/snow930/SnowMod-X99BIOS/releases/download/Koenao-X99E3-V1.4/Koenao-X99E3-V1.4-flash-kit.zip">刷写套件</a></td>
       <td>—</td>
+    </tr>
+    <tr>
+      <td><a href="Koenao-ZX-DU99D4-V1.41/README.md"><strong>ZX-DU99D4 V1.41</strong>（<code>DU994400</code> · 双路 DDR4 · C612 SPS · 原生 ReBAR）</a></td>
+      <td>原生（免工具）</td>
+      <td>⚠️ 未实机测试</td>
+      <td><a href="https://github.com/snow930/SnowMod-X99BIOS/releases/download/Koenao-ZX-DU99D4-V1.41/Koenao-ZX-DU99D4-V1.41-flash-kit.zip">刷写套件</a></td>
+      <td><a href="https://github.com/snow930/SnowMod-X99BIOS/discussions">打卡反馈</a></td>
     </tr>
     <tr>
       <td><a href="Koenao-ZX-X99D3T-V1.01/README.md"><strong>ZX-X99D3T V1.01</strong>（<code>X993T001</code> · DDR3 · 移植原生 ReBAR + <code>0x0081</code>）</a></td>
@@ -1192,7 +1207,7 @@
 - ReBAR：原厂原生 `PciBus` 开箱默认启用（免 `ReBarState.exe`）
 - 亮点：中英对照与批注菜单 + SimSun 16px 点阵字库（915 字形）+ `A134C001` v5（`IntelSetup=0x17CB`，三路 `[-]` 负压 + PCU CSR `0x0A0040E8/EC` + `PpmInitialize` 3 补丁）+ 解锁隐藏超频菜单与四重默认同步
 
-**Huananzhi-X99-QD4** — [`Huananzhi-X99-QD4/`](Huananzhi-X99-QD4/README.md)，镜像 `QD4ZH.ROM` / `QD4ZH_8M.bin`（`SnowMod-QD4-12`，✅ 社区已实测）
+**Huananzhi-X99-QD4-V1.0** — [`Huananzhi-X99-QD4-V1.0/`](Huananzhi-X99-QD4-V1.0/README.md)，镜像 `QD4ZH.ROM` / `QD4ZH_8M.bin`（`SnowMod-QD4-v5.5`，✅ 社区已实测）
 - 主板：华南金牌 X99-QD4 V1.0（`H81X9903`）主板
 - 下载：[8MB 镜像][QD4-8M] · [16MB 镜像][QD4-16M] · [完整刷写套件（一键刷写）][QD4-KIT]（✅ 社区实机验证：`E5-2660 v3` 鸡血 + 原生 ReBAR 均正常）
 - 基底：官网 `X99-QD4V1.022-10-10.rar` 内 `QD4V10.bin`（2022-10-10）；移除 `0x306F2` 并维护 `FIT`/`MPDT`，E5 v4 微码保留 `0x0B000038`

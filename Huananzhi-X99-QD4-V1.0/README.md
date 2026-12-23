@@ -112,7 +112,7 @@
 <summary>📦 点击展开：目录文件清单与 MD5 / SHA-256 校验值</summary>
 
 ```text
-Huananzhi-X99-QD4/
+Huananzhi-X99-QD4-V1.0/
 ├─ QD4ZH_8M.bin                        # 8MB BIOS 区镜像（推荐首选，不动原厂 IFD/ME）
 ├─ QD4ZH_DEF_8M.bin                    # 原版默认版 8MB BIOS 区（保持原厂默认，老显卡兼容）
 ├─ QD4ZH.ROM                           # 16MB 完整镜像（原厂 IFD/ME + 魔改 BIOS 区）

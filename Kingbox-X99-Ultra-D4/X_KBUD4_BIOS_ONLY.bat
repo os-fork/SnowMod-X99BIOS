@@ -24,21 +24,34 @@ echo Selected image: %TARGET_IMG%
 echo.
 echo.
 echo This will:
-echo   1. Back up the current 8MB BIOS region to BACKUP8M.BIN
+echo   1. Try full 16MB backup (BACKUP.BIN); fallback to 8MB (BACKUP8M.BIN)
 echo   2. Write %TARGET_IMG% to the 8MB BIOS region
 echo.
 echo Do NOT power off during the write.
 echo.
 pause
+if exist BACKUP.BIN del BACKUP.BIN
 if exist BACKUP8M.BIN del BACKUP8M.BIN
 echo.
-echo [1/2] Backing up current flash...
+echo [1/2] Trying full 16MB flash backup first...
+fpt -d BACKUP.BIN
+if errorlevel 1 goto bak_fallback_8m
+if not exist BACKUP.BIN goto bak_fallback_8m
+echo.
+echo Full 16MB backup done: BACKUP.BIN
+echo Copy it to another computer before continuing if possible.
+goto bak_done
+:bak_fallback_8m
+if exist BACKUP.BIN del BACKUP.BIN
+echo.
+echo [INFO] 16MB read failed (ME/IFD likely locked). Falling back to 8MB BIOS region...
 fpt -d BACKUP8M.BIN -bios
 if errorlevel 1 goto backup_fail
 if not exist BACKUP8M.BIN goto backup_fail
 echo.
-echo Backup done: BACKUP8M.BIN
+echo 8MB BIOS backup done: BACKUP8M.BIN
 echo Copy it to another computer before continuing if possible.
+:bak_done
 echo.
 echo [2/2] Writing %TARGET_IMG%...
 echo When FPT asks to continue, press Y.

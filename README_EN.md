@@ -33,7 +33,7 @@
 
 | Section | Summary | Section | Summary |
 | :--- | :--- | :--- | :--- |
-| [✨ Key Features](#key-features) | 5 improvements over stock | [📋 Supported Boards](#supported-boards) | **96 boards & downloads** |
+| [✨ Key Features](#key-features) | 5 improvements over stock | [📋 Supported Boards](#supported-boards) | **97 boards & downloads** |
 | [🚀 Beginner Guide](#quick-start) | Flash, tune & troubleshoot | [🏷️ File Naming & Versions](#naming-conventions) | `.ROM` / `_8M` / Sweet-Spot / `_DEF` |
 | [📢 Recent Updates](#recent-updates) | Latest releases & check-ins | [📖 Detailed Flashing & Tuning](#step-1-flash) | Advanced options & microcode |
 | [🖥️ ReBAR & Legacy GPU](#rebar-compat) | Pure UEFI & non-GOP notes | [⚠️ Warnings & Notes](#warnings) | Safety & recovery tips |
@@ -44,7 +44,7 @@
 
 ### ✨ Key Features
 
-| Area | Stock BIOS | Snow X99 (All 96 Boards Unified on v5.5) |
+| Area | Stock BIOS | Snow X99 (All 97 Boards Unified on v5.5) |
 | :--- | :--- | :--- |
 | 🌐 **Bilingual Menu** | English-only, hard for beginners | Clean Chinese menu with original English labels and notes on the right; complete built-in font with zero missing glyphs |
 | ⚡ **Turbo / Undervolt / OC** | Multi-core turbo capped; requires manual EFI mod; no direct undervolt or OC | Unlocks E5 v3 all-core turbo out of the box with in-BIOS undervolting (persists after sleep/wake); supports unlocked CPU multiplier & +/- offset or fixed voltage; dual-socket synced; ships **Sweet-Spot** & **`_DEF`** variants ([Convergence Matrix](docs/CONVERGENCE_MATRIX.md)) |
@@ -124,6 +124,7 @@
 
 > Only the most recent updates (2026-12-21 ~ 2026-12-23) are shown below; see [CHANGELOG_EN.md](CHANGELOG_EN.md) for the full history.
 
+* **2026-12-23 (Added Koenao `ZX-DU99D4 V1.41` Dual-Socket Board; 97 Boards Total)**: Added [Koenao ZX-DU99D4 V1.41](Koenao-ZX-DU99D4-V1.41/README_EN.md) (`$FID = DU994400`, dual-socket DDR4, C612 / `SPS 3.1.3.38`, stock native ReBAR, `Du99MpAll v5`, `900` glyphs / `0` missing).
 * **2026-12-23 (Fixed `X99-P3` DDR3 pre-check + Added `X99-P3 V1.6` & `V9.01`; 96 Boards Total)**: Fixed the `DDR4` typo in [ANGXUN X99-P3 V5.23](Angxun-X99-P3-V5.23/README_EN.md) flash pre-check and added cross-chipset guards; added [ANGXUN X99-P3 V1.6](Angxun-X99-P3-V1.6/README_EN.md) (`$FID = X99P3010`, desktop 8-series PCH / ME 9.1, `2026-03-11`, `899` glyphs) and [ANGXUN X99-P3 V9.01](Angxun-X99-P3-V9.01/README_EN.md) (`$FID = X99P3002`, desktop 8-series PCH / ME 9.1, `2025-11-19`, `896` glyphs), both built on `v5.5`, passing `x99_rom_inspect`, `x99_bios_localize`, and `audit-ffs`, with cross-links across all 3 revisions.
 * **2026-12-23 (Added `TG-X99G581`, `Angxun-X99-QD3-V2.0`, & `EVGA-X99-FTW-K`; 94 Boards Total)**: Added [TG-X99G581](TG-X99G581/README_EN.md) (Discussion #71, `@cqwoo`, `$FID = X99H8816`, ported native ReBAR from Jingyue X99M-H D3, `v5.5`), [ANGXUN X99-QD3 V2.0](Angxun-X99-QD3-V2.0/README_EN.md) (official `2026-10-13`, `$FID = X9QD3003`, C612 / SPS `3.1.3.72`, stock native ReBAR, `v5.5`), and [EVGA X99 FTW K (`151-BE-E097`)](EVGA-X99-FTW-K/README_EN.md) (official BIOS `2.08`, `$FID = 1ASUX208`, custom 3-site `PpmInitialize` patch, stock `PciBus` retained, no `$SPF`, `v5.5`), bringing the repo total to 94 boards / 13 brands.
 * **2026-12-23 (Community Check-in: 5 New Bilibili Check-ins across 4 Boards)**: Added 2 new success reports for [JGINYUE X99M-G D4/ARGB V2.3](Jingyue-X99M-G-D4-ARGB-V2.3/README_EN.md): [你们觉得我应该叫啥](https://www.bilibili.com/video/BV1mQCqz5ExC#reply327751585952) on 12-22 07:39 — "successfully booted after flashing yesterday" (previously reported not finding the overclock master switch); [三三三工鸟](https://www.bilibili.com/video/BV1mQCqz5ExC#reply324009467185) on 12-23 16:44 — "All good now, power readings display normally". [ANGXUN X99-XD3](Angxun-X99-XD3/README_EN.md): [诗歌诗歌剧](https://www.bilibili.com/video/BV1mQCqz5ExC#reply327815908016) on 12-22 21:35 — "Angxun XD3 succeeded", followed up at 23:59 about high voltage and AVX2 throttling. [HUANANZHI X99-TF V3.0](Huananzhi-X99-TF-V3.0/README_EN.md): [脑容量](https://www.bilibili.com/video/BV1bi1RzKEr2#reply327849167456) on 12-23 09:06 — "2696v4 tuned — OK now, turbo frequency normal". [KOENAO / MACHINIST X99Z V102](Koenao-X99Z-V102/README_EN.md): [黑夜和远方](https://www.bilibili.com/video/BV1mQCqz5ExC#reply324021472001) on 12-23 19:02 — "flashed and usable", asked whether the core-disable feature is gone after flashing (couldn't find it after searching). This is a docs-only verification update; no BIOS image changes — existing users do not need to re-flash.
@@ -164,7 +165,7 @@ All 91 boards in this repository are now unified on **SnowMod v5.5**. Numbers in
 
 <a id="supported-boards"></a>
 
-### 📋 Supported Motherboards (13 Brands / 94 Models)
+### 📋 Supported Motherboards (13 Brands / 97 Models)
 
 #### HUANANZHI (23)
 
@@ -257,11 +258,18 @@ All 91 boards in this repository are now unified on **SnowMod v5.5**. Numbers in
       <td><a href="https://github.com/snow930/SnowMod-X99BIOS/discussions">Check-in</a></td>
     </tr>
     <tr>
-      <td><a href="Huananzhi-X99-QD4/README_EN.md"><strong>X99-QD4 V1.0</strong> (<code>H81X9903</code> · same-source ReBAR)</a></td>
+      <td><a href="Huananzhi-X99-QD4-V1.0/README_EN.md"><strong>X99-QD4 V1.0</strong> (<code>H81X9903</code> · same-source ReBAR)</a></td>
       <td>Native (no tool)</td>
       <td>✅ Community Tested</td>
       <td><a href="https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-QD4-V1.0/X99-QD4-flash-kit.zip">Flash Kit</a></td>
       <td><a href="https://snow930.github.io/boards/huananzhi-x99-qd4/#checkin">Check-in</a></td>
+    </tr>
+    <tr>
+      <td><a href="Huananzhi-X99-QD4-V3.0/README_EN.md"><strong>X99-QD4 V3.0</strong> (<code>H81X9903</code> · same-source ReBAR)</a></td>
+      <td>Native (no tool)</td>
+      <td>⚠️ Untested</td>
+      <td><a href="https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-QD4-V3.0/X99-QD4-V3.0-flash-kit.zip">Flash Kit</a></td>
+      <td><a href="https://github.com/snow930/SnowMod-X99BIOS/discussions">Check-in</a></td>
     </tr>
     <tr>
       <td><a href="Huananzhi-X99-F8-V5.0/README_EN.md"><strong>X99-F8 V5.0</strong> (<code>G3X99916</code> · same-source ReBAR)</a></td>
@@ -716,6 +724,13 @@ All 91 boards in this repository are now unified on **SnowMod v5.5**. Numbers in
       <td>⚠️ Untested</td>
       <td><a href="https://github.com/snow930/SnowMod-X99BIOS/releases/download/Koenao-X99E3-V1.4/Koenao-X99E3-V1.4-flash-kit.zip">Flash Kit</a></td>
       <td>—</td>
+    </tr>
+    <tr>
+      <td><a href="Koenao-ZX-DU99D4-V1.41/README_EN.md"><strong>ZX-DU99D4 V1.41</strong> (<code>DU994400</code> · Dual DDR4 · C612 SPS · native ReBAR)</a></td>
+      <td>Native (no tool)</td>
+      <td>⚠️ Untested</td>
+      <td><a href="https://github.com/snow930/SnowMod-X99BIOS/releases/download/Koenao-ZX-DU99D4-V1.41/Koenao-ZX-DU99D4-V1.41-flash-kit.zip">Flash Kit</a></td>
+      <td><a href="https://github.com/snow930/SnowMod-X99BIOS/discussions">Check-in</a></td>
     </tr>
     <tr>
       <td><a href="Koenao-ZX-X99D3T-V1.01/README_EN.md"><strong>ZX-X99D3T V1.01</strong> (<code>X993T001</code> · DDR3 · ported native ReBAR + <code>0x0081</code>)</a></td>
@@ -1192,7 +1207,7 @@ All 91 boards in this repository are now unified on **SnowMod v5.5**. Numbers in
 - ReBAR: stock native `PciBus` enabled out-of-the-box (no `ReBarState.exe`)
 - Highlights: full Chinese–English reference & annotation UI + SimSun 16px bitmap font (915 glyphs) + `A134C001` v5 (`IntelSetup=0x17CB`, 3-rail `[-]` undervolt + PCU CSR `0x0A0040E8/EC` + 3 `PpmInitialize` patches) + hidden OC menus unlocked & 4-store defaults synced
 
-**Huananzhi-X99-QD4** — [`Huananzhi-X99-QD4/`](Huananzhi-X99-QD4/README_EN.md), images `QD4ZH.ROM` / `QD4ZH_8M.bin` (`SnowMod-QD4-12`, ✅ Community Tested)
+**Huananzhi-X99-QD4-V1.0** — [`Huananzhi-X99-QD4-V1.0/`](Huananzhi-X99-QD4-V1.0/README_EN.md), images `QD4ZH.ROM` / `QD4ZH_8M.bin` (`SnowMod-QD4-v5.5`, ✅ Community Tested)
 - Board: HUANANZHI X99-QD4 V1.0 (`H81X9903`) Motherboard
 - Download: [8MB image][QD4-8M] · [16MB image][QD4-16M] · [Flash Kit][QD4-KIT] (✅ community-verified on `E5-2660 v3` with full turbo & native ReBAR)
 - Base: stock `QD4V10.bin` from vendor `X99-QD4V1.022-10-10.rar` (2022-10-10); `0x306F2` microcode removed with `FIT`/`MPDT` preserved, E5 v4 `0x406F1 rev 0x0B000038` preserved

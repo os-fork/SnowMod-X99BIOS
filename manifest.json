@@ -1480,8 +1480,8 @@
       ]
     },
     {
-      "id": "Huananzhi-X99-QD4",
-      "name": "Huananzhi-X99-QD4",
+      "id": "Huananzhi-X99-QD4-V1.0",
+      "name": "Huananzhi-X99-QD4-V1.0",
       "fid": "H81X9903",
       "status": "community",
       "sockets": 1,
@@ -1519,6 +1519,48 @@
           "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-QD4-V1.0/QD4ZH_DEF.ROM"
         }
       ]
+    },
+    {
+      "id": "Huananzhi-X99-QD4-V3.0",
+      "name": "Huananzhi-X99-QD4-V3.0",
+      "fid": "H81X9903",
+      "status": "untested",
+      "sockets": 1,
+      "expectedMemory": "DDR4",
+      "expectedProductRegex": "X99",
+      "sharedFidSiblings": [],
+      "pcbCheckNote": "",
+      "variants": [
+        {
+          "name": "QD4ZH_8M.bin",
+          "role": "bios_8m_primary",
+          "size": 8388608,
+          "sha256": "29d0c7a70469a1032eb24bdd3f1d732af8cbec4e393d43522902718a80d843bf",
+          "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-QD4-V1.0/QD4ZH_8M.bin"
+        },
+        {
+          "name": "QD4ZH_DEF_8M.bin",
+          "role": "bios_8m_default",
+          "size": 8388608,
+          "sha256": "7d8a0fa9de66fd0b103b9e42cb538ca44d3cd8640f5677734fe5cc8bd2f8ac6d",
+          "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-QD4-V1.0/QD4ZH_DEF_8M.bin"
+        },
+        {
+          "name": "QD4ZH.ROM",
+          "role": "full_rom",
+          "size": 16777216,
+          "sha256": "8ea34970b0fd6f521a94a45f23b4c1bc89195c34ea70dabed22d2cf73d608e58",
+          "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-QD4-V1.0/QD4ZH.ROM"
+        },
+        {
+          "name": "QD4ZH_DEF.ROM",
+          "role": "full_rom",
+          "size": 16777216,
+          "sha256": "44fb4ee2efa9c9dcdf2dd2836a09829753388ffd78726f34841fca7f228728b3",
+          "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-QD4-V1.0/QD4ZH_DEF.ROM"
+        }
+      ],
+      "notes": "Official V3.0 (V0.1 693H / 2024-03-09), shares FID H81X9903 with V1.0"
     },
     {
       "id": "Huananzhi-X99-T8-V2.0",

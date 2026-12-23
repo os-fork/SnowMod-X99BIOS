@@ -1,7 +1,7 @@
 @echo off
 setlocal
 set "FLASH_BAT=%~f0"
-title HUANANZHI X99-QD4 (H81X9903) - Flash Modded BIOS Region 8MB
+title HUANANZHI X99-QD4 V3.0 (H81X9903) - Flash Modded BIOS Region 8MB
 fltmc >nul 2>&1
 if errorlevel 1 (
     powershell -NoProfile -Command "Start-Process -FilePath $env:FLASH_BAT -Verb RunAs"
@@ -30,31 +30,31 @@ function Wait-KeyExit {
 }
 
 $BannerLines = @(
-    '华南金牌 HUANANZHI X99-QD4 V1.0 - 刷写魔改 8MB BIOS 区（推荐）'
-    'HUANANZHI X99-QD4 (H81X9903) - Flash Modded BIOS Region 8MB'
-    '镜像 Image: QD4ZH_8M.bin / QD4ZH_DEF_8M.bin  保留原厂 IFD 与 ME'
+    '华南金牌 HUANANZHI X99-QD4 V3.0 - 刷写魔改 8MB BIOS 区（推荐）'
+    'HUANANZHI X99-QD4 V3.0 (H81X9903) - Flash Modded BIOS Region 8MB'
+    '镜像 Image: QD4V30ZH_8M.bin / QD4V30ZH_DEF_8M.bin  保留原厂 IFD 与 ME'
 )
 $Variants = @(
-    @{ Key = '1'; Label = '[1] 甜点默认版 / Sweet-spot Defaults (QD4ZH_8M.bin)'; Desc = @('默认关闭 CSM、开启 Above 4G/ReBAR 及鸡血/C-State/ASPM 调优（现代 UEFI 显卡推荐）'); Img = 'QD4ZH_8M.bin' }
-    @{ Key = '2'; Label = '[2] 原版默认版 / Stock Defaults      (QD4ZH_DEF_8M.bin)'; Desc = @('保持原厂默认设置（老显卡/无 GOP 兼容防黑屏，保留全部魔改功能与菜单解锁）'); Img = 'QD4ZH_DEF_8M.bin' }
+    @{ Key = '1'; Label = '[1] 甜点默认版 / Sweet-spot Defaults (QD4V30ZH_8M.bin)'; Desc = @('默认关闭 CSM、开启 Above 4G/ReBAR 及鸡血/C-State/ASPM 调优（现代 UEFI 显卡推荐）'); Img = 'QD4V30ZH_8M.bin' }
+    @{ Key = '2'; Label = '[2] 原版默认版 / Stock Defaults      (QD4V30ZH_DEF_8M.bin)'; Desc = @('保持原厂默认设置（老显卡/无 GOP 兼容防黑屏，保留全部魔改功能与菜单解锁）'); Img = 'QD4V30ZH_DEF_8M.bin' }
 )
 $MenuPrompt = '请输入选项编号 [1/2] (其他键退出): '
 $NoticeLines = @(
     '[重要兼容性提示 / Compatibility Notice]'
-    '  1. 本固件基于 华南金牌 X99-QD4 V1.0 原厂底包 (H81X9903, 2022-10-10) 定制'
-    '     Built for HUANANZHI X99-QD4 V1.0 (H81X9903) (16MB SPI Flash).'
+    '  1. 本固件基于 华南金牌 X99-QD4 V3.0 原厂底包 (H81X9903, V0.1 693H, 2024-03-09) 定制'
+    '     Built for HUANANZHI X99-QD4 V3.0 (H81X9903) (16MB SPI Flash).'
     '  2. 仅覆盖 8MB BIOS 区域，完全不动主板原厂 IFD 与 ME'
     '     Only overwrites 8MB BIOS region; keeps stock IFD and ME intact.'
     '  3. 刷写期间切勿断电或重启，建议接入稳定电源或 UPS'
     '     Do NOT power off or reboot during flashing. Use a UPS if possible.'
 )
-$AckPrompt = '确认主板为 华南金牌 HUANANZHI X99-QD4 V1.0 并继续? 输入 Y 确认，其他键退出 [Y/N]: '
+$AckPrompt = '确认主板为 华南金牌 HUANANZHI X99-QD4 V3.0 并继续? 输入 Y 确认，其他键退出 [Y/N]: '
 $DoneLines = @(
     '刷写与回读校验全部完成'
     '请重启并清 CMOS，或在 BIOS 中按 F3 加载优化默认值再按 F4 保存'
     '本版采用移植同源原生 PciBus Resizable BAR，清 CMOS 后无需运行 ReBarState.exe'
 )
-$BackupFile = 'BACKUP_BIOS_PRE_QD4.BIN'
+$BackupFile = 'BACKUP_BIOS_PRE_QD4V30.BIN'
 $InitialBackupFile = 'BACKUP_INITIAL_BIOS_8M.BIN'
 $ExpectedSize = 8388608
 $VerifyTmp = 'VERIFY_TMP_8M.BIN'
@@ -78,7 +78,7 @@ Write-Host $Sep -ForegroundColor Cyan
 
 # ---------- Read-Only Environment & Hardware Pre-Check ----------
 $BoardPrecheck = @{
-    Board                = 'Huananzhi-X99-QD4'
+    Board                = 'Huananzhi-X99-QD4 V3.0-V3.0-V3.0'
     Fid                  = 'H81X9903'
     SharedFidSiblings    = @()
     ExpectedMemory       = 'DDR4'
@@ -350,35 +350,62 @@ if ($HwRiskLevel -eq 'HIGH') {
 }
 
 # ---------- [1/3] Backup ----------
+$FullBackupFile = $BackupFile -replace '^BACKUP_BIOS_', 'BACKUP_FULL_'
+$InitialFullBackupFile = 'BACKUP_INITIAL_FULL_16M.BIN'
+$FullExpectedSize = 16777216
+$ActiveBackupFile = $null
+
+if (Test-Path -LiteralPath $FullBackupFile) {
+    Remove-Item -LiteralPath $FullBackupFile -Force -ErrorAction SilentlyContinue
+}
 if (Test-Path -LiteralPath $BackupFile) {
     Remove-Item -LiteralPath $BackupFile -Force -ErrorAction SilentlyContinue
 }
+
 Write-Host ''
-Write-Host '[1/3] 正在备份当前 8MB BIOS 区 / Backing up current BIOS region...' -ForegroundColor Cyan
-if ($FptRegionArg) {
-    & .\fptw64.exe -d $BackupFile $FptRegionArg
+Write-Host '[1/3] 优先尝试备份当前 16MB 完整固件 / Trying full 16MB flash backup first...' -ForegroundColor Cyan
+& .\fptw64.exe -d $FullBackupFile
+if ($LASTEXITCODE -eq 0 -and (Test-Path -LiteralPath $FullBackupFile)) {
+    $FullBakSize = (Get-Item -LiteralPath $FullBackupFile).Length
+    if ($FullBakSize -ne $FullExpectedSize) {
+        Write-Host ''
+        Write-Host ('[高危拦截 ABORT] 当前闪存备份大小为 ' + $FullBakSize + ' 字节，非标准 ' + $FullExpectedSize + ' 字节') -ForegroundColor Red
+        Write-Host '当前闪存分区布局与目标固件不一致，已强制中止刷写以防变砖' -ForegroundColor Red
+        Write-Host ('Flash size is ' + $FullBakSize + ' bytes, expected ' + $FullExpectedSize + '. Aborting.') -ForegroundColor Red
+        Wait-KeyExit 1
+    }
+    if (-not (Test-Path -LiteralPath $InitialFullBackupFile)) {
+        Copy-Item -LiteralPath $FullBackupFile -Destination $InitialFullBackupFile -Force
+    }
+    $ActiveBackupFile = $FullBackupFile
+    Write-Host ('16MB 完整备份校验通过 ' + $FullExpectedSize.ToString('N0') + ' 字节 / Full 16MB backup verified: ' + $FullBackupFile) -ForegroundColor Green
 } else {
-    & .\fptw64.exe -d $BackupFile
-}
-if ($LASTEXITCODE -ne 0 -or -not (Test-Path -LiteralPath $BackupFile)) {
+    if (Test-Path -LiteralPath $FullBackupFile) {
+        Remove-Item -LiteralPath $FullBackupFile -Force -ErrorAction SilentlyContinue
+    }
     Write-Host ''
-    Write-Host '[错误 ERROR] 备份失败，已中止刷写 / BACKUP FAILED. Do NOT flash.' -ForegroundColor Red
-    Wait-KeyExit 1
+    Write-Host '[提示 INFO] 16MB 整片读取失败（可能主板 ME/IFD 区域已锁定），自动回退备份 8MB BIOS 区...' -ForegroundColor Yellow
+    Write-Host '16MB full read failed (ME/IFD likely locked). Falling back to 8MB BIOS region backup...' -ForegroundColor Yellow
+    & .\fptw64.exe -d $BackupFile $FptRegionArg
+    if ($LASTEXITCODE -ne 0 -or -not (Test-Path -LiteralPath $BackupFile)) {
+        Write-Host ''
+        Write-Host '[错误 ERROR] 16MB 与 8MB 备份均失败，已中止刷写 / BACKUP FAILED. Do NOT flash.' -ForegroundColor Red
+        Wait-KeyExit 1
+    }
+    $BakSize = (Get-Item -LiteralPath $BackupFile).Length
+    if ($BakSize -ne $ExpectedSize) {
+        Write-Host ''
+        Write-Host ('[高危拦截 ABORT] 当前闪存备份大小为 ' + $BakSize + ' 字节，非标准 ' + $ExpectedSize + ' 字节') -ForegroundColor Red
+        Write-Host '当前闪存分区布局与目标固件不一致，已强制中止刷写以防变砖' -ForegroundColor Red
+        Write-Host ('Flash size is ' + $BakSize + ' bytes, expected ' + $ExpectedSize + '. Aborting.') -ForegroundColor Red
+        Wait-KeyExit 1
+    }
+    if (-not (Test-Path -LiteralPath $InitialBackupFile)) {
+        Copy-Item -LiteralPath $BackupFile -Destination $InitialBackupFile -Force
+    }
+    $ActiveBackupFile = $BackupFile
+    Write-Host ('8MB BIOS 区备份校验通过 ' + $ExpectedSize.ToString('N0') + ' 字节 / 8MB BIOS backup verified: ' + $BackupFile) -ForegroundColor Green
 }
-
-$BakSize = (Get-Item -LiteralPath $BackupFile).Length
-if ($BakSize -ne $ExpectedSize) {
-    Write-Host ''
-    Write-Host ('[高危拦截 ABORT] 当前闪存备份大小为 ' + $BakSize + ' 字节，非标准 ' + $ExpectedSize + ' 字节') -ForegroundColor Red
-    Write-Host '当前闪存分区布局与目标固件不一致，已强制中止刷写以防变砖' -ForegroundColor Red
-    Write-Host ('Flash size is ' + $BakSize + ' bytes, expected ' + $ExpectedSize + '. Aborting.') -ForegroundColor Red
-    Wait-KeyExit 1
-}
-
-if (-not (Test-Path -LiteralPath $InitialBackupFile)) {
-    Copy-Item -LiteralPath $BackupFile -Destination $InitialBackupFile -Force
-}
-Write-Host ('备份校验通过 ' + $ExpectedSize.ToString('N0') + ' 字节 / Backup verified: ' + $BackupFile) -ForegroundColor Green
 
 # ---------- [2/3] Flash ----------
 Write-Host ''
@@ -412,16 +439,16 @@ if ($FptRegionArg) {
 }
 if ($LASTEXITCODE -ne 0 -or -not (Test-Path -LiteralPath $VerifyTmp)) {
     Write-Host ''
-    Write-Host ('[警告 WARNING] 回读比对未通过！切勿重启，请立即重新执行刷写或刷回备份 ' + $BackupFile) -ForegroundColor Red
-    Write-Host ('VERIFY FAILED. Do NOT reboot. Re-flash or restore ' + $BackupFile + '.') -ForegroundColor Red
+    Write-Host ('[警告 WARNING] 回读比对未通过！切勿重启，请立即重新执行刷写或刷回备份 ' + $ActiveBackupFile) -ForegroundColor Red
+    Write-Host ('VERIFY FAILED. Do NOT reboot. Re-flash or restore ' + $ActiveBackupFile + '.') -ForegroundColor Red
     Wait-KeyExit 1
 }
 $HashSrc = (Get-FileHash -LiteralPath $TargetImg -Algorithm SHA256).Hash
 $HashDst = (Get-FileHash -LiteralPath $VerifyTmp -Algorithm SHA256).Hash
 if ($HashSrc -ne $HashDst) {
     Write-Host ''
-    Write-Host ('[警告 WARNING] 回读比对未通过！切勿重启，请立即重新执行刷写或刷回备份 ' + $BackupFile) -ForegroundColor Red
-    Write-Host ('VERIFY FAILED (SHA256 mismatch). Do NOT reboot. Re-flash or restore ' + $BackupFile + '.') -ForegroundColor Red
+    Write-Host ('[警告 WARNING] 回读比对未通过！切勿重启，请立即重新执行刷写或刷回备份 ' + $ActiveBackupFile) -ForegroundColor Red
+    Write-Host ('VERIFY FAILED (SHA256 mismatch). Do NOT reboot. Re-flash or restore ' + $ActiveBackupFile + '.') -ForegroundColor Red
     Wait-KeyExit 1
 }
 Remove-Item -LiteralPath $VerifyTmp -Force -ErrorAction SilentlyContinue

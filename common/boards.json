@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "board_count": 96,
+  "board_count": 98,
   "shared_fid_groups": {
     "G3X99916": [
       "Huananzhi-X99-F8-V5.0",
@@ -33,6 +33,10 @@
     "X9MP2014": [
       "Jingyue-X99M-PLUS-D3-V5.1",
       "Jingyue-X99M-PLUS-D4-V5.X"
+    ],
+    "H81X9903": [
+      "Huananzhi-X99-QD4-V1.0",
+      "Huananzhi-X99-QD4-V3.0"
     ]
   },
   "intel_setup_profiles": {
@@ -1522,143 +1526,6 @@
       }
     },
     {
-      "board": "Angxun-X99-P3-V5.23",
-      "status": "untested",
-      "fid": "X99P3005",
-      "bak_file": "bak/X99P3005.bin",
-      "bak_size": 16777216,
-      "images": {
-        "primary_8m": "AXP3ZH_8M.bin",
-        "def_8m": "AXP3ZH_DEF_8M.bin",
-        "all_8m": [
-          "AXP3ZH_8M.bin",
-          "AXP3ZH_DEF_8M.bin"
-        ],
-        "all_rom": [
-          "AXP3ZH.ROM",
-          "AXP3ZH_DEF.ROM"
-        ]
-      },
-      "flash_script_prefix": "AXP3",
-      "sockets": 1,
-      "a134": {
-        "primary_gen": "v5-C",
-        "diag_tag": "Dd41A134Dig",
-        "has_opt_v5": false,
-        "intel_setup_size": "0x17EC",
-        "intel_setup_offsets": {
-          "INTEL_SETUP_SIZE": "0x17EC",
-          "OFF_OC_FEATURE": "0x163F",
-          "OFF_CORE_MAX_RATIO": "0x1661",
-          "OFF_CORE_VOLT_MV": "0x1665",
-          "OFF_CORE_VOLT_NEG": "0x1667",
-          "OFF_PL1_EN": "0x13D8",
-          "OFF_PL1_VAL": "0x13D6",
-          "OFF_PL1_TIME_WIN": "0x13D9",
-          "OFF_PL2_EN": "0x13DC",
-          "OFF_PL2_VAL": "0x13DD",
-          "OFF_CLR_MAX_RATIO": "0x169C",
-          "OFF_CLR_VOLT_MV": "0x16A0",
-          "OFF_CLR_VOLT_NEG": "0x16A2",
-          "OFF_CLR_MIN_RATIO": "0x17C8",
-          "OFF_SA_VOLT_MV": "0x16A5",
-          "OFF_SA_VOLT_NEG": "0x16A7",
-          "OFF_SVID_SUPPORT": "0x16AE",
-          "OFF_SVID_VOLT_MV": "0x16AF"
-        }
-      },
-      "mp_all": {
-        "enabled": false
-      },
-      "ppm": {
-        "strategy": "patched_3site",
-        "sig": "sigA"
-      },
-      "setup": {
-        "setup_size": "0x7E",
-        "sweetspot_deltas": [
-          {
-            "offset": "0x48",
-            "stock": 0,
-            "sweetspot": 1
-          },
-          {
-            "offset": "0x49",
-            "stock": 0,
-            "sweetspot": 1
-          },
-          {
-            "offset": "0x75",
-            "stock": 1,
-            "sweetspot": 0
-          },
-          {
-            "offset": "0x7B",
-            "stock": 2,
-            "sweetspot": 1
-          },
-          {
-            "offset": "0x7C",
-            "stock": 2,
-            "sweetspot": 1
-          }
-        ]
-      },
-      "rebar": {
-        "strategy": "native_stock_pcibus",
-        "has_rebar_dxe": false,
-        "pcibus_modified": false
-      },
-      "microcode": {
-        "strategy": "remove_0x306F2_keep_v4_mpdt",
-        "removed": [
-          "0x306F2:0x3D"
-        ],
-        "kept": [
-          "0x306F1:0x80000013",
-          "0x406F0:0x14",
-          "0x406F1:0xB000038"
-        ],
-        "has_mpdt": true
-      },
-      "brand": {
-        "brand_vendor": "SnowMod-X99BIOS (AMI)",
-        "brand_tag": "SnowMod-AXP3-v5.5",
-        "brand_bios_date": "12/23/2026",
-        "brand_sys_product": "X99-P3 V5.23 (SnowMod-X99BIOS)",
-        "brand_bb_version": "V5.23 / SnowMod-v5.5",
-        "brand_oem_string": "SnowMod-X99BIOS | Build: SnowMod-AXP3-v5.5 | https://github.com/snow930/SnowMod-X99BIOS"
-      },
-      "flash_precheck": {
-        "fid": "X99P3005",
-        "shared_fid_siblings": [],
-        "expected_memory": "DDR3",
-        "expected_sockets": 1,
-        "expected_product_regex": "X99-P3|X99P3005",
-        "danger_product_regex": "X99-P32|X99-P33|X99-P3X|X99-XD4|X99-DD41|X99-DS4",
-        "danger_version_regex": "V1\\.|V9\\.|X99P3002|X99P3003|X99P3006|X99P3009|X99P3010",
-        "danger_bios_date": "",
-        "pcb_check_note": "请务必核对 PCB 丝印为 昂迅 X99-P3 V5.23（DDR3，C612/X99 服务器南桥 SPS，$FID=X99P3005，2025-11-05，16MB SPI）；昂迅同名 X99-P3 官网存在 V1.2/V1.4/V1.5/V1.6/V1.61/V1.62 及 V9.01/V9.02 等桌面 8 系南桥 (ME 9.1) 批次及 P32/P33/P3X，与本版南桥架构完全不兼容，严禁跨版本混刷（混刷必黑屏）！",
-        "static_smbios_sample": [
-          "American Megatrends Inc.",
-          "5.11",
-          "11/05/2025",
-          "INTEL",
-          "Default string",
-          "Default string",
-          "Default string",
-          "Default string",
-          "INTEL",
-          "X99-P3",
-          "V5.23",
-          "MB-202511052025",
-          "Default string",
-          "Default string",
-          "Default string"
-        ]
-      }
-    },
-    {
       "board": "Angxun-X99-P3-V1.6",
       "status": "untested",
       "fid": "X99P3010",
@@ -1796,6 +1663,143 @@
       }
     },
     {
+      "board": "Angxun-X99-P3-V5.23",
+      "status": "untested",
+      "fid": "X99P3005",
+      "bak_file": "bak/X99P3005.bin",
+      "bak_size": 16777216,
+      "images": {
+        "primary_8m": "AXP3ZH_8M.bin",
+        "def_8m": "AXP3ZH_DEF_8M.bin",
+        "all_8m": [
+          "AXP3ZH_8M.bin",
+          "AXP3ZH_DEF_8M.bin"
+        ],
+        "all_rom": [
+          "AXP3ZH.ROM",
+          "AXP3ZH_DEF.ROM"
+        ]
+      },
+      "flash_script_prefix": "AXP3",
+      "sockets": 1,
+      "a134": {
+        "primary_gen": "v5-C",
+        "diag_tag": "Dd41A134Dig",
+        "has_opt_v5": false,
+        "intel_setup_size": "0x17EC",
+        "intel_setup_offsets": {
+          "INTEL_SETUP_SIZE": "0x17EC",
+          "OFF_OC_FEATURE": "0x163F",
+          "OFF_CORE_MAX_RATIO": "0x1661",
+          "OFF_CORE_VOLT_MV": "0x1665",
+          "OFF_CORE_VOLT_NEG": "0x1667",
+          "OFF_PL1_EN": "0x13D8",
+          "OFF_PL1_VAL": "0x13D6",
+          "OFF_PL1_TIME_WIN": "0x13D9",
+          "OFF_PL2_EN": "0x13DC",
+          "OFF_PL2_VAL": "0x13DD",
+          "OFF_CLR_MAX_RATIO": "0x169C",
+          "OFF_CLR_VOLT_MV": "0x16A0",
+          "OFF_CLR_VOLT_NEG": "0x16A2",
+          "OFF_CLR_MIN_RATIO": "0x17C8",
+          "OFF_SA_VOLT_MV": "0x16A5",
+          "OFF_SA_VOLT_NEG": "0x16A7",
+          "OFF_SVID_SUPPORT": "0x16AE",
+          "OFF_SVID_VOLT_MV": "0x16AF"
+        }
+      },
+      "mp_all": {
+        "enabled": false
+      },
+      "ppm": {
+        "strategy": "patched_3site",
+        "sig": "sigA"
+      },
+      "setup": {
+        "setup_size": "0x7E",
+        "sweetspot_deltas": [
+          {
+            "offset": "0x48",
+            "stock": 0,
+            "sweetspot": 1
+          },
+          {
+            "offset": "0x49",
+            "stock": 0,
+            "sweetspot": 1
+          },
+          {
+            "offset": "0x75",
+            "stock": 1,
+            "sweetspot": 0
+          },
+          {
+            "offset": "0x7B",
+            "stock": 2,
+            "sweetspot": 1
+          },
+          {
+            "offset": "0x7C",
+            "stock": 2,
+            "sweetspot": 1
+          }
+        ]
+      },
+      "rebar": {
+        "strategy": "native_stock_pcibus",
+        "has_rebar_dxe": false,
+        "pcibus_modified": false
+      },
+      "microcode": {
+        "strategy": "remove_0x306F2_keep_v4_mpdt",
+        "removed": [
+          "0x306F2:0x3D"
+        ],
+        "kept": [
+          "0x306F1:0x80000013",
+          "0x406F0:0x14",
+          "0x406F1:0xB000038"
+        ],
+        "has_mpdt": true
+      },
+      "brand": {
+        "brand_vendor": "SnowMod-X99BIOS (AMI)",
+        "brand_tag": "SnowMod-AXP3-v5.5",
+        "brand_bios_date": "12/23/2026",
+        "brand_sys_product": "X99-P3 V5.23 (SnowMod-X99BIOS)",
+        "brand_bb_version": "V5.23 / SnowMod-v5.5",
+        "brand_oem_string": "SnowMod-X99BIOS | Build: SnowMod-AXP3-v5.5 | https://github.com/snow930/SnowMod-X99BIOS"
+      },
+      "flash_precheck": {
+        "fid": "X99P3005",
+        "shared_fid_siblings": [],
+        "expected_memory": "DDR3",
+        "expected_sockets": 1,
+        "expected_product_regex": "X99-P3|X99P3005",
+        "danger_product_regex": "X99-P32|X99-P33|X99-P3X|X99-XD4|X99-DD41|X99-DS4",
+        "danger_version_regex": "V1\\.|V9\\.|X99P3002|X99P3003|X99P3006|X99P3009|X99P3010",
+        "danger_bios_date": "",
+        "pcb_check_note": "请务必核对 PCB 丝印为 昂迅 X99-P3 V5.23（DDR3，C612/X99 服务器南桥 SPS，$FID=X99P3005，2025-11-05，16MB SPI）；昂迅同名 X99-P3 官网存在 V1.2/V1.4/V1.5/V1.6/V1.61/V1.62 及 V9.01/V9.02 等桌面 8 系南桥 (ME 9.1) 批次及 P32/P33/P3X，与本版南桥架构完全不兼容，严禁跨版本混刷（混刷必黑屏）！",
+        "static_smbios_sample": [
+          "American Megatrends Inc.",
+          "5.11",
+          "11/05/2025",
+          "INTEL",
+          "Default string",
+          "Default string",
+          "Default string",
+          "Default string",
+          "INTEL",
+          "X99-P3",
+          "V5.23",
+          "MB-202511052025",
+          "Default string",
+          "Default string",
+          "Default string"
+        ]
+      }
+    },
+    {
       "board": "Angxun-X99-P3-V9.01",
       "status": "untested",
       "fid": "X99P3002",
@@ -1846,7 +1850,7 @@
       },
       "ppm": {
         "strategy": "patched_3site",
-        "sig": "sigA"
+        "sig": "sigB"
       },
       "setup": {
         "setup_size": "0x7D",
@@ -5495,7 +5499,7 @@
       }
     },
     {
-      "board": "Huananzhi-X99-QD4",
+      "board": "Huananzhi-X99-QD4-V1.0",
       "status": "community",
       "fid": "H81X9903",
       "bak_file": "bak/QD4V10.bin",
@@ -5604,7 +5608,9 @@
       },
       "flash_precheck": {
         "fid": "H81X9903",
-        "shared_fid_siblings": [],
+        "shared_fid_siblings": [
+          "Huananzhi-X99-QD4-V3.0"
+        ],
         "expected_memory": "DDR4",
         "expected_sockets": 1,
         "expected_product_regex": "X99",
@@ -5626,6 +5632,145 @@
           "V1.0",
           "HNZ-202210102022",
           "Default string",
+          "Default string",
+          "Default string"
+        ]
+      }
+    },
+    {
+      "board": "Huananzhi-X99-QD4-V3.0",
+      "status": "untested",
+      "fid": "H81X9903",
+      "bak_file": "bak/QD4V01.bin",
+      "bak_size": 16777216,
+      "images": {
+        "primary_8m": "QD4V30ZH_8M.bin",
+        "def_8m": "QD4V30ZH_DEF_8M.bin",
+        "all_8m": [
+          "QD4V30ZH_8M.bin",
+          "QD4V30ZH_DEF_8M.bin"
+        ],
+        "all_rom": [
+          "QD4V30ZH.ROM",
+          "QD4V30ZH_DEF.ROM"
+        ]
+      },
+      "flash_script_prefix": "QD4V30",
+      "sockets": 1,
+      "a134": {
+        "primary_gen": "v5-C",
+        "diag_tag": "HuanaA134Dig",
+        "has_opt_v5": false,
+        "intel_setup_size": "0x17CB",
+        "intel_setup_offsets": {
+          "INTEL_SETUP_SIZE": "0x17CB",
+          "OFF_OC_FEATURE": "0x161E",
+          "OFF_CORE_MAX_RATIO": "0x1640",
+          "OFF_CORE_VOLT_MV": "0x1644",
+          "OFF_CORE_VOLT_NEG": "0x1646",
+          "OFF_PL1_EN": "0x13B7",
+          "OFF_PL1_VAL": "0x13B5",
+          "OFF_PL1_TIME_WIN": "0x13B8",
+          "OFF_PL2_EN": "0x13BB",
+          "OFF_PL2_VAL": "0x13BC",
+          "OFF_CLR_MAX_RATIO": "0x167B",
+          "OFF_CLR_VOLT_MV": "0x167F",
+          "OFF_CLR_VOLT_NEG": "0x1681",
+          "OFF_CLR_MIN_RATIO": "0x17A7",
+          "OFF_SA_VOLT_MV": "0x1684",
+          "OFF_SA_VOLT_NEG": "0x1686",
+          "OFF_SVID_SUPPORT": "0x168D",
+          "OFF_SVID_VOLT_MV": "0x168E"
+        }
+      },
+      "mp_all": {
+        "enabled": false
+      },
+      "ppm": {
+        "strategy": "stock",
+        "sig": "sigA"
+      },
+      "setup": {
+        "setup_size": "0x53",
+        "sweetspot_deltas": [
+          {
+            "offset": "0xA",
+            "stock": 0,
+            "sweetspot": 2
+          },
+          {
+            "offset": "0x1E",
+            "stock": 0,
+            "sweetspot": 1
+          },
+          {
+            "offset": "0x4A",
+            "stock": 1,
+            "sweetspot": 0
+          },
+          {
+            "offset": "0x50",
+            "stock": 2,
+            "sweetspot": 1
+          },
+          {
+            "offset": "0x51",
+            "stock": 2,
+            "sweetspot": 1
+          }
+        ]
+      },
+      "rebar": {
+        "strategy": "native_transplanted_pcibus",
+        "has_rebar_dxe": false,
+        "pcibus_modified": true
+      },
+      "microcode": {
+        "strategy": "remove_0x306F2_keep_v4_mpdt",
+        "removed": [
+          "0x306F2:0x3D"
+        ],
+        "kept": [
+          "0x306F1:0x80000013",
+          "0x406F0:0x14",
+          "0x406F1:0xB000038"
+        ],
+        "has_mpdt": true
+      },
+      "brand": {
+        "brand_vendor": "SnowMod-X99BIOS (AMI)",
+        "brand_tag": "SnowMod-QD4V30-v5.5",
+        "brand_bios_date": "12/23/2026",
+        "brand_sys_product": "X99-QD4 V3.0 (SnowMod-X99BIOS)",
+        "brand_bb_version": "V0.1 693H / SnowMod-v5.5",
+        "brand_oem_string": "SnowMod-X99BIOS | Build: SnowMod-QD4V30-v5.5 | https://github.com/snow930/SnowMod-X99BIOS"
+      },
+      "flash_precheck": {
+        "fid": "H81X9903",
+        "shared_fid_siblings": [
+          "Huananzhi-X99-QD4-V1.0"
+        ],
+        "expected_memory": "DDR4",
+        "expected_sockets": 1,
+        "expected_product_regex": "X99",
+        "danger_product_regex": "",
+        "danger_version_regex": "",
+        "danger_bios_date": "",
+        "pcb_check_note": "本板与 Huananzhi-X99-QD4-V1.0 共享 $FID=H81X9903（硬件/IFD+ME/功能驱动一致，仅出厂日期与 SMBIOS 版本不同：V3.0 为 V0.1 693H / 2024-03-09，V1.0 为 V1.0 / 2022-10-10），请按实际 PCB/SMBIOS 版本对号刷写。",
+        "static_smbios_sample": [
+          "American Megatrends Inc.",
+          "5.11",
+          "03/09/2024",
+          "HUANANZHI",
+          "X99-QD4",
+          "Default string",
+          "Default string",
+          "Default string",
+          "Default string",
+          "HUANANZHI",
+          "X99-QD4",
+          "V0.1 693H",
+          "HNZ-202403092024",
           "Default string",
           "Default string"
         ]
@@ -12307,6 +12452,157 @@
           "American Megatrends Inc.",
           "5.11",
           "10/25/2023",
+          "INTEL",
+          "X99",
+          "Default string",
+          "Default string",
+          "Default string",
+          "Default string",
+          "INTEL",
+          "X99",
+          "Default string",
+          "Default string",
+          "Default string",
+          "Default string"
+        ]
+      }
+    },
+    {
+      "board": "Koenao-ZX-DU99D4-V1.41",
+      "status": "untested",
+      "fid": "DU994400",
+      "bak_file": "bak/zxdu99d4-1.41-ch341-ftp-fullbackup.rom",
+      "bak_size": 16777216,
+      "images": {
+        "primary_8m": "DU99D4ZH_8M.bin",
+        "def_8m": "DU99D4ZH_DEF_8M.bin",
+        "all_8m": [
+          "DU99D4ZH_8M.bin",
+          "DU99D4ZH_DEF_8M.bin"
+        ],
+        "all_rom": [
+          "DU99D4ZH.ROM",
+          "DU99D4ZH_DEF.ROM"
+        ]
+      },
+      "flash_script_prefix": "DU99D4",
+      "sockets": 2,
+      "a134": {
+        "primary_gen": "v5-C",
+        "diag_tag": "Du99A134Dig",
+        "has_opt_v5": false,
+        "intel_setup_size": "0x17C5",
+        "intel_setup_offsets": {
+          "INTEL_SETUP_SIZE": "0x17C5",
+          "OFF_OC_FEATURE": "0x1619",
+          "OFF_CORE_MAX_RATIO": "0x163B",
+          "OFF_CORE_VOLT_MV": "0x163F",
+          "OFF_CORE_VOLT_NEG": "0x1641",
+          "OFF_PL1_EN": "0x13B2",
+          "OFF_PL1_VAL": "0x13B0",
+          "OFF_PL1_TIME_WIN": "0x13B3",
+          "OFF_PL2_EN": "0x13B6",
+          "OFF_PL2_VAL": "0x13B7",
+          "OFF_CLR_MAX_RATIO": "0x1676",
+          "OFF_CLR_VOLT_MV": "0x167A",
+          "OFF_CLR_VOLT_NEG": "0x167C",
+          "OFF_CLR_MIN_RATIO": "0x17A1",
+          "OFF_SA_VOLT_MV": "0x167F",
+          "OFF_SA_VOLT_NEG": "0x1681",
+          "OFF_SVID_SUPPORT": "0x1688",
+          "OFF_SVID_VOLT_MV": "0x1689"
+        }
+      },
+      "mp_all": {
+        "enabled": true,
+        "module_name": "Du99MpAll",
+        "var_prefix": "Du99",
+        "has_sa_csr": true
+      },
+      "ppm": {
+        "strategy": "patched_3site",
+        "sig": "sigB"
+      },
+      "setup": {
+        "setup_size": "0x4E",
+        "sweetspot_deltas": [
+          {
+            "offset": "0x15",
+            "stock": 0,
+            "sweetspot": 1
+          },
+          {
+            "offset": "0x16",
+            "stock": 0,
+            "sweetspot": 1
+          },
+          {
+            "offset": "0x41",
+            "stock": 1,
+            "sweetspot": 0
+          },
+          {
+            "offset": "0x45",
+            "stock": 0,
+            "sweetspot": 2
+          },
+          {
+            "offset": "0x46",
+            "stock": 0,
+            "sweetspot": 1
+          },
+          {
+            "offset": "0x47",
+            "stock": 2,
+            "sweetspot": 1
+          },
+          {
+            "offset": "0x48",
+            "stock": 2,
+            "sweetspot": 1
+          }
+        ]
+      },
+      "rebar": {
+        "strategy": "native_stock_pcibus",
+        "has_rebar_dxe": false,
+        "pcibus_modified": false
+      },
+      "microcode": {
+        "strategy": "remove_0x306F2_keep_v4_mpdt",
+        "removed": [
+          "0x306F2:0x3D"
+        ],
+        "kept": [
+          "0x406F1:0xB00002E",
+          "0x406F0:0x14",
+          "0x306F1:0x14",
+          "0x306F0:0xFFFF0017"
+        ],
+        "has_mpdt": true
+      },
+      "brand": {
+        "brand_vendor": "SnowMod-X99BIOS (AMI)",
+        "brand_tag": "SnowMod-DU99D4-v5.5",
+        "brand_bios_date": "12/23/2026",
+        "brand_sys_product": "ZX-DU99D4 V1.41 (SnowMod-X99BIOS)",
+        "brand_bb_version": "V1.41 / SnowMod-v5.5",
+        "brand_oem_string": "SnowMod-X99BIOS | Build: SnowMod-DU99D4-v5.5 | https://github.com/snow930/SnowMod-X99BIOS"
+      },
+      "flash_precheck": {
+        "fid": "DU994400",
+        "shared_fid_siblings": [],
+        "expected_memory": "DDR4",
+        "expected_sockets": 2,
+        "expected_product_regex": "ZX-DU99D4|DU99D4|DU994400",
+        "danger_product_regex": "ZX-X99D3|X99D4M4|X99-8D3|X99-F8D|X99-T8D|X99M",
+        "danger_version_regex": "X99D3|D4M4|8D3|X9F8P|X9T8D",
+        "danger_bios_date": "",
+        "pcb_check_note": "请核对主板 PCB 丝印为 科脑 ZX-DU99D4 V1.41 双路大板（DDR4，正统 C612 / SPS 3.1.3.38，$FID=DU994400，2024-09-11，16MB SPI，原厂原生 ReBAR）；严禁与单路科脑 ZX-X99D3 / X99D4M4 或其他批次混刷！",
+        "static_smbios_sample": [
+          "American Megatrends Inc.",
+          "5.11",
+          "09/11/2024",
           "INTEL",
           "X99",
           "Default string",

@@ -54,8 +54,21 @@ echo ============================================================
 pause
 goto end
 :backup_fail
+if exist BACKUP.BIN del BACKUP.BIN
 echo.
-echo BACKUP FAILED. Do NOT flash.
+echo [INFO] 16MB read failed (ME/IFD likely locked). Falling back to 8MB BIOS region...
+fpt -d BACKUP8M.BIN -bios
+if errorlevel 1 goto backup_fail_all
+if not exist BACKUP8M.BIN goto backup_fail_all
+echo.
+echo 8MB BIOS backup done: BACKUP8M.BIN
+echo [INFO] 16MB region is locked; aborting full 16MB flash.
+echo        Use the *_BIOS_ONLY.bat script to flash the 8MB BIOS region.
+pause
+goto end
+:backup_fail_all
+echo.
+echo BACKUP FAILED (both 16MB and 8MB). Do NOT flash.
 echo Check the error above, or make a backup by another method.
 pause
 goto end

@@ -1,7 +1,7 @@
 @echo off
 setlocal
 set "FLASH_BAT=%~f0"
-title HUANANZHI X99-QD4 (H81X9903) - Full 16MB Flash
+title HUANANZHI X99-QD4 V3.0 (H81X9903) - Full 16MB Flash
 fltmc >nul 2>&1
 if errorlevel 1 (
     powershell -NoProfile -Command "Start-Process -FilePath $env:FLASH_BAT -Verb RunAs"
@@ -30,17 +30,17 @@ function Wait-KeyExit {
 }
 
 $BannerLines = @(
-    '华南金牌 HUANANZHI X99-QD4 V1.0 - 整片刷写 16MB 完整镜像'
-    'HUANANZHI X99-QD4 (H81X9903) - Full 16MB Flash'
-    '镜像 Image: QD4ZH.ROM / QD4ZH_DEF.ROM  前 8MB 为原厂 IFD/ME，后 8MB 为魔改 BIOS'
+    '华南金牌 HUANANZHI X99-QD4 V3.0 - 整片刷写 16MB 完整镜像'
+    'HUANANZHI X99-QD4 V3.0 (H81X9903) - Full 16MB Flash'
+    '镜像 Image: QD4V30ZH.ROM / QD4V30ZH_DEF.ROM  前 8MB 为原厂 IFD/ME，后 8MB 为魔改 BIOS'
 )
 $Variants = @(
-    @{ Key = '1'; Label = '[1] 甜点默认版 / Sweet-spot Defaults (QD4ZH.ROM)'; Desc = @('默认关闭 CSM、开启 Above 4G/ReBAR 及鸡血/C-State/ASPM 调优（现代 UEFI 显卡推荐）'); Img = 'QD4ZH.ROM' }
-    @{ Key = '2'; Label = '[2] 原版默认版 / Stock Defaults      (QD4ZH_DEF.ROM)'; Desc = @('保持原厂默认设置（老显卡/无 GOP 兼容防黑屏，保留全部魔改功能与菜单解锁）'); Img = 'QD4ZH_DEF.ROM' }
+    @{ Key = '1'; Label = '[1] 甜点默认版 / Sweet-spot Defaults (QD4V30ZH.ROM)'; Desc = @('默认关闭 CSM、开启 Above 4G/ReBAR 及鸡血/C-State/ASPM 调优（现代 UEFI 显卡推荐）'); Img = 'QD4V30ZH.ROM' }
+    @{ Key = '2'; Label = '[2] 原版默认版 / Stock Defaults      (QD4V30ZH_DEF.ROM)'; Desc = @('保持原厂默认设置（老显卡/无 GOP 兼容防黑屏，保留全部魔改功能与菜单解锁）'); Img = 'QD4V30ZH_DEF.ROM' }
 )
 $MenuPrompt = '请输入选项编号 [1/2] (其他键退出): '
 $NoticeLines = @(
-    '建议优先使用 FLASH_WINDOWS_QD4_BIOS_ONLY.bat 仅刷 8MB BIOS 区。'
+    '建议优先使用 FLASH_WINDOWS_QD4V30_BIOS_ONLY.bat 仅刷 8MB BIOS 区。'
     '本脚本适用于需要完整写入 16MB 镜像的场景；刷写期间切勿断电！'
 )
 $AckPrompt = '确认整片写入 16MB %TARGET_IMG%? 输入 Y 确认，其他键退出 [Y/N]: '
@@ -48,7 +48,7 @@ $DoneLines = @(
     '刷写完成！请关机断电清 CMOS（或进 BIOS 按 F3 加载优化默认值并按 F4 保存）。'
     '本版采用移植同源原生 PciBus Resizable BAR，无需运行 ReBarState.exe。'
 )
-$BackupFile = 'BACKUP_PRE_QD4.BIN'
+$BackupFile = 'BACKUP_PRE_QD4V30.BIN'
 $InitialBackupFile = 'BACKUP_INITIAL_FULL_16M.BIN'
 $ExpectedSize = 16777216
 $VerifyTmp = 'VERIFY_TMP_16M.BIN'
@@ -173,15 +173,39 @@ if (Test-Path -LiteralPath $BackupFile) {
     Remove-Item -LiteralPath $BackupFile -Force -ErrorAction SilentlyContinue
 }
 Write-Host ''
-Write-Host '[1/3] 正在备份当前 16MB 完整固件 / Backing up full 16MB flash...' -ForegroundColor Cyan
-if ($FptRegionArg) {
-    & .\fptw64.exe -d $BackupFile $FptRegionArg
-} else {
-    & .\fptw64.exe -d $BackupFile
-}
+Write-Host '[1/3] 优先尝试备份当前 16MB 完整固件 / Backing up full 16MB flash...' -ForegroundColor Cyan
+& .\fptw64.exe -d $BackupFile
 if ($LASTEXITCODE -ne 0 -or -not (Test-Path -LiteralPath $BackupFile)) {
+    if (Test-Path -LiteralPath $BackupFile) {
+        Remove-Item -LiteralPath $BackupFile -Force -ErrorAction SilentlyContinue
+    }
+    $Fallback8mBackupFile = $BackupFile -replace '^BACKUP_(?:FULL_)?PRE_', 'BACKUP_BIOS_PRE_'
+    $Initial8mBackupFile = 'BACKUP_INITIAL_BIOS_8M.BIN'
+    $Fallback8mExpectedSize = 8388608
+    if (Test-Path -LiteralPath $Fallback8mBackupFile) {
+        Remove-Item -LiteralPath $Fallback8mBackupFile -Force -ErrorAction SilentlyContinue
+    }
     Write-Host ''
-    Write-Host '[错误 ERROR] 备份失败，已中止刷写 / BACKUP FAILED. Do NOT flash.' -ForegroundColor Red
+    Write-Host '[提示 INFO] 16MB 整片读取失败（可能主板 ME/IFD 区域已锁定），自动回退备份 8MB BIOS 区...' -ForegroundColor Yellow
+    Write-Host '16MB full read failed (ME/IFD likely locked). Falling back to 8MB BIOS region backup...' -ForegroundColor Yellow
+    & .\fptw64.exe -d $Fallback8mBackupFile -bios
+    if ($LASTEXITCODE -eq 0 -and (Test-Path -LiteralPath $Fallback8mBackupFile)) {
+        $Fallback8mSize = (Get-Item -LiteralPath $Fallback8mBackupFile).Length
+        if ($Fallback8mSize -ne $Fallback8mExpectedSize) {
+            Write-Host ''
+            Write-Host ('[高危拦截 ABORT] 8MB 备份大小为 ' + $Fallback8mSize + ' 字节，非标准 ' + $Fallback8mExpectedSize + ' 字节') -ForegroundColor Red
+            Wait-KeyExit 1
+        }
+        if (-not (Test-Path -LiteralPath $Initial8mBackupFile)) {
+            Copy-Item -LiteralPath $Fallback8mBackupFile -Destination $Initial8mBackupFile -Force
+        }
+        Write-Host ('8MB BIOS 区备份校验通过 ' + $Fallback8mExpectedSize.ToString('N0') + ' 字节 / 8MB BIOS backup verified: ' + $Fallback8mBackupFile) -ForegroundColor Green
+        Write-Host '[提示 INFO] 因 16MB 区域已锁定，无法继续整片 16MB 刷写；请改用 *_BIOS_ONLY.bat 仅刷 8MB BIOS 区。' -ForegroundColor Yellow
+        Write-Host '16MB region is locked; aborting full flash. Use *_BIOS_ONLY.bat to flash the 8MB BIOS region.' -ForegroundColor Yellow
+        Wait-KeyExit 1
+    }
+    Write-Host ''
+    Write-Host '[错误 ERROR] 16MB 与 8MB 备份均失败，已中止刷写 / BACKUP FAILED. Do NOT flash.' -ForegroundColor Red
     Wait-KeyExit 1
 }
 

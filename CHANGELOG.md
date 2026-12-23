@@ -6,7 +6,18 @@
 
 ---
 
+## 2026-12-24
+
+### 🆕 新增华南金牌 `X99-QD4 V3.0` 适配 & 重命名原 V1.0 目录（全仓扩至 98 款 / 13 品牌，统一 `SnowMod-X99BIOS v5.5`）
+
+* **华南金牌 X99-QD4 V3.0**（[说明](Huananzhi-X99-QD4-V3.0/README.md)）：官方 `X99-QD4 V0.1 693H 24-03-09 出厂BIOS`（`bak/QD4V01.bin`，`$FID = H81X9903`，DDR4，16 MB SPI，`IntelSetup = 0x17CB`，`Setup = 0x53`）。逐字节比对确认与 V1.0 共享 `$FID` 且前 8 MB（IFD+ME）、NVRAM、FIT、微码与 264/266 个功能模块一致，仅 `$SGN$`（`03/09/2024 Ver: X99-QD4 693H`）与静态 SMBIOS（`V0.1 693H`）不同；完整保留原厂 IFD/ME、`$SGN$`、SMBIOS 与原厂 `PpmInitialize`（规避锁频），注入 V3.0 专属 `SnowModBrandDxe v5.5`、`A134C001 v5.5`、`A134S3Pei v5.5`、`SnowModGopLogoDxe` 与同源原生 ReBAR `PciBus`，双语 `SimSun 16px` 0 缺字，产出甜点版与 `_DEF` 伴随版（`UEFIExtract` 0 告警）。
+* **目录规范化重命名**：原 `Huananzhi-X99-QD4` 目录重命名为 `Huananzhi-X99-QD4-V1.0`（[说明](Huananzhi-X99-QD4-V1.0/README.md)），保留原有镜像名（`QD4ZH*.ROM`/`_8M.bin`）与 Release Tag（`X99-QD4-V1.0`）向后兼容，同步更新 `common/boards.json`、`shared_fid_groups["H81X9903"]`、CI 工作流与全仓文档引用。
+
 ## 2026-12-23
+
+### 🆕 新增科脑 `ZX-DU99D4 V1.41` 双路大板（全仓扩至 97 款 / 13 品牌，统一 `SnowMod-X99BIOS v5.5`）
+
+* **科脑 ZX-DU99D4 V1.41**（[说明](Koenao-ZX-DU99D4-V1.41/README.md)）：CH341 实机 16 MB 完整备份底包（`(09/11/2024)ZX-DU99D4 V1.4`，`$FID = DU994400`），双路 DDR4，正统 C612 / `SPS 3.1.3.38`，`IntelSetup = 0x17C5`，`Setup = 0x4E`，无 `$SPF`。原厂 `PciBus` 原生内置 ReBAR（`Setup[0x15]/[0x16]`，原样保留）；移除 `FV[3]` 微码区 `0x306F2` 并保留 E5 v4 `0x406F1`（`0xB00002E`）与固定末尾 `MPDT` + `FIT`；注入 `A134C001 v5.5` + 双路 `Du99MpAll v5` + `A134S3Pei v5.5` + `PpmInitialize` `sigB` 3 点补丁 + `SnowModBrandDxe v5.5` + `SnowModGopLogoDxe`（`AMITSE` `.rsrc` 横幅保持原样）；双语汉化 **`900` 字形 / `0` 缺字**，产出甜点版与 `_DEF` 原版默认伴随版（`UEFIExtract` 0 告警）。
 
 ### 🔧 修复昂迅 `X99-P3 V5.23` DDR3 防呆 + 新增 `X99-P3 V1.6` & `V9.01`（全仓扩至 96 款 / 13 品牌）
 

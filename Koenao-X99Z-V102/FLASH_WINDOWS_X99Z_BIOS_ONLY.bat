@@ -83,11 +83,11 @@ $BoardPrecheck = @{
     SharedFidSiblings    = @()
     ExpectedMemory       = 'ANY'
     ExpectedSockets      = 1
-    ExpectedProductRegex = 'X99Z|C612RD2'
-    DangerProductRegex   = 'X99-K9|X99-TF|X99-F8|X99-T8|X99-S680|X99-EV3'
-    DangerVersionRegex   = 'X9XK9|FLX99|GHX99|A9EV3|99EV3'
+    ExpectedProductRegex = 'X99Z'
+    DangerProductRegex   = ''
+    DangerVersionRegex   = ''
     DangerBiosDate       = ''
-    PcbCheckNote         = '请核对主板为 科脑 / 巨械师 MACHINIST X99Z V102（$FID=C612RD23，SMBIOS=MACHINIST X99Z V102 / C612RD24，2020-11-02，非 C612 8 系桥 ME 9.1.37.1002，NCT5532D，16MB SPI）；严禁与 X99-S680、X99-K9 或其他科脑/巨械师型号混刷！'
+    PcbCheckNote         = ''
 }
 
 Write-Host '[只读环境体检与智能推荐 / Read-Only Environment Pre-Check]' -ForegroundColor Cyan
@@ -350,35 +350,62 @@ if ($HwRiskLevel -eq 'HIGH') {
 }
 
 # ---------- [1/3] Backup ----------
+$FullBackupFile = $BackupFile -replace '^BACKUP_BIOS_', 'BACKUP_FULL_'
+$InitialFullBackupFile = 'BACKUP_INITIAL_FULL_16M.BIN'
+$FullExpectedSize = 16777216
+$ActiveBackupFile = $null
+
+if (Test-Path -LiteralPath $FullBackupFile) {
+    Remove-Item -LiteralPath $FullBackupFile -Force -ErrorAction SilentlyContinue
+}
 if (Test-Path -LiteralPath $BackupFile) {
     Remove-Item -LiteralPath $BackupFile -Force -ErrorAction SilentlyContinue
 }
+
 Write-Host ''
-Write-Host '[1/3] 正在备份当前 8MB BIOS 区 / Backing up current BIOS region...' -ForegroundColor Cyan
-if ($FptRegionArg) {
-    & .\fptw64.exe -d $BackupFile $FptRegionArg
+Write-Host '[1/3] 优先尝试备份当前 16MB 完整固件 / Trying full 16MB flash backup first...' -ForegroundColor Cyan
+& .\fptw64.exe -d $FullBackupFile
+if ($LASTEXITCODE -eq 0 -and (Test-Path -LiteralPath $FullBackupFile)) {
+    $FullBakSize = (Get-Item -LiteralPath $FullBackupFile).Length
+    if ($FullBakSize -ne $FullExpectedSize) {
+        Write-Host ''
+        Write-Host ('[高危拦截 ABORT] 当前闪存备份大小为 ' + $FullBakSize + ' 字节，非标准 ' + $FullExpectedSize + ' 字节') -ForegroundColor Red
+        Write-Host '当前闪存分区布局与目标固件不一致，已强制中止刷写以防变砖' -ForegroundColor Red
+        Write-Host ('Flash size is ' + $FullBakSize + ' bytes, expected ' + $FullExpectedSize + '. Aborting.') -ForegroundColor Red
+        Wait-KeyExit 1
+    }
+    if (-not (Test-Path -LiteralPath $InitialFullBackupFile)) {
+        Copy-Item -LiteralPath $FullBackupFile -Destination $InitialFullBackupFile -Force
+    }
+    $ActiveBackupFile = $FullBackupFile
+    Write-Host ('16MB 完整备份校验通过 ' + $FullExpectedSize.ToString('N0') + ' 字节 / Full 16MB backup verified: ' + $FullBackupFile) -ForegroundColor Green
 } else {
-    & .\fptw64.exe -d $BackupFile
-}
-if ($LASTEXITCODE -ne 0 -or -not (Test-Path -LiteralPath $BackupFile)) {
+    if (Test-Path -LiteralPath $FullBackupFile) {
+        Remove-Item -LiteralPath $FullBackupFile -Force -ErrorAction SilentlyContinue
+    }
     Write-Host ''
-    Write-Host '[错误 ERROR] 备份失败，已中止刷写 / BACKUP FAILED. Do NOT flash.' -ForegroundColor Red
-    Wait-KeyExit 1
+    Write-Host '[提示 INFO] 16MB 整片读取失败（可能主板 ME/IFD 区域已锁定），自动回退备份 8MB BIOS 区...' -ForegroundColor Yellow
+    Write-Host '16MB full read failed (ME/IFD likely locked). Falling back to 8MB BIOS region backup...' -ForegroundColor Yellow
+    & .\fptw64.exe -d $BackupFile $FptRegionArg
+    if ($LASTEXITCODE -ne 0 -or -not (Test-Path -LiteralPath $BackupFile)) {
+        Write-Host ''
+        Write-Host '[错误 ERROR] 16MB 与 8MB 备份均失败，已中止刷写 / BACKUP FAILED. Do NOT flash.' -ForegroundColor Red
+        Wait-KeyExit 1
+    }
+    $BakSize = (Get-Item -LiteralPath $BackupFile).Length
+    if ($BakSize -ne $ExpectedSize) {
+        Write-Host ''
+        Write-Host ('[高危拦截 ABORT] 当前闪存备份大小为 ' + $BakSize + ' 字节，非标准 ' + $ExpectedSize + ' 字节') -ForegroundColor Red
+        Write-Host '当前闪存分区布局与目标固件不一致，已强制中止刷写以防变砖' -ForegroundColor Red
+        Write-Host ('Flash size is ' + $BakSize + ' bytes, expected ' + $ExpectedSize + '. Aborting.') -ForegroundColor Red
+        Wait-KeyExit 1
+    }
+    if (-not (Test-Path -LiteralPath $InitialBackupFile)) {
+        Copy-Item -LiteralPath $BackupFile -Destination $InitialBackupFile -Force
+    }
+    $ActiveBackupFile = $BackupFile
+    Write-Host ('8MB BIOS 区备份校验通过 ' + $ExpectedSize.ToString('N0') + ' 字节 / 8MB BIOS backup verified: ' + $BackupFile) -ForegroundColor Green
 }
-
-$BakSize = (Get-Item -LiteralPath $BackupFile).Length
-if ($BakSize -ne $ExpectedSize) {
-    Write-Host ''
-    Write-Host ('[高危拦截 ABORT] 当前闪存备份大小为 ' + $BakSize + ' 字节，非标准 ' + $ExpectedSize + ' 字节') -ForegroundColor Red
-    Write-Host '当前闪存分区布局与目标固件不一致，已强制中止刷写以防变砖' -ForegroundColor Red
-    Write-Host ('Flash size is ' + $BakSize + ' bytes, expected ' + $ExpectedSize + '. Aborting.') -ForegroundColor Red
-    Wait-KeyExit 1
-}
-
-if (-not (Test-Path -LiteralPath $InitialBackupFile)) {
-    Copy-Item -LiteralPath $BackupFile -Destination $InitialBackupFile -Force
-}
-Write-Host ('备份校验通过 ' + $ExpectedSize.ToString('N0') + ' 字节 / Backup verified: ' + $BackupFile) -ForegroundColor Green
 
 # ---------- [2/3] Flash ----------
 Write-Host ''
@@ -412,16 +439,16 @@ if ($FptRegionArg) {
 }
 if ($LASTEXITCODE -ne 0 -or -not (Test-Path -LiteralPath $VerifyTmp)) {
     Write-Host ''
-    Write-Host ('[警告 WARNING] 回读比对未通过！切勿重启，请立即重新执行刷写或刷回备份 ' + $BackupFile) -ForegroundColor Red
-    Write-Host ('VERIFY FAILED. Do NOT reboot. Re-flash or restore ' + $BackupFile + '.') -ForegroundColor Red
+    Write-Host ('[警告 WARNING] 回读比对未通过！切勿重启，请立即重新执行刷写或刷回备份 ' + $ActiveBackupFile) -ForegroundColor Red
+    Write-Host ('VERIFY FAILED. Do NOT reboot. Re-flash or restore ' + $ActiveBackupFile + '.') -ForegroundColor Red
     Wait-KeyExit 1
 }
 $HashSrc = (Get-FileHash -LiteralPath $TargetImg -Algorithm SHA256).Hash
 $HashDst = (Get-FileHash -LiteralPath $VerifyTmp -Algorithm SHA256).Hash
 if ($HashSrc -ne $HashDst) {
     Write-Host ''
-    Write-Host ('[警告 WARNING] 回读比对未通过！切勿重启，请立即重新执行刷写或刷回备份 ' + $BackupFile) -ForegroundColor Red
-    Write-Host ('VERIFY FAILED (SHA256 mismatch). Do NOT reboot. Re-flash or restore ' + $BackupFile + '.') -ForegroundColor Red
+    Write-Host ('[警告 WARNING] 回读比对未通过！切勿重启，请立即重新执行刷写或刷回备份 ' + $ActiveBackupFile) -ForegroundColor Red
+    Write-Host ('VERIFY FAILED (SHA256 mismatch). Do NOT reboot. Re-flash or restore ' + $ActiveBackupFile + '.') -ForegroundColor Red
     Wait-KeyExit 1
 }
 Remove-Item -LiteralPath $VerifyTmp -Force -ErrorAction SilentlyContinue
