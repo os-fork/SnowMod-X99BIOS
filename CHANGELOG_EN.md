@@ -8,6 +8,12 @@ Because each motherboard's one-click flash kit (`*-flash-kit.zip`) is updated in
 
 ## 2026-12-23
 
+### 🔧 Fixed `ANGXUN X99-P3 V5.23` DDR3 Pre-Check + Added `X99-P3 V1.6` & `V9.01` (96 Boards / 13 Brands)
+
+* **Fixed `Angxun-X99-P3` (`V5.23`) pre-check** ([README](Angxun-X99-P3/README_EN.md)): Corrected `expected_memory` from `DDR4` to `DDR3` in `common/boards.json` and `FLASH_WINDOWS_AXP3_BIOS_ONLY.bat`, and added cross-chipset guards blocking `V1.x`/`V9.x`/`P32`/`P33`/`P3X`.
+* **ANGXUN X99-P3 V1.6** ([README](Angxun-X99-P3-V1.6/README_EN.md)): Official `X99-P3V1.6_010_2026-3-11.rar`, `$FID = X99P3010`, DDR3, desktop 8-series PCH / `ME 9.1`, `NCT5532D`, 16 MB SPI, `IntelSetup = 0x17CB`, `Setup = 0x7E`. Keeps stock native ReBAR, adds `A134C001 v5.5` + `A134S3Pei v5.5` + 3-site `PpmInitialize` patch + `SnowModBrandDxe v5.5` + static Logo, `899` glyphs / `0` missing; never cross-flash with `V5.23`/`V9.01`.
+* **ANGXUN X99-P3 V9.01** ([README](Angxun-X99-P3-V9.01/README_EN.md)): Official `X99-P3V9.01_002_2025-11-19.rar`, `$FID = X99P3002`, DDR3, desktop 8-series PCH / `ME 9.1`, `NCT5532D`, 16 MB SPI, `IntelSetup = 0x17CB`, `Setup = 0x7D`. Keeps stock native ReBAR, adds `A134C001 v5.5` + `A134S3Pei v5.5` + 3-site `PpmInitialize` patch + `SnowModBrandDxe v5.5` + static Logo, `896` glyphs / `0` missing, `UEFIExtract` `0` warnings; never cross-flash with `V5.23`/`V1.6`.
+
 ### 🆕 Added 3 Motherboards (94 Boards / 13 Brands, Unified on `SnowMod-X99BIOS v5.5`)
 
 * **TG-X99G581** ([README](TG-X99G581/README_EN.md), Discussion #71 `@cqwoo`): `$FID = X99H8816`, `H6.1` (`2022-11-02`), `ME 9.1.30.1008`, 16 MB SPI, `IntelSetup = 0x17A4`, `Setup = 0x6C`. Ported native ReBAR `PciBus` from `Jingyue-X99M-H-D3` (reusing `Above 4G`), enabled `Quiet Boot`, `905` glyphs / `0` missing. Shares `$FID` with `Jingyue-X99M-H-D3` / `TITANIUM D3/D4 V1.21` — never cross-flash!

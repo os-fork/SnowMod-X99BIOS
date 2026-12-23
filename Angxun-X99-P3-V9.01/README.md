@@ -1,0 +1,64 @@
+# 昂迅 ANGXUN X99-P3 V9.01（定制版 BIOS）
+
+> **适用主板**：昂迅 ANGXUN X99-P3 V9.01（LGA2011-3 DDR3，桌面 8 系南桥 ME 9.1，16MB SPI 芯片，`$FID = X99P3002`）｜**验证状态**：⚠️ 暂未实机测试  
+> **快速入口**：[📦 下载一键刷写套件](https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-P3-V9.01/X99-P3-V9.01-flash-kit.zip) ｜ [English README](README_EN.md)
+
+基于昂迅官网 `X99-P3 (V9.01)` 官方包 `X99-P3V9.01_002_2025-11-19.rar` 内 `X99P3002.bin`（`$FID = X99P3002`，SMBIOS `INTEL / X99-P3 / V9.01 / MB-202511192025`，2025-11-19，桌面 8 系南桥 / ME 9.1，`NCT5532D`）深度定制，完整保留原厂 IFD/ME、硬件驱动与原厂板卡型号。刷入后即可在 BIOS 中英对照与批注菜单中直接调节 IA/CLR/SA 三路负压与全核鸡血，并原生支持 Resizable BAR。
+
+---
+
+## ✨ 刷完能带来什么？
+
+* **中英对照与批注菜单 + SimSun 16px 点阵字库**：左栏精简专业中文，右栏首行保留 `[Original English Name]` 英文原名对照与 `[本固件]` 实效批注，内置 **896 字形** `SimSun 16px` 点阵字库，0 缺字。
+* **E5 v3 全核鸡血 + IA/CLR/SA 独立降压**：内置 `A134C001` v5.5 引擎 + `A134S3Pei` v5.5 + `PpmInitialize` 3 点防覆写补丁（`SmOcSnap` 只读快照可用 `SNOWMOD_OC_CHECK.bat` 查看），支持 `5–1000 mV` 负压保护钳位与 `MSR 0x601` 电流上限控制；甜点版默认 `Core -30 mV` / `CLR -20 mV` / `SA 0 mV`、`PL1 Tau = 56s`、`1.2x/1.4x TDP`、`C0/C1`（`_DEF` 版保持原厂默认）。插 E5 v4 也可直插使用。
+* **原厂原生 ReBAR 开箱即用（免工具）**：保留原厂原生 `PciBus` ReBAR 引擎，默认开启 `大于 4G 地址解码`（`Setup[0x47]`）与 `Resizable BAR 支持`（`Setup[0x48]`）并禁用 `CSM`（`Setup[0x74]`），清 CMOS 后无需运行 `ReBarState.exe`。
+* **解锁隐藏菜单 + 稳定性调优**：解除 `超频设置 (0x03F0)`、`页面策略 (0x007D)`、`内存训练 (0x007E)`、`XE 倍频限制 (0x0381)` 隐藏限制（原厂已开放 `内存时序与电压手动调节 0x0081`），默认关闭 C3/C6、PCIe ASPM/L1 节能与 MemTest。
+
+---
+
+## ⚠️ 刷前必看（红线提醒）
+
+> [!CAUTION]
+> 1. **严禁与同系列不同南桥/批次混刷！** 昂迅官网同名 `X99-P3` 横跨多套不兼容芯片组：
+>    * **本目录仅适用于 `X99-P3 V9.01`（`$FID = X99P3002`，桌面 8 系南桥 / ME 9.1，2025-11-19）**。
+>    * `V5.23`（C612/X99 服务器南桥 SPS）请改用 [`Angxun-X99-P3`](../Angxun-X99-P3/README.md)；
+>    * `V1.6`（桌面 8 系南桥 / ME 9.1）请改用 [`Angxun-X99-P3-V1.6`](../Angxun-X99-P3-V1.6/README.md)；
+>    * 严禁与 `V1.2/V1.4/V1.5/V1.61/V1.62`、`V9.02` 或 `P32/P33/P3X` 盲目混刷（**混刷必黑屏**）。
+> 2. **未实机测试提示**：本固件 **⚠️ 暂未实机测试**（已通过 `x99_rom_inspect.py verify`、`x99_bios_localize.py verify`、`audit-ffs` 与 `UEFIExtract` **0 告警**审计），首次刷写请保留备份并建议备好编程器。
+> 3. **选对变体**：现代 UEFI/GOP 显卡 + GPT 系统选 **`[1]` 甜点默认版**（`AXP3V901ZH_8M.bin`）；老显卡、矿卡、无 GOP 显卡或 MBR/Legacy 系统选 **`[2]` 原版默认版**（`AXP3V901ZH_DEF_8M.bin`，保持 CSM 开启保底亮机）。
+> 4. **避免中文 BIOS 乱码**：在 `_DEF` 版或 CSM 开启时，切勿在 `视频 = 传统模式 (Legacy)` 下直接开启 `大于 4G 地址解码`。
+> 5. **优先只刷 8MB BIOS 区**：解压到纯英文短路径（如 `C:\AXP3V901\`），右键以管理员身份运行 `FLASH_WINDOWS_AXP3V901_BIOS_ONLY.bat`（仅刷后 8MB，自动备份并回读校验）。
+
+---
+
+## 🚀 三步刷写与上手
+
+1. **刷入**：管理员运行 `FLASH_WINDOWS_AXP3V901_BIOS_ONLY.bat`，选 `1`（甜点版）或 `2`（`_DEF` 原版默认版），核对信息后输入 `Y` 完成备份、刷写与校验。（整片 16MB 用 `FLASH_WINDOWS_AXP3V901_FULL.bat`；DOS 用 `X_AXP3V901.bat`。）
+2. **清 CMOS**：重启后断电清 CMOS（或进 BIOS 按 `F3` 加载优化默认值再按 `F4` 保存重启）。
+3. **验证与微码旁路**：先用 CPU-Z / HWiNFO 检查全核鸡血与 GPU-Z 检查 `Resizable BAR`；**仅当鸡血未生效时**，再以管理员身份运行 `WIN10_11_MCUPDATE_TOGGLE.bat` 按 `Y` 启用微软签名微码旁路（随时可按 `R` 还原）。供电较弱主板建议将 `PL1 Tau` 调回 `1s` 或使用 `_DEF` 版。
+
+---
+
+## 🔧 回退与校验值
+
+* **回退刷机前备份**：管理员终端执行 `fptw64.exe -f BACKUP_BIOS_PRE_AXP3V901.BIN -bios`。
+* **回退原厂 16MB 底包**：将 `bak/X99P3002.bin` 复制到当前目录后执行 `fptw64.exe -f X99P3002.bin`（若已黑屏无法开机，请直接用**编程器**整片写入 `bak/X99P3002.bin` 或备份文件并清 CMOS）。
+
+| 文件 | 大小 (Bytes) | 说明 | MD5 | SHA-256 |
+|---|---:|---|---|---|
+| **`AXP3V901ZH_8M.bin`** | `8,388,608` | 魔改 8MB 纯 BIOS 区（Windows `-bios` 首选） | `cc7026829b45432382fc773f3551ea64` | `adbe4ae071497a82dafb3d39a5281d0db89d7fe8ead6b9c650eccbe0d2250078` |
+| **`AXP3V901ZH_DEF_8M.bin`** | `8,388,608` | 原版默认版 8MB 纯 BIOS 区（老显卡/无 GOP 兼容） | `1a05daf317892810d04f9c3b0c908460` | `438008a182a95e27d7618373a7f3d99a39332da8d063e98a039525a65ad0ffc2` |
+| **`AXP3V901ZH.ROM`** | `16,777,216` | 魔改 16MB 完整镜像（前 8MB 原厂 IFD/ME） | `f62ba1d90d8d400d4d4d86a248eee833` | `acf5d07e41cdec639fa7e28f1444579e8aa10ae2be678510c4a9bbffa1e501f2` |
+| **`AXP3V901ZH_DEF.ROM`** | `16,777,216` | 原版默认版 16MB 完整镜像（前 8MB 原厂 IFD/ME） | `8f5b80490aa685c88e4c69350641e4e4` | `7fd6fd0e6d211d17b040d74ba0aa0837cc4c0d4caf736fa77c342456077cc72a` |
+| [`bak/X99P3002.bin`](bak/X99P3002.bin) | `16,777,216` | 原厂 16MB 底包（`X99P3002`，2025-11-19） | `689760454b8bddf851d7c9690c1a4657` | `a3399bdac8f7e51119a25b7c662464a204228c30f94fefdf1f5fc5ee5a487d33` |
+
+<details>
+<summary>⚙️ 点击展开：底层技术摘要</summary>
+
+* **微码与 FIT/MPDT**：仅移除 `0x000306F2 rev 0x3D`，保留 `0x0306F1 (0x80000013)`、`0x0406F0 (0x00000014)` 与 E5 v4 `0x0406F1 (0x0B000038)`，固定 `MPDT` 尾标并更新 `FIT Type 0x01`。
+* **`A134C001` v5.5 + `A134S3Pei` v5.5 + `PpmInitialize` 3 点补丁**：适配 `IntelSetup = 0x17CB`（`OC Feature=0x161E`、`OC Lock=0x13DC` 反向逻辑、`PL1=0x13B5/0x13B7/0x13B8`、`Core=0x1644/0x1646`、`CLR=0x167F/0x1681`、`SA=0x1684/0x1686`）；诊断标签 `P390A134Dig`。
+* **菜单解锁与四重默认同步**：原位解锁 `0x03F0`（`0x1620C`）、`0x007D/0x007E`（`0x37A0C`）、`0x0381`（`0x3A7FA`）；`Setup = 0x7D`（`Above 4G=0x47`、`ReBAR=0x48`、`CSM=0x74`、`Storage/Video/Other=0x7A/0x7B/0x7C`），四重默认存储（`NVRAM`/`9221315B`/`$SPF`/`IFR`）全同步。
+* **品牌与字库**：`AMITSE` 顶底栏 `SnowMod-X99BIOS`、`SnowModBrandDxe`（`SnowMod-AXP3V901-v5.5` / `12/23/2026`）、静态 Logo `492×400`、`SimSun 16px` `896` 字形（0 缺字、0 黑名单）。
+* **校验提示**：`UEFIExtract_win64.exe report` 全镜像 **0 告警**。
+
+</details>

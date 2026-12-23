@@ -1,6 +1,6 @@
 # Angxun ANGXUN X99-P3 V5.23 (Custom BIOS)
 
-> **Supported Board**: Angxun ANGXUN X99-P3 V5.23 (LGA2011-3 DDR3, 16MB SPI chip, `$FID = X99P3005`) ｜ **Verification Status**: ⚠️ Not yet hardware-tested  
+> **Supported Board**: Angxun ANGXUN X99-P3 V5.23 (LGA2011-3 DDR3, C612/X99 server PCH with SPS, 16MB SPI chip, `$FID = X99P3005`) ｜ **Verification Status**: ⚠️ Not yet hardware-tested  
 > **Quick Entry**: [📦 Download One-Click Flash Kit](https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-P3-V5.23/X99-P3-V5.23-flash-kit.zip) ｜ [中文说明](README.md)
 
 Deeply customized from `X99P3005.bin` inside Angxun's official `X99-P3 (V5.23)` package `X99-P3V5.23_X99_005_2025-11-5.rar` (`$FID = X99P3005`, SMBIOS `INTEL / X99-P3 / V5.23 / MB-202511052025`, 2025-11-05), completely preserving the factory IFD/ME, hardware drivers, and factory board model strings. Built for **external-tool-free, out-of-the-box** operation: once flashed, you can directly tune IA/CLR/SA 3-rail negative voltage offsets and all-core turbo unlock inside the BIOS Chinese–English reference & annotation menus, with native Resizable BAR support enabled out of the box.
@@ -20,7 +20,7 @@ Deeply customized from `X99P3005.bin` inside Angxun's official `X99-P3 (V5.23)` 
 ## ⚠️ Must-Read Before Flashing (3 Red Lines)
 
 > [!CAUTION]
-> 1. **Verify Motherboard Model & Untested Notice**: This firmware is **⚠️ not yet hardware-tested** (all FV/FFS checksums, LZMA stream round-trips, bitmap font checks, 4-store default sync, byte-for-byte factory IFD/ME verification, and `audit-ffs` DXE audit have passed; real-hardware feedback is pending). Always keep a backup on your first flash, and having an SPI programmer ready is recommended.
+> 1. **Verify Motherboard Model & Untested Notice**: This firmware is **⚠️ not yet hardware-tested** (all FV/FFS checksums, LZMA stream round-trips, bitmap font checks, 4-store default sync, byte-for-byte factory IFD/ME verification, and `audit-ffs` DXE audit have passed; real-hardware feedback is pending). Always keep a backup on your first flash, and having an SPI programmer ready is recommended. **⚠️ Do NOT cross-flash across revisions: Angxun's official site hosts 10+ `X99-P3` revisions spanning incompatible chipsets — this firmware is ONLY for `V5.23` (C612/X99 server PCH with SPS, `$FID = X99P3005`), whereas `V1.2/V1.4/V1.5/V1.6/V1.61/V1.62` and `V9.01/V9.02` use desktop 8-series PCH (ME 9.1). Flashing `V5.23` onto a `V1.x`/`V9.x` desktop-PCH board will cause an immediate black screen!** (Use [`Angxun-X99-P3-V1.6`](../Angxun-X99-P3-V1.6/README_EN.md) for `V1.6`, or [`Angxun-X99-P3-V9.01`](../Angxun-X99-P3-V9.01/README_EN.md) for `V9.01`.)
 > 2. **Choose the Right Variant Before Flashing (the script offers two choices)**:
 >    * Choose **`[1]` Sweet-Spot Default Edition** (`AXP3ZH_8M.bin`): Pick this if your GPU supports pure UEFI/GOP and your OS drive uses GPT partitioning for **native ReBAR enabled out of the box**.
 >    * Choose **`[2]` Stock-Defaults Edition** (`AXP3ZH_DEF_8M.bin`): **Strongly recommended for legacy GPUs, mining cards, non-GOP GPUs, or if you are unsure whether your GPU/OS supports pure UEFI!** All modded features remain included, while factory default settings (CSM enabled) are preserved to **guarantee safe display output without a black screen**; you can adjust settings in BIOS afterward as needed.

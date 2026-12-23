@@ -8,6 +8,12 @@
 
 ## 2026-12-23
 
+### 🔧 修复昂迅 `X99-P3 V5.23` DDR3 防呆 + 新增 `X99-P3 V1.6` & `V9.01`（全仓扩至 96 款 / 13 品牌）
+
+* **修复 `Angxun-X99-P3`（`V5.23`）防呆误标**（[说明](Angxun-X99-P3/README.md)）：将 `common/boards.json` 与 `FLASH_WINDOWS_AXP3_BIOS_ONLY.bat` 中漏改的 `expected_memory` 由 `DDR4` 修正为 `DDR3`，并补齐跨南桥版本防呆正则（拦截 `V1.x`/`V9.x`/`P32`/`P33`/`P3X`）。
+* **昂迅 X99-P3 V1.6**（[说明](Angxun-X99-P3-V1.6/README.md)）：官方 `X99-P3V1.6_010_2026-3-11.rar`，`$FID = X99P3010`，DDR3，桌面 8 系南桥 / `ME 9.1`，`NCT5532D`，16 MB SPI，`IntelSetup = 0x17CB`，`Setup = 0x7E`。保留原厂原生 ReBAR，注入 `A134C001 v5.5` + `A134S3Pei v5.5` + `PpmInitialize` 3 点补丁 + `SnowModBrandDxe v5.5` + 静态 Logo，`899` 字形 / `0` 缺字；严禁与 `V5.23`/`V9.01` 混刷。
+* **昂迅 X99-P3 V9.01**（[说明](Angxun-X99-P3-V9.01/README.md)）：官方 `X99-P3V9.01_002_2025-11-19.rar`，`$FID = X99P3002`，DDR3，桌面 8 系南桥 / `ME 9.1`，`NCT5532D`，16 MB SPI，`IntelSetup = 0x17CB`，`Setup = 0x7D`。保留原厂原生 ReBAR，注入 `A134C001 v5.5` + `A134S3Pei v5.5` + `PpmInitialize` 3 点补丁 + `SnowModBrandDxe v5.5` + 静态 Logo，`896` 字形 / `0` 缺字，`UEFIExtract` 全镜像 `0` 告警；严禁与 `V5.23`/`V1.6` 混刷。
+
 ### 🆕 新增 3 款主板适配（全仓扩至 94 款 / 13 品牌，统一 `SnowMod-X99BIOS v5.5`）
 
 * **TG-X99G581**（[说明](TG-X99G581/README.md)，Discussion #71 `@cqwoo`）：`$FID = X99H8816`，`H6.1`（`2022-11-02`），`ME 9.1.30.1008`，16 MB SPI，`IntelSetup = 0x17A4`，`Setup = 0x6C`。移植精粤 `X99M-H D3` 原生 ReBAR `PciBus`（复用 `Above 4G`），启用 `Quiet Boot`，`905` 字形 / `0` 缺字；与精粤 `X99M-H D3` / `TITANIUM D3/D4 V1.21` 共享 `$FID`，严禁跨刷。

@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "board_count": 94,
+  "board_count": 96,
   "shared_fid_groups": {
     "G3X99916": [
       "Huananzhi-X99-F8-V5.0",
@@ -1632,13 +1632,13 @@
       "flash_precheck": {
         "fid": "X99P3005",
         "shared_fid_siblings": [],
-        "expected_memory": "DDR4",
+        "expected_memory": "DDR3",
         "expected_sockets": 1,
-        "expected_product_regex": "",
-        "danger_product_regex": "",
-        "danger_version_regex": "",
+        "expected_product_regex": "X99-P3|X99P3005",
+        "danger_product_regex": "X99-P32|X99-P33|X99-P3X|X99-XD4|X99-DD41|X99-DS4",
+        "danger_version_regex": "V1\\.|V9\\.|X99P3002|X99P3003|X99P3006|X99P3009|X99P3010",
         "danger_bios_date": "",
-        "pcb_check_note": "",
+        "pcb_check_note": "请务必核对 PCB 丝印为 昂迅 X99-P3 V5.23（DDR3，C612/X99 服务器南桥 SPS，$FID=X99P3005，2025-11-05，16MB SPI）；昂迅同名 X99-P3 官网存在 V1.2/V1.4/V1.5/V1.6/V1.61/V1.62 及 V9.01/V9.02 等桌面 8 系南桥 (ME 9.1) 批次及 P32/P33/P3X，与本版南桥架构完全不兼容，严禁跨版本混刷（混刷必黑屏）！",
         "static_smbios_sample": [
           "American Megatrends Inc.",
           "5.11",
@@ -1652,6 +1652,285 @@
           "X99-P3",
           "V5.23",
           "MB-202511052025",
+          "Default string",
+          "Default string",
+          "Default string"
+        ]
+      }
+    },
+    {
+      "board": "Angxun-X99-P3-V1.6",
+      "status": "untested",
+      "fid": "X99P3010",
+      "bak_file": "bak/X99P3010.bin",
+      "bak_size": 16777216,
+      "images": {
+        "primary_8m": "AXP3V16ZH_8M.bin",
+        "def_8m": "AXP3V16ZH_DEF_8M.bin",
+        "all_8m": [
+          "AXP3V16ZH_8M.bin",
+          "AXP3V16ZH_DEF_8M.bin"
+        ],
+        "all_rom": [
+          "AXP3V16ZH.ROM",
+          "AXP3V16ZH_DEF.ROM"
+        ]
+      },
+      "flash_script_prefix": "AXP3V16",
+      "sockets": 1,
+      "a134": {
+        "primary_gen": "v5-C",
+        "diag_tag": "P316A134Dig",
+        "has_opt_v5": false,
+        "intel_setup_size": "0x17CB",
+        "intel_setup_offsets": {
+          "INTEL_SETUP_SIZE": "0x17CB",
+          "OFF_OC_FEATURE": "0x161E",
+          "OFF_CORE_MAX_RATIO": "0x1640",
+          "OFF_CORE_VOLT_MV": "0x1644",
+          "OFF_CORE_VOLT_NEG": "0x1646",
+          "OFF_PL1_EN": "0x13B7",
+          "OFF_PL1_VAL": "0x13B5",
+          "OFF_PL1_TIME_WIN": "0x13B8",
+          "OFF_PL2_EN": "0x13BB",
+          "OFF_PL2_VAL": "0x13BC",
+          "OFF_CLR_MAX_RATIO": "0x167B",
+          "OFF_CLR_VOLT_MV": "0x167F",
+          "OFF_CLR_VOLT_NEG": "0x1681",
+          "OFF_CLR_MIN_RATIO": "0x17A7",
+          "OFF_SA_VOLT_MV": "0x1684",
+          "OFF_SA_VOLT_NEG": "0x1686",
+          "OFF_SVID_SUPPORT": "0x168D",
+          "OFF_SVID_VOLT_MV": "0x168E"
+        }
+      },
+      "mp_all": {
+        "enabled": false
+      },
+      "ppm": {
+        "strategy": "patched_3site",
+        "sig": "sigA"
+      },
+      "setup": {
+        "setup_size": "0x7E",
+        "sweetspot_deltas": [
+          {
+            "offset": "0x47",
+            "stock": 0,
+            "sweetspot": 1
+          },
+          {
+            "offset": "0x48",
+            "stock": 0,
+            "sweetspot": 1
+          },
+          {
+            "offset": "0x74",
+            "stock": 1,
+            "sweetspot": 0
+          },
+          {
+            "offset": "0x7A",
+            "stock": 2,
+            "sweetspot": 1
+          },
+          {
+            "offset": "0x7B",
+            "stock": 2,
+            "sweetspot": 1
+          }
+        ]
+      },
+      "rebar": {
+        "strategy": "native_stock_pcibus",
+        "has_rebar_dxe": false,
+        "pcibus_modified": false
+      },
+      "microcode": {
+        "strategy": "remove_0x306F2_keep_v4_mpdt",
+        "removed": [
+          "0x306F2:0x3D"
+        ],
+        "kept": [
+          "0x306F1:0x80000013",
+          "0x406F0:0x14",
+          "0x406F1:0xB000038"
+        ],
+        "has_mpdt": true
+      },
+      "brand": {
+        "brand_vendor": "SnowMod-X99BIOS (AMI)",
+        "brand_tag": "SnowMod-AXP3V16-v5.5",
+        "brand_bios_date": "12/23/2026",
+        "brand_sys_product": "X99-P3 V1.6 (SnowMod-X99BIOS)",
+        "brand_bb_version": "V1.6 / SnowMod-v5.5",
+        "brand_oem_string": "SnowMod-X99BIOS | Build: SnowMod-AXP3V16-v5.5 | https://github.com/snow930/SnowMod-X99BIOS"
+      },
+      "flash_precheck": {
+        "fid": "X99P3010",
+        "shared_fid_siblings": [],
+        "expected_memory": "DDR3",
+        "expected_sockets": 1,
+        "expected_product_regex": "X99-P3|X99P3010",
+        "danger_product_regex": "X99-P32|X99-P33|X99-P3X|X99-XD4|X99-DD41|X99-DS4",
+        "danger_version_regex": "V5\\.|V9\\.|X99P3005|X99P3004|X99P3002|X99P3003",
+        "danger_bios_date": "",
+        "pcb_check_note": "请务必核对 PCB 丝印为 昂迅 X99-P3 V1.6（DDR3，桌面 8 系南桥 ME 9.1，$FID=X99P3010，2026-03-11，NCT5532D，16MB SPI）；严禁与 C612 服务器南桥的 X99-P3 V5.23 (X99P3005) 或 V9.01 (X99P3002) 及 P32/P33/P3X 混刷（混刷必黑屏）！",
+        "static_smbios_sample": [
+          "American Megatrends Inc.",
+          "5.11",
+          "03/11/2026",
+          "INTEL",
+          "Default string",
+          "Default string",
+          "Default string",
+          "Default string",
+          "INTEL",
+          "X99-P3",
+          "V1.6",
+          "MB-202603112026",
+          "Default string",
+          "Default string",
+          "Default string"
+        ]
+      }
+    },
+    {
+      "board": "Angxun-X99-P3-V9.01",
+      "status": "untested",
+      "fid": "X99P3002",
+      "bak_file": "bak/X99P3002.bin",
+      "bak_size": 16777216,
+      "images": {
+        "primary_8m": "AXP3V901ZH_8M.bin",
+        "def_8m": "AXP3V901ZH_DEF_8M.bin",
+        "all_8m": [
+          "AXP3V901ZH_8M.bin",
+          "AXP3V901ZH_DEF_8M.bin"
+        ],
+        "all_rom": [
+          "AXP3V901ZH.ROM",
+          "AXP3V901ZH_DEF.ROM"
+        ]
+      },
+      "flash_script_prefix": "AXP3V901",
+      "sockets": 1,
+      "a134": {
+        "primary_gen": "v5-C",
+        "diag_tag": "P390A134Dig",
+        "has_opt_v5": false,
+        "intel_setup_size": "0x17CB",
+        "intel_setup_offsets": {
+          "INTEL_SETUP_SIZE": "0x17CB",
+          "OFF_OC_FEATURE": "0x161E",
+          "OFF_CORE_MAX_RATIO": "0x1640",
+          "OFF_CORE_VOLT_MV": "0x1644",
+          "OFF_CORE_VOLT_NEG": "0x1646",
+          "OFF_PL1_EN": "0x13B7",
+          "OFF_PL1_VAL": "0x13B5",
+          "OFF_PL1_TIME_WIN": "0x13B8",
+          "OFF_PL2_EN": "0x13BB",
+          "OFF_PL2_VAL": "0x13BC",
+          "OFF_CLR_MAX_RATIO": "0x167B",
+          "OFF_CLR_VOLT_MV": "0x167F",
+          "OFF_CLR_VOLT_NEG": "0x1681",
+          "OFF_CLR_MIN_RATIO": "0x17A7",
+          "OFF_SA_VOLT_MV": "0x1684",
+          "OFF_SA_VOLT_NEG": "0x1686",
+          "OFF_SVID_SUPPORT": "0x168D",
+          "OFF_SVID_VOLT_MV": "0x168E"
+        }
+      },
+      "mp_all": {
+        "enabled": false
+      },
+      "ppm": {
+        "strategy": "patched_3site",
+        "sig": "sigA"
+      },
+      "setup": {
+        "setup_size": "0x7D",
+        "sweetspot_deltas": [
+          {
+            "offset": "0x47",
+            "stock": 0,
+            "sweetspot": 1
+          },
+          {
+            "offset": "0x48",
+            "stock": 0,
+            "sweetspot": 1
+          },
+          {
+            "offset": "0x74",
+            "stock": 1,
+            "sweetspot": 0
+          },
+          {
+            "offset": "0x7A",
+            "stock": 2,
+            "sweetspot": 1
+          },
+          {
+            "offset": "0x7B",
+            "stock": 2,
+            "sweetspot": 1
+          },
+          {
+            "offset": "0x7C",
+            "stock": 2,
+            "sweetspot": 1
+          }
+        ]
+      },
+      "rebar": {
+        "strategy": "native_stock_pcibus",
+        "has_rebar_dxe": false,
+        "pcibus_modified": false
+      },
+      "microcode": {
+        "strategy": "remove_0x306F2_keep_v4_mpdt",
+        "removed": [
+          "0x306F2:0x3D"
+        ],
+        "kept": [
+          "0x306F1:0x80000013",
+          "0x406F0:0x14",
+          "0x406F1:0xB000038"
+        ],
+        "has_mpdt": true
+      },
+      "brand": {
+        "brand_vendor": "SnowMod-X99BIOS (AMI)",
+        "brand_tag": "SnowMod-AXP3V901-v5.5",
+        "brand_bios_date": "12/23/2026",
+        "brand_sys_product": "X99-P3 V9.01 (SnowMod-X99BIOS)",
+        "brand_bb_version": "V9.01 / SnowMod-v5.5",
+        "brand_oem_string": "SnowMod-X99BIOS | Build: SnowMod-AXP3V901-v5.5 | https://github.com/snow930/SnowMod-X99BIOS"
+      },
+      "flash_precheck": {
+        "fid": "X99P3002",
+        "shared_fid_siblings": [],
+        "expected_memory": "DDR3",
+        "expected_sockets": 1,
+        "expected_product_regex": "X99-P3|X99P3002",
+        "danger_product_regex": "X99-P32|X99-P33|X99-P3X|X99-XD4|X99-DD41|X99-DS4",
+        "danger_version_regex": "V5\\.|V1\\.|X99P3005|X99P3004|X99P3010|X99P3006|X99P3009",
+        "danger_bios_date": "",
+        "pcb_check_note": "请务必核对 PCB 丝印为 昂迅 X99-P3 V9.01（DDR3，桌面 8 系南桥 ME 9.1，$FID=X99P3002，2025-11-19，NCT5532D，16MB SPI）；严禁与 C612 服务器南桥的 X99-P3 V5.23 (X99P3005) 或 V1.6 (X99P3010) 及 P32/P33/P3X 混刷（混刷必黑屏）！",
+        "static_smbios_sample": [
+          "American Megatrends Inc.",
+          "5.11",
+          "11/19/2025",
+          "INTEL",
+          "Default string",
+          "Default string",
+          "Default string",
+          "Default string",
+          "INTEL",
+          "X99-P3",
+          "V9.01",
+          "MB-202511192025",
           "Default string",
           "Default string",
           "Default string"

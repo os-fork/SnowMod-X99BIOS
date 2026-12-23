@@ -1,0 +1,58 @@
+# Angxun ANGXUN X99-P3 V1.6 (Custom BIOS)
+
+> **Supported Board**: Angxun ANGXUN X99-P3 V1.6 (LGA2011-3 DDR3, desktop 8-series PCH / ME 9.1, 16MB SPI chip, `$FID = X99P3010`) ｜ **Verification Status**: ⚠️ Not yet hardware-tested  
+> **Quick Entry**: [📦 Download One-Click Flash Kit](https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-P3-V1.6/X99-P3-V1.6-flash-kit.zip) ｜ [中文说明](README.md)
+
+Deeply customized from `X99P3010.bin` inside Angxun's official `X99-P3 (V1.6)` package `X99-P3V1.6_010_2026-3-11.rar` (`$FID = X99P3010`, SMBIOS `INTEL / X99-P3 / V1.6 / MB-202603112026`, 2026-03-11, desktop 8-series PCH / ME 9.1, `NCT5532D`), keeping factory IFD/ME, drivers, and board model strings untouched.
+
+---
+
+## ✨ Key Features
+
+* **Bilingual Reference UI + SimSun 16px Font**: Concise Chinese left pane with `[Original English Name]` and `[本固件]` notes in help pane; **899 glyphs**, 0 missing.
+* **E5 v3 All-Core Turbo + IA/CLR/SA Undervolt (`SnowMod-X99BIOS v5.5`)**: Built-in `A134C001 v5.5` + `A134S3Pei v5.5` + 3-site `PpmInitialize` patch (`SmOcSnap` snapshot readable via `SNOWMOD_OC_CHECK.bat`). Sweet-spot defaults: `Core -30 mV` / `CLR -20 mV` / `SA 0 mV`, `PL1 Tau = 56s`, `1.2x/1.4x TDP`, `C0/C1` (`_DEF` keeps stock defaults). E5 v4 drop-in compatible.
+* **Factory Native ReBAR Out-of-the-Box**: Keeps stock native `PciBus` ReBAR engine with `Above 4G` (`Setup[0x47]`) and `Re-Size BAR` (`Setup[0x48]`) enabled and `CSM` (`Setup[0x74]`) disabled — no `ReBarState.exe` needed.
+* **Hidden Menus Unlocked & Stability Tuning**: Unlocks `OverClocking Feature (0x03F0)`, `Page Policy (0x007D)`, `Memory Training (0x007E)`, `XE Ratio Limit (0x0381)` (`Memory Timings 0x0081` is natively open); disables C3/C6, PCIe ASPM/L1, and MemTest by default.
+
+---
+
+## ⚠️ Must-Read Before Flashing
+
+> [!CAUTION]
+> 1. **Do NOT cross-flash across `X99-P3` revisions!** Angxun ships incompatible chipsets under the same `X99-P3` name:
+>    * **This directory is ONLY for `X99-P3 V1.6` (`$FID = X99P3010`, desktop 8-series PCH / ME 9.1, 2026-03-11)**.
+>    * For `V5.23` (C612/X99 server PCH with SPS), use [`Angxun-X99-P3`](../Angxun-X99-P3/README_EN.md).
+>    * For `V9.01` (desktop 8-series PCH / ME 9.1), use [`Angxun-X99-P3-V9.01`](../Angxun-X99-P3-V9.01/README_EN.md).
+>    * Do NOT cross-flash onto `V1.2/V1.4/V1.5/V1.61/V1.62`, `V9.02`, or `P32/P33/P3X` (**instant black screen**).
+> 2. **Untested Notice**: **⚠️ Not yet hardware-tested** (passed `x99_rom_inspect.py verify`, `x99_bios_localize.py verify`, `audit-ffs`, and `UEFIExtract` with 0 BIOS-region warnings). Keep a backup and consider having an SPI programmer ready.
+> 3. **Pick the right variant**: `[1]` Sweet-Spot (`AXP3V16ZH_8M.bin`) for UEFI/GOP GPUs + GPT; `[2]` Stock-Defaults (`AXP3V16ZH_DEF_8M.bin`) for legacy/non-GOP GPUs or Legacy/MBR installs.
+> 4. **Avoid garbled Chinese BIOS text**: Never enable `Above 4G Decoding` while `CSM → Video = Legacy`.
+> 5. **Prefer 8MB BIOS-region flash**: Extract to a short ASCII path (e.g., `C:\AXP3V16\`) and run `FLASH_WINDOWS_AXP3V16_BIOS_ONLY.bat` as Administrator.
+
+---
+
+## 🚀 Quick Flash & Recovery
+
+1. Run `FLASH_WINDOWS_AXP3V16_BIOS_ONLY.bat` as Admin, choose `1` or `2`, confirm with `Y`. (Full 16MB: `FLASH_WINDOWS_AXP3V16_FULL.bat`; DOS: `X_AXP3V16.bat`.)
+2. Clear CMOS (or press `F3` → `F4` in BIOS).
+3. Check turbo/ReBAR in CPU-Z/HWiNFO/GPU-Z; run `WIN10_11_MCUPDATE_TOGGLE.bat` only if all-core turbo is not active.
+* **Recovery**: `fptw64.exe -f BACKUP_BIOS_PRE_AXP3V16.BIN -bios`, or `fptw64.exe -f X99P3010.bin` (if black-screened, flash `bak/X99P3010.bin` with an SPI programmer and clear CMOS).
+
+| File | Size (Bytes) | Description | MD5 | SHA-256 |
+|---|---:|---|---|---|
+| **`AXP3V16ZH_8M.bin`** | `8,388,608` | Modded 8MB BIOS region (`-bios` preferred) | `5fab5dfdab9d324b16f35a387126a787` | `c9414befef992b850d8211a7ec87fec9e2013e280cf1533785dbfef5e96a1e3c` |
+| **`AXP3V16ZH_DEF_8M.bin`** | `8,388,608` | Stock-defaults 8MB BIOS region (legacy GPU safe) | `7590672fc64642765aa2a18b3de7d595` | `aef51d5e85001132a89cf9b5a23ab42a181ccab461b9f991e787eade146f7e98` |
+| **`AXP3V16ZH.ROM`** | `16,777,216` | Modded 16MB full image (stock IFD/ME) | `91baabfc1125cee6027fe6f7ef5513d5` | `e926b7080585585fa0180e7ba3d3388672b98b29d7ead548d71a47ab36b4ad43` |
+| **`AXP3V16ZH_DEF.ROM`** | `16,777,216` | Stock-defaults 16MB full image (stock IFD/ME) | `0f9e96337877c7c6763d22a9e791e3e4` | `0ff5b9a98aa11cafc9b6c103164176c1abdd7cf6c971c1dd776ceff6db228aed` |
+| [`bak/X99P3010.bin`](bak/X99P3010.bin) | `16,777,216` | Stock 16MB dump (`X99P3010`, 2026-03-11) | `69aa48296498739fc3e3a8ad5ac3e79b` | `cce5d169c9d3f17a3f3782ae04e0f3ff2f69639abf14d922cc04e7dbfba2dbf1` |
+
+<details>
+<summary>⚙️ Technical Summary</summary>
+
+* Microcode `0x306F2:0x3D` removed; `0x0306F1 (0x80000013)`, `0x0406F0 (0x14)`, E5 v4 `0x0406F1 (0x0B000038)`, `MPDT`, and `FIT Type 0x01` preserved.
+* `A134C001 v5.5` (`IntelSetup = 0x17CB`, diag `P316A134Dig`) + `A134S3Pei v5.5` + 3-site `PpmInitialize` patch (`sigA`).
+* In-place IFR unlocks (`0x168AC`, `0x388FE`, `0x3B6EC`); full 4-store sync (`NVRAM`/`9221315B`/`$SPF`/`IFR`) on `Setup = 0x7E` & `IntelSetup = 0x17CB`.
+* Branding: `AMITSE` `SnowMod-X99BIOS` banner, `SnowModBrandDxe` (`SnowMod-AXP3V16-v5.5` / `12/23/2026`), static `492×400` Logo, `SimSun 16px` `899` glyphs (0 missing).
+* Note: `UEFIExtract` reports 0 warnings in the BIOS region (`>=0x800000`); the 11 `FPT entry | Invalid` lines at `0x10D0–0x1210` are pre-existing in the untouched stock ME region.
+
+</details>

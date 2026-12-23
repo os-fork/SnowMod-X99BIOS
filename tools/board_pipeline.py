@@ -68,6 +68,33 @@ SHARED_FID_GROUPS: dict[str, list[str]] = {
 
 # Curated safety cross-check rules per board (merged into common/boards.json)
 CURATED_BOARD_META: dict[str, dict] = {
+    "Angxun-X99-P3": {
+        "expected_memory": "DDR3",
+        "expected_sockets": 1,
+        "expected_product_regex": r"X99-P3|X99P3005",
+        "danger_product_regex": r"X99-P32|X99-P33|X99-P3X|X99-XD4|X99-DD41|X99-DS4",
+        "danger_version_regex": r"V1\.|V9\.|X99P3002|X99P3003|X99P3006|X99P3009|X99P3010",
+        "danger_bios_date": "",
+        "pcb_check_note": "请务必核对 PCB 丝印为 昂迅 X99-P3 V5.23（DDR3，C612/X99 服务器南桥 SPS，$FID=X99P3005，2025-11-05，16MB SPI）；昂迅同名 X99-P3 官网存在 V1.2/V1.4/V1.5/V1.6/V1.61/V1.62 及 V9.01/V9.02 等桌面 8 系南桥 (ME 9.1) 批次及 P32/P33/P3X，与本版南桥架构完全不兼容，严禁跨版本混刷（混刷必黑屏）！",
+    },
+    "Angxun-X99-P3-V1.6": {
+        "expected_memory": "DDR3",
+        "expected_sockets": 1,
+        "expected_product_regex": r"X99-P3|X99P3010",
+        "danger_product_regex": r"X99-P32|X99-P33|X99-P3X|X99-XD4|X99-DD41|X99-DS4",
+        "danger_version_regex": r"V5\.|V9\.|X99P3005|X99P3004|X99P3002|X99P3003",
+        "danger_bios_date": "",
+        "pcb_check_note": "请务必核对 PCB 丝印为 昂迅 X99-P3 V1.6（DDR3，桌面 8 系南桥 ME 9.1，$FID=X99P3010，2026-03-11，NCT5532D，16MB SPI）；严禁与 C612 服务器南桥的 X99-P3 V5.23 (X99P3005) 或 V9.01 (X99P3002) 及 P32/P33/P3X 混刷（混刷必黑屏）！",
+    },
+    "Angxun-X99-P3-V9.01": {
+        "expected_memory": "DDR3",
+        "expected_sockets": 1,
+        "expected_product_regex": r"X99-P3|X99P3002",
+        "danger_product_regex": r"X99-P32|X99-P33|X99-P3X|X99-XD4|X99-DD41|X99-DS4",
+        "danger_version_regex": r"V5\.|V1\.|X99P3005|X99P3004|X99P3010|X99P3006|X99P3009",
+        "danger_bios_date": "",
+        "pcb_check_note": "请务必核对 PCB 丝印为 昂迅 X99-P3 V9.01（DDR3，桌面 8 系南桥 ME 9.1，$FID=X99P3002，2025-11-19，NCT5532D，16MB SPI）；严禁与 C612 服务器南桥的 X99-P3 V5.23 (X99P3005) 或 V1.6 (X99P3010) 及 P32/P33/P3X 混刷（混刷必黑屏）！",
+    },
     "TG-X99G581": {
         "expected_memory": "ANY",
         "expected_sockets": 1,
