@@ -40,7 +40,7 @@ GUID_SPF = "FE612B72-203C-47B1-8560-A66D946EB371"
 GUID_PLAT = "ABBCE13D-E25A-4D9F-A1F9-2F7710786892"
 FORMSET_PLAT_LE = uuid.UUID("EC87D643-EBA4-4BB5-A1E5-3F3E36B20DA9").bytes_le
 
-EXCLUDED_DIRS = {".git", ".github", "_work", "assets", "common", "docs", "tools", "x99-bios--skills"}
+EXCLUDED_DIRS = {".git", ".github", "_work", "assets", "common", "docs", "tools", "x99-bios--skills", "ASRock-X99-Extreme3"}
 
 
 def fmt_guid(b: bytes) -> str:

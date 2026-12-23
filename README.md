@@ -33,7 +33,7 @@
 
 | 板块 | 说明 | 板块 | 说明 |
 | :--- | :--- | :--- | :--- |
-| [✨ 核心特性](#key-features) | 相对原厂的 5 大改进 | [📋 支持主板一览](#supported-boards) | **97 款主板固件下载** |
+| [✨ 核心特性](#key-features) | 相对原厂的 5 大改进 | [📋 支持主板一览](#supported-boards) | **98 款主板固件下载** |
 | [🚀 新手刷写指南](#quick-start) | 刷前必看 + 抄作业 + 排错 | [🏷️ 文件命名与版本说明](#naming-conventions) | `.ROM` / `_8M` / 甜点 / `_DEF` |
 | [📢 最近更新](#recent-updates) | 最新版本与社区实测 | [📖 详细刷写与调优](#step-1-flash) | 进阶参数与微码说明 |
 | [🖥️ ReBAR 与老卡兼容](#rebar-compat) | 纯 UEFI 与无 GOP 说明 | [⚡ 功耗墙与鸡血原理](#power-limit-deep-dive) | 熔丝墙对比 · [⚠️ 风险提示](#warnings) |
@@ -44,7 +44,7 @@
 
 ### ✨ Snow X99 核心特性
 
-| 改进方向 | 原厂 BIOS | Snow X99 定制版（全仓 97 款已统一升级至 v5.5） |
+| 改进方向 | 原厂 BIOS | Snow X99 定制版（全仓 98 款已统一升级至 v5.5） |
 | :--- | :--- | :--- |
 | 🌐 **中英对照菜单** | 纯英文菜单，新手难上手 | 规范中文菜单 + 右侧英文原名与实用批注，内置完整中文字库不缺字 |
 | ⚡ **鸡血 / 降压 / 超倍频** | 锁多核睿频，需外挂 EFI；不支持直接调压或超倍频 | 刷入即解锁 E5 v3 全核睿频，BIOS 内直接降压降温（睡眠唤醒不失效）；支持不锁倍频 U 拉倍频与正负调压/定压；双路同步生效；提供**甜点版**与 **`_DEF` 原厂默认版**（[收敛基线](docs/CONVERGENCE_MATRIX.md) · [深度原理](#power-limit-deep-dive)） |
@@ -124,6 +124,7 @@
 
 > 以下仅保留最近更新（2026-12-21 ~ 2026-12-23），完整历史见 [CHANGELOG.md](CHANGELOG.md)。
 
+* **2026-12-24（新增华擎 `X99 Extreme3` 编程器专用定制版，全仓扩至 98 款 / 14 品牌）**：按 Discussion #72 诉求新增 [华擎 X99 Extreme3](ASRock-X99-Extreme3/README.md)（`$FID = A1219`，BIOS `3.70`，14 MB 非标准 BIOS 布局，仅限编程器整片 16 MB 刷写；保留原厂 UI 与 Logo，移除 `0x306F2` + `A134C001 v5.5` + 华擎专属 `PpmInitialize` 3 点补丁 + `ReBarDxe` + `ReBarState.exe`）。
 * **2026-12-23（新增科脑 `ZX-DU99D4 V1.41` 双路大板，全仓扩至 97 款）**：新增 [科脑 ZX-DU99D4 V1.41](Koenao-ZX-DU99D4-V1.41/README.md)（`$FID = DU994400`，双路 DDR4，C612 / `SPS 3.1.3.38`，原厂原生 ReBAR，`Du99MpAll v5`，`900` 字形 / `0` 缺字）。
 * **2026-12-23（修复 `X99-P3` DDR3 防呆 + 新增 `X99-P3 V1.6` & `V9.01`，全仓扩至 96 款）**：修正 [昂迅 X99-P3 V5.23](Angxun-X99-P3-V5.23/README.md) 刷写脚本中误标 `DDR4` 的防呆字段并补充跨南桥混刷拦截；新增 [昂迅 X99-P3 V1.6](Angxun-X99-P3-V1.6/README.md)（`$FID = X99P3010`，桌面 8 系南桥 / ME 9.1，`2026-03-11`，`899` 字形）与 [昂迅 X99-P3 V9.01](Angxun-X99-P3-V9.01/README.md)（`$FID = X99P3002`，桌面 8 系南桥 / ME 9.1，`2025-11-19`，`896` 字形），均基于 `v5.5` 全套改造并通过 `x99_rom_inspect` / `x99_bios_localize` / `audit-ffs` 全项校验，三版严格互链防混刷。
 * **2026-12-23（新增 `TG-X99G581`、`Angxun-X99-QD3-V2.0`、`EVGA-X99-FTW-K`，全仓扩至 94 款）**：新增 [TG-X99G581](TG-X99G581/README.md)（Discussion #71，`@cqwoo`，`$FID = X99H8816`，移植精粤 X99M-H D3 原生 ReBAR，`v5.5`）、[昂迅 X99-QD3 V2.0](Angxun-X99-QD3-V2.0/README.md)（官方 `2026-10-13`，`$FID = X9QD3003`，C612 / SPS `3.1.3.72`，原厂原生 ReBAR，`v5.5`）与 [EVGA X99 FTW K (`151-BE-E097`)](EVGA-X99-FTW-K/README.md)（官方 BIOS `2.08`，`$FID = 1ASUX208`，EVGA 定制 3 点 `PpmInitialize` 补丁，保留原厂 `PciBus`，无 `$SPF`，`v5.5`）。三款均完成 `dsh` 并行精译与只读终审，全仓主板达 94 款 / 13 品牌。
@@ -165,7 +166,7 @@
 
 <a id="supported-boards"></a>
 
-### 📋 支持主板一览（共 13 品牌 / 97 款主板）
+### 📋 支持主板一览（共 14 品牌 / 98 款主板）
 
 #### 华南金牌 (Huananzhi)（23）
 
@@ -1057,6 +1058,29 @@
       <td>⚠️ 未实机测试</td>
       <td><a href="https://github.com/snow930/SnowMod-X99BIOS/releases/download/EVGA-X99-FTW-K/EVGA-X99-FTW-K-flash-kit.zip">刷写套件</a></td>
       <td><a href="https://snow930.github.io/boards/evga-x99-ftw-k/#checkin">打卡反馈</a></td>
+    </tr>
+  </tbody>
+</table>
+
+#### 华擎 / ASRock（1）
+
+<table>
+  <thead>
+    <tr>
+      <th align="left" width="380">主板型号与说明（点击查看详情）</th>
+      <th align="left" width="142">ReBAR 方案</th>
+      <th align="left" width="166">验证状态</th>
+      <th align="left" width="96">下载</th>
+      <th align="left" width="96">反馈打卡</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><a href="ASRock-X99-Extreme3/README.md"><strong>X99 Extreme3</strong>（<code>A1219</code> · BIOS 3.70 · 14MB 布局 · 编程器专用 · 保留原厂 UI）</a></td>
+      <td>ReBarDxe（工具）</td>
+      <td>⚠️ 未实机测试</td>
+      <td><a href="ASRock-X99-Extreme3/README.md">说明与下载</a></td>
+      <td><a href="https://github.com/snow930/SnowMod-X99BIOS/discussions/72">打卡反馈</a></td>
     </tr>
   </tbody>
 </table>

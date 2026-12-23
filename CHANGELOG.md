@@ -13,6 +13,12 @@
 * **华南金牌 X99-QD4 V3.0**（[说明](Huananzhi-X99-QD4-V3.0/README.md)）：官方 `X99-QD4 V0.1 693H 24-03-09 出厂BIOS`（`bak/QD4V01.bin`，`$FID = H81X9903`，DDR4，16 MB SPI，`IntelSetup = 0x17CB`，`Setup = 0x53`）。逐字节比对确认与 V1.0 共享 `$FID` 且前 8 MB（IFD+ME）、NVRAM、FIT、微码与 264/266 个功能模块一致，仅 `$SGN$`（`03/09/2024 Ver: X99-QD4 693H`）与静态 SMBIOS（`V0.1 693H`）不同；完整保留原厂 IFD/ME、`$SGN$`、SMBIOS 与原厂 `PpmInitialize`（规避锁频），注入 V3.0 专属 `SnowModBrandDxe v5.5`、`A134C001 v5.5`、`A134S3Pei v5.5`、`SnowModGopLogoDxe` 与同源原生 ReBAR `PciBus`，双语 `SimSun 16px` 0 缺字，产出甜点版与 `_DEF` 伴随版（`UEFIExtract` 0 告警）。
 * **目录规范化重命名**：原 `Huananzhi-X99-QD4` 目录重命名为 `Huananzhi-X99-QD4-V1.0`（[说明](Huananzhi-X99-QD4-V1.0/README.md)），保留原有镜像名（`QD4ZH*.ROM`/`_8M.bin`）与 Release Tag（`X99-QD4-V1.0`）向后兼容，同步更新 `common/boards.json`、`shared_fid_groups["H81X9903"]`、CI 工作流与全仓文档引用。
 
+## 2026-12-24
+
+### 🆕 新增华擎 `X99 Extreme3` 编程器专用定制版（全仓扩至 98 款 / 14 品牌）
+
+* **华擎 X99 Extreme3 (`BIOS 3.70`)**（[说明](ASRock-X99-Extreme3/README.md)，Discussion #72 `@ouioouiouio`）：`$FID = A1219`，**非标准 14 MB BIOS IFD 布局**（`Desc 4 KB` + `GbE 8 KB` + `ME 2,036 KB` + `BIOS 14 MB`），仅限 SPI 编程器整片 16 MB 刷写（不提供 `_8M.bin` 与 Windows 刷写脚本，严禁 Instant Flash）。保留华擎原厂 UI/Logo 与 `PciBus`，移除 `FV[2]` 微码区 `0x000306F2`（保留 E5 v4 `0x0406F1` rev `0xB00002A` 与固定末尾 `MPDT` + `FIT`），注入 `A134C001 v5.5`（`IntelSetup = 0x17C7`）+ 华擎专属 3 点 `PpmInitialize` 防覆写补丁（`0x2330/0x336B/0x363A`）+ `ReBarDxe`（配套 `ReBarState.exe`）+ `SnowModBrandDxe v5.5`（`FV[2]` 0 空闲故未注入 `A134S3Pei`）；产出甜点版 `ASRX99E3.ROM` 与原版默认版 `ASRX99E3_DEF.ROM`，`UEFIExtract` 全镜像 0 告警。
+
 ## 2026-12-23
 
 ### 🆕 新增科脑 `ZX-DU99D4 V1.41` 双路大板（全仓扩至 97 款 / 13 品牌，统一 `SnowMod-X99BIOS v5.5`）

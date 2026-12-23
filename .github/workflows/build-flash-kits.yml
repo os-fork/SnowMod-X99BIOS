@@ -158,3 +158,4 @@ jobs:
           package_and_upload "X99-P3-V1.6" "Angxun-X99-P3-V1.6" "X99-P3-V1.6-flash-kit.zip"
           package_and_upload "X99-P3-V9.01" "Angxun-X99-P3-V9.01" "X99-P3-V9.01-flash-kit.zip"
           package_and_upload "Koenao-ZX-DU99D4-V1.41" "Koenao-ZX-DU99D4-V1.41" "Koenao-ZX-DU99D4-V1.41-flash-kit.zip"
+          package_and_upload "ASRock-X99-Extreme3" "ASRock-X99-Extreme3" "ASRock-X99-Extreme3-flash-kit.zip"

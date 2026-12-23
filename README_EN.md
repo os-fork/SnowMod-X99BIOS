@@ -33,7 +33,7 @@
 
 | Section | Summary | Section | Summary |
 | :--- | :--- | :--- | :--- |
-| [✨ Key Features](#key-features) | 5 improvements over stock | [📋 Supported Boards](#supported-boards) | **97 boards & downloads** |
+| [✨ Key Features](#key-features) | 5 improvements over stock | [📋 Supported Boards](#supported-boards) | **98 boards & downloads** |
 | [🚀 Beginner Guide](#quick-start) | Flash, tune & troubleshoot | [🏷️ File Naming & Versions](#naming-conventions) | `.ROM` / `_8M` / Sweet-Spot / `_DEF` |
 | [📢 Recent Updates](#recent-updates) | Latest releases & check-ins | [📖 Detailed Flashing & Tuning](#step-1-flash) | Advanced options & microcode |
 | [🖥️ ReBAR & Legacy GPU](#rebar-compat) | Pure UEFI & non-GOP notes | [⚠️ Warnings & Notes](#warnings) | Safety & recovery tips |
@@ -44,7 +44,7 @@
 
 ### ✨ Key Features
 
-| Area | Stock BIOS | Snow X99 (All 97 Boards Unified on v5.5) |
+| Area | Stock BIOS | Snow X99 (All 98 Boards Unified on v5.5) |
 | :--- | :--- | :--- |
 | 🌐 **Bilingual Menu** | English-only, hard for beginners | Clean Chinese menu with original English labels and notes on the right; complete built-in font with zero missing glyphs |
 | ⚡ **Turbo / Undervolt / OC** | Multi-core turbo capped; requires manual EFI mod; no direct undervolt or OC | Unlocks E5 v3 all-core turbo out of the box with in-BIOS undervolting (persists after sleep/wake); supports unlocked CPU multiplier & +/- offset or fixed voltage; dual-socket synced; ships **Sweet-Spot** & **`_DEF`** variants ([Convergence Matrix](docs/CONVERGENCE_MATRIX.md)) |
@@ -124,6 +124,7 @@
 
 > Only the most recent updates (2026-12-21 ~ 2026-12-23) are shown below; see [CHANGELOG_EN.md](CHANGELOG_EN.md) for the full history.
 
+* **2026-12-24 (Added ASRock `X99 Extreme3` Programmer-Only Build; 98 Boards / 14 Brands)**: Added [ASRock X99 Extreme3](ASRock-X99-Extreme3/README_EN.md) (`$FID = A1219`, BIOS `3.70`, non-standard 14 MB BIOS layout, SPI programmer 16 MB full-chip only; stock UI/Logo preserved, `0x306F2` removed + `A134C001 v5.5` + custom 3-site `PpmInitialize` patch + `ReBarDxe` + `ReBarState.exe`).
 * **2026-12-23 (Added Koenao `ZX-DU99D4 V1.41` Dual-Socket Board; 97 Boards Total)**: Added [Koenao ZX-DU99D4 V1.41](Koenao-ZX-DU99D4-V1.41/README_EN.md) (`$FID = DU994400`, dual-socket DDR4, C612 / `SPS 3.1.3.38`, stock native ReBAR, `Du99MpAll v5`, `900` glyphs / `0` missing).
 * **2026-12-23 (Fixed `X99-P3` DDR3 pre-check + Added `X99-P3 V1.6` & `V9.01`; 96 Boards Total)**: Fixed the `DDR4` typo in [ANGXUN X99-P3 V5.23](Angxun-X99-P3-V5.23/README_EN.md) flash pre-check and added cross-chipset guards; added [ANGXUN X99-P3 V1.6](Angxun-X99-P3-V1.6/README_EN.md) (`$FID = X99P3010`, desktop 8-series PCH / ME 9.1, `2026-03-11`, `899` glyphs) and [ANGXUN X99-P3 V9.01](Angxun-X99-P3-V9.01/README_EN.md) (`$FID = X99P3002`, desktop 8-series PCH / ME 9.1, `2025-11-19`, `896` glyphs), both built on `v5.5`, passing `x99_rom_inspect`, `x99_bios_localize`, and `audit-ffs`, with cross-links across all 3 revisions.
 * **2026-12-23 (Added `TG-X99G581`, `Angxun-X99-QD3-V2.0`, & `EVGA-X99-FTW-K`; 94 Boards Total)**: Added [TG-X99G581](TG-X99G581/README_EN.md) (Discussion #71, `@cqwoo`, `$FID = X99H8816`, ported native ReBAR from Jingyue X99M-H D3, `v5.5`), [ANGXUN X99-QD3 V2.0](Angxun-X99-QD3-V2.0/README_EN.md) (official `2026-10-13`, `$FID = X9QD3003`, C612 / SPS `3.1.3.72`, stock native ReBAR, `v5.5`), and [EVGA X99 FTW K (`151-BE-E097`)](EVGA-X99-FTW-K/README_EN.md) (official BIOS `2.08`, `$FID = 1ASUX208`, custom 3-site `PpmInitialize` patch, stock `PciBus` retained, no `$SPF`, `v5.5`), bringing the repo total to 94 boards / 13 brands.
@@ -165,7 +166,7 @@ All 91 boards in this repository are now unified on **SnowMod v5.5**. Numbers in
 
 <a id="supported-boards"></a>
 
-### 📋 Supported Motherboards (13 Brands / 97 Models)
+### 📋 Supported Motherboards (14 Brands / 98 Models)
 
 #### HUANANZHI (23)
 
@@ -1057,6 +1058,29 @@ All 91 boards in this repository are now unified on **SnowMod v5.5**. Numbers in
       <td>⚠️ Untested</td>
       <td><a href="https://github.com/snow930/SnowMod-X99BIOS/releases/download/EVGA-X99-FTW-K/EVGA-X99-FTW-K-flash-kit.zip">Flash Kit</a></td>
       <td><a href="https://snow930.github.io/boards/evga-x99-ftw-k/#checkin">Check-in</a></td>
+    </tr>
+  </tbody>
+</table>
+
+#### ASRock (1)
+
+<table>
+  <thead>
+    <tr>
+      <th align="left" width="370">Motherboard &amp; Notes (click for details)</th>
+      <th align="left" width="132">ReBAR</th>
+      <th align="left" width="186">Status</th>
+      <th align="left" width="96">Download</th>
+      <th align="left" width="96">Feedback</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><a href="ASRock-X99-Extreme3/README_EN.md"><strong>X99 Extreme3</strong> (<code>A1219</code> · BIOS 3.70 · 14MB layout · programmer-only · stock UI)</a></td>
+      <td>ReBarDxe (tool)</td>
+      <td>⚠️ Untested</td>
+      <td><a href="ASRock-X99-Extreme3/README_EN.md">Details</a></td>
+      <td><a href="https://github.com/snow930/SnowMod-X99BIOS/discussions/72">Check-in</a></td>
     </tr>
   </tbody>
 </table>

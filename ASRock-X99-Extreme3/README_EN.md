@@ -1,0 +1,21 @@
+# ASRock X99 Extreme3 (BIOS 3.70, SnowMod-X99BIOS v5.5 Programmer-Only Custom BIOS)
+
+> **Board**: ASRock X99 Extreme3 (Single LGA2011-3, DDR4, `$FID = A1219`, Official BIOS `3.70`, 16 MB SPI Flash, **non-standard 14 MB BIOS layout**) | **Status**: ⚠️ **Untested on real hardware** — **SPI Programmer 16 MB full-chip flash only!**
+> **Links**: [Discussion #72](https://github.com/snow930/SnowMod-X99BIOS/discussions/72) | [中文说明](README.md)
+
+Built on official [`bak/X99EX33.70`](bak/X99EX33.70) (MD5 `0f3b89327a2aa257dc4149e8cde5284a`). Because this board uses a **14 MB BIOS IFD region** (`Desc 4 KB` + `GbE 8 KB` + `ME 2,036 KB` + `BIOS 14 MB`) and ASRock Secure Flash signatures, **no `_8M.bin` or Windows `fptw64` script is provided**; flash the full 16 MB `.ROM` with an SPI programmer.
+
+## Features
+
+- **E5 v3 All-Core Turbo + IA/CLR/SA Undervolt (`SnowMod v5.5`)**: Removed only `0x000306F2` (rev `0x3C`) from `FV[2]` (`0xEED748`), keeping E5 v4 `0x0406F1` (`0xB00002A`) and pinned `MPDT` + synced `FIT`. Injected `A134C001 v5.5` (`IntelSetup = 0x17C7`, diag `Asr3A134Dig`) and custom 3-site ASRock `PpmInitialize` patch (`0x2330` / `0x336B` / `0x363A`). (`FV[2]` has 0 B free space, so `A134S3Pei` is omitted.)
+- **Resizable BAR (`ReBarDxe` + `ReBarState.exe`)**: Stock `PciBus` (`68,032 B`) preserved byte-identically; injected `ReBarDxe` (`a8ee1777`). After booting a UEFI/GPT OS, run `ReBarState.exe` as admin, enter `32`, and reboot.
+- **Stock ASRock UI & Logo Preserved** with `SnowModBrandDxe v5.5` (`5A90D301`, tag `SnowMod-ASRX99E3-v5.5`).
+- **Two Variants**: `ASRX99E3.ROM` (sweet-spot: Above 4G On, CSM Off, UEFI OpROM, `C0/C1`, `PL1/PL2 Auto 1.2x/1.4x`, `Tau 56s`, `Core -30 / CLR -20 / SA 0 mV`, prefix `[-]`) and `ASRX99E3_DEF.ROM` (stock defaults / safe fallback).
+
+## Checksums
+
+| File | Size | MD5 | SHA-256 |
+|---|---|---|---|
+| `bak/X99EX33.70` | `16,777,216` B | `0f3b89327a2aa257dc4149e8cde5284a` | `c6c786aeddd83b7008211c89fec270d365aeb63bdc94081e79f6409dcd0bdc96` |
+| `ASRX99E3.ROM` | `16,777,216` B | `5d883f78be706815c5b043d22e177954` | `dc9a1bc16e8855d13c0cd122aa49e18dafb9e68d975a1651ef7bceac6430949d` |
+| `ASRX99E3_DEF.ROM` | `16,777,216` B | `7627f34255fa3198fae664af06ac8ad9` | `8209a4440e48013b74cabbb5ed12b158066b1ac2eb290c9cc154e5b2e3353899` |
