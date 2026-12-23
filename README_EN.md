@@ -25,6 +25,8 @@
 
 **Snow X99** (`SnowMod-X99BIOS`) is a deeply customized open-source BIOS series for Intel LGA2011-3 (X99) motherboards. Built on top of stock or localized vendor BIOS bases, it **eliminates manual external EFI turbo-unlock patching**, allowing you to tune CPU core/ring voltage offsets and overclocking/memory parameters directly in the BIOS Setup UI with one-click flash kits.
 
+> ⚠️ **Disclaimer**: Flashing a modded BIOS, undervolting, raising power limits, or disabling SVID carries risks of bricking, overheating, or VRM damage. All firmware and settings are provided for technical study and personal reference only. Always back up your stock BIOS first—you assume all responsibility for any hardware damage or data loss.
+
 ---
 
 ### 🧭 Quick Navigation
@@ -55,8 +57,6 @@
 <a id="quick-start"></a>
 
 ### 🚀 Beginner-Friendly Flashing & Setup Guide
-
-> ⚠️ **Disclaimer**: Flashing a modded BIOS, undervolting, raising power limits, or disabling SVID carries risks of bricking, overheating, or VRM damage. All firmware and settings are provided for technical study and personal reference only. Always back up your stock BIOS first—you assume all responsibility for any hardware damage or data loss.
 
 #### 1. Before You Flash (Match Your Board & Pick the Right Variant)
 
