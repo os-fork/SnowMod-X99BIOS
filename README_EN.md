@@ -27,15 +27,32 @@
 
 ---
 
-### ✨ Key Features
+### 🧭 Quick Navigation
 
-* 🌐 **Bilingual Chinese–English Menu with Practical Notes**: Stock X99 BIOSes are English-only. Snow X99 provides a clean Chinese menu paired with original English labels and plain-language notes on the right, with a complete built-in font and zero missing characters.
-* ⚡ **Built-in All-Core Turbo, Undervolting & Unlocked-CPU Overclocking (All 91 Boards on SnowMod v5.5)**: Unlike stock BIOSes that cap multi-core clocks or require manual external EFI mods, Snow X99 unlocks E5 v3 all-core turbo out of the box and lets you undervolt CPU core/cache/SA directly in BIOS for lower temperatures and power—with settings preserved after sleep/wake. It also supports direct multiplier and voltage overclocking on unlocked CPUs (E5-1650/1660/1680 v3, i7-5xxx) and syncs both CPUs on dual-socket boards. Every board ships in two ready-to-use editions: a **Sweet-Spot** build (pre-tuned mild undervolt and relaxed power limits) and a **`_DEF`** build (all modded features kept, factory defaults restored for legacy GPUs). Technical baseline: [docs/CONVERGENCE_MATRIX.md](docs/CONVERGENCE_MATRIX.md).
-* 🔓 **Hidden Overclocking & Memory Menus Unlocked**: Unlocks factory-hidden options including the overclocking master switch, memory timings, memory voltage, and multiplier limits, removing vendor restrictions for full tuning control.
-* 🚀 **Resizable BAR Ready Out of the Box**: Most stock X99 boards lack Resizable BAR support. Almost all Snow X99 builds include native ReBAR that activates automatically on modern GPUs (especially Intel Arc and recent AMD/NVIDIA cards) and survives CMOS resets without extra tools (only a few legacy bases need the bundled helper tool).
-* 🛠️ **Microcode Cleanup & Beginner-Friendly Flash Kits**: Removes redundant microcode that blocks E5 v3 all-core turbo while preserving full E5 v4 compatibility. Every board includes a complete one-click Windows flash kit (preferring safer BIOS-region-only flashing), a Windows microcode toggle utility, and the stock BIOS backup for easy verification or rollback.
+| Section | Summary | Section | Summary |
+| :--- | :--- | :--- | :--- |
+| [✨ Key Features](#key-features) | 5 improvements over stock | [📋 Supported Boards](#supported-boards) | **91 boards & downloads** |
+| [🚀 Beginner Guide](#quick-start) | Flash, tune & troubleshoot | [🏷️ File Naming & Versions](#naming-conventions) | `.ROM` / `_8M` / Sweet-Spot / `_DEF` |
+| [📢 Recent Updates](#recent-updates) | Latest releases & check-ins | [📖 Detailed Flashing & Tuning](#step-1-flash) | Advanced options & microcode |
+| [🖥️ ReBAR & Legacy GPU](#rebar-compat) | Pure UEFI & non-GOP notes | [⚠️ Warnings & Notes](#warnings) | Safety & recovery tips |
 
 ---
+
+<a id="key-features"></a>
+
+### ✨ Key Features
+
+| Area | Stock BIOS | Snow X99 (All 91 Boards Unified on v5.5) |
+| :--- | :--- | :--- |
+| 🌐 **Bilingual Menu** | English-only, hard for beginners | Clean Chinese menu with original English labels and notes on the right; complete built-in font with zero missing glyphs |
+| ⚡ **Turbo / Undervolt / OC** | Multi-core turbo capped; requires manual EFI mod; no direct undervolt or OC | Unlocks E5 v3 all-core turbo out of the box with in-BIOS undervolting (persists after sleep/wake); supports unlocked CPU multiplier & +/- offset or fixed voltage; dual-socket synced; ships **Sweet-Spot** & **`_DEF`** variants ([Convergence Matrix](docs/CONVERGENCE_MATRIX.md)) |
+| 🔓 **Hidden Menus** | OC switch and memory timings/voltage hidden | Unlocks OC master switch, memory timings, memory voltage, and multiplier limits |
+| 🚀 **Resizable BAR** | Unsupported on most stock X99 boards | Native ReBAR built in on almost all boards; auto-enabled on modern GPUs and survives CMOS resets (a few legacy bases need the bundled tool) |
+| 🛠️ **Microcode & Kits** | Redundant microcode blocks turbo; hard to flash | Removes blocking E5 v3 microcode (keeps E5 v4 support); bundles one-click BIOS-region-only scripts, microcode toggle & stock backups |
+
+---
+
+<a id="quick-start"></a>
 
 ### 🚀 Beginner-Friendly Flashing & Setup Guide
 
@@ -48,8 +65,11 @@
    - Right-click **`FLASH_WINDOWS_*_BIOS_ONLY.bat`** → **Run as Administrator** (auto-backs up stock BIOS and flashes only the 8MB BIOS region without touching ME or LAN MAC—safest method).
    - *Note*: If using AMI AFU manually, you must use the Aptio 5 version (`AFUWIN v5.x`) with `*_8M.bin`; `v3.x` throws `Error 18`.
 3. **Choosing `[1]` vs `[2]` in the script**:
-   - **`[1]` Sweet-Spot Default (best for most users)**: Pre-tuned with turbo enabled, mild undervolt (`-30/-20 mV`), relaxed power limits (`56s`), CSM off, native ReBAR on, and `C0/C1` anti-freeze. Ideal for modern UEFI GPUs + GPT Windows drives.
-   - **`[2]` Stock Defaults (`_DEF`)**: Keeps all modded features while restoring factory defaults (CSM on, 4G/ReBAR off, `0 mV`). Choose this first for legacy GPUs, mining cards, non-GOP cards, or when unsure.
+
+| Option | Default Preset | Best For |
+| :--- | :--- | :--- |
+| **`[1]` Sweet-Spot Default** (Recommended) | Turbo on, mild undervolt (`-30/-20 mV`), `56s` power limits, CSM off, native ReBAR, `C0/C1` | Modern UEFI GPUs + GPT Windows drives |
+| **`[2]` Stock Defaults (`_DEF`)** | All modded features kept, stock defaults restored (CSM on, 4G/ReBAR off, `0 mV`) | Legacy GPUs, mining cards, non-GOP cards, or when unsure |
 
 #### 2. Post-Flash BIOS Setup (1 Step for Plug-and-Play, 3 Steps for Tuning)
 
@@ -66,8 +86,16 @@
 | **OverClocking Feature** → SVID Support | SVID Support | Daily **`Enabled`** / Heavy OC **`Disabled`** | Disabled = PowerCut fused-wall bypass (low power readings are normal); **strong VRMs + direct VRM airflow only!** |
 | **Adv. Power Mgmt** → CPU C State Control | Package C State Limit (Gaming) | **`C0/C1`** | Already `C0/C1` on Sweet-Spot; change if on `_DEF` or `C2` |
 
+**🔓 Unlocked CPU Overclocking (`E5-1650/1660/1680 v3`, `i7-5xxx/6xxx`)** (locked CPUs `E5-1620/1630 v3`, `E5-1600 v4`, `E5-2600 v3/v4` only need the undervolt table above; see [Full Unlocked CPU OC Guide](#step-2-unlocked-oc)):
+
+| Item | Recommended Setting | Notes |
+| :--- | :--- | :--- |
+| **Starting Ratio** | `1~2` bins above stock all-core turbo (e.g., `38~40`) | Start with `Core / CLR` offsets at `0`; step `+1` once stable, and raise per-core `XE Ratio Limit` if capped in Windows |
+| **Voltage (v5.5)** | `[-]` (`-15~-30 mV`) to cool / `[+]` (`+20~+50 mV`) or `Override` for higher OC | v5.5 supports both +/- offsets and fixed voltage; watch temps when adding voltage |
+| **Power & Check** | Raise `PL1/PL2` and `Tau = 56s` (keep `SVID = Enabled` daily) | Verify via `tools/SNOWMOD_OC_CHECK.bat`; **clear CMOS to recover** if no boot |
+
 * **Step 3 (E5 v3 Only; Skip for v4): Verify All-Core Turbo in Windows** — Run `SNOWMOD_DIAG.bat` or check full-load clocks in CPU-Z / HWiNFO:
-  - **Already at full turbo**: You're done—no further action needed!
+  - **Already at full turbo**: You're done—no further action needed! (Skip the microcode toggle; multiple players reported higher RAM latency and lower read/write speed when enabled.)
   - **Clocks didn't boost**: Right-click `WIN10_11_MCUPDATE_TOGGLE.bat` → **Run as Administrator** → press `Y` → reboot. (**NEVER** manually delete `System32\mcupdate_GenuineIntel.dll`—causes Win10/11 boot-repair BSOD loops!)
 
 #### 3. Quick Troubleshooting
@@ -89,6 +117,8 @@
 > - **QQ Group**: <code>1137521727</code> (Snow X99 player chat · flashing help · feedback)
 
 ---
+
+<a id="recent-updates"></a>
 
 ### 📢 Recent Updates
 
@@ -112,19 +142,24 @@
 
 ---
 
-### 🏷️ Naming & Conventions
+<a id="naming-conventions"></a>
 
-All version labels in this repository (`V3.0` / `V3R` / …) refer to **this repository's modded builds**, not factory vendor revisions:
+### 🏷️ File Naming & Versions
 
-* **Firmware images**: `<BoardCode>ZH[_Ver].ROM` (full 16MB) and `<BoardCode>ZH[_Ver]_8M.bin` (8MB BIOS region only, recommended), e.g., `TFZH_V30.ROM` / `TFZH_V30_8M.bin`.
-  * **Stock-Defaults Variant (`*_DEF.ROM` / `*_DEF_8M.bin`)**: All 91 boards also ship a companion **`_DEF`** variant — preserving 100% of modded features (Chinese–English reference & annotation UI + SimSun 16px font, `A134C001`/dual-socket undervolt, `0x306F2` microcode cleanup, native ReBAR, hidden menu unlocks) while **restoring all 4 default storages to stock defaults** (CSM Enabled, Above 4G/ReBAR Disabled, etc.) for **legacy GPUs without UEFI GOP** that fail to display when CSM is disabled. Both Windows and DOS flash scripts provide interactive variant selection.
-* **Flash kits**: `X99-<Model>-flash-kit.zip` (`*_BIOS_ONLY.bat` flashes the 8MB BIOS region; `*_FULL.bat` / `FLASH_WINDOWS.bat` flashes full 16MB).
-* **ReBAR modes**:
-  * **Native (no tool)**: Native `PciBus` engine, automatically active when `Above 4G Decoding` is enabled.
-  * **ReBarDxe + tool**: External DXE driver; re-run `ReBarState.exe` after clearing CMOS.
-* **Stock / Base BIOS (`bak/`)**: Every board directory's `bak/` folder stores the stock/base BIOS used for IFD/ME verification and rollback.
+All 91 boards in this repository are now unified on **SnowMod v5.5**. Numbers in filenames only identify firmware revisions or PCB variants—they are **not factory vendor versions**:
+
+| Category | Description |
+| :--- | :--- |
+| **Dual firmware files** | `*.ROM` (full 16MB image for SPI programmers) and `*_8M.bin` (8MB BIOS region only, **recommended for Windows flashing** without touching ME/MAC; 4 pure-8MB boards ship 8MB only) |
+| **Sweet-Spot Default** | Standard filename (e.g. `TFZH_V30_8M.bin`); turbo on, mild undervolt (`-30/-20 mV`), `56s` power limits, CSM off, native ReBAR, and `C0/C1` for modern UEFI GPUs + GPT drives |
+| **Stock Defaults (`_DEF`)** | `_DEF` suffix (e.g. `TFZH_V30_DEF_8M.bin`); **keeps 100% of modded features** while restoring factory defaults (CSM on, 4G/ReBAR off, `0 mV`) for legacy GPUs, mining cards, and non-GOP cards |
+| **Flash kits & tools** | Each board ships a `*-flash-kit.zip` archive. Prefer `FLASH_WINDOWS_*_BIOS_ONLY.bat` or GUI **[SnowMod Helper (Beta)](https://github.com/snow930/SnowMod-X99-Safe-Flasher/releases)**; also bundles `WIN10_11_MCUPDATE_TOGGLE.bat` and `SNOWMOD_DIAG.bat` |
+| **ReBAR modes** | **Native (no tool)** activates automatically and survives CMOS resets; a few legacy bases marked **ReBarDxe + tool** require re-running `ReBarState.exe` after clearing CMOS |
+| **Stock backup (`bak/`)** | Each board folder's `bak/` directory holds the stock/base image for verification or SPI programmer rollback |
 
 ---
+
+<a id="supported-boards"></a>
 
 ### 📋 Supported Motherboards (11 Brands / 91 Models)
 
@@ -1532,7 +1567,7 @@ Whether a specific board firmware unlocks the OC SuppressIf/GrayOutIf gates, bun
 
 > [!NOTE]
 > **Check whether all-core turbo is already active first**: After booting into Windows, open **CPU-Z / HWiNFO** to check if E5 v3 all-core turbo is working.
-> - **Already active → Do NOT run** `WIN10_11_MCUPDATE_TOGGLE.bat` (community testing by **小手不要抖** across old and new BIOSes showed enabling the bypass raises memory latency from ~`71–71.9 ns` to `83 ns`, adding ~`11–12 ns`).
+> - **Already active → Do NOT run** `WIN10_11_MCUPDATE_TOGGLE.bat` (real-hardware testing by QQ group member **小手不要抖** and multiple players showed enabling the bypass can increase memory latency—e.g., from ~`71–71.9 ns` to `83 ns`, +`11–12 ns`—and reduce memory read/write speed).
 > - **Not active → Run it**: Some Windows setups reload newer Haswell-EP microcode on boot via `System32\mcupdate_GenuineIntel.dll`, blocking all-core turbo and OC Mailbox undervolting. **E5 v4 (Broadwell-EP) users should skip this step.**
 
 1. **Only if all-core turbo is not active**, right-click **`WIN10_11_MCUPDATE_TOGGLE.bat`** in your board folder → **Run as Administrator**.
@@ -1559,6 +1594,8 @@ Whether a specific board firmware unlocks the OC SuppressIf/GrayOutIf gates, bun
 
 ---
 
+<a id="warnings"></a>
+
 ### ⚠️ Notes & Warnings
 
 > [!CAUTION]
@@ -1573,6 +1610,8 @@ Whether a specific board firmware unlocks the OC SuppressIf/GrayOutIf gates, bun
 >
 > **3. ⚡ v5.5 Power Limit Defaults & VRM Safety Warning (Mandatory Read)**
 > - `v5.5` **sweet-spot builds** default to `PL1 Ovrd = Enabled`, `PL1 / PL2 = Auto` (**`1.2x / 1.4x`** factory fused TDP), **`PL1 Time Window (Tau) = 56 s`**, `Core -30 mV` / `CLR -20 mV` / `SA 0 mV`, and `C0/C1`. **`*_DEF` companion builds stay at stock conservative defaults** (`0 mV`, `1.0x / 1.2x TDP`, `Tau = 1 s`). On X99 boards with weak VRM cooling, no direct VRM airflow, or aging MOSFETs, lower `PL1 Tau` to `1 s` / disable `PL1 Ovrd` (or flash `_DEF`) and never blindly disable SVID for prolonged stress testing!
+
+<a id="rebar-compat"></a>
 
 ### 🖥️ GPU Resizable BAR & Pure UEFI (CSM Disabled) Compatibility
 
