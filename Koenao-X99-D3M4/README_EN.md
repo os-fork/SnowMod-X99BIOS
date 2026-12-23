@@ -126,10 +126,10 @@ Koenao-X99-D3M4/
 
 | File | Size (Bytes) | Description | MD5 | SHA-256 |
 |---|---:|---|---|---|
-| **`D3M4ZH_8M.bin`** | `8,388,608` | Modded 8MB BIOS-only region (`0x800000–0xFFFFFF`, preferred for Windows `-bios`) | `76e9edbc9cb046327d7f59f477d90f5f` | `1bbcea6f3ec5c841cec7a1187023d341a89ca127207b6b5b2fcd91bd769751c1` |
-| **`D3M4ZH_DEF_8M.bin`** | `8,388,608` | Stock-defaults 8MB BIOS-only region (keeps stock defaults, legacy/non-GOP GPU compatible) | `e938ebabb6130bb31b739a3991a3f1cb` | `aa3964b800244539a98708baa63f48a6c27fdf8d99849ea29224e764fafc6f53` |
-| **`D3M4ZH.ROM`** | `16,777,216` | Modded 16MB full image (first 8MB IFD/ME byte-identical to stock) | `06c2cd2013fc744a032921d4e0d8c826` | `6776f33d97e2342dc4a629143db1468655c2f9f6b48253b3048cfe148078f603` |
-| **`D3M4ZH_DEF.ROM`** | `16,777,216` | Stock-defaults 16MB full image (first 8MB stock IFD/ME, keeps stock defaults, legacy GPU compatible) | `6bd6580ffc026766650ee83822f7c4ed` | `e65998f1bae55644e9acddc3fdd4eda0169efcf6d6650a8a9d9948b222d05982` |
+| **`D3M4ZH_8M.bin`** | `8,388,608` | Modded 8MB BIOS-only region (`0x800000–0xFFFFFF`, preferred for Windows `-bios`) | `4053a0d46b445874afe46144553f636d` | `bb57f6f5f640a0fe958c0ca55a6419575b1557e8d8cf2f418bcf7e60471fc284` |
+| **`D3M4ZH_DEF_8M.bin`** | `8,388,608` | Stock-defaults 8MB BIOS-only region (keeps stock defaults, legacy/non-GOP GPU compatible) | `dd9c60e7bcc9840576dd9d4fd9a3aa74` | `4c3353ac9bd6cbcb53a76181c282586e83acfa3418db020c8fffd17c9be154d8` |
+| **`D3M4ZH.ROM`** | `16,777,216` | Modded 16MB full image (first 8MB IFD/ME byte-identical to stock) | `3f5fdc342f4e226bda2aa2be3786a61b` | `99d4a417db6fabb3eeeb84e05d433fbb0e7ebc2c0321d8e6691c233e0b79f9e6` |
+| **`D3M4ZH_DEF.ROM`** | `16,777,216` | Stock-defaults 16MB full image (first 8MB stock IFD/ME, keeps stock defaults, legacy GPU compatible) | `a8a813a3127d948ebb7d941da96b88aa` | `6116a6c191ea5fa6b66d5bfae8ab04905ffbf8254f92c21f9160ac9a0267352e` |
 | [`bak/X99D3M4_dump.bin`](bak/X99D3M4_dump.bin) | `16,777,216` | Stock 16MB base image | `74ba47493916b43838b174c2ddf3d645` | `86346ab4ebef455070440ef825da928e86d43068c386c799ae9fe3e5e1edceff` |
 
 </details>

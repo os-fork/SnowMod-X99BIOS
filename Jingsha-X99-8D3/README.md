@@ -126,10 +126,10 @@ Jingsha-X99-8D3/
 
 | 文件 | 大小 (Bytes) | 说明 | MD5 | SHA-256 |
 |---|---:|---|---|---|
-| **`JS8D3ZH_8M.bin`** | `8,388,608` | 魔改 8MB 纯 BIOS 区（`0x800000–0xFFFFFF`，Windows `-bios` 首选） | `dc5a6e4dc709a1e9bb4fa8c9228bc539` | `2e194a7df61a5837eeeb485e5577dbc6a75279cd5715977d823501bf5e97cba4` |
-| **`JS8D3ZH_DEF_8M.bin`** | `8,388,608` | 原版默认版 8MB 纯 BIOS 区（保持原厂默认设置，老显卡/无 GOP 兼容） | `85a1f774b25475065bb56b0eb2e42774` | `713453a7aafeb9de78b3118c1ae785f7306b9c50f49140584dbfdbe0869dec51` |
-| **`JS8D3ZH.ROM`** | `16,777,216` | 魔改 16MB 完整镜像（前 8MB IFD/ME 与原厂逐字节一致） | `998197232d43bd92d27ad97b47b07cc2` | `da2df9a8ba65280c4b75a4e571e06768376db2b4ba6932fe774174c7e3792c2c` |
-| **`JS8D3ZH_DEF.ROM`** | `16,777,216` | 原版默认版 16MB 完整镜像（前 8MB 原厂 IFD/ME，保持原厂默认设置，老显卡兼容） | `a08d790eb8aa9c7f6289188bb25688d4` | `94eb0e6b17484cfe389cc29bc991be55e42e20798a3d1cc1154f95a234e910cf` |
+| **`JS8D3ZH_8M.bin`** | `8,388,608` | 魔改 8MB 纯 BIOS 区（`0x800000–0xFFFFFF`，Windows `-bios` 首选） | `9121bf011242ba39cafdb54b8be0ccbb` | `989a4eb55ded1c814a6d821a89fd50d243aeade5bfb8ae0c330c0c58dbea2304` |
+| **`JS8D3ZH_DEF_8M.bin`** | `8,388,608` | 原版默认版 8MB 纯 BIOS 区（保持原厂默认设置，老显卡/无 GOP 兼容） | `93e5cb8f463f86415271f2131be0a9c1` | `3c662d37eebb76ac54d0a5f40fc93a7ca17e574635bbe249e42058ef1a057b5d` |
+| **`JS8D3ZH.ROM`** | `16,777,216` | 魔改 16MB 完整镜像（前 8MB IFD/ME 与原厂逐字节一致） | `fb8b6531882eb6970eda3691b84444ee` | `692144ead90026968a1e44f06de2ed52016c8016050b730c218606e6bf52fa4a` |
+| **`JS8D3ZH_DEF.ROM`** | `16,777,216` | 原版默认版 16MB 完整镜像（前 8MB 原厂 IFD/ME，保持原厂默认设置，老显卡兼容） | `3ef875494cc104081339f03cb44d8622` | `3daa85b06cd413f2cd616246b7958faf350f715bfe4b6d8331113426eeed56df` |
 | [`bak/X99-8D3.rom`](bak/X99-8D3.rom) | `16,777,216` | 原厂 16MB 底包 | `dd29d32cffb7727fe6d673cacd638e4b` | `21458135c0be8a4b323fde563d9dfc6cb477dbb05c77fe9447883e2d8a943dee` |
 | [`src/A134C001.efi`](src/A134C001.efi) | `11,776` | Socket 0 主驱动（`A134C001` v5 + PCU CSR） | `c510d260c1ddf18a5b66ae6170c26e62` | `b0fa2fa2c2d7c2b28104eace9a31e0e896b78ba667d9bf087ddfc488575ff4b6` |
 | [`src/Js8d3MpAll.efi`](src/Js8d3MpAll.efi) | `8,192` | 双路 Socket 1 伴随驱动（AP MSR + BSP CSR） | `4af0ed9eea8cd328e9053787f2bd2d9d` | `c5b061deadfd6dd6d5d6704005f5069bc83320310b32ee42c996ade40f48ce59` |
