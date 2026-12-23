@@ -33,7 +33,7 @@
 
 | 板块 | 说明 | 板块 | 说明 |
 | :--- | :--- | :--- | :--- |
-| [✨ 核心特性](#key-features) | 相对原厂的 5 大改进 | [📋 支持主板一览](#supported-boards) | **91 款主板固件下载** |
+| [✨ 核心特性](#key-features) | 相对原厂的 5 大改进 | [📋 支持主板一览](#supported-boards) | **94 款主板固件下载** |
 | [🚀 新手刷写指南](#quick-start) | 刷前必看 + 抄作业 + 排错 | [🏷️ 文件命名与版本说明](#naming-conventions) | `.ROM` / `_8M` / 甜点 / `_DEF` |
 | [📢 最近更新](#recent-updates) | 最新版本与社区实测 | [📖 详细刷写与调优](#step-1-flash) | 进阶参数与微码说明 |
 | [🖥️ ReBAR 与老卡兼容](#rebar-compat) | 纯 UEFI 与无 GOP 说明 | [⚡ 功耗墙与鸡血原理](#power-limit-deep-dive) | 熔丝墙对比 · [⚠️ 风险提示](#warnings) |
@@ -44,7 +44,7 @@
 
 ### ✨ Snow X99 核心特性
 
-| 改进方向 | 原厂 BIOS | Snow X99 定制版（全仓 91 款已统一升级至 v5.5） |
+| 改进方向 | 原厂 BIOS | Snow X99 定制版（全仓 94 款已统一升级至 v5.5） |
 | :--- | :--- | :--- |
 | 🌐 **中英对照菜单** | 纯英文菜单，新手难上手 | 规范中文菜单 + 右侧英文原名与实用批注，内置完整中文字库不缺字 |
 | ⚡ **鸡血 / 降压 / 超倍频** | 锁多核睿频，需外挂 EFI；不支持直接调压或超倍频 | 刷入即解锁 E5 v3 全核睿频，BIOS 内直接降压降温（睡眠唤醒不失效）；支持不锁倍频 U 拉倍频与正负调压/定压；双路同步生效；提供**甜点版**与 **`_DEF` 原厂默认版**（[收敛基线](docs/CONVERGENCE_MATRIX.md) · [深度原理](#power-limit-deep-dive)） |
@@ -124,6 +124,7 @@
 
 > 以下仅保留最近更新（2026-12-21 ~ 2026-12-23），完整历史见 [CHANGELOG.md](CHANGELOG.md)。
 
+* **2026-12-23（新增 `TG-X99G581`、`Angxun-X99-QD3-V2.0`、`EVGA-X99-FTW-K`，全仓扩至 94 款）**：新增 [TG-X99G581](TG-X99G581/README.md)（Discussion #71，`@cqwoo`，`$FID = X99H8816`，移植精粤 X99M-H D3 原生 ReBAR，`v5.5`）、[昂迅 X99-QD3 V2.0](Angxun-X99-QD3-V2.0/README.md)（官方 `2026-10-13`，`$FID = X9QD3003`，C612 / SPS `3.1.3.72`，原厂原生 ReBAR，`v5.5`）与 [EVGA X99 FTW K (`151-BE-E097`)](EVGA-X99-FTW-K/README.md)（官方 BIOS `2.08`，`$FID = 1ASUX208`，EVGA 定制 3 点 `PpmInitialize` 补丁，保留原厂 `PciBus`，无 `$SPF`，`v5.5`）。三款均完成 `dsh` 并行精译与只读终审，全仓主板达 94 款 / 13 品牌。
 * **2026-12-23（社区实测同步：B 站评论区新增 5 条实机打卡，4 款主板）**：[精粤 X99M-G D4/ARGB V2.3](Jingyue-X99M-G-D4-ARGB-V2.3/README.md) 新增 2 条成功反馈（[你们觉得我应该叫啥](https://www.bilibili.com/video/BV1mQCqz5ExC#reply327751585952) 12-22 07:39「昨天刷了成功点亮」，此前反馈没找到超频总开关；[三三三工鸟](https://www.bilibili.com/video/BV1mQCqz5ExC#reply324009467185) 12-23 16:44「可以，现在一切正常，功耗正常显示」）；[昂迅 X99-XD3](Angxun-X99-XD3/README.md)（[诗歌诗歌剧](https://www.bilibili.com/video/BV1mQCqz5ExC#reply327815908016) 12-22 21:35「昂讯xd3已成功」，23:59 后续追问电压偏高与 AVX2 掉频问题）；[华南金牌 X99-TF V3.0](Huananzhi-X99-TF-V3.0/README.md)（[脑容量](https://www.bilibili.com/video/BV1bi1RzKEr2#reply327849167456) 12-23 09:06「2696v4 调整后 可以了，睿频正常了」）；[科脑 / 巨械师 X99Z V102](Koenao-X99Z-V102/README.md)（[黑夜和远方](https://www.bilibili.com/video/BV1mQCqz5ExC#reply324021472001) 12-23 19:02「已刷上可用」）。本次仅更新验证状态，不涉及 BIOS 镜像改动，已刷机用户无需重刷。
 * **2026-12-23（全仓 91 块主板统一升级 `SnowMod-X99BIOS v5.5` & 社区实测同步）**：全仓 **91 块主板**（共 **186 份 `_8M.bin`，其中 178 份配对 16 MB `.ROM`**，4 块纯 8MB BIOS 区域板除外，含甜点版与 `_DEF` 伴随版）已全部统一升级至 **`SnowMod-X99BIOS v5.5`**（`A134C001 v5.5` + `A134S3Pei v5.5` + 双路 `X99MpAll v5.5` + `SnowModBrandDxe v5.5`，`12/23/2026`）：修复国产非 CRB X99 主板跳过原厂 `OcInit` 的缺陷（`ocBins == 7` 直接接管 `MSR 0x150` 超倍频/固定电压/`[+]`/`[-]` 偏移，统一 `0x50`/80x 边界，`Core Max OC Ratio = 0` 时保留出厂/分核 `XE 倍频限制`），增加 `MSR 0x601 <= 2040`（255 A）电流上限钳位并在双路 `X99MpAll` 同步镜像至 Socket 1，新增 `SmOcSnap` 56 B 运行态快照（配套 `tools/SNOWMOD_OC_CHECK.bat`），并将全部甜点版同步至 v5.5 默认值（`C0/C1`、`1.2x/1.4x TDP + 56s Tau`、`Core -30 mV` / `CLR -20 mV` / `SA 0 mV`；`_DEF` 保持原厂默认）。[华南金牌 X99-AD4 V2.3](Huananzhi-X99-AD4-V2.3/README.md) 晋级 `✅ 社区已实测`（感谢 QQ 群友 **陈 2698bv3-昂讯xd4** 实机测试并协助定位 `E5-1650 v3` 问题），同时感谢 QQ 群友 **精粤X99 GAMING D4/ARGB E5 1650V3** 在 [精粤 X99M GAMING D4/ARGB V3.1](Jingyue-X99M-GAMING-D4-ARGB/README.md) 上协助完成 **`E5-1650 v3` 不锁倍频超倍频**测试！
 
@@ -162,7 +163,7 @@
 
 <a id="supported-boards"></a>
 
-### 📋 支持主板一览（共 11 品牌 / 91 款主板）
+### 📋 支持主板一览（共 13 品牌 / 94 款主板）
 
 #### 华南金牌 (Huananzhi)（23）
 
@@ -504,7 +505,7 @@
   </tbody>
 </table>
 
-#### 昂迅 (Angxun)（13）
+#### 昂迅 (Angxun)（14）
 
 <table>
   <thead>
@@ -607,6 +608,13 @@
       <td>✅ 社区已实测</td>
       <td><a href="https://github.com/snow930/SnowMod-X99BIOS/releases/download/AXDS3/Angxun-X99-DS3-V4.0-flash-kit.zip">刷写套件</a></td>
       <td><a href="https://snow930.github.io/boards/angxun-x99-ds3-v4-0/#checkin">打卡反馈</a></td>
+    </tr>
+    <tr>
+      <td><a href="Angxun-X99-QD3-V2.0/README.md"><strong>X99-QD3 V2.0</strong>（<code>X9QD3003</code> · 2026-10-13 · DDR3 · C612）</a></td>
+      <td>原生（免工具）</td>
+      <td>⚠️ 未实机测试</td>
+      <td><a href="https://github.com/snow930/SnowMod-X99BIOS/releases/download/Angxun-X99-QD3-V2.0/Angxun-X99-QD3-V2.0-flash-kit.zip">刷写套件</a></td>
+      <td><a href="https://snow930.github.io/boards/angxun-x99-qd3-v2-0/#checkin">打卡反馈</a></td>
     </tr>
   </tbody>
 </table>
@@ -973,6 +981,52 @@
       <td>⚠️ 未实机测试</td>
       <td><a href="https://github.com/snow930/SnowMod-X99BIOS/releases/download/Yingjie-ZX-X99D3M-V2.1/Yingjie-ZX-X99D3M-V2.1-flash-kit.zip">刷写套件</a></td>
       <td><a href="https://snow930.github.io/boards/yingjie-zx-x99d3m-v2-1/#checkin">打卡反馈</a></td>
+    </tr>
+  </tbody>
+</table>
+
+#### TG（1）
+
+<table>
+  <thead>
+    <tr>
+      <th align="left" width="380">主板型号与说明（点击查看详情）</th>
+      <th align="left" width="142">ReBAR 方案</th>
+      <th align="left" width="166">验证状态</th>
+      <th align="left" width="96">下载</th>
+      <th align="left" width="96">反馈打卡</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><a href="TG-X99G581/README.md"><strong>TG-X99G581</strong>（<code>X99H8816</code> · H6.1 · 同源移植 ReBAR · 严禁与精粤同 FID 混刷）</a></td>
+      <td>原生（免工具）</td>
+      <td>⚠️ 未实机测试</td>
+      <td><a href="https://github.com/snow930/SnowMod-X99BIOS/releases/download/TG-X99G581/TG-X99G581-flash-kit.zip">刷写套件</a></td>
+      <td><a href="https://snow930.github.io/boards/tg-x99g581/#checkin">打卡反馈</a></td>
+    </tr>
+  </tbody>
+</table>
+
+#### EVGA（1）
+
+<table>
+  <thead>
+    <tr>
+      <th align="left" width="380">主板型号与说明（点击查看详情）</th>
+      <th align="left" width="142">ReBAR 方案</th>
+      <th align="left" width="166">验证状态</th>
+      <th align="left" width="96">下载</th>
+      <th align="left" width="96">反馈打卡</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><a href="EVGA-X99-FTW-K/README.md"><strong>X99 FTW K</strong>（<code>151-BE-E097</code> · BIOS 2.08 · 保留原厂 PciBus · 无 <code>$SPF</code>）</a></td>
+      <td>原厂保留</td>
+      <td>⚠️ 未实机测试</td>
+      <td><a href="https://github.com/snow930/SnowMod-X99BIOS/releases/download/EVGA-X99-FTW-K/EVGA-X99-FTW-K-flash-kit.zip">刷写套件</a></td>
+      <td><a href="https://snow930.github.io/boards/evga-x99-ftw-k/#checkin">打卡反馈</a></td>
     </tr>
   </tbody>
 </table>

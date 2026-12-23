@@ -1,0 +1,1752 @@
+        Type         |        Subtype        |   Base   |   Size   |  CRC32   |   Name 
+ Image               | Intel                 | 00000000 | 01000000 | F1A9FC5B |  Intel image
+ Region              | Descriptor            | 00000000 | 00001000 | EA767097 | - Descriptor region
+ Region              | ME                    | 00001000 | 007FF000 | 3B1A93DD | - ME region
+ FPT store           |                       | 00001000 | 000000F0 | B0FD179E | -- FPT partition table
+ FPT entry           | Valid                 | 00001030 | 00000020 | 61D347BB | --- MFSB
+ FPT entry           | Valid                 | 00001050 | 00000020 | 5EA7FC0F | --- SCA
+ FPT entry           | Valid                 | 00001070 | 00000020 | 116DB388 | --- FTPR
+ FPT entry           | Valid                 | 00001090 | 00000020 | 693639C3 | --- MFS
+ FPT entry           | Valid                 | 000010B0 | 00000020 | 8A2592E1 | --- OPR1
+ FPT entry           | Valid                 | 000010D0 | 00000020 | 4E29036E | --- ASAP
+ Padding             | Non-empty             | 000010F0 | 00000F10 | 31955A68 | -- Padding
+ FPT partition       |                       | 00002000 | 00010000 | FF553E2F | -- MFSB
+ FPT partition       |                       | 00012000 | 00010000 | 518EA1AE | -- SCA
+ FPT partition       | Code                  | 00022000 | 00020000 | 4A02869D | -- FTPR
+ FPT partition       |                       | 00042000 | 00040000 | BCA492DA | -- MFS
+ FPT partition       | Code                  | 00082000 | 00200000 | 1A32515C | -- OPR1
+ FPT partition       |                       | 00282000 | 00004000 | 690B37D3 | -- ASAP
+ Padding             | Empty (FFh)           | 00286000 | 0057A000 | D6B6A22C | -- Padding
+ Region              | BIOS                  | 00800000 | 00800000 | E6FE5038 | - BIOS region
+ Volume              | FFSv2                 | 00800000 | 00040000 | 7E34A95C | -- 8C8CE578-8A3D-4F1C-9935-896185C32DD3
+ File                | Raw                   | 00800048 | 0003FFB8 | 011E89B2 | --- CEF5B9A3-476D-497F-9FDC-E98143E0422C | NVAR store
+ NVAR entry          | Full                  | 00800060 | 00001AB4 | 07A61FB1 | ---- 4599D26F-1A11-49B8-B91F-858745CFF824 | StdDefaults
+ NVAR entry          | Full                  | 00800077 | 0000008F | 2978CF0C | ----- EC87D643-EBA4-4BB5-A1E5-3F3E36B20DA9 | Setup
+ NVAR entry          | Full                  | 00800106 | 0000001E | 94187FA9 | ----- 8BE4DF61-93CA-11D2-AA0D-00E098032B8C | PlatformLang
+ NVAR entry          | Full                  | 00800124 | 00000015 | F0B3B0A4 | ----- 8BE4DF61-93CA-11D2-AA0D-00E098032B8C | Timeout
+ NVAR entry          | Full                  | 00800139 | 00000069 | C02CEE68 | ----- C811FA38-42C8-4579-A9BB-60E94EDDFB34 | AMITSESetup
+ NVAR entry          | Full                  | 008001A2 | 0000001B | 3BF80661 | ----- 560BF58A-1E0D-4D7E-953F-2980A261E031 | PNP0501_0_NV
+ NVAR entry          | Full                  | 008001BD | 00000034 | D0755B1C | ----- 2634D36A-335D-4312-B210-77E3134A61A6 | NCT5532D_SMF
+ NVAR entry          | Full                  | 008001F1 | 00000021 | F95271B3 | ----- D1405D16-7AFC-4695-BB12-41459D3695A2 | NetworkStackVar
+ NVAR entry          | Full                  | 00800212 | 00000022 | 703910D8 | ----- 7B59104A-C00D-4158-87FF-F04D6396A915 | SecureBootSetup
+ NVAR entry          | Full                  | 00800234 | 00000037 | 21849570 | ----- EC87D643-EBA4-4BB5-A1E5-3F3E36B20DA9 | UsbSupport
+ NVAR entry          | Full                  | 0080026B | 00000017 | 2B692CA3 | ----- 80E1202E-2697-4264-9CC9-80762C3E5863 | Setup
+ NVAR entry          | Full                  | 00800282 | 00001802 | 4BE8652E | ----- EC87D643-EBA4-4BB5-A1E5-3F3E36B20DA9 | IntelSetup
+ Free space          |                       | 00801A84 | 00000010 | 3FB3C61A | ----- Free space
+ NVAR GUID store     |                       | 00801A94 | 00000080 | 7DF913D3 | ----- GUID store
+ Free space          |                       | 00801B14 | 0003E4DC | CD8BF0BE | ---- Free space
+ NVAR GUID store     |                       | 0083FFF0 | 00000010 | 2F82779F | ---- GUID store
+ Padding             | Empty (FFh)           | 00840000 | 00050000 | 71D7A317 | -- Padding
+ Volume              | FFSv2                 | 00890000 | 00500000 | FCD6340A | -- 5C60F367-A505-419A-859E-2A4FF6CA6FE5
+ File                | Freeform              | 00890078 | 0000009C | 5395644B | --- FC510EE7-FFDC-11D4-BD41-0080C73C8881 | DXE apriori file
+ Section             | Raw                   | 00890090 | 00000084 | 18F29679 | ---- Raw section
+ File                | DXE driver            | 00890118 | 00000665 | AB9AF380 | --- AB7ED12E-1D78-4635-AB87-23F00A911EC7 | RomLayoutDxe
+ Section             | DXE dependency        | 00890130 | 00000016 | 1C339288 | ---- DXE dependency section
+ Section             | GUID defined          | 00890148 | 00000635 | BCD0D032 | ---- EE4E5898-3914-4259-9D6E-DC7BD79403CF
+ Section             | PE32 image            |   N/A    | 00000C44 | A686DFD4 | ----- PE32 image section
+ Section             | UI                    |   N/A    | 0000001E | 53B567F9 | ----- UI section
+ Section             | Version               |   N/A    | 0000000E | 80E5540A | ----- Version section
+ File                | DXE core              | 00890780 | 0000D7B8 | D8A9DAE5 | --- D6A2CB7F-6A18-4E2F-B43B-9920A733700A | DxeCore
+ Section             | GUID defined          | 00890798 | 0000D7A0 | AA586021 | ---- EE4E5898-3914-4259-9D6E-DC7BD79403CF
+ Section             | PE32 image            |   N/A    | 0001F544 | 29BFA7E0 | ----- PE32 image section
+ Section             | UI                    |   N/A    | 00000014 | E7DD0759 | ----- UI section
+ Section             | Version               |   N/A    | 0000000E | 80E5540A | ----- Version section
+ File                | DXE driver            | 0089DF38 | 000075DE | 70555E08 | --- 8F4B8F82-9B91-4028-86E6-F4DB7D4C1DFF | Bds
+ Section             | DXE dependency        | 0089DF50 | 00000028 | E638EDE3 | ---- DXE dependency section
+ Section             | GUID defined          | 0089DF78 | 0000759E | 6A5EB93A | ---- EE4E5898-3914-4259-9D6E-DC7BD79403CF
+ Section             | PE32 image            |   N/A    | 0000FF24 | 3FC01AC0 | ----- PE32 image section
+ Section             | UI                    |   N/A    | 0000000C | 19DF0B7E | ----- UI section
+ Section             | Version               |   N/A    | 0000000E | 80E5540A | ----- Version section
+ File                | DXE driver            | 008A5518 | 000005D6 | 972A2EDC | --- 53BCC14F-C24F-434C-B294-8ED2D4CC1860 | DataHubDxe
+ Section             | DXE dependency        | 008A5530 | 00000016 | 1C339288 | ---- DXE dependency section
+ Section             | GUID defined          | 008A5548 | 000005A6 | 7882D62A | ---- EE4E5898-3914-4259-9D6E-DC7BD79403CF
+ Section             | PE32 image            |   N/A    | 00000B44 | 4B07DA33 | ----- PE32 image section
+ Section             | UI                    |   N/A    | 0000001A | 0BA0E5B2 | ----- UI section
+ Section             | Version               |   N/A    | 0000000E | 80E5540A | ----- Version section
+ File                | DXE driver            | 008A5AF0 | 000037EF | 8685E375 | --- 9B680FCE-AD6B-4F3A-B60B-F59899003443 | DevicePathDxe
+ Section             | DXE dependency        | 008A5B08 | 00000016 | 1C339288 | ---- DXE dependency section
+ Section             | GUID defined          | 008A5B20 | 000037BF | A6C9686C | ---- EE4E5898-3914-4259-9D6E-DC7BD79403CF
+ Section             | PE32 image            |   N/A    | 00008C84 | 13EC45C7 | ----- PE32 image section
+ Section             | UI                    |   N/A    | 00000020 | 7EE438D8 | ----- UI section
+ Section             | Version               |   N/A    | 0000000E | 80E5540A | ----- Version section
+ File                | DXE driver            | 008A92E0 | 0000045E | 36C4C21B | --- CD3BAFB6-50FB-4FE8-8E4E-AB74D2C1A600 | EnglishDxe
+ Section             | GUID defined          | 008A92F8 | 00000446 | CEF41F71 | ---- EE4E5898-3914-4259-9D6E-DC7BD79403CF
+ Section             | PE32 image            |   N/A    | 00000BA4 | 0321F750 | ----- PE32 image section
+ Section             | UI                    |   N/A    | 0000001A | 050C9EF7 | ----- UI section
+ Section             | Version               |   N/A    | 0000000E | 80E5540A | ----- Version section
+ File                | DXE driver            | 008A9740 | 000019AA | A611E23F | --- 13AC6DD0-73D0-11D4-B06B-00AA00BD6DE7 | EbcDxe
+ Section             | DXE dependency        | 008A9758 | 00000016 | 1C339288 | ---- DXE dependency section
+ Section             | GUID defined          | 008A9770 | 0000197A | AA470B70 | ---- EE4E5898-3914-4259-9D6E-DC7BD79403CF
+ Section             | PE32 image            |   N/A    | 00003844 | 2F04707F | ----- PE32 image section
+ Section             | UI                    |   N/A    | 00000012 | 467449E0 | ----- UI section
+ Section             | Version               |   N/A    | 0000000E | 80E5540A | ----- Version section
+ File                | DXE driver            | 008AB0F0 | 00008D93 | E402F5BF | --- 348C4D62-BFBD-4882-9ECE-C80BB1C4783B | HiiDatabase
+ Section             | DXE dependency        | 008AB108 | 00000016 | 1C339288 | ---- DXE dependency section
+ Section             | GUID defined          | 008AB120 | 00008D63 | EAA88345 | ---- EE4E5898-3914-4259-9D6E-DC7BD79403CF
+ Section             | PE32 image            |   N/A    | 00012FE4 | F66C4655 | ----- PE32 image section
+ Section             | UI                    |   N/A    | 0000001C | 7780C467 | ----- UI section
+ Section             | Version               |   N/A    | 0000000E | 80E5540A | ----- Version section
+ File                | DXE driver            | 008B3E88 | 00002676 | 037D2BA3 | --- F80697E9-7FD6-4665-8646-88E33EF71DFC | SecurityStubDxe
+ Section             | DXE dependency        | 008B3EA0 | 00000016 | 1C339288 | ---- DXE dependency section
+ Section             | GUID defined          | 008B3EB8 | 00002646 | EDD91724 | ---- EE4E5898-3914-4259-9D6E-DC7BD79403CF
+ Section             | PE32 image            |   N/A    | 00004A64 | D7C3E197 | ----- PE32 image section
+ Section             | UI                    |   N/A    | 00000024 | 80A6C5D3 | ----- UI section
+ Section             | Version               |   N/A    | 0000000E | 80E5540A | ----- Version section
+ File                | DXE driver            | 008B6500 | 00000272 | 088A24BD | --- C10194E7-DEB2-4AF4-9EEE-BFFDE4D7D4C7 | TimestampDxe
+ Section             | DXE dependency        | 008B6518 | 00000016 | 1C339288 | ---- DXE dependency section
+ Section             | GUID defined          | 008B6530 | 00000242 | 07B5019B | ---- EE4E5898-3914-4259-9D6E-DC7BD79403CF
+ Section             | PE32 image            |   N/A    | 00000564 | D6E1AD66 | ----- PE32 image section
+ Section             | UI                    |   N/A    | 0000001E | D44F4EDD | ----- UI section
+ Section             | Version               |   N/A    | 0000000E | 80E5540A | ----- Version section
+ File                | DXE driver            | 008B6778 | 0000039C | EC6B4414 | --- A19B1FE7-C1BC-49F8-875F-54A5D542443F | CpuIo2Dxe
+ Section             | DXE dependency        | 008B6790 | 00000016 | 1C339288 | ---- DXE dependency section
+ Section             | GUID defined          | 008B67A8 | 0000036C | 7651EF25 | ---- EE4E5898-3914-4259-9D6E-DC7BD79403CF
+ Section             | PE32 image            |   N/A    | 00000864 | 4C55592F | ----- PE32 image section
+ Section             | UI                    |   N/A    | 00000018 | A117E6B6 | ----- UI section
+ Section             | Version               |   N/A    | 0000000E | 80E5540A | ----- Version section
+ File                | DXE driver            | 008B6B18 | 00006657 | E4F888E2 | --- 40BEAB40-CECE-4909-B133-20A413AE19E9 | CpuMpDxe
+ Section             | DXE dependency        | 008B6B30 | 000000A6 | 6B94BCC9 | ---- DXE dependency section
+ Section             | Raw                   | 008B6BD8 | 0000001C | 44AB5182 | ---- Raw section
+ Section             | GUID defined          | 008B6BF4 | 0000657B | BCFCF9C1 | ---- EE4E5898-3914-4259-9D6E-DC7BD79403CF
+ Section             | PE32 image            |   N/A    | 0001A124 | 6894A1AB | ----- PE32 image section
+ Section             | UI                    |   N/A    | 00000016 | A19DA3AE | ----- UI section
+ Section             | Version               |   N/A    | 0000000E | 80E5540A | ----- Version section
+ File                | DXE driver            | 008BD170 | 00002319 | DEB44923 | --- 62D171CB-78CD-4480-8678-C6A2A797A8DE | CpuArchDxe
+ Section             | DXE dependency        | 008BD188 | 00000016 | 1C339288 | ---- DXE dependency section
+ Section             | GUID defined          | 008BD1A0 | 000022E9 | D7BA462E | ---- EE4E5898-3914-4259-9D6E-DC7BD79403CF
+ Section             | PE32 image            |   N/A    | 00005D24 | 05C2C987 | ----- PE32 image section
+ Section             | UI                    |   N/A    | 0000001A | 9E53C0F7 | ----- UI section
+ Section             | Version               |   N/A    | 0000000E | 80E5540A | ----- Version section
+ File                | DXE driver            | 008BF490 | 000086B1 | 45A2B53A | --- 63809859-F029-41C3-9F34-EEEB9EA787A5 | IioInit
+ Section             | DXE dependency        | 008BF4A8 | 0000005E | 4A7ECA7B | ---- DXE dependency section
+ Section             | GUID defined          | 008BF508 | 00008639 | 93F5EF8C | ---- EE4E5898-3914-4259-9D6E-DC7BD79403CF
+ Section             | PE32 image            |   N/A    | 000179E4 | A94A47F8 | ----- PE32 image section
+ Section             | UI                    |   N/A    | 00000014 | A521228E | ----- UI section
+ Section             | Version               |   N/A    | 0000000E | 80E5540A | ----- Version section
+ File                | DXE driver            | 008C7B48 | 0000058E | C6132BAB | --- 274F0C8F-9E57-41D8-9966-29CCD48D31C2 | SmmAccess
+ Section             | DXE dependency        | 008C7B60 | 0000004C | D2472E31 | ---- DXE dependency section
+ Section             | GUID defined          | 008C7BAC | 0000052A | 6D1E9ABA | ---- EE4E5898-3914-4259-9D6E-DC7BD79403CF
+ Section             | PE32 image            |   N/A    | 00000AC4 | E99CF399 | ----- PE32 image section
+ Section             | UI                    |   N/A    | 00000018 | 43015B38 | ----- UI section
+ Section             | Version               |   N/A    | 0000000E | 80E5540A | ----- Version section
+ File                | DXE driver            | 008C80D8 | 000004B0 | F206E110 | --- 79CA4208-BBA1-4A9A-8456-E1E66A81484E | Legacy8259
+ Section             | DXE dependency        | 008C80F0 | 00000016 | 1C339288 | ---- DXE dependency section
+ Section             | GUID defined          | 008C8108 | 00000480 | DCA276A6 | ---- EE4E5898-3914-4259-9D6E-DC7BD79403CF
+ Section             | PE32 image            |   N/A    | 000009A4 | 42975C6F | ----- PE32 image section
+ Section             | UI                    |   N/A    | 0000001A | 4969801B | ----- UI section
+ Section             | Version               |   N/A    | 0000000E | 80E5540A | ----- Version section
+ File                | DXE driver            | 008C8588 | 00000F2D | F18EAA4D | --- 378D7B65-8DA9-4773-B6E4-A47826A833E1 | PcRtc
+ Section             | DXE dependency        | 008C85A0 | 0000003A | 1839A0BC | ---- DXE dependency section
+ Section             | GUID defined          | 008C85DC | 00000ED9 | AFFCA148 | ---- EE4E5898-3914-4259-9D6E-DC7BD79403CF
+ Section             | PE32 image            |   N/A    | 00001F24 | 2D7B7B68 | ----- PE32 image section
+ Section             | UI                    |   N/A    | 00000010 | 0B3C66FC | ----- UI section
+ Section             | Version               |   N/A    | 0000000E | 80E5540A | ----- Version section
+ File                | DXE driver            | 008C94B8 | 00000250 | C5EF6778 | --- C1C418F9-591D-461C-82A2-B9CD96DFEA86 | LegacyInterrupt
+ Section             | DXE dependency        | 008C94D0 | 00000016 | 1C339288 | ---- DXE dependency section
+ Section             | GUID defined          | 008C94E8 | 00000220 | 9FB68464 | ---- EE4E5898-3914-4259-9D6E-DC7BD79403CF
+ Section             | PE32 image            |   N/A    | 00000524 | 4E69C5C9 | ----- PE32 image section
+ Section             | UI                    |   N/A    | 00000024 | 9BEC988C | ----- UI section
+ Section             | Version               |   N/A    | 0000000E | 80E5540A | ----- Version section
+ File                | DXE driver            | 008C9708 | 000076ED | 6D0166E2 | --- DE23ACEE-CF55-4FB6-AA77-984AB53DE823 | PchInitDxe
+ Section             | DXE dependency        | 008C9720 | 00000016 | EE55A7C1 | ---- DXE dependency section
+ Section             | GUID defined          | 008C9738 | 000076BD | 95604534 | ---- EE4E5898-3914-4259-9D6E-DC7BD79403CF
+ Section             | PE32 image            |   N/A    | 0000FAE4 | C6B14BB5 | ----- PE32 image section
+ Section             | UI                    |   N/A    | 0000001A | 744AE9E3 | ----- UI section
+ Section             | Version               |   N/A    | 0000000E | 80E5540A | ----- Version section
+ File                | DXE driver            | 008D0DF8 | 0000040C | AF276C0B | --- C7EA9787-CA0A-43B4-B1E5-25EF87391F8D | PchS3Support
+ Section             | DXE dependency        | 008D0E10 | 00000016 | 1C339288 | ---- DXE dependency section
+ Section             | GUID defined          | 008D0E28 | 000003DC | 940953B5 | ---- EE4E5898-3914-4259-9D6E-DC7BD79403CF
+ Section             | PE32 image            |   N/A    | 00000784 | 87F298E9 | ----- PE32 image section
+ Section             | UI                    |   N/A    | 0000001E | 90BD7818 | ----- UI section
+ Section             | Version               |   N/A    | 0000000E | 80E5540A | ----- Version section
+ File                | DXE driver            | 008D1208 | 00000715 | B3A81D05 | --- FC1B7640-3466-4C06-B1CC-1C935394B5C2 | PchSerialGpio
+ Section             | DXE dependency        | 008D1220 | 00000016 | 1C339288 | ---- DXE dependency section
+ Section             | GUID defined          | 008D1238 | 000006E5 | CF6ED0A9 | ---- EE4E5898-3914-4259-9D6E-DC7BD79403CF
+ Section             | PE32 image            |   N/A    | 00000EC4 | B19E9744 | ----- PE32 image section
+ Section             | UI                    |   N/A    | 00000020 | 82ADC90A | ----- UI section
+ Section             | Version               |   N/A    | 0000000E | 80E5540A | ----- Version section
+ File                | DXE driver            | 008D1920 | 00000698 | 44A621A2 | --- 90CB75DB-71FC-489D-AACF-943477EC7212 | SmartTimer
+ Section             | DXE dependency        | 008D1938 | 0000003A | C3608BB7 | ---- DXE dependency section
+ Section             | GUID defined          | 008D1974 | 00000644 | B6D85184 | ---- EE4E5898-3914-4259-9D6E-DC7BD79403CF
+ Section             | PE32 image            |   N/A    | 00000CE4 | 8E7C8A68 | ----- PE32 image section
+ Section             | UI                    |   N/A    | 0000001A | 7FE6A52C | ----- UI section
+ Section             | Version               |   N/A    | 0000000E | 80E5540A | ----- Version section
+ File                | DXE driver            | 008D1FB8 | 00000D48 | 043A5735 | --- E052D8A6-224A-4C32-8D37-2E0AE162364D | PchSmbusDxe
+ Section             | DXE dependency        | 008D1FD0 | 00000028 | 883922E3 | ---- DXE dependency section
+ Section             | GUID defined          | 008D1FF8 | 00000D08 | F2A5255D | ---- EE4E5898-3914-4259-9D6E-DC7BD79403CF
+ Section             | PE32 image            |   N/A    | 00001764 | E973EAC3 | ----- PE32 image section
+ Section             | UI                    |   N/A    | 0000001C | C26E01E8 | ----- UI section
+ Section             | Version               |   N/A    | 0000000E | 80E5540A | ----- Version section
+ File                | DXE driver            | 008D2D00 | 000004C9 | 0BDABDCA | --- 5AAB83E5-F027-4CA7-BFD0-16358CC9E453 | WdtDxe
+ Section             | DXE dependency        | 008D2D18 | 00000016 | 1C339288 | ---- DXE dependency section
+ Section             | GUID defined          | 008D2D30 | 00000499 | 2A36849D | ---- EE4E5898-3914-4259-9D6E-DC7BD79403CF
+ Section             | PE32 image            |   N/A    | 00000944 | A883D3D0 | ----- PE32 image section
+ Section             | UI                    |   N/A    | 00000012 | EBE78E50 | ----- UI section
+ Section             | Version               |   N/A    | 0000000E | 80E5540A | ----- Version section
+ File                | DXE driver            | 008D31D0 | 00000F10 | E1B395FD | --- 67820532-7613-4DD3-9ED7-3D9BE3A7DA63 | Aint13
+ Section             | DXE dependency        | 008D31E8 | 00000016 | 1C339288 | ---- DXE dependency section
+ Section             | GUID defined          | 008D3200 | 00000EE0 | 5966B5FA | ---- EE4E5898-3914-4259-9D6E-DC7BD79403CF
+ Section             | PE32 image            |   N/A    | 00001A84 | 2B41735D | ----- PE32 image section
+ Section             | UI                    |   N/A    | 00000012 | 9848B1E2 | ----- UI section
+ Section             | Version               |   N/A    | 0000000E | 80E5540A | ----- Version section
+ File                | DXE driver            | 008D40E0 | 00009CCD | 95EDE887 | --- 899407D7-99FE-43D8-9A21-79EC328CAC21 | Setup
+ Section             | DXE dependency        | 008D40F8 | 0000005E | D4D74AD9 | ---- DXE dependency section
+ Section             | GUID defined          | 008D4158 | 00009C55 | A2E4233B | ---- EE4E5898-3914-4259-9D6E-DC7BD79403CF
+ Section             | PE32 image            |   N/A    | 00020E64 | 7EA7669A | ----- PE32 image section
+ Section             | UI                    |   N/A    | 00000010 | C755844E | ----- UI section
+ Section             | Version               |   N/A    | 0000000E | 80E5540A | ----- Version section
+ File                | DXE driver            | 008DDDB0 | 000042EE | 0A674F26 | --- 16D0A23E-C09C-407D-A14A-AD058FDD0CA1 | ACPI
+ Section             | DXE dependency        | 008DDDC8 | 0000003A | 5E09E01A | ---- DXE dependency section
+ Section             | GUID defined          | 008DDE04 | 0000429A | BE8B7BE3 | ---- EE4E5898-3914-4259-9D6E-DC7BD79403CF
+ Section             | PE32 image            |   N/A    | 0000B9A4 | E0B4DD27 | ----- PE32 image section
+ Section             | UI                    |   N/A    | 0000000E | F979F21E | ----- UI section
+ Section             | Version               |   N/A    | 0000000E | 80E5540A | ----- Version section
+ File                | DXE driver            | 008E20A0 | 00001536 | 72E723A4 | --- 26A2481E-4424-46A2-9943-CC4039EAD8F8 | S3Save
+ Section             | DXE dependency        | 008E20B8 | 00000016 | 1C339288 | ---- DXE dependency section
+ Section             | GUID defined          | 008E20D0 | 00001506 | C43E6262 | ---- EE4E5898-3914-4259-9D6E-DC7BD79403CF
+ Section             | PE32 image            |   N/A    | 000030E4 | 0AB59AF9 | ----- PE32 image section
+ Section             | UI                    |   N/A    | 00000012 | 9CB5A723 | ----- UI section
+ Section             | Version               |   N/A    | 0000000E | 80E5540A | ----- Version section
+ File                | DXE driver            | 008E35D8 | 0000057E | 2741A440 | --- A570F393-B0F5-44A4-8550-61600597B409 | BootScriptHideDxe
+ Section             | DXE dependency        | 008E35F0 | 00000016 | 1C339288 | ---- DXE dependency section
+ Section             | GUID defined          | 008E3608 | 0000054E | 6A8A5ED3 | ---- EE4E5898-3914-4259-9D6E-DC7BD79403CF
+ Section             | PE32 image            |   N/A    | 00000B44 | 5D28B6FC | ----- PE32 image section
+ Section             | UI                    |   N/A    | 00000028 | 29D6AB91 | ----- UI section
+ Section             | Version               |   N/A    | 0000000E | 4C4F5494 | ----- Version section
+ File                | DXE driver            | 008E3B58 | 00001495 | BB40E5F2 | --- 4E82091E-32A1-4689-8A00-CDE41ED63CDD | SioDxeInit
+ Section             | DXE dependency        | 008E3B70 | 00000016 | 1C339288 | ---- DXE dependency section
+ Section             | GUID defined          | 008E3B88 | 00001465 | CE06A3DE | ---- EE4E5898-3914-4259-9D6E-DC7BD79403CF
+ Section             | PE32 image            |   N/A    | 00002784 | 6D94195B | ----- PE32 image section
+ Section             | UI                    |   N/A    | 0000001A | BCAD0029 | ----- UI section
+ Section             | Version               |   N/A    | 0000000E | 80E5540A | ----- Version section
+ File                | DXE driver            | 008E4FF0 | 00000509 | 2ABE203F | --- 00364A4C-6A0A-4F08-8FFD-0937F3DBB13E | IdeBusBoard
+ Section             | DXE dependency        | 008E5008 | 00000016 | 1C339288 | ---- DXE dependency section
+ Section             | GUID defined          | 008E5020 | 000004D9 | A30125FC | ---- EE4E5898-3914-4259-9D6E-DC7BD79403CF
+ Section             | PE32 image            |   N/A    | 00000AC4 | 33AD49A9 | ----- PE32 image section
+ Section             | UI                    |   N/A    | 0000001C | 674F1F4F | ----- UI section
+ Section             | Version               |   N/A    | 0000000E | 80E5540A | ----- Version section
+ File                | DXE driver            | 008E5500 | 00001140 | F1BD4AB3 | --- 4A3602BC-1A05-4C82-99B4-588CD2A32CD5 | LegacySredir
+ Section             | DXE dependency        | 008E5518 | 0000005E | 5CEA00AF | ---- DXE dependency section
+ Section             | GUID defined          | 008E5578 | 000010C8 | A918B7DD | ---- EE4E5898-3914-4259-9D6E-DC7BD79403CF
+ Section             | PE32 image            |   N/A    | 00002084 | 8403D034 | ----- PE32 image section
+ Section             | UI                    |   N/A    | 0000001E | 67A9E416 | ----- UI section
+ Section             | Version               |   N/A    | 0000000E | 80E5540A | ----- Version section
+ File                | DXE driver            | 008E6640 | 00000A6E | 552F2D93 | --- 76D5CF91-0C55-434E-97C2-D2825C82E610 | OA3
+ Section             | DXE dependency        | 008E6658 | 00000028 | 4B9867D2 | ---- DXE dependency section
+ Section             | GUID defined          | 008E6680 | 00000A2E | FC295C08 | ---- EE4E5898-3914-4259-9D6E-DC7BD79403CF
+ Section             | PE32 image            |   N/A    | 00001424 | 5DAEB421 | ----- PE32 image section
+ Section             | UI                    |   N/A    | 0000000C | 4EAFD217 | ----- UI section
+ Section             | Version               |   N/A    | 0000000E | 80E5540A | ----- Version section
+ File                | DXE driver            | 008E70B0 | 00003659 | 285CC391 | --- 80E66E0A-CCD1-43FA-A7B1-2D5EE0F13910 | PciRootBridge
+ Section             | DXE dependency        | 008E70C8 | 00000070 | C794B499 | ---- DXE dependency section
+ Section             | GUID defined          | 008E7138 | 000035D1 | 88F31EF4 | ---- EE4E5898-3914-4259-9D6E-DC7BD79403CF
+ Section             | PE32 image            |   N/A    | 000083A4 | 61BA2B3D | ----- PE32 image section
+ Section             | UI                    |   N/A    | 00000020 | D92E69A0 | ----- UI section
+ Section             | Version               |   N/A    | 0000000E | 80E5540A | ----- Version section
+ File                | DXE driver            | 008EA710 | 00000CEB | D073F932 | --- 502B04F3-71AB-47B4-BEAE-4736EA190AA4 | PciDxeInit
+ Section             | DXE dependency        | 008EA728 | 00000016 | 1C339288 | ---- DXE dependency section
+ Section             | GUID defined          | 008EA740 | 00000CBB | 76055C65 | ---- EE4E5898-3914-4259-9D6E-DC7BD79403CF
+ Section             | PE32 image            |   N/A    | 00001984 | 75A0E608 | ----- PE32 image section
+ Section             | UI                    |   N/A    | 0000001A | DCBCB1D2 | ----- UI section
+ Section             | Version               |   N/A    | 0000000E | 80E5540A | ----- Version section
+ File                | DXE driver            | 008EB400 | 000005F4 | 592B047C | --- 271B424E-A4CC-4E0E-90A2-7EA4841F12F3 | ExportHiiDb
+ Section             | DXE dependency        | 008EB418 | 00000016 | 1C339288 | ---- DXE dependency section
+ Section             | GUID defined          | 008EB430 | 000005C4 | 8FC63E44 | ---- EE4E5898-3914-4259-9D6E-DC7BD79403CF
+ Section             | PE32 image            |   N/A    | 00000C24 | 8A98D0A6 | ----- PE32 image section
+ Section             | UI                    |   N/A    | 0000001C | AE402444 | ----- UI section
+ Section             | Version               |   N/A    | 0000000E | 80E5540A | ----- Version section
+ File                | DXE driver            | 008EB9F8 | 000003B8 | 3095BF5C | --- A210F973-229D-4F4D-AA37-9895E6C9EABA | DpcDxe
+ Section             | DXE dependency        | 008EBA10 | 00000016 | 1C339288 | ---- DXE dependency section
+ Section             | GUID defined          | 008EBA28 | 00000388 | 73F22636 | ---- EE4E5898-3914-4259-9D6E-DC7BD79403CF
+ Section             | PE32 image            |   N/A    | 00000904 | 6C35B9FB | ----- PE32 image section
+ Section             | UI                    |   N/A    | 00000012 | 3B58DBF5 | ----- UI section
+ Section             | Version               |   N/A    | 0000000E | 80E5540A | ----- Version section
+ File                | DXE driver            | 008EBDB0 | 00000542 | AF81AC86 | --- 21891A9E-763E-4377-8841-8D5C90D88C51 | NetworkStackSetupScreen
+ Section             | DXE dependency        | 008EBDC8 | 00000016 | 1C339288 | ---- DXE dependency section
+ Section             | GUID defined          | 008EBDE0 | 00000512 | 538EDDCF | ---- EE4E5898-3914-4259-9D6E-DC7BD79403CF
+ Section             | PE32 image            |   N/A    | 00000B24 | 6F48750F | ----- PE32 image section
+ Section             | UI                    |   N/A    | 00000034 | 5852D175 | ----- UI section
+ Section             | Version               |   N/A    | 0000000E | 80E5540A | ----- Version section
+ File                | DXE driver            | 008EC2F8 | 00000884 | 2360F290 | --- 9F3A0016-AE55-4288-829D-D55FD3AAC347 | AmiBoardInfo2
+ Section             | DXE dependency        | 008EC310 | 00000016 | 1C339288 | ---- DXE dependency section
+ Section             | GUID defined          | 008EC328 | 00000854 | 7D2CC004 | ---- EE4E5898-3914-4259-9D6E-DC7BD79403CF
+ Section             | PE32 image            |   N/A    | 000010C4 | D669BE78 | ----- PE32 image section
+ Section             | UI                    |   N/A    | 00000020 | 00158C5A | ----- UI section
+ Section             | Version               |   N/A    | 0000000E | 80E5540A | ----- Version section
+ File                | DXE driver            | 008ECB80 | 00003775 | 56B0619C | --- 70E1A818-0BE1-4449-BFD4-9EF68C7F02A8 | ReFlash
+ Section             | DXE dependency        | 008ECB98 | 0000004C | B6177670 | ---- DXE dependency section
+ Section             | GUID defined          | 008ECBE4 | 00003711 | 33DB14DD | ---- EE4E5898-3914-4259-9D6E-DC7BD79403CF
+ Section             | PE32 image            |   N/A    | 00007584 | 8DF4E9B6 | ----- PE32 image section
+ Section             | UI                    |   N/A    | 00000014 | 7E66540B | ----- UI section
+ Section             | Version               |   N/A    | 0000000E | 80E5540A | ----- Version section
+ File                | DXE driver            | 008F02F8 | 00005E1A | A819BB1E | --- A062CF1F-8473-4AA3-8793-600BC4FFE9A8 | CsmDxe
+ Section             | DXE dependency        | 008F0310 | 00000082 | AD4D87C6 | ---- DXE dependency section
+ Section             | GUID defined          | 008F0394 | 00005D7E | 0EE3CA49 | ---- EE4E5898-3914-4259-9D6E-DC7BD79403CF
+ Section             | PE32 image            |   N/A    | 0000BDC4 | 3C42C5AB | ----- PE32 image section
+ Section             | UI                    |   N/A    | 00000012 | 37C29376 | ----- UI section
+ Section             | Version               |   N/A    | 0000000E | 80E5540A | ----- Version section
+ File                | DXE driver            | 008F6118 | 00000BF0 | 3FDEDD17 | --- 9529DD7B-9BA5-4FC3-B1E5-E085C9F98FCB | AmiCpuInfoProtocols
+ Section             | DXE dependency        | 008F6130 | 00000028 | 5DD142BE | ---- DXE dependency section
+ Section             | GUID defined          | 008F6158 | 00000BB0 | 31679B06 | ---- EE4E5898-3914-4259-9D6E-DC7BD79403CF
+ Section             | PE32 image            |   N/A    | 000014E4 | 66B2D00D | ----- PE32 image section
+ Section             | UI                    |   N/A    | 0000002C | 46F90329 | ----- UI section
+ Section             | Version               |   N/A    | 0000000E | 80E5540A | ----- Version section
+ File                | DXE driver            | 008F6D08 | 0000760F | 9ABE21C9 | --- 87AB821C-79B8-4EF6-A913-21D22063F55F | AcpiPlatform
+ Section             | DXE dependency        | 008F6D20 | 00000070 | 8CEF2A1B | ---- DXE dependency section
+ Section             | GUID defined          | 008F6D90 | 00007587 | 65CF95BE | ---- EE4E5898-3914-4259-9D6E-DC7BD79403CF
+ Section             | PE32 image            |   N/A    | 00016FA4 | 8D50A771 | ----- PE32 image section
+ Section             | UI                    |   N/A    | 0000001E | 696FE4FF | ----- UI section
+ Section             | Version               |   N/A    | 0000000E | 80E5540A | ----- Version section
+ File                | DXE driver            | 008FE318 | 000006BA | 65D601CF | --- 64A11188-5B86-4F59-A702-73365896E65E | AcpiVTD
+ Section             | DXE dependency        | 008FE330 | 00000028 | 80F1E4F9 | ---- DXE dependency section
+ Section             | GUID defined          | 008FE358 | 0000067A | 6FC8E69E | ---- EE4E5898-3914-4259-9D6E-DC7BD79403CF
+ Section             | PE32 image            |   N/A    | 00000D04 | 85A8F0AD | ----- PE32 image section
+ Section             | UI                    |   N/A    | 00000014 | 2B33B21D | ----- UI section
+ Section             | Version               |   N/A    | 0000000E | 80E5540A | ----- Version section
+ File                | DXE driver            | 008FE9D8 | 00000C9D | 9FF0EB22 | --- 76A7B4FC-C8D5-462D-A4D2-6E88338A772A | PlatformCpuPolicy
+ Section             | DXE dependency        | 008FE9F0 | 0000004C | C3AF6D7E | ---- DXE dependency section
+ Section             | GUID defined          | 008FEA3C | 00000C39 | F6E273D7 | ---- EE4E5898-3914-4259-9D6E-DC7BD79403CF
+ Section             | PE32 image            |   N/A    | 00001724 | 54BDC9F3 | ----- PE32 image section
+ Section             | UI                    |   N/A    | 00000028 | C887DA7C | ----- UI section
+ Section             | Version               |   N/A    | 0000000E | 80E5540A | ----- Version section
+ File                | DXE driver            | 008FF678 | 00000542 | 8294D678 | --- AA7B4695-00B4-4468-AD92-99370AC031C5 | LegacyRegion2
+ Section             | DXE dependency        | 008FF690 | 0000004C | 8B71E19A | ---- DXE dependency section
+ Section             | GUID defined          | 008FF6DC | 000004DE | 48ED0415 | ---- EE4E5898-3914-4259-9D6E-DC7BD79403CF
+ Section             | PE32 image            |   N/A    | 00000A24 | 14508149 | ----- PE32 image section
+ Section             | UI                    |   N/A    | 00000020 | 2B1D9FEF | ----- UI section
+ Section             | Version               |   N/A    | 0000000E | 80E5540A | ----- Version section
+ File                | DXE driver            | 008FFBC0 | 00000835 | EC6CF281 | --- E2441B64-7EF4-41FE-B3A3-8CAA7F8D3017 | PciPlatform
+ Section             | DXE dependency        | 008FFBD8 | 00000028 | E638EDE3 | ---- DXE dependency section
+ Section             | GUID defined          | 008FFC00 | 000007F5 | F3EB5823 | ---- EE4E5898-3914-4259-9D6E-DC7BD79403CF
+ Section             | PE32 image            |   N/A    | 00000FA4 | 9CDB93AB | ----- PE32 image section
+ Section             | UI                    |   N/A    | 0000001C | 059720CC | ----- UI section
+ Section             | Version               |   N/A    | 0000000E | 80E5540A | ----- Version section
+ File                | DXE driver            | 009003F8 | 00001E58 | A4869DD5 | --- 2E6A521C-F697-402D-9774-98B2B7E140F3 | PlatformType
+ Section             | DXE dependency        | 00900410 | 00000016 | 1C339288 | ---- DXE dependency section
+ Section             | GUID defined          | 00900428 | 00001E28 | A5921D81 | ---- EE4E5898-3914-4259-9D6E-DC7BD79403CF
+ Section             | PE32 image            |   N/A    | 000040A4 | C9469BED | ----- PE32 image section
+ Section             | UI                    |   N/A    | 0000001E | AEE05018 | ----- UI section
+ Section             | Version               |   N/A    | 0000000E | 80E5540A | ----- Version section
+ File                | DXE driver            | 00902250 | 00001524 | 25B845E5 | --- 62DC08AC-A651-4EE9-AF81-EAA9261E9780 | S3NvramSave
+ Section             | DXE dependency        | 00902268 | 0000004C | 80198C68 | ---- DXE dependency section
+ Section             | GUID defined          | 009022B4 | 000014C0 | 5AC22277 | ---- EE4E5898-3914-4259-9D6E-DC7BD79403CF
+ Section             | PE32 image            |   N/A    | 00004904 | 754AACCE | ----- PE32 image section
+ Section             | UI                    |   N/A    | 0000001C | 04D33CA0 | ----- UI section
+ Section             | Version               |   N/A    | 0000000E | 80E5540A | ----- Version section
+ File                | DXE driver            | 00903778 | 00000363 | AFE42534 | --- 0F99E33C-CA0C-4AA2-887D-B57EC9050278 | SaveMemoryConfig
+ Section             | DXE dependency        | 00903790 | 0000003A | 1839A0BC | ---- DXE dependency section
+ Section             | GUID defined          | 009037CC | 0000030F | 85E0BA81 | ---- EE4E5898-3914-4259-9D6E-DC7BD79403CF
+ Section             | PE32 image            |   N/A    | 00000604 | E23F8DF8 | ----- PE32 image section
+ Section             | UI                    |   N/A    | 00000026 | F1FF8B89 | ----- UI section
+ Section             | Version               |   N/A    | 0000000E | 80E5540A | ----- Version section
+ File                | DXE driver            | 00903AE0 | 0000057A | 69814E0B | --- 7F8D35BD-0CE3-4654-B5D3-73FC4B38AABF | PlatformEarlyDxe
+ Section             | DXE dependency        | 00903AF8 | 00000028 | E638EDE3 | ---- DXE dependency section
+ Section             | GUID defined          | 00903B20 | 0000053A | 6C7040A9 | ---- EE4E5898-3914-4259-9D6E-DC7BD79403CF
+ Section             | PE32 image            |   N/A    | 00000984 | 4DE611F6 | ----- PE32 image section
+ Section             | UI                    |   N/A    | 00000026 | E63D9099 | ----- UI section
+ Section             | Version               |   N/A    | 0000000E | 80E5540A | ----- Version section
+ File                | DXE driver            | 00904060 | 000019ED | 3A0886A3 | --- 6A3DEF38-0A45-4107-A74E-ABF2B8EAED86 | MemorySubClass
+ Section             | DXE dependency        | 00904078 | 00000082 | DD39B911 | ---- DXE dependency section
+ Section             | Raw                   | 009040FC | 0000001C | 84016C85 | ---- Raw section
+ Section             | GUID defined          | 00904118 | 00001935 | E8283790 | ---- EE4E5898-3914-4259-9D6E-DC7BD79403CF
+ Section             | PE32 image            |   N/A    | 000030E4 | 60B241A1 | ----- PE32 image section
+ Section             | UI                    |   N/A    | 00000022 | E12E9553 | ----- UI section
+ Section             | Version               |   N/A    | 0000000E | 80E5540A | ----- Version section
+ File                | DXE driver            | 00905A50 | 00001008 | 099649FB | --- 24A44CAF-0BF2-4514-90C4-C794B3E778F5 | MeDxePolicyInit
+ Section             | DXE dependency        | 00905A68 | 0000004C | 30D82E50 | ---- DXE dependency section
+ Section             | GUID defined          | 00905AB4 | 00000FA4 | 97085F5F | ---- EE4E5898-3914-4259-9D6E-DC7BD79403CF
+ Section             | PE32 image            |   N/A    | 000024C4 | FF8CF55C | ----- PE32 image section
+ Section             | UI                    |   N/A    | 00000024 | B8D55962 | ----- UI section
+ Section             | Version               |   N/A    | 0000000E | 80E5540A | ----- Version section
+ File                | DXE driver            | 00906A58 | 00000F4C | DD89ECB1 | --- 33C6406D-2F6B-41B5-8705-52BAFB633C09 | AlertStandardFormatDxe
+ Section             | DXE dependency        | 00906A70 | 0000005E | 232BEFD2 | ---- DXE dependency section
+ Section             | GUID defined          | 00906AD0 | 00000ED4 | 6B3197BD | ---- EE4E5898-3914-4259-9D6E-DC7BD79403CF
+ Section             | PE32 image            |   N/A    | 00001F84 | C69DB526 | ----- PE32 image section
+ Section             | UI                    |   N/A    | 00000032 | A1CA4337 | ----- UI section
+ Section             | Version               |   N/A    | 0000000E | 80E5540A | ----- Version section
+ File                | DXE driver            | 009079A8 | 000005D5 | 26C0BC46 | --- D739F969-FB2D-4BC2-AFE7-081327D3FEDE | ActiveManagement
+ Section             | DXE dependency        | 009079C0 | 0000004C | 7073C1AE | ---- DXE dependency section
+ Section             | GUID defined          | 00907A0C | 00000571 | A2FF0A86 | ---- EE4E5898-3914-4259-9D6E-DC7BD79403CF
+ Section             | PE32 image            |   N/A    | 00000D04 | FDEBB522 | ----- PE32 image section
+ Section             | UI                    |   N/A    | 00000026 | 662FFABE | ----- UI section
+ Section             | Version               |   N/A    | 0000000E | 80E5540A | ----- Version section
+ File                | DXE driver            | 00907F80 | 00000792 | 7CBBCC28 | --- 5820EEB4-C135-4854-9D2A-AA9EFC4475E9 | MeFwDowngrade
+ Section             | DXE dependency        | 00907F98 | 0000003A | 88CBAA55 | ---- DXE dependency section
+ Section             | GUID defined          | 00907FD4 | 0000073E | E5A2D867 | ---- EE4E5898-3914-4259-9D6E-DC7BD79403CF
+ Section             | PE32 image            |   N/A    | 00000FE4 | 7B91D891 | ----- PE32 image section
+ Section             | UI                    |   N/A    | 00000020 | 4AE11EBD | ----- UI section
+ Section             | Version               |   N/A    | 0000000E | 80E5540A | ----- Version section
+ File                | DXE driver            | 00908718 | 0000079A | 89AA8E4A | --- 14257B56-BDA2-4FAF-8E4F-C885DF75583C | IccPlatform
+ Section             | DXE dependency        | 00908730 | 00000070 | B87E192E | ---- DXE dependency section
+ Section             | GUID defined          | 009087A0 | 00000712 | 5196B302 | ---- EE4E5898-3914-4259-9D6E-DC7BD79403CF
+ Section             | PE32 image            |   N/A    | 00000D64 | 29A15AAF | ----- PE32 image section
+ Section             | UI                    |   N/A    | 0000001C | 7EC1A656 | ----- UI section
+ Section             | Version               |   N/A    | 0000000E | 80E5540A | ----- Version section
+ File                | DXE driver            | 00908EB8 | 00002CC2 | 85BB9D5D | --- 5BBA83E5-F027-4CA7-BFD0-16358CC9E123 | IccOverClocking
+ Section             | DXE dependency        | 00908ED0 | 00000028 | FC23C135 | ---- DXE dependency section
+ Section             | GUID defined          | 00908EF8 | 00002C82 | 43FF8849 | ---- EE4E5898-3914-4259-9D6E-DC7BD79403CF
+ Section             | PE32 image            |   N/A    | 0000AB44 | 124C158D | ----- PE32 image section
+ Section             | UI                    |   N/A    | 00000024 | 9792DA78 | ----- UI section
+ Section             | Version               |   N/A    | 0000000E | 80E5540A | ----- Version section
+ File                | DXE driver            | 0090BB80 | 0000052B | 488DE9EB | --- 28D46803-7646-4DFE-90ED-8575584ED6E6 | AmtDxePolicyInit
+ Section             | DXE dependency        | 0090BB98 | 0000005E | 9D86D664 | ---- DXE dependency section
+ Section             | GUID defined          | 0090BBF8 | 000004B3 | 5F7226AB | ---- EE4E5898-3914-4259-9D6E-DC7BD79403CF
+ Section             | PE32 image            |   N/A    | 00000904 | 19FEE32C | ----- PE32 image section
+ Section             | UI                    |   N/A    | 00000026 | B894EFF1 | ----- UI section
+ Section             | Version               |   N/A    | 0000000E | 80E5540A | ----- Version section
+ File                | DXE driver            | 0090C0B0 | 00000613 | 227C54BB | --- DF5CD25A-8E55-46BA-8CDA-BC7DB7BF9C64 | MdesStatusCodeDxe
+ Section             | DXE dependency        | 0090C0C8 | 0000003A | 88CBAA55 | ---- DXE dependency section
+ Section             | GUID defined          | 0090C104 | 000005BF | DB685C4D | ---- EE4E5898-3914-4259-9D6E-DC7BD79403CF
+ Section             | PE32 image            |   N/A    | 00000A64 | F65641D2 | ----- PE32 image section
+ Section             | UI                    |   N/A    | 00000028 | 9FB402BE | ----- UI section
+ Section             | Version               |   N/A    | 0000000E | 80E5540A | ----- Version section
+ File                | DXE driver            | 0090C6C8 | 00000238 | 15F70CB3 | --- 39C7942C-C272-4912-9FE4-57F695CF5442 | AmtBoot
+ Section             | DXE dependency        | 0090C6E0 | 0000003A | 2D81FCE6 | ---- DXE dependency section
+ Section             | GUID defined          | 0090C71C | 000001E4 | 07F0A308 | ---- EE4E5898-3914-4259-9D6E-DC7BD79403CF
+ Section             | PE32 image            |   N/A    | 00000484 | FBD98515 | ----- PE32 image section
+ Section             | UI                    |   N/A    | 00000014 | 5007635C | ----- UI section
+ Section             | Version               |   N/A    | 0000000E | 80E5540A | ----- Version section
+ File                | DXE driver            | 0090C900 | 00001CEE | AB8C80E1 | --- 290EA249-6E88-423C-B0DA-75CDDE7920CC | AmtPetAlert
+ Section             | DXE dependency        | 0090C918 | 0000004C | DB312EDF | ---- DXE dependency section
+ Section             | GUID defined          | 0090C964 | 00001C8A | 5E3F285E | ---- EE4E5898-3914-4259-9D6E-DC7BD79403CF
+ Section             | PE32 image            |   N/A    | 00003984 | C8979389 | ----- PE32 image section
+ Section             | UI                    |   N/A    | 0000001C | 7EEF6201 | ----- UI section
+ Section             | Version               |   N/A    | 0000000E | 80E5540A | ----- Version section
+ File                | DXE driver            | 0090E5F0 | 0000020C | 1307509C | --- 773CB08B-511A-4BD5-85AD-41D4F4B64A52 | AmtSetup
+ Section             | DXE dependency        | 0090E608 | 0000004C | 910B8411 | ---- DXE dependency section
+ Section             | GUID defined          | 0090E654 | 000001A8 | 5A5EFC27 | ---- EE4E5898-3914-4259-9D6E-DC7BD79403CF
+ Section             | PE32 image            |   N/A    | 00000404 | 89ADC683 | ----- PE32 image section
+ Section             | UI                    |   N/A    | 00000016 | AC11C6DC | ----- UI section
+ Section             | Version               |   N/A    | 0000000E | 80E5540A | ----- Version section
+ File                | DXE driver            | 0090E800 | 0000331F | 4862A1B4 | --- D77C900D-A1C7-41C5-B989-0C3D37FCA432 | AmtWrapperDxe
+ Section             | DXE dependency        | 0090E818 | 00000070 | 4ADF4817 | ---- DXE dependency section
+ Section             | Raw                   | 0090E888 | 0000001C | C568AB0B | ---- Raw section
+ Section             | GUID defined          | 0090E8A4 | 0000327B | 7E8CAFED | ---- EE4E5898-3914-4259-9D6E-DC7BD79403CF
+ Section             | PE32 image            |   N/A    | 00006944 | D408E0B4 | ----- PE32 image section
+ Section             | UI                    |   N/A    | 00000020 | DAF425B0 | ----- UI section
+ Section             | Version               |   N/A    | 0000000E | 80E5540A | ----- Version section
+ File                | DXE driver            | 00911B20 | 0000038C | B6F79A2C | --- E72527CF-505B-4B50-99CD-A32467FA4AA4 | AsfTable
+ Section             | DXE dependency        | 00911B38 | 00000016 | 1C339288 | ---- DXE dependency section
+ Section             | GUID defined          | 00911B50 | 0000035C | 142F319B | ---- EE4E5898-3914-4259-9D6E-DC7BD79403CF
+ Section             | PE32 image            |   N/A    | 000006E4 | 0E3E5054 | ----- PE32 image section
+ Section             | UI                    |   N/A    | 00000016 | 69D1738F | ----- UI section
+ Section             | Version               |   N/A    | 0000000E | 80E5540A | ----- Version section
+ File                | DXE driver            | 00911EB0 | 00000792 | CE24A109 | --- E764500B-E398-4AB7-BBBC-99A8E683681F | MeSmbios
+ Section             | DXE dependency        | 00911EC8 | 0000004C | 61AB56BC | ---- DXE dependency section
+ Section             | GUID defined          | 00911F14 | 0000072E | 70C7F3EC | ---- EE4E5898-3914-4259-9D6E-DC7BD79403CF
+ Section             | PE32 image            |   N/A    | 00000D84 | 16C688A7 | ----- PE32 image section
+ Section             | UI                    |   N/A    | 00000016 | 23D0A60B | ----- UI section
+ Section             | Version               |   N/A    | 0000000E | 80E5540A | ----- Version section
+ File                | DXE driver            | 00912648 | 0000045C | 6DC06BF5 | --- 1A481E8E-342F-40AA-AF31-F4FB7C99D428 | AmtInt16
+ Section             | DXE dependency        | 00912660 | 0000005E | A7393FD9 | ---- DXE dependency section
+ Section             | GUID defined          | 009126C0 | 000003E4 | FD430DA7 | ---- EE4E5898-3914-4259-9D6E-DC7BD79403CF
+ Section             | PE32 image            |   N/A    | 000007A4 | D66A9940 | ----- PE32 image section
+ Section             | UI                    |   N/A    | 00000016 | 9868772D | ----- UI section
+ Section             | Version               |   N/A    | 0000000E | 80E5540A | ----- Version section
+ File                | DXE driver            | 00912AA8 | 00000806 | 64C25C49 | --- 5507247A-846B-4F22-B55F-72B4049435EF | AMTLockKBD
+ Section             | DXE dependency        | 00912AC0 | 00000028 | E03B8B74 | ---- DXE dependency section
+ Section             | GUID defined          | 00912AE8 | 000007C6 | A992696A | ---- EE4E5898-3914-4259-9D6E-DC7BD79403CF
+ Section             | PE32 image            |   N/A    | 00001024 | 9E2BB50C | ----- PE32 image section
+ Section             | UI                    |   N/A    | 0000001A | 1906B174 | ----- UI section
+ Section             | Version               |   N/A    | 0000000E | 80E5540A | ----- Version section
+ File                | DXE driver            | 009132B0 | 00001BDD | 7F4176AB | --- 55E76644-78A5-4A82-A900-7126A5798892 | HeciInitDxe
+ Section             | DXE dependency        | 009132C8 | 00000028 | E638EDE3 | ---- DXE dependency section
+ Section             | GUID defined          | 009132F0 | 00001B9D | E0A45116 | ---- EE4E5898-3914-4259-9D6E-DC7BD79403CF
+ Section             | PE32 image            |   N/A    | 00003D04 | 6F8A1706 | ----- PE32 image section
+ Section             | UI                    |   N/A    | 0000001C | 4CDEBFE7 | ----- UI section
+ Section             | Version               |   N/A    | 0000000E | 80E5540A | ----- Version section
+ File                | DXE driver            | 00914E90 | 0000064E | CEC8E933 | --- 7ADBAD98-7FE1-4774-9260-747327435E6D | AslInformation
+ Section             | DXE dependency        | 00914EA8 | 0000005E | 1AA30190 | ---- DXE dependency section
+ Section             | GUID defined          | 00914F08 | 000005D6 | 76278458 | ---- EE4E5898-3914-4259-9D6E-DC7BD79403CF
+ Section             | PE32 image            |   N/A    | 00000A84 | A4C5AFAA | ----- PE32 image section
+ Section             | UI                    |   N/A    | 00000022 | 4E02F5D9 | ----- UI section
+ Section             | Version               |   N/A    | 0000000E | 80E5540A | ----- Version section
+ File                | DXE driver            | 009154E0 | 00000BB2 | 5846E722 | --- E8F6A75C-3CDA-4B00-9837-8CA2A1F34EAC | SpsDxe
+ Section             | DXE dependency        | 009154F8 | 00000070 | A7298496 | ---- DXE dependency section
+ Section             | GUID defined          | 00915568 | 00000B2A | 51C644D3 | ---- EE4E5898-3914-4259-9D6E-DC7BD79403CF
+ Section             | PE32 image            |   N/A    | 00001564 | E5CE7BF9 | ----- PE32 image section
+ Section             | UI                    |   N/A    | 00000012 | 1F89CCB1 | ----- UI section
+ Section             | Version               |   N/A    | 0000000E | 80E5540A | ----- Version section
+ File                | DXE driver            | 00916098 | 00000961 | 218BE900 | --- AE587172-CC15-48E1-8BE1-29DDF05C6A1E | OemVtdRmrr
+ Section             | DXE dependency        | 009160B0 | 00000016 | 1C339288 | ---- DXE dependency section
+ Section             | GUID defined          | 009160C8 | 00000931 | C0D50ABD | ---- EE4E5898-3914-4259-9D6E-DC7BD79403CF
+ Section             | PE32 image            |   N/A    | 000014A4 | 4F2C91FA | ----- PE32 image section
+ Section             | UI                    |   N/A    | 0000001A | EB36BFC7 | ----- UI section
+ Section             | Version               |   N/A    | 0000000E | 80E5540A | ----- Version section
+ File                | DXE driver            | 00916A00 | 000016F4 | 0AE6ADEB | --- B7EE4835-84CE-4B15-BF52-2D11574CE470 | HardwareSignatureEntry
+ Section             | DXE dependency        | 00916A18 | 00000028 | 2E4ABA91 | ---- DXE dependency section
+ Section             | GUID defined          | 00916A40 | 000016B4 | B7F554AE | ---- EE4E5898-3914-4259-9D6E-DC7BD79403CF
+ Section             | PE32 image            |   N/A    | 000029E4 | E5F66115 | ----- PE32 image section
+ Section             | UI                    |   N/A    | 00000032 | E74C3E20 | ----- UI section
+ Section             | Version               |   N/A    | 0000000E | 80E5540A | ----- Version section
+ File                | DXE driver            | 009180F8 | 00001848 | B45FF648 | --- A9B700CF-019E-4D8B-A3A7-88E1EA01699E | HddSecurity
+ Section             | DXE dependency        | 00918110 | 00000028 | F7959095 | ---- DXE dependency section
+ Section             | GUID defined          | 00918138 | 00001808 | 32B92BAE | ---- EE4E5898-3914-4259-9D6E-DC7BD79403CF
+ Section             | PE32 image            |   N/A    | 00002EA4 | BE21A1C2 | ----- PE32 image section
+ Section             | UI                    |   N/A    | 0000001C | D7470B1C | ----- UI section
+ Section             | Version               |   N/A    | 0000000E | 80E5540A | ----- Version section
+ File                | DXE driver            | 00919940 | 00000786 | E224E419 | --- 81A4F912-E72F-44ED-8931-16A9FE9650E0 | KbcEmulDxe
+ Section             | DXE dependency        | 00919958 | 0000003A | 52D0F472 | ---- DXE dependency section
+ Section             | GUID defined          | 00919994 | 00000732 | 01588A48 | ---- EE4E5898-3914-4259-9D6E-DC7BD79403CF
+ Section             | PE32 image            |   N/A    | 00000EA4 | E808E2F7 | ----- PE32 image section
+ Section             | UI                    |   N/A    | 0000001A | 231EF7B8 | ----- UI section
+ Section             | Version               |   N/A    | 0000000E | 80E5540A | ----- Version section
+ File                | DXE driver            | 0091A0C8 | 0000042A | 3489AD0A | --- C9A6DE36-FDFF-4FAF-8343-85D9E3470F43 | NvmeInt13
+ Section             | DXE dependency        | 0091A0E0 | 0000003A | 65A34935 | ---- DXE dependency section
+ Section             | GUID defined          | 0091A11C | 000003D6 | 16FFD47B | ---- EE4E5898-3914-4259-9D6E-DC7BD79403CF
+ Section             | PE32 image            |   N/A    | 00000704 | 5DFB27DE | ----- PE32 image section
+ Section             | UI                    |   N/A    | 00000018 | 7C4754C3 | ----- UI section
+ Section             | Version               |   N/A    | 0000000E | 80E5540A | ----- Version section
+ File                | DXE driver            | 0091A4F8 | 00002284 | 4E4FCF28 | --- 668706B2-BCFC-4AD4-A185-75E79F3FE169 | NvmeDynamicSetup
+ Section             | DXE dependency        | 0091A510 | 0000004C | 8A01E52C | ---- DXE dependency section
+ Section             | GUID defined          | 0091A55C | 00002220 | BE8B7B08 | ---- EE4E5898-3914-4259-9D6E-DC7BD79403CF
+ Section             | PE32 image            |   N/A    | 00004504 | 50E7FF26 | ----- PE32 image section
+ Section             | UI                    |   N/A    | 00000026 | FF9A6656 | ----- UI section
+ Section             | Version               |   N/A    | 0000000E | 80E5540A | ----- Version section
+ File                | DXE driver            | 0091C780 | 00002115 | 913474D1 | --- A11585B7-8FA2-4F1C-AA6F-DD6309469613 | MEFwUpdLcl
+ Section             | DXE dependency        | 0091C798 | 0000003A | 8A0CE64A | ---- DXE dependency section
+ Section             | GUID defined          | 0091C7D4 | 000020C1 | FE9D00D4 | ---- EE4E5898-3914-4259-9D6E-DC7BD79403CF
+ Section             | PE32 image            |   N/A    | 00005544 | 22533093 | ----- PE32 image section
+ Section             | UI                    |   N/A    | 0000001A | B15429F6 | ----- UI section
+ Section             | Version               |   N/A    | 0000000E | 80E5540A | ----- Version section
+ File                | DXE driver            | 0091E898 | 00000915 | 779C337C | --- 59AF16B0-661D-4865-A381-38DE68385D8D | OpalSecurity
+ Section             | DXE dependency        | 0091E8B0 | 00000016 | 1C339288 | ---- DXE dependency section
+ Section             | GUID defined          | 0091E8C8 | 000008E5 | 4FDF9297 | ---- EE4E5898-3914-4259-9D6E-DC7BD79403CF
+ Section             | PE32 image            |   N/A    | 00001224 | 85D8995A | ----- PE32 image section
+ Section             | UI                    |   N/A    | 0000001E | 1D866CC7 | ----- UI section
+ Section             | Version               |   N/A    | 0000000E | 80E5540A | ----- Version section
+ File                | DXE driver            | 0091F1B0 | 00000DA1 | A40867FC | --- 8F3F1DE2-2FE4-4D5C-A8EC-49E8CCA17EBC | RsdpPlus
+ Section             | DXE dependency        | 0091F1C8 | 00000016 | 1C339288 | ---- DXE dependency section
+ Section             | GUID defined          | 0091F1E0 | 00000D71 | ED7AE2A9 | ---- EE4E5898-3914-4259-9D6E-DC7BD79403CF
+ Section             | PE32 image            |   N/A    | 00001D24 | E5EEDE10 | ----- PE32 image section
+ Section             | UI                    |   N/A    | 00000016 | 94BD76FB | ----- UI section
+ Section             | Version               |   N/A    | 0000000E | 80E5540A | ----- Version section
+ File                | DXE driver            | 0091FF58 | 0000C00B | 799179AA | --- 32D4B2DD-1DB3-4AF9-91B0-FBAE6E6EA259 | RtkUndiDxe
+ Section             | GUID defined          | 0091FF70 | 0000BFF3 | 40761BF8 | ---- EE4E5898-3914-4259-9D6E-DC7BD79403CF
+ Section             | PE32 image            |   N/A    | 0001D33C | 771F98B8 | ----- PE32 image section
+ Section             | UI                    |   N/A    | 0000001A | BCE41657 | ----- UI section
+ Section             | Version               |   N/A    | 0000000E | 80E5540A | ----- Version section
+ File                | DXE driver            | 0092BF68 | 00002FA2 | 2A32B0EF | --- B13EDD38-684C-41ED-A305-D7B7E32497DF | Smbios
+ Section             | DXE dependency        | 0092BF80 | 0000003A | 11F22366 | ---- DXE dependency section
+ Section             | GUID defined          | 0092BFBC | 00002F4E | FD86F532 | ---- EE4E5898-3914-4259-9D6E-DC7BD79403CF
+ Section             | PE32 image            |   N/A    | 000074A4 | DB2FE635 | ----- PE32 image section
+ Section             | UI                    |   N/A    | 00000012 | 4C808792 | ----- UI section
+ Section             | Version               |   N/A    | 0000000E | 80E5540A | ----- Version section
+ File                | DXE driver            | 0092EF10 | 00000894 | A8BF5F3A | --- CEF68C66-06AB-4FB3-A3ED-5FFA885B5725 | SmbiosBoard
+ Section             | DXE dependency        | 0092EF28 | 0000003A | 13093428 | ---- DXE dependency section
+ Section             | GUID defined          | 0092EF64 | 00000840 | 13E2DED1 | ---- EE4E5898-3914-4259-9D6E-DC7BD79403CF
+ Section             | PE32 image            |   N/A    | 00001184 | C88600C9 | ----- PE32 image section
+ Section             | UI                    |   N/A    | 0000001C | EE383B7C | ----- UI section
+ Section             | Version               |   N/A    | 0000000E | 80E5540A | ----- Version section
+ File                | DXE driver            | 0092F7A8 | 000006E2 | 1A26D53F | --- DED7956D-7E20-4F20-91A1-190439B04D5B | SmbiosGetFlashData
+ Section             | DXE dependency        | 0092F7C0 | 00000028 | 844BF8AE | ---- DXE dependency section
+ Section             | GUID defined          | 0092F7E8 | 000006A2 | F74FE226 | ---- EE4E5898-3914-4259-9D6E-DC7BD79403CF
+ Section             | PE32 image            |   N/A    | 00000D44 | 3B0DEA13 | ----- PE32 image section
+ Section             | UI                    |   N/A    | 0000002A | E3DDE71E | ----- UI section
+ Section             | Version               |   N/A    | 0000000E | 80E5540A | ----- Version section
+ File                | DXE driver            | 0092FE90 | 0000061B | 2A7CF336 | --- 50F6096D-7C98-4C78-9A1D-C5A1833B6A88 | AmiTcgNvflagSample
+ Section             | DXE dependency        | 0092FEA8 | 00000028 | 7AC028D1 | ---- DXE dependency section
+ Section             | GUID defined          | 0092FED0 | 000005DB | 4CB01057 | ---- EE4E5898-3914-4259-9D6E-DC7BD79403CF
+ Section             | PE32 image            |   N/A    | 000010E4 | 91A2522B | ----- PE32 image section
+ Section             | UI                    |   N/A    | 0000002A | 587E7EB5 | ----- UI section
+ Section             | Version               |   N/A    | 0000000E | 80E5540A | ----- Version section
+ File                | DXE driver            | 009304B0 | 00003B8F | E4DE13EE | --- A29A63E3-E4E7-495F-8A6A-07738300CBB3 | AmiTcgPlatformDxe
+ Section             | DXE dependency        | 009304C8 | 0000005E | C72F86D1 | ---- DXE dependency section
+ Section             | GUID defined          | 00930528 | 00003B17 | 498146D0 | ---- EE4E5898-3914-4259-9D6E-DC7BD79403CF
+ Section             | PE32 image            |   N/A    | 00008AE4 | 7CB79B42 | ----- PE32 image section
+ Section             | UI                    |   N/A    | 00000028 | 7D9962C8 | ----- UI section
+ Section             | Version               |   N/A    | 0000000E | 80E5540A | ----- Version section
+ File                | DXE driver            | 00934040 | 000006F5 | 81C4C8C0 | --- 2688B232-9C02-4C12-BE1F-857C0FF2AAE3 | TcgDxeplatform
+ Section             | DXE dependency        | 00934058 | 0000003A | 1A9D6BF6 | ---- DXE dependency section
+ Section             | GUID defined          | 00934094 | 000006A1 | D5331E75 | ---- EE4E5898-3914-4259-9D6E-DC7BD79403CF
+ Section             | PE32 image            |   N/A    | 00000A24 | A136E559 | ----- PE32 image section
+ Section             | UI                    |   N/A    | 00000022 | E953F0D7 | ----- UI section
+ Section             | Version               |   N/A    | 0000000E | 80E5540A | ----- Version section
+ File                | DXE driver            | 00934738 | 000009BB | 9250B2E0 | --- 858EBE6F-360F-415B-B7DC-463AAEB03412 | TcgLegacy
+ Section             | DXE dependency        | 00934750 | 0000003A | 997541CA | ---- DXE dependency section
+ Section             | GUID defined          | 0093478C | 00000967 | 75E4D1EA | ---- EE4E5898-3914-4259-9D6E-DC7BD79403CF
+ Section             | PE32 image            |   N/A    | 000010C4 | F1B1E2B6 | ----- PE32 image section
+ Section             | UI                    |   N/A    | 00000018 | F6D6CCCA | ----- UI section
+ Section             | Version               |   N/A    | 0000000E | 80E5540A | ----- Version section
+ File                | DXE driver            | 009350F8 | 000035DD | 8184C953 | --- 0718AD81-F26A-4850-A6EC-F268E309D707 | Tpm20PlatformDxe
+ Section             | DXE dependency        | 00935110 | 0000005E | EBF74EB2 | ---- DXE dependency section
+ Section             | GUID defined          | 00935170 | 00003565 | 5EAA7973 | ---- EE4E5898-3914-4259-9D6E-DC7BD79403CF
+ Section             | PE32 image            |   N/A    | 00008C84 | F173BE39 | ----- PE32 image section
+ Section             | UI                    |   N/A    | 00000026 | A322D64C | ----- UI section
+ Section             | Version               |   N/A    | 0000000E | 80E5540A | ----- Version section
+ File                | DXE driver            | 009386D8 | 00000888 | 7D6F44E5 | --- 4C8BDF60-2085-4577-8A46-96CB180967BC | Tpm20Acpi
+ Section             | DXE dependency        | 009386F0 | 0000003A | D9093F42 | ---- DXE dependency section
+ Section             | GUID defined          | 0093872C | 00000834 | 79BCA13A | ---- EE4E5898-3914-4259-9D6E-DC7BD79403CF
+ Section             | PE32 image            |   N/A    | 00000F84 | 2AAD615C | ----- PE32 image section
+ Section             | UI                    |   N/A    | 00000018 | 96516F05 | ----- UI section
+ Section             | Version               |   N/A    | 0000000E | 80E5540A | ----- Version section
+ File                | DXE driver            | 00938F60 | 00006354 | D9E4766A | --- 580DD900-385D-11D7-883A-00500473D4EB | Uhcd
+ Section             | DXE dependency        | 00938F78 | 00000016 | 1C339288 | ---- DXE dependency section
+ Section             | GUID defined          | 00938F90 | 00006324 | 821C2B67 | ---- EE4E5898-3914-4259-9D6E-DC7BD79403CF
+ Section             | PE32 image            |   N/A    | 0000DB24 | 2DB31FFA | ----- PE32 image section
+ Section             | UI                    |   N/A    | 0000000E | A396AF6C | ----- UI section
+ Section             | Version               |   N/A    | 0000000E | 80E5540A | ----- Version section
+ File                | DXE driver            | 0093F2B8 | 0000D427 | 58EBE5AA | --- 171F43DC-C4D9-47A6-9641-65DDCDD5AA30 | UsbRtDxe
+ Section             | DXE dependency        | 0093F2D0 | 00000028 | 925EF2B2 | ---- DXE dependency section
+ Section             | GUID defined          | 0093F2F8 | 0000D3E7 | CF882FBE | ---- EE4E5898-3914-4259-9D6E-DC7BD79403CF
+ Section             | PE32 image            |   N/A    | 00019E84 | 5E921154 | ----- PE32 image section
+ Section             | UI                    |   N/A    | 00000016 | DC92B39A | ----- UI section
+ Section             | Version               |   N/A    | 0000000E | 80E5540A | ----- Version section
+ File                | DXE driver            | 0094C6E0 | 00000CDE | C4E9E048 | --- 4C006CD9-19BA-4617-8483-609194A1ACFC | UsbInt13
+ Section             | DXE dependency        | 0094C6F8 | 0000003A | 91C2C00F | ---- DXE dependency section
+ Section             | GUID defined          | 0094C734 | 00000C8A | 206677E5 | ---- EE4E5898-3914-4259-9D6E-DC7BD79403CF
+ Section             | PE32 image            |   N/A    | 00001924 | FBC37A68 | ----- PE32 image section
+ Section             | UI                    |   N/A    | 00000016 | D268B3EE | ----- UI section
+ Section             | Version               |   N/A    | 0000000E | 80E5540A | ----- Version section
+ File                | DXE driver            | 0094D3C0 | 00001DE8 | A605F617 | --- B7D19491-E55A-470D-8508-85A5DFA41974 | SBDXE
+ Section             | DXE dependency        | 0094D3D8 | 0000003A | F3CF6C0C | ---- DXE dependency section
+ Section             | GUID defined          | 0094D414 | 00001D94 | 5E9D0830 | ---- EE4E5898-3914-4259-9D6E-DC7BD79403CF
+ Section             | PE32 image            |   N/A    | 00003FE4 | 35528E5D | ----- PE32 image section
+ Section             | UI                    |   N/A    | 00000010 | 93DED1E1 | ----- UI section
+ Section             | Version               |   N/A    | 0000000E | 80E5540A | ----- Version section
+ File                | DXE driver            | 0094F1A8 | 0000091C | 18A225EE | --- 20C19C9C-2C8E-476F-9E1F-F183840ABE25 | NBDXE
+ Section             | DXE dependency        | 0094F1C0 | 0000003A | F3CF6C0C | ---- DXE dependency section
+ Section             | GUID defined          | 0094F1FC | 000008C8 | 3C7F3423 | ---- EE4E5898-3914-4259-9D6E-DC7BD79403CF
+ Section             | PE32 image            |   N/A    | 00001264 | E03C254B | ----- PE32 image section
+ Section             | UI                    |   N/A    | 00000010 | 01693DF3 | ----- UI section
+ Section             | Version               |   N/A    | 0000000E | 80E5540A | ----- Version section
+ File                | DXE driver            | 0094FAC8 | 000016EF | A85DEF2F | --- CDC1C80D-E6D3-4A42-9229-75F3BEFCF109 | PciOutOfResourceSetupPage
+ Section             | DXE dependency        | 0094FAE0 | 00000028 | B7983E5C | ---- DXE dependency section
+ Section             | GUID defined          | 0094FB08 | 000016AF | F9038A9D | ---- EE4E5898-3914-4259-9D6E-DC7BD79403CF
+ Section             | PE32 image            |   N/A    | 00002E04 | 26F77EC4 | ----- PE32 image section
+ Section             | UI                    |   N/A    | 00000038 | D1C4F817 | ----- UI section
+ Section             | Version               |   N/A    | 0000000E | 80E5540A | ----- Version section
+ File                | DXE driver            | 009511B8 | 000002AD | 6E56F5A9 | --- C8339973-A563-4561-B858-D8476F9DEFC4 | Metronome
+ Section             | DXE dependency        | 009511D0 | 00000016 | 1C339288 | ---- DXE dependency section
+ Section             | GUID defined          | 009511E8 | 0000027D | 2D511D49 | ---- EE4E5898-3914-4259-9D6E-DC7BD79403CF
+ Section             | PE32 image            |   N/A    | 00000584 | 0578EB16 | ----- PE32 image section
+ Section             | UI                    |   N/A    | 00000018 | 6C1FF508 | ----- UI section
+ Section             | Version               |   N/A    | 0000000E | 80E5540A | ----- Version section
+ File                | DXE driver            | 00951468 | 00000309 | 9EE498E2 | --- F099D67F-71AE-4C36-B2A3-DCEB0EB2B7D8 | WatchdogTimer
+ Section             | DXE dependency        | 00951480 | 00000028 | 5A7CF72A | ---- DXE dependency section
+ Section             | GUID defined          | 009514A8 | 000002C9 | 673549AB | ---- EE4E5898-3914-4259-9D6E-DC7BD79403CF
+ Section             | PE32 image            |   N/A    | 000005E4 | BA540F48 | ----- PE32 image section
+ Section             | UI                    |   N/A    | 00000020 | 3A85A850 | ----- UI section
+ Section             | Version               |   N/A    | 0000000E | 80E5540A | ----- Version section
+ File                | DXE driver            | 00951778 | 0000045B | A47AFDF2 | --- BAE7599F-3C6B-43B7-BDF0-9CE07AA91AA6 | CpuIoDxe
+ Section             | DXE dependency        | 00951790 | 00000016 | 1C339288 | ---- DXE dependency section
+ Section             | GUID defined          | 009517A8 | 0000042B | B247B6BC | ---- EE4E5898-3914-4259-9D6E-DC7BD79403CF
+ Section             | PE32 image            |   N/A    | 00000A04 | 2B78874D | ----- PE32 image section
+ Section             | UI                    |   N/A    | 00000016 | 743E42B4 | ----- UI section
+ Section             | Version               |   N/A    | 0000000E | 80E5540A | ----- Version section
+ File                | DXE driver            | 00951BD8 | 0000088A | FA02C13B | --- 2BDED685-F733-455F-A840-43A22B791FB3 | AcpiS3SaveDxe
+ Section             | DXE dependency        | 00951BF0 | 0000004C | 2EA8F09D | ---- DXE dependency section
+ Section             | GUID defined          | 00951C3C | 00000826 | 33693C5D | ---- EE4E5898-3914-4259-9D6E-DC7BD79403CF
+ Section             | PE32 image            |   N/A    | 00000F04 | 93FD4930 | ----- PE32 image section
+ Section             | UI                    |   N/A    | 00000020 | A600745E | ----- UI section
+ Section             | Version               |   N/A    | 0000000E | 80E5540A | ----- Version section
+ File                | DXE driver            | 00952468 | 0000054F | CB7C4DF1 | --- BB48BAD1-569A-4615-AAD2-20C0F1722E70 | MtrrS3SaveRestoreDxe
+ Section             | DXE dependency        | 00952480 | 0000003A | 8326D36E | ---- DXE dependency section
+ Section             | GUID defined          | 009524BC | 000004FB | B01C15A2 | ---- EE4E5898-3914-4259-9D6E-DC7BD79403CF
+ Section             | PE32 image            |   N/A    | 00000AE4 | 0B502F42 | ----- PE32 image section
+ Section             | UI                    |   N/A    | 0000002E | D3208BDE | ----- UI section
+ Section             | Version               |   N/A    | 0000000E | 80E5540A | ----- Version section
+ File                | DXE driver            | 009529B8 | 00000A99 | 00074914 | --- 16271FCA-55D9-4A33-93FC-5A3EB128DEB6 | CRBDxe
+ Section             | DXE dependency        | 009529D0 | 00000016 | 1C339288 | ---- DXE dependency section
+ Section             | GUID defined          | 009529E8 | 00000A69 | 27C8545B | ---- EE4E5898-3914-4259-9D6E-DC7BD79403CF
+ Section             | PE32 image            |   N/A    | 00001484 | E4AD6292 | ----- PE32 image section
+ Section             | UI                    |   N/A    | 00000012 | 0A005CBC | ----- UI section
+ Section             | Version               |   N/A    | 0000000E | 80E5540A | ----- Version section
+ File                | DXE driver            | 00953458 | 00000876 | 3A5D3AB8 | --- 868A9972-AB48-4B54-8C1C-A459A273912E | OEMDxe
+ Section             | DXE dependency        | 00953470 | 00000016 | 1C339288 | ---- DXE dependency section
+ Section             | GUID defined          | 00953488 | 00000846 | 7E0B8231 | ---- EE4E5898-3914-4259-9D6E-DC7BD79403CF
+ Section             | PE32 image            |   N/A    | 00001124 | B75529F0 | ----- PE32 image section
+ Section             | UI                    |   N/A    | 00000012 | A97E926F | ----- UI section
+ Section             | Version               |   N/A    | 0000000E | 80E5540A | ----- Version section
+ File                | DXE driver            | 00953CD0 | 00000AFA | F8E378DB | --- 54B070F3-9EB8-47CC-ADAF-39029C853CBB | NvramSmiDxe
+ Section             | DXE dependency        | 00953CE8 | 00000028 | 9428E177 | ---- DXE dependency section
+ Section             | GUID defined          | 00953D10 | 00000ABA | CF3C1ABD | ---- EE4E5898-3914-4259-9D6E-DC7BD79403CF
+ Section             | PE32 image            |   N/A    | 000015A4 | 8FC854AA | ----- PE32 image section
+ Section             | UI                    |   N/A    | 0000001C | F0E806EB | ----- UI section
+ Section             | Version               |   N/A    | 0000000E | 80E5540A | ----- Version section
+ File                | DXE driver            | 009547D0 | 0000097C | CD6B3FFD | --- 42857F0A-13F2-4B21-8A23-53D3F714B840 | CapsuleRuntimeDxe
+ Section             | DXE dependency        | 009547E8 | 00000028 | E91AF10E | ---- DXE dependency section
+ Section             | GUID defined          | 00954810 | 0000093C | A04C0BDB | ---- EE4E5898-3914-4259-9D6E-DC7BD79403CF
+ Section             | PE32 image            |   N/A    | 000010C4 | 3E9A5597 | ----- PE32 image section
+ Section             | UI                    |   N/A    | 00000028 | E6C4F29F | ----- UI section
+ Section             | Version               |   N/A    | 0000000E | 80E5540A | ----- Version section
+ File                | DXE driver            | 00955150 | 000007B6 | 16AE7FBC | --- B601F8C4-43B7-4784-95B1-F4226CB40CEE | RuntimeDxe
+ Section             | DXE dependency        | 00955168 | 00000016 | 1C339288 | ---- DXE dependency section
+ Section             | GUID defined          | 00955180 | 00000786 | 74DA8763 | ---- EE4E5898-3914-4259-9D6E-DC7BD79403CF
+ Section             | PE32 image            |   N/A    | 00001324 | 42CC3E37 | ----- PE32 image section
+ Section             | UI                    |   N/A    | 0000001A | 6676D6C5 | ----- UI section
+ Section             | Version               |   N/A    | 0000000E | 80E5540A | ----- Version section
+ File                | DXE driver            | 00955908 | 00001169 | 0D350447 | --- 06D20D84-A032-4E25-969A-346D255E46D1 | CpuCsrAccess
+ Section             | DXE dependency        | 00955920 | 00000028 | E5BC53DB | ---- DXE dependency section
+ Section             | GUID defined          | 00955948 | 00001129 | AAFCA0D1 | ---- EE4E5898-3914-4259-9D6E-DC7BD79403CF
+ Section             | PE32 image            |   N/A    | 00003164 | B61C5850 | ----- PE32 image section
+ Section             | UI                    |   N/A    | 0000001E | 95C28B39 | ----- UI section
+ Section             | Version               |   N/A    | 0000000E | 80E5540A | ----- Version section
+ File                | DXE driver            | 00956A78 | 00000AE4 | F5DE4B16 | --- AF59F2F5-5E28-4E03-80E2-4727545AF811 | PchReset
+ Section             | DXE dependency        | 00956A90 | 00000028 | 0742B01E | ---- DXE dependency section
+ Section             | GUID defined          | 00956AB8 | 00000AA4 | 319B5B93 | ---- EE4E5898-3914-4259-9D6E-DC7BD79403CF
+ Section             | PE32 image            |   N/A    | 000014A4 | 483303C3 | ----- PE32 image section
+ Section             | UI                    |   N/A    | 00000016 | 1CF1A775 | ----- UI section
+ Section             | Version               |   N/A    | 0000000E | 80E5540A | ----- Version section
+ File                | DXE driver            | 00957560 | 00000630 | 7A7C4C8B | --- BA31025C-4AA8-4CAE-98CA-BA12C6BC7D78 | SmmControl2Dxe
+ Section             | DXE dependency        | 00957578 | 00000028 | 76255FC2 | ---- DXE dependency section
+ Section             | GUID defined          | 009575A0 | 000005F0 | 5AABA64D | ---- EE4E5898-3914-4259-9D6E-DC7BD79403CF
+ Section             | PE32 image            |   N/A    | 00000D44 | C379C68E | ----- PE32 image section
+ Section             | UI                    |   N/A    | 00000022 | A70B839E | ----- UI section
+ Section             | Version               |   N/A    | 0000000E | 80E5540A | ----- Version section
+ File                | DXE driver            | 00957B90 | 00006FCC | C87FF253 | --- 77EB6C06-FD48-488B-A1B3-AE0A70801369 | CryptoDXE
+ Section             | DXE dependency        | 00957BA8 | 00000016 | 1C339288 | ---- DXE dependency section
+ Section             | GUID defined          | 00957BC0 | 00006F9C | 9D7CB287 | ---- EE4E5898-3914-4259-9D6E-DC7BD79403CF
+ Section             | PE32 image            |   N/A    | 0000FB44 | D7AC745D | ----- PE32 image section
+ Section             | UI                    |   N/A    | 00000018 | 909F0B0B | ----- UI section
+ Section             | Version               |   N/A    | 0000000E | 80E5540A | ----- Version section
+ File                | DXE driver            | 0095EB60 | 00000FB3 | 5CF14A64 | --- 755877A6-4F10-4A5C-9B2E-852123B9682C | FlashSmiDxe
+ Section             | DXE dependency        | 0095EB78 | 00000028 | 5D191A96 | ---- DXE dependency section
+ Section             | GUID defined          | 0095EBA0 | 00000F73 | ADDCF0C0 | ---- EE4E5898-3914-4259-9D6E-DC7BD79403CF
+ Section             | PE32 image            |   N/A    | 000021E4 | AA670D5A | ----- PE32 image section
+ Section             | UI                    |   N/A    | 0000001C | 024093F6 | ----- UI section
+ Section             | Version               |   N/A    | 0000000E | 4C4F5494 | ----- Version section
+ File                | DXE driver            | 0095FB18 | 000006A2 | 3ACEABFD | --- 253E85E9-993B-439B-B74C-6120F77B4723 | PlatformReset
+ Section             | DXE dependency        | 0095FB30 | 0000003A | BD2374D1 | ---- DXE dependency section
+ Section             | GUID defined          | 0095FB6C | 0000064E | A58C1741 | ---- EE4E5898-3914-4259-9D6E-DC7BD79403CF
+ Section             | PE32 image            |   N/A    | 00000CC4 | 8BF0CF61 | ----- PE32 image section
+ Section             | UI                    |   N/A    | 00000020 | 9D64114C | ----- UI section
+ Section             | Version               |   N/A    | 0000000E | 80E5540A | ----- Version section
+ File                | DXE driver            | 009601C0 | 00000570 | 6FED1025 | --- BB8C2CF3-A5E3-49EF-941B-4A01FAC6FD5F | SmiFlashDxe
+ Section             | DXE dependency        | 009601D8 | 00000028 | 4A66E928 | ---- DXE dependency section
+ Section             | GUID defined          | 00960200 | 00000530 | EBBCB88B | ---- EE4E5898-3914-4259-9D6E-DC7BD79403CF
+ Section             | PE32 image            |   N/A    | 00000BC4 | 86E72306 | ----- PE32 image section
+ Section             | UI                    |   N/A    | 0000001C | 1C86B94C | ----- UI section
+ Section             | Version               |   N/A    | 0000000E | 80E5540A | ----- Version section
+ File                | DXE driver            | 00960730 | 00001607 | 9AED092A | --- 2FA2A6DA-11D5-4DC3-999A-749648B03C56 | PiSmmIpl
+ Section             | DXE dependency        | 00960748 | 0000003A | F7BE7FA7 | ---- DXE dependency section
+ Section             | GUID defined          | 00960784 | 000015B3 | C629F305 | ---- EE4E5898-3914-4259-9D6E-DC7BD79403CF
+ Section             | PE32 image            |   N/A    | 000028A4 | 3A16CAB0 | ----- PE32 image section
+ Section             | UI                    |   N/A    | 00000016 | AB7D286C | ----- UI section
+ Section             | Version               |   N/A    | 0000000E | 80E5540A | ----- Version section
+ File                | DXE driver            | 00961D38 | 00002A67 | 0019F95E | --- 628A497D-2BF6-4264-8741-069DBD3399D6 | ConSplitter
+ Section             | GUID defined          | 00961D50 | 00002A4F | 80DCA7E6 | ---- EE4E5898-3914-4259-9D6E-DC7BD79403CF
+ Section             | PE32 image            |   N/A    | 00005D04 | 0682BD94 | ----- PE32 image section
+ Section             | UI                    |   N/A    | 0000001C | BCA94075 | ----- UI section
+ Section             | Version               |   N/A    | 0000000E | F4F333F1 | ----- Version section
+ File                | DXE driver            | 009647A0 | 00002768 | 9B35A773 | --- 43E7ABDD-E352-4CFB-A230-4CDC1D350E5C | GraphicsConsole
+ Section             | GUID defined          | 009647B8 | 00002750 | 3A1C7723 | ---- EE4E5898-3914-4259-9D6E-DC7BD79403CF
+ Section             | PE32 image            |   N/A    | 00005444 | 0A2CC8DF | ----- PE32 image section
+ Section             | UI                    |   N/A    | 00000024 | C6130D5A | ----- UI section
+ Section             | Version               |   N/A    | 0000000E | F4F333F1 | ----- Version section
+ File                | DXE driver            | 00966F08 | 000011B9 | 386B3CFF | --- 6B38F7B4-AD98-40E9-9093-ACA2B5A253C4 | DiskIoDxe
+ Section             | GUID defined          | 00966F20 | 000011A1 | E5007907 | ---- EE4E5898-3914-4259-9D6E-DC7BD79403CF
+ Section             | PE32 image            |   N/A    | 000025C4 | D9716CD9 | ----- PE32 image section
+ Section             | UI                    |   N/A    | 00000018 | 528EA2A1 | ----- UI section
+ Section             | Version               |   N/A    | 0000000E | 80E5540A | ----- Version section
+ File                | DXE driver            | 009680C8 | 000018F9 | CAE57028 | --- 1FA1F39E-FEFF-4AAE-BD7B-38A070A3B609 | PartitionDxe
+ Section             | GUID defined          | 009680E0 | 000018E1 | 3DF029C2 | ---- EE4E5898-3914-4259-9D6E-DC7BD79403CF
+ Section             | PE32 image            |   N/A    | 000038E4 | B210461A | ----- PE32 image section
+ Section             | UI                    |   N/A    | 0000001E | 06398EBA | ----- UI section
+ Section             | Version               |   N/A    | 0000000E | 80E5540A | ----- Version section
+ File                | DXE driver            | 009699C8 | 00000CDE | B165DEC3 | --- BB65942B-521F-4EC3-BAF9-A92540CF60D2 | SataController
+ Section             | DXE dependency        | 009699E0 | 000000EE | 3D223450 | ---- DXE dependency section
+ Section             | GUID defined          | 00969AD0 | 00000BD6 | E30EF9DC | ---- EE4E5898-3914-4259-9D6E-DC7BD79403CF
+ Section             | PE32 image            |   N/A    | 00001764 | EF224A95 | ----- PE32 image section
+ Section             | UI                    |   N/A    | 00000022 | AD4BBE6E | ----- UI section
+ Section             | Version               |   N/A    | 0000000E | 80E5540A | ----- Version section
+ File                | DXE driver            | 0096A6A8 | 00003A9B | DFB85D31 | --- 8F5A2E02-538C-4D59-B920-C4786ACBC552 | Ahci
+ Section             | DXE dependency        | 0096A6C0 | 00000016 | 1C339288 | ---- DXE dependency section
+ Section             | GUID defined          | 0096A6D8 | 00003A6B | 3C35311F | ---- EE4E5898-3914-4259-9D6E-DC7BD79403CF
+ Section             | PE32 image            |   N/A    | 00007DE4 | 5F5797E0 | ----- PE32 image section
+ Section             | UI                    |   N/A    | 0000000E | 7FB95623 | ----- UI section
+ Section             | Version               |   N/A    | 0000000E | 80E5540A | ----- Version section
+ File                | DXE driver            | 0096E148 | 00003790 | 1582F049 | --- 8EEF9AD2-463E-425F-A4FE-2F6783D6F97E | GenericSio
+ Section             | GUID defined          | 0096E160 | 00003778 | E40F8CA0 | ---- EE4E5898-3914-4259-9D6E-DC7BD79403CF
+ Section             | PE32 image            |   N/A    | 00006DA4 | AEB8B0CD | ----- PE32 image section
+ Section             | UI                    |   N/A    | 0000001A | DA5A2ABF | ----- UI section
+ Section             | Version               |   N/A    | 0000000E | 80E5540A | ----- Version section
+ File                | DXE driver            | 009718D8 | 00003D9C | BB571D09 | --- AAECDC89-2A49-46F1-A163-F7979C039998 | IdeBusSrc
+ Section             | DXE dependency        | 009718F0 | 000000DC | 43AA75E3 | ---- DXE dependency section
+ Section             | GUID defined          | 009719CC | 00003CA8 | 9BCBCCFF | ---- EE4E5898-3914-4259-9D6E-DC7BD79403CF
+ Section             | PE32 image            |   N/A    | 00008304 | E1E3FB71 | ----- PE32 image section
+ Section             | UI                    |   N/A    | 00000018 | 1FCFE56E | ----- UI section
+ Section             | Version               |   N/A    | 0000000E | 80E5540A | ----- Version section
+ File                | DXE driver            | 00975678 | 00000984 | 81D487A6 | --- 952821AA-EACD-465B-B478-5429DFC9A747 | OA2
+ Section             | DXE dependency        | 00975690 | 00000028 | 4B9867D2 | ---- DXE dependency section
+ Section             | GUID defined          | 009756B8 | 00000944 | D6E74FBE | ---- EE4E5898-3914-4259-9D6E-DC7BD79403CF
+ Section             | PE32 image            |   N/A    | 000011E4 | EFE7BBD7 | ----- PE32 image section
+ Section             | UI                    |   N/A    | 0000000C | F613B572 | ----- UI section
+ Section             | Version               |   N/A    | 0000000E | 80E5540A | ----- Version section
+ File                | DXE driver            | 00976000 | 000028FA | BD4AEEF2 | --- 5FECEF6B-5FA4-4570-8163-0CF72A9C04C5 | PS2Main
+ Section             | DXE dependency        | 00976018 | 000000DC | 43AA75E3 | ---- DXE dependency section
+ Section             | GUID defined          | 009760F4 | 00002806 | 3CBEBF09 | ---- EE4E5898-3914-4259-9D6E-DC7BD79403CF
+ Section             | PE32 image            |   N/A    | 00005184 | 844A8495 | ----- PE32 image section
+ Section             | UI                    |   N/A    | 00000014 | AA27D22E | ----- UI section
+ Section             | Version               |   N/A    | 0000000E | 80E5540A | ----- Version section
+ File                | DXE driver            | 00978900 | 0000810A | A6FA35E1 | --- 3C1DE39F-D207-408A-AACC-731CFB7F1DD7 | PciBus
+ Section             | GUID defined          | 00978918 | 000080F2 | 188F0238 | ---- EE4E5898-3914-4259-9D6E-DC7BD79403CF
+ Section             | PE32 image            |   N/A    | 00010F04 | 0058C4E1 | ----- PE32 image section
+ Section             | UI                    |   N/A    | 00000012 | 2761D55D | ----- UI section
+ Section             | Version               |   N/A    | 0000000E | 80E5540A | ----- Version section
+ File                | DXE driver            | 00980A10 | 000034D4 | 4C6721E0 | --- 54891A9E-763E-4377-8841-8D5C90D88CDE | TerminalSrc
+ Section             | GUID defined          | 00980A28 | 000034BC | 9C844EE4 | ---- EE4E5898-3914-4259-9D6E-DC7BD79403CF
+ Section             | PE32 image            |   N/A    | 00009504 | 4FD57E1B | ----- PE32 image section
+ Section             | UI                    |   N/A    | 0000001C | D173AD49 | ----- UI section
+ Section             | Version               |   N/A    | 0000000E | 80E5540A | ----- Version section
+ File                | DXE driver            | 00983EE8 | 00001DFB | D6B83362 | --- 97C81E5D-8FA0-486A-AAEA-0EFDF090FE4F | SerialIo
+ Section             | DXE dependency        | 00983F00 | 00000016 | 1C339288 | ---- DXE dependency section
+ Section             | GUID defined          | 00983F18 | 00001DCB | 1A22EFED | ---- EE4E5898-3914-4259-9D6E-DC7BD79403CF
+ Section             | PE32 image            |   N/A    | 000039E4 | B344D205 | ----- PE32 image section
+ Section             | UI                    |   N/A    | 00000016 | 2FDEF120 | ----- UI section
+ Section             | Version               |   N/A    | 0000000E | 4C4F5494 | ----- Version section
+ File                | DXE driver            | 00985CE8 | 0000283E | F022C414 | --- A2F436EA-A127-4EF8-957C-8048606FF670 | SnpDxe
+ Section             | GUID defined          | 00985D00 | 00002826 | FAC8D018 | ---- EE4E5898-3914-4259-9D6E-DC7BD79403CF
+ Section             | PE32 image            |   N/A    | 00005764 | 8EDB42E2 | ----- PE32 image section
+ Section             | UI                    |   N/A    | 00000012 | 11974950 | ----- UI section
+ Section             | Version               |   N/A    | 0000000E | 80E5540A | ----- Version section
+ File                | DXE driver            | 00988528 | 000036D6 | 9462B2F8 | --- 025BBFC7-E6A9-4B8B-82AD-6815A1AEAF4A | MnpDxe
+ Section             | GUID defined          | 00988540 | 000036BE | 4A218020 | ---- EE4E5898-3914-4259-9D6E-DC7BD79403CF
+ Section             | PE32 image            |   N/A    | 00006EC4 | 00D2CDB5 | ----- PE32 image section
+ Section             | UI                    |   N/A    | 00000012 | BCBE20BC | ----- UI section
+ Section             | Version               |   N/A    | 0000000E | 80E5540A | ----- Version section
+ File                | DXE driver            | 0098BC00 | 00001A57 | 6D8BD67D | --- 529D3F93-E8E9-4E73-B1E1-BDF6A9D50113 | ArpDxe
+ Section             | GUID defined          | 0098BC18 | 00001A3F | FC5251A5 | ---- EE4E5898-3914-4259-9D6E-DC7BD79403CF
+ Section             | PE32 image            |   N/A    | 00003604 | 04038F82 | ----- PE32 image section
+ Section             | UI                    |   N/A    | 00000012 | 9F5911EC | ----- UI section
+ Section             | Version               |   N/A    | 0000000E | 80E5540A | ----- Version section
+ File                | DXE driver            | 0098D658 | 000062F0 | 4796B690 | --- 1A7E4468-2F55-4A56-903C-01265EB7622B | TcpDxe
+ Section             | GUID defined          | 0098D670 | 000062D8 | 9050612E | ---- EE4E5898-3914-4259-9D6E-DC7BD79403CF
+ Section             | PE32 image            |   N/A    | 0000C944 | FFD55E74 | ----- PE32 image section
+ Section             | UI                    |   N/A    | 00000012 | EAF5E27E | ----- UI section
+ Section             | Version               |   N/A    | 0000000E | 80E5540A | ----- Version section
+ File                | DXE driver            | 00993948 | 00006C87 | 69C40088 | --- B95E9FDA-26DE-48D2-8807-1F9107AC5E3A | UefiPxeBcDxe
+ Section             | GUID defined          | 00993960 | 00006C6F | 426A9AC0 | ---- EE4E5898-3914-4259-9D6E-DC7BD79403CF
+ Section             | PE32 image            |   N/A    | 0000ED84 | 5D5E42E2 | ----- PE32 image section
+ Section             | UI                    |   N/A    | 0000001E | 7426BBE3 | ----- UI section
+ Section             | Version               |   N/A    | 0000000E | 80E5540A | ----- Version section
+ File                | DXE driver            | 0099A5D0 | 0000371A | 7077900B | --- 94734718-0BBC-47FB-96A5-EE7A5AE6A2AD | Dhcp4Dxe
+ Section             | GUID defined          | 0099A5E8 | 00003702 | 38E79029 | ---- EE4E5898-3914-4259-9D6E-DC7BD79403CF
+ Section             | PE32 image            |   N/A    | 00007E44 | 119FCE7C | ----- PE32 image section
+ Section             | UI                    |   N/A    | 00000016 | 5620EFF1 | ----- UI section
+ Section             | Version               |   N/A    | 0000000E | 80E5540A | ----- Version section
+ File                | DXE driver            | 0099DCF0 | 0000257C | A31972B0 | --- 26841BDE-920A-4E7A-9FBE-637F477143A6 | Ip4ConfigDxe
+ Section             | GUID defined          | 0099DD08 | 00002564 | A5BD1D24 | ---- EE4E5898-3914-4259-9D6E-DC7BD79403CF
+ Section             | PE32 image            |   N/A    | 00004B84 | 5080932D | ----- PE32 image section
+ Section             | UI                    |   N/A    | 0000001E | 1A8462E2 | ----- UI section
+ Section             | Version               |   N/A    | 0000000E | 80E5540A | ----- Version section
+ File                | DXE driver            | 009A0270 | 000053BF | 0C3492E1 | --- 9FB1A1F3-3B71-4324-B39A-745CBB015FFF | Ip4Dxe
+ Section             | GUID defined          | 009A0288 | 000053A7 | 380EC1E7 | ---- EE4E5898-3914-4259-9D6E-DC7BD79403CF
+ Section             | PE32 image            |   N/A    | 0000AAC4 | 052107C8 | ----- PE32 image section
+ Section             | UI                    |   N/A    | 00000012 | D76A369F | ----- UI section
+ Section             | Version               |   N/A    | 0000000E | 80E5540A | ----- Version section
+ File                | DXE driver            | 009A5630 | 00003ADA | 09811998 | --- DC3641B8-2FA8-4ED3-BC1F-F9962A03454B | Mtftp4Dxe
+ Section             | GUID defined          | 009A5648 | 00003AC2 | 12205162 | ---- EE4E5898-3914-4259-9D6E-DC7BD79403CF
+ Section             | PE32 image            |   N/A    | 000078C4 | B5FBF44D | ----- PE32 image section
+ Section             | UI                    |   N/A    | 00000018 | 1316C69E | ----- UI section
+ Section             | Version               |   N/A    | 0000000E | 80E5540A | ----- Version section
+ File                | DXE driver            | 009A9110 | 0000373B | 1C4EF4B0 | --- 6D6963AB-906D-4A65-A7CA-BD40E5D6AF2B | Udp4Dxe
+ Section             | GUID defined          | 009A9128 | 00003723 | 6D2572B2 | ---- EE4E5898-3914-4259-9D6E-DC7BD79403CF
+ Section             | PE32 image            |   N/A    | 00006F84 | D8284331 | ----- PE32 image section
+ Section             | UI                    |   N/A    | 00000014 | 667C5C7C | ----- UI section
+ Section             | Version               |   N/A    | 0000000E | 80E5540A | ----- Version section
+ File                | DXE driver            | 009AC850 | 00008DA2 | E1B249BD | --- 5BEDB5CC-D830-4EB2-8742-2D4CC9B54F2C | Ip6Dxe
+ Section             | Raw                   | 009AC868 | 0000001C | 22766731 | ---- Raw section
+ Section             | GUID defined          | 009AC884 | 00008D6E | 69E8FA29 | ---- EE4E5898-3914-4259-9D6E-DC7BD79403CF
+ Section             | PE32 image            |   N/A    | 00012F44 | 01D8D2CC | ----- PE32 image section
+ Section             | UI                    |   N/A    | 00000012 | D39FE6A2 | ----- UI section
+ Section             | Version               |   N/A    | 0000000E | 80E5540A | ----- Version section
+ File                | DXE driver            | 009B55F8 | 00003639 | AE168423 | --- D912C7BC-F098-4367-92BA-E911083C7B0E | Udp6Dxe
+ Section             | GUID defined          | 009B5610 | 00003621 | B2327C6F | ---- EE4E5898-3914-4259-9D6E-DC7BD79403CF
+ Section             | PE32 image            |   N/A    | 00006DA4 | 39E49713 | ----- PE32 image section
+ Section             | UI                    |   N/A    | 00000014 | 62898C41 | ----- UI section
+ Section             | Version               |   N/A    | 0000000E | 80E5540A | ----- Version section
+ File                | DXE driver            | 009B8C38 | 000037F9 | EF8CEFAB | --- 95E3669D-34BE-4775-A651-7EA41B69D89E | Dhcp6Dxe
+ Section             | GUID defined          | 009B8C50 | 000037E1 | B60D659F | ---- EE4E5898-3914-4259-9D6E-DC7BD79403CF
+ Section             | PE32 image            |   N/A    | 000079E4 | E5A64B95 | ----- PE32 image section
+ Section             | UI                    |   N/A    | 00000016 | 52D53FCC | ----- UI section
+ Section             | Version               |   N/A    | 0000000E | 80E5540A | ----- Version section
+ File                | DXE driver            | 009BC438 | 00003C5D | C1AD7E7D | --- 99F03B99-98D8-49DD-A8D3-3219D0FFE41E | Mtftp6Dxe
+ Section             | GUID defined          | 009BC450 | 00003C45 | 04C58426 | ---- EE4E5898-3914-4259-9D6E-DC7BD79403CF
+ Section             | PE32 image            |   N/A    | 00007924 | BD483CD0 | ----- PE32 image section
+ Section             | UI                    |   N/A    | 00000018 | 17E316A3 | ----- UI section
+ Section             | Version               |   N/A    | 0000000E | 80E5540A | ----- Version section
+ File                | DXE driver            | 009C0098 | 00001159 | E3732493 | --- 2E3AB8B6-AC9D-4D70-A675-54F52FB22D66 | AtaPassThru
+ Section             | DXE dependency        | 009C00B0 | 000000DC | 43AA75E3 | ---- DXE dependency section
+ Section             | GUID defined          | 009C018C | 00001065 | 34C896A4 | ---- EE4E5898-3914-4259-9D6E-DC7BD79403CF
+ Section             | PE32 image            |   N/A    | 000021A4 | F749F005 | ----- PE32 image section
+ Section             | UI                    |   N/A    | 0000001C | A34CEF1E | ----- UI section
+ Section             | Version               |   N/A    | 0000000E | 80E5540A | ----- Version section
+ File                | DXE driver            | 009C11F8 | 000018A5 | D767781B | --- 25ACF158-DD61-4E64-9A49-55851E9A26C7 | CsmBlockIo
+ Section             | DXE dependency        | 009C1210 | 000000EE | 96D65050 | ---- DXE dependency section
+ Section             | GUID defined          | 009C1300 | 0000179D | 52EE9CA5 | ---- EE4E5898-3914-4259-9D6E-DC7BD79403CF
+ Section             | PE32 image            |   N/A    | 000030A4 | 3F240CC1 | ----- PE32 image section
+ Section             | UI                    |   N/A    | 0000001A | F1CE50D7 | ----- UI section
+ Section             | Version               |   N/A    | 0000000E | 80E5540A | ----- Version section
+ File                | DXE driver            | 009C2AA0 | 00002548 | 83469024 | --- 29CF55F8-B675-4F5D-8F2F-B87A3ECFD063 | CsmVideo
+ Section             | DXE dependency        | 009C2AB8 | 000000EE | 96D65050 | ---- DXE dependency section
+ Section             | GUID defined          | 009C2BA8 | 00002440 | A4793E3E | ---- EE4E5898-3914-4259-9D6E-DC7BD79403CF
+ Section             | PE32 image            |   N/A    | 000047E4 | 6B342C3F | ----- PE32 image section
+ Section             | UI                    |   N/A    | 00000016 | 520C45A1 | ----- UI section
+ Section             | Version               |   N/A    | 0000000E | 80E5540A | ----- Version section
+ File                | DXE driver            | 009C4FE8 | 00000DCF | 43055F30 | --- 0C989D41-F4B4-4244-9D7F-E9FFB4163273 | FastBootOption
+ Section             | GUID defined          | 009C5000 | 00000DB7 | D6F5338E | ---- EE4E5898-3914-4259-9D6E-DC7BD79403CF
+ Section             | PE32 image            |   N/A    | 00001944 | 7C499E78 | ----- PE32 image section
+ Section             | UI                    |   N/A    | 00000022 | 02D8825D | ----- UI section
+ Section             | Version               |   N/A    | 0000000E | 80E5540A | ----- Version section
+ File                | DXE driver            | 009C5DB8 | 00003677 | 2117BDD0 | --- 961578FE-B6B7-44C3-AF35-6BC705CD2B1F | Fat
+ Section             | GUID defined          | 009C5DD0 | 0000365F | 4563AE19 | ---- EE4E5898-3914-4259-9D6E-DC7BD79403CF
+ Section             | PE32 image            |   N/A    | 00006BA4 | 0A7284D9 | ----- PE32 image section
+ Section             | UI                    |   N/A    | 0000000C | 508FAC8E | ----- UI section
+ Section             | Version               |   N/A    | 0000000E | 80E5540A | ----- Version section
+ File                | DXE driver            | 009C9430 | 00003A94 | 31D4D6D7 | --- 634E8DB5-C432-43BE-A653-9CA2922CC458 | Nvme
+ Section             | DXE dependency        | 009C9448 | 00000016 | 1C339288 | ---- DXE dependency section
+ Section             | GUID defined          | 009C9460 | 00003A64 | EB3336D2 | ---- EE4E5898-3914-4259-9D6E-DC7BD79403CF
+ Section             | PE32 image            |   N/A    | 00007824 | 18F8B3E4 | ----- PE32 image section
+ Section             | UI                    |   N/A    | 0000000E | 975FF07F | ----- UI section
+ Section             | Version               |   N/A    | 0000000E | 80E5540A | ----- Version section
+ File                | SMM core              | 009CCEC8 | 00003167 | E50D1A88 | --- E94F54CD-81EB-47ED-AEC3-856F5DC157A9 | PiSmmCore
+ Section             | GUID defined          | 009CCEE0 | 0000314F | 0E30F81C | ---- EE4E5898-3914-4259-9D6E-DC7BD79403CF
+ Section             | PE32 image            |   N/A    | 000060A4 | 67500624 | ----- PE32 image section
+ Section             | UI                    |   N/A    | 00000018 | 58898CA9 | ----- UI section
+ Section             | Version               |   N/A    | 0000000E | 80E5540A | ----- Version section
+ File                | SMM module            | 009D0030 | 00002370 | D7516919 | --- 0C375A90-4C4C-4428-8EA0-531BE8959BF7 | FlashDriverSmm
+ Section             | MM dependency         | 009D0048 | 0000003A | 37B39177 | ---- MM dependency section
+ Section             | GUID defined          | 009D0084 | 0000231C | 09706E33 | ---- EE4E5898-3914-4259-9D6E-DC7BD79403CF
+ Section             | PE32 image            |   N/A    | 00004864 | EA25C21A | ----- PE32 image section
+ Section             | UI                    |   N/A    | 00000022 | 54270DB7 | ----- UI section
+ Section             | Version               |   N/A    | 0000000E | 4C4F5494 | ----- Version section
+ File                | SMM module            | 009D23A0 | 00005CA4 | 4FEEED2F | --- 447A1B58-8F3E-4658-ABAA-9E7B2280B90A | NVRAMSmm
+ Section             | MM dependency         | 009D23B8 | 0000005E | 0560DE7A | ---- MM dependency section
+ Section             | GUID defined          | 009D2418 | 00005C2C | 1F7DB7D9 | ---- EE4E5898-3914-4259-9D6E-DC7BD79403CF
+ Section             | PE32 image            |   N/A    | 0000C1E4 | A0F5394F | ----- PE32 image section
+ Section             | UI                    |   N/A    | 00000016 | C6E76B38 | ----- UI section
+ Section             | Version               |   N/A    | 0000000E | 80E5540A | ----- Version section
+ File                | SMM module            | 009D8048 | 0000080B | 0F06C0D2 | --- 842A454A-75E5-408B-8B1C-36420E4E3F21 | NvramSmi
+ Section             | MM dependency         | 009D8060 | 0000003A | BA6C4775 | ---- MM dependency section
+ Section             | GUID defined          | 009D809C | 000007B7 | F2A6C5C0 | ---- EE4E5898-3914-4259-9D6E-DC7BD79403CF
+ Section             | PE32 image            |   N/A    | 000010E4 | EDCD61A9 | ----- PE32 image section
+ Section             | UI                    |   N/A    | 00000016 | C4B227E2 | ----- UI section
+ Section             | Version               |   N/A    | 0000000E | 80E5540A | ----- Version section
+ File                | SMM module            | 009D8858 | 00000445 | 3184E3B9 | --- A47EE2D8-F60E-42FD-8E58-7BD65EE4C29B | CpuIo2Smm
+ Section             | MM dependency         | 009D8870 | 00000028 | 7CBC25D6 | ---- MM dependency section
+ Section             | GUID defined          | 009D8898 | 00000405 | B346C1C4 | ---- EE4E5898-3914-4259-9D6E-DC7BD79403CF
+ Section             | PE32 image            |   N/A    | 000009A4 | 8E980225 | ----- PE32 image section
+ Section             | UI                    |   N/A    | 00000018 | 41C66543 | ----- UI section
+ Section             | Version               |   N/A    | 0000000E | 80E5540A | ----- Version section
+ File                | SMM module            | 009D8CA0 | 00000634 | BB5C0DC2 | --- E21F35A8-42FF-4050-82D6-93F7CDFA7073 | PiSmmCommunicationSmm
+ Section             | MM dependency         | 009D8CB8 | 0000005E | 332DB692 | ---- MM dependency section
+ Section             | GUID defined          | 009D8D18 | 000005BC | BFE602EF | ---- EE4E5898-3914-4259-9D6E-DC7BD79403CF
+ Section             | PE32 image            |   N/A    | 00000BC4 | 97838A59 | ----- PE32 image section
+ Section             | UI                    |   N/A    | 00000030 | C64DF5FC | ----- UI section
+ Section             | Version               |   N/A    | 0000000E | 80E5540A | ----- Version section
+ File                | SMM module            | 009D92D8 | 000011B1 | 3BBB1B48 | --- 870E0F5A-1981-45F6-AE26-0391425CC46F | CpuCsrAccessSMM
+ Section             | MM dependency         | 009D92F0 | 0000004C | 85D77CEE | ---- MM dependency section
+ Section             | GUID defined          | 009D933C | 0000114D | 1CF9F86E | ---- EE4E5898-3914-4259-9D6E-DC7BD79403CF
+ Section             | PE32 image            |   N/A    | 000031A4 | 3004D39E | ----- PE32 image section
+ Section             | UI                    |   N/A    | 00000024 | 0B8EF944 | ----- UI section
+ Section             | Version               |   N/A    | 0000000E | 80E5540A | ----- Version section
+ File                | SMM module            | 009DA490 | 00000306 | 6B0DA23B | --- 116E1ACF-2533-4CC2-820A-BBC10A2AB07C | CpuSpSMI
+ Section             | MM dependency         | 009DA4A8 | 00000028 | 7CBC25D6 | ---- MM dependency section
+ Section             | GUID defined          | 009DA4D0 | 000002C6 | 3167FB15 | ---- EE4E5898-3914-4259-9D6E-DC7BD79403CF
+ Section             | PE32 image            |   N/A    | 000006E4 | 117E2FD7 | ----- PE32 image section
+ Section             | UI                    |   N/A    | 00000016 | 8C9923E6 | ----- UI section
+ Section             | Version               |   N/A    | 0000000E | 80E5540A | ----- Version section
+ File                | SMM module            | 009DA798 | 0000067E | DEA59EE5 | --- AAD10051-5D94-4B9F-B778-E4555EE3CCCA | IioSmm
+ Section             | MM dependency         | 009DA7B0 | 0000005E | E8CAB268 | ---- MM dependency section
+ Section             | GUID defined          | 009DA810 | 00000606 | 1C95BA28 | ---- EE4E5898-3914-4259-9D6E-DC7BD79403CF
+ Section             | PE32 image            |   N/A    | 00000DA4 | B177494F | ----- PE32 image section
+ Section             | UI                    |   N/A    | 00000012 | E7FE1FB8 | ----- UI section
+ Section             | Version               |   N/A    | 0000000E | 80E5540A | ----- Version section
+ File                | SMM module            | 009DAE18 | 00000D53 | 218CF207 | --- 378D7B65-8DA9-4773-B6E4-A47826A833E2 | PcRtcSmm
+ Section             | MM dependency         | 009DAE30 | 0000005E | 3D2371DF | ---- MM dependency section
+ Section             | GUID defined          | 009DAE90 | 00000CDB | 16E7F3B3 | ---- EE4E5898-3914-4259-9D6E-DC7BD79403CF
+ Section             | PE32 image            |   N/A    | 00001AA4 | 378342B0 | ----- PE32 image section
+ Section             | UI                    |   N/A    | 00000016 | A736CF2B | ----- UI section
+ Section             | Version               |   N/A    | 0000000E | 80E5540A | ----- Version section
+ File                | SMM module            | 009DBB70 | 000004CA | 50439189 | --- F3B38282-B951-4E2A-8DF5-DE01FC527AE4 | RtcWakeup
+ Section             | MM dependency         | 009DBB88 | 0000004C | 3D2A56A0 | ---- MM dependency section
+ Section             | GUID defined          | 009DBBD4 | 00000466 | DF9ECCF6 | ---- EE4E5898-3914-4259-9D6E-DC7BD79403CF
+ Section             | PE32 image            |   N/A    | 00000964 | 6AD18B72 | ----- PE32 image section
+ Section             | UI                    |   N/A    | 00000018 | 75343762 | ----- UI section
+ Section             | Version               |   N/A    | 0000000E | 80E5540A | ----- Version section
+ File                | SMM module            | 009DC040 | 00000B2A | D82DA342 | --- 2374EDDF-F203-4FC0-A20E-61BAD73089D6 | IoTrap
+ Section             | MM dependency         | 009DC058 | 00000070 | FEC8B895 | ---- MM dependency section
+ Section             | GUID defined          | 009DC0C8 | 00000AA2 | 8B57484F | ---- EE4E5898-3914-4259-9D6E-DC7BD79403CF
+ Section             | PE32 image            |   N/A    | 00001464 | 34B9E247 | ----- PE32 image section
+ Section             | UI                    |   N/A    | 00000012 | 78BDEE66 | ----- UI section
+ Section             | Version               |   N/A    | 0000000E | 80E5540A | ----- Version section
+ File                | SMM module            | 009DCB70 | 00001C88 | 081ACCFB | --- B0D6ED53-B844-43F5-BD2F-61095264E77E | PchSmiDispatcher
+ Section             | MM dependency         | 009DCB88 | 0000005E | E4CF873B | ---- MM dependency section
+ Section             | GUID defined          | 009DCBE8 | 00001C10 | 623C86A9 | ---- EE4E5898-3914-4259-9D6E-DC7BD79403CF
+ Section             | PE32 image            |   N/A    | 00006364 | 54D87AE6 | ----- PE32 image section
+ Section             | UI                    |   N/A    | 00000026 | 48E98DA1 | ----- UI section
+ Section             | Version               |   N/A    | 0000000E | 80E5540A | ----- Version section
+ File                | SMM module            | 009DE7F8 | 00000381 | CCEF3C19 | --- BFBEDBD4-1B7E-42F5-A528-4351E860F120 | S3SupportSmm
+ Section             | MM dependency         | 009DE810 | 0000004C | 94EC775D | ---- MM dependency section
+ Section             | GUID defined          | 009DE85C | 0000031D | 276A5FB1 | ---- EE4E5898-3914-4259-9D6E-DC7BD79403CF
+ Section             | PE32 image            |   N/A    | 000007C4 | 8B8E5905 | ----- PE32 image section
+ Section             | UI                    |   N/A    | 0000001E | 368BDA82 | ----- UI section
+ Section             | Version               |   N/A    | 0000000E | 80E5540A | ----- Version section
+ File                | SMM module            | 009DEB80 | 00000675 | B89E0559 | --- 2EE81ACB-64B2-41AE-8635-7030D16C4AA8 | PchBiosWriteProtect
+ Section             | MM dependency         | 009DEB98 | 00000070 | 9000230B | ---- MM dependency section
+ Section             | GUID defined          | 009DEC08 | 000005ED | BA112CEF | ---- EE4E5898-3914-4259-9D6E-DC7BD79403CF
+ Section             | PE32 image            |   N/A    | 00000C64 | CDDCF812 | ----- PE32 image section
+ Section             | UI                    |   N/A    | 0000002C | 4B4165B9 | ----- UI section
+ Section             | Version               |   N/A    | 0000000E | 80E5540A | ----- Version section
+ File                | SMM module            | 009DF1F8 | 0000086E | AC02D0E2 | --- 59287178-59B2-49CA-BC63-532B12EA2C53 | PchSmbusSmm
+ Section             | MM dependency         | 009DF210 | 00000028 | 7CBC25D6 | ---- MM dependency section
+ Section             | GUID defined          | 009DF238 | 0000082E | B1ACA71F | ---- EE4E5898-3914-4259-9D6E-DC7BD79403CF
+ Section             | PE32 image            |   N/A    | 00000FE4 | 532247C6 | ----- PE32 image section
+ Section             | UI                    |   N/A    | 0000001C | 22BF821D | ----- UI section
+ Section             | Version               |   N/A    | 0000000E | 80E5540A | ----- Version section
+ File                | SMM module            | 009DFA68 | 00000273 | DDE4CCC3 | --- 46B94C2D-AF5D-4915-814D-159323AE780A | PowerButtonHandler
+ Section             | MM dependency         | 009DFA80 | 0000003A | CEE0B2F6 | ---- MM dependency section
+ Section             | GUID defined          | 009DFABC | 0000021F | 11ABF7FE | ---- EE4E5898-3914-4259-9D6E-DC7BD79403CF
+ Section             | PE32 image            |   N/A    | 000005E4 | A650E4E8 | ----- PE32 image section
+ Section             | UI                    |   N/A    | 0000002A | 22E6D36B | ----- UI section
+ Section             | Version               |   N/A    | 0000000E | 80E5540A | ----- Version section
+ File                | SMM module            | 009DFCE0 | 00001476 | 9FA89F44 | --- BC3245BD-B982-4F55-9F79-056AD7E987C5 | AhciSmm
+ Section             | MM dependency         | 009DFCF8 | 00000028 | 7CBC25D6 | ---- MM dependency section
+ Section             | GUID defined          | 009DFD20 | 00001436 | D8DF909F | ---- EE4E5898-3914-4259-9D6E-DC7BD79403CF
+ Section             | PE32 image            |   N/A    | 000029E4 | 104BA616 | ----- PE32 image section
+ Section             | UI                    |   N/A    | 00000014 | A9220E49 | ----- UI section
+ Section             | Version               |   N/A    | 0000000E | 80E5540A | ----- Version section
+ File                | SMM module            | 009E1158 | 00007145 | FAB426F2 | --- 2AD511C7-1B60-4002-841D-2998DDC138EE | CryptoSMM
+ Section             | MM dependency         | 009E1170 | 0000003A | 37B39177 | ---- MM dependency section
+ Section             | GUID defined          | 009E11AC | 000070F1 | D0E48472 | ---- EE4E5898-3914-4259-9D6E-DC7BD79403CF
+ Section             | PE32 image            |   N/A    | 0000FF44 | B78B1864 | ----- PE32 image section
+ Section             | UI                    |   N/A    | 00000018 | 704E88FE | ----- UI section
+ Section             | Version               |   N/A    | 0000000E | 80E5540A | ----- Version section
+ File                | SMM module            | 009E82A0 | 000025A5 | 744FDF1F | --- F3331DE6-4A55-44E4-B767-7453F7A1A021 | MicrocodeUpdate
+ Section             | MM dependency         | 009E82B8 | 0000005E | E581C172 | ---- MM dependency section
+ Section             | GUID defined          | 009E8318 | 0000252D | DA3182FD | ---- EE4E5898-3914-4259-9D6E-DC7BD79403CF
+ Section             | PE32 image            |   N/A    | 000049E4 | 813395FE | ----- PE32 image section
+ Section             | UI                    |   N/A    | 00000024 | 5A738B34 | ----- UI section
+ Section             | Version               |   N/A    | 0000000E | 80E5540A | ----- Version section
+ File                | SMM module            | 009EA848 | 00001625 | FBF786F1 | --- 413B1952-D564-4AEB-8CDA-8353161500BC | S3SaveSmm
+ Section             | MM dependency         | 009EA860 | 00000028 | 7CBC25D6 | ---- MM dependency section
+ Section             | GUID defined          | 009EA888 | 000015E5 | 3C246F8B | ---- EE4E5898-3914-4259-9D6E-DC7BD79403CF
+ Section             | PE32 image            |   N/A    | 000033C4 | 227B7201 | ----- PE32 image section
+ Section             | UI                    |   N/A    | 00000018 | 81E15D4F | ----- UI section
+ Section             | Version               |   N/A    | 0000000E | 80E5540A | ----- Version section
+ File                | SMM module            | 009EBE70 | 00000A36 | 37A9D18F | --- 70B8BACB-0B26-4048-A6F8-03A6AF2C5029 | BootScriptHideSmm
+ Section             | MM dependency         | 009EBE88 | 0000003A | FB0CBC42 | ---- MM dependency section
+ Section             | GUID defined          | 009EBEC4 | 000009E2 | 40B4151F | ---- EE4E5898-3914-4259-9D6E-DC7BD79403CF
+ Section             | PE32 image            |   N/A    | 000014A4 | 84CF05B6 | ----- PE32 image section
+ Section             | UI                    |   N/A    | 00000028 | C9072864 | ----- UI section
+ Section             | Version               |   N/A    | 0000000E | 4C4F5494 | ----- Version section
+ File                | SMM module            | 009EC8A8 | 00000AE7 | 84C38024 | --- 291E46D4-CA63-4D33-9857-1397C9AD7C0D | LegacySmmSredir
+ Section             | MM dependency         | 009EC8C0 | 0000003A | FB0CBC42 | ---- MM dependency section
+ Section             | GUID defined          | 009EC8FC | 00000A93 | C2F0E691 | ---- EE4E5898-3914-4259-9D6E-DC7BD79403CF
+ Section             | PE32 image            |   N/A    | 00001624 | 7620B527 | ----- PE32 image section
+ Section             | UI                    |   N/A    | 00000024 | DA20D61C | ----- UI section
+ Section             | Version               |   N/A    | 0000000E | 80E5540A | ----- Version section
+ File                | SMM module            | 009ED390 | 00000A1C | 89A7C376 | --- 8434DA1F-5CEB-402E-A93C-038CBE0F3F0E | OA3_SMM
+ Section             | MM dependency         | 009ED3A8 | 0000003A | FB0CBC42 | ---- MM dependency section
+ Section             | GUID defined          | 009ED3E4 | 000009C8 | 4E9A92BB | ---- EE4E5898-3914-4259-9D6E-DC7BD79403CF
+ Section             | PE32 image            |   N/A    | 00001464 | 13A9D539 | ----- PE32 image section
+ Section             | UI                    |   N/A    | 00000014 | 149A7D01 | ----- UI section
+ Section             | Version               |   N/A    | 0000000E | 80E5540A | ----- Version section
+ File                | SMM module            | 009EDDB0 | 00000B4F | ACF3565C | --- BE216BA8-38C4-4535-A6CA-5DCA5B43ADDF | SmiVariable
+ Section             | MM dependency         | 009EDDC8 | 0000003A | FB0CBC42 | ---- MM dependency section
+ Section             | GUID defined          | 009EDE04 | 00000AFB | 9878F6AF | ---- EE4E5898-3914-4259-9D6E-DC7BD79403CF
+ Section             | PE32 image            |   N/A    | 00001684 | 6469D15E | ----- PE32 image section
+ Section             | UI                    |   N/A    | 0000001C | 9CD8BBB1 | ----- UI section
+ Section             | Version               |   N/A    | 0000000E | 80E5540A | ----- Version section
+ File                | SMM module            | 009EE900 | 000007AF | F28D30CA | --- 4A6D890F-93C3-4B6D-A67D-5F2C4DCE347B | RuntimeSmm
+ Section             | MM dependency         | 009EE918 | 00000028 | 7CBC25D6 | ---- MM dependency section
+ Section             | GUID defined          | 009EE940 | 0000076F | 977DFFEB | ---- EE4E5898-3914-4259-9D6E-DC7BD79403CF
+ Section             | PE32 image            |   N/A    | 00001064 | 2D500A8B | ----- PE32 image section
+ Section             | UI                    |   N/A    | 0000001A | 86A75530 | ----- UI section
+ Section             | Version               |   N/A    | 0000000E | 80E5540A | ----- Version section
+ File                | SMM module            | 009EF0B0 | 00000E80 | 1589F156 | --- 6C289241-E240-483F-9E3E-872C0396B599 | FlashSmiSmm
+ Section             | MM dependency         | 009EF0C8 | 0000003A | 8E18EC1C | ---- MM dependency section
+ Section             | GUID defined          | 009EF104 | 00000E2C | F57A587F | ---- EE4E5898-3914-4259-9D6E-DC7BD79403CF
+ Section             | PE32 image            |   N/A    | 00002064 | ED32044D | ----- PE32 image section
+ Section             | UI                    |   N/A    | 0000001C | E2911003 | ----- UI section
+ Section             | Version               |   N/A    | 0000000E | 4C4F5494 | ----- Version section
+ File                | SMM module            | 009EFF30 | 00000B94 | F0224B25 | --- F5AC7057-5650-466E-B692-76A47223EFB0 | AcpiSmmPlatform
+ Section             | MM dependency         | 009EFF48 | 000000B8 | E33F643E | ---- MM dependency section
+ Section             | GUID defined          | 009F0000 | 00000AC4 | 1442E5C9 | ---- EE4E5898-3914-4259-9D6E-DC7BD79403CF
+ Section             | PE32 image            |   N/A    | 00002F04 | 76B71B4D | ----- PE32 image section
+ Section             | UI                    |   N/A    | 00000024 | B1E5DDE7 | ----- UI section
+ Section             | Version               |   N/A    | 0000000E | 80E5540A | ----- Version section
+ File                | SMM module            | 009F0AC8 | 00004C27 | 5F1B3FCF | --- A3FF0EF5-0C28-42F5-B544-8C7DE1E80014 | PiSmmCpuDxeSmm
+ Section             | MM dependency         | 009F0AE0 | 0000004C | 3F82C1CE | ---- MM dependency section
+ Section             | GUID defined          | 009F0B2C | 00004BC3 | 2A61AC95 | ---- EE4E5898-3914-4259-9D6E-DC7BD79403CF
+ Section             | PE32 image            |   N/A    | 0000AC64 | 3174FF8D | ----- PE32 image section
+ Section             | UI                    |   N/A    | 00000022 | 741CE285 | ----- UI section
+ Section             | Version               |   N/A    | 0000000E | 80E5540A | ----- Version section
+ File                | SMM module            | 009F56F0 | 000005E1 | 78171485 | --- 56F80AA7-87FB-4F43-BEE1-0BA18FAD4A06 | PlatformResetSmm
+ Section             | MM dependency         | 009F5708 | 0000004C | 56888A3A | ---- MM dependency section
+ Section             | GUID defined          | 009F5754 | 0000057D | 6DCD9C09 | ---- EE4E5898-3914-4259-9D6E-DC7BD79403CF
+ Section             | PE32 image            |   N/A    | 00000C24 | DCE26EE9 | ----- PE32 image section
+ Section             | UI                    |   N/A    | 00000026 | E80859C0 | ----- UI section
+ Section             | Version               |   N/A    | 0000000E | 80E5540A | ----- Version section
+ File                | SMM module            | 009F5CD8 | 00000CF0 | 29660CC0 | --- 6D4BAA0B-F431-4370-AF19-99D6209239F6 | PfatServices
+ Section             | MM dependency         | 009F5CF0 | 00000082 | 89C7106D | ---- MM dependency section
+ Section             | GUID defined          | 009F5D74 | 00000C54 | 16DEA692 | ---- EE4E5898-3914-4259-9D6E-DC7BD79403CF
+ Section             | PE32 image            |   N/A    | 00015764 | FDE507D7 | ----- PE32 image section
+ Section             | UI                    |   N/A    | 0000001E | EDEF69B8 | ----- UI section
+ Section             | Version               |   N/A    | 0000000E | 80E5540A | ----- Version section
+ File                | SMM module            | 009F69C8 | 000007FB | F935725A | --- 9173C39B-08DA-429A-BE15-0F7481CF72CE | AMTLockUsbKBD
+ Section             | MM dependency         | 009F69E0 | 0000004C | 8FDACE7D | ---- MM dependency section
+ Section             | GUID defined          | 009F6A2C | 00000797 | 769D2582 | ---- EE4E5898-3914-4259-9D6E-DC7BD79403CF
+ Section             | PE32 image            |   N/A    | 00001104 | FF16A330 | ----- PE32 image section
+ Section             | UI                    |   N/A    | 00000020 | 8487582F | ----- UI section
+ Section             | Version               |   N/A    | 0000000E | 80E5540A | ----- Version section
+ File                | SMM module            | 009F71C8 | 00000C81 | 607A0B38 | --- 921CD783-3E22-4579-A71F-00D74197FCC8 | HeciSmm
+ Section             | MM dependency         | 009F71E0 | 00000028 | 7CBC25D6 | ---- MM dependency section
+ Section             | GUID defined          | 009F7208 | 00000C41 | 1BE1660C | ---- EE4E5898-3914-4259-9D6E-DC7BD79403CF
+ Section             | PE32 image            |   N/A    | 00001AC4 | 9E1BA3E2 | ----- PE32 image section
+ Section             | UI                    |   N/A    | 00000014 | C3A370CC | ----- UI section
+ Section             | Version               |   N/A    | 0000000E | 80E5540A | ----- Version section
+ File                | SMM module            | 009F7E50 | 00000814 | 711607AE | --- 921CD783-3E22-4579-A71F-00D74197FCC9 | SpsSmm
+ Section             | MM dependency         | 009F7E68 | 0000005E | A5044F9D | ---- MM dependency section
+ Section             | GUID defined          | 009F7EC8 | 0000079C | 1A320E6B | ---- EE4E5898-3914-4259-9D6E-DC7BD79403CF
+ Section             | PE32 image            |   N/A    | 000010E4 | 4D3763A6 | ----- PE32 image section
+ Section             | UI                    |   N/A    | 00000012 | FF584F44 | ----- UI section
+ Section             | Version               |   N/A    | 0000000E | 80E5540A | ----- Version section
+ File                | SMM module            | 009F8668 | 00000FDE | 6C929241 | --- 316B1230-0500-4592-8C09-EABA0FB6B07F | SmmHddSecurity
+ Section             | MM dependency         | 009F8680 | 0000003A | 405F3B44 | ---- MM dependency section
+ Section             | GUID defined          | 009F86BC | 00000F8A | 5CB1ED1F | ---- EE4E5898-3914-4259-9D6E-DC7BD79403CF
+ Section             | PE32 image            |   N/A    | 00001FA4 | F8943644 | ----- PE32 image section
+ Section             | UI                    |   N/A    | 00000022 | 770057F2 | ----- UI section
+ Section             | Version               |   N/A    | 0000000E | 80E5540A | ----- Version section
+ File                | SMM module            | 009F9648 | 00001D17 | E59D1E90 | --- 3B24F79D-91A0-46FF-BE29-458AE211FAC5 | KbcEmul
+ Section             | MM dependency         | 009F9660 | 00000070 | 1F5462B7 | ---- MM dependency section
+ Section             | GUID defined          | 009F96D0 | 00001C8F | 0A0FB359 | ---- EE4E5898-3914-4259-9D6E-DC7BD79403CF
+ Section             | PE32 image            |   N/A    | 000040C4 | 196C9502 | ----- PE32 image section
+ Section             | UI                    |   N/A    | 00000014 | 1DB92B7C | ----- UI section
+ Section             | Version               |   N/A    | 0000000E | 80E5540A | ----- Version section
+ File                | SMM module            | 009FB360 | 0000171F | 0B31E093 | --- E5E2C9D9-5BF5-497E-8860-94F81A09ADE0 | NvmeSmm
+ Section             | MM dependency         | 009FB378 | 0000003A | FB0CBC42 | ---- MM dependency section
+ Section             | GUID defined          | 009FB3B4 | 000016CB | A9E5DA4C | ---- EE4E5898-3914-4259-9D6E-DC7BD79403CF
+ Section             | PE32 image            |   N/A    | 00002D04 | 69684814 | ----- PE32 image section
+ Section             | UI                    |   N/A    | 00000014 | 79EC330F | ----- UI section
+ Section             | Version               |   N/A    | 0000000E | 80E5540A | ----- Version section
+ File                | SMM module            | 009FCA80 | 00002716 | 03443175 | --- 57E56594-CE95-46AD-9531-3C49310CA7CE | Ofbd
+ Section             | MM dependency         | 009FCA98 | 0000004C | 0B90C470 | ---- MM dependency section
+ Section             | GUID defined          | 009FCAE4 | 000026B2 | 0E4CCC4D | ---- EE4E5898-3914-4259-9D6E-DC7BD79403CF
+ Section             | PE32 image            |   N/A    | 00004F84 | C320BD6B | ----- PE32 image section
+ Section             | UI                    |   N/A    | 0000000E | 4DCC7FDA | ----- UI section
+ Section             | Version               |   N/A    | 0000000E | 0E6A53E9 | ----- Version section
+ File                | SMM module            | 009FF198 | 00002295 | 825BA043 | --- E2A74738-8934-48F5-8412-99E948C8DC1B | SmbiosDmiEdit
+ Section             | MM dependency         | 009FF1B0 | 0000004C | 41C6CB4A | ---- MM dependency section
+ Section             | GUID defined          | 009FF1FC | 00002231 | 6F3B56A3 | ---- EE4E5898-3914-4259-9D6E-DC7BD79403CF
+ Section             | PE32 image            |   N/A    | 00004584 | ADBB3B4B | ----- PE32 image section
+ Section             | UI                    |   N/A    | 00000020 | 38B10F27 | ----- UI section
+ Section             | Version               |   N/A    | 0000000E | 80E5540A | ----- Version section
+ File                | SMM module            | 00A01430 | 00003194 | A6D314AA | --- BC327DBD-B982-4F55-9F79-056AD7E987C5 | SmiFlash
+ Section             | MM dependency         | 00A01448 | 00000082 | DCDA0AA4 | ---- MM dependency section
+ Section             | GUID defined          | 00A014CC | 000030F8 | D51852B1 | ---- EE4E5898-3914-4259-9D6E-DC7BD79403CF
+ Section             | PE32 image            |   N/A    | 000063E4 | 33F22F33 | ----- PE32 image section
+ Section             | UI                    |   N/A    | 00000016 | 492FAF74 | ----- UI section
+ Section             | Version               |   N/A    | 0000000E | 80E5540A | ----- Version section
+ File                | SMM module            | 00A045C8 | 000007D0 | 1D4C486A | --- 33FB3535-F15E-4C17-B303-5EB94595ECB6 | SmmLockBox
+ Section             | MM dependency         | 00A045E0 | 00000028 | 7CBC25D6 | ---- MM dependency section
+ Section             | GUID defined          | 00A04608 | 00000790 | EA03505F | ---- EE4E5898-3914-4259-9D6E-DC7BD79403CF
+ Section             | PE32 image            |   N/A    | 00000FA4 | 96E64A3A | ----- PE32 image section
+ Section             | UI                    |   N/A    | 0000001A | 113BD4A1 | ----- UI section
+ Section             | Version               |   N/A    | 0000000E | 80E5540A | ----- Version section
+ File                | SMM module            | 00A04D98 | 00000A49 | 1A90A5FB | --- FD93F9E1-3C73-46E0-B7B8-2BBA3F718F6C | TcgSmm
+ Section             | MM dependency         | 00A04DB0 | 0000004C | 0B90C470 | ---- MM dependency section
+ Section             | GUID defined          | 00A04DFC | 000009E5 | 7F1E77DE | ---- EE4E5898-3914-4259-9D6E-DC7BD79403CF
+ Section             | PE32 image            |   N/A    | 00001764 | C2EF5B9A | ----- PE32 image section
+ Section             | UI                    |   N/A    | 00000012 | CF56FB1A | ----- UI section
+ Section             | Version               |   N/A    | 0000000E | 80E5540A | ----- Version section
+ File                | SMM module            | 00A057E8 | 00000EB7 | 0E48A2CC | --- C56EDB22-3D78-4705-A222-BDD6BD154DA0 | TpmClearOnRollbackSmm
+ Section             | MM dependency         | 00A05800 | 0000004C | 0B90C470 | ---- MM dependency section
+ Section             | GUID defined          | 00A0584C | 00000E53 | A44DCB1A | ---- EE4E5898-3914-4259-9D6E-DC7BD79403CF
+ Section             | PE32 image            |   N/A    | 00001DE4 | 6ED784D9 | ----- PE32 image section
+ Section             | UI                    |   N/A    | 00000030 | 683B57D8 | ----- UI section
+ Section             | Version               |   N/A    | 0000000E | 80E5540A | ----- Version section
+ File                | SMM module            | 00A066A0 | 0000E6F5 | AC302A70 | --- 04EAAAA1-29A1-11D7-8838-00500473D4EB | UsbRtSmm
+ Section             | MM dependency         | 00A066B8 | 0000004C | 5074378A | ---- MM dependency section
+ Section             | GUID defined          | 00A06704 | 0000E691 | CEC7DFB2 | ---- EE4E5898-3914-4259-9D6E-DC7BD79403CF
+ Section             | PE32 image            |   N/A    | 0001CA64 | FF859197 | ----- PE32 image section
+ Section             | UI                    |   N/A    | 00000016 | 3C43306F | ----- UI section
+ Section             | Version               |   N/A    | 0000000E | 80E5540A | ----- Version section
+ File                | SMM module            | 00A14D98 | 00000300 | A94A8F73 | --- 46B94C2D-AF5D-4915-814D-159323AE880A | TcoSmiHandler
+ Section             | MM dependency         | 00A14DB0 | 0000004C | FFE4DBF7 | ---- MM dependency section
+ Section             | GUID defined          | 00A14DFC | 0000029C | 08A0A782 | ---- EE4E5898-3914-4259-9D6E-DC7BD79403CF
+ Section             | PE32 image            |   N/A    | 000006E4 | 3AD2A2EF | ----- PE32 image section
+ Section             | UI                    |   N/A    | 00000020 | F46E5430 | ----- UI section
+ Section             | Version               |   N/A    | 0000000E | 80E5540A | ----- Version section
+ File                | SMM module            | 00A15098 | 00000C99 | F6F1D42C | --- 750890A6-7ACF-4F4F-81BD-B400C2BEA95A | AcpiModeEnable
+ Section             | MM dependency         | 00A150B0 | 0000003A | 405F3B44 | ---- MM dependency section
+ Section             | GUID defined          | 00A150EC | 00000C45 | F4FFE9DC | ---- EE4E5898-3914-4259-9D6E-DC7BD79403CF
+ Section             | PE32 image            |   N/A    | 00001A24 | D5EBCD3B | ----- PE32 image section
+ Section             | UI                    |   N/A    | 00000022 | 90E70751 | ----- UI section
+ Section             | Version               |   N/A    | 0000000E | 80E5540A | ----- Version section
+ File                | SMM module            | 00A15D38 | 000008E8 | 8D932CA0 | --- 05D672F4-8338-465C-B15F-5221B5B31DCA | MtrrS3SaveRestoreSmm
+ Section             | MM dependency         | 00A15D50 | 00000070 | 78C09D84 | ---- MM dependency section
+ Section             | GUID defined          | 00A15DC0 | 00000860 | 5C4EDC21 | ---- EE4E5898-3914-4259-9D6E-DC7BD79403CF
+ Section             | PE32 image            |   N/A    | 000012E4 | 86EDFF5D | ----- PE32 image section
+ Section             | UI                    |   N/A    | 0000002E | 33F1082B | ----- UI section
+ Section             | Version               |   N/A    | 0000000E | 80E5540A | ----- Version section
+ File                | SMM module            | 00A16620 | 00000AED | B4CDBFAC | --- 221F1D4F-034C-4BEA-B2BB-B7A9672B06D7 | CRBSmi
+ Section             | MM dependency         | 00A16638 | 0000005E | 185E3BE7 | ---- MM dependency section
+ Section             | GUID defined          | 00A16698 | 00000A75 | D5250CD7 | ---- EE4E5898-3914-4259-9D6E-DC7BD79403CF
+ Section             | PE32 image            |   N/A    | 000016C4 | 9A3DD47F | ----- PE32 image section
+ Section             | UI                    |   N/A    | 00000012 | 65B3481E | ----- UI section
+ Section             | Version               |   N/A    | 0000000E | 80E5540A | ----- Version section
+ File                | SMM module            | 00A17110 | 000009E8 | 22106BF2 | --- 221F1D4F-034C-4BEA-B2BB-B7A9672B06F9 | OEMSleepSmi
+ Section             | MM dependency         | 00A17128 | 0000003A | E998DF64 | ---- MM dependency section
+ Section             | GUID defined          | 00A17164 | 00000994 | 5E02D542 | ---- EE4E5898-3914-4259-9D6E-DC7BD79403CF
+ Section             | PE32 image            |   N/A    | 00001564 | 356AB55A | ----- PE32 image section
+ Section             | UI                    |   N/A    | 0000001C | D6314447 | ----- UI section
+ Section             | Version               |   N/A    | 0000000E | 80E5540A | ----- Version section
+ File                | Application           | 00A17AF8 | 00034404 | 29E5D2AE | --- C57AD6B7-0515-40A8-9D21-551652854E37 | Shell_Full
+ Section             | GUID defined          | 00A17B10 | 000343EC | 6DD33C82 | ---- EE4E5898-3914-4259-9D6E-DC7BD79403CF
+ Section             | PE32 image            |   N/A    | 000BC404 | C74E3BC9 | ----- PE32 image section
+ Section             | UI                    |   N/A    | 0000001A | 3BD9EFF3 | ----- UI section
+ Section             | Version               |   N/A    | 0000000E | 3859336F | ----- Version section
+ File                | Freeform              | 00A4BF00 | 00000A8C | FD25DA94 | --- 63819805-67BB-46EF-AA8D-1524A19A01E4
+ Section             | GUID defined          | 00A4BF18 | 00000A74 | 80BFA068 | ---- EE4E5898-3914-4259-9D6E-DC7BD79403CF
+ Section             | Raw                   |   N/A    | 00004E9A | 18CB449D | ----- Raw section
+ File                | Freeform              | 00A4C990 | 000002E5 | 145106EB | --- A08276EC-A0FE-4E06-8670-385336C7D093
+ Section             | GUID defined          | 00A4C9A8 | 000002CD | C76C3095 | ---- EE4E5898-3914-4259-9D6E-DC7BD79403CF
+ Section             | Raw                   |   N/A    | 00000499 | 6D3F4BF8 | ----- Raw section
+ File                | Freeform              | 00A4CC78 | 0000027A | 6352789B | --- E998C6D8-572B-4E18-96CC-031EA3DD558C
+ Section             | GUID defined          | 00A4CC90 | 00000262 | 4BCEBE5A | ---- EE4E5898-3914-4259-9D6E-DC7BD79403CF
+ Section             | Raw                   |   N/A    | 0000030C | FD000542 | ----- Raw section
+ File                | Freeform              | 00A4CEF8 | 000000D2 | 2D5D2BD5 | --- 6046E678-24EF-4005-BA39-BDA11F6D555D
+ Section             | GUID defined          | 00A4CF10 | 000000BA | B4AAF894 | ---- EE4E5898-3914-4259-9D6E-DC7BD79403CF
+ Section             | Raw                   |   N/A    | 000000D2 | E58C2BDC | ----- Raw section
+ File                | Freeform              | 00A4CFD0 | 000006B0 | 0F110FAB | --- 142204E2-C7B1-4AF9-A729-923758D96D03
+ Section             | GUID defined          | 00A4CFE8 | 00000698 | E9D00303 | ---- EE4E5898-3914-4259-9D6E-DC7BD79403CF
+ Section             | Raw                   |   N/A    | 00000B52 | 3C63B5AF | ----- Raw section
+ File                | Freeform              | 00A4D680 | 00001237 | E037E00E | --- 0AA31BC6-3379-41E8-825A-53F82CC0F254
+ Section             | GUID defined          | 00A4D698 | 0000121F | FB8AB631 | ---- EE4E5898-3914-4259-9D6E-DC7BD79403CF
+ Section             | Raw                   |   N/A    | 00002DAE | 28AD08A5 | ----- Raw section
+ File                | Freeform              | 00A4E8B8 | 000003AC | A2877C4F | --- 7D113AA9-6280-48C6-BACE-DFE7668E8307
+ Section             | GUID defined          | 00A4E8D0 | 00000394 | 6331A374 | ---- EE4E5898-3914-4259-9D6E-DC7BD79403CF
+ Section             | Raw                   |   N/A    | 00000611 | 07E88324 | ----- Raw section
+ File                | Freeform              | 00A4EC68 | 00000081 | 14243BA3 | --- B733C141-E88F-4786-94AF-8B87BC4867FE
+ Section             | GUID defined          | 00A4EC80 | 00000069 | 73517579 | ---- EE4E5898-3914-4259-9D6E-DC7BD79403CF
+ Section             | Raw                   |   N/A    | 00000045 | 9126FE81 | ----- Raw section
+ File                | Freeform              | 00A4ECF0 | 000001FD | 2ECD1BE4 | --- 22046D50-F390-498C-92E5-5BA4F8E7F8B6
+ Section             | GUID defined          | 00A4ED08 | 000001E5 | 160F6F6C | ---- EE4E5898-3914-4259-9D6E-DC7BD79403CF
+ Section             | Raw                   |   N/A    | 00000499 | 58D20B08 | ----- Raw section
+ Section             | Raw                   |   N/A    | 00000371 | E6AE60FE | ----- Raw section
+ File                | DXE driver            | 00A4EEF0 | 0000258D | 20FE18A5 | --- 61422D26-81EC-47FF-B6CF-939EAEE73FBA | StatusCodeDxe
+ Section             | DXE dependency        | 00A4EF08 | 00000016 | 1C339288 | ---- DXE dependency section
+ Section             | GUID defined          | 00A4EF20 | 0000255D | A72D8E5F | ---- EE4E5898-3914-4259-9D6E-DC7BD79403CF
+ Section             | PE32 image            |   N/A    | 000052C4 | 57F68805 | ----- PE32 image section
+ Section             | UI                    |   N/A    | 00000020 | 801B5BB2 | ----- UI section
+ Section             | Version               |   N/A    | 0000000E | 80E5540A | ----- Version section
+ File                | SMM module            | 00A51480 | 00001C3A | B9905C13 | --- DB08F6CA-3048-4CD8-9B1F-20BED33ECFE7 | StatusCodeSmm
+ Section             | MM dependency         | 00A51498 | 00000028 | 7CBC25D6 | ---- MM dependency section
+ Section             | GUID defined          | 00A514C0 | 00001BFA | 3B0EFDA6 | ---- EE4E5898-3914-4259-9D6E-DC7BD79403CF
+ Section             | PE32 image            |   N/A    | 00004044 | 3342D017 | ----- PE32 image section
+ Section             | UI                    |   N/A    | 00000020 | 60CAD847 | ----- UI section
+ Section             | Version               |   N/A    | 0000000E | 80E5540A | ----- Version section
+ File                | DXE driver            | 00A530C0 | 00002465 | CF3EA326 | --- CBC59C4A-383A-41EB-A8EE-4498AEA567E4 | FlashDriver
+ Section             | DXE dependency        | 00A530D8 | 00000016 | 1C339288 | ---- DXE dependency section
+ Section             | GUID defined          | 00A530F0 | 00002435 | 3518BE7D | ---- EE4E5898-3914-4259-9D6E-DC7BD79403CF
+ Section             | PE32 image            |   N/A    | 00004A24 | A4E1AA13 | ----- PE32 image section
+ Section             | UI                    |   N/A    | 0000001C | CADD5DB4 | ----- UI section
+ Section             | Version               |   N/A    | 0000000E | 4C4F5494 | ----- Version section
+ File                | DXE driver            | 00A55528 | 00005CE2 | 18EB831B | --- 1807040D-5934-41A2-A088-8E0F777F71AB | NVRAMDxe
+ Section             | DXE dependency        | 00A55540 | 00000028 | 5D191A96 | ---- DXE dependency section
+ Section             | GUID defined          | 00A55568 | 00005CA2 | 9A6D012A | ---- EE4E5898-3914-4259-9D6E-DC7BD79403CF
+ Section             | PE32 image            |   N/A    | 0000C224 | 4608FE29 | ----- PE32 image section
+ Section             | UI                    |   N/A    | 00000016 | 2636E8CD | ----- UI section
+ Section             | Version               |   N/A    | 0000000E | 80E5540A | ----- Version section
+ File                | DXE driver            | 00A5B210 | 000016AF | ED41476E | --- 80CF7257-87AB-47F9-A3FE-D50B76D89541 | PcdDxe
+ Section             | Raw                   | 00A5B228 | 000001E5 | 70DEC05B | ---- Raw section
+ Section             | DXE dependency        | 00A5B410 | 00000006 | 217A7023 | ---- DXE dependency section
+ Section             | GUID defined          | 00A5B418 | 000014A7 | E265F2D5 | ---- EE4E5898-3914-4259-9D6E-DC7BD79403CF
+ Section             | PE32 image            |   N/A    | 000028A4 | 551AC6EB | ----- PE32 image section
+ Section             | UI                    |   N/A    | 00000012 | DD1C4CF7 | ----- UI section
+ Section             | Version               |   N/A    | 0000000E | C8055A6E | ----- Version section
+ File                | Freeform              | 00A5C8C0 | 000000BA | BDAAC081 | --- A59A0056-3341-44B5-9C9C-6D76F7673817
+ Section             | Freeform subtype GUID | 00A5C8D8 | 000000A2 | 8DAE2AC5 | ---- 2EBE0275-6458-4AF9-91ED-D3F4EDB100AA
+ File                | Freeform              | 00A5C980 | 000000D2 | 6A37EB2F | --- 69009842-63F2-43DB-964B-EFAD1C39EC85
+ Section             | Raw                   | 00A5C998 | 000000BA | 76AFE393 | ---- Raw section
+ File                | Freeform              | 00A5CA58 | 000000B8 | 0C57147C | --- 996AA1E0-1E8C-4F36-B519-A170A206FC14
+ Section             | Raw                   | 00A5CA70 | 000000A0 | 37BCF803 | ---- Raw section
+ File                | Freeform              | 00A5CB10 | 000006AA | 2E4D81D3 | --- 7B9A0A12-42F8-4D4C-82B6-32F0CA1953F4
+ Section             | GUID defined          | 00A5CB28 | 00000692 | FE2F64ED | ---- EE4E5898-3914-4259-9D6E-DC7BD79403CF
+ Section             | Freeform subtype GUID |   N/A    | 0000BE10 | 613BD3A6 | ----- 9BEC7109-6D7A-413A-8E4B-019CED0503E1
+ File                | DXE driver            | 00A5D1C0 | 0000162A | 14C2C0D1 | --- 3237418A-478C-4700-B59F-768E2CCBC726 | CmosDxe
+ Section             | DXE dependency        | 00A5D1D8 | 00000016 | 1C339288 | ---- DXE dependency section
+ Section             | GUID defined          | 00A5D1F0 | 000015FA | BDA45380 | ---- EE4E5898-3914-4259-9D6E-DC7BD79403CF
+ Section             | PE32 image            |   N/A    | 00002F04 | C74F8B52 | ----- PE32 image section
+ Section             | UI                    |   N/A    | 00000014 | 7F769A12 | ----- UI section
+ Section             | Version               |   N/A    | 0000000E | 80E5540A | ----- Version section
+ File                | DXE driver            | 00A5E7F0 | 00000C7D | 9BD8A254 | --- 80D7491A-F7D9-479D-A8F7-1B393B02ED66 | FastBootRuntime
+ Section             | DXE dependency        | 00A5E808 | 00000028 | 80F1E4F9 | ---- DXE dependency section
+ Section             | GUID defined          | 00A5E830 | 00000C3D | 2B50E60E | ---- EE4E5898-3914-4259-9D6E-DC7BD79403CF
+ Section             | PE32 image            |   N/A    | 000018C4 | 11848641 | ----- PE32 image section
+ Section             | UI                    |   N/A    | 00000024 | 970847B9 | ----- UI section
+ Section             | Version               |   N/A    | 0000000E | 80E5540A | ----- Version section
+ File                | Freeform              | 00A5F470 | 0004D639 | 276588F5 | --- 7E374E25-8E01-4FEE-87F2-390C23C606CD
+ Section             | Raw                   | 00A5F488 | 00000034 | 0BF9E6B1 | ---- Raw section
+ Section             | Raw                   | 00A5F4BC | 0000003C | D675B78A | ---- Raw section
+ Section             | Raw                   | 00A5F4F8 | 00000DFC | 3A15374C | ---- Raw section
+ Section             | Raw                   | 00A602F4 | 00000094 | 0FE7097A | ---- Raw section
+ Section             | Raw                   | 00A60388 | 00000072 | 2265A201 | ---- Raw section
+ Section             | Raw                   | 00A603FC | 0000095C | 2D237F6C | ---- Raw section
+ Section             | Raw                   | 00A60D58 | 00000070 | 98AF063B | ---- Raw section
+ Section             | Raw                   | 00A60DC8 | 0000115C | 72495833 | ---- Raw section
+ Section             | Raw                   | 00A61F24 | 00000044 | 74DBF68A | ---- Raw section
+ Section             | Raw                   | 00A61F68 | 000337C2 | A9562163 | ---- Raw section
+ Section             | Raw                   | 00A9572C | 00017307 | 21682F63 | ---- Raw section
+ Section             | Raw                   | 00AACA34 | 00000075 | FE3CB826 | ---- Raw section
+ File                | Freeform              | 00AACAB0 | 0004E880 | 624A6E2C | --- 4BA8C0DB-1858-4B39-9D5E-DED9294DCC8E
+ Section             | Raw                   | 00AACAC8 | 0004E868 | DEA2636B | ---- Raw section
+ File                | Freeform              | 00AFB330 | 000027DE | 62507C9D | --- 4896840D-46BB-412B-A30A-A62ABFB3682F
+ Section             | Raw                   | 00AFB348 | 00002656 | 0BE382FF | ---- Raw section
+ Section             | Raw                   | 00AFD9A0 | 00000068 | BB835EE3 | ---- Raw section
+ Section             | Raw                   | 00AFDA08 | 00000106 | 3827C431 | ---- Raw section
+ File                | DXE driver            | 00AFDB10 | 0000081E | 7395C7FC | --- 534F73CF-0937-418A-90C7-4F1079DCAED1 | PeiRamBootDxe
+ Section             | DXE dependency        | 00AFDB28 | 00000028 | 844BF8AE | ---- DXE dependency section
+ Section             | GUID defined          | 00AFDB50 | 000007DE | 1C8D214A | ---- EE4E5898-3914-4259-9D6E-DC7BD79403CF
+ Section             | PE32 image            |   N/A    | 00000F44 | 561520EC | ----- PE32 image section
+ Section             | UI                    |   N/A    | 00000020 | 69DA8423 | ----- UI section
+ Section             | Version               |   N/A    | 0000000E | 80E5540A | ----- Version section
+ File                | DXE driver            | 00AFE330 | 0000187F | BAD93C5D | --- 4551F2F5-C684-4F27-936F-C7B04A5C5FF1 | SecureBootDXE
+ Section             | DXE dependency        | 00AFE348 | 00000028 | F888A158 | ---- DXE dependency section
+ Section             | GUID defined          | 00AFE370 | 0000183F | 4B374960 | ---- EE4E5898-3914-4259-9D6E-DC7BD79403CF
+ Section             | PE32 image            |   N/A    | 00003084 | 710F987A | ----- PE32 image section
+ Section             | UI                    |   N/A    | 00000020 | 72D43DDD | ----- UI section
+ Section             | Version               |   N/A    | 0000000E | 80E5540A | ----- Version section
+ File                | Freeform              | 00AFFBB0 | 000003EE | E0CF5B44 | --- DAF4BF89-CE71-4917-B522-C89D32FBC59F
+ Section             | GUID defined          | 00AFFBC8 | 000003D6 | E002AF11 | ---- EE4E5898-3914-4259-9D6E-DC7BD79403CF
+ Section             | Freeform subtype GUID |   N/A    | 00001DF5 | 5FD265E0 | ----- AB56DC60-0057-11DA-A8DB-000102EEE626
+ File                | DXE driver            | 00AFFFA0 | 00003213 | CC2CA985 | --- 5E9CABA3-F2B1-497A-ADAC-24F575E9CDE9 | TcgDxe
+ Section             | DXE dependency        | 00AFFFB8 | 00000028 | 1528F889 | ---- DXE dependency section
+ Section             | GUID defined          | 00AFFFE0 | 000031D3 | 9F72DCBE | ---- EE4E5898-3914-4259-9D6E-DC7BD79403CF
+ Section             | PE32 image            |   N/A    | 00006424 | 954B6637 | ----- PE32 image section
+ Section             | UI                    |   N/A    | 00000012 | 2F8778EF | ----- UI section
+ Section             | Version               |   N/A    | 0000000E | 80E5540A | ----- Version section
+ File                | DXE driver            | 00B031B8 | 00005C7A | 49ECF1CF | --- 39045756-FCA3-49BD-8DAE-C7BAE8389AFF | Tcg2Dxe
+ Section             | DXE dependency        | 00B031D0 | 00000028 | 1528F889 | ---- DXE dependency section
+ Section             | GUID defined          | 00B031F8 | 00005C3A | F1CFB2DB | ---- EE4E5898-3914-4259-9D6E-DC7BD79403CF
+ Section             | PE32 image            |   N/A    | 0000EE84 | 8ED5003A | ----- PE32 image section
+ Section             | UI                    |   N/A    | 00000014 | D8471319 | ----- UI section
+ Section             | Version               |   N/A    | 0000000E | 80E5540A | ----- Version section
+ File                | DXE driver            | 00B08E38 | 000006EE | 29C71EB4 | --- 196CA3D8-9A5A-4735-B328-8FFC1D93D188 | TcgPlatformSetupPolicy
+ Section             | DXE dependency        | 00B08E50 | 00000016 | 1C339288 | ---- DXE dependency section
+ Section             | GUID defined          | 00B08E68 | 000006BE | 11A6F95D | ---- EE4E5898-3914-4259-9D6E-DC7BD79403CF
+ Section             | PE32 image            |   N/A    | 00000E84 | 0B2D86EC | ----- PE32 image section
+ Section             | UI                    |   N/A    | 00000032 | C49E4687 | ----- UI section
+ Section             | Version               |   N/A    | 0000000E | 80E5540A | ----- Version section
+ File                | Raw                   | 00B09528 | 00005028 | 22B04441 | --- 17088572-377F-44EF-8F4E-B09FFF46A070
+ File                | Freeform              | 00B0E550 | 0000047F | C78E01F6 | --- DAC2B117-B5FB-4964-A312-0DCC77061B9B
+ Section             | GUID defined          | 00B0E568 | 00000467 | 7EA57E78 | ---- EE4E5898-3914-4259-9D6E-DC7BD79403CF
+ Section             | Freeform subtype GUID |   N/A    | 00000D58 | 2CAA3587 | ----- A7FE7491-2C54-4F72-B80E-7649A8210193
+ File                | Freeform              | 00B0E9D0 | 000003ED | FABDE56C | --- 9221315B-30BB-46B5-813E-1B1BF4712BD3 | NVRAM external defaults
+ Section             | GUID defined          | 00B0E9E8 | 000003D5 | 2E33D1E3 | ---- EE4E5898-3914-4259-9D6E-DC7BD79403CF
+ Section             | Raw                   |   N/A    | 00001AD8 | 2EDD0740 | ----- Raw section
+ NVAR entry          | Full                  |   N/A    | 00001AB4 | 93582ED0 | ------ 4599D26F-1A11-49B8-B91F-858745CFF824 | StdDefaults
+ NVAR entry          | Full                  |   N/A    | 0000008F | A6D23DDC | ------- EC87D643-EBA4-4BB5-A1E5-3F3E36B20DA9 | Setup
+ NVAR entry          | Full                  |   N/A    | 0000001E | 94187FA9 | ------- 8BE4DF61-93CA-11D2-AA0D-00E098032B8C | PlatformLang
+ NVAR entry          | Full                  |   N/A    | 00000015 | F0B3B0A4 | ------- 8BE4DF61-93CA-11D2-AA0D-00E098032B8C | Timeout
+ NVAR entry          | Full                  |   N/A    | 00000069 | C02CEE68 | ------- C811FA38-42C8-4579-A9BB-60E94EDDFB34 | AMITSESetup
+ NVAR entry          | Full                  |   N/A    | 0000001B | 3BF80661 | ------- 560BF58A-1E0D-4D7E-953F-2980A261E031 | PNP0501_0_NV
+ NVAR entry          | Full                  |   N/A    | 00000034 | D0755B1C | ------- 2634D36A-335D-4312-B210-77E3134A61A6 | NCT5532D_SMF
+ NVAR entry          | Full                  |   N/A    | 00000021 | F95271B3 | ------- D1405D16-7AFC-4695-BB12-41459D3695A2 | NetworkStackVar
+ NVAR entry          | Full                  |   N/A    | 00000022 | 703910D8 | ------- 7B59104A-C00D-4158-87FF-F04D6396A915 | SecureBootSetup
+ NVAR entry          | Full                  |   N/A    | 00000037 | 21849570 | ------- EC87D643-EBA4-4BB5-A1E5-3F3E36B20DA9 | UsbSupport
+ NVAR entry          | Full                  |   N/A    | 00000017 | 2B692CA3 | ------- 80E1202E-2697-4264-9CC9-80762C3E5863 | Setup
+ NVAR entry          | Full                  |   N/A    | 00001802 | 5006DB1B | ------- EC87D643-EBA4-4BB5-A1E5-3F3E36B20DA9 | IntelSetup
+ Free space          |                       |   N/A    | 00000010 | 3FB3C61A | ------- Free space
+ NVAR GUID store     |                       |   N/A    | 00000080 | 7DF913D3 | ------- GUID store
+ Free space          |                       |   N/A    | 00000010 | 3FB3C61A | ------ Free space
+ NVAR GUID store     |                       |   N/A    | 00000010 | 2F82779F | ------ GUID store
+ File                | Freeform              | 00B0EDC0 | 0000C45F | E1CA2CA5 | --- FE612B72-203C-47B1-8560-A66D946EB371 | AMITSESetupData
+ Section             | GUID defined          | 00B0EDD8 | 0000C447 | 0A1A0673 | ---- EE4E5898-3914-4259-9D6E-DC7BD79403CF
+ Section             | Freeform subtype GUID |   N/A    | 0007C060 | 5B68C00F | ----- FE612B72-203C-47B1-8560-A66D946EB371
+ Section             | UI                    |   N/A    | 00000024 | 1354558D | ----- UI section
+ File                | Freeform              | 00B1B220 | 0001A9E8 | 6F6BAA70 | --- 365C62BA-05EF-4B2E-A7F7-92C1781AF4F9
+ Section             | GUID defined          | 00B1B238 | 0001A9D0 | FB3A7B23 | ---- EE4E5898-3914-4259-9D6E-DC7BD79403CF
+ Section             | Raw                   |   N/A    | 0004AE29 | 26C26B8E | ----- Raw section
+ File                | Raw                   | 00B35C08 | 00007B9C | 97BCB450 | --- 7934156D-CFCE-460E-92F5-A07909A59ECA
+ File                | Freeform              | 00B3D7A8 | 00000494 | F94BE3CB | --- CC0F8A3F-3DEA-4376-9679-5426BA0A907E
+ Section             | GUID defined          | 00B3D7C0 | 0000047C | 2B66EFB5 | ---- EE4E5898-3914-4259-9D6E-DC7BD79403CF
+ Section             | Raw                   |   N/A    | 0000084D | 93F1B675 | ----- Raw section
+ File                | Freeform              | 00B3DC40 | 0000093B | E55095F6 | --- 9FE7DE69-0AEA-470A-B50A-139813649189
+ Section             | GUID defined          | 00B3DC58 | 00000923 | 68F2A747 | ---- EE4E5898-3914-4259-9D6E-DC7BD79403CF
+ Section             | Raw                   |   N/A    | 00000B07 | 79C1A890 | ----- Raw section
+ File                | Freeform              | 00B3E580 | 00000D2D | 569323A2 | --- FBF95065-427F-47B3-8077-D13C60710998
+ Section             | GUID defined          | 00B3E598 | 00000D15 | 175A6242 | ---- EE4E5898-3914-4259-9D6E-DC7BD79403CF
+ Section             | Raw                   |   N/A    | 00001136 | AEEA4407 | ----- Raw section
+ File                | Freeform              | 00B3F2B0 | 000013B5 | 68C59251 | --- 9D7A05E9-F740-44C3-858B-75586A8F9C8E
+ Section             | GUID defined          | 00B3F2C8 | 0000139D | 9B5A9004 | ---- EE4E5898-3914-4259-9D6E-DC7BD79403CF
+ Section             | Raw                   |   N/A    | 00001BB1 | F432F88D | ----- Raw section
+ File                | DXE driver            | 00B40668 | 000156F1 | C0D1460B | --- 91B4D9C1-141C-4824-8D02-3C298E36EB3F
+ Section             | DXE dependency        | 00B40680 | 00000016 | F21F859F | ---- DXE dependency section
+ Section             | Compressed            | 00B40698 | 000156C1 | BCBAD367 | ---- Compressed section
+ Section             | PE32 image            |   N/A    | 00033B04 | FF52892A | ----- PE32 image section
+ File                | DXE driver            | 00B55D60 | 0003C2E2 | 27F83573 | --- A0327FE0-1FDA-4E5B-905D-B510C45A61D0
+ Section             | GUID defined          | 00B55D78 | 0003C2CA | 5228A376 | ---- EE4E5898-3914-4259-9D6E-DC7BD79403CF
+ Section             | Freeform subtype GUID |   N/A    | 00017814 | 97C1E076 | ----- 20FEEBDE-E739-420E-AE31-77E2876508C0
+ Section             | Freeform subtype GUID |   N/A    | 0002F1B4 | 1F9E9FCE | ----- C9352CC3-A354-44E5-8776-B2ED8DD781EC
+ Section             | Freeform subtype GUID |   N/A    | 00017814 | 52FE0B1F | ----- E095AFFE-D4CD-4289-9B48-28F64E3D781D
+ Section             | Freeform subtype GUID |   N/A    | 0002F1D4 | 7CA5CCA0 | ----- 224D6EB4-307F-45BA-9DC3-FE9FC6B38148
+ Section             | Freeform subtype GUID |   N/A    | 00024FA4 | E4356EB9 | ----- 1A7828FC-DA7D-4BC1-8B58-9A954FED7D70
+ Section             | Freeform subtype GUID |   N/A    | 00024FA4 | E4356EB9 | ----- 1A7828FC-DA7D-4BC1-8B58-9A954FED7D70
+ Section             | Freeform subtype GUID |   N/A    | 0000B0B4 | 60B6577D | ----- 794E15D9-BF1B-4568-99AC-DCE207C022E4
+ Section             | Freeform subtype GUID |   N/A    | 00025A7C | B3D464E7 | ----- 7CC1DB3B-C5D8-4A38-9E33-BBBA5107E169
+ File                | DXE driver            | 00B92048 | 00003A5A | D13CBF7D | --- A134C001-0001-4C34-9A00-000000000001 | A134C001
+ Section             | DXE dependency        | 00B92060 | 00000028 | 1148DCD3 | ---- DXE dependency section
+ Section             | PE32 image            | 00B92088 | 00003A04 | A560FF50 | ---- PE32 image section
+ Section             | UI                    | 00B95A8C | 00000016 | 287D1EC1 | ---- UI section
+ File                | DXE driver            | 00B95AA8 | 00001B2E | A8A9C2D2 | --- 3FFCAE95-23CF-4967-94F5-16352F68E43B | PpmInitialize
+ Section             | DXE dependency        | 00B95AC0 | 00000070 | 4B89B640 | ---- DXE dependency section
+ Section             | GUID defined          | 00B95B30 | 00001AA6 | E0141D39 | ---- EE4E5898-3914-4259-9D6E-DC7BD79403CF
+ Section             | PE32 image            |   N/A    | 00003AC4 | 83417E15 | ----- PE32 image section
+ Section             | UI                    |   N/A    | 00000020 | 9144B454 | ----- UI section
+ Section             | Version               |   N/A    | 0000000E | 80E5540A | ----- Version section
+ File                | DXE driver            | 00B975D8 | 00027D21 | 19CF73C4 | --- B1DA0ADF-4F77-4070-A88E-BFFE1C60529A | AMITSE
+ Section             | GUID defined          | 00B975F0 | 00027D09 | 5A454047 | ---- EE4E5898-3914-4259-9D6E-DC7BD79403CF
+ Section             | PE32 image            |   N/A    | 00055784 | 23C36C58 | ----- PE32 image section
+ Section             | UI                    |   N/A    | 00000012 | DCE07A8B | ----- UI section
+ File                | DXE driver            | 00BBF300 | 00001058 | 77C57260 | --- 5A90D301-99B1-4C53-A100-536E6F774D6F | SnowModBrandDxe
+ Section             | DXE dependency        | 00BBF318 | 00000016 | 82B76BA2 | ---- DXE dependency section
+ Section             | PE32 image            | 00BBF330 | 00001004 | 09BD866D | ---- PE32 image section
+ Section             | UI                    | 00BC0334 | 00000024 | B73CC40C | ---- UI section
+ File                | DXE driver            | 00BC0358 | 0001838F | F436B02D | --- ABBCE13D-E25A-4D9F-A1F9-2F7710786892 | Platform
+ Section             | DXE dependency        | 00BC0370 | 000000A6 | 111BFFBB | ---- DXE dependency section
+ Section             | GUID defined          | 00BC0418 | 000182CF | 6B065994 | ---- EE4E5898-3914-4259-9D6E-DC7BD79403CF
+ Section             | PE32 image            |   N/A    | 0009C5E4 | D8D09A56 | ----- PE32 image section
+ Section             | UI                    |   N/A    | 00000016 | 38A0F446 | ----- UI section
+ Section             | Version               |   N/A    | 0000000E | 80E5540A | ----- Version section
+ File                | DXE driver            | 00BD86E8 | 00007755 | D82D739D | --- 5A90D302-99B1-4C53-A100-536E6F77474F | SnowModGopLogoDxe
+ Section             | DXE dependency        | 00BD8700 | 00000006 | 217A7023 | ---- DXE dependency section
+ Section             | GUID defined          | 00BD8708 | 00007735 | 8637AD21 | ---- EE4E5898-3914-4259-9D6E-DC7BD79403CF
+ Section             | PE32 image            |   N/A    | 00031E04 | BDCEFD59 | ----- PE32 image section
+ Section             | UI                    |   N/A    | 00000028 | 06F06F46 | ----- UI section
+ Free space          |                       | 00BDFE40 | 001B01C0 | 285FFEE7 | --- Volume free space
+ Padding             | Non-empty             | 00D90000 | 00010000 | D0224808 | -- Padding
+ Volume              | FFSv2                 | 00DA0000 | 00260000 | 5DE54AD3 | -- 61C0F511-A691-4F54-974F-B9A42172CE53
+ File                | Freeform              | 00DA0078 | 000000EC | D053A17F | --- 1B45CC0A-156A-428A-AF62-49864DA0E6E6 | PEI apriori file
+ Section             | Raw                   | 00DA0090 | 000000D4 | 7925E16B | ---- Raw section
+ File                | PEI module            | 00DA0168 | 00000716 | 9C23EFF0 | --- 1D88C542-9DF7-424A-AA90-02B61F286938 | WdtPei
+ Section             | PEI dependency        | 00DA0180 | 00000016 | 99E93E7C | ---- PEI dependency section
+ Section             | PE32 image            | 00DA0198 | 000006C4 | 7D285ABA | ---- PE32 image section
+ Section             | UI                    | 00DA085C | 00000012 | E6881F7C | ---- UI section
+ Section             | Version               | 00DA0870 | 0000000E | 80E5540A | ---- Version section
+ File                | PEI module            | 00DA0880 | 00000EE2 | C0C7DDE5 | --- 7EB7126D-C45E-4BD0-9357-7F507C5C9CF9 | RomLayoutPei
+ Section             | PEI dependency        | 00DA0898 | 00000016 | 99E93E7C | ---- PEI dependency section
+ Section             | PE32 image            | 00DA08B0 | 00000E84 | 5ED5880A | ---- PE32 image section
+ Section             | UI                    | 00DA1734 | 0000001E | 5EDAF6D5 | ---- UI section
+ Section             | Version               | 00DA1754 | 0000000E | 80E5540A | ---- Version section
+ File                | PEI core              | 00DA1768 | 00005D1E | AC7E9A53 | --- 52C05B14-0B98-496C-BC3B-04B50211D680 | PeiCore
+ Section             | PE32 image            | 00DA1780 | 00005CE4 | 2BC2424A | ---- PE32 image section
+ Section             | UI                    | 00DA7464 | 00000014 | 018974F6 | ---- UI section
+ Section             | Version               | 00DA7478 | 0000000E | 80E5540A | ---- Version section
+ File                | PEI module            | 00DA7488 | 00000A02 | C13D5304 | --- DEF30E37-7AEC-4F69-91A2-CF099E2729F2 | PciTableInit
+ Section             | PEI dependency        | 00DA74A0 | 00000016 | 99E93E7C | ---- PEI dependency section
+ Section             | PE32 image            | 00DA74B8 | 000009A4 | AB57B502 | ---- PE32 image section
+ Section             | UI                    | 00DA7E5C | 0000001E | C5592B36 | ---- UI section
+ Section             | Version               | 00DA7E7C | 0000000E | 80E5540A | ---- Version section
+ File                | PEI module            | 00DA7E90 | 0000188E | 62B8F2E1 | --- C779F6D8-7113-4AA1-9648-EB1633C7D53B | CapsulePei
+ Section             | PEI dependency        | 00DA7EA8 | 00000028 | BB3EB8AA | ---- PEI dependency section
+ Section             | PE32 image            | 00DA7ED0 | 00001824 | B51533A5 | ---- PE32 image section
+ Section             | UI                    | 00DA96F4 | 0000001A | 66787EDE | ---- UI section
+ Section             | Version               | 00DA9710 | 0000000E | 80E5540A | ---- Version section
+ File                | PEI module            | 00DA9720 | 00003A6A | E497A169 | --- 86D70125-BAA3-4296-A62F-602BEBBB9081 | DxeIpl
+ Section             | PEI dependency        | 00DA9738 | 0000004C | 3A80E339 | ---- PEI dependency section
+ Section             | PE32 image            | 00DA9784 | 000039E4 | CE13CFFA | ---- PE32 image section
+ Section             | UI                    | 00DAD168 | 00000012 | 3A14057A | ---- UI section
+ Section             | Version               | 00DAD17C | 0000000E | 80E5540A | ---- Version section
+ File                | PEI module            | 00DAD190 | 0000087A | 37EE1C04 | --- AE265864-CF5D-41A8-913D-71C155E76442 | CpuIoPei
+ Section             | PEI dependency        | 00DAD1A8 | 00000016 | 99E93E7C | ---- PEI dependency section
+ Section             | PE32 image            | 00DAD1C0 | 00000824 | F61A302B | ---- PE32 image section
+ Section             | UI                    | 00DAD9E4 | 00000016 | 7951D398 | ---- UI section
+ Section             | Version               | 00DAD9FC | 0000000E | 80E5540A | ---- Version section
+ File                | PEI module            | 00DADA10 | 00001036 | 79342BA1 | --- 01359D99-9446-456D-ADA4-50A711C03ADA | CpuPei
+ Section             | PEI dependency        | 00DADA28 | 00000016 | 99E93E7C | ---- PEI dependency section
+ Section             | PE32 image            | 00DADA40 | 00000FE4 | F219638F | ---- PE32 image section
+ Section             | UI                    | 00DAEA24 | 00000012 | 794A11B6 | ---- UI section
+ Section             | Version               | 00DAEA38 | 0000000E | 80E5540A | ---- Version section
+ File                | PEI module            | 00DAEA48 | 0000106A | 82F118FB | --- 9D7AF408-64A3-4AF4-83C9-2D1095F700D1 | CpuMpPei
+ Section             | PEI dependency        | 00DAEA60 | 00000028 | C05D1940 | ---- PEI dependency section
+ Section             | PE32 image            | 00DAEA88 | 00001004 | 33A4BCE7 | ---- PE32 image section
+ Section             | UI                    | 00DAFA8C | 00000016 | ACF23282 | ---- UI section
+ Section             | Version               | 00DAFAA4 | 0000000E | 80E5540A | ---- Version section
+ File                | PEI module            | 00DAFAB8 | 000006E6 | 07BEB61C | --- 1C8B7F78-1699-40E6-AF33-9B995D16B043 | PiSmmCommunicationPei
+ Section             | PEI dependency        | 00DAFAD0 | 0000004C | 313A8103 | ---- PEI dependency section
+ Section             | PE32 image            | 00DAFB1C | 00000644 | 6B44D2EC | ---- PE32 image section
+ Section             | UI                    | 00DB0160 | 00000030 | 2BF3E725 | ---- UI section
+ Section             | Version               | 00DB0190 | 0000000E | 80E5540A | ---- Version section
+ File                | PEI module            | 00DB01A0 | 00000D5A | B9FA8498 | --- 62EB9C56-A79C-4423-A7F0-891A345208CD | IioDmiInitPeim
+ Section             | PEI dependency        | 00DB01B8 | 0000004C | 988381E3 | ---- PEI dependency section
+ Section             | PE32 image            | 00DB0204 | 00000CC4 | FE6DB916 | ---- PE32 image section
+ Section             | UI                    | 00DB0EC8 | 00000022 | A4ACD987 | ---- UI section
+ Section             | Version               | 00DB0EEC | 0000000E | 80E5540A | ---- Version section
+ File                | PEI module            | 00DB0F00 | 000007B2 | 732B64DB | --- B4E0CDFC-30CD-4B29-A445-B0AA95A532E4 | SmmAccessPei
+ Section             | PEI dependency        | 00DB0F18 | 00000028 | C05D1940 | ---- PEI dependency section
+ Section             | PE32 image            | 00DB0F40 | 00000744 | 22E77BB6 | ---- PE32 image section
+ Section             | UI                    | 00DB1684 | 0000001E | 1E3B11D3 | ---- UI section
+ Section             | Version               | 00DB16A4 | 0000000E | 80E5540A | ---- Version section
+ File                | PEI module            | 00DB16B8 | 00001CBA | C92035A7 | --- 271DD6F2-54CB-45E6-8585-8C923C1AC706 | PchS3Peim
+ Section             | PEI dependency        | 00DB16D0 | 00000016 | 99E93E7C | ---- PEI dependency section
+ Section             | PE32 image            | 00DB16E8 | 00001C64 | C7EE38A1 | ---- PE32 image section
+ Section             | UI                    | 00DB334C | 00000018 | A53443CA | ---- UI section
+ Section             | Version               | 00DB3364 | 0000000E | 80E5540A | ---- Version section
+ File                | PEI module            | 00DB3378 | 00000462 | 40D52634 | --- 60EC7720-512B-4490-9FD1-A336769AE01F | SmmControlPei
+ Section             | PEI dependency        | 00DB3390 | 00000016 | 99E93E7C | ---- PEI dependency section
+ Section             | PE32 image            | 00DB33A8 | 00000404 | 7119D9D1 | ---- PE32 image section
+ Section             | UI                    | 00DB37AC | 00000020 | 505DB863 | ---- UI section
+ Section             | Version               | 00DB37CC | 0000000E | 80E5540A | ---- Version section
+ File                | PEI module            | 00DB37E0 | 0000125A | 921A2CA7 | --- 1890592D-F10B-448F-93D5-91EFBC760630 | LoadHob
+ Section             | PEI dependency        | 00DB37F8 | 0000003A | 8713756F | ---- PEI dependency section
+ Section             | PE32 image            | 00DB3834 | 000011E4 | 333E37F3 | ---- PE32 image section
+ Section             | UI                    | 00DB4A18 | 00000014 | E81A6FDF | ---- UI section
+ Section             | Version               | 00DB4A2C | 0000000E | 80E5540A | ---- Version section
+ File                | PEI module            | 00DB4A40 | 00001CBE | E081E1FD | --- EFD652CC-0E99-40F0-96C0-E08C089070FC | S3Resume
+ Section             | PEI dependency        | 00DB4A58 | 0000003A | C6991EFF | ---- PEI dependency section
+ Section             | PE32 image            | 00DB4A94 | 00001C44 | 8F35C55A | ---- PE32 image section
+ Section             | UI                    | 00DB66D8 | 00000016 | CF57B968 | ---- UI section
+ Section             | Version               | 00DB66F0 | 0000000E | 80E5540A | ---- Version section
+ File                | PEI module            | 00DB6700 | 00000B9E | 1660E4CA | --- 9B8A0C3A-5186-4B55-89F4-CAFDE613DAB1 | BootScriptHidePei
+ Section             | PEI dependency        | 00DB6718 | 0000004C | A31CC950 | ---- PEI dependency section
+ Section             | PE32 image            | 00DB6764 | 00000B04 | 52F06F2F | ---- PE32 image section
+ Section             | UI                    | 00DB7268 | 00000028 | 24B93ABD | ---- UI section
+ Section             | Version               | 00DB7290 | 0000000E | 4C4F5494 | ---- Version section
+ File                | PEI module            | 00DB72A0 | 00000ABE | FB66148D | --- 4F1F379F-2A62-48BB-AC34-D3F135C6E2B7 | PcatSingleSegmentPciCfg2Pei
+ Section             | PEI dependency        | 00DB72B8 | 00000016 | 99E93E7C | ---- PEI dependency section
+ Section             | PE32 image            | 00DB72D0 | 00000A44 | 7D52E85A | ---- PE32 image section
+ Section             | UI                    | 00DB7D14 | 0000003C | EB97D82A | ---- UI section
+ Section             | Version               | 00DB7D50 | 0000000E | 80E5540A | ---- Version section
+ File                | PEI module            | 00DB7D60 | 00000C26 | DE084293 | --- 34CC6167-7AE7-403E-8AB2-23837F398A30 | PlatformInfo
+ Section             | PEI dependency        | 00DB7D78 | 0000003A | BE27A504 | ---- PEI dependency section
+ Section             | PE32 image            | 00DB7DB4 | 00000BA4 | DAB1F741 | ---- PE32 image section
+ Section             | UI                    | 00DB8958 | 0000001E | B0FC6390 | ---- UI section
+ Section             | Version               | 00DB8978 | 0000000E | 80E5540A | ---- Version section
+ File                | PEI module            | 00DB8988 | 00007472 | 784ACC07 | --- EE685731-CFF3-4EE7-9388-7E63FC5A59B0 | PlatformEarlyInit
+ Section             | PEI dependency        | 00DB89A0 | 0000005E | EE69E97E | ---- PEI dependency section
+ Section             | PE32 image            | 00DB8A00 | 000073C4 | 1AABB307 | ---- PE32 image section
+ Section             | UI                    | 00DBFDC4 | 00000028 | E2EAF296 | ---- UI section
+ Section             | Version               | 00DBFDEC | 0000000E | 4C4F5494 | ---- Version section
+ File                | PEI module            | 00DBFE00 | 000009BA | D7A2D1A0 | --- 3E4817FD-2742-4351-B59F-91493280329C | AlertStandardFormatPeim
+ Section             | PEI dependency        | 00DBFE18 | 0000003A | 5E0519A9 | ---- PEI dependency section
+ Section             | PE32 image            | 00DBFE54 | 00000924 | DA2C24DD | ---- PE32 image section
+ Section             | UI                    | 00DC0778 | 00000034 | E6A5E789 | ---- UI section
+ Section             | Version               | 00DC07AC | 0000000E | 4C4F5494 | ---- Version section
+ File                | PEI module            | 00DC07C0 | 000005D6 | 6C738011 | --- 5479E09C-2E74-481B-89F8-B0172E388D1F | StartWatchDog
+ Section             | PEI dependency        | 00DC07D8 | 0000004C | CB9ED522 | ---- PEI dependency section
+ Section             | PE32 image            | 00DC0824 | 00000544 | 783CFB4B | ---- PE32 image section
+ Section             | UI                    | 00DC0D68 | 00000020 | 4DCA944A | ---- UI section
+ Section             | Version               | 00DC0D88 | 0000000E | 4C4F5494 | ---- Version section
+ File                | PEI module            | 00DC0D98 | 000006DA | 57C8CB30 | --- A05ECE52-15A8-424E-BFD3-FCF3D566A09C | AmtPolicyInitPei
+ Section             | PEI dependency        | 00DC0DB0 | 00000028 | BB3EB8AA | ---- PEI dependency section
+ Section             | PE32 image            | 00DC0DD8 | 00000664 | 19C4845A | ---- PE32 image section
+ Section             | UI                    | 00DC143C | 00000026 | 66EFC8E0 | ---- UI section
+ Section             | Version               | 00DC1464 | 0000000E | 4C4F5494 | ---- Version section
+ File                | PEI module            | 00DC1478 | 000004BA | DBD63D50 | --- A6AEF1F6-F25A-4082-AF39-2229BCF5A6E1 | AmtStatusCodePei
+ Section             | PEI dependency        | 00DC1490 | 00000028 | 16FA234A | ---- PEI dependency section
+ Section             | PE32 image            | 00DC14B8 | 00000444 | 3E7C3C79 | ---- PE32 image section
+ Section             | UI                    | 00DC18FC | 00000026 | 41114BA1 | ---- UI section
+ Section             | Version               | 00DC1924 | 0000000E | 4C4F5494 | ---- Version section
+ File                | PEI module            | 00DC1938 | 00000E5A | C1D72E6D | --- 4862AFF3-667C-5458-B274-A1C62DF8BA80 | HeciInit
+ Section             | PEI dependency        | 00DC1950 | 00000016 | 99E93E7C | ---- PEI dependency section
+ Section             | PE32 image            | 00DC1968 | 00000E04 | 9160DD26 | ---- PE32 image section
+ Section             | UI                    | 00DC276C | 00000016 | 990C92BD | ---- UI section
+ Section             | Version               | 00DC2784 | 0000000E | 80E5540A | ---- Version section
+ File                | PEI module            | 00DC2798 | 000004EA | 77C86952 | --- 12C67BE1-AD2E-4F13-A95F-6EDC2C4392DE | MePolicyInitPei
+ Section             | PEI dependency        | 00DC27B0 | 0000003A | 6AB52A0D | ---- PEI dependency section
+ Section             | PE32 image            | 00DC27EC | 00000464 | 3C5DE3A7 | ---- PE32 image section
+ Section             | UI                    | 00DC2C50 | 00000024 | 66AE7E73 | ---- UI section
+ Section             | Version               | 00DC2C74 | 0000000E | 4C4F5494 | ---- Version section
+ File                | PEI module            | 00DC2C88 | 00000AD2 | 58FE1D17 | --- B6A2AFF3-767C-5658-C37A-D1C82EF76543 | MeUma
+ Section             | PEI dependency        | 00DC2CA0 | 00000016 | 99E93E7C | ---- PEI dependency section
+ Section             | PE32 image            | 00DC2CB8 | 00000A84 | 2A8F094B | ---- PE32 image section
+ Section             | UI                    | 00DC373C | 00000010 | 10806868 | ---- UI section
+ Section             | Version               | 00DC374C | 0000000E | 4C4F5494 | ---- Version section
+ File                | PEI module            | 00DC3760 | 0000101E | 14C49995 | --- 44640C32-33D7-4FB0-B1F9-6C7B232E994D | SpsPei
+ Section             | PEI dependency        | 00DC3778 | 0000005E | 5E7C85AE | ---- PEI dependency section
+ Section             | PE32 image            | 00DC37D8 | 00000F84 | 106AE3DA | ---- PE32 image section
+ Section             | UI                    | 00DC475C | 00000012 | 12E65D9D | ---- UI section
+ Section             | Version               | 00DC4770 | 0000000E | 80E5540A | ---- Version section
+ File                | PEI module            | 00DC4780 | 000026B6 | 51D0DD4D | --- 6540F933-425F-464B-B4AD-B93A6ED0A8F5 | OcInit
+ Section             | PEI dependency        | 00DC4798 | 00000016 | 99E93E7C | ---- PEI dependency section
+ Section             | PE32 image            | 00DC47B0 | 00002664 | 32F765A5 | ---- PE32 image section
+ Section             | UI                    | 00DC6E14 | 00000012 | 1F00D357 | ---- UI section
+ Section             | Version               | 00DC6E28 | 0000000E | 4C4F5494 | ---- Version section
+ File                | PEI module            | 00DC6E38 | 0000072E | 5E8C60D1 | --- 968C1D9F-80C4-43B7-8CAE-668AA56C4E71 | SmbiosPeim
+ Section             | PEI dependency        | 00DC6E50 | 00000028 | BB3EB8AA | ---- PEI dependency section
+ Section             | PE32 image            | 00DC6E78 | 000006C4 | 13607D6E | ---- PE32 image section
+ Section             | UI                    | 00DC753C | 0000001A | 54046D6E | ---- UI section
+ Section             | Version               | 00DC7558 | 0000000E | 80E5540A | ---- Version section
+ File                | PEI module            | 00DC7568 | 0000447A | 474E9297 | --- 34989D8E-930A-4A95-AB04-2E6CFDFF6631 | TcgPei
+ Section             | PEI dependency        | 00DC7580 | 0000003A | 9C39EEBD | ---- PEI dependency section
+ Section             | PE32 image            | 00DC75BC | 00004404 | C10B831C | ---- PE32 image section
+ Section             | UI                    | 00DCB9C0 | 00000012 | 22E8E9C3 | ---- UI section
+ Section             | Version               | 00DCB9D4 | 0000000E | 80E5540A | ---- Version section
+ File                | PEI module            | 00DCB9E8 | 0000C7CA | 12778BBF | --- 961C19BE-D1AC-4BA7-87AF-4AE0F09DF2A6 | TrEEPei
+ Section             | PEI dependency        | 00DCBA00 | 0000004C | E43860E0 | ---- PEI dependency section
+ Section             | PE32 image            | 00DCBA4C | 0000C744 | 0E96CA21 | ---- PE32 image section
+ Section             | UI                    | 00DD8190 | 00000014 | CE0A84A9 | ---- UI section
+ Section             | Version               | 00DD81A4 | 0000000E | 80E5540A | ---- Version section
+ File                | PEI module            | 00DD81B8 | 000006CA | 166F4F42 | --- 0FE9DA53-043D-4265-A94D-FD77FEDE2EB4 | TcgPlatformSetupPeiPolicy
+ Section             | PEI dependency        | 00DD81D0 | 00000028 | BB3EB8AA | ---- PEI dependency section
+ Section             | PE32 image            | 00DD81F8 | 00000644 | CACE7AD8 | ---- PE32 image section
+ Section             | UI                    | 00DD883C | 00000038 | 875DB405 | ---- UI section
+ Section             | Version               | 00DD8874 | 0000000E | 80E5540A | ---- Version section
+ File                | PEI module            | 00DD8888 | 00000A4E | 7FD9A2CE | --- E9312938-E56B-4614-A252-CF7D2F377E26 | AmiTcgPlatformPeiBeforeMem
+ Section             | PEI dependency        | 00DD88A0 | 00000028 | 16D376E7 | ---- PEI dependency section
+ Section             | PE32 image            | 00DD88C8 | 000009C4 | 4BAF5506 | ---- PE32 image section
+ Section             | UI                    | 00DD928C | 0000003A | 0CF36075 | ---- UI section
+ Section             | Version               | 00DD92C8 | 0000000E | 80E5540A | ---- Version section
+ File                | PEI module            | 00DD92D8 | 00001CEE | FC7639C8 | --- 9B3F28D5-10A6-46C8-BA72-BD40B847A71A | AmiTcgPlatformPeiAfterMem
+ Section             | PEI dependency        | 00DD92F0 | 0000004C | AC660134 | ---- PEI dependency section
+ Section             | PE32 image            | 00DD933C | 00001C44 | 4D071D07 | ---- PE32 image section
+ Section             | UI                    | 00DDAF80 | 00000038 | 80F64161 | ---- UI section
+ Section             | Version               | 00DDAFB8 | 0000000E | 80E5540A | ---- Version section
+ File                | PEI module            | 00DDAFC8 | 00001CDE | EDC724E7 | --- 0D8039FF-49E9-4CC9-A806-BB7C31B0BCB0 | AmiTpm20PlatformPei
+ Section             | PEI dependency        | 00DDAFE0 | 00000028 | 82C28174 | ---- PEI dependency section
+ Section             | PE32 image            | 00DDB008 | 00001C64 | 25A660F9 | ---- PE32 image section
+ Section             | UI                    | 00DDCC6C | 0000002C | 3ADBE904 | ---- UI section
+ Section             | Version               | 00DDCC98 | 0000000E | 80E5540A | ---- Version section
+ File                | PEI module            | 00DDCCA8 | 00000516 | F0236C84 | --- 6B844C5B-6B75-42CA-8E8E-1CB94412B59B | TcgPeiplatform
+ Section             | PEI dependency        | 00DDCCC0 | 00000028 | 8C1A8BE6 | ---- PEI dependency section
+ Section             | PE32 image            | 00DDCCE8 | 000004A4 | 76DC14E5 | ---- PE32 image section
+ Section             | UI                    | 00DDD18C | 00000022 | 7735B7DF | ---- UI section
+ Section             | Version               | 00DDD1B0 | 0000000E | 80E5540A | ---- Version section
+ File                | PEI module            | 00DDD1C0 | 00000836 | B9AD21D9 | --- E60A79D5-DC9B-47F1-87D3-51BF697B6121 | CpuPeiDummy
+ Section             | PEI dependency        | 00DDD1D8 | 00000070 | FD644210 | ---- PEI dependency section
+ Section             | PE32 image            | 00DDD248 | 00000784 | 62ADFBC0 | ---- PE32 image section
+ Section             | UI                    | 00DDD9CC | 0000001C | D8D1ECEA | ---- UI section
+ Section             | Version               | 00DDD9E8 | 0000000E | 80E5540A | ---- Version section
+ File                | PEI module            | 00DDD9F8 | 00001106 | 90A4AEFE | --- 89E549B0-7CFE-449D-9BA3-10D8B2312D71 | S3Resume2Pei
+ Section             | PEI dependency        | 00DDDA10 | 0000003A | C6991EFF | ---- PEI dependency section
+ Section             | PE32 image            | 00DDDA4C | 00001084 | 1501C040 | ---- PE32 image section
+ Section             | UI                    | 00DDEAD0 | 0000001E | B64EB0F3 | ---- UI section
+ Section             | Version               | 00DDEAF0 | 0000000E | 80E5540A | ---- Version section
+ File                | PEI module            | 00DDEB00 | 00000312 | B48248FA | --- FFB2D055-6E85-4572-A7DB-77C6F67B9258 | MtrrS3SaveRestorePei
+ Section             | PEI dependency        | 00DDEB18 | 00000016 | 99E93E7C | ---- PEI dependency section
+ Section             | PE32 image            | 00DDEB30 | 000002A4 | 1C6F2DC9 | ---- PE32 image section
+ Section             | UI                    | 00DDEDD4 | 0000002E | DE4F1AF2 | ---- UI section
+ Section             | Version               | 00DDEE04 | 0000000E | 80E5540A | ---- Version section
+ File                | PEI module            | 00DDEE18 | 0000043E | AEBFC149 | --- 0D1ED2F7-E92B-4562-92DD-5C82EC917EFF | OEMPei
+ Section             | PEI dependency        | 00DDEE30 | 0000005E | 2E8DDA7E | ---- PEI dependency section
+ Section             | PE32 image            | 00DDEE90 | 000003A4 | A855D08E | ---- PE32 image section
+ Section             | UI                    | 00DDF234 | 00000012 | A4110343 | ---- UI section
+ Section             | Version               | 00DDF248 | 0000000E | 80E5540A | ---- Version section
+ File                | PEI module            | 00DDF258 | 00003302 | BFC2EC33 | --- E9DD7F62-25EC-4F9D-A4AB-AAD20BF59A10 | StatusCodePei
+ Section             | PEI dependency        | 00DDF270 | 00000016 | 99E93E7C | ---- PEI dependency section
+ Section             | PE32 image            | 00DDF288 | 000032A4 | B4D428FB | ---- PE32 image section
+ Section             | UI                    | 00DE252C | 00000020 | 8D74CA9E | ---- UI section
+ Section             | Version               | 00DE254C | 0000000E | 80E5540A | ---- Version section
+ File                | Freeform              | 00DE2560 | 000000A4 | 6BBC8CB9 | --- 3FD1D3A2-99F7-420B-BC69-8BB1D492A332
+ Section             | Freeform subtype GUID | 00DE2578 | 0000008C | 3D955461 | ---- 2EBE0275-6458-4AF9-91ED-D3F4EDB100AA
+ File                | Freeform              | 00DE2608 | 0000012C | 37B58F2B | --- C91C3C17-FC74-46E5-BDBE-6F486A5A9F3C
+ Section             | Freeform subtype GUID | 00DE2620 | 00000114 | 24FE6848 | ---- 00781CA1-5DE3-405F-ABB8-379C3C076984
+ File                | Freeform              | 00DE2738 | 000000D4 | 148FB4BE | --- 0DCA793A-EA96-42D8-BD7B-DC7F684E38C1
+ Section             | Freeform subtype GUID | 00DE2750 | 000000BC | 4E2C3984 | ---- 88A15A4F-977D-4682-B17C-DA1F316C1F32
+ File                | PEI module            | 00DE2810 | 0000155E | 92111BBB | --- 9B3ADA4F-AE56-4C24-8DEA-F03B7558AE50 | PcdPeim
+ Section             | Raw                   | 00DE2828 | 000000A5 | 492C6470 | ---- Raw section
+ Section             | PEI dependency        | 00DE28D0 | 00000016 | 99E93E7C | ---- PEI dependency section
+ Section             | PE32 image            | 00DE28E8 | 00001464 | 0B46910D | ---- PE32 image section
+ Section             | UI                    | 00DE3D4C | 00000014 | 9618C23A | ---- UI section
+ Section             | Version               | 00DE3D60 | 0000000E | C8055A6E | ---- Version section
+ File                | PEI module            | 00DE3D70 | 00000396 | BE72AF40 | --- 0D1ED2F7-E92B-4562-92DD-5C82EC917EAE | CRBPei
+ Section             | PEI dependency        | 00DE3D88 | 00000016 | 99E93E7C | ---- PEI dependency section
+ Section             | PE32 image            | 00DE3DA0 | 00000344 | 4B1FB328 | ---- PE32 image section
+ Section             | UI                    | 00DE40E4 | 00000012 | 076FCD90 | ---- UI section
+ Section             | Version               | 00DE40F8 | 0000000E | 80E5540A | ---- Version section
+ File                | PEI module            | 00DE4108 | 000018DA | A30B299A | --- 838DCF34-907B-4D55-9A4B-A0EF7167B5F4 | NVRAMPei
+ Section             | PEI dependency        | 00DE4120 | 00000016 | 99E93E7C | ---- PEI dependency section
+ Section             | PE32 image            | 00DE4138 | 00001884 | 0B51620D | ---- PE32 image section
+ Section             | UI                    | 00DE59BC | 00000016 | 2B5979E1 | ---- UI section
+ Section             | Version               | 00DE59D4 | 0000000E | 80E5540A | ---- Version section
+ File                | PEI module            | 00DE59E8 | 000008C6 | 3AE8667C | --- 9029F23E-E1EE-40D1-9382-36DD61A63EAA | NCT5532DPeiInit
+ Section             | PEI dependency        | 00DE5A00 | 00000016 | 99E93E7C | ---- PEI dependency section
+ Section             | PE32 image            | 00DE5A18 | 00000864 | AA488DEC | ---- PE32 image section
+ Section             | UI                    | 00DE627C | 00000024 | 8DAAA7F6 | ---- UI section
+ Section             | Version               | 00DE62A0 | 0000000E | 80E5540A | ---- Version section
+ File                | PEI module            | 00DE62B0 | 00000B5E | D7E2C84A | --- 643DF777-F312-42ED-81CC-1B1F57E18AD6 | PchSmbusArpDisabled
+ Section             | PEI dependency        | 00DE62C8 | 00000028 | C649DE02 | ---- PEI dependency section
+ Section             | PE32 image            | 00DE62F0 | 00000AE4 | A34F4A3E | ---- PE32 image section
+ Section             | UI                    | 00DE6DD4 | 0000002C | 89E345BB | ---- UI section
+ Section             | Version               | 00DE6E00 | 0000000E | 80E5540A | ---- Version section
+ File                | PEI module            | 00DE6E10 | 00093E12 | 2B635015 | --- D71C8BA4-4AF2-4D0D-B1BA-F2409F0C20D3 | UncoreInitPeim
+ Section             | PEI dependency        | 00DE6E28 | 00000082 | B81F2931 | ---- PEI dependency section
+ Section             | PE32 image            | 00DE6EAC | 00093D44 | 9F87ED7B | ---- PE32 image section
+ Section             | UI                    | 00E7ABF0 | 00000022 | B49F3B93 | ---- UI section
+ Section             | Version               | 00E7AC14 | 0000000E | 4C4F5494 | ---- Version section
+ File                | PEI module            | 00E7AC28 | 00005D82 | 5DEE4357 | --- FD236AE7-0791-48C4-B29E-29BDEEE1A838 | PchInitPeim
+ Section             | PEI dependency        | 00E7AC40 | 0000003A | E94F91D3 | ---- PEI dependency section
+ Section             | PE32 image            | 00E7AC7C | 00005D04 | BAFFED8D | ---- PE32 image section
+ Section             | UI                    | 00E80980 | 0000001C | 9F9578C5 | ---- UI section
+ Section             | Version               | 00E8099C | 0000000E | 80E5540A | ---- Version section
+ File                | PEI module            | 00E809B0 | 000007C2 | 859B8E8C | --- 147B4839-5DBE-413F-917F-DFEB687C6312 | PchResetPeim
+ Section             | PEI dependency        | 00E809C8 | 00000016 | 99E93E7C | ---- PEI dependency section
+ Section             | PE32 image            | 00E809E0 | 00000764 | D1140BA6 | ---- PE32 image section
+ Section             | UI                    | 00E81144 | 0000001E | 879E5A98 | ---- UI section
+ Section             | Version               | 00E81164 | 0000000E | 80E5540A | ---- Version section
+ File                | PEI module            | 00E81178 | 000058F1 | 255FEF1D | --- 67451698-1825-4AC5-999D-F350CC7D5D72 | CryptoPPI
+ Section             | PEI dependency        | 00E81190 | 0000003A | 03FCB085 | ---- PEI dependency section
+ Section             | GUID defined          | 00E811CC | 0000589D | EB7461C8 | ---- EE4E5898-3914-4259-9D6E-DC7BD79403CF
+ Section             | PE32 image            |   N/A    | 0000FC44 | BE1F437A | ----- PE32 image section
+ Section             | UI                    |   N/A    | 00000018 | CEEB090F | ----- UI section
+ Section             | Version               |   N/A    | 0000000E | 80E5540A | ----- Version section
+ File                | PEI module            | 00E86A70 | 000007BF | E793CB43 | --- DACF705C-71DF-497D-AABE-10186B2E1DDE | Recovery
+ Section             | PEI dependency        | 00E86A88 | 0000005E | A7A8D00A | ---- PEI dependency section
+ Section             | GUID defined          | 00E86AE8 | 00000747 | 717F7AF3 | ---- EE4E5898-3914-4259-9D6E-DC7BD79403CF
+ Section             | PE32 image            |   N/A    | 00000A84 | 62A3772A | ----- PE32 image section
+ Section             | UI                    |   N/A    | 00000016 | 15FE41AC | ----- UI section
+ Section             | Version               |   N/A    | 0000000E | 80E5540A | ----- Version section
+ File                | PEI module            | 00E87230 | 000020FE | 6807433C | --- 7ECD9C20-68B9-4A6F-B515-D64FF500B109 | FsRecovery
+ Section             | PEI dependency        | 00E87248 | 0000004C | CED9D804 | ---- PEI dependency section
+ Section             | GUID defined          | 00E87294 | 0000209A | 6C0D4634 | ---- EE4E5898-3914-4259-9D6E-DC7BD79403CF
+ Section             | PE32 image            |   N/A    | 00003804 | 9FE4171D | ----- PE32 image section
+ Section             | UI                    |   N/A    | 0000001A | 4C4D771A | ----- UI section
+ Section             | Version               |   N/A    | 0000000E | 80E5540A | ----- Version section
+ File                | PEI module            | 00E89330 | 00000C70 | FB10D515 | --- 10C22623-DB6F-4721-AA30-4C12AF4230A7 | IdeRecovery
+ Section             | PEI dependency        | 00E89348 | 0000004C | CED9D804 | ---- PEI dependency section
+ Section             | GUID defined          | 00E89394 | 00000C0C | 138D063A | ---- EE4E5898-3914-4259-9D6E-DC7BD79403CF
+ Section             | PE32 image            |   N/A    | 000014E4 | 2338EE0A | ----- PE32 image section
+ Section             | UI                    |   N/A    | 0000001C | B265B029 | ----- UI section
+ Section             | Version               |   N/A    | 0000000E | 80E5540A | ----- Version section
+ File                | PEI module            | 00E89FA0 | 00001D26 | 3B0CD535 | --- 654FE61A-2EDA-4749-A76A-56ED7ADE1CBE | CmosPei
+ Section             | PEI dependency        | 00E89FB8 | 00000028 | BB3EB8AA | ---- PEI dependency section
+ Section             | PE32 image            | 00E89FE0 | 00001CC4 | B0B7F7E5 | ---- PE32 image section
+ Section             | UI                    | 00E8BCA4 | 00000014 | 72190B3E | ---- UI section
+ Section             | Version               | 00E8BCB8 | 0000000E | 80E5540A | ---- Version section
+ File                | PEI module            | 00E8BCC8 | 00000EEA | 087F06FE | --- 08EFD15D-EC55-4023-B648-7BA40DF7D05D | PeiRamBootPei
+ Section             | PEI dependency        | 00E8BCE0 | 0000005E | 56E83C89 | ---- PEI dependency section
+ Section             | PE32 image            | 00E8BD40 | 00000E44 | 59646650 | ---- PE32 image section
+ Section             | UI                    | 00E8CB84 | 00000020 | 64B5150F | ---- UI section
+ Section             | Version               | 00E8CBA4 | 0000000E | 80E5540A | ---- Version section
+ File                | PEI module            | 00E8CBB8 | 00000666 | AB6252AB | --- 1988A1D8-04FC-4D68-B58D-636F36F30D82 | SoftStrapsPeim
+ Section             | PEI dependency        | 00E8CBD0 | 00000016 | 99E93E7C | ---- PEI dependency section
+ Section             | PE32 image            | 00E8CBE8 | 00000604 | 66820E87 | ---- PE32 image section
+ Section             | UI                    | 00E8D1EC | 00000022 | A22BEAE3 | ---- UI section
+ Section             | Version               | 00E8D210 | 0000000E | 80E5540A | ---- Version section
+ File                | Freeform              | 00E8D220 | 00000828 | B3C1BDC0 | --- FD44820B-F1AB-41C0-AE4E-0C55556EB9BD
+ Section             | Raw                   | 00E8D238 | 00000810 | 48D13DFA | ---- Raw section
+ File                | PEI module            | 00E8DA48 | 00001D7A | 2D3A99F5 | --- 39E8CA1A-7A69-4A73-834A-D06381933286 | UsbPei
+ Section             | PEI dependency        | 00E8DA60 | 0000005E | AA9FD39D | ---- PEI dependency section
+ Section             | GUID defined          | 00E8DAC0 | 00001D02 | D0C7B1D0 | ---- EE4E5898-3914-4259-9D6E-DC7BD79403CF
+ Section             | PE32 image            |   N/A    | 000031C4 | E5FD02BF | ----- PE32 image section
+ Section             | UI                    |   N/A    | 00000012 | 55D62E0D | ----- UI section
+ Section             | Version               |   N/A    | 0000000E | 80E5540A | ----- Version section
+ File                | PEI module            | 00E8F7C8 | 000030CE | D703D8C3 | --- F7FDE4A6-294C-493C-B50F-9734553BB757 | CapsuleX64
+ Section             | PEI dependency        | 00E8F7E0 | 00000006 | 367210DA | ---- PEI dependency section
+ Section             | PE32 image            | 00E8F7E8 | 00003084 | 38BDC726 | ---- PE32 image section
+ Section             | UI                    | 00E9286C | 0000001A | 06E0C84D | ---- UI section
+ Section             | Version               | 00E92888 | 0000000E | 80E5540A | ---- Version section
+ File                | PEI module            | 00E92898 | 000010C6 | D66BD37E | --- C1FBD624-27EA-40D1-AA48-94C3DC5C7E0D | SBPEI
+ Section             | PEI dependency        | 00E928B0 | 0000004C | 3F96C77D | ---- PEI dependency section
+ Section             | PE32 image            | 00E928FC | 00001044 | 11C7AC8F | ---- PE32 image section
+ Section             | UI                    | 00E93940 | 00000010 | 9EB140CD | ---- UI section
+ Section             | Version               | 00E93950 | 0000000E | 80E5540A | ---- Version section
+ File                | Pad                   | 00E93960 | 00000018 | 9BDC9D65 | --- Padding file
+ File                | Raw                   | 00E93978 | 00020028 | 8B97C8CD | --- 17088572-377F-44EF-8F4E-B09FFF46A070
+ Intel microcode     |                       | 00E93990 | 00008800 | 362BC95E | ---- Intel microcode
+ Intel microcode     |                       | 00E9C190 | 00007C00 | 260F1D5F | ---- Intel microcode
+ Intel microcode     |                       | 00EA3D90 | 00007800 | 61C41C8B | ---- Intel microcode
+ Padding             | Non-empty             | 00EAB590 | 00008410 | 307C9D22 | ---- Padding
+ File                | PEI module            | 00EB39A0 | 00000E90 | 7C3C008B | --- A134C001-0002-4C34-9A00-000000000001 | A134S3Pei
+ Section             | PEI dependency        | 00EB39B8 | 0000003A | 8E2A679C | ---- PEI dependency section
+ Section             | PE32 image            | 00EB39F4 | 00000E24 | 845C9684 | ---- PE32 image section
+ Section             | UI                    | 00EB4818 | 00000018 | EDF28B2C | ---- UI section
+ File                | Pad                   | 00EB4830 | 00149688 | 4BAF7F45 | --- Padding file
+ File                | SEC core              | 00FFDEB8 | 00002148 | 1855F435 | --- 1BA0062E-C779-4582-8566-336AE8F78F09 | Volume Top File
+ Section             | Raw                   | 00FFDED0 | 00000004 | CA4DE08B | ---- Raw section
+ Section             | PE32 image            | 00FFDED4 | 000020E4 | A82BA28F | ---- PE32 image section
+ Section             | Raw                   | 00FFFFB8 | 00000004 | CA4DE08B | ---- Raw section
+ Section             | Raw                   | 00FFFFBC | 00000044 | BD115B9C | ---- Raw section

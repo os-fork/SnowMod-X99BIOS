@@ -151,3 +151,6 @@ jobs:
           package_and_upload "HSGM-X99-CF4" "HSGM-X99-CF4" "HSGM-X99-CF4-flash-kit.zip"
           package_and_upload "Koenao-X99-KLX99115" "Koenao-X99-KLX99115" "Koenao-X99-KLX99115-flash-kit.zip"
           package_and_upload "Koenao-X99E3-V1.4" "Koenao-X99E3-V1.4" "Koenao-X99E3-V1.4-flash-kit.zip"
+          package_and_upload "TG-X99G581" "TG-X99G581" "TG-X99G581-flash-kit.zip"
+          package_and_upload "Angxun-X99-QD3-V2.0" "Angxun-X99-QD3-V2.0" "Angxun-X99-QD3-V2.0-flash-kit.zip"
+          package_and_upload "EVGA-X99-FTW-K" "EVGA-X99-FTW-K" "EVGA-X99-FTW-K-flash-kit.zip"

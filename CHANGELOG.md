@@ -8,6 +8,13 @@
 
 ## 2026-12-23
 
+### 🆕 新增 3 款主板适配（全仓扩至 94 款 / 13 品牌，统一 `SnowMod-X99BIOS v5.5`）
+
+* **TG-X99G581**（[说明](TG-X99G581/README.md)，Discussion #71 `@cqwoo`）：`$FID = X99H8816`，`H6.1`（`2022-11-02`），`ME 9.1.30.1008`，16 MB SPI，`IntelSetup = 0x17A4`，`Setup = 0x6C`。移植精粤 `X99M-H D3` 原生 ReBAR `PciBus`（复用 `Above 4G`），启用 `Quiet Boot`，`905` 字形 / `0` 缺字；与精粤 `X99M-H D3` / `TITANIUM D3/D4 V1.21` 共享 `$FID`，严禁跨刷。
+* **昂迅 X99-QD3 V2.0**（[说明](Angxun-X99-QD3-V2.0/README.md)，B 站 `AngelDiDi777`）：官方 `X99-QD3-V2.0_003_2026-10-13`，`$FID = X9QD3003`，DDR3，正统 C612 / `SPS 3.1.3.72`，`NCT5532D`，16 MB SPI，`IntelSetup = 0x17EC`，`Setup = 0x7E`。保留原厂原生 ReBAR（`Setup[0x48]/[0x49]`），`924` 字形 / `0` 缺字；严禁与 `X99-QD4` 等版本混刷。
+* **EVGA X99 FTW K (`151-BE-E097`)**（[说明](EVGA-X99-FTW-K/README.md)，B 站 `不要踩井盖儿`）：官方 `E097_flashtool_208.zip`（BIOS `2.08`，`2019-06-28`），`$FID = 1ASUX208`，DDR4，`ME 9.1.35.1006`，16 MB SPI，`IntelSetup = 0x17CB`，`Setup = 0x27A`，无 `$SPF`。应用 EVGA 定制 3 点 `PpmInitialize` 防覆写补丁（`0x20DC/0x337F/0x364E`），安全保留原厂 `PciBus`（`disp32 [rsi+0x1E0]`），注入 `SnowModBrandDxe v5.5` + `SnowModGopLogoDxe`（`AMITSE` 横幅位于 `.rsrc` 内保持不动），`935` 字形 / `0` 缺字；严禁与 `151-HE-E997` 等其他 EVGA 型号混刷。
+* 三款均产出甜点版 + `_DEF` 原版默认伴随版（共 6 份 16 MB `.ROM` + 6 份 `_8M.bin`），全部通过 `UEFIExtract` 0 告警、`x99_rom_inspect.py verify` 7/7 `[PASS]`、`x99_bios_localize.py verify` 全项 `[PASS]` 及 `dsh --readonly` 独立复核。
+
 ### ✅ 社区实测同步（B 站评论区）：新增 5 条实机打卡（4 款主板）
 
 * **精粤 X99M-G D4/ARGB V2.3**（[说明](Jingyue-X99M-G-D4-ARGB-V2.3/README.md)）：新增 2 条实机打卡——B 站网友 [你们觉得我应该叫啥](https://www.bilibili.com/video/BV1mQCqz5ExC#reply327751585952) 12-22 07:39 反馈「昨天刷了成功点亮」（此前反馈没找到超频总开关）；[三三三工鸟](https://www.bilibili.com/video/BV1mQCqz5ExC#reply324009467185) 12-23 16:44 反馈「可以，现在一切正常，功耗正常显示」。

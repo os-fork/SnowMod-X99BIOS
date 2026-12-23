@@ -8,6 +8,13 @@ Because each motherboard's one-click flash kit (`*-flash-kit.zip`) is updated in
 
 ## 2026-12-23
 
+### 🆕 Added 3 Motherboards (94 Boards / 13 Brands, Unified on `SnowMod-X99BIOS v5.5`)
+
+* **TG-X99G581** ([README](TG-X99G581/README_EN.md), Discussion #71 `@cqwoo`): `$FID = X99H8816`, `H6.1` (`2022-11-02`), `ME 9.1.30.1008`, 16 MB SPI, `IntelSetup = 0x17A4`, `Setup = 0x6C`. Ported native ReBAR `PciBus` from `Jingyue-X99M-H-D3` (reusing `Above 4G`), enabled `Quiet Boot`, `905` glyphs / `0` missing. Shares `$FID` with `Jingyue-X99M-H-D3` / `TITANIUM D3/D4 V1.21` — never cross-flash!
+* **ANGXUN X99-QD3 V2.0** ([README](Angxun-X99-QD3-V2.0/README_EN.md), Bilibili `AngelDiDi777`): official `X99-QD3-V2.0_003_2026-10-13`, `$FID = X9QD3003`, DDR3, C612 / `SPS 3.1.3.72`, `NCT5532D`, 16 MB SPI, `IntelSetup = 0x17EC`, `Setup = 0x7E`. Kept stock native ReBAR (`Setup[0x48]/[0x49]`), `924` glyphs / `0` missing. Never cross-flash with `X99-QD4` or other revisions.
+* **EVGA X99 FTW K (`151-BE-E097`)** ([README](EVGA-X99-FTW-K/README_EN.md), Bilibili `不要踩井盖儿`): official `E097_flashtool_208.zip` (BIOS `2.08`, `2019-06-28`), `$FID = 1ASUX208`, DDR4, `ME 9.1.35.1006`, 16 MB SPI, `IntelSetup = 0x17CB`, `Setup = 0x27A`, no `$SPF`. Applied custom 3-site `PpmInitialize` anti-overwrite patch (`0x20DC/0x337F/0x364E`), kept stock `PciBus` safely (`disp32 [rsi+0x1E0]`), injected `SnowModBrandDxe v5.5` + `SnowModGopLogoDxe` (`AMITSE` banner resides inside `.rsrc` and was left untouched), `935` glyphs / `0` missing. Never cross-flash with `151-HE-E997` or other EVGA models.
+* All 3 boards ship sweet-spot + `_DEF` companion builds (6 × 16 MB `.ROM` + 6 × `_8M.bin`), passing `UEFIExtract` (0 warnings), `x99_rom_inspect.py verify` (7/7 `[PASS]`), `x99_bios_localize.py verify` (all `[PASS]`), and independent `dsh --readonly` audit.
+
 ### ✅ Community Check-ins (Bilibili Comments): 5 New Real-Hardware Check-ins across 4 Boards
 
 * **JGINYUE X99M-G D4/ARGB V2.3** ([README](Jingyue-X99M-G-D4-ARGB-V2.3/README_EN.md)): two new check-ins — Bilibili user [你们觉得我应该叫啥](https://www.bilibili.com/video/BV1mQCqz5ExC#reply327751585952), 12-22 07:39: "successfully booted after flashing yesterday" (previously reported not finding the overclock master switch); [三三三工鸟](https://www.bilibili.com/video/BV1mQCqz5ExC#reply324009467185), 12-23 16:44: "All good now, power readings display normally".

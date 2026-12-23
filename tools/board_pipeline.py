@@ -49,6 +49,7 @@ SHARED_FID_GROUPS: dict[str, list[str]] = {
         "Jingyue-X99M-H-D3",
         "Jingyue-X99-TITANIUM-D4-V1.21",
         "Jingyue-X99-TITANIUM-D3-V1.21",
+        "TG-X99G581",
     ],
     "HN368206": [
         "Huananzhi-X99-T8-V7.0",
@@ -67,6 +68,33 @@ SHARED_FID_GROUPS: dict[str, list[str]] = {
 
 # Curated safety cross-check rules per board (merged into common/boards.json)
 CURATED_BOARD_META: dict[str, dict] = {
+    "TG-X99G581": {
+        "expected_memory": "ANY",
+        "expected_sockets": 1,
+        "expected_product_regex": r"X99|G581|X99H8816",
+        "danger_product_regex": r"TITANIUM D4|TITANIUM D3|X99M-H D3|X99-TF|X99-F8|X99-T8",
+        "danger_version_regex": r"G3X99|HN368|J99TI|X9MPA|X9MPS",
+        "danger_bios_date": "",
+        "pcb_check_note": "TG-X99G581（Discussion #71 实机备份底包，$FID=X99H8816，H6.1，2022-11-02，ME 9.1.30.1008，16MB SPI）；与 Jingyue X99M-H D3 / TITANIUM D3/D4 V1.21 共享 FID=X99H8816，切勿盲目混刷！",
+    },
+    "Angxun-X99-QD3-V2.0": {
+        "expected_memory": "DDR3",
+        "expected_sockets": 1,
+        "expected_product_regex": r"X99-QD3|X9QD3003",
+        "danger_product_regex": r"X99-QD4|X99-DD3|X99-XD3|X99-DS3|X99-2D3",
+        "danger_version_regex": r"X9QD4|X9DD3|X9XD3|X9DS3|X92D3",
+        "danger_bios_date": "",
+        "pcb_check_note": "昂迅 X99-QD3 V2.0（官方干净底包，DDR3，$FID=X9QD3003，2026-10-13，正统 C612 / SPS 3.1.3.72，NCT5532D，16MB SPI，原生内置 ReBAR）；严禁与 X99-QD4 或其他版本混刷！",
+    },
+    "EVGA-X99-FTW-K": {
+        "expected_memory": "DDR4",
+        "expected_sockets": 1,
+        "expected_product_regex": r"151-BE-E097|FTW K|E097|EVGA",
+        "danger_product_regex": r"151-HR-E99|151-BE-E095|131-HE-E99|151-HE-E99",
+        "danger_version_regex": r"G3X99|HN368|X99H8816|X9QD3",
+        "danger_bios_date": "",
+        "pcb_check_note": "EVGA X99 FTW K（151-BE-E097，官方 BIOS 2.08，2019-06-28，$FID=1ASUX208，DDR4，ME 9.1.35.1006，16MB SPI）；严禁与 X99 FTW (151-HE-E997) / Classified / Micro 等其他 EVGA 型号混刷！",
+    },
     "Jingyue-X99M-G-D4-ARGB-V2.3": {
         "expected_memory": "DDR4",
         "expected_sockets": 1,
@@ -1288,6 +1316,158 @@ if ($HwRiskLevel -eq 'HIGH') {
     return ps_text.replace(old_conf, new_conf, 1)
 
 
+BACKUP_SECTION_ANCHOR = "# ---------- [1/3] Backup ----------"
+FLASH_SECTION_ANCHOR = "# ---------- [2/3] Flash ----------"
+
+BACKUP_BLOCK_BIOS_ONLY = """# ---------- [1/3] Backup ----------
+$FullBackupFile = $BackupFile -replace '^BACKUP_BIOS_', 'BACKUP_FULL_'
+$InitialFullBackupFile = 'BACKUP_INITIAL_FULL_16M.BIN'
+$FullExpectedSize = 16777216
+$ActiveBackupFile = $null
+
+if (Test-Path -LiteralPath $FullBackupFile) {
+    Remove-Item -LiteralPath $FullBackupFile -Force -ErrorAction SilentlyContinue
+}
+if (Test-Path -LiteralPath $BackupFile) {
+    Remove-Item -LiteralPath $BackupFile -Force -ErrorAction SilentlyContinue
+}
+
+Write-Host ''
+Write-Host '[1/3] 优先尝试备份当前 16MB 完整固件 / Trying full 16MB flash backup first...' -ForegroundColor Cyan
+& .\\fptw64.exe -d $FullBackupFile
+if ($LASTEXITCODE -eq 0 -and (Test-Path -LiteralPath $FullBackupFile)) {
+    $FullBakSize = (Get-Item -LiteralPath $FullBackupFile).Length
+    if ($FullBakSize -ne $FullExpectedSize) {
+        Write-Host ''
+        Write-Host ('[高危拦截 ABORT] 当前闪存备份大小为 ' + $FullBakSize + ' 字节，非标准 ' + $FullExpectedSize + ' 字节') -ForegroundColor Red
+        Write-Host '当前闪存分区布局与目标固件不一致，已强制中止刷写以防变砖' -ForegroundColor Red
+        Write-Host ('Flash size is ' + $FullBakSize + ' bytes, expected ' + $FullExpectedSize + '. Aborting.') -ForegroundColor Red
+        Wait-KeyExit 1
+    }
+    if (-not (Test-Path -LiteralPath $InitialFullBackupFile)) {
+        Copy-Item -LiteralPath $FullBackupFile -Destination $InitialFullBackupFile -Force
+    }
+    $ActiveBackupFile = $FullBackupFile
+    Write-Host ('16MB 完整备份校验通过 ' + $FullExpectedSize.ToString('N0') + ' 字节 / Full 16MB backup verified: ' + $FullBackupFile) -ForegroundColor Green
+} else {
+    if (Test-Path -LiteralPath $FullBackupFile) {
+        Remove-Item -LiteralPath $FullBackupFile -Force -ErrorAction SilentlyContinue
+    }
+    Write-Host ''
+    Write-Host '[提示 INFO] 16MB 整片读取失败（可能主板 ME/IFD 区域已锁定），自动回退备份 8MB BIOS 区...' -ForegroundColor Yellow
+    Write-Host '16MB full read failed (ME/IFD likely locked). Falling back to 8MB BIOS region backup...' -ForegroundColor Yellow
+    & .\\fptw64.exe -d $BackupFile $FptRegionArg
+    if ($LASTEXITCODE -ne 0 -or -not (Test-Path -LiteralPath $BackupFile)) {
+        Write-Host ''
+        Write-Host '[错误 ERROR] 16MB 与 8MB 备份均失败，已中止刷写 / BACKUP FAILED. Do NOT flash.' -ForegroundColor Red
+        Wait-KeyExit 1
+    }
+    $BakSize = (Get-Item -LiteralPath $BackupFile).Length
+    if ($BakSize -ne $ExpectedSize) {
+        Write-Host ''
+        Write-Host ('[高危拦截 ABORT] 当前闪存备份大小为 ' + $BakSize + ' 字节，非标准 ' + $ExpectedSize + ' 字节') -ForegroundColor Red
+        Write-Host '当前闪存分区布局与目标固件不一致，已强制中止刷写以防变砖' -ForegroundColor Red
+        Write-Host ('Flash size is ' + $BakSize + ' bytes, expected ' + $ExpectedSize + '. Aborting.') -ForegroundColor Red
+        Wait-KeyExit 1
+    }
+    if (-not (Test-Path -LiteralPath $InitialBackupFile)) {
+        Copy-Item -LiteralPath $BackupFile -Destination $InitialBackupFile -Force
+    }
+    $ActiveBackupFile = $BackupFile
+    Write-Host ('8MB BIOS 区备份校验通过 ' + $ExpectedSize.ToString('N0') + ' 字节 / 8MB BIOS backup verified: ' + $BackupFile) -ForegroundColor Green
+}
+
+"""
+
+BACKUP_BLOCK_FULL = """# ---------- [1/3] Backup ----------
+if (Test-Path -LiteralPath $BackupFile) {
+    Remove-Item -LiteralPath $BackupFile -Force -ErrorAction SilentlyContinue
+}
+Write-Host ''
+Write-Host '[1/3] 优先尝试备份当前 16MB 完整固件 / Backing up full 16MB flash...' -ForegroundColor Cyan
+& .\\fptw64.exe -d $BackupFile
+if ($LASTEXITCODE -ne 0 -or -not (Test-Path -LiteralPath $BackupFile)) {
+    if (Test-Path -LiteralPath $BackupFile) {
+        Remove-Item -LiteralPath $BackupFile -Force -ErrorAction SilentlyContinue
+    }
+    $Fallback8mBackupFile = $BackupFile -replace '^BACKUP_(?:FULL_)?PRE_', 'BACKUP_BIOS_PRE_'
+    $Initial8mBackupFile = 'BACKUP_INITIAL_BIOS_8M.BIN'
+    $Fallback8mExpectedSize = 8388608
+    if (Test-Path -LiteralPath $Fallback8mBackupFile) {
+        Remove-Item -LiteralPath $Fallback8mBackupFile -Force -ErrorAction SilentlyContinue
+    }
+    Write-Host ''
+    Write-Host '[提示 INFO] 16MB 整片读取失败（可能主板 ME/IFD 区域已锁定），自动回退备份 8MB BIOS 区...' -ForegroundColor Yellow
+    Write-Host '16MB full read failed (ME/IFD likely locked). Falling back to 8MB BIOS region backup...' -ForegroundColor Yellow
+    & .\\fptw64.exe -d $Fallback8mBackupFile -bios
+    if ($LASTEXITCODE -eq 0 -and (Test-Path -LiteralPath $Fallback8mBackupFile)) {
+        $Fallback8mSize = (Get-Item -LiteralPath $Fallback8mBackupFile).Length
+        if ($Fallback8mSize -ne $Fallback8mExpectedSize) {
+            Write-Host ''
+            Write-Host ('[高危拦截 ABORT] 8MB 备份大小为 ' + $Fallback8mSize + ' 字节，非标准 ' + $Fallback8mExpectedSize + ' 字节') -ForegroundColor Red
+            Wait-KeyExit 1
+        }
+        if (-not (Test-Path -LiteralPath $Initial8mBackupFile)) {
+            Copy-Item -LiteralPath $Fallback8mBackupFile -Destination $Initial8mBackupFile -Force
+        }
+        Write-Host ('8MB BIOS 区备份校验通过 ' + $Fallback8mExpectedSize.ToString('N0') + ' 字节 / 8MB BIOS backup verified: ' + $Fallback8mBackupFile) -ForegroundColor Green
+        Write-Host '[提示 INFO] 因 16MB 区域已锁定，无法继续整片 16MB 刷写；请改用 *_BIOS_ONLY.bat 仅刷 8MB BIOS 区。' -ForegroundColor Yellow
+        Write-Host '16MB region is locked; aborting full flash. Use *_BIOS_ONLY.bat to flash the 8MB BIOS region.' -ForegroundColor Yellow
+        Wait-KeyExit 1
+    }
+    Write-Host ''
+    Write-Host '[错误 ERROR] 16MB 与 8MB 备份均失败，已中止刷写 / BACKUP FAILED. Do NOT flash.' -ForegroundColor Red
+    Wait-KeyExit 1
+}
+
+$BakSize = (Get-Item -LiteralPath $BackupFile).Length
+if ($BakSize -ne $ExpectedSize) {
+    Write-Host ''
+    Write-Host ('[高危拦截 ABORT] 当前闪存备份大小为 ' + $BakSize + ' 字节，非标准 ' + $ExpectedSize + ' 字节') -ForegroundColor Red
+    Write-Host '当前闪存分区布局与目标固件不一致，已强制中止刷写以防变砖' -ForegroundColor Red
+    Write-Host ('Flash size is ' + $BakSize + ' bytes, expected ' + $ExpectedSize + '. Aborting.') -ForegroundColor Red
+    Wait-KeyExit 1
+}
+
+if (-not (Test-Path -LiteralPath $InitialBackupFile)) {
+    Copy-Item -LiteralPath $BackupFile -Destination $InitialBackupFile -Force
+}
+Write-Host ('备份校验通过 ' + $ExpectedSize.ToString('N0') + ' 字节 / Backup verified: ' + $BackupFile) -ForegroundColor Green
+
+"""
+
+
+def _patch_backup_block_bios_only(ps_text: str) -> str:
+    if BACKUP_SECTION_ANCHOR not in ps_text or FLASH_SECTION_ANCHOR not in ps_text:
+        raise ValueError("Backup/Flash section anchors not found in BIOS_ONLY script")
+    i0 = ps_text.index(BACKUP_SECTION_ANCHOR)
+    i1 = ps_text.index(FLASH_SECTION_ANCHOR)
+    ps_text = ps_text[:i0] + BACKUP_BLOCK_BIOS_ONLY + ps_text[i1:]
+    # Update verify failure messages to reference $ActiveBackupFile
+    ps_text = ps_text.replace("刷回备份 ' + $BackupFile", "刷回备份 ' + $ActiveBackupFile")
+    ps_text = ps_text.replace("restore ' + $BackupFile", "restore ' + $ActiveBackupFile")
+    return ps_text
+
+
+def _patch_backup_block_full(ps_text: str) -> str:
+    if BACKUP_SECTION_ANCHOR not in ps_text or FLASH_SECTION_ANCHOR not in ps_text:
+        raise ValueError("Backup/Flash section anchors not found in FULL script")
+    i0 = ps_text.index(BACKUP_SECTION_ANCHOR)
+    i1 = ps_text.index(FLASH_SECTION_ANCHOR)
+    return ps_text[:i0] + BACKUP_BLOCK_FULL + ps_text[i1:]
+
+
+def update_flash_script_full(bat_path: pathlib.Path, dry_run: bool) -> bool:
+    raw_text = bat_path.read_text(encoding="utf-8").replace("\r\n", "\n")
+    text = _patch_backup_block_full(raw_text)
+    crlf_bytes = text.replace("\n", "\r\n").encode("utf-8")
+    if crlf_bytes != bat_path.read_bytes():
+        if not dry_run:
+            bat_path.write_bytes(crlf_bytes)
+        return True
+    return False
+
+
 def update_flash_script(bat_path: pathlib.Path, entry: dict, dry_run: bool) -> bool:
     raw_text = bat_path.read_text(encoding="utf-8").replace("\r\n", "\n")
     text = _strip_old_sections(raw_text)
@@ -1300,6 +1480,7 @@ def update_flash_script(bat_path: pathlib.Path, entry: dict, dry_run: bool) -> b
         text = _patch_variant_render(text)
     if "SECONDARY CONFIRMATION REQUIRED" not in text:
         text = _patch_confirmation_guard(text)
+    text = _patch_backup_block_bios_only(text)
 
     crlf_bytes = text.replace("\n", "\r\n").encode("utf-8")
     if crlf_bytes != bat_path.read_bytes():
@@ -1317,14 +1498,24 @@ def cmd_gen_flash_scripts(args: argparse.Namespace) -> int:
         if not targets:
             raise SystemExit(f"Board not found in manifest: {args.board}")
 
-    changed = 0
+    changed_bios = 0
+    changed_full = 0
+    count_bios = 0
+    count_full = 0
     for entry in targets:
         bdir = ROOT / entry["board"]
-        bat_path = sorted(bdir.glob("FLASH_WINDOWS_*_BIOS_ONLY.bat"))[0]
-        if update_flash_script(bat_path, entry, dry_run=args.dry_run):
-            changed += 1
-            print(f"[{'DRY' if args.dry_run else 'WRITE'}] {bat_path.relative_to(ROOT)}")
-    print(f"Processed {len(targets)} BIOS_ONLY scripts, {changed} {'would be updated' if args.dry_run else 'updated'}.")
+        for bat_path in sorted(bdir.glob("FLASH_WINDOWS_*_BIOS_ONLY.bat")):
+            count_bios += 1
+            if update_flash_script(bat_path, entry, dry_run=args.dry_run):
+                changed_bios += 1
+                print(f"[{'DRY' if args.dry_run else 'WRITE'}] {bat_path.relative_to(ROOT)}")
+        for bat_full in sorted(bdir.glob("FLASH_WINDOWS_*_FULL.bat")):
+            count_full += 1
+            if update_flash_script_full(bat_full, dry_run=args.dry_run):
+                changed_full += 1
+                print(f"[{'DRY' if args.dry_run else 'WRITE'}] {bat_full.relative_to(ROOT)}")
+    verb = "would be updated" if args.dry_run else "updated"
+    print(f"Processed {count_bios} BIOS_ONLY scripts ({changed_bios} {verb}) and {count_full} FULL scripts ({changed_full} {verb}).")
     return 0
 
 

@@ -33,7 +33,7 @@
 
 | Section | Summary | Section | Summary |
 | :--- | :--- | :--- | :--- |
-| [✨ Key Features](#key-features) | 5 improvements over stock | [📋 Supported Boards](#supported-boards) | **91 boards & downloads** |
+| [✨ Key Features](#key-features) | 5 improvements over stock | [📋 Supported Boards](#supported-boards) | **94 boards & downloads** |
 | [🚀 Beginner Guide](#quick-start) | Flash, tune & troubleshoot | [🏷️ File Naming & Versions](#naming-conventions) | `.ROM` / `_8M` / Sweet-Spot / `_DEF` |
 | [📢 Recent Updates](#recent-updates) | Latest releases & check-ins | [📖 Detailed Flashing & Tuning](#step-1-flash) | Advanced options & microcode |
 | [🖥️ ReBAR & Legacy GPU](#rebar-compat) | Pure UEFI & non-GOP notes | [⚠️ Warnings & Notes](#warnings) | Safety & recovery tips |
@@ -44,7 +44,7 @@
 
 ### ✨ Key Features
 
-| Area | Stock BIOS | Snow X99 (All 91 Boards Unified on v5.5) |
+| Area | Stock BIOS | Snow X99 (All 94 Boards Unified on v5.5) |
 | :--- | :--- | :--- |
 | 🌐 **Bilingual Menu** | English-only, hard for beginners | Clean Chinese menu with original English labels and notes on the right; complete built-in font with zero missing glyphs |
 | ⚡ **Turbo / Undervolt / OC** | Multi-core turbo capped; requires manual EFI mod; no direct undervolt or OC | Unlocks E5 v3 all-core turbo out of the box with in-BIOS undervolting (persists after sleep/wake); supports unlocked CPU multiplier & +/- offset or fixed voltage; dual-socket synced; ships **Sweet-Spot** & **`_DEF`** variants ([Convergence Matrix](docs/CONVERGENCE_MATRIX.md)) |
@@ -124,6 +124,7 @@
 
 > Only the most recent updates (2026-12-21 ~ 2026-12-23) are shown below; see [CHANGELOG_EN.md](CHANGELOG_EN.md) for the full history.
 
+* **2026-12-23 (Added `TG-X99G581`, `Angxun-X99-QD3-V2.0`, & `EVGA-X99-FTW-K`; 94 Boards Total)**: Added [TG-X99G581](TG-X99G581/README_EN.md) (Discussion #71, `@cqwoo`, `$FID = X99H8816`, ported native ReBAR from Jingyue X99M-H D3, `v5.5`), [ANGXUN X99-QD3 V2.0](Angxun-X99-QD3-V2.0/README_EN.md) (official `2026-10-13`, `$FID = X9QD3003`, C612 / SPS `3.1.3.72`, stock native ReBAR, `v5.5`), and [EVGA X99 FTW K (`151-BE-E097`)](EVGA-X99-FTW-K/README_EN.md) (official BIOS `2.08`, `$FID = 1ASUX208`, custom 3-site `PpmInitialize` patch, stock `PciBus` retained, no `$SPF`, `v5.5`), bringing the repo total to 94 boards / 13 brands.
 * **2026-12-23 (Community Check-in: 5 New Bilibili Check-ins across 4 Boards)**: Added 2 new success reports for [JGINYUE X99M-G D4/ARGB V2.3](Jingyue-X99M-G-D4-ARGB-V2.3/README_EN.md): [你们觉得我应该叫啥](https://www.bilibili.com/video/BV1mQCqz5ExC#reply327751585952) on 12-22 07:39 — "successfully booted after flashing yesterday" (previously reported not finding the overclock master switch); [三三三工鸟](https://www.bilibili.com/video/BV1mQCqz5ExC#reply324009467185) on 12-23 16:44 — "All good now, power readings display normally". [ANGXUN X99-XD3](Angxun-X99-XD3/README_EN.md): [诗歌诗歌剧](https://www.bilibili.com/video/BV1mQCqz5ExC#reply327815908016) on 12-22 21:35 — "Angxun XD3 succeeded", followed up at 23:59 about high voltage and AVX2 throttling. [HUANANZHI X99-TF V3.0](Huananzhi-X99-TF-V3.0/README_EN.md): [脑容量](https://www.bilibili.com/video/BV1bi1RzKEr2#reply327849167456) on 12-23 09:06 — "2696v4 tuned — OK now, turbo frequency normal". [KOENAO / MACHINIST X99Z V102](Koenao-X99Z-V102/README_EN.md): [黑夜和远方](https://www.bilibili.com/video/BV1mQCqz5ExC#reply324021472001) on 12-23 19:02 — "flashed and usable", asked whether the core-disable feature is gone after flashing (couldn't find it after searching). This is a docs-only verification update; no BIOS image changes — existing users do not need to re-flash.
 * **2026-12-23 (Full-Repo Upgrade to `SnowMod-X99BIOS v5.5` & Community Check-ins)**: Upgraded all **91 motherboards** (**186 `_8M.bin` images, 178 paired 16 MB `.ROM` files**, excluding 4 pure-8MB BIOS boards, sweet-spot + `_DEF`) to **`SnowMod-X99BIOS v5.5`** (`A134C001 v5.5` + `A134S3Pei v5.5` + dual-socket `X99MpAll v5.5` + `SnowModBrandDxe v5.5`, `12/23/2026`): directly programs `MSR 0x150` (`MaxOcRatio`, Fixed Override, and `[+]`/`[-]` offsets) when `ocBins == 7` (unified `0x50`/80x bound; fixes stock `OcInit` skipping non-CRB X99 boards), preserves stock / per-core `XE Ratio Limit` when `Core Max OC Ratio = 0`, clamps `MSR 0x601 <= 2040` (255 A) and mirrors it to Socket 1 in `X99MpAll v5.5` to prevent POST `92` hangs on `2048`, adds `SmOcSnap` 56 B runtime snapshots (paired with `tools/SNOWMOD_OC_CHECK.bat`), and syncs all sweet-spot variants to v5.5 defaults (`C0/C1`, `1.2x/1.4x TDP + 56s Tau`, `Core -30 mV` / `CLR -20 mV` / `SA 0 mV`; `_DEF` stays stock). Promoted [HUANANZHI X99-AD4 V2.3](Huananzhi-X99-AD4-V2.3/README_EN.md) to `✅ Community-tested` (thanks to **陈 2698bv3-昂讯xd4**), and thanks to **精粤X99 GAMING D4/ARGB E5 1650V3** for assisting with **`E5-1650 v3` unlocked multiplier overclocking** testing on [JGINYUE X99M GAMING D4/ARGB V3.1](Jingyue-X99M-GAMING-D4-ARGB/README_EN.md)!
 
@@ -162,7 +163,7 @@ All 91 boards in this repository are now unified on **SnowMod v5.5**. Numbers in
 
 <a id="supported-boards"></a>
 
-### 📋 Supported Motherboards (11 Brands / 91 Models)
+### 📋 Supported Motherboards (13 Brands / 94 Models)
 
 #### HUANANZHI (23)
 
@@ -504,7 +505,7 @@ All 91 boards in this repository are now unified on **SnowMod v5.5**. Numbers in
   </tbody>
 </table>
 
-#### ANGXUN (13)
+#### ANGXUN (14)
 
 <table>
   <thead>
@@ -607,6 +608,13 @@ All 91 boards in this repository are now unified on **SnowMod v5.5**. Numbers in
       <td>✅ Community-tested</td>
       <td><a href="https://github.com/snow930/SnowMod-X99BIOS/releases/download/AXDS3/Angxun-X99-DS3-V4.0-flash-kit.zip">Flash Kit</a></td>
       <td><a href="https://snow930.github.io/boards/angxun-x99-ds3-v4-0/#checkin">Check-in</a></td>
+    </tr>
+    <tr>
+      <td><a href="Angxun-X99-QD3-V2.0/README_EN.md"><strong>X99-QD3 V2.0</strong> (<code>X9QD3003</code> · 2026-10-13 · DDR3 · C612)</a></td>
+      <td>Native (no tool)</td>
+      <td>⚠️ Untested</td>
+      <td><a href="https://github.com/snow930/SnowMod-X99BIOS/releases/download/Angxun-X99-QD3-V2.0/Angxun-X99-QD3-V2.0-flash-kit.zip">Flash Kit</a></td>
+      <td><a href="https://snow930.github.io/boards/angxun-x99-qd3-v2-0/#checkin">Check-in</a></td>
     </tr>
   </tbody>
 </table>
@@ -973,6 +981,52 @@ All 91 boards in this repository are now unified on **SnowMod v5.5**. Numbers in
       <td>⚠️ Untested</td>
       <td><a href="https://github.com/snow930/SnowMod-X99BIOS/releases/download/Yingjie-ZX-X99D3M-V2.1/Yingjie-ZX-X99D3M-V2.1-flash-kit.zip">Flash Kit</a></td>
       <td><a href="https://snow930.github.io/boards/yingjie-zx-x99d3m-v2-1/#checkin">Check-in</a></td>
+    </tr>
+  </tbody>
+</table>
+
+#### TG (1)
+
+<table>
+  <thead>
+    <tr>
+      <th align="left" width="370">Motherboard &amp; Notes (click for details)</th>
+      <th align="left" width="132">ReBAR</th>
+      <th align="left" width="186">Status</th>
+      <th align="left" width="96">Download</th>
+      <th align="left" width="96">Feedback</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><a href="TG-X99G581/README_EN.md"><strong>TG-X99G581</strong> (<code>X99H8816</code> · H6.1 · ported native ReBAR · never cross-flash with JGINYUE same FID)</a></td>
+      <td>Native (no tool)</td>
+      <td>⚠️ Untested</td>
+      <td><a href="https://github.com/snow930/SnowMod-X99BIOS/releases/download/TG-X99G581/TG-X99G581-flash-kit.zip">Flash Kit</a></td>
+      <td><a href="https://snow930.github.io/boards/tg-x99g581/#checkin">Check-in</a></td>
+    </tr>
+  </tbody>
+</table>
+
+#### EVGA (1)
+
+<table>
+  <thead>
+    <tr>
+      <th align="left" width="370">Motherboard &amp; Notes (click for details)</th>
+      <th align="left" width="132">ReBAR</th>
+      <th align="left" width="186">Status</th>
+      <th align="left" width="96">Download</th>
+      <th align="left" width="96">Feedback</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><a href="EVGA-X99-FTW-K/README_EN.md"><strong>X99 FTW K</strong> (<code>151-BE-E097</code> · BIOS 2.08 · stock PciBus retained · no <code>$SPF</code>)</a></td>
+      <td>Stock retained</td>
+      <td>⚠️ Untested</td>
+      <td><a href="https://github.com/snow930/SnowMod-X99BIOS/releases/download/EVGA-X99-FTW-K/EVGA-X99-FTW-K-flash-kit.zip">Flash Kit</a></td>
+      <td><a href="https://snow930.github.io/boards/evga-x99-ftw-k/#checkin">Check-in</a></td>
     </tr>
   </tbody>
 </table>
