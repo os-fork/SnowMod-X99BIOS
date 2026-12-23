@@ -1,6 +1,13 @@
 /* ============================================================================
- * A134C001.c -- SnowMod A134C001 v5-C dynamic all-core turbo / undervolt driver
+ * A134C001.c -- SnowMod A134C001 v5.5 dynamic all-core turbo / undervolt driver
  *               Centralized parameterized source (common/src/A134C001.c)
+ *
+ * v5.5 highlights:
+ *   - ocBins == 7 (unlocked E5-16xx v3 / XE): ApplyTurbo(s, 0) writes
+ *     0x1AD..0x1AF without setting 0x1AF[63] or 0x194[20] OC_LOCK
+ *   - SmOcSnap: 56-byte non-NV BS|RT runtime snapshot for SNOWMOD_OC_CHECK.bat
+ *   - MSR 0x601 PP0 current limit, <= 1000 mV OC Mailbox guard, PL1 Tau window
+ *   - Auto TDP scaling: OFF_PL1_EN=1 & Auto -> 1.2x/1.4x TDP; OFF_PL1_EN=0 -> 1.0x/1.2x TDP
  *
  * GUID : A134C001-0001-4C34-9A00-000000000001
  * DEPEX: EFI_VARIABLE_WRITE_ARCH_PROTOCOL  (665E3FF6-46CC-11D4-9A38-0090273FC14D)
@@ -129,7 +136,7 @@ typedef struct {
 typedef struct {
     u8  magic[8];          /* "SNOWCFG1" */
     u16 version;           /* 1 */
-    u16 struct_size;       /* 52 */
+    u16 struct_size;       /* 54 */
     u16 intel_setup_size;  /* e.g. 0x17EC */
     u16 off_oc_feature;
     u16 off_core_max_ratio;
@@ -294,6 +301,97 @@ static void SetDiag(runtime_services_t *rt, u32 value)
     rt->SetVariable(name, &gDiagGuid, 7U /* NV|BS|RT */, 4, &value);
 }
 
+#pragma pack(push, 1)
+typedef struct {
+    u32 magic;             /* 0x314F4D53 ('SMO1') */
+    u16 version;           /* 1 */
+    u16 struct_size;       /* 56 */
+    u16 intel_setup_size;
+    u8  eist;
+    u8  turbo_mode;
+    u8  xe_support;
+    u8  oc_lock;
+    u8  oc_feature;
+    u8  core_max_ratio;
+    u8  core_volt_mode;
+    u8  core_volt_neg;
+    u16 core_volt_ovrd;
+    u16 core_volt_extra;
+    u16 core_volt_off;
+    u8  clr_max_ratio;
+    u8  clr_min_ratio;
+    u16 clr_volt_off;
+    u8  clr_volt_neg;
+    u8  sa_volt_neg;
+    u16 sa_volt_off;
+    u8  svid_support;
+    u8  pwr_limit_lock;
+    u16 svid_volt_mv;
+    u8  pl1_en;
+    u8  pl2_en;
+    u16 pl1_val;
+    u16 pl1_tau;
+    u16 pl2_val;
+    u8  pp0_cur_en;
+    u8  oc_bins;
+    u16 pp0_cur_lim;
+    u8  xe_ratio[8];
+} snowmod_oc_snap_t;
+#pragma pack(pop)
+
+static u8  SafeU8(const u8 *s, uptr sz, uptr off)  { return (off < sz) ? s[off] : 0U; }
+static u16 SafeU16(const u8 *s, uptr sz, uptr off) { return (off + 2U <= sz) ? Rd16(s + off) : 0U; }
+
+static void SetOcSnap(runtime_services_t *rt, const u8 *s, uptr sz, u8 ocBins)
+{
+    static const char tag[] = "SmOcSnap";
+    u16 name[sizeof(tag)];
+    snowmod_oc_snap_t snap;
+    uptr i, xeBase;
+    if (rt == 0 || rt->SetVariable == 0) return;
+    for (i = 0; i < sizeof(tag); i++) name[i] = (u16)(u8)tag[i];
+
+    snap.magic            = 0x314F4D53U;
+    snap.version          = 1U;
+    snap.struct_size      = (u16)sizeof(snowmod_oc_snap_t);
+    snap.intel_setup_size = (u16)sz;
+    snap.eist             = SafeU8(s, sz, 0x0063U);
+    snap.turbo_mode       = SafeU8(s, sz, 0x00B4U);
+    snap.xe_support       = SafeU8(s, sz, OFF_PL2_VAL + 0x1FU);
+    snap.oc_lock          = SafeU8(s, sz, OFF_PL2_VAL + 0x20U);
+    snap.oc_feature       = SafeU8(s, sz, OFF_OC_FEATURE);
+    snap.core_max_ratio   = SafeU8(s, sz, OFF_CORE_MAX_RATIO);
+    snap.core_volt_mode   = SafeU8(s, sz, OFF_CORE_MAX_RATIO + 1U);
+    snap.core_volt_neg    = SafeU8(s, sz, OFF_CORE_VOLT_NEG);
+    snap.core_volt_ovrd   = SafeU16(s, sz, OFF_CORE_MAX_RATIO + 2U);
+    snap.core_volt_extra  = SafeU16(s, sz, OFF_CORE_VOLT_NEG + 1U);
+    snap.core_volt_off    = SafeU16(s, sz, OFF_CORE_VOLT_MV);
+    snap.clr_max_ratio    = SafeU8(s, sz, OFF_CLR_MAX_RATIO);
+    snap.clr_min_ratio    = SafeU8(s, sz, OFF_CLR_MIN_RATIO);
+    snap.clr_volt_off     = SafeU16(s, sz, OFF_CLR_VOLT_MV);
+    snap.clr_volt_neg     = SafeU8(s, sz, OFF_CLR_VOLT_NEG);
+    snap.sa_volt_neg      = SafeU8(s, sz, OFF_SA_VOLT_NEG);
+    snap.sa_volt_off      = SafeU16(s, sz, OFF_SA_VOLT_MV);
+    snap.svid_support     = SafeU8(s, sz, OFF_SVID_SUPPORT);
+    snap.pwr_limit_lock   = SafeU8(s, sz, OFF_PL2_VAL + 3U);
+    snap.svid_volt_mv     = SafeU16(s, sz, OFF_SVID_VOLT_MV);
+    snap.pl1_en           = SafeU8(s, sz, OFF_PL1_EN);
+    snap.pl2_en           = SafeU8(s, sz, OFF_PL2_EN);
+    snap.pl1_val          = SafeU16(s, sz, OFF_PL1_VAL);
+    snap.pl1_tau          = SafeU16(s, sz, OFF_PL1_TIME_WIN);
+    snap.pl2_val          = SafeU16(s, sz, OFF_PL2_VAL);
+    snap.pp0_cur_en       = SafeU8(s, sz, OFF_PP0_CUR_EN);
+    snap.oc_bins          = ocBins;
+    snap.pp0_cur_lim      = SafeU16(s, sz, OFF_PP0_CUR_LIM);
+    xeBase = OFF_SVID_SUPPORT + 0x39U;
+    for (i = 0; i < 8U; i++) {
+        u16 r = SafeU16(s, sz, xeBase + i * 2U);
+        snap.xe_ratio[i] = (r > 255U) ? 255U : (u8)r;
+    }
+    /* Volatile BS|RT (6U): RAM-only snapshot, zero SPI NVRAM wear. */
+    rt->SetVariable(name, &gDiagGuid, 6U /* BS|RT */, sizeof(snap), &snap);
+}
+
 /* --------------------------------------------------------------- MSR 150 -- */
 static int WaitRunBusy(void)
 {
@@ -315,6 +413,76 @@ static u32 EncodeNegMv(u32 mv)
     if (units > 1023U) units = 1023U;          /* 11-bit signed guard: [-1023, -1] */
     field = (0x800U - units) & 0x7FFU;         /* negative -> two's complement */
     return field << 21;
+}
+
+static u32 EncodeSignedMv(u32 mv, u8 isNeg)
+{
+    u32 units, field;
+    if (mv == 0U || mv > 1000U) return 0U;
+    units = (mv * 1024U + 500U) / 1000U;
+    if (units == 0U) return 0U;
+    if (units > 1023U) units = 1023U;
+    field = isNeg ? ((0x800U - units) & 0x7FFU) : (units & 0x3FFU);
+    return field << 21;
+}
+
+static u32 EncodeU2_10(u32 mv)
+{
+    if (mv == 0U) return 0U;
+    if (mv > 4095U) mv = 4095U;
+    return (mv << 10) / 1000U;
+}
+
+/* Full OC Mailbox programming for unlocked XE / E5-16xx v3 (ocBins == 7). */
+static int ApplyXeDomain(u32 domain, u32 maxRatio, u8 voltMode, u16 targetMv, u16 offsetMv, u8 offsetNeg)
+{
+    u64 cmd, resp;
+    u32 origLow, low, i;
+
+    cmd = ((u64)(0x80000010U | (domain << 8))) << 32;
+    if (!WaitRunBusy()) return 0;
+    __writemsr(0x150UL, cmd);
+    if (!WaitRunBusy()) return 0;
+    resp = __readmsr(0x150UL);
+    if (((resp >> 32) & 0xFFULL) != 0ULL) return 0;
+    origLow = (u32)(resp & 0xFFFFFFFFULL);
+    low = origLow;
+
+    if (domain == DOMAIN_IA || domain == DOMAIN_CLR) {
+        if (maxRatio >= 8U && maxRatio <= 80U) {
+            u32 r = (domain == DOMAIN_CLR) ? (maxRatio & 0x7FU) : (maxRatio & 0xFFU);
+            low = (low & ~0xFFU) | r;
+        }
+        if (voltMode == 1U) {
+            if (targetMv >= 500U && targetMv <= 2000U) {
+                u32 v = EncodeU2_10((u32)targetMv) & 0xFFFU;
+                low = (low & ~0x1FFF00U) | (1U << 20) | (v << 8);
+            }
+        } else {
+            low &= ~(1U << 20);
+            if (targetMv >= 500U && targetMv <= 2000U) {
+                u32 v = EncodeU2_10((u32)targetMv) & 0xFFFU;
+                low = (low & ~0xFFF00U) | (v << 8);
+            } else {
+                low &= ~0xFFF00U;
+            }
+        }
+    } else if (domain == DOMAIN_SA) {
+        low &= ~0xFFU;
+    }
+
+    low = (low & 0x001FFFFFU) | EncodeSignedMv((u32)offsetMv, offsetNeg);
+    if (low == origLow) return 0;
+
+    cmd = ((u64)(0x80000011U | (domain << 8))) << 32 | (u64)low;
+    for (i = 0U; i < 3U; i++) {
+        if (!WaitRunBusy()) return 0;
+        __writemsr(0x150UL, cmd);
+        if (!WaitRunBusy()) return 0;
+        resp = __readmsr(0x150UL);
+        if (((resp >> 32) & 0xFFULL) == 0ULL) return 1;
+    }
+    return 0;
 }
 
 /* Returns 1 when the domain accepted the offset. */
@@ -426,10 +594,10 @@ static void ApplyRingRatio(const u8 *s)
     mx = (u32)(msr620 & 0x7FULL);
     mn = (u32)((msr620 >> 8) & 0x7FULL);
     if (mx == 0U) mx = 0x1EU;
-    if (clrMax >= 8U && clrMax <= 0x4FU) mx = clrMax;
+    if (clrMax >= 8U && clrMax <= 0x50U) mx = clrMax;
     if (clrMin != 0x0CU) {
         u32 cm = clrMin & 0xFFU;
-        if (cm >= 8U && cm <= 0x4FU) mn = cm;
+        if (cm >= 8U && cm <= 0x50U) mn = cm;
     } else if (mn == 0U) {
         mn = 0x0CU;
     }
@@ -438,20 +606,27 @@ static void ApplyRingRatio(const u8 *s)
     __writemsr(0x620UL, msr620);
 }
 
-static void ApplyTurbo(const u8 *s)
+static void ApplyTurbo(const u8 *s, int lockSemaphore)
 {
     u64 msr1ad = __readmsr(0x1ADUL);
     u64 msr1ae = __readmsr(0x1AEUL);
     u64 msr1af = __readmsr(0x1AFUL);
+    u64 v1af;
     u32 ratio = MaxTurboRatio(msr1ad);
     u32 ocRatio = (u32)s[OFF_CORE_MAX_RATIO];
 
     if (ratio == 0U) ratio = 0x1EU;
-    if (ocRatio >= 8U && ocRatio <= 0x4FU) ratio = ocRatio;
+    if (ocRatio >= 8U && ocRatio <= 0x50U) ratio = ocRatio;
 
     __writemsr(0x1ADUL, FillTurboRatio(msr1ad, ratio));
     __writemsr(0x1AEUL, FillTurboRatio(msr1ae, ratio));
-    __writemsr(0x1AFUL, FillTurboRatio(msr1af, ratio) | (1ULL << 63));
+    v1af = FillTurboRatio(msr1af, ratio);
+    if (lockSemaphore) {
+        v1af |= (1ULL << 63);
+    } else {
+        v1af &= ~(1ULL << 63);
+    }
+    __writemsr(0x1AFUL, v1af);
 
     ApplyRingRatio(s);
 }
@@ -468,7 +643,8 @@ static void ApplyCurrentLimit(const u8 *s, u32 *diag)
 #endif
     if (s[OFF_PP0_CUR_EN] != 1U) return;
     curLim = Rd16(s + OFF_PP0_CUR_LIM);
-    if (curLim == 0U || curLim > 0x1FFFU) return;
+    if (curLim == 0U) return;
+    if (curLim > 2040U) curLim = 2040U; /* VR12.5 SVID 8-bit ICC_MAX cap: 255 A (256 A = 2048 hangs POST 92) */
 
     msr601 = __readmsr(0x601UL);
     if ((msr601 & (1ULL << 31)) != 0ULL) return;
@@ -522,16 +698,20 @@ static void ApplyPowerLimit(const u8 *s, u32 *diag, u32 *pl1Raw, u32 *pl2Raw, u3
         if (pl1 > 300U) pl1 = 300U;
         v1 = (u32)((u64)pl1 << unit);
         if (v1 == 0U) v1 = 1U;
+    } else if (s[OFF_PL1_EN] == 1U) {
+        v1 = (tdpRaw * 6U) / 5U;   /* 1.2x factory TDP */
     } else {
-        v1 = tdpRaw;
+        v1 = tdpRaw;               /* 1.0x factory TDP */
     }
     if (s[OFF_PL2_EN] == 1U && raw2 != 0U) {
         pl2 = (u32)raw2;
         if (pl2 > 350U) pl2 = 350U;
         v2 = (u32)((u64)pl2 << unit);
         if (v2 == 0U) v2 = 1U;
+    } else if (s[OFF_PL1_EN] == 1U) {
+        v2 = (tdpRaw * 7U) / 5U;   /* 1.4x factory TDP */
     } else {
-        v2 = (tdpRaw * 6U) / 5U;
+        v2 = (tdpRaw * 6U) / 5U;   /* 1.2x factory TDP */
     }
     if (v1 > 0x7FFFU) v1 = 0x7FFFU;
     if (v2 > 0x7FFFU) v2 = 0x7FFFU;
@@ -642,14 +822,15 @@ efi_status_t EFIAPI EfiDriverEntry(void *ImageHandle, system_table_t *SystemTabl
         return EFI_SUCCESS;
     }
 
+    msr194 = __readmsr(0x194UL);
+    ocBins = (u32)((msr194 >> 17) & 7ULL);
+    SetOcSnap(rt, gSetup, size, (u8)ocBins);
+
     if (gSetup[OFF_OC_FEATURE] != 1U) {
         gDiag = DIAG_OC_OFF;
         SetDiag(rt, gDiag);
         return EFI_SUCCESS;
     }
-
-    msr194 = __readmsr(0x194UL);
-    ocBins = (u32)((msr194 >> 17) & 7ULL);
     if ((msr194 & (1ULL << 20)) != 0ULL) {
         __writemsr(0x194UL, msr194 & ~(1ULL << 20));
         msr194 = __readmsr(0x194UL);
@@ -663,30 +844,65 @@ efi_status_t EFIAPI EfiDriverEntry(void *ImageHandle, system_table_t *SystemTabl
     if (cpuidEax == 0x000306F2U && ucodeEdx == 0U) {
         gate = 1;
         diag |= MC_GATE_OK;
-        if (ocBins == 7U) {
-            /* Fully unlocked XE/16xx v3: leave 0x1AD..0x1AF & 0x1AF[63] to PpmInitialize. */
-            ApplyRingRatio(gSetup);
-            diag |= DIAG_XE_BYPASS;
-        } else {
-            ApplyTurbo(gSetup);
-            diag |= DIAG_TURBO;
-        }
     }
 
-    if (gSetup[OFF_CORE_VOLT_NEG] == 1U) {
-        u32 mv = (u32)Rd16(gSetup + OFF_CORE_VOLT_MV);
-        u32 enc = EncodeNegMv(mv);
-        if (enc != 0U && ApplyDomain(DOMAIN_IA, enc)) diag |= DIAG_IA_UV;
-    }
-    if (gSetup[OFF_CLR_VOLT_NEG] == 1U) {
-        u32 mv = (u32)Rd16(gSetup + OFF_CLR_VOLT_MV);
-        u32 enc = EncodeNegMv(mv);
-        if (enc != 0U && ApplyDomain(DOMAIN_CLR, enc)) diag |= DIAG_CLR_UV;
-    }
-    if (gSetup[OFF_SA_VOLT_NEG] == 1U) {
-        u32 mv = (u32)Rd16(gSetup + OFF_SA_VOLT_MV);
-        u32 enc = EncodeNegMv(mv);
-        if (enc != 0U && ApplyDomain(DOMAIN_SA, enc)) diag |= DIAG_SA_UV;
+    if (ocBins == 7U) {
+        /* Unlocked XE / E5-16xx v3: program MSR 0x150 (OcInit is skipped on non-CRB X99 boards). */
+        u8  iaMode  = SafeU8(gSetup, size, OFF_CORE_MAX_RATIO + 1U);
+        u16 iaTgt   = iaMode ? SafeU16(gSetup, size, OFF_CORE_MAX_RATIO + 2U)
+                             : SafeU16(gSetup, size, OFF_CORE_VOLT_NEG + 1U);
+        u8  clrMode = SafeU8(gSetup, size, OFF_CLR_MAX_RATIO + 1U);
+        u16 clrTgt  = clrMode ? SafeU16(gSetup, size, OFF_CLR_MAX_RATIO + 2U)
+                              : SafeU16(gSetup, size, OFF_CLR_VOLT_NEG + 1U);
+
+        if (ApplyXeDomain(DOMAIN_IA, (u32)SafeU8(gSetup, size, OFF_CORE_MAX_RATIO),
+                          iaMode, iaTgt, SafeU16(gSetup, size, OFF_CORE_VOLT_MV),
+                          SafeU8(gSetup, size, OFF_CORE_VOLT_NEG))) {
+            diag |= DIAG_IA_UV;
+        }
+        if (ApplyXeDomain(DOMAIN_CLR, (u32)SafeU8(gSetup, size, OFF_CLR_MAX_RATIO),
+                          clrMode, clrTgt, SafeU16(gSetup, size, OFF_CLR_VOLT_MV),
+                          SafeU8(gSetup, size, OFF_CLR_VOLT_NEG))) {
+            diag |= DIAG_CLR_UV;
+        }
+        if (ApplyXeDomain(DOMAIN_SA, 0U, 0U, 0U,
+                          SafeU16(gSetup, size, OFF_SA_VOLT_MV),
+                          SafeU8(gSetup, size, OFF_SA_VOLT_NEG))) {
+            diag |= DIAG_SA_UV;
+        }
+
+        {
+            u32 coreMax = (u32)SafeU8(gSetup, size, OFF_CORE_MAX_RATIO);
+            if (coreMax >= 8U && coreMax <= 0x50U) {
+                /* Write 0x1AD..0x1AF without setting 0x1AF[63] semaphore lock. */
+                ApplyTurbo(gSetup, 0);
+                diag |= DIAG_XE_BYPASS | DIAG_TURBO;
+            } else {
+                /* Preserve stock / per-core XE Ratio Limit written by PpmInitialize. */
+                ApplyRingRatio(gSetup);
+                diag |= DIAG_XE_BYPASS;
+            }
+        }
+    } else {
+        if (gate) {
+            ApplyTurbo(gSetup, 1);
+            diag |= DIAG_TURBO;
+        }
+        if (gSetup[OFF_CORE_VOLT_NEG] == 1U) {
+            u32 mv = (u32)Rd16(gSetup + OFF_CORE_VOLT_MV);
+            u32 enc = EncodeNegMv(mv);
+            if (enc != 0U && ApplyDomain(DOMAIN_IA, enc)) diag |= DIAG_IA_UV;
+        }
+        if (gSetup[OFF_CLR_VOLT_NEG] == 1U) {
+            u32 mv = (u32)Rd16(gSetup + OFF_CLR_VOLT_MV);
+            u32 enc = EncodeNegMv(mv);
+            if (enc != 0U && ApplyDomain(DOMAIN_CLR, enc)) diag |= DIAG_CLR_UV;
+        }
+        if (gSetup[OFF_SA_VOLT_NEG] == 1U) {
+            u32 mv = (u32)Rd16(gSetup + OFF_SA_VOLT_MV);
+            u32 enc = EncodeNegMv(mv);
+            if (enc != 0U && ApplyDomain(DOMAIN_SA, enc)) diag |= DIAG_SA_UV;
+        }
     }
 
     ApplySvidConfig(gSetup, &diag);

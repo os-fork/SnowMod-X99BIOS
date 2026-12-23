@@ -43,6 +43,7 @@ jobs:
 
             find "$dir" -maxdepth 1 -type f -exec cp {} "$stage/" \;
             cp tools/SNOWMOD_DIAG.bat "$stage/SNOWMOD_DIAG.bat"
+            cp tools/SNOWMOD_OC_CHECK.bat "$stage/SNOWMOD_OC_CHECK.bat"
 
             python3 - "$stage" << 'PY'
           import pathlib, sys
@@ -54,7 +55,7 @@ jobs:
 
             (cd "$stage" && zip -9 "/tmp/${zip_name}" *)
             if ! gh release view "$tag" >/dev/null 2>&1; then
-              gh release create "$tag" --title "$tag (SnowMod-X99BIOS v5.1)" --notes-file "$dir/README.md" --target "${GITHUB_SHA}"
+              gh release create "$tag" --title "$tag (SnowMod-X99BIOS v5.5)" --notes-file "$dir/README.md" --target "${GITHUB_SHA}"
             fi
             gh release upload "$tag" "/tmp/${zip_name}" "$dir"/*.ROM "$dir"/*_8M.bin "$dir"/diag/*.ROM "$dir"/diag/*_8M.bin --clobber
           }

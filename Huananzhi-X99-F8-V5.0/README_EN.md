@@ -10,7 +10,7 @@ Deeply customized based on the stock HUANANZHI **X99-F8 V5.0** 16MB firmware [`b
 ## ✨ What You Get After Flashing
 
 * **Player-Focused Chinese–English Reference & Annotation Menus**: Concise professional Chinese in the left pane, `[Original English Name]` pinned on the first line of the right-pane help, and practical `[本固件]` notes on key items; includes a built-in `SimSun 16px` bitmap font with 0 missing glyphs across the entire firmware.
-* **E5 v3 All-Core Turbo Unlock + 3-Rail Independent Undervolting**: No external driver required — built-in `A134C001` v5 engine lets you directly adjust Core (IA), Ring/Cache (CLR), and Uncore (SA) negative voltage offsets (`5–110 mV`) and multipliers in BIOS, starting safely at `0 mV`; E5 v4 CPUs also work drop-in with dynamic voltage tuning supported.
+* **E5 v3 All-Core Turbo Unlock + 3-Rail Independent Undervolting**: No external driver required — built-in `A134C001` v5.5 engine lets you directly adjust Core (IA), Ring/Cache (CLR), and Uncore (SA) negative voltage offsets (`5–110 mV`) and multipliers in BIOS, starting safely at `0 mV`; E5 v4 CPUs also work drop-in with dynamic voltage tuning supported.
 * **Built-In Native ReBAR (No Tool Needed)**: Transplanted native `PciBus` from the homologous `TF V3.0` and linked it to `大于 4G 地址解码` (`Above 4G Decoding`) — works out of the box after clearing CMOS, with **no need to run `ReBarState.exe`**.
 * **Out-of-the-Box Stability Tuning + SnowMod Branding**: Pre-tuned C-State defaults (C2 Package limit, C3/C6 disabled), PCIe ASPM/L1 power-saving disabled, and fast boot with MemTest disabled, plus a replacement `1200×900` linear-grayscale boot Logo.
 * **Win10/11 Anti-BSOD Microcode Toggle Included**: Bundles a Microsoft-signed microcode bypass script, fully compatible with Win10/11.
@@ -49,13 +49,13 @@ Deeply customized based on the stock HUANANZHI **X99-F8 V5.0** 16MB firmware [`b
 | `环形总线 (CLR/Ring) → 环形总线电压偏移 / 偏移符号` (`CLR Voltage Offset` / `Offset Prefix`) | `35` ~ `45` / **`[-]`** | Start from `-35 mV` to avoid WHEA errors from excessive cache undervolting |
 | `环形总线 (CLR/Ring) → 环形总线最大倍频` (`CLR Max OC Ratio`) | `28` / `29` (default `0` = Auto) | Stepping down 1–2 bins under heavy large-RAM loads improves cache & IMC stability |
 | `非核心/系统代理 (Uncore) → 非核心 (SA) 电压偏移` (`Uncore (SA) Voltage Offset`) | `0` ~ `30` / **`[-]`** | Optional; safely skipped automatically if retail CPU does not support Domain 3 |
-| `CPU C 状态控制 → 封装 C 状态限制 / C3 / C6 报告` (`CPU C State Control → Package C State limit / C3 / C6 report`) | `C2 状态` / `禁用` / `禁用` (`C2` / `Disabled` / `Disabled`, already default) | Prevents voltage-droop freezes during sudden light/heavy load transitions under heavy undervolt |
+| `CPU C 状态控制 → 封装 C 状态限制 / C3 / C6 报告` (`CPU C State Control → Package C State limit / C3 / C6 report`) | `C0/C1 状态` / `禁用` / `禁用` (`C2` / `Disabled` / `Disabled`, already default) | Prevents voltage-droop freezes during sudden light/heavy load transitions under heavy undervolt |
 
 > [!WARNING]
 > **The offset prefix MUST be `[-]` (negative undervolt)!** Setting `[+]` positive values has no effect (the engine only processes negative offsets; positive values are ignored).
 
 > [!CAUTION]
-> **⚡ v5.1 VRM & Power Delivery Safety Warning (Mandatory Read)**: `v5.1` keeps `PL1 / PL2` at **`Auto`** by default (**CPU factory fused TDP** `1.0x / 1.2x`) with **`PL1 Time Window (Tau)` defaulting to `1 s`**. **If you want higher clocks during single FPU / AVX2 stress tests, you must manually raise both the power limits (PL1 / PL2 wattage) and the duration window (`PL1 Tau`, e.g., `56 s`) in BIOS**, which significantly raises clocks, power draw, and heat. **On X99 motherboards with weak VRM cooling, no direct airflow, or aging MOSFETs, NEVER blindly extend PL1 Tau or disable SVID for prolonged stress tests — doing so risks burning out the VRM!** Air-cooled or older/budget boards should keep the default `1 s` window and `SVID = Enabled` (or manually cap PL1/PL2 lower).
+> **⚡ v5.5 VRM & Power Delivery Safety Warning (Mandatory Read)**: `v5.5` **sweet-spot builds** default to `PL1 Ovrd = Enabled`, `PL1 / PL2 = Auto` (**`1.2x / 1.4x`** factory fused TDP), `PL1 Time Window (Tau) = 56 s`, `Core -30 mV` / `CLR -20 mV` / `SA 0 mV`, and `C0/C1`; **`*_DEF` companion builds stay at stock conservative defaults** (`0 mV`, `1.0x / 1.2x TDP`, `Tau = 1 s`). **On X99 motherboards with weak VRM cooling, no direct airflow, or aging MOSFETs, lower `PL1 Tau` to `1 s` / disable `PL1 Ovrd` (or flash `_DEF`), and NEVER blindly raise wattage or disable SVID for prolonged stress tests!**
 
 ### Step 3: Optional Optional Win10/11 Microcode Toggle (Required Only for E5 v3 Turbo Unlock)
 1. Check **CPU-Z / HWiNFO** first to see if all-core turbo is already active: **if it is already active, do NOT run this toggle** (enabling the bypass can add ~`11–12 ns` RAM latency). Only if turbo fails to activate, right-click [`WIN10_11_MCUPDATE_TOGGLE.bat`](WIN10_11_MCUPDATE_TOGGLE.bat) → **Run as administrator**, press **`Y`**, and reboot (run again and press **`R`** anytime to restore losslessly; **NEVER delete `System32\mcupdate_GenuineIntel.dll` manually**, or Win10/11 will enter an automatic repair BSOD loop). E5 v4 or Linux / ESXi users can skip this step.
@@ -91,8 +91,8 @@ Deeply customized based on the stock HUANANZHI **X99-F8 V5.0** 16MB firmware [`b
 2. **Chinese–English Reference & Annotation Menus + SimSun 16px Bitmap Font**
    * Concise Chinese in the left pane, `[Original English]` pinned on the first line of the right-pane help; localized `Setup` (`542` labels / `127` help), `Platform` (`4035` labels / `862` help), and `AMITSE` (`139` strings);
    * Built a **906-glyph** (103 narrow + 803 wide) `SimSun 16px` 1bpp `SimpleFont` bitmap font from scratch, verified via `x99_bios_localize.py verify` with **0 missing glyphs, 0 blank glyphs, 0 glossary blacklist hits, and 100% format-specifier parity**.
-3. **`A134C001` v5 Fully Dynamic Turbo Unlock + 3-Rail Undervolt + PCU CSR RAPL Sync + `PpmInitialize` Decoupling**
-   * Injected single-socket `A134C001` v5 (`DEPEX = 665E3FF6... AND 0067835F...`) for this board's `IntelSetup` (total size **`0x17CB`**, `OverClocking Feature = 0x161E`, `Core Max OC Ratio = 0x1640`, `Core Voltage Offset/Prefix = 0x1644/0x1646`, `CLR Max OC Ratio = 0x167B`, `CLR Voltage Offset/Prefix = 0x167F/0x1681`, `CLR Min Ratio = 0x17A7`, `Uncore(SA) Voltage Offset/Prefix = 0x1684/0x1686`, `PL1 = 0x13B5`, `PL2 = 0x13BC`);
+3. **`A134C001` v5.5 Fully Dynamic Turbo Unlock + 3-Rail Undervolt + PCU CSR RAPL Sync + `PpmInitialize` Decoupling**
+   * Injected single-socket `A134C001` v5.5 (`DEPEX = 665E3FF6... AND 0067835F...`) for this board's `IntelSetup` (total size **`0x17CB`**, `OverClocking Feature = 0x161E`, `Core Max OC Ratio = 0x1640`, `Core Voltage Offset/Prefix = 0x1644/0x1646`, `CLR Max OC Ratio = 0x167B`, `CLR Voltage Offset/Prefix = 0x167F/0x1681`, `CLR Min Ratio = 0x17A7`, `Uncore(SA) Voltage Offset/Prefix = 0x1684/0x1686`, `PL1 = 0x13B5`, `PL2 = 0x13BC`);
    * Supports independent `[-]` undervolting across IA (`0x80000011`), CLR (`0x80000211`), and SA (`0x80000310` probe before writing `0x80000311`) (`5–110 mV`, `5 mV` steps, `+` disallowed), polling `MSR 0x150[63] RUN_BUSY` before/after writes;
    * `MSR 0x610` uses `IFR user priority + 205W/230W fallback + 300W/350W clamp` (dynamic `0x606[3:0]` scaling + RMW preserving `Tau/Clamp`, without setting `bit 63` Lock, ensuring `PL2 >= PL1`), synced via RMW to PCU CSR **`0x0A0040E8 / 0x0A0040EC`** (without setting `bit 31` Lock);
    * `PpmInitialize (3FFCAE95)` patched at 3 sites (`0x1F9B`/`0x2FFF`/`0x32C6`) to prevent `MSR 0xCE[29]` overwrites and `ExitPmAuth` lockouts (retail chips with `MSR 0xCE[29]==0` such as `E5-2696 v3` remain bound by the `pcode` 145W physical fuse limit, `[pending hardware verification]`).
@@ -129,10 +129,10 @@ Huananzhi-X99-F8-V5.0/
 
 | File | Size (Bytes) | Description | MD5 | SHA-256 |
 |---|---:|---|---|---|
-| **`F8ZH_V50_8M.bin`** | `8,388,608` | Modded 8MB BIOS-only region (`0x800000–0xFFFFFF`, preferred for Windows `-bios`) | `c9414a3dcae8177672e8d7e209807280` | `ca3431f7b0b493c5afcd083d83bdb0167382548efbdfb23fdd01fe9ae634a9dd` |
-| **`F8ZH_V50_DEF_8M.bin`** | `8,388,608` | Stock-defaults 8MB BIOS-only region (retains stock defaults for legacy/non-GOP GPUs) | `670d783c56c82c94778f1da2f430c8c8` | `da14d1d16bb1e0012cf43242af98be6ea29f8fb147bd0e970492986b2040439a` |
-| **`F8ZH_V50.ROM`** | `16,777,216` | Modded 16MB full image (first 8MB IFD/ME byte-identical to stock) | `3bceca7dd2148325fce4fb70889f9b2e` | `d4a69b7aaf79a48c6951710f48a2267f9a4376fa825464d77f9913c956867d1e` |
-| **`F8ZH_V50_DEF.ROM`** | `16,777,216` | Stock-defaults 16MB full image (first 8MB stock IFD/ME, stock defaults for legacy GPUs) | `96cf1b64f3d44c47f92f7b56111db214` | `54901693420bb642d75d8aa2f7aead073a7839b3cce8ad7e32fc3e3b804fa3ee` |
+| **`F8ZH_V50_8M.bin`** | `8,388,608` | Modded 8MB BIOS-only region (`0x800000–0xFFFFFF`, preferred for Windows `-bios`) | `b0c4f0b3cf17a99aaabd57524333a242` | `455f9cb25237bdf0f71b1358a2962ad81e8658d607506ff7923d1c6361923e8e` |
+| **`F8ZH_V50_DEF_8M.bin`** | `8,388,608` | Stock-defaults 8MB BIOS-only region (retains stock defaults for legacy/non-GOP GPUs) | `fde32b982a34524fdde2eea83aae4f16` | `2e5d5e02233b9386d52f6bfa06e81cc5ae1c4c287a884c24d460e08e63903d53` |
+| **`F8ZH_V50.ROM`** | `16,777,216` | Modded 16MB full image (first 8MB IFD/ME byte-identical to stock) | `c1cdd0b784c38abbe26e82504bf76ab4` | `ba6c1f42f7277dac3af099d21ddc8dd9a96af6f1ca7c3c8c7a7780a27ea82eef` |
+| **`F8ZH_V50_DEF.ROM`** | `16,777,216` | Stock-defaults 16MB full image (first 8MB stock IFD/ME, stock defaults for legacy GPUs) | `3a22716853739ed7cec11ee8d83a3612` | `f94d1663c51c7d0a7d904641c96684549b2ca25faf7b37ce8d49a5617d266809` |
 | [`bak/99F8V50.bin`](bak/99F8V50.bin) | `16,777,216` | Stock 16MB base image (`G3X99916`) | `0779c56835c60a7ba796efcf933a6124` | `b4ff1c496cec146c2c1dfd191759e81f6c377eb6f4e904d7d098a2725f93c44f` |
 
 </details>

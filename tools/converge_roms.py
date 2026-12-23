@@ -368,7 +368,7 @@ def lzma_compress_efi_with_hdr(inner_stream: bytes, orig_lzma_pl: bytes | None =
         "lp": lp,
         "pb": pb,
         "mode": lzma.MODE_NORMAL,
-        "nice_len": 64,
+        "nice_len": 273,
         "mf": lzma.MF_BT4,
     }]
     raw = lzma.compress(inner_stream, format=lzma.FORMAT_RAW, filters=filt)
@@ -429,11 +429,12 @@ def rebuild_ppm_body_with_pe(orig_body: bytes, new_pe: bytes) -> bytes:
 
 
 def replace_or_relocate_ffs(buf: bytearray, target_guid: bytes, new_ffs: bytes) -> None:
-    """Replace FFS matching target_guid in its FV, using safe in-place or pad+append."""
+    """Replace FFS matching target_guid in its FV, using safe in-place (+adjacent PAD coalescing),
+    trailing 0xFF append, or existing FFS_PAD slot relocation."""
     for fv_s, fv_l, fv_hl, _ in ac.parse_fvs(bytes(buf)):
         fv_sub = bytes(buf[fv_s : fv_s + fv_l])
-        found_pos = None
-        found_sz = 0
+        entries: list[tuple[int, bytes, int, int, int]] = []
+        found_idx = None
         last_end = fv_hl
         scan_p = fv_hl
         while scan_p + 24 <= fv_l:
@@ -441,53 +442,99 @@ def replace_or_relocate_ffs(buf: bytearray, target_guid: bytes, new_ffs: bytes) 
             if scan_p + 24 > fv_l or fv_sub[scan_p : scan_p + 24] == b"\xff" * 24:
                 break
             fg = fv_sub[scan_p : scan_p + 16]
+            ft = fv_sub[scan_p + 0x12]
             fsz = struct.unpack("<I", fv_sub[scan_p + 0x14 : scan_p + 0x17] + b"\x00")[0]
             if fsz < 24 or scan_p + fsz > fv_l:
                 break
-            aligned_end = (scan_p + fsz + 7) & ~7
+            aligned_end = min((scan_p + fsz + 7) & ~7, fv_l)
             if aligned_end > last_end:
                 last_end = aligned_end
             if fg == target_guid:
-                found_pos = scan_p
-                found_sz = fsz
+                found_idx = len(entries)
+            entries.append((scan_p, fg, ft, fsz, aligned_end))
             scan_p += fsz
-        if found_pos is None:
+        if found_idx is None:
             continue
 
-        old_slot_len = ((found_sz + 7) & ~7)
+        found_pos, _, _, found_sz, _ = entries[found_idx]
+        old_slot_len = (found_sz + 7) & ~7
         new_aligned = (len(new_ffs) + 7) & ~7
         abs_pos = fv_s + found_pos
 
-        if new_aligned <= old_slot_len:
-            gap = old_slot_len - new_aligned
-            if gap == 0:
-                buf[abs_pos : abs_pos + len(new_ffs)] = new_ffs
-                tail_pad = new_aligned - len(new_ffs)
-                if tail_pad:
-                    buf[abs_pos + len(new_ffs) : abs_pos + new_aligned] = b"\xFF" * tail_pad
-                update_fv_checksum(buf, fv_s, fv_hl)
-                return
-            if gap >= 24:
-                buf[abs_pos : abs_pos + len(new_ffs)] = new_ffs
-                tail_pad = new_aligned - len(new_ffs)
-                if tail_pad:
-                    buf[abs_pos + len(new_ffs) : abs_pos + new_aligned] = b"\xFF" * tail_pad
-                pad_ffs = build_ffs_pad(gap)
-                buf[abs_pos + new_aligned : abs_pos + old_slot_len] = pad_ffs
-                update_fv_checksum(buf, fv_s, fv_hl)
-                return
+        # Coalesce any immediately following FFS_PAD (0xF0) entries into in-place capacity
+        in_place_cap = old_slot_len
+        adj_pad_indices: set[int] = set()
+        k = found_idx + 1
+        while k < len(entries) and entries[k][2] == 0xF0:
+            p_pos, _, _, p_sz, p_end = entries[k]
+            if p_pos != found_pos + in_place_cap:
+                break
+            in_place_cap = p_end - found_pos
+            adj_pad_indices.add(k)
+            k += 1
 
-        # Either larger than existing slot OR gap in (8, 16) too small for FFS_PAD:
-        # Turn entire old slot into FFS_PAD and append new_ffs at trailing free 0xFF region.
+        gap = in_place_cap - new_aligned
+        if gap == 0 or gap >= 24:
+            buf[abs_pos : abs_pos + len(new_ffs)] = new_ffs
+            tail_pad = new_aligned - len(new_ffs)
+            if tail_pad:
+                buf[abs_pos + len(new_ffs) : abs_pos + new_aligned] = b"\xFF" * tail_pad
+            if gap >= 24:
+                buf[abs_pos + new_aligned : abs_pos + in_place_cap] = build_ffs_pad(gap)
+            update_fv_checksum(buf, fv_s, fv_hl)
+            return
+
+        req_align = (1, 16, 128, 512, 1024, 4096, 32768, 65536)[(new_ffs[0x13] >> 3) & 7]
+
+        # Either larger than existing slot (+adjacent PADs) OR gap in (8, 16) too small for FFS_PAD:
+        # First try appending to trailing free 0xFF region (respecting req_align).
         app_rel = (last_end + 7) & ~7
-        if app_rel + new_aligned > fv_l:
-            raise RuntimeError(f"Insufficient FV free space @ 0x{fv_s:X}: need {new_aligned}, have {fv_l - app_rel}")
-        if buf[fv_s + app_rel : fv_s + app_rel + new_aligned] != b"\xFF" * new_aligned:
-            raise RuntimeError(f"FV tail @ 0x{fv_s + app_rel:X} is not clean 0xFF")
-        buf[abs_pos : abs_pos + old_slot_len] = build_ffs_pad(old_slot_len)
-        buf[fv_s + app_rel : fv_s + app_rel + len(new_ffs)] = new_ffs
-        update_fv_checksum(buf, fv_s, fv_hl)
-        return
+        rem_al = (app_rel + 24) % req_align
+        pad_pre = 0
+        if rem_al != 0:
+            pad_pre = req_align - rem_al
+            while pad_pre < 24:
+                pad_pre += req_align
+        if app_rel + pad_pre + new_aligned <= fv_l:
+            dst_rel = app_rel + pad_pre
+            if buf[fv_s + app_rel : fv_s + dst_rel + new_aligned] != b"\xFF" * (pad_pre + new_aligned):
+                raise RuntimeError(f"FV tail @ 0x{fv_s + app_rel:X} is not clean 0xFF")
+            buf[abs_pos : abs_pos + old_slot_len] = build_ffs_pad(old_slot_len)
+            if pad_pre:
+                buf[fv_s + app_rel : fv_s + dst_rel] = build_ffs_pad(pad_pre)
+            buf[fv_s + dst_rel : fv_s + dst_rel + len(new_ffs)] = new_ffs
+            update_fv_checksum(buf, fv_s, fv_hl)
+            return
+
+        # Fallback: relocate into the smallest non-adjacent existing FFS_PAD slot that fits.
+        # Protect leading FvExtHeader PAD (idx == 0 / p_pos == fv_hl) and honor req_align & bounds.
+        best_pad = None
+        for idx, (p_pos, _, p_ft, p_sz, p_end) in enumerate(entries):
+            if p_ft != 0xF0 or idx in adj_pad_indices:
+                continue
+            if idx == 0 or p_pos == fv_hl:
+                continue
+            if p_end > fv_l or (p_pos + 24) % req_align != 0:
+                continue
+            pad_aligned = p_end - p_pos
+            rem = pad_aligned - new_aligned
+            if rem == 0 or rem >= 24:
+                if best_pad is None or pad_aligned < best_pad[1]:
+                    best_pad = (p_pos, pad_aligned, rem)
+        if best_pad is not None:
+            p_pos, pad_aligned, rem = best_pad
+            dst = fv_s + p_pos
+            buf[abs_pos : abs_pos + old_slot_len] = build_ffs_pad(old_slot_len)
+            buf[dst : dst + len(new_ffs)] = new_ffs
+            tail_pad = new_aligned - len(new_ffs)
+            if tail_pad:
+                buf[dst + len(new_ffs) : dst + new_aligned] = b"\xFF" * tail_pad
+            if rem >= 24:
+                buf[dst + new_aligned : dst + pad_aligned] = build_ffs_pad(rem)
+            update_fv_checksum(buf, fv_s, fv_hl)
+            return
+
+        raise RuntimeError(f"Insufficient FV free space @ 0x{fv_s:X}: need {new_aligned}, have {fv_l - app_rel}")
     raise KeyError(f"FFS GUID {ac.fmt_guid(target_guid)} not found in image")
 
 
@@ -630,10 +677,16 @@ def normalize_fvs_pads_and_alignment(buf: bytearray) -> list[str]:
             continue
 
         if not has_unaligned:
-            # In-place normalize invalid PAD GUIDs to FFFFFFFF-...
+            # In-place normalize invalid PAD GUIDs to FFFFFFFF-... (preserve leading FvExtHeader PAD body!)
             for e_pos, fg, ft, _, raw in entries:
                 if ft == 0xF0 and fg != G_PAD_LE:
-                    buf[fv_s + e_pos : fv_s + e_pos + len(raw)] = build_ffs_pad(len(raw))
+                    if e_pos == fv_hl:
+                        lead_raw = bytearray(raw)
+                        lead_raw[:16] = G_PAD_LE
+                        lead_raw[0x10] = ffs_hdr_checksum(lead_raw[:24])
+                        buf[fv_s + e_pos : fv_s + e_pos + len(raw)] = lead_raw
+                    else:
+                        buf[fv_s + e_pos : fv_s + e_pos + len(raw)] = build_ffs_pad(len(raw))
             update_fv_checksum(buf, fv_s, fv_hl)
             actions.append(f"FV@0x{fv_s:X}:norm_pad({bad_pads})")
             continue
@@ -749,13 +802,28 @@ def sync_nvram(buf: bytearray, bak8: bytes, is_def: bool) -> list[str]:
     return actions
 
 
+def _find_bak_rom(bdir: pathlib.Path) -> pathlib.Path:
+    bak_dir = bdir / "bak"
+    files = sorted(p for p in bak_dir.iterdir() if p.is_file())
+    if not files:
+        raise FileNotFoundError(f"No files found in {bak_dir}")
+    sized = [p for p in files if p.stat().st_size in (0x800000, 0x1000000)]
+    if sized:
+        return sized[0]
+    rom_exts = {".bin", ".rom", ".cap", ".fd", ".wph", ".bio"}
+    by_ext = [p for p in files if p.suffix.lower() in rom_exts]
+    if by_ext:
+        return by_ext[0]
+    return files[0]
+
+
 def get_bak8(bdir: pathlib.Path) -> bytes:
-    bak_raw = sorted((bdir / "bak").glob("*"))[0].read_bytes()
+    bak_raw = _find_bak_rom(bdir).read_bytes()
     return bak_raw[0x800000:] if len(bak_raw) >= 0x1000000 else bak_raw
 
 
 def get_bak_16m_prefix(bdir: pathlib.Path) -> bytes | None:
-    bak_raw = sorted((bdir / "bak").glob("*"))[0].read_bytes()
+    bak_raw = _find_bak_rom(bdir).read_bytes()
     return bak_raw[:0x800000] if len(bak_raw) == 0x1000000 else None
 
 

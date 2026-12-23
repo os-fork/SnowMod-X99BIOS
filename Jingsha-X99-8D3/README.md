@@ -11,10 +11,10 @@
 ## ✨ 刷完能带来什么？
 
 - **专为玩家重构的中英对照与批注菜单**：左栏精简专业中文，右栏首行置顶 `[Original English Name]` 英文原名对照，关键项补充 `[本固件]` 实效批注；内置 `SimSun 16px` 点阵字库，全固件 0 缺字、显示清晰不乱码。
-- **双路 E5 v3 全核鸡血 + 双 CPU 同步降压**：通过 `A134C001` v5 主驱动与 `Js8d3MpAll` 双路伴随驱动，开机自动解锁双颗 CPU 全核最高睿频，并支持在 BIOS 内直接同步调节 Socket 0 与 Socket 1 的 Core / Ring / SA 负压降温（无需反复刷机）。
+- **双路 E5 v3 全核鸡血 + 双 CPU 同步降压**：通过 `A134C001` v5.5 主驱动与 `Js8d3MpAll` 双路伴随驱动，开机自动解锁双颗 CPU 全核最高睿频，并支持在 BIOS 内直接同步调节 Socket 0 与 Socket 1 的 Core / Ring / SA 负压降温（无需反复刷机）。
 - **开箱支持原生 Resizable BAR（无需 `ReBarState.exe`）**：已移植同源原生 `PciBus` ReBAR 驱动并与“大于 4G 地址解码”单开关联动，甜点版默认已开启纯 UEFI 与 ReBAR，直接释放现代独显性能。
 - **隐藏超频与内存时序全面解锁**：开放原厂隐藏的超频子菜单与 `0x0081` 内存时序/电压调节入口，方便对双路多通道内存进行时序微调。
-- **精简微码 & 稳态预设**：精准移除 `0x306F2` 微码并保留 E5 v4 支持与 `MPDT`，默认启用 C2 封装限制与稳态电源参数，降低大幅降压下的轻重负载切换掉压风险。
+- **精简微码 & 稳态预设**：精准移除 `0x306F2` 微码并保留 E5 v4 支持与 `MPDT`，默认启用 C0/C1 封装限制与稳态电源参数，降低大幅降压下的轻重负载切换掉压风险。
 
 ---
 
@@ -36,7 +36,7 @@
 
 ### 第二步：清 CMOS 并按需调节降压 / 倍频
 1. 刷写完成后关机断电清 CMOS，或开机进 BIOS 按 **`F3`** 加载优化默认值，再按 **`F4`** 保存重启。
-2. 此时超频总开关、双路同步鸡血、原生 ReBAR、纯 UEFI 与 C2 封装限制均已默认生效，且**默认负压为 `0 mV`**，零风险起步。
+2. 此时超频总开关、双路同步鸡血、原生 ReBAR、纯 UEFI 与 C0/C1 封装限制均已甜点版默认 `Core -30 mV` / `CLR -20 mV` / `SA 0 mV`、`PL1 Tau = 56s`、`1.2x/1.4x TDP`、`C0/C1`（`_DEF` 保持 `0 mV` 原厂默认）。
 3. 如需降压降温或手动限频，可进入 **`Intel 平台设置 → 超频设置`** 参考下表微调（双路两颗 CPU 会自动同步应用）：
 
 | BIOS 菜单路径（`Intel 平台设置 → 超频设置`） | 推荐值 | 通俗说明 |
@@ -47,13 +47,13 @@
 | `环形总线 (CLR/Ring) → 环形总线最大倍频` | `28` / `29`（默认 `0` = 自动） | 大内存高负载下适当降 1~2 档可提升缓存与内存控制器稳定性 |
 | `环形总线 (CLR/Ring) → 环形总线电压偏移 / 偏移符号` | `35` ~ `45` / `[-]` | 避免缓存降压过深报 WHEA 错（`5 mV` 步进） |
 | `非核心/系统代理 (Uncore) → 非核心 (SA) 电压偏移` | `0` ~ `30` / `[-]` | 运行前会自动探测 `0x80000310`，若零售 CPU 屏蔽该域则自动安全跳过 |
-| `CPU C 状态控制 → 封装 C 状态限制 / C3 / C6 报告` | `C2 状态` / `禁用` / `禁用`（已默认） | 防止大幅降压后在轻重负载切换瞬间掉压冻屏 |
+| `CPU C 状态控制 → 封装 C 状态限制 / C3 / C6 报告` | `C0/C1 状态` / `禁用` / `禁用`（已默认） | 防止大幅降压后在轻重负载切换瞬间掉压冻屏 |
 
 > [!WARNING]
 > **调整电压偏移时，下方`偏移符号`必须选择 `[-]`（负压降压）！填写 `[+]` 无效。**
 
 > [!CAUTION]
-> **⚡ v5.1 供电与散热安全警告（必读）**：`v5.1` 默认 `PL1 / PL2` 与原厂一致为 **`Auto`**（即 **CPU 出厂熔丝 TDP** `1.0x / 1.2x`），`长期功耗时间窗口 (PL1 Tau)` **默认 `1s`**。**若单烤 FPU / AVX2 想跑出更高频率，需要在 BIOS 中同时手动修改功率（PL1 / PL2 瓦数）和拉长时间窗口（如设为 `56s`）**，满载频率与功耗会显著上升（升温极快）；**供电散热较弱、无风道直吹或 MOS 管已老化的 X99 主板，严禁盲目拉长时间窗口或关闭 SVID 通信长时间烤机，否则有烧供电风险！** 建议风冷或老旧/入门主板保持默认 `1s` 窗口与 `SVID = 启用`，或手动限低功耗。
+> **⚡ v5.5 供电与散热安全警告（必读）**：`v5.5` **甜点版**默认已开启 `PL1 Ovrd = 启用`、`PL1 / PL2 = Auto`（按 CPU 出厂熔丝 TDP **`1.2x / 1.4x`** 运行）、`长期功耗时间窗口 (PL1 Tau) = 56s`、`Core -30 mV` / `CLR -20 mV` / `SA 0 mV` 与 `C0/C1`；**`_DEF` 伴随版保持原厂保守默认**（`0 mV`、`1.0x / 1.2x TDP`、`Tau = 1s`）。**供电散热较弱、无风道直吹或 MOS 管已老化的 X99 主板，建议将 `PL1 Tau` 调回 `1s` / 关闭 `PL1 Ovrd`（或改刷 `_DEF` 版），严禁盲目拉高瓦数或关闭 SVID 通信长时间烤机，以免烧毁供电！**
 
 ### 第三步：按需开启 Windows 10/11 微码安全旁路
 - 先用 **CPU-Z / HWiNFO** 检查全核睿频（鸡血）是否已生效：**已生效则无需运行**（实测开启微码旁路可能导致内存延迟增加约 `11–12 ns`）；仅当鸡血未生效时，再右键以管理员身份运行 [`WIN10_11_MCUPDATE_TOGGLE.bat`](WIN10_11_MCUPDATE_TOGGLE.bat) 按 **`Y`** 启用微软签名微码旁路并重启（随时可再次运行按 **`R`** 无损还原；**切勿手动直接删除 `System32\mcupdate_GenuineIntel.dll`**，否则 Win10/11 会进开机修复蓝屏循环）。若使用 E5 v4 或 Linux / ESXi 宿主机可跳过本步。
@@ -86,7 +86,7 @@
    - 完整保留原厂 `DAF4BF89` SMBIOS Type 2 厂商/型号（`X99-D3`），`SnowModBrandDxe` 仅在 `ReadyToBoot` 更新 BIOS Brand/Version（`SnowMod-JS8D3-V2`）与 Type 2 Version（`1.0 / SnowMod-JS8D3-V2`）。
 2. **中英对照与批注菜单 + SimSun 16px 点阵字库**
    - 完整汉化 `AMITSE`、`Setup` 与 `Platform` 核心交互菜单，注入 **909 字形**（103 半角 + 806 宽字形）`SimSun 16px` 1bpp `SimpleFont` 点阵字库，经 `x99_bios_localize.py verify` 验证 **0 缺字、0 空白点阵、0 术语黑名单命中**。
-3. **双路全动态鸡血 + Socket 1 伴随驱动 + 双路 PCU CSR 同步（`A134C001` v5 + [`src/Js8d3MpAll.efi`](src/Js8d3MpAll.efi)）**
+3. **双路全动态鸡血 + Socket 1 伴随驱动 + 双路 PCU CSR 同步（`A134C001` v5.5 + [`src/Js8d3MpAll.efi`](src/Js8d3MpAll.efi)）**
    - 针对本板 `IntelSetup`（总长 **`0x17CB`**，`OverClocking Feature = 0x161E`、`Core Max OC Ratio = 0x1640`、`Core Voltage Offset = 0x1644`、`CLR Max OC Ratio = 0x167B`、`CLR Voltage Offset = 0x167F`）注入 Socket 0 主驱动 `A134C001` 与双路 Socket 1 同步驱动 **`Js8d3MpAll`**（GUID `425CA10D-E3B7-0A4F-9C3D-5E7A1B2C4D6E`，绑定 AMI `MP_SERVICES …3D08`）；
    - AP 回调同步 Socket 1 的 `MSR 0x610`、`0x1AD..0x1AF`、`0x620`、`0x194` 及 `MSR 0x150` 三路 `[-]` 负压（`5–110 mV`，SA 先以 `0x80000310` 探测）；BSP 线程分别对 `SocId = 0` 与 `SocId = 1` 同步写入 PCU CSR **`0x0A0040E8 / 0x0A0040EC`**（禁设 `bit 31` Lock），并由 `PpmInitialize` 三处补丁解除 `ExitPmAuth` 覆写与锁死。
 4. **移植同源原生 `PciBus` Resizable BAR（绑定 `大于 4G 地址解码 / Above 4G Decoding` 单开关联动）**
@@ -126,10 +126,10 @@ Jingsha-X99-8D3/
 
 | 文件 | 大小 (Bytes) | 说明 | MD5 | SHA-256 |
 |---|---:|---|---|---|
-| **`JS8D3ZH_8M.bin`** | `8,388,608` | 魔改 8MB 纯 BIOS 区（`0x800000–0xFFFFFF`，Windows `-bios` 首选） | `2b22cbaafb481ec1541917408029e60d` | `eea25c0c58dc85cc4b5c3c7ffd4c9142867de2ce5bcf655b62d83fc532fe666c` |
-| **`JS8D3ZH_DEF_8M.bin`** | `8,388,608` | 原版默认版 8MB 纯 BIOS 区（保持原厂默认设置，老显卡/无 GOP 兼容） | `7e43a956f5310693f8c2df5427cb31ab` | `9e683f6fb0a5c5bfd2a45d687fb6e2ab1be8d2ad858c4b857fb6eb4faadd3739` |
-| **`JS8D3ZH.ROM`** | `16,777,216` | 魔改 16MB 完整镜像（前 8MB IFD/ME 与原厂逐字节一致） | `95884ce646baf535f08165760b9961ad` | `675e81b0aa7e8237e14bfe76052775db54ee107c70f941ff4e7d412ed200b1db` |
-| **`JS8D3ZH_DEF.ROM`** | `16,777,216` | 原版默认版 16MB 完整镜像（前 8MB 原厂 IFD/ME，保持原厂默认设置，老显卡兼容） | `00210784d893a51d995b90b875c9b2f2` | `0b8595dc8b602f5d7eba6345ab0e61eb934acac8a4aa2fe5fad0593632e4d9a6` |
+| **`JS8D3ZH_8M.bin`** | `8,388,608` | 魔改 8MB 纯 BIOS 区（`0x800000–0xFFFFFF`，Windows `-bios` 首选） | `dc5a6e4dc709a1e9bb4fa8c9228bc539` | `2e194a7df61a5837eeeb485e5577dbc6a75279cd5715977d823501bf5e97cba4` |
+| **`JS8D3ZH_DEF_8M.bin`** | `8,388,608` | 原版默认版 8MB 纯 BIOS 区（保持原厂默认设置，老显卡/无 GOP 兼容） | `85a1f774b25475065bb56b0eb2e42774` | `713453a7aafeb9de78b3118c1ae785f7306b9c50f49140584dbfdbe0869dec51` |
+| **`JS8D3ZH.ROM`** | `16,777,216` | 魔改 16MB 完整镜像（前 8MB IFD/ME 与原厂逐字节一致） | `998197232d43bd92d27ad97b47b07cc2` | `da2df9a8ba65280c4b75a4e571e06768376db2b4ba6932fe774174c7e3792c2c` |
+| **`JS8D3ZH_DEF.ROM`** | `16,777,216` | 原版默认版 16MB 完整镜像（前 8MB 原厂 IFD/ME，保持原厂默认设置，老显卡兼容） | `a08d790eb8aa9c7f6289188bb25688d4` | `94eb0e6b17484cfe389cc29bc991be55e42e20798a3d1cc1154f95a234e910cf` |
 | [`bak/X99-8D3.rom`](bak/X99-8D3.rom) | `16,777,216` | 原厂 16MB 底包 | `dd29d32cffb7727fe6d673cacd638e4b` | `21458135c0be8a4b323fde563d9dfc6cb477dbb05c77fe9447883e2d8a943dee` |
 | [`src/A134C001.efi`](src/A134C001.efi) | `11,776` | Socket 0 主驱动（`A134C001` v5 + PCU CSR） | `c510d260c1ddf18a5b66ae6170c26e62` | `b0fa2fa2c2d7c2b28104eace9a31e0e896b78ba667d9bf087ddfc488575ff4b6` |
 | [`src/Js8d3MpAll.efi`](src/Js8d3MpAll.efi) | `8,192` | 双路 Socket 1 伴随驱动（AP MSR + BSP CSR） | `4af0ed9eea8cd328e9053787f2bd2d9d` | `c5b061deadfd6dd6d5d6704005f5069bc83320310b32ee42c996ade40f48ce59` |

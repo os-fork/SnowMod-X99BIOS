@@ -10,7 +10,7 @@ Deeply customized based on the official [JGINYUE X99M-PLUS D3 ARGB support page]
 ## ✨ What You Get After Flashing
 
 * **Player-Focused Chinese–English Reference & Annotation Menus**: Concise professional Chinese in the left pane, `[Original English Name]` pinned on the first line of the right-pane help, and practical `[本固件]` notes on key items (including NCT5532D Smart Fan, Resizable BAR, NVMe, TPM, and AMITSE hotkeys); includes a built-in `SimSun 16px` bitmap font (`900` glyphs) with 0 missing glyphs across the entire firmware.
-* **E5 v3 All-Core Turbo Unlock + Independent IA/CLR/SA Undervolting (`SnowMod v5.1`)**: No external EFI driver required — built-in `A134C001` v5.1 engine (paired with the 3-site `PpmInitialize` anti-overwrite patch) lets you directly tune Core (IA), Ring/Cache (CLR), and Uncore/System Agent (SA) negative voltage offsets (`5–110 mV`) and power limits/multipliers in BIOS, starting safely at `0 mV` by default; E5 v4 CPUs also work drop-in; this board has no stock S3 sleep module, so `ACPI Sleep State` stays disabled and S3 resume is not enabled.
+* **E5 v3 All-Core Turbo Unlock + Independent IA/CLR/SA Undervolting (`SnowMod v5.5`)**: No external EFI driver required — built-in `A134C001` v5.5 engine (paired with the 3-site `PpmInitialize` anti-overwrite patch) lets you directly tune Core (IA), Ring/Cache (CLR), and Uncore/System Agent (SA) negative voltage offsets (`5–110 mV`) and power limits/multipliers in BIOS, starting safely at `0 mV` by default; E5 v4 CPUs also work drop-in; this board has no stock S3 sleep module, so `ACPI Sleep State` stays disabled and S3 resume is not enabled.
 * **Stock Native ReBAR Out of the Box (No Tool Needed)**: Retains the stock native `PciBus` ReBAR engine (byte-identical to `X99M-PLUS D3 V5.1`, reading `Setup[0x47]` / `Setup[0x48]`), with `Above 4G Decoding` and `Re-Size BAR Support` enabled and `CSM` disabled by default on the Sweet-Spot build — works immediately after clearing CMOS, with **no need to run `ReBarState.exe`**.
 * **Hidden Menus Unlocked + Out-of-the-Box Stability Tuning**: Unlocks `超频设置` (`OverClocking Feature`), `页面策略` (`Page Policy`), `内存训练` (`Memory Training`), `XE 倍频限制` (`XE Ratio Limit`), and `CPU C 状态控制` (`CPU C State`), and tunes C-State (C2 Package limit, C6 disabled) and PCH DMI ASPM / PCIe RP1~8 L1 Substates disabled.
 * **Win10/11 Anti-BSOD Microcode Toggle Included**: Includes a Microsoft-signed microcode bypass script, fully compatible with Win10/11.
@@ -41,7 +41,7 @@ Deeply customized based on the official [JGINYUE X99M-PLUS D3 ARGB support page]
 ### Step 2: Clear CMOS & Tune Undervolting as Needed
 
 1. After rebooting from the flash, **clear CMOS once** (or enter BIOS, press **`F3`** to Load Optimized Defaults, then **`F4`** to Save & Exit).
-2. At default settings, all voltage offsets start safely at **`0 mV`**. Enter **`Intel 平台设置 → 超频设置`** (`IntelRCSetup` → `OverClocking Feature`) and tune as needed:
+2. Sweet-spot builds default to **`Core -30 mV` / `CLR -20 mV` / `SA 0 mV`, `PL1 Tau = 56s`, `1.2x/1.4x TDP`, `C0/C1`** (`*_DEF` keeps `0 mV` stock). Enter **`Intel 平台设置 → 超频设置`** (`IntelRCSetup` → `OverClocking Feature`) and tune as needed:
 
 | Menu Path (`Intel 平台设置 → 超频设置`) | Recommended Starter Value | Plain-English Effect |
 |---|---|---|
@@ -54,10 +54,10 @@ Deeply customized based on the official [JGINYUE X99M-PLUS D3 ARGB support page]
 | `CPU C 状态控制 → 封装 C 状态限制 / C6 报告` (`CPU C State Control → Package C State limit / C6 report`) | `C2 状态` / `禁用` (`C2` / `Disabled`, already default) | Prevents voltage-droop freezes during sudden light/heavy load transitions under heavy undervolt |
 
 > [!WARNING]
-> **Must-Check Before Tuning Voltage: `偏移符号` (`Offset Prefix`) MUST be set to `[-]` (minus sign, pre-configured by default)!** Never change it to `[+]` (the engine safely ignores positive offsets); the valid `A134C001` v5.1 undervolt range is `5–110 mV` (`5 mV` steps).
+> **Must-Check Before Tuning Voltage: `偏移符号` (`Offset Prefix`) MUST be set to `[-]` (minus sign, pre-configured by default)!** Never change it to `[+]` (the engine safely ignores positive offsets); the valid `A134C001` v5.5 undervolt range is `5–110 mV` (`5 mV` steps).
 
 > [!CAUTION]
-> **⚡ v5.1 VRM & Power Delivery Safety Warning (Mandatory Read)**: `v5.1` keeps `PL1 / PL2` at **`Auto`** by default (**CPU factory fused TDP** `1.0x / 1.2x`) with **`PL1 Time Window (Tau)` defaulting to `1 s`**. **If you want higher clocks during single FPU / AVX2 stress tests, you must manually raise both the power limits (PL1 / PL2 wattage) and the duration window (`PL1 Tau`, e.g., `56 s`) in BIOS**, which significantly raises clocks, power draw, and heat. **On X99 motherboards with weak VRM cooling, no direct airflow, or aging MOSFETs, NEVER blindly extend PL1 Tau or disable SVID for prolonged stress tests — doing so risks burning out the VRM!** Air-cooled or older/budget boards should keep the default `1 s` window and `SVID = Enabled` (or manually cap PL1/PL2 lower).
+> **⚡ v5.5 VRM & Power Delivery Safety Warning (Mandatory Read)**: `v5.5` **sweet-spot builds** default to `PL1 Ovrd = Enabled`, `PL1 / PL2 = Auto` (**`1.2x / 1.4x`** factory fused TDP), `PL1 Time Window (Tau) = 56 s`, `Core -30 mV` / `CLR -20 mV` / `SA 0 mV`, and `C0/C1`; **`*_DEF` companion builds stay at stock conservative defaults** (`0 mV`, `1.0x / 1.2x TDP`, `Tau = 1 s`). **On X99 motherboards with weak VRM cooling, no direct airflow, or aging MOSFETs, lower `PL1 Tau` to `1 s` / disable `PL1 Ovrd` (or flash `_DEF`), and NEVER blindly raise wattage or disable SVID for prolonged stress tests!**
 
 ### Step 3: Optional Win10/11 Microcode Safe Bypass & Verify
 
@@ -96,12 +96,12 @@ Deeply customized based on the official JGINYUE `X99M-PLUS D3 ARGB` package (`JG
    * The first 8MB (`0x00000000–0x007FFFFF`, IFD + Intel ME `9.1.30.1008`) of both `JYMPD3AZH.ROM` and `JYMPD3AZH_DEF.ROM` is byte-for-byte identical to [`bak/X9MP2016_D3A.bin`](bak/X9MP2016_D3A.bin);
    * `FV[1]` (`FV_MAIN`) uses strict **zero-shift in-place `PAD (0xF0)` packing**, preserving every outer `0x13 DXE_DEPEX`; replaces stock `Logo (7BB28B99)` in-place with an exact-size `PAD` and injects `SnowModGopLogoDxe` (`5A90D302`) high-resolution GOP boot splash;
    * `AMITSE.efi` hardcoded top/bottom banners updated to `SnowMod-X99BIOS` (preserving `%04x` / `%x.%02x.%04x` and recalculating PE CheckSum);
-   * `SnowModBrandDxe` (`5A90D301`, `4,096 B`) updates Type 0 (`SnowMod-JYMPD3A-v5.1` / `12/20/2026`), Type 1, Type 2 Version (`V5.31 / SnowMod-v5.1`), and the first Type 11 OEM string at `ReadyToBoot`, **fully preserving stock Type 2 motherboard manufacturer and model (`JGINYUE / X99M PLUS D3/ARGB`)**.
+   * `SnowModBrandDxe` (`5A90D301`, `4,096 B`) updates Type 0 (`SnowMod-JYMPD3A-v5.5` / `12/20/2026`), Type 1, Type 2 Version (`V5.31 / SnowMod-v5.1`), and the first Type 11 OEM string at `ReadyToBoot`, **fully preserving stock Type 2 motherboard manufacturer and model (`JGINYUE / X99M PLUS D3/ARGB`)**.
 2. **Chinese–English Reference & Annotation UI + SimSun 16px Bitmap Font**
    * Fully localized `AMITSE`, `Setup`, and `Platform` while keeping `x-UEFI-AMI` language packages byte-for-byte intact; right-pane help retains `[Original English Name]` plus `[本固件]` effective behavior notes and `[Above 4G Decoding]` anti-garble warning;
    * Built a **900-glyph** (`103` narrow + `797` wide) `SimSun 16px` 1bpp `SimpleFont` bitmap font, verified via `x99_bios_localize.py verify` with **0 missing glyphs, 0 blank glyphs, 0 glossary blacklist hits, and 100% format-specifier parity**.
-3. **`A134C001` v5.1 + 3-Site `PpmInitialize` Patch (No S3 on This Board)**
-   * Injected `A134C001` v5.1 (`Sm17CBA134D`) tailored to `IntelSetup` (`0x17CB` bytes: `OverClocking Feature = 0x161E`, `PL1/PL2 = 0x13B5/0x13BC`, `PL1 Tau = 0x13B8`, `Core Max OC Ratio = 0x1640`, `Core Voltage Offset/Prefix = 0x1644/0x1646`, `CLR Max OC Ratio = 0x167B`, `CLR Voltage Offset/Prefix = 0x167F/0x1681`, `Uncore (SA) = 0x1684/0x1686`, `SVID = 0x168D/0x168E`, `CLR Min Ratio = 0x17A7`), supporting dynamic turbo unlock, Auto fused TDP + PCU CSR `0x0A0040E8/EC` sync, and independent IA / CLR / SA `[-]` undervolting (`5–110 mV`);
+3. **`A134C001` v5.5 + 3-Site `PpmInitialize` Patch (No S3 on This Board)**
+   * Injected `A134C001` v5.5 (`Sm17CBA134D`) tailored to `IntelSetup` (`0x17CB` bytes: `OverClocking Feature = 0x161E`, `PL1/PL2 = 0x13B5/0x13BC`, `PL1 Tau = 0x13B8`, `Core Max OC Ratio = 0x1640`, `Core Voltage Offset/Prefix = 0x1644/0x1646`, `CLR Max OC Ratio = 0x167B`, `CLR Voltage Offset/Prefix = 0x167F/0x1681`, `Uncore (SA) = 0x1684/0x1686`, `SVID = 0x168D/0x168E`, `CLR Min Ratio = 0x17A7`), supporting dynamic turbo unlock, Auto fused TDP + PCU CSR `0x0A0040E8/EC` sync, and independent IA / CLR / SA `[-]` undervolting (`5–110 mV`);
    * Applied the 3-site anti-overwrite patch to `PpmInitialize (3FFCAE95)` (`15,040 B`) with recalculated PE `CheckSum`;
    * This board has no stock S3 sleep module; `ACPI Sleep State` remains at the stock `Disabled` setting (`0x002A=0`) and S3 resume is not enabled.
 4. **Hidden OC Menu Unlock**
@@ -137,10 +137,10 @@ Jingyue-X99M-PLUS-D3-ARGB/
 
 | File | Size (Bytes) | Description | MD5 | SHA-256 |
 |---|---:|---|---|---|
-| **`JYMPD3AZH_8M.bin`** | `8,388,608` | Modded 8MB BIOS-only region (`0x800000–0xFFFFFF`, preferred for Windows `-bios`) | `7258d1f230ec6ae9d9cef870c3f16f2d` | `735d7bf773fdf7c6d4319b21adfcc1c37e3d2b4b0df3aa30f9d2095dd4553f76` |
-| **`JYMPD3AZH_DEF_8M.bin`** | `8,388,608` | Stock-defaults 8MB BIOS-only region (retains stock defaults for legacy/non-GOP GPUs) | `cc25c9bc378aacb1fc81eaf0636d1ed8` | `8d5a1e6e20a47fcfe2c9293ecd0ffd5bd9ec0e7d6c7c967e15e4ff2390ca2b8a` |
-| **`JYMPD3AZH.ROM`** | `16,777,216` | Modded 16MB full image (first 8MB IFD/ME byte-identical to stock) | `849da5ac9d0abb8cf6704b13eab7e2d3` | `6d1ac6724b86ae94136072ce108ff17b61427c4a384931d5e6685281bfa11bdd` |
-| **`JYMPD3AZH_DEF.ROM`** | `16,777,216` | Stock-defaults 16MB full image (first 8MB stock IFD/ME, stock defaults for legacy GPUs) | `fc8df9ad53120e5c13c0f9786230c403` | `3ffb934b1ae614070bfd780fcb27bed510b942d38cac9da412f40bed34cd4cfb` |
+| **`JYMPD3AZH_8M.bin`** | `8,388,608` | Modded 8MB BIOS-only region (`0x800000–0xFFFFFF`, preferred for Windows `-bios`) | `6de28c11e33c9313ca940808a81c8d48` | `044c88d7bd26382b34ecb5721b375c8a62c126b613c537bab524d4abc83b25e0` |
+| **`JYMPD3AZH_DEF_8M.bin`** | `8,388,608` | Stock-defaults 8MB BIOS-only region (retains stock defaults for legacy/non-GOP GPUs) | `d158e6ebe03b1c6967d11906371d7935` | `ed6d2a7863a1869f4a4aaca3326517ebb559d950dcc5dda1090b53fcc69acb1c` |
+| **`JYMPD3AZH.ROM`** | `16,777,216` | Modded 16MB full image (first 8MB IFD/ME byte-identical to stock) | `b02507be67681f1448c7ef20030e7bff` | `5a57d53b6bb4b14782db02dcf1b9ecc7fbad55331fdb173662ad888a6b65f60a` |
+| **`JYMPD3AZH_DEF.ROM`** | `16,777,216` | Stock-defaults 16MB full image (first 8MB stock IFD/ME, stock defaults for legacy GPUs) | `225d2e787ad37c90560bee0b8d68745f` | `bea1e1e960b838ee458bea165c58cd18e64dba0bc114b99941a049b1dc7c6537` |
 | [`bak/X9MP2016_D3A.bin`](bak/X9MP2016_D3A.bin) | `16,777,216` | Stock 16MB base image (`X9MP2016`, 2024-03-22) | `e1b9d40030427cedcaf7728ea2b321b6` | `e4e5b051bcad6ca6a7427c161795be1ee8383395a71e45618271ce8b4c964f21` |
 
 </details>

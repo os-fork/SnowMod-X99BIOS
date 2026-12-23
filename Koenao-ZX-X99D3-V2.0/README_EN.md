@@ -10,7 +10,7 @@ Deeply customized from the KOENAO `ZX-X99D3 V2.0` stock 16 MB public image [`bak
 
 ## ✨ What Do You Get After Flashing?
 
-- ⚡ **E5 v3 All-Core Turbo Unlock + 3-Rail Independent Undervolting (v5)**: Built-in `A134C001` v5 turbo engine with the 3-site `PpmInitialize` anti-overwrite patch, supporting independent **Core (IA) / Ring-Cache (CLR) / System Agent (SA)** `[-]` negative offsets (`5–110 mV`), and syncing IFR PL1/PL2 and PCU CSR power limits; also preserves E5 v4 `0x0406F1 rev 0x0B000036` microcode.
+- ⚡ **E5 v3 All-Core Turbo Unlock + 3-Rail Independent Undervolting (v5)**: Built-in `A134C001` v5.5 turbo engine with the 3-site `PpmInitialize` anti-overwrite patch, supporting independent **Core (IA) / Ring-Cache (CLR) / System Agent (SA)** `[-]` negative offsets (`5–110 mV`), and syncing IFR PL1/PL2 and PCU CSR power limits; also preserves E5 v4 `0x0406F1 rev 0x0B000036` microcode.
 - 🌐 **Enthusiast-Focused Chinese–English Reference & Annotation Menus**: Concise professional Chinese in the left pane, `[Original English Name]` pinned at the top of the right-hand help pane, and `[本固件]` practical firmware notes on key items; built-in `912`-glyph `SimSun 16px` bitmap font from scratch with 0 missing glyphs and 0 blacklisted terminology hits, plus custom SnowMod branding and a `568×151 4bpp` graphic boot logo.
 - 🚀 **Stock Native ReBAR Out of the Box**: Retains the stock native `PciBus` ReBAR engine (`Setup[0x36]` / `Setup[0x37]`) and enables it by default, taking effect automatically after clearing CMOS—**no need to run `ReBarState.exe`**.
 - 🔓 **Hidden Overclocking & Memory Menus Unlocked**: Removes hide restrictions on `超频设置` (`0x03F0`), `页面策略` (`0x007D`), `内存训练` (`0x007E`), and `XE 倍频限制` (`0x0381`), and adds the **`内存时序与电压手动调节` (`0x0081` / `Memory Timings & Voltage Override`)** entry inside `内存设置` (`Memory Configuration`) with synchronized `$SPF` offsets.
@@ -38,7 +38,7 @@ Deeply customized from the KOENAO `ZX-X99D3 V2.0` stock 16 MB public image [`bak
 
 ### Step 2: Clear CMOS & Beginner Undervolting Guide
 1. After flashing and rebooting, **power off and clear CMOS** (or enter BIOS, press **`F3`** to load optimized defaults + **`F4`** to save and reboot).
-2. Default undervolts start safely at `0 mV`; to undervolt for lower temps, open **`Intel 平台设置 → 超频设置`** (`Intel Platform Setup → OverClocking Feature`):
+2. Sweet-spot builds default to `Core -30 mV` / `CLR -20 mV` / `SA 0 mV`, `PL1 Tau = 56s`, `1.2x/1.4x TDP`, `C0/C1` (`*_DEF` keeps `0 mV`); to undervolt for lower temps, open **`Intel 平台设置 → 超频设置`** (`Intel Platform Setup → OverClocking Feature`):
 
 | Setting (`Intel 平台设置 → 超频设置`) | Recommended Value (Beginner) | Plain-English Description |
 |---|---|---|
@@ -52,7 +52,7 @@ Deeply customized from the KOENAO `ZX-X99D3 V2.0` stock 16 MB public image [`bak
 > **When adjusting voltage offsets, `偏移符号` (`Offset Prefix`) MUST be `[-]` (negative)!** Entering `[+]` will not take effect.
 
 > [!CAUTION]
-> **⚡ v5.1 VRM & Power Delivery Safety Warning (Mandatory Read)**: `v5.1` keeps `PL1 / PL2` at **`Auto`** by default (**CPU factory fused TDP** `1.0x / 1.2x`) with **`PL1 Time Window (Tau)` defaulting to `1 s`**. **If you want higher clocks during single FPU / AVX2 stress tests, you must manually raise both the power limits (PL1 / PL2 wattage) and the duration window (`PL1 Tau`, e.g., `56 s`) in BIOS**, which significantly raises clocks, power draw, and heat. **On X99 motherboards with weak VRM cooling, no direct airflow, or aging MOSFETs, NEVER blindly extend PL1 Tau or disable SVID for prolonged stress tests — doing so risks burning out the VRM!** Air-cooled or older/budget boards should keep the default `1 s` window and `SVID = Enabled` (or manually cap PL1/PL2 lower).
+> **⚡ v5.5 VRM & Power Delivery Safety Warning (Mandatory Read)**: `v5.5` **sweet-spot builds** default to `PL1 Ovrd = Enabled`, `PL1 / PL2 = Auto` (**`1.2x / 1.4x`** factory fused TDP), `PL1 Time Window (Tau) = 56 s`, `Core -30 mV` / `CLR -20 mV` / `SA 0 mV`, and `C0/C1`; **`*_DEF` companion builds stay at stock conservative defaults** (`0 mV`, `1.0x / 1.2x TDP`, `Tau = 1 s`). **On X99 motherboards with weak VRM cooling, no direct airflow, or aging MOSFETs, lower `PL1 Tau` to `1 s` / disable `PL1 Ovrd` (or flash `_DEF`), and NEVER blindly raise wattage or disable SVID for prolonged stress tests!**
 
 ### Step 3: Optional Win10/11 Microcode Safe Bypass
 - Check **CPU-Z / HWiNFO** first to see if all-core turbo is already active: **if it is already active, do NOT run this toggle** (enabling the bypass can add ~`11–12 ns` RAM latency). Only if turbo fails to activate, right-click [`WIN10_11_MCUPDATE_TOGGLE.bat`](WIN10_11_MCUPDATE_TOGGLE.bat) → **Run as administrator**, press **`Y`**, and reboot (run again and press **`R`** anytime to restore losslessly; **NEVER delete `System32\mcupdate_GenuineIntel.dll` manually**, or Win10/11 will enter an automatic repair BSOD loop). E5 v4 or Linux / ESXi users can skip this step.
@@ -67,8 +67,8 @@ Deeply customized from the KOENAO `ZX-X99D3 V2.0` stock 16 MB public image [`bak
 1. **Stock Hardware Base & SnowMod 3-Layer Branding**
    - The first 8 MB IFD/ME (`0x000000..0x7FFFFF`) is byte-for-byte identical to stock [`bak/JX9D3205.bin`](bak/JX9D3205.bin); completely preserves `NCT6796DPeiInit`, `GenericSio`, `SioDxeInit`, onboard LAN/audio drivers, and static SMBIOS (`DAF4BF89`).
    - `AMITSE.efi` (`B1DA0ADF`) header/footer bars in PE and `.rsrc` updated to `SnowMod-X99BIOS` (PE CheckSum recalculated); boot Logo (`7BB28B99`) re-rendered to match the stock `568×151 4bpp` pure-black-background grayscale BMP; injected `SnowModBrandDxe` (`5A90D301`, `SnowMod-ZXD3V2-V10`) to update SMBIOS Type 0/1/2 Str 3/11 (preserving Type 2 Str 1/2).
-2. **`A134C001` v5 + 3-Site `PpmInitialize` Anti-Overwrite**
-   - Injected `A134C001` v5 (`VariableWrite AND CpuCsrAccess` DEPEX) targeting this board's `IntelSetup` (total length `0x17CA`: `OverClocking Feature=0x161E`, `Core Max OC=0x1640`, `Core Offset/Prefix=0x1644/0x1646`, `CLR Max OC=0x167B`, `CLR Offset/Prefix=0x167F/0x1681`, `CLR Min=0x17A6`, `SA Offset/Prefix=0x1684/0x1686`, `PL1=0x13B5/0x13B7`, `PL2=0x13BB/0x13BC`).
+2. **`A134C001` v5.5 + 3-Site `PpmInitialize` Anti-Overwrite**
+   - Injected `A134C001` v5.5 (`VariableWrite AND CpuCsrAccess` DEPEX) targeting this board's `IntelSetup` (total length `0x17CA`: `OverClocking Feature=0x161E`, `Core Max OC=0x1640`, `Core Offset/Prefix=0x1644/0x1646`, `CLR Max OC=0x167B`, `CLR Offset/Prefix=0x167F/0x1681`, `CLR Min=0x17A6`, `SA Offset/Prefix=0x1684/0x1686`, `PL1=0x13B5/0x13B7`, `PL2=0x13BB/0x13BC`).
    - `PpmInitialize` (`3FFCAE95`) precisely matched and patched at 3 sites against `1.0x/1.2x` power-limit overwrites and `ExitPmAuth` `0x0A0040EC[31]` locking.
 3. **Native ReBAR + IFR Unlocks & `$SPF` Offset Shifting + 4-Store Defaults**
    - Stock `PciBus` (`3C1DE39F`) already includes native ReBAR (ExtCap `0x15 @ 0xD6C2`, reading `Setup[0x36]/[0x37]`) and is left untouched.
@@ -100,10 +100,10 @@ Koenao-ZX-X99D3-V2.0/
 
 | File | Size (Bytes) | Description | MD5 | SHA-256 |
 |---|---:|---|---|---|
-| **`ZXD3V2ZH.ROM`** | `16,777,216` | Sweet-Spot 16MB full image | `fd7482ad8e8cc949423b0d3c405a4cc9` | `db8598cbaffabb6f6adcf95826367f2d09c5f2ecc01ff5cb4c582f384f0bee67` |
-| **`ZXD3V2ZH_8M.bin`** | `8,388,608` | Sweet-Spot 8MB BIOS-only Region | `db72cc077eaf5cadae64da403102629c` | `aa1ad60add32dfd89ca0bb64205e19241495620169247456687e1bdeb5fb4913` |
-| **`ZXD3V2ZH_DEF.ROM`** | `16,777,216` | Stock-defaults 16MB full image (legacy GPU compatible) | `514d3f7db3a65a59b9dc1310aa82aa24` | `f410204117d5edb1f2c2b1f82d86c1709b2a57f25a86a48930bdb95135ee2124` |
-| **`ZXD3V2ZH_DEF_8M.bin`** | `8,388,608` | Stock-defaults 8MB BIOS-only region (legacy GPU compatible) | `b1881bde8cf92063789f5ce6cbcbc487` | `6a68c117378228f69867d2b2cbcf0cbd2137e37504bbcaa45140dca70a959c6f` |
+| **`ZXD3V2ZH.ROM`** | `16,777,216` | Sweet-Spot 16MB full image | `6a2bac341321d40e9ce47957adb64013` | `2d6e8bc2559a5f0876ee5cc5f7582e42333c9b5785cd92d90be317c91a25d0dd` |
+| **`ZXD3V2ZH_8M.bin`** | `8,388,608` | Sweet-Spot 8MB BIOS-only Region | `55e152556af45647df9d36080ebb6836` | `9ec9eaaede83a05024aee525c61fd9e990baf6e8e6a71c59d085d133dbdc0e03` |
+| **`ZXD3V2ZH_DEF.ROM`** | `16,777,216` | Stock-defaults 16MB full image (legacy GPU compatible) | `ed8a0b35bcfc864b1ff3c443943cba56` | `4ef29a95089a7e725a310d9ca28f990fd0e0823df711e1c8340030d65e1a0ab4` |
+| **`ZXD3V2ZH_DEF_8M.bin`** | `8,388,608` | Stock-defaults 8MB BIOS-only region (legacy GPU compatible) | `2573a7934e8bc5157d917f295861b8d8` | `8c1c9603a05d407677b95dc0bde56d2afd97acc5d2d6f884f02e0bf7fc98f030` |
 | [`bak/JX9D3205.bin`](bak/JX9D3205.bin) | `16,777,216` | Stock 16MB public base image (`JX9D3205`) | `efbd3cdd51324baf3659ffd4da4c3d91` | `7978d1d778d4dc53a414bab68598b0c024d394ce933f3edaf6e1b81355bcaab5` |
 
 </details>

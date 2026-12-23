@@ -1,4 +1,4 @@
-# MACHINIST X99-MR9D PLUS V2.1 (ALC897) — SnowMod-X99BIOS Modded Bilingual BIOS (`SnowMod-MR9DP21-v5.4`)
+# MACHINIST X99-MR9D PLUS V2.1 (ALC897) — SnowMod-X99BIOS Modded Bilingual BIOS (`SnowMod-MR9DP21-v5.5`)
 
 > **Related Docs**: [中文说明](README.md)
 
@@ -19,9 +19,9 @@
 - **Archived Stock**: `bak/X9D48002.bin` (16 MB)
 
 ## Key Features
-- Precisely removes `0x306F2:0x3D` microcode and keeps `0x306F1:0x80000013`, `0x406F0:0x14`, `0x406F1:0xB000038`; injects `A134C001` v5.1 fully dynamic all-core turbo + three-way negative voltage offsets (default offset `0 mV`, prefix `[-]`) + 3-site `PpmInitialize` anti-override patch
+- Precisely removes `0x306F2:0x3D` microcode and keeps `0x306F1:0x80000013`, `0x406F0:0x14`, `0x406F1:0xB000038`; injects `A134C001` v5.5 fully dynamic all-core turbo + three-way negative voltage offsets (sweet-spot defaults `Core -30 mV` / `CLR -20 mV` / `SA 0 mV`, `PL1 Tau = 56s`, `1.2x/1.4x TDP`, `C0/C1`) + 3-site `PpmInitialize` anti-override patch
 - Unlocks hidden `Platform` menus (`OverClocking Feature` / `Memory Timings`, etc.)
-- Sweetspot 4-store default sync (`Above 4G` / `ReBAR` enabled, `CSM` disabled, S3 enabled, C2 package limit, MemTest disabled, `Core/CLR/SA Offset Prefix = [-]`); stock-defaults `*_DEF` companion provided (legacy non-GOP GPU compatible)
+- Sweetspot 4-store default sync (`Above 4G` / `ReBAR` enabled, `CSM` disabled, S3 enabled, C0/C1 package limit, MemTest disabled, `Core/CLR/SA Offset Prefix = [-]`); stock-defaults `*_DEF` companion provided (legacy non-GOP GPU compatible)
 - Transplanted `F8D-V2.0` native `PciBus` ReBAR (bound to `Above 4G` offset `0x48`), effective right after clearing CMOS with **no need to run `ReBarState.exe`**
 - Bilingual Chinese localization with `SimSun 16px` bitmap font (`0` missing glyphs) + `SnowModBrandDxe` branding + `WIN10_11_MCUPDATE_TOGGLE.bat` microcode bypass script
 
@@ -29,9 +29,9 @@
 
 | File | Description | Size (Bytes) | MD5 | SHA-256 |
 |---|---|---:|---|---|
-| `MR9DPZH.ROM` | Sweetspot 16MB full image (programmer) | `16,777,216` | `11C46FF802DD1ECC8254F5443DB81A22` | `E01BA3134D39372B035FE3C18D95754308750CC7144712AE33075201C74BE166` |
-| `MR9DPZH_8M.bin` | Sweetspot 8MB BIOS region (Windows/DOS) | `8,388,608` | `D240B4E7058110C4222D069E59AAC3CC` | `41325323DFC3BC6D707402A362DD248444BB6DB57E199813E2C9FC9F2CE10EDA` |
-| `MR9DPZH_DEF.ROM` | Stock-defaults companion 16MB (legacy GPU) | `16,777,216` | `22285549742353E17CDEE7FB38716BF9` | `63021C687E4C6A38C1532BAB83B6ADEDEECC4E681E550D0AB1F65DAF750ECFDF` |
-| `MR9DPZH_DEF_8M.bin` | Stock-defaults companion 8MB (legacy GPU) | `8,388,608` | `CEFC511B7522B8851974FD948313C673` | `F49EB204EC0F9EB93C7B174BF682F33C307A8EEB9BD513628F3BF2509CA856A0` |
+| `MR9DPZH.ROM` | Sweetspot 16MB full image (programmer) | `16,777,216` | `E757A6F3725A9FA0BF2FA6E01FE3C872` | `2B1FDF46A8A57CBA1E4C799F456B741FD8FB0410D5798D8A0CA1B167A1BEB35B` |
+| `MR9DPZH_8M.bin` | Sweetspot 8MB BIOS region (Windows/DOS) | `8,388,608` | `C91317FAE2BFB8C48E33A91118B75B8A` | `6C3E0E31282D99C55D0D6A0F4D1DB8B15CE37D65A81C3D6ADCF048A758148CAD` |
+| `MR9DPZH_DEF.ROM` | Stock-defaults companion 16MB (legacy GPU) | `16,777,216` | `9688A2F55456E009D2CB9717D7C3F6A3` | `727CD05CFCB41DF9C1B11328C123D07B50EF2228D2922214D6E5B5209C3FD085` |
+| `MR9DPZH_DEF_8M.bin` | Stock-defaults companion 8MB (legacy GPU) | `8,388,608` | `8884EA13F3C6BC010FF1B42AD30F6F14` | `CC019F2166BD2FFE095435184703ADCC5A059BF3F1464FB9AAFAC8340DCBDB07` |
 
 > **Garbled-text warning**: When using `*_DEF` or booting with `CSM` enabled, before enabling `Above 4G Decoding` you must first set `Video OpROM` to `UEFI`, reboot, and disable `CSM Support`; otherwise the Chinese BIOS UI will show garbled characters.

@@ -1,9 +1,9 @@
-# JGINYUE X99M GAMING D4/ARGB V3.1 — SnowMod-X99BIOS Modded Bilingual BIOS (`SnowMod-MGD4A-v5.4`)
+# JGINYUE X99M GAMING D4/ARGB V3.1 — SnowMod-X99BIOS Modded Bilingual BIOS (`SnowMod-MGD4A-v5.5`)
 
 > **Quick Entry**: [📦 Download One-Click Flash Kit](https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99M-GAMING-D4-ARGB/Jingyue-X99M-GAMING-D4-ARGB-flash-kit.zip) ｜ [中文说明](README.md)
 
 > [!WARNING]
-> **✅ Community-tested**: GitHub user [abbahhawwass](https://github.com/snow930/SnowMod-X99BIOS/discussions/69) check-in (`E5-2690 v3` + 2×8GB DDR4-2400 (DIMM_B1 / D1) + Intel Arc A770, Windows 11 26200 UEFI, Sweet-Spot Default / `_DEF` Stock Defaults): booted normally, full-load all-core 3.5 GHz (% Processor Performance 134.6%), GPU-Z Resizable BAR enabled; post-flash side effects: abnormal RAPL power readings (PKG 1.5W / DRAM 7.7W) and PawnIO MSR read `0xC0000096`. Passed all static verification checks (`x99_rom_inspect verify`, `x99_bios_localize verify`, `audit-ffs`, `UEFIExtract` 0 warnings). Back up your stock BIOS before flashing.
+> **✅ Community-tested**: GitHub user [abbahhawwass](https://github.com/snow930/SnowMod-X99BIOS/discussions/69) check-in (`E5-2690 v3` + 2×8GB DDR4-2400 (DIMM_B1 / D1) + Intel Arc A770, Windows 11 26200 UEFI, Sweet-Spot Default / `_DEF` Stock Defaults): booted normally, full-load all-core 3.5 GHz (% Processor Performance 134.6%), GPU-Z Resizable BAR enabled; post-flash side effects: abnormal RAPL power readings (PKG 1.5W / DRAM 7.7W) and PawnIO MSR read `0xC0000096`. Also thanks to QQ community tester **精粤X99 GAMING D4/ARGB E5 1650V3** for assisting with real-hardware **`E5-1650 v3` unlocked multiplier overclocking** testing! Passed all static verification checks (`x99_rom_inspect verify`, `x99_bios_localize verify`, `audit-ffs`, `UEFIExtract` 0 warnings). Back up your stock BIOS before flashing.
 
 ## Stock Baseline
 - **Model**: JGINYUE X99M GAMING D4/ARGB V3.1
@@ -18,7 +18,7 @@
 
 | File | Description | Size (Bytes) | MD5 | SHA-256 |
 |---|---|---:|---|---|
-| `MGD4AZH.ROM` | Sweetspot 16MB full image (programmer) | `16,777,216` | `442A3FBB7D18E70425DE18266D576B65` | `22DCBD3EF3743CA9B42AEA307C7B8A01E33629B9DCEFE082E12F4F1B72FFF726` |
-| `MGD4AZH_8M.bin` | Sweetspot 8MB BIOS region (Windows/DOS) | `8,388,608` | `B77C9B7721D48E517C9237187CA7B8DB` | `36F0920D635F8D59BE899A0917D39477B4C46AFB6A4644DAEC5C37BBA066211D` |
-| `MGD4AZH_DEF.ROM` | Stock-defaults companion 16MB (legacy GPU) | `16,777,216` | `CC0FC79DA89B6F7CDD74746EFAF9044E` | `5DF92C3CA0F4C9ECF98B212D61E482095EF0BB04604EAC72142210589E0DC2DC` |
-| `MGD4AZH_DEF_8M.bin` | Stock-defaults companion 8MB (legacy GPU) | `8,388,608` | `12734FDE224D0C9F680E8E68719B6DDB` | `AE869228F8BA64126F22AAFE32CCF915C0F031A89E5064628D23C8EFB5E7D80A` |
+| `MGD4AZH.ROM` | Sweetspot 16MB full image (programmer) | `16,777,216` | `55FF6F35B1D206FFFB76795CAFB37413` | `C6738F3E16E3CC8956DC15715D52D8C99A686D09683F0BB257129A83260800F8` |
+| `MGD4AZH_8M.bin` | Sweetspot 8MB BIOS region (Windows/DOS) | `8,388,608` | `83C273DF311F9D670C553F0668A2A2EE` | `992B8B7FC2C1AEEA284690AD7F6EA023416FEBE07188C36751D7B283AD3E575E` |
+| `MGD4AZH_DEF.ROM` | Stock-defaults companion 16MB (legacy GPU) | `16,777,216` | `3955F15DAC2564FA4B93A2F5690616F9` | `8E81BD3A82FA8B0368D3AFE697C45A808C923466869DBBFF22E99D330E2B4249` |
+| `MGD4AZH_DEF_8M.bin` | Stock-defaults companion 8MB (legacy GPU) | `8,388,608` | `A73A0A4BA19D6DD5AF601174C204C338` | `5D7AA8608C0BD295A42BB8A5298B67BEA363EDF7F4591C522F37105C8D3C42DE` |

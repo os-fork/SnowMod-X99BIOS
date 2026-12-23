@@ -10,9 +10,9 @@
 ## ✨ 刷完能带来什么？
 
 - **专为玩家重构的中英对照与批注菜单**：左栏精简专业中文，右栏首行置顶 `[Original English Name]` 英文原名对照，关键项补充 `[本固件]` 实效批注；嵌入同源 `SimSun 16px` 点阵字库（`917` 字形），全固件 0 缺字、无空白点阵。
-- **双路全动态 E5 v3 鸡血 + IA/CLR/SA 三路负压 & 功耗墙解耦**：内置 `A134C001` v5 主引擎与 `Dd41MpAll` 双路同步驱动，支持核心（IA）、环形总线（CLR）与系统代理（SA）三路 `5–110 mV` 独立负压，并解耦 `PpmInitialize` 覆写使 PL1/PL2（默认兜底 `205W/230W`，上限 `300W/350W`）可按菜单生效；插 E5 v4 自动跳过倍频解锁并保留调压。
+- **双路全动态 E5 v3 鸡血 + IA/CLR/SA 三路负压 & 功耗墙解耦**：内置 `A134C001` v5.5 主引擎与 `Dd41MpAll` 双路同步驱动，支持核心（IA）、环形总线（CLR）与系统代理（SA）三路 `5–110 mV` 独立负压，并解耦 `PpmInitialize` 覆写使 PL1/PL2（默认兜底 `205W/230W`，上限 `300W/350W`）可按菜单生效；插 E5 v4 自动跳过倍频解锁并保留调压。
 - **单开关原生 Resizable BAR**：移植同源 `X99-DD31` 原生 `PciBus` ReBAR 引擎并绑定至 `Above 4G Decoding`（菜单内无单独 ReBAR 项属正常设计），开箱默认开启并关闭 `CSM`，无需运行 `ReBarState.exe`。
-- **开箱即用稳定性调优**：默认开启超频总开关、默认负压 `0 mV` 零风险起步，封装 C 状态默认设为 `C2` 并关闭 `C3/C6`、关闭 ASPM/L1/MemTest 并解锁隐藏超频与内存菜单；另附原版默认版镜像兼容无 GOP 老显卡。
+- **开箱即用稳定性调优**：甜点版默认 `Core -30 mV` / `CLR -20 mV` / `SA 0 mV`、`PL1 Tau = 56s`、`1.2x/1.4x TDP`、`C0/C1`（`_DEF` 保持 `0 mV` 原厂默认）。，封装 C 状态默认设为 `C2` 并关闭 `C3/C6`、关闭 ASPM/L1/MemTest 并解锁隐藏超频与内存菜单；另附原版默认版镜像兼容无 GOP 老显卡。
 - **Win10/11 微码安全旁路**：配套 `WIN10_11_MCUPDATE_TOGGLE.bat`，采用微软原厂 WHQL 签名文件占位替代，避免直接删文件引发的开机修复循环。
 
 ---
@@ -40,7 +40,7 @@
 ### 第 2 步：清 CMOS & 按需调降压
 
 1. 刷写完成后关机断电清一次 CMOS，或重启进 BIOS 加载 **优化默认值（Load Optimized Defaults）** 并保存重启。
-2. 此时 `超频功能总开关`、`大于 4G 地址解码`、`CSM 关闭`、`封装 C2 限制 / C3 关闭 / C6 关闭`、`PCH DMI ASPM 关闭`、`PCIe RP1~8 L1 关闭`、`MemTest 关闭` 均已默认生效，默认负压 `0 mV` 零风险起步。
+2. 此时 `超频功能总开关`、`大于 4G 地址解码`、`CSM 关闭`、`封装 C2 限制 / C3 关闭 / C6 关闭`、`PCH DMI ASPM 关闭`、`PCIe RP1~8 L1 关闭`、`MemTest 关闭` 均已甜点版默认 `Core -30 mV` / `CLR -20 mV` / `SA 0 mV`、`PL1 Tau = 56s`、`1.2x/1.4x TDP`、`C0/C1`（`_DEF` 保持 `0 mV` 原厂默认）。
 3. 按需进入 **`Intel 平台设置 → 超频设置`** 调整（双路平台只需在菜单中设定一次，[`Dd41MpAll`](src/README.md) 会自动同步至两颗 CPU）：
 
 | BIOS 菜单路径（`Intel 平台设置 → 超频设置`） | 推荐值 | 说明 |
@@ -51,7 +51,7 @@
 | `环形总线 (CLR/Ring) → 环形总线最大倍频` | `28` 或 `29`（默认 `0` = 自动上限） | 高负载下退 1~2 档可显著提升缓存与 IMC 稳定性 |
 | `环形总线 (CLR/Ring) → 环形总线电压偏移 / 偏移符号` | `35` ~ `45` / **`[-]`** | 建议避免缓存降压过深报 WHEA（有效范围 `5–110 mV`，`5 mV` 步进） |
 | `非核心 (Uncore) → 非核心电压偏移 / 偏移符号` | `0` ~ `30` / **`[-]`** | 零售 Xeon 若不支持 Domain 3 会被驱动安全跳过，不影响点亮 |
-| `CPU C 状态控制 → 封装 C 状态限制 / CPU C3 / C6 报告` | `C2 状态` / `禁用` / `禁用`（已默认） | 防止大幅负压下轻重负载切换瞬间掉压冻屏 |
+| `CPU C 状态控制 → 封装 C 状态限制 / CPU C3 / C6 报告` | `C0/C1 状态` / `禁用` / `禁用`（已默认） | 防止大幅负压下轻重负载切换瞬间掉压冻屏 |
 | `CPU C 状态控制 → 双路温控降频 (PROCHOT#)` | `Bidirectional (normal input response)`（已默认） | 保持双向 PROCHOT 正常响应 |
 | `功耗限制 → 长时/短时功耗限制` | `220` / `250`（或按散热上探至 `300` / `350`） | 未启用或填 `0` 时驱动回退 `205 W / 230 W`；驱动自动钳位并保证 `PL2 ≥ PL1` |
 
@@ -59,7 +59,7 @@
 > 三路电压偏移的 **`偏移符号` 必须选 `[-]`**！驱动只处理负压，`[+]` 正压会被直接忽略（不会加压，也不会生效）。
 
 > [!CAUTION]
-> **⚡ v5.1 供电与散热安全警告（必读）**：`v5.1` 默认 `PL1 / PL2` 与原厂一致为 **`Auto`**（即 **CPU 出厂熔丝 TDP** `1.0x / 1.2x`），`长期功耗时间窗口 (PL1 Tau)` **默认 `1s`**。**若单烤 FPU / AVX2 想跑出更高频率，需要在 BIOS 中同时手动修改功率（PL1 / PL2 瓦数）和拉长时间窗口（如设为 `56s`）**，满载频率与功耗会显著上升（升温极快）；**供电散热较弱、无风道直吹或 MOS 管已老化的 X99 主板，严禁盲目拉长时间窗口或关闭 SVID 通信长时间烤机，否则有烧供电风险！** 建议风冷或老旧/入门主板保持默认 `1s` 窗口与 `SVID = 启用`，或手动限低功耗。
+> **⚡ v5.5 供电与散热安全警告（必读）**：`v5.5` **甜点版**默认已开启 `PL1 Ovrd = 启用`、`PL1 / PL2 = Auto`（按 CPU 出厂熔丝 TDP **`1.2x / 1.4x`** 运行）、`长期功耗时间窗口 (PL1 Tau) = 56s`、`Core -30 mV` / `CLR -20 mV` / `SA 0 mV` 与 `C0/C1`；**`_DEF` 伴随版保持原厂保守默认**（`0 mV`、`1.0x / 1.2x TDP`、`Tau = 1s`）。**供电散热较弱、无风道直吹或 MOS 管已老化的 X99 主板，建议将 `PL1 Tau` 调回 `1s` / 关闭 `PL1 Ovrd`（或改刷 `_DEF` 版），严禁盲目拉高瓦数或关闭 SVID 通信长时间烤机，以免烧毁供电！**
 
 ### 第 3 步：按需开启 按需开启 Win10/11 微码开关（仅 E5 v3 鸡血需要）
 
@@ -101,7 +101,7 @@
 2. **中英对照与批注菜单 + 同源 16px 点阵字库**：
    - 基于原厂英文 `AMITSE`（169 条）、`Setup`（975 条）与 `Platform`（5,721 条）完整汉化，右栏帮助首行置顶 `[Original English Name]` 英文原名对照，并在超频、调压、C-State、Above 4G、ReBAR、CSM、ASPM 等关键选项补充 **`[本固件]`** 实际生效说明；
    - 在保留原厂 `AMITSE` 执行代码的前提下嵌入同源 `SimSun 16px` 1bpp 点阵字库（`103` 窄 + `814` 宽，共 `917` 字形），经校验覆盖全部 3 个模块全部词条，**全固件 0 缺字**、0 空白点阵、0 机翻黑名单命中。
-3. **`A134C001` v5 + `Dd41MpAll` 双路全动态菜单联动鸡血与三路负压引擎**：
+3. **`A134C001` v5.5 + `Dd41MpAll` 双路全动态菜单联动鸡血与三路负压引擎**：
    - 精准匹配 X99-DD41 专属 `IntelSetup` 结构体（**`DataSize = 0x17EC`**，实测偏移见下表），主引擎注入至 `FV_MAIN`（GUID `A134C001-0001-4C34-9A00-000000000001`，8M 镜像偏移 `0x3C5E10`，即 `FV_MAIN` 内相对 `0x334E10`），并内置双路同步伴随驱动 `Dd41MpAll`（GUID `425CA10D-E3B7-0A4F-9C3D-5E7A1B2C4D6E`，8M `0x3C8A70`，紧随其后），两者均含 `0x13 DXE_DEPEX`、无尾填充精确 `FFS.Size` 及低基址可重定位 `PE32`；
    - 两个驱动共用 **`VariableWriteArch AND CpuCsrAccess`** 依赖（`02 f63f5e66cc46d4119a380090273fc14d 02 5f836700509a3a438cbb852078197814 03 08`），保证 `Dd41MpAll` 严格排在 `A134C001` 之后、`ExitPmAuth` 锁死之前派发；
    - **IA / CLR / SA 三路 `[-]` 负压**：动态读取 `Core / CLR / Uncore Voltage Offset` 与 `偏移符号`，独立写入 `MSR 0x150` Plane 0 / Plane 2 / Plane 3（Domain 3 先以 `0x80000310` 探测、仅 `DL == 0` 时写 `0x80000311`）；仅处理负压，有效范围 `5–110 mV`，每次访问前后轮询 `bit 63 RUN_BUSY`；
@@ -129,7 +129,7 @@
    - `Memory Timings & Voltage Override`（`0x0081`）：原厂 `Memory Configuration`（`0x0004`）内**已直接可达（`SUPPRESS_IF` 为 NONE）**，因此**未插入任何 `EFI_IFR_REF`**，`$SPF`（`FE612B72`）内的 IFR 偏移指针保持原厂值、无需平移。
 7. **四处开箱即用默认值全同步**（`FV_NVRAM StdDefaults` + `9221315B` + `FE612B72 ($SPF)` + `Setup`/`Platform` IFR）：
    - `OverClocking Feature = Enabled`（`0x163F = 1`）、`Overclocking Lock = Disable`（**反向逻辑 `0x13FD = 1`**）
-   - `CPU C State = Enable`（`0x0069 = 1`）、`Package C State limit = C2 state`（`0x006C = 1`）、`CPU C3 report = Disable`（`0x006D = 0`）、`CPU C6 report = Disable`（`0x006E = 0`）
+   - `CPU C State = Enable`（`0x0069 = 1`）、`Package C State limit = C0/C1`（`0x006C = 0`）、`CPU C3 report = Disable`（`0x006D = 0`）、`CPU C6 report = Disable`（`0x006E = 0`）
    - `Above 4G Decoding = Enabled`（`Setup 0x0048 = 1`）、`CSM Support = Disabled`（`Setup 0x0074 = 0`）、`ACPI Sleep State (S3) = Suspend Disabled`（`Setup 0x002A = 0`）
    - `PCH DMI ASPM = Disabled`（`0x01B5 = 0`）、`PCIe Root Port 1~8 L1 Substates = Disabled`（`0x0281..0x0288 = 0`）、`MemTest = Disable`（`0x11EF = 0`）、`Command Timing = Auto`（`0x1245 = 0`）、`Bi-directional PROCHOT# = Bidirectional (normal input response)`（`0x13C8 = 2`）
 8. **原版默认版（`DD41ZH_DEF_8M.bin` / `DD41ZH_DEF.ROM`）**：
@@ -216,10 +216,10 @@ Angxun-X99-DD41-V1.0/
 
 | 文件 | 大小 (Bytes) | MD5 | SHA-256 |
 |---|---:|---|---|
-| **`DD41ZH_8M.bin`** | 8,388,608 | `2b4c2f1e09c496fd51e44bfcfe46b2f8` | `f6357dcc0fc30eed4bf6be4186b6d2c88e995fc7c15e82bb60dde22861e8822e` |
-| **`DD41ZH_DEF_8M.bin`** | 8,388,608 | `896b921d114d4e22217ac694ff6d4748` | `0bb5af9ca9ee3a415fea98f36d11d39149353912829a69464aa097c62c13bc69` |
-| **`DD41ZH.ROM`** | 16,777,216 | `c143c3eca539363e179ae210ddf251cd` | `d118f6e3f420d8c82ae57dae6db7edffe375ce51acbcb715b0e9e5bacad13d05` |
-| **`DD41ZH_DEF.ROM`** | 16,777,216 | `ea0999271680e61e42ed073ff34c8e89` | `c6df93b6eb8ec95ee3061b5c9cbd7c8ea28fd716b1012959f9843eb435af2321` |
+| **`DD41ZH_8M.bin`** | 8,388,608 | `4f48f64411db6a6cf2cde8f0d112672a` | `717a4e400511d94750fb974cb9b074b28d01a2f8dd8d4abe3fb37f8570a17261` |
+| **`DD41ZH_DEF_8M.bin`** | 8,388,608 | `eebdfb1092b7f011f626ed716aadf030` | `cb522202c683be681bfbc680032b2f2023a731997308e303d98f72e026e812b8` |
+| **`DD41ZH.ROM`** | 16,777,216 | `a383cbefc8547c4cd861bfbaaaea5045` | `e72eae0417918bab2719e682a0753a3b9d28a5bd017d1bb48d956ab9dc6e16eb` |
+| **`DD41ZH_DEF.ROM`** | 16,777,216 | `f70edc1f5c9c5396530a54c58d48a4fb` | `28f144b6c552108bfe48df754d5cbee2209f0e9e8bbf8f3c1458a350bcea5f9d` |
 | [`bak/X9D41005.bin`](bak/X9D41005.bin) | 16,777,216 | `cb34f9dc34092d180e87054992324e1a` | `2d85edcbde64d7b8e9b0371b725b41ca1b87895052b6fcc14a459ba289b281d9` |
 | `src/A134C001.efi` | 11,776 | `a0e2b2105d375847a718f508d7282594` | `ab243fb10986bdc512910098fe03968fad5e5d7065ebd299fa308f536d24d7d9` |
 | `src/Dd41MpAll.efi` | 7,680 | `80dc7cca3f56d166ecc4e1d70d98c5f0` | `c3494911dbce8175c30747a22987feb18efefc7d7ea2c386e0f98f23fb856e6d` |

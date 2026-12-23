@@ -10,7 +10,7 @@ Deeply customized based on the stock base image [`bak/X9XK9007.bin`](bak/X9XK900
 ## ✨ What You Get After Flashing
 
 * **Player-Focused Chinese–English Reference & Annotation Menus**: Concise professional Chinese in the left pane, `[Original English Name]` pinned on the first line of the right-pane help, and practical `[本固件]` notes on key items (including NCT5532D Smart Fan, Serial Console Redirection, TPM, HDD Security, and AMITSE hotkeys); includes a built-in `SimSun 16px` bitmap font (`922` glyphs) with 0 missing glyphs across the entire firmware.
-* **E5 v3 All-Core Turbo Unlock + Independent IA/CLR/SA Undervolting + S3 Resume (`SnowMod v5.1`)**: No external EFI driver required — built-in `A134C001` v5.1 engine (paired with the 3-site `PpmInitialize` anti-overwrite patch) plus the 32-bit XIP `A134S3Pei` S3 resume driver lets you directly tune Core (IA), Ring/Cache (CLR), and Uncore/System Agent (SA) negative voltage offsets (`5–110 mV`) and power limits/multipliers in BIOS, starting safely at `0 mV` by default; E5 v4 CPUs also work drop-in.
+* **E5 v3 All-Core Turbo Unlock + Independent IA/CLR/SA Undervolting + S3 Resume (`SnowMod v5.5`)**: No external EFI driver required — built-in `A134C001` v5.5 engine (paired with the 3-site `PpmInitialize` anti-overwrite patch) plus the 32-bit XIP `A134S3Pei` S3 resume driver lets you directly tune Core (IA), Ring/Cache (CLR), and Uncore/System Agent (SA) negative voltage offsets (`5–110 mV`) and power limits/multipliers in BIOS, starting safely at `0 mV` by default; E5 v4 CPUs also work drop-in.
 * **Stock Native ReBAR Out of the Box (No Tool Needed)**: Retains the stock native `PciBus` ReBAR engine (disassembly-verified to read `Setup[0x48]` / `Setup[0x49]`), with `Above 4G Decoding` and `Re-Size BAR Support` enabled and `CSM` disabled by default on the Sweet-Spot build — works immediately after clearing CMOS, with **no need to run `ReBarState.exe`**.
 * **Hidden Menus Unlocked + Out-of-the-Box Stability Tuning**: Unlocks `超频设置` (`OverClocking Feature`), `页面策略` (`Page Policy`), `内存训练` (`Memory Training`), and `XE 倍频限制` (`XE Ratio Limit`) (with `Memory Timings & Voltage Override` already stock-exposed), and tunes C-State (C2 Package limit, C3/C6 disabled), PCIe ASPM/L1 power-saving disabled, and fast boot with MemTest disabled.
 * **Win10/11 Anti-BSOD Microcode Toggle Included**: Includes a Microsoft-signed microcode bypass script, fully compatible with Win10/11.
@@ -41,7 +41,7 @@ Deeply customized based on the stock base image [`bak/X9XK9007.bin`](bak/X9XK900
 ### Step 2: Clear CMOS & Tune Undervolting as Needed
 
 1. After rebooting from the flash, **clear CMOS once** (or enter BIOS, press **`F3`** to Load Optimized Defaults, then **`F4`** to Save & Exit).
-2. At default settings, all voltage offsets start safely at **`0 mV`**. Enter **`Intel 平台设置 → 超频设置`** (`IntelRCSetup` → `OverClocking Feature`) and tune as needed:
+2. Sweet-spot builds default to **`Core -30 mV` / `CLR -20 mV` / `SA 0 mV`, `PL1 Tau = 56s`, `1.2x/1.4x TDP`, `C0/C1`** (`*_DEF` keeps `0 mV` stock). Enter **`Intel 平台设置 → 超频设置`** (`IntelRCSetup` → `OverClocking Feature`) and tune as needed:
 
 | Menu Path (`Intel 平台设置 → 超频设置`) | Recommended Starter Value | Plain-English Effect |
 |---|---|---|
@@ -51,13 +51,13 @@ Deeply customized based on the stock base image [`bak/X9XK9007.bin`](bak/X9XK900
 | `环形总线 (CLR/Ring) → 环形总线电压偏移 / 偏移符号` (`CLR Voltage Offset` / `Offset Prefix`) | `35` ~ `45` / **`[-]`** | With large RAM capacities, don't push too low to avoid WHEA errors (`5–110 mV`) |
 | `环形总线 (CLR/Ring) → 环形总线最大倍频` (`CLR Max OC Ratio`) | `28` / `29` (default `0` = Auto) | Stepping down 1–2 bins under heavy large-RAM loads improves cache & IMC stability |
 | `非核心/系统代理 (Uncore) → 非核心 (SA) 电压偏移` (`Uncore (SA) Voltage Offset`) | `0` ~ `30` / **`[-]`** | Probes `0x80000310` before applying; safely skipped if fused/disabled on retail stepping (`5–110 mV`) |
-| `CPU C 状态控制 → 封装 C 状态限制 / C3 / C6 报告` (`CPU C State Control → Package C State limit / C3 / C6 report`) | `C2 状态` / `禁用` / `禁用` (`C2` / `Disabled` / `Disabled`, already default) | Prevents voltage-droop freezes during sudden light/heavy load transitions under heavy undervolt |
+| `CPU C 状态控制 → 封装 C 状态限制 / C3 / C6 报告` (`CPU C State Control → Package C State limit / C3 / C6 report`) | `C0/C1 状态` / `禁用` / `禁用` (`C2` / `Disabled` / `Disabled`, already default) | Prevents voltage-droop freezes during sudden light/heavy load transitions under heavy undervolt |
 
 > [!WARNING]
-> **Must-Check Before Tuning Voltage: `偏移符号` (`Offset Prefix`) MUST be set to `[-]` (minus sign, pre-configured by default)!** Never change it to `[+]` (the engine safely ignores positive offsets); the valid `A134C001` v5.1 undervolt range is `5–110 mV` (`5 mV` steps).
+> **Must-Check Before Tuning Voltage: `偏移符号` (`Offset Prefix`) MUST be set to `[-]` (minus sign, pre-configured by default)!** Never change it to `[+]` (the engine safely ignores positive offsets); the valid `A134C001` v5.5 undervolt range is `5–110 mV` (`5 mV` steps).
 
 > [!CAUTION]
-> **⚡ v5.1 VRM & Power Delivery Safety Warning (Mandatory Read)**: `v5.1` keeps `PL1 / PL2` at **`Auto`** by default (**CPU factory fused TDP** `1.0x / 1.2x`) with **`PL1 Time Window (Tau)` defaulting to `1 s`**. **If you want higher clocks during single FPU / AVX2 stress tests, you must manually raise both the power limits (PL1 / PL2 wattage) and the duration window (`PL1 Tau`, e.g., `56 s`) in BIOS**, which significantly raises clocks, power draw, and heat. **On X99 motherboards with weak VRM cooling, no direct airflow, or aging MOSFETs, NEVER blindly extend PL1 Tau or disable SVID for prolonged stress tests — doing so risks burning out the VRM!** Air-cooled or older/budget boards should keep the default `1 s` window and `SVID = Enabled` (or manually cap PL1/PL2 lower).
+> **⚡ v5.5 VRM & Power Delivery Safety Warning (Mandatory Read)**: `v5.5` **sweet-spot builds** default to `PL1 Ovrd = Enabled`, `PL1 / PL2 = Auto` (**`1.2x / 1.4x`** factory fused TDP), `PL1 Time Window (Tau) = 56 s`, `Core -30 mV` / `CLR -20 mV` / `SA 0 mV`, and `C0/C1`; **`*_DEF` companion builds stay at stock conservative defaults** (`0 mV`, `1.0x / 1.2x TDP`, `Tau = 1 s`). **On X99 motherboards with weak VRM cooling, no direct airflow, or aging MOSFETs, lower `PL1 Tau` to `1 s` / disable `PL1 Ovrd` (or flash `_DEF`), and NEVER blindly raise wattage or disable SVID for prolonged stress tests!**
 
 ### Step 3: Optional Win10/11 Microcode Safe Bypass & Verify
 
@@ -96,12 +96,12 @@ Deeply customized based on the stock base image `X9XK9007.bin` inside the offici
    * The first 8MB (`0x00000000–0x007FFFFF`, IFD + Intel C612 `SPS 3.1.3.72`) of both `JXK9D3ZH.ROM` and `JXK9D3ZH_DEF.ROM` is byte-for-byte identical to [`bak/X9XK9007.bin`](bak/X9XK9007.bin);
    * Fully preserves the stock `1200×900 8bpp` graphical Splash Logo (`7BB28B99`) and `CsmVideo` `800×600` Mode 0;
    * `AMITSE.efi` hardcoded top/bottom banners updated to `SnowMod-X99BIOS` (preserving `%04x` / `%x.%02x.%04x`, syncing `DataDirectory[2].Size`, and recalculating PE CheckSum);
-   * `SnowModBrandDxe` (`5A90D301`, `4,096 B`) updates Type 0 (`SnowMod-JXK9D3-v5.1` / `12/15/2026`), Type 1, Type 2 Version (`V1.0 / SnowMod-v5.1`), and the first Type 11 OEM string at `ReadyToBoot`, **fully preserving stock Type 2 motherboard manufacturer and model**.
+   * `SnowModBrandDxe` (`5A90D301`, `4,096 B`) updates Type 0 (`SnowMod-JXK9D3-v5.5` / `12/15/2026`), Type 1, Type 2 Version (`V1.0 / SnowMod-v5.1`), and the first Type 11 OEM string at `ReadyToBoot`, **fully preserving stock Type 2 motherboard manufacturer and model**.
 2. **Chinese–English Reference & Annotation UI + SimSun 16px Bitmap Font**
    * Fully localized `AMITSE`, `Setup`, and `Platform` while keeping `x-UEFI-AMI` byte-for-byte intact; right-pane help retains `[Original English Name]` plus `[本固件]` effective behavior notes and `[Above 4G Decoding]` anti-garble warning;
    * Built a **922-glyph** (103 narrow + 819 wide) `SimSun 16px` 1bpp `SimpleFont` bitmap font from scratch, verified via `x99_bios_localize.py verify` with **0 missing glyphs, 0 blank glyphs, 0 glossary blacklist hits, and 100% format-specifier parity**.
-3. **`A134C001` v5.1 + `A134S3Pei` S3 Resume + 3-Site `PpmInitialize` Patch**
-   * Injected `A134C001` v5.1 (`Sm17ECA134D`) tailored to `IntelSetup` (`0x17EC` bytes: `OverClocking Feature = 0x163F`, `PL1/PL2 = 0x13D6/0x13DD`, `PL1 Tau = 0x13D9`, `Core Max OC Ratio = 0x1661`, `Core Voltage Offset/Prefix = 0x1665/0x1667`, `CLR Max OC Ratio = 0x169C`, `CLR Voltage Offset/Prefix = 0x16A0/0x16A2`, `Uncore (SA) = 0x16A5/0x16A7`, `SVID = 0x16AE/0x16AF`, `CLR Min Ratio = 0x17C8`), supporting dynamic turbo unlock, Auto fused TDP + PCU CSR `0x0A0040E8/EC` sync, and independent IA / CLR / SA `[-]` undervolting (`5–110 mV`);
+3. **`A134C001` v5.5 + `A134S3Pei` S3 Resume + 3-Site `PpmInitialize` Patch**
+   * Injected `A134C001` v5.5 (`Sm17ECA134D`) tailored to `IntelSetup` (`0x17EC` bytes: `OverClocking Feature = 0x163F`, `PL1/PL2 = 0x13D6/0x13DD`, `PL1 Tau = 0x13D9`, `Core Max OC Ratio = 0x1661`, `Core Voltage Offset/Prefix = 0x1665/0x1667`, `CLR Max OC Ratio = 0x169C`, `CLR Voltage Offset/Prefix = 0x16A0/0x16A2`, `Uncore (SA) = 0x16A5/0x16A7`, `SVID = 0x16AE/0x16AF`, `CLR Min Ratio = 0x17C8`), supporting dynamic turbo unlock, Auto fused TDP + PCU CSR `0x0A0040E8/EC` sync, and independent IA / CLR / SA `[-]` undervolting (`5–110 mV`);
    * Injected 32-bit XIP PEI driver `A134S3Pei` (`2,656 B`) into `FV[2]` by splitting the PAD before `VTF` (`@0xEB38B0`) for full S3 resume state restoration;
    * Applied the 3-site anti-overwrite patch to `PpmInitialize (3FFCAE95)` (`sigA`, `15,040 B`) with recalculated PE `CheckSum` and preserved outer `DXE_DEPEX`.
 4. **Hidden OC Menu Unlock (Memory Timings Already Stock-Exposed)**
@@ -139,10 +139,10 @@ Juxieshi-X99-K9-D3/
 
 | File | Size (Bytes) | Description | MD5 | SHA-256 |
 |---|---:|---|---|---|
-| **`JXK9D3ZH_8M.bin`** | `8,388,608` | Modded 8MB BIOS-only region (`0x800000–0xFFFFFF`, preferred for Windows `-bios`) | `fa2a3f997290ebdc1d42271b44bf15eb` | `ef601ac5470270391dc89bbac927190a7833775f1d456a83124ba699c6bbe0d6` |
-| **`JXK9D3ZH_DEF_8M.bin`** | `8,388,608` | Stock-defaults 8MB BIOS-only region (retains stock defaults for legacy/non-GOP GPUs) | `4211c2af7fd53ec3fcac91431f9274b6` | `f69d8706c2b3d541c36af4175f3b02c64f563861cfac358962a1c2a95eade8d3` |
-| **`JXK9D3ZH.ROM`** | `16,777,216` | Modded 16MB full image (first 8MB IFD/SPS byte-identical to stock) | `b598769d5b255a7d49246ec708fa0702` | `e10d0134ab71c5b2871729dfe1bdfbe1f2dce89bdbb3bdba2476b3a2b9bc8d9b` |
-| **`JXK9D3ZH_DEF.ROM`** | `16,777,216` | Stock-defaults 16MB full image (first 8MB stock IFD/SPS, stock defaults for legacy GPUs) | `fb368fa40897f187017dbcc61d516be7` | `cfb7bb8ae5961cfe4fb21e8f214099607d6e0973c9c2296677f56fe10802140b` |
+| **`JXK9D3ZH_8M.bin`** | `8,388,608` | Modded 8MB BIOS-only region (`0x800000–0xFFFFFF`, preferred for Windows `-bios`) | `1fa59292fea7d29989888ff57e35f79f` | `9227ac99cfbf50930abd1472936e032ec35fd6f44cd8c819e1b6dc22ac7149fa` |
+| **`JXK9D3ZH_DEF_8M.bin`** | `8,388,608` | Stock-defaults 8MB BIOS-only region (retains stock defaults for legacy/non-GOP GPUs) | `36f788df5125b0836cf9162b78495499` | `2a015d1698403d218c6f3b511e933684ff1a1934217a903c939f1a517f1ea736` |
+| **`JXK9D3ZH.ROM`** | `16,777,216` | Modded 16MB full image (first 8MB IFD/SPS byte-identical to stock) | `094e691d286542a9d7244ca0ebec6d0d` | `4150209ad900fe24dd28e829a4a67bf5fa784c3790157fb2b9333e2bf4d5c961` |
+| **`JXK9D3ZH_DEF.ROM`** | `16,777,216` | Stock-defaults 16MB full image (first 8MB stock IFD/SPS, stock defaults for legacy GPUs) | `f309767eaac27dce484251a0412b3f63` | `b5c7319be21dc80470db3df8417e8a39f1c96e4727fafdbed08c110cff1d21b9` |
 | [`bak/X9XK9007.bin`](bak/X9XK9007.bin) | `16,777,216` | Stock 16MB base image (`X9XK9007`, 2023-12-25) | `464977114D51A69828AAEF06E69D480D` | `98C88144BB185F1B347258127014D0C983AB1F7C289EEA7C679E6A9EFD9F39E5` |
 
 </details>

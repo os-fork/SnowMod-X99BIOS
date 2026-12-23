@@ -1,7 +1,7 @@
 # 劲鲨 JINGSHA X99-D8I+ / X99-D8I（定制版 BIOS）
 
 > **适用主板**：劲鲨 JINGSHA X99-D8I+ / X99-D8I（单路 LGA2011-3，`$FID = X99-D007`，`Ver: X99-D8I 007` / `10/17/2020`，16 MB SPI Flash，两款实为同一原厂底包且 IFD/ME/驱动完全一致，可直接通用，无需另提 X99-D8I 适配需求；严格不含双路伴随驱动）
-> **验证状态**：🧪 待实机反馈（`SnowMod-JSD8I-v5.4` 在 v5.3 基础上补全 FV1 NVRAM 链尾默认值同步；`SnowMod-JSD8I-v5.3` 已修复旧版卡 POST `79` 问题并实机正常点亮，含原生 `PciBus` ReBAR、鸡血调压 v5.1、S3 保活与中英汉化；已完成全部 FV/FFS 校验和、LZMA 回环、SimSun 16px 零缺字点阵、四重默认存储同步、原厂 IFD/ME 逐字节一致性校验与 `UEFIExtract` 0 告警终检）
+> **验证状态**：🧪 待实机反馈（`SnowMod-JSD8I-v5.5` 在 v5.3 基础上补全 FV1 NVRAM 链尾默认值同步；`SnowMod-JSD8I-v5.3` 已修复旧版卡 POST `79` 问题并实机正常点亮，含原生 `PciBus` ReBAR、鸡血调压 v5.1、S3 保活与中英汉化；已完成全部 FV/FFS 校验和、LZMA 回环、SimSun 16px 零缺字点阵、四重默认存储同步、原厂 IFD/ME 逐字节一致性校验与 `UEFIExtract` 0 告警终检）
 > **快速入口**：[📦 下载整合刷写包（Release Zip）](https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-D8I-PLUS/X99-D8I-PLUS-flash-kit.zip) · [📄 官方原厂底包备份](bak/Jingsha_X99-D8I-PLUS_orig.rom)
 
 本定制版 BIOS 基于劲鲨 **X99-D8I+** 原厂 16 MB 固件 [`bak/Jingsha_X99-D8I-PLUS_orig.rom`](bak/Jingsha_X99-D8I-PLUS_orig.rom)（`$FID = X99-D007`，`Ver: X99-D8I 007` / 日期 `10/17/2020`）深度定制，带来**中英对照与批注菜单、E5 v3 全核鸡血与三路独立降压、原生 Resizable BAR 开箱启用与隐藏内存时序解锁**，并完整保留原厂 IFD/ME 与硬件驱动。
@@ -11,17 +11,17 @@
 ## ✨ 刷完能带来什么？
 
 - **专为玩家重构的中英对照与批注菜单**：左栏精简专业中文，右栏首行置顶 `[Original English Name]` 英文原名对照，关键项补充 `[本固件]` 实效批注；内置 `SimSun 16px` 点阵字库，全固件 0 缺字、不缺字不乱码。
-- **E5 v3 全核鸡血 + 三路独立降压降温**：注入 `A134C001` v5 驱动，开机自动解锁全核最高睿频，支持在 BIOS 内直接调节 Core / Ring / SA 负压偏移与限频（无需反复重刷 BIOS）。
+- **E5 v3 全核鸡血 + 三路独立降压降温**：注入 `A134C001` v5.5 驱动，开机自动解锁全核最高睿频，支持在 BIOS 内直接调节 Core / Ring / SA 负压偏移与限频（无需反复重刷 BIOS）。
 - **开箱支持原生 Resizable BAR（无需 `ReBarState.exe`）**：已移植同源原生 `PciBus` ReBAR 驱动并与“大于 4G 地址解码”单开关联动，甜点版默认开启纯 UEFI 与 ReBAR，直接发挥现代独显性能。
 - **隐藏超频与 `0x0081` 内存时序全面解锁**：开放原厂隐藏的超频菜单以及 `Memory Timings & Voltage Override` 入口，可在 BIOS 中直接微调内存时序与电压。
-- **精准微码清理 & 稳态预设**：清理 `0x306F2` 微码并保留 E5 v4 `0x406F1` 支持与 `MPDT`，默认启用 C2 封装限制与稳态电源设置，兼顾高温降压稳定性。
+- **精准微码清理 & 稳态预设**：清理 `0x306F2` 微码并保留 E5 v4 `0x406F1` 支持与 `MPDT`，默认启用 C0/C1 封装限制与稳态电源设置，兼顾高温降压稳定性。
 
 ---
 
 ## ⚠️ 刷前必看
 
 > [!CAUTION]
-> 1. **核对主板型号与硬件版本**：请务必确认主板为 **劲鲨 JINGSHA X99-D8I+ / X99-D8I（`$FID = X99-D007`，`Ver: X99-D8I 007` / `10/17/2020`，8 系拆机桥 `ME 9.1.40.1000` / `PCHSTRP0 = 0x0020D783`，两款同底包通用；单路 LGA2011-3，16 MB SPI Flash，严格不含双路伴随驱动）**。本固件已升级至 **`SnowMod-JSD8I-v5.4`**（v5.3 已 ✅ 实机验证点亮，v5.4 为修复版待实机反馈），刷写前仍请保证供电稳定并做好备份。
+> 1. **核对主板型号与硬件版本**：请务必确认主板为 **劲鲨 JINGSHA X99-D8I+ / X99-D8I（`$FID = X99-D007`，`Ver: X99-D8I 007` / `10/17/2020`，8 系拆机桥 `ME 9.1.40.1000` / `PCHSTRP0 = 0x0020D783`，两款同底包通用；单路 LGA2011-3，16 MB SPI Flash，严格不含双路伴随驱动）**。本固件已升级至 **`SnowMod-JSD8I-v5.5`**（v5.3 已 ✅ 实机验证点亮，v5.4 为修复版待实机反馈），刷写前仍请保证供电稳定并做好备份。
 > 2. **按显卡新旧选择 `[1]` 甜点默认版或 `[2]` 原版默认版（`_DEF`）**：运行刷写脚本时需交互选择版本——**现代支持 UEFI GOP 的显卡请选 `[1]` 甜点默认版**（默认关闭 CSM、开启 Above 4G/ReBAR 与调优预设）；**老显卡 / 无 GOP 亮机卡请选 `[2]` 原版默认版（`D8IZH_DEF_8M.bin` / `D8IZH_DEF.ROM`）**，它会恢复默认开启 CSM、关闭 Above 4G/ReBAR 以防黑屏，同时完整保留中英对照与批注界面、鸡血调压、微码精简、原生 ReBAR 与菜单解锁等全部魔改功能。
 > 3. **优先使用仅刷 8 MB BIOS 区脚本**：Windows 下强烈推荐优先运行 **`FLASH_WINDOWS_D8I_BIOS_ONLY.bat`**，只刷写 8 MB BIOS 区域，完全不动原厂 IFD 与 Intel ME 分区，安全性最高。
 > 4. **避免中文 BIOS 乱码**：使用 `_DEF` 原版默认版或开启 CSM 时，**切勿在 `视频 (Video) = 传统模式 (Legacy)` 状态下直接开启 `大于 4G 地址解码`（Above 4G Decoding）**（会导致传统 VBE 初始化失败、回退 80×25 纯文本模式而满屏乱码）。现代 UEFI 显卡如需开启 4G/ReBAR，请直接刷甜点版并断电清 CMOS，或在 BIOS 内按顺序操作：**先将 `CSM → 视频` 改为 `UEFI` 保存重启 → 再禁用 `CSM` → 最后开启 `Above 4G` / `ReBAR`**；无 GOP 老卡/矿卡保持 `_DEF` 默认关闭 4G 即可。若已出现乱码，断电清 CMOS 即可恢复。
@@ -36,7 +36,7 @@
 
 ### 第二步：清 CMOS 并按需调节降压 / 倍频
 1. 刷写完成后关机断电清 CMOS，或进 BIOS 按 **`F3`** 加载优化默认值并按 **`F4`** 保存重启。
-2. 此时超频总开关、原生 ReBAR（`Above 4G`）、纯 UEFI 与 C2 封装限制均已默认生效，**默认负压为 `0 mV`** 零风险起步。
+2. 此时超频总开关、原生 ReBAR（`Above 4G`）、纯 UEFI 与 C0/C1 封装限制均已甜点版默认 `Core -30 mV` / `CLR -20 mV` / `SA 0 mV`、`PL1 Tau = 56s`、`1.2x/1.4x TDP`、`C0/C1`（`_DEF` 保持 `0 mV` 原厂默认）。
 3. 如需降压降温或手动锁频，进入 **`Intel 平台设置 → 超频设置`** 参考下表微调：
 
 | BIOS 菜单路径（`Intel 平台设置 → 超频设置`） | 推荐值 | 通俗说明 |
@@ -47,13 +47,13 @@
 | `环形总线 (CLR/Ring) → 环形总线最大倍频` | `28` / `29`（默认 `0` = 自动） | 大内存高负载下退 1~2 档可提升缓存与 IMC 稳定性 |
 | `环形总线 (CLR/Ring) → 环形总线电压偏移 / 偏移符号` | `35` ~ `45` / `[-]` | 避免缓存降压过深报 WHEA（`5 mV` 步进） |
 | `非核心/系统代理 (Uncore) → 非核心 (SA) 电压偏移` | `0` ~ `30` / `[-]` | 运行前先探测 `0x80000310`，零售步进屏蔽 Domain 3 时自动安全跳过 |
-| `CPU C 状态控制 → 封装 C 状态限制 / C3 / C6 报告` | `C2 状态` / `禁用` / `禁用`（已默认） | 防止大幅负压下轻重负载切换瞬间掉压冻屏 |
+| `CPU C 状态控制 → 封装 C 状态限制 / C3 / C6 报告` | `C0/C1 状态` / `禁用` / `禁用`（已默认） | 防止大幅负压下轻重负载切换瞬间掉压冻屏 |
 
 > [!WARNING]
 > **调整电压偏移时，下方`偏移符号`必须选择 `[-]`（负压降压）！填写 `[+]` 无效。**
 
 > [!CAUTION]
-> **⚡ v5.1 供电与散热安全警告（必读）**：`v5.1` 默认 `PL1 / PL2` 与原厂一致为 **`Auto`**（即 **CPU 出厂熔丝 TDP** `1.0x / 1.2x`），`长期功耗时间窗口 (PL1 Tau)` **默认 `1s`**。**若单烤 FPU / AVX2 想跑出更高频率，需要在 BIOS 中同时手动修改功率（PL1 / PL2 瓦数）和拉长时间窗口（如设为 `56s`）**，满载频率与功耗会显著上升（升温极快）；**供电散热较弱、无风道直吹或 MOS 管已老化的 X99 主板，严禁盲目拉长时间窗口或关闭 SVID 通信长时间烤机，否则有烧供电风险！** 建议风冷或老旧/入门主板保持默认 `1s` 窗口与 `SVID = 启用`，或手动限低功耗。
+> **⚡ v5.5 供电与散热安全警告（必读）**：`v5.5` **甜点版**默认已开启 `PL1 Ovrd = 启用`、`PL1 / PL2 = Auto`（按 CPU 出厂熔丝 TDP **`1.2x / 1.4x`** 运行）、`长期功耗时间窗口 (PL1 Tau) = 56s`、`Core -30 mV` / `CLR -20 mV` / `SA 0 mV` 与 `C0/C1`；**`_DEF` 伴随版保持原厂保守默认**（`0 mV`、`1.0x / 1.2x TDP`、`Tau = 1s`）。**供电散热较弱、无风道直吹或 MOS 管已老化的 X99 主板，建议将 `PL1 Tau` 调回 `1s` / 关闭 `PL1 Ovrd`（或改刷 `_DEF` 版），严禁盲目拉高瓦数或关闭 SVID 通信长时间烤机，以免烧毁供电！**
 
 ### 第三步：按需开启 Windows 10/11 微码安全旁路
 - 先用 **CPU-Z / HWiNFO** 检查全核睿频（鸡血）是否已生效：**已生效则无需运行**（实测开启微码旁路可能导致内存延迟增加约 `11–12 ns`）；仅当鸡血未生效时，再右键以管理员身份运行 [`WIN10_11_MCUPDATE_TOGGLE.bat`](WIN10_11_MCUPDATE_TOGGLE.bat) 按 **`Y`** 启用微软签名微码旁路并重启（随时可再次运行按 **`R`** 无损还原；**切勿手动直接删除 `System32\mcupdate_GenuineIntel.dll`**，否则 Win10/11 会进开机修复蓝屏循环）。若使用 E5 v4 或 Linux / ESXi 宿主机可跳过本步。
@@ -83,18 +83,18 @@
 
 1. **原厂基底完整保留（IFD / ME / SMBIOS / 硬件驱动）**
    - `D8IZH.ROM` 前 8 MB（`0x00000000–0x007FFFFF`，IFD + Intel ME）与 [`bak/Jingsha_X99-D8I-PLUS_orig.rom`](bak/Jingsha_X99-D8I-PLUS_orig.rom)（原文件 `劲鲨 X99-d8i+2020原bios.rom`，`$FID = X99-D007`，平台串 `Ver: X99-D8I 007` / 日期 `10/17/2020`）逐字节一致；
-   - 完整保留原厂 `DAF4BF89` SMBIOS Type 2 厂商/型号（`JINGSHA / X99-D8I`），`SnowModBrandDxe` 仅在 `ReadyToBoot` 更新 BIOS Brand/Version（`SnowMod-JSD8I-v5.4`）与 Type 2 Version。
+   - 完整保留原厂 `DAF4BF89` SMBIOS Type 2 厂商/型号（`JINGSHA / X99-D8I`），`SnowModBrandDxe` 仅在 `ReadyToBoot` 更新 BIOS Brand/Version（`SnowMod-JSD8I-v5.5`）与 Type 2 Version。
 2. **中英对照与批注菜单 + SimSun 16px 点阵字库**
    - 完整汉化 `AMITSE`、`Setup` 与 `Platform` 核心交互菜单，注入 **906 字形**（103 半角 + 803 宽字形）`SimSun 16px` 1bpp `SimpleFont` 点阵字库，经 `x99_bios_localize.py verify` 验证 **0 缺字、0 空白点阵、0 术语黑名单命中**。
-3. **`A134C001` v5 全动态鸡血 + 三路负压 + PCU CSR RAPL 同步 + `PpmInitialize` 解耦**
-   - 针对本板 `IntelSetup`（总长 **`0x17A4`**，`OverClocking Feature = 0x15F8`、`Core Max OC Ratio = 0x161A`、`Core Voltage Offset = 0x161E`、`CLR Max OC Ratio = 0x1655`、`CLR Voltage Offset = 0x1659`）注入单路 `A134C001` v5 驱动（`DEPEX = VariableWriteArch AND CpuCsrAccess`）；
+3. **`A134C001` v5.5 全动态鸡血 + 三路负压 + PCU CSR RAPL 同步 + `PpmInitialize` 解耦**
+   - 针对本板 `IntelSetup`（总长 **`0x17A4`**，`OverClocking Feature = 0x15F8`、`Core Max OC Ratio = 0x161A`、`Core Voltage Offset = 0x161E`、`CLR Max OC Ratio = 0x1655`、`CLR Voltage Offset = 0x1659`）注入单路 `A134C001` v5.5 驱动（`DEPEX = VariableWriteArch AND CpuCsrAccess`）；
    - 支持 IA / CLR / SA 三路独立 `[-]` 负压（`5–110 mV`，`5 mV` 步进），`MSR 0x610` 与 PCU CSR **`0x0A0040E8 / 0x0A0040EC`** 同步 RMW（禁设 Lock）并对 `PpmInitialize (3FFCAE95)` 打 3 处防覆写/防锁死补丁（零售 `E5-2696 v3` 等 `MSR 0xCE[29] == 0` 的 CPU 长时功耗仍受芯片 145W 熔丝上限约束）。
 4. **移植同源原生 `PciBus` Resizable BAR（绑定 `大于 4G 地址解码 / Above 4G Decoding` 单开关联动）**
    - 原厂 `PciBus` 不含 ExtCap `0x15` ReBAR 分支，已从同源 `Koenao-X99D4M4` 移植原生 `PciBus (3C1DE39F)` 并指令级重定位至本板 `Setup(0x55)` / `IntelSetup(0x17A4)` / `Above 4G (0x1E)`；默认开启 `Above 4G Decoding` 并禁用 `CSM`，开箱自动启用原生 ReBAR（免 `ReBarDxe` 与 `ReBarState.exe`）。
 5. **全隐藏超频与 `0x0081` 内存时序解锁 + `$SPF` 偏移同步**
    - 解锁 `OverClocking Feature (0x03F0)`、`Page Policy (0x007D)`、`Memory Training (0x007E)`、`XE Ratio Limit (0x0381)`，插入 15 B `REF` 开放 **`Memory Timings & Voltage Override (0x0081)`**，并已对 `$SPF (FE612B72)` 内 **2,028 处**指针精确 `+15` 平移校验。
-   - **`SnowMod-JSD8I-v5.4` 修复记录（补全 FV1 NVRAM 默认值链尾）**：v5.3 只同步了 FV0 的 Setup/IntelSetup 链尾与两份 StdDefaults，漏了 FV1 的 Setup（5 B）/IntelSetup（25 B）链尾（仍是原厂值：CSM=Enabled、Above4G=Disabled、Video=Legacy），会出现「恢复默认能出启动项、改设置保存重启后又消失」；v5.4 将 FV1 两个链尾同步为各自 StdDefaults（`_DEF` 为原厂默认），并升级版本串 `SnowMod-JSD8I-v5.4` / 日期 `12/15/2026`。
-   - **`SnowMod-JSD8I-v5.3` 修复记录（解决卡 POST `79`）**：基于原厂底包改为 **`FV[2]` 零挪动原地 `PAD (0xF0)` 封装**（不再压缩前移未改动原厂模块），将微码区 `MPDT` 尾标严格保留在原厂 FFS 末尾 `0xeaa260`（`end - 0x10`），并同步修复 `AMITSE` PE 头 `DataDirectory[2].Size`（`0x2258 → 0xA609`）；实机验证完整版（含原生 `PciBus` ReBAR 与 `A134C001 v5.1`）正常点亮。
+   - **`SnowMod-JSD8I-v5.5` 修复记录（补全 FV1 NVRAM 默认值链尾）**：v5.3 只同步了 FV0 的 Setup/IntelSetup 链尾与两份 StdDefaults，漏了 FV1 的 Setup（5 B）/IntelSetup（25 B）链尾（仍是原厂值：CSM=Enabled、Above4G=Disabled、Video=Legacy），会出现「恢复默认能出启动项、改设置保存重启后又消失」；v5.4 将 FV1 两个链尾同步为各自 StdDefaults（`_DEF` 为原厂默认），并升级版本串 `SnowMod-JSD8I-v5.5` / 日期 `12/15/2026`。
+   - **`SnowMod-JSD8I-v5.3` 修复记录（解决卡 POST `79`）**：基于原厂底包改为 **`FV[2]` 零挪动原地 `PAD (0xF0)` 封装**（不再压缩前移未改动原厂模块），将微码区 `MPDT` 尾标严格保留在原厂 FFS 末尾 `0xeaa260`（`end - 0x10`），并同步修复 `AMITSE` PE 头 `DataDirectory[2].Size`（`0x2258 → 0xA609`）；实机验证完整版（含原生 `PciBus` ReBAR 与 `A134C001 v5.5`）正常点亮。
 6. **精准微码清理（保留 `0x406F1` 与 `MPDT`）**
    - 移除 2 份 `0x000306F2` 微码并紧凑前移，保留 `0x000306F0/1`、`0x000406F0` 与 **E5 v4 `0x000406F1 rev 0x0B000021`**（2017-03-01）及 `MPDT`，同步维护 `FIT`。
 7. **四重默认存储全同步**
@@ -126,10 +126,10 @@ Jingsha-X99-D8I-PLUS/
 
 | 文件 | 大小 (Bytes) | 说明 | MD5 | SHA-256 |
 |---|---:|---|---|---|
-| **`D8IZH_8M.bin`** | `8,388,608` | 魔改 8MB 纯 BIOS 区（`0x800000–0xFFFFFF`，Windows `-bios` 首选） | `b204f407240a84c063c7e26213513f0f` | `83c9ae895549a8ec0b0aaa69ca913d3b140f04e6740c440027aa0a6ff9c9c62b` |
-| **`D8IZH_DEF_8M.bin`** | `8,388,608` | 原版默认版 8MB 纯 BIOS 区（保持原厂默认设置，老显卡/无 GOP 兼容） | `d45095a511ae1784add5bf2a640ec03c` | `3518370ebcf6356f264b22489b628c9ed4b5aed98d10d2664472d7b22d5dee53` |
-| **`D8IZH.ROM`** | `16,777,216` | 魔改 16MB 完整镜像（前 8MB IFD/ME 与原厂逐字节一致） | `6a8481256266791d0d5b4f7d242d4e04` | `6801a249b5944d3ee421cac396020873a3092729cc0876397825cdfaf8a75604` |
-| **`D8IZH_DEF.ROM`** | `16,777,216` | 原版默认版 16MB 完整镜像（前 8MB 原厂 IFD/ME，保持原厂默认设置，老显卡兼容） | `a207a6cb61ffc10061a5c20da0e66535` | `23a6a24fe09b717bedc5ae65ead4745a6fa8280a378c43186ad3c0cff64d4e01` |
+| **`D8IZH_8M.bin`** | `8,388,608` | 魔改 8MB 纯 BIOS 区（`0x800000–0xFFFFFF`，Windows `-bios` 首选） | `ef70fec99561b38170e175d9eb27f831` | `99f3b3b71bf618c3a18e720bc09ead1b00fcb05f8e85c7771522c256c77490de` |
+| **`D8IZH_DEF_8M.bin`** | `8,388,608` | 原版默认版 8MB 纯 BIOS 区（保持原厂默认设置，老显卡/无 GOP 兼容） | `e95bf1033c20151f413669113b7298f2` | `3c69398aea4c4db8902e05f374477928fc3a671c8e2f68d3f75a4d0868504435` |
+| **`D8IZH.ROM`** | `16,777,216` | 魔改 16MB 完整镜像（前 8MB IFD/ME 与原厂逐字节一致） | `e49ea631311795c03ea986c96db751df` | `33dcda58199843e89f270b9aa23462213db80d126b525ad915ebe3fd75fcbf5f` |
+| **`D8IZH_DEF.ROM`** | `16,777,216` | 原版默认版 16MB 完整镜像（前 8MB 原厂 IFD/ME，保持原厂默认设置，老显卡兼容） | `1b89c9827fad92cf09d1e41ea47a9bed` | `9670c424dd0918a3708cf7655cf92ebefbda44c39edcebeac68f665eb8090083` |
 | [`bak/Jingsha_X99-D8I-PLUS_orig.rom`](bak/Jingsha_X99-D8I-PLUS_orig.rom) | `16,777,216` | 原厂 16MB 底包 | `8fbd40849bc15feeccd3418a71c4ccd9` | `a2cefde0e7007df9dd4f9400b68fcb1d023e629aa3af6221e00c1ecf27fb4fa2` |
 
 </details>

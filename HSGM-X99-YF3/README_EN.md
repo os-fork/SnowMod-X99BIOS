@@ -10,7 +10,7 @@ Deeply customized based on the stock HSGM **X99-YF3** English 16MB firmware [`ba
 ## ✨ What You Get After Flashing
 
 * **Player-Focused Chinese–English Reference & Annotation Menus**: Concise professional Chinese in the left pane, `[Original English Name]` pinned on the first line of the right-pane help, and practical `[本固件]` notes on key items; includes a built-in `SimSun 16px` bitmap font (`900` glyphs) with 0 missing glyphs across the entire firmware.
-* **E5 v3 All-Core Turbo Unlock + 3-Rail Independent Undervolting + S3 Resume**: No external driver required — built-in `A134C001` v5.1 engine + `A134S3Pei` lets you directly adjust Core (IA), Ring/Cache (CLR), and Uncore (SA) negative voltage offsets (`5–110 mV`) and multipliers in BIOS, starting safely at `0 mV`; E5 v4 CPUs also work drop-in with dynamic voltage tuning supported.
+* **E5 v3 All-Core Turbo Unlock + 3-Rail Independent Undervolting + S3 Resume**: No external driver required — built-in `A134C001` v5.5 engine + `A134S3Pei` lets you directly adjust Core (IA), Ring/Cache (CLR), and Uncore (SA) negative voltage offsets (`5–110 mV`) and multipliers in BIOS, starting safely at `0 mV`; E5 v4 CPUs also work drop-in with dynamic voltage tuning supported.
 * **Built-In Native ReBAR (No Tool Needed)**: Transplanted native `PciBus` from homologous `G3X99911` (`HSGM-X99-PF7 NATIVE`) and bound to `大于 4G 地址解码` (`Above 4G Decoding`) — works out of the box after clearing CMOS, with **no need to run `ReBarState.exe`**.
 * **Hidden OC & Memory Menus Unlocked**: Exposes `OverClocking Feature`, `Page Policy`, `Memory Training`, `XE Ratio Limit`, and restores the `Memory Timings & Voltage Override` (`Form 0x0081`) entry inside `Memory Configuration` with full `$SPF` cache synchronization; pre-tunes C-State (C2 Package limit, C3/C6 disabled), PCH DMI ASPM disabled, and MemTest disabled.
 * **Win10/11 Anti-BSOD Microcode Toggle Included**: Bundles a Microsoft-signed microcode bypass script, fully compatible with Win10/11.
@@ -49,13 +49,13 @@ Deeply customized based on the stock HSGM **X99-YF3** English 16MB firmware [`ba
 | `环形总线 (CLR/Ring) → 环形总线电压偏移 / 偏移符号` (`CLR Voltage Offset` / `Offset Prefix`) | `35` ~ `45` / **`[-]`** | Start from `-35 mV` to avoid WHEA errors from excessive cache undervolting |
 | `环形总线 (CLR/Ring) → 环形总线最大倍频` (`CLR Max OC Ratio`) | `28` / `29` (default `0` = Auto) | Stepping down 1–2 bins under heavy large-RAM loads improves cache & IMC stability |
 | `非核心/系统代理 (Uncore) → 非核心 (SA) 电压偏移` (`Uncore (SA) Voltage Offset`) | `0` ~ `30` / **`[-]`** | Optional; safely skipped automatically if retail CPU does not support Domain 3 |
-| `CPU C 状态控制 → 封装 C 状态限制 / C3 / C6 报告` (`CPU C State Control → Package C State limit / C3 / C6 report`) | `C2 状态` / `禁用` / `禁用` (`C2` / `Disabled` / `Disabled`, already default) | Prevents voltage-droop freezes during sudden light/heavy load transitions under heavy undervolt |
+| `CPU C 状态控制 → 封装 C 状态限制 / C3 / C6 报告` (`CPU C State Control → Package C State limit / C3 / C6 report`) | `C0/C1 状态` / `禁用` / `禁用` (`C2` / `Disabled` / `Disabled`, already default) | Prevents voltage-droop freezes during sudden light/heavy load transitions under heavy undervolt |
 
 > [!WARNING]
 > **The offset prefix MUST be `[-]` (negative undervolt)!** Setting `[+]` positive values has no effect (the engine only processes negative offsets; positive values are ignored).
 
 > [!CAUTION]
-> **⚡ v5.1 VRM & Power Delivery Safety Warning (Mandatory Read)**: `v5.1` keeps `PL1 / PL2` at **`Auto`** by default (**CPU factory fused TDP** `1.0x / 1.2x`) with **`PL1 Time Window (Tau)` defaulting to `1 s`**. **If you want higher clocks during single FPU / AVX2 stress tests, you must manually raise both the power limits (PL1 / PL2 wattage) and the duration window (`PL1 Tau`, e.g., `56 s`) in BIOS**, which significantly raises clocks, power draw, and heat. **On X99 motherboards with weak VRM cooling, no direct airflow, or aging MOSFETs, NEVER blindly extend PL1 Tau or disable SVID for prolonged stress tests — doing so risks burning out the VRM!** Air-cooled or older/budget boards should keep the default `1 s` window and `SVID = Enabled` (or manually cap PL1/PL2 lower).
+> **⚡ v5.5 VRM & Power Delivery Safety Warning (Mandatory Read)**: `v5.5` **sweet-spot builds** default to `PL1 Ovrd = Enabled`, `PL1 / PL2 = Auto` (**`1.2x / 1.4x`** factory fused TDP), `PL1 Time Window (Tau) = 56 s`, `Core -30 mV` / `CLR -20 mV` / `SA 0 mV`, and `C0/C1`; **`*_DEF` companion builds stay at stock conservative defaults** (`0 mV`, `1.0x / 1.2x TDP`, `Tau = 1 s`). **On X99 motherboards with weak VRM cooling, no direct airflow, or aging MOSFETs, lower `PL1 Tau` to `1 s` / disable `PL1 Ovrd` (or flash `_DEF`), and NEVER blindly raise wattage or disable SVID for prolonged stress tests!**
 
 ### Step 3: Optional Optional Win10/11 Microcode Toggle (Required Only for E5 v3 Turbo Unlock)
 1. Check **CPU-Z / HWiNFO** first to see if all-core turbo is already active: **if it is already active, do NOT run this toggle** (enabling the bypass can add ~`11–12 ns` RAM latency). Only if turbo fails to activate, right-click [`WIN10_11_MCUPDATE_TOGGLE.bat`](WIN10_11_MCUPDATE_TOGGLE.bat) → **Run as administrator**, press **`Y`**, and reboot (run again and press **`R`** anytime to restore losslessly; **NEVER delete `System32\mcupdate_GenuineIntel.dll` manually**, or Win10/11 will enter an automatic repair BSOD loop). E5 v4 or Linux / ESXi users can skip this step.
@@ -82,19 +82,19 @@ Deeply customized based on the stock HSGM **X99-YF3** English 16MB firmware [`ba
 ## 🔧 Technical Details, File List & Checksums (Advanced Reference)
 
 <details>
-<summary>⚙️ Click to expand: Low-level architecture & mod technical details (SnowMod v5.1 / Native PciBus / $SPF Form 0x0081 / Defaults Sync)</summary>
+<summary>⚙️ Click to expand: Low-level architecture & mod technical details (SnowMod v5.5 / Native PciBus / $SPF Form 0x0081 / Defaults Sync)</summary>
 
 1. **Stock Base & Branding (IFD / ME / SMBIOS)**
    * The first 8 MB (`0x00000000–0x007FFFFF`, IFD + Intel ME) of `YF3ZH.ROM` is byte-for-byte identical to [`bak/X99YF3.bin`](bak/X99YF3.bin) (`[:0x800000]` SHA-256 = `33616cfa071a9ab75c1903f45a21ee5fb8b4294f427129f858985599a5b360ea`);
    * Cleaned 698/660 live-dumped dirty NVRAM entries in stock `FV[0]/FV[1]`, rebuilding `FV[0]` as clean `StdDefaults`-only and erasing `FV[1]` to `0xFF`;
    * `AMITSE.efi` top/bottom banners updated to `SnowMod-X99BIOS` (PE CheckSum recalculated, preserving `%04x` / `%x.%02x.%04x`); stock boot Logo (`7BB28B99`) preserved;
-   * `SnowModBrandDxe` (`5A90D301`) updates Type 0 (`SnowMod-X99BIOS (AMI)` / `SnowMod-YF3-v5.4` / `12/22/2026`), Type 1 (`X99-YF3 (SnowMod-X99BIOS)`), Type 2 Version (`YF3 / SnowMod-YF3-v5.4`), and the first Type 11 OEM string at `ReadyToBoot`, **fully preserving stock Type 2 vendor/model (`HSGM / X99`)**.
+   * `SnowModBrandDxe` (`5A90D301`) updates Type 0 (`SnowMod-X99BIOS (AMI)` / `SnowMod-YF3-v5.5` / `12/22/2026`), Type 1 (`X99-YF3 (SnowMod-X99BIOS)`), Type 2 Version (`YF3 / SnowMod-YF3-v5.5`), and the first Type 11 OEM string at `ReadyToBoot`, **fully preserving stock Type 2 vendor/model (`HSGM / X99`)**.
 2. **Chinese–English Reference & Annotation Menus + SimSun 16px Bitmap Font**
    * Concise Chinese in the left pane, `[Original English]` pinned on the first line of the right-pane help; localized `Setup` (`478` labels / `118` help), `Platform` (`4310` labels / `862` help), and `AMITSE` (`155` strings);
    * Built a **900-glyph** (103 narrow + 797 wide) `SimSun 16px` 1bpp `SimpleFont` bitmap font from scratch, verified via `x99_bios_localize.py verify` with **0 missing glyphs, 0 blank glyphs, 0 glossary blacklist hits, and 100% format-specifier parity**.
-3. **`A134C001` v5.4 Fully Dynamic Turbo Unlock + 3-Rail Undervolt + S3 Resume + `PpmInitialize` Decoupling (2026-12-22 Upgrade)**
+3. **`A134C001` v5.5 Fully Dynamic Turbo Unlock + 3-Rail Undervolt + S3 Resume + `PpmInitialize` Decoupling (2026-12-22 Upgrade)**
    * Adds **direct `MSR 0x601` (PP0 ICC current limit) control**, **removes the `-110 mV` undervolt cap**, and adds **`XE OC bypass`**; `PL1/PL2` remain `Auto` by default (manual up to `300W / 350W`).
-   * Injected single-socket `A134C001` v5-C (`DEPEX = 665E3FF6... AND 0067835F...`) for this board's `IntelSetup` (total size **`0x17CB`**, `OverClocking Feature = 0x161E`, `Core Max OC Ratio = 0x1640`, `Core Voltage Offset/Prefix = 0x1644/0x1646`, `CLR Max OC Ratio = 0x167B`, `CLR Voltage Offset/Prefix = 0x167F/0x1681`, `CLR Min Ratio = 0x17A7`, `Uncore(SA) Voltage Offset/Prefix = 0x1684/0x1686`, `PL1 = 0x13B5`, `PL2 = 0x13BC`);
+   * Injected single-socket `A134C001` v5.5 (`DEPEX = 665E3FF6... AND 0067835F...`) for this board's `IntelSetup` (total size **`0x17CB`**, `OverClocking Feature = 0x161E`, `Core Max OC Ratio = 0x1640`, `Core Voltage Offset/Prefix = 0x1644/0x1646`, `CLR Max OC Ratio = 0x167B`, `CLR Voltage Offset/Prefix = 0x167F/0x1681`, `CLR Min Ratio = 0x17A7`, `Uncore(SA) Voltage Offset/Prefix = 0x1684/0x1686`, `PL1 = 0x13B5`, `PL2 = 0x13BC`);
    * Injected 32-bit XIP `A134S3Pei` (`A134C001-0002-...`, `ImageBase = 0xFFE9BB78`) into `FV[2]` for full S3 sleep/resume state restoration;
    * `PpmInitialize (3FFCAE95)` patched at 3 `sigA` sites to prevent `MSR 0xCE[29]` overwrites and `ExitPmAuth` lockouts (PE CheckSum recalculated, outer `0x13 DXE_DEPEX` preserved).
 4. **Hidden OC Menu Unlock + Form `0x0081` & `$SPF` Synchronization**
@@ -132,10 +132,10 @@ HSGM-X99-YF3/
 
 | File | Size (Bytes) | Description | MD5 | SHA-256 |
 |---|---:|---|---|---|
-| **`YF3ZH_8M.bin`** | `8,388,608` | Modded 8MB BIOS-only region (`0x800000–0xFFFFFF`, preferred for Windows `-bios`) | `8c39770137a23295b0df355960e332a1` | `235a13cdac35172469923adfa8516e4b4b1543ed1d1fa4a100791b86596793e5` |
-| **`YF3ZH_DEF_8M.bin`** | `8,388,608` | Stock-defaults 8MB BIOS-only region (retains stock defaults for legacy/non-GOP GPUs) | `58bd3d2f537d20bea90bedbf23500057` | `d63601070933159c271a34837bc46c741bfd3314a79da194ece0da46c8d07c64` |
-| **`YF3ZH.ROM`** | `16,777,216` | Modded 16MB full image (first 8MB IFD/ME byte-identical to stock) | `4e7910a65a13a5b4d65f8c1d02e55d75` | `31ad364ba4eec7ae6ad9a3bad098501318344754c1f965f0e7edbbb756cb7e9d` |
-| **`YF3ZH_DEF.ROM`** | `16,777,216` | Stock-defaults 16MB full image (first 8MB stock IFD/ME, stock defaults for legacy GPUs) | `f3aceea9ad9a3a0baf6691ee1072aedf` | `aa31e996060fa22c404004cc643de5775a1a65c6506dfcdf6d67d21fc2262619` |
+| **`YF3ZH_8M.bin`** | `8,388,608` | Modded 8MB BIOS-only region (`0x800000–0xFFFFFF`, preferred for Windows `-bios`) | `537d6835ed340f3424595fe759d000b5` | `c14a8508019acf2c7b8a96f68beba1be90da4bfdd4ac49b87227eb094df789e7` |
+| **`YF3ZH_DEF_8M.bin`** | `8,388,608` | Stock-defaults 8MB BIOS-only region (retains stock defaults for legacy/non-GOP GPUs) | `3d511c49a05c9598761f74409f1ae4a2` | `feb77eee154635cf3c722d54eab2cba8a743e84bfba621cc58d20283a6f4709e` |
+| **`YF3ZH.ROM`** | `16,777,216` | Modded 16MB full image (first 8MB IFD/ME byte-identical to stock) | `b50931c9eb2257f82a1d1bab30c153c6` | `c51cd227e885c58cdfb1b84e2efeb3c4d32bb853e52c02b8f7edc425b71cae6b` |
+| **`YF3ZH_DEF.ROM`** | `16,777,216` | Stock-defaults 16MB full image (first 8MB stock IFD/ME, stock defaults for legacy GPUs) | `2dfb0c662fe0477f648b3d49215ba840` | `5b3126375b9ae916837226a0ed397c7cffd9fd0c6831384f85722a336aabc494` |
 | [`bak/X99YF3.bin`](bak/X99YF3.bin) | `16,777,216` | Stock 16MB base image (`G3X99911`, `2021-06-28`) | `dfe48c0ae50056f9c78f54b1bc80eced` | `21f3e9ffcf88e8701661c49f6b756dd5264760427e79c8cf86c3bd5870da8a57` |
 
 </details>

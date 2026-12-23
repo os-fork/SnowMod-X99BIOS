@@ -30,7 +30,7 @@
 
 后续单板及批量 X99 BIOS 魔改统一采用 **方案 C（主会话控高风险串行主干 + `dsh` 并行处理零变砖外围任务）**：
 
-1. **`dsh` 模型与推理档位硬约束**：调用 `dsh` 统一使用 **DeepSeek v4.1 + `--effort high`**，**禁止使用 `--effort max`**；严禁将底层二进制改造或仓库级收口外包给 `dsh`。
+1. **`dsh` 模型与推理档位硬约束**：通过 `cospan` 调用 `dsh` 时**默认省略 `--model`**（直接继承 `~/.dsh` 已配置的默认 provider/模型，不要显式传 `--model v4.1-flash` 以免触发 `deepseek-official` 缺少 `DEEPSEEK_API_KEY` 报错），统一使用 **`--effort high`**（只读验证/终审加 `--readonly`），**禁止使用 `--effort max`**；严禁将底层二进制改造或仓库级收口外包给 `dsh`。
 2. **主会话负责（高风险、强耦合）**：
    - **阶段 0 批量建档**：脚本化批量下载目标底包、解压、执行 `probe`、哈希去重，产出总体检矩阵；
    - **阶段 1–5.5 底层二进制改造**：微码清理与 `FIT`/`MPDT` 维护、`A134C001` v5.1 + `PpmInitialize` 防覆写 + `A134S3Pei` S3 恢复、双路 `X99MpAll`、`PciBus` 原生 ReBAR 反汇编重定位、IFR/`$SPF` 解锁同步、四重默认存储 + `*_DEF` 原版默认伴随版、品牌印记（`SnowModBrandDxe`/`AMITSE` 顶底栏）与 Logo 注入；

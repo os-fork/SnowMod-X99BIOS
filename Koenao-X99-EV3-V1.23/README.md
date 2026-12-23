@@ -11,10 +11,10 @@
 ## ✨ 刷完能带来什么？
 
 - **专为玩家重构的中英对照与批注菜单**：左栏精简专业中文，右栏首行置顶 `[Original English Name]` 英文原名对照，关键项补充 `[本固件]` 实效批注；嵌入 `SimSun 16px` 点阵字库（`901` 个字形），零缺失字形。
-- **E5 v3 动态全核鸡血 + 核/环/SA 三路独立降压 + `PpmInitialize` 防覆写**：注入 `A134C001` v5 DXE 驱动并应用 `PpmInitialize` 三点防覆写补丁，自动解锁全核最高睿频并同步 IFR PL1/PL2 与 PCU CSR 功耗墙（默认 `Auto` 出厂熔丝 TDP，支持在 `SOCKET RAPL` 中手动调整 PL1/PL2 与时间窗口），可在 BIOS 中直接设置 Core / Ring / SA 降压（`5–110 mV`）与倍频。
+- **E5 v3 动态全核鸡血 + 核/环/SA 三路独立降压 + `PpmInitialize` 防覆写**：注入 `A134C001` v5.5 DXE 驱动并应用 `PpmInitialize` 三点防覆写补丁，自动解锁全核最高睿频并同步 IFR PL1/PL2 与 PCU CSR 功耗墙（默认 `Auto` 出厂熔丝 TDP，支持在 `SOCKET RAPL` 中手动调整 PL1/PL2 与时间窗口），可在 BIOS 中直接设置 Core / Ring / SA 降压（`5–110 mV`）与倍频。
 - **支持 `ReBarDxe` Resizable BAR（搭配 `ReBarState.exe`）**：为兼容早期 `ZX-99EV3 V1.23`（`GHX99014`）硬件基座、避免跨代移植 `PciBus` 触发卡 POST `02`，`v5.3` 延续 `v5.2` 兼容方案，保留原厂 `PciBus` 并注入 `ReBarDxe` 驱动（默认关闭 CSM 并启用 `Above 4G Decoding`），进系统后以管理员运行目录内 `ReBarState.exe` 输入 `32` 回车重启即可启用 Resizable BAR。
 - **隐藏超频、电源管理与内存调节菜单全解锁**：解锁 `OverClocking Feature`（超频设置）、`Page Policy`（页面策略）、`Memory Training`（内存训练）与 `XE Ratio Limit`（`XE 倍频限制`，`v5.3` 解锁全部 `1–24 核`倍频限制）；`v5.3` 同步解锁 `CPU - 高级电源管理调优`（含 `配置 PP0_CURT_CFG_CTRL_MSR`，MSR `0x601` 电流限制输入 `2048` 即不限制 ICC）、`CPU C 状态控制` / `CPU T 状态控制`、`CPU 温控管理`、`Uncore (SA 电压)`、`SVID/FIVR` 与 `TJ-Max 偏移` 等隐藏菜单（原厂已在 `Memory Configuration` 内开放 `Memory Timings & Voltage Override` 时序电压菜单）。
-- **精准微码清理 & 稳定性调优**：移除 `0x000306F2 rev 0x3D` 微码同时完整保留 `MPDT` 与 E5 v4 `0x000406F1 rev 0x0B00002E`，预设 C2 封装限制、禁用 C6 / PCH DMI ASPM / PCIe Root Port 1~8 L1 Substates / MemTest，兼顾鸡血降压高负载稳定性。
+- **精准微码清理 & 稳定性调优**：移除 `0x000306F2 rev 0x3D` 微码同时完整保留 `MPDT` 与 E5 v4 `0x000406F1 rev 0x0B00002E`，预设 C0/C1 封装限制、禁用 C6 / PCH DMI ASPM / PCIe Root Port 1~8 L1 Substates / MemTest，兼顾鸡血降压高负载稳定性。
 - **开箱甜点默认（`v5.3`）**：甜点版默认 `电源技术 = 自定义`（`IntelSetup[0x135A] = 2`），在 `Platform` IFR、`FV[0]/FV[1] StdDefaults`（含活跃 `IntelSetup` 尾节点）、`9221315B` 与 `AMITSE $SPF` 四重默认存储同步；`_DEF` 原版默认版保持原厂 `电源技术 = 节能`（`1`）。
 
 ---
@@ -37,7 +37,7 @@
 
 ### 第二步：清 CMOS 并按需调节降压 / 倍频
 1. 刷写完成后关机断电清 CMOS（或进 BIOS 按 **`F3`** 加载优化默认值 + **`F4`** 保存退出）。
-2. 此时超频总开关、纯 UEFI、`大于 4G 地址解码`、C2 封装限制均已默认生效，且**默认负压为 `0 mV`** 零风险起步。
+2. 此时超频总开关、纯 UEFI、`大于 4G 地址解码`、C0/C1 封装限制均已甜点版默认 `Core -30 mV` / `CLR -20 mV` / `SA 0 mV`、`PL1 Tau = 56s`、`1.2x/1.4x TDP`、`C0/C1`（`_DEF` 保持 `0 mV` 原厂默认）。
 3. 如需调整降压或倍频，进入 **`Intel 平台设置 → 超频设置`** 参考下表微调：
 
 | BIOS 菜单路径（`Intel 平台设置 → 超频设置`） | 推荐值 | 通俗说明 |
@@ -48,13 +48,13 @@
 | `环形总线 (CLR/Ring) → 环形总线最大倍频` | `28` / `29`（默认 `0` = 自动） | 大内存高负载下适当降 1~2 档有助于稳定 |
 | `环形总线 (CLR/Ring) → 环形总线电压偏移 / 偏移符号` | `35` ~ `45` / `[-]` | 支持 `5–110 mV`（`5 mV` 步进），避免缓存降压过深报错 |
 | `非核心/系统代理 (Uncore) → 非核心 (SA) 电压偏移` | `0` ~ `30` / `[-]` | 支持 `5–110 mV`（`5 mV` 步进），运行前自动探测 `0x80000310` |
-| `CPU C 状态控制 → 封装 C 状态限制 / C3 / C6 报告` | `C2 状态` / `禁用` / `禁用`（已默认） | 防止大幅负压下轻重负载切换瞬间掉压冻屏 |
+| `CPU C 状态控制 → 封装 C 状态限制 / C3 / C6 报告` | `C0/C1 状态` / `禁用` / `禁用`（已默认） | 防止大幅负压下轻重负载切换瞬间掉压冻屏 |
 
 > [!WARNING]
 > **调整电压偏移时，下方`偏移符号`必须选择 `[-]`（负压降压）！填写 `[+]` 无效。**
 
 > [!CAUTION]
-> **⚡ v5.1 供电与散热安全警告（必读）**：`v5.1` 默认 `PL1 / PL2` 与原厂一致为 **`Auto`**（即 **CPU 出厂熔丝 TDP** `1.0x / 1.2x`），`长期功耗时间窗口 (PL1 Tau)` **默认 `1s`**。**若单烤 FPU / AVX2 想跑出更高频率，需要在 BIOS 中同时手动修改功率（PL1 / PL2 瓦数）和拉长时间窗口（如设为 `56s`）**，满载频率与功耗会显著上升（升温极快）；**供电散热较弱、无风道直吹或 MOS 管已老化的 X99 主板，严禁盲目拉长时间窗口或关闭 SVID 通信长时间烤机，否则有烧供电风险！** 建议风冷或老旧/入门主板保持默认 `1s` 窗口与 `SVID = 启用`，或手动限低功耗。
+> **⚡ v5.5 供电与散热安全警告（必读）**：`v5.5` **甜点版**默认已开启 `PL1 Ovrd = 启用`、`PL1 / PL2 = Auto`（按 CPU 出厂熔丝 TDP **`1.2x / 1.4x`** 运行）、`长期功耗时间窗口 (PL1 Tau) = 56s`、`Core -30 mV` / `CLR -20 mV` / `SA 0 mV` 与 `C0/C1`；**`_DEF` 伴随版保持原厂保守默认**（`0 mV`、`1.0x / 1.2x TDP`、`Tau = 1s`）。**供电散热较弱、无风道直吹或 MOS 管已老化的 X99 主板，建议将 `PL1 Tau` 调回 `1s` / 关闭 `PL1 Ovrd`（或改刷 `_DEF` 版），严禁盲目拉高瓦数或关闭 SVID 通信长时间烤机，以免烧毁供电！**
 
 ### 第三步：按需开启 Windows 10/11 微码安全旁路与启用 ReBAR
 - 先用 **CPU-Z / HWiNFO** 检查全核睿频（鸡血）是否已生效：**已生效则无需运行**（实测开启微码旁路可能导致内存延迟增加约 `11–12 ns`）；仅当鸡血未生效时，再右键以管理员身份运行 [`WIN10_11_MCUPDATE_TOGGLE.bat`](WIN10_11_MCUPDATE_TOGGLE.bat) 按 **`Y`** 启用微软签名微码旁路并重启（随时可再次运行按 **`R`** 无损还原；**切勿手动直接删除 `System32\mcupdate_GenuineIntel.dll`**，否则 Win10/11 会进开机修复蓝屏循环）。若使用 E5 v4 或 Linux / ESXi 宿主机可跳过本步。
@@ -84,11 +84,11 @@
 
 1. **原厂硬件基座完整保留 & 品牌印记**
    - 经静态解析确认，实机备份底包 `ZX-99EV3_V1.23.bin` 实际源自早期 **`HUANANZHI X99-TF` 通刷固件**（`$FID: GHX99014`，Build `2019-10-28`，Intel ME `9.1.37.1002`，SMBIOS `HUANANZHI / X99-TF`），并非科脑官方原厂 `ZX-99EV3` 底包。本固件完整保留底包 `0x000000..0x7FFFFF`（IFD + Intel ME）、`FV_NVRAM` 边界结构、板载 SMBIOS/DMI (`DAF4BF89 @ 0xA724B0`)、开机 Logo (`7BB28B99`) 及温控/网卡/声卡/USB/NVMe 驱动。
-   - 在 `AMITSE.efi` (`B1DA0ADF`) 原位修补硬编码顶/底栏、对齐 `DataDirectory[2].Size` 并重算 PE CheckSum（`0x00063357`），同时注入 `SnowModBrandDxe`（`5A90D301`，版本 `SnowMod-EV3-V123-v5.4`）在 `ReadyToBoot` 同步 SMBIOS Type 0/1/2 Str 3/11（完整保留底包 Type 2 厂商 `HUANANZHI` 与型号 `X99-TF`）。
+   - 在 `AMITSE.efi` (`B1DA0ADF`) 原位修补硬编码顶/底栏、对齐 `DataDirectory[2].Size` 并重算 PE CheckSum（`0x00063357`），同时注入 `SnowModBrandDxe`（`5A90D301`，版本 `SnowMod-EV3-V123-v5.5`）在 `ReadyToBoot` 同步 SMBIOS Type 0/1/2 Str 3/11（完整保留底包 Type 2 厂商 `HUANANZHI` 与型号 `X99-TF`）。
 2. **中英对照与批注菜单 + SimSun 16px 点阵字库**
    - 完整汉化 `AMITSE` (`B1DA0ADF`, 135 条)、`Setup` (`899407D7`, 左栏 538 条 / 帮助 117 条) 与 `Platform` (`ABBCE13D`, 左栏 4,308 条 / 帮助 858 条)，保留 `[Original English Name]` 英文原名对照与 `[本固件]` 实效说明。
    - 在 `AMITSE` 中从零构建嵌入 **SimSun 16px 1bpp `SimpleFontPkg`**（`narrow=103`, `wide=798`，共 `901` 个字形），经独立校验覆盖全固件全部字符，**0 缺失字形**、**0 机翻黑名单词**。
-3. **动态全核睿频解锁（`A134C001` v5 + `PpmInitialize` 三点防覆写补丁）**
+3. **动态全核睿频解锁（`A134C001` v5.5 + `PpmInitialize` 三点防覆写补丁）**
    - 针对本板 `Platform` `IntelSetup` 变量结构（总长 **`0x17CB`** 字节，对应 `OverClocking Feature @0x161E`、`PL1/PL2 @0x13B5/0x13BC`、`Core Max OC Ratio @0x1640`、`Core Voltage Offset @0x1644`/`Prefix @0x1646`、`CLR Max OC Ratio @0x167B`、`CLR Voltage Offset @0x167F`/`Prefix @0x1681`、`SA Voltage Offset @0x1684`/`Prefix @0x1686`、`CLR Min Ratio @0x17A7`）注入精确匹配的 `A134C001-0001-4C34-9A00-000000000001` v5 DXE 驱动（`@0xB67718`）。
    - 对原厂 `PpmInitialize` (`3FFCAE95 @0x8C3C18`) 应用三点防覆写补丁（跳过 `MSR 0xCE[29]==1` 时对 `MSR 0x610` 与 PCU CSR `0x0A0040E8/EC` 的 `1.0x/1.2x` 覆写，并跳过 `ExitPmAuth` 阶段 `CAPID4[28]==0` 时对 `0x0A0040EC[31]` 的锁死），与 `A134C001` 配合解除 BIOS/PPM 侧功耗墙覆写。
 4. **精准微码清理与兼容性保留**
@@ -129,9 +129,9 @@ Koenao-X99-EV3-V1.23/
 | 文件 | 大小 | 说明 | MD5 | SHA-256 |
 | :--- | :--- | :--- | :--- | :--- |
 | [`bak/ZX-99EV3_V1.23.bin`](bak/ZX-99EV3_V1.23.bin) | `16,777,216` 字节 (`16MB`) | 实机备份 16MB 底包（实际为 `HUANANZHI X99-TF` / `$FID: GHX99014`，`2019-10-28`，非科脑原厂底包） | `b394548826538050b18e185216d9962c` | `0339f4ff092b4fb4d90615061c5cf9bd69cc2261bc7bb0a62c2f346312c46e9c` |
-| `EV3V123ZH.ROM` | `16,777,216` 字节 (`16MB`) | 魔改 16MB 完整镜像（`v5.3`，前 8MB IFD/ME 与原厂逐字节一致） | `1b8366284b281cf381f5e5c9077bc907` | `f651cdc03af8c389b33ae31c3e78424b3adeeb8dc926b9f0c1426ea03861bd02` |
-| `EV3V123ZH_DEF.ROM` | `16,777,216` 字节 (`16MB`) | 原版默认版 16MB 完整镜像（`v5.3`，前 8MB 原厂 IFD/ME，保持原厂默认设置，老显卡兼容） | `880f79a69cba00609a1a8cbd59d63dbb` | `16404fc07054d6301854566a00ac9be34ef0198befff5b800fc9ee6a4ad85f30` |
-| `EV3V123ZH_8M.bin` | `8,388,608` 字节 (`8MB`) | 魔改 8MB 纯 BIOS 区（`v5.3`，`0x800000..0xFFFFFF`，Windows 下 FPT `-bios` 推荐） | `2d41f43b4ed4602bb953a3f5d466274b` | `1cd3359afd3d38258fa23dadd2be19d3fe1079c3584bf10e887d24d3d5165d92` |
-| `EV3V123ZH_DEF_8M.bin` | `8,388,608` 字节 (`8MB`) | 原版默认版 8MB 纯 BIOS 区（`v5.3`，保持原厂默认设置，老显卡/无 GOP 兼容） | `75e0d2a84d408b865439db1afeb90c0a` | `55e19f2a73b4ae60eef7f2cf832706c5963821c28322010d09357a980b021d29` |
+| `EV3V123ZH.ROM` | `16,777,216` 字节 (`16MB`) | 魔改 16MB 完整镜像（`v5.3`，前 8MB IFD/ME 与原厂逐字节一致） | `c2cd0cce34bb559ad7ace39989b9a067` | `89498657e34fbd603fdfae320e7b3eeb5cf379fb46b4a0a6748abb45b864fa5c` |
+| `EV3V123ZH_DEF.ROM` | `16,777,216` 字节 (`16MB`) | 原版默认版 16MB 完整镜像（`v5.3`，前 8MB 原厂 IFD/ME，保持原厂默认设置，老显卡兼容） | `93547ff10907b3080aed1efe4e927b6b` | `d203279f3930610a3642cbe06ea3b54ebf8381d3ab8c87954e1e69cfe517aff3` |
+| `EV3V123ZH_8M.bin` | `8,388,608` 字节 (`8MB`) | 魔改 8MB 纯 BIOS 区（`v5.3`，`0x800000..0xFFFFFF`，Windows 下 FPT `-bios` 推荐） | `5d10ded1edd71ed851352b50f6aba391` | `7da995b8fe63506132e3eaadac32af9c66509a2561a8bdc45b44f81c15581100` |
+| `EV3V123ZH_DEF_8M.bin` | `8,388,608` 字节 (`8MB`) | 原版默认版 8MB 纯 BIOS 区（`v5.3`，保持原厂默认设置，老显卡/无 GOP 兼容） | `ec024ad8b8d18e6fd7519a38953e07c3` | `4f479d6b8dc84b3ec060aea4e33937423c3142ab580ce0f6748ef7bf9a8971dd` |
 
 </details>

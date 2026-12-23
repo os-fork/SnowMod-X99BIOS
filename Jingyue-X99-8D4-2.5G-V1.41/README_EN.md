@@ -10,7 +10,7 @@ Deeply customized based on the official "mass-production BIOS" [`bak/J9984402_st
 ## ✨ What You Get After Flashing
 
 - **Player-Focused Chinese–English Reference & Annotation Menus**: Localized from stock English `AMITSE`, `Setup`, and `Platform`, with `[Original English Name]` and **`[本固件]`** practical notes pinned at the top of the right-pane help; embeds a homologous `SimSun 16px` bitmap font (**`908` glyphs**) with **0 missing glyphs** and 0 glossary blacklist hits.
-- **Dual-Socket Dynamic E5 v3 Turbo Unlock + 3-Rail IA/CLR/SA Undervolt & Power-Limit Decoupling**: Integrates the `A134C001` v5.1 main engine (`IntelSetup = 0x17C5`, diagnostic variable `Jy8d4A134Dig`) and the synchronous dual-socket companion `Jy8d4MpAll`, supporting independent `5–110 mV` undervolting for Core (IA), Ring/Cache (CLR), and System Agent (SA), and decoupling `PpmInitialize` so PL1/PL2 (default `Auto` fused TDP, manual cap `300W/350W`) work from the BIOS menu; **configure once in BIOS and it applies synchronously to both CPUs**; automatically skips multiplier unlock on E5 v4 while retaining voltage tuning.
+- **Dual-Socket Dynamic E5 v3 Turbo Unlock + 3-Rail IA/CLR/SA Undervolt & Power-Limit Decoupling**: Integrates the `A134C001` v5.5 main engine (`IntelSetup = 0x17C5`, diagnostic variable `Jy8d4A134Dig`) and the synchronous dual-socket companion `Jy8d4MpAll`, supporting independent `5–110 mV` undervolting for Core (IA), Ring/Cache (CLR), and System Agent (SA), and decoupling `PpmInitialize` so PL1/PL2 (default `Auto` fused TDP, manual cap `300W/350W`) work from the BIOS menu; **configure once in BIOS and it applies synchronously to both CPUs**; automatically skips multiplier unlock on E5 v4 while retaining voltage tuning.
 - **Stock Native Resizable BAR Out of the Box (No Tool Required)**: Leaves the **stock `PciBus` untouched** (native ReBAR), bound directly to **`Above 4G Decoding @ Setup[0x0034]`** and **`Re-Size BAR Support @ Setup[0x0035]`**; the Sweet-Spot variant enables both by default with `CSM Support @ Setup[0x0060]` disabled, and **no `ReBarState.exe` is needed**.
 - **Hidden Menus Unlocked + Stock Defaults Preserved**: Unlocks `0x03F0` (`OverClocking Feature`), `0x007D` (`Page Policy`), `0x007E` (`Memory Training`), and `0x0381` (`XE Ratio Limit`); stock `Form 0x0081` (`Memory Timings & Voltage Override`) is already open; the Sweet-Spot variant syncs `Overclocking Lock = Disable`, `Storage/Video = UEFI`, Package `C2`, disables `C3`/`C6`/`DMI ASPM`, and sets `Offset Prefix = [-]` (`L1 Substates`/`MemTest` are already disabled in stock defaults), while `_DEF` keeps stock CSM enabled and other stock defaults; stock `ACPI Sleep State = Suspend Disabled` (`Setup[0x0022]=0`) is fully preserved (stock `Setup` has no S3 sleep option).
 - **Win10/11 Microcode Safe Bypass**: Bundles `WIN10_11_MCUPDATE_TOGGLE.bat` using a Microsoft WHQL-signed placeholder, avoiding the boot-repair loop caused by directly deleting files.
@@ -52,14 +52,14 @@ Deeply customized based on the official "mass-production BIOS" [`bak/J9984402_st
 | `环形总线 (CLR/Ring) → 环形总线最大倍频` (`CLR Max OC Ratio`) | `28` / `29` (default `0` = Auto) | Stepping down 1–2 bins under heavy large-RAM loads improves cache & IMC stability |
 | `环形总线 (CLR/Ring) → 环形总线电压偏移 / 偏移符号` (`CLR Voltage Offset` / `Offset Prefix`) | `35` ~ `45` / **`[-]`** | With large RAM capacities, don't push too low to avoid WHEA errors (`5–110 mV`) |
 | `非核心/系统代理 (Uncore) → 非核心 (SA) 电压偏移` (`Uncore (SA) Voltage Offset`) | `0` ~ `30` / **`[-]`** | Safely skipped if Domain 3 is fused/unsupported on retail Xeon steppings (`5–110 mV`) |
-| `CPU C 状态控制 → 封装 C 状态限制 / C3 / C6 报告` (`CPU C State Control → Package C State limit / C3 / C6 report`) | `C2 状态` / `禁用` / `禁用` (`C2` / `Disabled` / `Disabled`, already default on Sweet-Spot) | Prevents voltage-droop freezes during sudden light/heavy load transitions under heavy undervolt |
+| `CPU C 状态控制 → 封装 C 状态限制 / C3 / C6 报告` (`CPU C State Control → Package C State limit / C3 / C6 report`) | `C0/C1 状态` / `禁用` / `禁用` (`C2` / `Disabled` / `Disabled`, already default on Sweet-Spot) | Prevents voltage-droop freezes during sudden light/heavy load transitions under heavy undervolt |
 | `功耗限制 → 长时/短时功耗限制` (`Power Limit → Long/Short Duration Power Limit`) | `0` (Auto) or manual value | `0` runs at CPU factory fused TDP; manual cap `300W / 350W` with `PL2 ≥ PL1`; `PL1 Tau` defaults to `1 s` |
 
 > [!WARNING]
-> **Must-Check Before Tuning Voltage: `偏移符号` (`Offset Prefix`) MUST be set to `[-]` (minus sign, pre-configured on Sweet-Spot)!** Never change it to `[+]` (the engine safely ignores positive offsets); the valid `A134C001` v5.1 undervolt range is `5–110 mV` (`5 mV` steps).
+> **Must-Check Before Tuning Voltage: `偏移符号` (`Offset Prefix`) MUST be set to `[-]` (minus sign, pre-configured on Sweet-Spot)!** Never change it to `[+]` (the engine safely ignores positive offsets); the valid `A134C001` v5.5 undervolt range is `5–110 mV` (`5 mV` steps).
 
 > [!CAUTION]
-> **⚡ v5.1 VRM & Power Delivery Safety Warning (Mandatory Read)**: `v5.1` keeps `PL1 / PL2` at **`Auto`** by default (**CPU factory fused TDP** `1.0x / 1.2x`) with **`PL1 Time Window (Tau)` defaulting to `1 s`**. **If you want higher clocks during single FPU / AVX2 stress tests, you must manually raise both the power limits (PL1 / PL2 wattage, manual cap `300W / 350W` on this build) and the duration window (`PL1 Tau`, e.g., `56 s`) in BIOS**, which significantly raises clocks, power draw, and heat. **On X99 motherboards with weak VRM cooling, no direct airflow, or aging MOSFETs, NEVER blindly extend PL1 Tau or disable SVID for prolonged stress tests — doing so risks burning out the VRM!** Air-cooled or older/budget boards should keep the default `1 s` window and `SVID = Enabled` (or manually cap PL1/PL2 lower).
+> **⚡ v5.5 VRM & Power Delivery Safety Warning (Mandatory Read)**: `v5.5` **sweet-spot builds** default to `PL1 Ovrd = Enabled`, `PL1 / PL2 = Auto` (**`1.2x / 1.4x`** factory fused TDP), `PL1 Time Window (Tau) = 56 s`, `Core -30 mV` / `CLR -20 mV` / `SA 0 mV`, and `C0/C1`; **`*_DEF` companion builds stay at stock conservative defaults** (`0 mV`, `1.0x / 1.2x TDP`, `Tau = 1 s`). **On X99 motherboards with weak VRM cooling, no direct airflow, or aging MOSFETs, lower `PL1 Tau` to `1 s` / disable `PL1 Ovrd` (or flash `_DEF`), and NEVER blindly raise wattage or disable SVID for prolonged stress tests!**
 
 ### Step 3: Optional Win10/11 Microcode Toggle & Verification (E5 v3 Turbo Unlock Only)
 
@@ -105,12 +105,12 @@ Deeply customized based on the official "mass-production BIOS" [`bak/J9984402_st
 1. **Stock Base & `SnowMod-X99BIOS` Branding (IFD / SPS / SMBIOS)**
    * Fully preserves the stock first 8MB IFD and Intel C612 `SPS`, stock SMBIOS/DMI hardware identifiers, and Super I/O `NCT5532D`;
    * The stock `AMITSE` has no hardcoded PE banner strings; `AMITSE` HII #2/#3 are updated to `SnowMod-X99BIOS` in Stage 6;
-   * Injected `SnowModBrandDxe` (GUID `5A90D301-99B1-4C53-A100-536E6F774D6F`, `4,696 B`) with brand tag `SnowMod-JY8D4-v5.1`, **fully preserving stock Type 2 motherboard manufacturer and model**.
+   * Injected `SnowModBrandDxe` (GUID `5A90D301-99B1-4C53-A100-536E6F774D6F`, `4,696 B`) with brand tag `SnowMod-JY8D4-v5.5`, **fully preserving stock Type 2 motherboard manufacturer and model**.
 2. **Chinese–English Reference & Annotation UI + SimSun 16px Bitmap Font**
    * Localized `AMITSE`, `Setup`, and `Platform`, keeping `[Original English Name]` on the first line of right-pane help plus `[本固件]` practical notes and anti-garble warnings;
    * Embeds a **908-glyph** `SimSun 16px` 1bpp `SimpleFont` bitmap font; verification results: **0 missing glyphs**, **0 glossary blacklist hits**.
-3. **Dual-Socket v5.1 Driver Stack (`A134C001` v5.1 + `Jy8d4MpAll` + `A134S3Pei`)**
-   * Built-in `A134C001` v5.1 (GUID `A134C001-0001-4C34-9A00-000000000001`, `11,866 B`, tailored to `IntelSetup = 0x17C5`, diagnostic variable `Jy8d4A134Dig`), supporting dynamic turbo unlock, Auto fused TDP + PCU CSR sync, and independent IA / CLR / SA `[-]` undervolting (`5–110 mV`, `5 mV` steps); automatically skips multiplier unlock on E5 v4 while retaining voltage tuning;
+3. **Dual-Socket v5.1 Driver Stack (`A134C001` v5.5 + `Jy8d4MpAll` + `A134S3Pei`)**
+   * Built-in `A134C001` v5.5 (GUID `A134C001-0001-4C34-9A00-000000000001`, `11,866 B`, tailored to `IntelSetup = 0x17C5`, diagnostic variable `Jy8d4A134Dig`), supporting dynamic turbo unlock, Auto fused TDP + PCU CSR sync, and independent IA / CLR / SA `[-]` undervolting (`5–110 mV`, `5 mV` steps); automatically skips multiplier unlock on E5 v4 while retaining voltage tuning;
    * Synchronous dual-socket companion `Jy8d4MpAll` (GUID `425CA10D-E3B7-0A4F-9C3D-5E7A1B2C4D6E`, `8,286 B`) mirrors Socket 0 MSRs and PCU CSR `Tau` to Socket 1 during DXE, so **a single BIOS configuration applies synchronously to both CPUs**;
    * Applies the 3-site anti-overwrite patch to `PpmInitialize` (`sigB`) and updates the PE checksum;
    * Injects the PEI XIP driver `A134S3Pei` into `FV[2]` (written `@0x6BFE60`) for full S3 resume state restoration; **note that this board's stock `Setup` has no S3 sleep option and only supports the stock `Suspend Disabled` (`Setup[0x0022]=0`)**.
@@ -149,10 +149,10 @@ Jingyue-X99-8D4-2.5G-V1.41/
 
 | File | Size (Bytes) | Description | MD5 | SHA-256 |
 |---|---:|---|---|---|
-| **`JY8D4ZH_8M.bin`** | `8,388,608` | Modded 8MB BIOS-only region (`0x800000–0xFFFFFF`, preferred for Windows `-bios`) | `CCA9A6325FCBEF669D40DDDF7BD3732F` | `11BAAB71BC0986900B49922F598921401A874EC02F81EC8BD393BAB7C203BB05` |
-| **`JY8D4ZH_DEF_8M.bin`** | `8,388,608` | Stock-defaults 8MB BIOS-only region (retains stock defaults for legacy/non-GOP GPUs) | `51BEDEE2C488F166BA6AD9C97363C2E8` | `485FAFBE6F6BE9946A8456C0EAA5EF7A06D927A17083555586091FD0E6693F1F` |
-| **`JY8D4ZH.ROM`** | `16,777,216` | Modded 16MB full image (first 8MB IFD/SPS byte-identical to stock) | `3F6C60DC0B95D6EC29C2E76A7D5E8468` | `5E28A17AAD5FD3DF9E0215463AB67424B628799F2E0EFDEA829B248ADA08E1EB` |
-| **`JY8D4ZH_DEF.ROM`** | `16,777,216` | Stock-defaults 16MB full image (first 8MB stock IFD/SPS, stock defaults for legacy GPUs) | `D7E700B024EC3CA7BD5B67348600C023` | `1A383B10A6984E8A7CDAD4A02496EC47411D2EDEF99FF0CF8C250CA915373C96` |
+| **`JY8D4ZH_8M.bin`** | `8,388,608` | Modded 8MB BIOS-only region (`0x800000–0xFFFFFF`, preferred for Windows `-bios`) | `42878D45D81FE5FF13FFD685D2D67A69` | `CAB71AAE459B54D1170B45933370A0BF6E5D37B6DF98E7C0E2B8E7B2CEBBFA45` |
+| **`JY8D4ZH_DEF_8M.bin`** | `8,388,608` | Stock-defaults 8MB BIOS-only region (retains stock defaults for legacy/non-GOP GPUs) | `2FC7132BEEF410467F48D7307CDABB00` | `6DBE31370051E54BCC559B865B2D27B5B9441B7FB34C98BA1DFD512597574275` |
+| **`JY8D4ZH.ROM`** | `16,777,216` | Modded 16MB full image (first 8MB IFD/SPS byte-identical to stock) | `541A5E893E29FB1FC9438768D241F828` | `7F336C2C59101CD3717F09ABFF9D40195DA2EA76736A498A4E6C82F9090547E4` |
+| **`JY8D4ZH_DEF.ROM`** | `16,777,216` | Stock-defaults 16MB full image (first 8MB stock IFD/SPS, stock defaults for legacy GPUs) | `1ABE2B3F27AB4CA9BA4D63235D2C4097` | `2A8A0E0D9C44D1DB77A72C0AFB756E62235431B38FCC76DF51485E35CF1C2815` |
 | [`bak/J9984402_stock.bin`](bak/J9984402_stock.bin) | `16,777,216` | Stock 16MB base image (`$FID = J9984402`, `2024-09-19`) | `4E6AB830854FF08C45F9C53751CDC998` | `0A2072B1B8526EE3FDB59F35D94B76848FED48566CB265F8872BE62B282ED9D4` |
 
 </details>

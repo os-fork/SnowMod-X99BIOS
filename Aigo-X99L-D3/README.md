@@ -10,7 +10,7 @@
 
 ## ✨ 刷完能带来什么？
 
-- ⚡ **E5 v3 全核鸡血 + 三路独立降压（v5.1）**：内置 `A134C001` v5-C 鸡血引擎并应用 `PpmInitialize` 三点防覆写补丁（附 `A134S3Pei` XIP 驱动），支持 **核心（IA）/ 缓存（CLR）/ 系统代理（SA）** 三路独立 `[-]` 负压（`5–110 mV`），并同步 IFR PL1/PL2 与 PCU CSR 功耗墙；同时保留 E5 v4 `0x0406F1` 微码。
+- ⚡ **E5 v3 全核鸡血 + 三路独立降压（v5.1）**：内置 `A134C001` v5.5 鸡血引擎并应用 `PpmInitialize` 三点防覆写补丁（附 `A134S3Pei` XIP 驱动），支持 **核心（IA）/ 缓存（CLR）/ 系统代理（SA）** 三路独立 `[-]` 负压（`5–110 mV`），并同步 IFR PL1/PL2 与 PCU CSR 功耗墙；同时保留 E5 v4 `0x0406F1` 微码。
 - 🌐 **专为玩家重构的中英对照与批注菜单**：左栏精简专业中文，右栏首行置顶 `[Original English Name]` 英文原名对照，关键项补充 `[本固件]` 实效批注；从零构建 `887` 字形 `SimSun 16px` 点阵字库，0 缺字、0 术语黑名单词，并定制 `SnowMod-X99BIOS` 顶底栏与 SMBIOS 品牌印记。
 - 🚀 **原生 ReBAR 开箱即用**：同源移植 `X99-TF V3.0` 原生 `PciBus` ReBAR 引擎，重定位 `Setup` 缓冲长度（`0x4F`）、将 `Above 4G` 与 `ReBAR` 双策略绑定至 `Setup[0x17]` 并对无对应 SR-IOV 槽位清零保护，默认开启并清 CMOS 后自动生效，**无需运行 `ReBarState.exe`**。
 - 🔓 **解锁隐藏超频与内存菜单**：解除 `超频设置`（`0x03F0`）、`页面策略`（`0x007D`）、`内存训练`（`0x007E`）与 `XE 倍频限制`（`0x0381`）限制，并在 `内存设置`（`0x0004`）中插入 **`内存时序与电压手动调节`（`0x0081`）** 入口及 `$SPF` 全指针同步。
@@ -37,7 +37,7 @@
 
 ### 第二步：清 CMOS 与新手调压推荐
 1. 刷完重启请**断电清 CMOS**（或进 BIOS 按 **`F3`** 加载优化默认 + **`F4`** 保存重启）。
-2. 默认负压为 `0 mV` 零风险起步；如需降压降温，进入 **`Intel 平台设置 → 超频设置`**：
+2. 甜点版默认 `Core -30 mV` / `CLR -20 mV` / `SA 0 mV`、`PL1 Tau = 56s`、`1.2x/1.4x TDP`、`C0/C1`（`_DEF` 保持 `0 mV` 原厂默认）。；如需降压降温，进入 **`Intel 平台设置 → 超频设置`**：
 
 | 设置项（`Intel 平台设置 → 超频设置`） | 怎么填（新手推荐） | 大白话说明 |
 |---|---|---|
@@ -51,7 +51,7 @@
 > **调压时 `偏移符号` 必须选 `[-]`（负号）！** 填 `[+]` 不会生效。
 
 > [!CAUTION]
-> **⚡ v5.1 供电与散热安全警告（必读）**：`v5.1` 默认 `PL1 / PL2` 与原厂一致为 **`Auto`**（即 **CPU 出厂熔丝 TDP** `1.0x / 1.2x`），`长期功耗时间窗口 (PL1 Tau)` **默认 `1s`**。**若单烤 FPU / AVX2 想跑出更高频率，需要在 BIOS 中同时手动修改功率（PL1 / PL2 瓦数）和拉长时间窗口（如设为 `56s`）**，满载频率与功耗会显著上升（升温极快）；**供电散热较弱、无风道直吹或 MOS 管已老化的 X99 主板，严禁盲目拉长时间窗口或关闭 SVID 通信长时间烤机，否则有烧供电风险！** 建议风冷或老旧/入门主板保持默认 `1s` 窗口与 `SVID = 启用`，或手动限低功耗。
+> **⚡ v5.5 供电与散热安全警告（必读）**：`v5.5` **甜点版**默认已开启 `PL1 Ovrd = 启用`、`PL1 / PL2 = Auto`（按 CPU 出厂熔丝 TDP **`1.2x / 1.4x`** 运行）、`长期功耗时间窗口 (PL1 Tau) = 56s`、`Core -30 mV` / `CLR -20 mV` / `SA 0 mV` 与 `C0/C1`；**`_DEF` 伴随版保持原厂保守默认**（`0 mV`、`1.0x / 1.2x TDP`、`Tau = 1s`）。**供电散热较弱、无风道直吹或 MOS 管已老化的 X99 主板，建议将 `PL1 Tau` 调回 `1s` / 关闭 `PL1 Ovrd`（或改刷 `_DEF` 版），严禁盲目拉高瓦数或关闭 SVID 通信长时间烤机，以免烧毁供电！**
 
 ### 第三步：按需开启 Win10/11 微码安全旁路
 - 先用 **CPU-Z / HWiNFO** 检查全核睿频（鸡血）是否已生效：**已生效则无需运行**（实测开启微码旁路可能导致内存延迟增加约 `11–12 ns`）；仅当鸡血未生效时，再右键以管理员身份运行 [`WIN10_11_MCUPDATE_TOGGLE.bat`](WIN10_11_MCUPDATE_TOGGLE.bat) 按 **`Y`** 启用微软签名微码旁路并重启（随时可再次运行按 **`R`** 无损还原；**切勿手动直接删除 `System32\mcupdate_GenuineIntel.dll`**，否则 Win10/11 会进开机修复蓝屏循环）。若使用 E5 v4 或 Linux / ESXi 宿主机可跳过本步。
@@ -65,9 +65,9 @@
 
 1. **原厂硬件基座 & SnowMod 品牌印记**
    - 前 8 MB IFD/ME（`0x000000..0x7FFFFF`）与原厂 [`bak/AGX99111_stock.rom`](bak/AGX99111_stock.rom) 逐字节一致；完整保留原机 `SioDxeInit`、`GenericSio`、开机 Logo (`7BB28B99`) 及静态 SMBIOS (`DAF4BF89`)。
-   - `AMITSE.efi` (`B1DA0ADF`) 顶/底栏更新为 `SnowMod-X99BIOS`（重算 PE CheckSum）；注入 `SnowModBrandDxe` (`5A90D301`, `SnowMod-X99LD3-v5.1`) 更新 SMBIOS Type 0/1/2 Str 3/11（保留 Type 2 Str 1/2）。
-2. **`A134C001` v5-C + `PpmInitialize` 三点防覆写 + `A134S3Pei`**
-   - 针对本板 `IntelSetup`（总长 `0x17CA`）注入 `A134C001` v5-C（`VariableWrite AND CpuCsrAccess` 小端序 DEPEX）。
+   - `AMITSE.efi` (`B1DA0ADF`) 顶/底栏更新为 `SnowMod-X99BIOS`（重算 PE CheckSum）；注入 `SnowModBrandDxe` (`5A90D301`, `SnowMod-X99LD3-v5.5`) 更新 SMBIOS Type 0/1/2 Str 3/11（保留 Type 2 Str 1/2）。
+2. **`A134C001` v5.5 + `PpmInitialize` 三点防覆写 + `A134S3Pei`**
+   - 针对本板 `IntelSetup`（总长 `0x17CA`）注入 `A134C001` v5.5（`VariableWrite AND CpuCsrAccess` 小端序 DEPEX）。
    - `PpmInitialize` (`3FFCAE95`, `sigB` 15,008 B) 精确命中并修补 3 处防覆写与锁死点（重算 PE CheckSum）；在 `FV[3]` VTF 前注入 `A134S3Pei`（`ImageBase=0xFFEC8B88`；因原厂 `Setup` IFR `ACPI Sleep State` 仅开放 `Suspend Disabled`，`Setup[0x0A]` 保持 `0`）。
 3. **同源移植原生 ReBAR + IFR 解锁与 `$SPF` 同步 + 脏 NVRAM 清理**
    - 移植 `TF V3.0` 原生 `PciBus`（`3C1DE39F`），重定位 `Setup` 缓冲长度 `0x53 -> 0x4F`，按 `aigo X99L D3` 结构体映射重定位 32 个有效字段（将不存在的 `+5` 槽安全清零），并把 `Above 4G` 与 `ReBAR` 双策略绑定至 `Setup[0x17]`。
@@ -99,10 +99,10 @@ Aigo-X99L-D3/
 
 | 文件 | 大小 (Bytes) | 说明 | MD5 | SHA-256 |
 |---|---:|---|---|---|
-| **`X99LD3ZH.ROM`** | `16,777,216` | 甜点版 16MB 完整镜像 | `b7647528ffb92230a1246af644f13cc3` | `c9ec8f1e4cb031cfd455b9e9f4693bf09412ed663840190641f5194f41d6447a` |
-| **`X99LD3ZH_8M.bin`** | `8,388,608` | 甜点版 8MB 纯 BIOS Region | `941bc6413c4e48db36743f6bd817b805` | `d83fa5b5c49f4a7f8677b7d701581363d35749fd7d49a9ee2ad581a7354e9a77` |
-| **`X99LD3ZH_DEF.ROM`** | `16,777,216` | 原版默认版 16MB 完整镜像（老显卡兼容） | `e048de7541084d0358b9af557d65fe6f` | `d3b18219f726744fabba5302e910c606edc20a0115892ad881a5dc552fa44a88` |
-| **`X99LD3ZH_DEF_8M.bin`** | `8,388,608` | 原版默认版 8MB 纯 BIOS 区（老显卡兼容） | `295ccc0daeb5aab35c2f405cc32eee18` | `0755a9b35b90228c401960b33acb61d6a8c3d6c29296e6284bfe719e9f387d15` |
+| **`X99LD3ZH.ROM`** | `16,777,216` | 甜点版 16MB 完整镜像 | `7452fd08fc86a9409b76265fe9d8837d` | `8826458d87b120047816642368c02cd57d88a954790c0d913dcaefa3fccde3e0` |
+| **`X99LD3ZH_8M.bin`** | `8,388,608` | 甜点版 8MB 纯 BIOS Region | `897074f15e5cd549c913e0c27e92a8d7` | `2feadaf8d847e377aa9c0e69cd192c8df8b0a6ceb09a3e8f0a892f492ddd75c6` |
+| **`X99LD3ZH_DEF.ROM`** | `16,777,216` | 原版默认版 16MB 完整镜像（老显卡兼容） | `e45d595af8ea0a9c7670e57869915a0d` | `39c257d30f097da05e3e2c8457c81f18954a9a362a1142b41de6bb46413d0449` |
+| **`X99LD3ZH_DEF_8M.bin`** | `8,388,608` | 原版默认版 8MB 纯 BIOS 区（老显卡兼容） | `050fcdceeeeb662b94e59e9755bf7470` | `e6d944eaf3307223f1f05d34c7db2f39ba8ba0330e1f91beb827080b7627e228` |
 | [`bak/AGX99111_stock.rom`](bak/AGX99111_stock.rom) | `16,777,216` | 原厂 16MB 备份底包（`AGX99111`） | `4ca4f1b07465205d4a3995df8163a455` | `ded865af9a3101edcd41a19272427435ce2e1db9a2a6ff50599f966176b94ba0` |
 
 </details>

@@ -10,7 +10,7 @@ Deeply customized based on the official HUANANZHI **X99-F8D PLUS V1.3** stock BI
 ## ✨ What You Get After Flashing
 
 - **Player-Focused Chinese–English Reference & Annotation Menus**: Localized from stock English `AMITSE`, `Setup`, and `Platform`, with `[Original English Name]` and **`[本固件]`** practical notes pinned at the top of the right-pane help; embeds a homologous `SimSun 16px` bitmap font (`103` narrow + `810` wide, `913` glyphs total) with **0 missing glyphs**.
-- **Dual-Socket Dynamic E5 v3 Turbo Unlock + 3-Rail IA/CLR/SA Undervolt & S3 Resume**: Integrates `A134C001` v5.1, `F8dpMpAll` dual-socket sync driver, and `A134S3Pei` S3 resume driver, supporting independent `5–110 mV` undervolting for Core (IA), Ring/Cache (CLR), and System Agent (SA), and decoupling `PpmInitialize` so PL1/PL2 (default `Auto` fused TDP, clamped at `300W/350W`) work from the BIOS menu; automatically skips multiplier unlock on E5 v4 while retaining voltage tuning.
+- **Dual-Socket Dynamic E5 v3 Turbo Unlock + 3-Rail IA/CLR/SA Undervolt & S3 Resume**: Integrates `A134C001` v5.5, `F8dpMpAll` dual-socket sync driver, and `A134S3Pei` S3 resume driver, supporting independent `5–110 mV` undervolting for Core (IA), Ring/Cache (CLR), and System Agent (SA), and decoupling `PpmInitialize` so PL1/PL2 (default `Auto` fused TDP, clamped at `300W/350W`) work from the BIOS menu; automatically skips multiplier unlock on E5 v4 while retaining voltage tuning.
 - **Stock Native Resizable BAR (No Tool Required)**: Uses the stock `PciBus` (`69,312 B`) native ReBAR engine (PCIe ExtCap `0x15` enumeration); the Sweet-Spot variant enables `Above 4G Decoding`, `Re-Size BAR Support`, and `UEFI OpROM` with `CSM` disabled by default.
 - **Microcode Cleanup & Hidden Menu Unlocks**: Removes `0x306F2` from `FV[2]` microcode (`17088572`) while preserving E5 v4 `0x0406F1`, `MPDT`, and `FIT`; unlocks `OverClocking Feature`, `Page Policy`, `Memory Training`, `XE Ratio Limit`, and `Memory Timings & Voltage Override`.
 - **Win10/11 Microcode Safe Bypass**: Bundles `WIN10_11_MCUPDATE_TOGGLE.bat` using a Microsoft WHQL-signed placeholder.
@@ -36,7 +36,7 @@ Deeply customized based on the official HUANANZHI **X99-F8D PLUS V1.3** stock BI
 3. Check **CPU-Z / HWiNFO** first to see if all-core turbo is already active: **if it is already active, do NOT run this toggle** (enabling the bypass can add ~`11–12 ns` RAM latency). Only if turbo fails to activate, right-click [`WIN10_11_MCUPDATE_TOGGLE.bat`](WIN10_11_MCUPDATE_TOGGLE.bat) → **Run as administrator**, press **`Y`**, and reboot (run again and press **`R`** anytime to restore losslessly; **NEVER delete `System32\mcupdate_GenuineIntel.dll` manually**, or Win10/11 will enter an automatic repair BSOD loop). E5 v4 or Linux / ESXi users can skip this step.
 
 > [!CAUTION]
-> **⚡ v5.1 VRM & Power Delivery Safety Warning**: `v5.1` defaults `PL1 / PL2` to **`Auto`** (CPU factory fused TDP) and **`PL1 Tau` to `1 s`**. Raising PL1/PL2 wattage and extending `PL1 Tau` (e.g., `56 s`) increases heat rapidly — never stress weak or poorly cooled VRMs blindly.
+> **⚡ v5.5 VRM & Power Delivery Safety Warning (Mandatory Read)**: `v5.5` **sweet-spot builds** default to `PL1 Ovrd = Enabled`, `PL1 / PL2 = Auto` (**`1.2x / 1.4x`** factory fused TDP), `PL1 Time Window (Tau) = 56 s`, `Core -30 mV` / `CLR -20 mV` / `SA 0 mV`, and `C0/C1`; **`*_DEF` companion builds stay at stock conservative defaults** (`0 mV`, `1.0x / 1.2x TDP`, `Tau = 1 s`). **On X99 motherboards with weak VRM cooling, no direct airflow, or aging MOSFETs, lower `PL1 Tau` to `1 s` / disable `PL1 Ovrd` (or flash `_DEF`), and NEVER blindly raise wattage or disable SVID for prolonged stress tests!**
 
 ---
 
@@ -45,17 +45,17 @@ Deeply customized based on the official HUANANZHI **X99-F8D PLUS V1.3** stock BI
 <details>
 <summary>⚙️ Click to expand: Architecture & Checksums</summary>
 
-1. **Dual-Socket Stack (`A134C001` v5.1 + `F8dpMpAll` + `A134S3Pei`)**: `IntelSetup` `0x17EC` (`OC_FEATURE=0x163F`, `CORE_MV=0x1665`, `CLR_MV=0x16A0`, `SA_MV=0x16A5`), `F8dpA134Dig` / `F8dpMpAll` (`425CA10D`) + `A134S3Pei` in `FV[2]`.
+1. **Dual-Socket Stack (`A134C001` v5.5 + `F8dpMpAll` + `A134S3Pei`)**: `IntelSetup` `0x17EC` (`OC_FEATURE=0x163F`, `CORE_MV=0x1665`, `CLR_MV=0x16A0`, `SA_MV=0x16A5`), `F8dpA134Dig` / `F8dpMpAll` (`425CA10D`) + `A134S3Pei` in `FV[2]`.
 2. **`PpmInitialize` (`3FFCAE95`) 3-Site Patch**: `15,040 B` `sigA` (`+0x1FA0`, `+0x3003`, `+0x32D2`) with PE `CheckSum` recomputed and outer `0x13 DXE_DEPEX` preserved.
 3. **Microcode & FIT**: Removed `0x306F2` rev `0x3D` (`0x8400` B) from `FV[2]` `17088572`, kept E5 v4 `0x0406F1` rev `0xB000038` & `MPDT`, updated `FIT` (left `FV[1]` empty microcode placeholder untouched).
-4. **Branding (`AMITSE` + `SnowModBrandDxe`)**: Patched `AMITSE.efi` banners & hotkey (`<DEL> / <F7>`); injected `SnowModBrandDxe` (`SnowMod-F8DP-v5.1`, preserving stock Type 2 `HUANANZHI / X99-F8D PLUS`).
+4. **Branding (`AMITSE` + `SnowModBrandDxe`)**: Patched `AMITSE.efi` banners & hotkey (`<DEL> / <F7>`); injected `SnowModBrandDxe` (`SnowMod-F8DP-v5.5`, preserving stock Type 2 `HUANANZHI / X99-F8D PLUS`).
 
 | File | Size (Bytes) | MD5 | SHA-256 |
 |---|---:|---|---|
-| **`F8DPZH_8M.bin`** | 8,388,608 | `8e37f067e467dd3bdf6664cb7d87433b` | `c3feaffb323c818b542c022f29fa9ecec1fd7b473115c5a16e28589eb33c52b3` |
-| **`F8DPZH_DEF_8M.bin`** | 8,388,608 | `7a733a60532bfd6d430f22bfdefe8d14` | `17b9d56245976c7d3404737ecb88f939e019e3e582cf4758772eea8171176ffe` |
-| **`F8DPZH.ROM`** | 16,777,216 | `08f15032752ec78bfe9710920ea8521a` | `d3b86b47dc6d9c0cfa63160670766c0ef62bb5c82ce0d3580da368f5ac55d8ee` |
-| **`F8DPZH_DEF.ROM`** | 16,777,216 | `8695b5196e8867e77b4ff232a3707f2c` | `0d1b006415e96abf5096b7b6d31b0ece3c31b4b210545aaec486f6325657c831` |
+| **`F8DPZH_8M.bin`** | 8,388,608 | `bdbd4d1076c8191c4c4794540b655649` | `fb5b68df3b37a20f9ef7135a03ed360ccac87f57a7e337a94d84e907d83b4eb8` |
+| **`F8DPZH_DEF_8M.bin`** | 8,388,608 | `043ff76053e1bf20b8d9c4c686e9798c` | `d81f14fa325c2ae4b62ee0133d4d90e5115ed6db184d672e4e47773f2ca83fac` |
+| **`F8DPZH.ROM`** | 16,777,216 | `e701368827dd365e68de7dfd8d1bd88b` | `aafbdb2c71a15ca9ccbcca19b0dfcb3f5e43f8c8fe80d6d788d48f1be9422cdc` |
+| **`F8DPZH_DEF.ROM`** | 16,777,216 | `8b15a91fdfafcad755da8a36aabc593f` | `28feb751f81e5b4d0f2b961f31fb485ba35c579f32f64959aeb8fdcc43306a9b` |
 | [`bak/F8DPV13.bin`](bak/F8DPV13.bin) | 16,777,216 | `ba159abdb3d82a5fcbf6c9d6a75a42e5` | `43a6d89eb7a58eef40c9df566d943865385908181d1d8d4ca90a99319abbf30c` |
 | `fparts.txt` | 9,857 | `98e6115a9af61d0e3ccbd4d92bad7177` | `85692f7cfe2488c15329660461bc79991288ca917df36703d08e972ac11cf9f` |
 | `fpt.exe` | 688,816 | `ba1f937958ddf06165b5323332b86414` | `96f4785b1488b9b2dbe7a33aa32fcadceb79ef7f28d0296bb183355fc002598b` |

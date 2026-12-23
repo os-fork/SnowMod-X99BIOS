@@ -10,7 +10,7 @@
 ## ✨ 刷完能带来什么？
 
 - **专为玩家重构的中英对照与批注菜单**：基于原厂英文 `AMITSE`、`Setup` 与 `Platform` 汉化，右栏帮助置顶 `[Original English Name]` 英文原名对照与 **`[本固件]`** 实效批注；嵌入同源 `SimSun 16px` 点阵字库（`103` 窄 + `809` 宽，共 `912` 字形），**0 缺字**、无空白点阵。
-- **全动态 E5 v3 鸡血 + 不锁倍频 XE 放行 + 三路负压 & 功耗墙解耦**：内置 `A134C001` v5.4 主引擎与 `A134S3Pei` v5.4 S3 唤醒恢复驱动，**自动识别不锁倍频 `E5-16xx v3 / i7-5xxx`（`ocBins == 7`）放行 `MSR 0x1AF` 与 `OC_LOCK` 交还原厂 `PpmInitialize` 处理 `XE 倍频限制`**，同步 `MSR 0x601` 电流墙（`Current Config`/`Current Limitation`）；支持核心（IA）、环形总线（CLR）与系统代理（SA）三路独立负压（**已解除人为 `-110 mV` 上限**，保留 OC Mailbox 11 位硬件防溢出保护；建议从 `40~60 mV` 起步、每步 `5 mV`，过激不开机断电清 CMOS 即可恢复），并解耦 `PpmInitialize` 覆写使 PL1/PL2（默认 `Auto` 按出厂熔丝 TDP 运行，手动上限 `300W/350W`）可按菜单生效；插 E5 v4 自动跳过倍频解锁并保留调压。
+- **全动态 E5 v3 鸡血 + 不锁倍频 XE 放行 + 三路负压 & 功耗墙解耦**：内置 `A134C001` v5.5 主引擎与 `A134S3Pei` v5.5 S3 唤醒恢复驱动，**自动识别不锁倍频 `E5-16xx v3 / i7-5xxx`（`ocBins == 7`）放行 `MSR 0x1AF` 与 `OC_LOCK` 交还原厂 `PpmInitialize` 处理 `XE 倍频限制`**，同步 `MSR 0x601` 电流墙（`Current Config`/`Current Limitation`）；支持核心（IA）、环形总线（CLR）与系统代理（SA）三路独立负压（**已解除人为 `-110 mV` 上限**，保留 OC Mailbox 11 位硬件防溢出保护；建议从 `40~60 mV` 起步、每步 `5 mV`，过激不开机断电清 CMOS 即可恢复），并解耦 `PpmInitialize` 覆写使 PL1/PL2（默认 `Auto` 按出厂熔丝 TDP 运行，手动上限 `300W/350W`）可按菜单生效；插 E5 v4 自动跳过倍频解锁并保留调压。
 - **原厂原生 Resizable BAR 开箱即用（免工具）**：原厂 `PciBus`（`69,376 B`，与社区已实测的 `Angxun-X99-XD3` 逐字节一致）原生内置 PCIe ExtCap `0x15` ReBAR 支持；甜点版默认开启 `Above 4G Decoding`、`Re-Size BAR Support` 与 `UEFI OpROM` 并关闭 `CSM`，无需运行 `ReBarState.exe`。
 - **微码精简 + 隐藏菜单解锁与稳定调优**：仅移除 `17088572` 实微码区内的 `0x306F2`（保留 E5 v4 `0x0406F1` 与 `MPDT`，同步更新 `FIT`）；解锁 `OverClocking Feature`、`Page Policy`、`Memory Training`、`XE Ratio Limit` 与 `Memory Timings & Voltage Override`；甜点版默认开启超频、封装 `C2`、禁用 `C3`/`C6`/`DMI ASPM`/`PCIe RP L1 Substates`/`MemTest`。
 - **Win10/11 微码安全旁路**：配套 `WIN10_11_MCUPDATE_TOGGLE.bat`，采用微软原厂 WHQL 签名文件占位替代。
@@ -47,7 +47,7 @@
    - `CPU C 状态控制` 已默认设为 `C2 状态` / `C3 禁用` / `C6 禁用`。
 
 > [!CAUTION]
-> **⚡ v5.1 供电与散热安全警告（必读）**：`v5.1` 默认 `PL1 / PL2` 与原厂一致为 **`Auto`**（即 **CPU 出厂熔丝 TDP** `1.0x / 1.2x`），`长期功耗时间窗口 (PL1 Tau)` **默认 `1s`**。**若单烤 FPU / AVX2 想跑出更高频率，需要在 BIOS 中同时手动修改功率（PL1 / PL2 瓦数）和拉长时间窗口（如设为 `56s`）**；**供电散热较弱或 MOS 管老化的 X99 主板，严禁盲目拉长时间窗口或关闭 SVID 通信长时间烤机，否则有烧供电风险！**
+> **⚡ v5.5 供电与散热安全警告（必读）**：`v5.5` **甜点版**默认已开启 `PL1 Ovrd = 启用`、`PL1 / PL2 = Auto`（按 CPU 出厂熔丝 TDP **`1.2x / 1.4x`** 运行）、`长期功耗时间窗口 (PL1 Tau) = 56s`、`Core -30 mV` / `CLR -20 mV` / `SA 0 mV` 与 `C0/C1`；**`_DEF` 伴随版保持原厂保守默认**（`0 mV`、`1.0x / 1.2x TDP`、`Tau = 1s`）。**供电散热较弱、无风道直吹或 MOS 管已老化的 X99 主板，建议将 `PL1 Tau` 调回 `1s` / 关闭 `PL1 Ovrd`（或改刷 `_DEF` 版），严禁盲目拉高瓦数或关闭 SVID 通信长时间烤机，以免烧毁供电！**
 
 ### 第 3 步：按需开启 Win10/11 微码开关（仅 E5 v3 鸡血需要）
 
@@ -60,17 +60,17 @@
 <details>
 <summary>⚙️ 点击展开：底层架构与校验值</summary>
 
-1. **驱动与偏移适配（`A134C001` v5.4 + `A134S3Pei` v5.4）**：
+1. **驱动与偏移适配（`A134C001` v5.5 + `A134S3Pei` v5.5）**：
    - `IntelSetup` `0x17EC` 字节（`OC_FEATURE=0x163F`、`CORE_MV=0x1665`、`CLR_MV=0x16A0`、`SA_MV=0x16A5`、`OFF_PP0_CUR_EN=0x162D`、`OFF_PP0_CUR_LIM=0x13D3`），诊断变量 `Xd4A134Dig`；自动识别不锁倍频 XE CPU（`ocBins == 7`）放行 `0x1AD..0x1AF` 与 `OC_LOCK`；解除 `-110 mV` 人为负压上限并保留 OC Mailbox 11 位防溢出保护（`<= 1000 mV` / `[-1023, -1]`）；`FV[2]` 注入 32 位 XIP `A134S3Pei`（基址 `0xFFEB39F8`，同样支持 `ocBins == 7` 放行与无 `-110 mV` 限制负压）；`PpmInitialize` (`3FFCAE95`, `15,040 B` `sigA`) 应用 3 点补丁并保留外层 `0x13 DXE_DEPEX`。
 2. **微码清理与品牌印记**：
-   - 从 `FV[2]` 实微码 `17088572` 移除 `0x306F2` rev `0x3D`（`0x8400` B），保留 E5 v4 `0x0406F1`（rev `0xB000038`）与 `MPDT`，更新 `FIT`；`AMITSE` 顶底栏与开机热键（`<DEL> / <F11>`）原位更新；注入 `SnowModBrandDxe`（`SnowMod-XD4-v5.1`，保留原厂 Type 2 `INTEL / X99-XD4`）。
+   - 从 `FV[2]` 实微码 `17088572` 移除 `0x306F2` rev `0x3D`（`0x8400` B），保留 E5 v4 `0x0406F1`（rev `0xB000038`）与 `MPDT`，更新 `FIT`；`AMITSE` 顶底栏与开机热键（`<DEL> / <F11>`）原位更新；注入 `SnowModBrandDxe`（`SnowMod-XD4-v5.5`，保留原厂 Type 2 `INTEL / X99-XD4`）。
 
 | 文件 | 大小 (Bytes) | MD5 | SHA-256 |
 |---|---:|---|---|
-| **`XD4ZH_8M.bin`** | 8,388,608 | `340fff9e24337b8b5493ec7569db9688` | `8a292b3bb7234142679f94d259cfa00ac712667fb047c75f3f6ac8f68a4bca58` |
-| **`XD4ZH_DEF_8M.bin`** | 8,388,608 | `fcd7dab2d8d7bf1bdb518099f9a81ecf` | `88d19d466c12269c34298ba9498781bebe6ed144d147c46d83815826e1d4f3ad` |
-| **`XD4ZH.ROM`** | 16,777,216 | `7ccb8074d6b85b4fc1e63e2a94d88f65` | `1e1b2d7ac4f2c47287444ed9405e9363173d00129d1c0e03efbd18033790f445` |
-| **`XD4ZH_DEF.ROM`** | 16,777,216 | `4ebb05e101280a6b9748adc77a9b5fe1` | `ee3dbad48a2b8e2ae0848cb7e5cb4435bde94d7a00be4a67d81dba5b9703b4c1` |
+| **`XD4ZH_8M.bin`** | 8,388,608 | `2a4788988f9d5a404acf269562d47aa9` | `9d345435295605524f3482706d300f6062d8fa7fd10e530a26599e39d837d93b` |
+| **`XD4ZH_DEF_8M.bin`** | 8,388,608 | `3d73b24380f793c56334217e508b7033` | `1877ae449cec86ef56c27bb04668525ae34676db2c323e2124fc6d4e72005327` |
+| **`XD4ZH.ROM`** | 16,777,216 | `559eddf6986a1d2e8ed19ce7f315523f` | `9d411a560121bfc0908ff66f22c9a9135529706bda6f2ec1c409293c4a936ac6` |
+| **`XD4ZH_DEF.ROM`** | 16,777,216 | `56bc919dbdb4c32547993b6b47fa0b61` | `1a79b9db30681e17a0f695ba1825237bf5a77a429f3324325f38aac64b16421c` |
 | [`bak/X9XD4001.bin`](bak/X9XD4001.bin) | 16,777,216 | `b8c604d9970de3fe37c001e6965e1007` | `7fdc9b388386dd6f53573ecc545a7f195127e0da92828d207811306b0d563a95` |
 | `fparts.txt` | 9,857 | `98e6115a9af61d0e3ccbd4d92bad7177` | `85692f7cfe2488c15329660461bc79991288ca917df36703d08e972ac11cf9f` |
 | `fpt.exe` | 688,816 | `ba1f937958ddf06165b5323332b86414` | `96f4785b1488b9b2dbe7a33aa32fcadceb79ef7f28d0296bb183355fc002598b` |

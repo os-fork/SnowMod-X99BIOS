@@ -10,9 +10,9 @@
 ## ✨ 刷完能带来什么？
 
 * **专为玩家重构的中英对照与批注菜单**：左栏精简专业中文，右栏首行置顶 `[Original English Name]` 英文原名对照，关键项补充 `[本固件]` 实效批注（完整补齐 NCT5532D 智能风扇、Resizable BAR、NVMe、TPM 与 AMITSE 快捷键说明）；内置 `SimSun 16px` 点阵字库（`900` 字形），全固件 0 缺字。
-* **E5 v3 全核鸡血 + IA/CLR/SA 三路独立降压 (`SnowMod v5.1`)**：免外挂 EFI 驱动，内置 `A134C001` v5.1 引擎（搭配 `PpmInitialize` 3 点防覆写补丁确保功耗墙与频段不被覆写锁定），直接在 BIOS 中调节核心（IA）、缓存（CLR）、非核心/系统代理（SA）负压（`5–110 mV`）与功耗墙/倍频，默认 `0 mV` 零风险起步；插 E5 v4 也可直插使用；本板原厂无 S3 睡眠模块，`ACPI Sleep State` 保持禁用、不开启 S3 休眠唤醒。
+* **E5 v3 全核鸡血 + IA/CLR/SA 三路独立降压 (`SnowMod v5.5`)**：免外挂 EFI 驱动，内置 `A134C001` v5.5 引擎（搭配 `PpmInitialize` 3 点防覆写补丁确保功耗墙与频段不被覆写锁定），直接在 BIOS 中调节核心（IA）、缓存（CLR）、非核心/系统代理（SA）负压（`5–110 mV`）与功耗墙/倍频，甜点版默认 `Core -30 mV` / `CLR -20 mV` / `SA 0 mV`、`PL1 Tau = 56s`、`1.2x/1.4x TDP`（`_DEF` 保持 `0 mV` 原厂默认）；插 E5 v4 也可直插使用；本板原厂无 S3 睡眠模块，`ACPI Sleep State` 保持禁用、不开启 S3 休眠唤醒。
 * **原厂原生 ReBAR 开箱即用（免工具）**：保留原厂原生 `PciBus` ReBAR 引擎（与 `X99M-PLUS D3 V5.1` 逐字节一致，读取 `Setup[0x47]` / `Setup[0x48]`），甜点版默认开启 `大于 4G 地址解码` 与 `Resizable BAR 支持` 并关闭 `CSM`，清 CMOS 后直接生效，**不需要再运行 `ReBarState.exe`**。
-* **解锁隐藏菜单 + 开箱稳定性优化**：解锁 `超频设置`、`页面策略`、`内存训练`、`XE 倍频限制` 与 `CPU C 状态控制`，默认调优 C-State（C2 封装限制、关闭 C6）、关闭 PCH DMI ASPM 与 PCIe RP1~8 L1 Substates 节能，降低降压待机冻屏及掉卡风险。
+* **解锁隐藏菜单 + 开箱稳定性优化**：解锁 `超频设置`、`页面策略`、`内存训练`、`XE 倍频限制` 与 `CPU C 状态控制`，默认调优 C-State（C0/C1 封装限制、关闭 C6）、关闭 PCH DMI ASPM 与 PCIe RP1~8 L1 Substates 节能，降低降压待机冻屏及掉卡风险。
 * **配套 Win10/11 防蓝屏微码开关**：附带微软签名级微码旁路脚本，完美适配 Win10/11。
 
 ---
@@ -41,7 +41,7 @@
 ### 第二步：清 CMOS 并按需调节降压
 
 1. 刷完重启后**清一次 CMOS**（或进 BIOS 按 **`F3`** 加载优化默认值再按 **`F4`** 保存重启）。
-2. 默认状态下负压为 **`0 mV`** 零风险起步。进入 **`Intel 平台设置 → 超频设置`** 按需调节：
+2. 甜点版默认 **`Core -30 mV` / `CLR -20 mV` / `SA 0 mV`、`PL1 Tau = 56s`、`1.2x/1.4x TDP`、`C0/C1`**（`_DEF` 保持 `0 mV` 起步）。进入 **`Intel 平台设置 → 超频设置`** 按需调节：
 
 | 菜单位置（`Intel 平台设置 → 超频设置`） | 新手推荐值 | 大白话作用 |
 |---|---|---|
@@ -54,10 +54,10 @@
 | `CPU C 状态控制 → 封装 C 状态限制 / C6 报告` | `C2 状态` / `禁用`（已默认） | 防止大幅降压下轻重负载切换瞬间掉压冻屏 |
 
 > [!WARNING]
-> **调压前必看：`偏移符号` 必须选 `[-]`（负号，本固件已预设）！** 切勿改成 `[+]`（引擎会安全跳过正压）；`A134C001` v5.1 有效降压范围为 `5–110 mV`（`5 mV` 步进）。
+> **调压前必看：`偏移符号` 必须选 `[-]`（负号，本固件已预设）！** 切勿改成 `[+]`（引擎会安全跳过正压）；`A134C001` v5.5 保留 OC Mailbox 防溢出保护 `<= 1000 mV`（锁倍频 E5-26xx v3 仅支持 `[-]`；不锁倍频 XE / 16xx v3 已支持 `[+]` 与固定电压 Override）。
 
 > [!CAUTION]
-> **⚡ v5.1 供电与散热安全警告（必读）**：`v5.1` 默认 `PL1 / PL2` 与原厂一致为 **`Auto`**（即 **CPU 出厂熔丝 TDP** `1.0x / 1.2x`），`长期功耗时间窗口 (PL1 Tau)` **默认 `1s`**。**若单烤 FPU / AVX2 想跑出更高频率，需要在 BIOS 中同时手动修改功率（PL1 / PL2 瓦数）和拉长时间窗口（如设为 `56s`）**，满载频率与功耗会显著上升（升温极快）；**供电散热较弱、无风道直吹或 MOS 管已老化的 X99 主板，严禁盲目拉长时间窗口或关闭 SVID 通信长时间烤机，否则有烧供电风险！** 建议风冷或老旧/入门主板保持默认 `1s` 窗口与 `SVID = 启用`，或手动限低功耗。
+> **⚡ v5.5 供电与散热安全警告（必读）**：`v5.5` **甜点版**默认已开启 `PL1 Ovrd = 启用`、`PL1 / PL2 = Auto`（按 CPU 出厂熔丝 TDP **`1.2x / 1.4x`** 运行）、`长期功耗时间窗口 (PL1 Tau) = 56s`、`Core -30 mV` / `CLR -20 mV` / `SA 0 mV` 与 `C0/C1`；**`_DEF` 伴随版保持原厂保守默认**（`0 mV`、`1.0x / 1.2x TDP`、`Tau = 1s`）。**供电散热较弱、无风道直吹或 MOS 管已老化的 X99 主板，建议将 `PL1 Tau` 调回 `1s` / 关闭 `PL1 Ovrd`（或改刷 `_DEF` 版），严禁盲目拉高瓦数或关闭 SVID 通信长时间烤机，以免烧毁供电！**
 
 ### 第三步：按需开启 Win10/11 微码安全旁路与验证
 
@@ -96,12 +96,12 @@ A：
    * `JYMPD3AZH.ROM` 与 `JYMPD3AZH_DEF.ROM` 前 8MB（`0x00000000–0x007FFFFF`，IFD + Intel ME `9.1.30.1008`）与 [`bak/X9MP2016_D3A.bin`](bak/X9MP2016_D3A.bin) 逐字节一致；
    * `FV[1]` (`FV_MAIN`) 严格采用**零挪动原地 `PAD (0xF0)` 封装**，完整保留所有外层 `0x13 DXE_DEPEX`；将原厂 `Logo (7BB28B99)` 原地替换为等长 `PAD` 并注入 `SnowModGopLogoDxe` (`5A90D302`) 高清 GOP 开机画面；
    * `AMITSE.efi` 硬编码顶底栏更新为 `SnowMod-X99BIOS`（保留 `%04x` / `%x.%02x.%04x` 格式符并重算 PE CheckSum）；
-   * `SnowModBrandDxe` (`5A90D301`, `4,096 B`) 在 `ReadyToBoot` 更新 Type 0（`SnowMod-JYMPD3A-v5.1` / `12/20/2026`）、Type 1、Type 2 Version（`V5.31 / SnowMod-v5.1`）与首条 Type 11 OEM 串，**完整保留 Type 2 原厂主板厂商与型号（`JGINYUE / X99M PLUS D3/ARGB`）**。
+   * `SnowModBrandDxe` (`5A90D301`, `4,096 B`) 在 `ReadyToBoot` 更新 Type 0（`SnowMod-JYMPD3A-v5.5` / `12/20/2026`）、Type 1、Type 2 Version（`V5.31 / SnowMod-v5.1`）与首条 Type 11 OEM 串，**完整保留 Type 2 原厂主板厂商与型号（`JGINYUE / X99M PLUS D3/ARGB`）**。
 2. **中英对照与批注菜单 + SimSun 16px 点阵字库**
    * 完整汉化 `AMITSE`、`Setup` 与 `Platform` 三大模块，保留 `x-UEFI-AMI` 语言包逐字节原样，右栏帮助首行保留 `[Original English Name]` 对照并补充 `[本固件]` 实效说明与 `[Above 4G Decoding]` 防乱码警示；
    * 构建 **900 字形**（`103` 半角 + `797` 宽字形）`SimSun 16px` 1bpp `SimpleFont` 点阵字库，经 `x99_bios_localize.py verify` 验证 **0 缺字、0 空白点阵、0 术语黑名单命中、格式符 100% 一致**。
-3. **`A134C001` v5.1 + `PpmInitialize` 3 点补丁（本板不开启 S3）**
-   * 针对本板 `IntelSetup`（总长 **`0x17CB`** 字节：`OverClocking Feature = 0x161E`、`PL1/PL2 = 0x13B5/0x13BC`、`PL1 Tau = 0x13B8`、`Core Max OC Ratio = 0x1640`、`Core Voltage Offset/Prefix = 0x1644/0x1646`、`CLR Max OC Ratio = 0x167B`、`CLR Voltage Offset/Prefix = 0x167F/0x1681`、`Uncore (SA) = 0x1684/0x1686`、`SVID = 0x168D/0x168E`、`CLR Min Ratio = 0x17A7`）注入 `A134C001` v5.1 驱动（诊断变量 `Sm17CBA134D`），支持全动态睿频解锁、Auto 熔丝 TDP + PCU CSR `0x0A0040E8/EC` 同步与 IA / CLR / SA 三路 `[-]` 独立负压（`5–110 mV`）；
+3. **`A134C001` v5.5 + `PpmInitialize` 3 点补丁（本板不开启 S3）**
+   * 针对本板 `IntelSetup`（总长 **`0x17CB`** 字节：`OverClocking Feature = 0x161E`、`PL1/PL2 = 0x13B5/0x13BC`、`PL1 Tau = 0x13B8`、`Core Max OC Ratio = 0x1640`、`Core Voltage Offset/Prefix = 0x1644/0x1646`、`CLR Max OC Ratio = 0x167B`、`CLR Voltage Offset/Prefix = 0x167F/0x1681`、`Uncore (SA) = 0x1684/0x1686`、`SVID = 0x168D/0x168E`、`CLR Min Ratio = 0x17A7`）注入 `A134C001` v5.5 驱动（诊断变量 `Sm17CBA134D`），支持全动态睿频解锁、Auto 熔丝 TDP + PCU CSR `0x0A0040E8/EC` 同步与 IA / CLR / SA 三路 `[-]` 独立负压（`5–110 mV`）；
    * 对 `PpmInitialize (3FFCAE95)`（`15,040 B`）应用 3 点防覆写补丁并重算 PE OptionalHeader `CheckSum`；
    * 本板原厂无 S3 睡眠模块，`ACPI Sleep State` 保持原厂禁用（`0x002A=0`），不开启 S3 休眠唤醒。
 4. **隐藏超频菜单解锁**
@@ -137,10 +137,10 @@ Jingyue-X99M-PLUS-D3-ARGB/
 
 | 文件 | 大小 (Bytes) | 说明 | MD5 | SHA-256 |
 |---|---:|---|---|---|
-| **`JYMPD3AZH_8M.bin`** | `8,388,608` | 魔改 8MB 纯 BIOS 区（`0x800000–0xFFFFFF`，Windows `-bios` 首选） | `7258d1f230ec6ae9d9cef870c3f16f2d` | `735d7bf773fdf7c6d4319b21adfcc1c37e3d2b4b0df3aa30f9d2095dd4553f76` |
-| **`JYMPD3AZH_DEF_8M.bin`** | `8,388,608` | 原版默认版 8MB 纯 BIOS 区（保持原厂默认设置，老显卡/无 GOP 兼容） | `cc25c9bc378aacb1fc81eaf0636d1ed8` | `8d5a1e6e20a47fcfe2c9293ecd0ffd5bd9ec0e7d6c7c967e15e4ff2390ca2b8a` |
-| **`JYMPD3AZH.ROM`** | `16,777,216` | 魔改 16MB 完整镜像（前 8MB IFD/ME 与原厂逐字节一致） | `849da5ac9d0abb8cf6704b13eab7e2d3` | `6d1ac6724b86ae94136072ce108ff17b61427c4a384931d5e6685281bfa11bdd` |
-| **`JYMPD3AZH_DEF.ROM`** | `16,777,216` | 原版默认版 16MB 完整镜像（前 8MB 原厂 IFD/ME，保持原厂默认设置，老显卡兼容） | `fc8df9ad53120e5c13c0f9786230c403` | `3ffb934b1ae614070bfd780fcb27bed510b942d38cac9da412f40bed34cd4cfb` |
+| **`JYMPD3AZH_8M.bin`** | `8,388,608` | 魔改 8MB 纯 BIOS 区（`0x800000–0xFFFFFF`，Windows `-bios` 首选） | `6de28c11e33c9313ca940808a81c8d48` | `044c88d7bd26382b34ecb5721b375c8a62c126b613c537bab524d4abc83b25e0` |
+| **`JYMPD3AZH_DEF_8M.bin`** | `8,388,608` | 原版默认版 8MB 纯 BIOS 区（保持原厂默认设置，老显卡/无 GOP 兼容） | `d158e6ebe03b1c6967d11906371d7935` | `ed6d2a7863a1869f4a4aaca3326517ebb559d950dcc5dda1090b53fcc69acb1c` |
+| **`JYMPD3AZH.ROM`** | `16,777,216` | 魔改 16MB 完整镜像（前 8MB IFD/ME 与原厂逐字节一致） | `b02507be67681f1448c7ef20030e7bff` | `5a57d53b6bb4b14782db02dcf1b9ecc7fbad55331fdb173662ad888a6b65f60a` |
+| **`JYMPD3AZH_DEF.ROM`** | `16,777,216` | 原版默认版 16MB 完整镜像（前 8MB 原厂 IFD/ME，保持原厂默认设置，老显卡兼容） | `225d2e787ad37c90560bee0b8d68745f` | `bea1e1e960b838ee458bea165c58cd18e64dba0bc114b99941a049b1dc7c6537` |
 | [`bak/X9MP2016_D3A.bin`](bak/X9MP2016_D3A.bin) | `16,777,216` | 原厂 16MB 底包（`X9MP2016`，2024-03-22） | `e1b9d40030427cedcaf7728ea2b321b6` | `e4e5b051bcad6ca6a7427c161795be1ee8383395a71e45618271ce8b4c964f21` |
 
 </details>

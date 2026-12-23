@@ -4,14 +4,14 @@
 > **验证状态**：✅ 社区已实测（B 站玩家 [義束红杏涩过墙](https://www.bilibili.com/video/BV1hhyUzHERz#reply321733918721) 反馈 v6 板子刷后使用没毛病）  
 > **快速入口**：[📦 下载 Release 刷写套件 (X99-TF-V60-flash-kit.zip)](https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-TF-V6.0/X99-TF-V60-flash-kit.zip) ｜ [固件库主板页](https://snow930.github.io/boards/huananzhi-x99-tf-v6-0/)
 
-基于华南金牌 **X99-TF V6.0** 官方 BIOS `TFV60.bin`（2026-04-17，`$FID = HN368001`）深度定制。保留 V6.0 原厂全部硬件特性与原生 ReBAR，加入中英对照与批注菜单、动态 E5 v3 全核鸡血、IA/CLR/SA 三路负压（`A134C001` v5）以及隐藏超频与内存菜单解锁。
+基于华南金牌 **X99-TF V6.0** 官方 BIOS `TFV60.bin`（2026-04-17，`$FID = HN368001`）深度定制。保留 V6.0 原厂全部硬件特性与原生 ReBAR，加入中英对照与批注菜单、动态 E5 v3 全核鸡血、IA/CLR/SA 三路负压（`A134C001` v5.5）以及隐藏超频与内存菜单解锁。
 
 ---
 
 ## ✨ 刷完能带来什么？
 
 - **E5 v3 全核动态鸡血 + E5 v4 直插兼容**：精准清理 `0x306F2` 微码并保留 `0x406F1`（rev `0x0B00002E`，Broadwell-EP E5 v4 正式版），开机自动解锁全核睿频（默认 `0` 自动满血，也可在菜单手动限频）并放宽功耗墙，插 E5 v4 自动跳过倍频解锁。
-- **三路独立负压调节 + 隐藏菜单解锁**：内置 `A134C001` v5 引擎（配合 `PpmInitialize` 3 点补丁解除功耗墙锁定，与 `X99-T8 V6.0` 一致），支持核心（IA）、环形总线（CLR）与非核心/系统代理（SA）独立负压调节（`-5 ~ -110 mV`，`5 mV` 步进，默认 `0 mV` 起步），并解锁 Xeon E5 被隐藏的 `超频功能总开关`、`页面策略 / 内存训练` 与 `XE 倍频限制` 菜单。
+- **三路独立负压调节 + 隐藏菜单解锁**：内置 `A134C001` v5.5 引擎（配合 `PpmInitialize` 3 点补丁解除功耗墙锁定，与 `X99-T8 V6.0` 一致），支持核心（IA）、环形总线（CLR）与非核心/系统代理（SA）独立负压调节（`-5 ~ -110 mV`，`5 mV` 步进，默认 `0 mV` 起步），并解锁 Xeon E5 被隐藏的 `超频功能总开关`、`页面策略 / 内存训练` 与 `XE 倍频限制` 菜单。
 - **V6.0 官方原生 Resizable BAR（免工具）**：启用 V6.0 `PciBus` 原生 ReBAR 引擎（`Setup[0x42] Above 4G` / `Setup[0x43] Re-Size BAR`），甜点版（`TFZH_V60`）默认开启 `Above 4G` 与 `Re-Size BAR 显存智取`、关闭 CSM，并把 **`Storage / Video / Other PCI OpROM` 全部设为 `UEFI`**，清 CMOS 后开箱生效，**无需运行 `ReBarState.exe`**。
 - **专为玩家重构的中英对照与批注菜单**：左栏精简专业中文，右栏首行置顶 `[Original English Name]` 英文原名对照，关键项补充 `[本固件]` 实效批注；内置同源 `SimSun 16px` 点阵字库，全固件 **0 缺字**。
 - **完整保留 V6.0 原厂特性 + Win10/11 旁路脚本**：原厂 `DAF4BF89` SMBIOS 静态数据（`HUANANZHI / X99-TF / V6.0 / HNZ-202604172026`）与主板 DMI 标识保持不变，TPM / SmartFan / RTC 定时开机 / NVMe 信息页等 V6.0 原厂功能模块全部保留，并附带微软签名级 Win10/11 微码安全旁路脚本 `WIN10_11_MCUPDATE_TOGGLE.bat`。
@@ -24,7 +24,7 @@
 > 1. **⚠️ 严禁与 X99-TF V1/V2/V3 互刷！** 本固件仅限 **HUANANZHI X99-TF V6.0**（`$FID = HN368001`，Intel C612，16 MB SPI Flash）使用。**X99-TF V6.0 与 X99-TF V1.0 / V2.0 / V3.0 硬件设计不同，严禁互刷**（V6.0 不可刷 V1/V2/V3 固件，V1/V2/V3 亦不可刷本 V6.0 固件，含本目录的 `_DEF` 版），刷错会导致无法点亮或部分设备失灵。
 > 2. **核对主板型号与未实机提醒**：当前处于 **⚠️ 暂未实机测试** 状态，虽已通过全部底层校验（前 8MB 与原厂逐字节一致、FV/FFS 校验和全 `PASS`、`0x306F2` 已清除且 `FIT` / `MPDT` 完好），仍请务必确认主板丝印为 `X99-TF V6.0`、SPI Flash 为 16 MB，并做好备份后再动手。
 > 3. **刷写时请在 `[1]` 甜点默认版 与 `[2]` 原版默认版（`_DEF`）之间选对版本**：
->    - **`[1]` 甜点默认版**（`TFZH_V60_8M.bin` / `TFZH_V60.ROM`，绝大多数用户首选）：默认开启鸡血总开关、C2 封装限制（关 C3/C6）、纯 UEFI（关 CSM、`Storage / Video / Other PCI OpROM = UEFI`）与原生 ReBAR，适合近十年支持 UEFI GOP 的主流显卡。
+>    - **`[1]` 甜点默认版**（`TFZH_V60_8M.bin` / `TFZH_V60.ROM`，绝大多数用户首选）：默认开启鸡血总开关、C0/C1 封装限制（关 C3/C6）、纯 UEFI（关 CSM、`Storage / Video / Other PCI OpROM = UEFI`）与原生 ReBAR，适合近十年支持 UEFI GOP 的主流显卡。
 >    - **`[2]` 原版默认版**（`TFZH_V60_DEF_8M.bin` / `TFZH_V60_DEF.ROM`，老显卡/无 GOP 亮机卡专用）：完整保留全部魔改功能，但恢复原厂默认设置（**默认开启 CSM、`Legacy` OpROM、关闭 Above 4G/ReBAR**），避免老显卡刷完黑屏。
 > 4. **强烈建议优先仅刷 8MB BIOS 区**：请优先使用 [`FLASH_WINDOWS_TF_V60_BIOS_ONLY.bat`](FLASH_WINDOWS_TF_V60_BIOS_ONLY.bat)（仅刷后 8MB BIOS 区，不动原厂 IFD/ME，自带备份与 `fc /b` 回读校验），比整片刷写更安全也更方便回退；如确需写入完整 16MB 镜像再使用 [`FLASH_WINDOWS_TF_V60_FULL.bat`](FLASH_WINDOWS_TF_V60_FULL.bat)。
 > 5. **避免中文 BIOS 乱码**：使用 `_DEF` 原版默认版或开启 CSM 时，**切勿在 `视频 (Video) = 传统模式 (Legacy)` 状态下直接开启 `大于 4G 地址解码`（Above 4G Decoding）**（会导致传统 VBE 初始化失败、回退 80×25 纯文本模式而满屏乱码）。现代 UEFI 显卡如需开启 4G/ReBAR，请直接刷甜点版并断电清 CMOS，或在 BIOS 内按顺序操作：**先将 `CSM → 视频` 改为 `UEFI` 保存重启 → 再禁用 `CSM` → 最后开启 `Above 4G` / `ReBAR`**；无 GOP 老卡/矿卡保持 `_DEF` 默认关闭 4G 即可。若已出现乱码，断电清 CMOS 即可恢复。
@@ -57,10 +57,10 @@
 
 > [!WARNING]
 > **调压务必注意符号：`偏移符号` 必须选 `[-]`（负压降压）！**  
-> 本版 `A134C001` v5 引擎支持 `-5 ~ -110 mV`（`5 mV` 步进），若 `偏移符号` 留在 `[+]`，对应的电压偏移将无效。
+> 本版 `A134C001` v5.5 引擎支持 `-5 ~ -110 mV`（`5 mV` 步进），若 `偏移符号` 留在 `[+]`，对应的电压偏移将无效。
 
 > [!CAUTION]
-> **⚡ v5.1 供电与散热安全警告（必读）**：`v5.1` 默认 `PL1 / PL2` 与原厂一致为 **`Auto`**（即 **CPU 出厂熔丝 TDP** `1.0x / 1.2x`），`长期功耗时间窗口 (PL1 Tau)` **默认 `1s`**。**若单烤 FPU / AVX2 想跑出更高频率，需要在 BIOS 中同时手动修改功率（PL1 / PL2 瓦数）和拉长时间窗口（如设为 `56s`）**，满载频率与功耗会显著上升（升温极快）；**供电散热较弱、无风道直吹或 MOS 管已老化的 X99 主板，严禁盲目拉长时间窗口或关闭 SVID 通信长时间烤机，否则有烧供电风险！** 建议风冷或老旧/入门主板保持默认 `1s` 窗口与 `SVID = 启用`，或手动限低功耗。
+> **⚡ v5.5 供电与散热安全警告（必读）**：`v5.5` **甜点版**默认已开启 `PL1 Ovrd = 启用`、`PL1 / PL2 = Auto`（按 CPU 出厂熔丝 TDP **`1.2x / 1.4x`** 运行）、`长期功耗时间窗口 (PL1 Tau) = 56s`、`Core -30 mV` / `CLR -20 mV` / `SA 0 mV` 与 `C0/C1`；**`_DEF` 伴随版保持原厂保守默认**（`0 mV`、`1.0x / 1.2x TDP`、`Tau = 1s`）。**供电散热较弱、无风道直吹或 MOS 管已老化的 X99 主板，建议将 `PL1 Tau` 调回 `1s` / 关闭 `PL1 Ovrd`（或改刷 `_DEF` 版），严禁盲目拉高瓦数或关闭 SVID 通信长时间烤机，以免烧毁供电！**
 
 ### 第三步：按需开启 Win10/11 微码安全旁路
 
@@ -105,9 +105,9 @@ A：
    - `TFZH_V60.ROM` 前 8 MB（Flash Descriptor / IFD + Intel ME）与官网原版 `TFV60.bin` **逐字节一致**（已校验），`TFZH_V60_8M.bin` 严格等于 `TFZH_V60.ROM[0x800000:]`；
    - 后 8 MB BIOS 区完整保留官方 `DAF4BF89` SMBIOS 静态数据（`HUANANZHI / X99-TF / V6.0 / HNZ-202604172026`，实测模块内容与原厂逐字节一致），底层硬件描述严格以固件实测为准：**HUANANZHI / X99-TF / V6.0 / HN368001**，Intel **C612** 芯片组，**16 MB SPI Flash**；
    - 随附官网 X99-TF V6.0 版 `fparts.txt`（覆盖 `W25Q128`、`EN25QX128A`、`FM25W128`、`XM25QH128D`、`GD25Q128E` 等 16 MB SPI 芯片）。
-2. **`A134C001` v5 全动态菜单联动鸡血与 IA/CLR/SA 三路独立负压引擎**：
+2. **`A134C001` v5.5 全动态菜单联动鸡血与 IA/CLR/SA 三路独立负压引擎**：
    - 完整重定位适配 V6.0 `IntelSetup` 结构体（`DataSize = 0x17A4`、`OverClocking Feature = 0x15F8`、`Core Max OC Ratio = 0x161A`、`Core Voltage Offset = 0x161E/0x1620`、`CLR Max OC Ratio = 0x1655`、`CLR Voltage Offset = 0x1659/0x165B`、`CLR Min Ratio = 0x1780`、`Overclocking Lock = 0x13B6`）；
-   - 已对 `PpmInitialize`（`sigB`）应用 3 点安全补丁并重算 PE `CheckSum`，解除 `ExitPmAuth` 功耗墙锁定与 CSR 覆写，使 `A134C001` v5 的 `MSR 0x610` RMW + PCU CSR `0x0A0040E8/EC` 设置稳定生效（⚠️ 暂未实机测试）；
+   - 已对 `PpmInitialize`（`sigB`）应用 3 点安全补丁并重算 PE `CheckSum`，解除 `ExitPmAuth` 功耗墙锁定与 CSR 覆写，使 `A134C001` v5.5 的 `MSR 0x610` RMW + PCU CSR `0x0A0040E8/EC` 设置稳定生效（⚠️ 暂未实机测试）；
    - **总闸门**：绑定 `超频功能总开关`（默认 `启用`），设为 `禁用` 即可一键跳过全部调压与鸡血修改；
    - **IA / CLR / SA 三路独立负压**：动态读取核心/环形总线/SA 偏移设置，独立写入 `MSR 0x150` Plane 0 / Plane 2 / Plane 3（Domain 3 先以 `0x80000310` 探测再写 `0x80000311`，支持 `-5 ~ -110 mV`，`5 mV` 步进，默认 `0 mV` 零风险）；
    - **SDM 标准硬件自检**：严格按 `wrmsr(0x8B, 0) → cpuid(1) → rdmsr(0x8B)` 检测，仅当 `CPUID == 0x306F2` 且 `MSR 0x8B == 0` 时执行 Haswell-EP 全核睿频解锁；更换 E5 v4 等带微码 CPU 时自动跳过倍频解锁；
@@ -161,10 +161,10 @@ Huananzhi-X99-TF-V6.0/
 
 | 文件 | 大小 (Bytes) | MD5 | SHA-256 |
 |---|---:|---|---|
-| **`TFZH_V60.ROM`** | 16,777,216 | `c25faa27b227ddee2f4433905907d5e4` | `616248c31a11ddcb8b9fb7efbd10f8b8ef22e9b6ab59cb6bfe248c224f97bf1b` |
-| **`TFZH_V60_8M.bin`** | 8,388,608 | `077b75e2ac55616cd530dc0346e9432f` | `ac67357974e22d62ed259e743fa6037ed13d25ce88efb23d0a0c33dd8934c2af` |
-| **`TFZH_V60_DEF.ROM`** | 16,777,216 | `bc2546d0fd68fba2247e10d65deff61c` | `c20e86e22b3d39b0187291aa6e4e0a146be4773791f8bea3df47fe8764b53b74` |
-| **`TFZH_V60_DEF_8M.bin`** | 8,388,608 | `054ff2a063efc895b73990fcb7c8e872` | `eefa6a24219b845d14075430c09169702a248cd2dd8c81a75733b55b016e5a1e` |
+| **`TFZH_V60.ROM`** | 16,777,216 | `b343d47153505b60d23e0ba78217d6ae` | `78603aa0560b6f19362c976493edd83db1fe95d98de748a80add6d3f5e0790a5` |
+| **`TFZH_V60_8M.bin`** | 8,388,608 | `b00771308a4f5c216934671a4be982a0` | `e51ac8e15e4d87f8f4ec948e8b3bb8e01a06c767d58ee93fcec0d2cbbae7422f` |
+| **`TFZH_V60_DEF.ROM`** | 16,777,216 | `93a4be1c46e125ec08d79f5dd165de64` | `4c23495ac4da24fd35ba48b3b4b22b177b3efe776faa10fcbb9f7f4945bc0ce6` |
+| **`TFZH_V60_DEF_8M.bin`** | 8,388,608 | `4b4197dfcd8123bd67d1f6591f31603d` | `484ef44e899a9438ca87e46f7fb08d7a99229811762330d6887f18610d49f085` |
 | `bak/TFV60.bin` | 16,777,216 | `e2548f8e26887df3bce619cd26a44cf2` | `ed70ab6b5318c7c030ef6600974a3f5768cff0d344ee4f3b102f14126d36a6c2` |
 
 > 校验方式（Windows PowerShell）：`Get-FileHash .\TFZH_V60_8M.bin -Algorithm SHA256`。刷写前建议先核对 `*_8M.bin` 的 MD5 / SHA-256 是否与上表一致。

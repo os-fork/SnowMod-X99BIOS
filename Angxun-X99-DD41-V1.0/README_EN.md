@@ -10,9 +10,9 @@ Deeply customized from Angxun's official **X99-DD41 V1.0** factory package [`bak
 ## ✨ What Does This Flash Bring?
 
 - **Player-Focused Chinese–English Reference & Annotation UI**: Concise professional Chinese in the left pane; the right pane pins `[Original English Name]` on the top line, with practical `[本固件]` ("This Firmware") notes on key items. Embeds the same-lineage `SimSun 16px` bitmap font (`917` glyphs) with 0 missing glyphs and 0 blank bitmaps.
-- **Dual-Socket Full-Dynamic E5 v3 Turbo Unlock + IA/CLR/SA 3-Rail Undervolt & Power-Limit Decoupling**: Built-in `A134C001` v5 main engine and `Dd41MpAll` dual-socket sync driver, supporting 3-rail `5–110 mV` independent negative offsets on Core (IA), Ring/Cache (CLR), and System Agent (SA), and decoupling `PpmInitialize` overwrites so menu PL1/PL2 (default fallback `205W/230W`, ceiling `300W/350W`) take effect; automatically skips multiplier unlock on E5 v4 CPUs while keeping dynamic voltage tuning.
+- **Dual-Socket Full-Dynamic E5 v3 Turbo Unlock + IA/CLR/SA 3-Rail Undervolt & Power-Limit Decoupling**: Built-in `A134C001` v5.5 main engine and `Dd41MpAll` dual-socket sync driver, supporting 3-rail `5–110 mV` independent negative offsets on Core (IA), Ring/Cache (CLR), and System Agent (SA), and decoupling `PpmInitialize` overwrites so menu PL1/PL2 (default fallback `205W/230W`, ceiling `300W/350W`) take effect; automatically skips multiplier unlock on E5 v4 CPUs while keeping dynamic voltage tuning.
 - **Single-Switch Native Resizable BAR**: Transplants the same-lineage `X99-DD31` native `PciBus` ReBAR engine bound to `Above 4G Decoding` (no standalone ReBAR item in the menu is expected by design), enabled out of the box with `CSM` disabled — no need to run `ReBarState.exe`.
-- **Out-of-the-Box Stability Tuning**: Master OC switch enabled and voltage offsets set to `0 mV` by default for zero-risk startup; Package C-State limited to `C2` with `C3/C6` disabled; ASPM/L1/MemTest disabled and hidden OC & memory menus unlocked. Includes a Stock-Defaults edition image for legacy GPUs without GOP.
+- **Out-of-the-Box Stability Tuning**: Master OC switch enabled and sweet-spot defaults `Core -30 mV` / `CLR -20 mV` / `SA 0 mV` (`*_DEF` keeps `0 mV`) for mild sweet-spot defaults (`Core -30 mV` / `CLR -20 mV` / `SA 0 mV`, `Tau=56s`, `1.2x/1.4x TDP`; `*_DEF` stays stock `0 mV`); Package C-State limited to `C2` with `C3/C6` disabled; ASPM/L1/MemTest disabled and hidden OC & memory menus unlocked. Includes a Stock-Defaults edition image for legacy GPUs without GOP.
 - **Win10/11 Microcode Safe Bypass**: Bundled with `WIN10_11_MCUPDATE_TOGGLE.bat`, using a Microsoft WHQL-signed placeholder replacement to avoid Automatic Repair boot loops caused by deleting system files directly.
 
 ---
@@ -51,7 +51,7 @@ Deeply customized from Angxun's official **X99-DD41 V1.0** factory package [`bak
 | `环形总线 (CLR/Ring) → 环形总线最大倍频` (`CLR Max OC Ratio`) | `28` or `29` (default `0` = auto ceiling) | Stepping down 1–2 bins significantly improves cache and IMC stability under heavy loads |
 | `环形总线 (CLR/Ring) → 环形总线电压偏移 / 偏移符号` (`CLR Voltage Offset / Offset Prefix`) | `35` ~ `45` / **`[-]`** | Avoid undervolting cache too deeply to prevent WHEA errors (`5–110 mV` range, `5 mV` steps) |
 | `非核心 (Uncore) → 非核心电压偏移 / 偏移符号` (`Uncore Voltage Offset / Offset Prefix`) | `0` ~ `30` / **`[-]`** | Safely skipped by the driver if retail Xeon does not support Domain 3; will not affect boot |
-| `CPU C 状态控制 → 封装 C 状态限制 / CPU C3 / C6 报告` (`Package C State limit / C3 / C6 report`) | `C2 状态` / `禁用` / `禁用` (`C2 state` / `Disable` / `Disable`, default) | Prevents voltage-droop freezes during rapid light/heavy load transitions under heavy undervolting |
+| `CPU C 状态控制 → 封装 C 状态限制 / CPU C3 / C6 报告` (`Package C State limit / C3 / C6 report`) | `C0/C1 状态` / `禁用` / `禁用` (`C0/C1 state` / `Disable` / `Disable`, default) | Prevents voltage-droop freezes during rapid light/heavy load transitions under heavy undervolting |
 | `CPU C 状态控制 → 双路温控降频 (PROCHOT#)` (`Bi-directional PROCHOT#`) | `Bidirectional (normal input response)` (default) | Preserves normal bi-directional PROCHOT response |
 | `功耗限制 → 长时/短时功耗限制` (`Long/Short Dur Pwr Limit`) | `220` / `250` (or up to `300` / `350` if cooling allows) | Driver falls back to `205 W / 230 W` when disabled or `0`; automatically clamps and enforces `PL2 ≥ PL1` |
 
@@ -59,7 +59,7 @@ Deeply customized from Angxun's official **X99-DD41 V1.0** factory package [`bak
 > **For all three voltage offset rails, `偏移符号` (`Offset Prefix`) MUST be set to `[-]`!** The driver only handles negative offsets; `[+]` positive offsets are ignored (no overvoltage is applied).
 
 > [!CAUTION]
-> **⚡ v5.1 VRM & Power Delivery Safety Warning (Mandatory Read)**: `v5.1` keeps `PL1 / PL2` at **`Auto`** by default (**CPU factory fused TDP** `1.0x / 1.2x`) with **`PL1 Time Window (Tau)` defaulting to `1 s`**. **If you want higher clocks during single FPU / AVX2 stress tests, you must manually raise both the power limits (PL1 / PL2 wattage) and the duration window (`PL1 Tau`, e.g., `56 s`) in BIOS**, which significantly raises clocks, power draw, and heat. **On X99 motherboards with weak VRM cooling, no direct airflow, or aging MOSFETs, NEVER blindly extend PL1 Tau or disable SVID for prolonged stress tests — doing so risks burning out the VRM!** Air-cooled or older/budget boards should keep the default `1 s` window and `SVID = Enabled` (or manually cap PL1/PL2 lower).
+> **⚡ v5.5 VRM & Power Delivery Safety Warning (Mandatory Read)**: `v5.5` **sweet-spot builds** default to `PL1 Ovrd = Enabled`, `PL1 / PL2 = Auto` (**`1.2x / 1.4x`** factory fused TDP), `PL1 Time Window (Tau) = 56 s`, `Core -30 mV` / `CLR -20 mV` / `SA 0 mV`, and `C0/C1`; **`*_DEF` companion builds stay at stock conservative defaults** (`0 mV`, `1.0x / 1.2x TDP`, `Tau = 1 s`). **On X99 motherboards with weak VRM cooling, no direct airflow, or aging MOSFETs, lower `PL1 Tau` to `1 s` / disable `PL1 Ovrd` (or flash `_DEF`), and NEVER blindly raise wattage or disable SVID for prolonged stress tests!**
 
 ### Step 3: Optional Optional Win10/11 Microcode Toggle (E5 v3 Turbo Unlock Only)
 
@@ -101,7 +101,7 @@ Deeply customized from Angxun's official **X99-DD41 V1.0** package (`X99DD41V1.0
 2. **Chinese–English Reference & Annotation Menus + Same-Lineage 16px Bitmap Font**:
    - Fully localized from stock English `AMITSE` (169 entries), `Setup` (975 entries), and `Platform` (5,721 entries); right-pane help pins `[Original English Name]` on line 1 and appends **`[本固件]`** effective behavior notes on key OC, voltage, C-State, Above 4G, ReBAR, CSM, and ASPM items;
    - Preserves stock `AMITSE` executable code while embedding the same-lineage `SimSun 16px` 1bpp bitmap font (`103` narrow + `814` wide, `917` glyphs total), verified across all strings in all 3 modules with **0 missing glyphs**, 0 blank bitmaps, and 0 machine-translation blacklist hits.
-3. **`A134C001` v5 + `Dd41MpAll` Dual-Socket Full-Dynamic Menu-Linked Turbo Unlock & 3-Rail Undervolt Engine**:
+3. **`A134C001` v5.5 + `Dd41MpAll` Dual-Socket Full-Dynamic Menu-Linked Turbo Unlock & 3-Rail Undervolt Engine**:
    - Precisely matches the X99-DD41 `IntelSetup` struct (**`DataSize = 0x17EC`**, measured offsets in table below); main engine injected into `FV_MAIN` (GUID `A134C001-0001-4C34-9A00-000000000001`, 8M image offset `0x3C5E10`, i.e., relative `0x334E10` inside `FV_MAIN`), plus dual-socket sync companion driver `Dd41MpAll` (GUID `425CA10D-E3B7-0A4F-9C3D-5E7A1B2C4D6E`, 8M `0x3C8A70`, immediately following), both containing `0x13 DXE_DEPEX`, exact tail-pad-free `FFS.Size`, and low-base relocatable `PE32`;
    - Both drivers share the **`VariableWriteArch AND CpuCsrAccess`** dependency (`02 f63f5e66cc46d4119a380090273fc14d 02 5f836700509a3a438cbb852078197814 03 08`), guaranteeing `Dd41MpAll` dispatches strictly after `A134C001` and before `ExitPmAuth` lock;
    - **IA / CLR / SA 3-Rail `[-]` Undervolt**: Dynamically reads `Core / CLR / Uncore Voltage Offset` and `Offset Prefix`, writing `MSR 0x150` Plane 0 / Plane 2 / Plane 3 independently (Domain 3 probes `0x80000310` first and writes `0x80000311` only when `DL == 0`); accepts only negative offsets in `5–110 mV`, polling `bit 63 RUN_BUSY` before/after every access;
@@ -129,7 +129,7 @@ Deeply customized from Angxun's official **X99-DD41 V1.0** package (`X99DD41V1.0
    - `Memory Timings & Voltage Override` (`0x0081`): already **directly reachable in stock `Memory Configuration` (`0x0004`, `SUPPRESS_IF` is NONE)**, so **no `EFI_IFR_REF` was inserted** and IFR offset pointers inside `$SPF` (`FE612B72`) remain at factory values with no shifting needed.
 7. **4-Store Out-of-the-Box Default Synchronization** (`FV_NVRAM StdDefaults` + `9221315B` + `FE612B72 ($SPF)` + `Setup`/`Platform` IFR):
    - `OverClocking Feature = Enabled` (`0x163F = 1`), `Overclocking Lock = Disable` (**inverted logic `0x13FD = 1`**)
-   - `CPU C State = Enable` (`0x0069 = 1`), `Package C State limit = C2 state` (`0x006C = 1`), `CPU C3 report = Disable` (`0x006D = 0`), `CPU C6 report = Disable` (`0x006E = 0`)
+   - `CPU C State = Enable` (`0x0069 = 1`), `Package C State limit = C0/C1` (`0x006C = 0`), `CPU C3 report = Disable` (`0x006D = 0`), `CPU C6 report = Disable` (`0x006E = 0`)
    - `Above 4G Decoding = Enabled` (`Setup 0x0048 = 1`), `CSM Support = Disabled` (`Setup 0x0074 = 0`), `ACPI Sleep State (S3) = Suspend Disabled` (`Setup 0x002A = 0`)
    - `PCH DMI ASPM = Disabled` (`0x01B5 = 0`), `PCIe Root Port 1~8 L1 Substates = Disabled` (`0x0281..0x0288 = 0`), `MemTest = Disable` (`0x11EF = 0`), `Command Timing = Auto` (`0x1245 = 0`), `Bi-directional PROCHOT# = Bidirectional (normal input response)` (`0x13C8 = 2`)
 8. **Stock-Defaults Edition (`DD41ZH_DEF_8M.bin` / `DD41ZH_DEF.ROM`)**:
@@ -216,10 +216,10 @@ Angxun-X99-DD41-V1.0/
 
 | File | Size (Bytes) | MD5 | SHA-256 |
 |---|---:|---|---|
-| **`DD41ZH_8M.bin`** | 8,388,608 | `2b4c2f1e09c496fd51e44bfcfe46b2f8` | `f6357dcc0fc30eed4bf6be4186b6d2c88e995fc7c15e82bb60dde22861e8822e` |
-| **`DD41ZH_DEF_8M.bin`** | 8,388,608 | `896b921d114d4e22217ac694ff6d4748` | `0bb5af9ca9ee3a415fea98f36d11d39149353912829a69464aa097c62c13bc69` |
-| **`DD41ZH.ROM`** | 16,777,216 | `c143c3eca539363e179ae210ddf251cd` | `d118f6e3f420d8c82ae57dae6db7edffe375ce51acbcb715b0e9e5bacad13d05` |
-| **`DD41ZH_DEF.ROM`** | 16,777,216 | `ea0999271680e61e42ed073ff34c8e89` | `c6df93b6eb8ec95ee3061b5c9cbd7c8ea28fd716b1012959f9843eb435af2321` |
+| **`DD41ZH_8M.bin`** | 8,388,608 | `4f48f64411db6a6cf2cde8f0d112672a` | `717a4e400511d94750fb974cb9b074b28d01a2f8dd8d4abe3fb37f8570a17261` |
+| **`DD41ZH_DEF_8M.bin`** | 8,388,608 | `eebdfb1092b7f011f626ed716aadf030` | `cb522202c683be681bfbc680032b2f2023a731997308e303d98f72e026e812b8` |
+| **`DD41ZH.ROM`** | 16,777,216 | `a383cbefc8547c4cd861bfbaaaea5045` | `e72eae0417918bab2719e682a0753a3b9d28a5bd017d1bb48d956ab9dc6e16eb` |
+| **`DD41ZH_DEF.ROM`** | 16,777,216 | `f70edc1f5c9c5396530a54c58d48a4fb` | `28f144b6c552108bfe48df754d5cbee2209f0e9e8bbf8f3c1458a350bcea5f9d` |
 | [`bak/X9D41005.bin`](bak/X9D41005.bin) | 16,777,216 | `cb34f9dc34092d180e87054992324e1a` | `2d85edcbde64d7b8e9b0371b725b41ca1b87895052b6fcc14a459ba289b281d9` |
 | `src/A134C001.efi` | 11,776 | `a0e2b2105d375847a718f508d7282594` | `ab243fb10986bdc512910098fe03968fad5e5d7065ebd299fa308f536d24d7d9` |
 | `src/Dd41MpAll.efi` | 7,680 | `80dc7cca3f56d166ecc4e1d70d98c5f0` | `c3494911dbce8175c30747a22987feb18efefc7d7ea2c386e0f98f23fb856e6d` |

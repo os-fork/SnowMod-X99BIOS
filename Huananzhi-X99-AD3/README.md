@@ -23,7 +23,7 @@
 > [!CAUTION]
 > 1. **严禁跨硬件版本混刷**：本固件仅适用于华南金牌 **X99-AD3（10 相供电版，V1 / V2 通用**，16 MB SPI Flash）；**V3 / V4 需使用专用版本，切勿强刷本版！** 本版已有社区实机反馈通过（超频/鸡血、原生 ReBAR 及压时序均正常），刷前仍请务必确认硬件版本并保留好原厂备份。
 > 2. **刷写时请在 `[1]` 甜点默认版 与 `[2]` 原版默认版（`_DEF`）之间选对版本**：
->    - **`[1]` 甜点默认版**（`AD3ZH_8M.bin` / `AD3ZH.ROM`，绝大多数用户首选）：默认开启鸡血总开关、C2 封装限制（关 C3/C6）、纯 UEFI（关 CSM）与原生 ReBAR（通过 `Above 4G` 开启），适合近十年支持 UEFI GOP 的主流显卡。
+>    - **`[1]` 甜点默认版**（`AD3ZH_8M.bin` / `AD3ZH.ROM`，绝大多数用户首选）：默认开启鸡血总开关、C0/C1 封装限制（关 C3/C6）、纯 UEFI（关 CSM）与原生 ReBAR（通过 `Above 4G` 开启），适合近十年支持 UEFI GOP 的主流显卡。
 >    - **`[2]` 原版默认版**（`AD3ZH_DEF_8M.bin` / `AD3ZH_DEF.ROM`，老显卡/无 GOP 亮机卡专用）：完整保留全部魔改功能，但恢复原厂默认设置（**默认开启 CSM、关闭 Above 4G/ReBAR**），避免老显卡刷完黑屏。
 > 3. **强烈建议优先仅刷 8MB BIOS 区**：请优先使用 [`FLASH_WINDOWS_AD3_BIOS_ONLY.bat`](FLASH_WINDOWS_AD3_BIOS_ONLY.bat)（仅刷后 8MB BIOS 区，不动原厂 IFD/ME，自带硬件预检、备份与回读校验），最安全也最方便回退；如确需写入完整 16MB 镜像再使用 [`FLASH_WINDOWS_AD3_FULL.bat`](FLASH_WINDOWS_AD3_FULL.bat)。
 > 4. **避免中文 BIOS 乱码**：使用 `_DEF` 原版默认版或开启 CSM 时，**切勿在 `视频 (Video) = 传统模式 (Legacy)` 状态下直接开启 `大于 4G 地址解码`（Above 4G Decoding）**（会导致传统 VBE 初始化失败、回退 80×25 纯文本模式而满屏乱码）。现代 UEFI 显卡如需开启 4G/ReBAR，请直接刷甜点版并断电清 CMOS，或在 BIOS 内按顺序操作：**先将 `CSM → 视频` 改为 `UEFI` 保存重启 → 再禁用 `CSM` → 最后开启 `Above 4G` / `ReBAR`**；无 GOP 老卡/矿卡保持 `_DEF` 默认关闭 4G 即可。若已出现乱码，断电清 CMOS 即可恢复。
@@ -41,7 +41,7 @@
 ### 第二步：清 CMOS 并按需调节参数
 
 1. 刷写完成后重启并清 CMOS，或进 BIOS 按 **`F3`** 加载优化默认值并按 **`F4`** 保存重启。
-2. 此时鸡血总开关、原生 Resizable BAR（随 `Above 4G Decoding` 开启）、纯 UEFI、C2 封装限制与 ASPM 优化均已默认生效，默认负压 `0 mV` 零风险起步。如需进一步调压或限频，可进入 **`Intel 平台设置 → 超频设置`** 参考下表调节：
+2. 此时鸡血总开关、原生 Resizable BAR（随 `Above 4G Decoding` 开启）、纯 UEFI、C0/C1 封装限制与 ASPM 优化均已甜点版默认 `Core -30 mV` / `CLR -20 mV` / `SA 0 mV`、`PL1 Tau = 56s`、`1.2x/1.4x TDP`、`C0/C1`（`_DEF` 保持 `0 mV` 原厂默认）。如需进一步调压或限频，可进入 **`Intel 平台设置 → 超频设置`** 参考下表调节：
 
 | 菜单位置（`Intel 平台设置 → 超频设置`） | 推荐设置 | 作用说明（大白话） |
 |---|---|---|
@@ -50,14 +50,14 @@
 | `处理器核心 (Core) → 核心电压偏移 / 偏移符号` | `50` ~ `65` / `[-]` | 建议从 `-50 mV` 起步烤机测试（`5 mV` 步进） |
 | `环形总线 (CLR/Ring) → 环形总线最大倍频` | `28` / `29`（默认 `0` = 自动） | 大内存高负载下退 1~2 档可提升缓存与 IMC 稳定性 |
 | `环形总线 (CLR/Ring) → 环形总线电压偏移 / 偏移符号` | `35` ~ `45` / `[-]` | 避免缓存降压过深报 WHEA（`5 mV` 步进） |
-| `CPU C 状态控制 → 封装 C 状态限制 / C3 / C6 报告` | `C2 状态` / `禁用` / `禁用`（已默认） | 防止大幅负压下在轻重负载切换瞬间掉压冻屏 |
+| `CPU C 状态控制 → 封装 C 状态限制 / C3 / C6 报告` | `C0/C1 状态` / `禁用` / `禁用`（已默认） | 防止大幅负压下在轻重负载切换瞬间掉压冻屏 |
 
 > [!WARNING]
 > **调压务必确认符号：`偏移符号` 必须选 `[-]`（负压降压）！**  
 > 若 `偏移符号` 选为 `[+]`（正压），引擎将不生效；调节范围支持 `20–110 mV`（`5 mV` 步进）。
 
 > [!CAUTION]
-> **⚡ v5.1 供电与散热安全警告（必读）**：`v5.1` 默认 `PL1 / PL2` 与原厂一致为 **`Auto`**（即 **CPU 出厂熔丝 TDP** `1.0x / 1.2x`），`长期功耗时间窗口 (PL1 Tau)` **默认 `1s`**。**若单烤 FPU / AVX2 想跑出更高频率，需要在 BIOS 中同时手动修改功率（PL1 / PL2 瓦数）和拉长时间窗口（如设为 `56s`）**，满载频率与功耗会显著上升（升温极快）；**供电散热较弱、无风道直吹或 MOS 管已老化的 X99 主板，严禁盲目拉长时间窗口或关闭 SVID 通信长时间烤机，否则有烧供电风险！** 建议风冷或老旧/入门主板保持默认 `1s` 窗口与 `SVID = 启用`，或手动限低功耗。
+> **⚡ v5.5 供电与散热安全警告（必读）**：`v5.5` **甜点版**默认已开启 `PL1 Ovrd = 启用`、`PL1 / PL2 = Auto`（按 CPU 出厂熔丝 TDP **`1.2x / 1.4x`** 运行）、`长期功耗时间窗口 (PL1 Tau) = 56s`、`Core -30 mV` / `CLR -20 mV` / `SA 0 mV` 与 `C0/C1`；**`_DEF` 伴随版保持原厂保守默认**（`0 mV`、`1.0x / 1.2x TDP`、`Tau = 1s`）。**供电散热较弱、无风道直吹或 MOS 管已老化的 X99 主板，建议将 `PL1 Tau` 调回 `1s` / 关闭 `PL1 Ovrd`（或改刷 `_DEF` 版），严禁盲目拉高瓦数或关闭 SVID 通信长时间烤机，以免烧毁供电！**
 
 ### 第三步：按需开启 Win10/11 微码安全旁路并验证 ReBAR
 
@@ -109,7 +109,7 @@ A：
    - 在保留原厂 `AMITSE` 执行代码的前提下嵌入 `SimSun 16px` 1bpp `SimpleFont` 点阵字库（`103` 窄 + `814` 宽，共 `917` 字形），经校验**全固件 0 缺字、0 空白点阵、0 术语黑名单命中**。
 3. **`A134C001` 全动态菜单联动鸡血与 IA / CLR 独立负压引擎**
    - 精准匹配本板 `Platform` `IntelSetup` 结构体（总长 **`0x17CB`** 字节：`OverClocking Feature = 0x161E`、`Core Max OC Ratio = 0x1640`、`Core Voltage Offset = 0x1644 / Prefix = 0x1646`、`CLR Max OC Ratio = 0x167B`、`CLR Voltage Offset = 0x167F / Prefix = 0x1681`、`CLR Min Ratio = 0x17A7`），向 `FV[1]` 注入 `A134C001-0001-4C34-9A00-000000000001` 动态 DXE 驱动；
-   - **总开关与独立调压**：`超频功能总开关`（`0x161E`）默认开启（设为禁用可一键跳过）；通过 `MSR 0x150` Plane 0 / Plane 2 独立下发 IA 核心与 CLR 环形总线负压（`20–110 mV`，`5 mV` 步进，默认 `0 mV` 零风险起步）；
+   - **总开关与独立调压**：`超频功能总开关`（`0x161E`）默认开启（设为禁用可一键跳过）；通过 `MSR 0x150` Plane 0 / Plane 2 独立下发 IA 核心与 CLR 环形总线负压（`20–110 mV`，`5 mV` 步进，甜点版默认 `Core -30 mV` / `CLR -20 mV` / `SA 0 mV`、`PL1 Tau = 56s`、`1.2x/1.4x TDP`（`_DEF` 保持 `0 mV` 原厂默认））；
    - **SDM 硬件微码门控 + 功耗墙放宽**：通过 `wrmsr(0x8B,0) → cpuid(1) → rdmsr(0x8B)` 自检，仅在 `CPUID == 0x306F2` 且无微码加载时执行 Haswell-EP 全核睿频解锁（插 E5 v4 时自动跳过倍频解锁），未锁定时自动放宽默认功耗墙至 `PL1 = 220 W / PL2 = 250 W` 并最终置位 `MSR 0x194[20]` (`OC_LOCK`)。
 4. **解锁全部隐藏超频与内存时序菜单（`Platform` IFR）**
    - 解除 Xeon E5 处理器下对 **`超频功能总开关` (`OverClocking Feature`, `0x03F0`)**（`OverclockingSupport == 0 → 0xFF`）、**`页面策略` (`Page Policy`, `0x007D`)**、**`内存训练` (`Memory Training`, `0x007E`)** 及 **`至尊版 (XE) 倍频限制` (`XE Ratio Limit`, `0x0381`)** 的 `SUPPRESS_IF` 隐藏限制；
@@ -124,7 +124,7 @@ A：
 7. **四重默认存储全同步（`FV[0] StdDefaults`、`9221315B`、`FE612B72 ($SPF)` 与 `Setup/Platform` IFR）**
    - `Above 4G Decoding = Enabled`（`Setup[0x0048] = 1`，联动开启原生 ReBAR）、`CSM Support = Disabled`（`Setup[0x0074] = 0`）、`ACPI Sleep State = Suspend Disabled`（`Setup[0x002A] = 0`）
    - `OverClocking Feature = Enabled`（`0x161E = 1`）、`Overclocking Lock = Disable`（`0x13DC = 1`）
-   - `CPU C State = Enable`（`0x0069 = 1`）、`Package C State limit = C2 state`（`0x006C = 1`）、`CPU C3 report = Disable`（`0x006D = 0`）、`CPU C6 report = Disable`（`0x006E = 0`）
+   - `CPU C State = Enable`（`0x0069 = 1`）、`Package C State limit = C0/C1`（`0x006C = 0`）、`CPU C3 report = Disable`（`0x006D = 0`）、`CPU C6 report = Disable`（`0x006E = 0`）
    - `PCH DMI ASPM = Disabled`（`0x01B5 = 0`）、`PCIe Root Port 1~8 L1 Substates = Disabled`（`0x0281–0x0288 = 0`）、`MemTest = Disable`（`0x11EF = 0`）、`Command Timing = Auto`（`0x1245 = 0`）
 
 </details>
@@ -152,10 +152,10 @@ Huananzhi-X99-AD3/
 
 | 文件 | 大小 (Bytes) | 说明 | MD5 | SHA-256 |
 |---|---:|---|---|---|
-| **`AD3ZH_8M.bin`** | `8,388,608` | 魔改 8MB 纯 BIOS 区（`0x800000–0xFFFFFF`，Windows 下 `-bios` 首选） | `2df637d759206dcc902175c238eb7e06` | `dd8d7a80406e98616bc9f7d72577cc88ba0ae83ab2a06b7a61badcb883ddfb1e` |
-| **`AD3ZH_DEF_8M.bin`** | `8,388,608` | 原版默认版 8MB 纯 BIOS 区（保持原厂默认设置，老显卡/无 GOP 兼容） | `9297cb519df71b37e1663715a33cce9c` | `7801d4bee9de6c87d7954b4fa8c0af93e8f87747672ef08439539cf13f7b1978` |
-| **`AD3ZH.ROM`** | `16,777,216` | 魔改 16MB 完整镜像（前 8MB IFD/ME 与原厂逐字节一致） | `8058d2d8d129531aab6bfcd8103b0baa` | `3df38db46c092ae401070dca99bf61ec270be61a5eab56c207e59480ddfc4975` |
-| **`AD3ZH_DEF.ROM`** | `16,777,216` | 原版默认版 16MB 完整镜像（前 8MB 原厂 IFD/ME，保持原厂默认设置，老显卡兼容） | `85ef48b04d7e38a38a41dcb5cc2f5696` | `43a859fc9d4eea63d363a719ad0c47e8b18df732aab80b2118f3ef244a119dab` |
+| **`AD3ZH_8M.bin`** | `8,388,608` | 魔改 8MB 纯 BIOS 区（`0x800000–0xFFFFFF`，Windows 下 `-bios` 首选） | `f9342900d81e37fbe0702f9b185878c6` | `72a03cd2400941ef43d4c4de74630bb0ba021d74d9d089161249c90d7746d802` |
+| **`AD3ZH_DEF_8M.bin`** | `8,388,608` | 原版默认版 8MB 纯 BIOS 区（保持原厂默认设置，老显卡/无 GOP 兼容） | `2bc2351c17bb439966d082d793ff8604` | `07d687488db747b5bda1916740b6e99b43ebd601e83e018809e586748c9068e7` |
+| **`AD3ZH.ROM`** | `16,777,216` | 魔改 16MB 完整镜像（前 8MB IFD/ME 与原厂逐字节一致） | `2acb81dbd64391bdf7de17679f08e390` | `d7c6a56cea12fe23315d05a50c9e4970e86678c6a91b8421e66308f21322a566` |
+| **`AD3ZH_DEF.ROM`** | `16,777,216` | 原版默认版 16MB 完整镜像（前 8MB 原厂 IFD/ME，保持原厂默认设置，老显卡兼容） | `605b421d38807988b3ef567fb8d83aee` | `b5783080083350d152b2d06e59cb359a9d8bc8c6e8599c640b29e9badf1b59ce` |
 | [`bak/AD3V44.bin`](bak/AD3V44.bin) | `16,777,216` | 官方原厂 16MB 底包（`X9AD3008`，2023-03-01） | `be755fc9775ca79f8f4ce800417c08f2` | `7df684454181f8fa439e59be0a57c95dc10f0fa78922988997c772cbab395fe6` |
 
 </details>

@@ -10,7 +10,7 @@ Deeply customized based on the stock base image [`bak/x99.rom`](bak/x99.rom) ins
 ## ✨ What You Get After Flashing
 
 * **Player-Focused Chinese–English Reference & Annotation Menus**: Concise professional Chinese in the left pane, `[Original English Name]` pinned on the first line of the right-pane help, and practical `[本固件]` notes on key items; includes a built-in `SimSun 16px` bitmap font (`898` glyphs: `103` narrow + `795` wide) with `missing_glyphs=0` across the entire firmware, 100% preserved format specifiers, and 0 dirty-mistranslation blacklist hits.
-* **E5 v3 All-Core Turbo Unlock + Independent IA/CLR/SA Undervolting + S3 Resume Driver (`SnowMod v5.1`)**: No external EFI driver required — built-in `A134C001` v5.1 engine (diagnostic variable `Sm17CAA134D`, tailored to this board's `IntelSetup` total length `0x17CA`) plus the 32-bit XIP `A134S3Pei` S3 resume driver lets you directly tune Core (IA), Ring/Cache (CLR), and Uncore/System Agent (SA) negative voltage offsets (`5–110 mV`) and power limits/multipliers in BIOS, starting safely at `0 mV` by default; E5 v4 CPUs also work drop-in. This board's stock `ACPI Sleep State` only offers `Suspend Disabled`, so both the Sweet-Spot and `_DEF` builds keep the stock setting (`A134S3Pei` is still injected).
+* **E5 v3 All-Core Turbo Unlock + Independent IA/CLR/SA Undervolting + S3 Resume Driver (`SnowMod v5.5`)**: No external EFI driver required — built-in `A134C001` v5.5 engine (diagnostic variable `Sm17CAA134D`, tailored to this board's `IntelSetup` total length `0x17CA`) plus the 32-bit XIP `A134S3Pei` S3 resume driver lets you directly tune Core (IA), Ring/Cache (CLR), and Uncore/System Agent (SA) negative voltage offsets (`5–110 mV`) and power limits/multipliers in BIOS, starting safely at `0 mV` by default; E5 v4 CPUs also work drop-in. This board's stock `ACPI Sleep State` only offers `Suspend Disabled`, so both the Sweet-Spot and `_DEF` builds keep the stock setting (`A134S3Pei` is still injected).
 * **Ported Native ReBAR Out of the Box (No Tool Needed)**: Ports the native ReBAR `PciBus` engine from `Huananzhi-X99-TF-V3.0` (relocated `Setup=0x4F`, bound to `Above 4G Decoding @ Setup[0x17]`), with `Above 4G Decoding` and `Resizable BAR Support` enabled and `CSM` disabled by default on the Sweet-Spot build — works immediately after clearing CMOS, with **no need to run `ReBarState.exe`**.
 * **Hidden Menus Unlocked + Display Mode Fix + NVRAM Cleanup**: Unlocks hidden overclocking/memory menus, inserts `0x0081` memory timings & voltage manual override via a 15-byte `EFI_IFR_REF` with `$SPF` sync, and reverses `Overclocking Lock` (`RAW=1`) to unlock overclocking; patches `GraphicsConsole` and `CsmVideo` Mode 0 from `640×480` to `800×600`; dirty NVRAM from live dumps has been cleaned to a single active `StdDefaults` (`FV[0]` rebuilt, `FV[1]` wiped to `0xFF`).
 * **Win10/11 Anti-BSOD Microcode Toggle Included**: Includes the Microsoft-signed microcode bypass script `WIN10_11_MCUPDATE_TOGGLE.bat`, fully compatible with Win10/11.
@@ -41,7 +41,7 @@ Deeply customized based on the stock base image [`bak/x99.rom`](bak/x99.rom) ins
 ### Step 2: Clear CMOS & Tune Undervolting as Needed
 
 1. After rebooting from the flash, **clear CMOS once** (or enter BIOS, press **`F3`** to Load Optimized Defaults, then **`F4`** to Save & Exit).
-2. At default settings, all voltage offsets start safely at **`0 mV`**. Enter **`Intel 平台设置 → 超频设置`** (`IntelRCSetup` → `OverClocking Feature`) and tune as needed:
+2. Sweet-spot builds default to **`Core -30 mV` / `CLR -20 mV` / `SA 0 mV`, `PL1 Tau = 56s`, `1.2x/1.4x TDP`, `C0/C1`** (`*_DEF` keeps `0 mV` stock). Enter **`Intel 平台设置 → 超频设置`** (`IntelRCSetup` → `OverClocking Feature`) and tune as needed:
 
 | Menu Path (`Intel 平台设置 → 超频设置`) | Recommended Starter Value | Plain-English Effect |
 |---|---|---|
@@ -51,13 +51,13 @@ Deeply customized based on the stock base image [`bak/x99.rom`](bak/x99.rom) ins
 | `环形总线 (CLR/Ring) → 环形总线电压偏移 / 偏移符号` (`CLR Voltage Offset` / `Offset Prefix`) | `35` ~ `45` / **`[-]`** | With large RAM capacities, don't push too low to avoid WHEA errors (`5–110 mV`) |
 | `环形总线 (CLR/Ring) → 环形总线最大倍频` (`CLR Max OC Ratio`) | `28` / `29` (default `0` = Auto) | Stepping down 1–2 bins under heavy large-RAM loads improves cache & IMC stability |
 | `非核心/系统代理 (Uncore) → 非核心 (SA) 电压偏移` (`Uncore (SA) Voltage Offset`) | `0` ~ `30` / **`[-]`** | Probes `0x80000310` before applying; safely skipped if fused/disabled on retail stepping (`5–110 mV`) |
-| `CPU C 状态控制 → 封装 C 状态限制 / C3 / C6 报告` (`CPU C State Control → Package C State limit / C3 / C6 report`) | `C2 状态` / `禁用` / `禁用` (`C2` / `Disabled` / `Disabled`) | Prevents voltage-droop freezes during sudden light/heavy load transitions under heavy undervolt |
+| `CPU C 状态控制 → 封装 C 状态限制 / C3 / C6 报告` (`CPU C State Control → Package C State limit / C3 / C6 report`) | `C0/C1 状态` / `禁用` / `禁用` (`C2` / `Disabled` / `Disabled`) | Prevents voltage-droop freezes during sudden light/heavy load transitions under heavy undervolt |
 
 > [!WARNING]
-> **Must-Check Before Tuning Voltage: `偏移符号` (`Offset Prefix`) MUST be set to `[-]` (minus sign)!** Never change it to `[+]` (the engine safely ignores positive offsets); the valid `A134C001` v5.1 undervolt range is `5–110 mV` (`5 mV` steps).
+> **Must-Check Before Tuning Voltage: `偏移符号` (`Offset Prefix`) MUST be set to `[-]` (minus sign)!** Never change it to `[+]` (the engine safely ignores positive offsets); the valid `A134C001` v5.5 undervolt range is `5–110 mV` (`5 mV` steps).
 
 > [!CAUTION]
-> **⚡ v5.1 VRM & Power Delivery Safety Warning (Mandatory Read)**: `v5.1` keeps `PL1 / PL2` at **`Auto`** by default (**CPU factory fused TDP** `1.0x / 1.2x`) with **`PL1 Time Window (Tau)` defaulting to `1 s`**. **If you want higher clocks during single FPU / AVX2 stress tests, you must manually raise both the power limits (PL1 / PL2 wattage) and the duration window (`PL1 Tau`, e.g., `56 s`) in BIOS**, which significantly raises clocks, power draw, and heat. **On X99 motherboards with weak VRM cooling, no direct airflow, or aging MOSFETs, NEVER blindly extend PL1 Tau or disable SVID for prolonged stress tests — doing so risks burning out the VRM!** Air-cooled or older/budget boards should keep the default `1 s` window and `SVID = Enabled` (or manually cap PL1/PL2 lower).
+> **⚡ v5.5 VRM & Power Delivery Safety Warning (Mandatory Read)**: `v5.5` **sweet-spot builds** default to `PL1 Ovrd = Enabled`, `PL1 / PL2 = Auto` (**`1.2x / 1.4x`** factory fused TDP), `PL1 Time Window (Tau) = 56 s`, `Core -30 mV` / `CLR -20 mV` / `SA 0 mV`, and `C0/C1`; **`*_DEF` companion builds stay at stock conservative defaults** (`0 mV`, `1.0x / 1.2x TDP`, `Tau = 1 s`). **On X99 motherboards with weak VRM cooling, no direct airflow, or aging MOSFETs, lower `PL1 Tau` to `1 s` / disable `PL1 Ovrd` (or flash `_DEF`), and NEVER blindly raise wattage or disable SVID for prolonged stress tests!**
 
 ### Step 3: Optional Win10/11 Microcode Safe Bypass & Verify
 
@@ -98,13 +98,13 @@ Deeply customized based on the stock base image `x99.rom` inside the GitHub Disc
 1. **Stock Base & `SnowMod-X99BIOS` Branding**
    * The first 8MB (`0x00000000–0x007FFFFF`, IFD + `ME 9.1.37.1002`) of both `ZXD3T101ZH.ROM` and `ZXD3T101ZH_DEF.ROM` is byte-for-byte identical to [`bak/x99.rom`](bak/x99.rom);
    * Fully preserves the stock graphical Splash Logo and patches `GraphicsConsole` & `CsmVideo` Mode 0 from `640×480` to `800×600`;
-   * Branding updated to `SnowMod-ZXD3T101-v5.1`, system product name `ZX-X99D3T V1.01 (SnowMod-X99BIOS)`, board version `V1.01 / SnowMod-v5.1`;
+   * Branding updated to `SnowMod-ZXD3T101-v5.5`, system product name `ZX-X99D3T V1.01 (SnowMod-X99BIOS)`, board version `V1.01 / SnowMod-v5.1`;
    * Dirty NVRAM from the live dump has been cleaned to a single active `StdDefaults` (`FV[0]` rebuilt, `FV[1]` wiped to `0xFF`).
 2. **Chinese–English Reference & Annotation UI + SimSun 16px Bitmap Font**
    * Fully localized menus while keeping `x-UEFI-AMI` byte-for-byte intact; right-pane help retains `[Original English Name]` plus `[本固件]` effective behavior notes and `[Above 4G Decoding]` anti-garble warning;
    * Built an **898-glyph** (`103` narrow + `795` wide) `SimSun 16px` 1bpp `SimpleFont` bitmap font from scratch, verified with `missing_glyphs=0`, 100% format-specifier parity, and 0 dirty-mistranslation blacklist hits.
-3. **`A134C001` v5.1 + `A134S3Pei` S3 Resume**
-   * Injected `A134C001` v5.1 (`Sm17CAA134D`) tailored to this board's `IntelSetup` (total length **`0x17CA`** bytes), supporting dynamic turbo unlock, Auto fused TDP + PCU CSR sync, and independent IA / CLR / SA `[-]` undervolting (`5–110 mV`);
+3. **`A134C001` v5.5 + `A134S3Pei` S3 Resume**
+   * Injected `A134C001` v5.5 (`Sm17CAA134D`) tailored to this board's `IntelSetup` (total length **`0x17CA`** bytes), supporting dynamic turbo unlock, Auto fused TDP + PCU CSR sync, and independent IA / CLR / SA `[-]` undervolting (`5–110 mV`);
    * Injected the 32-bit XIP PEI driver `A134S3Pei` (this board's stock `ACPI Sleep State` only offers `Suspend Disabled`, so the option stays at stock while the resume driver is still injected).
 4. **Hidden OC Menu Unlock + `0x0081` Insertion + `Overclocking Lock` Inverted Unlock**
    * Unlocks hidden overclocking/memory tuning menus;
@@ -153,10 +153,10 @@ Koenao-ZX-X99D3T-V1.01/
 
 | File | Size (Bytes) | Description | MD5 | SHA-256 |
 |---|---:|---|---|---|
-| **`ZXD3T101ZH_8M.bin`** | `8,388,608` | Modded 8MB BIOS-only region (`0x800000–0xFFFFFF`, preferred for Windows `-bios`) | `4b759e2dc48bb82b3146fdec53d17751` | `87136fd4f680719785187ccedd4063dcf4275607d33a0dff79f7924d4e33bc54` |
-| **`ZXD3T101ZH_DEF_8M.bin`** | `8,388,608` | Stock-defaults 8MB BIOS-only region (retains stock defaults for legacy/non-GOP GPUs) | `d8f18e546f8e07216d7caeec9e30fe59` | `65f878a2b27aed0441a58b441df5acbe04580294425718d3002a3942e5cb9aa4` |
-| **`ZXD3T101ZH.ROM`** | `16,777,216` | Modded 16MB full image (first 8MB IFD/ME byte-identical to stock) | `ea537afd0f5860384b56c330b6dc97c6` | `e5a66c00016c90bcb9fbd849e02d8d9396fe9f615bae157c56966f9c5e6ae5aa` |
-| **`ZXD3T101ZH_DEF.ROM`** | `16,777,216` | Stock-defaults 16MB full image (first 8MB stock IFD/ME, stock defaults for legacy GPUs) | `fc831448e8719ece476ec3f409ef6bb2` | `54e0b41f935361505fe2bec73b7cf18b23b8e6f5362931fd764dc028ee0f261d` |
+| **`ZXD3T101ZH_8M.bin`** | `8,388,608` | Modded 8MB BIOS-only region (`0x800000–0xFFFFFF`, preferred for Windows `-bios`) | `dee510ee99d1c75213ccd01759d80a53` | `a953a2013320da67ab030c02ed651de0b49f3f268e87e7fa8746689a87bd38d7` |
+| **`ZXD3T101ZH_DEF_8M.bin`** | `8,388,608` | Stock-defaults 8MB BIOS-only region (retains stock defaults for legacy/non-GOP GPUs) | `8ea0cd385569360d4c014d74c9be94d9` | `6c7f30aba9b7fff17239505a38201bed642d6cf83631c0ec0e7fd3be38e3e975` |
+| **`ZXD3T101ZH.ROM`** | `16,777,216` | Modded 16MB full image (first 8MB IFD/ME byte-identical to stock) | `e714a8c9aff0a8e3c538c11c26412ce0` | `6fc15919268dd7283363315f162de82b2a0c3e5276e81ae597a5daaedf6fe3e6` |
+| **`ZXD3T101ZH_DEF.ROM`** | `16,777,216` | Stock-defaults 16MB full image (first 8MB stock IFD/ME, stock defaults for legacy GPUs) | `f2c826df41250f66fb088a586a692558` | `95f6724e479a9c99faca1f4806cec57aebd4c3510b875f3d6d5ebb2dc774b333` |
 | [`bak/x99.rom`](bak/x99.rom) | `16,777,216` | Stock 16MB base image (`$FID = X993T001`, 2020-07-02) | `69FB86E236D5726A3105344E4C2AF881` | `AA68BB880E8D136A83956A6CD8FB9C33C5C87C83ECC39F0212B876470E6A0A5F` |
 
 </details>

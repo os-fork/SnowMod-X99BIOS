@@ -8,7 +8,7 @@
 
 ## ✨ 刷完能带来什么？
 
-- ⚡ **E5 v3 全核鸡血 + 三路独立降压（v5）**：内置 `A134C001` v5 鸡血引擎，支持 **核心（IA）/ 缓存（CLR）/ 系统代理（SA）** 三路独立负压（`5–110 mV`）与功耗墙放宽；完整保留 E5 v4 微码，插 v4 CPU 也能直接点亮。
+- ⚡ **E5 v3 全核鸡血 + 三路独立降压（v5）**：内置 `A134C001` v5.5 鸡血引擎，支持 **核心（IA）/ 缓存（CLR）/ 系统代理（SA）** 三路独立负压（`5–110 mV`）与功耗墙放宽；完整保留 E5 v4 微码，插 v4 CPU 也能直接点亮。
 - 🌐 **专为玩家重构的中英对照与批注菜单**：左栏精简专业中文，右栏首行置顶 `[Original English Name]` 英文原名对照，关键项补充 `[本固件]` 实效批注；内置 907 字形 `SimSun 16px` 点阵字库，全部字符 0 缺字、0 术语黑名单命中，保留原厂 `SOYO / X99E-D3` 型号标识与 SnowMod 品牌印记。
 - 🚀 **原厂原生 ReBAR 开箱即用**：保留原厂原生 `PciBus` ReBAR 引擎并默认开启，清 CMOS 后自动生效，**无需运行 `ReBarState.exe`**。
 - 🔓 **解锁隐藏超频菜单**：开放 `超频设置`、`页面策略`、`内存训练`、`XE 倍频限制`、`SOCKET RAPL Config` 与 `CPU C State` 隐藏限制（原厂已开放内存时序与电压调节）。
@@ -46,13 +46,13 @@
 | `核心电压偏移` / `偏移符号` | `40` ~ `50` / **`[-]`** | 建议 Core 从 `-40 ~ -50 mV` 起步烤机，逐级微调（`5..110 mV`） |
 | `环形总线电压偏移` / `偏移符号` | `35` / **`[-]`** | 建议 CLR 从 `-35 mV` 起步测试，避免缓存降压过低报 WHEA |
 | `Uncore (SA) 电压偏移` / `偏移符号` | `0` 或 `20` ~ `30` / **`[-]`** | SA（非核心/系统代理）单独降压，大内存/四通道建议保守或留 `0` |
-| `封装 C 状态限制` / `C3 / C6 报告` | `C2 状态` / `禁用` / `禁用`（已默认） | 防止大幅降压下轻重负载切换瞬间冻屏重启 |
+| `封装 C 状态限制` / `C3 / C6 报告` | `C0/C1 状态` / `禁用` / `禁用`（已默认） | 防止大幅降压下轻重负载切换瞬间冻屏重启 |
 
 > [!WARNING]
 > **调压时 `偏移符号` 必须选 `[-]`（负号）！** 本固件已将三路默认符号预设为 `[-]`，请勿改为 `[+]`，调低电压后务必烤机测试稳定性。
 
 > [!CAUTION]
-> **⚡ v5.1 供电与散热安全警告（必读）**：`v5.1` 默认 `PL1 / PL2` 与原厂一致为 **`Auto`**（即 **CPU 出厂熔丝 TDP** `1.0x / 1.2x`），`长期功耗时间窗口 (PL1 Tau)` **默认 `1s`**。**若单烤 FPU / AVX2 想跑出更高频率，需要在 BIOS 中同时手动修改功率（PL1 / PL2 瓦数）和拉长时间窗口（如设为 `56s`）**，满载频率与功耗会显著上升（升温极快）；**供电散热较弱、无风道直吹或 MOS 管已老化的 X99 主板，严禁盲目拉长时间窗口或关闭 SVID 通信长时间烤机，否则有烧供电风险！** 建议风冷或老旧/入门主板保持默认 `1s` 窗口与 `SVID = 启用`，或手动限低功耗。
+> **⚡ v5.5 供电与散热安全警告（必读）**：`v5.5` **甜点版**默认已开启 `PL1 Ovrd = 启用`、`PL1 / PL2 = Auto`（按 CPU 出厂熔丝 TDP **`1.2x / 1.4x`** 运行）、`长期功耗时间窗口 (PL1 Tau) = 56s`、`Core -30 mV` / `CLR -20 mV` / `SA 0 mV` 与 `C0/C1`；**`_DEF` 伴随版保持原厂保守默认**（`0 mV`、`1.0x / 1.2x TDP`、`Tau = 1s`）。**供电散热较弱、无风道直吹或 MOS 管已老化的 X99 主板，建议将 `PL1 Tau` 调回 `1s` / 关闭 `PL1 Ovrd`（或改刷 `_DEF` 版），严禁盲目拉高瓦数或关闭 SVID 通信长时间烤机，以免烧毁供电！**
 
 ### 第三步：按需开启 Win10/11 微码安全旁路
 
@@ -89,8 +89,8 @@
 2. **中英对照与批注菜单 + SimSun 16px 点阵字库**
    - 左栏精简中文，右栏帮助首行保留 `[Original English]`；`Setup` 左栏 `674` / 帮助 `150`、`Platform` 左栏 `4043` / 帮助 `833`、`AMITSE` `161` 条全部汉化；
    - 从零构建 **907 字形**（103 半角 + 804 宽字形）`SimSun 16px` 1bpp `SimpleFont` 点阵字库，经 `x99_bios_localize.py verify` 验证 **0 缺字、0 空白点阵、0 术语黑名单命中、格式符 100% 一致**。
-3. **`A134C001` v5 全动态鸡血 + 三路负压 + PCU CSR RAPL 同步 + `PpmInitialize` 解耦**
-   - 针对本板 `IntelSetup`（总长 **`0x17CB`**，`OverClocking Feature = 0x161E`、`Core Max OC Ratio = 0x1640`、`Core Voltage Offset/Prefix = 0x1644/0x1646`、`CLR Max OC Ratio = 0x167B`、`CLR Voltage Offset/Prefix = 0x167F/0x1681`、`CLR Min Ratio = 0x17A7`、`Uncore(SA) Voltage Offset/Prefix = 0x1684/0x1686`、`PL1 = 0x13B5`、`PL2 = 0x13BC`）注入单路 `A134C001` v5 驱动（`11,264 B` PE，诊断变量 `SoyoA134Dig`，`DEPEX = 665E3FF6... AND 0067835F...`）；
+3. **`A134C001` v5.5 全动态鸡血 + 三路负压 + PCU CSR RAPL 同步 + `PpmInitialize` 解耦**
+   - 针对本板 `IntelSetup`（总长 **`0x17CB`**，`OverClocking Feature = 0x161E`、`Core Max OC Ratio = 0x1640`、`Core Voltage Offset/Prefix = 0x1644/0x1646`、`CLR Max OC Ratio = 0x167B`、`CLR Voltage Offset/Prefix = 0x167F/0x1681`、`CLR Min Ratio = 0x17A7`、`Uncore(SA) Voltage Offset/Prefix = 0x1684/0x1686`、`PL1 = 0x13B5`、`PL2 = 0x13BC`）注入单路 `A134C001` v5.5 驱动（`11,264 B` PE，诊断变量 `SoyoA134Dig`，`DEPEX = 665E3FF6... AND 0067835F...`）；
    - 支持 IA（`0x80000011`）、CLR（`0x80000211`）、SA（`0x80000310` 探测后写 `0x80000311`）三路独立 `[-]` 负压（`5–110 mV`，`5 mV` 步进，禁 `+` 正压），写前后轮询 `MSR 0x150[63] RUN_BUSY`；
    - `MSR 0x610` 采用 `IFR 用户优先 + 205W/230W 兜底 + 300W/350W 钳位`（动态 `0x606[3:0]` 换算 + RMW 保留 `Tau/Clamp`，禁设 `bit 63` Lock，保证 `PL2 >= PL1`），同步 RMW 写入 PCU CSR **`0x0A0040E8 / 0x0A0040EC`**（禁设 `bit 31` Lock）；
    - `PpmInitialize (3FFCAE95)` 完成三点补丁（`0x1F93`/`0x2FF7`/`0x32BE`），解除 `MSR 0xCE[29]` 覆写与 `ExitPmAuth` 锁死（零售 Xeon E5 v3 等 `MSR 0xCE[29]==0` 芯片仍受 `pcode` 硅片熔丝约束，`[待实机验证]`）。
@@ -128,10 +128,10 @@ Soyo-X99E-D3/
 
 | 文件 | 大小 (Bytes) | 说明 | MD5 | SHA-256 |
 |---|---:|---|---|---|
-| **`X99ED3ZH_8M.bin`** | `8,388,608` | 魔改 8MB 纯 BIOS 区（`0x800000–0xFFFFFF`，Windows `-bios` 首选） | `ba75809c7a77a5cc703f8aef743fb58b` | `b35c7d43f0d3116584ad1ebf886236f461758ec98a00c3e33f861162e5ad1ebf` |
-| **`X99ED3ZH_DEF_8M.bin`** | `8,388,608` | 原版默认版 8MB 纯 BIOS 区（保持原厂默认设置，老显卡/无 GOP 兼容） | `d0ab908f0ff10245ca0deffbe314c3ef` | `6e9f3311380e9d9192a093eb328ef2a64762c0fd01e1cc11d073146be1152d56` |
-| **`X99ED3ZH.ROM`** | `16,777,216` | 魔改 16MB 完整镜像（前 8MB IFD/ME 与原厂逐字节一致） | `a2c695e3b0d64629507564d1f201d48a` | `4714dfda07b84ba3f8322135babdd6ee910e53c70f0b8d812f4e9e5f51916d19` |
-| **`X99ED3ZH_DEF.ROM`** | `16,777,216` | 原版默认版 16MB 完整镜像（前 8MB 原厂 IFD/ME，保持原厂默认设置，老显卡兼容） | `9a2ccdad9385150b5f75821f36160ee5` | `33120cd07ad8f1ddb4efab904ef990851b28d700602531206702ae0be55c5912` |
+| **`X99ED3ZH_8M.bin`** | `8,388,608` | 魔改 8MB 纯 BIOS 区（`0x800000–0xFFFFFF`，Windows `-bios` 首选） | `1f4bc7f45d7cce1897c913616a1d1f3e` | `57f8440aa8e3751f7a2bf71277baf05367d395d074d40f234c1d840d823e2159` |
+| **`X99ED3ZH_DEF_8M.bin`** | `8,388,608` | 原版默认版 8MB 纯 BIOS 区（保持原厂默认设置，老显卡/无 GOP 兼容） | `ec60381e4b281b51f12ae24cc6a2b4dc` | `1a43560017f7274210f760a1797ac29d4f19e00945d42b57d10e789afd9f65ac` |
+| **`X99ED3ZH.ROM`** | `16,777,216` | 魔改 16MB 完整镜像（前 8MB IFD/ME 与原厂逐字节一致） | `a80fdd936c6c4d38a41171c47177cf66` | `76f019a0a65929886d3ac9a45230d2c994dc8fb707a8a9b3815e6d6f0dbfc86d` |
+| **`X99ED3ZH_DEF.ROM`** | `16,777,216` | 原版默认版 16MB 完整镜像（前 8MB 原厂 IFD/ME，保持原厂默认设置，老显卡兼容） | `69b08e9109dbbf0fc62c50e3b060c77b` | `8bea1ba227d6afd4611224053b8e30c16cda7672e7ac5fad10004e71676b0fce` |
 | [`bak/x9p31003-soyo.bin`](bak/x9p31003-soyo.bin) | `16,777,216` | 原厂 16MB 底包（`X9P31003`） | `4a66901b28c128bcf01f101aa4f6b512` | `0c761eecdaf4fa87e0d4ab1466806aed67810b07bc911cc0f922e2d8804a8aac` |
 
 </details>

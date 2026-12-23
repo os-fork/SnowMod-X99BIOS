@@ -248,6 +248,7 @@ typedef struct {
     u32 SaOffsetEncoded;
     u32 ApCpuid;
     u64 Msr610;
+    u64 Msr601;
     u64 Msr1AD;
     u64 Msr1AE;
     u64 Msr1AF;
@@ -395,6 +396,13 @@ static void EFIAPI ApplyMsrOnAp(void *ctx)
     WriteOcMailboxOffset(OC_DOMAIN_SA,  p->SaOffsetEncoded);
 #endif
 
+    if (p->Msr601 != 0ULL) {
+        u64 cur601 = __readmsr(0x601UL);
+        if ((cur601 & (1ULL << 31)) == 0ULL) {
+            __writemsr(0x601UL, (cur601 & ~0x1FFFULL) | (p->Msr601 & 0x1FFFULL));
+        }
+    }
+
     if (p->ApplyTurboAndLimits && IsUnlockedHaswellEp(&cpuid, &ucode)) {
         cur194 = p->Ap194Before;
         if ((cur194 & (1ULL << 20)) != 0ULL) {
@@ -432,6 +440,12 @@ static void EFIAPI ProbeMsrOnAp(void *ctx)
 
 static void SnapshotPackageMsrsFromBsp(msr_payload_t *p)
 {
+    {
+        u64 m601 = (u64)__readmsr(0x601UL);
+        u32 lim = (u32)(m601 & 0x1FFFULL);
+        if (lim > 2040U) lim = 2040U;
+        p->Msr601 = (u64)lim;
+    }
     p->ApplyTurboAndLimits = IsUnlockedHaswellEp(0, 0) ? 1U : 0U;
     if (p->ApplyTurboAndLimits) {
         p->Msr610 = (u64)__readmsr(0x610UL);

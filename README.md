@@ -30,7 +30,7 @@
 ### ✨ Snow X99 核心特性
 
 * 🌐 **专为玩家重构的中英对照与批注菜单**：左栏精简专业中文，右栏首行置顶 `[Original English Name]` 英文原名对照，关键项补充 `[本固件]` 实效批注；主力及新近定制型号（如 AD3、2D3、DD31、精粤全系、科脑全系等）均内置 `SimSun 16px` 点阵字库，全固件 0 缺字。
-* ⚡ **全动态鸡血（动态北桥 + 三路 Offset 负压 + 功耗与 S3 唤醒控制）**：默认采用**动态北桥（Dynamic Uncore，`MSR 0x620` 保留低频下限）**，配合 **EIST / C-States 动态变频**与 **IA / CLR / SA 三路 Offset 动态负压**，兼顾轻载低功耗待机与重载核心 TDP 余量；（含此前 7 款已验证主板 `X99-AD3`、`X99M-PLUS D3 V4.1`、`X99-TI D3/D4 PLUS`、`X99-XD3`、`X99-DD31 V1.1`、`X99-PF7`、`X99-QD4`）；全仓 **91 款主板**均已收敛至 **`SnowMod v5.1+`**（主力及近期更新型号已升级至 **`v5.4`**）（`A134C001` v5.1 + `A134S3Pei` 32 位 XIP S3 唤醒恢复驱动 + 统一 `PpmInitialize` 3 点补丁，仅 `X99-QD4`、`X99D4M4` 与 `X99M-DM3 V3.2` 按实机兼容性保留原厂 `PpmInitialize`；双路主板 `F8D PLUS V1.2/V1.3` / `F8D V2.0` / `T8D V2.4` / `DD41 V1.0` / `DD31 V1.1` / `精粤 8D3/2.5G` / `精粤 8D4/2.5G` / `劲鲨 8D3` / `劲鲨 X99 V1.0` 搭配同步升级 `Tau` 镜像的 `*MpAll` 伴随驱动），支持在 BIOS 菜单内直接调节 **CPU 核心（IA）**、**缓存/环形总线（CLR）** 与 **非核心/系统代理（SA）** 三路 `[-]` 负压（`5–110 mV`）、IFR `PL1 / PL2`（默认与原厂一致为 **`Auto`**，实际按 CPU 出厂熔丝 TDP 运行；手动指定时上限钳位 `300W / 350W`）、**`PL1 Tau` 长期功耗时间窗口（`1–56s`）**与 **`SVID` 通信直控**，并在支持 S3 的主板上默认开启 S3 唤醒全状态恢复。全仓库收敛基线见 [docs/CONVERGENCE_MATRIX.md](docs/CONVERGENCE_MATRIX.md)，详见下方 [⚡ 深度原理与方案对比](#power-limit-deep-dive)。
+* ⚡ **全动态鸡血（动态北桥 + 三路 Offset 负压 + 不锁倍频 XE 超频接管 + S3 唤醒恢复，`SnowMod v5.5`）**：全仓 **91 款主板**均已统一升级至 **`SnowMod v5.5`**（`A134C001 v5.5` + 32 位 XIP `A134S3Pei v5.5` S3 唤醒恢复驱动 + 双路 `X99MpAll v5.5` + `SnowModBrandDxe v5.5` + 统一 `PpmInitialize` 3 点补丁，仅 `X99-QD4`、`X99D4M4` 与 `X99M-DM3 V3.2` 按实机兼容性保留原厂 `PpmInitialize`）。支持 `ocBins == 7`（E5-1650/1660/1680 v3、i7-5xxx）直接接管 `MSR 0x150`（`MaxOcRatio`、固定电压 Override、`[+]`/`[-]` 偏移，统一 `0x50`/80x 边界）、`MSR 0x601 <= 2040`（255 A）电流上限钳位及 `SmOcSnap` 56 B 运行态快照；**甜点版**四重默认 `Package C State = C0/C1`、`PL1 Ovrd = 启用`、`PL1/PL2 = Auto (1.2x/1.4x TDP)`、`PL1 Tau = 56s`、`Core -30 mV` / `CLR -20 mV` / `SA 0 mV`（`_DEF` 伴随版保持原厂默认 `0 mV / 1.0x/1.2x TDP / 1s`）。全仓库收敛基线见 [docs/CONVERGENCE_MATRIX.md](docs/CONVERGENCE_MATRIX.md)，详见下方 [⚡ 深度原理与方案对比](#power-limit-deep-dive)。
 * 🔓 **隐藏超频与内存菜单解锁**：开放 `OverClocking Feature`、`Page Policy`、`Memory Training`、`XE Ratio Limit` 及 `Memory Timings & Voltage Override` 等隐藏选项，部分型号同步调优 PCIe ASPM/L1 与内存稳定性默认值。
 * 🚀 **原生 ReBAR 为主（免工具）**：绝大多数型号保留或移植官方原生 `PciBus` 引擎，配合 `Above 4G Decoding` 开箱自动启用 Resizable BAR，清 CMOS 不失效；少数早期基底（`X99-TF V3.0` 初版、`X99-PF7`）采用 `ReBarDxe + ReBarState.exe` 方案。
 * 🛠️ **微码精简与一键刷写套件**：多款型号已清理冗余 Haswell-EP（`0x306F2`）微码并同步更新 FIT 表（保留 Broadwell-EP V4 微码）；全系目录均随附 16MB `.ROM` 与 8MB `*_8M.bin` 双固件、FPT 工具、`*_BIOS_ONLY.bat` / `*_FULL.bat` 一键脚本及 `WIN10_11_MCUPDATE_TOGGLE.bat`（Win10/11 微码开关），`bak/` 目录保留原厂/初始底包供校验与回退。
@@ -55,7 +55,9 @@
 
 ### 📢 最近更新
 
-> 以下仅保留最近更新（2026-12-21 ~ 2026-12-22），完整历史见 [CHANGELOG.md](CHANGELOG.md)。
+> 以下仅保留最近更新（2026-12-21 ~ 2026-12-23），完整历史见 [CHANGELOG.md](CHANGELOG.md)。
+
+* **2026-12-23（全仓 91 块主板统一升级 `SnowMod-X99BIOS v5.5` & 社区实测同步）**：全仓 **91 块主板**（共 **186 份 `_8M.bin`，其中 178 份配对 16 MB `.ROM`**，4 块纯 8MB BIOS 区域板除外，含甜点版与 `_DEF` 伴随版）已全部统一升级至 **`SnowMod-X99BIOS v5.5`**（`A134C001 v5.5` + `A134S3Pei v5.5` + 双路 `X99MpAll v5.5` + `SnowModBrandDxe v5.5`，`12/23/2026`）：修复国产非 CRB X99 主板跳过原厂 `OcInit` 的缺陷（`ocBins == 7` 直接接管 `MSR 0x150` 超倍频/固定电压/`[+]`/`[-]` 偏移，统一 `0x50`/80x 边界，`Core Max OC Ratio = 0` 时保留出厂/分核 `XE 倍频限制`），增加 `MSR 0x601 <= 2040`（255 A）电流上限钳位并在双路 `X99MpAll` 同步镜像至 Socket 1，新增 `SmOcSnap` 56 B 运行态快照（配套 `tools/SNOWMOD_OC_CHECK.bat`），并将全部甜点版同步至 v5.5 默认值（`C0/C1`、`1.2x/1.4x TDP + 56s Tau`、`Core -30 mV` / `CLR -20 mV` / `SA 0 mV`；`_DEF` 保持原厂默认）。[华南金牌 X99-AD4 V2.3](Huananzhi-X99-AD4-V2.3/README.md) 晋级 `✅ 社区已实测`（感谢 QQ 群友 **陈 2698bv3-昂讯xd4** 实机测试并协助定位 `E5-1650 v3` 问题），同时感谢 QQ 群友 **精粤X99 GAMING D4/ARGB E5 1650V3** 在 [精粤 X99M GAMING D4/ARGB V3.1](Jingyue-X99M-GAMING-D4-ARGB/README.md) 上协助完成 **`E5-1650 v3` 不锁倍频超倍频**测试！
 
 * **2026-12-22（社区实测同步：华南金牌 X99-TF V7.0 & 开机 Logo 修复）**：[华南金牌 X99-TF V7.0](Huananzhi-X99-TF-V7.0/README.md) 晋级 `✅ 社区已实测`（感谢抡锤者论坛网友 [Pitt](https://lcz.me/topic/3799/16) 上机实测并协助排查验证开机 Logo 问题）。配合提交 `3a126c6` 移除 `TF-V7.0` 嵌套 `05CA020B` 原厂 Logo，并同步替换全仓 21 块主板的原厂静态 Logo；仅希望同步更新开机 Logo 显示的玩家可按需重刷。
 * **2026-12-22（社区实测同步：火神革命 X99-YF3 & 全仓微码旁路建议调整）**：[火神革命 X99-YF3](HSGM-X99-YF3/README.md) 晋级 `✅ 社区已实测`（感谢 QQ 群友 **小手不要抖** 实机验证：`E5-2696 v3` 12 核 24 线程全核 `3.7 GHz` 稳定鸡血、`1N` 命令时序生效，并对比新旧 BIOS 实测发现开启 `WIN10_11_MCUPDATE_TOGGLE.bat` 微码旁路会使内存延迟由约 `71–71.9 ns` 升至 `83 ns`）。据此同步将全仓文档、脚本与诊断工具建议统一调整为：**刷入后先观察鸡血是否已生效，已生效则无需运行微码开关；仅未生效时再运行旁路**。本次不涉及 BIOS 镜像改动，已刷机用户无需重刷。
@@ -154,7 +156,7 @@
     <tr>
       <td><a href="Huananzhi-X99-AD4-V2.3/README.md"><strong>X99-AD4 V2.3</strong>（DDR4 · C612 <code>SPS 3.1.3.72</code> · <code>X9AD4010</code>）</a></td>
       <td>原生（免工具）</td>
-      <td>⚠️ 未实机测试</td>
+      <td>✅ 社区已实测</td>
       <td><a href="https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-AD4-V2.3/X99-AD4-V2.3-flash-kit.zip">刷写套件</a></td>
       <td><a href="https://snow930.github.io/boards/huananzhi-x99-ad4-v2-3/#checkin">打卡反馈</a></td>
     </tr>
@@ -913,7 +915,7 @@
 - 下载：[8MB 镜像][V30-8M] · [16MB 镜像][V30-16M] · [完整刷写套件（一键刷写）][V30-KIT]
 - 基底：`TFV30JX.bin` + 移植官方 `TFV60` 的 `PciBus`；E5 v4 微码保留 `0x0B000038`
 - ReBAR：原生引擎，开机自动生效；`高级 → PCI 子系统设置` 内有独立开关，免 `ReBarState.exe`
-- 亮点：完整保留 V3.0 网卡 / NVMe / NCT5532D 风扇温度监控，已升级 **SnowMod v5.4**（`A134C001` v5.4 + `A134S3Pei` v5.4，XE / 16xx v3 放行、`MSR 0x601` PP0 电流限制直控、解除 `-110 mV` 负压上限、默认 `[-]` 符号、IFR PL1/PL2 + PCU CSR `0x0A0040E8/EC` 同步、`PpmInitialize` 3 点防锁、解锁 `Form 0x3C0`/`CPU C State`）并同步 V6.0 PCIe L1/ASPM 与内存稳定性默认项
+- 亮点：完整保留 V3.0 网卡 / NVMe / NCT5532D 风扇温度监控，已升级 **SnowMod v5.5**（`A134C001` v5.5 + `A134S3Pei` v5.5，`ocBins == 7` `MSR 0x150` 接管、`MSR 0x601 <= 2040` 钳位、`SmOcSnap` 56 B 运行态快照、甜点默认 `C0/C1` / `1.2x/1.4x` TDP + `56s Tau` / `Core -30 mV` / `CLR -20 mV` / `SA 0 mV`、默认 `[-]` 符号、`PpmInitialize` 3 点防锁、解锁 `Form 0x3C0`/`CPU C State`）并同步 V6.0 PCIe L1/ASPM 与内存稳定性默认项
 
 **Huananzhi-X99-TF-V6.0** — [`Huananzhi-X99-TF-V6.0/`](Huananzhi-X99-TF-V6.0/README.md)，镜像 `TFZH_V60.ROM` / `TFZH_V60_8M.bin`
 - 主板：华南金牌 X99-TF V6.0（`$FID = HN368001`，2026-04-17，Intel C612，16 MB SPI Flash；**与 X99-TF V1/V2/V3 硬件设计不同，严禁互刷**）
@@ -1125,12 +1127,12 @@
 - ReBAR：原厂原生 `PciBus`（`Above 4G` + `Re-Size BAR` 开箱默认启用，免 `ReBarState.exe`）
 - 亮点：中英对照与批注菜单 + SimSun 16px 点阵字库（907 字形）+ `A134C001` v5（`IntelSetup=0x17EC`，IA/CLR/SA 三路 `[-]` 负压 + PCU CSR `0x0A0040E8/EC`，保留原厂 `PpmInitialize`）+ 解锁隐藏超频/内存/XE 倍频限制菜单 + 四重默认同步（含 `_DEF` 伴随版）+ SnowMod 三层品牌印记
 
-**Huananzhi-X99-AD4-V2.3** — [`Huananzhi-X99-AD4-V2.3/`](Huananzhi-X99-AD4-V2.3/README.md)，镜像 `AD4V23ZH.ROM` / `AD4V23ZH_8M.bin`（`SnowMod-AD4V23-v5.1`）
+**Huananzhi-X99-AD4-V2.3** — [`Huananzhi-X99-AD4-V2.3/`](Huananzhi-X99-AD4-V2.3/README.md)，镜像 `AD4V23ZH.ROM` / `AD4V23ZH_8M.bin`（`SnowMod-AD4V23-v5.5`，✅ 社区已实测）
 - 主板：华南金牌 X99-AD4 V2.3（DDR4，正统 C612 服务器南桥 `SPS 3.1.3.72`，`X9AD4010`，2023-11-21，`NCT5532D`）
-- 下载：[8MB 镜像][AD4V23-8M] · [16MB 镜像][AD4V23-16M] · [完整刷写套件（一键刷写）][AD4V23-KIT]（⚠️ 暂未实机测试）
+- 下载：[8MB 镜像][AD4V23-8M] · [16MB 镜像][AD4V23-16M] · [完整刷写套件（一键刷写）][AD4V23-KIT]（✅ 社区实机验证：感谢 QQ 群友 **陈 2698bv3-昂讯xd4** 实测并协助验证 `E5-1650 v3` 超倍频、调压与电流限制）
 - 基底：官网包 `X99_AD4V2.32023-11-20.rar` 内 `X9AD4010.bin`（SMBIOS `HUANANZHI / X99-AD4 / V2.3`）；移除 `0x306F2` 并维护 `FIT` 与末尾锁定 `MPDT`，`FV_MAIN` 零挪动原地 `PAD` 封装
 - ReBAR：原厂原生 `PciBus`（`Above 4G` + `Re-Size BAR` 开箱默认启用，免 `ReBarState.exe`）
-- 亮点：中英对照与批注菜单 + SimSun 16px 点阵字库（927 字形）+ `A134C001` v5.1（`IntelSetup=0x17EC`，IA/CLR/SA 三路 `[-]` 负压 + PCU CSR `0x0A0040E8/EC`）+ `A134S3Pei` S3 唤醒恢复 + `PpmInitialize` 3 点补丁 + 解锁隐藏超频/内存/XE 倍频限制菜单 + 四重默认同步（含 `_DEF` 伴随版）+ SnowMod 三层品牌印记
+- 亮点：中英对照与批注菜单 + SimSun 16px 点阵字库（927 字形）+ `A134C001` v5.5（`IntelSetup=0x17EC`，`ocBins == 7` `MSR 0x150` 超倍频/固定电压/`[+]`/`[-]` 接管、`MSR 0x601 <= 2040` 钳位、IA/CLR/SA 三路 `[-]` 负压 + PCU CSR `0x0A0040E8/EC`）+ `A134S3Pei` v5.5 S3 唤醒恢复 + `PpmInitialize` 3 点补丁 + 解锁隐藏超频/内存/XE 倍频限制菜单 + 四重默认同步（含 `_DEF` 伴随版）+ SnowMod 三层品牌印记
 
 **Jingyue-X99M-PLUS-D4-V4.1** — [`Jingyue-X99M-PLUS-D4-V4.1/`](Jingyue-X99M-PLUS-D4-V4.1/README.md)，镜像 `MD4V41ZH.ROM` / `MD4V41ZH_8M.bin`
 - 主板：精粤 X99M-PLUS D4 V4.1（`X9MP2009`，2022-06-15）
@@ -1400,7 +1402,7 @@
 
 1. **核对硬件与版本**：上表点击主板详情确认 **PCB 丝印型号/版本号、内存规格（DDR3/DDR4）、单/双路与 `$FID`**，切勿仅凭商品名跨批次混刷。
 2. **选对默认变体**：
-   - **`[1]` 甜点默认版**（主镜像，绝大多数用户首选）：默认开启纯 UEFI（关 `CSM`）、原生 ReBAR 与 C2 稳压预设，适合近十年支持 UEFI GOP 且系统盘为 GPT 的主板/显卡组合。
+   - **`[1]` 甜点默认版**（主镜像，绝大多数用户首选）：默认开启纯 UEFI（关 `CSM`）、原生 ReBAR 与 **v5.5 甜点预设**（`C0/C1`、`PL1/PL2 Auto 1.2x/1.4x TDP`、`Tau = 56s`、`Core -30 mV` / `CLR -20 mV` / `SA 0 mV`），适合近十年支持 UEFI GOP 且系统盘为 GPT 的主板/显卡组合。
    - **`[2]` 原版默认版（`*_DEF`）**：完整保留全动态鸡血、三路负压与原生 ReBAR 引擎，但保留原厂默认配置（开启 `CSM`、关闭 `Above 4G`/ReBAR），专为**无 UEFI GOP 老卡/矿卡或 Legacy MBR 老系统**安全亮机设计。
 3. **选择刷写方式（二选一）**：
    - **方式 A｜[SnowMod 助手（GUI 安全刷写，Beta 推荐尝试）](https://github.com/snow930/SnowMod-X99-Safe-Flasher)**：独立维护的 Windows 桌面工具（[前往 Releases 下载](https://github.com/snow930/SnowMod-X99-Safe-Flasher/releases)），内置「只读体检 → 自动匹配固件与 SHA-256 校验 → 强制双读备份 → 7 项安全护栏 → 回读校验」流水线，并支持可视化菜单预设与开机 Logo 修改（目前处于 `Beta` 测试期，如遇软件 Bug 请在工具仓反馈）。
@@ -1414,7 +1416,7 @@
 > [!IMPORTANT]
 > **为什么刚刷完 SnowMod 默认烤 FPU 频率比社区“S3 修改 / S3TurboTool 一键鸡血”低？**
 > - **社区“S3 鸡血 / 一键鸡血”默认开了功耗欺骗**：这类固件在驱动里**写死了固定降压（如 `-50/-70 mV`）并默认开启 `SVID / FIVR 功耗欺骗 (PowerCut)`**，直接屏蔽 CPU 向功耗控制单元上报真实电流，所以刚刷完不调任何 BIOS 参数，一烤 FPU 就能无视出厂熔丝 TDP 墙直接跑满（代价是：软件功耗读数严重失真、弱供电/老主板毫无保护直接顶满功耗有烧供电风险，且体质紧的 CPU 容易一进系统就蓝屏）。
-> - **SnowMod v5.1 默认坚持“安全零风险起步”**：出厂默认 **`0 mV` 负压 + `PL1/PL2 = 0`（Auto，按 CPU 出厂熔丝 TDP `1.0x / 1.2x`）+ `PL1 Tau = 1s` + `SVID = 启用`（不开功耗欺骗）**，确保全仓 86 款不同供电素质的 X99 主板都能安全点亮且 HWiNFO 功耗读数真实。因此**刚刷完不调参数就单烤 FPU 撞 TDP 墙降频完全正常，并非鸡血未生效**。
+> - **SnowMod v5.5 甜点默认采用温和调优起步（非激进功耗欺骗）**：主镜像（甜点版）默认 **`Core -30 mV` / `CLR -20 mV` / `SA 0 mV` + `PL1 Ovrd = 启用`（`Auto`，即 `1.2x / 1.4x` 出厂熔丝 TDP）+ `PL1 Tau = 56s` + `C0/C1` + `SVID = 启用`（不开功耗欺骗）**，兼顾全仓 **91 款** X99 主板的日常满载性能与真实 HWiNFO 功耗读数；**`_DEF` 伴随版仍保持 `0 mV / 1.0x/1.2x TDP / Tau=1s` 原厂保守默认**（供老显卡/无 GOP 或供电较弱的老主板保守起步）。
 > - **想跑出同等甚至更高的满载频率**：按下方参数自主选择档位即可——① **日常甜点**：只调负压（降温又提频，读数准确）；② **进阶解软墙**：负压 + 手动调高 `PL1/PL2` 与 `长期功耗时间窗口 (56s)`；③ **发烧破熔丝硬墙**（供电散热过硬时）：将 `SVID 调压通信支持` 设为 **`禁用`**，即开启与 `S3TurboTool` 同源的 `PowerCut` 功耗欺骗，随时可关、清 CMOS 即回退。
 > - **顺带区分**：本固件内置的 `A134S3Pei` 是 **“S3 睡眠唤醒后自动恢复鸡血/负压”** 的 32 位 PEI 驱动，并非社区 `S3TurboTool`。
 
@@ -1426,14 +1428,14 @@
 | :--- | :--- | :--- | :--- |
 | `超频功能总开关（超频设置） → 超频功能总开关`<br>`[OverClocking Feature]` | **`启用`**（已默认） | 保持 `启用` | 全核鸡血与三路调压总闸门；排障时设为 `禁用` 可一键回退原厂调度 |
 | `超频设置 → 处理器核心 (Core) → 核心最大超频倍频`<br>`[Core Max OC Ratio]` | `0`（自动满血） | `0` 或手动限频（如 `36`） | `0` 自动解锁全核最高睿频；想更凉快静音可直接填较低倍频 |
-| `超频设置 → 处理器核心 (Core) → 核心电压偏移 / 偏移符号`<br>`[Core Voltage Offset]` | `0`（部分型号符号默认 **`[+]`**，务必确认改为 **`[-]`**） | 起步 **`50` ~ `65`** / **`[-]`**<br>（支持 `5–110 mV`，建议 `5 mV` 步进） | **最优先调节**。直接降低真实功耗与发热；**符号必须为 `[-]`**（填 `[+]` 会被 `A134C001` 安全跳过不生效） |
+| `超频设置 → 处理器核心 (Core) → 核心电压偏移 / 偏移符号`<br>`[Core Voltage Offset]` | 甜点版 **`30` / `[-]`**（`_DEF` 为 `0`） | E5-26xx v3 建议 **`50` ~ `65`** / **`[-]`**<br>（保留 OC Mailbox `<= 1000 mV` 防溢出保护） | **最优先调节**。直接降低真实功耗与发热；锁倍频 E5-26xx v3 仅支持 **`[-]`** 负压（`[+]` 会被跳过），不锁倍频 XE / 16xx v3（`ocBins == 7`）已支持 `[+]` 正压与固定电压 Override |
 | `超频设置 → 环形总线 (CLR/Ring) → 环形总线最大倍频`<br>`[CLR Max OC Ratio]` | `0`（自动上限） | `0` 或 `28` / `29` | 大容量四通道内存高负载下退 1~2 档更稳（微码旁路后带宽异常亦可调至 `27–28`） |
-| `超频设置 → 环形总线 (CLR/Ring) → 环形总线电压偏移 / 偏移符号`<br>`[CLR Voltage Offset]` | `0`（部分型号符号默认 **`[+]`**，务必确认改为 **`[-]`**） | 起步 **`35` ~ `45`** / **`[-]`**<br>（支持 `5–110 mV`，建议 `5 mV` 步进） | 缓存与内存控制器不宜降压过猛，建议比核心负压保守 `10–20 mV` |
-| `超频设置 → 非核心/系统代理 (Uncore) → 非核心 (SA) 电压偏移`<br>`[Uncore Voltage Offset]` | `0`（部分型号符号默认 **`[+]`**，务必确认改为 **`[-]`**） | `0` 或 **`20` ~ `30`** / **`[-]`** | 可选项；若零售 CPU 步进屏蔽 SA 域，驱动会自动安全跳过；高频/四通道内存不稳时先归 `0` |
-| `高级电源管理配置 → CPU 封装 RAPL 配置 → 长期功耗限制 (PL1) / 短期功耗限制 (PL2)`<br>`[SOCKET RAPL Config]` | **`0`**（Auto，熔丝 TDP `1.0x / 1.2x`） | 按供电保持 `0` 或填目标瓦数<br>（上限钳位 **`300W / 350W`**） | 确认 **`长期功耗限制手动指定`** (`[Long Pwr Limit Ovrd]`) 与 **`短期功耗限制启用`** 为 **`启用`**（全仓已默认开启），再将 `0` 改为目标瓦数；普通风冷/入门板可保持 `0` 或设 `160–200W` |
-| `高级电源管理配置 → CPU 封装 RAPL 配置 → 长期功耗时间窗口`<br>`[Long Dur Time Window]` | **`1`**（`1s`） | 可调 **`1–56`** 秒<br>（长时满载可设 `56`） | **仅改大 PL1/PL2 不改时间窗口仍会迅速回落**（需保持 `长期功耗限制手动指定 = 启用`）；拉至 `56` 可大幅抬高 FPU / AVX2 频率，同时升温极快 |
+| `超频设置 → 环形总线 (CLR/Ring) → 环形总线电压偏移 / 偏移符号`<br>`[CLR Voltage Offset]` | 甜点版 **`20` / `[-]`**（`_DEF` 为 `0`） | E5-26xx v3 建议 **`35` ~ `45`** / **`[-]`**<br>（保留 `<= 1000 mV` 防溢出保护） | 缓存与内存控制器不宜降压过猛，建议比核心负压保守 `10–20 mV` |
+| `超频设置 → 非核心/系统代理 (Uncore) → 非核心 (SA) 电压偏移`<br>`[Uncore Voltage Offset]` | **`0` / `[-]`** | `0` 或 **`20` ~ `30`** / **`[-]`** | 可选项；若零售 CPU 步进屏蔽 SA 域，驱动会自动安全跳过；高频/四通道内存不稳时先归 `0` |
+| `高级电源管理配置 → CPU 封装 RAPL 配置 → 长期功耗限制 (PL1) / 短期功耗限制 (PL2)`<br>`[SOCKET RAPL Config]` | 甜点版 **`0`（`1.2x / 1.4x` TDP）**<br>`_DEF` 为 `0`（`1.0x / 1.2x` TDP） | 按供电保持 `0` 或填目标瓦数<br>（上限钳位 **`300W / 350W`**） | 甜点版已默认启用 **`长期功耗限制手动指定`** (`[Long Pwr Limit Ovrd]`)，故 `Auto` 自动按 **`1.2x / 1.4x TDP`** 运行；普通风冷/入门板可改回 `禁用` 或手动限低 |
+| `高级电源管理配置 → CPU 封装 RAPL 配置 → 长期功耗时间窗口`<br>`[Long Dur Time Window]` | 甜点版 **`56`**（`56s`）<br>`_DEF` 为 `1`（`1s`） | 可调 **`1–56`** 秒<br>（弱供电板可改回 `1`） | **仅改大 PL1/PL2 不改时间窗口仍会迅速回落**；拉至 `56s` 可大幅抬高 FPU / AVX2 频率，同时升温更快 |
 | `超频设置 → SVID / FIVR 供电 → SVID 调压通信支持`<br>`[SVID Support]` | **`启用`** | 日常 **`启用`**<br>进阶破熔丝墙可 **`禁用`** | 设为 `禁用` 即由 `A134C001` 直发 PowerCut（`0x8000079A`）屏蔽 SVID IMON 上报，解除 E5 v3 熔丝墙（软件功耗读数会失真） |
-| `高级电源管理配置 → CPU C 状态控制 → 封装 C 状态限制 / C3 / C6 报告`<br>`[CPU C State Control]` | `C2`（或 `C0/C1`）/`禁用`/`禁用` | 保持甜点默认即可 | 防止大幅负压后在轻重负载切换瞬间掉压冻屏 |
+| `高级电源管理配置 → CPU C 状态控制 → 封装 C 状态限制 / C3 / C6 报告`<br>`[CPU C State Control]` | 甜点版 **`C0/C1`** / `禁用` / `禁用` | 保持甜点默认即可 | 防止大幅负压后在轻重负载切换瞬间掉压冻屏 |
 
 > [!NOTE]
 > **不同品牌 / 原厂基底的菜单入口与细节差异说明**
@@ -1532,8 +1534,8 @@
 > - 刷写第三方 BIOS 存在风险，**刷前务必完整备份原厂固件**；标注为 `⚠️ 未实机测试` 的型号强烈建议自备 CH341A 等 SPI 编程器。
 > - **所有型号均强烈推荐优先运行对应目录下的 `*_BIOS_ONLY.bat` 仅刷写 8 MB BIOS 区**（不动原机 IFD / Intel ME / MAC，自带只读环境体检、8 MB 分区拦截与 SHA-256 回读校验）；刷完跨版本升级后建议断电清 CMOS 或进 BIOS 加载优化默认值并保存重启。
 >
-> **3. v5.1 功耗墙默认策略与供电安全警告**
-> - `v5.1` 默认 `PL1 / PL2` 与原厂一致为 **`Auto`**（即 **CPU 出厂熔丝 TDP** `1.0x / 1.2x`），`长期功耗时间窗口 (PL1 Tau)` **默认 `1s`**。**若单烤 FPU / AVX2 想跑出更高频率，需要在 BIOS 中同时手动修改功率（PL1 / PL2 瓦数，上限 `300W / 350W`）和拉长时间窗口（`PL1 Tau`，如 `56s`）**；但供电散热较弱、无风道直吹或 MOS 管已老化的 X99 主板严禁盲目拉高功耗、拉长时间或关闭 SVID 长时间烤机，否则有烧供电风险（风冷或老旧/入门主板建议保持默认 `Auto` / `1s` 窗口与 `SVID = 启用`，或手动限低功耗）。
+> **3. v5.5 功耗墙默认策略与供电安全警告**
+> - `v5.5` **甜点版（非 `_DEF` 主镜像）** 默认 `PL1 Ovrd = 启用`、`PL1 / PL2 = Auto`（按 **`1.2x / 1.4x`** 出厂熔丝 TDP 运行）、`长期功耗时间窗口 (PL1 Tau) = 56s`、`Core -30 mV` / `CLR -20 mV` / `SA 0 mV` 与 `C0/C1`；**`_DEF` 伴随版保持原厂保守默认**（`0 mV`、`1.0x / 1.2x TDP`、`Tau = 1s`）。供电散热较弱、无风道直吹或 MOS 管已老化的 X99 主板建议优先将 `PL1 Tau` 调回 `1s` / 关闭 `PL1 Ovrd` 或使用 `_DEF` 版，严禁盲目拉高瓦数或关闭 SVID 长时间烤机，以免烧毁供电！
 
 ### 🖥️ 显卡 Resizable BAR 与纯 UEFI（默认关闭 CSM）兼容性说明
 
@@ -1630,9 +1632,9 @@ Haswell-EP（E5 v3）和 Broadwell-EP（E5 v4）采用**片内集成调压器（
 | **功耗读数与保护** | 开 `PowerCut` 后读数失真；不破坏硬件 OCP | 含 `PowerCut` 时读数失真；固定 `VCCIN` 待机功耗偏高 | 读数按比例缩水；保留硬件 OCP |
 
 > [!CAUTION]
-> **⚡ 供电与散热安全警告（v5.1 必读）**
-> 1. **`PL1 时间窗口 (Tau)` 与 `SVID` 烤机烧供电风险**：`v5.1` 修复 `长期功耗时间窗口` 后，手动拉长 PL1 时间（例如设为 `56s`）可让 FPU / AVX2 满载频率显著提高、整包功耗大幅飙升（如 E5-2696 v3 单烤 FPU 可达 ~237W 且升温极快）。**供电散热较弱、机箱无风道直吹供电或 MOS 管已老化的 X99 主板，严禁盲目拉长 PL1 时间窗口或关闭 SVID 通信长时间满载烤机，否则存在烧毁主板供电（MOS / 电感）的风险！**
-> 2. **安全建议**：普通风冷或老旧/入门 X99 主板建议**保持默认 `1s` 时间窗口与 `SVID = 启用`**（或手动将 `PL1 / PL2` 限制在更低瓦数），并在良好供电风道下配合负压降压循序渐进测试。
+> **⚡ 供电与散热安全警告（v5.5 必读）**
+> 1. **`PL1 时间窗口 (Tau)` 与 `SVID` 烤机烧供电风险**：`v5.5` 甜点版默认已开启 `PL1 Ovrd`（`1.2x / 1.4x TDP`）与 `56s` 时间窗口，可让 FPU / AVX2 满载频率显著提高、整包功耗大幅飙升。**供电散热较弱、机箱无风道直吹供电或 MOS 管已老化的 X99 主板，建议将 `PL1 Tau` 改回 `1s`、关闭 `PL1 Ovrd`（或改刷 `_DEF` 版），严禁盲目拉高功率或关闭 SVID 通信长时间满载烤机，否则存在烧毁主板供电（MOS / 电感）的风险！**
+> 2. **安全建议**：普通风冷或老旧/入门 X99 主板建议保持 `SVID = 启用`，并在良好供电风道下配合负压降压循序渐进测试。
 > 3. **关于 E5 v4（Broadwell-EP）与读数**：Intel 已在 v4 上从微码与硬件层面封死了 OC Mailbox 接口，**无论是本方案还是社区一键鸡血，都无法靠通用 BIOS 寄存器破解 v4 的熔丝功耗墙**；开启 `SVID 禁用 / PowerCut` 后 AIDA64 / HWiNFO 封装功耗读数会失真，此时**主板 VRM 的相数、MOS 规格与散热风道就是实际上的功耗上限**。
 
 ---

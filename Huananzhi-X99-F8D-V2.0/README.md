@@ -10,7 +10,7 @@
 ## ✨ 刷完能带来什么？
 
 - **专为玩家重构的中英对照与批注菜单**：基于原厂英文 `AMITSE`、`Setup` 与 `Platform` 汉化，右栏帮助置顶 `[Original English Name]` 英文原名对照与 **`[本固件]`** 实效批注；嵌入同源 `SimSun 16px` 点阵字库（`103` 窄 + `813` 宽，共 `916` 字形），**0 缺字**、无空白点阵。
-- **双路全动态 E5 v3 鸡血 + IA/CLR/SA 三路负压 & 功耗墙解耦**：内置 `A134C001` v5 主引擎与 `F8dv2MpAll` 双路同步驱动，支持核心（IA）、环形总线（CLR）与系统代理（SA）三路 `5–110 mV` 独立负压，并解耦 `PpmInitialize` 覆写使 PL1/PL2（默认兜底 `205W/230W`，上限 `300W/350W`）可按菜单生效；插 E5 v4 自动跳过倍频解锁并保留调压。
+- **双路全动态 E5 v3 鸡血 + IA/CLR/SA 三路负压 & 功耗墙解耦**：内置 `A134C001` v5.5 主引擎与 `F8dv2MpAll` 双路同步驱动，支持核心（IA）、环形总线（CLR）与系统代理（SA）三路 `5–110 mV` 独立负压，并解耦 `PpmInitialize` 覆写使 PL1/PL2（默认兜底 `205W/230W`，上限 `300W/350W`）可按菜单生效；插 E5 v4 自动跳过倍频解锁并保留调压。
 - **同系 `F8DV311` 原生 Resizable BAR**：从华南同系列新版 `F8DV311`（`$FID = X9F8D012`）移植原生 ReBAR `PciBus`（含 PCIe ExtCap `0x15` 枚举）并按 `F8DV27` 真实 `Setup`（`0x7D` 字节）指令级重定位 `GetPolicy`，绑定至 **`大于 4G 地址解码`（`Above 4G Decoding`）**，开箱默认开启并关闭 `CSM`，无需运行 `ReBarState.exe`。
 - **完整保留 Super I/O / WOL / ACPI 原厂底座并解锁隐藏菜单**：保留 `F8DV27` 原厂 `GenericSio`、`SioDxeInit` 与板载 Realtek 双网口 (`RTLG`/`RTLA`) `_PRW` 及 **`Lan Wake up Control = Enabled`** 默认值；默认开启超频、封装 `C2`、禁用 `C3`/`C6`/`DMI ASPM`/`PCIe RP L1 Substates`/`MemTest`，并解锁 `OverClocking Feature`、`Page Policy`、`Memory Training`、`XE Ratio Limit` 与原厂遗漏入口的 `Memory Timings & Voltage Override` (`Form 0x81`)。
 - **Win10/11 微码安全旁路**：配套 `WIN10_11_MCUPDATE_TOGGLE.bat`，采用微软原厂 WHQL 签名文件占位替代，避免直接删文件引发的开机修复循环。
@@ -53,14 +53,14 @@
 | `环形总线 (CLR/Ring) → 环形总线最大倍频` | `28` 或 `29`（默认 `0` = 自动） | 降 1~2 档可改善大内存多通道满载稳定性 |
 | `环形总线 (CLR/Ring) → 环形总线电压偏移 / 偏移符号` | `35` ~ `45` / **`[-]`** | 有效 `5–110 mV`；须选 **`[-]`** |
 | `非核心 (Uncore) → 非核心电压偏移 / 偏移符号` | `0` ~ `30` / **`[-]`** | 零售版 Xeon 若不支持 Domain 3 会自动安全跳过 |
-| `CPU C 状态控制 → 封装 C 状态 / C3 / C6` | `C2 状态` / `禁用` / `禁用` | 降低负压轻重负载切换掉压风险与核间唤醒延迟 |
+| `CPU C 状态控制 → 封装 C 状态 / C3 / C6` | `C0/C1 状态` / `禁用` / `禁用` | 降低负压轻重负载切换掉压风险与核间唤醒延迟 |
 | `功耗限制 → 长时/短时功耗限制` | `220` / `250`（上限 `300` / `350`） | 填 `0` 回退 `205W/230W`，保证 `PL2 ≥ PL1` |
 
 > [!WARNING]
 > 三路电压偏移的 **`偏移符号` 必须选 `[-]`**！驱动只处理负压，`[+]` 正压会被忽略。
 
 > [!CAUTION]
-> **⚡ v5.1 供电与散热安全警告（必读）**：`v5.1` 默认 `PL1 / PL2` 与原厂一致为 **`Auto`**（即 **CPU 出厂熔丝 TDP** `1.0x / 1.2x`），`长期功耗时间窗口 (PL1 Tau)` **默认 `1s`**。**若单烤 FPU / AVX2 想跑出更高频率，需要在 BIOS 中同时手动修改功率（PL1 / PL2 瓦数）和拉长时间窗口（如设为 `56s`）**，满载频率与功耗会显著上升（升温极快）；**供电散热较弱、无风道直吹或 MOS 管已老化的 X99 主板，严禁盲目拉长时间窗口或关闭 SVID 通信长时间烤机，否则有烧供电风险！** 建议风冷或老旧/入门主板保持默认 `1s` 窗口与 `SVID = 启用`，或手动限低功耗。
+> **⚡ v5.5 供电与散热安全警告（必读）**：`v5.5` **甜点版**默认已开启 `PL1 Ovrd = 启用`、`PL1 / PL2 = Auto`（按 CPU 出厂熔丝 TDP **`1.2x / 1.4x`** 运行）、`长期功耗时间窗口 (PL1 Tau) = 56s`、`Core -30 mV` / `CLR -20 mV` / `SA 0 mV` 与 `C0/C1`；**`_DEF` 伴随版保持原厂保守默认**（`0 mV`、`1.0x / 1.2x TDP`、`Tau = 1s`）。**供电散热较弱、无风道直吹或 MOS 管已老化的 X99 主板，建议将 `PL1 Tau` 调回 `1s` / 关闭 `PL1 Ovrd`（或改刷 `_DEF` 版），严禁盲目拉高瓦数或关闭 SVID 通信长时间烤机，以免烧毁供电！**
 
 ### 第 3 步：按需开启 Win10/11 微码开关（仅 E5 v3 鸡血需要）
 
@@ -90,7 +90,7 @@
 <details>
 <summary>⚙️ 点击展开：底层架构与校验值</summary>
 
-1. **双路驱动架构（`A134C001` v5 + `F8dv2MpAll`）**：
+1. **双路驱动架构（`A134C001` v5.5 + `F8dv2MpAll`）**：
    - `F8DV27` 内置 AMI 变体 `EFI_MP_SERVICES_PROTOCOL`（`{3FDDA605-A76E-4F46-AD29-12F4531B3D08}`）；`F8dv2MpAll`（GUID `425CA10D-E3B7-0A4F-9C3D-5E7A1B2C4D6E`）同时支持 `…3D08` 与 `…3C08` 探测与 `RegisterProtocolNotify`，在 `ExitPmAuth` 锁死前将 Socket 0 `MSR 0x150`（IA/CLR/SA 负压）、`0x1AD..0x1AF`、`0x620`、`0x610`、Socket 1 PCU CSR `0x0A0040E8/EC` 及 `0x194[20]` 完整同步至 Socket 1；详情见 [`src/README.md`](src/README.md)。
 2. **`PpmInitialize` (`3FFCAE95`) 3 处补丁**：
    - `+0x1F98` (`72 08 → EB 08`)：永不置位 `0x0A0040EC[31]` 锁位；
@@ -106,10 +106,10 @@
 
 | 文件 | 大小 (Bytes) | MD5 | SHA-256 |
 |---|---:|---|---|
-| **`F8DV2ZH_8M.bin`** | 8,388,608 | `abfcb5f3855ce84a36f6a76d8c763da2` | `3e89a13831f88c7925981559e1afc25464116064278b0a1b892d9cba02199477` |
-| **`F8DV2ZH_DEF_8M.bin`** | 8,388,608 | `37d7f9bf938d9c61fb062ca3f6d2fe63` | `9093be1176e1c85a2653b0b7fa977d9b5ae84d8da19974f1d047d728d3b70078` |
-| **`F8DV2ZH.ROM`** | 16,777,216 | `b8c17fe275c5dfe0ffd6dc0e6333a3aa` | `03061fc0d509a47d658a71f3dd3583b9dca8399ae8a2fd6279e76bfda0dcc920` |
-| **`F8DV2ZH_DEF.ROM`** | 16,777,216 | `f8c26e69750194654f27743e19bc2d05` | `2f6634294e2eec5cfe7aa76ca6c4be75c46cc92016ff01ed41665a7e59dedd0d` |
+| **`F8DV2ZH_8M.bin`** | 8,388,608 | `e67b71dfd89cab39be64b686a2406c07` | `3b791176e3ff709a55f723dafa140c24f14905e9cdd7d686cf9d2377e5779895` |
+| **`F8DV2ZH_DEF_8M.bin`** | 8,388,608 | `3c6b84a5dc872a9c12d1b1ac25195c83` | `7fee60d4c04d9071587829740d7d97150f5534d5481672f2017ae1e1d016aeab` |
+| **`F8DV2ZH.ROM`** | 16,777,216 | `ef9b534ec121220b436e349580c24aab` | `bc7f573b5bad9bcccda9d12e4df9cd471439ca24551e26cdd22cd128a42ef0ba` |
+| **`F8DV2ZH_DEF.ROM`** | 16,777,216 | `8d30ae0304c46f382ce54f283d070e6f` | `43861ce9a41d13b201cec0af80f1c588a3472209e4cf25d65fe81ea285fda716` |
 | [`bak/F8DV27.bin`](bak/F8DV27.bin) | 16,777,216 | `ff1890bd5dd163b29a25ff2a17cff29b` | `b83be0b49c0bfc036a9fa4d5c4491375f190edb485be444ddc1f61bcd4395e30` |
 | `src/A134C001.efi` | 11,776 | `632e0f33c10ff98f946116b00eeac7a9` | `6889c1d8af8a48c5dadd2e6c309e962935993607ac7564f35812c509bb1a67e9` |
 | `src/F8dv2MpAll.efi` | 8,192 | `301af8a2e63945848b550edb09bde1fe` | `54811833e0f2e428451e35da2b03f3d81f96ad2606be50e86c850fa78682dfe1` |

@@ -10,7 +10,7 @@ Deeply customized from the KOENAO `ZX-99EV3 V2.0` stock 16 MB firmware [`bak/ZX-
 
 ## ✨ What Do You Get After Flashing?
 
-- ⚡ **E5 v3 All-Core Turbo Unlock + 3-Rail Independent Undervolting (v5)**: Built-in `A134C001` v5 turbo engine with the 3-site `PpmInitialize` anti-overwrite patch, supporting independent **Core (IA) / Ring-Cache (CLR) / System Agent (SA)** `[-]` negative offsets (`5–110 mV`), and syncing IFR PL1/PL2 and PCU CSR power limits; completely preserves stock `FV_BB` and E5 v4 `0x0406F1 rev 0x0B000036` microcode.
+- ⚡ **E5 v3 All-Core Turbo Unlock + 3-Rail Independent Undervolting (v5)**: Built-in `A134C001` v5.5 turbo engine with the 3-site `PpmInitialize` anti-overwrite patch, supporting independent **Core (IA) / Ring-Cache (CLR) / System Agent (SA)** `[-]` negative offsets (`5–110 mV`), and syncing IFR PL1/PL2 and PCU CSR power limits; completely preserves stock `FV_BB` and E5 v4 `0x0406F1 rev 0x0B000036` microcode.
 - 🌐 **Enthusiast-Focused Chinese–English Reference & Annotation Menus**: Concise professional Chinese in the left pane, `[Original English Name]` pinned at the top of the right-hand help pane, and `[本固件]` practical firmware notes on key items; built-in `915`-glyph (`103` narrow + `812` wide) `SimSun 16px` bitmap font from scratch with **0 missing glyphs**, plus custom SnowMod branding and a `568×151` grayscale boot logo.
 - 🚀 **Stock Native ReBAR Out of the Box**: Completely preserves the stock native `PciBus` ReBAR engine (`Setup[0x1D]` / `Setup[0x1E]`) and enables it by default, taking effect automatically after clearing CMOS—**no need to run `ReBarState.exe`**.
 - 🔓 **Hidden Overclocking & Memory Menus Unlocked**: Removes hide restrictions on `超频设置` (`0x03F0`), `页面策略` (`0x007D`), `内存训练` (`0x007E`), and `XE 倍频限制` (`0x0381`), and adds the **`内存时序与电压手动调节` (`0x0081` / `Memory Timings & Voltage Override`)** entry inside `内存设置` (`Memory Configuration`) with synchronized `$SPF` offsets.
@@ -39,7 +39,7 @@ Deeply customized from the KOENAO `ZX-99EV3 V2.0` stock 16 MB firmware [`bak/ZX-
 
 ### Step 2: Clear CMOS & Beginner Undervolting Guide
 1. After flashing and rebooting, **power off and clear CMOS** (or enter BIOS, press **`F3`** to load optimized defaults + **`F4`** to save and reboot).
-2. Default undervolts start safely at `0 mV`; to undervolt for lower temps, open **`Intel 平台设置 → 超频设置`** (`Intel Platform Setup → OverClocking Feature`):
+2. Sweet-spot builds default to `Core -30 mV` / `CLR -20 mV` / `SA 0 mV`, `PL1 Tau = 56s`, `1.2x/1.4x TDP`, `C0/C1` (`*_DEF` keeps `0 mV`); to undervolt for lower temps, open **`Intel 平台设置 → 超频设置`** (`Intel Platform Setup → OverClocking Feature`):
 
 | Setting (`Intel 平台设置 → 超频设置`) | Recommended Value (Beginner) | Plain-English Description |
 |---|---|---|
@@ -53,7 +53,7 @@ Deeply customized from the KOENAO `ZX-99EV3 V2.0` stock 16 MB firmware [`bak/ZX-
 > **When adjusting voltage offsets, `偏移符号` (`Offset Prefix`) MUST be `[-]` (negative)!** Entering `[+]` will not take effect.
 
 > [!CAUTION]
-> **⚡ v5.1 VRM & Power Delivery Safety Warning (Mandatory Read)**: `v5.1` keeps `PL1 / PL2` at **`Auto`** by default (**CPU factory fused TDP** `1.0x / 1.2x`) with **`PL1 Time Window (Tau)` defaulting to `1 s`**. **If you want higher clocks during single FPU / AVX2 stress tests, you must manually raise both the power limits (PL1 / PL2 wattage) and the duration window (`PL1 Tau`, e.g., `56 s`) in BIOS**, which significantly raises clocks, power draw, and heat. **On X99 motherboards with weak VRM cooling, no direct airflow, or aging MOSFETs, NEVER blindly extend PL1 Tau or disable SVID for prolonged stress tests — doing so risks burning out the VRM!** Air-cooled or older/budget boards should keep the default `1 s` window and `SVID = Enabled` (or manually cap PL1/PL2 lower).
+> **⚡ v5.5 VRM & Power Delivery Safety Warning (Mandatory Read)**: `v5.5` **sweet-spot builds** default to `PL1 Ovrd = Enabled`, `PL1 / PL2 = Auto` (**`1.2x / 1.4x`** factory fused TDP), `PL1 Time Window (Tau) = 56 s`, `Core -30 mV` / `CLR -20 mV` / `SA 0 mV`, and `C0/C1`; **`*_DEF` companion builds stay at stock conservative defaults** (`0 mV`, `1.0x / 1.2x TDP`, `Tau = 1 s`). **On X99 motherboards with weak VRM cooling, no direct airflow, or aging MOSFETs, lower `PL1 Tau` to `1 s` / disable `PL1 Ovrd` (or flash `_DEF`), and NEVER blindly raise wattage or disable SVID for prolonged stress tests!**
 
 ### Step 3: Optional Win10/11 Microcode Safe Bypass
 - Check **CPU-Z / HWiNFO** first to see if all-core turbo is already active: **if it is already active, do NOT run this toggle** (enabling the bypass can add ~`11–12 ns` RAM latency). Only if turbo fails to activate, right-click [`WIN10_11_MCUPDATE_TOGGLE.bat`](WIN10_11_MCUPDATE_TOGGLE.bat) → **Run as administrator**, press **`Y`**, and reboot (run again and press **`R`** anytime to restore losslessly; **NEVER delete `System32\mcupdate_GenuineIntel.dll` manually**, or Win10/11 will enter an automatic repair BSOD loop). E5 v4 or Linux / ESXi users can skip this step.
@@ -68,8 +68,8 @@ Deeply customized from the KOENAO `ZX-99EV3 V2.0` stock 16 MB firmware [`bak/ZX-
 1. **Stock Hardware Base & SnowMod 3-Layer Branding**
    - The first 8 MB IFD/ME (`0x000000..0x7FFFFF`) and entire `FV_BB` (`0xDA0000..0xFFFFFF`) are byte-for-byte identical to stock [`bak/ZX-99EV3_V2.0.rom`](bak/ZX-99EV3_V2.0.rom); completely preserves `NCT5532D` Super I/O, onboard LAN/audio drivers, and static SMBIOS (`DAF4BF89`).
    - `AMITSE.efi` (`B1DA0ADF`) header/footer bars in PE and `.rsrc` updated to `SnowMod-X99BIOS` (PE CheckSum recalculated); boot Logo (`7BB28B99`) updated to a matching `568×151 1bpp` grayscale BMP; injected `SnowModBrandDxe` (`5A90D301`, `SnowMod-EV3-V2.1`) to update SMBIOS Type 0/1/2/11.
-2. **`A134C001` v5 + 3-Site `PpmInitialize` Anti-Overwrite**
-   - Injected `A134C001` v5 (`VariableWrite AND CpuCsrAccess` DEPEX) targeting this board's `IntelSetup` (total length `0x17CA`: `OverClocking Feature=0x161E`, `Core Max OC=0x1640`, `Core Offset/Prefix=0x1644/0x1646`, `CLR Max OC=0x167B`, `CLR Offset/Prefix=0x167F/0x1681`, `CLR Min=0x17A6`, `SA Offset/Prefix=0x1684/0x1686`, `PL1=0x13B5/0x13B7`, `PL2=0x13BB/0x13BC`).
+2. **`A134C001` v5.5 + 3-Site `PpmInitialize` Anti-Overwrite**
+   - Injected `A134C001` v5.5 (`VariableWrite AND CpuCsrAccess` DEPEX) targeting this board's `IntelSetup` (total length `0x17CA`: `OverClocking Feature=0x161E`, `Core Max OC=0x1640`, `Core Offset/Prefix=0x1644/0x1646`, `CLR Max OC=0x167B`, `CLR Offset/Prefix=0x167F/0x1681`, `CLR Min=0x17A6`, `SA Offset/Prefix=0x1684/0x1686`, `PL1=0x13B5/0x13B7`, `PL2=0x13BB/0x13BC`).
    - `PpmInitialize` (`3FFCAE95`) precisely matched and patched at 3 sites against `1.0x/1.2x` power-limit overwrites and `ExitPmAuth` `0x0A0040EC[31]` locking.
 3. **Native ReBAR + IFR Unlocks & `$SPF` Offset Shifting + 4-Store Defaults**
    - Stock `PciBus` (`3C1DE39F`) already includes native ReBAR (ExtCap `0x15 @ 0xD6C2`, reading `Setup[0x1D]` / `Setup[0x1E]`) and is left untouched.
@@ -103,10 +103,10 @@ Koenao-X99-EV3-V2.0/
 
 | File | Size (Bytes) | Description | MD5 | SHA-256 |
 |---|---:|---|---|---|
-| **`EV3V2ZH.ROM`** | `16,777,216` | Sweet-Spot 16MB full image | `60a44e27d3769c973f7991dd9a261b26` | `51b1943c30ed9c9a784c6182bd474633986d7935f03188dd25d486eeeb1a1f9c` |
-| **`EV3V2ZH_8M.bin`** | `8,388,608` | Sweet-Spot 8MB BIOS-only Region | `f902c4ed2f16772abfff547e3774cbab` | `66a7745e2b8fb01c1f4a597fdec4b524277e03ae20a7d546de35221df646d276` |
-| **`EV3V2ZH_DEF.ROM`** | `16,777,216` | Stock-defaults 16MB full image (legacy GPU compatible) | `a3c17c3b6f280bde240ddcdd3fc7c5f9` | `b22c6813f52ab7759a03db4015923f2167fc7f9ce976c12b65b85d242f2cc213` |
-| **`EV3V2ZH_DEF_8M.bin`** | `8,388,608` | Stock-defaults 8MB BIOS-only region (legacy GPU compatible) | `efef147f1c2fe81111f45593ab6b258a` | `4a9bf5e083731f661092988c66e37c7b7ff2783823d8a0c95fca0f3605181455` |
+| **`EV3V2ZH.ROM`** | `16,777,216` | Sweet-Spot 16MB full image | `64687a60e127599f6c22b388709aee74` | `d7d5b87c3c93a4a005c693430116f778d0c8a6c8451011b700d533ea03660e6f` |
+| **`EV3V2ZH_8M.bin`** | `8,388,608` | Sweet-Spot 8MB BIOS-only Region | `dd7d60e6b4ba48522c3b01dffd7ae1fc` | `c582eb89d642e1d54dcfcb2515a686482ede669a767e1b57d13868f2f99a42f0` |
+| **`EV3V2ZH_DEF.ROM`** | `16,777,216` | Stock-defaults 16MB full image (legacy GPU compatible) | `595b15e7d9cd58cc5962f2a97ccb0955` | `20cc3aecf7da56229e49bbc6db840c38af04fd642ed816eded0ee34627e6240a` |
+| **`EV3V2ZH_DEF_8M.bin`** | `8,388,608` | Stock-defaults 8MB BIOS-only region (legacy GPU compatible) | `d97fc53da893974cd26e9ad9a547d73b` | `89b9481971993d32f848cd5b7cc5707ef45fbdac8e6198fd85a20d9c2aaae1b6` |
 | [`bak/ZX-99EV3_V2.0.rom`](bak/ZX-99EV3_V2.0.rom) | `16,777,216` | Stock 16MB base image (`99EV3408`) | `57df71ed31e82dfde4d856b25106b397` | `1dbdc07afb687ae321a6a3710f63772370552630f679a4070b0d4e82dd5fb33c` |
 
 </details>

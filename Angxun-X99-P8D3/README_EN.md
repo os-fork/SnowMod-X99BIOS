@@ -10,9 +10,9 @@ Deeply customized from Angxun's **X99-P8D3 V2.2** factory 16 MB firmware [`bak/X
 ## ✨ What Does This Flash Bring?
 
 - **Player-Focused Chinese–English Reference & Annotation UI**: Concise professional Chinese in the left pane; the right pane pins `[Original English Name]` on the top line, with practical `[本固件]` ("This Firmware") notes on key items. Embeds a `919`-glyph `SimSun 16px` bitmap font, verified with 0 missing glyphs, 0 blank bitmaps, and 0 terminology blacklist hits.
-- **E5 v3 All-Core Turbo Unlock + IA/CLR/SA 3-Rail Undervolt + Power-Limit Decoupling**: Built-in `A134C001` v5 full-dynamic engine supporting 3-rail `5–110 mV` independent negative offsets on Core (IA), Ring/Cache (CLR), and System Agent (SA), plus PCU CSR sync and `PpmInitialize` decoupling (default fallback `205W/230W`, ceiling `300W/350W`); automatically keeps voltage tuning while skipping multiplier unlock on E5 v4 CPUs.
+- **E5 v3 All-Core Turbo Unlock + IA/CLR/SA 3-Rail Undervolt + Power-Limit Decoupling**: Built-in `A134C001` v5.5 full-dynamic engine supporting 3-rail `5–110 mV` independent negative offsets on Core (IA), Ring/Cache (CLR), and System Agent (SA), plus PCU CSR sync and `PpmInitialize` decoupling (default fallback `205W/230W`, ceiling `300W/350W`); automatically keeps voltage tuning while skipping multiplier unlock on E5 v4 CPUs.
 - **Factory Native Resizable BAR**: Stock `PciBus` already supports ReBAR natively and has been relocated/adapted; `Above 4G` and `Re-Size BAR Support` are enabled and `CSM` is disabled by default — no need to run `ReBarState.exe` or `ReBarDxe`.
-- **Out-of-the-Box Stability Tuning**: Master OC switch enabled and voltage offsets set to `0 mV` by default for zero-risk startup; Package C-State limited to `C2` with `C3/C6` disabled to prevent low-load droop freezes; hidden OC menus unlocked (memory timings already open in stock). Includes a Stock-Defaults edition image for legacy GPUs without GOP.
+- **Out-of-the-Box Stability Tuning**: Master OC switch enabled and sweet-spot defaults `Core -30 mV` / `CLR -20 mV` / `SA 0 mV` (`*_DEF` keeps `0 mV`) for mild sweet-spot defaults (`Core -30 mV` / `CLR -20 mV` / `SA 0 mV`, `Tau=56s`, `1.2x/1.4x TDP`; `*_DEF` stays stock `0 mV`); Package C-State limited to `C2` with `C3/C6` disabled to prevent low-load droop freezes; hidden OC menus unlocked (memory timings already open in stock). Includes a Stock-Defaults edition image for legacy GPUs without GOP.
 - **Win10/11 Microcode Safe Bypass**: Bundled with `WIN10_11_MCUPDATE_TOGGLE.bat`, using a Microsoft WHQL-signed placeholder replacement to avoid Automatic Repair boot loops caused by deleting system files directly.
 
 ---
@@ -51,13 +51,13 @@ Deeply customized from Angxun's **X99-P8D3 V2.2** factory 16 MB firmware [`bak/X
 | `环形总线 (CLR/Ring) → 环形总线最大倍频` (`CLR Max OC Ratio`) | `28` / `29` (default `0` = Auto) | Stepping down 1–2 bins improves cache and IMC stability under heavy high-capacity RAM loads |
 | `环形总线 (CLR/Ring) → 环形总线电压偏移 / 偏移符号` (`CLR Voltage Offset / Offset Prefix`) | `35` ~ `45` / **`[-]`** | Avoid undervolting cache too deeply to prevent WHEA errors (`5–110 mV` range, `5 mV` steps) |
 | `非核心/系统代理 (Uncore) → 非核心 (SA) 电压偏移` (`Uncore Voltage Offset`) | `0` ~ `30` / **`[-]`** | Probes `0x80000310` before running; automatically and safely skips if Domain 3 is masked on retail stepping |
-| `CPU C 状态控制 → 封装 C 状态限制 / C3 / C6 报告` (`Package C State limit / C3 / C6 report`) | `C2 状态` / `禁用` / `禁用` (`C2 state` / `Disable` / `Disable`, default) | Prevents voltage-droop freezes during rapid light/heavy load transitions under heavy undervolting |
+| `CPU C 状态控制 → 封装 C 状态限制 / C3 / C6 报告` (`Package C State limit / C3 / C6 report`) | `C0/C1 状态` / `禁用` / `禁用` (`C0/C1 state` / `Disable` / `Disable`, default) | Prevents voltage-droop freezes during rapid light/heavy load transitions under heavy undervolting |
 
 > [!WARNING]
 > **When adjusting voltages, `偏移符号` (`Offset Prefix`) MUST be set to `[-]`!** Entering `[+]` does nothing (the driver only handles negative offsets; positive offsets are ignored).
 
 > [!CAUTION]
-> **⚡ v5.1 VRM & Power Delivery Safety Warning (Mandatory Read)**: `v5.1` keeps `PL1 / PL2` at **`Auto`** by default (**CPU factory fused TDP** `1.0x / 1.2x`) with **`PL1 Time Window (Tau)` defaulting to `1 s`**. **If you want higher clocks during single FPU / AVX2 stress tests, you must manually raise both the power limits (PL1 / PL2 wattage) and the duration window (`PL1 Tau`, e.g., `56 s`) in BIOS**, which significantly raises clocks, power draw, and heat. **On X99 motherboards with weak VRM cooling, no direct airflow, or aging MOSFETs, NEVER blindly extend PL1 Tau or disable SVID for prolonged stress tests — doing so risks burning out the VRM!** Air-cooled or older/budget boards should keep the default `1 s` window and `SVID = Enabled` (or manually cap PL1/PL2 lower).
+> **⚡ v5.5 VRM & Power Delivery Safety Warning (Mandatory Read)**: `v5.5` **sweet-spot builds** default to `PL1 Ovrd = Enabled`, `PL1 / PL2 = Auto` (**`1.2x / 1.4x`** factory fused TDP), `PL1 Time Window (Tau) = 56 s`, `Core -30 mV` / `CLR -20 mV` / `SA 0 mV`, and `C0/C1`; **`*_DEF` companion builds stay at stock conservative defaults** (`0 mV`, `1.0x / 1.2x TDP`, `Tau = 1 s`). **On X99 motherboards with weak VRM cooling, no direct airflow, or aging MOSFETs, lower `PL1 Tau` to `1 s` / disable `PL1 Ovrd` (or flash `_DEF`), and NEVER blindly raise wattage or disable SVID for prolonged stress tests!**
 
 ### Step 3: Optional Optional Win10/11 Microcode Toggle (E5 v3 Turbo Unlock Only)
 
@@ -96,8 +96,8 @@ Deeply customized from Angxun's **X99-P8D3 V2.2** factory 16 MB firmware [`bak/X
    - Preserves factory `DAF4BF89` SMBIOS Type 2 manufacturer/product (`INTEL / X99-P8D3`); `SnowModBrandDxe` only updates BIOS Brand/Version (`SnowMod-XP8D3-005`) and Type 2 Version at `ReadyToBoot`.
 2. **Chinese–English Reference & Annotation UI + SimSun 16px Bitmap Font**:
    - Fully localized core interactive menus of `AMITSE`, `Setup`, and `Platform`, injecting a **919-glyph** (`103` narrow + `816` wide glyphs) `SimSun 16px` 1bpp `SimpleFont` bitmap font, verified via `x99_bios_localize.py verify` with **0 missing glyphs, 0 blank bitmaps, and 0 terminology blacklist hits**.
-3. **`A134C001` v5 Full-Dynamic Turbo Unlock + 3-Rail Undervolt + PCU CSR RAPL Sync + `PpmInitialize` Decoupling**:
-   - Injected `A134C001` v5 (`DEPEX = VariableWriteArch AND CpuCsrAccess`) matching this board's `IntelSetup` layout (total size **`0x17CB`**, `OverClocking Feature = 0x161E`, `Core Max OC Ratio = 0x1640`, `Core Voltage Offset = 0x1644`, `CLR Max OC Ratio = 0x167B`, `CLR Voltage Offset = 0x167F`);
+3. **`A134C001` v5.5 Full-Dynamic Turbo Unlock + 3-Rail Undervolt + PCU CSR RAPL Sync + `PpmInitialize` Decoupling**:
+   - Injected `A134C001` v5.5 (`DEPEX = VariableWriteArch AND CpuCsrAccess`) matching this board's `IntelSetup` layout (total size **`0x17CB`**, `OverClocking Feature = 0x161E`, `Core Max OC Ratio = 0x1640`, `Core Voltage Offset = 0x1644`, `CLR Max OC Ratio = 0x167B`, `CLR Voltage Offset = 0x167F`);
    - Supports 3-rail independent `[-]` negative voltage offsets (`5–110 mV`, `5 mV` steps; `+` positive offsets blocked; with `RUN_BUSY` polling and `DL == 0` check) on IA (`0x80000011`), CLR (`0x80000211`), and SA (`0x80000310` probe followed by `0x80000311`);
    - `MSR 0x610` uses `IFR user-priority + 205W/230W fallback + 300W/350W clamp` (never setting `bit 63` Lock) and syncs RMW writes to Uncore PCU CSR **`0x0A0040E8 / 0x0A0040EC`** (never setting `bit 31` Lock), paired with 3-site byte patches in `PpmInitialize (3FFCAE95)` to eliminate `MSR 0xCE[29]` overwrites and unconditional `0x0A0040EC[31]` lock at `ExitPmAuth` (note: CPUs with `MSR 0xCE[29] == 0` such as retail `E5-2696 v3` remain constrained by the chip's internal 145W fused sustained power ceiling).
 4. **Hidden Overclocking Menu Unlocks (Memory Timings Already Open in Stock)**:
@@ -136,10 +136,10 @@ Angxun-X99-P8D3/
 
 | File | Size (Bytes) | Description | MD5 | SHA-256 |
 |---|---:|---|---|---|
-| **`P8D3ZH_8M.bin`** | `8,388,608` | Modded 8MB BIOS-only region (`0x800000–0xFFFFFF`, preferred for Windows `-bios`) | `33c9eb4d695bc4a1420315a6c61f2e23` | `3789345e0de7809b5852aae987961585762efee8f992be5467cd363259026371` |
-| **`P8D3ZH_DEF_8M.bin`** | `8,388,608` | Stock-defaults 8MB BIOS-only region (factory defaults, legacy/non-GOP GPU compatible) | `30552e5a134ff20154aaf0d371d426d6` | `fa39f8895734b5b3592a59dd8ce701a932b72d8ca5282116a4bf4453a00d60e2` |
-| **`P8D3ZH.ROM`** | `16,777,216` | Modded 16MB full image (first 8MB IFD/ME byte-identical to factory) | `1152583415cd717968970980e779d10e` | `20bc54c3903c9ba0f26223c6c4d79b5be6afce968bc8530b59e7f55dc84b72be` |
-| **`P8D3ZH_DEF.ROM`** | `16,777,216` | Stock-defaults 16MB full image (first 8MB factory IFD/ME, stock defaults, legacy GPU compatible) | `2b563beb3fa5c33c3a5f14d90868a435` | `3142214ac050e0ba666a097b2b530da8e74dfca22fec5b80b82ec35a0d67f964` |
+| **`P8D3ZH_8M.bin`** | `8,388,608` | Modded 8MB BIOS-only region (`0x800000–0xFFFFFF`, preferred for Windows `-bios`) | `d8b16664a440053b7f2fd6838916dc8f` | `6d4ac2cb74fc3028a8864dd24ed1e4f48285f8749d71e9f2b8a00f2e065e69fc` |
+| **`P8D3ZH_DEF_8M.bin`** | `8,388,608` | Stock-defaults 8MB BIOS-only region (factory defaults, legacy/non-GOP GPU compatible) | `d8eb75086396aa2c23a52bd9d4d1d4e3` | `64096b246fd18cf51215e6da0f585d21c76689f564a04ba293937a8b5eb9a18c` |
+| **`P8D3ZH.ROM`** | `16,777,216` | Modded 16MB full image (first 8MB IFD/ME byte-identical to factory) | `cbbf281bd5a34b5f8eb4dbe6cdc848ba` | `8784945210b4e5bdf23b508a90d4f922244a61a7f88d4b77dd1aa59125145a91` |
+| **`P8D3ZH_DEF.ROM`** | `16,777,216` | Stock-defaults 16MB full image (first 8MB factory IFD/ME, stock defaults, legacy GPU compatible) | `026db9509bcb8d07051dd23bb03580cc` | `ff08923a8ff80f198b1d0fa15875ea19d3c38084be75587d2e225e248ec51309` |
 | [`bak/XP8D3005.bin`](bak/XP8D3005.bin) | `16,777,216` | Factory 16MB base dump | `f666507631f119714137c350bc4424aa` | `7c9a455b1d6bfa08dc1916165cc41c512c2bf8dc9ad144f584f3bdf751fe978f` |
 
 </details>

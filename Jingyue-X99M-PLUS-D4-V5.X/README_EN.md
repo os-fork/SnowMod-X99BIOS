@@ -12,7 +12,7 @@ A dynamic all-core turbo unlock BIOS deeply customized from the official JGINYUE
 
 ## ✨ What This Mod Brings
 
-- **Dynamic All-Core Turbo Unlock + Independent 3-Rail IA / CLR / SA Undervolt**: Replaces the official fixed `-30 mV` static driver `Ser8989_DXETurboHack` with the `A134C001` v5 dynamic engine (keeping stock `PpmInitialize` untouched), allowing independent negative voltage offsets (`5–110 mV`, starting safely at `0 mV`) for **IA (CPU Core)**, **CLR (Ring/Cache)**, and **SA (Uncore/System Agent)** right inside the menu while synchronizing IFR PL1/PL2 and PCU CSR power limits; automatically skips ratio unlocking while retaining undervolting support when an E5 v4 CPU is installed.
+- **Dynamic All-Core Turbo Unlock + Independent 3-Rail IA / CLR / SA Undervolt**: Replaces the official fixed `-30 mV` static driver `Ser8989_DXETurboHack` with the `A134C001` v5.5 dynamic engine (keeping stock `PpmInitialize` untouched), allowing independent negative voltage offsets (`5–110 mV`, starting safely at `0 mV`) for **IA (CPU Core)**, **CLR (Ring/Cache)**, and **SA (Uncore/System Agent)** right inside the menu while synchronizing IFR PL1/PL2 and PCU CSR power limits; automatically skips ratio unlocking while retaining undervolting support when an E5 v4 CPU is installed.
 - **Player-Focused Chinese–English Reference & Annotation Menu**: Concise professional Chinese in the left pane, `[Original English Name]` pinned on the first line of the right pane, and `[本固件]` practical effect notes on key items; preserves the `F3 / F4` hotkey scheme and embeds a `SimSun 16px` bitmap font (0 missing glyphs across the entire firmware).
 - **Native Resizable BAR Out of the Box (Tool-Free)**: The stock `PciBus` natively includes a Resizable BAR engine. This build enables `大于 4G 地址解码` (`Above 4G Decoding`) and `Resizable BAR 支持` (`Re-Size BAR Support`) and disables `CSM 兼容支持` (`CSM Support`) by default—active directly after clearing CMOS, **no need to run `ReBarState.exe`**.
 - **Hidden Menus Unlocked + Stability Defaults Tuned**: Unlocks hidden `超频设置` (`OverClocking Feature`), `页面策略 / 内存训练` (`Page Policy / Memory Training`), and `XE 倍频限制` (`XE Ratio Limit`) menus; enables Package `C2` state and disables `C3/C6`, S3 sleep, and redundant PCIe ASPM/L1 power saving by default to reduce light-load idle freezes and voltage-droop risks under heavy undervolting.
@@ -50,13 +50,13 @@ A dynamic all-core turbo unlock BIOS deeply customized from the official JGINYUE
 | `环形总线 (CLR/Ring) → 环形总线最大倍频` (`CLR Max OC Ratio`) | `28` or `29` (default `0` = Auto ceiling) | Stepping down 1–2 bins noticeably improves cache & IMC stability under heavy large-RAM loads |
 | `环形总线 (CLR/Ring) → 环形总线电压偏移 / 偏移符号` (`CLR Voltage Offset / Prefix`) | `35` ~ `45` / `[-]` | Avoid undervolting cache too deeply to prevent WHEA errors (`5 mV` steps, range `5–110 mV`) |
 | `非核心/系统代理 (Uncore) → 非核心 (SA) 电压偏移` (`Uncore (SA) Voltage Offset`) | `0` ~ `30` / `[-]` | Probes `0x80000310` before applying; safely skipped if locked on retail stepping (`5–110 mV`) |
-| `CPU C 状态控制 → 封装 C 状态限制 / CPU C3 / C6 报告` (`Package C State limit / CPU C3 / C6 report`) | `C2 状态` / `禁用` / `禁用` (`C2 state / Disabled / Disabled`, default) | Prevents voltage-droop freezes during load transitions under deep negative offsets |
+| `CPU C 状态控制 → 封装 C 状态限制 / CPU C3 / C6 报告` (`Package C State limit / CPU C3 / C6 report`) | `C0/C1 状态` / `禁用` / `禁用` (`C2 state / Disabled / Disabled`, default) | Prevents voltage-droop freezes during load transitions under deep negative offsets |
 
 > [!WARNING]
 > **Must-Read Before Undervolting: `偏移符号` (Prefix) MUST be set to `[-]` (negative undervolt)!** Entering `[+]` is ineffective—always verify the prefix is `[-]` when tuning Core or CLR voltage offsets.
 
 > [!CAUTION]
-> **⚡ v5.1 VRM & Power Delivery Safety Warning (Mandatory Read)**: `v5.1` keeps `PL1 / PL2` at **`Auto`** by default (**CPU factory fused TDP** `1.0x / 1.2x`) with **`PL1 Time Window (Tau)` defaulting to `1 s`**. **If you want higher clocks during single FPU / AVX2 stress tests, you must manually raise both the power limits (PL1 / PL2 wattage) and the duration window (`PL1 Tau`, e.g., `56 s`) in BIOS**, which significantly raises clocks, power draw, and heat. **On X99 motherboards with weak VRM cooling, no direct airflow, or aging MOSFETs, NEVER blindly extend PL1 Tau or disable SVID for prolonged stress tests — doing so risks burning out the VRM!** Air-cooled or older/budget boards should keep the default `1 s` window and `SVID = Enabled` (or manually cap PL1/PL2 lower).
+> **⚡ v5.5 VRM & Power Delivery Safety Warning (Mandatory Read)**: `v5.5` **sweet-spot builds** default to `PL1 Ovrd = Enabled`, `PL1 / PL2 = Auto` (**`1.2x / 1.4x`** factory fused TDP), `PL1 Time Window (Tau) = 56 s`, `Core -30 mV` / `CLR -20 mV` / `SA 0 mV`, and `C0/C1`; **`*_DEF` companion builds stay at stock conservative defaults** (`0 mV`, `1.0x / 1.2x TDP`, `Tau = 1 s`). **On X99 motherboards with weak VRM cooling, no direct airflow, or aging MOSFETs, lower `PL1 Tau` to `1 s` / disable `PL1 Ovrd` (or flash `_DEF`), and NEVER blindly raise wattage or disable SVID for prolonged stress tests!**
 
 ### Step 3: Optional Windows 10/11 Microcode Bypass & Verify ReBAR
 - Check **CPU-Z / HWiNFO** first to see if all-core turbo is already active: **if it is already active, do NOT run this toggle** (enabling the bypass can add ~`11–12 ns` RAM latency). Only if turbo fails to activate, right-click [`WIN10_11_MCUPDATE_TOGGLE.bat`](WIN10_11_MCUPDATE_TOGGLE.bat) → **Run as administrator**, press **`Y`**, and reboot (run again and press **`R`** anytime to restore losslessly; **NEVER delete `System32\mcupdate_GenuineIntel.dll` manually**, or Win10/11 will enter an automatic repair BSOD loop). E5 v4 or Linux / ESXi users can skip this step.
@@ -93,8 +93,8 @@ A dynamic all-core turbo unlock BIOS deeply customized from the official JGINYUE
 2. **Chinese–English Reference & Annotation Menu + Same-Origin 16px Bitmap Font**
    - Fully localized from stock English `AMITSE` (169 strings, preserving the `F3 / F4` hotkey system), `Setup` (993 strings), and `Platform` (5,722 strings), pinning `[Original English Name]` on the first line of the right-pane help and adding `[本固件]` practical notes on OC, undervolting, C-State, Above 4G, ReBAR, CSM, and PCIe ASPM/L1 options;
    - Embedded the same-origin `SimSun 16px` 1bpp bitmap font (`103` narrow + `811` wide, `914` glyphs total) while keeping stock `AMITSE` executable code untouched, verified to cover all `908` deduplicated characters across all 3 modules with **0 missing glyphs across the entire firmware**.
-3. **`A134C001` v5 Dynamic Menu-Linked Turbo Unlock & 3-Rail IA/CLR/SA Undervolt Engine (Replacing Stock Fixed -30 mV Static Driver)**
-   - Removed the fixed non-tunable `Ser8989_DXETurboHack` (`E7DF4CFA`) from the official turbo package and replaced it with the `A134C001` v5 dynamic engine (GUID `A134C001-0001-4C34-9A00-000000000001`, keeping stock `PpmInitialize` untouched) matched precisely to the X99M-PLUS D4 `IntelSetup` struct (`DataSize = 0x17CB`, `OverClocking Feature = 0x161E`, `PL1/PL2 = 0x13B5/0x13BC`, `Core Max OC Ratio = 0x1640`, `Core Voltage Offset = 0x1644/0x1646`, `CLR Max OC Ratio = 0x167B`, `CLR Voltage Offset = 0x167F/0x1681`, `SA Voltage Offset = 0x1684/0x1686`, `CLR Min Ratio = 0x17A7`);
+3. **`A134C001` v5.5 Dynamic Menu-Linked Turbo Unlock & 3-Rail IA/CLR/SA Undervolt Engine (Replacing Stock Fixed -30 mV Static Driver)**
+   - Removed the fixed non-tunable `Ser8989_DXETurboHack` (`E7DF4CFA`) from the official turbo package and replaced it with the `A134C001` v5.5 dynamic engine (GUID `A134C001-0001-4C34-9A00-000000000001`, keeping stock `PpmInitialize` untouched) matched precisely to the X99M-PLUS D4 `IntelSetup` struct (`DataSize = 0x17CB`, `OverClocking Feature = 0x161E`, `PL1/PL2 = 0x13B5/0x13BC`, `Core Max OC Ratio = 0x1640`, `Core Voltage Offset = 0x1644/0x1646`, `CLR Max OC Ratio = 0x167B`, `CLR Voltage Offset = 0x167F/0x1681`, `SA Voltage Offset = 0x1684/0x1686`, `CLR Min Ratio = 0x17A7`);
    - **Master Gate**: Bound to `超频功能总开关` (`OverClocking Feature`, `0x161E`, enabled by default); setting it to `禁用` (`Disabled`) skips all voltage and turbo modifications in one click;
    - **3-Rail Independent Undervolt (IA / CLR / SA)**: Dynamically reads Core, Ring, and SA offset settings and independently writes `MSR 0x150` Plane 0 / Plane 2 / Plane 3 (Domain 3 probed via `0x80000310` before writing `0x80000311`; handles only `[-]` negative offsets `5–110 mV`, `5 mV` steps, starting safely at `0 mV`);
    - **SDM Standard Hardware Self-Check**: Strictly follows `wrmsr(0x8B, 0) → cpuid(1) → rdmsr(0x8B)`, executing Haswell-EP all-core turbo unlock only when `CPUID == 0x306F2` and `MSR 0x8B == 0`; when swapped to an E5 v4 or microcode-loaded CPU, automatically skips ratio unlocking while retaining dynamic undervolting;
@@ -109,7 +109,7 @@ A dynamic all-core turbo unlock BIOS deeply customized from the official JGINYUE
    - `大于 4G 地址解码` (`Above 4G Decoding`) and `Resizable BAR 支持` (`Re-Size BAR Support`) are set to **`启用` (`Enabled`)** and `CSM 兼容支持` (`CSM Support`) to **`禁用` (`Disabled`)** by default—active out of the box after clearing CMOS, **no need to run `ReBarState.exe`**.
 7. **Full 4-Location Out-of-the-Box Defaults Sync + PCIe Stability Tuning** (`FV_NVRAM (StdDefaults)`, `9221315B`, `FE612B72 ($SPF)`, and `Setup`/`Platform` IFR)
    - `OverClocking Feature = Enabled` (`0x161E = 1`), `Overclocking Lock = Disable` (`0x13DC = 1`)
-   - `CPU C State = Enable` (`0x0069 = 1`), `Package C State limit = C2 state` (`0x006C = 1`), `CPU C3 report = Disable` (`0x006D = 0`), `CPU C6 report = Disable` (`0x006E = 0`)
+   - `CPU C State = Enable` (`0x0069 = 1`), `Package C State limit = C0/C1` (`0x006C = 0`), `CPU C3 report = Disable` (`0x006D = 0`), `CPU C6 report = Disable` (`0x006E = 0`)
    - `Above 4G Decoding = Enabled` (`0x0047 = 1`), `Re-Size BAR Support = Enabled` (`0x0048 = 1`), `CSM Support = Disabled` (`0x0074 = 0`)
    - `PCH DMI ASPM = Disabled` (`0x01B5 = 0`), `PCIe Root Port 1~8 L1 Substates = Disabled` (`0x0281–0x0288 = 0`)
    - `ACPI Sleep State (S3) = Disabled` (`0x002A = 0`), `MemTest = Disabled` (`0x11EF = 0`), `Command Timing = Auto` (`0x1245 = 0`)
@@ -139,10 +139,10 @@ Jingyue-X99M-PLUS-D4-V5.X/
 
 | File | Size (Bytes) | MD5 | SHA-256 |
 |---|---:|---|---|
-| **`X99MZH_8M.bin`** | 8,388,608 | `7910117d4e325c43bc70e6fb752920a3` | `b70d7646cdbb74d8f4e0d0cd83344fd2296c88a30ba62a554b99c924f0a7ff72` |
-| **`X99MZH_DEF_8M.bin`** | 8,388,608 | `cc76b279ad727e1f4a540b4c1b887a61` | `eff43573c8c8343bffcca2eb5397cdb2ba86b013b30ca52d51fbd1f884e37727` |
-| **`X99MZH.ROM`** | 16,777,216 | `bdfe423235e093ac2e8e9452003f13b0` | `09c2d227b98d1a1715c8deb58aee7c74b209907286cf35f12ba50f1130054215` |
-| **`X99MZH_DEF.ROM`** | 16,777,216 | `e9235e9de527b34b8d4edb142c8db241` | `9799eab2078afc378471783c40a23702b1eb14ff4de7d1543b1c881da1007cfc` |
+| **`X99MZH_8M.bin`** | 8,388,608 | `aa6363f3f835e7b0d046fe31d69a1d79` | `1139d865ded4faccaefa0fb612c5ce7a95e1ba7eea9f3a8a695c0aeda3556abc` |
+| **`X99MZH_DEF_8M.bin`** | 8,388,608 | `50dec624731fd47052f46c8c825f94b2` | `90d77588f84d6518c826f748a6b142309bbd03f5480a976c21ae205fc98339e1` |
+| **`X99MZH.ROM`** | 16,777,216 | `6f30da94b6edb143802a4f08bd638c87` | `d5be6cfa26809a07f2920e4c54ea27b8a6b7b9c2c526865606bcad9965692694` |
+| **`X99MZH_DEF.ROM`** | 16,777,216 | `4c7bf48d41e29bec5ac4389755c35f4e` | `0f922c1cbd3e5e0584de70fd8b1529247d928db447c36290a1a90532e6075fa0` |
 | [`bak/JGINYUE_X99M.bin`](bak/JGINYUE_X99M.bin) | 16,777,216 | `79916934981eef6597807529f1531c5b` | `300f320a0422da118a3a4b888b9a0166465c3feab700b9b8c16a02ad31ec3526` |
 
 </details>

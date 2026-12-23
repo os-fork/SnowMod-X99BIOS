@@ -1,4 +1,4 @@
-# aigo X99M D4 MAX V1.0 — SnowMod-X99BIOS Modded Bilingual BIOS (`SnowMod-D4MAX10-v5.1`)
+# aigo X99M D4 MAX V1.0 — SnowMod-X99BIOS Modded Bilingual BIOS (`SnowMod-D4MAX10-v5.5`)
 
 > **Related Docs**: [中文说明](README.md)
 
@@ -19,18 +19,18 @@
 - **Archived Stock**: `bak/X9MDM001.rom` (16 MB)
 
 ## Key Features
-- Precisely removes `0x306F2:0x3D` microcode and keeps `0x306F1:0x80000013`, `0x406F0:0x14`, `0x406F1:0xB000038`; injects `A134C001` v5.1 fully dynamic all-core turbo + three-way negative voltage offsets (default offset `0 mV`, prefix `[-]`) + 3-site `PpmInitialize` anti-override patch
+- Precisely removes `0x306F2:0x3D` microcode and keeps `0x306F1:0x80000013`, `0x406F0:0x14`, `0x406F1:0xB000038`; injects `A134C001` v5.5 fully dynamic all-core turbo + three-way negative voltage offsets (sweet-spot defaults `Core -30 mV` / `CLR -20 mV` / `SA 0 mV`, `PL1 Tau = 56s`, `1.2x/1.4x TDP`, `C0/C1`) + 3-site `PpmInitialize` anti-override patch
 - Unlocks hidden `Platform` menus (`OverClocking Feature` / `Memory Timings`, etc.)
-- Sweetspot 4-store default sync (`Above 4G` / `ReBAR` enabled, `CSM` disabled, S3 enabled, C2 package limit, MemTest disabled, `Core/CLR/SA Offset Prefix = [-]`); stock-defaults `*_DEF` companion provided (legacy non-GOP GPU compatible)
+- Sweetspot 4-store default sync (`Above 4G` / `ReBAR` enabled, `CSM` disabled, S3 enabled, C0/C1 package limit, MemTest disabled, `Core/CLR/SA Offset Prefix = [-]`); stock-defaults `*_DEF` companion provided (legacy non-GOP GPU compatible)
 - Bilingual Chinese localization with `SimSun 16px` bitmap font (`0` missing glyphs) + `SnowModBrandDxe` branding + `WIN10_11_MCUPDATE_TOGGLE.bat` microcode bypass script
 
 ## Image Checksums
 
 | File | Description | Size (Bytes) | MD5 | SHA-256 |
 |---|---|---:|---|---|
-| `D4MAXZH.ROM` | Sweetspot 16MB full image (programmer) | `16,777,216` | `145381B49C588837397DCA618A6FFF88` | `4A39119A4419E0A38488AE2EE5D31DE807E50C162C025C3B2E19222965E85E3A` |
-| `D4MAXZH_8M.bin` | Sweetspot 8MB BIOS region (Windows/DOS) | `8,388,608` | `824D5CD41194EA5EE0DB7E0E82C9486F` | `7D1BFFF8261C2FC3CA388B7A3CEE4D4CE593A9C279A27F320407958BD6CA5A58` |
-| `D4MAXZH_DEF.ROM` | Stock-defaults companion 16MB (legacy GPU) | `16,777,216` | `55C67B669C6D0592E28D07B97151656A` | `2028B583C5EA9D49D54A7CB08A304E72178BD459AE8300278596392BEFB9AA1D` |
-| `D4MAXZH_DEF_8M.bin` | Stock-defaults companion 8MB (legacy GPU) | `8,388,608` | `75AA8AB0728FCFC370528F29BF4D592F` | `EFFC26BD96854806B4E4DA3B767EF4CBA4F3985CDB4C9DC2BBFC57B14832BE29` |
+| `D4MAXZH.ROM` | Sweetspot 16MB full image (programmer) | `16,777,216` | `7B58B16CBEE5FADBE1E75FC84B09F399` | `05BE2AE6FE1E58705A15EE3369037819E772B0EBC3EEEE8C116C0227EA9CFB8D` |
+| `D4MAXZH_8M.bin` | Sweetspot 8MB BIOS region (Windows/DOS) | `8,388,608` | `576C313F163F85A3A043F711F9C8F7E3` | `D170FE6BFA291915FC6460D543B5C8444073E49F64B2ADA42F0068932F9BDDBB` |
+| `D4MAXZH_DEF.ROM` | Stock-defaults companion 16MB (legacy GPU) | `16,777,216` | `4C77A23668B6CA9FF93A8E7F8A4EF7BF` | `107C33BFEA82A322A5DFDB1A680470685B7775776A5DE379E8B0D2692AD01246` |
+| `D4MAXZH_DEF_8M.bin` | Stock-defaults companion 8MB (legacy GPU) | `8,388,608` | `A221DB28E0285F462B330F99215F4CB5` | `E66586233280A48E926C3ABACA04E6B445111FA792B0FF492679D4437577FDC9` |
 
 > **Garbled-text warning**: When using `*_DEF` or booting with `CSM` enabled, before enabling `Above 4G Decoding` you must first set `Video OpROM` to `UEFI`, reboot, and disable `CSM Support`; otherwise the Chinese BIOS UI will show garbled characters.

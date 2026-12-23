@@ -6,6 +6,22 @@
 
 ---
 
+## 2026-12-23
+
+### 🚀 全仓 91 块主板统一升级至 `SnowMod-X99BIOS v5.5`
+
+* **升级范围**：全仓 **91 块主板**（共 **186 份 `_8M.bin`，其中 178 份配对 16 MB `.ROM`**，4 块纯 8MB BIOS 区域板除外，含甜点版与 `_DEF` 伴随版）全部统一升级至 **`SnowMod-X99BIOS v5.5`**（`A134C001 v5.5` + `A134S3Pei v5.5` + 双路 `X99MpAll v5.5` + `SnowModBrandDxe v5.5`，构建日期 `12/23/2026`）。
+* **核心引擎改进**：
+  * **不锁倍频 XE / 16xx v3 直接接管 `MSR 0x150`**：修复国产非 CRB X99 主板跳过原厂 `OcInit` 导致倍频卡默认、加压不生效的缺陷；`ocBins == 7`（E5-1650/1660/1680 v3、i7-5xxx）时直接编程 `MaxOcRatio`、固定电压 Override 与 `[+]`/`[-]` 偏移，统一 `0x50`/80x 边界；`核心最大超频倍频 = 0` 时保留原厂/分核 `XE 倍频限制`（配套说明见 [E5_16XX_V3_OC_GUIDE.md](docs/E5_16XX_V3_OC_GUIDE.md)）。
+  * **`MSR 0x601` 电流上限钳位保护与双路镜像**：增加 `<= 2040`（`255 A`）钳位（避免填入 `2048` 溢出卡 POST `92`），并在双路 `X99MpAll v5.5` 中镜像同步至 Socket 1。
+  * **新增 `SmOcSnap` 运行态快照变量**：56 字节 `BS|RT` 快照，配合 Windows 只读检测脚本 `tools/SNOWMOD_OC_CHECK.bat`（已纳入 `build-flash-kits.yml` 打包）一键核对当前超频与降压参数。
+* **v5.5 四重默认甜点值同步（仅非 `_DEF` 主镜像；`*_DEF` 保持原厂默认）**：`Package C State = C0/C1 (0)`、`PL1 Ovrd = Enabled (1)`、`PL1/PL2 = Auto (1.2x/1.4x TDP)`、`PL1 Tau = 56s`、`Core -30 mV`、`CLR -20 mV`、`SA 0 mV`。同步修复高紧密度 `FV_MAIN`（如 `T8-V6.0` / `TF-V6.0` / `T8-V7.0` / `TF-V7.0`）的 LZMA `nice_len=273` 与相邻 `FFS_PAD` 合并原地回填。
+* **社区实测鸣谢**：[华南金牌 X99-AD4 V2.3](Huananzhi-X99-AD4-V2.3/README.md) 晋级 `✅ 社区已实测`（感谢 QQ 群友 **陈 2698bv3-昂讯xd4**）；同时感谢 QQ 群友 **精粤X99 GAMING D4/ARGB E5 1650V3** 在 [精粤 X99M GAMING D4/ARGB V3.1](Jingyue-X99M-GAMING-D4-ARGB/README.md) 上协助完成 `E5-1650 v3` 不锁倍频超频验证。
+* **校验结果**：全部 186 份镜像通过 DEPEX、FIT、微码、`$SPF`、NVRAM、DXE、字库（中文变体 0 缺字）、`SmOcSnap`、`A134S3Pei` PE CheckSum 及 v5.5 四重默认校验；`audit_convergence.py` 91/91 块主板 **0 异常**。
+* **重刷建议**：使用 E5-16xx v3 / XE 处理器或需要 v5.5 甜点默认与 `SmOcSnap` 快照的玩家**建议重刷**；已稳定运行的 E5-26xx v3 用户按需升级即可。
+
+---
+
 ## 2026-12-22
 
 ### ✅ 社区实测同步：华南金牌 `Huananzhi-X99-TF-V7.0` 晋级 `社区已实测` & 开机 Logo 专项修复

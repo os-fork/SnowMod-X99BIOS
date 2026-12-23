@@ -11,7 +11,7 @@ This modded BIOS is crafted from the KOENAO **X99-D3M4** stock 16 MB firmware [`
 ## ✨ What Do You Get After Flashing?
 
 - **Enthusiast-Focused Chinese–English Reference & Annotation Menus**: Concise professional Chinese in the left pane, `[Original English Name]` pinned at the top of the right-hand help pane, and `[本固件]` practical firmware notes on key items; built-in `SimSun 16px` bitmap font with 0 missing glyphs and crisp rendering.
-- **E5 v3 All-Core Turbo Unlock + 3-Rail Independent Undervolting**: Injects the `A134C001` v5 driver to automatically unlock max all-core turbo and lets you tune Core / Ring / SA undervolting and ratio limits directly in BIOS—no more frequent disassembly and re-flashing.
+- **E5 v3 All-Core Turbo Unlock + 3-Rail Independent Undervolting**: Injects the `A134C001` v5.5 driver to automatically unlock max all-core turbo and lets you tune Core / Ring / SA undervolting and ratio limits directly in BIOS—no more frequent disassembly and re-flashing.
 - **Stock Native Resizable BAR Out of the Box (No `ReBarState.exe` Needed)**: Preserves and directly enables stock native `PciBus` ReBAR support; the Sweet-Spot edition enables `Above 4G` and `Re-Size BAR Support` and disables `CSM` by default.
 - **Full Unlock of Hidden Overclocking & `0x0081` Memory Timings**: Exposes the stock-hidden overclocking submenu and the previously unreachable `Memory Timings & Voltage Override` menu for free tuning of memory timings and voltages.
 - **Precision Microcode Cleanup & Stability Presets**: Removes only the trailing `0x000306F2` microcode while keeping E5 v4 `0x406F1` support and `MPDT`, with Package C2 limit and Vdroop-prevention presets enabled by default.
@@ -53,7 +53,7 @@ This modded BIOS is crafted from the KOENAO **X99-D3M4** stock 16 MB firmware [`
 > **When adjusting voltage offsets, the `偏移符号` (`Offset Prefix`) below MUST be set to `[-]` (negative undervolt)! Entering `[+]` has no effect.**
 
 > [!CAUTION]
-> **⚡ v5.1 VRM & Power Delivery Safety Warning (Mandatory Read)**: `v5.1` keeps `PL1 / PL2` at **`Auto`** by default (**CPU factory fused TDP** `1.0x / 1.2x`) with **`PL1 Time Window (Tau)` defaulting to `1 s`**. **If you want higher clocks during single FPU / AVX2 stress tests, you must manually raise both the power limits (PL1 / PL2 wattage) and the duration window (`PL1 Tau`, e.g., `56 s`) in BIOS**, which significantly raises clocks, power draw, and heat. **On X99 motherboards with weak VRM cooling, no direct airflow, or aging MOSFETs, NEVER blindly extend PL1 Tau or disable SVID for prolonged stress tests — doing so risks burning out the VRM!** Air-cooled or older/budget boards should keep the default `1 s` window and `SVID = Enabled` (or manually cap PL1/PL2 lower).
+> **⚡ v5.5 VRM & Power Delivery Safety Warning (Mandatory Read)**: `v5.5` **sweet-spot builds** default to `PL1 Ovrd = Enabled`, `PL1 / PL2 = Auto` (**`1.2x / 1.4x`** factory fused TDP), `PL1 Time Window (Tau) = 56 s`, `Core -30 mV` / `CLR -20 mV` / `SA 0 mV`, and `C0/C1`; **`*_DEF` companion builds stay at stock conservative defaults** (`0 mV`, `1.0x / 1.2x TDP`, `Tau = 1 s`). **On X99 motherboards with weak VRM cooling, no direct airflow, or aging MOSFETs, lower `PL1 Tau` to `1 s` / disable `PL1 Ovrd` (or flash `_DEF`), and NEVER blindly raise wattage or disable SVID for prolonged stress tests!**
 
 ### Step 3: Optional Windows 10/11 Microcode Safe Bypass
 - Check **CPU-Z / HWiNFO** first to see if all-core turbo is already active: **if it is already active, do NOT run this toggle** (enabling the bypass can add ~`11–12 ns` RAM latency). Only if turbo fails to activate, right-click [`WIN10_11_MCUPDATE_TOGGLE.bat`](WIN10_11_MCUPDATE_TOGGLE.bat) → **Run as administrator**, press **`Y`**, and reboot (run again and press **`R`** anytime to restore losslessly; **NEVER delete `System32\mcupdate_GenuineIntel.dll` manually**, or Win10/11 will enter an automatic repair BSOD loop). E5 v4 or Linux / ESXi users can skip this step.
@@ -86,8 +86,8 @@ This modded BIOS is crafted from the KOENAO **X99-D3M4** stock 16 MB firmware [`
    - Completely preserves stock `DAF4BF89` SMBIOS Type 2 vendor/model; `SnowModBrandDxe` updates only BIOS Brand/Version (`SnowMod-D3M4-V2`) and Type 2 Version at `ReadyToBoot`.
 2. **Chinese–English Reference & Annotation Menus + SimSun 16px Bitmap Font**
    - Fully localized core interactive menus in `AMITSE`, `Setup`, and `Platform`, injecting an **888-glyph** (103 half-width + 785 wide glyphs) `SimSun 16px` 1bpp `SimpleFont` bitmap font verified by `x99_bios_localize.py verify` with **0 missing glyphs, 0 blank bitmaps, and 0 terminology blacklist hits**.
-3. **`A134C001` v5 Full Dynamic Turbo + 3-Rail Undervolting + PCU CSR RAPL Sync + `PpmInitialize` Decoupling**
-   - Injected `A134C001` v5 driver (`DEPEX = VariableWriteArch AND CpuCsrAccess`) targeting this board's `IntelSetup` (total length **`0x17CA`**: `OverClocking Feature = 0x161E`, `Core Max OC Ratio = 0x1640`, `Core Voltage Offset = 0x1644`, `CLR Max OC Ratio = 0x167B`, `CLR Voltage Offset = 0x167F`);
+3. **`A134C001` v5.5 Full Dynamic Turbo + 3-Rail Undervolting + PCU CSR RAPL Sync + `PpmInitialize` Decoupling**
+   - Injected `A134C001` v5.5 driver (`DEPEX = VariableWriteArch AND CpuCsrAccess`) targeting this board's `IntelSetup` (total length **`0x17CA`**: `OverClocking Feature = 0x161E`, `Core Max OC Ratio = 0x1640`, `Core Voltage Offset = 0x1644`, `CLR Max OC Ratio = 0x167B`, `CLR Voltage Offset = 0x167F`);
    - Supports independent `[-]` undervolting for IA / CLR / SA (`5–110 mV`, `5 mV` steps), synchronous RMW updates to `MSR 0x610` and PCU CSR **`0x0A0040E8 / 0x0A0040EC`** (Lock bit never set), and 3 anti-overwrite/anti-lock patches in `PpmInitialize (3FFCAE95)` (note: sustained power on retail CPUs with `MSR 0xCE[29] == 0` such as retail `E5-2696 v3` remains bounded by the chip's 145W fuse ceiling).
 4. **Full Hidden Overclocking & `0x0081` Memory Timings Unlock + `$SPF` Offset Synchronization**
    - Unlocked `OverClocking Feature (0x03F0)`, `Page Policy (0x007D)`, `Memory Training (0x007E)`, and `XE Ratio Limit (0x0381)`;
@@ -126,10 +126,10 @@ Koenao-X99-D3M4/
 
 | File | Size (Bytes) | Description | MD5 | SHA-256 |
 |---|---:|---|---|---|
-| **`D3M4ZH_8M.bin`** | `8,388,608` | Modded 8MB BIOS-only region (`0x800000–0xFFFFFF`, preferred for Windows `-bios`) | `aef734adbf19957fcfad319eb8037589` | `1647a7f64d21f200164c36699d88f41314adfe39aa854997b2254f6aae32e8de` |
-| **`D3M4ZH_DEF_8M.bin`** | `8,388,608` | Stock-defaults 8MB BIOS-only region (keeps stock defaults, legacy/non-GOP GPU compatible) | `19b595dead87bddb527571d9f3a65bf4` | `72095691a6b196822baa91f74c907cf7416c5b59450be6c5989b7968a0b94551` |
-| **`D3M4ZH.ROM`** | `16,777,216` | Modded 16MB full image (first 8MB IFD/ME byte-identical to stock) | `83a316a1e000352911ec4f3b69d1ee8d` | `b0196db01246a9aee2bc7d35e7d0fee6aaf0d753d4d01ffeac4ab34482988cb3` |
-| **`D3M4ZH_DEF.ROM`** | `16,777,216` | Stock-defaults 16MB full image (first 8MB stock IFD/ME, keeps stock defaults, legacy GPU compatible) | `d08d6e38ea50fbc114a40ad32e8afd67` | `5d7a5f22b6e8a712205408fe3231dd2ac60b55e3f6fe6eeb6f6b9cf535c748ab` |
+| **`D3M4ZH_8M.bin`** | `8,388,608` | Modded 8MB BIOS-only region (`0x800000–0xFFFFFF`, preferred for Windows `-bios`) | `76e9edbc9cb046327d7f59f477d90f5f` | `1bbcea6f3ec5c841cec7a1187023d341a89ca127207b6b5b2fcd91bd769751c1` |
+| **`D3M4ZH_DEF_8M.bin`** | `8,388,608` | Stock-defaults 8MB BIOS-only region (keeps stock defaults, legacy/non-GOP GPU compatible) | `e938ebabb6130bb31b739a3991a3f1cb` | `aa3964b800244539a98708baa63f48a6c27fdf8d99849ea29224e764fafc6f53` |
+| **`D3M4ZH.ROM`** | `16,777,216` | Modded 16MB full image (first 8MB IFD/ME byte-identical to stock) | `06c2cd2013fc744a032921d4e0d8c826` | `6776f33d97e2342dc4a629143db1468655c2f9f6b48253b3048cfe148078f603` |
+| **`D3M4ZH_DEF.ROM`** | `16,777,216` | Stock-defaults 16MB full image (first 8MB stock IFD/ME, keeps stock defaults, legacy GPU compatible) | `6bd6580ffc026766650ee83822f7c4ed` | `e65998f1bae55644e9acddc3fdd4eda0169efcf6d6650a8a9d9948b222d05982` |
 | [`bak/X99D3M4_dump.bin`](bak/X99D3M4_dump.bin) | `16,777,216` | Stock 16MB base image | `74ba47493916b43838b174c2ddf3d645` | `86346ab4ebef455070440ef825da928e86d43068c386c799ae9fe3e5e1edceff` |
 
 </details>

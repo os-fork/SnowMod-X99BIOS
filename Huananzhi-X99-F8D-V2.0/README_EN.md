@@ -10,7 +10,7 @@ Deeply customized based on the stock HUANANZHI **X99-F8D V2.0** base image [`bak
 ## ✨ What You Get After Flashing
 
 - **Player-Focused Chinese–English Reference & Annotation Menus**: Localized from stock English `AMITSE`, `Setup`, and `Platform`, with `[Original English Name]` and **`[本固件]`** practical notes pinned at the top of the right-pane help; embeds a homologous `SimSun 16px` bitmap font (`103` narrow + `813` wide, `916` glyphs total) with **0 missing glyphs** and no blank bitmaps.
-- **Dual-Socket Dynamic E5 v3 Turbo Unlock + 3-Rail IA/CLR/SA Undervolt & Power-Limit Decoupling**: Integrates the `A134C001` v5 main engine and `F8dv2MpAll` dual-socket sync driver, supporting independent `5–110 mV` undervolting for Core (IA), Ring/Cache (CLR), and System Agent (SA), and decouples `PpmInitialize` overwrites so PL1/PL2 (default fallback `205W/230W`, clamped at `300W/350W`) take effect from the BIOS menu; automatically skips turbo multiplier unlock on E5 v4 while preserving voltage tuning.
+- **Dual-Socket Dynamic E5 v3 Turbo Unlock + 3-Rail IA/CLR/SA Undervolt & Power-Limit Decoupling**: Integrates the `A134C001` v5.5 main engine and `F8dv2MpAll` dual-socket sync driver, supporting independent `5–110 mV` undervolting for Core (IA), Ring/Cache (CLR), and System Agent (SA), and decouples `PpmInitialize` overwrites so PL1/PL2 (default fallback `205W/230W`, clamped at `300W/350W`) take effect from the BIOS menu; automatically skips turbo multiplier unlock on E5 v4 while preserving voltage tuning.
 - **Native Resizable BAR from Homologous `F8DV311`**: Transplanted native ReBAR `PciBus` (with PCIe ExtCap `0x15` enumeration) from HUANANZHI's newer homologous `F8DV311` (`$FID = X9F8D012`) and instruction-level relocated `GetPolicy` to match `F8DV27`'s actual `Setup` (`0x7D` bytes), bound to **`大于 4G 地址解码` (`Above 4G Decoding`)** — enabled out of the box with `CSM` disabled, no need to run `ReBarState.exe`.
 - **Preserves Stock Super I/O / WOL / ACPI Stack & Unlocks Hidden Menus**: Retains `F8DV27`'s stock `GenericSio`, `SioDxeInit`, onboard Realtek dual-NIC (`RTLG`/`RTLA`) `_PRW`, and **`Lan Wake up Control = Enabled`** default; defaults OC On, Package `C2`, `C3`/`C6`/`DMI ASPM`/`PCIe RP L1 Substates`/`MemTest` Disabled, and unlocks `OverClocking Feature`, `Page Policy`, `Memory Training`, `XE Ratio Limit`, and the stock-omitted `Memory Timings & Voltage Override` (`Form 0x81`).
 - **Win10/11 Microcode Safe Bypass**: Bundles `WIN10_11_MCUPDATE_TOGGLE.bat`, using a Microsoft WHQL-signed placeholder file to prevent the automatic repair boot loop caused by deleting the file directly.
@@ -53,14 +53,14 @@ Deeply customized based on the stock HUANANZHI **X99-F8D V2.0** base image [`bak
 | `环形总线 (CLR/Ring) → 环形总线最大倍频` (`CLR Max OC Ratio`) | `28` or `29` (default `0` = Auto) | Stepping down 1–2 bins improves stability with large multi-channel memory under full load |
 | `环形总线 (CLR/Ring) → 环形总线电压偏移 / 偏移符号` (`CLR Voltage Offset` / `Offset Prefix`) | `35` ~ `45` / **`[-]`** | Valid range `5–110 mV`; must select **`[-]`** |
 | `非核心 (Uncore) → 非核心电压偏移 / 偏移符号` (`Uncore Voltage Offset` / `Offset Prefix`) | `0` ~ `30` / **`[-]`** | Safely skipped automatically if retail Xeon CPUs fuse off Domain 3 |
-| `CPU C 状态控制 → 封装 C 状态 / C3 / C6` (`CPU C State Control → Package C State / C3 / C6`) | `C2 状态` / `禁用` / `禁用` (`C2` / `Disabled` / `Disabled`) | Reduces droop freeze risk on load swings and inter-core wakeup latency |
+| `CPU C 状态控制 → 封装 C 状态 / C3 / C6` (`CPU C State Control → Package C State / C3 / C6`) | `C0/C1 状态` / `禁用` / `禁用` (`C2` / `Disabled` / `Disabled`) | Reduces droop freeze risk on load swings and inter-core wakeup latency |
 | `功耗限制 → 长时/短时功耗限制` (`Power Limit 1/2`) | `220` / `250` (clamped at `300` / `350`) | `0` falls back to `205W/230W`, ensuring `PL2 ≥ PL1` |
 
 > [!WARNING]
 > **`偏移符号` (`Offset Prefix`) MUST be set to `[-]` for all three voltage domains!** The driver only processes negative offsets; `[+]` positive offsets are ignored.
 
 > [!CAUTION]
-> **⚡ v5.1 VRM & Power Delivery Safety Warning (Mandatory Read)**: `v5.1` keeps `PL1 / PL2` at **`Auto`** by default (**CPU factory fused TDP** `1.0x / 1.2x`) with **`PL1 Time Window (Tau)` defaulting to `1 s`**. **If you want higher clocks during single FPU / AVX2 stress tests, you must manually raise both the power limits (PL1 / PL2 wattage) and the duration window (`PL1 Tau`, e.g., `56 s`) in BIOS**, which significantly raises clocks, power draw, and heat. **On X99 motherboards with weak VRM cooling, no direct airflow, or aging MOSFETs, NEVER blindly extend PL1 Tau or disable SVID for prolonged stress tests — doing so risks burning out the VRM!** Air-cooled or older/budget boards should keep the default `1 s` window and `SVID = Enabled` (or manually cap PL1/PL2 lower).
+> **⚡ v5.5 VRM & Power Delivery Safety Warning (Mandatory Read)**: `v5.5` **sweet-spot builds** default to `PL1 Ovrd = Enabled`, `PL1 / PL2 = Auto` (**`1.2x / 1.4x`** factory fused TDP), `PL1 Time Window (Tau) = 56 s`, `Core -30 mV` / `CLR -20 mV` / `SA 0 mV`, and `C0/C1`; **`*_DEF` companion builds stay at stock conservative defaults** (`0 mV`, `1.0x / 1.2x TDP`, `Tau = 1 s`). **On X99 motherboards with weak VRM cooling, no direct airflow, or aging MOSFETs, lower `PL1 Tau` to `1 s` / disable `PL1 Ovrd` (or flash `_DEF`), and NEVER blindly raise wattage or disable SVID for prolonged stress tests!**
 
 ### Step 3: Optional Win10/11 Microcode Toggle (Required Only for E5 v3 Turbo Unlock)
 
@@ -90,7 +90,7 @@ Deeply customized based on the stock HUANANZHI **X99-F8D V2.0** base image [`bak
 <details>
 <summary>⚙️ Click to expand: Low-level architecture & checksums</summary>
 
-1. **Dual-Socket Driver Architecture (`A134C001` v5 + `F8dv2MpAll`)**:
+1. **Dual-Socket Driver Architecture (`A134C001` v5.5 + `F8dv2MpAll`)**:
    - `F8DV27` contains the AMI variant `EFI_MP_SERVICES_PROTOCOL` (`{3FDDA605-A76E-4F46-AD29-12F4531B3D08}`); `F8dv2MpAll` (GUID `425CA10D-E3B7-0A4F-9C3D-5E7A1B2C4D6E`) supports probing and `RegisterProtocolNotify` for both `…3D08` and `…3C08`, syncing Socket 0 `MSR 0x150` (IA/CLR/SA undervolt), `0x1AD..0x1AF`, `0x620`, `0x610`, Socket 1 PCU CSR `0x0A0040E8/EC`, and `0x194[20]` to Socket 1 before `ExitPmAuth` lock; see [`src/README.md`](src/README.md) for details.
 2. **3-Site `PpmInitialize` (`3FFCAE95`) Patch**:
    - `+0x1F98` (`72 08 → EB 08`): never set lock bit `0x0A0040EC[31]`;
@@ -106,10 +106,10 @@ Deeply customized based on the stock HUANANZHI **X99-F8D V2.0** base image [`bak
 
 | File | Size (Bytes) | MD5 | SHA-256 |
 |---|---:|---|---|
-| **`F8DV2ZH_8M.bin`** | 8,388,608 | `abfcb5f3855ce84a36f6a76d8c763da2` | `3e89a13831f88c7925981559e1afc25464116064278b0a1b892d9cba02199477` |
-| **`F8DV2ZH_DEF_8M.bin`** | 8,388,608 | `37d7f9bf938d9c61fb062ca3f6d2fe63` | `9093be1176e1c85a2653b0b7fa977d9b5ae84d8da19974f1d047d728d3b70078` |
-| **`F8DV2ZH.ROM`** | 16,777,216 | `b8c17fe275c5dfe0ffd6dc0e6333a3aa` | `03061fc0d509a47d658a71f3dd3583b9dca8399ae8a2fd6279e76bfda0dcc920` |
-| **`F8DV2ZH_DEF.ROM`** | 16,777,216 | `f8c26e69750194654f27743e19bc2d05` | `2f6634294e2eec5cfe7aa76ca6c4be75c46cc92016ff01ed41665a7e59dedd0d` |
+| **`F8DV2ZH_8M.bin`** | 8,388,608 | `e67b71dfd89cab39be64b686a2406c07` | `3b791176e3ff709a55f723dafa140c24f14905e9cdd7d686cf9d2377e5779895` |
+| **`F8DV2ZH_DEF_8M.bin`** | 8,388,608 | `3c6b84a5dc872a9c12d1b1ac25195c83` | `7fee60d4c04d9071587829740d7d97150f5534d5481672f2017ae1e1d016aeab` |
+| **`F8DV2ZH.ROM`** | 16,777,216 | `ef9b534ec121220b436e349580c24aab` | `bc7f573b5bad9bcccda9d12e4df9cd471439ca24551e26cdd22cd128a42ef0ba` |
+| **`F8DV2ZH_DEF.ROM`** | 16,777,216 | `8d30ae0304c46f382ce54f283d070e6f` | `43861ce9a41d13b201cec0af80f1c588a3472209e4cf25d65fe81ea285fda716` |
 | [`bak/F8DV27.bin`](bak/F8DV27.bin) | 16,777,216 | `ff1890bd5dd163b29a25ff2a17cff29b` | `b83be0b49c0bfc036a9fa4d5c4491375f190edb485be444ddc1f61bcd4395e30` |
 | `src/A134C001.efi` | 11,776 | `632e0f33c10ff98f946116b00eeac7a9` | `6889c1d8af8a48c5dadd2e6c309e962935993607ac7564f35812c509bb1a67e9` |
 | `src/F8dv2MpAll.efi` | 8,192 | `301af8a2e63945848b550edb09bde1fe` | `54811833e0f2e428451e35da2b03f3d81f96ad2606be50e86c850fa78682dfe1` |

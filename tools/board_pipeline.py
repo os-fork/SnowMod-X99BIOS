@@ -613,7 +613,7 @@ def _detect_rebar_info(mods: dict, baks: dict, extra_bins: list[str]) -> dict:
 
 
 def build_board_entry(bdir: pathlib.Path) -> dict:
-    bak_f = sorted((bdir / "bak").glob("*"))[0]
+    bak_f = cr._find_bak_rom(bdir)
     bak_raw = bak_f.read_bytes()
     bak8 = bak_raw[0x800000:] if len(bak_raw) >= 0x1000000 else bak_raw
     p8m = ac.find_primary_8m(bdir)
@@ -912,6 +912,7 @@ def _apply_pack_and_sync(entry: dict, apply_changes: bool) -> int:
 
             nv_actions = cr.sync_nvram(buf, bak8, is_def=("_DEF_" in img_name))
             changes.extend(nv_actions)
+            changes.extend(cr.normalize_fvs_pads_and_alignment(buf))
 
             post_bytes = bytes(buf)
             fit_ok, fit_msg = ac.check_fit_and_ucode(post_bytes)

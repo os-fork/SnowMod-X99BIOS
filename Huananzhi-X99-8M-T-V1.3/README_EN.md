@@ -10,7 +10,7 @@ Deeply customized from the official HUANANZHI `X99-8M-T V1.3` (`12/01/2022`, ALC
 
 ## ✨ What Do You Get After Flashing?
 
-- ⚡ **E5 v3 All-Core Turbo Unlock + 3-Rail Independent Undervolting (`v5.1`)**: Built-in `A134C001` v5-C turbo engine with the 3-site `PpmInitialize` anti-overwrite patch (plus `A134S3Pei`), supporting independent **Core (IA) / Ring-Cache (CLR) / System Agent (SA)** `[-]` negative offsets (`5–110 mV`), and syncing IFR PL1/PL2 and PCU CSR power limits; also preserves E5 v4 `0x0406F1` microcode.
+- ⚡ **E5 v3 All-Core Turbo Unlock + 3-Rail Independent Undervolting (`v5.5`)**: Built-in `A134C001` v5.5 turbo engine with the 3-site `PpmInitialize` anti-overwrite patch (plus `A134S3Pei`), supporting independent **Core (IA) / Ring-Cache (CLR) / System Agent (SA)** `[-]` negative offsets (`5–110 mV`), and syncing IFR PL1/PL2 and PCU CSR power limits; also preserves E5 v4 `0x0406F1` microcode.
 - 🌐 **Enthusiast-Focused Chinese–English Reference & Annotation Menus**: Concise professional Chinese in the left pane, `[Original English Name]` pinned at the top of the right-hand help pane, and `[本固件]` practical firmware notes on key items; built-in `907`-glyph `SimSun 16px` bitmap font from scratch with 0 missing glyphs and 0 blacklisted terminology hits, plus custom `SnowMod-X99BIOS` header/footer bars and SMBIOS branding.
 - 🚀 **Native ReBAR Out of the Box**: Transplanted native `PciBus` ReBAR engine from `X99-TF V3.0` with `Setup` buffer size (`0x7D`) and both `Above 4G` / `ReBAR` policy reads relocated to `Setup[0x47]` and enabled by default—**no need to run `ReBarState.exe`**.
 - 🔓 **Hidden Overclocking & Memory Menus Unlocked**: Unlocks both `SuppressIf` and `GrayOutIf` gates on `OverClocking Feature` (`0x03F0`), unlocks `Page Policy` (`0x007D`), `Memory Training` (`0x007E`), and `XE Ratio Limit` (`0x0381`), and inserts **`Memory Timings & Voltage Override` (`0x0081`)** into `Memory Configuration` (`0x0004`) with full `$SPF` synchronization.
@@ -37,7 +37,7 @@ Deeply customized from the official HUANANZHI `X99-8M-T V1.3` (`12/01/2022`, ALC
 
 ### Step 2: Clear CMOS & Beginner Undervolting Guide
 1. After flashing and rebooting, **power off and clear CMOS** (or enter BIOS, press **`F3`** to load optimized defaults + **`F4`** to save and reboot).
-2. Default undervolts start safely at `0 mV`; to undervolt for lower temps, open **`Intel 平台设置 → 超频设置`** (`Intel Platform Setup → OverClocking Feature`):
+2. Sweet-spot builds default to `Core -30 mV` / `CLR -20 mV` / `SA 0 mV`, `PL1 Tau = 56s`, `1.2x/1.4x TDP`, `C0/C1` (`*_DEF` keeps `0 mV`); to undervolt for lower temps, open **`Intel 平台设置 → 超频设置`** (`Intel Platform Setup → OverClocking Feature`):
 
 | Setting (`Intel 平台设置 → 超频设置`) | Recommended Value (Beginner) | Plain-English Description |
 |---|---|---|
@@ -51,7 +51,7 @@ Deeply customized from the official HUANANZHI `X99-8M-T V1.3` (`12/01/2022`, ALC
 > **When adjusting voltage offsets, `偏移符号` (`Offset Prefix`) MUST be `[-]` (negative)!** Entering `[+]` will not take effect.
 
 > [!CAUTION]
-> **⚡ v5.1 VRM & Power Delivery Safety Warning (Mandatory Read)**: `v5.1` keeps `PL1 / PL2` at **`Auto`** by default (**CPU factory fused TDP** `1.0x / 1.2x`) with **`PL1 Time Window (Tau)` defaulting to `1 s`**. **If you want higher clocks during single FPU / AVX2 stress tests, you must manually raise both the power limits (PL1 / PL2 wattage) and the duration window (`PL1 Tau`, e.g., `56 s`) in BIOS**, which significantly raises clocks, power draw, and heat. **On X99 motherboards with weak VRM cooling, no direct airflow, or aging MOSFETs, NEVER blindly extend PL1 Tau or disable SVID for prolonged stress tests — doing so risks burning out the VRM!** Air-cooled or older/budget boards should keep the default `1 s` window and `SVID = Enabled` (or manually cap PL1/PL2 lower).
+> **⚡ v5.5 VRM & Power Delivery Safety Warning (Mandatory Read)**: `v5.5` **sweet-spot builds** default to `PL1 Ovrd = Enabled`, `PL1 / PL2 = Auto` (**`1.2x / 1.4x`** factory fused TDP), `PL1 Time Window (Tau) = 56 s`, `Core -30 mV` / `CLR -20 mV` / `SA 0 mV`, and `C0/C1`; **`*_DEF` companion builds stay at stock conservative defaults** (`0 mV`, `1.0x / 1.2x TDP`, `Tau = 1 s`). **On X99 motherboards with weak VRM cooling, no direct airflow, or aging MOSFETs, lower `PL1 Tau` to `1 s` / disable `PL1 Ovrd` (or flash `_DEF`), and NEVER blindly raise wattage or disable SVID for prolonged stress tests!**
 
 ### Step 3: Optional Win10/11 Microcode Safe Bypass
 - Check **CPU-Z / HWiNFO** first to see if all-core turbo is already active: **if it is already active, do NOT run this toggle** (enabling the bypass can add ~`11–12 ns` RAM latency). Only if turbo fails to activate, right-click [`WIN10_11_MCUPDATE_TOGGLE.bat`](WIN10_11_MCUPDATE_TOGGLE.bat) → **Run as administrator**, press **`Y`**, and reboot (run again and press **`R`** anytime to restore losslessly; **NEVER delete `System32\mcupdate_GenuineIntel.dll` manually**, or Win10/11 will enter an automatic repair BSOD loop). E5 v4 or Linux / ESXi users can skip this step.
@@ -65,9 +65,9 @@ Deeply customized from the official HUANANZHI `X99-8M-T V1.3` (`12/01/2022`, ALC
 
 1. **Stock Hardware Base & SnowMod Branding**
    - First 8 MB IFD/ME (`0x000000..0x7FFFFF`) is byte-identical to [`bak/8MTV13.bin`](bak/8MTV13.bin); preserves stock graphic splash logo (`7BB28B99`), `NCT5532D`, `ALC897`, and static SMBIOS (`DAF4BF89`).
-   - `AMITSE.efi` (`B1DA0ADF`) header/footer updated to `SnowMod-X99BIOS` (PE CheckSum recalculated); injected `SnowModBrandDxe` (`5A90D301`, `SnowMod-8MT-V13-v5.1`).
-2. **`A134C001` v5-C + 3-Site `PpmInitialize` + `A134S3Pei`**
-   - Injected `A134C001` v5-C targeting `IntelSetup` (`0x17CB` layout) with little-endian DEPEX.
+   - `AMITSE.efi` (`B1DA0ADF`) header/footer updated to `SnowMod-X99BIOS` (PE CheckSum recalculated); injected `SnowModBrandDxe` (`5A90D301`, `SnowMod-8MT-V13-v5.5`).
+2. **`A134C001` v5.5 + 3-Site `PpmInitialize` + `A134S3Pei`**
+   - Injected `A134C001` v5.5 targeting `IntelSetup` (`0x17CB` layout) with little-endian DEPEX.
    - Patched `PpmInitialize` (`3FFCAE95`, `sigB` 15,008 B) at all 3 sites; injected 32-bit XIP `A134S3Pei` (`ImageBase=0xFFEADD48`; `Setup[0x2A]` kept at `0` because stock IFR only exposes `Suspend Disabled`).
 3. **Transplanted Native ReBAR + IFR Unlocks & `$SPF` Sync + 4-Store Defaults**
    - Transplanted `TF V3.0` native `PciBus` (`3C1DE39F`), relocated `Setup` buffer size (`0x53 -> 0x7D`), remapped all 33 `Setup` offsets, and bound both `Above 4G` and `ReBAR` reads to `Setup[0x47]`.
@@ -98,10 +98,10 @@ Huananzhi-X99-8M-T-V1.3/
 
 | File | Size (Bytes) | Description | MD5 | SHA-256 |
 |---|---:|---|---|---|
-| **`8MTZH.ROM`** | `16,777,216` | Sweet-Spot 16MB full image | `b286666b42159fa4a0409d74a8021d87` | `8af6259b147839b25b6e7a9dedea594359b5d253327805a9e8abe3c71d73613d` |
-| **`8MTZH_8M.bin`** | `8,388,608` | Sweet-Spot 8MB BIOS-only Region | `9761555601a0d16b3f007b6a745d73af` | `bf91bc83958aa3f141d963aff8c9edd6bdca18e8a03186f3748cb25ab2a3994a` |
-| **`8MTZH_DEF.ROM`** | `16,777,216` | Stock-defaults 16MB full image (legacy GPU compatible) | `e490aca09b3992a01feda460ebba0889` | `efe685a85b061f66b54642f6903184465ff33702967b5563aae5696780e93c69` |
-| **`8MTZH_DEF_8M.bin`** | `8,388,608` | Stock-defaults 8MB BIOS-only region (legacy GPU compatible) | `0d10957764d0c4244072610e8cea9ef5` | `5789b77fdef3f843effdee1834d54df70aadbacda828d5f01fcf25eb98f3d0ba` |
+| **`8MTZH.ROM`** | `16,777,216` | Sweet-Spot 16MB full image | `9905ce3d20d18348fcfdebdc3b1dd30e` | `a8da2e35aced4f0afcf712df5dfa371b6d9fbe2c1d99147c6723c9a3e293adf4` |
+| **`8MTZH_8M.bin`** | `8,388,608` | Sweet-Spot 8MB BIOS-only Region | `eb1c47ac366eb2c51eba1ed95cc30b7b` | `a0559ec50f8a78eaa889fc6534b9c682eef960ee7f5e434de21bf4ac5bc537df` |
+| **`8MTZH_DEF.ROM`** | `16,777,216` | Stock-defaults 16MB full image (legacy GPU compatible) | `5b2b9f5592f1d1b0fea690748ee6ba44` | `4d7398ab813bef21e7d734c7913b760cd792e6e65c377536b0833e6164cfea03` |
+| **`8MTZH_DEF_8M.bin`** | `8,388,608` | Stock-defaults 8MB BIOS-only region (legacy GPU compatible) | `c242cb6dca31acfb902296a3bcba5dd6` | `d7d21ff839690e60979379b6112782bf1fbb41cae0e25a30d457dbbdf0f01ae6` |
 | [`bak/8MTV13.bin`](bak/8MTV13.bin) | `16,777,216` | Stock 16MB base image (`X98MT005`) | `d6891fa9de5b152aa62641e237bbeddb` | `4d227726d2fd216845742d536b49d8cc7c664e16ef792310f028758879c645f8` |
 
 </details>

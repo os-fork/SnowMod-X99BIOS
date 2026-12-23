@@ -11,7 +11,7 @@
 ## ✨ 刷完能带来什么？
 
 - **E5 v3 全核动态鸡血（支持菜单随时限频）**：开机自动识别 CPU 并解锁全核最高睿频（保持 `0` 即满血，也可在 BIOS 内直接手动限频降温），智能放宽功耗墙；换插 E5 v4 时自动跳过倍频解锁，无需重刷固件。
-- **三路独立负压调节（SnowMod v5.4）**：支持处理器核心（IA）、环形总线（CLR）与非核心/系统代理（SA）三路独立负压降压（已解除 `-110 mV` 人为上限，保留 OC Mailbox 11 位防溢出保护 `<= 1000 mV`），默认 `0 mV` 零风险起步且**`偏移符号` 已默认设为 `[-]`**；同时自动识别不锁倍频 XE / 16xx v3 CPU（`ocBins == 7`）并支持 `MSR 0x601` PP0 电流限制直控。
+- **三路独立负压调节（SnowMod v5.5）**：支持处理器核心（IA）、环形总线（CLR）与非核心/系统代理（SA）三路独立负压降压（已解除 `-110 mV` 人为上限，保留 OC Mailbox 11 位防溢出保护 `<= 1000 mV`），甜点版默认 `Core -30 mV`、`CLR -20 mV`、`SA 0 mV` 且**`偏移符号` 已默认设为 `[-]`**；同时支持不锁倍频 XE / E5-16xx v3 CPU（`ocBins == 7`）`MSR 0x150` 接管、`Core Max OC Ratio = 0` 保留出厂/分核 `XE 倍频限制`、`MSR 0x601 <= 2040`（255 A）电流上限钳位，并导出 56 B `SmOcSnap` 运行态快照（配合 `tools/SNOWMOD_OC_CHECK.bat` 读取）。
 - **移植 V6.0 原生 Resizable BAR（免工具）**：移除外挂 `ReBarDxe`，开机默认启用 `大于 4G 地址解码` 与 `显存智取支持 (ReBAR)` 并关闭 CSM；即使扣电池清 CMOS，进系统后也**无需再运行 `ReBarState.exe`**。
 - **专为玩家重构的中英对照与批注菜单**：左栏精简专业中文，右栏首行置顶 `[Original English Name]` 英文原名对照，关键项补充 `[本固件]` 实效批注；内置 `SimSun 16px` 点阵字库，显示锐利清晰、全固件 0 缺字。
 - **V3.0 稳定硬件底座 + V6.0 稳定性优化**：完整保留 2021 版 Realtek 网卡驱动、NVMe 与 `NCT5532D` 温控风扇链路，同时默认关闭 `PCH DMI ASPM`、`PCIe L1 Substates` 与 `MemTest`，附带微软签名级 Win10/11 微码旁路脚本。
@@ -23,7 +23,7 @@
 > [!CAUTION]
 > 1. **严禁跨代刷入 V6.0 硬件批次**：本固件基于 `TFV30JX` 定制，已在 `X99-TF V3.0` 与 **`X99-TF V1.1`** 实机验证完全正常（原 `X99-TF V1.1` 独立子项目已合并归档至本版），按社区经验同代 `V1 / V2` 同样兼容；但**无论 V1 / V2 / V3 均严禁刷入 `V6.0` 主板**（供电 PWM、时钟芯片与分区布局不同，可能导致设备失效或无法点亮）。跨版本升级刷完后**务必**清 CMOS 或加载默认值以清除旧 NVRAM 残留。
 > 2. **刷写时请在 `[1]` 甜点默认版 与 `[2]` 原版默认版（`_DEF`）之间选对版本**：
->    - **`[1]` 甜点默认版**（`TFZH_V30_8M.bin` / `TFZH_V30.ROM`，绝大多数用户首选）：默认开启鸡血总开关、C2 封装限制（关 C6）、纯 UEFI（关 CSM）与原生 ReBAR，适合近十年支持 UEFI GOP 的主流显卡。
+>    - **`[1]` 甜点默认版**（`TFZH_V30_8M.bin` / `TFZH_V30.ROM`，绝大多数用户首选）：默认开启鸡血总开关、C0/C1 封装限制（关 C6）、PL1 Ovrd 开启 + Auto（`1.2x/1.4x` 出厂 TDP）+ `Tau = 56s`、三路默认负压（`Core -30 mV` / `CLR -20 mV` / `SA 0 mV`）、纯 UEFI（关 CSM）与原生 ReBAR，适合近十年支持 UEFI GOP 的主流显卡。
 >    - **`[2]` 原版默认版**（`TFZH_V30_DEF_8M.bin` / `TFZH_V30_DEF.ROM`，老显卡/无 GOP 亮机卡专用）：完整保留全部魔改功能，但恢复原厂默认设置（**默认开启 CSM、关闭 Above 4G/ReBAR**），避免老显卡刷完黑屏。
 > 3. **强烈建议优先仅刷 8MB BIOS 区**：请优先使用 [`FLASH_WINDOWS_V30_BIOS_ONLY.bat`](FLASH_WINDOWS_V30_BIOS_ONLY.bat)，它会自动核对主板、备份当前 8MB BIOS（`BACKUP_BIOS_PRE_V30.BIN`）并做回读校验，不动原厂 IFD/ME 区，最安全也最方便回退。
 > 4. **避免中文 BIOS 乱码**：使用 `_DEF` 原版默认版或开启 CSM 时，**切勿在 `视频 (Video) = 传统模式 (Legacy)` 状态下直接开启 `大于 4G 地址解码`（Above 4G Decoding）**（会导致传统 VBE 初始化失败、回退 80×25 纯文本模式而满屏乱码）。现代 UEFI 显卡如需开启 4G/ReBAR，请直接刷甜点版并断电清 CMOS，或在 BIOS 内按顺序操作：**先将 `CSM → 视频` 改为 `UEFI` 保存重启 → 再禁用 `CSM` → 最后开启 `Above 4G` / `ReBAR`**；无 GOP 老卡/矿卡保持 `_DEF` 默认关闭 4G 即可。若已出现乱码，断电清 CMOS 即可恢复。
@@ -42,27 +42,27 @@
 ### 第二步：清 CMOS 并按需调节参数
 
 1. 刷写完成后关机断电清 CMOS，或进 BIOS 执行 **`Load Optimized Defaults`** 并保存重启，使原生 ReBAR 与新增稳定性默认项生效。
-2. 开箱即为安全甜点状态（默认负压 `0 mV`），如需进一步降温提频，可进入 **`Intel 平台设置 → 超频设置`** 参考下表调节：
+2. 开箱即为 **v5.5 甜点状态**（默认 `Core -30 mV`、`CLR -20 mV`、`SA 0 mV`，`C0/C1`，`PL1/PL2 = 1.2x/1.4x` 出厂 TDP，`Tau = 56s`），如需进一步降温提频，可进入 **`Intel 平台设置 → 超频设置`** 参考下表调节：
 
 | 菜单位置（`Intel 平台设置 → 超频设置`） | 推荐设置 | 作用说明（大白话） |
 |---|---|---|
 | `超频设置 → 超频功能总开关` | `启用`（已默认） | 全核鸡血与调压总开关；禁用可一键恢复全原厂调度 |
 | `处理器核心 (Core) → 核心最大超频倍频` | `0`（自动满血）或 `36` | `0` 自动解锁 CPU 最高睿频（如 E5-2696 v3 为 `38x`）；想更凉快静音可填 `36` |
-| `处理器核心 (Core) → 核心电压偏移 / 偏移符号` | `50` ~ `65` / `[-]` | 建议从 `-50 mV` 起步做烤机测试，甜点区间通常为 `-50 ~ -65 mV` |
+| `处理器核心 (Core) → 核心电压偏移 / 偏移符号` | `30`（默认）~ `65` / `[-]` | 甜点版已默认 `-30 mV`，如需进一步降温可逐步尝试 `-50 ~ -65 mV` 并做烤机测试 |
 | `环形总线 (CLR/Ring) → 环形总线最大倍频` | `28` 或 `29`（默认 `0` = 自动） | 大容量多通道内存高负载下，退 1~2 档可显著提升稳定性 |
-| `环形总线 (CLR/Ring) → 环形总线电压偏移 / 偏移符号` | `35` ~ `45` / `[-]` | 缓存与内存控制器不宜降压过猛，建议保持在 `-35 ~ -45 mV` |
-| `非核心/系统代理 (Uncore) → 非核心 (SA) 电压偏移` | `0` ~ `30` / `[-]` | 按需微调；若 CPU 步进屏蔽了 SA 调压域，引擎会自动安全跳过 |
-| `CPU C 状态控制 → 封装 C 状态限制 / CPU C6 报告` | `C2 状态` / `禁用`（已默认） | 防止大幅降压后在待机或轻重负载切换瞬间掉压冻屏 |
-| `高级电源管理配置 → CPU 封装 RAPL 配置 → 长期功耗时间窗口` | `1`（默认）或 `56` | 控制 PL1/PL2 爆发时间窗口（`0–56 秒`）；145W 零售版至强设 `56` 可拉满短时突发功耗释放 |
+| `环形总线 (CLR/Ring) → 环形总线电压偏移 / 偏移符号` | `20`（默认）~ `45` / `[-]` | 甜点版已默认 `-20 mV`，缓存与内存控制器不宜降压过猛，建议不超过 `-35 ~ -45 mV` |
+| `非核心/系统代理 (Uncore) → 非核心 (SA) 电压偏移` | `0`（默认）~ `30` / `[-]` | 按需微调；若 CPU 步进屏蔽了 SA 调压域，引擎会自动安全跳过 |
+| `CPU C 状态控制 → 封装 C 状态限制 / CPU C6 报告` | `C0/C1 状态` / `禁用`（已默认） | 消除轻载表显低频并进一步提升负压下轻重负载切换稳定性 |
+| `高级电源管理配置 → CPU 封装 RAPL 配置 → 长期功耗时间窗口` | `56`（甜点版默认）或 `1` | 控制 PL1/PL2 爆发时间窗口（`0–56 秒`）；`v5.5` 甜点版开启 `PL1 Ovrd` 并设 `Auto`（`1.2x/1.4x` 出厂 TDP）+ `56s`；供电散热偏弱可调低至 `1s` 或改刷 `_DEF`（保持 `1.0x/1.2x`） |
 | `超频设置 → SVID / FIVR 供电 → SVID 调压通信支持` | `启用`（默认）或 `禁用` | 保持`启用`最稳妥；仅当散热与供电充足、需解除 `pcode` 145W 熔丝墙持续跑 `165W+` 时再设`禁用`（直发 `0x8000079A`） |
 | `高级 → ACPI 设置 → ACPI 睡眠状态` | `S3 (挂起到内存)`（甜点版已默认） | 支持系统休眠唤醒后经 `A134S3Pei` 自动恢复全核睿频、降压与功耗墙 |
 
 > [!WARNING]
 > **调压务必确认符号：`偏移符号` 必须为 `[-]`（负压）！**  
-> 本版 SnowMod v5.4 已将 IA / CLR / SA 的 `偏移符号` **默认设为 `[-]`**（已解除 `-110 mV` 人为上限，保留 OC Mailbox 11 位防溢出保护 `<= 1000 mV`）。引擎禁止正压超压，若符号选为 `[+]` 将被直接跳过不生效。
+> 本版 SnowMod v5.5 已将 IA / CLR / SA 的 `偏移符号` **默认设为 `[-]`**（甜点版默认 `Core -30 mV`、`CLR -20 mV`、`SA 0 mV`；已解除 `-110 mV` 人为上限，保留 OC Mailbox 11 位防溢出保护 `<= 1000 mV`）。引擎禁止正压超压，若符号选为 `[+]` 将被直接跳过不生效。
 
 > [!CAUTION]
-> **⚡ v5.4 供电与散热安全警告（必读）**：`v5.4` 默认 `PL1 / PL2` 与原厂一致为 **`Auto`**（即 **CPU 出厂熔丝 TDP** `1.0x / 1.2x`），`长期功耗时间窗口 (PL1 Tau)` **默认 `1s`**。**若单烤 FPU / AVX2 想跑出更高频率，需要在 BIOS 中同时手动修改功率（PL1 / PL2 瓦数）和拉长时间窗口（如设为 `56s`）**，满载频率与功耗会显著上升（升温极快）；**供电散热较弱、无风道直吹或 MOS 管已老化的 X99 主板，严禁盲目拉长时间窗口或关闭 SVID 通信长时间烤机，否则有烧供电风险！** 建议风冷或老旧/入门主板保持默认 `1s` 窗口与 `SVID = 启用`，或手动限低功耗。
+> **⚡ v5.5 供电与散热安全警告（必读）**：`v5.5` 甜点版默认开启 `PL1 Ovrd = 启用` + `PL1 = Auto`（即自动放宽至 **`1.2x / 1.4x` 出厂熔丝 TDP**）并将 **`长期功耗时间窗口 (PL1 Tau)` 默认设为 `56s`**（`_DEF` 原版默认版与 `PL1 Ovrd = 禁用` 时严格保持 **`1.0x / 1.2x` 出厂 TDP** 与原厂 `Tau`）。满载频率与功耗会显著上升；**供电散热较弱、无风道直吹或 MOS 管已老化的 X99 主板，请将 `PL1 Tau` 调回 `1s`、保持 `SVID = 启用` 或手动限低 PL1/PL2，或直接改用 `_DEF` 版本，严禁盲目长时间极限烤机，否则有烧供电风险！**
 
 ### 第三步：按需开启 Win10/11 微码安全旁路
 
@@ -138,15 +138,15 @@ A：
    - **左栏精简硬件级中文**：基于原厂英文逐项精译，严格区分 `环形总线 (CLR/Ring)` 与 `非核心/系统代理 (Uncore)`，统一将 `IntelRCSetup` 规范译为 `Intel 平台设置`，标准总线/协议缩写保持简洁不折行；
    - **右栏 Help 英文对照 + 实效批注**：全量精译帮助说明并在首行置顶 `[Original English Name]` 便于随时对照原厂术语，在超频、调压、功耗墙与 C-State 等关键项补充 `[本固件]` 实际生效边界提示；
    - **内置 `SimSun 16px` 1bpp 点阵字库**：完整收录 `958` 个窄/宽字形，覆盖全部设置项、帮助说明与快捷键提示，实机显示锐利清晰、全固件 **0 缺字**。
-4. **`A134C001` v5.4 全动态鸡血与三路调压引擎 + `PpmInitialize` 防覆写**
+4. **`A134C001` v5.5 全动态鸡血与三路调压引擎 + `PpmInitialize` 防覆写**
    - **总闸门可控**：绑定 `超频功能总开关`（`OverClocking Feature`，默认 `启用`），设为 `禁用` 时一键跳过全部倍频与电压写入；
-   - **IA / CLR / SA 三路独立负压调节**：独立读取核心（Plane 0 `0x80000011`）、环形总线（Plane 2 `0x80000211`）与非核心/系统代理（Plane 3 `0x80000310` 探测后写 `0x80000311`）电压偏移，已解除 `-110 mV` 人为负压上限（保留 OC Mailbox 11 位防溢出保护 `<= 1000 mV`），写前后轮询 `MSR 0x150[63] RUN_BUSY`，默认 `0 mV` 零风险起步且 **`偏移符号` 默认已是 `[-]`**；
-   - **SDM 标准自检 + XE/16xx v3 放行 + 免重刷动态倍频**：严格按 `wrmsr(0x8B, 0) → cpuid(1) → rdmsr(0x8B)` 识别 Haswell-EP（`0x306F2`）并自动读取熔丝最高睿频（如 E5-2696 v3 满血 `38x` 核心 / `30x` 环形总线）；自动识别不锁倍频 XE / 16xx v3 CPU（`ocBins == 7`）并放行 `0x1AD..0x1AF` 与 `OC_LOCK`，菜单保持 `0` 即自动满血，也可随时在 BIOS 内手动限频（如核心 `36x`、CLR `28/29x`）而无需反复改固件重刷；
-   - **IFR 功耗墙优先 + `Tau` 时间窗口 + `SVID` 通信直控 + `MSR 0x601` PP0 电流限制 + `PpmInitialize` 防覆写**：解锁 `Form 0x3C0`（PL1/PL2/`Tau`）与 `CPU C State` 菜单；`MSR 0x610` 采用 `IFR 用户优先（钳位 300W/350W）+ 205W/230W 兜底`，在 `PL1 手动指定=启用` 且 `长期功耗时间窗口 (0x13B8) > 0` 时按 Intel 指数表编码并写入 `MSR 0x610[23:17]` 与 PCU CSR `0x0A0040E8[23:17]`（`1–56 s`）；并支持 `SVID 调压通信支持 (0x168D)` 直控与 `MSR 0x601` PP0 ICC 电流限制直控（即使非 XE 至强导致原厂 `OcInit` 在 `0x03DC` 提前退出，当设为`禁用`时仍由 `A134C001` 直发 OC Mailbox `0x13` 写入 `0x8000079A` 屏蔽 SVID IMON 上报以解除 `pcode` 145W 功耗墙）；配合 `PpmInitialize (3FFCAE95)` 三点补丁跳过覆写与锁定，最后置位 `MSR 0x194[20]` (`OC_LOCK`) 并记录 UEFI 诊断变量 `TFV30A134Dg`（`SnowModBrandDxe` 更新为 `SnowMod-TF-V30-v5.4`，日期 `12/22/2026`）。
-   - **S3 睡眠唤醒全状态恢复（`A134S3Pei` v5.4）**：在 `FV[2]` 末尾空闲 `PAD` 槽位（`0xE93710`，紧邻 `VTF` 之前，按 XIP 基址重定位并保持 `17088572` 微码与 `VTF` 偏移不变）注入 32 位 PEI 驱动 `A134S3Pei`（`A134C001-0002-...`）。当 `BootMode == BOOT_ON_S3_RESUME (0x11)` 时，在 `DxeIpl → S3Resume2Pei` 执行 BootScript 与 `PiSmmCpuDxeSmm` 锁定 `MSR 0x194[20]` 前读取 `IntelSetup`，自动恢复 `MSR 0x1AD/1AE/1AF`、`MSR 0x620`、`MSR 0x150` 三路负压与 SVID 状态，以及 `MSR 0x610` / PCU PCI `Dev 30 Fun 0` `0xE8/0xEC` 功耗墙与 `Tau`。
+   - **IA / CLR / SA 三路独立负压调节**：独立读取核心（Plane 0 `0x80000011`）、环形总线（Plane 2 `0x80000211`）与非核心/系统代理（Plane 3 `0x80000310` 探测后写 `0x80000311`）电压偏移，已解除 `-110 mV` 人为负压上限（保留 OC Mailbox 11 位防溢出保护 `<= 1000 mV`），写前后轮询 `MSR 0x150[63] RUN_BUSY`，甜点版默认 `Core -30 mV`、`CLR -20 mV`、`SA 0 mV`（`_DEF` 保持 `0 mV`）且 **`偏移符号` 默认已是 `[-]`**；
+   - **SDM 标准自检 + XE/16xx v3 接管 + 免重刷动态倍频 + `SmOcSnap` 快照**：严格按 `wrmsr(0x8B, 0) → cpuid(1) → rdmsr(0x8B)` 识别 Haswell-EP（`0x306F2`）并自动读取熔丝最高睿频（如 E5-2696 v3 满血 `38x` 核心 / `30x` 环形总线）；自动识别不锁倍频 XE / 16xx v3 CPU（`ocBins == 7`）接管 `MSR 0x150`（IA/CLR/SA `MaxOcRatio`、Override 与 `[+]`/`[-]` 偏移），`Core Max OC Ratio = 0` 时保留出厂/分核 `XE 倍频限制`；菜单保持 `0` 即自动满血，也可随时在 BIOS 内手动限频（如核心 `36x`、CLR `28/29x`）而无需反复改固件重刷；DXE 阶段导出 56 B 纯内存 `BS|RT` 快照变量 **`SmOcSnap`**（配合 `tools/SNOWMOD_OC_CHECK.bat` 读取）；
+   - **IFR 功耗墙优先 + `Auto` TDP 分档缩放 + `Tau` 时间窗口 + `SVID` 通信直控 + `MSR 0x601` 钳位 + `PpmInitialize` 防覆写**：解锁 `Form 0x3C0`（PL1/PL2/`Tau`）与 `CPU C State` 菜单；`PL1 Ovrd = 启用` + `PL1 = Auto` 时自动放宽至 **`1.2x / 1.4x` 出厂 TDP**（`PL1 Ovrd = 禁用` 或 `_DEF` 严格保持 `1.0x / 1.2x`），并支持 IFR 手动功耗（钳位 300W/350W）与 `Tau` 时间窗口（`0x13B8`，`1–56 s`）同步写入 `MSR 0x610[23:17]` 与 PCU CSR `0x0A0040E8[23:17]`；支持 `SVID 调压通信支持 (0x168D)` 直控与 `MSR 0x601 <= 2040`（255 A）PP0 ICC 电流限制钳位（避免填 `2048` 溢出卡 POST `92`）；配合 `PpmInitialize (3FFCAE95)` 三点补丁跳过覆写与锁定，最后置位 `MSR 0x194[20]` (`OC_LOCK`，`ocBins == 7` 不锁）并记录 UEFI 诊断变量 `TFV30A134Dg`（`SnowModBrandDxe` 更新为 `SnowMod-TF-V30-v5.5`，日期 `12/23/2026`）。
+   - **S3 睡眠唤醒全状态恢复（`A134S3Pei` v5.5）**：在 `FV[2]` 末尾空闲 `PAD` 槽位（`0xE93710`，紧邻 `VTF` 之前，按 XIP 基址重定位并保持 `17088572` 微码与 `VTF` 偏移不变）注入 32 位 PEI 驱动 `A134S3Pei`（`A134C001-0002-...`）。当 `BootMode == BOOT_ON_S3_RESUME (0x11)` 时，在 `DxeIpl → S3Resume2Pei` 执行 BootScript 与 `PiSmmCpuDxeSmm` 锁定 `MSR 0x194[20]` 前读取 `IntelSetup`，自动恢复 `MSR 0x1AD/1AE/1AF`（`ocBins == 7` 不锁）、`MSR 0x620`、`MSR 0x150` 三路负压与 SVID 状态、`MSR 0x601` PP0 电流限制（`<= 2040`），以及 `MSR 0x610` / PCU PCI `Dev 30 Fun 0` `0xE8/0xEC` 功耗墙与 `Tau`。
 5. **四路默认库同步 + V6.0 稳定性调优（开箱即用）**
-   - 同步写入 `FV0 NVAR`、`9221315B`、`FE612B72`（`$SPF`）与 `ABBCE13D`/`Setup` IFR 四套默认存储，清 CMOS 后即自动加载全套甜点配置：
-   - **超频与低负载稳压预设**：默认开启 `OverClocking Feature`、`Overclocking Lock = Disable`、`CPU C State = Enable`、`Package C State limit = C2 state`（防止大幅负压下轻重负载切换掉压冻屏）、`CPU C6 report = Disable`、`CSM Support = Disabled`、`Above 4G Decoding = Enabled`、`ACPI Sleep State = S3 (挂起到内存)`（甜点版；`_DEF` 保持禁用挂起）；
+   - 同步写入 `FV0 NVAR`、`9221315B`、`FE612B72`（`$SPF`）与 `ABBCE13D`/`Setup` IFR 四套默认存储，清 CMOS 后即自动加载全套 v5.5 甜点配置：
+   - **超频与低负载稳压预设**：默认开启 `OverClocking Feature`、`Overclocking Lock = Disable`、`CPU C State = Enable`、`Package C State limit = C0/C1`（消除轻载表显低频并提升负压稳定性）、`CPU C6 report = Disable`、`PL1 Ovrd = Enable` + `PL1 = Auto`（`1.2x/1.4x` TDP）+ `PL1 Tau = 56s`、`Core -30 mV`、`CLR -20 mV`、`SA 0 mV`（`[-]`）、`CSM Support = Disabled`、`Above 4G Decoding = Enabled`、`ACPI Sleep State = S3 (挂起到内存)`（甜点版；`_DEF` 保持原厂 `0 mV`、`1.0x/1.2x` TDP、CSM 与禁用挂起）；
    - **同步 V6.0 PCIe / 内存稳定性默认项**：默认关闭 `PCH DMI ASPM` 与 `PCIe Root Port 1~8 L1 Substates`（降低独显与 NVMe 节能状态切换延迟及掉卡风险），默认设置 `MemTest = Disable` 与 `Command Timing = Auto`（加快大容量多通道内存自检启动并提升兼容性）。
 6. **配套 Win10/11 微软签名级微码旁路脚本**
    - 附带 `WIN10_11_MCUPDATE_TOGGLE.bat`，采用系统同目录微软 WHQL 内核签名的 `mcupdate_AuthenticAMD.dll` 原位覆盖 `mcupdate_GenuineIntel.dll`（自动双备份并恢复 `TrustedInstaller` 权限），彻底规避 Win10/11 新版系统直接删改微码 DLL 导致的开机蓝屏修复循环。
@@ -180,16 +180,16 @@ Huananzhi-X99-TF-V3.0/
 
 | 文件 | 大小 (Bytes) | MD5 |
 |---|---:|---|
-| **`TFZH_V30.ROM`** | 16,777,216 | `2f7fc2e81dec2ccd3f3987dc17dde611` |
-| **`TFZH_V30_DEF.ROM`** | 16,777,216 | `d28068a1968c13ab923bf25fd7e7ca92` |
-| **`TFZH_V30_8M.bin`** | 8,388,608 | `ac6128bb0847e6f58482cd5aaec1096c` |
-| **`TFZH_V30_DEF_8M.bin`** | 8,388,608 | `36ee2e47c049c0b33154079cbf99b69c` |
+| **`TFZH_V30.ROM`** | 16,777,216 | `5c9dcfe70d5b03cf06d363f40ba13cfd` |
+| **`TFZH_V30_DEF.ROM`** | 16,777,216 | `164027d06733ae58c342b91ec5031009` |
+| **`TFZH_V30_8M.bin`** | 8,388,608 | `d458176e2eb571b71316c640462ffd37` |
+| **`TFZH_V30_DEF_8M.bin`** | 8,388,608 | `7b9c36f40d5e27c5211a9a545848305d` |
 | [`bak/TFV30JX.bin`](bak/TFV30JX.bin) | 16,777,216 | `e874c4531a47c5202b715ea670d763e2` |
 
-* `TFZH_V30.ROM` SHA-256：`621b8040566b128325727910f28535201312258ff41b5dda3ee7491a4f87e0c1`
-* `TFZH_V30_8M.bin` SHA-256：`489a06d623b92f72337242b0ee05ee6ade357b214e79faba96a5be625397f900`
-* `TFZH_V30_DEF_8M.bin` SHA-256：`2fa23c326231e7a0c6ddf05762ca60ea78f474be3a6c41500231541afda57db9`
-* `TFZH_V30_DEF.ROM` SHA-256：`cdb2cd520ac1329153424158a7c6cf42fd828b673dfb47ed0422d70e11b23bca`
+* `TFZH_V30.ROM` SHA-256：`730b941c54548ede386d504598c8fbdcd1df5426aebab17b6166a734912b59d0`
+* `TFZH_V30_8M.bin` SHA-256：`958920bff54def75888c3f5ff3712b80b4b22ff557ff6105add570eb652b6fa8`
+* `TFZH_V30_DEF_8M.bin` SHA-256：`78c278c34cdb764ac1c0cb7db37f7414c3206b01f443366ecb31b044f76c5b79`
+* `TFZH_V30_DEF.ROM` SHA-256：`b405f1f1ee97a32bc5794782b795a1635ffc80762b4d0832b581feef7c4b9955`
 * [`bak/TFV30JX.bin`](bak/TFV30JX.bin) SHA-256：`8a83a33eb4ec383c0a5c2342b1851638e137b5935679630c7e03e18a9d96e4d5`
 
 </details>

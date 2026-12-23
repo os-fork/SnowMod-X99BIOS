@@ -10,8 +10,8 @@
 
 ## ✨ 刷完能带来什么？
 
-- **中英对照与批注菜单 + 纯英文界面伴随版（Issue #42 专属）**：`T8V70ZH*` 基于原厂英文 `AMITSE`、`Setup` 与 `Platform` 汉化，右栏帮助置顶 `[Original English Name]` 英文原名对照与 **`[本固件]`** 实效批注；嵌入 `SimSun 16px` 点阵字库（**`912` 字形**），**0 缺字**、无空白点阵、术语黑名单 **0 命中**。`T8V70EN*` 保留原厂纯英文界面与字库，同样完整内置 `A134C001` v5.1、`PpmInitialize` 3 点补丁、`A134S3Pei`、原厂原生 `PciBus` ReBAR、隐藏菜单解锁、4 重默认同步与 `SnowMod-T8V70-v5.1` 品牌印记。
-- **单路全动态 E5 v3 鸡血 + IA/CLR/SA 三路负压 & 功耗墙解耦**：内置 `A134C001` v5.1 主引擎（`IntelSetup = 0x17A4`，诊断变量 `HnT8v70A134Dig`），支持核心（IA）、环形总线（CLR）与系统代理（SA）三路 `5–110 mV` 独立负压，并解耦 `PpmInitialize` 覆写使 PL1/PL2（默认 `Auto` 按出厂熔丝 TDP 运行，手动上限 `300W/350W`）可按菜单生效；**本板为单路主板**，不含任何 `*MpAll` 双路同步驱动。插 E5 v4 自动跳过倍频解锁并保留调压。
+- **中英对照与批注菜单 + 纯英文界面伴随版（Issue #42 专属）**：`T8V70ZH*` 基于原厂英文 `AMITSE`、`Setup` 与 `Platform` 汉化，右栏帮助置顶 `[Original English Name]` 英文原名对照与 **`[本固件]`** 实效批注；嵌入 `SimSun 16px` 点阵字库（**`912` 字形**），**0 缺字**、无空白点阵、术语黑名单 **0 命中**。`T8V70EN*` 保留原厂纯英文界面与字库，同样完整内置 `A134C001` v5.5、`PpmInitialize` 3 点补丁、`A134S3Pei`、原厂原生 `PciBus` ReBAR、隐藏菜单解锁、4 重默认同步与 `SnowMod-T8V70-v5.5` 品牌印记。
+- **单路全动态 E5 v3 鸡血 + IA/CLR/SA 三路负压 & 功耗墙解耦**：内置 `A134C001` v5.5 主引擎（`IntelSetup = 0x17A4`，诊断变量 `HnT8v70A134Dig`），支持核心（IA）、环形总线（CLR）与系统代理（SA）三路 `5–110 mV` 独立负压，并解耦 `PpmInitialize` 覆写使 PL1/PL2（默认 `Auto` 按出厂熔丝 TDP 运行，手动上限 `300W/350W`）可按菜单生效；**本板为单路主板**，不含任何 `*MpAll` 双路同步驱动。插 E5 v4 自动跳过倍频解锁并保留调压。
 - **原厂原生 Resizable BAR 开箱即用（免工具）**：原厂底包已内置原生 ReBAR `PciBus`，**保持原样未动、无需移植**；`Setup` 同时提供 **`Above 4G Decoding @ Setup[0x0037]`** 与 **`Re-Size BAR Support @ Setup[0x0038]`** 两个独立开关，甜点版默认同时开启并禁用 **`CSM Support @ Setup[0x0063]`**，**不需要运行 `ReBarState.exe`**。
 - **隐藏菜单解锁 + S3 / 节能调优 + 4 重默认同步**：解锁 `0x03F0`（`OverClocking Feature`）、`0x007D`（`Page Policy`）、`0x007E`（`Memory Training`）与 `0x0381`（`XE Ratio Limit`），原厂已开放 **`Form 0x0081`**（`Memory Timings & Voltage Override`）；甜点版默认将 `ACPI Sleep State` 由原厂禁用改为 `S3`（`Setup[0x002A]: 0 → 2`，`_DEF` 保持原厂 `0`），`Storage / Video / Other PCI devices` 统一设为 `UEFI`（其中 `Other PCI devices @ Setup[0x006B]: 2 → 1`），并调优 C-State（`Package C State limit = C2 state`、关闭 `CPU C3/C6 report`）、禁用 `PCH DMI ASPM` / `PCIe RP L1 Substates` / `MemTest`；同时清理底包遗留脏 NVAR（`FV[0]` + 擦空 `FV[1]`）并完成 **4 重默认存储同步**。
 - **Win10/11 微码安全旁路**：配套 `WIN10_11_MCUPDATE_TOGGLE.bat`，采用微软原厂 WHQL 签名文件原位占位替代，避免直接删文件引发的开机修复循环。原厂底包已无 `0x306F2`，本固件保留 `0x306F1 (rev=0x80000013)`、`0x406F0 (rev=0x14)` 与 `0x406F1 (rev=0x0B00002E)` 并同步 `FIT`；**Win10/11 下使用 E5 v3 鸡血仍需运行该脚本旁路系统自带微码**。
@@ -25,7 +25,7 @@
 > 2. **刷写前先选对版本（脚本会让你 `[1/2/3/4]` 四选一）**：
 >    * 选 **`[1]` 双语甜点版**（`T8V70ZH_8M.bin` / `T8V70ZH.ROM`）：中英对照与批注中文界面；显卡支持纯 UEFI/GOP 且系统为 GPT 分区时选这个，**开箱即开原生 ReBAR**（默认开启 `Above 4G Decoding` 与 `Re-Size BAR Support`、关闭 `CSM`、开启 `S3`）。
 >    * 选 **`[2]` 双语原版默认版**（`T8V70ZH_DEF_8M.bin` / `T8V70ZH_DEF.ROM`）：中英对照中文界面；**老显卡、矿卡、无 GOP 显卡，或不确定自己显卡/系统支不支持纯 UEFI**，强烈选这个！全部魔改功能都在，默认保留原厂 CSM 开启、原厂睡眠设置（`ACPI Sleep State` 保持原厂 `0`）与默认设置，**保证先安全亮机不黑屏**。
->    * 选 **`[3]` 纯英文甜点版**（`T8V70EN_8M.bin` / `T8V70EN.ROM`）：**纯英文界面与原厂英文点阵字库**（响应 Issue #42），功能与默认配置同 `[1]`（默认关闭 `CSM`、开启 `Above 4G Decoding` + `Re-Size BAR Support` 与 `S3`），同样完整内置 `A134C001` v5.1、`PpmInitialize` 3 点补丁、`A134S3Pei`、原厂原生 `PciBus` ReBAR、隐藏菜单解锁、4 重默认同步与 `SnowMod-T8V70-v5.1` 品牌印记。
+>    * 选 **`[3]` 纯英文甜点版**（`T8V70EN_8M.bin` / `T8V70EN.ROM`）：**纯英文界面与原厂英文点阵字库**（响应 Issue #42），功能与默认配置同 `[1]`（默认关闭 `CSM`、开启 `Above 4G Decoding` + `Re-Size BAR Support` 与 `S3`），同样完整内置 `A134C001` v5.5、`PpmInitialize` 3 点补丁、`A134S3Pei`、原厂原生 `PciBus` ReBAR、隐藏菜单解锁、4 重默认同步与 `SnowMod-T8V70-v5.5` 品牌印记。
 >    * 选 **`[4]` 纯英文原版默认版**（`T8V70EN_DEF_8M.bin` / `T8V70EN_DEF.ROM`）：纯英文界面，功能与默认配置同 `[2]`（保持原厂 CSM 开启、`Above 4G`/`ReBAR` 关闭与原厂睡眠设置），老显卡 / 无 GOP 显卡的纯英文用户首选。
 > 3. **优先只刷 8MB BIOS 区**：解压到**纯英文短路径**（例如 `C:\T8V70\`），优先运行 **`FLASH_WINDOWS_T8V70_BIOS_ONLY.bat`** 仅刷后 8MB，不动原厂 IFD/ME，风险最低且自带回读校验。
 > 4. **避免中文 BIOS 乱码（`_DEF`/CSM 场景必读）**：使用 `_DEF` 原版默认版（`T8V70ZH_DEF*` / `T8V70EN_DEF*`）或开启 CSM 时，**切勿在 `视频 (Video) = 传统模式 (Legacy)` 状态下直接开启 `大于 4G 地址解码 (Above 4G Decoding)`**（会导致传统 VBE 初始化失败、回退 80×25 纯文本模式而满屏乱码；中文界面依赖 `SimSun 16px` 点阵字库，乱码更明显）。现代 UEFI 显卡如需开启 4G/ReBAR，请直接刷甜点版并断电清 CMOS，或在 BIOS 内按顺序操作：**先将 `CSM` 禁用 / `视频` 改为 `UEFI` 保存重启 → 再禁用 `CSM` → 最后开启 `Above 4G Decoding` / `Re-Size BAR Support`**；无 GOP 老卡/矿卡保持 `_DEF` 默认关闭 4G 即可。若已出现乱码，断电清 CMOS 即可恢复。
@@ -64,14 +64,14 @@
 | `环形总线 (CLR/Ring) → 环形总线最大倍频` | `28` / `29`（默认 `0` = 自动） | 大内存高负载下退 1~2 档可提升缓存与 IMC 稳定性 |
 | `环形总线 (CLR/Ring) → 环形总线电压偏移 / 偏移符号` | `35` ~ `45` / **`[-]`** | 大内存建议别拉太低，避免报 WHEA 报错（`5–110 mV`） |
 | `非核心/系统代理 (Uncore) → 非核心 (SA) 电压偏移` | `0` ~ `30` / **`[-]`** | 零售版 Xeon 若不支持 Domain 3 会自动安全跳过（`5–110 mV`） |
-| `CPU C 状态控制 → 封装 C 状态限制 / CPU C3 报告 / CPU C6 报告` | `C2 状态` / `禁用` / `禁用`（甜点版已默认） | 防止大幅降压下轻重负载切换瞬间掉压冻屏 |
+| `CPU C 状态控制 → 封装 C 状态限制 / CPU C3 报告 / CPU C6 报告` | `C0/C1 状态` / `禁用` / `禁用`（甜点版已默认） | 防止大幅降压下轻重负载切换瞬间掉压冻屏 |
 | `功耗限制 → 长时/短时功耗限制` | `0`（Auto）或手动设值 | `0` 按 CPU 出厂熔丝 TDP 运行；手设上限 `300W / 350W` 且 `PL2 ≥ PL1` |
 
 > [!WARNING]
-> **调压前必看：`偏移符号` 必须选 `[-]`（负号，本固件甜点版已预设）！** 切勿改成 `[+]`（引擎会安全跳过正压）；`A134C001` v5.1 有效降压范围为 `5–110 mV`（`5 mV` 步进）。
+> **调压前必看：`偏移符号` 必须选 `[-]`（负号，本固件甜点版已预设）！** 切勿改成 `[+]`（引擎会安全跳过正压）；`A134C001` v5.5 保留 OC Mailbox 防溢出保护 `<= 1000 mV`（锁倍频 E5-26xx v3 仅支持 `[-]`；不锁倍频 XE / 16xx v3 已支持 `[+]` 与固定电压 Override）。
 
 > [!CAUTION]
-> **⚡ v5.1 供电与散热安全警告（必读）**：`v5.1` 默认 `PL1 / PL2` 与原厂一致为 **`Auto`**（即 **CPU 出厂熔丝 TDP** `1.0x / 1.2x`），`长期功耗时间窗口 (PL1 Tau)` **默认 `1s`**。**若单烤 FPU / AVX2 想跑出更高频率，需要在 BIOS 中同时手动修改功率（PL1 / PL2 瓦数）和拉长时间窗口（如设为 `56s`）**，满载频率与功耗会显著上升（升温极快）；**供电散热较弱、无风道直吹或 MOS 管已老化的 X99 主板，严禁盲目拉长时间窗口或关闭 SVID 通信长时间烤机，否则有烧供电风险！** 建议风冷或老旧/入门主板保持默认 `1s` 窗口与 `SVID = 启用`，或手动限低功耗。
+> **⚡ v5.5 供电与散热安全警告（必读）**：`v5.5` **甜点版**默认已开启 `PL1 Ovrd = 启用`、`PL1 / PL2 = Auto`（按 CPU 出厂熔丝 TDP **`1.2x / 1.4x`** 运行）、`长期功耗时间窗口 (PL1 Tau) = 56s`、`Core -30 mV` / `CLR -20 mV` / `SA 0 mV` 与 `C0/C1`；**`_DEF` 伴随版保持原厂保守默认**（`0 mV`、`1.0x / 1.2x TDP`、`Tau = 1s`）。**供电散热较弱、无风道直吹或 MOS 管已老化的 X99 主板，建议将 `PL1 Tau` 调回 `1s` / 关闭 `PL1 Ovrd`（或改刷 `_DEF` 版），严禁盲目拉高瓦数或关闭 SVID 通信长时间烤机，以免烧毁供电！**
 
 ### 第 3 步：按需开启 Win10/11 微码开关与验证（仅 E5 v3 鸡血需要）
 
@@ -86,7 +86,7 @@
 A：甜点版默认关闭了 CSM（纯 UEFI）。如果您使用的是不支持 UEFI GOP 的老旧显卡/矿卡，请改刷 **`[2]` 双语原版默认版（`T8V70ZH_DEF_8M.bin`）** 或 **`[4]` 纯英文原版默认版（`T8V70EN_DEF_8M.bin`）**，或临时用带 GOP 的显卡进入 BIOS 开启 `CSM 兼容支持`（`CSM Support`）。
 
 **Q：只要纯英文界面怎么办？中文版能切回英文吗？**  
-A：本套件已直接内置纯英文界面伴随版：甜点版选 **`[3]`（`T8V70EN_8M.bin` / `T8V70EN.ROM`）**，原厂默认版选 **`[4]`（`T8V70EN_DEF_8M.bin` / `T8V70EN_DEF.ROM`）**。`T8V70EN*` 保留原厂纯英文界面与字库，同时 100% 保留 `A134C001` v5.1、`PpmInitialize` 3 点补丁、`A134S3Pei`、原厂原生 `PciBus` ReBAR、隐藏菜单解锁、4 重默认同步与 `SnowMod-T8V70-v5.1` 品牌印记。
+A：本套件已直接内置纯英文界面伴随版：甜点版选 **`[3]`（`T8V70EN_8M.bin` / `T8V70EN.ROM`）**，原厂默认版选 **`[4]`（`T8V70EN_DEF_8M.bin` / `T8V70EN_DEF.ROM`）**。`T8V70EN*` 保留原厂纯英文界面与字库，同时 100% 保留 `A134C001` v5.5、`PpmInitialize` 3 点补丁、`A134S3Pei`、原厂原生 `PciBus` ReBAR、隐藏菜单解锁、4 重默认同步与 `SnowMod-T8V70-v5.5` 品牌印记。
 
 **Q：进系统后 GPU-Z 显示 `Resizable BAR` 仍是 `Disabled` 怎么排查？**  
 A：请依次检查：
@@ -112,12 +112,12 @@ A：
 1. **原厂基底与 `SnowMod-X99BIOS` 品牌印记（IFD / ME / SMBIOS）**
    * 完整保留原厂前 8MB IFD 与 `ME 9.1.40.1000` 家族（非 C612 8 系芯片组，`PCHSTRP0=0x0020D483`）、原厂 SMBIOS/DMI 硬件标识与 Super I/O `NCT6796D` 支持；
    * `AMITSE.efi` 顶底栏与开机提示更新为 `SnowMod-X99BIOS`（`T8V70-v5.1`）；
-   * 注入 `SnowModBrandDxe`（GUID `5A90D301-99B1-4C53-A100-536E6F774D6F`），品牌标签 `SnowMod-T8V70-v5.1`，在 `ReadyToBoot` 更新 SMBIOS Type 0/1/2 显示版本与 Type 11 OEM 串，**完整保留原厂 Type 2 主板厂商与型号**。
+   * 注入 `SnowModBrandDxe`（GUID `5A90D301-99B1-4C53-A100-536E6F774D6F`），品牌标签 `SnowMod-T8V70-v5.5`，在 `ReadyToBoot` 更新 SMBIOS Type 0/1/2 显示版本与 Type 11 OEM 串，**完整保留原厂 Type 2 主板厂商与型号**。
 2. **中英对照与批注菜单 + `SimSun 16px` 点阵字库 + 纯英文伴随版**
    * `T8V70ZH*`：汉化 `AMITSE`、`Setup` 与 `Platform` 三大模块，右栏帮助首行保留 `[Original English Name]` 对照并补充 `[本固件]` 实效说明与防乱码警示；嵌入 **`912` 字形** `SimSun 16px` 1bpp `SimpleFont` 点阵字库，验证结果：`missing_glyphs=0`、无空白点阵、术语黑名单命中 `0`；
    * `T8V70EN*`：在汉化前从同一份魔改结构镜像导出，保留原厂纯英文界面与原生字库，同样包含下述全部驱动/ReBAR/菜单解锁/默认同步/品牌改动（无中文点阵字库）。
-3. **单路 v5.1 驱动栈（`A134C001` v5.1 + `PpmInitialize` 补丁 + `A134S3Pei`）**
-   * 内置 `A134C001` v5.1（GUID `A134C001-0001-4C34-9A00-000000000001`，`11,866 B`，适配本板 `IntelSetup = 0x17A4`，诊断变量 `HnT8v70A134Dig`，`0x13` 小端 `DXE_DEPEX`），支持全动态睿频解锁、Auto 熔丝 TDP + PCU CSR 同步与 IA / CLR / SA 三路 `[-]` 独立负压（`5–110 mV`）；本板为单路，**无 `*MpAll` 双路同步驱动**；
+3. **单路 v5.1 驱动栈（`A134C001` v5.5 + `PpmInitialize` 补丁 + `A134S3Pei`）**
+   * 内置 `A134C001` v5.5（GUID `A134C001-0001-4C34-9A00-000000000001`，`11,866 B`，适配本板 `IntelSetup = 0x17A4`，诊断变量 `HnT8v70A134Dig`，`0x13` 小端 `DXE_DEPEX`），支持全动态睿频解锁、Auto 熔丝 TDP + PCU CSR 同步与 IA / CLR / SA 三路 `[-]` 独立负压（`5–110 mV`）；本板为单路，**无 `*MpAll` 双路同步驱动**；
    * 对 `PpmInitialize`（`sigB`）应用 3 点防覆写补丁并更新 PE `CheckSum`；
    * 注入 32 位 XIP PEI 驱动 `A134S3Pei`（写入 `@0x6AFBC0`，`base=0xFFEAFC18`），实现 S3 唤醒全状态恢复；
    * 插 E5 v4 时自动跳过倍频解锁并保留调压。
@@ -162,14 +162,14 @@ Huananzhi-X99-T8-V7.0/
 
 | 文件 | 大小 (Bytes) | 说明 | MD5 | SHA-256 |
 |---|---:|---|---|---|
-| **`T8V70ZH_8M.bin`** | `8,388,608` | `[1]` 魔改 8MB 纯 BIOS 区（中英双语甜点版，Windows `-bios` 首选） | `E4DED3AE977AEE3BD2017754703D9405` | `12C82BBDEBC7FFCF9DBD202F4189FB85B080FE3DF826C5A5398656235D0200AC` |
-| **`T8V70ZH_DEF_8M.bin`** | `8,388,608` | `[2]` 原版默认版 8MB 纯 BIOS 区（中英双语，保持原厂默认设置，老显卡/无 GOP 兼容） | `C95E24CE297BD28EAB2CA368297768C1` | `F8A7E506E4CC8332F440D25146C0E4DB1485D0BCC493CEE001E102A79F86CA9D` |
-| **`T8V70ZH.ROM`** | `16,777,216` | `[1]` 魔改 16MB 完整镜像（前 8MB IFD/ME 与原厂逐字节一致，中英双语甜点版） | `50C9E42920696F49C3F294156827A5D4` | `1EA219910969BA78436B05CD0BF8C9182B9BE5D0ABE4593DCC954F0CE90B3A83` |
-| **`T8V70ZH_DEF.ROM`** | `16,777,216` | `[2]` 原版默认版 16MB 完整镜像（中英双语，保持原厂默认设置） | `A519A49832AE54A7840B0E55879CFAC4` | `F75B7E4A117409F7E31670648D64040245853D8546FF37976C44A5A94E5B3936` |
-| **`T8V70EN_8M.bin`** | `8,388,608` | `[3]` 魔改 8MB 纯 BIOS 区（纯英文甜点版，保留原厂英文界面与字库） | `0CFE89E27F82E3EFA12F5A69981E2B6F` | `FB764284E6FCFEE6994999E99A9719B9C3C699A37286D5F82CE699D321E45D22` |
-| **`T8V70EN_DEF_8M.bin`** | `8,388,608` | `[4]` 原版默认版 8MB 纯 BIOS 区（纯英文，保持原厂默认设置，老显卡/无 GOP 兼容） | `22A556075B21CAF43B0EB79045884C8C` | `F9C8683203E7A4B5B5FD474216BB41577A3B5F488FE315A9E467E0A0E358929E` |
-| **`T8V70EN.ROM`** | `16,777,216` | `[3]` 魔改 16MB 完整镜像（前 8MB 原厂 IFD/ME，纯英文甜点版） | `2E54143082F609AB258F50AA69EF1520` | `7A0179A809F0B9C7AA8FB15FC277D1B5D0FBC0DDE90AB1E70EAE0481548B2836` |
-| **`T8V70EN_DEF.ROM`** | `16,777,216` | `[4]` 原版默认版 16MB 完整镜像（纯英文，保持原厂默认设置） | `D9D48EAF552F64CD64EC3E6DE7A15467` | `8A8CA00CD0D59DDFE511A502DD03E0F09CC317098B0BB8BE1B2D19EBFE0EF867` |
+| **`T8V70ZH_8M.bin`** | `8,388,608` | `[1]` 魔改 8MB 纯 BIOS 区（中英双语甜点版，Windows `-bios` 首选） | `630B9295B58A66B0389D5DDBBC40B2DA` | `875218A980C195DE4E9C83D488227B46B5135C2BE5A744312461B848FD9E6C97` |
+| **`T8V70ZH_DEF_8M.bin`** | `8,388,608` | `[2]` 原版默认版 8MB 纯 BIOS 区（中英双语，保持原厂默认设置，老显卡/无 GOP 兼容） | `96B85AE9E704309EE32766F417FF8A14` | `F0C03DFEF925236F6573889546F5C954F0E3E14D667E625D21E18AB683079444` |
+| **`T8V70ZH.ROM`** | `16,777,216` | `[1]` 魔改 16MB 完整镜像（前 8MB IFD/ME 与原厂逐字节一致，中英双语甜点版） | `F9D72F8489F57E95D57D1D15D9BDBB68` | `5439453D758AEEE35EAEDE8A39DEEF582F4BE7540C1ADF5731628BBB407F5D63` |
+| **`T8V70ZH_DEF.ROM`** | `16,777,216` | `[2]` 原版默认版 16MB 完整镜像（中英双语，保持原厂默认设置） | `0963C31D416E22BA135F51FF63E09EA6` | `9BC7C3E983477934E91E795F325BA5F9605ACD2788D1DF313B686F5BEE7D52DD` |
+| **`T8V70EN_8M.bin`** | `8,388,608` | `[3]` 魔改 8MB 纯 BIOS 区（纯英文甜点版，保留原厂英文界面与字库） | `417F1984E93EFFFF6483DD77EB49A02E` | `34C4BCD27B360925C12105BBF1CFDE590870A74FEB661DFAE1884E5D7B04DFA0` |
+| **`T8V70EN_DEF_8M.bin`** | `8,388,608` | `[4]` 原版默认版 8MB 纯 BIOS 区（纯英文，保持原厂默认设置，老显卡/无 GOP 兼容） | `E46F458E7488CDDF512966DB3FCE7BA8` | `48C798ECF26662D0927BFB6F500FE443C8B19E92EC255C24A5718E2FEF2DA836` |
+| **`T8V70EN.ROM`** | `16,777,216` | `[3]` 魔改 16MB 完整镜像（前 8MB 原厂 IFD/ME，纯英文甜点版） | `81AC4145FAD2D519B0A5C31F16052174` | `DF73E7C3A826B3DDD84FC6107996493CD3ED867FA9B056CE9A38A973AEFC82A4` |
+| **`T8V70EN_DEF.ROM`** | `16,777,216` | `[4]` 原版默认版 16MB 完整镜像（纯英文，保持原厂默认设置） | `9D79AE083489B907C6EF2DD44DE82EB3` | `5EC08F6A3A642ACB852B4DA0D07B015B252561542D351EF82CEC3A08970E0139` |
 | [`bak/T8V70stock.rom`](bak/T8V70stock.rom) | `16,777,216` | 原厂 16MB 底包（`$FID = HN368206`，`2026-09-11`） | `CFB932D4A8A22BA523F7131CDEEEBBE9` | `2237282BAE93DE80408223B8E5D7F100488F242F22B47C9F2FF7C57380E4CE84` |
 
 </details>

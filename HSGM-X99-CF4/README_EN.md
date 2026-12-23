@@ -1,4 +1,4 @@
-# HSGM X99-CF4 — SnowMod-X99BIOS v5.4
+# HSGM X99-CF4 — SnowMod-X99BIOS v5.5
 
 > ⚠️ **Not yet hardware-tested** | Adapted from user-supplied 16 MB backup `火神革命CF4备份.rom` (`$FID = G3X99907`, `10/12/2020`). **All 273+195 dirty runtime NVAR entries from the player backup were completely wiped** and rebuilt from clean factory `9221315B` `StdDefaults` (`FV[1]` erased to `0xFF`).
 
@@ -16,7 +16,7 @@
 
 - **Clean NVRAM Wipe**: Rebuilt `FV[0]` solely from clean factory `9221315B` `StdDefaults` and erased `FV[1]` to `0xFF`, eliminating all 273+195 personal boot entries and custom settings from the player dump.
 - **Ported Native Resizable BAR (`PciBus`)**: Stock `CF4` `PciBus` (68,800 B) differs from `HSGM-X99-PF4` stock by 1 single byte (`@0xE3A7`: `0x57` vs `0x53`). Ported `PF4` native ReBAR `PciBus` (69,440 B), patched `GetVariable("Setup")` buffer size `@0xE5D4` to `0x57`, and verified via disassembly that `Above 4G` and `ReBAR` both bind to `Setup[0x1E]` (enabled by default in Sweet-Spot edition, no `ReBarState.exe` needed).
-- **Microcode, `A134C001` v5-C & `A134S3Pei`**: Removed `0x000306F2 rev 0x3D` (preserving `0x306F1`/`0x406F0`/`0x406F1 rev 0x0B00002E`, `MPDT`, and `FIT`); injected `A134C001` v5-C (`IntelSetup = 0x17CB`) with 3-site `PpmInitialize` (`sigA`) anti-overwrite patch and 32-bit XIP `A134S3Pei` in `FV[3]`.
+- **Microcode, `A134C001` v5.5 & `A134S3Pei`**: Removed `0x000306F2 rev 0x3D` (preserving `0x306F1`/`0x406F0`/`0x406F1 rev 0x0B00002E`, `MPDT`, and `FIT`); injected `A134C001` v5.5 (`IntelSetup = 0x17CB`) with 3-site `PpmInitialize` (`sigA`) anti-overwrite patch and 32-bit XIP `A134S3Pei` in `FV[3]`.
 - **Hidden Menus & `Form 0x0081` + `$SPF` Sync**: Unlocked `0x03F0`, `0x007D`, `0x007E`, `0x0381`; inserted `EFI_IFR_REF` (`QID=0x2852`) to `Form 0x0081` (*Memory Timings & Voltage Override*) inside `Form 0x0004`, shifting 2,112 `$SPF` pointers and syncing `CONTROL_INFO` / `PageParentID`.
 - **Factory `UncoreInitPeim` Command Timing `3N` Lock Fix (2026-12-22, Plan B)**: Stock `UncoreInitPeim` (`0x8E261`) hardcoded `mov byte ptr [esi+0x3d5], 3`, ignoring BIOS Command Timing settings. Patched via a `.text` trampoline at `0x926C0` to read `IntelSetup+0x1245`: **`Auto (0)` (or invalid `>3`) safely falls back to `3N` for compatibility, while manual `1N / 2N / 3N` genuinely takes effect**.
 - **4-Store Defaults, `_DEF` Edition, Branding & Localization**: Sweet-Spot disables CSM, unifies OpROMs to UEFI, enables Above 4G/ReBAR/S3/C2, sets `Core/CLR/SA` prefix to `[-]` (`0 mV`), and disables C3/C6 & `PCH DMI ASPM`. Includes `CF4ZH_DEF` (stock defaults for non-GOP legacy GPUs), `AMITSE` banners, `SnowModBrandDxe` (`5A90D301`), `SnowModGopLogoDxe` (`5A90D302`), and `SimSun 16px` bilingual Chinese UI (901 glyphs, 0 missing).
@@ -28,10 +28,10 @@
 
 | File | Size | MD5 | SHA-256 |
 | :--- | :--- | :--- | :--- |
-| **`CF4ZH.ROM`** | `16,777,216 B` | `45f72714a8add15cd472e56a83808d3a` | `e380a0505379bf8c3c4e749190bf316697d435d6fb4e1bb62a36b0fa85ff81f4` |
-| **`CF4ZH_8M.bin`** | `8,388,608 B` | `11eb95d78fe41a67abec42acca885227` | `fde6ecab8ed964bf4c96638bc85031eb5d46eea544db039b69fb2836101f13e6` |
-| **`CF4ZH_DEF.ROM`** | `16,777,216 B` | `92e4374448a3d742bbf7429804f69947` | `02cf28ad5464dd495f6655c61fa7e2f4d10a4f6b56a8c5796c68ff4025498a74` |
-| **`CF4ZH_DEF_8M.bin`** | `8,388,608 B` | `40ad80fbbbc786b7bb1ee40dfdd0c7fd` | `1df133d794cf1da15d8836467b43f42b4481ed9a21bd69ece6986401d31c7e5f` |
+| **`CF4ZH.ROM`** | `16,777,216 B` | `3ad2114fd9e5c0115b73543da35582e4` | `1d3c15404d46386e1d46a4eefe7fc3c42bb807bb139a6e9c4345881d60247763` |
+| **`CF4ZH_8M.bin`** | `8,388,608 B` | `0120220d2ed2db01852054084f98c444` | `142b5e5dd7c9417751f6f16692fcf52bcaf019580dc51b25e687b2283b7dc0bf` |
+| **`CF4ZH_DEF.ROM`** | `16,777,216 B` | `a27995d8e91dc2c36180571b67d4983d` | `de736b6fff95ee1f02b7fd519006251cdff3f7609ce255198cdca8511107a238` |
+| **`CF4ZH_DEF_8M.bin`** | `8,388,608 B` | `a21f73ca79dd9dba69a4e82b5ea3b5d5` | `8448d4cccf658530d5829f3ec7b5feaa90e0ae4493e8893cf61379057dbcc9cb` |
 | [`bak/HSGM_CF4_stock.rom`](bak/HSGM_CF4_stock.rom) | `16,777,216 B` | `cb601aca69132866bf3b073594877a8b` | `ee4ee05ec822b4029aafcfdfc660bba7e6f37f153bae81a10d30a3da641abe00` |
 
 ## 4. Flashing Instructions

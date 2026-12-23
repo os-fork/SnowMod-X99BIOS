@@ -12,7 +12,7 @@ Deeply customized from the already-localized **X99-XD3** BIOS base [`bak/X9XD300
 - **Player-Focused Chinese–English Reference & Annotation UI**: Concise professional Chinese in the left pane; the right pane pins `[Original English Name]` on the top line, with practical `[本固件]` ("This Firmware") notes on key items. Preserves the base Chinese UI and built-in 16px bitmap font with 0 missing glyphs across the firmware.
 - **E5 v3 All-Core Turbo Unlock + PowerCut Power-Limit Spoofing + Independent IA/CLR Undervolting**: Built-in `A134C001` full-dynamic engine with triple-gated `PowerCut` power-limit unlock (more stable under 18-core FPU full load), allowing independent Core (IA) and Ring/Cache (CLR) negative voltage offsets (`20–110 mV`); automatically skips multiplier unlock and PowerCut on E5 v4 CPUs while keeping dynamic voltage tuning.
 - **Official Native Resizable BAR**: Base `PciBus` already supports ReBAR natively; the firmware enables `Above 4G` and `Resizable BAR` while disabling `CSM` by default. No `ReBarState.exe` needed, and it survives CMOS clears.
-- **Out-of-the-Box Stability Tuning**: Master OC switch enabled and voltage offsets set to `0 mV` by default for zero-risk startup; Package C-State restored to factory-matching `C0/C1` with `C3/C6` disabled to prevent low-load droop freezes; hidden OC and memory menus unlocked. Includes a Stock-Defaults edition image for legacy GPUs without GOP.
+- **Out-of-the-Box Stability Tuning**: Master OC switch enabled and sweet-spot defaults `Core -30 mV` / `CLR -20 mV` / `SA 0 mV` (`*_DEF` keeps `0 mV`) for mild sweet-spot defaults (`Core -30 mV` / `CLR -20 mV` / `SA 0 mV`, `Tau=56s`, `1.2x/1.4x TDP`; `*_DEF` stays stock `0 mV`); Package C-State restored to factory-matching `C0/C1` with `C3/C6` disabled to prevent low-load droop freezes; hidden OC and memory menus unlocked. Includes a Stock-Defaults edition image for legacy GPUs without GOP.
 - **Win10/11 Microcode Safe Bypass**: Bundled with `WIN10_11_MCUPDATE_TOGGLE.bat`, using a Microsoft WHQL-signed placeholder replacement to avoid Automatic Repair boot loops caused by deleting system files directly.
 
 ---
@@ -55,7 +55,7 @@ Deeply customized from the already-localized **X99-XD3** BIOS base [`bak/X9XD300
 > **When adjusting voltages, `偏移符号` (`Offset Prefix`) MUST be set to `[-]`!** This firmware only applies negative offsets; selecting `[+]` is ignored (no overvoltage is applied).
 
 > [!CAUTION]
-> **⚡ v5.1 VRM & Power Delivery Safety Warning (Mandatory Read)**: `v5.1` keeps `PL1 / PL2` at **`Auto`** by default (**CPU factory fused TDP** `1.0x / 1.2x`) with **`PL1 Time Window (Tau)` defaulting to `1 s`**. **If you want higher clocks during single FPU / AVX2 stress tests, you must manually raise both the power limits (PL1 / PL2 wattage) and the duration window (`PL1 Tau`, e.g., `56 s`) in BIOS**, which significantly raises clocks, power draw, and heat. **On X99 motherboards with weak VRM cooling, no direct airflow, or aging MOSFETs, NEVER blindly extend PL1 Tau or disable SVID for prolonged stress tests — doing so risks burning out the VRM!** Air-cooled or older/budget boards should keep the default `1 s` window and `SVID = Enabled` (or manually cap PL1/PL2 lower).
+> **⚡ v5.5 VRM & Power Delivery Safety Warning (Mandatory Read)**: `v5.5` **sweet-spot builds** default to `PL1 Ovrd = Enabled`, `PL1 / PL2 = Auto` (**`1.2x / 1.4x`** factory fused TDP), `PL1 Time Window (Tau) = 56 s`, `Core -30 mV` / `CLR -20 mV` / `SA 0 mV`, and `C0/C1`; **`*_DEF` companion builds stay at stock conservative defaults** (`0 mV`, `1.0x / 1.2x TDP`, `Tau = 1 s`). **On X99 motherboards with weak VRM cooling, no direct airflow, or aging MOSFETs, lower `PL1 Tau` to `1 s` / disable `PL1 Ovrd` (or flash `_DEF`), and NEVER blindly raise wattage or disable SVID for prolonged stress tests!**
 
 ### Step 3: Optional Optional Win10/11 Microcode Toggle (E5 v3 Turbo Unlock Only)
 
@@ -151,10 +151,10 @@ Angxun-X99-XD3/
 
 | File | Size (Bytes) | MD5 | SHA-256 |
 |---|---:|---|---|
-| **`XD3ZH_8M.bin`** | 8,388,608 | `b9a6f7b2d218b84219ff5a79f39c5c73` | `eb28ed8f460e1778543eb7a5edb66145270e5a22090ffcf17f5d7732bfc4c82b` |
-| **`XD3ZH_DEF_8M.bin`** | 8,388,608 | `216e54e8020aa2b1c3465984682ca6fe` | `ef6fe07ba9ae05d629f25cb1527944050cd357ac4d816ecfcea91780fc91efac` |
-| **`XD3ZH.ROM`** | 16,777,216 | `63d9ecd7acbabbb42973f410f3f25052` | `436612e18b5e93b6ef69a5d652e52a12ee0342e6bfa9a83c6d2a9473c6b6f94b` |
-| **`XD3ZH_DEF.ROM`** | 16,777,216 | `7ef72013eba398c17bd7e0aed0123c42` | `d26d83b6fe6e488304e3d442b2b6cd6bd4aacc2e1da73f5b5c41e9ae4d2fd0d1` |
+| **`XD3ZH_8M.bin`** | 8,388,608 | `58d286815bcddee122325ef77a7c3959` | `27619dfbc84aaa193017568e4a2ae24671cbefed98e7d3210e7af0a62cd9b3bc` |
+| **`XD3ZH_DEF_8M.bin`** | 8,388,608 | `1c4b42def5c96eebee73a6d3199d1bdb` | `f162f3349b251bbf4d8a003690849b0fd3ac7b215bb184de1d1675c43521fadd` |
+| **`XD3ZH.ROM`** | 16,777,216 | `752b285380a5b2838437a18f8fcf02db` | `c960f20737ee6d2d3b3cd3955cec02c088e14d225441c907d5052a0562c7f4aa` |
+| **`XD3ZH_DEF.ROM`** | 16,777,216 | `9f3773f97ea1e3d71f6e095696d1053c` | `7509fd6cfcdc8ff0a55c4614b346862925a4e2122f3bb846e98381193eef5ed9` |
 | [`bak/X9XD3003_ZH_16M.bin`](bak/X9XD3003_ZH_16M.bin) | 16,777,216 | `3eae0638019b24f40311fcc36a4629c3` | `db1ed70886abff3ef781e964ddb2d4af69406cedefc78393a744fccbfbf3a0d5` |
 
 </details>

@@ -12,7 +12,7 @@ Deeply customized from Angxun's official **X99-DD31 V1.1** "High-Benchmark Cross
 - **Player-Focused Chinese–English Reference & Annotation UI**: Concise professional Chinese in the left pane; the right pane pins `[Original English Name]` on the top line, with practical `[本固件]` ("This Firmware") notes on key items. Embeds the same-lineage `SimSun 16px` bitmap font with 0 missing glyphs across the firmware.
 - **Dual-Socket Full-Dynamic E5 v3 Turbo Unlock + Independent IA/CLR Undervolting**: Built-in `A134C001` main engine and `Dd31MpAll` dual-socket companion driver automatically sync core turbo, power limits, and independent IA/CLR negative voltage offsets (`20–110 mV`) across both CPUs when two CPUs are installed; automatically skips remote sync on single-CPU setups, and retains undervolting while skipping multiplier unlock on E5 v4 CPUs.
 - **Official Native Resizable BAR**: Stock `PciBus` already supports ReBAR natively; the firmware enables `Above 4G` and `Resizable BAR` while disabling `CSM` by default. No `ReBarState.exe` needed, and it survives CMOS clears.
-- **Out-of-the-Box Stability Tuning**: Master OC switch enabled and voltage offsets set to `0 mV` by default for zero-risk startup; Package C-State limited to `C2` with `C3/C6` disabled to prevent low-load droop freezes; hidden OC and memory menus unlocked. Includes a Stock-Defaults edition image for legacy GPUs without GOP.
+- **Out-of-the-Box Stability Tuning**: Master OC switch enabled and sweet-spot defaults `Core -30 mV` / `CLR -20 mV` / `SA 0 mV` (`*_DEF` keeps `0 mV`) for mild sweet-spot defaults (`Core -30 mV` / `CLR -20 mV` / `SA 0 mV`, `Tau=56s`, `1.2x/1.4x TDP`; `*_DEF` stays stock `0 mV`); Package C-State limited to `C2` with `C3/C6` disabled to prevent low-load droop freezes; hidden OC and memory menus unlocked. Includes a Stock-Defaults edition image for legacy GPUs without GOP.
 - **Win10/11 Microcode Safe Bypass**: Bundled with `WIN10_11_MCUPDATE_TOGGLE.bat`, using a Microsoft WHQL-signed placeholder replacement to avoid Automatic Repair boot loops caused by deleting system files directly.
 
 ---
@@ -49,13 +49,13 @@ Deeply customized from Angxun's official **X99-DD31 V1.1** "High-Benchmark Cross
 | `处理器核心 (Core) → 核心电压偏移 / 偏移符号` (`Core Voltage Offset / Offset Prefix`) | `50` ~ `65` / **`[-]`** | Start stress testing from `-50 mV` (`20–110 mV` range, `5 mV` steps) |
 | `环形总线 (CLR/Ring) → 环形总线最大倍频` (`CLR Max OC Ratio`) | `28` or `29` (default `0` = auto ceiling) | Stepping down 1–2 bins significantly improves cache and IMC stability under heavy loads |
 | `环形总线 (CLR/Ring) → 环形总线电压偏移 / 偏移符号` (`CLR Voltage Offset / Offset Prefix`) | `35` ~ `45` / **`[-]`** | Avoid undervolting cache too deeply to prevent WHEA errors (`20–110 mV` range, `5 mV` steps) |
-| `CPU C 状态控制 → 封装 C 状态限制 / CPU C3 / C6 报告` (`Package C State limit / C3 / C6 report`) | `C2 状态` / `禁用` / `禁用` (`C2 state` / `Disable` / `Disable`, default) | Prevents voltage-droop freezes during rapid light/heavy load transitions under heavy undervolting |
+| `CPU C 状态控制 → 封装 C 状态限制 / CPU C3 / C6 报告` (`Package C State limit / C3 / C6 report`) | `C0/C1 状态` / `禁用` / `禁用` (`C0/C1 state` / `Disable` / `Disable`, default) | Prevents voltage-droop freezes during rapid light/heavy load transitions under heavy undervolting |
 
 > [!WARNING]
 > **When adjusting voltages, `偏移符号` (`Offset Prefix`) MUST be set to `[-]`!** This firmware only applies negative offsets; selecting `[+]` is ignored (no overvoltage is applied).
 
 > [!CAUTION]
-> **⚡ v5.1 VRM & Power Delivery Safety Warning (Mandatory Read)**: `v5.1` keeps `PL1 / PL2` at **`Auto`** by default (**CPU factory fused TDP** `1.0x / 1.2x`) with **`PL1 Time Window (Tau)` defaulting to `1 s`**. **If you want higher clocks during single FPU / AVX2 stress tests, you must manually raise both the power limits (PL1 / PL2 wattage) and the duration window (`PL1 Tau`, e.g., `56 s`) in BIOS**, which significantly raises clocks, power draw, and heat. **On X99 motherboards with weak VRM cooling, no direct airflow, or aging MOSFETs, NEVER blindly extend PL1 Tau or disable SVID for prolonged stress tests — doing so risks burning out the VRM!** Air-cooled or older/budget boards should keep the default `1 s` window and `SVID = Enabled` (or manually cap PL1/PL2 lower).
+> **⚡ v5.5 VRM & Power Delivery Safety Warning (Mandatory Read)**: `v5.5` **sweet-spot builds** default to `PL1 Ovrd = Enabled`, `PL1 / PL2 = Auto` (**`1.2x / 1.4x`** factory fused TDP), `PL1 Time Window (Tau) = 56 s`, `Core -30 mV` / `CLR -20 mV` / `SA 0 mV`, and `C0/C1`; **`*_DEF` companion builds stay at stock conservative defaults** (`0 mV`, `1.0x / 1.2x TDP`, `Tau = 1 s`). **On X99 motherboards with weak VRM cooling, no direct airflow, or aging MOSFETs, lower `PL1 Tau` to `1 s` / disable `PL1 Ovrd` (or flash `_DEF`), and NEVER blindly raise wattage or disable SVID for prolonged stress tests!**
 
 ### Step 3: Optional Optional Win10/11 Microcode Toggle (E5 v3 Turbo Unlock Only)
 
@@ -113,7 +113,7 @@ Deeply customized from Angxun's official **X99-DD31 V1.1** "High-Benchmark Cross
    - `大于 4G 地址解码` (`Above 4G Decoding`) and `Resizable BAR 支持` (`Re-Size BAR Support`) default to **`启用` (`Enabled`)** and `CSM 兼容支持` (`CSM Support`) defaults to **`禁用` (`Disabled`)**, active out of the box after clearing CMOS without running `ReBarState.exe`.
 7. **4-Store Out-of-the-Box Default Synchronization** (`FV_NVRAM (StdDefaults)`, `9221315B`, `FE612B72 ($SPF)`, and `Setup`/`Platform` IFR):
    - `OverClocking Feature = Enabled` (`0x163F = 1`), `Overclocking Lock = Disable` (`0x13FD = 1`)
-   - `CPU C State = Enable` (`0x0069 = 1`), `Package C State limit = C2 state` (`0x006C = 1`), `CPU C3 report = Disable` (`0x006D = 0`), `CPU C6 report = Disable` (`0x006E = 0`)
+   - `CPU C State = Enable` (`0x0069 = 1`), `Package C State limit = C0/C1` (`0x006C = 0`), `CPU C3 report = Disable` (`0x006D = 0`), `CPU C6 report = Disable` (`0x006E = 0`)
    - `Above 4G Decoding = Enabled` (`0x0048 = 1`), `Re-Size BAR Support = Enabled` (`0x0049 = 1`), `CSM Support = Disabled` (`0x0075 = 0`)
    - `ACPI Sleep State (S3) = Disabled` (`0x002A = 0`)
 8. **Stock-Defaults Edition (`DD31ZH_DEF_8M.bin` / `DD31ZH_DEF.ROM`)**:
@@ -158,10 +158,10 @@ Angxun-X99-DD31-V1.1/
 
 | File | Size (Bytes) | MD5 | SHA-256 |
 |---|---:|---|---|
-| **`DD31ZH_8M.bin`** | 8,388,608 | `b05a4448501d6575f8f0f495f385397b` | `cea5fd4774f4b53d0e775e28a89758f2a43e91f5ffa80d7388fa02a9d016bfe0` |
-| **`DD31ZH_DEF_8M.bin`** | 8,388,608 | `0703673114523e89b635518e050bad3c` | `ba7461da1289f2afb8a766121d07267d943233d4e3513d9a6635ef9d8abf7d3c` |
-| **`DD31ZH.ROM`** | 16,777,216 | `ead9dcdb0d8254f5c84a207cf634cfd3` | `ed870bf21e9c8205eed33bc354aac4ad2d046156c44cc84c4b7f9b880732c3d8` |
-| **`DD31ZH_DEF.ROM`** | 16,777,216 | `9a3d22cd8e49f50c99713b70435b4f30` | `677b8b1c59fc70621377a4dabd4507b0b053bb8cd22ab644770de6a0b4ed7e3f` |
+| **`DD31ZH_8M.bin`** | 8,388,608 | `b7c81cc1da2e7cbcec58542ddfad3ff6` | `0ab5cdfca1f304c7f842c88a10f27c29e868313b0bcb7d7661748a963c8d4367` |
+| **`DD31ZH_DEF_8M.bin`** | 8,388,608 | `454523e9eedf9608e2c4c8e5d15fe2bb` | `5f267362d6974ee99f079c99401ea417d169d1285acbd38155b5bee684c092af` |
+| **`DD31ZH.ROM`** | 16,777,216 | `adf5f5ef94c6e35c5029aa67722acf84` | `bcc8fbfa4252ebd7fc6292b734e80c67cfc04775b1915a6c24b5238c04c5a6ca` |
+| **`DD31ZH_DEF.ROM`** | 16,777,216 | `96c1c89a18dfe070e9c516d41206037f` | `37b4b4b5d6e43bec7d14fef6169a26cb2668f97ffba1aa5a29cf1fa92c49a15f` |
 | [`bak/X9D31005.bin`](bak/X9D31005.bin) | 16,777,216 | `5782d68006bc1cf2a19d79864dd55338` | `f1ce7916baea89fed55af963fe91571c1d1ab38e18a971051067e12c6498fa5b` |
 
 </details>

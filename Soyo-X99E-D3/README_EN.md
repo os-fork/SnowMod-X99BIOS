@@ -8,7 +8,7 @@ Deeply customized from the SOYO SY-X99E-D3 stock 16 MB firmware [`bak/x9p31003-s
 
 ## ✨ What Do You Get After Flashing?
 
-- ⚡ **E5 v3 All-Core Turbo Unlock + 3-Rail Independent Undervolting (v5)**: Built-in `A134C001` v5 turbo engine supporting independent **Core (IA) / Ring-Cache (CLR) / System Agent (SA)** negative offsets (`5–110 mV`) and relaxed power limits; completely preserves E5 v4 microcode so v4 CPUs also boot directly.
+- ⚡ **E5 v3 All-Core Turbo Unlock + 3-Rail Independent Undervolting (v5)**: Built-in `A134C001` v5.5 turbo engine supporting independent **Core (IA) / Ring-Cache (CLR) / System Agent (SA)** negative offsets (`5–110 mV`) and relaxed power limits; completely preserves E5 v4 microcode so v4 CPUs also boot directly.
 - 🌐 **Enthusiast-Focused Chinese–English Reference & Annotation Menus**: Concise professional Chinese in the left pane, `[Original English Name]` pinned at the top of the right-hand help pane, and `[本固件]` practical firmware notes on key items; built-in 907-glyph `SimSun 16px` bitmap font with 0 missing glyphs and 0 terminology blacklist hits across all strings, preserving the stock `SOYO / X99E-D3` model identity and SnowMod branding.
 - 🚀 **Stock Native ReBAR Out of the Box**: Retains the stock native `PciBus` ReBAR engine and enables it by default, taking effect automatically after clearing CMOS—**no need to run `ReBarState.exe`**.
 - 🔓 **Hidden Overclocking Menus Unlocked**: Unlocks hidden restrictions on `超频设置` (`OverClocking Feature`), `页面策略` (`Page Policy`), `内存训练` (`Memory Training`), `XE 倍频限制` (`XE Ratio Limit`), `SOCKET RAPL Config`, and `CPU C State` (stock already exposes memory timings and voltage tuning).
@@ -52,7 +52,7 @@ Deeply customized from the SOYO SY-X99E-D3 stock 16 MB firmware [`bak/x9p31003-s
 > **When adjusting voltage offsets, `偏移符号` (`Offset Prefix`) MUST be `[-]` (negative)!** This firmware presets all three domains' default prefix to `[-]`; do not change it to `[+]`, and always stress-test stability after lowering voltage.
 
 > [!CAUTION]
-> **⚡ v5.1 VRM & Power Delivery Safety Warning (Mandatory Read)**: `v5.1` keeps `PL1 / PL2` at **`Auto`** by default (**CPU factory fused TDP** `1.0x / 1.2x`) with **`PL1 Time Window (Tau)` defaulting to `1 s`**. **If you want higher clocks during single FPU / AVX2 stress tests, you must manually raise both the power limits (PL1 / PL2 wattage) and the duration window (`PL1 Tau`, e.g., `56 s`) in BIOS**, which significantly raises clocks, power draw, and heat. **On X99 motherboards with weak VRM cooling, no direct airflow, or aging MOSFETs, NEVER blindly extend PL1 Tau or disable SVID for prolonged stress tests — doing so risks burning out the VRM!** Air-cooled or older/budget boards should keep the default `1 s` window and `SVID = Enabled` (or manually cap PL1/PL2 lower).
+> **⚡ v5.5 VRM & Power Delivery Safety Warning (Mandatory Read)**: `v5.5` **sweet-spot builds** default to `PL1 Ovrd = Enabled`, `PL1 / PL2 = Auto` (**`1.2x / 1.4x`** factory fused TDP), `PL1 Time Window (Tau) = 56 s`, `Core -30 mV` / `CLR -20 mV` / `SA 0 mV`, and `C0/C1`; **`*_DEF` companion builds stay at stock conservative defaults** (`0 mV`, `1.0x / 1.2x TDP`, `Tau = 1 s`). **On X99 motherboards with weak VRM cooling, no direct airflow, or aging MOSFETs, lower `PL1 Tau` to `1 s` / disable `PL1 Ovrd` (or flash `_DEF`), and NEVER blindly raise wattage or disable SVID for prolonged stress tests!**
 
 ### Step 3: Optional Win10/11 Microcode Safe Bypass
 
@@ -89,8 +89,8 @@ Deeply customized from the SOYO **SY-X99E-D3** stock 16 MB firmware [`bak/x9p310
 2. **Chinese–English Reference & Annotation Menus + SimSun 16px Bitmap Font**
    - Concise Chinese in the left pane, `[Original English]` retained on the first line of the right-hand help pane; `Setup` (`674` left-pane / `150` help), `Platform` (`4043` left-pane / `833` help), and `AMITSE` (`161` entries) fully localized;
    - Built from scratch a **907-glyph** (103 half-width + 804 wide glyphs) `SimSun 16px` 1bpp `SimpleFont` bitmap font, verified by `x99_bios_localize.py verify` with **0 missing glyphs, 0 blank bitmaps, 0 terminology blacklist hits, and 100% format specifier match**.
-3. **`A134C001` v5 Full Dynamic Turbo + 3-Rail Undervolting + PCU CSR RAPL Sync + `PpmInitialize` Decoupling**
-   - Injected single-socket `A134C001` v5 driver (`11,264 B` PE, diagnostic variable `SoyoA134Dig`, `DEPEX = 665E3FF6... AND 0067835F...`) targeting this board's `IntelSetup` (total length **`0x17CB`**: `OverClocking Feature = 0x161E`, `Core Max OC Ratio = 0x1640`, `Core Voltage Offset/Prefix = 0x1644/0x1646`, `CLR Max OC Ratio = 0x167B`, `CLR Voltage Offset/Prefix = 0x167F/0x1681`, `CLR Min Ratio = 0x17A7`, `Uncore(SA) Voltage Offset/Prefix = 0x1684/0x1686`, `PL1 = 0x13B5`, `PL2 = 0x13BC`);
+3. **`A134C001` v5.5 Full Dynamic Turbo + 3-Rail Undervolting + PCU CSR RAPL Sync + `PpmInitialize` Decoupling**
+   - Injected single-socket `A134C001` v5.5 driver (`11,264 B` PE, diagnostic variable `SoyoA134Dig`, `DEPEX = 665E3FF6... AND 0067835F...`) targeting this board's `IntelSetup` (total length **`0x17CB`**: `OverClocking Feature = 0x161E`, `Core Max OC Ratio = 0x1640`, `Core Voltage Offset/Prefix = 0x1644/0x1646`, `CLR Max OC Ratio = 0x167B`, `CLR Voltage Offset/Prefix = 0x167F/0x1681`, `CLR Min Ratio = 0x17A7`, `Uncore(SA) Voltage Offset/Prefix = 0x1684/0x1686`, `PL1 = 0x13B5`, `PL2 = 0x13BC`);
    - Supports independent `[-]` undervolting (`5–110 mV`, `5 mV` steps, `+` positive offsets blocked) for IA (`0x80000011`), CLR (`0x80000211`), and SA (probes `0x80000310` before writing `0x80000311`), polling `MSR 0x150[63] RUN_BUSY` before and after writes;
    - `MSR 0x610` uses `IFR user-priority + 205W/230W fallback + 300W/350W clamp` (dynamic `0x606[3:0]` conversion + RMW preserving `Tau/Clamp`, `bit 63` Lock never set, guaranteeing `PL2 >= PL1`), with synchronous RMW writes to PCU CSR **`0x0A0040E8 / 0x0A0040EC`** (`bit 31` Lock never set);
    - Applied the 3-site patch to `PpmInitialize (3FFCAE95)` (`0x1F93`/`0x2FF7`/`0x32BE`), bypassing `MSR 0xCE[29]` overwrites and `ExitPmAuth` locking (chips with `MSR 0xCE[29]==0` such as retail Xeon E5 v3 remain bounded by `pcode` silicon fuse limits, `[pending hardware verification]`).
@@ -128,10 +128,10 @@ Soyo-X99E-D3/
 
 | File | Size (Bytes) | Description | MD5 | SHA-256 |
 |---|---:|---|---|---|
-| **`X99ED3ZH_8M.bin`** | `8,388,608` | Modded 8MB BIOS-only region (`0x800000–0xFFFFFF`, preferred for Windows `-bios`) | `ba75809c7a77a5cc703f8aef743fb58b` | `b35c7d43f0d3116584ad1ebf886236f461758ec98a00c3e33f861162e5ad1ebf` |
-| **`X99ED3ZH_DEF_8M.bin`** | `8,388,608` | Stock-defaults 8MB BIOS-only region (keeps stock defaults, legacy/non-GOP GPU compatible) | `d0ab908f0ff10245ca0deffbe314c3ef` | `6e9f3311380e9d9192a093eb328ef2a64762c0fd01e1cc11d073146be1152d56` |
-| **`X99ED3ZH.ROM`** | `16,777,216` | Modded 16MB full image (first 8MB IFD/ME byte-identical to stock) | `a2c695e3b0d64629507564d1f201d48a` | `4714dfda07b84ba3f8322135babdd6ee910e53c70f0b8d812f4e9e5f51916d19` |
-| **`X99ED3ZH_DEF.ROM`** | `16,777,216` | Stock-defaults 16MB full image (first 8MB stock IFD/ME, keeps stock defaults, legacy GPU compatible) | `9a2ccdad9385150b5f75821f36160ee5` | `33120cd07ad8f1ddb4efab904ef990851b28d700602531206702ae0be55c5912` |
+| **`X99ED3ZH_8M.bin`** | `8,388,608` | Modded 8MB BIOS-only region (`0x800000–0xFFFFFF`, preferred for Windows `-bios`) | `1f4bc7f45d7cce1897c913616a1d1f3e` | `57f8440aa8e3751f7a2bf71277baf05367d395d074d40f234c1d840d823e2159` |
+| **`X99ED3ZH_DEF_8M.bin`** | `8,388,608` | Stock-defaults 8MB BIOS-only region (keeps stock defaults, legacy/non-GOP GPU compatible) | `ec60381e4b281b51f12ae24cc6a2b4dc` | `1a43560017f7274210f760a1797ac29d4f19e00945d42b57d10e789afd9f65ac` |
+| **`X99ED3ZH.ROM`** | `16,777,216` | Modded 16MB full image (first 8MB IFD/ME byte-identical to stock) | `a80fdd936c6c4d38a41171c47177cf66` | `76f019a0a65929886d3ac9a45230d2c994dc8fb707a8a9b3815e6d6f0dbfc86d` |
+| **`X99ED3ZH_DEF.ROM`** | `16,777,216` | Stock-defaults 16MB full image (first 8MB stock IFD/ME, keeps stock defaults, legacy GPU compatible) | `69b08e9109dbbf0fc62c50e3b060c77b` | `8bea1ba227d6afd4611224053b8e30c16cda7672e7ac5fad10004e71676b0fce` |
 | [`bak/x9p31003-soyo.bin`](bak/x9p31003-soyo.bin) | `16,777,216` | Stock 16MB base image (`X9P31003`) | `4a66901b28c128bcf01f101aa4f6b512` | `0c761eecdaf4fa87e0d4ab1466806aed67810b07bc911cc0f922e2d8804a8aac` |
 
 </details>

@@ -12,9 +12,9 @@ Deeply customized from Angxun's latest official **X99-2D3 V1.02** BIOS [`bak/X92
 ## ✨ What Does This Flash Bring?
 
 - **Player-Focused Chinese–English Reference & Annotation UI**: Concise professional Chinese in the left pane; the right pane pins `[Original English Name]` on the top line, with practical `[本固件]` ("This Firmware") notes on key items. Embeds the same-lineage `SimSun 16px` bitmap font, verified with 0 missing glyphs and 0 blank bitmaps.
-- **E5 v3 All-Core Turbo Unlock + IA/CLR/SA 3-Rail Independent Undervolting + Dual-Socket `2D3MpAll` Sync**: Built-in `A134C001` v5.1 full-dynamic engine (paired with the 3-site `PpmInitialize` safety patch to prevent power-limit and multiplier lockups) plus the `2D3MpAll` companion DXE (`425CA10D`, syncing Socket 1 in DXE before `ExitPmAuth`), enabled by default. Configure once in BIOS to sync both sockets. Automatically unlocks max all-core turbo on E5 v3 CPUs with independent Core (IA), Ring/Cache (CLR), and Uncore/System Agent (SA) negative offsets (`5–110 mV`); automatically skips multiplier unlock on E5 v4 CPUs while keeping dynamic voltage tuning.
+- **E5 v3 All-Core Turbo Unlock + IA/CLR/SA 3-Rail Independent Undervolting + Dual-Socket `2D3MpAll` Sync**: Built-in `A134C001` v5.5 full-dynamic engine (paired with the 3-site `PpmInitialize` safety patch to prevent power-limit and multiplier lockups) plus the `2D3MpAll` companion DXE (`425CA10D`, syncing Socket 1 in DXE before `ExitPmAuth`), enabled by default. Configure once in BIOS to sync both sockets. Automatically unlocks max all-core turbo on E5 v3 CPUs with independent Core (IA), Ring/Cache (CLR), and Uncore/System Agent (SA) negative offsets (`5–110 mV`); automatically skips multiplier unlock on E5 v4 CPUs while keeping dynamic voltage tuning.
 - **Official Native Resizable BAR**: Stock `PciBus` already supports ReBAR natively; the firmware enables `Above 4G` and `Resizable BAR` while disabling `CSM` by default. No `ReBarState.exe` needed, and it survives CMOS clears.
-- **Out-of-the-Box Stability Tuning**: Master OC switch enabled and voltage offsets set to `0 mV` by default for zero-risk startup; Package C-State limited to `C2` with `C3/C6` disabled to prevent low-load droop freezes; hidden OC and memory menus unlocked. Includes a Stock-Defaults edition image for legacy GPUs without GOP.
+- **Out-of-the-Box Stability Tuning**: Master OC switch enabled and sweet-spot defaults `Core -30 mV` / `CLR -20 mV` / `SA 0 mV` (`*_DEF` keeps `0 mV`) for mild sweet-spot defaults (`Core -30 mV` / `CLR -20 mV` / `SA 0 mV`, `Tau=56s`, `1.2x/1.4x TDP`; `*_DEF` stays stock `0 mV`); Package C-State limited to `C2` with `C3/C6` disabled to prevent low-load droop freezes; hidden OC and memory menus unlocked. Includes a Stock-Defaults edition image for legacy GPUs without GOP.
 - **Win10/11 Microcode Safe Bypass**: Bundled with `WIN10_11_MCUPDATE_TOGGLE.bat`, using a Microsoft WHQL-signed placeholder replacement to avoid Automatic Repair boot loops caused by deleting system files directly.
 
 ---
@@ -53,13 +53,13 @@ Deeply customized from Angxun's latest official **X99-2D3 V1.02** BIOS [`bak/X92
 | `环形总线 (CLR/Ring) → 环形总线最大倍频` (`CLR Max OC Ratio`) | `28` or `29` (default `0` = auto ceiling) | Stepping down 1–2 bins significantly improves cache and IMC stability under heavy loads |
 | `环形总线 (CLR/Ring) → 环形总线电压偏移 / 偏移符号` (`CLR Voltage Offset / Offset Prefix`) | `35` ~ `45` / **`[-]`** | Avoid undervolting cache too deeply to prevent WHEA errors (`5–110 mV` range, `5 mV` steps) |
 | `非核心/系统代理 (Uncore) → 非核心 (SA) 电压偏移` (`Uncore Voltage Offset`) | `0` ~ `30` / **`[-]`** | Probes `0x80000310` before applying; safely skips if masked on retail stepping (`5–110 mV`) |
-| `CPU C 状态控制 → 封装 C 状态限制 / CPU C3 / C6 报告` (`Package C State limit / C3 / C6 report`) | `C2 状态` / `禁用` / `禁用` (`C2 state` / `Disable` / `Disable`, default) | Prevents voltage-droop freezes during rapid light/heavy load transitions under heavy undervolting |
+| `CPU C 状态控制 → 封装 C 状态限制 / CPU C3 / C6 报告` (`Package C State limit / C3 / C6 report`) | `C0/C1 状态` / `禁用` / `禁用` (`C0/C1 state` / `Disable` / `Disable`, default) | Prevents voltage-droop freezes during rapid light/heavy load transitions under heavy undervolting |
 
 > [!WARNING]
 > **When adjusting voltages, `偏移符号` (`Offset Prefix`) MUST be set to `[-]`!** This firmware only applies negative offsets; selecting `[+]` is ignored (no overvoltage is applied).
 
 > [!CAUTION]
-> **⚡ v5.1 VRM & Power Delivery Safety Warning (Mandatory Read)**: `v5.1` keeps `PL1 / PL2` at **`Auto`** by default (**CPU factory fused TDP** `1.0x / 1.2x`) with **`PL1 Time Window (Tau)` defaulting to `1 s`**. **If you want higher clocks during single FPU / AVX2 stress tests, you must manually raise both the power limits (PL1 / PL2 wattage) and the duration window (`PL1 Tau`, e.g., `56 s`) in BIOS**, which significantly raises clocks, power draw, and heat. **On X99 motherboards with weak VRM cooling, no direct airflow, or aging MOSFETs, NEVER blindly extend PL1 Tau or disable SVID for prolonged stress tests — doing so risks burning out the VRM!** Air-cooled or older/budget boards should keep the default `1 s` window and `SVID = Enabled` (or manually cap PL1/PL2 lower).
+> **⚡ v5.5 VRM & Power Delivery Safety Warning (Mandatory Read)**: `v5.5` **sweet-spot builds** default to `PL1 Ovrd = Enabled`, `PL1 / PL2 = Auto` (**`1.2x / 1.4x`** factory fused TDP), `PL1 Time Window (Tau) = 56 s`, `Core -30 mV` / `CLR -20 mV` / `SA 0 mV`, and `C0/C1`; **`*_DEF` companion builds stay at stock conservative defaults** (`0 mV`, `1.0x / 1.2x TDP`, `Tau = 1 s`). **On X99 motherboards with weak VRM cooling, no direct airflow, or aging MOSFETs, lower `PL1 Tau` to `1 s` / disable `PL1 Ovrd` (or flash `_DEF`), and NEVER blindly raise wattage or disable SVID for prolonged stress tests!**
 
 ### Step 3: Optional Optional Win10/11 Microcode Toggle (E5 v3 Turbo Unlock Only)
 
@@ -99,7 +99,7 @@ Deeply customized from Angxun's latest official **X99-2D3 V1.02** BIOS `X92D3006
 2. **Chinese–English Reference & Annotation Menus + Same-Lineage 16px Bitmap Font**:
    - Fully localized from stock English `AMITSE` (169 entries), `Setup` (975 entries), and `Platform` (5,721 entries); right-pane help pins `[Original English Name]` on line 1 and appends `[本固件]` effective behavior notes on key OC, voltage, C-State, Above 4G, ReBAR, and CSM items;
    - Preserves stock `AMITSE` executable code while embedding the same-lineage `SimSun 16px` 1bpp bitmap font (`103` narrow + `814` wide, `917` glyphs total), verified across all strings in all 3 modules with **0 missing glyphs**.
-3. **`A134C001` v5 Full-Dynamic Menu-Linked Turbo Unlock & IA/CLR/SA 3-Rail Undervolt Engine**:
+3. **`A134C001` v5.5 Full-Dynamic Menu-Linked Turbo Unlock & IA/CLR/SA 3-Rail Undervolt Engine**:
    - Precisely matches the X99-2D3 `IntelSetup` struct (`DataSize = 0x17EC`, `OverClocking Feature = 0x163F`, `PL1/PL2 = 0x13D6/0x13DD`, `Core Max OC Ratio = 0x1661`, `Core Voltage Offset = 0x1665/0x1667`, `CLR Max OC Ratio = 0x169C`, `CLR Voltage Offset = 0x16A0/0x16A2`, `SA Voltage Offset = 0x16A5/0x16A7`, `CLR Min Ratio = 0x17C8`), injected into `FV_MAIN` (GUID `A134C001-0001-4C34-9A00-000000000001`, preserving unmodified stock `PpmInitialize`);
    - **Master Gate**: Bound to `超频功能总开关` (`OverClocking Feature`, `0x163F`, enabled by default); setting it to `禁用` (`Disabled`) bypasses all voltage and turbo modifications;
    - **IA / CLR / SA 3-Rail Independent Undervolt**: Dynamically reads Core, Ring, and SA offset settings and writes `MSR 0x150` Plane 0 / Plane 2 / Plane 3 independently (Domain 3 probes `0x80000310` before writing `0x80000311`; accepts only `[-]` negative offsets `5–110 mV`, `5 mV` steps, `0 mV` default for zero risk);
@@ -115,7 +115,7 @@ Deeply customized from Angxun's latest official **X99-2D3 V1.02** BIOS `X92D3006
    - `大于 4G 地址解码` (`Above 4G Decoding`) and `Resizable BAR 支持` (`Re-Size BAR Support`) default to **`启用` (`Enabled`)** and `CSM 兼容支持` (`CSM Support`) defaults to **`禁用` (`Disabled`)**, active out of the box after clearing CMOS without running `ReBarState.exe`.
 7. **4-Store Out-of-the-Box Default Synchronization** (`FV_NVRAM (StdDefaults)`, `9221315B`, `FE612B72 ($SPF)`, and `Setup`/`Platform` IFR):
    - `OverClocking Feature = Enabled` (`0x163F = 1`), `Overclocking Lock = Disable` (`0x13FD = 1`)
-   - `CPU C State = Enable` (`0x0069 = 1`), `Package C State limit = C2 state` (`0x006C = 1`), `CPU C3 report = Disable` (`0x006D = 0`), `CPU C6 report = Disable` (`0x006E = 0`)
+   - `CPU C State = Enable` (`0x0069 = 1`), `Package C State limit = C0/C1` (`0x006C = 0`), `CPU C3 report = Disable` (`0x006D = 0`), `CPU C6 report = Disable` (`0x006E = 0`)
    - `Above 4G Decoding = Enabled` (`0x0048 = 1`), `Re-Size BAR Support = Enabled` (`0x0049 = 1`), `CSM Support = Disabled` (`0x0075 = 0`)
    - `ACPI Sleep State (S3) = Disabled` (`0x002A = 0`)
 8. **Stock-Defaults Edition (`2D3ZH_DEF_8M.bin` / `2D3ZH_DEF.ROM`)**:
@@ -146,10 +146,10 @@ Angxun-X99-2D3/
 
 | File | Size (Bytes) | MD5 | SHA-256 |
 |---|---:|---|---|
-| **`2D3ZH_8M.bin`** | 8,388,608 | `a703b3ccbdca460f56523a38729b42e1` | `fe149e6bafb8e491a79fb817714f0ea7cd155ccf845b77056381d7980685bb28` |
-| **`2D3ZH_DEF_8M.bin`** | 8,388,608 | `48a5f2785faa59827fe50441fa434bb6` | `e57c85289119c6100be2de88dea6ac61d8dac59dcccdbfa0b28e72da77c0bd8a` |
-| **`2D3ZH.ROM`** | 16,777,216 | `7835cdd0a243fb3397322aa5b5c75343` | `e3ca9437b228377c456604f0011a10ed26790745598ae557044cf056469bf0e9` |
-| **`2D3ZH_DEF.ROM`** | 16,777,216 | `6bfc1e1b795ebaa0efea390ac14cf18f` | `6b8cea4bc50bfbb1fc686d58e0f4eff537b3b15c0be754dd4435b69c0507ef35` |
+| **`2D3ZH_8M.bin`** | 8,388,608 | `be99ca5e3adc1694cb670d48ff3069ea` | `3f058e6240ceb4d4e7e9cc7a5a41dd0848499def590f4e67c82a2c69c6254591` |
+| **`2D3ZH_DEF_8M.bin`** | 8,388,608 | `cdb2acfe693b884856c60ca0a6a4ff8b` | `9117a6df4b2eb2f72abd6315aff6c99100372934ea90c1a1add59efd9e6167b2` |
+| **`2D3ZH.ROM`** | 16,777,216 | `77a0aeba7d5da2e168ad2a8527b18eaf` | `0a4c1acfc0b552564bd40d531df552bba870c4afb18f41f8c7d334f78f0ba663` |
+| **`2D3ZH_DEF.ROM`** | 16,777,216 | `931e0fa90a357fdea9eecdee7b500ca9` | `591aa7c870ad6f37d852f461769361e9c5fa0aadcd2735fb1b9bb44d246e4fed` |
 | [`bak/X92D3006.bin`](bak/X92D3006.bin) | 16,777,216 | `0671b228dbb6f59eef0e6c5ddfbc4b67` | `064491b0ea9a2d800861f9d04fa54afbb147660ad551958005adb53646d49f7d` |
 
 </details>

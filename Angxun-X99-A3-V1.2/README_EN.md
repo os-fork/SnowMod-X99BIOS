@@ -10,7 +10,7 @@ Deeply customized from the Angxun `X99-A3 V1.2` stock 16 MB base image [`bak/X99
 
 ## ✨ What Does This Flash Bring?
 
-- ⚡ **E5 v3 All-Core Turbo Unlock + 3-Rail Independent Undervolting (v5)**: Built-in `A134C001` v5 turbo engine with the 3-site `PpmInitialize` anti-overwrite patch, supporting independent **Core (IA) / Cache (CLR) / System Agent (SA)** `[-]` negative voltage offsets (`5–110 mV`) and synchronizing IFR PL1/PL2 with PCU CSR power limits; also preserves E5 v4 `0x0406F1 rev 0x0B000038` microcode.
+- ⚡ **E5 v3 All-Core Turbo Unlock + 3-Rail Independent Undervolting (v5)**: Built-in `A134C001` v5.5 turbo engine with the 3-site `PpmInitialize` anti-overwrite patch, supporting independent **Core (IA) / Cache (CLR) / System Agent (SA)** `[-]` negative voltage offsets (`5–110 mV`) and synchronizing IFR PL1/PL2 with PCU CSR power limits; also preserves E5 v4 `0x0406F1 rev 0x0B000038` microcode.
 - 🌐 **Player-Focused Chinese–English Reference & Annotation UI**: Concise professional Chinese in the left pane; the right pane pins `[Original English Name]` on the top line, with practical `[本固件]` ("This Firmware") notes on key items. Built a `920`-glyph `SimSun 16px` bitmap font from scratch with 0 missing glyphs and 0 terminology blacklist hits, customized with SnowMod branding and a `568×151 4bpp` graphic logo.
 - 🚀 **Factory Native ReBAR Out-of-the-Box**: Preserves the factory native `PciBus` ReBAR engine (`Setup[0x47]` / `Setup[0x48]`) enabled by default, taking effect automatically after clearing CMOS — **no need to run `ReBarState.exe`**.
 - 🔓 **Hidden Overclocking & Memory Menus Unlocked (Including Anti-Grayout)**: Unlocks the outer `SuppressIf` and inner `GrayOutIf (0x13D5==1)` gating on `超频设置` (`OverClocking Feature`, `0x03F0`), and unlocks `页面策略` (`Page Policy`, `0x007D`), `内存训练` (`Memory Training`, `0x007E`), and `XE 倍频限制` (`XE Ratio Limit`, `0x0381`) (the `0x0081` timing/voltage menu is already open in stock under `Form 0x0004`).
@@ -52,7 +52,7 @@ Deeply customized from the Angxun `X99-A3 V1.2` stock 16 MB base image [`bak/X99
 > **When tuning voltages, `偏移符号` (`Offset Prefix`) MUST be set to `[-]` (negative)!** Entering `[+]` will not take effect.
 
 > [!CAUTION]
-> **⚡ v5.1 VRM & Power Delivery Safety Warning (Mandatory Read)**: `v5.1` keeps `PL1 / PL2` at **`Auto`** by default (**CPU factory fused TDP** `1.0x / 1.2x`) with **`PL1 Time Window (Tau)` defaulting to `1 s`**. **If you want higher clocks during single FPU / AVX2 stress tests, you must manually raise both the power limits (PL1 / PL2 wattage) and the duration window (`PL1 Tau`, e.g., `56 s`) in BIOS**, which significantly raises clocks, power draw, and heat. **On X99 motherboards with weak VRM cooling, no direct airflow, or aging MOSFETs, NEVER blindly extend PL1 Tau or disable SVID for prolonged stress tests — doing so risks burning out the VRM!** Air-cooled or older/budget boards should keep the default `1 s` window and `SVID = Enabled` (or manually cap PL1/PL2 lower).
+> **⚡ v5.5 VRM & Power Delivery Safety Warning (Mandatory Read)**: `v5.5` **sweet-spot builds** default to `PL1 Ovrd = Enabled`, `PL1 / PL2 = Auto` (**`1.2x / 1.4x`** factory fused TDP), `PL1 Time Window (Tau) = 56 s`, `Core -30 mV` / `CLR -20 mV` / `SA 0 mV`, and `C0/C1`; **`*_DEF` companion builds stay at stock conservative defaults** (`0 mV`, `1.0x / 1.2x TDP`, `Tau = 1 s`). **On X99 motherboards with weak VRM cooling, no direct airflow, or aging MOSFETs, lower `PL1 Tau` to `1 s` / disable `PL1 Ovrd` (or flash `_DEF`), and NEVER blindly raise wattage or disable SVID for prolonged stress tests!**
 
 ### Step 3: Optional Win10/11 Microcode Safe Bypass
 - Check **CPU-Z / HWiNFO** first to see if all-core turbo is already active: **if it is already active, do NOT run this toggle** (enabling the bypass can add ~`11–12 ns` RAM latency). Only if turbo fails to activate, right-click [`WIN10_11_MCUPDATE_TOGGLE.bat`](WIN10_11_MCUPDATE_TOGGLE.bat) → **Run as administrator**, press **`Y`**, and reboot (run again and press **`R`** anytime to restore losslessly; **NEVER delete `System32\mcupdate_GenuineIntel.dll` manually**, or Win10/11 will enter an automatic repair BSOD loop). E5 v4 or Linux / ESXi users can skip this step.
@@ -67,8 +67,8 @@ Deeply customized from the Angxun `X99-A3 V1.2` stock 16 MB base image [`bak/X99
 1. **Factory Hardware Base & Three-Layer SnowMod Branding**
    - First 8 MB IFD/ME (`0x000000..0x7FFFFF`) is byte-for-byte identical to stock [`bak/X99A3004.bin`](bak/X99A3004.bin); preserves `NCT5532DPeiInit`, `GenericSio`, `SioDxeInit`, onboard NIC/audio drivers, and static SMBIOS (`DAF4BF89`).
    - `AMITSE.efi` (`B1DA0ADF`) top/bottom banners in PE and `.rsrc` updated to `SnowMod-X99BIOS` (PE `CheckSum` recalculated); boot Logo (`7BB28B99`) re-rendered as a factory-matching `568×151 4bpp` pure-black-background grayscale BMP; injected `SnowModBrandDxe` (`5A90D301`, `SnowMod-X99A3V12-V10`) to update SMBIOS Type 0/1/2 Str 3/11 (preserving Type 2 Str 1/2).
-2. **`A134C001` v5 + 3-Site `PpmInitialize` Anti-Overwrite**
-   - Injected `A134C001` v5 (`VariableWrite AND CpuCsrAccess` DEPEX) matching this board's `IntelSetup` layout (total size `0x17CB`: `OverClocking Feature=0x161E`, `Core Max OC=0x1640`, `Core Offset/Prefix=0x1644/0x1646`, `CLR Max OC=0x167B`, `CLR Offset/Prefix=0x167F/0x1681`, `CLR Min=0x17A7`, `SA Offset/Prefix=0x1684/0x1686`, `PL1=0x13B5/0x13B7`, `PL2=0x13BB/0x13BC`).
+2. **`A134C001` v5.5 + 3-Site `PpmInitialize` Anti-Overwrite**
+   - Injected `A134C001` v5.5 (`VariableWrite AND CpuCsrAccess` DEPEX) matching this board's `IntelSetup` layout (total size `0x17CB`: `OverClocking Feature=0x161E`, `Core Max OC=0x1640`, `Core Offset/Prefix=0x1644/0x1646`, `CLR Max OC=0x167B`, `CLR Offset/Prefix=0x167F/0x1681`, `CLR Min=0x17A7`, `SA Offset/Prefix=0x1684/0x1686`, `PL1=0x13B5/0x13B7`, `PL2=0x13BB/0x13BC`).
    - `PpmInitialize` (`3FFCAE95`) precisely locates and patches the 3 sites of `1.0x/1.2x` power-limit overwrites and `ExitPmAuth` `0x0A0040EC[31]` lockup.
 3. **Native ReBAR + IFR Unlocks & 4-Store Defaults**
    - Stock `PciBus` (`3C1DE39F`) already includes native ReBAR (ExtCap `0x15 @ 0xD73E`, reading `Setup[0x47]/[0x48]`) and is left untouched.
@@ -100,10 +100,10 @@ Angxun-X99-A3-V1.2/
 
 | File | Size (Bytes) | Description | MD5 | SHA-256 |
 |---|---:|---|---|---|
-| **`A3V12ZH.ROM`** | `16,777,216` | Sweet-Spot 16MB full image | `67ac006d5a6c3d5348a35ba548032bf5` | `43f0a0e101685ce6af90ae9b052a53f1c28daa56065864d405ff267941fc9798` |
-| **`A3V12ZH_8M.bin`** | `8,388,608` | Sweet-Spot 8MB BIOS Region only | `b1356e145e3346cc930ddbdacd3664d7` | `eabd07acb79918c1a1f01aea0078be6b278879ba9b22f8b9350fbd1e1e202162` |
-| **`A3V12ZH_DEF.ROM`** | `16,777,216` | Stock-Defaults 16MB full image (legacy GPU compatible) | `e5b8df4a2fefb0cd271a9566188ce484` | `bdc7ba8beb403816889be8f00b8a62e3ad76aa9b3a9a85f6cbe03b990896dbbf` |
-| **`A3V12ZH_DEF_8M.bin`** | `8,388,608` | Stock-Defaults 8MB BIOS-only region (legacy GPU compatible) | `14eecf2789fd5dae4a61523ef5ded50f` | `d2178ee7d73168362d8dd56eb1eadee6489c8188a7ba5bf8a51b36bb6f474f76` |
+| **`A3V12ZH.ROM`** | `16,777,216` | Sweet-Spot 16MB full image | `9e5e389d0af8768dc2084005e77dcf60` | `0783b4e46c6afd9940626fa162c8eb3d8d02b5e91a06a5d53ee587f79caa07d4` |
+| **`A3V12ZH_8M.bin`** | `8,388,608` | Sweet-Spot 8MB BIOS Region only | `e505235d7e6677303781ed7649e5403e` | `8bb6d541cd5b13ac380096a47aba2f5b29ad101f7e35f4a30c59f5b890c74ed7` |
+| **`A3V12ZH_DEF.ROM`** | `16,777,216` | Stock-Defaults 16MB full image (legacy GPU compatible) | `26222f52b104187ecd2432b9f812ca19` | `d9737e856d51206fea50ad617799682feb2dd8280a81b32bc5c1e802a5e8c39a` |
+| **`A3V12ZH_DEF_8M.bin`** | `8,388,608` | Stock-Defaults 8MB BIOS-only region (legacy GPU compatible) | `b5c2bcba499e9b4e58ce1d141fd04e05` | `9df3632139b9750e94d05f34ab421374abdbbaa3a80ecb90cc0ce5d5e585656e` |
 | [`bak/X99A3004.bin`](bak/X99A3004.bin) | `16,777,216` | Stock 16MB base dump (`X99A3004`) | `b905e3141015e644b5e69a55966e4e72` | `135693ec1a413adb0b81ef979b67857c40ee8e94eae8e09ff793dcf8541641e0` |
 
 </details>

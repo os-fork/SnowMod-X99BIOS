@@ -9,7 +9,7 @@ Deeply customized from the QQ-group HUANANZHI `X99-TF V1.0` live-extracted dump 
 
 ## ✨ What Do You Get After Flashing?
 
-- ⚡ **E5 v3 All-Core Turbo Unlock + 3-Rail Independent Undervolting + S3 Resume (`v5.1`)**: Built-in `A134C001` v5.1 turbo/voltage engine (diagnostic variable `Sm17CBA134D`) plus the 32-bit XIP `A134S3Pei` S3 resume driver, supporting independent **Core (IA) / Ring-Cache (CLR) / Uncore System Agent (SA)** `[-]` negative offsets (`5–110 mV`), with power-limit and multiplier sync; the Sweet-Spot edition enables S3 resume by default (`Setup[0x0A]=2`), while `_DEF` restores stock defaults.
+- ⚡ **E5 v3 All-Core Turbo Unlock + 3-Rail Independent Undervolting + S3 Resume (`v5.5`)**: Built-in `A134C001` v5.5 turbo/voltage engine (diagnostic variable `Sm17CBA134D`) plus the 32-bit XIP `A134S3Pei` S3 resume driver, supporting independent **Core (IA) / Ring-Cache (CLR) / Uncore System Agent (SA)** `[-]` negative offsets (`5–110 mV`), with power-limit and multiplier sync; the Sweet-Spot edition enables S3 resume by default (`Setup[0x0A]=2`), while `_DEF` restores stock defaults.
 - 🌐 **Enthusiast-Focused Chinese–English Reference & Annotation Menus**: Concise professional Chinese in the left pane, `[Original English Name]` pinned at the top of the right-hand help pane, and `[本固件]` practical firmware notes on key items; builds a **`898`-glyph** (`103` narrow + `795` wide) `SimSun 16px` bitmap font from scratch with 0 missing glyphs and 0 blacklisted terminology hits, plus custom `SnowMod-X99BIOS` header/footer bars and SMBIOS branding.
 - 🚀 **Native ReBAR Out of the Box (No External Tool)**: Ported native ReBAR `PciBus` from `Huananzhi-X99-TF-V3.0` (`Setup=0x53`, bound to `Above 4G Decoding = Setup[0x1E]`); the Sweet-Spot edition enables `Above 4G` and `ReBAR` and disables `CSM` by default — works after clearing CMOS, with **no need to run `ReBarState.exe`**.
 - 🧹 **Base Sanitization & FIT Repair**: Cleanly strips the third-party `XFMod` (`98171327`) to `PAD` and repairs the broken 2021 `FIT[3]` / `FIT[4]` (`0xFFE8ADB0`, `FIT[4]` cleared `0xFF`); unlocks hidden overclocking / Page Policy / Memory Training / XE Ratio Limit menus, adds `Form 0x0081` (Memory Timings & Voltage Override), and synchronizes `$SPF` `IfrInfo` / `CONTROL_INFO` / `PageParentID`.
@@ -43,7 +43,7 @@ Deeply customized from the QQ-group HUANANZHI `X99-TF V1.0` live-extracted dump 
 ### Step 2: Clear CMOS & Tune Undervolting as Needed
 
 1. After rebooting from the flash, **power off and clear CMOS once** (or enter BIOS, press **`F3`** to Load Optimized Defaults, then **`F4`** to Save & Exit).
-2. At default settings, all voltage offsets start safely at **`0 mV`**. Enter **`Intel 平台设置 → 超频设置`** (`IntelRCSetup` → `OverClocking Feature`) and tune as needed:
+2. Sweet-spot builds default to **`Core -30 mV` / `CLR -20 mV` / `SA 0 mV`, `PL1 Tau = 56s`, `1.2x/1.4x TDP`, `C0/C1`** (`*_DEF` keeps `0 mV` stock). Enter **`Intel 平台设置 → 超频设置`** (`IntelRCSetup` → `OverClocking Feature`) and tune as needed:
 
 | Menu Path (`Intel 平台设置 → 超频设置`) | Recommended Starter Value | Plain-English Effect |
 |---|---|---|
@@ -53,13 +53,13 @@ Deeply customized from the QQ-group HUANANZHI `X99-TF V1.0` live-extracted dump 
 | `环形总线 (CLR/Ring) → 环形总线电压偏移 / 偏移符号` (`CLR Voltage Offset` / `Offset Prefix`) | `35` ~ `45` / **`[-]`** | With large RAM capacities, don't push too low to avoid WHEA errors (`5–110 mV`) |
 | `环形总线 (CLR/Ring) → 环形总线最大倍频` (`CLR Max OC Ratio`) | `28` / `29` (default `0` = Auto) | Stepping down 1–2 bins under heavy large-RAM loads improves cache & IMC stability |
 | `非核心/系统代理 (Uncore) → 非核心 (SA) 电压偏移` (`Uncore (SA) Voltage Offset`) | `0` ~ `30` / **`[-]`** | Probes `0x80000310` before applying; safely skipped if fused/disabled on retail stepping (`5–110 mV`) |
-| `CPU C 状态控制 → 封装 C 状态限制 / C3 / C6 报告` (`CPU C State Control → Package C State limit / C3 / C6 report`) | `C2 状态` / `禁用` / `禁用` (`C2` / `Disabled` / `Disabled`, already default) | Prevents voltage-droop freezes during sudden light/heavy load transitions under heavy undervolt |
+| `CPU C 状态控制 → 封装 C 状态限制 / C3 / C6 报告` (`CPU C State Control → Package C State limit / C3 / C6 report`) | `C0/C1 状态` / `禁用` / `禁用` (`C2` / `Disabled` / `Disabled`, already default) | Prevents voltage-droop freezes during sudden light/heavy load transitions under heavy undervolt |
 
 > [!WARNING]
-> **Must-Check Before Tuning Voltage: `偏移符号` (`Offset Prefix`) MUST be set to `[-]` (minus sign, pre-configured by default)!** Never change it to `[+]` (the engine safely ignores positive offsets); the valid `A134C001` v5.1 undervolt range is `5–110 mV` (`5 mV` steps).
+> **Must-Check Before Tuning Voltage: `偏移符号` (`Offset Prefix`) MUST be set to `[-]` (minus sign, pre-configured by default)!** Never change it to `[+]` (the engine safely ignores positive offsets); the valid `A134C001` v5.5 undervolt range is `5–110 mV` (`5 mV` steps).
 
 > [!CAUTION]
-> **⚡ v5.1 VRM & Power Delivery Safety Warning (Mandatory Read)**: `v5.1` keeps `PL1 / PL2` at **`Auto`** by default (**CPU factory fused TDP** `1.0x / 1.2x`) with **`PL1 Time Window (Tau)` defaulting to `1 s`**. **If you want higher clocks during single FPU / AVX2 stress tests, you must manually raise both the power limits (PL1 / PL2 wattage) and the duration window (`PL1 Tau`, e.g., `56 s`) in BIOS**, which significantly raises clocks, power draw, and heat. **On X99 motherboards with weak VRM cooling, no direct airflow, or aging MOSFETs, NEVER blindly extend PL1 Tau or disable SVID for prolonged stress tests — doing so risks burning out the VRM!** Air-cooled or older/budget boards should keep the default `1 s` window and `SVID = Enabled` (or manually cap PL1/PL2 lower).
+> **⚡ v5.5 VRM & Power Delivery Safety Warning (Mandatory Read)**: `v5.5` **sweet-spot builds** default to `PL1 Ovrd = Enabled`, `PL1 / PL2 = Auto` (**`1.2x / 1.4x`** factory fused TDP), `PL1 Time Window (Tau) = 56 s`, `Core -30 mV` / `CLR -20 mV` / `SA 0 mV`, and `C0/C1`; **`*_DEF` companion builds stay at stock conservative defaults** (`0 mV`, `1.0x / 1.2x TDP`, `Tau = 1 s`). **On X99 motherboards with weak VRM cooling, no direct airflow, or aging MOSFETs, lower `PL1 Tau` to `1 s` / disable `PL1 Ovrd` (or flash `_DEF`), and NEVER blindly raise wattage or disable SVID for prolonged stress tests!**
 
 ### Step 3: Optional Win10/11 Microcode Safe Bypass & Verify
 
@@ -97,9 +97,9 @@ Deeply customized from the QQ-group HUANANZHI `X99-TF V1.0` live-extracted dump 
 1. **Dump Sanitization, Broken FIT Repair & Branding**
    * Stock base is the 16MB full image `bak/tfjix30.bin` (`$FID = G3X99016`, `2021-10-01`, `ME 9.1.40.1000`);
    * Cleanly stripped the third-party `XFMod` (`98171327`) into `PAD`; repaired the broken 2021 `FIT[3]` / `FIT[4]` (`0xFFE8ADB0`, `FIT[4]` cleared to `0xFF`);
-   * Updated `AMITSE` top/bottom bars to `SnowMod-X99BIOS` (recalculated PE CheckSum) and injected `SnowModBrandDxe` (`SnowMod-TFV10-v5.1`) for branding and SMBIOS info (product `X99-TF V1.0 (SnowMod-X99BIOS)`, version `V1.0 / SnowMod-v5.1`).
-2. **`A134C001` v5.1 + `A134S3Pei` S3 Resume + `IntelSetup` Adaptation**
-   * Injected `A134C001` v5.1 targeting this board's `IntelSetup` (total length **`0x17CB`**, diagnostic variable `Sm17CBA134D`), supporting all-core turbo unlock and independent IA / CLR / SA `[-]` negative offsets (`5–110 mV`), with PL1/PL2 and PCU CSR power-limit synchronization;
+   * Updated `AMITSE` top/bottom bars to `SnowMod-X99BIOS` (recalculated PE CheckSum) and injected `SnowModBrandDxe` (`SnowMod-TFV10-v5.5`) for branding and SMBIOS info (product `X99-TF V1.0 (SnowMod-X99BIOS)`, version `V1.0 / SnowMod-v5.1`).
+2. **`A134C001` v5.5 + `A134S3Pei` S3 Resume + `IntelSetup` Adaptation**
+   * Injected `A134C001` v5.5 targeting this board's `IntelSetup` (total length **`0x17CB`**, diagnostic variable `Sm17CBA134D`), supporting all-core turbo unlock and independent IA / CLR / SA `[-]` negative offsets (`5–110 mV`), with PL1/PL2 and PCU CSR power-limit synchronization;
    * Injected the 32-bit XIP `A134S3Pei` driver; the Sweet-Spot edition enables S3 resume (`Setup[0x0A]=2`), while `_DEF` restores stock defaults; `has_s3_option=true`.
 3. **Ported Native ReBAR `PciBus` + `Form 0x0081` Unlock & `$SPF` Sync**
    * Ported native ReBAR `PciBus` from `Huananzhi-X99-TF-V3.0` (`Setup=0x53`, bound to `Above 4G Decoding @ Setup[0x1E]`); all 4 default stores enabled `Above 4G` / `ReBAR`, disabled `CSM`, and unified OpROMs to UEFI — no `ReBarState.exe` needed after clearing CMOS;
@@ -134,10 +134,10 @@ Huananzhi-X99-TF-V1.0/
 
 | File | Size (Bytes) | Description | MD5 | SHA-256 |
 |---|---:|---|---|---|
-| **`TFV10ZH_8M.bin`** | `8,388,608` | Sweet-Spot 8MB BIOS-only region (preferred for Windows `-bios`) | `90187e543d17279104826bb323da4c09` | `cb4274df8616cf3c52c9c0318dd9852b58093c97d1f996d85c7cee01cb53893d` |
-| **`TFV10ZH_DEF_8M.bin`** | `8,388,608` | Stock-Defaults 8MB BIOS-only region (stock defaults, legacy/non-GOP GPU compatible) | `be81f6c2979d0ddcf4b5c716275d49e4` | `16207353417af7b74dbf7538a13c0c80f6a24e48dbd5b1e88341583747c0ca78` |
-| **`TFV10ZH.ROM`** | `16,777,216` | Modded 16MB full image (stock IFD/ME + modded BIOS region) | `f250ce25c5afeeca628e47f2c261f8fb` | `336c9cad13a754ea9120d514c42d4956096296d9f2e63b5cfb5a2d9a9d939ffb` |
-| **`TFV10ZH_DEF.ROM`** | `16,777,216` | Stock-Defaults 16MB full image (stock defaults, legacy GPU compatible) | `cdbb580ab388b950d5cdf7c9163a6dbd` | `4aa1c95994f32d28864e05b13d8512d6d2e4f50d7e95264ae00922f870ffe5ce` |
+| **`TFV10ZH_8M.bin`** | `8,388,608` | Sweet-Spot 8MB BIOS-only region (preferred for Windows `-bios`) | `be444264e40d23bc048acc34087d7c78` | `2f3c8d1dd6f3f8a2b34d85d5cbdd662bc47f54c39a11c08d28bc04fe1865362e` |
+| **`TFV10ZH_DEF_8M.bin`** | `8,388,608` | Stock-Defaults 8MB BIOS-only region (stock defaults, legacy/non-GOP GPU compatible) | `c626407349102252f6530680c08c2c27` | `37f7b8c24ba00f799658469b08c3de3f6c18a46dc10540079c507c3b3be94ff2` |
+| **`TFV10ZH.ROM`** | `16,777,216` | Modded 16MB full image (stock IFD/ME + modded BIOS region) | `98a791d6aedb2d397850bc029d35498e` | `e62b62d8a5b1cb1b49572ace5af0cfec370871339ee463781609fbd1ea0f759c` |
+| **`TFV10ZH_DEF.ROM`** | `16,777,216` | Stock-Defaults 16MB full image (stock defaults, legacy GPU compatible) | `41bef2498a7289b08fcf48155764db60` | `26634456dc99fc1b2e62a84ecbc4fc7b90ca3d0f45ff6498178dfcce48bec532` |
 | [`bak/tfjix30.bin`](bak/tfjix30.bin) | `16,777,216` | Stock 16MB base image (`$FID = G3X99016`, `2021-10-01`) | `9ABE039FA76410561C410122F502F2E4` | `BCBD7594CA66F4D18D26A1D2980F238ACAFEDB8E2ED646DCBAA0E5D2297EE7AC` |
 
 </details>

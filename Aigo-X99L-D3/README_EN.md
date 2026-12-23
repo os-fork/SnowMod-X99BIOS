@@ -10,7 +10,7 @@ Deeply customized from the aigo `X99L D3 V1.0` stock 16 MB hardware dump [`bak/A
 
 ## ✨ What Do You Get After Flashing?
 
-- ⚡ **E5 v3 All-Core Turbo Unlock + 3-Rail Independent Undervolting (`v5.1`)**: Built-in `A134C001` v5-C turbo engine with the 3-site `PpmInitialize` anti-overwrite patch (plus `A134S3Pei`), supporting independent **Core (IA) / Ring-Cache (CLR) / System Agent (SA)** `[-]` negative offsets (`5–110 mV`), and syncing IFR PL1/PL2 and PCU CSR power limits; also preserves E5 v4 `0x0406F1` microcode.
+- ⚡ **E5 v3 All-Core Turbo Unlock + 3-Rail Independent Undervolting (`v5.5`)**: Built-in `A134C001` v5.5 turbo engine with the 3-site `PpmInitialize` anti-overwrite patch (plus `A134S3Pei`), supporting independent **Core (IA) / Ring-Cache (CLR) / System Agent (SA)** `[-]` negative offsets (`5–110 mV`), and syncing IFR PL1/PL2 and PCU CSR power limits; also preserves E5 v4 `0x0406F1` microcode.
 - 🌐 **Enthusiast-Focused Chinese–English Reference & Annotation Menus**: Concise professional Chinese in the left pane, `[Original English Name]` pinned at the top of the right-hand help pane, and `[本固件]` practical firmware notes on key items; built-in `887`-glyph `SimSun 16px` bitmap font from scratch with 0 missing glyphs and 0 blacklisted terminology hits, plus custom `SnowMod-X99BIOS` header/footer bars and SMBIOS branding.
 - 🚀 **Native ReBAR Out of the Box**: Transplanted native `PciBus` ReBAR engine from `X99-TF V3.0` with `Setup` buffer size (`0x4F`), both `Above 4G` / `ReBAR` policy reads bound to `Setup[0x17]`, and missing SR-IOV slot zero-guarded; enabled by default with **no need for `ReBarState.exe`**.
 - 🔓 **Hidden Overclocking & Memory Menus Unlocked**: Unlocks `OverClocking Feature` (`0x03F0`), `Page Policy` (`0x007D`), `Memory Training` (`0x007E`), and `XE Ratio Limit` (`0x0381`), and inserts **`Memory Timings & Voltage Override` (`0x0081`)** into `Memory Configuration` (`0x0004`) with full `$SPF` synchronization.
@@ -37,7 +37,7 @@ Deeply customized from the aigo `X99L D3 V1.0` stock 16 MB hardware dump [`bak/A
 
 ### Step 2: Clear CMOS & Beginner Undervolting Guide
 1. After flashing and rebooting, **power off and clear CMOS** (or enter BIOS, press **`F3`** to load optimized defaults + **`F4`** to save and reboot).
-2. Default undervolts start safely at `0 mV`; to undervolt for lower temps, open **`Intel 平台设置 → 超频设置`** (`Intel Platform Setup → OverClocking Feature`):
+2. Sweet-spot builds default to `Core -30 mV` / `CLR -20 mV` / `SA 0 mV`, `PL1 Tau = 56s`, `1.2x/1.4x TDP`, `C0/C1` (`*_DEF` keeps `0 mV`); to undervolt for lower temps, open **`Intel 平台设置 → 超频设置`** (`Intel Platform Setup → OverClocking Feature`):
 
 | Setting (`Intel 平台设置 → 超频设置`) | Recommended Value (Beginner) | Plain-English Description |
 |---|---|---|
@@ -51,7 +51,7 @@ Deeply customized from the aigo `X99L D3 V1.0` stock 16 MB hardware dump [`bak/A
 > **When adjusting voltage offsets, `偏移符号` (`Offset Prefix`) MUST be `[-]` (negative)!** Entering `[+]` will not take effect.
 
 > [!CAUTION]
-> **⚡ v5.1 VRM & Power Delivery Safety Warning (Mandatory Read)**: `v5.1` keeps `PL1 / PL2` at **`Auto`** by default (**CPU factory fused TDP** `1.0x / 1.2x`) with **`PL1 Time Window (Tau)` defaulting to `1 s`**. **If you want higher clocks during single FPU / AVX2 stress tests, you must manually raise both the power limits (PL1 / PL2 wattage) and the duration window (`PL1 Tau`, e.g., `56 s`) in BIOS**, which significantly raises clocks, power draw, and heat. **On X99 motherboards with weak VRM cooling, no direct airflow, or aging MOSFETs, NEVER blindly extend PL1 Tau or disable SVID for prolonged stress tests — doing so risks burning out the VRM!** Air-cooled or older/budget boards should keep the default `1 s` window and `SVID = Enabled` (or manually cap PL1/PL2 lower).
+> **⚡ v5.5 VRM & Power Delivery Safety Warning (Mandatory Read)**: `v5.5` **sweet-spot builds** default to `PL1 Ovrd = Enabled`, `PL1 / PL2 = Auto` (**`1.2x / 1.4x`** factory fused TDP), `PL1 Time Window (Tau) = 56 s`, `Core -30 mV` / `CLR -20 mV` / `SA 0 mV`, and `C0/C1`; **`*_DEF` companion builds stay at stock conservative defaults** (`0 mV`, `1.0x / 1.2x TDP`, `Tau = 1 s`). **On X99 motherboards with weak VRM cooling, no direct airflow, or aging MOSFETs, lower `PL1 Tau` to `1 s` / disable `PL1 Ovrd` (or flash `_DEF`), and NEVER blindly raise wattage or disable SVID for prolonged stress tests!**
 
 ### Step 3: Optional Win10/11 Microcode Safe Bypass
 - Check **CPU-Z / HWiNFO** first to see if all-core turbo is already active: **if it is already active, do NOT run this toggle** (enabling the bypass can add ~`11–12 ns` RAM latency). Only if turbo fails to activate, right-click [`WIN10_11_MCUPDATE_TOGGLE.bat`](WIN10_11_MCUPDATE_TOGGLE.bat) → **Run as administrator**, press **`Y`**, and reboot (run again and press **`R`** anytime to restore losslessly; **NEVER delete `System32\mcupdate_GenuineIntel.dll` manually**, or Win10/11 will enter an automatic repair BSOD loop). E5 v4 or Linux / ESXi users can skip this step.
@@ -65,9 +65,9 @@ Deeply customized from the aigo `X99L D3 V1.0` stock 16 MB hardware dump [`bak/A
 
 1. **Stock Hardware Base & SnowMod Branding**
    - First 8 MB IFD/ME (`0x000000..0x7FFFFF`) is byte-identical to [`bak/AGX99111_stock.rom`](bak/AGX99111_stock.rom); preserves stock `SioDxeInit`, `GenericSio`, boot logo (`7BB28B99`), and static SMBIOS (`DAF4BF89`).
-   - `AMITSE.efi` (`B1DA0ADF`) header/footer updated to `SnowMod-X99BIOS`; injected `SnowModBrandDxe` (`5A90D301`, `SnowMod-X99LD3-v5.1`).
-2. **`A134C001` v5-C + 3-Site `PpmInitialize` + `A134S3Pei`**
-   - Injected `A134C001` v5-C targeting `IntelSetup` (`0x17CA` layout) with little-endian DEPEX.
+   - `AMITSE.efi` (`B1DA0ADF`) header/footer updated to `SnowMod-X99BIOS`; injected `SnowModBrandDxe` (`5A90D301`, `SnowMod-X99LD3-v5.5`).
+2. **`A134C001` v5.5 + 3-Site `PpmInitialize` + `A134S3Pei`**
+   - Injected `A134C001` v5.5 targeting `IntelSetup` (`0x17CA` layout) with little-endian DEPEX.
    - Patched `PpmInitialize` (`3FFCAE95`, `sigB` 15,008 B) at all 3 sites; injected 32-bit XIP `A134S3Pei` (`ImageBase=0xFFEC8B88`; `Setup[0x0A]` kept at `0`).
 3. **Transplanted Native ReBAR + IFR Unlocks & `$SPF` Sync + Clean NVRAM**
    - Transplanted `TF V3.0` native `PciBus` (`3C1DE39F`), relocated `Setup` buffer size (`0x53 -> 0x4F`), remapped all 32 target `Setup` offsets (zero-guarding the absent `+5` slot), and bound both `Above 4G` and `ReBAR` reads to `Setup[0x17]`.
@@ -99,10 +99,10 @@ Aigo-X99L-D3/
 
 | File | Size (Bytes) | Description | MD5 | SHA-256 |
 |---|---:|---|---|---|
-| **`X99LD3ZH.ROM`** | `16,777,216` | Sweet-Spot 16MB full image | `b7647528ffb92230a1246af644f13cc3` | `c9ec8f1e4cb031cfd455b9e9f4693bf09412ed663840190641f5194f41d6447a` |
-| **`X99LD3ZH_8M.bin`** | `8,388,608` | Sweet-Spot 8MB BIOS-only Region | `941bc6413c4e48db36743f6bd817b805` | `d83fa5b5c49f4a7f8677b7d701581363d35749fd7d49a9ee2ad581a7354e9a77` |
-| **`X99LD3ZH_DEF.ROM`** | `16,777,216` | Stock-defaults 16MB full image (legacy GPU compatible) | `e048de7541084d0358b9af557d65fe6f` | `d3b18219f726744fabba5302e910c606edc20a0115892ad881a5dc552fa44a88` |
-| **`X99LD3ZH_DEF_8M.bin`** | `8,388,608` | Stock-defaults 8MB BIOS-only region (legacy GPU compatible) | `295ccc0daeb5aab35c2f405cc32eee18` | `0755a9b35b90228c401960b33acb61d6a8c3d6c29296e6284bfe719e9f387d15` |
+| **`X99LD3ZH.ROM`** | `16,777,216` | Sweet-Spot 16MB full image | `7452fd08fc86a9409b76265fe9d8837d` | `8826458d87b120047816642368c02cd57d88a954790c0d913dcaefa3fccde3e0` |
+| **`X99LD3ZH_8M.bin`** | `8,388,608` | Sweet-Spot 8MB BIOS-only Region | `897074f15e5cd549c913e0c27e92a8d7` | `2feadaf8d847e377aa9c0e69cd192c8df8b0a6ceb09a3e8f0a892f492ddd75c6` |
+| **`X99LD3ZH_DEF.ROM`** | `16,777,216` | Stock-defaults 16MB full image (legacy GPU compatible) | `e45d595af8ea0a9c7670e57869915a0d` | `39c257d30f097da05e3e2c8457c81f18954a9a362a1142b41de6bb46413d0449` |
+| **`X99LD3ZH_DEF_8M.bin`** | `8,388,608` | Stock-defaults 8MB BIOS-only region (legacy GPU compatible) | `050fcdceeeeb662b94e59e9755bf7470` | `e6d944eaf3307223f1f05d34c7db2f39ba8ba0330e1f91beb827080b7627e228` |
 | [`bak/AGX99111_stock.rom`](bak/AGX99111_stock.rom) | `16,777,216` | Stock 16MB base image (`AGX99111`) | `4ca4f1b07465205d4a3995df8163a455` | `ded865af9a3101edcd41a19272427435ce2e1db9a2a6ff50599f966176b94ba0` |
 
 </details>

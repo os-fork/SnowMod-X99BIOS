@@ -10,7 +10,7 @@
 ## ✨ 刷完能带来什么？
 
 - **专为玩家重构的中英对照与批注菜单**：基于原厂英文 `AMITSE`、`Setup` 与 `Platform` 汉化，右栏帮助置顶 `[Original English Name]` 英文原名对照与 **`[本固件]`** 实效批注；嵌入同源 `SimSun 16px` 点阵字库（`103` 窄 + `810` 宽，共 `913` 字形），**0 缺字**、无空白点阵。
-- **双路全动态 E5 v3 鸡血 + IA/CLR/SA 三路负压 & 功耗墙解耦**：内置 `A134C001` v5.1 主引擎、`F8dpMpAll` 双路同步驱动与 `A134S3Pei` S3 唤醒恢复驱动，支持核心（IA）、环形总线（CLR）与系统代理（SA）三路 `5–110 mV` 独立负压，并解耦 `PpmInitialize` 覆写使 PL1/PL2（默认 `Auto` 按出厂熔丝 TDP 运行，手动上限 `300W/350W`）可按菜单生效；插 E5 v4 自动跳过倍频解锁并保留调压。
+- **双路全动态 E5 v3 鸡血 + IA/CLR/SA 三路负压 & 功耗墙解耦**：内置 `A134C001` v5.5 主引擎、`F8dpMpAll` 双路同步驱动与 `A134S3Pei` S3 唤醒恢复驱动，支持核心（IA）、环形总线（CLR）与系统代理（SA）三路 `5–110 mV` 独立负压，并解耦 `PpmInitialize` 覆写使 PL1/PL2（默认 `Auto` 按出厂熔丝 TDP 运行，手动上限 `300W/350W`）可按菜单生效；插 E5 v4 自动跳过倍频解锁并保留调压。
 - **原厂原生 Resizable BAR 开箱即用（免工具）**：启用官方底包 `PciBus`（`69,312 B`）原生 ReBAR（含 PCIe ExtCap `0x15` 枚举），甜点版默认开启 `Above 4G Decoding`、`Re-Size BAR Support` 与 `UEFI OpROM` 并关闭 `CSM`，无需运行 `ReBarState.exe`。
 - **微码精简 + 隐藏菜单解锁与稳定调优**：仅移除 `17088572` 实微码区内的 `0x306F2`（保留 E5 v4 `0x0406F1` 与 `MPDT`，同步更新 `FIT`）；解锁 `OverClocking Feature`、`Page Policy`、`Memory Training`、`XE Ratio Limit` 与 `Memory Timings & Voltage Override`；甜点版默认开启超频、封装 `C2`、禁用 `C3`/`C6`/`DMI ASPM`/`PCIe RP L1 Substates`/`MemTest` 并默认开启 `S3` 挂起到内存。
 - **Win10/11 微码安全旁路**：配套 `WIN10_11_MCUPDATE_TOGGLE.bat`，采用微软原厂 WHQL 签名文件占位替代，避免直接删文件引发的开机修复循环。
@@ -52,14 +52,14 @@
 | `环形总线 (CLR/Ring) → 环形总线最大倍频` | `28` 或 `29`（默认 `0` = 自动） | 降 1~2 档可改善大内存多通道满载稳定性 |
 | `环形总线 (CLR/Ring) → 环形总线电压偏移 / 偏移符号` | `35` ~ `45` / **`[-]`** | 有效 `5–110 mV`；须选 **`[-]`** |
 | `非核心 (Uncore) → 非核心电压偏移 / 偏移符号` | `0` ~ `30` / **`[-]`** | 零售版 Xeon 若不支持 Domain 3 会自动安全跳过 |
-| `CPU C 状态控制 → 封装 C 状态 / C3 / C6` | `C2 状态` / `禁用` / `禁用` | 降低负压轻重负载切换掉压风险与核间唤醒延迟 |
+| `CPU C 状态控制 → 封装 C 状态 / C3 / C6` | `C0/C1 状态` / `禁用` / `禁用` | 降低负压轻重负载切换掉压风险与核间唤醒延迟 |
 | `功耗限制 → 长时/短时功耗限制` | `0`（Auto）或手动设值 | `0` 按 CPU 出厂熔丝 TDP 运行；手设上限 `300W / 350W` 且 `PL2 ≥ PL1` |
 
 > [!WARNING]
 > 三路电压偏移的 **`偏移符号` 必须选 `[-]`**！驱动只处理负压，`[+]` 正压会被忽略。
 
 > [!CAUTION]
-> **⚡ v5.1 供电与散热安全警告（必读）**：`v5.1` 默认 `PL1 / PL2` 与原厂一致为 **`Auto`**（即 **CPU 出厂熔丝 TDP** `1.0x / 1.2x`），`长期功耗时间窗口 (PL1 Tau)` **默认 `1s`**。**若单烤 FPU / AVX2 想跑出更高频率，需要在 BIOS 中同时手动修改功率（PL1 / PL2 瓦数）和拉长时间窗口（如设为 `56s`）**，满载频率与功耗会显著上升（升温极快）；**供电散热较弱、无风道直吹或 MOS 管已老化的 X99 主板，严禁盲目拉长时间窗口或关闭 SVID 通信长时间烤机，否则有烧供电风险！**
+> **⚡ v5.5 供电与散热安全警告（必读）**：`v5.5` **甜点版**默认已开启 `PL1 Ovrd = 启用`、`PL1 / PL2 = Auto`（按 CPU 出厂熔丝 TDP **`1.2x / 1.4x`** 运行）、`长期功耗时间窗口 (PL1 Tau) = 56s`、`Core -30 mV` / `CLR -20 mV` / `SA 0 mV` 与 `C0/C1`；**`_DEF` 伴随版保持原厂保守默认**（`0 mV`、`1.0x / 1.2x TDP`、`Tau = 1s`）。**供电散热较弱、无风道直吹或 MOS 管已老化的 X99 主板，建议将 `PL1 Tau` 调回 `1s` / 关闭 `PL1 Ovrd`（或改刷 `_DEF` 版），严禁盲目拉高瓦数或关闭 SVID 通信长时间烤机，以免烧毁供电！**
 
 ### 第 3 步：按需开启 Win10/11 微码开关（仅 E5 v3 鸡血需要）
 
@@ -72,21 +72,21 @@
 <details>
 <summary>⚙️ 点击展开：底层架构与校验值</summary>
 
-1. **双路驱动架构（`A134C001` v5.1 + `F8dpMpAll` + `A134S3Pei`）**：
+1. **双路驱动架构（`A134C001` v5.5 + `F8dpMpAll` + `A134S3Pei`）**：
    - 适配本板 `IntelSetup` 结构体（`0x17EC` 字节：`OC_FEATURE=0x163F`、`CORE_MV=0x1665`、`CLR_MV=0x16A0`、`SA_MV=0x16A5`），诊断变量 `F8dpA134Dig` / `F8dpMpAll*`；`F8dpMpAll`（GUID `425CA10D-E3B7-0A4F-9C3D-5E7A1B2C4D6E`）在 DXE 期赶在 `ExitPmAuth` 之前同步双路两颗 CPU；`FV[2]` 注入 32 位 XIP `A134S3Pei` 实现 S3 唤醒全状态恢复。
 2. **`PpmInitialize` (`3FFCAE95`) 3 点补丁**：
    - `15,040 B` `sigA`：`+0x1FA0` (`72 08 → EB 08`)、`+0x3003` (`0F 83 → 90 E9`)、`+0x32D2` (`0F 83 → 90 E9`)，重算 PE `CheckSum` 并保留外层 `0x13 DXE_DEPEX`。
 3. **微码清理与 `FIT` / `MPDT` 保护**：
    - 仅从 `FV[2]` 实微码 `17088572` 中移除 `0x306F2` rev `0x3D`（`0x8400` B），前移 `0x406F0` / `0x406F1`（E5 v4 rev `0xB000038`），保留 `MPDT` 并同步更新 `FIT`（不动 `FV[1]` 空微码占位 FFS）。
 4. **品牌印记（`AMITSE` + `SnowModBrandDxe`）**：
-   - 原位更新 `AMITSE.efi` 顶底栏与开机热键（`<DEL> / <F7>`）；注入 `SnowModBrandDxe`（`SnowMod-F8DP-v5.1`，保留原厂 Type 2 `HUANANZHI / X99-F8D PLUS`）。
+   - 原位更新 `AMITSE.efi` 顶底栏与开机热键（`<DEL> / <F7>`）；注入 `SnowModBrandDxe`（`SnowMod-F8DP-v5.5`，保留原厂 Type 2 `HUANANZHI / X99-F8D PLUS`）。
 
 | 文件 | 大小 (Bytes) | MD5 | SHA-256 |
 |---|---:|---|---|
-| **`F8DPZH_8M.bin`** | 8,388,608 | `8e37f067e467dd3bdf6664cb7d87433b` | `c3feaffb323c818b542c022f29fa9ecec1fd7b473115c5a16e28589eb33c52b3` |
-| **`F8DPZH_DEF_8M.bin`** | 8,388,608 | `7a733a60532bfd6d430f22bfdefe8d14` | `17b9d56245976c7d3404737ecb88f939e019e3e582cf4758772eea8171176ffe` |
-| **`F8DPZH.ROM`** | 16,777,216 | `08f15032752ec78bfe9710920ea8521a` | `d3b86b47dc6d9c0cfa63160670766c0ef62bb5c82ce0d3580da368f5ac55d8ee` |
-| **`F8DPZH_DEF.ROM`** | 16,777,216 | `8695b5196e8867e77b4ff232a3707f2c` | `0d1b006415e96abf5096b7b6d31b0ece3c31b4b210545aaec486f6325657c831` |
+| **`F8DPZH_8M.bin`** | 8,388,608 | `bdbd4d1076c8191c4c4794540b655649` | `fb5b68df3b37a20f9ef7135a03ed360ccac87f57a7e337a94d84e907d83b4eb8` |
+| **`F8DPZH_DEF_8M.bin`** | 8,388,608 | `043ff76053e1bf20b8d9c4c686e9798c` | `d81f14fa325c2ae4b62ee0133d4d90e5115ed6db184d672e4e47773f2ca83fac` |
+| **`F8DPZH.ROM`** | 16,777,216 | `e701368827dd365e68de7dfd8d1bd88b` | `aafbdb2c71a15ca9ccbcca19b0dfcb3f5e43f8c8fe80d6d788d48f1be9422cdc` |
+| **`F8DPZH_DEF.ROM`** | 16,777,216 | `8b15a91fdfafcad755da8a36aabc593f` | `28feb751f81e5b4d0f2b961f31fb485ba35c579f32f64959aeb8fdcc43306a9b` |
 | [`bak/F8DPV13.bin`](bak/F8DPV13.bin) | 16,777,216 | `ba159abdb3d82a5fcbf6c9d6a75a42e5` | `43a6d89eb7a58eef40c9df566d943865385908181d1d8d4ca90a99319abbf30c` |
 | `fparts.txt` | 9,857 | `98e6115a9af61d0e3ccbd4d92bad7177` | `85692f7cfe2488c15329660461bc79991288ca917df36703d08e972ac11cf9f` |
 | `fpt.exe` | 688,816 | `ba1f937958ddf06165b5323332b86414` | `96f4785b1488b9b2dbe7a33aa32fcadceb79ef7f28d0296bb183355fc002598b` |

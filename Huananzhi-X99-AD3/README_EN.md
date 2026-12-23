@@ -41,7 +41,7 @@ Deeply customized from HUANANZHI's official **X99-AD3 V4.4 (2023-03-01)** stock 
 ### Step 2: Clear CMOS & Tune Parameters as Needed
 
 1. After flashing, reboot and clear CMOS — or enter BIOS, press **`F3`** to load Optimized Defaults, and press **`F4`** to save and reboot.
-2. At this point, the master turbo switch, native Resizable BAR (enabled with `Above 4G Decoding`), pure UEFI, C2 package limit, and ASPM optimizations are active, starting safely at `0 mV` default voltage offset. To tune voltages or cap multipliers further, go to **`Intel 平台设置 → 超频设置` (`Intel Platform Setup → OverClocking Feature`)** using the table below:
+2. At this point, the master turbo switch, native Resizable BAR (enabled with `Above 4G Decoding`), pure UEFI, C0/C1 package limit, and ASPM optimizations are active, starting safely at `0 mV` default voltage offset. To tune voltages or cap multipliers further, go to **`Intel 平台设置 → 超频设置` (`Intel Platform Setup → OverClocking Feature`)** using the table below:
 
 | Menu Path (`Intel 平台设置 → 超频设置`) | Recommended | Plain-English Effect |
 |---|---|---|
@@ -50,14 +50,14 @@ Deeply customized from HUANANZHI's official **X99-AD3 V4.4 (2023-03-01)** stock 
 | `处理器核心 (Core) → 核心电压偏移 / 偏移符号` (`Core Voltage Offset / Offset Prefix`) | `50` ~ `65` / `[-]` | Start stress testing from `-50 mV` (`5 mV` steps) |
 | `环形总线 (CLR/Ring) → 环形总线最大倍频` (`CLR Max OC Ratio`) | `28` / `29` (default `0` = Auto) | Stepping down 1–2 bins improves cache and IMC stability under heavy high-capacity RAM loads |
 | `环形总线 (CLR/Ring) → 环形总线电压偏移 / 偏移符号` (`CLR Voltage Offset / Offset Prefix`) | `35` ~ `45` / `[-]` | Avoid undervolting cache too deeply to prevent WHEA errors (`5 mV` steps) |
-| `CPU C 状态控制 → 封装 C 状态限制 / C3 / C6 报告` (`Package C State limit / C3 / C6 report`) | `C2 状态` / `禁用` / `禁用` (`C2 state` / `Disable` / `Disable`, default) | Prevents voltage-droop freezes during rapid light/heavy load transitions under heavy undervolting |
+| `CPU C 状态控制 → 封装 C 状态限制 / C3 / C6 报告` (`Package C State limit / C3 / C6 report`) | `C0/C1 状态` / `禁用` / `禁用` (`C0/C1 state` / `Disable` / `Disable`, default) | Prevents voltage-droop freezes during rapid light/heavy load transitions under heavy undervolting |
 
 > [!WARNING]
 > **Always verify the voltage sign: `偏移符号` (`Offset Prefix`) MUST be set to `[-]` (negative undervolt)!**  
 > If `偏移符号` (`Offset Prefix`) is set to `[+]` (positive), the engine does not take effect; supported range is `20–110 mV` (`5 mV` steps).
 
 > [!CAUTION]
-> **⚡ v5.1 VRM & Power Delivery Safety Warning (Mandatory Read)**: `v5.1` keeps `PL1 / PL2` at **`Auto`** by default (**CPU factory fused TDP** `1.0x / 1.2x`) with **`PL1 Time Window (Tau)` defaulting to `1 s`**. **If you want higher clocks during single FPU / AVX2 stress tests, you must manually raise both the power limits (PL1 / PL2 wattage) and the duration window (`PL1 Tau`, e.g., `56 s`) in BIOS**, which significantly raises clocks, power draw, and heat. **On X99 motherboards with weak VRM cooling, no direct airflow, or aging MOSFETs, NEVER blindly extend PL1 Tau or disable SVID for prolonged stress tests — doing so risks burning out the VRM!** Air-cooled or older/budget boards should keep the default `1 s` window and `SVID = Enabled` (or manually cap PL1/PL2 lower).
+> **⚡ v5.5 VRM & Power Delivery Safety Warning (Mandatory Read)**: `v5.5` **sweet-spot builds** default to `PL1 Ovrd = Enabled`, `PL1 / PL2 = Auto` (**`1.2x / 1.4x`** factory fused TDP), `PL1 Time Window (Tau) = 56 s`, `Core -30 mV` / `CLR -20 mV` / `SA 0 mV`, and `C0/C1`; **`*_DEF` companion builds stay at stock conservative defaults** (`0 mV`, `1.0x / 1.2x TDP`, `Tau = 1 s`). **On X99 motherboards with weak VRM cooling, no direct airflow, or aging MOSFETs, lower `PL1 Tau` to `1 s` / disable `PL1 Ovrd` (or flash `_DEF`), and NEVER blindly raise wattage or disable SVID for prolonged stress tests!**
 
 ### Step 3: Optional Win10/11 Microcode Safe Bypass & Verify ReBAR
 
@@ -124,7 +124,7 @@ Deeply customized from the stock image **`AD3V44.bin`** inside HUANANZHI's offic
 7. **4-Store Default Synchronization (`FV[0] StdDefaults`, `9221315B`, `FE612B72 ($SPF)`, and `Setup/Platform` IFR)**
    - `Above 4G Decoding = Enabled` (`Setup[0x0048] = 1`, enables native ReBAR), `CSM Support = Disabled` (`Setup[0x0074] = 0`), `ACPI Sleep State = Suspend Disabled` (`Setup[0x002A] = 0`)
    - `OverClocking Feature = Enabled` (`0x161E = 1`), `Overclocking Lock = Disable` (`0x13DC = 1`)
-   - `CPU C State = Enable` (`0x0069 = 1`), `Package C State limit = C2 state` (`0x006C = 1`), `CPU C3 report = Disable` (`0x006D = 0`), `CPU C6 report = Disable` (`0x006E = 0`)
+   - `CPU C State = Enable` (`0x0069 = 1`), `Package C State limit = C0/C1` (`0x006C = 0`), `CPU C3 report = Disable` (`0x006D = 0`), `CPU C6 report = Disable` (`0x006E = 0`)
    - `PCH DMI ASPM = Disabled` (`0x01B5 = 0`), `PCIe Root Port 1~8 L1 Substates = Disabled` (`0x0281–0x0288 = 0`), `MemTest = Disable` (`0x11EF = 0`), `Command Timing = Auto` (`0x1245 = 0`)
 
 </details>
@@ -152,10 +152,10 @@ Huananzhi-X99-AD3/
 
 | File | Size (Bytes) | Description | MD5 | SHA-256 |
 |---|---:|---|---|---|
-| **`AD3ZH_8M.bin`** | `8,388,608` | Modded 8MB BIOS-only region (`0x800000–0xFFFFFF`, preferred for `-bios` in Windows) | `2df637d759206dcc902175c238eb7e06` | `dd8d7a80406e98616bc9f7d72577cc88ba0ae83ab2a06b7a61badcb883ddfb1e` |
-| **`AD3ZH_DEF_8M.bin`** | `8,388,608` | Stock-defaults 8MB BIOS-only region (factory defaults, legacy/non-GOP GPU compatible) | `9297cb519df71b37e1663715a33cce9c` | `7801d4bee9de6c87d7954b4fa8c0af93e8f87747672ef08439539cf13f7b1978` |
-| **`AD3ZH.ROM`** | `16,777,216` | Modded 16MB full image (first 8MB IFD/ME byte-identical to factory) | `8058d2d8d129531aab6bfcd8103b0baa` | `3df38db46c092ae401070dca99bf61ec270be61a5eab56c207e59480ddfc4975` |
-| **`AD3ZH_DEF.ROM`** | `16,777,216` | Stock-defaults 16MB full image (first 8MB factory IFD/ME, stock defaults, legacy GPU compatible) | `85ef48b04d7e38a38a41dcb5cc2f5696` | `43a859fc9d4eea63d363a719ad0c47e8b18df732aab80b2118f3ef244a119dab` |
+| **`AD3ZH_8M.bin`** | `8,388,608` | Modded 8MB BIOS-only region (`0x800000–0xFFFFFF`, preferred for `-bios` in Windows) | `f9342900d81e37fbe0702f9b185878c6` | `72a03cd2400941ef43d4c4de74630bb0ba021d74d9d089161249c90d7746d802` |
+| **`AD3ZH_DEF_8M.bin`** | `8,388,608` | Stock-defaults 8MB BIOS-only region (factory defaults, legacy/non-GOP GPU compatible) | `2bc2351c17bb439966d082d793ff8604` | `07d687488db747b5bda1916740b6e99b43ebd601e83e018809e586748c9068e7` |
+| **`AD3ZH.ROM`** | `16,777,216` | Modded 16MB full image (first 8MB IFD/ME byte-identical to factory) | `2acb81dbd64391bdf7de17679f08e390` | `d7c6a56cea12fe23315d05a50c9e4970e86678c6a91b8421e66308f21322a566` |
+| **`AD3ZH_DEF.ROM`** | `16,777,216` | Stock-defaults 16MB full image (first 8MB factory IFD/ME, stock defaults, legacy GPU compatible) | `605b421d38807988b3ef567fb8d83aee` | `b5783080083350d152b2d06e59cb359a9d8bc8c6e8599c640b29e9badf1b59ce` |
 | [`bak/AD3V44.bin`](bak/AD3V44.bin) | `16,777,216` | Official factory 16MB base dump (`X9AD3008`, 2023-03-01) | `be755fc9775ca79f8f4ce800417c08f2` | `7df684454181f8fa439e59be0a57c95dc10f0fa78922988997c772cbab395fe6` |
 
 </details>

@@ -10,7 +10,7 @@
 ## ✨ 刷完能带来什么？
 
 - **专为玩家重构的中英对照与批注菜单**：基于原厂英文 `AMITSE`、`Setup` 与 `Platform` 汉化，右栏帮助置顶 `[Original English Name]` 英文原名对照与 **`[本固件]`** 实效批注；嵌入同源 `SimSun 16px` 点阵字库（**`908` 字形**），**0 缺字**、术语黑名单 0 命中。
-- **双路全动态 E5 v3 鸡血 + IA/CLR/SA 三路负压 & 功耗墙解耦**：内置 `A134C001` v5.1 主引擎（`IntelSetup = 0x17C5`，诊断变量 `Jy8d4A134Dig`）与双路同步伴生驱动 `Jy8d4MpAll`，支持核心（IA）、环形总线（CLR）与系统代理（SA）三路 `5–110 mV` 独立负压，并解耦 `PpmInitialize` 覆写使 PL1/PL2（默认 `Auto` 按出厂熔丝 TDP 运行，手动上限 `300W/350W`）可按菜单生效；**在 BIOS 中配置一次即可同步作用于两颗 CPU**；插 E5 v4 自动跳过倍频解锁并保留调压。
+- **双路全动态 E5 v3 鸡血 + IA/CLR/SA 三路负压 & 功耗墙解耦**：内置 `A134C001` v5.5 主引擎（`IntelSetup = 0x17C5`，诊断变量 `Jy8d4A134Dig`）与双路同步伴生驱动 `Jy8d4MpAll`，支持核心（IA）、环形总线（CLR）与系统代理（SA）三路 `5–110 mV` 独立负压，并解耦 `PpmInitialize` 覆写使 PL1/PL2（默认 `Auto` 按出厂熔丝 TDP 运行，手动上限 `300W/350W`）可按菜单生效；**在 BIOS 中配置一次即可同步作用于两颗 CPU**；插 E5 v4 自动跳过倍频解锁并保留调压。
 - **原厂原生 Resizable BAR 开箱即用（免工具）**：**未改动原厂 `PciBus`**（原厂原生 ReBAR），直接绑定至 **`大于 4G 地址解码`（`Above 4G Decoding @ Setup[0x0034]`）** 与 **`Resizable BAR 支持`（`Re-Size BAR Support @ Setup[0x0035]`）**；甜点版默认同时启用 `Above 4G Decoding` 与 `Re-Size BAR Support` 并禁用 `CSM Support @ Setup[0x0060]`，**不需要运行 `ReBarState.exe`**。
 - **隐藏菜单解锁 + 原厂默认值保留**：解锁 `0x03F0`（`OverClocking Feature`）、`0x007D`（`Page Policy`）、`0x007E`（`Memory Training`）与 `0x0381`（`XE Ratio Limit`），原厂已开放 `Form 0x0081`（`Memory Timings & Voltage Override`）；甜点版默认同步 `Overclocking Lock = Disable`、`Storage/Video = UEFI`、封装 `C2`、禁用 `C3`/`C6`/`DMI ASPM` 与 `Offset Prefix = [-]`（`L1 Substates`/`MemTest` 原厂默认已禁用），`_DEF` 原版默认版保持 CSM 开启等原厂默认值；完整保留原厂 `ACPI Sleep State = Suspend Disabled`（`Setup[0x0022]=0`，原厂 `Setup` 无 S3 睡眠选项）。
 - **Win10/11 微码安全旁路**：配套 `WIN10_11_MCUPDATE_TOGGLE.bat`，采用微软原厂 WHQL 签名文件占位替代，避免直接删文件引发的开机修复循环。
@@ -52,14 +52,14 @@
 | `环形总线 (CLR/Ring) → 环形总线最大倍频` | `28` / `29`（默认 `0` = 自动） | 大内存高负载下退 1~2 档可提升缓存与 IMC 稳定性 |
 | `环形总线 (CLR/Ring) → 环形总线电压偏移 / 偏移符号` | `35` ~ `45` / **`[-]`** | 大内存建议别拉太低，避免报 WHEA 报错（`5–110 mV`） |
 | `非核心/系统代理 (Uncore) → 非核心 (SA) 电压偏移` | `0` ~ `30` / **`[-]`** | 零售版 Xeon 若不支持 Domain 3 会自动安全跳过（`5–110 mV`） |
-| `CPU C 状态控制 → 封装 C 状态限制 / C3 / C6 报告` | `C2 状态` / `禁用` / `禁用`（甜点版已默认） | 防止大幅降压下轻重负载切换瞬间掉压冻屏 |
+| `CPU C 状态控制 → 封装 C 状态限制 / C3 / C6 报告` | `C0/C1 状态` / `禁用` / `禁用`（甜点版已默认） | 防止大幅降压下轻重负载切换瞬间掉压冻屏 |
 | `功耗限制 → 长时/短时功耗限制` | `0`（Auto）或手动设值 | `0` 按 CPU 出厂熔丝 TDP 运行；手设上限 `300W / 350W` 且 `PL2 ≥ PL1`；`PL1 Tau` 默认 `1s` |
 
 > [!WARNING]
-> **调压前必看：`偏移符号` 必须选 `[-]`（负号，本固件甜点版已预设）！** 切勿改成 `[+]`（引擎会安全跳过正压）；`A134C001` v5.1 有效降压范围为 `5–110 mV`（`5 mV` 步进）。
+> **调压前必看：`偏移符号` 必须选 `[-]`（负号，本固件甜点版已预设）！** 切勿改成 `[+]`（引擎会安全跳过正压）；`A134C001` v5.5 保留 OC Mailbox 防溢出保护 `<= 1000 mV`（锁倍频 E5-26xx v3 仅支持 `[-]`；不锁倍频 XE / 16xx v3 已支持 `[+]` 与固定电压 Override）。
 
 > [!CAUTION]
-> **⚡ v5.1 供电与散热安全警告（必读）**：`v5.1` 默认 `PL1 / PL2` 与原厂一致为 **`Auto`**（即 **CPU 出厂熔丝 TDP** `1.0x / 1.2x`），`长期功耗时间窗口 (PL1 Tau)` **默认 `1s`**。**若单烤 FPU / AVX2 想跑出更高频率，需要在 BIOS 中同时手动修改功率（PL1 / PL2 瓦数，本版手动上限 `300W / 350W`）和拉长时间窗口（如设为 `56s`）**，满载频率与功耗会显著上升（升温极快）；**供电散热较弱、无风道直吹或 MOS 管已老化的 X99 主板，严禁盲目拉长时间窗口或关闭 SVID 通信长时间烤机，否则有烧供电风险！** 建议风冷或老旧/入门主板保持默认 `1s` 窗口与 `SVID = 启用`，或手动限低功耗。
+> **⚡ v5.5 供电与散热安全警告（必读）**：`v5.5` **甜点版**默认已开启 `PL1 Ovrd = 启用`、`PL1 / PL2 = Auto`（按 CPU 出厂熔丝 TDP **`1.2x / 1.4x`** 运行）、`长期功耗时间窗口 (PL1 Tau) = 56s`、`Core -30 mV` / `CLR -20 mV` / `SA 0 mV` 与 `C0/C1`；**`_DEF` 伴随版保持原厂保守默认**（`0 mV`、`1.0x / 1.2x TDP`、`Tau = 1s`）。**供电散热较弱、无风道直吹或 MOS 管已老化的 X99 主板，建议将 `PL1 Tau` 调回 `1s` / 关闭 `PL1 Ovrd`（或改刷 `_DEF` 版），严禁盲目拉高瓦数或关闭 SVID 通信长时间烤机，以免烧毁供电！**
 
 ### 第 3 步：按需开启 Win10/11 微码开关与验证（仅 E5 v3 鸡血需要）
 
@@ -105,12 +105,12 @@ A：
 1. **原厂基底与 `SnowMod-X99BIOS` 品牌印记（IFD / SPS / SMBIOS）**
    * 完整保留原厂前 8MB IFD 与 Intel C612 `SPS`、原厂 SMBIOS/DMI 硬件标识与 Super I/O `NCT5532D`；
    * 原厂 `AMITSE` 无硬编码 PE 横幅字符串，`AMITSE` HII #2/#3 在 Stage 6 统一更新为 `SnowMod-X99BIOS`；
-   * 注入 `SnowModBrandDxe`（GUID `5A90D301-99B1-4C53-A100-536E6F774D6F`，`4,696 B`），品牌标签 `SnowMod-JY8D4-v5.1`，**完整保留原厂 Type 2 主板厂商与型号**。
+   * 注入 `SnowModBrandDxe`（GUID `5A90D301-99B1-4C53-A100-536E6F774D6F`，`4,696 B`），品牌标签 `SnowMod-JY8D4-v5.5`，**完整保留原厂 Type 2 主板厂商与型号**。
 2. **中英对照与批注菜单 + SimSun 16px 点阵字库**
    * 汉化 `AMITSE`、`Setup` 与 `Platform` 三大模块，右栏帮助首行保留 `[Original English Name]` 对照并补充 `[本固件]` 实效说明与防乱码警示；
    * 嵌入 **908 字形** `SimSun 16px` 1bpp `SimpleFont` 点阵字库，验证结果：**0 缺字**、术语黑名单 **0 命中**。
-3. **双路 v5.1 驱动栈（`A134C001` v5.1 + `Jy8d4MpAll` + `A134S3Pei`）**
-   * 内置 `A134C001` v5.1（GUID `A134C001-0001-4C34-9A00-000000000001`，`11,866 B`，适配本板 `IntelSetup = 0x17C5`，诊断变量 `Jy8d4A134Dig`），支持全动态睿频解锁、Auto 熔丝 TDP + PCU CSR 同步与 IA / CLR / SA 三路 `[-]` 独立负压（`5–110 mV`，`5 mV` 步进）；插 E5 v4 自动跳过倍频解锁并保留调压；
+3. **双路 v5.1 驱动栈（`A134C001` v5.5 + `Jy8d4MpAll` + `A134S3Pei`）**
+   * 内置 `A134C001` v5.5（GUID `A134C001-0001-4C34-9A00-000000000001`，`11,866 B`，适配本板 `IntelSetup = 0x17C5`，诊断变量 `Jy8d4A134Dig`），支持全动态睿频解锁、Auto 熔丝 TDP + PCU CSR 同步与 IA / CLR / SA 三路 `[-]` 独立负压（`5–110 mV`，`5 mV` 步进）；插 E5 v4 自动跳过倍频解锁并保留调压；
    * 双路同步伴生驱动 `Jy8d4MpAll`（GUID `425CA10D-E3B7-0A4F-9C3D-5E7A1B2C4D6E`，`8,286 B`）在 DXE 期将 Socket 0 的 MSR 与 PCU CSR `Tau` 镜像同步至 Socket 1，**单次 BIOS 配置即同步作用于两颗 CPU**；
    * 对 `PpmInitialize`（`sigB`）应用 3 点防覆写补丁并更新 PE 校验和；
    * 在 `FV[2]` 注入 PEI XIP 驱动 `A134S3Pei`（写入 `@0x6BFE60`）用于 S3 唤醒全状态恢复；**注意本板原厂 `Setup` 无 S3 睡眠选项，仅支持原厂 `Suspend Disabled`（`Setup[0x0022]=0`）**。
@@ -149,10 +149,10 @@ Jingyue-X99-8D4-2.5G-V1.41/
 
 | 文件 | 大小 (Bytes) | 说明 | MD5 | SHA-256 |
 |---|---:|---|---|---|
-| **`JY8D4ZH_8M.bin`** | `8,388,608` | 魔改 8MB 纯 BIOS 区（`0x800000–0xFFFFFF`，Windows `-bios` 首选） | `CCA9A6325FCBEF669D40DDDF7BD3732F` | `11BAAB71BC0986900B49922F598921401A874EC02F81EC8BD393BAB7C203BB05` |
-| **`JY8D4ZH_DEF_8M.bin`** | `8,388,608` | 原版默认版 8MB 纯 BIOS 区（保持原厂默认设置，老显卡/无 GOP 兼容） | `51BEDEE2C488F166BA6AD9C97363C2E8` | `485FAFBE6F6BE9946A8456C0EAA5EF7A06D927A17083555586091FD0E6693F1F` |
-| **`JY8D4ZH.ROM`** | `16,777,216` | 魔改 16MB 完整镜像（前 8MB IFD/SPS 与原厂逐字节一致） | `3F6C60DC0B95D6EC29C2E76A7D5E8468` | `5E28A17AAD5FD3DF9E0215463AB67424B628799F2E0EFDEA829B248ADA08E1EB` |
-| **`JY8D4ZH_DEF.ROM`** | `16,777,216` | 原版默认版 16MB 完整镜像（前 8MB 原厂 IFD/SPS，保持原厂默认设置，老显卡兼容） | `D7E700B024EC3CA7BD5B67348600C023` | `1A383B10A6984E8A7CDAD4A02496EC47411D2EDEF99FF0CF8C250CA915373C96` |
+| **`JY8D4ZH_8M.bin`** | `8,388,608` | 魔改 8MB 纯 BIOS 区（`0x800000–0xFFFFFF`，Windows `-bios` 首选） | `42878D45D81FE5FF13FFD685D2D67A69` | `CAB71AAE459B54D1170B45933370A0BF6E5D37B6DF98E7C0E2B8E7B2CEBBFA45` |
+| **`JY8D4ZH_DEF_8M.bin`** | `8,388,608` | 原版默认版 8MB 纯 BIOS 区（保持原厂默认设置，老显卡/无 GOP 兼容） | `2FC7132BEEF410467F48D7307CDABB00` | `6DBE31370051E54BCC559B865B2D27B5B9441B7FB34C98BA1DFD512597574275` |
+| **`JY8D4ZH.ROM`** | `16,777,216` | 魔改 16MB 完整镜像（前 8MB IFD/SPS 与原厂逐字节一致） | `541A5E893E29FB1FC9438768D241F828` | `7F336C2C59101CD3717F09ABFF9D40195DA2EA76736A498A4E6C82F9090547E4` |
+| **`JY8D4ZH_DEF.ROM`** | `16,777,216` | 原版默认版 16MB 完整镜像（前 8MB 原厂 IFD/SPS，保持原厂默认设置，老显卡兼容） | `1ABE2B3F27AB4CA9BA4D63235D2C4097` | `2A8A0E0D9C44D1DB77A72C0AFB756E62235431B38FCC76DF51485E35CF1C2815` |
 | [`bak/J9984402_stock.bin`](bak/J9984402_stock.bin) | `16,777,216` | 原厂 16MB 底包（`$FID = J9984402`，`2024-09-19`） | `4E6AB830854FF08C45F9C53751CDC998` | `0A2072B1B8526EE3FDB59F35D94B76848FED48566CB265F8872BE62B282ED9D4` |
 
 </details>

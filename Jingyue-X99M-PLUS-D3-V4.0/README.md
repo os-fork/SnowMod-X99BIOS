@@ -12,7 +12,7 @@
 
 ## ✨ 刷完能带来什么？
 
-- **全动态鸡血 + IA / CLR / SA 三路独立降压（SnowMod v5）**：移除旧版静态固定负压驱动 `XFModE5-30Dxe`，改用 `A134C001` v5 动态引擎，直接在菜单调节 **IA（CPU 核心）**、**CLR（环形总线/缓存）** 与 **SA（非核心/系统代理）** 三路独立负压（`5–110 mV`，SA 自动探测芯片支持情况并安全跳过屏蔽步进），配合 PCU CSR RAPL 同步解除功耗墙锁定；插 E5 v4 时自动跳过倍频解锁并保留降压调节。
+- **全动态鸡血 + IA / CLR / SA 三路独立降压（SnowMod v5）**：移除旧版静态固定负压驱动 `XFModE5-30Dxe`，改用 `A134C001` v5.5 动态引擎，直接在菜单调节 **IA（CPU 核心）**、**CLR（环形总线/缓存）** 与 **SA（非核心/系统代理）** 三路独立负压（`5–110 mV`，SA 自动探测芯片支持情况并安全跳过屏蔽步进），配合 PCU CSR RAPL 同步解除功耗墙锁定；插 E5 v4 时自动跳过倍频解锁并保留降压调节。
 - **专为玩家重构的中英对照与批注菜单**：左栏精简专业中文，右栏首行置顶 `[Original English Name]` 英文原名对照，关键项补充 `[本固件]` 实效批注；嵌入 `SimSun 16px` 点阵字库（0 缺字、0 空白点阵）。
 - **移植原生 Resizable BAR，单开关开箱即用（免 `ReBarState.exe`）**：移植同源 `X9MP2014` 原生 `PciBus` ReBAR 引擎并与 **`大于 4G 地址解码`** 绑定联动（默认启用并禁用 `CSM`），清 CMOS 后进系统直接生效，**BIOS 里没有独立 ReBAR 选项属正常设计**。
 - **解锁隐藏菜单 + 修复原厂错位 `FIT` 表**：解除 `超频功能总开关`、`页面策略`、`内存训练`、`XE 倍频限制` 隐藏限制并直接插入 **`内存时序与电压手动调节`**；修复原厂错位的微码 `FIT` 指针，并默认启用 `C2` 封装状态、禁用 `C3/C6` 与多余 PCIe 节能，降低大幅降压轻载冻屏风险。
@@ -39,7 +39,7 @@
 
 ### 第二步：清 CMOS 并按需调节降压与倍频
 1. 刷写完成后重启并清 CMOS，或进 BIOS 按 **`F3`** 加载优化默认值并按 **`F4`** 保存重启；
-2. 此时超频总开关、原生 Resizable BAR（随 `大于 4G 地址解码` 开启）、纯 UEFI、C2 封装限制与 ASPM 优化均已默认生效，**默认负压为 `0 mV` 零风险起步**；
+2. 此时超频总开关、原生 Resizable BAR（随 `大于 4G 地址解码` 开启）、纯 UEFI、C0/C1 封装限制与 ASPM 优化均已甜点版默认 `Core -30 mV` / `CLR -20 mV` / `SA 0 mV`、`PL1 Tau = 56s`、`1.2x/1.4x TDP`、`C0/C1`（`_DEF` 保持 `0 mV` 原厂默认）。**；
 3. 按需进入 **`Intel 平台设置 → 超频设置`** 调整降压与倍频：
 
 | BIOS 菜单路径（`Intel 平台设置 → 超频设置`） | 推荐值 | 说明 |
@@ -50,13 +50,13 @@
 | `环形总线 (CLR/Ring) → 环形总线最大倍频` | `28` / `29`（默认 `0` = 自动） | 大内存高负载下退 1~2 档可提升缓存与 IMC 稳定性 |
 | `环形总线 (CLR/Ring) → 环形总线电压偏移 / 偏移符号` | `35` ~ `45` / `[-]` | 避免缓存降压过深报 WHEA（`5 mV` 步进，范围 `5–110 mV`） |
 | `非核心/系统代理 (Uncore) → 非核心 (SA) 电压偏移` | `0` ~ `30` / `[-]` | 运行前先探测 `0x80000310`，零售步进屏蔽 Domain 3 时自动安全跳过 |
-| `CPU C 状态控制 → 封装 C 状态限制 / C3 / C6 报告` | `C2 状态` / `禁用` / `禁用`（已默认） | 防止大幅负压下轻重负载切换瞬间掉压冻屏 |
+| `CPU C 状态控制 → 封装 C 状态限制 / C3 / C6 报告` | `C0/C1 状态` / `禁用` / `禁用`（已默认） | 防止大幅负压下轻重负载切换瞬间掉压冻屏 |
 
 > [!WARNING]
 > **调压必看：`偏移符号` 必须选择 `[-]`（负压降压）！** 填 `[+]` 无效且禁止正压写入，调节 IA / CLR / SA 电压偏移时请务必确认符号设为 `[-]`。
 
 > [!CAUTION]
-> **⚡ v5.1 供电与散热安全警告（必读）**：`v5.1` 默认 `PL1 / PL2` 与原厂一致为 **`Auto`**（即 **CPU 出厂熔丝 TDP** `1.0x / 1.2x`），`长期功耗时间窗口 (PL1 Tau)` **默认 `1s`**。**若单烤 FPU / AVX2 想跑出更高频率，需要在 BIOS 中同时手动修改功率（PL1 / PL2 瓦数）和拉长时间窗口（如设为 `56s`）**，满载频率与功耗会显著上升（升温极快）；**供电散热较弱、无风道直吹或 MOS 管已老化的 X99 主板，严禁盲目拉长时间窗口或关闭 SVID 通信长时间烤机，否则有烧供电风险！** 建议风冷或老旧/入门主板保持默认 `1s` 窗口与 `SVID = 启用`，或手动限低功耗。
+> **⚡ v5.5 供电与散热安全警告（必读）**：`v5.5` **甜点版**默认已开启 `PL1 Ovrd = 启用`、`PL1 / PL2 = Auto`（按 CPU 出厂熔丝 TDP **`1.2x / 1.4x`** 运行）、`长期功耗时间窗口 (PL1 Tau) = 56s`、`Core -30 mV` / `CLR -20 mV` / `SA 0 mV` 与 `C0/C1`；**`_DEF` 伴随版保持原厂保守默认**（`0 mV`、`1.0x / 1.2x TDP`、`Tau = 1s`）。**供电散热较弱、无风道直吹或 MOS 管已老化的 X99 主板，建议将 `PL1 Tau` 调回 `1s` / 关闭 `PL1 Ovrd`（或改刷 `_DEF` 版），严禁盲目拉高瓦数或关闭 SVID 通信长时间烤机，以免烧毁供电！**
 
 ### 第三步：按需开启 Windows 10/11 微码安全旁路与验证 ReBAR
 - 先用 **CPU-Z / HWiNFO** 检查全核睿频（鸡血）是否已生效：**已生效则无需运行**（实测开启微码旁路可能导致内存延迟增加约 `11–12 ns`）；仅当鸡血未生效时，再右键以管理员身份运行 [`WIN10_11_MCUPDATE_TOGGLE.bat`](WIN10_11_MCUPDATE_TOGGLE.bat) 按 **`Y`** 启用微软签名微码旁路并重启（随时可再次运行按 **`R`** 无损还原；**切勿手动直接删除 `System32\mcupdate_GenuineIntel.dll`**，否则 Win10/11 会进开机修复蓝屏循环）。若使用 E5 v4 或 Linux / ESXi 宿主机可跳过本步。
@@ -97,8 +97,8 @@
 2. **中英对照与批注菜单 + 同源 SimSun 16px 点阵字库**
    - 完整汉化 `AMITSE`（`158` 条）、`Setup`（`693` 左侧 + `155` 帮助）与 `Platform`（`4,094` 左侧 + `860` 帮助），保留 `x-UEFI-AMI` 语言包逐字节原样，右栏帮助首行置顶 `[Original English Name]` 对照并在超频、调压、功耗墙、C-State、Above 4G/ReBAR、CSM 与 ASPM 选项附 `[本固件]` 实效说明；
    - 在保留原厂 `AMITSE` 执行代码的前提下嵌入 `SimSun 16px` 1bpp `SimpleFont` 点阵字库（`103` 窄 + `815` 宽，共 `918` 字形），经 `x99_bios_localize.py verify` 验证 **0 缺字、0 空白点阵、0 术语黑名单命中**。
-3. **`A134C001` v5 全动态鸡血 + IA/CLR/SA 三路负压 + PCU CSR RAPL 同步（取代旧版 `XFModE5-30Dxe`）**
-   - 移除原包内静态固定负压驱动 `XFModE5-30Dxe`（`98171327`），针对本板 `Platform` `IntelSetup` 结构体（总长 **`0x17CB`** 字节：`OverClocking Feature = 0x161E`、`Core Max OC Ratio = 0x1640`、`Core Voltage Offset = 0x1644 / Prefix = 0x1646`、`CLR Max OC Ratio = 0x167B`、`CLR Voltage Offset = 0x167F / Prefix = 0x1681`、`Uncore Voltage Offset = 0x1684 / Prefix = 0x1686`、`CLR Min Ratio = 0x17A7`、`Long Pwr Limit Ovrd / Val = 0x13B7 / 0x13B5`、`Short Dur Pwr Limit En / Val = 0x13BB / 0x13BC`）注入精准编译的 `A134C001` v5 驱动（8M 偏移 `0x3CE588`，`DEPEX = VariableWriteArch AND CpuCsrAccess`）；
+3. **`A134C001` v5.5 全动态鸡血 + IA/CLR/SA 三路负压 + PCU CSR RAPL 同步（取代旧版 `XFModE5-30Dxe`）**
+   - 移除原包内静态固定负压驱动 `XFModE5-30Dxe`（`98171327`），针对本板 `Platform` `IntelSetup` 结构体（总长 **`0x17CB`** 字节：`OverClocking Feature = 0x161E`、`Core Max OC Ratio = 0x1640`、`Core Voltage Offset = 0x1644 / Prefix = 0x1646`、`CLR Max OC Ratio = 0x167B`、`CLR Voltage Offset = 0x167F / Prefix = 0x1681`、`Uncore Voltage Offset = 0x1684 / Prefix = 0x1686`、`CLR Min Ratio = 0x17A7`、`Long Pwr Limit Ovrd / Val = 0x13B7 / 0x13B5`、`Short Dur Pwr Limit En / Val = 0x13BB / 0x13BC`）注入精准编译的 `A134C001` v5.5 驱动（8M 偏移 `0x3CE588`，`DEPEX = VariableWriteArch AND CpuCsrAccess`）；
    - **三路独立负压**：支持 IA（`0x80000011`）、CLR（`0x80000211`）、SA（`0x80000310` 探测 `DL == 0` 后写 `0x80000311`）三路独立 `[-]` 负压（`5–110 mV`，`5 mV` 步进，禁止 `[+]` 正压）；
    - **SDM 硬件微码门控 + PL1/PL2 IFR 优先 + `PpmInitialize` 3 补丁解耦**：仅当 `CPUID == 0x306F2` 且 `MSR 0x8B == 0` 时解锁全核睿频（插 E5 v4 自动跳过倍频解锁，仅保留动态调压）；`MSR 0x610` 与 PCU CSR `0x0A0040E8/EC` 采用「IFR 用户优先 + 205W/230W 兜底 + 300W/350W 钳位」同步 RMW（禁设 Lock），并对 `PpmInitialize (3FFCAE95)` 在 `0x1F98 / 0x2FFB / 0x32CA` 打 3 处补丁防止 BDS 阶段覆写或锁定 PCU功耗墙（零售 `E5-2696 v3` 等 `MSR 0xCE[29] == 0` 的 CPU 长时功耗仍受芯片 145W 熔丝上限约束）。
 4. **解锁全部隐藏超频与内存时序菜单（`Platform` IFR）**
@@ -113,7 +113,7 @@
 7. **四重默认存储全同步（`FV[0] StdDefaults`、`9221315B`、`FE612B72 ($SPF)` 与 `Setup/Platform` IFR）**
    - `Above 4G Decoding = Enabled`（`0x0047 = 1`，联动开启原生 ReBAR）、`CSM Support = Disabled`（`0x0073 = 0`）
    - `OverClocking Feature = Enabled`（`0x161E = 1`）、`Overclocking Lock = Disable`（`0x13DC = 1`，反向逻辑）
-   - `CPU C State = Enable`（`0x0069 = 1`）、`Package C State limit = C2 state`（`0x006C = 1`）、`CPU C3 report = Disable`（`0x006D = 0`）、`CPU C6 report = Disable`（`0x006E = 0`）
+   - `CPU C State = Enable`（`0x0069 = 1`）、`Package C State limit = C0/C1`（`0x006C = 0`）、`CPU C3 report = Disable`（`0x006D = 0`）、`CPU C6 report = Disable`（`0x006E = 0`）
    - `PCH DMI ASPM = Disabled`（`0x01B5 = 0`）、`PCIe Root Port 1~8 L1 Substates = Disabled`（`0x0281–0x0288 = 0`）、`ACPI Sleep State = Disabled`（`0x002A = 0`）、`MemTest = Disable`（`0x11EF = 0`）、`Command Timing = Auto`（`0x1245 = 0`）
 
 </details>
@@ -139,10 +139,10 @@ Jingyue-X99M-PLUS-D3-V4.0/
 
 | 文件 | 大小 (Bytes) | 说明 | MD5 | SHA-256 |
 |---|---:|---|---|---|
-| **`X99MD3ZH_V40_8M.bin`** | `8,388,608` | 魔改 8MB 纯 BIOS 区（`0x800000–0xFFFFFF`，Windows `-bios` 首选） | `91a477805c3f8fa9361d7d13c47465d5` | `d06d18af02440ad55428d76d396109f632c634f21ce1114f65af936bcee7a47b` |
-| **`X99MD3ZH_V40_DEF_8M.bin`** | `8,388,608` | 原版默认版 8MB 纯 BIOS 区（保持原厂默认设置，老显卡/无 GOP 兼容） | `16f9baa0869a7109c89b8cdcee0f54a4` | `2a2dfecc76b39ab93e91d067ab9389ffc1fe7dfe8931f2adbf4adf4d2130dd16` |
-| **`X99MD3ZH_V40.ROM`** | `16,777,216` | 魔改 16MB 完整镜像（前 8MB IFD/ME 与原厂逐字节一致） | `4fe532acc5e7c8912fa8fc720cbdf599` | `a02ea02d7bfa986f5e6c334a62df70f9b7f53a8a6e8ecdc444df503e4d0004b1` |
-| **`X99MD3ZH_V40_DEF.ROM`** | `16,777,216` | 原版默认版 16MB 完整镜像（前 8MB 原厂 IFD/ME，保持原厂默认设置，老显卡兼容） | `54c86b9f4f922c69f970350c884dfac3` | `91659965bdaf487cc382bc5bc44852edb313701db5fddaa917847b7beb602f5a` |
+| **`X99MD3ZH_V40_8M.bin`** | `8,388,608` | 魔改 8MB 纯 BIOS 区（`0x800000–0xFFFFFF`，Windows `-bios` 首选） | `3b6dc7197944ad8e78a7e044fc61ff00` | `233b0be1f9540b5d70878bc56a86b98e9573fceadd884e00a0b0b0141a5b1d70` |
+| **`X99MD3ZH_V40_DEF_8M.bin`** | `8,388,608` | 原版默认版 8MB 纯 BIOS 区（保持原厂默认设置，老显卡/无 GOP 兼容） | `806019d5223f089c8d42386b4bc9633e` | `737cf33335f62ac34da91d40ad0319a38bf4d4f48a40c5c140f9bb06d86d467d` |
+| **`X99MD3ZH_V40.ROM`** | `16,777,216` | 魔改 16MB 完整镜像（前 8MB IFD/ME 与原厂逐字节一致） | `c342f96a2d697ac344c24cffd2757b00` | `00232c71de3a6171997f806d33fc3dee5c75cec85ffc848462ef245004e0ae94` |
+| **`X99MD3ZH_V40_DEF.ROM`** | `16,777,216` | 原版默认版 16MB 完整镜像（前 8MB 原厂 IFD/ME，保持原厂默认设置，老显卡兼容） | `3ecdde13c33a4829a5dd337b47b3f203` | `1b2547ce806a85b2e0783040f721297e9c78023b1916cf1b6e15c82d085dca20` |
 | [`bak/X9D33104.bin`](bak/X9D33104.bin) | `16,777,216` | 原厂 16MB 底包（`X9MP2004`，2022-02-23） | `ed8090667dff16c98bef003e1b4f59c8` | `d1f50deb2fe6ab199e957fcfaa001e2945b165de3738f2ea6d050806f330b308` |
 
 </details>

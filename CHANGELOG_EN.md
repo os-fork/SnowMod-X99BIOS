@@ -6,6 +6,22 @@ Because each motherboard's one-click flash kit (`*-flash-kit.zip`) is updated in
 
 ---
 
+## 2026-12-23
+
+### 🚀 Full-Repo Upgrade: All 91 Boards Unified on `SnowMod-X99BIOS v5.5`
+
+* **Scope**: All **91 motherboards** (**186 `_8M.bin` images, 178 paired 16 MB `.ROM` files**, excluding 4 pure-8MB BIOS boards, covering both sweet-spot and `_DEF` variants) upgraded to **`SnowMod-X99BIOS v5.5`** (`A134C001 v5.5` + `A134S3Pei v5.5` + dual-socket `X99MpAll v5.5` + `SnowModBrandDxe v5.5`, build date `12/23/2026`).
+* **Core engine improvements**:
+  * **Direct `MSR 0x150` OC Mailbox takeover for unlocked XE / 16xx v3 CPUs**: Fixes stock `OcInit` skipping non-CRB X99 boards. When `ocBins == 7` (E5-1650/1660/1680 v3, i7-5xxx), `A134C001 v5.5` and `A134S3Pei v5.5` directly program `MaxOcRatio`, Fixed Override voltage, and `[+]`/`[-]` offsets (unified `0x50`/80x bound), while preserving stock / per-core `XE Ratio Limit` when `Core Max OC Ratio = 0` (see [docs/E5_16XX_V3_OC_GUIDE.md](docs/E5_16XX_V3_OC_GUIDE.md)).
+  * **`MSR 0x601 <= 2040` (255 A) clamp & dual-socket mirror**: Prevents VR12.5 SVID overflow and POST `92` hangs when `2048` is entered, and mirrors `MSR 0x601` to Socket 1 in `X99MpAll v5.5`.
+  * **`SmOcSnap` 56 B BS|RT runtime snapshot**: Enables read-only Windows verification via `tools/SNOWMOD_OC_CHECK.bat` (now bundled in `build-flash-kits.yml`).
+* **v5.5 4-store sweet-spot defaults (non-`_DEF` images only; `*_DEF` stays stock)**: `Package C State = C0/C1 (0)`, `PL1 Ovrd = Enabled (1)`, `PL1/PL2 = Auto (1.2x/1.4x TDP)`, `PL1 Tau = 56s`, `Core -30 mV`, `CLR -20 mV`, `SA 0 mV`. Also improved tight-FV in-place replacement in `tools/converge_roms.py` (`nice_len=273`, adjacent `FFS_PAD` coalescing, and PAD-slot fallback relocation).
+* **Community verification credits**: Promoted [HUANANZHI X99-AD4 V2.3](Huananzhi-X99-AD4-V2.3/README_EN.md) to `✅ Community-tested` (thanks to **陈 2698bv3-昂讯xd4**), and thanks to **精粤X99 GAMING D4/ARGB E5 1650V3** for assisting with `E5-1650 v3` testing on [JGINYUE X99M GAMING D4/ARGB V3.1](Jingyue-X99M-GAMING-D4-ARGB/README_EN.md).
+* **Verification**: 186/186 images passed DEPEX, FIT, microcode, `$SPF`, NVRAM, DXE, localization (Chinese variants), `SmOcSnap`, `A134S3Pei` PE CheckSum, and v5.5 4-store checks; `audit_convergence.py` reported **0 anomalies across 91 boards**.
+* **Re-flash advice**: Recommended for E5-16xx v3 / XE users or users wanting v5.5 sweet-spot defaults & `SmOcSnap`; optional for already-stable E5-26xx v3 users.
+
+---
+
 ## 2026-12-22
 
 ### ✅ Community Verification: `Huananzhi-X99-TF-V7.0` Promoted to `Community-tested` & Boot Logo Fix

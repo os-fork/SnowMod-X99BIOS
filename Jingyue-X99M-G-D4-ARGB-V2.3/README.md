@@ -1,4 +1,4 @@
-# 精粤 X99M-G D4/ARGB V2.3 — SnowMod-X99BIOS v5.4
+# 精粤 X99M-G D4/ARGB V2.3 — SnowMod-X99BIOS v5.5
 
 > ✅ **社区已实测**｜B 站网友 [三三三工鸟](https://www.bilibili.com/video/BV1mQCqz5ExC#reply323859640257) 12-21 20:03 反馈成功吃上（仅功耗读数偏低）；22:38 更正实际主板为精粤 X99M-G D4/ARGB（官网 id/302）。欢迎前往 [GitHub Discussions](https://github.com/snow930/SnowMod-X99BIOS/discussions) 反馈稳定性与传感器/ReBAR 表现。
 
@@ -13,9 +13,9 @@
 | 原厂镜像 | `bak/X99MG007.bin`（16 MB，`MD5=2d41e98a4fb20a5222c47e644456509a`） |
 | 前 8 MB (`IFD+ME`) | 逐字节保留原厂，与 `Jingyue-X99M-D-D3` 同源 |
 
-## 2. 魔改特性（SnowMod-X99BIOS v5.4）
+## 2. 魔改特性（SnowMod-X99BIOS v5.5）
 
-- **微码与鸡血调压**：移除 `0x000306F2` 微码（保留 `0x306F1`/`0x406F0`/`0x406F1`、`MPDT` 与 `FIT` 指针）；注入 `A134C001` v5.4 动态全核睿频与 IA/CLR/SA 负压驱动 + `PpmInitialize` 三点防覆写 + `A134S3Pei` S3 恢复。
+- **微码与鸡血调压**：移除 `0x000306F2` 微码（保留 `0x306F1`/`0x406F0`/`0x406F1`、`MPDT` 与 `FIT` 指针）；注入 `A134C001` v5.5 动态全核睿频与 IA/CLR/SA 负压驱动 + `PpmInitialize` 三点防覆写 + `A134S3Pei` S3 恢复。
 - **原生 Resizable BAR**：保留原厂原生 `PciBus` Resizable BAR 支持（`Above 4G` 偏移 `0x47`，`Re-Size BAR` 偏移 `0x48`），甜点版默认开启。
 - **菜单解锁与四重默认同步**：`Platform` IFR 解锁；甜点版默认开启 `Above 4G`、`Re-Size BAR`、`OverClocking Feature`、关闭 `CSM`、OpROM 设 `UEFI`、三路负压前缀 `[-]`（`0 mV`）；同时提供全量恢复原厂默认值的 `_DEF` 伴随版。
 - **品牌印记与专业汉化**：`AMITSE` 顶底栏 + `SnowModBrandDxe` (`5A90D301`) + 自适应 `SnowModGopLogoDxe` (`5A90D302`)；`SimSun 16px` 双语汉化（916 字形，0 缺字，含 `Above 4G` 防乱码警示）。
@@ -24,10 +24,10 @@
 
 | 文件 | 大小 | MD5 | SHA-256 |
 | :--- | :--- | :--- | :--- |
-| `MGV23ZH.ROM` | 16,777,216 B | `0a56ef86c15e9bde49b103346c50482b` | `daa40c743750c82d45ad6b35631da2a093dc74a7d97a8a419955b1d58a36cf90` |
-| `MGV23ZH_8M.bin` | 8,388,608 B | `b65608f81fe17646c77962bb3c4fea01` | `5c2b58e19aab7177d29805b362f0529afdf84d5d8c5187f21db9dda05f148164` |
-| `MGV23ZH_DEF.ROM` | 16,777,216 B | `9ac10b2827b150ac538d4e3a225834c2` | `3e4f57d8b911c6b3c86ffa8414dea7f3271a95d61052203ea6f447a2a6810288` |
-| `MGV23ZH_DEF_8M.bin` | 8,388,608 B | `843e05c9eabb96658357fc371095ac71` | `98c842d3b0accfaaecf36bb1d4f8ce0d44e7774e4759a41c20ad7eff04d7dfc1` |
+| `MGV23ZH.ROM` | 16,777,216 B | `a9b79baa6ad61a3b49ccbcbc488301c5` | `adb07ae5588f6f6fc94fcf9a9501ec34b708723641a603412a598e074753a8b1` |
+| `MGV23ZH_8M.bin` | 8,388,608 B | `7dfd910257333bcf4360526ecd2c3cae` | `9d5812a22a130a844121e043d5537aff568394410c2e2f5f0424413daa6f2f2b` |
+| `MGV23ZH_DEF.ROM` | 16,777,216 B | `6ea7e3382aad632f8c702d9c34e44cd1` | `97f0c38accaf3ddd93049d85065c7781343e63955500c3ed8946cc287ba238df` |
+| `MGV23ZH_DEF_8M.bin` | 8,388,608 B | `9fae7b281f66fef1a8ab6b743ca16313` | `5fded0ffeb6d5b0e97918623253d69ab0de3d920946964ba0d192565c9150903` |
 
 ## 4. 刷写说明
 

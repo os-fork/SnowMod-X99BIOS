@@ -8,7 +8,7 @@
 
 ## ✨ 刷完能带来什么？
 
-- ⚡ **E5 v3 全核鸡血 + 三路独立降压（v5）**：内置 `A134C001` v5 鸡血引擎，支持 **核心（IA）/ 缓存（CLR）/ 系统代理（SA）** 三路独立负压（`5–110 mV`），并同步放宽功耗墙；同时保留 E5 v4 微码，插 v4 CPU 也能正常使用。
+- ⚡ **E5 v3 全核鸡血 + 三路独立降压（v5）**：内置 `A134C001` v5.5 鸡血引擎，支持 **核心（IA）/ 缓存（CLR）/ 系统代理（SA）** 三路独立负压（`5–110 mV`），并同步放宽功耗墙；同时保留 E5 v4 微码，插 v4 CPU 也能正常使用。
 - 🌐 **专为玩家重构的中英对照与批注菜单**：左栏精简专业中文，右栏首行置顶 `[Original English Name]` 英文原名对照，关键项补充 `[本固件]` 实效批注；重做 913 字形 `SimSun 16px` 点阵字库，无乱码、无缺字、无术语错译，并保留 SnowMod 图形 Logo 与三层品牌印记。
 - 🚀 **原厂原生 ReBAR 开箱即用**：保留原厂原生 `PciBus` ReBAR 引擎并默认开启，清 CMOS 后自动生效，**不需要运行 `ReBarState.exe`**。
 - 🔓 **解锁隐藏超频菜单（含防灰显）**：解除 `超频设置` 隐藏与灰显限制，同步开放 `页面策略`、`内存训练`、`XE 倍频限制` 等进阶菜单。
@@ -46,13 +46,13 @@
 | `核心电压偏移` / `偏移符号` | `40` ~ `60` / **`[-]`** | 建议 Core 从 `-40 mV` 起步烤机，逐级加压验证（`5–110 mV`） |
 | `环形总线电压偏移` / `偏移符号` | `30` ~ `45` / **`[-]`** | 缓存降压别太激进以免报 WHEA 蓝屏（`5–110 mV`） |
 | `Uncore (SA) 电压偏移` / `偏移符号` | `0` 或 `20` ~ `30` / **`[-]`** | SA（非核心/系统代理）单独降压，大内存/四通道建议保守或留 `0` |
-| `封装 C 状态限制` / `C3 / C6 报告` | `C2 状态` / `禁用` / `禁用`（已默认） | 防止大幅降压后轻重负载切换瞬间冻屏重启 |
+| `封装 C 状态限制` / `C3 / C6 报告` | `C0/C1 状态` / `禁用` / `禁用`（已默认） | 防止大幅降压后轻重负载切换瞬间冻屏重启 |
 
 > [!WARNING]
 > **调压时 `偏移符号` 必须选 `[-]`（负号）！** 本固件已将默认符号预设为 `[-]`，请勿改为 `[+]`，每次调低电压后务必烤机验证稳定性。
 
 > [!CAUTION]
-> **⚡ v5.1 供电与散热安全警告（必读）**：`v5.1` 默认 `PL1 / PL2` 与原厂一致为 **`Auto`**（即 **CPU 出厂熔丝 TDP** `1.0x / 1.2x`），`长期功耗时间窗口 (PL1 Tau)` **默认 `1s`**。**若单烤 FPU / AVX2 想跑出更高频率，需要在 BIOS 中同时手动修改功率（PL1 / PL2 瓦数）和拉长时间窗口（如设为 `56s`）**，满载频率与功耗会显著上升（升温极快）；**供电散热较弱、无风道直吹或 MOS 管已老化的 X99 主板，严禁盲目拉长时间窗口或关闭 SVID 通信长时间烤机，否则有烧供电风险！** 建议风冷或老旧/入门主板保持默认 `1s` 窗口与 `SVID = 启用`，或手动限低功耗。
+> **⚡ v5.5 供电与散热安全警告（必读）**：`v5.5` **甜点版**默认已开启 `PL1 Ovrd = 启用`、`PL1 / PL2 = Auto`（按 CPU 出厂熔丝 TDP **`1.2x / 1.4x`** 运行）、`长期功耗时间窗口 (PL1 Tau) = 56s`、`Core -30 mV` / `CLR -20 mV` / `SA 0 mV` 与 `C0/C1`；**`_DEF` 伴随版保持原厂保守默认**（`0 mV`、`1.0x / 1.2x TDP`、`Tau = 1s`）。**供电散热较弱、无风道直吹或 MOS 管已老化的 X99 主板，建议将 `PL1 Tau` 调回 `1s` / 关闭 `PL1 Ovrd`（或改刷 `_DEF` 版），严禁盲目拉高瓦数或关闭 SVID 通信长时间烤机，以免烧毁供电！**
 
 ### 第三步：按需开启 Win10/11 微码安全旁路
 
@@ -89,8 +89,8 @@
 2. **中英对照与批注菜单 + SimSun 16px 点阵字库**
    - `Setup` 左栏 `678` / 帮助 `155`、`Platform` 左栏 `4310` / 帮助 `868`、`AMITSE` `160` 条全部汉化；
    - 从零构建 **913 字形**（103 半角 + 810 宽字形）`SimSun 16px` 1bpp `SimpleFont` 点阵字库，经 `x99_bios_localize.py verify` 验证 **0 缺字、0 空白点阵、0 术语黑名单命中、格式符 100% 一致**。
-3. **`A134C001` v5 全动态鸡血 + 三路负压 + PCU CSR RAPL 同步 + `PpmInitialize` 解耦**
-   - 针对本板 `IntelSetup`（总长 **`0x17EC`**，`OverClocking Feature = 0x163F`、`Core Max OC Ratio = 0x1661`、`Core Voltage Offset/Prefix = 0x1665/0x1667`、`CLR Max OC Ratio = 0x169C`、`CLR Voltage Offset/Prefix = 0x16A0/0x16A2`、`CLR Min Ratio = 0x17C8`、`Uncore(SA) Voltage Offset/Prefix = 0x16A5/0x16A7`、`PL1 = 0x13D6`、`PL2 = 0x13DD`）注入单路 `A134C001` v5 驱动（标准双 GUID DEPEX：`665E3FF6... AND 0067835F...`）；
+3. **`A134C001` v5.5 全动态鸡血 + 三路负压 + PCU CSR RAPL 同步 + `PpmInitialize` 解耦**
+   - 针对本板 `IntelSetup`（总长 **`0x17EC`**，`OverClocking Feature = 0x163F`、`Core Max OC Ratio = 0x1661`、`Core Voltage Offset/Prefix = 0x1665/0x1667`、`CLR Max OC Ratio = 0x169C`、`CLR Voltage Offset/Prefix = 0x16A0/0x16A2`、`CLR Min Ratio = 0x17C8`、`Uncore(SA) Voltage Offset/Prefix = 0x16A5/0x16A7`、`PL1 = 0x13D6`、`PL2 = 0x13DD`）注入单路 `A134C001` v5.5 驱动（标准双 GUID DEPEX：`665E3FF6... AND 0067835F...`）；
    - 支持 IA / CLR / SA（`0x80000310` 探测后写 `0x80000311`）三路独立 `[-]` 负压（`5–110 mV`），`RUN_BUSY` 轮询；`MSR 0x610` 与 PCU CSR `0x0A0040E8/EC` RMW（205W/230W 兜底 + 300W/350W 钳位，禁设 Lock）+ `PpmInitialize` 三点补丁（零售 E5 v3 仍受 `pcode` 熔丝上限约束，`[待实机验证]`）。
 4. **隐藏超频菜单解锁（含防灰显）与原厂原生 ReBAR**
    - 同步解除 `OverClocking Feature (0x03F0)` 外层 `SuppressIf (0x13FD==0)` 与内层 `GrayOutIf (0x13FC==1)`，并解锁 `Page Policy`、`Memory Training`、`XE Ratio Limit`；`Form 0x0081` 原厂已开放，`$SPF (FE612B72)` 仅同步 19 项默认值，无需指针平移；
@@ -120,8 +120,8 @@ Kingbox-X99-Ultra-D3/
 
 | 文件 | 大小 (Bytes) | 说明 | MD5 | SHA-256 |
 |---|---:|---|---|---|
-| **`KBD3ZH_8M.bin`** | `8,388,608` | 魔改 8MB 纯 BIOS Region（`fptw64 -bios` 刷写） | `8b474b635a5ca2a1a3fcdcaed88af86a` | `5af490d63791d23e66990806194aa1724837ab057b00399cc7a467879784b646` |
-| **`KBD3ZH_DEF_8M.bin`** | `8,388,608` | 原版默认版 8MB 纯 BIOS 区（保持原厂默认设置，老显卡/无 GOP 兼容） | `bc07e955e7863bf9a36948c4e920bb4b` | `bfb3cff7647d310a16793578a81830ce9796ae605ee8ddb6c52a61b4fb27215d` |
+| **`KBD3ZH_8M.bin`** | `8,388,608` | 魔改 8MB 纯 BIOS Region（`fptw64 -bios` 刷写） | `efe8890792a805a974dd70d5e85a2787` | `0239e2e9e274b6d11ce1a05c9a8c4d1488bdc3748ac45231f12487d055cb35a3` |
+| **`KBD3ZH_DEF_8M.bin`** | `8,388,608` | 原版默认版 8MB 纯 BIOS 区（保持原厂默认设置，老显卡/无 GOP 兼容） | `e33caacb6c34218a190a400b49310324` | `bf605a53d1d95e37a190d1a83e767ef9bd85fb69f7985fb40ae92c038d9df9e8` |
 | [`bak/X9UD3001_8M.rom`](bak/X9UD3001_8M.rom) | `8,388,608` | 原厂 8MB BIOS Region 底包（`X9UD3001`） | `16b067c34990fb37c9f388746562ebfe` | `f50cbd2f949932242b8eda6783fc5c119efd8d1482b2a0f6521558a1203cd9f0` |
 
 </details>

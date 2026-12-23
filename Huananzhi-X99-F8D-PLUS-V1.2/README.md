@@ -10,7 +10,7 @@
 ## ✨ 刷完能带来什么？
 
 - **专为玩家重构的中英对照与批注菜单**：基于原厂英文 `AMITSE`、`Setup` 与 `Platform` 汉化，右栏帮助置顶 `[Original English Name]` 英文原名对照与 **`[本固件]`** 实效批注；嵌入同源 `SimSun 16px` 点阵字库（`103` 窄 + `818` 宽，共 `921` 字形），**0 缺字**、无空白点阵、术语黑名单 0 命中。
-- **双路全动态 E5 v3 鸡血 + IA/CLR/SA 三路负压 & 功耗墙解耦**：内置 `A134C001` v5.1 主引擎（`IntelSetup = 0x17CB`，诊断变量 `Sm17CBA134D`）与双路同步伴生驱动 `F8dp12MpAll`，支持核心（IA）、环形总线（CLR）与系统代理（SA）三路 `5–110 mV` 独立负压，并解耦 `PpmInitialize` 覆写使 PL1/PL2（默认 `Auto` 按出厂熔丝 TDP 运行，手动上限 `300W/350W`）可按菜单生效；**在 BIOS 中配置一次即可同步作用于两颗 CPU**；插 E5 v4 自动跳过倍频解锁并保留调压。
+- **双路全动态 E5 v3 鸡血 + IA/CLR/SA 三路负压 & 功耗墙解耦**：内置 `A134C001` v5.5 主引擎（`IntelSetup = 0x17CB`，诊断变量 `Sm17CBA134D`）与双路同步伴生驱动 `F8dp12MpAll`，支持核心（IA）、环形总线（CLR）与系统代理（SA）三路 `5–110 mV` 独立负压，并解耦 `PpmInitialize` 覆写使 PL1/PL2（默认 `Auto` 按出厂熔丝 TDP 运行，手动上限 `300W/350W`）可按菜单生效；**在 BIOS 中配置一次即可同步作用于两颗 CPU**；插 E5 v4 自动跳过倍频解锁并保留调压。
 - **移植同源原生 Resizable BAR 开箱即用（免工具）**：移植 `Huananzhi-X99-F8D-V2.0`（`F8DV2ZH_8M.bin`）同源原生 `PciBus`（`69,376 B`，与本板同为 `Setup = 0x7D`，零重定位精确匹配），直接绑定至 **`大于 4G 地址解码`（`Above 4G Decoding @ Setup[0x48]`）**，无需独立的 `Re-Size BAR Support` 选项；甜点版默认开启 `Above 4G Decoding` 并关闭 `CSM`，**不需要运行 `ReBarState.exe`**。
 - **隐藏菜单解锁 + S3 / WOL 保留**：解锁 `0x03F0`（`OverClocking Feature`）、`0x007D`（`Page Policy`）、`0x007E`（`Memory Training`）与 `0x0381`（`XE Ratio Limit`），并插入 **`Form 0x0081`**（15B `EFI_IFR_REF`，`Memory Timings & Voltage Override`）且全量同步 `$SPF`；完整保留原厂 **`Lan Wake up Control = Enabled`**（`Setup[0x73]=0`）与 `Other PCI OpROM = UEFI`（`Setup[0x7C]=1`）；原厂底包即已默认开启 `ACPI Sleep State = S3`（`Setup[0x2A]=2`），甜点版同步调优封装 `C2`、关闭 `C3`/`C6`/`DMI ASPM`/`PCIe RP L1 Substates`/`MemTest`。
 - **Win10/11 微码安全旁路**：配套 `WIN10_11_MCUPDATE_TOGGLE.bat`，采用微软原厂 WHQL 签名文件占位替代，避免直接删文件引发的开机修复循环。
@@ -52,14 +52,14 @@
 | `环形总线 (CLR/Ring) → 环形总线最大倍频` | `28` / `29`（默认 `0` = 自动） | 大内存高负载下退 1~2 档可提升缓存与 IMC 稳定性 |
 | `环形总线 (CLR/Ring) → 环形总线电压偏移 / 偏移符号` | `35` ~ `45` / **`[-]`** | 大内存建议别拉太低，避免报 WHEA 报错（`5–110 mV`） |
 | `非核心/系统代理 (Uncore) → 非核心 (SA) 电压偏移` | `0` ~ `30` / **`[-]`** | 零售版 Xeon 若不支持 Domain 3 会自动安全跳过（`5–110 mV`） |
-| `CPU C 状态控制 → 封装 C 状态限制 / C3 / C6 报告` | `C2 状态` / `禁用` / `禁用`（甜点版已默认） | 防止大幅降压下轻重负载切换瞬间掉压冻屏 |
+| `CPU C 状态控制 → 封装 C 状态限制 / C3 / C6 报告` | `C0/C1 状态` / `禁用` / `禁用`（甜点版已默认） | 防止大幅降压下轻重负载切换瞬间掉压冻屏 |
 | `功耗限制 → 长时/短时功耗限制` | `0`（Auto）或手动设值 | `0` 按 CPU 出厂熔丝 TDP 运行；手设上限 `300W / 350W` 且 `PL2 ≥ PL1` |
 
 > [!WARNING]
-> **调压前必看：`偏移符号` 必须选 `[-]`（负号，本固件已预设）！** 切勿改成 `[+]`（引擎会安全跳过正压）；`A134C001` v5.1 有效降压范围为 `5–110 mV`（`5 mV` 步进）。
+> **调压前必看：`偏移符号` 必须选 `[-]`（负号，本固件已预设）！** 切勿改成 `[+]`（引擎会安全跳过正压）；`A134C001` v5.5 保留 OC Mailbox 防溢出保护 `<= 1000 mV`（锁倍频 E5-26xx v3 仅支持 `[-]`；不锁倍频 XE / 16xx v3 已支持 `[+]` 与固定电压 Override）。
 
 > [!CAUTION]
-> **⚡ v5.1 供电与散热安全警告（必读）**：`v5.1` 默认 `PL1 / PL2` 与原厂一致为 **`Auto`**（即 **CPU 出厂熔丝 TDP** `1.0x / 1.2x`），`长期功耗时间窗口 (PL1 Tau)` **默认 `1s`**。**若单烤 FPU / AVX2 想跑出更高频率，需要在 BIOS 中同时手动修改功率（PL1 / PL2 瓦数）和拉长时间窗口（如设为 `56s`）**，满载频率与功耗会显著上升（升温极快）；**供电散热较弱、无风道直吹或 MOS 管已老化的 X99 主板，严禁盲目拉长时间窗口或关闭 SVID 通信长时间烤机，否则有烧供电风险！** 建议风冷或老旧/入门主板保持默认 `1s` 窗口与 `SVID = 启用`，或手动限低功耗。
+> **⚡ v5.5 供电与散热安全警告（必读）**：`v5.5` **甜点版**默认已开启 `PL1 Ovrd = 启用`、`PL1 / PL2 = Auto`（按 CPU 出厂熔丝 TDP **`1.2x / 1.4x`** 运行）、`长期功耗时间窗口 (PL1 Tau) = 56s`、`Core -30 mV` / `CLR -20 mV` / `SA 0 mV` 与 `C0/C1`；**`_DEF` 伴随版保持原厂保守默认**（`0 mV`、`1.0x / 1.2x TDP`、`Tau = 1s`）。**供电散热较弱、无风道直吹或 MOS 管已老化的 X99 主板，建议将 `PL1 Tau` 调回 `1s` / 关闭 `PL1 Ovrd`（或改刷 `_DEF` 版），严禁盲目拉高瓦数或关闭 SVID 通信长时间烤机，以免烧毁供电！**
 
 ### 第 3 步：按需开启 Win10/11 微码开关与验证（仅 E5 v3 鸡血需要）
 
@@ -102,12 +102,12 @@ A：
 1. **原厂基底与 `SnowMod-X99BIOS` 品牌印记（IFD / SPS / SMBIOS）**
    * 保留原厂前 8MB IFD 与 Intel C612 `SPS 3.1.3.72`、原厂 SMBIOS/DMI 硬件标识、Super I/O `NCT5532D` 与板载双 Realtek 千兆网卡 (`RtkUndiDxe`) 支持；
    * `AMITSE.efi` 顶底栏与开机热键更新为 `SnowMod-X99BIOS`；
-   * 注入 `SnowModBrandDxe`（GUID `5A90D301-99B1-4C53-A100-536E6F774D6F`），品牌标识 `SnowMod-F8DPV12-v5.1`，**完整保留原厂 Type 2 主板厂商与型号**。
+   * 注入 `SnowModBrandDxe`（GUID `5A90D301-99B1-4C53-A100-536E6F774D6F`），品牌标识 `SnowMod-F8DPV12-v5.5`，**完整保留原厂 Type 2 主板厂商与型号**。
 2. **中英对照与批注菜单 + SimSun 16px 点阵字库**
    * 汉化 `AMITSE`、`Setup` 与 `Platform` 三大模块，右栏帮助首行保留 `[Original English Name]` 对照并补充 `[本固件]` 实效说明与防乱码警示；
    * 嵌入 **921 字形**（`103` 半角 + `818` 宽字形）`SimSun 16px` 1bpp `SimpleFont` 点阵字库，验证结果：`SimpleFont coverage: 921 glyphs (103 narrow + 818 wide), missing_glyphs=0`、`Dirty mistranslation blacklist hits: 0`、`ALL VERIFICATION CHECKS PASSED!`。
-3. **双路 v5.1 驱动栈（`A134C001` v5.1 + `F8dp12MpAll` + `A134S3Pei`）**
-   * 内置 `A134C001` v5.1（GUID `A134C001-0001-4C34-9A00-000000000001`，适配本板 `IntelSetup = 0x17CB`，诊断变量 `Sm17CBA134D`），支持全动态睿频解锁、Auto 熔丝 TDP + PCU CSR 同步与 IA / CLR / SA 三路 `[-]` 独立负压（`5–110 mV`）；
+3. **双路 v5.1 驱动栈（`A134C001` v5.5 + `F8dp12MpAll` + `A134S3Pei`）**
+   * 内置 `A134C001` v5.5（GUID `A134C001-0001-4C34-9A00-000000000001`，适配本板 `IntelSetup = 0x17CB`，诊断变量 `Sm17CBA134D`），支持全动态睿频解锁、Auto 熔丝 TDP + PCU CSR 同步与 IA / CLR / SA 三路 `[-]` 独立负压（`5–110 mV`）；
    * 同步双路伴生驱动 `F8dp12MpAll`（GUID `425CA10D-E3B7-0A4F-9C3D-5E7A1B2C4D6E`）在 DXE 期将 Socket 0 的 MSR 与 PCU CSR `Tau` 镜像同步至 Socket 1，**单次 BIOS 配置即同步作用于两颗 CPU**；
    * 对 `PpmInitialize`（`sigB`，`15,008 B`）应用 3 点防覆写补丁；
    * 在 `FV[2]` 注入 32 位 XIP PEI 驱动 `A134S3Pei`，实现 S3 唤醒全状态恢复；
@@ -147,10 +147,10 @@ Huananzhi-X99-F8D-PLUS-V1.2/
 
 | 文件 | 大小 (Bytes) | 说明 | MD5 | SHA-256 |
 |---|---:|---|---|---|
-| **`F8DPV12ZH_8M.bin`** | `8,388,608` | 魔改 8MB 纯 BIOS 区（`0x800000–0xFFFFFF`，Windows `-bios` 首选） | `f412d6cb0a70962fb1cfb62f95fa4649` | `d79ba7ebbc60911fac28cebf41346bc224b4aca4bc636b988cddf603836312e4` |
-| **`F8DPV12ZH_DEF_8M.bin`** | `8,388,608` | 原版默认版 8MB 纯 BIOS 区（保持原厂默认设置，老显卡/无 GOP 兼容） | `714c796abbff33ef7c049770344df845` | `34c70c664548be71f1d79620e579997c29a2b732767396870b579509dc0f72d3` |
-| **`F8DPV12ZH.ROM`** | `16,777,216` | 魔改 16MB 完整镜像（前 8MB IFD/SPS 与原厂逐字节一致） | `0236cea9270e8786b69473d38d864741` | `c0deab82f218d3e52dcd6871cff0208b224397194cce36f0188e9b3ac12b0370` |
-| **`F8DPV12ZH_DEF.ROM`** | `16,777,216` | 原版默认版 16MB 完整镜像（前 8MB 原厂 IFD/SPS，保持原厂默认设置，老显卡兼容） | `500724871f555734368e2accefecbc50` | `2d30b83197e9ec8cee526cf3149e8cb5d662c0374e9427ddefec829dd14e4b8f` |
+| **`F8DPV12ZH_8M.bin`** | `8,388,608` | 魔改 8MB 纯 BIOS 区（`0x800000–0xFFFFFF`，Windows `-bios` 首选） | `e68eb080dfa385b6c7ee6025963f10d7` | `edf5e6fc68ba81ddc168aad2fc47f5fcc3c1918e4d075b091937bfa8f22c0284` |
+| **`F8DPV12ZH_DEF_8M.bin`** | `8,388,608` | 原版默认版 8MB 纯 BIOS 区（保持原厂默认设置，老显卡/无 GOP 兼容） | `cf09b184022e53b90dd04d3c777444d4` | `030d4324a9e307683294ac86bad0aff4915b5c36cf53337062bb5461ca90ef9b` |
+| **`F8DPV12ZH.ROM`** | `16,777,216` | 魔改 16MB 完整镜像（前 8MB IFD/SPS 与原厂逐字节一致） | `7a8f1576e465d65153454433142fd8dd` | `0e01b391ca5dea8dbee8e9e9195794523f816739605c8d61d1974008600aa5c2` |
+| **`F8DPV12ZH_DEF.ROM`** | `16,777,216` | 原版默认版 16MB 完整镜像（前 8MB 原厂 IFD/SPS，保持原厂默认设置，老显卡兼容） | `4e79d6ee3271ab9ebccd4e8ef753dbb2` | `7cba54712c7fb1d07688bb2998a3bf4e1723a5b2df2b0671dd6836eeac585bd4` |
 | [`bak/F8DPV12.bin`](bak/F8DPV12.bin) | `16,777,216` | 原厂 16MB 底包（`$FID = X9F8P003`，`2022-12-10`） | `79BE30D903C458F411AF32CC06C9486A` | `657368742AA47515BA4BBC45F5E30E6793C1B212058BFD6FBC217D13C3DC69DA` |
 
 </details>

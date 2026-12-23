@@ -10,7 +10,7 @@ Deeply customized from the stock BIOS [`bak/C612RD24R.BIN`](bak/C612RD24R.BIN) u
 ## ✨ Key Features
 
 * **Bilingual Chinese–English Reference UI + `SimSun 16px`**: `885` glyphs (`103` narrow + `782` wide), **0 missing glyphs**, 0 blacklist hits, 100% format-specifier preservation.
-* **Dynamic E5 v3 All-Core Turbo + 3-Rail Undervolt + S3 Resume (`SnowMod v5.4`)**: `A134C001 v5.4` (`IntelSetup = 0x17CB`, `Sm17CBA134D`) + 3-site `PpmInitialize` anti-overwrite patch (`sigB`) + 32-bit XIP `A134S3Pei` (`ImageBase=0xFFE983F8`). Defaults to `0 mV` with `[-]` negative offset prefix; E5 v4 automatically skips turbo unlock.
+* **Dynamic E5 v3 All-Core Turbo + 3-Rail Undervolt + S3 Resume (`SnowMod v5.5`)**: `A134C001 v5.5` (`IntelSetup = 0x17CB`, `Sm17CBA134D`) + 3-site `PpmInitialize` anti-overwrite patch (`sigB`) + 32-bit XIP `A134S3Pei` (`ImageBase=0xFFE983F8`). Defaults to `0 mV` with `[-]` negative offset prefix; E5 v4 automatically skips turbo unlock.
 * **Ported Native Resizable BAR (No `ReBarState.exe`)**: Stock `PciBus` (`68,704 B`, MD5 `d5d6c8a7`) matches `HSGM-X99-S680` stock byte-for-byte; ported `HSGM-X99-S680` native ReBAR `PciBus` (`69,440 B`) bound to `Above 4G Decoding @ Setup[0x3A]`. Sweet-Spot enables `Above 4G`, disables `CSM`, and sets `Boot option filter = UEFI only` + `Storage/Video OpROM = UEFI`.
 * **Hidden Menu Unlock + 4-Way Default Sync + `_DEF` Companion**: Unlocks 18 `Platform` suppress/grayout checks (`Form 0x0081` already open on stock). Decompresses/repacks LZMA-wrapped `9221315B` nested `StdDefaults` and syncs `FV[0]` + `9221315B` + `Setup/Platform IFR` + `$SPF`. Ships `X99ZZH_DEF.ROM` / `X99ZZH_DEF_8M.bin` for non-GOP legacy GPUs.
 * **Win10/11 Microcode Bypass**: Bundles `WIN10_11_MCUPDATE_TOGGLE.bat`.
@@ -32,10 +32,10 @@ Deeply customized from the stock BIOS [`bak/C612RD24R.BIN`](bak/C612RD24R.BIN) u
 | File | Size (bytes) | MD5 | SHA-256 |
 |---|---:|---|---|
 | `bak/C612RD24R.BIN` (stock 16MB) | `16,777,216` | `199EAC24E9CD278D366B7984DA67B4CF` | `F30150AE8CBE828FD9E3775BE659D9EADF96D98414E43C7D298776439A5ABA63` |
-| `X99ZZH.ROM` (sweet-spot 16MB) | `16,777,216` | `60202DE2DDD4FC1B27447837CC9E414D` | `E921C8C997737ECD8D3A8A5DF70B2246EF45E92FEB8D9D89355A9F4DEB2DB941` |
-| `X99ZZH_8M.bin` (sweet-spot 8MB) | `8,388,608` | `B4C708FD2EC5DC1AD4E162109C39E360` | `42D894F067979EC0F7E2DCF9D99DA9283C9EB86034A5A58F91A033FB5EA6DDE8` |
-| `X99ZZH_DEF.ROM` (stock-default 16MB) | `16,777,216` | `F58F1231F3700D6492A3141F7DB7CF50` | `C72F05B7E380B2849FFEE8F6C32AC7567C622427EF56652FAABFBAB4065BC12F` |
-| `X99ZZH_DEF_8M.bin` (stock-default 8MB) | `8,388,608` | `D6079EF02549C3F89A071C966DDA6720` | `EE2968D6B81ED71BD7A1C17B73F6BDC6E889F3A70DA88B997B7AE224CA8F9C98` |
+| `X99ZZH.ROM` (sweet-spot 16MB) | `16,777,216` | `1FB3EE01AB6AD0CAD87BBCC3CBF90617` | `4261A9C15EEC428EEE1FE0C4F2156D69D1550FC5D2CEECB0B0B850A4A046FB4B` |
+| `X99ZZH_8M.bin` (sweet-spot 8MB) | `8,388,608` | `9879F910D3AFCF0B5B70FAD77D7BE3D8` | `012341A44014162E22AF1167A094DF051D012C29068F7D6EE3C9486EC293D080` |
+| `X99ZZH_DEF.ROM` (stock-default 16MB) | `16,777,216` | `FA853A39CC69530ACFC3BB1E39027AEB` | `69EEC85B846AA06F374B5A84E7E6CF705DE5AC1D5317899CC84C136A8DA75E96` |
+| `X99ZZH_DEF_8M.bin` (stock-default 8MB) | `8,388,608` | `134A0A10A576F60C5A4C6D760398142E` | `10E24D96D0166FFFA872F55772D861033347E2BAF113F9003F99442EFAACBFC3` |
 
 - Microcode: removed `0x306F2 (0x44)`, kept `0x406F1 (0xB000038)` / `0x406F0 (0x14)` / `0x306F1 (0x14)`, `MPDT` anchored at `0x698390`, `FIT Type 0x01` updated.
 - Verification: `x99_rom_inspect.py verify` (7/7 `[PASS]`), `x99_bios_localize.py verify` (6/6 `[PASS]`, `885` glyphs / `0` missing / `0` blacklist), `UEFIExtract_win64.exe` BIOS region `0` warnings.
