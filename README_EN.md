@@ -37,12 +37,49 @@
 
 ---
 
-### 🚀 Complete 4-Step Setup Workflow
+### 🚀 Beginner-Friendly Flashing & Setup Guide
 
-1. **[Step 1 | Flash BIOS & Clear CMOS](#step-1-flash)**: Verify your board revision & `$FID` below (**HUANANZHI X99-TF V1/V2/V3 must NEVER cross-flash with V6.0**), use the standalone **[SnowMod Helper GUI Flasher (Beta)](https://github.com/snow930/SnowMod-X99-Safe-Flasher/releases)** for guided safety checks, or download `*-flash-kit.zip` and run **`*_BIOS_ONLY.bat` as Administrator** (`[1]` Sweet-Spot for modern UEFI GPUs, or `[2]` `_DEF` for non-GOP/legacy/MBR setups), then clear CMOS or load Optimized Defaults.
-2. **[Step 2 | BIOS Undervolt, Power Limits & SVID](#step-2-bios-tuning)**: Enter **`Intel 平台设置`** (`[IntelRCSetup]`) to set IA/CLR/SA negative offsets (**verify Prefix is `[-]`**), and optionally raise `PL1/PL2`, `Long Dur Time Window`, or disable `SVID` per your VRM capability (note: stock `v5.1` disables power spoofing by default, so initial FPU clocks run lower than community S3-mod packs — see details below).
-3. **[Step 3 | Windows Microcode Bypass (Optional | Only if E5 v3 Turbo Fails)](#step-3-windows-microcode)**: **Check CPU-Z / HWiNFO first — if all-core turbo is already active, skip this step** (enabling the bypass can add ~`11–12 ns` RAM latency). Only if turbo fails to activate, run **`WIN10_11_MCUPDATE_TOGGLE.bat` as Administrator**, press `Y`, and reboot (**NEVER manually delete the DLL**; skip for E5 v4).
-4. **[Step 4 | Verify & Stress-Test (Full Load + Idle)](#step-4-stress-test)**: Confirm microcode bypass, all-core turbo, undervolt, and ReBAR via `SNOWMOD_DIAG.bat` / HWiNFO / GPU-Z, then validate stability under **Cinebench / AIDA64 FPU load AND daily idle/transient/S3 sleep switching**.
+> ⚠️ **Disclaimer**: Flashing a modded BIOS, undervolting, raising power limits, or disabling SVID carries risks of bricking, overheating, or VRM damage. All firmware and settings are provided for technical study and personal reference only. Always back up your stock BIOS first—you assume all responsibility for any hardware damage or data loss.
+
+#### 1. Before You Flash (Match Your Board & Pick the Right Variant)
+
+1. **Never cross-flash across different models or PCB revisions**: Verify your board silkscreen model, SPI chip size (16MB / 8MB), and layout first (**HUANANZHI X99-TF V1/V2/V3 must NEVER cross-flash with V6.0**).
+2. **Prefer the bundled Windows one-click script** (or use the GUI **[SnowMod Helper (Beta)](https://github.com/snow930/SnowMod-X99-Safe-Flasher/releases)** for guided safety checks):
+   - Right-click **`FLASH_WINDOWS_*_BIOS_ONLY.bat`** → **Run as Administrator** (auto-backs up stock BIOS and flashes only the 8MB BIOS region without touching ME or LAN MAC—safest method).
+   - *Note*: If using AMI AFU manually, you must use the Aptio 5 version (`AFUWIN v5.x`) with `*_8M.bin`; `v3.x` throws `Error 18`.
+3. **Choosing `[1]` vs `[2]` in the script**:
+   - **`[1]` Sweet-Spot Default (best for most users)**: Pre-tuned with turbo enabled, mild undervolt (`-30/-20 mV`), relaxed power limits (`56s`), CSM off, native ReBAR on, and `C0/C1` anti-freeze. Ideal for modern UEFI GPUs + GPT Windows drives.
+   - **`[2]` Stock Defaults (`_DEF`)**: Keeps all modded features while restoring factory defaults (CSM on, 4G/ReBAR off, `0 mV`). Choose this first for legacy GPUs, mining cards, non-GOP cards, or when unsure.
+
+#### 2. Post-Flash BIOS Setup (1 Step for Plug-and-Play, 3 Steps for Tuning)
+
+* **Step 1 (Required): Reset Defaults** — Power off and clear CMOS after flashing, or enter BIOS and press `F9` (Load Optimized Defaults) → `F10` (Save & Exit).
+  > 💡 **Plug-and-Play**: If you flashed **`[1]` Sweet-Spot Default**, all-core turbo, mild undervolt, and ReBAR are already active—skip straight to **Step 3** if you don't want to tweak further!
+* **Step 2 (Optional Tuning): Copy-Paste Settings for Lower Temps / Higher Clocks** (press `F10` to save & reboot; enter **positive mV numbers** and set Offset Prefix to **`[-]`**; unlocked CPUs can use `[+]` to add voltage when overclocking):
+
+| Menu Path (under `Intel 平台设置`) | Key Options | Recommended Value | Notes |
+| :--- | :--- | :--- | :--- |
+| **OverClocking Feature** → Processor Core | Master Switch / Max OC Ratio / Offset / Prefix | `Enabled` / `0` / **`50`** / **`[-]`** | Try `60~70` if stable, `40` if unstable; locked E5 v3 requires `[-]` (`[+]` ignored), unlocked CPUs (E5-16xx v3 / i7-5xxx) can use `[+]` for OC overvolting |
+| **OverClocking Feature** → Ring / Cache (CLR) | Voltage Offset / Offset Prefix | **`35`** / **`[-]`** | Keep conservative with large/multi-DIMM RAM to avoid WHEA |
+| **Adv. Power Mgmt** → CPU Package RAPL | PL1 Ovrd / PL2 Enable / PL1 / PL2 | `Enabled` / `Enabled` / **`160~200`** / **`200~240`** | Replace `0` (Auto) with target watts, keep `PL2 ≥ PL1` (cap `300/350W`) |
+| **Adv. Power Mgmt** → CPU Package RAPL | Long Duration Time Window (Tau) | **`56`** (56s) | **Essential!** Raising PL1/PL2 without Tau still throttles quickly |
+| **OverClocking Feature** → SVID Support | SVID Support | Daily **`Enabled`** / Heavy OC **`Disabled`** | Disabled = PowerCut fused-wall bypass (low power readings are normal); **strong VRMs + direct VRM airflow only!** |
+| **Adv. Power Mgmt** → CPU C State Control | Package C State Limit (Gaming) | **`C0/C1`** | Already `C0/C1` on Sweet-Spot; change if on `_DEF` or `C2` |
+
+* **Step 3 (E5 v3 Only; Skip for v4): Verify All-Core Turbo in Windows** — Run `SNOWMOD_DIAG.bat` or check full-load clocks in CPU-Z / HWiNFO:
+  - **Already at full turbo**: You're done—no further action needed!
+  - **Clocks didn't boost**: Right-click `WIN10_11_MCUPDATE_TOGGLE.bat` → **Run as Administrator** → press `Y` → reboot. (**NEVER** manually delete `System32\mcupdate_GenuineIntel.dll`—causes Win10/11 boot-repair BSOD loops!)
+
+#### 3. Quick Troubleshooting
+
+| Symptom | Likely Cause | Fix |
+| :--- | :--- | :--- |
+| Loops into BIOS, won't boot Windows | OS drive is MBR | Re-enable **CSM** in BIOS |
+| Black screen with power on | Legacy / mining GPU lacks UEFI GOP | Clear CMOS or swap in a GOP GPU and re-flash **`[2]` Stock Defaults (`_DEF`)** |
+| Garbled BIOS screen | Above 4G enabled with CSM Video = Legacy | Power off and clear CMOS; never combine both |
+| Stuck on POST code / no boot | Cannot boot OS | Use an **SPI programmer** to flash full 16MB `.ROM` (`_DEF.ROM` for legacy GPUs) or restore backup, then clear CMOS |
+
+> 💬 **When asking for help**, include: board model & revision, CPU, GPU, flashed filename, and symptom / POST code (advanced details: [Detailed Flashing & Tuning Guide](#step-1-flash)).
 
 > ✅ **Player Verification & Feedback**: Flashed successfully or hit an issue? Share your hardware setup, boot status, and test results to help upgrade `⚠️ Untested` boards to `✅ Community-tested`!
 > - **No-Login Check-in (Recommended for Beginners)**: Run the bundled [`SNOWMOD_DIAG.bat`](tools/SNOWMOD_DIAG.bat) in Windows (read-only anonymized hardware/microcode/ReBAR/`*Dig` telemetry, auto-copied to clipboard), then click **Check-in** in the table below to paste into the board's login-free check-in section on the portal, or browse the [Untested Board Check-in Wall](https://snow930.github.io/community/#untested-boards-title)
