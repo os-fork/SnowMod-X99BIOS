@@ -1,6 +1,6 @@
 # 科脑 / 巨械师 MACHINIST X99Z V102（定制版 BIOS）
 
-> **适用主板**：科脑 / 巨械师 MACHINIST X99Z V102（单路 LGA2011-3，非 C612 8 系桌面拆机桥 Intel ME `9.1.37.1002`，16MB SPI 芯片，`$FID = C612RD23`，SMBIOS `MACHINIST / X99Z V102 / C612RD24 / 2020-11-02`，`NCT5532D`）｜**验证状态**：✅ 社区已实测（B 站网友 [EalenH](https://www.bilibili.com/video/BV1mQCqz5ExC#reply323853507809) 12-21 21:34 评论：已经刷上了，目前没问题；前一天反馈的 `_DEF` 缺 ReBAR 选项更新后已通过）  
+> **适用主板**：科脑 / 巨械师 MACHINIST X99Z V102（单路 LGA2011-3，非 C612 8 系桌面拆机桥 Intel ME `9.1.37.1002`，16MB SPI 芯片，`$FID = C612RD23`，SMBIOS `MACHINIST / X99Z V102 / C612RD24 / 2020-11-02`，`NCT5532D`）｜**验证状态**：✅ 社区已实测（B 站网友 [EalenH](https://www.bilibili.com/video/BV1mQCqz5ExC#reply323853507809) 12-21 21:34 评论：已经刷上了，目前没问题；前一天反馈的 `_DEF` 缺 ReBAR 选项更新后已通过；B 站网友 [黑夜和远方](https://www.bilibili.com/video/BV1mQCqz5ExC#reply324021472001) 12-23 19:02 反馈：已刷上可用，并问「刷了之后没有关核心的功能了么，找了半天没找到」）  
 > **快速入口**：[English Version](README_EN.md)
 
 基于 GitHub Discussion #58 上传包 `C612RD24R.zip` 内原厂底包 [`bak/C612RD24R.BIN`](bak/C612RD24R.BIN)（`$FID = C612RD23`，`2020-11-02`，16MB）深度定制。尽管文件名为 `C612RD24R.BIN`，经前 8MB IFD/ME 实证确认其南桥为 **Intel ME `9.1.37.1002`（非 C612 8 系桌面拆机桥）**、Super-I/O 为 `NCT5532D`，完整保留原厂前 8MB IFD/ME 与硬件驱动，并注入 `SnowModBrandDxe` + `SnowModGopLogoDxe`（`5A90D302` 高分自适应开机 Logo）。刷入后即可在 BIOS 的中英对照与批注菜单中直接调节 IA/CLR/SA 三路独立负压与全核鸡血，并通过同源移植自 `HSGM-X99-S680`（原厂 `PciBus` 68,704 B 逐字节一致）的原生 `PciBus` ReBAR 引擎支持 Resizable BAR，配合 `A134S3Pei` 实现 S3 休眠唤醒全状态恢复。

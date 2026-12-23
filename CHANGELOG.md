@@ -8,6 +8,16 @@
 
 ## 2026-12-23
 
+### ✅ 社区实测同步（B 站评论区）：新增 5 条实机打卡（4 款主板）
+
+* **精粤 X99M-G D4/ARGB V2.3**（[说明](Jingyue-X99M-G-D4-ARGB-V2.3/README.md)）：新增 2 条实机打卡——B 站网友 [你们觉得我应该叫啥](https://www.bilibili.com/video/BV1mQCqz5ExC#reply327751585952) 12-22 07:39 反馈「昨天刷了成功点亮」（此前反馈没找到超频总开关）；[三三三工鸟](https://www.bilibili.com/video/BV1mQCqz5ExC#reply324009467185) 12-23 16:44 反馈「可以，现在一切正常，功耗正常显示」。
+* **昂迅 X99-XD3**（[说明](Angxun-X99-XD3/README.md)）：B 站网友 [诗歌诗歌剧](https://www.bilibili.com/video/BV1mQCqz5ExC#reply327815908016) 12-22 21:35 反馈「昂讯xd3已成功」；23:59 后续追问电压偏高与 AVX2 掉频问题。
+* **华南金牌 X99-TF V3.0**（[说明](Huananzhi-X99-TF-V3.0/README.md)）：B 站网友 [脑容量](https://www.bilibili.com/video/BV1bi1RzKEr2#reply327849167456) 12-23 09:06 反馈「2696v4 调整后 可以了，睿频正常了」。
+* **科脑 / 巨械师 X99Z V102**（[说明](Koenao-X99Z-V102/README.md)）：B 站网友 [黑夜和远方](https://www.bilibili.com/video/BV1mQCqz5ExC#reply324021472001) 12-23 19:02 反馈「已刷上可用」，并问「刷了之后没有关核心的功能了么，找了半天没找到」。
+* 本次仅更新验证状态与实测说明，**不涉及 BIOS 镜像改动**，已刷机用户无需重刷。
+
+---
+
 ### 🚀 全仓 91 块主板统一升级至 `SnowMod-X99BIOS v5.5`
 
 * **升级范围**：全仓 **91 块主板**（共 **186 份 `_8M.bin`，其中 178 份配对 16 MB `.ROM`**，4 块纯 8MB BIOS 区域板除外，含甜点版与 `_DEF` 伴随版）全部统一升级至 **`SnowMod-X99BIOS v5.5`**（`A134C001 v5.5` + `A134S3Pei v5.5` + 双路 `X99MpAll v5.5` + `SnowModBrandDxe v5.5`，构建日期 `12/23/2026`）。

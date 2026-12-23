@@ -1,6 +1,6 @@
 # 精粤 X99M-G D4/ARGB V2.3 — SnowMod-X99BIOS v5.5
 
-> ✅ **社区已实测**｜B 站网友 [三三三工鸟](https://www.bilibili.com/video/BV1mQCqz5ExC#reply323859640257) 12-21 20:03 反馈成功吃上（仅功耗读数偏低）；22:38 更正实际主板为精粤 X99M-G D4/ARGB（官网 id/302）。欢迎前往 [GitHub Discussions](https://github.com/snow930/SnowMod-X99BIOS/discussions) 反馈稳定性与传感器/ReBAR 表现。
+> ✅ **社区已实测**｜B 站网友 [三三三工鸟](https://www.bilibili.com/video/BV1mQCqz5ExC#reply323859640257) 12-21 20:03 反馈成功吃上（仅功耗读数偏低）；22:38 更正实际主板为精粤 X99M-G D4/ARGB（官网 id/302）；[你们觉得我应该叫啥](https://www.bilibili.com/video/BV1mQCqz5ExC#reply327751585952) 12-22 07:39 反馈「昨天刷了成功点亮」（此前反馈没找到超频总开关）；[三三三工鸟](https://www.bilibili.com/video/BV1mQCqz5ExC#reply324009467185) 12-23 16:44 追加反馈「可以，现在一切正常，功耗正常显示」。欢迎前往 [GitHub Discussions](https://github.com/snow930/SnowMod-X99BIOS/discussions) 反馈稳定性与传感器/ReBAR 表现。
 
 ## 1. 主板与底包信息
 

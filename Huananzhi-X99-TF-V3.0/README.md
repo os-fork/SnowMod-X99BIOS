@@ -1,7 +1,7 @@
 # 华南金牌 X99-TF V3.0（定制版 BIOS）
 
 > **适用主板**：HUANANZHI X99-TF V3.0（已实测兼容早期 **V1.0 / V1.1** 及 V2.0，16 MB SPI Flash；严禁刷入 V6.0 硬件批次）  
-> **验证状态**：✅ 已实机验证  
+> **验证状态**：✅ 已实机验证（B 站网友 [脑容量](https://www.bilibili.com/video/BV1bi1RzKEr2#reply327849167456) 12-23 09:06 反馈：2696v4 调整后「可以了，睿频正常了」）  
 > **快速入口**：[📦 下载 Release 刷写套件 (X99-TF-V3.0-flash-kit.zip)](https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-TF-V3.0/X99-TF-V3.0-flash-kit.zip) ｜ [English](README_EN.md)
 
 基于长期实机验证的 V3.0 稳定硬件底座深度定制，精确移植官方 V6.0 原生 Resizable BAR 引擎并升级为 **SnowMod v5** 动态鸡血与三路负压调节。刷完加载默认值即可开箱享受全核睿频、简体中文界面与免工具原生 ReBAR，彻底告别 `ReBarState.exe`。

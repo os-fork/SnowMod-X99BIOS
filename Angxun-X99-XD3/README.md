@@ -1,6 +1,6 @@
 # 昂迅 X99-XD3（定制版 BIOS）
 
-> **适用主板**：昂迅 X99-XD3 V2.11（16 MB SPI Flash） ｜ **验证状态**：✅ 社区已实测
+> **适用主板**：昂迅 X99-XD3 V2.11（16 MB SPI Flash） ｜ **验证状态**：✅ 社区已实测（B 站网友 [诗歌诗歌剧](https://www.bilibili.com/video/BV1mQCqz5ExC#reply327815908016) 12-22 21:35 反馈「昂讯xd3已成功」；23:59 后续追问了电压偏高与 AVX2 掉频问题）
 > **快速入口**：[📥 下载一键刷写套件](https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-XD3-V2.11/X99-XD3-flash-kit.zip)
 
 基于已汉化的 **X99-XD3** BIOS 底包 [`bak/X9XD3003_ZH_16M.bin`](bak/X9XD3003_ZH_16M.bin)（`V2.11 / MB-202605072026`），按 [X99-TF V3.0 魔改版](../Huananzhi-X99-TF-V3.0/README.md) 体系深度定制，完整保留底包汉化、点阵字库、开机 LOGO 与原厂 IFD/ME，并新增 PowerCut 功耗墙欺骗、全动态鸡血、IA/CLR 独立负压与原生 ReBAR。

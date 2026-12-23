@@ -8,6 +8,16 @@ Because each motherboard's one-click flash kit (`*-flash-kit.zip`) is updated in
 
 ## 2026-12-23
 
+### ✅ Community Check-ins (Bilibili Comments): 5 New Real-Hardware Check-ins across 4 Boards
+
+* **JGINYUE X99M-G D4/ARGB V2.3** ([README](Jingyue-X99M-G-D4-ARGB-V2.3/README_EN.md)): two new check-ins — Bilibili user [你们觉得我应该叫啥](https://www.bilibili.com/video/BV1mQCqz5ExC#reply327751585952), 12-22 07:39: "successfully booted after flashing yesterday" (previously reported not finding the overclock master switch); [三三三工鸟](https://www.bilibili.com/video/BV1mQCqz5ExC#reply324009467185), 12-23 16:44: "All good now, power readings display normally".
+* **ANGXUN X99-XD3** ([README](Angxun-X99-XD3/README_EN.md)): Bilibili user [诗歌诗歌剧](https://www.bilibili.com/video/BV1mQCqz5ExC#reply327815908016), 12-22 21:35: "Angxun XD3 succeeded"; followed up at 23:59 about high voltage and AVX2 throttling.
+* **HUANANZHI X99-TF V3.0** ([README](Huananzhi-X99-TF-V3.0/README_EN.md)): Bilibili user [脑容量](https://www.bilibili.com/video/BV1bi1RzKEr2#reply327849167456), 12-23 09:06: "2696v4 tuned — OK now, turbo frequency normal".
+* **KOENAO / MACHINIST X99Z V102** ([README](Koenao-X99Z-V102/README_EN.md)): Bilibili user [黑夜和远方](https://www.bilibili.com/video/BV1mQCqz5ExC#reply324021472001), 12-23 19:02: "flashed and usable", asked whether the core-disable feature is gone after flashing (couldn't find it after searching).
+* This update only refreshes verification status and notes; **no BIOS image changes** — existing users do not need to re-flash.
+
+---
+
 ### 🚀 Full-Repo Upgrade: All 91 Boards Unified on `SnowMod-X99BIOS v5.5`
 
 * **Scope**: All **91 motherboards** (**186 `_8M.bin` images, 178 paired 16 MB `.ROM` files**, excluding 4 pure-8MB BIOS boards, covering both sweet-spot and `_DEF` variants) upgraded to **`SnowMod-X99BIOS v5.5`** (`A134C001 v5.5` + `A134S3Pei v5.5` + dual-socket `X99MpAll v5.5` + `SnowModBrandDxe v5.5`, build date `12/23/2026`).

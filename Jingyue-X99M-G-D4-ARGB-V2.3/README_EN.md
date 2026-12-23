@@ -1,6 +1,6 @@
 # JGINYUE X99M-G D4/ARGB V2.3 — SnowMod-X99BIOS v5.5
 
-> ✅ **Community-tested** | Bilibili user [三三三工鸟](https://www.bilibili.com/video/BV1mQCqz5ExC#reply323859640257) reported success on 12-21 20:03 (only low power readings); corrected the board to JGINYUE X99M-G D4/ARGB at 22:38 (official id/302). Please report stability, sensor, and ReBAR results in [GitHub Discussions](https://github.com/snow930/SnowMod-X99BIOS/discussions).
+> ✅ **Community-tested** | Bilibili user [三三三工鸟](https://www.bilibili.com/video/BV1mQCqz5ExC#reply323859640257) reported success on 12-21 20:03 (only low power readings); corrected the board to JGINYUE X99M-G D4/ARGB at 22:38 (official id/302). On 12-22 07:39, [你们觉得我应该叫啥](https://www.bilibili.com/video/BV1mQCqz5ExC#reply327751585952) reported "successfully booted after flashing yesterday" (previously reported not finding the overclock master switch); on 12-23 16:44, [三三三工鸟](https://www.bilibili.com/video/BV1mQCqz5ExC#reply324009467185) followed up: "All good now, power readings display normally". Please report stability, sensor, and ReBAR results in [GitHub Discussions](https://github.com/snow930/SnowMod-X99BIOS/discussions).
 
 ## 1. Board & Stock Image Info
 
