@@ -28,10 +28,10 @@
 
 | File | Size | MD5 | SHA-256 |
 | :--- | :--- | :--- | :--- |
-| **`KL115ZH.ROM`** | `16,777,216 B` | `0d572fcbb23891e672111f8aa5237677` | `e8c3cc9d524369ae72a473d0e25bb6335d4ed3a801be769ed4d3a01c2c4bc21f` |
-| **`KL115ZH_8M.bin`** | `8,388,608 B` | `9572eb546157fafcbe3bff05ccf985f9` | `f09ce4c56412c9de8a86fccd2571f77a06b58d2c9c773c5d5f122596e28d445a` |
-| **`KL115ZH_DEF.ROM`** | `16,777,216 B` | `15e28cd582bc42a47e7bd4decca80422` | `9ba95ef17f88191f44d584aa0b30ff1d167a3f61e317c404d11007f1f2c5c839` |
-| **`KL115ZH_DEF_8M.bin`** | `8,388,608 B` | `8fb5ef4b2079f4c209e3b86ec12876e2` | `8f5e38bdbd4c07c02ffe29c1ca6930cadbea2617c870c7d5930cde8d2dfc59cd` |
+| **`KL115ZH.ROM`** | `16,777,216 B` | `bda17d3d444913bbd2cccbda4e816ee4` | `67f290f58d22de48de4706b8f2b748906331076bf5e4713fceed2723dcc87bac` |
+| **`KL115ZH_8M.bin`** | `8,388,608 B` | `d2a2dd32787f923b0e66a91c469f34bf` | `69efe2d3187b8d15aec78436bb96de48c05e29cee708fb6ca7767ec363c67b96` |
+| **`KL115ZH_DEF.ROM`** | `16,777,216 B` | `0d5e5684a07bfe0d20703bebed339cac` | `732c95e2ae37f9e41968f28cb0c9c59fbeb4ed343bd07c588c72f018922282a9` |
+| **`KL115ZH_DEF_8M.bin`** | `8,388,608 B` | `d95258fbe8421fdd73ac28a6a00f58c6` | `17403b1e687460e7a4aba83d2b31024cb737370def114fa10f6218784dbb8323` |
 | [`bak/YBIOS.rom`](bak/YBIOS.rom) | `16,777,216 B` | `2818862936a6b2146e517bb0e3387fcd` | `4415c9d866c51d49f17517bf50217358dc1512f74daec78ced698d47a0573867` |
 
 ## 4. Flashing Instructions

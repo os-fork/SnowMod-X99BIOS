@@ -41,7 +41,7 @@ $Variants = @(
 $MenuPrompt = '请输入选项编号 [1/2] (其他键退出): '
 $NoticeLines = @(
     '[重要兼容性提示 / Compatibility Notice]'
-    '  1. 本固件基于 精粤 X99M-PLUS D3 ARGB 原厂底包 (X9MP2016, 2024-01-17) 定制'
+    '  1. 本固件基于 精粤 X99M-PLUS D3 ARGB 原厂底包 (X9MP2016, 2024-03-22) 定制'
     '     Built for JGINYUE X99M-PLUS D3 ARGB (ME 9.1.30.1008) (16MB SPI Flash).'
     '  2. 仅覆盖 8MB BIOS 区域，完全不动主板原厂 IFD 与 ME'
     '     Only overwrites 8MB BIOS region; keeps stock IFD and ME intact.'
@@ -80,14 +80,14 @@ Write-Host $Sep -ForegroundColor Cyan
 $BoardPrecheck = @{
     Board                = 'Jingyue-X99M-PLUS-D3-ARGB'
     Fid                  = 'X9MP2016'
-    SharedFidSiblings    = @('Jingyue-X99M-PLUS-D4-V5.X')
+    SharedFidSiblings    = @()
     ExpectedMemory       = 'DDR3'
     ExpectedSockets      = 1
     ExpectedProductRegex = 'X99M-PLUS D3|X99M'
     DangerProductRegex   = 'X99M-PLUS D4|X99MD4|TITANIUM|X99M-H'
     DangerVersionRegex   = 'D4|X9MP2009|X9MP2004|X9MPS002'
     DangerBiosDate       = ''
-    PcbCheckNote         = 'X9MP2016 为精粤 X99M-PLUS D3 ARGB/V5.3 与 D4 V5.X 共用 $FID！本固件仅限 DDR3 内存槽的 D3 V5.31/V5.3 (2024-01-17，ME 9.1.30.1008)；切勿刷入 D4 版或 V4.x (X9MP2004/X9MP2009) 或 C612 版 X99M PLUS V1.0 (X9MPS002)！'
+    PcbCheckNote         = '仅限精粤 X99M-PLUS D3 ARGB（DDR3，V5.31，X9MP2016，2024-03-22）。严禁混刷 D3 V5.1、D4 V5.X（X9MP2014）、D3 V4.x 或 C612 版 X99M PLUS V1.0。'
 }
 
 Write-Host '[只读环境体检与智能推荐 / Read-Only Environment Pre-Check]' -ForegroundColor Cyan

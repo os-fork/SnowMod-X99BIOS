@@ -754,6 +754,7 @@
       "expectedMemory": "ANY",
       "expectedProductRegex": "X99",
       "sharedFidSiblings": [
+        "HSGM-X99-PF4",
         "HSGM-X99-YF3"
       ],
       "pcbCheckNote": "",
@@ -866,6 +867,7 @@
       "expectedMemory": "ANY",
       "expectedProductRegex": "X99",
       "sharedFidSiblings": [
+        "HSGM-X99-PF4",
         "HSGM-X99-PF7"
       ],
       "pcbCheckNote": "火神革命 (HSGM) X99-YF3（16 MB SPI Flash，$FID=G3X99911，2021-06-28；与 X99-PF7 同底包架构，请确认主板为火神革命 X99-YF3，勿刷入其他品牌或非 G3X99911 批次）",
@@ -2945,28 +2947,28 @@
           "name": "K9D4ZH_8M.bin",
           "role": "bios_8m_primary",
           "size": 8388608,
-          "sha256": "3d16ed3bf09f3aaab02ce806a99254a68ea692a5e11c7dc8c92fe7e6682440df",
+          "sha256": "7db15b9e65a215160493c6aee7e9572f61d05fe3c0469fb08cb32bd9c99d4092",
           "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/Juxieshi-X99-K9/K9D4ZH_8M.bin"
         },
         {
           "name": "K9D4ZH_DEF_8M.bin",
           "role": "bios_8m_default",
           "size": 8388608,
-          "sha256": "e92a52b07f85aa89e1891fe574c0f4118610dc785a157e74979ab1ea45b178d0",
+          "sha256": "6445caa4a275590d9de38b63aee44f647abb1f044bc23cf0e975329e4d46674f",
           "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/Juxieshi-X99-K9/K9D4ZH_DEF_8M.bin"
         },
         {
           "name": "K9D4ZH.ROM",
           "role": "full_rom",
           "size": 16777216,
-          "sha256": "78cddbbf2abc819e176341249abfc61217e1809541479b5e5d8d27139fa2e8cc",
+          "sha256": "ee49cff4f3837d3629baf7e99af178dcb9e3f76b8c1a8d18d854f2b79c90f082",
           "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/Juxieshi-X99-K9/K9D4ZH.ROM"
         },
         {
           "name": "K9D4ZH_DEF.ROM",
           "role": "full_rom",
           "size": 16777216,
-          "sha256": "2fcaa2a14911db76b1887b82e64cfa9c06cb7040fe7d0c132df8d5f40d458065",
+          "sha256": "c8597e6b975506864776fb510bf7d001afc93be9dafa9356d5df78995b1c47e8",
           "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/Juxieshi-X99-K9/K9D4ZH_DEF.ROM"
         }
       ]
@@ -3286,28 +3288,28 @@
           "name": "EV3V2ZH_8M.bin",
           "role": "bios_8m_primary",
           "size": 8388608,
-          "sha256": "c582eb89d642e1d54dcfcb2515a686482ede669a767e1b57d13868f2f99a42f0",
+          "sha256": "6540d2bf1477b9f89b9f4fb0490bd72e12776d75dd455875c4d985521f54e6ee",
           "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/Koenao-X99-EV3-V2.0/EV3V2ZH_8M.bin"
         },
         {
           "name": "EV3V2ZH_DEF_8M.bin",
           "role": "bios_8m_default",
           "size": 8388608,
-          "sha256": "89b9481971993d32f848cd5b7cc5707ef45fbdac8e6198fd85a20d9c2aaae1b6",
+          "sha256": "895a88a873bf44188ef831bea57fd68fea20c9f9f83c284575c9d35ee33e0809",
           "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/Koenao-X99-EV3-V2.0/EV3V2ZH_DEF_8M.bin"
         },
         {
           "name": "EV3V2ZH.ROM",
           "role": "full_rom",
           "size": 16777216,
-          "sha256": "d7d5b87c3c93a4a005c693430116f778d0c8a6c8451011b700d533ea03660e6f",
+          "sha256": "bc3ece92f41a8f2759a2324faf4172ff0e6db19883fa2a54bf84ea502094948b",
           "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/Koenao-X99-EV3-V2.0/EV3V2ZH.ROM"
         },
         {
           "name": "EV3V2ZH_DEF.ROM",
           "role": "full_rom",
           "size": 16777216,
-          "sha256": "20cc3aecf7da56229e49bbc6db840c38af04fd642ed816eded0ee34627e6240a",
+          "sha256": "e27ce61baf834fc2847be6d75d85aaea8d62d7ec60ec510408175cad6bf39e09",
           "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/Koenao-X99-EV3-V2.0/EV3V2ZH_DEF.ROM"
         }
       ]
@@ -3327,28 +3329,28 @@
           "name": "KL115ZH_8M.bin",
           "role": "bios_8m_primary",
           "size": 8388608,
-          "sha256": "f09ce4c56412c9de8a86fccd2571f77a06b58d2c9c773c5d5f122596e28d445a",
+          "sha256": "69efe2d3187b8d15aec78436bb96de48c05e29cee708fb6ca7767ec363c67b96",
           "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/Koenao-X99-KLX99115/KL115ZH_8M.bin"
         },
         {
           "name": "KL115ZH_DEF_8M.bin",
           "role": "bios_8m_default",
           "size": 8388608,
-          "sha256": "8f5e38bdbd4c07c02ffe29c1ca6930cadbea2617c870c7d5930cde8d2dfc59cd",
+          "sha256": "17403b1e687460e7a4aba83d2b31024cb737370def114fa10f6218784dbb8323",
           "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/Koenao-X99-KLX99115/KL115ZH_DEF_8M.bin"
         },
         {
           "name": "KL115ZH.ROM",
           "role": "full_rom",
           "size": 16777216,
-          "sha256": "e8c3cc9d524369ae72a473d0e25bb6335d4ed3a801be769ed4d3a01c2c4bc21f",
+          "sha256": "67f290f58d22de48de4706b8f2b748906331076bf5e4713fceed2723dcc87bac",
           "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/Koenao-X99-KLX99115/KL115ZH.ROM"
         },
         {
           "name": "KL115ZH_DEF.ROM",
           "role": "full_rom",
           "size": 16777216,
-          "sha256": "9ba95ef17f88191f44d584aa0b30ff1d167a3f61e317c404d11007f1f2c5c839",
+          "sha256": "732c95e2ae37f9e41968f28cb0c9c59fbeb4ed343bd07c588c72f018922282a9",
           "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/Koenao-X99-KLX99115/KL115ZH_DEF.ROM"
         }
       ]

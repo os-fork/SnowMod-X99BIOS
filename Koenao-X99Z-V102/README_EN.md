@@ -12,7 +12,10 @@ Deeply customized from the stock BIOS [`bak/C612RD24R.BIN`](bak/C612RD24R.BIN) u
 * **Bilingual Chinese–English Reference UI + `SimSun 16px`**: `885` glyphs (`103` narrow + `782` wide), **0 missing glyphs**, 0 blacklist hits, 100% format-specifier preservation.
 * **Dynamic E5 v3 All-Core Turbo + 3-Rail Undervolt + S3 Resume (`SnowMod v5.5`)**: `A134C001 v5.5` (`IntelSetup = 0x17CB`, `Sm17CBA134D`) + 3-site `PpmInitialize` anti-overwrite patch (`sigB`) + 32-bit XIP `A134S3Pei` (`ImageBase=0xFFE983F8`). Defaults to `0 mV` with `[-]` negative offset prefix; E5 v4 automatically skips turbo unlock.
 * **Ported Native Resizable BAR (No `ReBarState.exe`)**: Stock `PciBus` (`68,704 B`, MD5 `d5d6c8a7`) matches `HSGM-X99-S680` stock byte-for-byte; ported `HSGM-X99-S680` native ReBAR `PciBus` (`69,440 B`) bound to `Above 4G Decoding @ Setup[0x3A]`. Sweet-Spot enables `Above 4G`, disables `CSM`, and sets `Boot option filter = UEFI only` + `Storage/Video OpROM = UEFI`.
-* **Hidden Menu Unlock + 4-Way Default Sync + `_DEF` Companion**: Unlocks 18 `Platform` suppress/grayout checks (`Form 0x0081` already open on stock). Decompresses/repacks LZMA-wrapped `9221315B` nested `StdDefaults` and syncs `FV[0]` + `9221315B` + `Setup/Platform IFR` + `$SPF`. Ships `X99ZZH_DEF.ROM` / `X99ZZH_DEF_8M.bin` for non-GOP legacy GPUs.
+* **Hidden Menu Unlock + Field-Level Default Sync + `_DEF` Companion**: Unlocks 18 `Platform` suppress/grayout checks (`Form 0x0081` already open on stock). Decompresses/repacks LZMA-wrapped `9221315B` nested `StdDefaults` and syncs verified fields across `FV[0]` + `9221315B` + `Setup/Platform IFR` + `$SPF`. Ships `X99ZZH_DEF.ROM` / `X99ZZH_DEF_8M.bin` for non-GOP legacy GPUs.
+
+> The primary image retains two stock `Setup` layouts, `0x72` bytes in FV[0] and `0x80` in the nested record. CSM, boot filter, storage and video OpROM use offsets `65/69/6B/6C` and `73/77/79/7A` respectively (hex). Above 4G is 1 at FV[0] offset `0x3A`. Its nested field remains unverified.
+
 * **Win10/11 Microcode Bypass**: Bundles `WIN10_11_MCUPDATE_TOGGLE.bat`.
 
 ---

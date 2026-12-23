@@ -80,7 +80,7 @@ Write-Host $Sep -ForegroundColor Cyan
 $BoardPrecheck = @{
     Board                = 'HSGM-X99-PF7'
     Fid                  = 'G3X99911'
-    SharedFidSiblings    = @()
+    SharedFidSiblings    = @('HSGM-X99-PF4', 'HSGM-X99-YF3')
     ExpectedMemory       = 'ANY'
     ExpectedSockets      = 1
     ExpectedProductRegex = 'X99'

@@ -12,7 +12,10 @@
 * **专为玩家重构的中英对照与批注菜单**：左栏精简专业中文，右栏帮助首行置顶 `[Original English Name]` 英文原名对照，关键项补充 `[本固件]` 实效批注；内置 `SimSun 16px` 点阵字库（`885` 字形：`103` 窄 + `782` 宽），全固件 **0 缺字**、格式符 100% 保留、脏误译黑名单 0 命中。
 * **E5 v3 全核鸡血 + IA/CLR/SA 独立降压 + S3 休眠恢复 (`SnowMod v5.5`)**：免外挂 EFI 驱动，内置 `A134C001` v5.5 引擎（`IntelSetup = 0x17CB`，诊断变量 `Sm17CBA134D`）、`PpmInitialize` 3 点防覆写补丁（`sigB`）以及 32 位 XIP `A134S3Pei` S3 唤醒恢复驱动，直接在 BIOS 中调节核心（IA）、缓存（CLR）、非核心/系统代理（SA）负压（`5–110 mV`）与功耗墙/倍频，甜点版默认 `Core -30 mV` / `CLR -20 mV` / `SA 0 mV`、`PL1 Tau = 56s`、`1.2x/1.4x TDP`（`_DEF` 保持 `0 mV` 原厂默认）；插 E5 v4 自动跳过倍频解锁并保留调压。
 * **同源移植原生 ReBAR 开箱即用（免工具）**：经逐字节确认本板原厂 `PciBus`（`68,704 B`，MD5 `d5d6c8a7`）与 `HSGM-X99-S680` 原厂 `PciBus` 100% 一致，同源移植 `HSGM-X99-S680` 原生 ReBAR `PciBus`（`69,440 B`，绑定 `Above 4G Decoding @ Setup[0x3A]`）；甜点版默认开启 `大于 4G 地址解码`、禁用 `CSM` 并同步 `Boot option filter = UEFI only`、`Storage/Video OpROM = UEFI`，清 CMOS 后直接生效，**不需要运行 `ReBarState.exe`**。
-* **隐藏菜单解锁 + 四重默认存储同步**：解锁 18 处 `Platform` 隐藏菜单限制（本板 `Form 0x0081` 内存时序菜单原厂已开放）；精确解压重压 LZMA 封装的 `9221315B` 嵌套 `StdDefaults`，同步 `FV[0]` + `9221315B` + `Setup/Platform IFR` + `$SPF` 四重默认存储；同步提供 **`X99ZZH_DEF.ROM` / `X99ZZH_DEF_8M.bin`** 原版默认伴随版兼容无 GOP 老显卡。
+* **隐藏菜单解锁 + 默认值按字段同步**：解锁 18 处 `Platform` 隐藏菜单限制（本板 `Form 0x0081` 内存时序菜单原厂已开放）；精确解压重压 LZMA 封装的 `9221315B` 嵌套 `StdDefaults`，按已确认的字段同步 `FV[0]` + `9221315B` + `Setup/Platform IFR` + `$SPF` 四重默认存储；同步提供 **`X99ZZH_DEF.ROM` / `X99ZZH_DEF_8M.bin`** 原版默认伴随版兼容无 GOP 老显卡。
+
+> 主版本的两份 `Setup` 沿用底包的不同布局。FV[0] 长度为 `0x72`，嵌套记录为 `0x80`。CSM、启动过滤、存储和显卡 OpROM 分别对应 `65/69/6B/6C` 与 `73/77/79/7A`（十六进制）。Above 4G 在 FV[0] 的 `0x3A` 为 1，嵌套记录中的对应字段尚未确认。
+
 * **Win10/11 微码安全旁路**：附带 `WIN10_11_MCUPDATE_TOGGLE.bat`，采用微软签名级微码旁路占位替代。
 
 ---
