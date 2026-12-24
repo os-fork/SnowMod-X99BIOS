@@ -1,6 +1,6 @@
 # 精粤 JGINYUE X99M-PLUS D3 V5.1（定制版 BIOS）
 
-> **适用主板**：精粤 JGINYUE X99M-PLUS D3 V5.1（单路 LGA2011-3 DDR3，非 C612 8 系桌面拆机桥 Intel ME `9.1.30.1008`，16MB SPI 芯片，`$FID = X9MP2014`，`2024-01-17`，`NCT5532D`；本板原厂无 S3 睡眠模块，不开启 S3 休眠）｜**验证状态**：⚠️ 暂未实机测试（欢迎刷入实测打卡反馈！）  
+> **适用主板**：精粤 JGINYUE X99M-PLUS D3 V5.1（单路 LGA2011-3 DDR3，非 C612 8 系桌面拆机桥 Intel ME `9.1.30.1008`，16MB SPI 芯片，`$FID = X9MP2014`，`2024-01-17`，`NCT5532D`；本板原厂无 S3 睡眠模块，不开启 S3 休眠）｜**验证状态**：✅ 社区已实测（官网玩家实测 E5-2696 v3 + 32GB 内存 + RTX 3060 Ti 甜点默认版正常点亮并开启 ReBAR）  
 > **快速入口**：[📦 下载一键刷写套件](https://github.com/snow930/SnowMod-X99BIOS/releases/download/JYMPD3V5/Jingyue-X99M-PLUS-D3-V5.1-flash-kit.zip) ｜ [English Version](README_EN.md)
 
 基于 GitHub Discussion #54 上传包 `X99M-PLUS.D3.V5.1.zip`（原厂文件 `JGINYUE_X99M原版.bin`，已归档为 [`bak/X9MP2014_D3.bin`](bak/X9MP2014_D3.bin)，`$FID = X9MP2014`，SMBIOS `JGINYUE / X99M-PLUS D3 / V5.3 / MB-202401172024`）深度定制，完整保留原厂前 8MB IFD/ME（Intel ME `9.1.30.1008`）、原厂图形开机 Logo、硬件驱动与原厂板卡型号，并采用 `FV_MAIN` 零挪动原地 `PAD (0xF0)` 封装。追求**免外挂工具、开箱即用**：刷入后即可在 BIOS 的中英对照与批注菜单中直接调节 IA/CLR/SA 三路独立负压与全核鸡血，并原生支持 Resizable BAR；本板原厂无 S3 睡眠模块，`ACPI Sleep State` 保持原厂禁用、不开启 S3 休眠。

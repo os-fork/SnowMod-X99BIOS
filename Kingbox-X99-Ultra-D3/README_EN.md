@@ -2,6 +2,8 @@
 
 > **Supported Motherboard**: KINGBOX X99Ultra-D3 (including `KINGBOX X99Ultra-V2.0-D3`, `$FID = X9UD3001`, SMBIOS `KINGBOX / X99Ultra-D3`, 8 MB BIOS-only Region)
 > **Verification Status**: ✅ Community-tested (confirmed on real hardware by community users)
+>
+> [Discussion #19](https://github.com/snow930/SnowMod-X99BIOS/discussions/19) — 2190HAOCESUE reported a successful UEFI boot on an E5-2696 v3 and RX 5700 XT. GPU-Z showed ReBAR enabled.
 > **Quick Entry**: [📦 Download One-Click Flash Kit (Kingbox-X99-Ultra-D3-flash-kit.zip)](https://github.com/snow930/SnowMod-X99BIOS/releases/download/Kingbox-X99-Ultra-D3/Kingbox-X99-Ultra-D3-flash-kit.zip) ｜ [中文说明](README.md)
 
 Deeply customized from the KINGBOX X99Ultra-D3 stock 8 MB BIOS-only Region image [`bak/X9UD3001_8M.rom`](bak/X9UD3001_8M.rom) (FFS-by-FFS comparison confirmed that the 2026-04-24 `KINGBOX X99Ultra-V2.0-D3` 8 MB dump shares 100% identical code across all 310 modules with `X9UD3001`, differing only in SMBIOS date, so this firmware is directly compatible). **No external EFI driver setup required**—after flashing, you can directly tune Core/Cache/SA three-rail undervolting and all-core turbo unlock inside the full Chinese UI, with native ReBAR enabled out of the box.

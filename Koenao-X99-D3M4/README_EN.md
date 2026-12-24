@@ -2,6 +2,8 @@
 
 > **Supported Motherboard**: KOENAO X99-D3M4 (Single-socket LGA2011-3, `$FID = X99M4005`, 16 MB SPI Flash)
 > **Verification Status**: ✅ Community-tested (confirmed flashed and running normally by Bilibili users [米咻丶](https://www.bilibili.com/video/BV1mQCqz5ExC#reply322710423329), [新时代的废弃物](https://www.bilibili.com/video/BV1mQCqz5ExC) with ReBAR active, and [起笔就很愁](https://www.bilibili.com/video/BV1mQCqz5ExC); `FM25W128` 16MB flash definition has also been added to `fparts.txt`; all FV/FFS checksums, LZMA round-trips, zero-missing-glyph SimSun 16px bitmap font, 4-store default synchronization, byte-identical stock IFD/ME verification, and `capstone` disassembly audits have passed)
+>
+> [Discussion #51](https://github.com/snow930/SnowMod-X99BIOS/discussions/51) — Yuexiq reported a first-try boot with `D3M4ZH_DEF_8M.bin` on an E5-2698B v3, P104-100 and R5 340X. All-core turbo reached 3.4 GHz. ReBAR was off.
 > **Quick Entry**: [📦 Download All-in-One Flash Kit (Release Zip)](https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-D3M4/X99-D3M4-flash-kit.zip) · [📄 Stock Base Image Backup](bak/X99D3M4_dump.bin) ｜ [中文说明](README.md)
 
 This modded BIOS is crafted from the KOENAO **X99-D3M4** stock 16 MB firmware [`bak/X99D3M4_dump.bin`](bak/X99D3M4_dump.bin) (`$FID = X99M4005`, BIOS Version `5.11` / Date `03/06/2024`), providing **Chinese–English reference-and-annotation menus, E5 v3 all-core turbo unlock with 3-rail independent undervolting, native Resizable BAR out of the box, and full unlocking of hidden memory timing menus**, while leaving stock IFD/ME and hardware drivers completely intact.

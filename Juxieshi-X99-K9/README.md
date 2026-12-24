@@ -1,6 +1,6 @@
 # 巨械师 MACHINIST X99-K9 (D4)（定制版 BIOS）
 
-> **适用主板**：巨械师 MACHINIST X99-K9 (D4) V5.2（LGA2011-3 DDR4，C612 南桥 / SPS 3.1.3.72，16MB SPI 芯片，`$FID = X9XK9008`）｜**验证状态**：⚠️ 暂未实机测试（[Discussion #67](https://github.com/snow930/SnowMod-X99BIOS/discussions/67) 反馈编程器直写甜点版可点亮进 BIOS，完整功能验证待补齐）  
+> **适用主板**：巨械师 MACHINIST X99-K9 (D4) V5.2（LGA2011-3 DDR4，C612 南桥 / SPS 3.1.3.72，16MB SPI 芯片，`$FID = X9XK9008`）｜**验证状态**：⚠️ 已进 BIOS，功能待测（[Discussion #67](https://github.com/snow930/SnowMod-X99BIOS/discussions/67) 反馈编程器直写甜点版可点亮进 BIOS，完整功能验证待补齐）<br>
 > **兼容性提示**：据 [Discussion #62](https://github.com/snow930/SnowMod-X99BIOS/discussions/62) 反馈，本包基于客服版 `X9XK9008`（V5.2，`2025-05-05`），若你的 `X99-K9 D4` 原厂为官网版 `X9XK9007`（V5.1，`2023-12-25`）或刷入 `X9XK9008` 遇兼容性问题，请改用同源底包的 [`Juxieshi-X99-K9-D3`](../Juxieshi-X99-K9-D3/README.md)（309/310 FFS 模块逐字节相同，仅 `DAF4BF89` SMBIOS 型号不同，前 8MB IFD/SPS 完全一致）。  
 > **快速入口**：[📦 下载一键刷写套件](https://github.com/snow930/SnowMod-X99BIOS/releases/download/Juxieshi-X99-K9/Juxieshi-X99-K9-flash-kit.zip)
 
@@ -21,7 +21,7 @@
 ## ⚠️ 刷前必看（3 条红线）
 
 > [!CAUTION]
-> 1. **核对主板批次/南桥与未实测提示**：本固件 **⚠️ 暂未实机测试**，且**仅适用 C612 服务器南桥（SPS 3.1.3.72）+ V5.2（2025-05-05 / `$FID = X9XK9008` / 16MB SPI / `NCT5532D`）**；**严禁跨刷到 B85/H81/Q87 桌面南桥或 V1/V2 老版型 X99-K9**！首次刷写请务必保留备份并备好编程器。
+> 1. **核对主板批次/南桥与实测范围**：本固件 **⚠️ 已进 BIOS，功能待测**，且**仅适用 C612 服务器南桥（SPS 3.1.3.72）+ V5.2（2025-05-05 / `$FID = X9XK9008` / 16MB SPI / `NCT5532D`）**；**严禁跨刷到 B85/H81/Q87 桌面南桥或 V1/V2 老版型 X99-K9**！首次刷写请务必保留备份并备好编程器。
 > 2. **刷写前先选对版本（脚本会让你二选一）**：
 >    * 选 **`[1]` 甜点默认版**（`K9D4ZH_8M.bin`）：显卡支持纯 UEFI/GOP 且系统为 GPT 分区，选这个**开箱即开原生 ReBAR**。
 >    * 选 **`[2]` 原版默认版**（`K9D4ZH_DEF_8M.bin`）：**老显卡、矿卡、无 GOP 显卡，或不确定自己显卡/系统支不支持纯 UEFI**，强烈选这个！全部魔改功能都在，只是默认保留原厂 CSM 开启，**保证先安全亮机不黑屏**，进 BIOS 后再按需调整。

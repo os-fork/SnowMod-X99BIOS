@@ -2,6 +2,8 @@
 
 > **适用主板**：科脑 KOENAO `ZX-X99D3 V2.0`（`$FID = JX9D3205`，2026-09-17 商家公包，SIO `NCT6796D`，16 MB SPI Flash）
 > **验证状态**：✅ 社区已实测（B 站玩家 [大西瓜没你甜](https://www.bilibili.com/video/BV1mQCqz5ExC) 刷入 8M 甜点版 `JX9D3205` 正常使用；注：个别批次有反馈未见内存时序调节或进 BIOS 乱码，请务必先核对 `$FID = JX9D3205` 并留存备份）
+>
+> [Discussion #23](https://github.com/snow930/SnowMod-X99BIOS/discussions/23) — nihaoya29 的截图确认 ZX-X99D3 V2.0（`JX9D3205`）刷入 SnowMod-X99BIOS 后已进入 Windows 10 22H2。配置为 E5-2696 v3、4×8 GB DDR3-1600 和 Intel Arc A770 16 GB，GPU-Z 显示 ReBAR 已启用。
 > **快速入口**：[📦 下载一键刷写套件 (Koenao-ZX-X99D3-V2.0-flash-kit.zip)](https://github.com/snow930/SnowMod-X99BIOS/releases/download/Koenao-ZX-X99D3-V2.0/Koenao-ZX-X99D3-V2.0-flash-kit.zip) · [📄 原厂 16MB 底包备份](bak/JX9D3205.bin)
 
 基于科脑 `ZX-X99D3 V2.0` 原厂 16 MB 公包 [`bak/JX9D3205.bin`](bak/JX9D3205.bin) 深度定制。**不用手动外挂 EFI 驱动**，刷完即可在全中文界面里直接调核心/缓存/SA 三路降压与全核鸡血，并原生支持 ReBAR 开箱即用。

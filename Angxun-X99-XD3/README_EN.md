@@ -1,6 +1,8 @@
 # Angxun X99-XD3 (Custom BIOS)
 
 > **Supported Board**: Angxun X99-XD3 V2.11 (16 MB SPI Flash) ｜ **Verification Status**: ✅ Community-tested (Bilibili user [诗歌诗歌剧](https://www.bilibili.com/video/BV1mQCqz5ExC#reply327815908016), 12-22 21:35: "Angxun XD3 succeeded"; followed up at 23:59 about high voltage and AVX2 throttling)  
+>
+> [Discussion #63](https://github.com/snow930/SnowMod-X99BIOS/discussions/63) — jcss01 booted with sweet-spot defaults on an E5-2673 v3, 2×8 GB DDR3-1600 and an RX 580 2048SP. All-core turbo reached 3.1 GHz with ReBAR enabled.
 > **Quick Entry**: [📥 Download One-Click Flash Kit](https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-XD3-V2.11/X99-XD3-flash-kit.zip) ｜ [中文说明](README.md)
 
 Deeply customized from the already-localized **X99-XD3** BIOS base [`bak/X9XD3003_ZH_16M.bin`](bak/X9XD3003_ZH_16M.bin) (`V2.11 / MB-202605072026`) following the [X99-TF V3.0 Mod](../Huananzhi-X99-TF-V3.0/README.md) architecture. Completely preserves the base localization, bitmap font, boot LOGO, and factory IFD/ME, while adding PowerCut power-limit spoofing, full-dynamic turbo unlock, independent IA/CLR undervolting, and native ReBAR.

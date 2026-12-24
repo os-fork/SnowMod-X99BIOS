@@ -2,6 +2,8 @@
 
 > **Supported Motherboard**: KOENAO `ZX-X99D3 V2.0` (`$FID = JX9D3205`, 2026-09-17 vendor public release, SIO `NCT6796D`, 16 MB SPI Flash)
 > **Verification Status**: ✅ Community-tested (Bilibili user [大西瓜没你甜](https://www.bilibili.com/video/BV1mQCqz5ExC) confirmed 8M Sweet-Spot build `JX9D3205` flashed and running normally; note: isolated reports mentioned missing memory timing menu or garbled BIOS UI on differing revisions—verify `$FID = JX9D3205` and keep a backup)
+>
+> [Discussion #23](https://github.com/snow930/SnowMod-X99BIOS/discussions/23) — Screenshots from nihaoya29 show the ZX-X99D3 V2.0 (`JX9D3205`) running Windows 10 22H2 with SnowMod-X99BIOS, an E5-2696 v3, 4×8 GB DDR3-1600 and an Intel Arc A770 16 GB. GPU-Z shows ReBAR enabled.
 > **Quick Entry**: [📦 Download One-Click Flash Kit (Koenao-ZX-X99D3-V2.0-flash-kit.zip)](https://github.com/snow930/SnowMod-X99BIOS/releases/download/Koenao-ZX-X99D3-V2.0/Koenao-ZX-X99D3-V2.0-flash-kit.zip) · [📄 Stock 16MB Base Backup](bak/JX9D3205.bin) ｜ [中文说明](README.md)
 
 Deeply customized from the KOENAO `ZX-X99D3 V2.0` stock 16 MB public image [`bak/JX9D3205.bin`](bak/JX9D3205.bin). **No manual external EFI driver setup required**—after flashing, you can directly tune Core/Cache/SA three-rail undervolting and all-core turbo right inside the full Chinese UI, with native ReBAR enabled out of the box.

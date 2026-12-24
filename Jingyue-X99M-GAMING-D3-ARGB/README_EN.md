@@ -4,6 +4,8 @@
 >
 > **Verification Status**: `✅ Community-tested` (confirmed flashed successfully on real hardware by Bilibili user [肆肆幺零](https://space.bilibili.com/393610056) with `E5-2696 v3` at `IA -70 / CLR -50`, stable at `3.5 GHz` all-core under AIDA64 stress test; `FM25W128` 16MB SPI flash definition has also been added to `fparts.txt`; all FV/FFS checksums, LZMA round-trips, zero-missing-glyph SimSun 16px bitmap font, 4-store defaults sync, and byte-for-byte stock IFD/ME verification passed)
 >
+> [Discussion #52](https://github.com/snow930/SnowMod-X99BIOS/discussions/52) — YohaTam reported a successful boot and 3.3 GHz all-core on an E5-2698B v3, 4×8 GB DDR3-1866 and an RX 5700 XT.
+>
 > **Quick Entry**: [📦 Download One-Click Flash Kit (`X99M-GAMING-D3-ARGB-flash-kit.zip`)](https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99M-GAMING-D3-ARGB/X99M-GAMING-D3-ARGB-flash-kit.zip) ｜ [中文说明](README.md)
 
 A dynamic all-core turbo unlock BIOS deeply customized from the official JGINYUE **`X9MPS007` non-turbo-unlocked stock base image** [`bak/X9MPS007.bin`](bak/X9MPS007.bin), featuring an out-of-the-box Chinese–English reference & annotation UI. Unlike the official fixed-parameter turbo-unlock build, this build lets you tune 3-rail Core, Cache, and SA negative voltage offsets, ratios, and memory timings directly in the Chinese menu, with native Resizable BAR enabled by default.

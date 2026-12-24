@@ -1,7 +1,7 @@
 # 劲鲨 JINGSHA X99-D8I+ / X99-D8I（定制版 BIOS）
 
 > **适用主板**：劲鲨 JINGSHA X99-D8I+ / X99-D8I（单路 LGA2011-3，`$FID = X99-D007`，`Ver: X99-D8I 007` / `10/17/2020`，16 MB SPI Flash，两款实为同一原厂底包且 IFD/ME/驱动完全一致，可直接通用，无需另提 X99-D8I 适配需求；严格不含双路伴随驱动）
-> **验证状态**：🧪 待实机反馈（`SnowMod-JSD8I-v5.5` 在 v5.3 基础上补全 FV1 NVRAM 链尾默认值同步；`SnowMod-JSD8I-v5.3` 已修复旧版卡 POST `79` 问题并实机正常点亮，含原生 `PciBus` ReBAR、鸡血调压 v5.1、S3 保活与中英汉化；已完成全部 FV/FFS 校验和、LZMA 回环、SimSun 16px 零缺字点阵、四重默认存储同步、原厂 IFD/ME 逐字节一致性校验与 `UEFIExtract` 0 告警终检）
+> **验证状态**：✅ 社区已实测（官网玩家实测 E5-2698 v3 正常点亮并开启 ReBAR；延续 `v5.3` 修复旧版卡 POST `79` 问题并在 `v5.5` 补全 FV1 NVRAM 链尾默认值同步；已完成全部 FV/FFS 校验和、LZMA 回环、SimSun 16px 零缺字点阵、四重默认存储同步、原厂 IFD/ME 逐字节一致性校验与 `UEFIExtract` 0 告警终检）
 > **快速入口**：[📦 下载整合刷写包（Release Zip）](https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-D8I-PLUS/X99-D8I-PLUS-flash-kit.zip) · [📄 官方原厂底包备份](bak/Jingsha_X99-D8I-PLUS_orig.rom)
 
 本定制版 BIOS 基于劲鲨 **X99-D8I+** 原厂 16 MB 固件 [`bak/Jingsha_X99-D8I-PLUS_orig.rom`](bak/Jingsha_X99-D8I-PLUS_orig.rom)（`$FID = X99-D007`，`Ver: X99-D8I 007` / 日期 `10/17/2020`）深度定制，带来**中英对照与批注菜单、E5 v3 全核鸡血与三路独立降压、原生 Resizable BAR 开箱启用与隐藏内存时序解锁**，并完整保留原厂 IFD/ME 与硬件驱动。

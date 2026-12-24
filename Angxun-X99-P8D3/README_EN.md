@@ -1,6 +1,6 @@
 # Angxun X99-P8D3 V2.2 (Custom BIOS)
 
-> **Supported Board**: Angxun X99-P8D3 V2.2 (Single-Socket LGA2011-3, 16 MB SPI Flash) ｜ **Verification Status**: ⚠️ Not yet hardware-tested  
+> **Supported Board**: Angxun X99-P8D3 V2.2 (Single-Socket LGA2011-3, 16 MB SPI Flash) ｜ **Verification Status**: ✅ Community-tested (POST only)<br>
 > **Quick Entry**: [📥 Download One-Click Flash Kit](https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-P8D3/X99-P8D3-flash-kit.zip) ｜ [中文说明](README.md)
 
 Deeply customized from Angxun's **X99-P8D3 V2.2** factory 16 MB firmware [`bak/XP8D3005.bin`](bak/XP8D3005.bin) (`12/30/2025`), completely preserving factory IFD/ME, Type 2 board identifiers, and hardware drivers, and providing Chinese–English reference & annotation menus, E5 v3 full-dynamic turbo unlock, 3-rail independent undervolting, PCU CSR RAPL sync, and native ReBAR.
@@ -20,7 +20,7 @@ Deeply customized from Angxun's **X99-P8D3 V2.2** factory 16 MB firmware [`bak/X
 ## ⚠️ Must-Read Before Flashing
 
 > [!CAUTION]
-> 1. **Verify Motherboard Model & Testing Status**: Confirm your board is **Angxun ANGXUN X99-P8D3 V2.2 (Single-Socket LGA2011-3, 16 MB SPI Flash)** before flashing. All container checks, bitmap checks, and disassembly audits have passed, but **it has not yet been tested on real hardware** — always back up your current BIOS before proceeding.
+> 1. **Verify Motherboard Model & Testing Status**: Confirm your board is **Angxun ANGXUN X99-P8D3 V2.2 (Single-Socket LGA2011-3, 16 MB SPI Flash)** before flashing. All container checks, bitmap checks, and disassembly audits have passed. A QQ group member confirmed POST after flashing an X99-P8D3 but did not specify the PCB revision, image or hardware configuration. All-core turbo, ReBAR and stability remain unverified. Check `XP8D3005` and back up your BIOS before flashing.
 > 2. **Choose `[1]` or `[2]` Based on Your GPU**: The flash script prompts for one of two editions — for mainstream UEFI GOP-capable GPUs + GPT OS drives, select **`[1]` Sweet-Spot Default Edition** (`P8D3ZH_8M.bin`, CSM disabled, native ReBAR enabled out of the box); if you use a legacy GPU, mining card, non-GOP GPU, or are unsure about compatibility, select **`[2]` Stock-Defaults Edition** (`P8D3ZH_DEF_8M.bin`, keeps all modded features while keeping CSM enabled at factory defaults for safe display output).
 > 3. **Prefer Flashing Only the 8 MB BIOS Region**: Preferentially run **`FLASH_WINDOWS_P8D3_BIOS_ONLY.bat`** (automatic hardware pre-check, backs up original BIOS to `BACKUP_BIOS_PRE_P8D3.BIN`, and runs `fc /b` read-back verification after writing), leaving factory IFD/ME and NIC MAC untouched for lower risk.
 > 4. **Prevent Garbled Chinese BIOS Text**: When using the `_DEF` Stock-Defaults edition or with CSM enabled, **never enable `Above 4G Decoding` while `Video = Legacy`** (this causes Legacy VBE initialization to fail and fall back to 80×25 plain text mode, resulting in full-screen garbled characters). For modern UEFI GOP GPUs, flash the Sweet-Spot edition and clear CMOS, or change BIOS settings strictly in this order: **set `CSM → Video` to `UEFI` → save & reboot → disable `CSM` → enable `Above 4G` / `ReBAR`**. Legacy/non-GOP GPUs should keep Above 4G disabled under `_DEF`. If garbled text already occurred, power off and clear CMOS to recover.

@@ -2,6 +2,8 @@
 
 > **适用主板**：科脑 KOENAO X99-D3M4（单路 LGA2011-3，`$FID = X99M4005`，16 MB SPI Flash）
 > **验证状态**：✅ 社区已实测（B 站玩家 [米咻丶](https://www.bilibili.com/video/BV1mQCqz5ExC#reply322710423329)、[新时代的废弃物](https://www.bilibili.com/video/BV1mQCqz5ExC)（ReBAR 已启用）与 [起笔就很愁](https://www.bilibili.com/video/BV1mQCqz5ExC) 均反馈刷入运行正常；同时已补齐 `fparts.txt` 中的 `FM25W128` 16MB 芯片定义，已完成全部 FV/FFS 校验和、LZMA 回环、SimSun 16px 零缺字点阵、四重默认存储同步、原厂 IFD/ME 逐字节一致性校验与 `capstone` 反汇编审计）
+>
+> [Discussion #51](https://github.com/snow930/SnowMod-X99BIOS/discussions/51) — Yuexiq 使用 E5-2698B v3、P104-100 和 R5 340X，刷入 `D3M4ZH_DEF_8M.bin` 后一次点亮，全核 3.4 GHz，ReBAR 未开启。
 > **快速入口**：[📦 下载整合刷写包（Release Zip）](https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-D3M4/X99-D3M4-flash-kit.zip) · [📄 官方原厂底包备份](bak/X99D3M4_dump.bin)
 
 本定制版 BIOS 基于科脑 **X99-D3M4** 原厂 16 MB 固件 [`bak/X99D3M4_dump.bin`](bak/X99D3M4_dump.bin)（`$FID = X99M4005`，BIOS 版本 `5.11` / 日期 `03/06/2024`）深度打造，提供**中英对照与批注菜单、E5 v3 全核鸡血与三路独立降压、原生 Resizable BAR 开箱启用以及完整隐藏内存时序解锁**，同时完整保留原厂 IFD/ME 与硬件驱动。

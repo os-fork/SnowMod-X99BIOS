@@ -124,6 +124,7 @@
 
 > Only the most recent updates (2026-12-21 ~ 2026-12-24) are shown below; see [CHANGELOG_EN.md](CHANGELOG_EN.md) for the full history.
 
+* **2026-12-24 (Community reports)** — A QQ group member confirmed POST on the [Angxun X99-P8D3](Angxun-X99-P8D3/README_EN.md) after flashing. The PCB revision and image were unspecified. The [JINGSHA X99 V1.0](Jingsha-X99-V1.0/README_EN.md) (`KLX99018`) booted with sweet-spot defaults, reached 3.3 GHz all-core and showed ReBAR enabled in GPU-Z. See [Discussion #70](https://github.com/snow930/SnowMod-X99BIOS/discussions/70).
 * **2026-12-24 (Community Check-in: JGINYUE `X99 TITANIUM D4 ATX V1.21 / V1.01`)**: Added a new real-hardware check-in for [JGINYUE X99 TITANIUM D4 ATX V1.21 / V1.01](Jingyue-X99-TITANIUM-D4-V1.21/README_EN.md) from QQ group member **亚** (`E5-2696 v4` + 32 GB DDR4 4×8 GB / 2400 MHz + `AMD Radeon RX 580 2048SP`, GPT, `SnowMod-TID4-v5.1` flashed successfully and boots cleanly). Docs-only verification update — no BIOS image changes, existing users do not need to re-flash.
 * **2026-12-24 (Added JGINYUE `X99M-G D3/ARGB V2.2`; 101 Boards / 14 Brands)**: Added [JGINYUE X99M-G D3/ARGB V2.2](Jingyue-X99M-G-D3-ARGB-V2.2/README_EN.md) (`$FID=X9MG3006`, DDR3, `NCT5532D`, native ReBAR, built from the clean stock BIOS inside the official archive, `SnowMod-X99BIOS v5.5` + 4-store sync + `SimSun 16px` bilingual UI with 0 missing glyphs; ships `MG3V2ZH` and `MG3V2ZH_DEF`).
 * **2026-12-24 (Added JGINYUE `X99 GAMING8 D3`; 99 Boards / 14 Brands)**: Added [JGINYUE X99 GAMING8 D3](Jingyue-X99-GAMING8-D3/README_EN.md) (`$FID = KLX99107`, `2019-08-28`, DDR3, desktop 8-series PCH / ME `9.1.37.1002`, `NCT5532D`; `0x306F2` removed + `A134C001 v5.5` + 3-site `sigB` `PpmInitialize` patch + ported native ReBAR `PciBus` from `KLX99109` + `.rsrc` expansion for `Form 0x0081` & `$SPF` sync + `SimSun 16px` `903` glyphs / `0` missing).
@@ -320,7 +321,7 @@ All 91 boards in this repository are now unified on **SnowMod v5.5**. Numbers in
     <tr>
       <td><a href="Huananzhi-X99-TF-V1.0/README_EN.md"><strong>X99-TF V1.0</strong> (<code>G3X99016</code> · 2021-10-01 · ported native ReBAR + fixed <code>FIT</code>)</a></td>
       <td>Native (no tool)</td>
-      <td>⚠️ Untested</td>
+      <td>✅ Community-tested</td>
       <td><a href="https://github.com/snow930/SnowMod-X99BIOS/releases/download/TFV10/Huananzhi-X99-TF-V1.0-flash-kit.zip">Flash Kit</a></td>
       <td><a href="https://snow930.github.io/boards/huananzhi-x99-tf-v1-0/#checkin">Check-in</a></td>
     </tr>
@@ -462,7 +463,7 @@ All 91 boards in this repository are now unified on **SnowMod v5.5**. Numbers in
     <tr>
       <td><a href="Jingyue-X99M-PLUS-D3-V5.1/README_EN.md"><strong>X99M-PLUS D3 V5.1</strong> (<code>X9MP2014</code> · DDR3 separate pkg · no S3)</a></td>
       <td>Native (no tool)</td>
-      <td>⚠️ Untested</td>
+      <td>✅ Community-tested</td>
       <td><a href="https://github.com/snow930/SnowMod-X99BIOS/releases/download/JYMPD3V5/Jingyue-X99M-PLUS-D3-V5.1-flash-kit.zip">Flash Kit</a></td>
       <td><a href="https://snow930.github.io/boards/jingyue-x99m-plus-d3-v5-1/#checkin">Check-in</a></td>
     </tr>
@@ -597,7 +598,7 @@ All 91 boards in this repository are now unified on **SnowMod v5.5**. Numbers in
     <tr>
       <td><a href="Angxun-X99-P8D3/README_EN.md"><strong>X99-P8D3</strong> (<code>V2.2</code> / <code>XP8D3005</code>)</a></td>
       <td>Native (no tool)</td>
-      <td>⚠️ Untested</td>
+      <td>✅ Community-tested (POST only)</td>
       <td><a href="https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-P8D3/X99-P8D3-flash-kit.zip">Flash Kit</a></td>
       <td><a href="https://snow930.github.io/boards/angxun-x99-p8d3/#checkin">Check-in</a></td>
     </tr>
@@ -811,7 +812,7 @@ All 91 boards in this repository are now unified on **SnowMod v5.5**. Numbers in
     <tr>
       <td><a href="Jingsha-X99-V1.0/README_EN.md"><strong>X99 V1.0</strong> (<code>KLX99018</code> · same-source ReBAR + <code>Js8d3MpAll</code>)</a></td>
       <td>Native (no tool)</td>
-      <td>⚠️ Untested</td>
+      <td>✅ Community-tested</td>
       <td><a href="https://github.com/snow930/SnowMod-X99BIOS/releases/download/Jingsha-X99-V1.0/Jingsha-X99-V1.0-flash-kit.zip">Flash Kit</a></td>
       <td><a href="https://snow930.github.io/boards/jingsha-x99-v1-0/#checkin">Check-in</a></td>
     </tr>
@@ -938,7 +939,7 @@ All 91 boards in this repository are now unified on **SnowMod v5.5**. Numbers in
     <tr>
       <td><a href="Juxieshi-X99-K9/README_EN.md"><strong>X99-K9 D4</strong> (<code>X9XK9008</code> / <code>V5.2</code> · FIT pointer fix)</a></td>
       <td>Native (no tool)</td>
-      <td>⚠️ Untested</td>
+      <td>⚠️ BIOS setup reached, features unverified</td>
       <td><a href="https://github.com/snow930/SnowMod-X99BIOS/releases/download/Juxieshi-X99-K9/Juxieshi-X99-K9-flash-kit.zip">Flash Kit</a></td>
       <td><a href="https://snow930.github.io/boards/juxieshi-x99-k9/#checkin">Check-in</a></td>
     </tr>
@@ -989,7 +990,7 @@ All 91 boards in this repository are now unified on **SnowMod v5.5**. Numbers in
     <tr>
       <td><a href="Aigo-X99-D3MAX/README_EN.md"><strong>X99-D3MAX</strong> (<code>X9MD3001</code>)</a></td>
       <td>Native (no tool)</td>
-      <td>⚠️ Untested</td>
+      <td>✅ Community-tested</td>
       <td><a href="https://github.com/snow930/SnowMod-X99BIOS/releases/download/Aigo-X99-D3MAX/Aigo-X99-D3MAX-flash-kit.zip">Flash Kit</a></td>
       <td><a href="https://snow930.github.io/boards/aigo-x99-d3max/#checkin">Check-in</a></td>
     </tr>
@@ -1026,7 +1027,7 @@ All 91 boards in this repository are now unified on **SnowMod v5.5**. Numbers in
     <tr>
       <td><a href="Yingjie-ZX-X99D3M-V2.1/README_EN.md"><strong>ZX-X99D3M V2.1</strong> (<code>9D3MR202</code> · 2026-01-29 · native ReBAR · never cross-flash with Koenao <code>X99D3201</code>)</a></td>
       <td>Native (no tool)</td>
-      <td>⚠️ Untested</td>
+      <td>✅ Community-tested</td>
       <td><a href="https://github.com/snow930/SnowMod-X99BIOS/releases/download/Yingjie-ZX-X99D3M-V2.1/Yingjie-ZX-X99D3M-V2.1-flash-kit.zip">Flash Kit</a></td>
       <td><a href="https://snow930.github.io/boards/yingjie-zx-x99d3m-v2-1/#checkin">Check-in</a></td>
     </tr>
@@ -1257,7 +1258,7 @@ All 91 boards in this repository are now unified on **SnowMod v5.5**. Numbers in
 
 **Angxun-X99-P8D3** — [`Angxun-X99-P8D3/`](Angxun-X99-P8D3/README_EN.md), images `P8D3ZH.ROM` / `P8D3ZH_8M.bin`
 - Board: ANGXUN X99-P8D3 (`V2.2` / `XP8D3005`) Motherboard
-- Download: [8MB image][P8D3-8M] · [16MB image][P8D3-16M] · [Flash Kit][P8D3-KIT] (⚠️ untested on real hardware)
+- Download: [8MB image][P8D3-8M] · [16MB image][P8D3-16M] · [Flash Kit][P8D3-KIT] (✅ Community-tested (POST only))
 - Base: stock `XP8D3005.bin` (2025-12-30); `0x306F2` microcode removed with `FIT`/`MPDT` preserved, E5 v4 `0x406F1 rev 0x0B000038` preserved
 - ReBAR: stock native `PciBus` enabled out-of-the-box (no `ReBarState.exe`)
 - Highlights: full Chinese–English reference & annotation UI + SimSun 16px bitmap font (919 glyphs) + `A134C001` v5 (`IntelSetup=0x17CB`, 3-rail `[-]` undervolt + PCU CSR `0x0A0040E8/EC` + 3 `PpmInitialize` patches) + hidden OC menus unlocked (stock memory timings already accessible)
@@ -1369,7 +1370,7 @@ All 91 boards in this repository are now unified on **SnowMod v5.5**. Numbers in
 
 **Juxieshi-X99-K9** — [`Juxieshi-X99-K9/`](Juxieshi-X99-K9/README_EN.md), images `K9D4ZH.ROM` / `K9D4ZH_8M.bin`
 - Board: MACHINIST X99-K9 D4 (`X9XK9008`, `V5.2`, 2025-05-05)
-- Download: [8MB image][K9D4-8M] · [16MB image][K9D4-16M] · [Flash Kit][K9D4-KIT] (⚠️ untested on real hardware)
+- Download: [8MB image][K9D4-8M] · [16MB image][K9D4-16M] · [Flash Kit][K9D4-KIT] (⚠️ BIOS setup reached, features unverified)
 - Base: stock `X99K9D450.bin` (SMBIOS `MACHINST / X99-K9 / V5.2`); fixed stock `FIT` Type 0x01 `-0x110` pointer offset while preserving `MPDT`
 - ReBAR: stock native `PciBus` (`Above 4G` + `Re-Size BAR` enabled out-of-the-box, no `ReBarState.exe`)
 - Highlights: full Chinese–English reference & annotation UI + SimSun 16px bitmap font (911 glyphs) + `A134C001` v5 (`IntelSetup=0x17EC`, 3-rail IA/CLR/SA `[-]` undervolt + PCU CSR `0x0A0040E8/EC`, stock `PpmInitialize` untouched) + hidden OC menus unlocked + 4-store defaults synced (incl. `_DEF` variant) + 3-layer SnowMod branding
@@ -1411,7 +1412,7 @@ All 91 boards in this repository are now unified on **SnowMod v5.5**. Numbers in
 
 **Jingsha-X99-V1.0** — [`Jingsha-X99-V1.0/`](Jingsha-X99-V1.0/README_EN.md), images `JSV10ZH.ROM` / `JSV10ZH_8M.bin`
 - Board: JINGSHA X99 V1.0 (DDR3/ECC, `KLX99018` 2023 rev, 2023-04-21)
-- Download: [8MB image][JSV10-8M] · [16MB image][JSV10-16M] · [Flash Kit][JSV10-KIT] (⚠️ untested on real hardware)
+- Download: [8MB image][JSV10-8M] · [16MB image][JSV10-16M] · [Flash Kit][JSV10-KIT] (✅ Community-tested)
 - Base: stock `jingsha_x99_orig.bin` (SMBIOS `X99-D3 / 1.0`); all 3 `0x306F2` microcodes removed with `FIT`/`MPDT` preserved
 - ReBAR: same-source `KLX99017` (`Jingsha-X99-8D3`) native `PciBus` ported and bound to `Above 4G Decoding` (enabled out-of-the-box, no `ReBarState.exe`)
 - Highlights: full Chinese–English reference & annotation UI + SimSun 16px bitmap font (914 glyphs) + `A134C001` v5 + `Js8d3MpAll` (1S/2S safe, 3-rail IA/CLR/SA `[-]` undervolt + PCU CSR `0x0A0040E8/EC`, stock `PpmInitialize` untouched) + 4-store defaults synced (incl. `_DEF` variant) + 3-layer SnowMod branding

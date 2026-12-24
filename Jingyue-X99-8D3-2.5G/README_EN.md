@@ -4,6 +4,8 @@
 >
 > **Verification Status**: `✅ Community-tested` (Bilibili user [拖延派再快点](https://www.bilibili.com/video/BV1bi1RzKEr2#reply323058766369) reports the JGINYUE 8D3 flashed; 3060m cannot enable ReBAR, 580 works (stock also does))
 >
+> [Discussion #26](https://github.com/snow930/SnowMod-X99BIOS/discussions/26) — UFGHY reported dual E5-2696 v3 CPUs, 64 GB RAM, DG1 + P100 and sweet-spot defaults. HWiNFO in Windows identified the JGINYUE X99-8D3/2.5G running `SnowMod-8D3` and showed an average active clock of about 3.79 GHz for CPU #0. GPU-Z listed ReBAR as `Enabled` for the DG1, though several fields also showed `Unsupported GPU`.
+>
 > **Quick Entry**: [📦 Download One-Click Flash Kit (`X99-8D3-2.5G-flash-kit.zip`)](https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-8D3-2.5G/X99-8D3-2.5G-flash-kit.zip) ｜ [中文说明](README.md)
 
 A dynamic all-core turbo unlock BIOS deeply customized from the official JGINYUE **X99-8D3/2.5G (`J9984301`)** stock 16 MB firmware [`bak/J9984301.bin`](bak/J9984301.bin), featuring an out-of-the-box Chinese–English reference & annotation UI. After flashing, no external EFI driver is needed—you can directly tune independent 3-rail negative voltage offsets (IA/CLR/SA) for both CPUs inside the BIOS menu, with native Resizable BAR enabled out of the box.

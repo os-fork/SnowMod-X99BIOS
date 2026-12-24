@@ -1,6 +1,6 @@
 # 劲鲨 JINGSHA X99 V1.0（KLX99018 2023新版）（定制版 BIOS）
 
-> **适用主板**：劲鲨 JINGSHA X99 V1.0（KLX99018 2023新版）（LGA2011-3 DDR3/ECC，16MB SPI 芯片，`$FID = KLX99018`）｜**验证状态**：⚠️ 暂未实机测试  
+> **适用主板**：劲鲨 JINGSHA X99 V1.0（KLX99018 2023新版）（LGA2011-3 DDR3/ECC，16MB SPI 芯片，`$FID = KLX99018`）｜**验证状态**：✅ 社区已实测<br>
 > **快速入口**：[📦 下载一键刷写套件](https://github.com/snow930/SnowMod-X99BIOS/releases/download/Jingsha-X99-V1.0/Jingsha-X99-V1.0-flash-kit.zip)
 
 基于劲鲨 `X99 V1.0` 原厂 2023 新版底包 `jingsha_x99_orig.bin`（`$FID = KLX99018`，SMBIOS `X99-D3 / 1.0`，2023-04-21）深度定制，完整保留原厂 IFD/ME、硬件驱动与原厂板卡型号。追求**免外挂工具、开箱即用**：刷入后即可在 BIOS 的中英对照与批注菜单中直接调节 IA/CLR/SA 三路负压与全核鸡血，并原生支持 Resizable BAR。
@@ -17,10 +17,14 @@
 
 ---
 
+> [Discussion #70](https://github.com/snow930/SnowMod-X99BIOS/discussions/70) — **wangshen0133** 使用甜点默认版正常点亮（E5-2698B v3、64 GB 金士顿服务器内存、3060M 12 GB）。全核 3.3 GHz，FPU 负载下 2.7 GHz，GPU-Z 显示 ReBAR 已启用。AIDA64 的 CPU、FPU、缓存、内存单项及四项合测各 20 分钟均未死机。
+>
+> 该板按卖家标称的 X99-8D3 误刷 `KLX99017` 后卡 B7，核对 PCB 丝印 X99 V1.0 后用编程器刷回 `KLX99018` 恢复。3060M 在原版默认设置下卡 D4，改刷甜点版后点亮。
+
 ## ⚠️ 刷前必看（3 条红线）
 
 > [!CAUTION]
-> 1. **核对主板型号与未实测提示**：本固件基于 2023 年新版 `KLX99018` 底包制作（已内置 `A134C001` + `Js8d3MpAll`，兼容单/双路识别）。老版 `KLX99017` 双路用户请对照 [`Jingsha-X99-8D3/`](../Jingsha-X99-8D3/README.md)。本固件 **⚠️ 暂未实机测试**（已完成全部 FV/FFS 校验和、LZMA 流回环、点阵字库、四重默认存储、原厂 IFD/ME 逐字节一致校验及 `audit-ffs` DXE 审计，尚待实机反馈），首次刷写请务必保留备份并建议备好编程器。
+> 1. **核对主板型号与实测范围**：本固件基于 2023 年新版 `KLX99018` 底包制作（已内置 `A134C001` + `Js8d3MpAll`，兼容单/双路识别）。老版 `KLX99017` 双路用户请对照 [`Jingsha-X99-8D3/`](../Jingsha-X99-8D3/README.md)。本固件 **✅ 社区已实测**（已完成全部 FV/FFS 校验和、LZMA 流回环、点阵字库、四重默认存储、原厂 IFD/ME 逐字节一致校验及 `audit-ffs` DXE 审计），首次刷写请务必保留备份并建议备好编程器。
 > 2. **刷写前先选对版本（脚本会让你二选一）**：
 >    * 选 **`[1]` 甜点默认版**（`JSV10ZH_8M.bin`）：显卡支持纯 UEFI/GOP 且系统为 GPT 分区，选这个**开箱即开原生 ReBAR**。
 >    * 选 **`[2]` 原版默认版**（`JSV10ZH_DEF_8M.bin`）：**老显卡、矿卡、无 GOP 显卡，或不确定自己显卡/系统支不支持纯 UEFI**，强烈选这个！全部魔改功能都在，只是默认保留原厂 CSM 开启，**保证先安全亮机不黑屏**，进 BIOS 后再按需调整。

@@ -1,6 +1,6 @@
 # JINGSHA X99 V1.0 (KLX99018 2023 New Revision) (Custom BIOS)
 
-> **Supported Motherboard**: JINGSHA X99 V1.0 (KLX99018 2023 New Revision) (LGA2011-3 DDR3/ECC, 16MB SPI chip, `$FID = KLX99018`) ｜ **Verification Status**: ⚠️ Untested on real hardware  
+> **Supported Motherboard**: JINGSHA X99 V1.0 (KLX99018 2023 New Revision) (LGA2011-3 DDR3/ECC, 16MB SPI chip, `$FID = KLX99018`) ｜ **Verification Status**: ✅ Community-tested<br>
 > **Quick Entry**: [📦 Download One-Click Flash Kit](https://github.com/snow930/SnowMod-X99BIOS/releases/download/Jingsha-X99-V1.0/Jingsha-X99-V1.0-flash-kit.zip) ｜ [中文说明](README.md)
 
 Deeply customized based on the JINGSHA `X99 V1.0` stock 2023 new-revision base image `jingsha_x99_orig.bin` (`$FID = KLX99018`, SMBIOS `X99-D3 / 1.0`, 2023-04-21), fully preserving the stock IFD/ME, hardware drivers, and original motherboard model strings. Designed to be **tool-free and ready out of the box**: once flashed, you can directly tune IA/CLR/SA 3-rail undervolting and all-core turbo unlock in the BIOS Chinese–English reference & annotation menu, with native Resizable BAR support included.
@@ -17,10 +17,14 @@ Deeply customized based on the JINGSHA `X99 V1.0` stock 2023 new-revision base i
 
 ---
 
+> [Discussion #70](https://github.com/snow930/SnowMod-X99BIOS/discussions/70) — **wangshen0133** booted with sweet-spot defaults on an E5-2698B v3, 64 GB of Kingston server RAM and a 12 GB 3060M. The CPU reached 3.3 GHz all-core and 2.7 GHz under FPU load. GPU-Z showed ReBAR enabled. AIDA64 ran for 20 minutes per test (CPU, FPU, cache and memory separately, then combined) without freezing.
+>
+> The board was sold as an X99-8D3 and stalled at B7 after flashing `KLX99017`. The user checked the X99 V1.0 PCB marking and recovered with a programmer and `KLX99018`. The 3060M stalled at D4 with stock defaults and booted with sweet-spot defaults.
+
 ## ⚠️ Must-Read Before Flashing (3 Red Lines)
 
 > [!CAUTION]
-> 1. **Verify Board Model & Untested Notice**: This firmware is built on the 2023 new-revision `KLX99018` base image (with built-in `A134C001` + `Js8d3MpAll`, supporting single/dual-socket detection). Users of the older `KLX99017` dual-socket revision should refer to [`Jingsha-X99-8D3/`](../Jingsha-X99-8D3/README.md). This firmware is **⚠️ untested on real hardware** (all FV/FFS checksums, LZMA round-trips, bitmap font checks, 4-store defaults sync, byte-for-byte stock IFD/ME verification, and `audit-ffs` DXE audits have passed, awaiting real-hardware feedback). Always keep a backup and have an SPI programmer ready before your first flash.
+> 1. **Verify Board Model & Test Scope**: This firmware is built on the 2023 new-revision `KLX99018` base image (with built-in `A134C001` + `Js8d3MpAll`, supporting single/dual-socket detection). Users of the older `KLX99017` dual-socket revision should refer to [`Jingsha-X99-8D3/`](../Jingsha-X99-8D3/README.md). This firmware is **✅ Community-tested** (all FV/FFS checksums, LZMA round-trips, bitmap font checks, 4-store defaults sync, byte-for-byte stock IFD/ME verification, and `audit-ffs` DXE audits have passed). Always keep a backup and have an SPI programmer ready before your first flash.
 > 2. **Pick the Right Variant Before Flashing (Script Prompts You to Choose 1 of 2)**:
 >    * Choose **`[1]` Sweet-Spot Default (`甜点默认版`)** (`JSV10ZH_8M.bin`): If your GPU supports pure UEFI/GOP and your OS drive uses GPT partitioning, pick this for **native ReBAR enabled out of the box**.
 >    * Choose **`[2]` Stock Default (`原版默认版`)** (`JSV10ZH_DEF_8M.bin`): **For legacy GPUs, mining cards, non-GOP GPUs, or if you are unsure whether your GPU/OS supports pure UEFI**, strongly choose this! All modded features are included, except stock CSM Enabled defaults are preserved to **guarantee a safe POST without a black screen**; you can adjust settings in BIOS afterward.

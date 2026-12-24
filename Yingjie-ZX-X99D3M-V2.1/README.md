@@ -1,7 +1,7 @@
 # 鹰捷 YINGJIE ZX-X99D3M V2.1（`9D3MR202` 定制版 BIOS）
 
 > **适用主板**：鹰捷 YINGJIE `ZX-X99D3M V2.1`（`$FID = 9D3MR202`，2026-01-29 原厂底包，8 系拆机桥 ME `9.1.37.1002` / `PCHSTRP0 = 0x0020D783` / DDR3 四通道，16 MB SPI Flash）
-> **验证状态**：⚠️ 暂未实机测试（已完成完整固件结构、校验和、字库、`$SPF`/NVAR 四重默认值与指令级静态审计，尚待实机上电反馈）
+> **验证状态**：✅ 社区已实测（官网玩家实测 E5-2673 v3 + 4×16GB 内存 + RX 9070 XT 甜点默认版，IA `-60mV` / CLR `-20mV`，正常点亮并开启 ReBAR）
 > **快速入口**：[📦 下载一键刷写套件 (Yingjie-ZX-X99D3M-V2.1-flash-kit.zip)](https://github.com/snow930/SnowMod-X99BIOS/releases/download/Yingjie-ZX-X99D3M-V2.1/Yingjie-ZX-X99D3M-V2.1-flash-kit.zip) · [📄 原厂 16MB 公包底包](bak/9D3MR202.bin) · [🔗 需求来源 Issue #24](https://github.com/snow930/SnowMod-X99BIOS/issues/24)
 
 基于 [Issue #24](https://github.com/snow930/SnowMod-X99BIOS/issues/24) 机型并升级采用官方纯净无 IO 公包 `ZX-X99D3M V2.1` [`bak/9D3MR202.bin`](bak/9D3MR202.bin)（`$FID = 9D3MR202`，2026-01-29，未初始化出厂 ME `9.1.37.1002`，与原备份 `IFD`/`FV_MAIN`/`FV_BB` 逐字节一致）深度定制。**保留原机四通道 DDR3 内存布线与 PCIe/显示通道初始化，免去跨刷科脑导致的通道丢失与 DP 无输出问题**，刷完即可在全中文界面里直接调核心/缓存/SA 三路降压与全核鸡血，并原生支持 ReBAR 开箱即用。
@@ -21,7 +21,7 @@
 ## ⚠️ 刷前必看
 
 > [!CAUTION]
-> 1. **未实机测试提醒 & 严格核对硬件批次**：本固件 **⚠️ 暂未实机测试**（已完成全部校验和、LZMA 流、点阵字库、四重默认存储与 `audit-ffs` / `UEFIExtract` 静态审计，尚待实机反馈）。刷前请肉眼核对主板 PCB 丝印为 **鹰捷 `ZX-X99D3M V2.1`（`$FID = 9D3MR202`、2026-01-29、8 系芯片组 ME `9.1.37.1002`、DDR3 四通道、16 MB SPI Flash）**，**严禁与科脑 `ZX-X99D3 V2.0 (X99D3201 / JX9D3205)` 等其他 `X99D3` 主板混刷**！
+> 1. **严格核对硬件批次**：本固件已获 **✅ 社区已实测**（官网玩家实测 E5-2673 v3 + 4×16GB 内存 + RX 9070 XT 甜点默认版，IA `-60mV` / CLR `-20mV`，正常点亮并开启 ReBAR；已完成全部校验和、LZMA 流、点阵字库、四重默认存储与 `audit-ffs` / `UEFIExtract` 静态审计）。刷前请肉眼核对主板 PCB 丝印为 **鹰捷 `ZX-X99D3M V2.1`（`$FID = 9D3MR202`、2026-01-29、8 系芯片组 ME `9.1.37.1002`、DDR3 四通道、16 MB SPI Flash）**，**严禁与科脑 `ZX-X99D3 V2.0 (X99D3201 / JX9D3205)` 等其他 `X99D3` 主板混刷**！
 > 2. **已跨刷过其他板卡固件的回退说明**：如果您此前已跨刷了科脑 `XD3201` 等异厂固件，请确认使用本目录的 **`YJD3MZH_8M.bin`**（或直接用编程器整片写入 16 MB **`YJD3MZH.ROM`**），并在刷完后**断电清 CMOS**；若曾刷坏前 8 MB IFD/ME 或卡死无法进系统，禁止再运行 Windows 脚本，请直接使用编程器整片写入 16 MB **`YJD3MZH.ROM`**（无 GOP 老卡用 **`YJD3MZH_DEF.ROM`**）。
 > 3. **刷写时选 `[1]` 还是 `[2]`？**：
 >    - **`[1]` 甜点默认版（`YJD3MZH_8M.bin` / `YJD3MZH.ROM`，现代 UEFI 显卡推荐）**：默认关闭 CSM、开启 Above 4G 与原生 ReBAR，并启用鸡血/C-State/ASPM 调优。

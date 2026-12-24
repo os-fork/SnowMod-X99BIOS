@@ -4,6 +4,8 @@
 >
 > **验证状态**：`✅ 社区已实测`（B 站玩家 [肆肆幺零](https://space.bilibili.com/393610056) 实机刷入成功，搭配 `E5-2696 v3`（`IA -70 / CLR -50`）AIDA64 烤鸡全核 `3.5GHz` 稳定；同时已为 `fparts.txt` 补齐 `FM25W128` 16MB 芯片定义，已完成全部 FV/FFS 校验和、LZMA 回环、SimSun 16px 零缺字点阵、四重默认存储同步及原厂 IFD/ME 逐字节一致性校验）
 >
+> [Discussion #52](https://github.com/snow930/SnowMod-X99BIOS/discussions/52) — YohaTam 使用 E5-2698B v3、4×8 GB DDR3-1866 和 RX 5700 XT，正常点亮，全核 3.3 GHz。
+>
 > **快速入口**：[📦 下载一键刷写套件 (`X99M-GAMING-D3-ARGB-flash-kit.zip`)](https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99M-GAMING-D3-ARGB/X99M-GAMING-D3-ARGB-flash-kit.zip)
 
 基于精粤官网 **`X9MPS007` 版原厂未鸡血底包** [`bak/X9MPS007.bin`](bak/X9MPS007.bin) 深度定制的开箱即用中英对照与批注菜单的全动态鸡血 BIOS。相比官方固定参数不可调的鸡血包，本版支持直接在中文菜单调节核心、缓存与 SA 三路负压、倍频与时序，并默认启用原生 Resizable BAR。

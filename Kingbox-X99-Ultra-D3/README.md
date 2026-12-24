@@ -2,6 +2,8 @@
 
 > **适用主板**：黑金刚 KINGBOX X99Ultra-D3（含 `KINGBOX X99Ultra-V2.0-D3`，`$FID = X9UD3001`，SMBIOS `KINGBOX / X99Ultra-D3`，8 MB 纯 BIOS Region）
 > **验证状态**：✅ 社区已实测（社区玩家实机验证通过）
+>
+> [Discussion #19](https://github.com/snow930/SnowMod-X99BIOS/discussions/19) — 2190HAOCESUE 使用 E5-2696 v3 和 RX 5700 XT，UEFI 启动正常，GPU-Z 显示 ReBAR 已启用。
 > **快速入口**：[📦 下载一键刷写套件 (Kingbox-X99-Ultra-D3-flash-kit.zip)](https://github.com/snow930/SnowMod-X99BIOS/releases/download/Kingbox-X99-Ultra-D3/Kingbox-X99-Ultra-D3-flash-kit.zip)
 
 基于黑金刚 X99Ultra-D3 原厂 8 MB 纯 BIOS Region 底包 [`bak/X9UD3001_8M.rom`](bak/X9UD3001_8M.rom) 深度定制（经逐 FFS 模块比对，`KINGBOX X99Ultra-V2.0-D3` 2026-04-24 8 MB 提取包与 `X9UD3001` 全部 310 个模块代码完全一致，仅 SMBIOS 日期不同，可直接通用本固件）。**不用手动外挂 EFI 驱动**，刷完即可在全中文界面里直接调核心/缓存/SA 三路降压与全核鸡血，并原生支持 ReBAR 开箱即用。

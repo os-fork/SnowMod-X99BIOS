@@ -1,6 +1,6 @@
 # MACHINIST X99-K9 (D4) (Modded BIOS)
 
-> **Supported Motherboard**: MACHINIST X99-K9 (D4) V5.2 (LGA2011-3 DDR4, C612 PCH / SPS 3.1.3.72, 16MB SPI Flash, `$FID = X9XK9008`) | **Verification Status**: ⚠️ Not yet hardware-tested ([Discussion #67](https://github.com/snow930/SnowMod-X99BIOS/discussions/67) confirmed POST into BIOS only; full validation pending)  
+> **Supported Motherboard**: MACHINIST X99-K9 (D4) V5.2 (LGA2011-3 DDR4, C612 PCH / SPS 3.1.3.72, 16MB SPI Flash, `$FID = X9XK9008`) | **Verification Status**: ⚠️ BIOS setup reached, features unverified ([Discussion #67](https://github.com/snow930/SnowMod-X99BIOS/discussions/67) confirmed POST into BIOS only; full validation pending)<br>
 > **Compatibility Note**: Per [Discussion #62](https://github.com/snow930/SnowMod-X99BIOS/discussions/62), this kit uses support-provided `X9XK9008` (V5.2, `2025-05-05`). If your `X99-K9 D4` ships with official `X9XK9007` (V5.1, `2023-12-25`) or encounters issues on `X9XK9008`, use [`Juxieshi-X99-K9-D3`](../Juxieshi-X99-K9-D3/README_EN.md) instead (309/310 FFS modules byte-identical; only `DAF4BF89` SMBIOS model string differs, identical first 8MB IFD/SPS).  
 > **Quick Entry**: [📦 Download One-Click Flash Kit](https://github.com/snow930/SnowMod-X99BIOS/releases/download/Juxieshi-X99-K9/Juxieshi-X99-K9-flash-kit.zip) ｜ [中文说明](README.md)
 
@@ -21,7 +21,7 @@ Deeply customized based on the MACHINIST `X99-K9 D4` stock image `X99K9D450.bin`
 ## ⚠️ Must-Read Before Flashing (3 Red Lines)
 
 > [!CAUTION]
-> 1. **Verify Board Revision / Chipset & Untested Notice**: This firmware is **⚠️ not yet hardware-tested** and is **ONLY for C612 server PCH (SPS 3.1.3.72) + V5.2 (2025-05-05 / `$FID = X9XK9008` / 16MB SPI / `NCT5532D`)**; **do NOT cross-flash onto B85/H81/Q87 desktop-PCH or V1/V2 revisions of X99-K9**! Always keep a backup before your first flash and have a hardware SPI programmer ready.
+> 1. **Verify Board Revision / Chipset & Test Scope**: Only BIOS setup has been verified. This firmware is **ONLY for C612 server PCH (SPS 3.1.3.72) + V5.2 (2025-05-05 / `$FID = X9XK9008` / 16MB SPI / `NCT5532D`)**; **do NOT cross-flash onto B85/H81/Q87 desktop-PCH or V1/V2 revisions of X99-K9**! Always keep a backup before your first flash and have a hardware SPI programmer ready.
 > 2. **Pick the Right Variant Before Flashing (The script prompts you to choose)**:
 >    * Choose **`[1]` Sweet-Spot Defaults Edition** (`K9D4ZH_8M.bin`): If your GPU supports pure UEFI/GOP and your OS drive uses GPT partitioning, choose this for **native ReBAR enabled out of the box**.
 >    * Choose **`[2]` Stock-Defaults Edition** (`K9D4ZH_DEF_8M.bin`): **For older GPUs, mining cards, non-GOP GPUs, or if you are unsure whether your GPU/OS supports pure UEFI**, strongly choose this! All modded features are included, except stock CSM-enabled defaults are preserved to **guarantee a safe POST without a black screen**; you can adjust settings in BIOS later as needed.

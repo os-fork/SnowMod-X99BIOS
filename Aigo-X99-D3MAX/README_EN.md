@@ -1,6 +1,6 @@
 # aigo X99-D3MAX (Custom BIOS)
 
-> **Supported Board**: aigo X99-D3MAX (LGA2011-3 DDR3, 16MB SPI chip, `$FID = X9MD3001`) ｜ **Verification Status**: ⚠️ Not yet hardware-tested  
+> **Supported Board**: aigo X99-D3MAX (LGA2011-3 DDR3, 16MB SPI chip, `$FID = X9MD3001`) ｜ **Verification Status**: ✅ Community-tested (official site check-in: E5-2698B v3 + 24GB DDR3 + GTX 960M on Sweet-Spot edition, all-core 3.4GHz / `-75mV`, booted cleanly)  
 > **Quick Entry**: [📦 Download One-Click Flash Kit](https://github.com/snow930/SnowMod-X99BIOS/releases/download/Aigo-X99-D3MAX/Aigo-X99-D3MAX-flash-kit.zip) ｜ [中文说明](README.md)
 
 Deeply customized from the factory full-dump base image `fullbackup_020826_115501.bin` for the aigo `X99-D3MAX` (`$FID = X9MD3001`, SMBIOS `aigo / X99M D3 MAX / V1.1 / MB-202411052024`, 2024-11-05), completely preserving the factory IFD/ME, hardware drivers, and factory board model strings. Built for **external-tool-free, out-of-the-box** operation: once flashed, you can directly tune IA/CLR/SA 3-rail negative voltage offsets and all-core turbo unlock inside the BIOS Chinese–English reference & annotation menus, with native Resizable BAR support enabled out of the box.
@@ -20,7 +20,7 @@ Deeply customized from the factory full-dump base image `fullbackup_020826_11550
 ## ⚠️ Must-Read Before Flashing (3 Red Lines)
 
 > [!CAUTION]
-> 1. **Verify Motherboard Model & Untested Notice**: This firmware is **⚠️ not yet hardware-tested** (all FV/FFS checksums, LZMA stream round-trips, bitmap font checks, 4-store default sync, byte-for-byte factory IFD/ME verification, and `audit-ffs` DXE audit have passed; real-hardware feedback is pending). Always keep a backup on your first flash, and having an SPI programmer ready is recommended.
+> 1. **Verify Motherboard Model**: This firmware is **✅ community-tested** (official site check-in: E5-2698B v3 + 24GB DDR3 + GTX 960M on Sweet-Spot edition, all-core 3.4GHz / `-75mV`, booted cleanly; all FV/FFS checksums, LZMA stream round-trips, bitmap font checks, 4-store default sync, byte-for-byte factory IFD/ME verification, and `audit-ffs` DXE audit have passed). Always keep a backup on your first flash, and having an SPI programmer ready is recommended.
 > 2. **Choose the Right Variant Before Flashing (the script offers two choices)**:
 >    * Choose **`[1]` Sweet-Spot Default Edition** (`D3MAXZH_8M.bin`): Pick this if your GPU supports pure UEFI/GOP and your OS drive uses GPT partitioning for **native ReBAR enabled out of the box**.
 >    * Choose **`[2]` Stock-Defaults Edition** (`D3MAXZH_DEF_8M.bin`): **Strongly recommended for legacy GPUs, mining cards, non-GOP GPUs, or if you are unsure whether your GPU/OS supports pure UEFI!** All modded features remain included, while factory default settings (CSM enabled) are preserved to **guarantee safe display output without a black screen**; you can adjust settings in BIOS afterward as needed.

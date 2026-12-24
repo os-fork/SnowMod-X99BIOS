@@ -4,6 +4,8 @@
 >
 > **验证状态**：`✅ 社区已实测`（B 站玩家 [拖延派再快点](https://www.bilibili.com/video/BV1bi1RzKEr2#reply323058766369) 反馈精粤 8D3 已刷入；3060m 无法开启 ReBAR，580 正常（原版亦可））
 >
+> [Discussion #26](https://github.com/snow930/SnowMod-X99BIOS/discussions/26) — UFGHY 报告使用双路 E5-2696 v3、64 GB 内存、DG1 + P100 和甜点默认版。Windows 下的 HWiNFO 截图显示主板为 JGINYUE X99-8D3/2.5G，BIOS 为 `SnowMod-8D3`，CPU #0 平均活动频率约 3.79 GHz。GPU-Z 的 DG1 页面显示 ReBAR 为 `Enabled`，但部分支持项同时显示 `Unsupported GPU`。
+>
 > **快速入口**：[📦 下载一键刷写套件 (`X99-8D3-2.5G-flash-kit.zip`)](https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-8D3-2.5G/X99-8D3-2.5G-flash-kit.zip)
 
 基于精粤官方 **X99-8D3/2.5G（`J9984301`）** 原厂 16 MB 固件 [`bak/J9984301.bin`](bak/J9984301.bin) 深度定制的开箱即用中英对照与批注菜单的全动态鸡血 BIOS。刷入后无需外挂 EFI 驱动，直接在 BIOS 中文菜单里就能调节两颗 CPU 的核心、缓存与系统代理（IA/CLR/SA）三路独立负压降压，并自带原生 Resizable BAR。
