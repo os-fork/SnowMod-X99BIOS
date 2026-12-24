@@ -122,8 +122,9 @@
 
 ### 📢 Recent Updates
 
-> Only the most recent updates (2026-12-21 ~ 2026-12-23) are shown below; see [CHANGELOG_EN.md](CHANGELOG_EN.md) for the full history.
+> Only the most recent updates (2026-12-21 ~ 2026-12-24) are shown below; see [CHANGELOG_EN.md](CHANGELOG_EN.md) for the full history.
 
+* **2026-12-24 (Added JGINYUE `X99 GAMING8 D3`; 99 Boards / 14 Brands)**: Added [JGINYUE X99 GAMING8 D3](Jingyue-X99-GAMING8-D3/README_EN.md) (`$FID = KLX99107`, `2019-08-28`, DDR3, desktop 8-series PCH / ME `9.1.37.1002`, `NCT5532D`; `0x306F2` removed + `A134C001 v5.5` + 3-site `sigB` `PpmInitialize` patch + ported native ReBAR `PciBus` from `KLX99109` + `.rsrc` expansion for `Form 0x0081` & `$SPF` sync + `SimSun 16px` `903` glyphs / `0` missing).
 * **2026-12-24 (Added ASRock `X99 Extreme3` Programmer-Only Build; 98 Boards / 14 Brands)**: Added [ASRock X99 Extreme3](ASRock-X99-Extreme3/README_EN.md) (`$FID = A1219`, BIOS `3.70`, non-standard 14 MB BIOS layout, SPI programmer 16 MB full-chip only; stock UI/Logo preserved, `0x306F2` removed + `A134C001 v5.5` + custom 3-site `PpmInitialize` patch + `ReBarDxe` + `ReBarState.exe`).
 * **2026-12-23 (Added Koenao `ZX-DU99D4 V1.41` Dual-Socket Board; 97 Boards Total)**: Added [Koenao ZX-DU99D4 V1.41](Koenao-ZX-DU99D4-V1.41/README_EN.md) (`$FID = DU994400`, dual-socket DDR4, C612 / `SPS 3.1.3.38`, stock native ReBAR, `Du99MpAll v5`, `900` glyphs / `0` missing).
 * **2026-12-23 (Fixed `X99-P3` DDR3 pre-check + Added `X99-P3 V1.6` & `V9.01`; 96 Boards Total)**: Fixed the `DDR4` typo in [ANGXUN X99-P3 V5.23](Angxun-X99-P3-V5.23/README_EN.md) flash pre-check and added cross-chipset guards; added [ANGXUN X99-P3 V1.6](Angxun-X99-P3-V1.6/README_EN.md) (`$FID = X99P3010`, desktop 8-series PCH / ME 9.1, `2026-03-11`, `899` glyphs) and [ANGXUN X99-P3 V9.01](Angxun-X99-P3-V9.01/README_EN.md) (`$FID = X99P3002`, desktop 8-series PCH / ME 9.1, `2025-11-19`, `896` glyphs), both built on `v5.5`, passing `x99_rom_inspect`, `x99_bios_localize`, and `audit-ffs`, with cross-links across all 3 revisions.
