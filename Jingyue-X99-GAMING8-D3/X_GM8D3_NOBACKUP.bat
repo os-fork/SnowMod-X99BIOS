@@ -1,7 +1,7 @@
 @echo off
 cls
 echo ============================================================
-echo  JGINYUE X99-GAMING8-D3 V2.0 (KLX99107) - FLASH (no backup)
+echo  JGINYUE X99-GAMING8-D3 (KLX99107) - FLASH (no backup)
 echo  Image: GM8D3ZH.ROM / GM8D3ZH_DEF.ROM
 echo ============================================================
 

@@ -1,7 +1,7 @@
 @echo off
 setlocal
 set "FLASH_BAT=%~f0"
-title JGINYUE X99-GAMING8-D3 V2.0 - Full 16MB Flash
+title JGINYUE X99-GAMING8-D3 - Full 16MB Flash
 fltmc >nul 2>&1
 if errorlevel 1 (
     powershell -NoProfile -Command "Start-Process -FilePath $env:FLASH_BAT -Verb RunAs"
@@ -30,8 +30,8 @@ function Wait-KeyExit {
 }
 
 $BannerLines = @(
-    '精粤 JGINYUE X99-GAMING8-D3 V2.0 (KLX99107) - 整片刷写 16MB 完整镜像'
-    'JGINYUE X99-GAMING8-D3 V2.0 (KLX99107) - Full 16MB Flash'
+    '精粤 JGINYUE X99-GAMING8-D3 (KLX99107) - 整片刷写 16MB 完整镜像'
+    'JGINYUE X99-GAMING8-D3 (KLX99107) - Full 16MB Flash'
     '镜像 Image: GM8D3ZH.ROM / GM8D3ZH_DEF.ROM  前 8MB 为官方原厂 IFD/ME，后 8MB 为魔改 BIOS'
 )
 $Variants = @(
@@ -46,7 +46,7 @@ $NoticeLines = @(
 $AckPrompt = '确认整片写入 16MB %TARGET_IMG%? 输入 Y 确认，其他键退出 [Y/N]: '
 $DoneLines = @(
     '刷写完成！请关机断电清 CMOS（或进 BIOS 按 F3 加载优化默认值并按 F4 保存）。'
-    '本版采用同源移植重定位 F8D-V2.0 原生 PciBus Resizable BAR（绑定 Above 4G 偏移 0x48），无需运行 ReBarState.exe。'
+    '本版采用同源移植重定位 KLX99109 同源移植原生 PciBus Resizable BAR（Setup=0x4E, 绑定 Above 4G 偏移 0x17），无需运行 ReBarState.exe。'
 )
 $BackupFile = 'BACKUP_PRE_GM8D3.BIN'
 $InitialBackupFile = 'BACKUP_INITIAL_FULL_16M.BIN'

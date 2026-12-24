@@ -64,6 +64,10 @@ SHARED_FID_GROUPS: dict[str, list[str]] = {
         "Jingyue-X99M-PLUS-D3-V5.1",
         "Jingyue-X99M-PLUS-D4-V5.X",
     ],
+    "H81X9903": [
+        "Huananzhi-X99-QD4-V1.0",
+        "Huananzhi-X99-QD4-V3.0",
+    ],
 }
 
 # Curated safety cross-check rules per board (merged into common/boards.json)
@@ -144,8 +148,8 @@ CURATED_BOARD_META: dict[str, dict] = {
         "expected_memory": "DDR3",
         "expected_sockets": 1,
         "expected_product_regex": r"X99|GAMING8|KLX99107",
-        "danger_product_regex": r"GAMING9|X99M-PLUS|X99-9D3|X99-8D3|X99-8D4|TITANIUM|X99I-SERVER|X99-TF|X99-F8|X99-T8",
-        "danger_version_regex": r"X9GM9|X9MP2|X9MPS|X9MPA|X99H8|J9984|J99TI|KLX99109|KLX99115|KLX99117|G3X99|HN368",
+        "danger_product_regex": r"GAMING9|X99M|X99-9D3|X99-8D3|X99-8D4|TITANIUM|X99I-SERVER|X99-TF|X99-F8|X99-T8",
+        "danger_version_regex": r"X9GM9|X9MP2|X9MPS|X9MPA|X99VG|X99MG|X99H8|J9984|J99TI|KLX99109|KLX99115|KLX99117|G3X99|HN368",
         "danger_bios_date": "",
         "pcb_check_note": "请核对 PCB 丝印为精粤 JGINYUE X99 GAMING8 D3（DDR3，桌面 8 系南桥 ME 9.1.37.1002，PCHSTRP0=0x0020D783，$FID=KLX99107，2019-08-28，NCT5532D，16MB SPI）；严禁与 GAMING9/X99M/TITANIUM/8D3/9D3 或科脑 KLX99109/KLX99115/KLX99117 混刷！",
     },

@@ -1,7 +1,7 @@
 @echo off
 setlocal
 set "FLASH_BAT=%~f0"
-title JGINYUE X99-GAMING8-D3 V2.0 - Flash Modded BIOS Region 8MB
+title JGINYUE X99-GAMING8-D3 - Flash Modded BIOS Region 8MB
 fltmc >nul 2>&1
 if errorlevel 1 (
     powershell -NoProfile -Command "Start-Process -FilePath $env:FLASH_BAT -Verb RunAs"
@@ -30,8 +30,8 @@ function Wait-KeyExit {
 }
 
 $BannerLines = @(
-    '精粤 JGINYUE X99-GAMING8-D3 V2.0 (KLX99107) - 刷写魔改 8MB BIOS 区（推荐）'
-    'JGINYUE X99-GAMING8-D3 V2.0 (KLX99107) - Flash Modded BIOS Region 8MB'
+    '精粤 JGINYUE X99-GAMING8-D3 (KLX99107) - 刷写魔改 8MB BIOS 区（推荐）'
+    'JGINYUE X99-GAMING8-D3 (KLX99107) - Flash Modded BIOS Region 8MB'
     '镜像 Image: GM8D3ZH_8M.bin / GM8D3ZH_DEF_8M.bin  保留原厂 IFD 与 ME'
 )
 $Variants = @(
@@ -41,18 +41,18 @@ $Variants = @(
 $MenuPrompt = '请输入选项编号 [1/2] (其他键退出): '
 $NoticeLines = @(
     '[重要兼容性提示 / Compatibility Notice]'
-    '  1. 本固件基于精粤官网 X99-GAMING8-D3 V2.0 原厂底包 (KLX99107, 2019-08-28) 定制'
-    '     Built for JGINYUE X99-GAMING8-D3 V2.0 (16MB SPI Flash).'
+    '  1. 本固件基于精粤官网 X99-GAMING8-D3 原厂底包 (KLX99107, 2019-08-28) 定制'
+    '     Built for JGINYUE X99-GAMING8-D3 (16MB SPI Flash).'
     '  2. 仅覆盖 8MB BIOS 区域，完全不动主板原厂 IFD 与 ME'
     '     Only overwrites 8MB BIOS region; keeps stock IFD and ME intact.'
     '  3. 刷写期间切勿断电或重启，建议接入稳定电源或 UPS'
     '     Do NOT power off or reboot during flashing. Use a UPS if possible.'
 )
-$AckPrompt = '确认主板为精粤 X99-GAMING8-D3 V2.0 并继续? 输入 Y 确认，其他键退出 [Y/N]: '
+$AckPrompt = '确认主板为精粤 X99-GAMING8-D3 并继续? 输入 Y 确认，其他键退出 [Y/N]: '
 $DoneLines = @(
     '刷写与回读校验全部完成'
     '请重启并清 CMOS，或在 BIOS 中按 F3 加载优化默认值再按 F4 保存'
-    '本版采用同源移植重定位 F8D-V2.0 原生 PciBus Resizable BAR（Setup=0x7D, 绑定 Above 4G 偏移 0x48），清 CMOS 后无需运行 ReBarState.exe'
+    '本版采用同源移植重定位 KLX99109 同源移植原生 PciBus Resizable BAR（Setup=0x4E, 绑定 Above 4G 偏移 0x17），清 CMOS 后无需运行 ReBarState.exe'
 )
 $BackupFile = 'BACKUP_BIOS_PRE_GM8D3.BIN'
 $InitialBackupFile = 'BACKUP_INITIAL_BIOS_8M.BIN'
@@ -84,8 +84,8 @@ $BoardPrecheck = @{
     ExpectedMemory       = 'DDR3'
     ExpectedSockets      = 1
     ExpectedProductRegex = 'X99|GAMING8|KLX99107'
-    DangerProductRegex   = 'GAMING9|X99M-PLUS|X99-9D3|X99-8D3|X99-8D4|TITANIUM|X99I-SERVER|X99-TF|X99-F8|X99-T8'
-    DangerVersionRegex   = 'X9GM9|X9MP2|X9MPS|X9MPA|X99H8|J9984|J99TI|KLX99109|KLX99115|KLX99117|G3X99|HN368'
+    DangerProductRegex   = 'GAMING9|X99M|X99-9D3|X99-8D3|X99-8D4|TITANIUM|X99I-SERVER|X99-TF|X99-F8|X99-T8'
+    DangerVersionRegex   = 'X9GM9|X9MP2|X9MPS|X9MPA|X99VG|X99MG|X99H8|J9984|J99TI|KLX99109|KLX99115|KLX99117|G3X99|HN368'
     DangerBiosDate       = ''
     PcbCheckNote         = '请核对 PCB 丝印为精粤 JGINYUE X99 GAMING8 D3（DDR3，桌面 8 系南桥 ME 9.1.37.1002，PCHSTRP0=0x0020D783，$FID=KLX99107，2019-08-28，NCT5532D，16MB SPI）；严禁与 GAMING9/X99M/TITANIUM/8D3/9D3 或科脑 KLX99109/KLX99115/KLX99117 混刷！'
 }
