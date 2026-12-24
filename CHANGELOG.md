@@ -8,6 +8,12 @@
 
 ## 2026-12-24
 
+### 🆕 新增精粤 `X99 GAMING8 D3` 适配（全仓扩至 99 款 / 14 品牌，统一 `SnowMod-X99BIOS v5.5`）
+
+* **精粤 X99 GAMING8 D3**（[说明](Jingyue-X99-GAMING8-D3/README.md)）：`$FID = KLX99107`（2019-08-28），DDR3，桌面 8 系南桥（`PCHSTRP0 = 0x0020D783`，`ME 9.1.37.1002`），`NCT5532D`，16 MB SPI，`IntelSetup = 0x17CA`，`Setup = 0x4E`。移除 `FV[3]` 微码区 `0x306F2:0x43`（保留 E5 v4 `0x406F1:0xB000036` 与固定末尾 `MPDT` + 清空 `FIT[5]`）；注入 `A134C001 v5.5`（`Gm8d3A134Dg`）+ `PpmInitialize` 3 点防覆写补丁（`sigB`）；同源移植 `KLX99109` 原生 `PciBus` ReBAR 并重定位至 `Setup=0x4E` / `Above 4G=0x17`；解锁隐藏菜单并扩容 `.rsrc` 插入 `Form 0x0081` 同步 `$SPF`（2,111 条 `ControlPtr`、`IfrInfo` `206992→207007`）；四重默认与活跃 `FV[1]` NVRAM 尾节点全对齐；三层品牌印记 + 双语 `SimSun 16px`（903 字模 / `0` 缺字）；产出甜点版 `GM8D3ZH` 与原版默认伴随版 `GM8D3ZH_DEF`。
+
+## 2026-12-24
+
 ### 🆕 新增华南金牌 `X99-QD4 V3.0` 适配 & 重命名原 V1.0 目录（全仓扩至 98 款 / 13 品牌，统一 `SnowMod-X99BIOS v5.5`）
 
 * **华南金牌 X99-QD4 V3.0**（[说明](Huananzhi-X99-QD4-V3.0/README.md)）：官方 `X99-QD4 V0.1 693H 24-03-09 出厂BIOS`（`bak/QD4V01.bin`，`$FID = H81X9903`，DDR4，16 MB SPI，`IntelSetup = 0x17CB`，`Setup = 0x53`）。逐字节比对确认与 V1.0 共享 `$FID` 且前 8 MB（IFD+ME）、NVRAM、FIT、微码与 264/266 个功能模块一致，仅 `$SGN$`（`03/09/2024 Ver: X99-QD4 693H`）与静态 SMBIOS（`V0.1 693H`）不同；完整保留原厂 IFD/ME、`$SGN$`、SMBIOS 与原厂 `PpmInitialize`（规避锁频），注入 V3.0 专属 `SnowModBrandDxe v5.5`、`A134C001 v5.5`、`A134S3Pei v5.5`、`SnowModGopLogoDxe` 与同源原生 ReBAR `PciBus`，双语 `SimSun 16px` 0 缺字，产出甜点版与 `_DEF` 伴随版（`UEFIExtract` 0 告警）。

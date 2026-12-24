@@ -33,7 +33,7 @@
 
 | 板块 | 说明 | 板块 | 说明 |
 | :--- | :--- | :--- | :--- |
-| [✨ 核心特性](#key-features) | 相对原厂的 5 大改进 | [📋 支持主板一览](#supported-boards) | **98 款主板固件下载** |
+| [✨ 核心特性](#key-features) | 相对原厂的 5 大改进 | [📋 支持主板一览](#supported-boards) | **99 款主板固件下载** |
 | [🚀 新手刷写指南](#quick-start) | 刷前必看 + 抄作业 + 排错 | [🏷️ 文件命名与版本说明](#naming-conventions) | `.ROM` / `_8M` / 甜点 / `_DEF` |
 | [📢 最近更新](#recent-updates) | 最新版本与社区实测 | [📖 详细刷写与调优](#step-1-flash) | 进阶参数与微码说明 |
 | [🖥️ ReBAR 与老卡兼容](#rebar-compat) | 纯 UEFI 与无 GOP 说明 | [⚡ 功耗墙与鸡血原理](#power-limit-deep-dive) | 熔丝墙对比 · [⚠️ 风险提示](#warnings) |
@@ -44,7 +44,7 @@
 
 ### ✨ Snow X99 核心特性
 
-| 改进方向 | 原厂 BIOS | Snow X99 定制版（全仓 98 款已统一升级至 v5.5） |
+| 改进方向 | 原厂 BIOS | Snow X99 定制版（全仓 99 款已统一升级至 v5.5） |
 | :--- | :--- | :--- |
 | 🌐 **中英对照菜单** | 纯英文菜单，新手难上手 | 规范中文菜单 + 右侧英文原名与实用批注，内置完整中文字库不缺字 |
 | ⚡ **鸡血 / 降压 / 超倍频** | 锁多核睿频，需外挂 EFI；不支持直接调压或超倍频 | 刷入即解锁 E5 v3 全核睿频，BIOS 内直接降压降温（睡眠唤醒不失效）；支持不锁倍频 U 拉倍频与正负调压/定压；双路同步生效；提供**甜点版**与 **`_DEF` 原厂默认版**（[收敛基线](docs/CONVERGENCE_MATRIX.md) · [深度原理](#power-limit-deep-dive)） |
@@ -166,7 +166,7 @@
 
 <a id="supported-boards"></a>
 
-### 📋 支持主板一览（共 14 品牌 / 98 款主板）
+### 📋 支持主板一览（共 14 品牌 / 99 款主板）
 
 #### 华南金牌 (Huananzhi)（23）
 
@@ -496,6 +496,13 @@
       <td>原生（免工具）</td>
       <td>⚠️ 未实机测试</td>
       <td><a href="https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-GAMING9/Jingyue-X99-GAMING9-flash-kit.zip">刷写套件</a></td>
+      <td><a href="https://github.com/snow930/SnowMod-X99BIOS/discussions">打卡反馈</a></td>
+    </tr>
+    <tr>
+      <td><a href="Jingyue-X99-GAMING8-D3/README.md"><strong>X99 GAMING8 D3</strong>（<code>KLX99107</code> · DDR3 · 8系桥 ME 9.1）</a></td>
+      <td>原生（免工具）</td>
+      <td>⚠️ 未实机测试</td>
+      <td><a href="https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-GAMING8-D3/Jingyue-X99-GAMING8-D3-flash-kit.zip">刷写套件</a></td>
       <td><a href="https://github.com/snow930/SnowMod-X99BIOS/discussions">打卡反馈</a></td>
     </tr>
     <tr>

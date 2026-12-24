@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "board_count": 98,
+  "board_count": 99,
   "shared_fid_groups": {
     "G3X99916": [
       "Huananzhi-X99-F8-V5.0",
@@ -33,10 +33,6 @@
     "X9MP2014": [
       "Jingyue-X99M-PLUS-D3-V5.1",
       "Jingyue-X99M-PLUS-D4-V5.X"
-    ],
-    "H81X9903": [
-      "Huananzhi-X99-QD4-V1.0",
-      "Huananzhi-X99-QD4-V3.0"
     ]
   },
   "intel_setup_profiles": {
@@ -5608,9 +5604,7 @@
       },
       "flash_precheck": {
         "fid": "H81X9903",
-        "shared_fid_siblings": [
-          "Huananzhi-X99-QD4-V3.0"
-        ],
+        "shared_fid_siblings": [],
         "expected_memory": "DDR4",
         "expected_sockets": 1,
         "expected_product_regex": "X99",
@@ -5747,16 +5741,14 @@
       },
       "flash_precheck": {
         "fid": "H81X9903",
-        "shared_fid_siblings": [
-          "Huananzhi-X99-QD4-V1.0"
-        ],
+        "shared_fid_siblings": [],
         "expected_memory": "DDR4",
         "expected_sockets": 1,
         "expected_product_regex": "X99",
         "danger_product_regex": "",
         "danger_version_regex": "",
         "danger_bios_date": "",
-        "pcb_check_note": "本板与 Huananzhi-X99-QD4-V1.0 共享 $FID=H81X9903（硬件/IFD+ME/功能驱动一致，仅出厂日期与 SMBIOS 版本不同：V3.0 为 V0.1 693H / 2024-03-09，V1.0 为 V1.0 / 2022-10-10），请按实际 PCB/SMBIOS 版本对号刷写。",
+        "pcb_check_note": "",
         "static_smbios_sample": [
           "American Megatrends Inc.",
           "5.11",
@@ -7768,6 +7760,139 @@
           "X99-9D3",
           "V1.0",
           "MB-202504152025",
+          "Default string",
+          "Default string",
+          "Default string"
+        ]
+      }
+    },
+    {
+      "board": "Jingyue-X99-GAMING8-D3",
+      "status": "untested",
+      "fid": "KLX99107",
+      "bak_file": "bak/X99 GAMING8 D3.bin",
+      "bak_size": 16777216,
+      "images": {
+        "primary_8m": "GM8D3ZH_8M.bin",
+        "def_8m": "GM8D3ZH_DEF_8M.bin",
+        "all_8m": [
+          "GM8D3ZH_8M.bin",
+          "GM8D3ZH_DEF_8M.bin"
+        ],
+        "all_rom": [
+          "GM8D3ZH.ROM",
+          "GM8D3ZH_DEF.ROM"
+        ]
+      },
+      "flash_script_prefix": "GM8D3",
+      "sockets": 1,
+      "a134": {
+        "primary_gen": "v5-C",
+        "diag_tag": "Gm8d3A134Dg",
+        "has_opt_v5": false,
+        "intel_setup_size": "0x17CA",
+        "intel_setup_offsets": {
+          "INTEL_SETUP_SIZE": "0x17CA",
+          "OFF_OC_FEATURE": "0x161E",
+          "OFF_CORE_MAX_RATIO": "0x1640",
+          "OFF_CORE_VOLT_MV": "0x1644",
+          "OFF_CORE_VOLT_NEG": "0x1646",
+          "OFF_PL1_EN": "0x13B7",
+          "OFF_PL1_VAL": "0x13B5",
+          "OFF_PL1_TIME_WIN": "0x13B8",
+          "OFF_PL2_EN": "0x13BB",
+          "OFF_PL2_VAL": "0x13BC",
+          "OFF_CLR_MAX_RATIO": "0x167B",
+          "OFF_CLR_VOLT_MV": "0x167F",
+          "OFF_CLR_VOLT_NEG": "0x1681",
+          "OFF_CLR_MIN_RATIO": "0x17A6",
+          "OFF_SA_VOLT_MV": "0x1684",
+          "OFF_SA_VOLT_NEG": "0x1686",
+          "OFF_SVID_SUPPORT": "0x168D",
+          "OFF_SVID_VOLT_MV": "0x168E"
+        }
+      },
+      "mp_all": {
+        "enabled": false
+      },
+      "ppm": {
+        "strategy": "patched_3site",
+        "sig": "sigB"
+      },
+      "setup": {
+        "setup_size": "0x4E",
+        "sweetspot_deltas": [
+          {
+            "offset": "0x17",
+            "stock": 0,
+            "sweetspot": 1
+          },
+          {
+            "offset": "0x41",
+            "stock": 1,
+            "sweetspot": 0
+          },
+          {
+            "offset": "0x47",
+            "stock": 2,
+            "sweetspot": 1
+          },
+          {
+            "offset": "0x48",
+            "stock": 2,
+            "sweetspot": 1
+          }
+        ]
+      },
+      "rebar": {
+        "strategy": "native_transplanted_pcibus",
+        "has_rebar_dxe": false,
+        "pcibus_modified": true
+      },
+      "microcode": {
+        "strategy": "remove_0x306F2_keep_v4_mpdt",
+        "removed": [
+          "0x306F2:0x43"
+        ],
+        "kept": [
+          "0x406F0:0x14",
+          "0x406F1:0xB000036",
+          "0x306F0:0xFFFF0017",
+          "0x306F1:0x14"
+        ],
+        "has_mpdt": true
+      },
+      "brand": {
+        "brand_vendor": "SnowMod-X99BIOS (AMI)",
+        "brand_tag": "",
+        "brand_bios_date": "",
+        "brand_sys_product": "",
+        "brand_bb_version": "",
+        "brand_oem_string": ""
+      },
+      "flash_precheck": {
+        "fid": "KLX99107",
+        "shared_fid_siblings": [],
+        "expected_memory": "DDR3",
+        "expected_sockets": 1,
+        "expected_product_regex": "X99|GAMING8|KLX99107",
+        "danger_product_regex": "GAMING9|X99M-PLUS|X99-9D3|X99-8D3|X99-8D4|TITANIUM|X99I-SERVER|X99-TF|X99-F8|X99-T8",
+        "danger_version_regex": "X9GM9|X9MP2|X9MPS|X9MPA|X99H8|J9984|J99TI|KLX99109|KLX99115|KLX99117|G3X99|HN368",
+        "danger_bios_date": "",
+        "pcb_check_note": "请核对 PCB 丝印为精粤 JGINYUE X99 GAMING8 D3（DDR3，桌面 8 系南桥 ME 9.1.37.1002，PCHSTRP0=0x0020D783，$FID=KLX99107，2019-08-28，NCT5532D，16MB SPI）；严禁与 GAMING9/X99M/TITANIUM/8D3/9D3 或科脑 KLX99109/KLX99115/KLX99117 混刷！",
+        "static_smbios_sample": [
+          "American Megatrends Inc.",
+          "5.11",
+          "08/28/2019",
+          "Default string",
+          "Default string",
+          "Default string",
+          "Default string",
+          "Default string",
+          "Default string",
+          "INTEL",
+          "X99",
+          "Default string",
           "Default string",
           "Default string",
           "Default string"

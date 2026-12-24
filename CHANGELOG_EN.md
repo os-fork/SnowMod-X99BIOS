@@ -8,6 +8,12 @@ Because each motherboard's one-click flash kit (`*-flash-kit.zip`) is updated in
 
 ## 2026-12-24
 
+### 🆕 Added JGINYUE `X99 GAMING8 D3` (99 Boards / 14 Brands, Unified on `SnowMod-X99BIOS v5.5`)
+
+* **JGINYUE X99 GAMING8 D3** ([README](Jingyue-X99-GAMING8-D3/README_EN.md)): `$FID = KLX99107` (2019-08-28), DDR3, desktop 8-series PCH (`PCHSTRP0 = 0x0020D783`, `ME 9.1.37.1002`), `NCT5532D`, 16 MB SPI, `IntelSetup = 0x17CA`, `Setup = 0x4E`. Removed `0x306F2:0x43` from `FV[3]` (keeping E5 v4 `0x406F1:0xB000036`, pinned `MPDT`, cleared `FIT[5]`); injected `A134C001 v5.5` (`Gm8d3A134Dg`) + 3-site `sigB` `PpmInitialize` patch; ported native `PciBus` ReBAR from `KLX99109` (`Setup=0x4E`, `Above 4G=0x17`); unlocked hidden menus and expanded `.rsrc` to insert `Form 0x0081` with full `$SPF` sync (2,111 `ControlPtr`s, `IfrInfo` `206992->207007`); synced 4-store defaults and active `FV[1]` NVRAM tails; 3-layer branding + `SimSun 16px` bilingual localization (903 glyphs / 0 missing). Ships `GM8D3ZH` (sweet-spot) and `GM8D3ZH_DEF` (stock defaults).
+
+## 2026-12-24
+
 ### 🆕 Added HUANANZHI `X99-QD4 V3.0` & Renamed V1.0 Directory (98 Boards / 13 Brands, Unified on `SnowMod-X99BIOS v5.5`)
 
 * **HUANANZHI X99-QD4 V3.0** ([README](Huananzhi-X99-QD4-V3.0/README_EN.md)): Official `X99-QD4 V0.1 693H 24-03-09` stock BIOS (`bak/QD4V01.bin`, `$FID = H81X9903`, DDR4, 16 MB SPI, `IntelSetup = 0x17CB`, `Setup = 0x53`). Byte-level diff confirms it shares `$FID` with V1.0 and matches IFD+ME (first 8 MB), NVRAM, FIT, microcode, and 264/266 FFS modules — only `$SGN$` (`03/09/2024 Ver: X99-QD4 693H`) and static SMBIOS (`V0.1 693H`) differ. Preserves stock IFD/ME, `$SGN$`, SMBIOS, and stock `PpmInitialize` (avoids 1.2 GHz clock-lock), and injects V3.0-specific `SnowModBrandDxe v5.5`, `A134C001 v5.5`, `A134S3Pei v5.5`, `SnowModGopLogoDxe`, and same-source native ReBAR `PciBus`. Localized with `SimSun 16px` (0 missing glyphs), shipping sweet-spot + `_DEF` builds (`UEFIExtract` 0 warnings).
