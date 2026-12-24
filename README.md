@@ -124,6 +124,7 @@
 
 > 以下仅保留最近更新（2026-12-21 ~ 2026-12-24），完整历史见 [CHANGELOG.md](CHANGELOG.md)。
 
+* **2026-12-24（社区实测同步：精粤 `X99 TITANIUM D4 大板 V1.21 / V1.01`）**：[精粤 X99 TITANIUM D4 大板 V1.21 / V1.01](Jingyue-X99-TITANIUM-D4-V1.21/README.md) 新增 QQ 群友 **亚** 实机打卡（`E5-2696 v4` + 32 GB DDR4 4×8 GB 2400 MHz + `AMD Radeon RX 580 2048SP`，GPT，`SnowMod-TID4-v5.1` 更新成功并正常进系统）。本次仅更新验证记录，不涉及 BIOS 镜像改动，已刷机用户无需重刷。
 * **2026-12-24（新增精粤 `X99M-G D3/ARGB V2.2`，全仓扩至 100 款 / 14 品牌）**：新增 [精粤 X99M-G D3/ARGB V2.2](Jingyue-X99M-G-D3-ARGB-V2.2/README.md)（`$FID=X9MG3006`，DDR3，`NCT5532D`，原生 ReBAR，采用官方包内“原版BIOS”制作，`SnowMod-X99BIOS v5.5` + 四重默认同步 + 双语 `SimSun 16px` 0 缺字，产出 `MG3V2ZH` 与 `MG3V2ZH_DEF`）。
 * **2026-12-24（新增精粤 `X99 GAMING8 D3`，全仓扩至 99 款 / 14 品牌）**：新增 [精粤 X99 GAMING8 D3](Jingyue-X99-GAMING8-D3/README.md)（`$FID = KLX99107`，`2019-08-28`，DDR3，桌面 8 系南桥 / ME `9.1.37.1002`，`NCT5532D`；移除 `0x306F2` + `A134C001 v5.5` + `PpmInitialize` `sigB` 3 点补丁 + 同源移植 `KLX99109` 原生 ReBAR `PciBus` + 扩容 `.rsrc` 插入 `Form 0x0081` 同步 `$SPF` + `SimSun 16px` `903` 字形 / `0` 缺字）。
 * **2026-12-24（新增华擎 `X99 Extreme3` 编程器专用定制版，全仓扩至 98 款 / 14 品牌）**：按 Discussion #72 诉求新增 [华擎 X99 Extreme3](ASRock-X99-Extreme3/README.md)（`$FID = A1219`，BIOS `3.70`，14 MB 非标准 BIOS 布局，仅限编程器整片 16 MB 刷写；保留原厂 UI 与 Logo，移除 `0x306F2` + `A134C001 v5.5` + 华擎专属 `PpmInitialize` 3 点补丁 + `ReBarDxe` + `ReBarState.exe`）。

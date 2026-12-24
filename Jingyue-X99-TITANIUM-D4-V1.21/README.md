@@ -1,6 +1,6 @@
 # 精粤 JGINYUE X99 TITANIUM D4 大板 V1.21（定制版 BIOS）
 
-> **适用主板**：精粤 JGINYUE X99 TITANIUM D4 大板 V1.21 / V1.01（单路 LGA2011-3 DDR4，桌面 8 系芯片组 ME，`$FID = X99H8816`，`2023-12-06` 原厂还原底包，16 MB SPI Flash） ｜ **验证状态**：✅ 社区已实测（GitHub 玩家 [Zhyupe2468](https://github.com/snow930/SnowMod-X99BIOS/discussions/61) 实测打卡：V1.01 原厂板通刷成功，ME 与 `$FID` 完全一致；`E5 2690 v3` + DDR4 12G（8+4）+ GT 720/P106-100，甜点默认版点亮，动态全核 3.5GHz，IA `-60 mV` / CLR `-50 mV` / SA `-30 mV` 稳定运行；`Above 4G` 已开启，混插内存建议保持 CR 2T）
+> **适用主板**：精粤 JGINYUE X99 TITANIUM D4 大板 V1.21 / V1.01（单路 LGA2011-3 DDR4，桌面 8 系芯片组 ME，`$FID = X99H8816`，`2023-12-06` 原厂还原底包，16 MB SPI Flash） ｜ **验证状态**：✅ 社区已实测（GitHub 玩家 [Zhyupe2468](https://github.com/snow930/SnowMod-X99BIOS/discussions/61) 实测打卡：V1.01 原厂板通刷成功，ME 与 `$FID` 完全一致；`E5 2690 v3` + DDR4 12G（8+4）+ GT 720/P106-100，甜点默认版点亮，动态全核 3.5GHz，IA `-60 mV` / CLR `-50 mV` / SA `-30 mV` 稳定运行；`Above 4G` 已开启，混插内存建议保持 CR 2T；QQ 群友 **亚** 实测打卡（2026-12-24）：`E5-2696 v4` + 32 GB DDR4（4×8 GB / 2400 MHz）+ `AMD Radeon RX 580 2048SP`（GPT），`SnowMod-TID4-v5.1` 更新成功并正常进系统）
 > **快速入口**：[📥 下载一键刷写套件](https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-TITANIUM-D4-V1.21/X99-TITANIUM-D4-V1.21-flash-kit.zip) ｜ [English](README_EN.md)
 
 基于精粤官网 **X99 TITANIUM D4 大板 V1.21** 套件（`2024-05-08` 包内 `1.bios还原U盘自动刷` 原厂还原底包 [`bak/JGINYUE_X99M.bin`](bak/JGINYUE_X99M.bin)，`$FID = X99H8816`，SMBIOS `Intel / JGINYUE X99 TITANIUM D4`，`12/06/2023`）深度定制，完整保留原厂 IFD/ME、SMBIOS/DMI 硬件标识与板载硬件驱动；提供中英对照与批注菜单、`A134C001` v5.1 全动态鸡血与三路负压、功耗墙解耦、S3 唤醒恢复与原厂原生 Resizable BAR。

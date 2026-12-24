@@ -8,6 +8,11 @@
 
 ## 2026-12-24
 
+### ✅ 社区实测同步：精粤 X99 TITANIUM D4 大板 V1.21 / V1.01
+
+* **精粤 X99 TITANIUM D4 大板 V1.21 / V1.01**（[说明](Jingyue-X99-TITANIUM-D4-V1.21/README.md)）：新增 QQ 群友 **亚** 实机打卡——`E5-2696 v4` + 32 GB DDR4（4×8 GB / 2400 MHz）+ `AMD Radeon RX 580 2048SP`（GPT），`SnowMod-TID4-v5.1` 更新成功并正常进系统。
+* 本次仅更新验证记录与实测说明，**不涉及 BIOS 镜像改动**，已刷机用户无需重刷。
+
 ### 🆕 新增精粤 `X99M-G D3/ARGB V2.2` 适配（全仓扩至 100 款 / 14 品牌，统一 `SnowMod-X99BIOS v5.5`）
 
 * **精粤 X99M-G D3/ARGB V2.2**（[说明](Jingyue-X99M-G-D3-ARGB-V2.2/README.md)）：`$FID = X9MG3006`（2025-10-31，官方压缩包内“原版BIOS”；原厂 SMBIOS 标注 V2.1），DDR3，`NCT5532D`，16 MB SPI，`IntelSetup = 0x17CB`，`Setup = 0x7D`（与 `X99M-G D4/ARGB V2.3` 前 8 MB IFD+ME 同源）。移除 `FV[2]` 微码区 `0x306F2:0x3D`（保留 `0x306F1`/`0x406F0`/`0x406F1`、`MPDT` 锁定原位与更新 `FIT`）；注入 `A134C001 v5.5`（`Mg3v2A134Dig`）+ `PpmInitialize` 3 点防覆写（`sigB`）+ `A134S3Pei v5.5`；保留原厂原生 `PciBus` ReBAR；解锁 `Form 0x03F0` 与 `Form 0x0381`（`Form 0x0081` 原厂已开放）；四重默认同步至 v5.5 甜点基准（`Above 4G=1`, `ReBAR=1`, `CSM=0`, `OpROM=UEFI`, `Pkg C-State=C0/C1`, `CPU C6=0`, `PCH DMI ASPM=0`, `PL1 Ovrd=1`, `Auto`, `Tau=56s`, `Core=30mV[-]`, `CLR=20mV[-]`, `SA=0mV[-]`）；三层品牌印记 + 双语 `SimSun 16px`（895 字形 / 0 缺字）；产出甜点版 `MG3V2ZH` 与原版默认伴随版 `MG3V2ZH_DEF`。

@@ -8,6 +8,11 @@ Because each motherboard's one-click flash kit (`*-flash-kit.zip`) is updated in
 
 ## 2026-12-24
 
+### ✅ Community Check-in: JGINYUE X99 TITANIUM D4 ATX V1.21 / V1.01
+
+* **JGINYUE X99 TITANIUM D4 ATX V1.21 / V1.01** ([README](Jingyue-X99-TITANIUM-D4-V1.21/README_EN.md)): Added a real-hardware check-in from QQ group member **亚** — `E5-2696 v4` + 32 GB DDR4 (4×8 GB / 2400 MHz) + `AMD Radeon RX 580 2048SP` (GPT), `SnowMod-TID4-v5.1` flashed successfully and boots cleanly.
+* This update only records the verification report; **no BIOS image changes** — existing users do not need to re-flash.
+
 ### 🆕 Added JGINYUE `X99M-G D3/ARGB V2.2` (100 Boards / 14 Brands, Unified on `SnowMod-X99BIOS v5.5`)
 
 * **JGINYUE X99M-G D3/ARGB V2.2** ([README](Jingyue-X99M-G-D3-ARGB-V2.2/README_EN.md)): `$FID = X9MG3006` (2025-10-31, clean `原版BIOS` from official archive; stock SMBIOS reports `V2.1`), DDR3, `NCT5532D`, 16 MB SPI, `IntelSetup = 0x17CB`, `Setup = 0x7D` (lower 8 MB IFD+ME shared with `X99M-G D4/ARGB V2.3`). Removed `0x306F2:0x3D` from `FV[2]` (keeping `0x306F1`/`0x406F0`/`0x406F1`, pinned `MPDT`, updated `FIT`); injected `A134C001 v5.5` (`Mg3v2A134Dig`) + 3-site `sigB` `PpmInitialize` patch + `A134S3Pei v5.5`; kept stock native `PciBus` ReBAR; unlocked `Form 0x03F0` and `Form 0x0381` (`Form 0x0081` already open); synced 4-store v5.5 sweet-spot defaults (`Above 4G=1`, `ReBAR=1`, `CSM=0`, `OpROM=UEFI`, `Pkg C-State=C0/C1`, `CPU C6=0`, `PCH DMI ASPM=0`, `PL1 Ovrd=1`, `Auto`, `Tau=56s`, `Core=30mV[-]`, `CLR=20mV[-]`, `SA=0mV[-]`); 3-layer branding + bilingual `SimSun 16px` UI (895 glyphs / 0 missing). Ships `MG3V2ZH` (sweet-spot) and `MG3V2ZH_DEF` (stock defaults).
