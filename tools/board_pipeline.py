@@ -135,6 +135,15 @@ CURATED_BOARD_META: dict[str, dict] = {
         "danger_bios_date": "",
         "pcb_check_note": "EVGA X99 FTW K（151-BE-E097，官方 BIOS 2.08，2019-06-28，$FID=1ASUX208，DDR4，ME 9.1.35.1006，16MB SPI）；严禁与 X99 FTW (151-HE-E997) / Classified / Micro 等其他 EVGA 型号混刷！",
     },
+    "Jingyue-X99M-G-D3-ARGB-V2.2": {
+        "expected_memory": "DDR3",
+        "expected_sockets": 1,
+        "expected_product_regex": r"X99M-G|X9MG3006",
+        "danger_product_regex": r"GAMING D3|GAMING D4|X99M-G D4|X99M-PLUS|X99-9D3|TITANIUM|X99M-D D3",
+        "danger_version_regex": r"X99MG007|X9MPS|X9MP2|X9MPA|X99D3|X99H8|X99VG",
+        "danger_bios_date": "",
+        "pcb_check_note": "请核对 PCB 丝印为精粤 X99M-G D3/ARGB V2.X/V2.2（SMBIOS 显示 V2.1，DDR3，$FID=X9MG3006，2025-10-31，NCT5532D，16MB SPI）；严禁与 DDR4 版 X99M-G D4/ARGB V2.3 (X99MG007) 或 X99M GAMING D3/ARGB (X9MPS007) 混刷！",
+    },
     "Jingyue-X99M-G-D4-ARGB-V2.3": {
         "expected_memory": "DDR4",
         "expected_sockets": 1,

@@ -1,0 +1,37 @@
+# 精粤 X99M-G D3/ARGB V2.2 — SnowMod-X99BIOS v5.5
+
+> ⚠️ **未实机测试**｜基于精粤官方压缩包 `X99M-G D3 ARGB v2.2.rar` 内“原版BIOS”制作（未采用包内旧版鸡血 BIOS），已通过 `x99_rom_inspect.py`、`x99_bios_localize.py`、`audit_dxe_driver.py` 与 `UEFIExtract_win64.exe` 全量机审。欢迎前往 [GitHub Discussions](https://github.com/snow930/SnowMod-X99BIOS/discussions) 反馈稳定性与传感器/ReBAR 表现。
+
+## 1. 主板与底包信息
+
+| 项目 | 数值 |
+| :--- | :--- |
+| 品牌 / 型号 | 精粤 (JGINYUE) X99M-G D3/ARGB V2.2（DDR3，单路；原厂 SMBIOS 标注 V2.1） |
+| `$FID` | `X9MG3006`（独立 FID） |
+| 原厂 BIOS 日期 | `10/31/2025`（官方压缩包内“原版BIOS”） |
+| Super I/O | `NCT5532D`（含 `NCT5532D_SMF`） |
+| 原厂镜像 | `bak/X9MG3006.bin`（16 MB，`MD5=15f611cb6f1275bbacfe3360c303d45d`） |
+| 前 8 MB (`IFD+ME`) | 逐字节保留原厂，与 `Jingyue-X99M-G-D4-ARGB-V2.3` / `Jingyue-X99M-D-D3` 同源 |
+
+## 2. 魔改特性（SnowMod-X99BIOS v5.5）
+
+- **微码与鸡血调压**：移除 `0x000306F2` 微码（保留 `0x306F1`/`0x406F0`/`0x406F1`、`MPDT` 锁定原位与 `FIT` 指针）；注入 `A134C001` v5.5 动态全核睿频与 IA/CLR/SA 负压驱动 + `PpmInitialize` 三点防覆写（`sigB`）+ `A134S3Pei` v5.5 S3 恢复（`FV[2]`）。
+- **原生 Resizable BAR**：保留原厂原生 `PciBus` Resizable BAR 支持（`Above 4G` 偏移 `0x47`，`Re-Size BAR` 偏移 `0x48`），甜点版默认开启。
+- **菜单解锁与四重默认同步**：解锁 `OverClocking Feature` (`Form 0x03F0`) 与 `XE Ratio Limit` (`Form 0x0381`)，`Memory Timings & Voltage Override` (`Form 0x0081`) 原厂已开放；甜点版四重同步开启 `Above 4G`、`Re-Size BAR`、`OverClocking Feature`、关闭 `CSM`、OpROM 设 `UEFI`、`Package C State = C0/C1`、`CPU C6 report = Disabled`、`PCH DMI ASPM = Disabled`、`PL1 Ovrd = Enabled`、`PL1 = Auto (1.2x/1.4x TDP)`、`PL1 Tau = 56s`、三路负压前缀 `[-]`（`Core = 30 mV`、`CLR = 20 mV`、`SA = 0 mV`）；同时提供全量恢复原厂默认值的 `_DEF` 伴随版。
+- **品牌印记与专业汉化**：`AMITSE` 顶底栏 + `SnowModBrandDxe` (`5A90D301`) + 自适应 `SnowModGopLogoDxe` (`5A90D302`)；`SimSun 16px` 双语汉化（895 字形，0 缺字，含 `Above 4G` 防乱码警示）。
+
+## 3. 镜像校验值
+
+| 文件 | 大小 | MD5 | SHA-256 |
+| :--- | :--- | :--- | :--- |
+| `MG3V2ZH.ROM` | 16,777,216 B | `b548eab70356d46608192f85ad2ba16b` | `029cdb5e9293323349e3816aa63288b434537d9bd48f0825b4865278ae09059e` |
+| `MG3V2ZH_8M.bin` | 8,388,608 B | `46ba6860f8aa5bf6a0812288222c8e97` | `40f274e36358a23f91e9b23c845108ec320ebeb8585de56e736b406fea0acde9` |
+| `MG3V2ZH_DEF.ROM` | 16,777,216 B | `625fa7f70c7aa682f060371814a1a4cc` | `f8b51d01c61f580b737e97036976e2037905b31e6898855022c6a14e38bd2e4c` |
+| `MG3V2ZH_DEF_8M.bin` | 8,388,608 B | `dcaab1bb95a94dc829b2fcd350d01ee7` | `5c76428d82ebdf91d03d0e80c34a08ef2a6a1e133fcd4f3bed3fd46f37da33d7` |
+
+## 4. 刷写说明
+
+- **防混刷提示**：请核对 PCB 丝印为 **精粤 X99M-G D3/ARGB V2.X/V2.2**（DDR3，`$FID=X9MG3006`），严禁与 DDR4 版 `X99M-G D4/ARGB V2.3` (`X99MG007`)、`X99M GAMING D3/ARGB` (`X9MPS007`) 或其他版本混刷！
+- **Windows 刷写**：以管理员身份运行 `FLASH_WINDOWS_MG3V2_BIOS_ONLY.bat`（仅刷 BIOS 区，推荐）或 `FLASH_WINDOWS_MG3V2_FULL.bat`（全片刷写）。无 UEFI GOP 的老显卡请选择 `_DEF` 版本。
+- **DOS 刷写**：使用 `X_MG3V2.bat`（带备份）或 `X_MG3V2_NOBACKUP.bat`。
+- **编程器**：使用编程器整片写入 16 MB `MG3V2ZH.ROM`（或 `MG3V2ZH_DEF.ROM`），刷后断电清 CMOS。

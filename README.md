@@ -33,7 +33,7 @@
 
 | 板块 | 说明 | 板块 | 说明 |
 | :--- | :--- | :--- | :--- |
-| [✨ 核心特性](#key-features) | 相对原厂的 5 大改进 | [📋 支持主板一览](#supported-boards) | **99 款主板固件下载** |
+| [✨ 核心特性](#key-features) | 相对原厂的 5 大改进 | [📋 支持主板一览](#supported-boards) | **101 款主板固件下载** |
 | [🚀 新手刷写指南](#quick-start) | 刷前必看 + 抄作业 + 排错 | [🏷️ 文件命名与版本说明](#naming-conventions) | `.ROM` / `_8M` / 甜点 / `_DEF` |
 | [📢 最近更新](#recent-updates) | 最新版本与社区实测 | [📖 详细刷写与调优](#step-1-flash) | 进阶参数与微码说明 |
 | [🖥️ ReBAR 与老卡兼容](#rebar-compat) | 纯 UEFI 与无 GOP 说明 | [⚡ 功耗墙与鸡血原理](#power-limit-deep-dive) | 熔丝墙对比 · [⚠️ 风险提示](#warnings) |
@@ -44,7 +44,7 @@
 
 ### ✨ Snow X99 核心特性
 
-| 改进方向 | 原厂 BIOS | Snow X99 定制版（全仓 99 款已统一升级至 v5.5） |
+| 改进方向 | 原厂 BIOS | Snow X99 定制版（全仓 100 款已统一升级至 v5.5） |
 | :--- | :--- | :--- |
 | 🌐 **中英对照菜单** | 纯英文菜单，新手难上手 | 规范中文菜单 + 右侧英文原名与实用批注，内置完整中文字库不缺字 |
 | ⚡ **鸡血 / 降压 / 超倍频** | 锁多核睿频，需外挂 EFI；不支持直接调压或超倍频 | 刷入即解锁 E5 v3 全核睿频，BIOS 内直接降压降温（睡眠唤醒不失效）；支持不锁倍频 U 拉倍频与正负调压/定压；双路同步生效；提供**甜点版**与 **`_DEF` 原厂默认版**（[收敛基线](docs/CONVERGENCE_MATRIX.md) · [深度原理](#power-limit-deep-dive)） |
@@ -124,6 +124,7 @@
 
 > 以下仅保留最近更新（2026-12-21 ~ 2026-12-24），完整历史见 [CHANGELOG.md](CHANGELOG.md)。
 
+* **2026-12-24（新增精粤 `X99M-G D3/ARGB V2.2`，全仓扩至 100 款 / 14 品牌）**：新增 [精粤 X99M-G D3/ARGB V2.2](Jingyue-X99M-G-D3-ARGB-V2.2/README.md)（`$FID=X9MG3006`，DDR3，`NCT5532D`，原生 ReBAR，采用官方包内“原版BIOS”制作，`SnowMod-X99BIOS v5.5` + 四重默认同步 + 双语 `SimSun 16px` 0 缺字，产出 `MG3V2ZH` 与 `MG3V2ZH_DEF`）。
 * **2026-12-24（新增精粤 `X99 GAMING8 D3`，全仓扩至 99 款 / 14 品牌）**：新增 [精粤 X99 GAMING8 D3](Jingyue-X99-GAMING8-D3/README.md)（`$FID = KLX99107`，`2019-08-28`，DDR3，桌面 8 系南桥 / ME `9.1.37.1002`，`NCT5532D`；移除 `0x306F2` + `A134C001 v5.5` + `PpmInitialize` `sigB` 3 点补丁 + 同源移植 `KLX99109` 原生 ReBAR `PciBus` + 扩容 `.rsrc` 插入 `Form 0x0081` 同步 `$SPF` + `SimSun 16px` `903` 字形 / `0` 缺字）。
 * **2026-12-24（新增华擎 `X99 Extreme3` 编程器专用定制版，全仓扩至 98 款 / 14 品牌）**：按 Discussion #72 诉求新增 [华擎 X99 Extreme3](ASRock-X99-Extreme3/README.md)（`$FID = A1219`，BIOS `3.70`，14 MB 非标准 BIOS 布局，仅限编程器整片 16 MB 刷写；保留原厂 UI 与 Logo，移除 `0x306F2` + `A134C001 v5.5` + 华擎专属 `PpmInitialize` 3 点补丁 + `ReBarDxe` + `ReBarState.exe`）。
 * **2026-12-23（新增科脑 `ZX-DU99D4 V1.41` 双路大板，全仓扩至 97 款）**：新增 [科脑 ZX-DU99D4 V1.41](Koenao-ZX-DU99D4-V1.41/README.md)（`$FID = DU994400`，双路 DDR4，C612 / `SPS 3.1.3.38`，原厂原生 ReBAR，`Du99MpAll v5`，`900` 字形 / `0` 缺字）。
@@ -167,9 +168,9 @@
 
 <a id="supported-boards"></a>
 
-### 📋 支持主板一览（共 14 品牌 / 99 款主板）
+### 📋 支持主板一览（共 14 品牌 / 101 款主板）
 
-#### 华南金牌 (Huananzhi)（23）
+#### 华南金牌 (Huananzhi)（24）
 
 <table>
   <thead>
@@ -353,7 +354,7 @@
   </tbody>
 </table>
 
-#### 精粤 (Jingyue)（21）
+#### 精粤 (Jingyue)（23）
 
 <table>
   <thead>
@@ -507,6 +508,13 @@
       <td><a href="https://github.com/snow930/SnowMod-X99BIOS/discussions">打卡反馈</a></td>
     </tr>
     <tr>
+      <td><a href="Jingyue-X99M-G-D3-ARGB-V2.2/README.md"><strong>X99M-G D3/ARGB V2.2</strong>（<code>X9MG3006</code> · DDR3 · <code>NCT5532D</code>）</a></td>
+      <td>原生（免工具）</td>
+      <td>⚠️ 未实机测试</td>
+      <td><a href="https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99M-G-D3-ARGB-V2.2/Jingyue-X99M-G-D3-ARGB-V2.2-flash-kit.zip">刷写套件</a></td>
+      <td><a href="https://github.com/snow930/SnowMod-X99BIOS/discussions">打卡反馈</a></td>
+    </tr>
+    <tr>
       <td><a href="Jingyue-X99M-G-D4-ARGB-V2.3/README.md"><strong>X99M-G D4/ARGB V2.3</strong>（<code>X99MG007</code> · DDR4 · <code>NCT5532D</code>）</a></td>
       <td>原生（免工具）</td>
       <td>✅ 社区已实测</td>
@@ -523,7 +531,7 @@
   </tbody>
 </table>
 
-#### 昂迅 (Angxun)（14）
+#### 昂迅 (Angxun)（16）
 
 <table>
   <thead>
@@ -651,7 +659,7 @@
   </tbody>
 </table>
 
-#### 科脑 (KOENAO)（14）
+#### 科脑 (KOENAO)（15）
 
 <table>
   <thead>

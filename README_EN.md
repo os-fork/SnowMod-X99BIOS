@@ -33,7 +33,7 @@
 
 | Section | Summary | Section | Summary |
 | :--- | :--- | :--- | :--- |
-| [✨ Key Features](#key-features) | 5 improvements over stock | [📋 Supported Boards](#supported-boards) | **99 boards & downloads** |
+| [✨ Key Features](#key-features) | 5 improvements over stock | [📋 Supported Boards](#supported-boards) | **101 boards & downloads** |
 | [🚀 Beginner Guide](#quick-start) | Flash, tune & troubleshoot | [🏷️ File Naming & Versions](#naming-conventions) | `.ROM` / `_8M` / Sweet-Spot / `_DEF` |
 | [📢 Recent Updates](#recent-updates) | Latest releases & check-ins | [📖 Detailed Flashing & Tuning](#step-1-flash) | Advanced options & microcode |
 | [🖥️ ReBAR & Legacy GPU](#rebar-compat) | Pure UEFI & non-GOP notes | [⚠️ Warnings & Notes](#warnings) | Safety & recovery tips |
@@ -44,7 +44,7 @@
 
 ### ✨ Key Features
 
-| Area | Stock BIOS | Snow X99 (All 99 Boards Unified on v5.5) |
+| Area | Stock BIOS | Snow X99 (All 100 Boards Unified on v5.5) |
 | :--- | :--- | :--- |
 | 🌐 **Bilingual Menu** | English-only, hard for beginners | Clean Chinese menu with original English labels and notes on the right; complete built-in font with zero missing glyphs |
 | ⚡ **Turbo / Undervolt / OC** | Multi-core turbo capped; requires manual EFI mod; no direct undervolt or OC | Unlocks E5 v3 all-core turbo out of the box with in-BIOS undervolting (persists after sleep/wake); supports unlocked CPU multiplier & +/- offset or fixed voltage; dual-socket synced; ships **Sweet-Spot** & **`_DEF`** variants ([Convergence Matrix](docs/CONVERGENCE_MATRIX.md)) |
@@ -124,6 +124,7 @@
 
 > Only the most recent updates (2026-12-21 ~ 2026-12-24) are shown below; see [CHANGELOG_EN.md](CHANGELOG_EN.md) for the full history.
 
+* **2026-12-24 (Added JGINYUE `X99M-G D3/ARGB V2.2`; 100 Boards / 14 Brands)**: Added [JGINYUE X99M-G D3/ARGB V2.2](Jingyue-X99M-G-D3-ARGB-V2.2/README_EN.md) (`$FID=X9MG3006`, DDR3, `NCT5532D`, native ReBAR, built from the clean stock BIOS inside the official archive, `SnowMod-X99BIOS v5.5` + 4-store sync + `SimSun 16px` bilingual UI with 0 missing glyphs; ships `MG3V2ZH` and `MG3V2ZH_DEF`).
 * **2026-12-24 (Added JGINYUE `X99 GAMING8 D3`; 99 Boards / 14 Brands)**: Added [JGINYUE X99 GAMING8 D3](Jingyue-X99-GAMING8-D3/README_EN.md) (`$FID = KLX99107`, `2019-08-28`, DDR3, desktop 8-series PCH / ME `9.1.37.1002`, `NCT5532D`; `0x306F2` removed + `A134C001 v5.5` + 3-site `sigB` `PpmInitialize` patch + ported native ReBAR `PciBus` from `KLX99109` + `.rsrc` expansion for `Form 0x0081` & `$SPF` sync + `SimSun 16px` `903` glyphs / `0` missing).
 * **2026-12-24 (Added ASRock `X99 Extreme3` Programmer-Only Build; 98 Boards / 14 Brands)**: Added [ASRock X99 Extreme3](ASRock-X99-Extreme3/README_EN.md) (`$FID = A1219`, BIOS `3.70`, non-standard 14 MB BIOS layout, SPI programmer 16 MB full-chip only; stock UI/Logo preserved, `0x306F2` removed + `A134C001 v5.5` + custom 3-site `PpmInitialize` patch + `ReBarDxe` + `ReBarState.exe`).
 * **2026-12-23 (Added Koenao `ZX-DU99D4 V1.41` Dual-Socket Board; 97 Boards Total)**: Added [Koenao ZX-DU99D4 V1.41](Koenao-ZX-DU99D4-V1.41/README_EN.md) (`$FID = DU994400`, dual-socket DDR4, C612 / `SPS 3.1.3.38`, stock native ReBAR, `Du99MpAll v5`, `900` glyphs / `0` missing).
@@ -167,9 +168,9 @@ All 91 boards in this repository are now unified on **SnowMod v5.5**. Numbers in
 
 <a id="supported-boards"></a>
 
-### 📋 Supported Motherboards (14 Brands / 99 Models)
+### 📋 Supported Motherboards (14 Brands / 101 Models)
 
-#### HUANANZHI (23)
+#### HUANANZHI (24)
 
 <table>
   <thead>
@@ -353,7 +354,7 @@ All 91 boards in this repository are now unified on **SnowMod v5.5**. Numbers in
   </tbody>
 </table>
 
-#### JGINYUE (21)
+#### JGINYUE (23)
 
 <table>
   <thead>
@@ -507,6 +508,13 @@ All 91 boards in this repository are now unified on **SnowMod v5.5**. Numbers in
       <td><a href="https://github.com/snow930/SnowMod-X99BIOS/discussions">Check-in</a></td>
     </tr>
     <tr>
+      <td><a href="Jingyue-X99M-G-D3-ARGB-V2.2/README_EN.md"><strong>X99M-G D3/ARGB V2.2</strong> (<code>X9MG3006</code> · DDR3 · <code>NCT5532D</code>)</a></td>
+      <td>Native (no tool)</td>
+      <td>⚠️ Untested</td>
+      <td><a href="https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99M-G-D3-ARGB-V2.2/Jingyue-X99M-G-D3-ARGB-V2.2-flash-kit.zip">Flash Kit</a></td>
+      <td><a href="https://github.com/snow930/SnowMod-X99BIOS/discussions">Check-in</a></td>
+    </tr>
+    <tr>
       <td><a href="Jingyue-X99M-G-D4-ARGB-V2.3/README_EN.md"><strong>X99M-G D4/ARGB V2.3</strong> (<code>X99MG007</code> · DDR4 · <code>NCT5532D</code>)</a></td>
       <td>Native (no tool)</td>
       <td>✅ Community-tested</td>
@@ -523,7 +531,7 @@ All 91 boards in this repository are now unified on **SnowMod v5.5**. Numbers in
   </tbody>
 </table>
 
-#### ANGXUN (14)
+#### ANGXUN (16)
 
 <table>
   <thead>
@@ -651,7 +659,7 @@ All 91 boards in this repository are now unified on **SnowMod v5.5**. Numbers in
   </tbody>
 </table>
 
-#### KOENAO (14)
+#### KOENAO (15)
 
 <table>
   <thead>

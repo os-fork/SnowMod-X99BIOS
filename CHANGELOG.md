@@ -8,6 +8,10 @@
 
 ## 2026-12-24
 
+### 🆕 新增精粤 `X99M-G D3/ARGB V2.2` 适配（全仓扩至 100 款 / 14 品牌，统一 `SnowMod-X99BIOS v5.5`）
+
+* **精粤 X99M-G D3/ARGB V2.2**（[说明](Jingyue-X99M-G-D3-ARGB-V2.2/README.md)）：`$FID = X9MG3006`（2025-10-31，官方压缩包内“原版BIOS”；原厂 SMBIOS 标注 V2.1），DDR3，`NCT5532D`，16 MB SPI，`IntelSetup = 0x17CB`，`Setup = 0x7D`（与 `X99M-G D4/ARGB V2.3` 前 8 MB IFD+ME 同源）。移除 `FV[2]` 微码区 `0x306F2:0x3D`（保留 `0x306F1`/`0x406F0`/`0x406F1`、`MPDT` 锁定原位与更新 `FIT`）；注入 `A134C001 v5.5`（`Mg3v2A134Dig`）+ `PpmInitialize` 3 点防覆写（`sigB`）+ `A134S3Pei v5.5`；保留原厂原生 `PciBus` ReBAR；解锁 `Form 0x03F0` 与 `Form 0x0381`（`Form 0x0081` 原厂已开放）；四重默认同步至 v5.5 甜点基准（`Above 4G=1`, `ReBAR=1`, `CSM=0`, `OpROM=UEFI`, `Pkg C-State=C0/C1`, `CPU C6=0`, `PCH DMI ASPM=0`, `PL1 Ovrd=1`, `Auto`, `Tau=56s`, `Core=30mV[-]`, `CLR=20mV[-]`, `SA=0mV[-]`）；三层品牌印记 + 双语 `SimSun 16px`（895 字形 / 0 缺字）；产出甜点版 `MG3V2ZH` 与原版默认伴随版 `MG3V2ZH_DEF`。
+
 ### 🆕 新增精粤 `X99 GAMING8 D3` 适配（全仓扩至 99 款 / 14 品牌，统一 `SnowMod-X99BIOS v5.5`）
 
 * **精粤 X99 GAMING8 D3**（[说明](Jingyue-X99-GAMING8-D3/README.md)）：`$FID = KLX99107`（2019-08-28），DDR3，桌面 8 系南桥（`PCHSTRP0 = 0x0020D783`，`ME 9.1.37.1002`），`NCT5532D`，16 MB SPI，`IntelSetup = 0x17CA`，`Setup = 0x4E`。移除 `FV[3]` 微码区 `0x306F2:0x43`（保留 E5 v4 `0x406F1:0xB000036` 与固定末尾 `MPDT` + 清空 `FIT[5]`）；注入 `A134C001 v5.5`（`Gm8d3A134Dg`）+ `PpmInitialize` 3 点防覆写补丁（`sigB`）；同源移植 `KLX99109` 原生 `PciBus` ReBAR 并重定位至 `Setup=0x4E` / `Above 4G=0x17`；解锁隐藏菜单并扩容 `.rsrc` 插入 `Form 0x0081` 同步 `$SPF`（2,111 条 `ControlPtr`、`IfrInfo` `206992→207007`）；四重默认与活跃 `FV[1]` NVRAM 尾节点全对齐；三层品牌印记 + 双语 `SimSun 16px`（903 字模 / `0` 缺字）；产出甜点版 `GM8D3ZH` 与原版默认伴随版 `GM8D3ZH_DEF`。
