@@ -23,6 +23,8 @@
   </p>
 </div>
 
+> **Windows kit v6.3**　[Kit guide](docs/flash-kit-v6.md). Use trusted packages only. Select by filename. Failed backups stop the operation.
+
 **Snow X99** (`SnowMod-X99BIOS`) is a deeply customized open-source BIOS series for Intel LGA2011-3 (X99) motherboards. Built on top of stock or localized vendor BIOS bases, it **eliminates manual external EFI turbo-unlock patching**, allowing you to tune CPU core/ring voltage offsets and overclocking/memory parameters directly in the BIOS Setup UI with one-click flash kits.
 
 > ⚠️ **Disclaimer**: Flashing a modded BIOS, undervolting, raising power limits, or disabling SVID carries risks of bricking, overheating, or VRM damage. All firmware and settings are provided for technical study and personal reference only. Always back up your stock BIOS first—you assume all responsibility for any hardware damage or data loss.
@@ -62,19 +64,19 @@
 
 1. **Never cross-flash across different models or PCB revisions**: Verify your board silkscreen model, SPI chip size (16MB / 8MB), and layout first (**HUANANZHI X99-TF V1/V2/V3 must NEVER cross-flash with V6.0**).
 2. **Prefer the bundled Windows one-click script** (or use the GUI **[SnowMod Helper (Beta)](https://github.com/snow930/SnowMod-X99-Safe-Flasher/releases)** for guided safety checks):
-   - Right-click **`FLASH_WINDOWS_*_BIOS_ONLY.bat`** → **Run as Administrator** (auto-backs up stock BIOS and flashes only the 8MB BIOS region without touching ME or LAN MAC—safest method).
+   - Right-click **`FLASH_WINDOWS.bat`** → **Run as Administrator** (auto-backs up stock BIOS and flashes only the 8MB BIOS region without touching ME or LAN MAC—safest method).
    - *Note*: If using AMI AFU manually, you must use the Aptio 5 version (`AFUWIN v5.x`) with `*_8M.bin`; `v3.x` throws `Error 18`.
-3. **Choosing `[1]` vs `[2]` in the script**:
+3. Select by filename, confirm the exact board ID and enter `Y`. The tool backs up to `backups/` and verifies readback.
 
 | Option | Default Preset | Best For |
 | :--- | :--- | :--- |
-| **`[1]` Sweet-Spot Default** (Recommended) | Turbo on, mild undervolt (`-30/-20 mV`), `56s` power limits, CSM off, native ReBAR, `C0/C1` | Modern UEFI GPUs + GPT Windows drives |
-| **`[2]` Stock Defaults (`_DEF`)** | All modded features kept, stock defaults restored (CSM on, 4G/ReBAR off, `0 mV`) | Legacy GPUs, mining cards, non-GOP cards, or when unsure |
+| **Sweet-Spot Default** (Recommended) | Turbo on, mild undervolt (`-30/-20 mV`), `56s` power limits, CSM off, native ReBAR, `C0/C1` | Modern UEFI GPUs + GPT Windows drives |
+| **Stock Defaults (`_DEF`)** | All modded features kept, stock defaults restored (CSM on, 4G/ReBAR off, `0 mV`) | Legacy GPUs, mining cards, non-GOP cards, or when unsure |
 
 #### 2. Post-Flash BIOS Setup (1 Step for Plug-and-Play, 3 Steps for Tuning)
 
 * **Step 1 (Required): Reset Defaults** — Power off and clear CMOS after flashing, or enter BIOS and press `F9` (Load Optimized Defaults) → `F10` (Save & Exit).
-  > 💡 **Plug-and-Play**: If you flashed **`[1]` Sweet-Spot Default**, all-core turbo, mild undervolt, and ReBAR are already active—skip straight to **Step 3** if you don't want to tweak further!
+  > 💡 **Plug-and-Play**: If you flashed **Sweet-Spot Default**, all-core turbo, mild undervolt, and ReBAR are already active—skip straight to **Step 3** if you don't want to tweak further!
 * **Step 2 (Optional Tuning): Copy-Paste Settings for Lower Temps / Higher Clocks** (press `F10` to save & reboot; enter **positive mV numbers** and set Offset Prefix to **`[-]`**; unlocked CPUs can use `[+]` to add voltage when overclocking):
 
 | Menu Path (under `Intel 平台设置`) | Key Options | Recommended Value | Notes |
@@ -103,7 +105,7 @@
 | Symptom | Likely Cause | Fix |
 | :--- | :--- | :--- |
 | Loops into BIOS, won't boot Windows | OS drive is MBR | Re-enable **CSM** in BIOS |
-| Black screen with power on | Legacy / mining GPU lacks UEFI GOP | Clear CMOS or swap in a GOP GPU and re-flash **`[2]` Stock Defaults (`_DEF`)** |
+| Black screen with power on | Legacy / mining GPU lacks UEFI GOP | Clear CMOS or swap in a GOP GPU and re-flash **Stock Defaults (`_DEF`)** |
 | Garbled BIOS screen | Above 4G enabled with CSM Video = Legacy | Power off and clear CMOS; never combine both |
 | Stuck on POST code / no boot | Cannot boot OS | Use an **SPI programmer** to flash full 16MB `.ROM` (`_DEF.ROM` for legacy GPUs) or restore backup, then clear CMOS |
 
@@ -162,7 +164,7 @@ All 91 boards in this repository are now unified on **SnowMod v5.5**. Numbers in
 | **Dual firmware files** | `*.ROM` (full 16MB image for SPI programmers) and `*_8M.bin` (8MB BIOS region only, **recommended for Windows flashing** without touching ME/MAC; 4 pure-8MB boards ship 8MB only) |
 | **Sweet-Spot Default** | Standard filename (e.g. `TFZH_V30_8M.bin`); turbo on, mild undervolt (`-30/-20 mV`), `56s` power limits, CSM off, native ReBAR, and `C0/C1` for modern UEFI GPUs + GPT drives |
 | **Stock Defaults (`_DEF`)** | `_DEF` suffix (e.g. `TFZH_V30_DEF_8M.bin`); **keeps 100% of modded features** while restoring factory defaults (CSM on, 4G/ReBAR off, `0 mV`) for legacy GPUs, mining cards, and non-GOP cards |
-| **Flash kits & tools** | Each board ships a `*-flash-kit.zip` archive. Prefer `FLASH_WINDOWS_*_BIOS_ONLY.bat` or GUI **[SnowMod Helper (Beta)](https://github.com/snow930/SnowMod-X99-Safe-Flasher/releases)**; also bundles `WIN10_11_MCUPDATE_TOGGLE.bat` and `SNOWMOD_DIAG.bat` |
+| **Flash kits & tools** | Each board ships a `*-flash-kit.zip` archive. Prefer `FLASH_WINDOWS.bat` or GUI **[SnowMod Helper (Beta)](https://github.com/snow930/SnowMod-X99-Safe-Flasher/releases)**; also bundles `WIN10_11_MCUPDATE_TOGGLE.bat` and `SNOWMOD_DIAG.bat` |
 | **ReBAR modes** | **Native (no tool)** activates automatically and survives CMOS resets; a few legacy bases marked **ReBarDxe + tool** require re-running `ReBarState.exe` after clearing CMOS |
 | **Stock backup (`bak/`)** | Each board folder's `bak/` directory holds the stock/base image for verification or SPI programmer rollback |
 
@@ -456,7 +458,7 @@ All 91 boards in this repository are now unified on **SnowMod v5.5**. Numbers in
     <tr>
       <td><a href="Jingyue-X99M-H-D3/README_EN.md"><strong>X99M-H D3</strong> (<code>X99H8816</code> · relocated native ReBAR)</a></td>
       <td>Native (no tool)</td>
-      <td>⚠️ Untested</td>
+      <td>✅ Community-tested</td>
       <td><a href="https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99M-H-D3/X99M-H-D3-flash-kit.zip">Flash Kit</a></td>
       <td><a href="https://snow930.github.io/boards/jingyue-x99m-h-d3/#checkin">Check-in</a></td>
     </tr>
@@ -1621,11 +1623,11 @@ All 91 boards in this repository are now unified on **SnowMod v5.5**. Numbers in
 
 1. **Verify hardware & revision**: Click your motherboard model in the table above to confirm **PCB silk-screen revision, memory type (DDR3/DDR4), single/dual-socket layout, and `$FID`**. Never cross-flash blindly by listing name.
 2. **Pick the right variant**:
-   - **`[1]` Sweet-Spot Primary Build** (default for most users): Ships with pure UEFI (CSM disabled), native ReBAR, and **v5.5 sweet-spot defaults** (`C0/C1`, `PL1/PL2 Auto 1.2x/1.4x TDP`, `Tau = 56s`, `Core -30 mV` / `CLR -20 mV` / `SA 0 mV`) — ideal for modern UEFI-GOP GPUs with GPT UEFI OS installs.
-   - **`[2]` Stock-Defaults Companion Build (`*_DEF`)**: Retains 100% of modded features (dynamic turbo, 3-domain undervolt, native ReBAR engine) while keeping factory BIOS defaults (CSM enabled, Above 4G/ReBAR disabled) for **non-GOP legacy/mining GPUs or Legacy MBR OS drives**.
+   - **Sweet-Spot Primary Build** (default for most users): Ships with pure UEFI (CSM disabled), native ReBAR, and **v5.5 sweet-spot defaults** (`C0/C1`, `PL1/PL2 Auto 1.2x/1.4x TDP`, `Tau = 56s`, `Core -30 mV` / `CLR -20 mV` / `SA 0 mV`) — ideal for modern UEFI-GOP GPUs with GPT UEFI OS installs.
+   - **Stock-Defaults Companion Build (`*_DEF`)**: Retains 100% of modded features (dynamic turbo, 3-domain undervolt, native ReBAR engine) while keeping factory BIOS defaults (CSM enabled, Above 4G/ReBAR disabled) for **non-GOP legacy/mining GPUs or Legacy MBR OS drives**.
 3. **Choose a flashing method (either option)**:
    - **Option A | [SnowMod Helper (GUI Safe Flasher, Beta)](https://github.com/snow930/SnowMod-X99-Safe-Flasher)**: Standalone Windows desktop app ([download from Releases](https://github.com/snow930/SnowMod-X99-Safe-Flasher/releases)) with a guarded pipeline (read-only inspection → auto board matching & SHA-256 verification → dual-read backup → 7 safety gates → read-back verification), plus menu presets and boot logo customization (currently in `Beta`; report app bugs in its own repo).
-   - **Option B | Offline Batch Kit (`*-flash-kit.zip`, stable fallback)**: Download the board's `*-flash-kit.zip` from the table above, extract it to a **short ASCII path** (e.g. `D:\X99_BIOS\`), and **right-click `*_BIOS_ONLY.bat` → Run as Administrator** (flashes only the 8 MB BIOS region with auto-backup and SHA-256 read-back verification, preserving stock IFD/ME/MAC; use `*_FULL.bat` only when a full 16 MB flash is required).
+   - **Option B | Offline kit** Extract the matching kit and run `FLASH_WINDOWS.bat` for registered BIOS regions. Programmer-only boards are excluded.
 4. **Clear CMOS / Load Defaults**: After flashing, power off and clear CMOS (battery removal or jumper), or boot into BIOS and execute **`Load Optimized Defaults`** → Save & Exit to purge stale NVRAM entries.
 
 <a id="step-2-bios-tuning"></a>
@@ -1753,7 +1755,7 @@ Whether a specific board firmware unlocks the OC SuppressIf/GrayOutIf gates, bun
 >
 > **2. Flashing & Backup Best Practices**
 > - Flashing custom BIOS firmware carries inherent risk. **Always back up your original SPI flash first**; for `⚠️ Untested` boards, having an external SPI programmer (e.g., CH341A) on hand is strongly recommended.
-> - **Across all models, prefer `*_BIOS_ONLY.bat` in the matching board directory** (flashes only the 8 MB BIOS region while preserving IFD / Intel ME / MAC, with read-only environment pre-check, 8 MB partition guard, and SHA-256 read-back verification). Clear CMOS or load Optimized Defaults in BIOS after cross-version upgrades.
+> - **Across all models, prefer `FLASH_WINDOWS.bat` in the matching board directory** (flashes only the 8 MB BIOS region while preserving IFD / Intel ME / MAC, with read-only environment pre-check, 8 MB partition guard, and SHA-256 read-back verification). Clear CMOS or load Optimized Defaults in BIOS after cross-version upgrades.
 >
 > **3. ⚡ v5.5 Power Limit Defaults & VRM Safety Warning (Mandatory Read)**
 > - `v5.5` **sweet-spot builds** default to `PL1 Ovrd = Enabled`, `PL1 / PL2 = Auto` (**`1.2x / 1.4x`** factory fused TDP), **`PL1 Time Window (Tau) = 56 s`**, `Core -30 mV` / `CLR -20 mV` / `SA 0 mV`, and `C0/C1`. **`*_DEF` companion builds stay at stock conservative defaults** (`0 mV`, `1.0x / 1.2x TDP`, `Tau = 1 s`). On X99 boards with weak VRM cooling, no direct VRM airflow, or aging MOSFETs, lower `PL1 Tau` to `1 s` / disable `PL1 Ovrd` (or flash `_DEF`) and never blindly disable SVID for prolonged stress testing!

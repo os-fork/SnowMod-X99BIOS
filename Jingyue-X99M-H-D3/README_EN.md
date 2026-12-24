@@ -1,6 +1,8 @@
 # JGINYUE X99M-H D3 (Custom BIOS)
 
-> **Supported Motherboard**: JGINYUE X99M-H D3 (LGA2011-3 DDR3, 16MB SPI chip, `$FID = X99H8816`) ｜ **Verification Status**: ⚠️ Untested on real hardware  
+> **Windows kit v6.3**　Run `FLASH_WINDOWS.bat`. Match the filename in `board.json` as menu numbers can change. `B` backs up, `R` restores a matching local backup, `I` shows details. Keep `backups/` and `logs/`.
+
+> **Supported Motherboard**: JGINYUE X99M-H D3 (LGA2011-3 DDR3, 16MB SPI chip, `$FID = X99H8816`) ｜ **Verification Status**: ✅ Community-tested (official site check-in: E5-2673 v3 + RTX 3060 Ti booted cleanly with native ReBAR enabled on Sweet-Spot edition)  
 > **Quick Entry**: [📦 Download One-Click Flash Kit](https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99M-H-D3/X99M-H-D3-flash-kit.zip) ｜ [中文说明](README.md)
 
 Deeply customized based on the stock restore base image `X99MHD3HY.rom` inside the official JGINYUE `X99M-H D3` package (2023-08-28) (`$FID = X99H8816`, SMBIOS `JGINYUE / X99M-H D3`, 2023-07-21), fully preserving the stock IFD/ME, hardware drivers, and original motherboard model strings. Designed to be **tool-free and ready out of the box**: once flashed, you can directly tune IA/CLR/SA 3-rail undervolting and all-core turbo unlock in the BIOS Chinese–English reference & annotation menu, with native Resizable BAR support included.
@@ -20,11 +22,11 @@ Deeply customized based on the stock restore base image `X99MHD3HY.rom` inside t
 ## ⚠️ Must-Read Before Flashing (3 Red Lines)
 
 > [!CAUTION]
-> 1. **Verify Board Model & Untested Notice**: This firmware is **⚠️ untested on real hardware** (all FV/FFS checksums, LZMA round-trips, bitmap font checks, 4-store defaults sync, byte-for-byte stock IFD/ME verification, and `audit-ffs` DXE audits have passed, awaiting real-hardware feedback). Always keep a backup and have an SPI programmer ready before your first flash.
+> 1. **Verify Board Model**: This firmware is **✅ community-tested** (official site check-in: E5-2673 v3 + RTX 3060 Ti booted cleanly with native ReBAR enabled on Sweet-Spot edition; all FV/FFS checksums, LZMA round-trips, bitmap font checks, 4-store defaults sync, byte-for-byte stock IFD/ME verification, and `audit-ffs` DXE audits have passed). Always keep a backup and have an SPI programmer ready before your first flash.
 > 2. **Pick the Right Variant Before Flashing (Script Prompts You to Choose 1 of 2)**:
 >    * Choose **`[1]` Sweet-Spot Default (`甜点默认版`)** (`MHD3ZH_8M.bin`): If your GPU supports pure UEFI/GOP and your OS drive uses GPT partitioning, pick this for **native ReBAR enabled out of the box**.
 >    * Choose **`[2]` Stock Default (`原版默认版`)** (`MHD3ZH_DEF_8M.bin`): **For legacy GPUs, mining cards, non-GOP GPUs, or if you are unsure whether your GPU/OS supports pure UEFI**, strongly choose this! All modded features are included, except stock CSM Enabled defaults are preserved to **guarantee a safe POST without a black screen**; you can adjust settings in BIOS afterward.
-> 3. **Prefer Flashing Only the 8MB BIOS Region**: Extract to a **short ASCII-only path** (e.g. `C:\MHD3\`), and prefer running **`FLASH_WINDOWS_MHD3_BIOS_ONLY.bat`** to flash only the upper 8MB without touching the stock IFD/ME—lowest risk and includes automatic read-back verification.
+> 3. **Prefer Flashing Only the 8MB BIOS Region**: Extract to a **short ASCII-only path** (e.g. `C:\MHD3\`), and prefer running **`FLASH_WINDOWS.bat`** to flash only the upper 8MB without touching the stock IFD/ME—lowest risk and includes automatic read-back verification.
 > 4. **Prevent Garbled Chinese BIOS Text**: When using the `_DEF` Stock-Defaults edition or with CSM enabled, **never enable `Above 4G Decoding` while `Video = Legacy`** (this causes Legacy VBE initialization to fail and fall back to 80×25 plain text mode, resulting in full-screen garbled characters). For modern UEFI GOP GPUs, flash the Sweet-Spot edition and clear CMOS, or change BIOS settings strictly in this order: **set `CSM → Video` to `UEFI` → save & reboot → disable `CSM` → enable `Above 4G` / `ReBAR`**. Legacy/non-GOP GPUs should keep Above 4G disabled under `_DEF`. If garbled text already occurred, power off and clear CMOS to recover.
 
 ---
@@ -34,9 +36,9 @@ Deeply customized based on the stock restore base image `X99MHD3HY.rom` inside t
 ### Step 1: One-Click Firmware Flash
 
 1. Extract the folder to a **short ASCII-only path** (e.g. `C:\MHD3\`).
-2. Right-click **`FLASH_WINDOWS_MHD3_BIOS_ONLY.bat`** → **Run as Administrator**.
-3. Follow the prompt to enter **`1`** (Sweet-Spot Default) or **`2`** (Stock Default), verify the board info and enter **`Y`**; the script first backs up your current BIOS as `BACKUP_BIOS_PRE_MHD3.BIN` (verifying `8,388,608` bytes), then writes the firmware (press **`Y`** when FPT prompts) and performs automatic read-back verification.
-   * To flash the full 16MB chip, use `FLASH_WINDOWS_MHD3_FULL.bat`; under DOS, boot into FreeDOS and run `X_MHD3.bat`.
+2. Run `FLASH_WINDOWS.bat` as administrator. Check the board, PCB revision and boot mode.
+3. Select by filename, confirm the exact board ID and enter `Y`. The tool backs up to `backups/` and verifies readback.
+> Full writes are disabled by default. Reserve full ROMs for programmer recovery after checking the board.
 
 ### Step 2: Clear CMOS & Tune Undervolting as Needed
 
@@ -82,7 +84,7 @@ A: Check the following in order:
 
 **Q: How do I roll back to my pre-flash backup or the stock base BIOS?**  
 A:
-* **Restore pre-flash backup** (recommended): In an Administrator terminal inside a short ASCII-only directory, run `fptw64.exe -f BACKUP_BIOS_PRE_MHD3.BIN -bios`.
+Use R in FLASH_WINDOWS.bat to restore a verified local BIOS backup.
 * **Restore stock 16MB base image**: Copy [`bak/X99MHD3HY.rom`](bak/X99MHD3HY.rom) to the current directory and run `fptw64.exe -f X99MHD3HY.rom` as Administrator.
 * **Restore Win10/11 stock microcode**: Run **`WIN10_11_MCUPDATE_TOGGLE.bat`** and press **`R`** for one-click restoration.
 
@@ -128,8 +130,8 @@ Jingyue-X99M-H-D3/
 ├─ MHD3ZH_DEF_8M.bin                   # Stock-default 8MB BIOS region (keeps stock defaults, legacy GPU compatible)
 ├─ MHD3ZH.ROM                          # 16MB full image (stock IFD/ME + modded BIOS region)
 ├─ MHD3ZH_DEF.ROM                      # Stock-default 16MB full image (keeps stock defaults, legacy GPU compatible)
-├─ FLASH_WINDOWS_MHD3_BIOS_ONLY.bat    # Windows primary: elevate + backup + flash 8MB BIOS region only + read-back verify
-├─ FLASH_WINDOWS_MHD3_FULL.bat         # Windows fallback: elevate + backup + full 16MB flash
+├─ FLASH_WINDOWS.bat     # SnowMod v6.3
+├─ board.json     # Board policy, images and SHA256
 ├─ X_MHD3.bat / X_MHD3_NOBACKUP.bat    # DOS: full 16MB flash scripts
 ├─ WIN10_11_MCUPDATE_TOGGLE.bat           # Windows 10/11 Microsoft-signed microcode bypass script
 ├─ fpt.exe / fptw64.exe / fparts.txt / idrvdll32e.DLL / pmxdll32e.DLL

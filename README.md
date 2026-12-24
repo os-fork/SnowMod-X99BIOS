@@ -23,6 +23,8 @@
   </p>
 </div>
 
+> **Windows 套件 v6.3**　[统一入口与离线验收](docs/flash-kit-v6.md)。仅从可信发布包运行，按文件名选择，备份失败自动停止。
+
 **Snow X99**（仓库名：`SnowMod-X99BIOS`）是专为 Intel LGA2011-3（X99）平台打造的深度定制开源 BIOS 系列。基于各品牌原厂 BIOS 进行重构与调优，**免去手动外挂 EFI 鸡血驱动的繁琐流程**，刷入后即可直接在 BIOS 菜单中调节核心/缓存负压与超频参数，提供开箱即用的中英对照与批注式定制固件与一键刷写套件。
 
 > ⚠️ **免责声明**：刷写魔改 BIOS、降压、拉功耗墙及关闭 SVID 均存在变砖、硬件过热或损坏主板供电等风险，固件与参数仅供技术交流与个人学习参考。操作前请务必备份原机 BIOS，由此产生的一切硬件损坏或数据损失均由操作者自行承担。
@@ -62,19 +64,19 @@
 
 1. **严禁跨型号 / 跨批次盲刷**：务必核对主板丝印型号、芯片容量（16MB / 8MB）与板型一致（如 **华南 TF V1/V2/V3 严禁与 V6.0 互刷**）。
 2. **优先用套件内 Windows 一键脚本**（也可用图形化 **[SnowMod 助手（Beta）](https://github.com/snow930/SnowMod-X99-Safe-Flasher/releases)** 自动体检）：
-   - 右键 **【以管理员身份运行】** `FLASH_WINDOWS_*_BIOS_ONLY.bat`（自动备份原 BIOS，仅刷 8MB BIOS 区，不动原厂 ME / 网卡 MAC，最安全）。
+   - 右键 **【以管理员身份运行】** `FLASH_WINDOWS.bat`（自动备份原 BIOS，仅刷 8MB BIOS 区，不动原厂 ME / 网卡 MAC，最安全）。
    - ※ 如手动用 AMI AFU，必须用 Aptio 5 版（`AFUWIN v5.x`）刷 `*_8M.bin`，用 `v3.x` 会报 `Error 18`。
-3. **脚本里 `[1]` 和 `[2]` 怎么选**：
+3. 按文件名选择固件，核对完整型号后输入 `Y`。脚本先备份到 `backups/`，写入后回读校验。
 
 | 脚本选项 | 默认预设 | 适用人群 |
 | :--- | :--- | :--- |
-| **`[1]` 甜点默认版**（首选） | 鸡血开启、轻度降压（`-30/-20 mV`）、`56s` 功耗墙、关 CSM、原生 ReBAR、`C0/C1` | 近十年主流 UEFI 显卡 + GPT 系统盘（绝大多数人首选） |
-| **`[2]` 原版默认版（`_DEF`）** | 保留全部魔改功能，恢复原厂默认（开 CSM、关 4G/ReBAR、`0 mV`） | 老显卡 / 矿卡 / 无 GOP 亮机卡 / 不确定兼容性时先选 |
+| **甜点默认版**（首选） | 鸡血开启、轻度降压（`-30/-20 mV`）、`56s` 功耗墙、关 CSM、原生 ReBAR、`C0/C1` | 近十年主流 UEFI 显卡 + GPT 系统盘（绝大多数人首选） |
+| **原版默认版（`_DEF`）** | 保留全部魔改功能，恢复原厂默认（开 CSM、关 4G/ReBAR、`0 mV`） | 老显卡 / 矿卡 / 无 GOP 亮机卡 / 不确定兼容性时先选 |
 
 #### 二、刷完 BIOS 怎么设（懒人 1 步，进阶 3 步）
 
 * **第 1 步（必做）：恢复默认** — 刷完断电清一次 CMOS，或进 BIOS 按 `F9` 加载优化默认 → `F10` 保存重启。
-  > 💡 **懒人直用**：如果你刷的是 **`[1]` 甜点默认版**，做到这一步就已经自动开好鸡血、轻度降压和 ReBAR，不想折腾可直接跳到 **第 3 步**！
+  > 💡 **懒人直用**：如果你刷的是 **甜点默认版**，做到这一步就已经自动开好鸡血、轻度降压和 ReBAR，不想折腾可直接跳到 **第 3 步**！
 * **第 2 步（可选进阶）：抄作业进一步降温 / 拉满频率**（按完后按 `F10` 保存重启；降压直接填**正整数 mV**，负号在「偏移符号」里选 `[-]`，不锁倍频 U 超频加压可选 `[+]`）：
 
 | 菜单路径（`Intel 平台设置` 下） | 关键选项 | 新手推荐值 | 说明 |
@@ -103,7 +105,7 @@
 | 故障现象 | 常见原因 | 解决办法 |
 | :--- | :--- | :--- |
 | 刷完一直进 BIOS、进不了系统 | 原系统盘是 MBR 分区 | 进 BIOS 把 **CSM** 重新设为 `启用` 即可 |
-| 刷完黑屏但机器通电 | 老显卡 / 矿卡不支持纯 UEFI | 清 CMOS 或换亮机卡进系统，重刷 **`[2]` 原版默认版（`_DEF`）** |
+| 刷完黑屏但机器通电 | 老显卡 / 矿卡不支持纯 UEFI | 清 CMOS 或换亮机卡进系统，重刷 **原版默认版（`_DEF`）** |
 | 进 BIOS 乱码满屏 | CSM 视频=传统 (Legacy) 下开了 Above 4G | 断电清 CMOS 即可恢复，切勿两者同开 |
 | 刷完卡代码 / 无法点亮 | 已无法进系统 | 用**编程器**写入 16MB 完整 `.ROM`（老卡写 `_DEF.ROM`）或写回原机备份，再断电清 CMOS |
 
@@ -162,7 +164,7 @@
 | **双固件文件** | `*.ROM`（16MB 完整镜像，适合编程器整片写入）与 `*_8M.bin`（8MB 纯 BIOS 区，**日常 Windows 刷写首选**，不动原厂 ME/MAC；4 款纯 8MB 板仅提供 8MB 镜像） |
 | **甜点默认版** | 常规文件名（如 `TFZH_V30_8M.bin`），开箱默认开启鸡血、轻度降压（`-30/-20 mV`）、`56s` 功耗墙、关 CSM、原生 ReBAR 与 `C0/C1`，适合现代 UEFI 显卡 + GPT 系统盘 |
 | **原版默认版（`_DEF`）** | 带 `_DEF` 后缀（如 `TFZH_V30_DEF_8M.bin`），**保留全部魔改功能**，仅恢复原厂默认设置（开 CSM、关 4G/ReBAR、`0 mV`），专为老显卡 / 矿卡 / 无 GOP 亮机卡提供兼容 |
-| **刷写工具与套件** | 每款对应 `*-flash-kit.zip`，优先用内附 `FLASH_WINDOWS_*_BIOS_ONLY.bat` 或图形化 **[SnowMod 助手（Beta）](https://github.com/snow930/SnowMod-X99-Safe-Flasher/releases)**；另附微码开关 `WIN10_11_MCUPDATE_TOGGLE.bat` 与体检工具 `SNOWMOD_DIAG.bat` |
+| **刷写工具与套件** | 每款对应 `*-flash-kit.zip`，优先用内附 `FLASH_WINDOWS.bat` 或图形化 **[SnowMod 助手（Beta）](https://github.com/snow930/SnowMod-X99-Safe-Flasher/releases)**；另附微码开关 `WIN10_11_MCUPDATE_TOGGLE.bat` 与体检工具 `SNOWMOD_DIAG.bat` |
 | **ReBAR 方案** | **原生（免工具）** 开箱自动生效且清 CMOS 不失效；极少数早期老底板为 **ReBarDxe + 工具**，清 CMOS 后需重跑 `ReBarState.exe` |
 | **原厂备份（`bak/`）** | 各主板目录内 `bak/` 保存了原厂底包，供校验比对或用编程器刷回原厂 |
 
@@ -456,7 +458,7 @@
     <tr>
       <td><a href="Jingyue-X99M-H-D3/README.md"><strong>X99M-H D3</strong>（<code>X99H8816</code> · 重定位原生 ReBAR）</a></td>
       <td>原生（免工具）</td>
-      <td>⚠️ 未实机测试</td>
+      <td>✅ 社区已实测</td>
       <td><a href="https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99M-H-D3/X99M-H-D3-flash-kit.zip">刷写套件</a></td>
       <td><a href="https://snow930.github.io/boards/jingyue-x99m-h-d3/#checkin">打卡反馈</a></td>
     </tr>
@@ -1621,11 +1623,11 @@
 
 1. **核对硬件与版本**：上表点击主板详情确认 **PCB 丝印型号/版本号、内存规格（DDR3/DDR4）、单/双路与 `$FID`**，切勿仅凭商品名跨批次混刷。
 2. **选对默认变体**：
-   - **`[1]` 甜点默认版**（主镜像，绝大多数用户首选）：默认开启纯 UEFI（关 `CSM`）、原生 ReBAR 与 **v5.5 甜点预设**（`C0/C1`、`PL1/PL2 Auto 1.2x/1.4x TDP`、`Tau = 56s`、`Core -30 mV` / `CLR -20 mV` / `SA 0 mV`），适合近十年支持 UEFI GOP 且系统盘为 GPT 的主板/显卡组合。
-   - **`[2]` 原版默认版（`*_DEF`）**：完整保留全动态鸡血、三路负压与原生 ReBAR 引擎，但保留原厂默认配置（开启 `CSM`、关闭 `Above 4G`/ReBAR），专为**无 UEFI GOP 老卡/矿卡或 Legacy MBR 老系统**安全亮机设计。
+   - **甜点默认版**（主镜像，绝大多数用户首选）：默认开启纯 UEFI（关 `CSM`）、原生 ReBAR 与 **v5.5 甜点预设**（`C0/C1`、`PL1/PL2 Auto 1.2x/1.4x TDP`、`Tau = 56s`、`Core -30 mV` / `CLR -20 mV` / `SA 0 mV`），适合近十年支持 UEFI GOP 且系统盘为 GPT 的主板/显卡组合。
+   - **原版默认版（`*_DEF`）**：完整保留全动态鸡血、三路负压与原生 ReBAR 引擎，但保留原厂默认配置（开启 `CSM`、关闭 `Above 4G`/ReBAR），专为**无 UEFI GOP 老卡/矿卡或 Legacy MBR 老系统**安全亮机设计。
 3. **选择刷写方式（二选一）**：
    - **方式 A｜[SnowMod 助手（GUI 安全刷写，Beta 推荐尝试）](https://github.com/snow930/SnowMod-X99-Safe-Flasher)**：独立维护的 Windows 桌面工具（[前往 Releases 下载](https://github.com/snow930/SnowMod-X99-Safe-Flasher/releases)），内置「只读体检 → 自动匹配固件与 SHA-256 校验 → 强制双读备份 → 7 项安全护栏 → 回读校验」流水线，并支持可视化菜单预设与开机 Logo 修改（目前处于 `Beta` 测试期，如遇软件 Bug 请在工具仓反馈）。
-   - **方式 B｜离线批处理套件（`*-flash-kit.zip`，稳定备选）**：在下表下载对应主板的 `*-flash-kit.zip` 解压到**纯英文短路径**（如 `D:\X99_BIOS\`），**右键以管理员身份运行 `*_BIOS_ONLY.bat`**（仅刷 8 MB BIOS 区，自动备份当前固件并做 SHA-256 回读校验，不动原厂 IFD/ME/MAC；仅在确需整片更新时使用 `*_FULL.bat`）。
+   - **方式 B｜离线套件** 解压对应的 `*-flash-kit.zip`，运行 `FLASH_WINDOWS.bat`。仅支持登记的 BIOS 区固件，编程器专用板型除外。
 4. **清 CMOS / 载入默认值**：刷写完成后关机断电扣电池或短接清 CMOS，或开机进 BIOS 执行 **`Load Optimized Defaults`** 并保存重启，清除旧版 NVRAM 变量残留。
 
 <a id="step-2-bios-tuning"></a>
@@ -1753,7 +1755,7 @@
 >
 > **2. 刷写与备份规范**
 > - 刷写第三方 BIOS 存在风险，**刷前务必完整备份原厂固件**；标注为 `⚠️ 未实机测试` 的型号强烈建议自备 CH341A 等 SPI 编程器。
-> - **所有型号均强烈推荐优先运行对应目录下的 `*_BIOS_ONLY.bat` 仅刷写 8 MB BIOS 区**（不动原机 IFD / Intel ME / MAC，自带只读环境体检、8 MB 分区拦截与 SHA-256 回读校验）；刷完跨版本升级后建议断电清 CMOS 或进 BIOS 加载优化默认值并保存重启。
+> - **所有型号均强烈推荐优先运行对应目录下的 `FLASH_WINDOWS.bat` 仅刷写 8 MB BIOS 区**（不动原机 IFD / Intel ME / MAC，自带只读环境体检、8 MB 分区拦截与 SHA-256 回读校验）；刷完跨版本升级后建议断电清 CMOS 或进 BIOS 加载优化默认值并保存重启。
 >
 > **3. v5.5 功耗墙默认策略与供电安全警告**
 > - `v5.5` **甜点版（非 `_DEF` 主镜像）** 默认 `PL1 Ovrd = 启用`、`PL1 / PL2 = Auto`（按 **`1.2x / 1.4x`** 出厂熔丝 TDP 运行）、`长期功耗时间窗口 (PL1 Tau) = 56s`、`Core -30 mV` / `CLR -20 mV` / `SA 0 mV` 与 `C0/C1`；**`_DEF` 伴随版保持原厂保守默认**（`0 mV`、`1.0x / 1.2x TDP`、`Tau = 1s`）。供电散热较弱、无风道直吹或 MOS 管已老化的 X99 主板建议优先将 `PL1 Tau` 调回 `1s` / 关闭 `PL1 Ovrd` 或使用 `_DEF` 版，严禁盲目拉高瓦数或关闭 SVID 长时间烤机，以免烧毁供电！
