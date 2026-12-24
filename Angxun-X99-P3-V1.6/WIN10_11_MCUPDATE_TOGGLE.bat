@@ -1,7 +1,7 @@
 @echo off
 setlocal
 set "FLASH_BAT=%~f0"
-title ANGXUN X99-QD3 V2.0 (X9QD3003) - Win10/11 Safe Microcode Toggle
+title ANGXUN X99-P3 V1.6 (X99P3010) - Win10/11 Safe Microcode Toggle
 fltmc >nul 2>&1
 if errorlevel 1 (
     powershell -NoProfile -Command "Start-Process -FilePath $env:FLASH_BAT -Verb RunAs"
@@ -39,8 +39,8 @@ $KitBak   = Join-Path $BakDir 'mcupdate_GenuineIntel.dll.intel_orig'
 # ---------- Banner ----------
 $Sep = '===================================================================='
 Write-Host $Sep -ForegroundColor Cyan
-Write-Host ('  ' + '昂迅 X99-QD3 V2.0 - Win10/11 微码安全旁路开关') -ForegroundColor White
-Write-Host ('  ' + 'ANGXUN X99-QD3 V2.0 (X9QD3003) - Win10/11 Safe Microcode Toggle') -ForegroundColor Gray
+Write-Host ('  ' + '昂迅 X99-P3 V1.6 - Win10/11 微码安全旁路开关') -ForegroundColor White
+Write-Host ('  ' + 'ANGXUN X99-P3 V1.6 (X99P3010) - Win10/11 Safe Microcode Toggle') -ForegroundColor Gray
 Write-Host '  原理/Method: 微软签名 mcupdate_AuthenticAMD.dll 原位替换' -ForegroundColor DarkCyan
 Write-Host $Sep -ForegroundColor Cyan
 Write-Host ''

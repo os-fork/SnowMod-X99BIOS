@@ -1,7 +1,7 @@
 @echo off
 setlocal
 set "FLASH_BAT=%~f0"
-title JGINYUE X99-8D4/2.5G Dual-Socket V1.41 (J9984402) - Win10/11 Safe Microcode Toggle
+title ASRock X99 Extreme3 (P3.70) - Win10/11 Safe Microcode Toggle
 fltmc >nul 2>&1
 if errorlevel 1 (
     powershell -NoProfile -Command "Start-Process -FilePath $env:FLASH_BAT -Verb RunAs"
@@ -39,8 +39,8 @@ $KitBak   = Join-Path $BakDir 'mcupdate_GenuineIntel.dll.intel_orig'
 # ---------- Banner ----------
 $Sep = '===================================================================='
 Write-Host $Sep -ForegroundColor Cyan
-Write-Host ('  ' + '精粤 X99-8D4/2.5G 双路大板 V1.41 - Win10/11 微码安全旁路开关') -ForegroundColor White
-Write-Host ('  ' + 'JGINYUE X99-8D4/2.5G Dual-Socket V1.41 (J9984402) - Win10/11 Safe Microcode Toggle') -ForegroundColor Gray
+Write-Host ('  ' + '华擎 ASRock X99 Extreme3 (P3.70) - Win10/11 微码安全旁路开关') -ForegroundColor White
+Write-Host ('  ' + 'ASRock X99 Extreme3 (P3.70) - Win10/11 Safe Microcode Toggle') -ForegroundColor Gray
 Write-Host '  原理/Method: 微软签名 mcupdate_AuthenticAMD.dll 原位替换' -ForegroundColor DarkCyan
 Write-Host $Sep -ForegroundColor Cyan
 Write-Host ''

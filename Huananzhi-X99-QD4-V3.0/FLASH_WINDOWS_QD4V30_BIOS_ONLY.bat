@@ -78,9 +78,9 @@ Write-Host $Sep -ForegroundColor Cyan
 
 # ---------- Read-Only Environment & Hardware Pre-Check ----------
 $BoardPrecheck = @{
-    Board                = 'Huananzhi-X99-QD4 V3.0-V3.0-V3.0'
+    Board                = 'Huananzhi-X99-QD4-V3.0'
     Fid                  = 'H81X9903'
-    SharedFidSiblings    = @()
+    SharedFidSiblings    = @('Huananzhi-X99-QD4-V1.0')
     ExpectedMemory       = 'DDR4'
     ExpectedSockets      = 1
     ExpectedProductRegex = 'X99'

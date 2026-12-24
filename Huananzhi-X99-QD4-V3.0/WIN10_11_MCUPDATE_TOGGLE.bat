@@ -1,7 +1,7 @@
 @echo off
 setlocal
 set "FLASH_BAT=%~f0"
-title HUANANZHI X99-QD4 (H81X9903) - Win10/11 Safe Microcode Toggle
+title HUANANZHI X99-QD4 V3.0 (H81X9903) - Win10/11 Safe Microcode Toggle
 fltmc >nul 2>&1
 if errorlevel 1 (
     powershell -NoProfile -Command "Start-Process -FilePath $env:FLASH_BAT -Verb RunAs"
@@ -39,8 +39,8 @@ $KitBak   = Join-Path $BakDir 'mcupdate_GenuineIntel.dll.intel_orig'
 # ---------- Banner ----------
 $Sep = '===================================================================='
 Write-Host $Sep -ForegroundColor Cyan
-Write-Host ('  ' + '华南金牌 HUANANZHI X99-QD4 V1.0 - Win10/11 微码安全旁路开关') -ForegroundColor White
-Write-Host ('  ' + 'HUANANZHI X99-QD4 (H81X9903) - Win10/11 Safe Microcode Toggle') -ForegroundColor Gray
+Write-Host ('  ' + '华南金牌 HUANANZHI X99-QD4 V3.0 - Win10/11 微码安全旁路开关') -ForegroundColor White
+Write-Host ('  ' + 'HUANANZHI X99-QD4 V3.0 (H81X9903) - Win10/11 Safe Microcode Toggle') -ForegroundColor Gray
 Write-Host '  原理/Method: 微软签名 mcupdate_AuthenticAMD.dll 原位替换' -ForegroundColor DarkCyan
 Write-Host $Sep -ForegroundColor Cyan
 Write-Host ''

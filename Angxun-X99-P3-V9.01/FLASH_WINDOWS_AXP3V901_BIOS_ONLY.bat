@@ -85,7 +85,7 @@ $BoardPrecheck = @{
     ExpectedSockets      = 1
     ExpectedProductRegex = 'X99-P3|X99P3002'
     DangerProductRegex   = 'X99-P32|X99-P33|X99-P3X|X99-XD4|X99-DD41|X99-DS4'
-    DangerVersionRegex   = 'V5\.|V1\.|X99P3005|X99P3004|X99P3010|X99P3006|X99P3009'
+    DangerVersionRegex   = 'V5\.|V1\.|V9\.0[2-9]|X99P3005|X99P3004|X99P3010|X99P3006|X99P3009'
     DangerBiosDate       = ''
     PcbCheckNote         = '请务必核对 PCB 丝印为 昂迅 X99-P3 V9.01（DDR3，桌面 8 系南桥 ME 9.1，$FID=X99P3002，2025-11-19，NCT5532D，16MB SPI）；严禁与 C612 服务器南桥的 X99-P3 V5.23 (X99P3005) 或 V1.6 (X99P3010) 及 P32/P33/P3X 混刷（混刷必黑屏）！'
 }

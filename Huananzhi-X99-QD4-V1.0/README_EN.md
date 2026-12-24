@@ -82,18 +82,18 @@ Deeply customized based on the stock HUANANZHI **X99-QD4 V1.0** 16MB firmware [`
 ## 🔧 Technical Details, File List & Checksums (Advanced Reference)
 
 <details>
-<summary>⚙️ Click to expand: Low-level architecture & mod technical details (SnowMod-QD4-12 / Native PciBus / Defaults Sync)</summary>
+<summary>⚙️ Click to expand: Low-level architecture & mod technical details (SnowMod-QD4-v5.5 / Native PciBus / Defaults Sync)</summary>
 
 1. **Stock Base Fully Preserved (IFD / ME / SMBIOS / Hardware Drivers)**
    * Source: Official `X99-QD4V1.022-10-10.rar` → <https://www.huananzhi.com/attach/Drive/X99-QDDrive/X99-QD4V1.022-10-10.rar> (`$FID = H81X9903`, BIOS version `5.11` / date `2022-10-10`).
    * The first 8 MB (`0x00000000–0x007FFFFF`, IFD + Intel ME) of `QD4ZH.ROM` is byte-for-byte identical to [`bak/QD4V10.bin`](bak/QD4V10.bin);
-   * Fully preserves stock `DAF4BF89` SMBIOS static table Type 0 (`American Megatrends Inc.` / `5.11` / `10/10/2022`) and Type 2 vendor/model (`HUANANZHI / X99-QD4`); `SnowModBrandDxe` only updates BIOS Brand/Version (`SnowMod-X99BIOS (AMI)` / `SnowMod-QD4-12` / `12/07/2026`), Type 1 Product Name (`X99-QD4 (SnowMod-X99BIOS)`), Type 2 Version (`V1.0 / SnowMod-12`), and the first Type 11 OEM string at `ReadyToBoot`.
+   * Fully preserves stock `DAF4BF89` SMBIOS static table Type 0 (`American Megatrends Inc.` / `5.11` / `10/10/2022`) and Type 2 vendor/model (`HUANANZHI / X99-QD4`); `SnowModBrandDxe` only updates BIOS Brand/Version (`SnowMod-X99BIOS (AMI)` / `SnowMod-QD4-v5.5` / `12/23/2026`), Type 1 Product Name (`X99-QD4 (SnowMod-X99BIOS)`), Type 2 Version (`V1.0 / SnowMod-v5.5`), and the first Type 11 OEM string at `ReadyToBoot`.
 2. **Chinese–English Reference & Annotation Menus + SimSun 16px Bitmap Font**
    * Concise Chinese in the left pane, `[Original English]` pinned on the first line of the right-pane help; localized `Setup` (547 labels / 127 help), `Platform` (4310 labels / 862 help), and `AMITSE` (152 strings);
    * Injected a **918-glyph** (103 narrow + 815 wide) `SimSun 16px` 1bpp `SimpleFont` bitmap font, verified via `x99_bios_localize.py verify` with **0 missing glyphs, 0 blank glyphs, 0 glossary blacklist hits, and 100% format-specifier parity**.
 3. **Classic `A134C001` Fully Dynamic Turbo Unlock + Independent IA/CLR Undervolt + Untouched Stock `PpmInitialize`**
    * Injected the hardware-proven classic `A134C001` driver for this board's `IntelSetup` (total size **`0x17CB`**) (dynamic all-core turbo unlock and 2-rail IA / CLR `[-]` independent undervolting);
-   * **Preserves untouched stock `PpmInitialize (3FFCAE95)`**: [Issue #5](https://github.com/snow930/SnowMod-X99BIOS/issues/5) hardware troubleshooting confirmed that patches skipping `PpmInitialize` RAPL flow trigger a `12x (1.2 GHz)` clock lock on `X99-QD4`, so `SnowMod-QD4-12` release restores the stock `PpmInitialize` + classic `A134C001` pairing (verified on `E5-2660 v3` at full all-core `3.27 GHz`).
+   * **Preserves untouched stock `PpmInitialize (3FFCAE95)`**: [Issue #5](https://github.com/snow930/SnowMod-X99BIOS/issues/5) hardware troubleshooting confirmed that patches skipping `PpmInitialize` RAPL flow trigger a `12x (1.2 GHz)` clock lock on `X99-QD4`, so `SnowMod-QD4-v5.5` release restores the stock `PpmInitialize` + classic `A134C001` pairing (verified on `E5-2660 v3` at full all-core `3.27 GHz`).
 4. **Hidden OC Menu Unlock (Memory Timings Already Stock-Exposed)**
    * Removed hiding restrictions on `OverClocking Feature (0x03F0)` (`EqIdVal(0x13D7,0x00)` → `0xFF`), `Page Policy (0x007D)`, `Memory Training (0x007E)`, and `XE Ratio Limit (0x0381)` (`SUPPRESS TRUE → FALSE`);
    * Stock `Memory Timings & Voltage Override (0x0081)` is already natively reachable on this board, so **no 15-byte `EFI_IFR_REF` was inserted** and `$SPF (FE612B72)` only syncs 15 default items without pointer shifting.

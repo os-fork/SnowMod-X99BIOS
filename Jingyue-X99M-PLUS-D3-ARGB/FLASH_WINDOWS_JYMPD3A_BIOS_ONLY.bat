@@ -81,13 +81,13 @@ $BoardPrecheck = @{
     Board                = 'Jingyue-X99M-PLUS-D3-ARGB'
     Fid                  = 'X9MP2016'
     SharedFidSiblings    = @()
-    ExpectedMemory       = 'ANY'
+    ExpectedMemory       = 'DDR3'
     ExpectedSockets      = 1
-    ExpectedProductRegex = 'X99M'
-    DangerProductRegex   = ''
-    DangerVersionRegex   = ''
+    ExpectedProductRegex = 'X99M-PLUS D3|X99M'
+    DangerProductRegex   = 'X99M-PLUS D4|X99MD4|TITANIUM|X99M-H'
+    DangerVersionRegex   = 'D4|X9MP2009|X9MP2004|X9MPS002'
     DangerBiosDate       = ''
-    PcbCheckNote         = ''
+    PcbCheckNote         = '仅限精粤 X99M-PLUS D3 ARGB（DDR3，V5.31，X9MP2016，2024-03-22）。严禁混刷 D3 V5.1、D4 V5.X（X9MP2014）、D3 V4.x 或 C612 版 X99M PLUS V1.0。'
 }
 
 Write-Host '[只读环境体检与智能推荐 / Read-Only Environment Pre-Check]' -ForegroundColor Cyan

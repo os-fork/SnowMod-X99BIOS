@@ -1038,6 +1038,9 @@ def cmd_verify_all(_args: argparse.Namespace) -> int:
     manifest = load_manifest()
     failures = 0
     for entry in manifest["boards"]:
+        if entry.get("programmer_only") or not entry.get("images", {}).get("primary_8m"):
+            print(f"[SKIP] {entry['board']} (programmer_only / non-standard layout)")
+            continue
         bdir = ROOT / entry["board"]
         bak_path = bdir / entry["bak_file"]
         p8m = bdir / entry["images"]["primary_8m"]

@@ -1343,7 +1343,7 @@ All 91 boards in this repository are now unified on **SnowMod v5.5**. Numbers in
 - Download: [8MB image][AXP3-8M] · [16MB image][AXP3-16M] · [Flash Kit][AXP3-KIT] (⚠️ untested on real hardware)
 - Base: official `X99-P3V5.23_X99_005_2025-11-5.rar` (`X99P3005.bin`, SMBIOS `INTEL / X99-P3 / V5.23`); `0x306F2` removed with `FIT`/`MPDT` preserved
 - ReBAR: stock native `PciBus` (`Above 4G` + `Re-Size BAR` enabled out-of-the-box, no `ReBarState.exe`)
-- Highlights: full Chinese–English reference & annotation UI + SimSun 16px bitmap font (910 glyphs) + `A134C001` v5 (`IntelSetup=0x17EC`, 3-rail IA/CLR/SA `[-]` undervolt + PCU CSR `0x0A0040E8/EC`, stock `PpmInitialize` untouched) + hidden OC menus unlocked + 4-store defaults synced (incl. `_DEF` variant) + 3-layer SnowMod branding
+- Highlights: full Chinese–English reference & annotation UI + SimSun 16px bitmap font (910 glyphs) + `A134C001` v5.5 (`IntelSetup=0x17EC`, 3-rail IA/CLR/SA `[-]` undervolt + PCU CSR `0x0A0040E8/EC`, `A134S3Pei` v5.5 S3 resume) + 3-site `PpmInitialize` patch + hidden OC menus unlocked + 4-store defaults synced (incl. `_DEF` variant) + 3-layer SnowMod branding
 
 **Angxun-X99-P3-V1.6** — [`Angxun-X99-P3-V1.6/`](Angxun-X99-P3-V1.6/README_EN.md), images `AXP3V16ZH.ROM` / `AXP3V16ZH_8M.bin`
 - Board: ANGXUN X99-P3 V1.6 (DDR3, `X99P3010`, 2026-03-11; desktop 8-series PCH / ME 9.1, do NOT cross-flash with V5.23/V9.x)
@@ -1380,40 +1380,12 @@ All 91 boards in this repository are now unified on **SnowMod v5.5**. Numbers in
 - ReBAR: stock native `PciBus` (`Above 4G` + `Re-Size BAR` enabled out-of-the-box, no `ReBarState.exe`)
 - Highlights: full Chinese–English reference & annotation UI + SimSun 16px bitmap font (910 glyphs) + `A134C001` v5 (`IntelSetup=0x17EC`, 3-rail IA/CLR/SA `[-]` undervolt + PCU CSR `0x0A0040E8/EC`, stock `PpmInitialize` untouched) + hidden OC menus unlocked + 4-store defaults synced (incl. `_DEF` variant) + 3-layer SnowMod branding
 
-**Angxun-X99-P3-V1.6** — [`Angxun-X99-P3-V1.6/`](Angxun-X99-P3-V1.6/README_EN.md), images `AXP3V16ZH.ROM` / `AXP3V16ZH_8M.bin`
-- Board: ANGXUN X99-P3 V1.6 (DDR3, `X99P3010`, 2026-03-11; desktop 8-series PCH / ME 9.1, do NOT cross-flash with V5.23/V9.x)
-- Download: [8MB image][AXP3V16-8M] · [16MB image][AXP3V16-16M] · [Flash Kit][AXP3V16-KIT] (⚠️ untested on real hardware)
-- Base: official `X99-P3V1.6_010_2026-3-11.rar` (`X99P3010.bin`, SMBIOS `INTEL / X99-P3 / V1.6`); `0x306F2` removed with `FIT`/`MPDT` preserved
-- ReBAR: stock native `PciBus` (`Above 4G` + `Re-Size BAR` enabled out-of-the-box, no `ReBarState.exe`)
-- Highlights: `SnowMod-X99BIOS v5.5` + `A134C001/A134S3Pei v5.5` + 3-site `PpmInitialize` patch + SimSun 16px font (899 glyphs, 0 missing) + hidden OC menus unlocked + 4-store defaults synced (incl. `_DEF` variant)
-
-**Angxun-X99-P3-V9.01** — [`Angxun-X99-P3-V9.01/`](Angxun-X99-P3-V9.01/README_EN.md), images `AXP3V901ZH.ROM` / `AXP3V901ZH_8M.bin`
-- Board: ANGXUN X99-P3 V9.01 (DDR3, `X99P3002`, 2025-11-19; desktop 8-series PCH / ME 9.1, do NOT cross-flash with V5.23/V1.x)
-- Download: [8MB image][AXP3V901-8M] · [16MB image][AXP3V901-16M] · [Flash Kit][AXP3V901-KIT] (⚠️ untested on real hardware)
-- Base: official `X99-P3V9.01_002_2025-11-19.rar` (`X99P3002.bin`, SMBIOS `INTEL / X99-P3 / V9.01`); `0x306F2` removed with `FIT`/`MPDT` preserved
-- ReBAR: stock native `PciBus` (`Above 4G` + `Re-Size BAR` enabled out-of-the-box, no `ReBarState.exe`)
-- Highlights: `SnowMod-X99BIOS v5.5` + `A134C001/A134S3Pei v5.5` + 3-site `PpmInitialize` patch + SimSun 16px font (896 glyphs, 0 missing) + hidden OC menus unlocked + 4-store defaults synced (incl. `_DEF` variant)
-
 **Aigo-X99-D3MAX** — [`Aigo-X99-D3MAX/`](Aigo-X99-D3MAX/README_EN.md), images `D3MAXZH.ROM` / `D3MAXZH_8M.bin`
 - Board: aigo X99-D3MAX (DDR3, `X9MD3001`, 2024-11-05)
 - Download: [8MB image][D3MAX-8M] · [16MB image][D3MAX-16M] · [Flash Kit][D3MAX-KIT] (⚠️ untested on real hardware)
 - Base: stock `fullbackup_020826_115501.bin` (SMBIOS `aigo / X99M D3 MAX / V1.1`); `0x306F2` removed with `FIT`/`MPDT` preserved
 - ReBAR: stock native `PciBus` (`Above 4G` + `Re-Size BAR` enabled out-of-the-box, no `ReBarState.exe`)
 - Highlights: full Chinese–English reference & annotation UI + SimSun 16px bitmap font (910 glyphs) + `A134C001` v5 (`IntelSetup=0x17EC`, 3-rail IA/CLR/SA `[-]` undervolt + PCU CSR `0x0A0040E8/EC`, stock `PpmInitialize` untouched) + hidden OC menus unlocked + 4-store defaults synced (incl. `_DEF` variant) + 3-layer SnowMod branding
-
-**Angxun-X99-P3-V1.6** — [`Angxun-X99-P3-V1.6/`](Angxun-X99-P3-V1.6/README_EN.md), images `AXP3V16ZH.ROM` / `AXP3V16ZH_8M.bin`
-- Board: ANGXUN X99-P3 V1.6 (DDR3, `X99P3010`, 2026-03-11; desktop 8-series PCH / ME 9.1, do NOT cross-flash with V5.23/V9.x)
-- Download: [8MB image][AXP3V16-8M] · [16MB image][AXP3V16-16M] · [Flash Kit][AXP3V16-KIT] (⚠️ untested on real hardware)
-- Base: official `X99-P3V1.6_010_2026-3-11.rar` (`X99P3010.bin`, SMBIOS `INTEL / X99-P3 / V1.6`); `0x306F2` removed with `FIT`/`MPDT` preserved
-- ReBAR: stock native `PciBus` (`Above 4G` + `Re-Size BAR` enabled out-of-the-box, no `ReBarState.exe`)
-- Highlights: `SnowMod-X99BIOS v5.5` + `A134C001/A134S3Pei v5.5` + 3-site `PpmInitialize` patch + SimSun 16px font (899 glyphs, 0 missing) + hidden OC menus unlocked + 4-store defaults synced (incl. `_DEF` variant)
-
-**Angxun-X99-P3-V9.01** — [`Angxun-X99-P3-V9.01/`](Angxun-X99-P3-V9.01/README_EN.md), images `AXP3V901ZH.ROM` / `AXP3V901ZH_8M.bin`
-- Board: ANGXUN X99-P3 V9.01 (DDR3, `X99P3002`, 2025-11-19; desktop 8-series PCH / ME 9.1, do NOT cross-flash with V5.23/V1.x)
-- Download: [8MB image][AXP3V901-8M] · [16MB image][AXP3V901-16M] · [Flash Kit][AXP3V901-KIT] (⚠️ untested on real hardware)
-- Base: official `X99-P3V9.01_002_2025-11-19.rar` (`X99P3002.bin`, SMBIOS `INTEL / X99-P3 / V9.01`); `0x306F2` removed with `FIT`/`MPDT` preserved
-- ReBAR: stock native `PciBus` (`Above 4G` + `Re-Size BAR` enabled out-of-the-box, no `ReBarState.exe`)
-- Highlights: `SnowMod-X99BIOS v5.5` + `A134C001/A134S3Pei v5.5` + 3-site `PpmInitialize` patch + SimSun 16px font (896 glyphs, 0 missing) + hidden OC menus unlocked + 4-store defaults synced (incl. `_DEF` variant)
 
 **Huananzhi-X99-T8-V2.0** — [`Huananzhi-X99-T8-V2.0/`](Huananzhi-X99-T8-V2.0/README_EN.md), images `T8V20ZH.ROM` / `T8V20ZH_8M.bin`
 - Board: HUANANZHI X99-T8 GAMING V2.0 (Legacy initial DDR3 revision, `G3X99916`, 2022-10-29)

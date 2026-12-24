@@ -42,7 +42,7 @@
 | 文件 | 大小 | MD5 | SHA-256 |
 |---|---|---|---|
 | `bak/zxdu99d4-1.41-ch341-ftp-fullbackup.rom` | `16,777,216` B | `f6ee82c0b0103d819a47ac4cfc9d0e49` | `0c464a94ccc9077b5a30f9d9d08a67299d5564138234042f814877ebc9dbbec6` |
-| `DU99D4ZH.ROM` | `16,777,216` B | `a05b9c86744f1d71a829e56eb617c197` | `0db89d9f9e2c536d17de88bc3751682105fe527eb13bc33cfade5b2582954143` |
-| `DU99D4ZH_8M.bin` | `8,388,608` B | `bf9072f864fee04dd074f1119c2d524d` | `f81dd5efb0f6e910b2eb58cc78c637012b875cd42450c78042dc746d2d713224` |
+| `DU99D4ZH.ROM` | `16,777,216` B | `4c723697cdfad4e8ff513cb3bf56b096` | `13a6b99cd939e9ffbe27b75adb71fc3921cf0f5083ce9dddb9aa27afa773105c` |
+| `DU99D4ZH_8M.bin` | `8,388,608` B | `a92eca6089f4387f7a7ab4b6e8fb2433` | `11078a679ac1ebdc22a89c7bf1e90bc6e4cb7bd403ae78d66ba3b2868bf5eea9` |
 | `DU99D4ZH_DEF.ROM` | `16,777,216` B | `756d7a25877d2d8cfff6f7adf619eaf3` | `0fdb995bd0422bece2013d727b3dfdd52a3f349f2dae6801486f1c6a8e48cc15` |
 | `DU99D4ZH_DEF_8M.bin` | `8,388,608` B | `52af0ced7037bd207d5b0db03d47ab4f` | `c28e0ce933709b3876b9c0d66bdb26726c1c9ba9b48a2f8c31cade73a6891dce` |

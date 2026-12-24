@@ -497,7 +497,7 @@ Because each motherboard's one-click flash kit (`*-flash-kit.zip`) is updated in
 
 - Added **`_DEF` stock-defaults companion variants** (`*_DEF.ROM` / `*_DEF_8M.bin`) across all boards (preserving modded features while keeping CSM Enabled for legacy GPUs without UEFI GOP); updated **[Huananzhi X99-TF V3R](Huananzhi-X99-TF-V3.0-ReBAR-Native/README.md)** to `SnowMod v5`.
 - Added **[Soyo X99E-D3](Soyo-X99E-D3/README.md)** (with `_DEF` variant).
-- Promoted **[Huananzhi X99-QD4](Huananzhi-X99-QD4/README.md)** (`SnowMod-QD4-12` with stock `PpmInitialize` + classic `A134C001`) and marked it `✅ Community-tested`.
+- Promoted **[Huananzhi X99-QD4](Huananzhi-X99-QD4-V1.0/README.md)** (`SnowMod-QD4-12` with stock `PpmInitialize` + classic `A134C001`) and marked it `✅ Community-tested`.
 - Synced CSM and UEFI OpROM defaults across four storages on `Koenao X99-EV3`; upgraded Windows flash and microcode toggle `.bat` scripts with PowerShell colored UI and restructured board READMEs.
 
 ---
@@ -512,7 +512,7 @@ Because each motherboard's one-click flash kit (`*-flash-kit.zip`) is updated in
 
 ## 2026-12-04 – 2026-12-05
 
-- Added **[Huananzhi X99-QD4 V1.0](Huananzhi-X99-QD4/README.md)**, **[Jingyue X99M-PLUS D3 V3.1/V4.0](Jingyue-X99M-PLUS-D3-V4.0/README.md)**, **[Angxun X99-DD41 V1.0 Dual-Socket](Angxun-X99-DD41-V1.0/README.md)**, **[Angxun X99-P8D3](Angxun-X99-P8D3/README.md)**, **[Huananzhi X99-BD3](Huananzhi-X99-BD3/README.md)**, **[Koenao X99-D3M4](Koenao-X99-D3M4/README.md)**, **[Jingsha X99-8D3 Dual-Socket](Jingsha-X99-8D3/README.md)**, and **[Jingsha X99-D8I-PLUS](Jingsha-X99-D8I-PLUS/README.md)**.
+- Added **[Huananzhi X99-QD4 V1.0](Huananzhi-X99-QD4-V1.0/README.md)**, **[Jingyue X99M-PLUS D3 V3.1/V4.0](Jingyue-X99M-PLUS-D3-V4.0/README.md)**, **[Angxun X99-DD41 V1.0 Dual-Socket](Angxun-X99-DD41-V1.0/README.md)**, **[Angxun X99-P8D3](Angxun-X99-P8D3/README.md)**, **[Huananzhi X99-BD3](Huananzhi-X99-BD3/README.md)**, **[Koenao X99-D3M4](Koenao-X99-D3M4/README.md)**, **[Jingsha X99-8D3 Dual-Socket](Jingsha-X99-8D3/README.md)**, and **[Jingsha X99-D8I-PLUS](Jingsha-X99-D8I-PLUS/README.md)**.
 - Patched LZMA unknown uncompressed size headers in `D4M4`, `X99M-PLUS D4`, and `8D3-2.5G` ROMs.
 
 ---

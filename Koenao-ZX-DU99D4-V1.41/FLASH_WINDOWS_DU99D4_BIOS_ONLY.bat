@@ -41,8 +41,8 @@ $Variants = @(
 $MenuPrompt = '请输入选项编号 [1/2] (其他键退出): '
 $NoticeLines = @(
     '[重要兼容性提示 / Compatibility Notice]'
-    '  1. 本固件基于 科脑 ZX-DU99D4 双路大板 V1.41 原厂底包 (DU994400, 2024-09-19) 定制'
-    '     Built for JGINYUE ZX-DU99D4 Dual-Socket V1.41 (C612 SPS, 16MB SPI Flash).'
+    '  1. 本固件基于 科脑 ZX-DU99D4 双路大板 V1.41 原厂底包 (DU994400, 2024-09-11) 定制'
+    '     Built for KOENAO ZX-DU99D4 Dual-Socket V1.41 (C612 SPS, 16MB SPI Flash).'
     '  2. 仅覆盖 8MB BIOS 区域，完全不动主板原厂 IFD 与 SPS'
     '     Only overwrites 8MB BIOS region; keeps stock IFD and SPS intact.'
     '  3. 刷写期间切勿断电或重启，建议接入稳定电源或 UPS'

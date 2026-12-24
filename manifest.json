@@ -1,9 +1,36 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-24T04:50:57.000Z",
-  "source": "snow930/SnowMod-X99BIOS common/boards.json + GitHub Releases asset digests",
-  "boardCount": 100,
+  "generatedAt": "2026-12-24T04:51:30.000Z",
+  "source": "snow930/SnowMod-X99BIOS common/boards.json + local build artifacts",
+  "boardCount": 101,
   "boards": [
+    {
+      "id": "ASRock-X99-Extreme3",
+      "name": "ASRock-X99-Extreme3",
+      "fid": "A1219",
+      "status": "untested",
+      "sockets": 1,
+      "expectedMemory": "DDR4",
+      "expectedProductRegex": "X99 Extreme3|X99EX3",
+      "sharedFidSiblings": [],
+      "pcbCheckNote": "仅限华擎 ASRock X99 Extreme3（官方 BIOS 3.70，非标准 14 MB BIOS IFD 布局，16MB SPI）；严禁使用华擎 Instant Flash 或常规 8MB Windows 脚本，请仅用 SPI 编程器整片 16MB 刷写！",
+      "variants": [
+        {
+          "name": "ASRX99E3.ROM",
+          "role": "full_rom",
+          "size": 16777216,
+          "sha256": "d43ec4abb8295132b345c7178e3d7673791fba60df910866a1763c1bb39bf643",
+          "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/ASRock-X99-Extreme3/ASRX99E3.ROM"
+        },
+        {
+          "name": "ASRX99E3_DEF.ROM",
+          "role": "full_rom_default",
+          "size": 16777216,
+          "sha256": "8209a4440e48013b74cabbb5ed12b158066b1ac2eb290c9cc154e5b2e3353899",
+          "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/ASRock-X99-Extreme3/ASRX99E3_DEF.ROM"
+        }
+      ]
+    },
     {
       "id": "Aigo-X99-D3MAX",
       "name": "Aigo-X99-D3MAX",
@@ -38,7 +65,7 @@
         },
         {
           "name": "D3MAXZH_DEF.ROM",
-          "role": "full_rom",
+          "role": "full_rom_default",
           "size": 16777216,
           "sha256": "266b0a6aca3d8e438c4cbb1648a9c5fe041b8a2d538d082fd8dee331eb420fe1",
           "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/Aigo-X99-D3MAX/D3MAXZH_DEF.ROM"
@@ -79,7 +106,7 @@
         },
         {
           "name": "X99LD3ZH_DEF.ROM",
-          "role": "full_rom",
+          "role": "full_rom_default",
           "size": 16777216,
           "sha256": "39c257d30f097da05e3e2c8457c81f18954a9a362a1142b41de6bb46413d0449",
           "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/Aigo-X99L-D3/X99LD3ZH_DEF.ROM"
@@ -92,10 +119,10 @@
       "fid": "X9MDM001",
       "status": "untested",
       "sockets": 1,
-      "expectedMemory": "DDR4",
-      "expectedProductRegex": "D4 MAX|X9MDM",
+      "expectedMemory": "ANY",
+      "expectedProductRegex": "X99M",
       "sharedFidSiblings": [],
-      "pcbCheckNote": "请确认主板为爱国者 aigo X99M D4 MAX V1.0（DDR4，$FID=X9MDM001，2024-06-05，C612，16MB SPI）；严禁与 DDR3 版 X99-D3MAX (X9MD3001) 或 X99L D3 (AGX99111) 混刷！",
+      "pcbCheckNote": "",
       "variants": [
         {
           "name": "D4MAXZH_8M.bin",
@@ -106,21 +133,21 @@
         },
         {
           "name": "D4MAXZH_DEF_8M.bin",
-          "role": "bios_8m_def",
+          "role": "bios_8m_default",
           "size": 8388608,
           "sha256": "e66586233280a48e926c3abaca04e6b445111fa792b0ff492679d4437577fdc9",
           "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/Aigo-X99M-D4-MAX-V1.0/D4MAXZH_DEF_8M.bin"
         },
         {
           "name": "D4MAXZH.ROM",
-          "role": "rom_16m_primary",
+          "role": "full_rom",
           "size": 16777216,
           "sha256": "05be2ae6fe1e58705a15ee3369037819e772b0ebc3eeee8c116c0227ea9cfb8d",
           "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/Aigo-X99M-D4-MAX-V1.0/D4MAXZH.ROM"
         },
         {
           "name": "D4MAXZH_DEF.ROM",
-          "role": "rom_16m_def",
+          "role": "full_rom_default",
           "size": 16777216,
           "sha256": "107c33bfea82a322a5dfdb1a680470685b7775776a5de379e8b0d2692ad01246",
           "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/Aigo-X99M-D4-MAX-V1.0/D4MAXZH_DEF.ROM"
@@ -161,7 +188,7 @@
         },
         {
           "name": "2D3ZH_DEF.ROM",
-          "role": "full_rom",
+          "role": "full_rom_default",
           "size": 16777216,
           "sha256": "591aa7c870ad6f37d852f461769361e9c5fa0aadcd2735fb1b9bb44d246e4fed",
           "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-2D3-V1.02/2D3ZH_DEF.ROM"
@@ -202,7 +229,7 @@
         },
         {
           "name": "2D3V10ZH_DEF.ROM",
-          "role": "full_rom",
+          "role": "full_rom_default",
           "size": 16777216,
           "sha256": "5a97b8662c92636cb3b591b1713b7de11a7a56b162b412f33fe02df45d4caba8",
           "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-2D3-V1.0/2D3V10ZH_DEF.ROM"
@@ -243,7 +270,7 @@
         },
         {
           "name": "A3V12ZH_DEF.ROM",
-          "role": "full_rom",
+          "role": "full_rom_default",
           "size": 16777216,
           "sha256": "d9737e856d51206fea50ad617799682feb2dd8280a81b32bc5c1e802a5e8c39a",
           "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/Angxun-X99-A3-V1.2/A3V12ZH_DEF.ROM"
@@ -284,7 +311,7 @@
         },
         {
           "name": "DD31ZH_DEF.ROM",
-          "role": "full_rom",
+          "role": "full_rom_default",
           "size": 16777216,
           "sha256": "37b4b4b5d6e43bec7d14fef6169a26cb2668f97ffba1aa5a29cf1fa92c49a15f",
           "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-DD31-V1.1/DD31ZH_DEF.ROM"
@@ -325,7 +352,7 @@
         },
         {
           "name": "DD41ZH_DEF.ROM",
-          "role": "full_rom",
+          "role": "full_rom_default",
           "size": 16777216,
           "sha256": "28f144b6c552108bfe48df754d5cbee2209f0e9e8bbf8f3c1458a350bcea5f9d",
           "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-DD41-V1.0/DD41ZH_DEF.ROM"
@@ -366,7 +393,7 @@
         },
         {
           "name": "AXDS3ZH_DEF.ROM",
-          "role": "full_rom",
+          "role": "full_rom_default",
           "size": 16777216,
           "sha256": "7ae3260b073acebaefb4f8ead816d29440f1dae39fe39b08c44fed376a083497",
           "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/AXDS3/AXDS3ZH_DEF.ROM"
@@ -407,7 +434,7 @@
         },
         {
           "name": "AXDS4ZH_DEF.ROM",
-          "role": "full_rom",
+          "role": "full_rom_default",
           "size": 16777216,
           "sha256": "a241bb991d6b0c39b7bae1f1c0b8579f0747b46baa96230843900c0804fad8c6",
           "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/AXDS4/AXDS4ZH_DEF.ROM"
@@ -448,7 +475,7 @@
         },
         {
           "name": "AXP3V16ZH_DEF.ROM",
-          "role": "full_rom",
+          "role": "full_rom_default",
           "size": 16777216,
           "sha256": "0ff5b9a98aa11cafc9b6c103164176c1abdd7cf6c971c1dd776ceff6db228aed",
           "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-P3-V1.6/AXP3V16ZH_DEF.ROM"
@@ -462,9 +489,9 @@
       "status": "untested",
       "sockets": 1,
       "expectedMemory": "DDR3",
-      "expectedProductRegex": null,
+      "expectedProductRegex": "X99-P3|X99P3005",
       "sharedFidSiblings": [],
-      "pcbCheckNote": "",
+      "pcbCheckNote": "请务必核对 PCB 丝印为 昂迅 X99-P3 V5.23（DDR3，C612/X99 服务器南桥 SPS，$FID=X99P3005，2025-11-05，16MB SPI）；昂迅同名 X99-P3 官网存在 V1.2/V1.4/V1.5/V1.6/V1.61/V1.62 及 V9.01/V9.02 等桌面 8 系南桥 (ME 9.1) 批次及 P32/P33/P3X，与本版南桥架构完全不兼容，严禁跨版本混刷（混刷必黑屏）！",
       "variants": [
         {
           "name": "AXP3ZH_8M.bin",
@@ -489,7 +516,7 @@
         },
         {
           "name": "AXP3ZH_DEF.ROM",
-          "role": "full_rom",
+          "role": "full_rom_default",
           "size": 16777216,
           "sha256": "d25ee18125ac57dd2b40641b3fdb507d04996f7fc6a1489127acd56377350ffa",
           "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-P3-V5.23/AXP3ZH_DEF.ROM"
@@ -530,7 +557,7 @@
         },
         {
           "name": "AXP3V901ZH_DEF.ROM",
-          "role": "full_rom",
+          "role": "full_rom_default",
           "size": 16777216,
           "sha256": "7fd6fd0e6d211d17b040d74ba0aa0837cc4c0d4caf736fa77c342456077cc72a",
           "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-P3-V9.01/AXP3V901ZH_DEF.ROM"
@@ -571,7 +598,7 @@
         },
         {
           "name": "P8D3ZH_DEF.ROM",
-          "role": "full_rom",
+          "role": "full_rom_default",
           "size": 16777216,
           "sha256": "ff08923a8ff80f198b1d0fa15875ea19d3c38084be75587d2e225e248ec51309",
           "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-P8D3/P8D3ZH_DEF.ROM"
@@ -612,7 +639,7 @@
         },
         {
           "name": "QD3V20ZH_DEF.ROM",
-          "role": "full_rom",
+          "role": "full_rom_default",
           "size": 16777216,
           "sha256": "14ccceb117c70d3402f770885d39c398a4fefc7fecc16519f1d7c38ebd21c0cd",
           "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/Angxun-X99-QD3-V2.0/QD3V20ZH_DEF.ROM"
@@ -653,7 +680,7 @@
         },
         {
           "name": "XD3ZH_DEF.ROM",
-          "role": "full_rom",
+          "role": "full_rom_default",
           "size": 16777216,
           "sha256": "7509fd6cfcdc8ff0a55c4614b346862925a4e2122f3bb846e98381193eef5ed9",
           "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-XD3-V2.11/XD3ZH_DEF.ROM"
@@ -694,7 +721,7 @@
         },
         {
           "name": "XD4ZH_DEF.ROM",
-          "role": "full_rom",
+          "role": "full_rom_default",
           "size": 16777216,
           "sha256": "1a79b9db30681e17a0f695ba1825237bf5a77a429f3324325f38aac64b16421c",
           "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-XD4-V2.0/XD4ZH_DEF.ROM"
@@ -707,10 +734,10 @@
       "fid": "X9XD4006",
       "status": "untested",
       "sockets": 1,
-      "expectedMemory": "DDR4",
-      "expectedProductRegex": "X99-XD4|X9XD4",
+      "expectedMemory": "ANY",
+      "expectedProductRegex": "X99",
       "sharedFidSiblings": [],
-      "pcbCheckNote": "请确认主板为昂迅 X99-XD4 V2.12（DDR4，$FID=X9XD4006，2026-06-05，C612，16MB SPI）；严禁与旧版 X99-XD4 V2.0 (X9XD4001, 2025-01-04) 或 DDR3 版 X99-XD3 混刷！",
+      "pcbCheckNote": "",
       "variants": [
         {
           "name": "XD4V2ZH_8M.bin",
@@ -721,21 +748,21 @@
         },
         {
           "name": "XD4V2ZH_DEF_8M.bin",
-          "role": "bios_8m_def",
+          "role": "bios_8m_default",
           "size": 8388608,
           "sha256": "99730cce33e636f208821b945685490bccfc2cc01f087cd833f60952adebccc8",
           "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/Angxun-X99-XD4-V2.12/XD4V2ZH_DEF_8M.bin"
         },
         {
           "name": "XD4V2ZH.ROM",
-          "role": "rom_16m_primary",
+          "role": "full_rom",
           "size": 16777216,
           "sha256": "466d29ac67f59e9664f56c28cdec1c18f9d31ee6d864f1782b53f18789a7c6d9",
           "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/Angxun-X99-XD4-V2.12/XD4V2ZH.ROM"
         },
         {
           "name": "XD4V2ZH_DEF.ROM",
-          "role": "rom_16m_def",
+          "role": "full_rom_default",
           "size": 16777216,
           "sha256": "6fe3db33acce4301abae50759fdac380ef91097ff1c328abc7729ee4e83ab60d",
           "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/Angxun-X99-XD4-V2.12/XD4V2ZH_DEF.ROM"
@@ -776,7 +803,7 @@
         },
         {
           "name": "AXDM3ZH_DEF.ROM",
-          "role": "full_rom",
+          "role": "full_rom_default",
           "size": 16777216,
           "sha256": "233a1f2de5dbe5cc3d097ffb5f308b8e65606b641ea1020c3b26acb09a2df8fc",
           "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99M-DM3-V3.2/AXDM3ZH_DEF.ROM"
@@ -817,7 +844,7 @@
         },
         {
           "name": "E097ZH_DEF.ROM",
-          "role": "full_rom",
+          "role": "full_rom_default",
           "size": 16777216,
           "sha256": "b49f845412511f75145467a647241ef7a0eb111f1ed3385bb14251e351e099ae",
           "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/EVGA-X99-FTW-K/E097ZH_DEF.ROM"
@@ -858,7 +885,7 @@
         },
         {
           "name": "CF4ZH_DEF.ROM",
-          "role": "full_rom",
+          "role": "full_rom_default",
           "size": 16777216,
           "sha256": "de736b6fff95ee1f02b7fd519006251cdff3f7609ce255198cdca8511107a238",
           "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/HSGM-X99-CF4/CF4ZH_DEF.ROM"
@@ -895,14 +922,14 @@
         },
         {
           "name": "PF4ZH.ROM",
-          "role": "full_16m_primary",
+          "role": "full_rom",
           "size": 16777216,
           "sha256": "0873bc874ecd1a022c5aa3e43b6c693a801e6ed0dbd0f80b166a9cf5542daa3d",
           "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/HSGM-X99-PF4/PF4ZH.ROM"
         },
         {
           "name": "PF4ZH_DEF.ROM",
-          "role": "full_16m_default",
+          "role": "full_rom_default",
           "size": 16777216,
           "sha256": "2b9077950d9155510a92b511bea1a0c2daf8ef9d06275df16359f6f4bb2fb45f",
           "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/HSGM-X99-PF4/PF4ZH_DEF.ROM"
@@ -931,6 +958,13 @@
           "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-PF7-2021.06/PF7ZH_8M.bin"
         },
         {
+          "name": "PF7ZH_NATIVE_8M.bin",
+          "role": "bios_8m_primary",
+          "size": 8388608,
+          "sha256": "40e71fb2ddb3fefddc37775f2a40761ccf83d9e3b74f71453336127d69991e8b",
+          "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-PF7-2021.06/PF7ZH_NATIVE_8M.bin"
+        },
+        {
           "name": "PF7ZH_DEF_8M.bin",
           "role": "bios_8m_default",
           "size": 8388608,
@@ -938,15 +972,8 @@
           "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-PF7-2021.06/PF7ZH_DEF_8M.bin"
         },
         {
-          "name": "PF7ZH_NATIVE_8M.bin",
-          "role": "other",
-          "size": 8388608,
-          "sha256": "40e71fb2ddb3fefddc37775f2a40761ccf83d9e3b74f71453336127d69991e8b",
-          "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-PF7-2021.06/PF7ZH_NATIVE_8M.bin"
-        },
-        {
           "name": "PF7ZH_NATIVE_DEF_8M.bin",
-          "role": "other",
+          "role": "bios_8m_default",
           "size": 8388608,
           "sha256": "59dbc1a63318bef64d2d60722fee104caa94be0b826fbfd967f5bda9cc58b012",
           "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-PF7-2021.06/PF7ZH_NATIVE_DEF_8M.bin"
@@ -959,13 +986,6 @@
           "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-PF7-2021.06/PF7ZH.ROM"
         },
         {
-          "name": "PF7ZH_DEF.ROM",
-          "role": "full_rom",
-          "size": 16777216,
-          "sha256": "f1e58575f64affccace89814ca34880d4c0653641b5d1e60a8e3b142ed54287e",
-          "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-PF7-2021.06/PF7ZH_DEF.ROM"
-        },
-        {
           "name": "PF7ZH_NATIVE.ROM",
           "role": "full_rom",
           "size": 16777216,
@@ -973,8 +993,15 @@
           "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-PF7-2021.06/PF7ZH_NATIVE.ROM"
         },
         {
+          "name": "PF7ZH_DEF.ROM",
+          "role": "full_rom_default",
+          "size": 16777216,
+          "sha256": "f1e58575f64affccace89814ca34880d4c0653641b5d1e60a8e3b142ed54287e",
+          "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-PF7-2021.06/PF7ZH_DEF.ROM"
+        },
+        {
           "name": "PF7ZH_NATIVE_DEF.ROM",
-          "role": "full_rom",
+          "role": "full_rom_default",
           "size": 16777216,
           "sha256": "7352f9f955326f031d5c5b2b021b88aefd562e0c0979026c8dd0b45de0e498f1",
           "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-PF7-2021.06/PF7ZH_NATIVE_DEF.ROM"
@@ -996,28 +1023,28 @@
           "name": "HSS680ZH_8M.bin",
           "role": "bios_8m_primary",
           "size": 8388608,
-          "sha256": "94924abbba62098dc24014c6885990fc2f86314bf8839a30fb79b1b00b87e2d8",
+          "sha256": "a76ed43e67bddb445ae3f9192fbb20bcf8d0c2a2d34aa252001cee07b55ea49a",
           "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/HSS680/HSS680ZH_8M.bin"
         },
         {
           "name": "HSS680ZH_DEF_8M.bin",
           "role": "bios_8m_default",
           "size": 8388608,
-          "sha256": "dd31720095902943d9aaa448f7e5f58050321b6188c1842e25f45a1f59fd3b15",
+          "sha256": "26438621ae843ff62184b5b59f0638fe5bd72d7bc0dfaad04529d018455b3d5e",
           "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/HSS680/HSS680ZH_DEF_8M.bin"
         },
         {
           "name": "HSS680ZH.ROM",
           "role": "full_rom",
           "size": 16777216,
-          "sha256": "dca5c7ff68a7f2f5ef97a9f9aa5670644872b40cdd5d17b329a42de1a1581c1e",
+          "sha256": "db091a178a236e434ad4361be5e5599fb9e5f032e847335f64fcef5c805f46cb",
           "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/HSS680/HSS680ZH.ROM"
         },
         {
           "name": "HSS680ZH_DEF.ROM",
-          "role": "full_rom",
+          "role": "full_rom_default",
           "size": 16777216,
-          "sha256": "c84263dca5c0c1e82d1022b624bc9308f8ef419bc3f67e0afa0c4b080706d815",
+          "sha256": "0bc86ecc7270c27866a8806cf6a8cce7bff13df5c3205b770cb9b45914150118",
           "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/HSS680/HSS680ZH_DEF.ROM"
         }
       ]
@@ -1059,7 +1086,7 @@
         },
         {
           "name": "YF3ZH_DEF.ROM",
-          "role": "full_rom",
+          "role": "full_rom_default",
           "size": 16777216,
           "sha256": "5b3126375b9ae916837226a0ed397c7cffd9fd0c6831384f85722a336aabc494",
           "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/HSGM-X99-YF3/YF3ZH_DEF.ROM"
@@ -1100,7 +1127,7 @@
         },
         {
           "name": "X94TPZH_DEF.ROM",
-          "role": "full_rom",
+          "role": "full_rom_default",
           "size": 16777216,
           "sha256": "5e566e0dd08c4ea71708c1d2f80470f04b9f3b1bd8fe80e7bebabdf40b2bad92",
           "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/X94TP/X94TPZH_DEF.ROM"
@@ -1141,7 +1168,7 @@
         },
         {
           "name": "8MTZH_DEF.ROM",
-          "role": "full_rom",
+          "role": "full_rom_default",
           "size": 16777216,
           "sha256": "4d7398ab813bef21e7d734c7913b760cd792e6e65c377536b0833e6164cfea03",
           "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-8M-T-V1.3/8MTZH_DEF.ROM"
@@ -1182,7 +1209,7 @@
         },
         {
           "name": "AD3ZH_DEF.ROM",
-          "role": "full_rom",
+          "role": "full_rom_default",
           "size": 16777216,
           "sha256": "b5783080083350d152b2d06e59cb359a9d8bc8c6e8599c640b29e9badf1b59ce",
           "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-AD3-V4.4/AD3ZH_DEF.ROM"
@@ -1223,7 +1250,7 @@
         },
         {
           "name": "AD3V3ZH_DEF.ROM",
-          "role": "full_rom",
+          "role": "full_rom_default",
           "size": 16777216,
           "sha256": "0561c375a874aff6b49f2d877c9c540ee80bb458b1655c90ae206fa2d3f462e4",
           "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-AD3-V3.0/AD3V3ZH_DEF.ROM"
@@ -1264,7 +1291,7 @@
         },
         {
           "name": "AD4V23ZH_DEF.ROM",
-          "role": "full_rom",
+          "role": "full_rom_default",
           "size": 16777216,
           "sha256": "671eef8dea50070ce9031b7c5b0b51529716a2b85d6de08a69aece7da301c0c9",
           "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-AD4-V2.3/AD4V23ZH_DEF.ROM"
@@ -1305,7 +1332,7 @@
         },
         {
           "name": "BD3ZH_DEF.ROM",
-          "role": "full_rom",
+          "role": "full_rom_default",
           "size": 16777216,
           "sha256": "e2ca75f442b66dff41c94b19c56bd7fc8ab2b7d37e5796e052688362df9185c2",
           "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-BD3/BD3ZH_DEF.ROM"
@@ -1346,7 +1373,7 @@
         },
         {
           "name": "BD4ZH_DEF.ROM",
-          "role": "full_rom",
+          "role": "full_rom_default",
           "size": 16777216,
           "sha256": "2657c08776aa78d634eb5811963bccd8fb90b5ed8f9e443164339cb8e545fbac",
           "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-BD4-V1.35/BD4ZH_DEF.ROM"
@@ -1359,10 +1386,10 @@
       "fid": "X9CDG002",
       "status": "untested",
       "sockets": 1,
-      "expectedMemory": "DDR3",
-      "expectedProductRegex": "X99-CD3|X9CDG",
+      "expectedMemory": "ANY",
+      "expectedProductRegex": "X99",
       "sharedFidSiblings": [],
-      "pcbCheckNote": "请确认主板为华南金牌 X99-CD3 GAMING V1.0（DDR3，$FID=X9CDG002，2025-02-12，C612，16MB SPI）；严禁与同日期的 DDR4 版 X99-CD4 GAMING (X9CD4002) 混刷！",
+      "pcbCheckNote": "",
       "variants": [
         {
           "name": "CD3GZH_8M.bin",
@@ -1373,21 +1400,21 @@
         },
         {
           "name": "CD3GZH_DEF_8M.bin",
-          "role": "bios_8m_def",
+          "role": "bios_8m_default",
           "size": 8388608,
           "sha256": "b089fcdadf8c4ea00e57a31d31b2d714f1fc5503b47d3c7260beb2eb22e4c012",
           "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/Huananzhi-X99-CD3-GAMING/CD3GZH_DEF_8M.bin"
         },
         {
           "name": "CD3GZH.ROM",
-          "role": "rom_16m_primary",
+          "role": "full_rom",
           "size": 16777216,
           "sha256": "108337ad0da1fb94510293df11a366f0051466cd2bbd00df530bbd04e96f59ec",
           "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/Huananzhi-X99-CD3-GAMING/CD3GZH.ROM"
         },
         {
           "name": "CD3GZH_DEF.ROM",
-          "role": "rom_16m_def",
+          "role": "full_rom_default",
           "size": 16777216,
           "sha256": "3305aa282bff9d566d8b956a239f358c8e9330e53385569d0f18b0107f45289c",
           "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/Huananzhi-X99-CD3-GAMING/CD3GZH_DEF.ROM"
@@ -1428,7 +1455,7 @@
         },
         {
           "name": "CD4ZH_DEF.ROM",
-          "role": "full_rom",
+          "role": "full_rom_default",
           "size": 16777216,
           "sha256": "ef156f2a46eee190d9128a53f0dee2c70e9ba54632eb5d32b6f2f637040226d9",
           "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-CD4-GAMING/CD4ZH_DEF.ROM"
@@ -1469,7 +1496,7 @@
         },
         {
           "name": "CH8ZH_DEF.ROM",
-          "role": "full_rom",
+          "role": "full_rom_default",
           "size": 16777216,
           "sha256": "4f5b9317502ca614f16b51a21d15b21f8b86ff56a926e2df4bb2a51a3328f657",
           "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-CH8-V3.0/CH8ZH_DEF.ROM"
@@ -1513,7 +1540,7 @@
         },
         {
           "name": "F8ZH_V50_DEF.ROM",
-          "role": "full_rom",
+          "role": "full_rom_default",
           "size": 16777216,
           "sha256": "f94d1663c51c7d0a7d904641c96684549b2ca25faf7b37ce8d49a5617d266809",
           "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-F8-V5.0/F8ZH_V50_DEF.ROM"
@@ -1554,7 +1581,7 @@
         },
         {
           "name": "F8DPV12ZH_DEF.ROM",
-          "role": "full_rom",
+          "role": "full_rom_default",
           "size": 16777216,
           "sha256": "7cba54712c7fb1d07688bb2998a3bf4e1723a5b2df2b0671dd6836eeac585bd4",
           "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/F8DPV12/F8DPV12ZH_DEF.ROM"
@@ -1595,7 +1622,7 @@
         },
         {
           "name": "F8DPZH_DEF.ROM",
-          "role": "full_rom",
+          "role": "full_rom_default",
           "size": 16777216,
           "sha256": "28feb751f81e5b4d0f2b961f31fb485ba35c579f32f64959aeb8fdcc43306a9b",
           "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-F8D-PLUS-V1.3/F8DPZH_DEF.ROM"
@@ -1636,7 +1663,7 @@
         },
         {
           "name": "F8DV2ZH_DEF.ROM",
-          "role": "full_rom",
+          "role": "full_rom_default",
           "size": 16777216,
           "sha256": "43861ce9a41d13b201cec0af80f1c588a3472209e4cf25d65fe81ea285fda716",
           "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/Huananzhi-X99-F8D-V2.0/F8DV2ZH_DEF.ROM"
@@ -1651,7 +1678,9 @@
       "sockets": 1,
       "expectedMemory": "DDR4",
       "expectedProductRegex": "X99",
-      "sharedFidSiblings": [],
+      "sharedFidSiblings": [
+        "Huananzhi-X99-QD4-V3.0"
+      ],
       "pcbCheckNote": "",
       "variants": [
         {
@@ -1677,7 +1706,7 @@
         },
         {
           "name": "QD4ZH_DEF.ROM",
-          "role": "full_rom",
+          "role": "full_rom_default",
           "size": 16777216,
           "sha256": "44fb4ee2efa9c9dcdf2dd2836a09829753388ffd78726f34841fca7f228728b3",
           "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-QD4-V1.0/QD4ZH_DEF.ROM"
@@ -1692,39 +1721,40 @@
       "sockets": 1,
       "expectedMemory": "DDR4",
       "expectedProductRegex": "X99",
-      "sharedFidSiblings": [],
+      "sharedFidSiblings": [
+        "Huananzhi-X99-QD4-V1.0"
+      ],
       "pcbCheckNote": "",
       "variants": [
         {
-          "name": "QD4ZH_8M.bin",
+          "name": "QD4V30ZH_8M.bin",
           "role": "bios_8m_primary",
           "size": 8388608,
-          "sha256": "29d0c7a70469a1032eb24bdd3f1d732af8cbec4e393d43522902718a80d843bf",
-          "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-QD4-V1.0/QD4ZH_8M.bin"
+          "sha256": "583da59027e3e27825aecdacecdec1c335baf102c0dcce8c69bf7466f441fa7a",
+          "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-QD4-V3.0/QD4V30ZH_8M.bin"
         },
         {
-          "name": "QD4ZH_DEF_8M.bin",
+          "name": "QD4V30ZH_DEF_8M.bin",
           "role": "bios_8m_default",
           "size": 8388608,
-          "sha256": "7d8a0fa9de66fd0b103b9e42cb538ca44d3cd8640f5677734fe5cc8bd2f8ac6d",
-          "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-QD4-V1.0/QD4ZH_DEF_8M.bin"
+          "sha256": "521d4eb90040301c80916a42da3142d0e389a516418052d78f4d5fd6d78fafb2",
+          "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-QD4-V3.0/QD4V30ZH_DEF_8M.bin"
         },
         {
-          "name": "QD4ZH.ROM",
+          "name": "QD4V30ZH.ROM",
           "role": "full_rom",
           "size": 16777216,
-          "sha256": "8ea34970b0fd6f521a94a45f23b4c1bc89195c34ea70dabed22d2cf73d608e58",
-          "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-QD4-V1.0/QD4ZH.ROM"
+          "sha256": "70188e1291d1f61a1670a27b3cb90c818460695c899012ccb092f4e18d6b9d65",
+          "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-QD4-V3.0/QD4V30ZH.ROM"
         },
         {
-          "name": "QD4ZH_DEF.ROM",
-          "role": "full_rom",
+          "name": "QD4V30ZH_DEF.ROM",
+          "role": "full_rom_default",
           "size": 16777216,
-          "sha256": "44fb4ee2efa9c9dcdf2dd2836a09829753388ffd78726f34841fca7f228728b3",
-          "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-QD4-V1.0/QD4ZH_DEF.ROM"
+          "sha256": "5a880adc2e6da10998a431c8e2c603eb323a9361fb9e2d1ccf6962deaa46ba12",
+          "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-QD4-V3.0/QD4V30ZH_DEF.ROM"
         }
-      ],
-      "notes": "Official V3.0 (V0.1 693H / 2024-03-09), shares FID H81X9903 with V1.0"
+      ]
     },
     {
       "id": "Huananzhi-X99-T8-V2.0",
@@ -1763,7 +1793,7 @@
         },
         {
           "name": "T8V20ZH_DEF.ROM",
-          "role": "full_rom",
+          "role": "full_rom_default",
           "size": 16777216,
           "sha256": "203e279e5f5260c66a60dafb4ceda8494e8807eb65b4abcc12422cfab15180e5",
           "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-T8-V2.0/T8V20ZH_DEF.ROM"
@@ -1806,7 +1836,7 @@
         },
         {
           "name": "T8ZH_V60_DEF.ROM",
-          "role": "full_rom",
+          "role": "full_rom_default",
           "size": 16777216,
           "sha256": "905c6a676a127e8d9bc59af40d38ba35cc8659296593ce265af4568cf05f7068",
           "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-T8-V6.0/T8ZH_V60_DEF.ROM"
@@ -1828,17 +1858,10 @@
       "variants": [
         {
           "name": "T8V70EN_8M.bin",
-          "role": "other",
+          "role": "bios_8m_primary",
           "size": 8388608,
           "sha256": "34c4bcd27b360925c12105bbf1cfde590870a74feb661dfae1884e5d7b04dfa0",
           "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/T8V70/T8V70EN_8M.bin"
-        },
-        {
-          "name": "T8V70EN_DEF_8M.bin",
-          "role": "other",
-          "size": 8388608,
-          "sha256": "48c798ecf26662d0927bfb6f500fe443c8b19e92ec255c24a5718e2fef2da836",
-          "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/T8V70/T8V70EN_DEF_8M.bin"
         },
         {
           "name": "T8V70ZH_8M.bin",
@@ -1846,6 +1869,13 @@
           "size": 8388608,
           "sha256": "875218a980c195de4e9c83d488227b46b5135c2be5a744312461b848fd9e6c97",
           "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/T8V70/T8V70ZH_8M.bin"
+        },
+        {
+          "name": "T8V70EN_DEF_8M.bin",
+          "role": "bios_8m_default",
+          "size": 8388608,
+          "sha256": "48c798ecf26662d0927bfb6f500fe443c8b19e92ec255c24a5718e2fef2da836",
+          "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/T8V70/T8V70EN_DEF_8M.bin"
         },
         {
           "name": "T8V70ZH_DEF_8M.bin",
@@ -1862,13 +1892,6 @@
           "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/T8V70/T8V70EN.ROM"
         },
         {
-          "name": "T8V70EN_DEF.ROM",
-          "role": "full_rom",
-          "size": 16777216,
-          "sha256": "5ec08f6a3a642acb852b4da0d07b015b252561542d351ef82cec3a08970e0139",
-          "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/T8V70/T8V70EN_DEF.ROM"
-        },
-        {
           "name": "T8V70ZH.ROM",
           "role": "full_rom",
           "size": 16777216,
@@ -1876,8 +1899,15 @@
           "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/T8V70/T8V70ZH.ROM"
         },
         {
+          "name": "T8V70EN_DEF.ROM",
+          "role": "full_rom_default",
+          "size": 16777216,
+          "sha256": "5ec08f6a3a642acb852b4da0d07b015b252561542d351ef82cec3a08970e0139",
+          "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/T8V70/T8V70EN_DEF.ROM"
+        },
+        {
           "name": "T8V70ZH_DEF.ROM",
-          "role": "full_rom",
+          "role": "full_rom_default",
           "size": 16777216,
           "sha256": "9bc7c3e983477934e91e795f325ba5f9605acd2788d1df313b686f5bee7d52dd",
           "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/T8V70/T8V70ZH_DEF.ROM"
@@ -1918,7 +1948,7 @@
         },
         {
           "name": "T8DV24ZH_DEF.ROM",
-          "role": "full_rom",
+          "role": "full_rom_default",
           "size": 16777216,
           "sha256": "8728d23b012f14e4862b80209c655657c1fd6b1d87a28ad7e0c17acc82a1e3d1",
           "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/T8DV24/T8DV24ZH_DEF.ROM"
@@ -1959,7 +1989,7 @@
         },
         {
           "name": "TFV10ZH_DEF.ROM",
-          "role": "full_rom",
+          "role": "full_rom_default",
           "size": 16777216,
           "sha256": "26634456dc99fc1b2e62a84ecbc4fc7b90ca3d0f45ff6498178dfcce48bec532",
           "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/TFV10/TFV10ZH_DEF.ROM"
@@ -1980,6 +2010,13 @@
       ],
       "pcbCheckNote": "请务必肉眼核对主板 PCB 丝印为 X99-TF V1.0 / V1.1 / V2.0 / V3.0！严禁刷入 X99-TF V6.0，也勿刷入共 $FID(G3X99916) 的 X99-F8 / X99-T8！",
       "variants": [
+        {
+          "name": "BACKUP_INITIAL_BIOS_8M.BIN",
+          "role": "bios_8m_primary",
+          "size": 8388608,
+          "sha256": "8da0f843158d0a0267bcc3f8c8a74833d5cf9471f4ffa116c258b3f2ee776553",
+          "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-TF-V3.0/BACKUP_INITIAL_BIOS_8M.BIN"
+        },
         {
           "name": "TFZH_V30_8M.bin",
           "role": "bios_8m_primary",
@@ -2003,7 +2040,7 @@
         },
         {
           "name": "TFZH_V30_DEF.ROM",
-          "role": "full_rom",
+          "role": "full_rom_default",
           "size": 16777216,
           "sha256": "b405f1f1ee97a32bc5794782b795a1635ffc80762b4d0832b581feef7c4b9955",
           "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-TF-V3.0/TFZH_V30_DEF.ROM"
@@ -2046,7 +2083,7 @@
         },
         {
           "name": "TFZH_V60_DEF.ROM",
-          "role": "full_rom",
+          "role": "full_rom_default",
           "size": 16777216,
           "sha256": "4c23495ac4da24fd35ba48b3b4b22b177b3efe776faa10fcbb9f7f4945bc0ce6",
           "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-TF-V6.0/TFZH_V60_DEF.ROM"
@@ -2089,7 +2126,7 @@
         },
         {
           "name": "TFV70ZH_DEF.ROM",
-          "role": "full_rom",
+          "role": "full_rom_default",
           "size": 16777216,
           "sha256": "d0a47d1597e4ad61e7bb74ab32e415746cff4e39c5fba675a22a9397360893b0",
           "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-TF-V7.0/TFV70ZH_DEF.ROM"
@@ -2111,28 +2148,28 @@
           "name": "JS8D3ZH_8M.bin",
           "role": "bios_8m_primary",
           "size": 8388608,
-          "sha256": "2e194a7df61a5837eeeb485e5577dbc6a75279cd5715977d823501bf5e97cba4",
+          "sha256": "989a4eb55ded1c814a6d821a89fd50d243aeade5bfb8ae0c330c0c58dbea2304",
           "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/Jingsha-X99-8D3/JS8D3ZH_8M.bin"
         },
         {
           "name": "JS8D3ZH_DEF_8M.bin",
           "role": "bios_8m_default",
           "size": 8388608,
-          "sha256": "713453a7aafeb9de78b3118c1ae785f7306b9c50f49140584dbfdbe0869dec51",
+          "sha256": "3c662d37eebb76ac54d0a5f40fc93a7ca17e574635bbe249e42058ef1a057b5d",
           "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/Jingsha-X99-8D3/JS8D3ZH_DEF_8M.bin"
         },
         {
           "name": "JS8D3ZH.ROM",
           "role": "full_rom",
           "size": 16777216,
-          "sha256": "da2df9a8ba65280c4b75a4e571e06768376db2b4ba6932fe774174c7e3792c2c",
+          "sha256": "692144ead90026968a1e44f06de2ed52016c8016050b730c218606e6bf52fa4a",
           "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/Jingsha-X99-8D3/JS8D3ZH.ROM"
         },
         {
           "name": "JS8D3ZH_DEF.ROM",
-          "role": "full_rom",
+          "role": "full_rom_default",
           "size": 16777216,
-          "sha256": "94eb0e6b17484cfe389cc29bc991be55e42e20798a3d1cc1154f95a234e910cf",
+          "sha256": "3daa85b06cd413f2cd616246b7958faf350f715bfe4b6d8331113426eeed56df",
           "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/Jingsha-X99-8D3/JS8D3ZH_DEF.ROM"
         }
       ]
@@ -2152,28 +2189,28 @@
           "name": "D8IZH_8M.bin",
           "role": "bios_8m_primary",
           "size": 8388608,
-          "sha256": "99f3b3b71bf618c3a18e720bc09ead1b00fcb05f8e85c7771522c256c77490de",
+          "sha256": "dd14f38ca8fda425e4608bb58370d3f59cdf5090dd077227b075c901a1ccfb3c",
           "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-D8I-PLUS/D8IZH_8M.bin"
         },
         {
           "name": "D8IZH_DEF_8M.bin",
           "role": "bios_8m_default",
           "size": 8388608,
-          "sha256": "3c69398aea4c4db8902e05f374477928fc3a671c8e2f68d3f75a4d0868504435",
+          "sha256": "c165594aaa038d3c022af428642d92156e11fed8d23d8e56b61b24584c1f9742",
           "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-D8I-PLUS/D8IZH_DEF_8M.bin"
         },
         {
           "name": "D8IZH.ROM",
           "role": "full_rom",
           "size": 16777216,
-          "sha256": "33dcda58199843e89f270b9aa23462213db80d126b525ad915ebe3fd75fcbf5f",
+          "sha256": "54f42d03cf533ce163d577658ce4e4745a104e40b9c822fb1ec6598240ef920b",
           "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-D8I-PLUS/D8IZH.ROM"
         },
         {
           "name": "D8IZH_DEF.ROM",
-          "role": "full_rom",
+          "role": "full_rom_default",
           "size": 16777216,
-          "sha256": "9670c424dd0918a3708cf7655cf92ebefbda44c39edcebeac68f665eb8090083",
+          "sha256": "edd25dba8ca6510b5ef2b9c93a30d68ec1b61ac51b4e82f41b072634c6bbc208",
           "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-D8I-PLUS/D8IZH_DEF.ROM"
         }
       ]
@@ -2212,7 +2249,7 @@
         },
         {
           "name": "JSV10ZH_DEF.ROM",
-          "role": "full_rom",
+          "role": "full_rom_default",
           "size": 16777216,
           "sha256": "b66f747134e30c117d6ce41988d969c65793ad8a8c0d953606ca856fda91822b",
           "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/Jingsha-X99-V1.0/JSV10ZH_DEF.ROM"
@@ -2253,7 +2290,7 @@
         },
         {
           "name": "8D3ZH_DEF.ROM",
-          "role": "full_rom",
+          "role": "full_rom_default",
           "size": 16777216,
           "sha256": "503c1c9908bc66c682a12f945321f641da6215edc8ef641c412fbcd4097231ce",
           "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-8D3-2.5G/8D3ZH_DEF.ROM"
@@ -2294,7 +2331,7 @@
         },
         {
           "name": "JY8D4ZH_DEF.ROM",
-          "role": "full_rom",
+          "role": "full_rom_default",
           "size": 16777216,
           "sha256": "2a8a0e0d9c44d1db77a72c0afb756e62235431b38fcc76df51485e35cf1c2815",
           "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/JY8D4/JY8D4ZH_DEF.ROM"
@@ -2335,7 +2372,7 @@
         },
         {
           "name": "J9D3ZH_DEF.ROM",
-          "role": "full_rom",
+          "role": "full_rom_default",
           "size": 16777216,
           "sha256": "60b933a90a9575d6dec443633950bea9d64e0906dc5fb803e3952992ffadd750",
           "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-9D3/J9D3ZH_DEF.ROM"
@@ -2376,7 +2413,7 @@
         },
         {
           "name": "GM8D3ZH_DEF.ROM",
-          "role": "full_rom",
+          "role": "full_rom_default",
           "size": 16777216,
           "sha256": "f67b628a26c70ac54017f98f421df835c4b60d9de649824d5b3303ea2fd9c3c3",
           "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-GAMING8-D3/GM8D3ZH_DEF.ROM"
@@ -2389,10 +2426,10 @@
       "fid": "X9GM9001",
       "status": "untested",
       "sockets": 1,
-      "expectedMemory": "DDR3/DDR4",
-      "expectedProductRegex": "X99-GAMING9|X9GM9",
+      "expectedMemory": "ANY",
+      "expectedProductRegex": "X99",
       "sharedFidSiblings": [],
-      "pcbCheckNote": "请核对 PCB 丝印为精粤 X99 GAMING9 大板（V2.0，2*DDR4+4*DDR3 混插，$FID=X9GM9001，2023-02-10，正统 C612 / SPS 3.1.3.72，NCT5532D，16MB SPI）；严禁与精粤 X99M/9D3/8D3/8D4/TITANIUM/X99I-SERVER 等混刷！",
+      "pcbCheckNote": "",
       "variants": [
         {
           "name": "GM9ZH_8M.bin",
@@ -2458,7 +2495,7 @@
         },
         {
           "name": "TID3ZH_DEF.ROM",
-          "role": "full_rom",
+          "role": "full_rom_default",
           "size": 16777216,
           "sha256": "ae62762ad8b3b245b331f8c0f7e460476219ee80c0affc2fac31d245eb2f981b",
           "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-TI-D3-PLUS/TID3ZH_DEF.ROM"
@@ -2475,7 +2512,8 @@
       "expectedProductRegex": "TITANIUM D3|X99H8816",
       "sharedFidSiblings": [
         "Jingyue-X99M-H-D3",
-        "Jingyue-X99-TITANIUM-D4-V1.21"
+        "Jingyue-X99-TITANIUM-D4-V1.21",
+        "TG-X99G581"
       ],
       "pcbCheckNote": "请核对 PCB 丝印为精粤 X99 TITANIUM D3 V1.21（DDR3，$FID=X99H8816，2023-10-16，8系桥 / ME 9.1.30.1008，16MB SPI）；严禁与同 FID 的 TITANIUM D4 V1.21 或 X99M-H D3 混刷！",
       "variants": [
@@ -2502,7 +2540,7 @@
         },
         {
           "name": "TID3ZH_DEF.ROM",
-          "role": "full_rom",
+          "role": "full_rom_default",
           "size": 16777216,
           "sha256": "a1a386278a7f28c53c1c0e3d6410c7feb44360da6cdeba5250d056b3594fc041",
           "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-TITANIUM-D3-V1.21/TID3ZH_DEF.ROM"
@@ -2519,7 +2557,8 @@
       "expectedProductRegex": "TITANIUM\\s*D4",
       "sharedFidSiblings": [
         "Jingyue-X99M-H-D3",
-        "Jingyue-X99-TITANIUM-D3-V1.21"
+        "Jingyue-X99-TITANIUM-D3-V1.21",
+        "TG-X99G581"
       ],
       "pcbCheckNote": "X99H8816 为精粤部分 8 系/9 系桌面南桥公版共用 $FID！本固件仅限 DDR4 大板 X99 TITANIUM D4 V1.21 (2024-05-08 原生 ReBAR 底包)，严禁刷入 DDR3 的 X99M-H D3 或 X99-TI D3/D4 PLUS！",
       "variants": [
@@ -2546,7 +2585,7 @@
         },
         {
           "name": "TID4ZH_DEF.ROM",
-          "role": "full_rom",
+          "role": "full_rom_default",
           "size": 16777216,
           "sha256": "c030864c8f58e07f6f1fd3749c01040b956117ae9a0f689709d8430bf96faf58",
           "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-TITANIUM-D4-V1.21/TID4ZH_DEF.ROM"
@@ -2559,37 +2598,37 @@
       "fid": "X990A006",
       "status": "untested",
       "sockets": 1,
-      "expectedMemory": "DDR3/DDR4",
-      "expectedProductRegex": "X99I|X990A",
+      "expectedMemory": "ANY",
+      "expectedProductRegex": "X99I",
       "sharedFidSiblings": [],
-      "pcbCheckNote": "请确认主板为精粤 X99I-SERVER（单路，$FID=X990A006，2022-04-26，8系桥 PCHSTRP0=0x0020D783，16MB SPI）；严禁与精粤 X99M/8D3/8D4/TITANIUM 系列混刷！",
+      "pcbCheckNote": "",
       "variants": [
         {
           "name": "X99ISZH_8M.bin",
           "role": "bios_8m_primary",
           "size": 8388608,
-          "sha256": "9622ef000f45c15138500eb7014ad466f25c2cd3c435f15db3a8be07b14bedf0",
+          "sha256": "8f630e860ed5e7702bbaca88da6b760a2c3431bed8b23fc16109ca150a6c623e",
           "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/Jingyue-X99I-SERVER/X99ISZH_8M.bin"
         },
         {
           "name": "X99ISZH_DEF_8M.bin",
-          "role": "bios_8m_def",
+          "role": "bios_8m_default",
           "size": 8388608,
-          "sha256": "f56aef87bd09a175f878d23d96b8b5928160731a928cad086a8290cb962d4df3",
+          "sha256": "f74539238d0794e416e89d089b0165bc7630566ae7a0567ad7466892392e0013",
           "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/Jingyue-X99I-SERVER/X99ISZH_DEF_8M.bin"
         },
         {
           "name": "X99ISZH.ROM",
-          "role": "rom_16m_primary",
+          "role": "full_rom",
           "size": 16777216,
-          "sha256": "4eff8880430c92b38f714e2ca665664fd92a9e4add1f4ac1ee1bac89367801d6",
+          "sha256": "deae2ea6af3abf20c92737a02667e997d3be5ca38e3f505da254ecd45566be08",
           "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/Jingyue-X99I-SERVER/X99ISZH.ROM"
         },
         {
           "name": "X99ISZH_DEF.ROM",
-          "role": "rom_16m_def",
+          "role": "full_rom_default",
           "size": 16777216,
-          "sha256": "3ae77202e296ec25c27d8dded68e152a376b217c5c2b79b3c6c986d082a6a9fd",
+          "sha256": "ea70cbec83cd1d8da574d0b7c2e99ae7e9882ad1ef6f563c073665e9b6f29b44",
           "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/Jingyue-X99I-SERVER/X99ISZH_DEF.ROM"
         }
       ]
@@ -2600,10 +2639,10 @@
       "fid": "X99VG002",
       "status": "untested",
       "sockets": 1,
-      "expectedMemory": "DDR3",
-      "expectedProductRegex": "X99M-D D3|X99VG",
+      "expectedMemory": "ANY",
+      "expectedProductRegex": "X99M",
       "sharedFidSiblings": [],
-      "pcbCheckNote": "请确认主板为精粤 X99M-D D3 V1.0（DDR3，$FID=X99VG002，2023-10-27，8系桥 PCHSTRP0=0x0020D7A2，16MB SPI）；严禁与 X99M-H D3、X99M-PLUS D3 或 X99M GAMING D3 混刷！",
+      "pcbCheckNote": "",
       "variants": [
         {
           "name": "X99MDZH_8M.bin",
@@ -2614,21 +2653,21 @@
         },
         {
           "name": "X99MDZH_DEF_8M.bin",
-          "role": "bios_8m_def",
+          "role": "bios_8m_default",
           "size": 8388608,
           "sha256": "1da7148067a0b41644060b599bac959eb007c82580dde83575fa3d02e9acd9c1",
           "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/Jingyue-X99M-D-D3/X99MDZH_DEF_8M.bin"
         },
         {
           "name": "X99MDZH.ROM",
-          "role": "rom_16m_primary",
+          "role": "full_rom",
           "size": 16777216,
           "sha256": "a5e93c1a25c63448d00f2fd6be172bee4c13c79eff0d718399952ca0f545ad34",
           "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/Jingyue-X99M-D-D3/X99MDZH.ROM"
         },
         {
           "name": "X99MDZH_DEF.ROM",
-          "role": "rom_16m_def",
+          "role": "full_rom_default",
           "size": 16777216,
           "sha256": "d65933bad41e3d06fdd697bb8c7dc71690bb80e6dffc8e29eac3dc4427579a99",
           "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/Jingyue-X99M-D-D3/X99MDZH_DEF.ROM"
@@ -2669,7 +2708,7 @@
         },
         {
           "name": "MG3V2ZH_DEF.ROM",
-          "role": "full_rom",
+          "role": "full_rom_default",
           "size": 16777216,
           "sha256": "f8b51d01c61f580b737e97036976e2037905b31e6898855022c6a14e38bd2e4c",
           "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99M-G-D3-ARGB-V2.2/MG3V2ZH_DEF.ROM"
@@ -2703,14 +2742,14 @@
         },
         {
           "name": "MGV23ZH.ROM",
-          "role": "full_16m_primary",
+          "role": "full_rom",
           "size": 16777216,
           "sha256": "adb07ae5588f6f6fc94fcf9a9501ec34b708723641a603412a598e074753a8b1",
           "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99M-G-D4-ARGB-V2.3/MGV23ZH.ROM"
         },
         {
           "name": "MGV23ZH_DEF.ROM",
-          "role": "full_16m_default",
+          "role": "full_rom_default",
           "size": 16777216,
           "sha256": "97f0c38accaf3ddd93049d85065c7781343e63955500c3ed8946cc287ba238df",
           "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99M-G-D4-ARGB-V2.3/MGV23ZH_DEF.ROM"
@@ -2751,7 +2790,7 @@
         },
         {
           "name": "MGD3ZH_DEF.ROM",
-          "role": "full_rom",
+          "role": "full_rom_default",
           "size": 16777216,
           "sha256": "3de8e9e7083d570aba46b8ab9e8f46d5ec86d5b2ccebf99c9cedee3711809ea3",
           "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99M-GAMING-D3-ARGB/MGD3ZH_DEF.ROM"
@@ -2792,7 +2831,7 @@
         },
         {
           "name": "MGD4ZH_DEF.ROM",
-          "role": "full_rom",
+          "role": "full_rom_default",
           "size": 16777216,
           "sha256": "b81a1c4fdd64c8fb688a3221f062f8ff3250e37094a7f1186d8dae26ccda9629",
           "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99M-GAMING-D4/MGD4ZH_DEF.ROM"
@@ -2833,7 +2872,7 @@
         },
         {
           "name": "MGD4AZH_DEF.ROM",
-          "role": "full_rom",
+          "role": "full_rom_default",
           "size": 16777216,
           "sha256": "8e81bd3a82fa8b0368d3afe697c45a808c923466869dbbff22e99d330e2b4249",
           "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99M-GAMING-D4-ARGB/MGD4AZH_DEF.ROM"
@@ -2850,7 +2889,8 @@
       "expectedProductRegex": null,
       "sharedFidSiblings": [
         "Jingyue-X99-TITANIUM-D4-V1.21",
-        "Jingyue-X99-TITANIUM-D3-V1.21"
+        "Jingyue-X99-TITANIUM-D3-V1.21",
+        "TG-X99G581"
       ],
       "pcbCheckNote": "",
       "variants": [
@@ -2877,7 +2917,7 @@
         },
         {
           "name": "MHD3ZH_DEF.ROM",
-          "role": "full_rom",
+          "role": "full_rom_default",
           "size": 16777216,
           "sha256": "59ae7f64c3ae271e4ae169191a353932cf114037e6c887f4281437efd0de8cb1",
           "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99M-H-D3/MHD3ZH_DEF.ROM"
@@ -2893,7 +2933,7 @@
       "expectedMemory": "DDR3",
       "expectedProductRegex": "X99M-PLUS D3|X99M",
       "sharedFidSiblings": [],
-      "pcbCheckNote": "",
+      "pcbCheckNote": "仅限精粤 X99M-PLUS D3 ARGB（DDR3，V5.31，X9MP2016，2024-03-22）。严禁混刷 D3 V5.1、D4 V5.X（X9MP2014）、D3 V4.x 或 C612 版 X99M PLUS V1.0。",
       "variants": [
         {
           "name": "JYMPD3AZH_8M.bin",
@@ -2918,7 +2958,7 @@
         },
         {
           "name": "JYMPD3AZH_DEF.ROM",
-          "role": "full_rom",
+          "role": "full_rom_default",
           "size": 16777216,
           "sha256": "bea1e1e960b838ee458bea165c58cd18e64dba0bc114b99941a049b1dc7c6537",
           "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/JYMPD3A/JYMPD3AZH_DEF.ROM"
@@ -2959,7 +2999,7 @@
         },
         {
           "name": "X99MD3ZH_V40_DEF.ROM",
-          "role": "full_rom",
+          "role": "full_rom_default",
           "size": 16777216,
           "sha256": "1b2547ce806a85b2e0783040f721297e9c78023b1916cf1b6e15c82d085dca20",
           "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99M-PLUS-D3-V4.0/X99MD3ZH_V40_DEF.ROM"
@@ -3002,7 +3042,7 @@
         },
         {
           "name": "X99MD3ZH_DEF.ROM",
-          "role": "full_rom",
+          "role": "full_rom_default",
           "size": 16777216,
           "sha256": "2a30c78443077d4361465ef6620c9737b53e6d495b7ed7490b9a5e69f7b55071",
           "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99M-PLUS-D3-V4.1/X99MD3ZH_DEF.ROM"
@@ -3045,7 +3085,7 @@
         },
         {
           "name": "JYMPD3V5ZH_DEF.ROM",
-          "role": "full_rom",
+          "role": "full_rom_default",
           "size": 16777216,
           "sha256": "6c44fe41661f81dcee580e3f7dfbae1522deea88bfeed4de111cf3f995537327",
           "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/JYMPD3V5/JYMPD3V5ZH_DEF.ROM"
@@ -3088,7 +3128,7 @@
         },
         {
           "name": "MD4V41ZH_DEF.ROM",
-          "role": "full_rom",
+          "role": "full_rom_default",
           "size": 16777216,
           "sha256": "40b143da7f03cc0efc09f170b86eaf7027631ed52b8450fe2aecf0446932c08b",
           "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99M-PLUS-D4-V4.1/MD4V41ZH_DEF.ROM"
@@ -3131,7 +3171,7 @@
         },
         {
           "name": "X99MZH_DEF.ROM",
-          "role": "full_rom",
+          "role": "full_rom_default",
           "size": 16777216,
           "sha256": "0f922c1cbd3e5e0584de70fd8b1529247d928db447c36290a1a90532e6075fa0",
           "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99M-PLUS-D4-V5.X/X99MZH_DEF.ROM"
@@ -3172,7 +3212,7 @@
         },
         {
           "name": "JYMPV10ZH_DEF.ROM",
-          "role": "full_rom",
+          "role": "full_rom_default",
           "size": 16777216,
           "sha256": "9cdc9252959bb25ab359c49675c46f02eb10a7e702528c3ebb8518adb2f6236a",
           "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/JYMPV10/JYMPV10ZH_DEF.ROM"
@@ -3213,7 +3253,7 @@
         },
         {
           "name": "FX9D4ZH_DEF.ROM",
-          "role": "full_rom",
+          "role": "full_rom_default",
           "size": 16777216,
           "sha256": "85c12417d3449d6b8e243ebe1b343d76edc1ac2d7d118e20f1f3550dd3b7e365",
           "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/Juxieshi-F-X9D-D4/FX9D4ZH_DEF.ROM"
@@ -3254,7 +3294,7 @@
         },
         {
           "name": "K9D4ZH_DEF.ROM",
-          "role": "full_rom",
+          "role": "full_rom_default",
           "size": 16777216,
           "sha256": "c8597e6b975506864776fb510bf7d001afc93be9dafa9356d5df78995b1c47e8",
           "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/Juxieshi-X99-K9/K9D4ZH_DEF.ROM"
@@ -3295,7 +3335,7 @@
         },
         {
           "name": "JXK9D3ZH_DEF.ROM",
-          "role": "full_rom",
+          "role": "full_rom_default",
           "size": 16777216,
           "sha256": "b5c7319be21dc80470db3df8417e8a39f1c96e4727fafdbed08c110cff1d21b9",
           "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/JXK9D3/JXK9D3ZH_DEF.ROM"
@@ -3308,10 +3348,10 @@
       "fid": "X9D48002",
       "status": "untested",
       "sockets": 1,
-      "expectedMemory": "DDR4",
-      "expectedProductRegex": "MR9D|X9D48",
+      "expectedMemory": "ANY",
+      "expectedProductRegex": "X99",
       "sharedFidSiblings": [],
-      "pcbCheckNote": "请确认主板为巨械师 MACHINIST X99-MR9D PLUS V2.1 (ALC897，$FID=X9D48002，2022-06-25，C612，16MB SPI)；严禁与 X99-K9 / X99-V9S / F-X9D 或其它声卡版本混刷！",
+      "pcbCheckNote": "",
       "variants": [
         {
           "name": "MR9DPZH_8M.bin",
@@ -3322,21 +3362,21 @@
         },
         {
           "name": "MR9DPZH_DEF_8M.bin",
-          "role": "bios_8m_def",
+          "role": "bios_8m_default",
           "size": 8388608,
           "sha256": "cc019f2166bd2ffe095435184703adcc5a059bf3f1464fb9aafac8340dcbdb07",
           "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/Juxieshi-X99-MR9D-PLUS-V2.1/MR9DPZH_DEF_8M.bin"
         },
         {
           "name": "MR9DPZH.ROM",
-          "role": "rom_16m_primary",
+          "role": "full_rom",
           "size": 16777216,
           "sha256": "2b1fdf46a8a57cba1e4c799f456b741fd8fb0410d5798d8a0ca1b167a1beb35b",
           "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/Juxieshi-X99-MR9D-PLUS-V2.1/MR9DPZH.ROM"
         },
         {
           "name": "MR9DPZH_DEF.ROM",
-          "role": "rom_16m_def",
+          "role": "full_rom_default",
           "size": 16777216,
           "sha256": "727cd05cfcb41df9c1b11328c123d07b50ef2228d2922214d6e5b5209c3fd085",
           "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/Juxieshi-X99-MR9D-PLUS-V2.1/MR9DPZH_DEF.ROM"
@@ -3377,7 +3417,7 @@
         },
         {
           "name": "JXV9SZH_DEF.ROM",
-          "role": "full_rom",
+          "role": "full_rom_default",
           "size": 16777216,
           "sha256": "f5f9e113f64754431d0a8690f8edfd6ca28ee938954a70299078ba83c2c4475e",
           "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/JXV9S/JXV9SZH_DEF.ROM"
@@ -3453,28 +3493,28 @@
           "name": "D3M4ZH_8M.bin",
           "role": "bios_8m_primary",
           "size": 8388608,
-          "sha256": "1bbcea6f3ec5c841cec7a1187023d341a89ca127207b6b5b2fcd91bd769751c1",
+          "sha256": "bb57f6f5f640a0fe958c0ca55a6419575b1557e8d8cf2f418bcf7e60471fc284",
           "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-D3M4/D3M4ZH_8M.bin"
         },
         {
           "name": "D3M4ZH_DEF_8M.bin",
           "role": "bios_8m_default",
           "size": 8388608,
-          "sha256": "aa3964b800244539a98708baa63f48a6c27fdf8d99849ea29224e764fafc6f53",
+          "sha256": "4c3353ac9bd6cbcb53a76181c282586e83acfa3418db020c8fffd17c9be154d8",
           "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-D3M4/D3M4ZH_DEF_8M.bin"
         },
         {
           "name": "D3M4ZH.ROM",
           "role": "full_rom",
           "size": 16777216,
-          "sha256": "6776f33d97e2342dc4a629143db1468655c2f9f6b48253b3048cfe148078f603",
+          "sha256": "99d4a417db6fabb3eeeb84e05d433fbb0e7ebc2c0321d8e6691c233e0b79f9e6",
           "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-D3M4/D3M4ZH.ROM"
         },
         {
           "name": "D3M4ZH_DEF.ROM",
-          "role": "full_rom",
+          "role": "full_rom_default",
           "size": 16777216,
-          "sha256": "e65998f1bae55644e9acddc3fdd4eda0169efcf6d6650a8a9d9948b222d05982",
+          "sha256": "6116a6c191ea5fa6b66d5bfae8ab04905ffbf8254f92c21f9160ac9a0267352e",
           "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-D3M4/D3M4ZH_DEF.ROM"
         }
       ]
@@ -3513,7 +3553,7 @@
         },
         {
           "name": "EV3ZH_DEF.ROM",
-          "role": "full_rom",
+          "role": "full_rom_default",
           "size": 16777216,
           "sha256": "e274422ebb401cbf2562541a096842fcb55b16f31a67724a951984f47ed7f0f4",
           "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-EV3-V1.51/EV3ZH_DEF.ROM"
@@ -3535,28 +3575,28 @@
           "name": "EV3V123ZH_8M.bin",
           "role": "bios_8m_primary",
           "size": 8388608,
-          "sha256": "7da995b8fe63506132e3eaadac32af9c66509a2561a8bdc45b44f81c15581100",
+          "sha256": "8ad5883201d23abe96b314e90cc06681f0913bdf5844c6a57c490ee76d2078be",
           "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-EV3-V1.23/EV3V123ZH_8M.bin"
         },
         {
           "name": "EV3V123ZH_DEF_8M.bin",
           "role": "bios_8m_default",
           "size": 8388608,
-          "sha256": "4f479d6b8dc84b3ec060aea4e33937423c3142ab580ce0f6748ef7bf9a8971dd",
+          "sha256": "915ba9579c44a7165863f3a613e2ae81c081ab8554a10075ef4ea3a02036ccee",
           "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-EV3-V1.23/EV3V123ZH_DEF_8M.bin"
         },
         {
           "name": "EV3V123ZH.ROM",
           "role": "full_rom",
           "size": 16777216,
-          "sha256": "89498657e34fbd603fdfae320e7b3eeb5cf379fb46b4a0a6748abb45b864fa5c",
+          "sha256": "43780d79d365a57c6b06f24127389330de3d1d318d21ea536644115ab880accb",
           "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-EV3-V1.23/EV3V123ZH.ROM"
         },
         {
           "name": "EV3V123ZH_DEF.ROM",
-          "role": "full_rom",
+          "role": "full_rom_default",
           "size": 16777216,
-          "sha256": "d203279f3930610a3642cbe06ea3b54ebf8381d3ab8c87954e1e69cfe517aff3",
+          "sha256": "6d587b874e2e0534f5ed875f90b01f324d8f4772213dd06778249a4b566a3321",
           "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-EV3-V1.23/EV3V123ZH_DEF.ROM"
         }
       ]
@@ -3576,28 +3616,28 @@
           "name": "EV3V2ZH_8M.bin",
           "role": "bios_8m_primary",
           "size": 8388608,
-          "sha256": "6540d2bf1477b9f89b9f4fb0490bd72e12776d75dd455875c4d985521f54e6ee",
+          "sha256": "8d3f18c6efed06d10a52d5e3827e6cc6044e0c59e9ec5343a0a7b5185072f3d1",
           "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/Koenao-X99-EV3-V2.0/EV3V2ZH_8M.bin"
         },
         {
           "name": "EV3V2ZH_DEF_8M.bin",
           "role": "bios_8m_default",
           "size": 8388608,
-          "sha256": "895a88a873bf44188ef831bea57fd68fea20c9f9f83c284575c9d35ee33e0809",
+          "sha256": "f78dcac6794eb39972e9242efe9399291981700b04ac9a94b3418d19cb7456b3",
           "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/Koenao-X99-EV3-V2.0/EV3V2ZH_DEF_8M.bin"
         },
         {
           "name": "EV3V2ZH.ROM",
           "role": "full_rom",
           "size": 16777216,
-          "sha256": "bc3ece92f41a8f2759a2324faf4172ff0e6db19883fa2a54bf84ea502094948b",
+          "sha256": "dd7eb7d1a73ca17acc2339ae68c3845dc86b72b3bcec7e30fe60749d91dda9dd",
           "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/Koenao-X99-EV3-V2.0/EV3V2ZH.ROM"
         },
         {
           "name": "EV3V2ZH_DEF.ROM",
-          "role": "full_rom",
+          "role": "full_rom_default",
           "size": 16777216,
-          "sha256": "e27ce61baf834fc2847be6d75d85aaea8d62d7ec60ec510408175cad6bf39e09",
+          "sha256": "d49ea79c608bc17179745f00590c3b71438a383486879c00237105091efad586",
           "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/Koenao-X99-EV3-V2.0/EV3V2ZH_DEF.ROM"
         }
       ]
@@ -3617,28 +3657,28 @@
           "name": "KL115ZH_8M.bin",
           "role": "bios_8m_primary",
           "size": 8388608,
-          "sha256": "69efe2d3187b8d15aec78436bb96de48c05e29cee708fb6ca7767ec363c67b96",
+          "sha256": "c205cb4432e2666e05cbbce9ba5dfec1da496bc43b56c4b7c66468d497e72958",
           "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/Koenao-X99-KLX99115/KL115ZH_8M.bin"
         },
         {
           "name": "KL115ZH_DEF_8M.bin",
           "role": "bios_8m_default",
           "size": 8388608,
-          "sha256": "17403b1e687460e7a4aba83d2b31024cb737370def114fa10f6218784dbb8323",
+          "sha256": "539cca6da373ee9a1cc50056c9e3907f7e869671ed9b1c9ba67a6b4874d8131d",
           "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/Koenao-X99-KLX99115/KL115ZH_DEF_8M.bin"
         },
         {
           "name": "KL115ZH.ROM",
           "role": "full_rom",
           "size": 16777216,
-          "sha256": "67f290f58d22de48de4706b8f2b748906331076bf5e4713fceed2723dcc87bac",
+          "sha256": "520a7be9e2ddd72b386bbbe6ab2291388dfef0f11afadb1a593ac467e028b8ec",
           "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/Koenao-X99-KLX99115/KL115ZH.ROM"
         },
         {
           "name": "KL115ZH_DEF.ROM",
-          "role": "full_rom",
+          "role": "full_rom_default",
           "size": 16777216,
-          "sha256": "732c95e2ae37f9e41968f28cb0c9c59fbeb4ed343bd07c588c72f018922282a9",
+          "sha256": "e0d8d2637741d347d4a4cd31b4e06a052c2339d9c8255dd760ca390fec5ad2f5",
           "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/Koenao-X99-KLX99115/KL115ZH_DEF.ROM"
         }
       ]
@@ -3658,28 +3698,28 @@
           "name": "D4M4ZH_8M.bin",
           "role": "bios_8m_primary",
           "size": 8388608,
-          "sha256": "e25e3b1b1166e1e7ea677e1c5ef17aa53e73b5248b369dd6992e8abd62a6c553",
+          "sha256": "e1583dc8bc7da3e64c5eabd302422bf4444fc1eeee9c68d9c682bcd17256cc54",
           "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-D4M4-V1.13/D4M4ZH_8M.bin"
         },
         {
           "name": "D4M4ZH_DEF_8M.bin",
           "role": "bios_8m_default",
           "size": 8388608,
-          "sha256": "1faa419484d72bba3ca888b9f88b8b0a7a2aeeabbdcd40061d56e6fe61ce2ebb",
+          "sha256": "21e3338e539e7fe1d57a0c42651cb52b1dfabdf7fdc4f485e42d8b408c9806da",
           "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-D4M4-V1.13/D4M4ZH_DEF_8M.bin"
         },
         {
           "name": "D4M4ZH.ROM",
           "role": "full_rom",
           "size": 16777216,
-          "sha256": "10ba7c98574e195d079acc4bf1a655091b5185122e658846a7575d5e9d277749",
+          "sha256": "6214e1ad3352e6a6be210c6bef524135e2b70f58dcb7f2c1fb6251eb3a66c018",
           "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-D4M4-V1.13/D4M4ZH.ROM"
         },
         {
           "name": "D4M4ZH_DEF.ROM",
-          "role": "full_rom",
+          "role": "full_rom_default",
           "size": 16777216,
-          "sha256": "76f65960437fa176f002993a73e589aeb9ad582103991957ca10b3f3c58dbd8c",
+          "sha256": "2fe85cc3c456a80f76ca17ba6930a9568dfb56565d6e3e580c68fc22ec7ece39",
           "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-D4M4-V1.13/D4M4ZH_DEF.ROM"
         }
       ]
@@ -3718,7 +3758,7 @@
         },
         {
           "name": "X99E3ZH_DEF.ROM",
-          "role": "full_rom",
+          "role": "full_rom_default",
           "size": 16777216,
           "sha256": "a6d3d19c6401c4e6483ce4528034e4f056384397baa45c0caad17ca7ca29df05",
           "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/Koenao-X99E3-V1.4/X99E3ZH_DEF.ROM"
@@ -3732,9 +3772,9 @@
       "status": "community",
       "sockets": 1,
       "expectedMemory": "ANY",
-      "expectedProductRegex": "X99Z|C612RD2",
+      "expectedProductRegex": "X99Z",
       "sharedFidSiblings": [],
-      "pcbCheckNote": "请核对主板为 科脑 / 巨械师 MACHINIST X99Z V102（$FID=C612RD23，SMBIOS=MACHINIST X99Z V102 / C612RD24，2020-11-02，非 C612 8 系桥 ME 9.1.37.1002，NCT5532D，16MB SPI）；严禁与 X99-S680、X99-K9 或其他科脑/巨械师型号混刷！",
+      "pcbCheckNote": "",
       "variants": [
         {
           "name": "X99ZZH_8M.bin",
@@ -3759,7 +3799,7 @@
         },
         {
           "name": "X99ZZH_DEF.ROM",
-          "role": "full_rom",
+          "role": "full_rom_default",
           "size": 16777216,
           "sha256": "69eec85b846aa06f374b5a84e7e6cf705de5ac1d5317899cc84c136a8da75e96",
           "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99Z-V102/X99ZZH_DEF.ROM"
@@ -3772,37 +3812,37 @@
       "fid": "99D3M005",
       "status": "untested",
       "sockets": 1,
-      "expectedMemory": "DDR3",
-      "expectedProductRegex": "ZX-D3M|99D3M|X99",
+      "expectedMemory": "ANY",
+      "expectedProductRegex": "D3M",
       "sharedFidSiblings": [],
-      "pcbCheckNote": "请确认主板为科脑 ZX-D3M V1.2（DDR3，$FID=99D3M005，2023-10-25，8系桥 PCHSTRP0=0x0020D783，16MB SPI）；严禁与英捷 ZX-X99D3M V2.1 (9D3MR202) 或科脑其它 ZX-X99D3 型号混刷！",
+      "pcbCheckNote": "",
       "variants": [
         {
           "name": "D3M12ZH_8M.bin",
           "role": "bios_8m_primary",
           "size": 8388608,
-          "sha256": "f96c838acfd013dc23b36a3d7fa5164f20fb00f06f6d5c5341fa4fb2f2c59f69",
+          "sha256": "3dda9e4a3276541b02dd6c32a78bcd2629525df84d8b8d22d49ad33829abf9a2",
           "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/Koenao-ZX-D3M-V1.2/D3M12ZH_8M.bin"
         },
         {
           "name": "D3M12ZH_DEF_8M.bin",
-          "role": "bios_8m_def",
+          "role": "bios_8m_default",
           "size": 8388608,
-          "sha256": "f6146d1e0a8e59c2dc8b250176ab6aeb4f91108eabe91f5463231bc76ed9be38",
+          "sha256": "9feb0754bc09af6ee70e7d3a181097bfb64fa5f61911c5b9f27107c0c344686a",
           "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/Koenao-ZX-D3M-V1.2/D3M12ZH_DEF_8M.bin"
         },
         {
           "name": "D3M12ZH.ROM",
-          "role": "rom_16m_primary",
+          "role": "full_rom",
           "size": 16777216,
-          "sha256": "e995dac9084fefa2cd7efab3bd8b6a49974f77f175e13ac37575a783cfb5adfd",
+          "sha256": "3fd1cc678d86c806463372f89c7fac1b7ec3b70a43ebf9205a3c743618224dd2",
           "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/Koenao-ZX-D3M-V1.2/D3M12ZH.ROM"
         },
         {
           "name": "D3M12ZH_DEF.ROM",
-          "role": "rom_16m_def",
+          "role": "full_rom_default",
           "size": 16777216,
-          "sha256": "353625de3224df40d35a4e2c821f0c6c5388aa05b471e20ad1098ee14eb6e460",
+          "sha256": "e122807106e6d8bba29b2b9e6f540889b63a23f8e38f74fc5653958c0b06b9cd",
           "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/Koenao-ZX-D3M-V1.2/D3M12ZH_DEF.ROM"
         }
       ]
@@ -3841,7 +3881,7 @@
         },
         {
           "name": "DU99D4ZH_DEF.ROM",
-          "role": "full_rom",
+          "role": "full_rom_default",
           "size": 16777216,
           "sha256": "0fdb995bd0422bece2013d727b3dfdd52a3f349f2dae6801486f1c6a8e48cc15",
           "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/Koenao-ZX-DU99D4-V1.41/DU99D4ZH_DEF.ROM"
@@ -3863,14 +3903,14 @@
           "name": "ZXD3V12ZH_8M.bin",
           "role": "bios_8m_primary",
           "size": 8388608,
-          "sha256": "bb8a6d1b95b9dbcd8ed4724d7b7baf3c9e1be4116aeabeb5b2a15da798e44c5c",
+          "sha256": "f2c017e65ea87a36b04f0edb7110368f1cb4f0a1fe26b1c46aee1c71af6c3d14",
           "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/ZXD3V12/ZXD3V12ZH_8M.bin"
         },
         {
           "name": "ZXD3V12ZH_DEF_8M.bin",
           "role": "bios_8m_default",
           "size": 8388608,
-          "sha256": "ede64d94258dc09d4d1c43f01e041a3868481a8743208fb45964ad90b2428dc1",
+          "sha256": "04d306f79e66c3cf10d069377f4ee8dfaf492d04f573f4d2d3cf416f3c2df9d0",
           "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/ZXD3V12/ZXD3V12ZH_DEF_8M.bin"
         }
       ]
@@ -3890,14 +3930,14 @@
           "name": "ZXD3V15ZH_8M.bin",
           "role": "bios_8m_primary",
           "size": 8388608,
-          "sha256": "381561e85974251ec1504c5e6acf5913b0162401dee6361ccd7b43c8196065bf",
+          "sha256": "225a7a24ec2bc1f089678ee31b4419318b416d3aa476ac20dbf18b6e699e80ec",
           "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/Koenao-ZX-X99D3-V1.5/ZXD3V15ZH_8M.bin"
         },
         {
           "name": "ZXD3V15ZH_DEF_8M.bin",
           "role": "bios_8m_default",
           "size": 8388608,
-          "sha256": "bd44992f346e682521a7e45d77eb43493967b1b60b77b360c5147ab334e79906",
+          "sha256": "3b5fe0360ba006b25c1c88c6b878e6d56d787f90676ac0389d0e2243c5591245",
           "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/Koenao-ZX-X99D3-V1.5/ZXD3V15ZH_DEF_8M.bin"
         }
       ]
@@ -3917,28 +3957,28 @@
           "name": "ZXD3V2ZH_8M.bin",
           "role": "bios_8m_primary",
           "size": 8388608,
-          "sha256": "9ec9eaaede83a05024aee525c61fd9e990baf6e8e6a71c59d085d133dbdc0e03",
+          "sha256": "fabab106ae687f1b4d5c6626311b7052d5567539cf971d0843e0a1dd0fce5095",
           "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/Koenao-ZX-X99D3-V2.0/ZXD3V2ZH_8M.bin"
         },
         {
           "name": "ZXD3V2ZH_DEF_8M.bin",
           "role": "bios_8m_default",
           "size": 8388608,
-          "sha256": "8c1c9603a05d407677b95dc0bde56d2afd97acc5d2d6f884f02e0bf7fc98f030",
+          "sha256": "9a31d872170b413d63727b9ffb4b022493c457e6798387e5842f1237b31b2108",
           "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/Koenao-ZX-X99D3-V2.0/ZXD3V2ZH_DEF_8M.bin"
         },
         {
           "name": "ZXD3V2ZH.ROM",
           "role": "full_rom",
           "size": 16777216,
-          "sha256": "2d6e8bc2559a5f0876ee5cc5f7582e42333c9b5785cd92d90be317c91a25d0dd",
+          "sha256": "fb40fc2daccc55e99fe3049a4d55f97a5e1f5b6c62cec69043f61c50c9674f71",
           "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/Koenao-ZX-X99D3-V2.0/ZXD3V2ZH.ROM"
         },
         {
           "name": "ZXD3V2ZH_DEF.ROM",
-          "role": "full_rom",
+          "role": "full_rom_default",
           "size": 16777216,
-          "sha256": "4ef29a95089a7e725a310d9ca28f990fd0e0823df711e1c8340030d65e1a0ab4",
+          "sha256": "0a28b80485ae7e367b8f8c14aebe492b22667180b1c853546e5bf975c9a7cf6d",
           "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/Koenao-ZX-X99D3-V2.0/ZXD3V2ZH_DEF.ROM"
         }
       ]
@@ -3958,28 +3998,28 @@
           "name": "XD3201ZH_8M.bin",
           "role": "bios_8m_primary",
           "size": 8388608,
-          "sha256": "aec5ed26bc80c7a00d6c81b2ed8227f7a3ad134e3caeda8065c04e88d7b9affc",
+          "sha256": "1b8540a45a069b9a3ee3e01b9778873c2fd1882de6520fbebdbb00abb95d7201",
           "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/Koenao-ZX-X99D3-V2.0-X99D3201/XD3201ZH_8M.bin"
         },
         {
           "name": "XD3201ZH_DEF_8M.bin",
           "role": "bios_8m_default",
           "size": 8388608,
-          "sha256": "adb13f4e114b18f73fe5b655e1b499be4ccbe6ca7b57a00abc8660d85a499530",
+          "sha256": "4432cafdd578655efad29fcb42fabb03a4a616b26cd381e00e76987f1971a122",
           "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/Koenao-ZX-X99D3-V2.0-X99D3201/XD3201ZH_DEF_8M.bin"
         },
         {
           "name": "XD3201ZH.ROM",
           "role": "full_rom",
           "size": 16777216,
-          "sha256": "2f0ae69af90dbe55d1d88a30f2052511d173bada9106a118fe26ded763e1b936",
+          "sha256": "99e24ddb199347cb8485af61a1900d83df8bdebcd3d85c19361279de3a9c443e",
           "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/Koenao-ZX-X99D3-V2.0-X99D3201/XD3201ZH.ROM"
         },
         {
           "name": "XD3201ZH_DEF.ROM",
-          "role": "full_rom",
+          "role": "full_rom_default",
           "size": 16777216,
-          "sha256": "15e293c2030a772c20b876938fda37a4832f384ede426816a45154b56ca8bc5c",
+          "sha256": "dea5b2f474d2de031261ae6e676cff0dc1f25b237b9bd2b9d9a0274015162cb8",
           "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/Koenao-ZX-X99D3-V2.0-X99D3201/XD3201ZH_DEF.ROM"
         }
       ]
@@ -3999,28 +4039,28 @@
           "name": "ZXD3T101ZH_8M.bin",
           "role": "bios_8m_primary",
           "size": 8388608,
-          "sha256": "a953a2013320da67ab030c02ed651de0b49f3f268e87e7fa8746689a87bd38d7",
+          "sha256": "16d274dc15dc52cc0931cd3351a02300936e5f5f80149b96d9d856df8865bbe2",
           "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/ZXD3T101/ZXD3T101ZH_8M.bin"
         },
         {
           "name": "ZXD3T101ZH_DEF_8M.bin",
           "role": "bios_8m_default",
           "size": 8388608,
-          "sha256": "6c7f30aba9b7fff17239505a38201bed642d6cf83631c0ec0e7fd3be38e3e975",
+          "sha256": "dda87133ceefbd9b4f2898023274e16da2d44d445153f45d5532b719225c175e",
           "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/ZXD3T101/ZXD3T101ZH_DEF_8M.bin"
         },
         {
           "name": "ZXD3T101ZH.ROM",
           "role": "full_rom",
           "size": 16777216,
-          "sha256": "6fc15919268dd7283363315f162de82b2a0c3e5276e81ae597a5daaedf6fe3e6",
+          "sha256": "c6f461904d3317544795c427db91cc85dfc399da48bcdd41a160700582e94ac5",
           "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/ZXD3T101/ZXD3T101ZH.ROM"
         },
         {
           "name": "ZXD3T101ZH_DEF.ROM",
-          "role": "full_rom",
+          "role": "full_rom_default",
           "size": 16777216,
-          "sha256": "95f6724e479a9c99faca1f4806cec57aebd4c3510b875f3d6d5ebb2dc774b333",
+          "sha256": "d96c4e15d71bd252053699d6ddaac74848c855165b65dbe1acf92fff6859bc89",
           "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/ZXD3T101/ZXD3T101ZH_DEF.ROM"
         }
       ]
@@ -4059,7 +4099,7 @@
         },
         {
           "name": "X99ED3ZH_DEF.ROM",
-          "role": "full_rom",
+          "role": "full_rom_default",
           "size": 16777216,
           "sha256": "8bea1ba227d6afd4611224053b8e30c16cda7672e7ac5fad10004e71676b0fce",
           "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/Soyo-X99E-D3/X99ED3ZH_DEF.ROM"
@@ -4104,7 +4144,7 @@
         },
         {
           "name": "G581ZH_DEF.ROM",
-          "role": "full_rom",
+          "role": "full_rom_default",
           "size": 16777216,
           "sha256": "1e46e4bee34c96d18ab3e9853c5fe0c515ec378d4102cc8235ea37a43e01b6d9",
           "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/TG-X99G581/G581ZH_DEF.ROM"
@@ -4126,28 +4166,28 @@
           "name": "YJD3MZH_8M.bin",
           "role": "bios_8m_primary",
           "size": 8388608,
-          "sha256": "4dc6fc1748df2063e7461702bf142bfc2a6278f3255fdd02e4256e1edb342135",
+          "sha256": "14573a3c26a755839cfa1e796b0f9ef5f2360715580a146be2c4a5e50f76f04b",
           "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/Yingjie-ZX-X99D3M-V2.1/YJD3MZH_8M.bin"
         },
         {
           "name": "YJD3MZH_DEF_8M.bin",
           "role": "bios_8m_default",
           "size": 8388608,
-          "sha256": "952356b6b61f0caa70bd636f35f51a8f9a02d6ffbb8ee9d2b65d9c5edf7cb1df",
+          "sha256": "2215707ecd512ffe7e778d6173b75f4935df30241975c7f38ce879bd10a6c64a",
           "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/Yingjie-ZX-X99D3M-V2.1/YJD3MZH_DEF_8M.bin"
         },
         {
           "name": "YJD3MZH.ROM",
           "role": "full_rom",
           "size": 16777216,
-          "sha256": "f4b0b042e6c84b1961f790986d14bdfcf8f2651bacc6b9d72f7d1d26d3d9f885",
+          "sha256": "e5f569a8cb05826c90bd32f2db145c8b7f904ff053031568559f4262ddb6242f",
           "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/Yingjie-ZX-X99D3M-V2.1/YJD3MZH.ROM"
         },
         {
           "name": "YJD3MZH_DEF.ROM",
-          "role": "full_rom",
+          "role": "full_rom_default",
           "size": 16777216,
-          "sha256": "33bd2b034a93bbd968763aa5f48a7036967577a867f4f00ba2c481307b6f8dac",
+          "sha256": "666eff4e53bfca7c237f2510a4713f21a309a49f11ebe332fbb853b2d81d5ee3",
           "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/Yingjie-ZX-X99D3M-V2.1/YJD3MZH_DEF.ROM"
         }
       ]

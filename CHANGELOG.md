@@ -497,7 +497,7 @@
 
 - 全系新增 **`_DEF` 原版默认伴随版**（`*_DEF.ROM` / `*_DEF_8M.bin`），完整保留魔改功能但默认开启 CSM，解决无 UEFI GOP 老显卡黑屏问题；**[华南 X99-TF V3R](Huananzhi-X99-TF-V3.0-ReBAR-Native/README.md)** 升级至 `SnowMod v5`。
 - 新增 **[梅捷 Soyo X99E-D3](Soyo-X99E-D3/README.md)**（含 `_DEF` 变体）。
-- **[华南 X99-QD4](Huananzhi-X99-QD4/README.md)** 切回原厂 `PpmInitialize` + 经典 `A134C001`（`SnowMod-QD4-12`）并标记为 `✅ 社区已实测`。
+- **[华南 X99-QD4](Huananzhi-X99-QD4-V1.0/README.md)** 切回原厂 `PpmInitialize` + 经典 `A134C001`（`SnowMod-QD4-12`）并标记为 `✅ 社区已实测`。
 - 修复科脑 `X99-EV3` 四重存储 CSM / UEFI OpROM 默认值同步；全面升级 Windows 刷写与微码切换 `.bat` 脚本交互界面，并重构各主板文档。
 
 ---
@@ -512,7 +512,7 @@
 
 ## 2026-12-04 ～ 2026-12-05
 
-- 新增 **[华南 X99-QD4 V1.0](Huananzhi-X99-QD4/README.md)**、**[精粤 X99M-PLUS D3 V3.1/V4.0](Jingyue-X99M-PLUS-D3-V4.0/README.md)**、**[昂迅 X99-DD41 V1.0（双路）](Angxun-X99-DD41-V1.0/README.md)**、**[昂迅 X99-P8D3](Angxun-X99-P8D3/README.md)**、**[华南 X99-BD3](Huananzhi-X99-BD3/README.md)**、**[科脑 X99-D3M4](Koenao-X99-D3M4/README.md)**、**[劲鲨 X99-8D3（双路）](Jingsha-X99-8D3/README.md)**、**[劲鲨 X99-D8I-PLUS](Jingsha-X99-D8I-PLUS/README.md)**。
+- 新增 **[华南 X99-QD4 V1.0](Huananzhi-X99-QD4-V1.0/README.md)**、**[精粤 X99M-PLUS D3 V3.1/V4.0](Jingyue-X99M-PLUS-D3-V4.0/README.md)**、**[昂迅 X99-DD41 V1.0（双路）](Angxun-X99-DD41-V1.0/README.md)**、**[昂迅 X99-P8D3](Angxun-X99-P8D3/README.md)**、**[华南 X99-BD3](Huananzhi-X99-BD3/README.md)**、**[科脑 X99-D3M4](Koenao-X99-D3M4/README.md)**、**[劲鲨 X99-8D3（双路）](Jingsha-X99-8D3/README.md)**、**[劲鲨 X99-D8I-PLUS](Jingsha-X99-D8I-PLUS/README.md)**。
 - 修复 `D4M4`、`X99M-PLUS D4` 与 `8D3-2.5G` 固件的 LZMA 未压缩大小头字段。
 
 ---

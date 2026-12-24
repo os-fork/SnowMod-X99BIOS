@@ -1343,7 +1343,7 @@
 - 下载：[8MB 镜像][AXP3-8M] · [16MB 镜像][AXP3-16M] · [完整刷写套件（一键刷写）][AXP3-KIT]（⚠️ 暂未实机测试）
 - 基底：官网包 `X99-P3V5.23_X99_005_2025-11-5.rar` 内 `X99P3005.bin`（SMBIOS `INTEL / X99-P3 / V5.23`）；移除 `0x306F2` 并维护 `FIT`/`MPDT`
 - ReBAR：原厂原生 `PciBus`（`Above 4G` + `Re-Size BAR` 开箱默认启用，免 `ReBarState.exe`）
-- 亮点：中英对照与批注菜单 + SimSun 16px 点阵字库（910 字形）+ `A134C001` v5（`IntelSetup=0x17EC`，IA/CLR/SA 三路 `[-]` 负压 + PCU CSR `0x0A0040E8/EC`，保留原厂 `PpmInitialize`）+ 解锁隐藏超频菜单 + 四重默认同步（含 `_DEF` 伴随版）+ SnowMod 三层品牌印记
+- 亮点：中英对照与批注菜单 + SimSun 16px 点阵字库（910 字形）+ `A134C001` v5.5（`IntelSetup=0x17EC`，IA/CLR/SA 三路 `[-]` 负压 + PCU CSR `0x0A0040E8/EC`，`A134S3Pei` v5.5 S3 唤醒恢复）+ `PpmInitialize` 3 点补丁 + 解锁隐藏超频菜单 + 四重默认同步（含 `_DEF` 伴随版）+ SnowMod 三层品牌印记
 
 **Angxun-X99-P3-V1.6** — [`Angxun-X99-P3-V1.6/`](Angxun-X99-P3-V1.6/README.md)，镜像 `AXP3V16ZH.ROM` / `AXP3V16ZH_8M.bin`
 - 主板：昂迅 ANGXUN X99-P3 V1.6（DDR3，`X99P3010`，2026-03-11；桌面 8 系南桥 / ME 9.1，严禁与 V5.23/V9.x 混刷）
@@ -1380,40 +1380,12 @@
 - ReBAR：原厂原生 `PciBus`（`Above 4G` + `Re-Size BAR` 开箱默认启用，免 `ReBarState.exe`）
 - 亮点：中英对照与批注菜单 + SimSun 16px 点阵字库（910 字形）+ `A134C001` v5（`IntelSetup=0x17EC`，IA/CLR/SA 三路 `[-]` 负压 + PCU CSR `0x0A0040E8/EC`，保留原厂 `PpmInitialize`）+ 解锁隐藏超频菜单 + 四重默认同步（含 `_DEF` 伴随版）+ SnowMod 三层品牌印记
 
-**Angxun-X99-P3-V1.6** — [`Angxun-X99-P3-V1.6/`](Angxun-X99-P3-V1.6/README.md)，镜像 `AXP3V16ZH.ROM` / `AXP3V16ZH_8M.bin`
-- 主板：昂迅 ANGXUN X99-P3 V1.6（DDR3，`X99P3010`，2026-03-11；桌面 8 系南桥 / ME 9.1，严禁与 V5.23/V9.x 混刷）
-- 下载：[8MB 镜像][AXP3V16-8M] · [16MB 镜像][AXP3V16-16M] · [完整刷写套件（一键刷写）][AXP3V16-KIT]（⚠️ 暂未实机测试）
-- 基底：官网包 `X99-P3V1.6_010_2026-3-11.rar` 内 `X99P3010.bin`（SMBIOS `INTEL / X99-P3 / V1.6`）；移除 `0x306F2` 并维护 `FIT`/`MPDT`
-- ReBAR：原厂原生 `PciBus`（`Above 4G` + `Re-Size BAR` 开箱默认启用，免 `ReBarState.exe`）
-- 亮点：`SnowMod-X99BIOS v5.5` + `A134C001/A134S3Pei v5.5` + `PpmInitialize` 3 点补丁 + `SimSun 16px` 点阵字库（899 字形，0 缺字）+ 解锁隐藏超频菜单 + 四重默认同步（含 `_DEF` 伴随版）
-
-**Angxun-X99-P3-V9.01** — [`Angxun-X99-P3-V9.01/`](Angxun-X99-P3-V9.01/README.md)，镜像 `AXP3V901ZH.ROM` / `AXP3V901ZH_8M.bin`
-- 主板：昂迅 ANGXUN X99-P3 V9.01（DDR3，`X99P3002`，2025-11-19；桌面 8 系南桥 / ME 9.1，严禁与 V5.23/V1.x 混刷）
-- 下载：[8MB 镜像][AXP3V901-8M] · [16MB 镜像][AXP3V901-16M] · [完整刷写套件（一键刷写）][AXP3V901-KIT]（⚠️ 暂未实机测试）
-- 基底：官网包 `X99-P3V9.01_002_2025-11-19.rar` 内 `X99P3002.bin`（SMBIOS `INTEL / X99-P3 / V9.01`）；移除 `0x306F2` 并维护 `FIT`/`MPDT`
-- ReBAR：原厂原生 `PciBus`（`Above 4G` + `Re-Size BAR` 开箱默认启用，免 `ReBarState.exe`）
-- 亮点：`SnowMod-X99BIOS v5.5` + `A134C001/A134S3Pei v5.5` + `PpmInitialize` 3 点补丁 + `SimSun 16px` 点阵字库（896 字形，0 缺字）+ 解锁隐藏超频菜单 + 四重默认同步（含 `_DEF` 伴随版）
-
 **Aigo-X99-D3MAX** — [`Aigo-X99-D3MAX/`](Aigo-X99-D3MAX/README.md)，镜像 `D3MAXZH.ROM` / `D3MAXZH_8M.bin`
 - 主板：爱国者 aigo X99-D3MAX（DDR3，`X9MD3001`，2024-11-05）
 - 下载：[8MB 镜像][D3MAX-8M] · [16MB 镜像][D3MAX-16M] · [完整刷写套件（一键刷写）][D3MAX-KIT]（⚠️ 暂未实机测试）
 - 基底：原厂提取底包 `fullbackup_020826_115501.bin`（SMBIOS `aigo / X99M D3 MAX / V1.1`）；移除 `0x306F2` 并维护 `FIT`/`MPDT`
 - ReBAR：原厂原生 `PciBus`（`Above 4G` + `Re-Size BAR` 开箱默认启用，免 `ReBarState.exe`）
 - 亮点：中英对照与批注菜单 + SimSun 16px 点阵字库（910 字形）+ `A134C001` v5（`IntelSetup=0x17EC`，IA/CLR/SA 三路 `[-]` 负压 + PCU CSR `0x0A0040E8/EC`，保留原厂 `PpmInitialize`）+ 解锁隐藏超频菜单 + 四重默认同步（含 `_DEF` 伴随版）+ SnowMod 三层品牌印记
-
-**Angxun-X99-P3-V1.6** — [`Angxun-X99-P3-V1.6/`](Angxun-X99-P3-V1.6/README.md)，镜像 `AXP3V16ZH.ROM` / `AXP3V16ZH_8M.bin`
-- 主板：昂迅 ANGXUN X99-P3 V1.6（DDR3，`X99P3010`，2026-03-11；桌面 8 系南桥 / ME 9.1，严禁与 V5.23/V9.x 混刷）
-- 下载：[8MB 镜像][AXP3V16-8M] · [16MB 镜像][AXP3V16-16M] · [完整刷写套件（一键刷写）][AXP3V16-KIT]（⚠️ 暂未实机测试）
-- 基底：官网包 `X99-P3V1.6_010_2026-3-11.rar` 内 `X99P3010.bin`（SMBIOS `INTEL / X99-P3 / V1.6`）；移除 `0x306F2` 并维护 `FIT`/`MPDT`
-- ReBAR：原厂原生 `PciBus`（`Above 4G` + `Re-Size BAR` 开箱默认启用，免 `ReBarState.exe`）
-- 亮点：`SnowMod-X99BIOS v5.5` + `A134C001/A134S3Pei v5.5` + `PpmInitialize` 3 点补丁 + `SimSun 16px` 点阵字库（899 字形，0 缺字）+ 解锁隐藏超频菜单 + 四重默认同步（含 `_DEF` 伴随版）
-
-**Angxun-X99-P3-V9.01** — [`Angxun-X99-P3-V9.01/`](Angxun-X99-P3-V9.01/README.md)，镜像 `AXP3V901ZH.ROM` / `AXP3V901ZH_8M.bin`
-- 主板：昂迅 ANGXUN X99-P3 V9.01（DDR3，`X99P3002`，2025-11-19；桌面 8 系南桥 / ME 9.1，严禁与 V5.23/V1.x 混刷）
-- 下载：[8MB 镜像][AXP3V901-8M] · [16MB 镜像][AXP3V901-16M] · [完整刷写套件（一键刷写）][AXP3V901-KIT]（⚠️ 暂未实机测试）
-- 基底：官网包 `X99-P3V9.01_002_2025-11-19.rar` 内 `X99P3002.bin`（SMBIOS `INTEL / X99-P3 / V9.01`）；移除 `0x306F2` 并维护 `FIT`/`MPDT`
-- ReBAR：原厂原生 `PciBus`（`Above 4G` + `Re-Size BAR` 开箱默认启用，免 `ReBarState.exe`）
-- 亮点：`SnowMod-X99BIOS v5.5` + `A134C001/A134S3Pei v5.5` + `PpmInitialize` 3 点补丁 + `SimSun 16px` 点阵字库（896 字形，0 缺字）+ 解锁隐藏超频菜单 + 四重默认同步（含 `_DEF` 伴随版）
 
 **Huananzhi-X99-T8-V2.0** — [`Huananzhi-X99-T8-V2.0/`](Huananzhi-X99-T8-V2.0/README.md)，镜像 `T8V20ZH.ROM` / `T8V20ZH_8M.bin`
 - 主板：华南金牌 X99-T8 GAMING V2.0（初版老款 DDR3，`G3X99916`，2022-10-29）

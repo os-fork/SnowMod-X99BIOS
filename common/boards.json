@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "board_count": 100,
+  "board_count": 101,
   "shared_fid_groups": {
     "G3X99916": [
       "Huananzhi-X99-F8-V5.0",
@@ -142,6 +142,45 @@
     }
   },
   "boards": [
+    {
+      "board": "ASRock-X99-Extreme3",
+      "fid": "A1219",
+      "status": "untested",
+      "sockets": 1,
+      "flash_size_mb": 16,
+      "bios_layout": "non_standard_14mb_bios_region",
+      "programmer_only": true,
+      "brand": {
+        "brand_vendor": "SnowMod-X99BIOS (AMI)",
+        "brand_tag": "SnowMod-ASRX99E3-v5.5",
+        "brand_bios_date": "12/23/2026",
+        "brand_sys_product": "X99 Extreme3 (SnowMod-X99BIOS)",
+        "brand_bb_version": "3.70 / SnowMod-v5.5",
+        "brand_oem_string": "SnowMod-X99BIOS | Build: SnowMod-ASRX99E3-v5.5 | https://github.com/snow930/SnowMod-X99BIOS"
+      },
+      "flash_precheck": {
+        "expected_memory": "DDR4",
+        "expected_sockets": 1,
+        "expected_product_regex": "X99 Extreme3|X99EX3",
+        "shared_fid_siblings": [],
+        "danger_product_regex": "Extreme4|Extreme6|Taichi|Killer|Fatal1ty",
+        "danger_version_regex": "",
+        "danger_bios_date": "",
+        "pcb_check_note": "仅限华擎 ASRock X99 Extreme3（官方 BIOS 3.70，非标准 14 MB BIOS IFD 布局，16MB SPI）；严禁使用华擎 Instant Flash 或常规 8MB Windows 脚本，请仅用 SPI 编程器整片 16MB 刷写！"
+      },
+      "bak_file": "bak/X99EX33.70",
+      "images": {
+        "primary_8m": null,
+        "default_8m": null,
+        "primary_rom": "ASRX99E3.ROM",
+        "default_rom": "ASRX99E3_DEF.ROM",
+        "all_8m": [],
+        "all_rom": [
+          "ASRX99E3.ROM",
+          "ASRX99E3_DEF.ROM"
+        ]
+      }
+    },
     {
       "board": "Aigo-X99-D3MAX",
       "status": "untested",
@@ -1640,7 +1679,7 @@
         "expected_sockets": 1,
         "expected_product_regex": "X99-P3|X99P3010",
         "danger_product_regex": "X99-P32|X99-P33|X99-P3X|X99-XD4|X99-DD41|X99-DS4",
-        "danger_version_regex": "V5\\.|V9\\.|X99P3005|X99P3004|X99P3002|X99P3003",
+        "danger_version_regex": "V5\\.|V9\\.|V1\\.[245]|V1\\.6[12]|X99P3005|X99P3004|X99P3002|X99P3003",
         "danger_bios_date": "",
         "pcb_check_note": "请务必核对 PCB 丝印为 昂迅 X99-P3 V1.6（DDR3，桌面 8 系南桥 ME 9.1，$FID=X99P3010，2026-03-11，NCT5532D，16MB SPI）；严禁与 C612 服务器南桥的 X99-P3 V5.23 (X99P3005) 或 V9.01 (X99P3002) 及 P32/P33/P3X 混刷（混刷必黑屏）！",
         "static_smbios_sample": [
@@ -1919,7 +1958,7 @@
         "expected_sockets": 1,
         "expected_product_regex": "X99-P3|X99P3002",
         "danger_product_regex": "X99-P32|X99-P33|X99-P3X|X99-XD4|X99-DD41|X99-DS4",
-        "danger_version_regex": "V5\\.|V1\\.|X99P3005|X99P3004|X99P3010|X99P3006|X99P3009",
+        "danger_version_regex": "V5\\.|V1\\.|V9\\.0[2-9]|X99P3005|X99P3004|X99P3010|X99P3006|X99P3009",
         "danger_bios_date": "",
         "pcb_check_note": "请务必核对 PCB 丝印为 昂迅 X99-P3 V9.01（DDR3，桌面 8 系南桥 ME 9.1，$FID=X99P3002，2025-11-19，NCT5532D，16MB SPI）；严禁与 C612 服务器南桥的 X99-P3 V5.23 (X99P3005) 或 V1.6 (X99P3010) 及 P32/P33/P3X 混刷（混刷必黑屏）！",
         "static_smbios_sample": [
@@ -9634,13 +9673,13 @@
       "flash_precheck": {
         "fid": "X9MP2016",
         "shared_fid_siblings": [],
-        "expected_memory": "ANY",
+        "expected_memory": "DDR3",
         "expected_sockets": 1,
-        "expected_product_regex": "X99M",
-        "danger_product_regex": "",
-        "danger_version_regex": "",
+        "expected_product_regex": "X99M-PLUS D3|X99M",
+        "danger_product_regex": "X99M-PLUS D4|X99MD4|TITANIUM|X99M-H",
+        "danger_version_regex": "D4|X9MP2009|X9MP2004|X9MPS002",
         "danger_bios_date": "",
-        "pcb_check_note": "",
+        "pcb_check_note": "仅限精粤 X99M-PLUS D3 ARGB（DDR3，V5.31，X9MP2016，2024-03-22）。严禁混刷 D3 V5.1、D4 V5.X（X9MP2014）、D3 V4.x 或 C612 版 X99M PLUS V1.0。",
         "static_smbios_sample": [
           "American Megatrends Inc.",
           "5.11",

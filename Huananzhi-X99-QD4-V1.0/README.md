@@ -82,18 +82,18 @@
 ## 🔧 技术细节、文件清单与校验值（进阶参考）
 
 <details>
-<summary>⚙️ 点击展开：底层架构与魔改技术详情（SnowMod-QD4-12 / 原生 PciBus / 默认值同步）</summary>
+<summary>⚙️ 点击展开：底层架构与魔改技术详情（SnowMod-QD4-v5.5 / 原生 PciBus / 默认值同步）</summary>
 
 1. **原厂基底完整保留（IFD / ME / SMBIOS / 硬件驱动）**
    * 来源：官网 `X99-QD4V1.022-10-10.rar` → <https://www.huananzhi.com/attach/Drive/X99-QDDrive/X99-QD4V1.022-10-10.rar>（`$FID = H81X9903`，BIOS 版本 `5.11` / 日期 `2022-10-10`）。
    * `QD4ZH.ROM` 前 8 MB（`0x00000000–0x007FFFFF`，IFD + Intel ME）与 [`bak/QD4V10.bin`](bak/QD4V10.bin) 逐字节一致；
-   * 完整保留原厂 `DAF4BF89` SMBIOS 静态表 Type 0（`American Megatrends Inc.` / `5.11` / `10/10/2022`）与 Type 2 厂商/型号（`HUANANZHI / X99-QD4`）；`SnowModBrandDxe` 仅在 `ReadyToBoot` 更新 BIOS Brand/Version（`SnowMod-X99BIOS (AMI)` / `SnowMod-QD4-12` / `12/07/2026`）、Type 1 产品名（`X99-QD4 (SnowMod-X99BIOS)`）、Type 2 Version（`V1.0 / SnowMod-12`）与首条 Type 11 OEM 串。
+   * 完整保留原厂 `DAF4BF89` SMBIOS 静态表 Type 0（`American Megatrends Inc.` / `5.11` / `10/10/2022`）与 Type 2 厂商/型号（`HUANANZHI / X99-QD4`）；`SnowModBrandDxe` 仅在 `ReadyToBoot` 更新 BIOS Brand/Version（`SnowMod-X99BIOS (AMI)` / `SnowMod-QD4-v5.5` / `12/23/2026`）、Type 1 产品名（`X99-QD4 (SnowMod-X99BIOS)`）、Type 2 Version（`V1.0 / SnowMod-v5.5`）与首条 Type 11 OEM 串。
 2. **中英对照与批注菜单 + SimSun 16px 点阵字库**
    * 左栏精简中文，右栏帮助首行保留 `[Original English]`；`Setup` 左栏 547 / 帮助 127、`Platform` 左栏 4310 / 帮助 862、`AMITSE` 152 条全部汉化；
    * 注入 **918 字形**（103 半角 + 815 宽字形）`SimSun 16px` 1bpp `SimpleFont` 点阵字库，经 `x99_bios_localize.py verify` 验证 **0 缺字、0 空白点阵、0 术语黑名单命中、格式符 100% 一致**。
 3. **经典 `A134C001` 全动态鸡血 + IA/CLR 独立负压 + 完整保留原厂 `PpmInitialize`**
    * 针对本板 `IntelSetup`（总长 **`0x17CB`**）注入实机验证稳健的经典 `A134C001` 驱动（动态解锁全核睿频与 IA / CLR 双路 `[-]` 独立负压）；
-   * **完整保留原厂未改动的 `PpmInitialize (3FFCAE95)`**：[Issue #5](https://github.com/snow930/SnowMod-X99BIOS/issues/5) 实机排查证实，跳过 `PpmInitialize` RAPL 流程的补丁会在 `X99-QD4` 上触发 CPU 锁频 `12x (1.2 GHz)`，因此 `SnowMod-QD4-12` 正式版恢复原厂 `PpmInitialize` 与经典 `A134C001` 组合（已在 `E5-2660 v3` 实机验证满血全核 `3.27 GHz`）。
+   * **完整保留原厂未改动的 `PpmInitialize (3FFCAE95)`**：[Issue #5](https://github.com/snow930/SnowMod-X99BIOS/issues/5) 实机排查证实，跳过 `PpmInitialize` RAPL 流程的补丁会在 `X99-QD4` 上触发 CPU 锁频 `12x (1.2 GHz)`，因此 `SnowMod-QD4-v5.5` 正式版恢复原厂 `PpmInitialize` 与经典 `A134C001` 组合（已在 `E5-2660 v3` 实机验证满血全核 `3.27 GHz`）。
 4. **隐藏超频菜单解锁（原厂已开放内存时序）**
    * 解除 `OverClocking Feature (0x03F0)`（`EqIdVal(0x13D7,0x00)` → `0xFF`）、`Page Policy (0x007D)`、`Memory Training (0x007E)`、`XE Ratio Limit (0x0381)`（`SUPPRESS TRUE → FALSE`）的隐藏限制；
    * 本板原厂 `Memory Timings & Voltage Override (0x0081)` 已原生可达，**未插入 15 字节 `EFI_IFR_REF`**，故 `$SPF (FE612B72)` 仅同步 15 项默认值而无需指针平移。
