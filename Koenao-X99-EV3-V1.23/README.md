@@ -13,9 +13,9 @@
 - **专为玩家重构的中英对照与批注菜单**：左栏精简专业中文，右栏首行置顶 `[Original English Name]` 英文原名对照，关键项补充 `[本固件]` 实效批注；嵌入 `SimSun 16px` 点阵字库（`901` 个字形），零缺失字形。
 - **E5 v3 动态全核鸡血 + 核/环/SA 三路独立降压 + `PpmInitialize` 防覆写**：注入 `A134C001` v5.5 DXE 驱动并应用 `PpmInitialize` 三点防覆写补丁，自动解锁全核最高睿频并同步 IFR PL1/PL2 与 PCU CSR 功耗墙（默认 `Auto` 出厂熔丝 TDP，支持在 `SOCKET RAPL` 中手动调整 PL1/PL2 与时间窗口），可在 BIOS 中直接设置 Core / Ring / SA 降压（`5–110 mV`）与倍频。
 - **支持 `ReBarDxe` Resizable BAR（搭配 `ReBarState.exe`）**：为兼容早期 `ZX-99EV3 V1.23`（`GHX99014`）硬件基座、避免跨代移植 `PciBus` 触发卡 POST `02`，`v5.3` 延续 `v5.2` 兼容方案，保留原厂 `PciBus` 并注入 `ReBarDxe` 驱动（默认关闭 CSM 并启用 `Above 4G Decoding`），进系统后以管理员运行目录内 `ReBarState.exe` 输入 `32` 回车重启即可启用 Resizable BAR。
-- **隐藏超频、电源管理与内存调节菜单全解锁**：解锁 `OverClocking Feature`（超频设置）、`Page Policy`（页面策略）、`Memory Training`（内存训练）与 `XE Ratio Limit`（`XE 倍频限制`，`v5.3` 解锁全部 `1–24 核`倍频限制）；`v5.3` 同步解锁 `CPU - 高级电源管理调优`（含 `配置 PP0_CURT_CFG_CTRL_MSR`，MSR `0x601` 电流限制输入 `2048` 即不限制 ICC）、`CPU C 状态控制` / `CPU T 状态控制`、`CPU 温控管理`、`Uncore (SA 电压)`、`SVID/FIVR` 与 `TJ-Max 偏移` 等隐藏菜单（原厂已在 `Memory Configuration` 内开放 `Memory Timings & Voltage Override` 时序电压菜单）。
+- **隐藏超频、电源管理与内存调节菜单全解锁**：解锁 `OverClocking Feature`（超频设置）、`Page Policy`（页面策略）、`Memory Training`（内存训练）与 `XE Ratio Limit`（`XE 倍频限制`，`v5.3` 解锁全部 `1–24 核`倍频限制）；`v5.3` 同步解锁 `CPU - 高级电源管理调优`（含 `配置 PP0_CURT_CFG_CTRL_MSR`；`电流限制 (TDC)` 上限 `2040` / `255 A`，推荐填 `2000` / `250 A`，切勿填 `2048`，会溢出 8 位 VR12.5 SVID 上限导致卡 POST `92`，`v5.5` 驱动亦内置 `<= 2040` 钳位保护）、`CPU C 状态控制` / `CPU T 状态控制`、`CPU 温控管理`、`Uncore (SA 电压)`、`SVID/FIVR` 与 `TJ-Max 偏移` 等隐藏菜单（原厂已在 `Memory Configuration` 内开放 `Memory Timings & Voltage Override` 时序电压菜单）。
 - **精准微码清理 & 稳定性调优**：移除 `0x000306F2 rev 0x3D` 微码同时完整保留 `MPDT` 与 E5 v4 `0x000406F1 rev 0x0B00002E`，预设 C0/C1 封装限制、禁用 C6 / PCH DMI ASPM / PCIe Root Port 1~8 L1 Substates / MemTest，兼顾鸡血降压高负载稳定性。
-- **开箱甜点默认（`v5.3`）**：甜点版默认 `电源技术 = 自定义`（`IntelSetup[0x135A] = 2`），在 `Platform` IFR、`FV[0]/FV[1] StdDefaults`（含活跃 `IntelSetup` 尾节点）、`9221315B` 与 `AMITSE $SPF` 四重默认存储同步；`_DEF` 原版默认版保持原厂 `电源技术 = 节能`（`1`）。
+- **开箱甜点默认（`v5.5`）**：甜点版默认 `电源技术 = 自定义`（`IntelSetup[0x135A] = 2`），在 `Platform` IFR、`FV[0]/FV[1] StdDefaults`（含活跃 `IntelSetup` 尾节点）、`9221315B` 与 `AMITSE $SPF` 四重默认存储同步；`_DEF` 原版默认版保持原厂 `电源技术 = 节能`（`1`）。
 
 ---
 
@@ -51,7 +51,7 @@
 | `CPU C 状态控制 → 封装 C 状态限制 / C3 / C6 报告` | `C0/C1 状态` / `禁用` / `禁用`（已默认） | 防止大幅负压下轻重负载切换瞬间掉压冻屏 |
 
 > [!WARNING]
-> **调整电压偏移时，下方`偏移符号`必须选择 `[-]`（负压降压）！填写 `[+]` 无效。**
+> **锁倍频 `E5-26xx v3` 调整电压偏移时，下方`偏移符号`必须选择 `[-]`（负压降压）！填写 `[+]` 无效。** `v5.5` 起不锁倍频 `E5-16xx v3 / XE`（`ocBins == 7`）已由 `A134C001 v5.5` 完整接管 `MSR 0x150`，支持固定电压（Override）与 `[+]`/`[-]` 偏移（详见 [E5_16XX_V3_OC_GUIDE.md](../docs/E5_16XX_V3_OC_GUIDE.md)）。
 
 > [!CAUTION]
 > **⚡ v5.5 供电与散热安全警告（必读）**：`v5.5` **甜点版**默认已开启 `PL1 Ovrd = 启用`、`PL1 / PL2 = Auto`（按 CPU 出厂熔丝 TDP **`1.2x / 1.4x`** 运行）、`长期功耗时间窗口 (PL1 Tau) = 56s`、`Core -30 mV` / `CLR -20 mV` / `SA 0 mV` 与 `C0/C1`；**`_DEF` 伴随版保持原厂保守默认**（`0 mV`、`1.0x / 1.2x TDP`、`Tau = 1s`）。**供电散热较弱、无风道直吹或 MOS 管已老化的 X99 主板，建议将 `PL1 Tau` 调回 `1s` / 关闭 `PL1 Ovrd`（或改刷 `_DEF` 版），严禁盲目拉高瓦数或关闭 SVID 通信长时间烤机，以免烧毁供电！**
@@ -98,7 +98,7 @@
    - 默认启用 `Above 4G Decoding` 并默认禁用 `CSM Support`，配合 `ReBarState.exe`（设 `32`）即可稳定启用 Resizable BAR。
 6. **隐藏超频与电源管理菜单全部解锁（`v5.2` 修复 `IntelRCSetup` 解析中断，`v5.3` 扩展解锁）**
    - 解锁 `OverClocking Feature` (`0x03F0`)、`Page Policy` (`0x007D`)、`Memory Training` (`0x007E`) 与 `XE Ratio Limit` (`0x0381`) 隐藏子菜单（修复 `v5.1` 中 `Platform` FormPkg 开头 `0x163..0x168` 被误覆写为 `0xFF` 及 `0x007D`/`0x0381` 表达式栈异常导致 `IntelRCSetup` 选项卡整体消失的 Bug，已用 `ifrextractor` 全量通过校验）；原厂已开放 `Memory Configuration → Memory Timings & Voltage Override` (`0x0081`)，无需插入额外 `EFI_IFR_REF` 或平移 `$SPF` 指针。
-   - `v5.3` 原位解锁 `Platform` IFR 内 9 处 `SuppressIf` 常量条件（零 IFR 长度变化，`$SPF` 指针保持有效）：`XE 倍频限制` 2–24 核、`CPU - 高级电源管理调优`（`PowerCTL_MSR` / `PP0_CURT_CFG_CTRL_MSR` 等 6 个子菜单，其中 `电流限制 (TDC)` 输入 `2048` 即不限制 ICC）、`CPU C 状态控制` / `CPU T 状态控制`、`CPU C 状态` 开关、`增强停机状态 (C1E)`、`CPU 温控管理`、`CPU 电源管理调优`、`Filter Pll` / `Adjust Pll` / `Change PllTrim` / `TJ-Max offset` / `SfrTrim` 以及 `Uncore (SA 电压)` / `SVID/FIVR`。
+   - `v5.3` 原位解锁 `Platform` IFR 内 9 处 `SuppressIf` 常量条件（零 IFR 长度变化，`$SPF` 指针保持有效）：`XE 倍频限制` 2–24 核、`CPU - 高级电源管理调优`（`PowerCTL_MSR` / `PP0_CURT_CFG_CTRL_MSR` 等 6 个子菜单，其中 `电流限制 (TDC)` 上限 `2040` / `255 A`，推荐填 `2000` / `250 A`，切勿填 `2048`，会溢出 8 位 VR12.5 SVID 上限导致卡 POST `92`，`v5.5` 驱动亦内置 `<= 2040` 钳位保护）、`CPU C 状态控制` / `CPU T 状态控制`、`CPU C 状态` 开关、`增强停机状态 (C1E)`、`CPU 温控管理`、`CPU 电源管理调优`、`Filter Pll` / `Adjust Pll` / `Change PllTrim` / `TJ-Max offset` / `SfrTrim` 以及 `Uncore (SA 电压)` / `SVID/FIVR`。
 7. **四重默认存储全同步（含副 `Setup` 隔离与显式 `0x5B` 同步）**
    - 同步更新 `FV_NVRAM StdDefaults`（`FV[0]` + `FV[1]` 镜像，精确跳过 6 字节副 `Setup` 以零污染 `IntelSetup`，并同步活跃 `FV[1] IntelSetup` 尾节点）、`9221315B`、`FE612B72 ($SPF)` 与 `Setup`/`Platform` IFR（含 `CSM` / `Boot option filter` / `Storage` / `Video` 显式 `EFI_IFR_DEFAULT (0x5B)`）：
      - 甜点默认版：`Above 4G Decoding = Enabled`、`CSM Support = Disabled`、`Boot option filter = UEFI only`、`Storage / Video / Other PCI OpROM = UEFI`、`ACPI Sleep State = Suspend Disabled`、`OverClocking Feature = Enabled`、`Overclocking Lock = Disable`（反向逻辑 raw=`1`）、`CPU C State = Enable`、`Package C State limit = C2 state`、`CPU C3/C6 report = Disable`、`PCH DMI ASPM = Disabled`、`PCIe Root Port 1~8 L1 Substates = Disabled`、`MemTest = Disable`、`Command Timing = Auto`、`电源技术 (Power Technology) = 自定义 (Custom, raw=2)`（`v5.3`，四重默认存储同步：Platform IFR `OneOfOption Value=2 Default`、`FV[0]/FV[1] StdDefaults` 与活跃 `IntelSetup` 尾节点、`9221315B`、`$SPF` 默认值 `DefaultId=0`）。
@@ -129,9 +129,9 @@ Koenao-X99-EV3-V1.23/
 | 文件 | 大小 | 说明 | MD5 | SHA-256 |
 | :--- | :--- | :--- | :--- | :--- |
 | [`bak/ZX-99EV3_V1.23.bin`](bak/ZX-99EV3_V1.23.bin) | `16,777,216` 字节 (`16MB`) | 实机备份 16MB 底包（实际为 `HUANANZHI X99-TF` / `$FID: GHX99014`，`2019-10-28`，非科脑原厂底包） | `b394548826538050b18e185216d9962c` | `0339f4ff092b4fb4d90615061c5cf9bd69cc2261bc7bb0a62c2f346312c46e9c` |
-| `EV3V123ZH.ROM` | `16,777,216` 字节 (`16MB`) | 魔改 16MB 完整镜像（`v5.3`，前 8MB IFD/ME 与原厂逐字节一致） | `ed5bdb91299b1b09733aae1ca5f0b3c1` | `43780d79d365a57c6b06f24127389330de3d1d318d21ea536644115ab880accb` |
-| `EV3V123ZH_DEF.ROM` | `16,777,216` 字节 (`16MB`) | 原版默认版 16MB 完整镜像（`v5.3`，前 8MB 原厂 IFD/ME，保持原厂默认设置，老显卡兼容） | `71269834bf01c52042dbc030b5fbab3e` | `6d587b874e2e0534f5ed875f90b01f324d8f4772213dd06778249a4b566a3321` |
-| `EV3V123ZH_8M.bin` | `8,388,608` 字节 (`8MB`) | 魔改 8MB 纯 BIOS 区（`v5.3`，`0x800000..0xFFFFFF`，Windows 下 FPT `-bios` 推荐） | `53617de791a4377cd9688a4d816d168c` | `8ad5883201d23abe96b314e90cc06681f0913bdf5844c6a57c490ee76d2078be` |
-| `EV3V123ZH_DEF_8M.bin` | `8,388,608` 字节 (`8MB`) | 原版默认版 8MB 纯 BIOS 区（`v5.3`，保持原厂默认设置，老显卡/无 GOP 兼容） | `2f5ddbbd672e074523b65758a283ee6f` | `915ba9579c44a7165863f3a613e2ae81c081ab8554a10075ef4ea3a02036ccee` |
+| `EV3V123ZH.ROM` | `16,777,216` 字节 (`16MB`) | 魔改 16MB 完整镜像（`v5.5`，前 8MB IFD/ME 与原厂逐字节一致） | `ed5bdb91299b1b09733aae1ca5f0b3c1` | `43780d79d365a57c6b06f24127389330de3d1d318d21ea536644115ab880accb` |
+| `EV3V123ZH_DEF.ROM` | `16,777,216` 字节 (`16MB`) | 原版默认版 16MB 完整镜像（`v5.5`，前 8MB 原厂 IFD/ME，保持原厂默认设置，老显卡兼容） | `71269834bf01c52042dbc030b5fbab3e` | `6d587b874e2e0534f5ed875f90b01f324d8f4772213dd06778249a4b566a3321` |
+| `EV3V123ZH_8M.bin` | `8,388,608` 字节 (`8MB`) | 魔改 8MB 纯 BIOS 区（`v5.5`，`0x800000..0xFFFFFF`，Windows 下 FPT `-bios` 推荐） | `53617de791a4377cd9688a4d816d168c` | `8ad5883201d23abe96b314e90cc06681f0913bdf5844c6a57c490ee76d2078be` |
+| `EV3V123ZH_DEF_8M.bin` | `8,388,608` 字节 (`8MB`) | 原版默认版 8MB 纯 BIOS 区（`v5.5`，保持原厂默认设置，老显卡/无 GOP 兼容） | `2f5ddbbd672e074523b65758a283ee6f` | `915ba9579c44a7165863f3a613e2ae81c081ab8554a10075ef4ea3a02036ccee` |
 
 </details>
