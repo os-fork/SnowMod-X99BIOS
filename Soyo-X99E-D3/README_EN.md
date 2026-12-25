@@ -1,5 +1,9 @@
 # SOYO SY-X99E-D3 (Modded BIOS)
 
+> `兼容性体检.bat` creates a local hardware report without running FPT. Review it and press C to copy. Share only the JSON, never logs or backups.
+
+> **Windows kit v6.5**　Run `一键刷写BIOS.bat`. Match the filename in `board.json` as menu numbers can change. `B` backs up, `R` restores a matching local backup, `I` shows details. Keep `backups/` and `logs/`. Use `A → B` for a full backup or `A → E` to flash only the BIOS region from a registered ROM.
+
 > **Supported Motherboard**: SOYO SY-X99E-D3 (Single-socket LGA2011-3, 16 MB SPI Flash, `$FID = X9P31003`)
 > **Verification Status**: ⚠️ Not yet hardware-tested
 > **Quick Entry**: [📦 Download One-Click Flash Kit (Soyo-X99E-D3-flash-kit.zip)](https://github.com/snow930/SnowMod-X99BIOS/releases/download/Soyo-X99E-D3/Soyo-X99E-D3-flash-kit.zip) ｜ [中文说明](README.md)
@@ -12,7 +16,7 @@ Deeply customized from the SOYO SY-X99E-D3 stock 16 MB firmware [`bak/x9p31003-s
 - 🌐 **Enthusiast-Focused Chinese–English Reference & Annotation Menus**: Concise professional Chinese in the left pane, `[Original English Name]` pinned at the top of the right-hand help pane, and `[本固件]` practical firmware notes on key items; built-in 907-glyph `SimSun 16px` bitmap font with 0 missing glyphs and 0 terminology blacklist hits across all strings, preserving the stock `SOYO / X99E-D3` model identity and SnowMod branding.
 - 🚀 **Stock Native ReBAR Out of the Box**: Retains the stock native `PciBus` ReBAR engine and enables it by default, taking effect automatically after clearing CMOS—**no need to run `ReBarState.exe`**.
 - 🔓 **Hidden Overclocking Menus Unlocked**: Unlocks hidden restrictions on `超频设置` (`OverClocking Feature`), `页面策略` (`Page Policy`), `内存训练` (`Memory Training`), `XE 倍频限制` (`XE Ratio Limit`), `SOCKET RAPL Config`, and `CPU C State` (stock already exposes memory timings and voltage tuning).
-- 🛡️ **Out-of-the-Box Sweet-Spot Tuning + Win10/11 Microcode Safe Bypass**: Disables CSM by default, optimizes C2 state and PCIe L1/ASPM stability, and disables S3 sleep to prevent settings loss on wake; includes `WIN10_11_MCUPDATE_TOGGLE.bat` for one-click safe bypass of Win10/11 system microcode.
+- 🛡️ **Out-of-the-Box Sweet-Spot Tuning + Win10/11 Microcode Safe Bypass**: Disables CSM by default, optimizes C2 state and PCIe L1/ASPM stability, and disables S3 sleep to prevent settings loss on wake; includes `微码开关工具.bat` for one-click safe bypass of Win10/11 system microcode.
 
 ## ⚠️ Must-Read Before Flashing
 
@@ -21,7 +25,7 @@ Deeply customized from the SOYO SY-X99E-D3 stock 16 MB firmware [`bak/x9p31003-s
 > 2. **Choose `[1]` or `[2]` When Flashing?**: The script prompts you to select a version:
 >    - **`[1]` Sweet-Spot Defaults Edition (`X99ED3ZH_8M.bin` / `X99ED3ZH.ROM`, recommended for modern GPUs)**: Disables CSM, enables Above 4G and native ReBAR by default, and applies turbo/C-State/ASPM tuning.
 >    - **`[2]` Stock-Defaults Edition (`X99ED3ZH_DEF_8M.bin` / `X99ED3ZH_DEF.ROM`, legacy GPU compatibility)**: Keeps all modded features and Chinese–English reference-and-annotation menus while restoring default settings to stock (CSM enabled, Above 4G/ReBAR disabled)—**specifically prepared for legacy or non-GOP GPUs that black-screen when CSM is disabled**.
-> 3. **Prefer Flashing Only the 8 MB BIOS Region**: After extracting, place the folder in a **short ASCII-only path** (e.g., `C:\X99ED3\`), and preferentially right-click **`FLASH_WINDOWS_X99ED3_BIOS_ONLY.bat`** → Run as administrator to flash only the 8 MB BIOS region—leaving stock IFD and ME untouched, with lowest risk, byte verification, and read-back comparison.
+> 3. **Prefer Flashing Only the 8 MB BIOS Region**: After extracting, place the folder in a **short ASCII-only path** (e.g., `C:\X99ED3\`), and preferentially right-click **`一键刷写BIOS.bat`** → Run as administrator to flash only the 8 MB BIOS region—leaving stock IFD and ME untouched, with lowest risk, byte verification, and read-back comparison.
 > 4. **Prevent Garbled Chinese BIOS Text**: When using the `_DEF` Stock-Defaults edition or with CSM enabled, **never enable `Above 4G Decoding` while `Video = Legacy`** (this causes Legacy VBE initialization to fail and fall back to 80×25 plain text mode, resulting in full-screen garbled characters). For modern UEFI GOP GPUs, flash the Sweet-Spot edition and clear CMOS, or change BIOS settings strictly in this order: **set `CSM → Video` to `UEFI` → save & reboot → disable `CSM` → enable `Above 4G` / `ReBAR`**. Legacy/non-GOP GPUs should keep Above 4G disabled under `_DEF`. If garbled text already occurred, power off and clear CMOS to recover.
 
 ## 🚀 Three-Step Flash & Quick Start
@@ -29,8 +33,8 @@ Deeply customized from the SOYO SY-X99E-D3 stock 16 MB firmware [`bak/x9p31003-s
 ### Step 1: One-Click BIOS Flash
 
 1. Extract the kit to a **short ASCII-only path** (e.g., `C:\X99ED3\`, avoiding non-ASCII paths that cause FPT errors).
-2. Right-click **`FLASH_WINDOWS_X99ED3_BIOS_ONLY.bat`** → **Run as administrator**.
-3. Choose **`1`** (Sweet-Spot edition, recommended for modern GPUs) or **`2`** (Stock-Defaults edition, prevents black screen on legacy GPUs) according to your GPU, confirm the motherboard model and enter **`Y`**; the script first backs up the current 8 MB BIOS region to `BACKUP_BIOS_PRE_X99ED3.BIN`, then flashes the firmware (press **`Y`** when FPT asks to continue) and automatically verifies read-back. (For a full 16 MB flash, use `FLASH_WINDOWS_X99ED3_FULL.bat`; for a DOS boot drive, use `X_X99ED3.bat`.)
+2. Run `一键刷写BIOS.bat` as administrator. Check the board, PCB revision and boot mode.
+> Full writes are disabled by default. Reserve full ROMs for programmer recovery after checking the board.
 4. Reboot as prompted once verification passes.
 
 ### Step 2: Clear CMOS & Beginner Undervolting Guide
@@ -56,7 +60,7 @@ Deeply customized from the SOYO SY-X99E-D3 stock 16 MB firmware [`bak/x9p31003-s
 
 ### Step 3: Optional Win10/11 Microcode Safe Bypass
 
-1. Check **CPU-Z / HWiNFO** first to see if all-core turbo is already active: **if it is already active, do NOT run this toggle** (enabling the bypass can add ~`11–12 ns` RAM latency). Only if turbo fails to activate, right-click [`WIN10_11_MCUPDATE_TOGGLE.bat`](WIN10_11_MCUPDATE_TOGGLE.bat) → **Run as administrator**, press **`Y`**, and reboot (run again and press **`R`** anytime to restore losslessly; **NEVER delete `System32\mcupdate_GenuineIntel.dll` manually**, or Win10/11 will enter an automatic repair BSOD loop). E5 v4 or Linux / ESXi users can skip this step.
+1. Check **CPU-Z / HWiNFO** first to see if all-core turbo is already active: **if it is already active, do NOT run this toggle** (enabling the bypass can add ~`11–12 ns` RAM latency). Only if turbo fails to activate, right-click [`微码开关工具.bat`](微码开关工具.bat) → **Run as administrator**, press **`Y`**, and reboot (run again and press **`R`** anytime to restore losslessly; **NEVER delete `System32\mcupdate_GenuineIntel.dll` manually**, or Win10/11 will enter an automatic repair BSOD loop). E5 v4 or Linux / ESXi users can skip this step.
 2. This build uses the stock native `PciBus` ReBAR engine—**no need to run `ReBarState.exe`**.
 3. **Reboot**, then open HWiNFO / CPU-Z / GPU-Z to confirm all-core turbo, 3-rail undervolting, and ReBAR are all active.
 
@@ -70,10 +74,10 @@ Deeply customized from the SOYO SY-X99E-D3 stock 16 MB firmware [`bak/x9p31003-s
 
 **Q: How do I roll back to my pre-flash backup or the stock factory image?**
 1. **Method 1 (Most recommended, restore pre-flash backup)**: In an ASCII-only directory, run in an Administrator terminal (restoring the 8 MB backup automatically created by the flash script):
-   `fptw64.exe -f BACKUP_BIOS_PRE_X99ED3.BIN -bios`
+Use R in 一键刷写BIOS.bat to restore a verified local BIOS backup.
 2. **Method 2 (Flash back stock 16 MB base image)**: Copy [`bak/x9p31003-soyo.bin`](bak/x9p31003-soyo.bin) to the current ASCII-only directory and run in an Administrator terminal:
    `fptw64.exe -f x9p31003-soyo.bin`
-3. **Restore stock Win10/11 microcode**: Run **`WIN10_11_MCUPDATE_TOGGLE.bat`** and press **`R`** for a one-click lossless restore.
+3. **Restore stock Win10/11 microcode**: Run **`微码开关工具.bat`** and press **`R`** for a one-click lossless restore.
 
 ## 🔧 Technical Details, File Manifest & Checksums (Advanced Reference)
 
@@ -116,10 +120,10 @@ Soyo-X99E-D3/
 ├─ X99ED3ZH_DEF_8M.bin                   # Stock-defaults 8MB BIOS region (legacy GPU compatibility)
 ├─ X99ED3ZH.ROM                          # 16MB full image (stock IFD/ME + modded BIOS region)
 ├─ X99ED3ZH_DEF.ROM                      # Stock-defaults 16MB full image (legacy GPU compatibility)
-├─ FLASH_WINDOWS_X99ED3_BIOS_ONLY.bat    # Windows preferred: elevation + backup + 8MB BIOS-only flash + read-back verify
-├─ FLASH_WINDOWS_X99ED3_FULL.bat         # Windows fallback: elevation + backup + full 16MB flash
-├─ X_X99ED3.bat / X_X99ED3_NOBACKUP.bat  # DOS: full 16MB flash scripts
-├─ WIN10_11_MCUPDATE_TOGGLE.bat             # Windows 10/11 Microsoft-signed microcode bypass script
+├─ 一键刷写BIOS.bat     # SnowMod v6.5
+├─ board.json     # Board policy, images and SHA256
+├─ X_DOS.bat / X_DOS_NOBACKUP.bat  # DOS: full 16MB flash scripts
+├─ 微码开关工具.bat             # Windows 10/11 Microsoft-signed microcode bypass script
 ├─ fpt.exe / fptw64.exe / fparts.txt / idrvdll32e.DLL / pmxdll32e.DLL
 ├─ README.md                             # Chinese documentation
 └─ bak/

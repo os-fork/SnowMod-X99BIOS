@@ -13,7 +13,21 @@ permissions:
   contents: write
 
 jobs:
+  simulate:
+    runs-on: windows-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - name: Simulate Windows kit without hardware
+        shell: pwsh
+        run: |
+          python tools/test_new_board.py
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          powershell.exe -NoProfile -ExecutionPolicy Bypass -File tools/test_flash.ps1
+
   upload-flash-kits:
+    needs: simulate
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
@@ -27,6 +41,7 @@ jobs:
           set -euo pipefail
 
           shopt -s nullglob
+          python3 tools/flash_kit.py --check
 
           package_and_upload() {
             local tag="$1"
@@ -41,23 +56,30 @@ jobs:
             rm -rf "$stage"
             mkdir -p "$stage"
 
-            find "$dir" -maxdepth 1 -type f -exec cp {} "$stage/" \;
-            cp tools/SNOWMOD_DIAG.bat "$stage/SNOWMOD_DIAG.bat"
-            cp tools/SNOWMOD_OC_CHECK.bat "$stage/SNOWMOD_OC_CHECK.bat"
+            python3 tools/flash_kit.py --check --board "$dir" --stage "$stage"
 
             python3 - "$stage" << 'PY'
           import pathlib, sys
           stage = pathlib.Path(sys.argv[1])
-          for p in list(stage.glob("*.bat")) + list(stage.glob("fparts.txt")):
+          for p in list(stage.glob("*.bat")):
               data = p.read_bytes().replace(b"\r\n", b"\n").replace(b"\n", b"\r\n")
               p.write_bytes(data)
           PY
 
-            (cd "$stage" && zip -9 "/tmp/${zip_name}" *)
+            python3 - "$stage" "/tmp/${zip_name}" << 'PY'
+          import pathlib, sys, zipfile
+          stage = pathlib.Path(sys.argv[1])
+          zip_path = pathlib.Path(sys.argv[2])
+          with zipfile.ZipFile(zip_path, "w", compression=zipfile.ZIP_DEFLATED, compresslevel=9) as zf:
+              for p in sorted(stage.rglob("*")):
+                  if p.is_file():
+                      arcname = p.relative_to(stage).as_posix()
+                      zf.write(p, arcname)
+          PY
             if ! gh release view "$tag" >/dev/null 2>&1; then
               gh release create "$tag" --title "$tag (SnowMod-X99BIOS v5.5)" --notes-file "$dir/README.md" --target "${GITHUB_SHA}"
             fi
-            gh release upload "$tag" "/tmp/${zip_name}" "$dir"/*.ROM "$dir"/*_8M.bin "$dir"/diag/*.ROM "$dir"/diag/*_8M.bin --clobber
+            gh release upload "$tag" "/tmp/${zip_name}" "$stage"/*.ROM "$stage"/*_8M.bin --clobber
           }
 
           package_and_upload "X99-TF-V3.0" "Huananzhi-X99-TF-V3.0" "X99-TF-V3.0-flash-kit.zip"

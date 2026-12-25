@@ -1,5 +1,9 @@
 # 华南金牌 X99-T8 GAMING V6.0（定制版 BIOS）
 
+> `兼容性体检.bat` 只读检测硬件，不运行 FPT。检查内容后按 C 复制。反馈时仅分享兼容性 JSON，切勿公开原始日志或备份。
+
+> **Windows 套件 v6.5**　运行 `一键刷写BIOS.bat`，以 `board.json` 和实际文件名为准，菜单编号随文件变化。`B` 仅备份，`R` 恢复本机备份，`I` 查看信息。请保存 `backups/` 和 `logs/`。`A → B` 单独备份整片，`A → E` 从已登记 ROM 提取并仅写 BIOS 区。
+
 > **适用主板**：HUANANZHI X99-T8 GAMING V6.0（8 条 DDR3 插槽，Intel C612，16 MB SPI Flash）  
 > **验证状态**：✅ 社区已实测（B 站玩家 [z栎樗z](https://www.bilibili.com/video/BV1mQCqz5ExC) 使用套件实机刷入成功，除主板故障灯/数码管不亮外其余功能全部正常）  
 > **快速入口**：[📦 下载 Release 刷写套件 (X99-T8-V60-flash-kit.zip)](https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-T8-V6.0/X99-T8-V60-flash-kit.zip)
@@ -14,7 +18,7 @@
 - **三路独立负压调节 + 隐藏菜单解锁**：内置 `A134C001` v5.5 引擎（搭配 `PpmInitialize` 3 点安全补丁），支持核心（IA）、环形总线（CLR）与非核心/系统代理（SA）独立负压调节（`-5 ~ -110 mV`，`5 mV` 步进，默认 `0 mV` 起步），并解锁 Xeon E5 被隐藏的`超频功能总开关`、`页面策略/内存训练`与`XE 倍频限制`菜单。
 - **V6.0 官方原生 Resizable BAR（免工具）**：启用官方 V6.0 `PciBus` 原生 ReBAR 引擎，默认开启 `Above 4G` 与 `Re-Size BAR 显存智取`、关闭 CSM，清 CMOS 后开箱生效，**无需运行 `ReBarState.exe`**。
 - **专为玩家重构的中英对照与批注菜单**：左栏精简专业中文，右栏首行置顶 `[Original English Name]` 英文原名对照，关键项补充 `[本固件]` 实效批注；完整覆盖含 V6.0 新版快捷键提示（`F3 / F4 / <K> / <M>`）在内的菜单与帮助；内置 `SimSun 16px` 字库，全固件 0 缺字。
-- **完整保留 V6.0 原厂新特性 + Win10/11 旁路脚本**：保留 TPM 1.2/2.0/TCM、SmartFan IV 温控、S5 RTC 定时开机与 NVMe 信息页，并附带微软签名级 Win10/11 微码安全旁路脚本 `WIN10_11_MCUPDATE_TOGGLE.bat`。
+- **完整保留 V6.0 原厂新特性 + Win10/11 旁路脚本**：保留 TPM 1.2/2.0/TCM、SmartFan IV 温控、S5 RTC 定时开机与 NVMe 信息页，并附带微软签名级 Win10/11 微码安全旁路脚本 `微码开关工具.bat`。
 
 ---
 
@@ -25,7 +29,7 @@
 > 2. **刷写时请在 `[1]` 甜点默认版 与 `[2]` 原版默认版（`_DEF`）之间选对版本**：
 >    - **`[1]` 甜点默认版**（`T8ZH_V60_8M.bin` / `T8ZH_V60.ROM`，绝大多数用户首选）：默认开启鸡血总开关、C0/C1 封装限制（关 C3/C6）、纯 UEFI（关 CSM）与原生 ReBAR，适合近十年支持 UEFI GOP 的主流显卡。
 >    - **`[2]` 原版默认版**（`T8ZH_V60_DEF_8M.bin` / `T8ZH_V60_DEF.ROM`，老显卡/无 GOP 亮机卡专用）：完整保留全部魔改功能，但恢复原厂默认设置（**默认开启 CSM、关闭 Above 4G/ReBAR**），避免老显卡刷完黑屏。
-> 3. **强烈建议优先仅刷 8MB BIOS 区**：请优先使用 [`FLASH_WINDOWS_T8_BIOS_ONLY.bat`](FLASH_WINDOWS_T8_BIOS_ONLY.bat)（仅刷后 8MB BIOS 区，不动原厂 IFD/ME，自带备份与校验），比整片刷写更安全也更方便回退；如确需写入完整 16MB 镜像再使用 [`FLASH_WINDOWS_T8_FULL.bat`](FLASH_WINDOWS_T8_FULL.bat)。
+> Windows 默认关闭整片写入。完整 ROM 仅供核对板型后使用编程器恢复。
 > 4. **避免中文 BIOS 乱码**：使用 `_DEF` 原版默认版或开启 CSM 时，**切勿在 `视频 (Video) = 传统模式 (Legacy)` 状态下直接开启 `大于 4G 地址解码`（Above 4G Decoding）**（会导致传统 VBE 初始化失败、回退 80×25 纯文本模式而满屏乱码）。现代 UEFI 显卡如需开启 4G/ReBAR，请直接刷甜点版并断电清 CMOS，或在 BIOS 内按顺序操作：**先将 `CSM → 视频` 改为 `UEFI` 保存重启 → 再禁用 `CSM` → 最后开启 `Above 4G` / `ReBAR`**；无 GOP 老卡/矿卡保持 `_DEF` 默认关闭 4G 即可。若已出现乱码，断电清 CMOS 即可恢复。
 
 ---
@@ -34,9 +38,9 @@
 
 ### 第一步：备份并刷入固件
 
-1. **Windows 方式（推荐仅刷 8MB）**：将 `Huananzhi-X99-T8-V6.0` 放到**纯英文短路径**（例如 `D:\T8_V60\`），右键 [`FLASH_WINDOWS_T8_BIOS_ONLY.bat`](FLASH_WINDOWS_T8_BIOS_ONLY.bat) → **以管理员身份运行**，按提示选择 `[1]`（甜点默认版）或 `[2]`（原版默认版），FPT 工具提示确认时按 `Y`。
-   - 脚本会自动备份当前 8MB BIOS 为 `BACKUP_BIOS_PRE_T8V60.BIN` 后刷入 `T8ZH_V60_8M.bin`（或 `_DEF_8M.bin`）。
-   - 如确需整片刷写 16MB，可运行 [`FLASH_WINDOWS_T8_FULL.bat`](FLASH_WINDOWS_T8_FULL.bat)（刷入 `T8ZH_V60.ROM`）；DOS 下可引导至 FreeDOS 运行 `X_T8.bat` 并按 `Y`。
+1. **Windows 方式（推荐仅刷 8MB）**：将 `Huananzhi-X99-T8-V6.0` 放到**纯英文短路径**（例如 `D:\T8_V60\`），右键 [`一键刷写BIOS.bat`](一键刷写BIOS.bat) → **以管理员身份运行**，按提示选择 `[1]`（甜点默认版）或 `[2]`（原版默认版），FPT 工具提示确认时按 `Y`。
+   - 脚本会自动备份当前 8MB BIOS 为 `backups/<run>-bios.bin` 后刷入 `T8ZH_V60_8M.bin`（或 `_DEF_8M.bin`）。
+> Windows 默认关闭整片写入。完整 ROM 仅供核对板型后使用编程器恢复。
 
 ### 第二步：清 CMOS 并按需调节参数
 
@@ -62,7 +66,7 @@
 
 ### 第三步：按需开启 Win10/11 微码安全旁路
 
-1. 先用 **CPU-Z / HWiNFO** 检查全核睿频（鸡血）是否已生效：**已生效则无需运行**（实测开启微码旁路可能导致内存延迟增加约 `11–12 ns`）；仅当鸡血未生效时，再右键以管理员身份运行 [`WIN10_11_MCUPDATE_TOGGLE.bat`](WIN10_11_MCUPDATE_TOGGLE.bat) 按 **`Y`** 启用微软签名微码旁路并重启（随时可再次运行按 **`R`** 无损还原；**切勿手动直接删除 `System32\mcupdate_GenuineIntel.dll`**，否则 Win10/11 会进开机修复蓝屏循环）。若使用 E5 v4 或 Linux / ESXi 宿主机可跳过本步。
+1. 先用 **CPU-Z / HWiNFO** 检查全核睿频（鸡血）是否已生效：**已生效则无需运行**（实测开启微码旁路可能导致内存延迟增加约 `11–12 ns`）；仅当鸡血未生效时，再右键以管理员身份运行 [`微码开关工具.bat`](微码开关工具.bat) 按 **`Y`** 启用微软签名微码旁路并重启（随时可再次运行按 **`R`** 无损还原；**切勿手动直接删除 `System32\mcupdate_GenuineIntel.dll`**，否则 Win10/11 会进开机修复蓝屏循环）。若使用 E5 v4 或 Linux / ESXi 宿主机可跳过本步。
 2. 本版采用官方 V6.0 原生 ReBAR，**无需运行 `ReBarState.exe`**。重启电脑后，用 HWiNFO / CPU-Z / GPU-Z 确认全核睿频、独立负压与 Resizable BAR 均已生效即可。
 
 ---
@@ -82,13 +86,13 @@ A：请依次检查：
 A：
 - **回退到刷机前的 BIOS**：以管理员身份在套件目录打开终端，执行以下命令刷回刷机前自动生成的 8MB 备份：
   ```bat
-  fptw64.exe -f BACKUP_BIOS_PRE_T8V60.BIN -bios
+使用 一键刷写BIOS.bat 的 R 恢复已校验的本机 BIOS 备份。
   ```
 - **回退到官方原厂底包**：将本目录下的官方原厂 16MB 镜像 [`bak/T8V60.bin`](bak/T8V60.bin) 复制到当前目录并执行：
   ```bat
   fptw64.exe -f T8V60.bin
   ```
-- **还原 Windows 原版微码**：运行 [`WIN10_11_MCUPDATE_TOGGLE.bat`](WIN10_11_MCUPDATE_TOGGLE.bat) 并按 `R` 即可一键无损恢复。
+- **还原 Windows 原版微码**：运行 [`微码开关工具.bat`](微码开关工具.bat) 并按 `R` 即可一键无损恢复。
 
 ---
 
@@ -124,7 +128,7 @@ A：
 7. **解锁隐藏超频与内存菜单（`Platform` IFR）**：
    - 解除 Xeon E5 非 K 处理器下对 **`超频功能总开关`（`OverClocking Feature`，Form `0x03F0`）** 的 `SUPPRESS_IF` 隐藏限制（`OverclockingSupport == 0 → 0xFF`），确保至强处理器在 `Intel 平台设置` 下可直接进入核心/环形总线倍频与调压菜单；
    - 同步解除 **`页面策略 / 内存训练`（`Page Policy / Memory Training`，Form `0x007D`）** 与 **`XE 倍频限制`（`XE Ratio Limit`，Form `0x0381`）** 的隐藏限制。
-8. **Windows 10/11 微软签名级微码安全旁路 (`WIN10_11_MCUPDATE_TOGGLE.bat`)**：
+8. **Windows 10/11 微软签名级微码安全旁路 (`微码开关工具.bat`)**：
    - 原位使用微软原生 WHQL 签名的 `mcupdate_AuthenticAMD.dll` 占位替代 `mcupdate_GenuineIntel.dll`（自动双备份并恢复 `TrustedInstaller` 权限），避免直接删/改名导致的开机修复循环。
 
 </details>
@@ -138,10 +142,10 @@ Huananzhi-X99-T8-V6.0/
 ├─ T8ZH_V60_DEF_8M.bin             # 原版默认版 8MB BIOS 区（保持原厂默认，老显卡兼容）
 ├─ T8ZH_V60.ROM                    # 16MB 完整镜像（官方 T8V60 IFD/ME + 魔改 BIOS 区）
 ├─ T8ZH_V60_DEF.ROM                # 原版默认版 16MB 完整镜像（保持原厂默认，老显卡兼容）
-├─ FLASH_WINDOWS_T8_BIOS_ONLY.bat  # Windows 首选：自动提权 + 备份 + 仅刷 8MB BIOS 区
-├─ FLASH_WINDOWS_T8_FULL.bat       # Windows 备用：自动提权 + 备份 + 16MB 整片刷写
-├─ X_T8.bat / X_T8_NOBACKUP.bat    # DOS：16MB 整片刷写脚本
-├─ WIN10_11_MCUPDATE_TOGGLE.bat       # Windows 10/11 微软签名微码旁路脚本
+├─ 一键刷写BIOS.bat     # SnowMod v6.5
+├─ board.json     # 主板策略、镜像与 SHA256
+├─ X_DOS.bat / X_DOS_NOBACKUP.bat    # DOS：16MB 整片刷写脚本
+├─ 微码开关工具.bat       # Windows 10/11 微软签名微码旁路脚本
 ├─ fpt.exe / fptw64.exe / fparts.txt / idrvdll32e.DLL / pmxdll32e.DLL
 ├─ README.md                       # 本说明文档
 └─ bak/

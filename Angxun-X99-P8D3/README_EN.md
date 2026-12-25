@@ -1,5 +1,9 @@
 # Angxun X99-P8D3 V2.2 (Custom BIOS)
 
+> `兼容性体检.bat` creates a local hardware report without running FPT. Review it and press C to copy. Share only the JSON, never logs or backups.
+
+> **Windows kit v6.5**　Run `一键刷写BIOS.bat`. Match the filename in `board.json` as menu numbers can change. `B` backs up, `R` restores a matching local backup, `I` shows details. Keep `backups/` and `logs/`. Use `A → B` for a full backup or `A → E` to flash only the BIOS region from a registered ROM.
+
 > **Supported Board**: Angxun X99-P8D3 V2.2 (Single-Socket LGA2011-3, 16 MB SPI Flash) ｜ **Verification Status**: ✅ Community-tested (POST only)<br>
 > **Quick Entry**: [📥 Download One-Click Flash Kit](https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-P8D3/X99-P8D3-flash-kit.zip) ｜ [中文说明](README.md)
 
@@ -13,7 +17,7 @@ Deeply customized from Angxun's **X99-P8D3 V2.2** factory 16 MB firmware [`bak/X
 - **E5 v3 All-Core Turbo Unlock + IA/CLR/SA 3-Rail Undervolt + Power-Limit Decoupling**: Built-in `A134C001` v5.5 full-dynamic engine supporting 3-rail `5–110 mV` independent negative offsets on Core (IA), Ring/Cache (CLR), and System Agent (SA), plus PCU CSR sync and `PpmInitialize` decoupling (default fallback `205W/230W`, ceiling `300W/350W`); automatically keeps voltage tuning while skipping multiplier unlock on E5 v4 CPUs.
 - **Factory Native Resizable BAR**: Stock `PciBus` already supports ReBAR natively and has been relocated/adapted; `Above 4G` and `Re-Size BAR Support` are enabled and `CSM` is disabled by default — no need to run `ReBarState.exe` or `ReBarDxe`.
 - **Out-of-the-Box Stability Tuning**: Master OC switch enabled and sweet-spot defaults `Core -30 mV` / `CLR -20 mV` / `SA 0 mV` (`*_DEF` keeps `0 mV`) for mild sweet-spot defaults (`Core -30 mV` / `CLR -20 mV` / `SA 0 mV`, `Tau=56s`, `1.2x/1.4x TDP`; `*_DEF` stays stock `0 mV`); Package C-State limited to `C2` with `C3/C6` disabled to prevent low-load droop freezes; hidden OC menus unlocked (memory timings already open in stock). Includes a Stock-Defaults edition image for legacy GPUs without GOP.
-- **Win10/11 Microcode Safe Bypass**: Bundled with `WIN10_11_MCUPDATE_TOGGLE.bat`, using a Microsoft WHQL-signed placeholder replacement to avoid Automatic Repair boot loops caused by deleting system files directly.
+- **Win10/11 Microcode Safe Bypass**: Bundled with `微码开关工具.bat`, using a Microsoft WHQL-signed placeholder replacement to avoid Automatic Repair boot loops caused by deleting system files directly.
 
 ---
 
@@ -22,7 +26,7 @@ Deeply customized from Angxun's **X99-P8D3 V2.2** factory 16 MB firmware [`bak/X
 > [!CAUTION]
 > 1. **Verify Motherboard Model & Testing Status**: Confirm your board is **Angxun ANGXUN X99-P8D3 V2.2 (Single-Socket LGA2011-3, 16 MB SPI Flash)** before flashing. All container checks, bitmap checks, and disassembly audits have passed. A QQ group member confirmed POST after flashing an X99-P8D3 but did not specify the PCB revision, image or hardware configuration. All-core turbo, ReBAR and stability remain unverified. Check `XP8D3005` and back up your BIOS before flashing.
 > 2. **Choose `[1]` or `[2]` Based on Your GPU**: The flash script prompts for one of two editions — for mainstream UEFI GOP-capable GPUs + GPT OS drives, select **`[1]` Sweet-Spot Default Edition** (`P8D3ZH_8M.bin`, CSM disabled, native ReBAR enabled out of the box); if you use a legacy GPU, mining card, non-GOP GPU, or are unsure about compatibility, select **`[2]` Stock-Defaults Edition** (`P8D3ZH_DEF_8M.bin`, keeps all modded features while keeping CSM enabled at factory defaults for safe display output).
-> 3. **Prefer Flashing Only the 8 MB BIOS Region**: Preferentially run **`FLASH_WINDOWS_P8D3_BIOS_ONLY.bat`** (automatic hardware pre-check, backs up original BIOS to `BACKUP_BIOS_PRE_P8D3.BIN`, and runs `fc /b` read-back verification after writing), leaving factory IFD/ME and NIC MAC untouched for lower risk.
+> 3. **Prefer Flashing Only the 8 MB BIOS Region**: Preferentially run **`一键刷写BIOS.bat`** (automatic hardware pre-check, backs up original BIOS to `backups/<run>-bios.bin`, and runs `fc /b` read-back verification after writing), leaving factory IFD/ME and NIC MAC untouched for lower risk.
 > 4. **Prevent Garbled Chinese BIOS Text**: When using the `_DEF` Stock-Defaults edition or with CSM enabled, **never enable `Above 4G Decoding` while `Video = Legacy`** (this causes Legacy VBE initialization to fail and fall back to 80×25 plain text mode, resulting in full-screen garbled characters). For modern UEFI GOP GPUs, flash the Sweet-Spot edition and clear CMOS, or change BIOS settings strictly in this order: **set `CSM → Video` to `UEFI` → save & reboot → disable `CSM` → enable `Above 4G` / `ReBAR`**. Legacy/non-GOP GPUs should keep Above 4G disabled under `_DEF`. If garbled text already occurred, power off and clear CMOS to recover.
 
 ---
@@ -32,10 +36,10 @@ Deeply customized from Angxun's **X99-P8D3 V2.2** factory 16 MB firmware [`bak/X
 ### Step 1: One-Click Flash (Windows)
 
 1. Place the extracted `Angxun-X99-P8D3` folder in a **short ASCII-only path** (e.g., `D:\P8D3\`).
-2. Right-click **`FLASH_WINDOWS_P8D3_BIOS_ONLY.bat`** → **Run as administrator** (the script automatically backs up `BACKUP_BIOS_PRE_P8D3.BIN`).
-3. Enter **`1`** (Sweet-Spot edition `P8D3ZH_8M.bin`) or **`2`** (Stock-Defaults edition `P8D3ZH_DEF_8M.bin`) when prompted, press **`Y`** when FPT asks for confirmation, and wait for flashing and `fc /b` read-back verification to complete.
+2. Run `一键刷写BIOS.bat` as administrator. Check the board, PCB revision and boot mode.
+3. Select by filename, confirm the exact board ID and enter `Y`. The tool backs up to `backups/` and verifies readback.
 
-> **Alternative Methods**: To flash the full 16 MB image, run **`FLASH_WINDOWS_P8D3_FULL.bat`** to flash `P8D3ZH.ROM`; in DOS, copy the files to the root of a FreeDOS USB drive, run **`X_P8D3.bat`**, and press `Y`.
+> Full writes are disabled by default. Reserve full ROMs for programmer recovery after checking the board.
 
 ### Step 2: Clear CMOS & Tune Undervolt as Needed
 
@@ -63,7 +67,7 @@ Deeply customized from Angxun's **X99-P8D3 V2.2** factory 16 MB firmware [`bak/X
 
 > If you are using an **E5 v4 processor**, you do not need the microcode bypass script and can skip directly to verifying in Windows.
 
-1. Check **CPU-Z / HWiNFO** first to see if all-core turbo is already active: **if it is already active, do NOT run this toggle** (enabling the bypass can add ~`11–12 ns` RAM latency). Only if turbo fails to activate, right-click [`WIN10_11_MCUPDATE_TOGGLE.bat`](WIN10_11_MCUPDATE_TOGGLE.bat) → **Run as administrator**, press **`Y`**, and reboot (run again and press **`R`** anytime to restore losslessly; **NEVER delete `System32\mcupdate_GenuineIntel.dll` manually**, or Win10/11 will enter an automatic repair BSOD loop). E5 v4 or Linux / ESXi users can skip this step.
+1. Check **CPU-Z / HWiNFO** first to see if all-core turbo is already active: **if it is already active, do NOT run this toggle** (enabling the bypass can add ~`11–12 ns` RAM latency). Only if turbo fails to activate, right-click [`微码开关工具.bat`](微码开关工具.bat) → **Run as administrator**, press **`Y`**, and reboot (run again and press **`R`** anytime to restore losslessly; **NEVER delete `System32\mcupdate_GenuineIntel.dll` manually**, or Win10/11 will enter an automatic repair BSOD loop). E5 v4 or Linux / ESXi users can skip this step.
 2. Reboot and open **HWiNFO / CPU-Z / GPU-Z** to verify all-core turbo, 3-rail negative offsets, and Resizable BAR are active (no need to run `ReBarState.exe`).
 
 ---
@@ -78,9 +82,9 @@ Deeply customized from Angxun's **X99-P8D3 V2.2** factory 16 MB firmware [`bak/X
   - Confirm your GPU and driver support ReBAR (e.g., RTX 30/40, RX 6000/7000, Intel Arc, etc.) and that Windows boots in pure UEFI mode (`CSM` disabled, GPT OS drive).
   - Verify `大于 4G 地址解码` (`Above 4G Decoding`) and `Resizable BAR 支持` (`Re-Size BAR Support`) are both `启用` (`Enabled`) in BIOS. This build uses native ReBAR — do not run `ReBarState.exe`.
 - **Q: How do I roll back to my pre-flash backup or the official factory BIOS?**
-  - **Restore pre-flash backup (recommended)**: Open an Administrator Command Prompt in the kit directory and flash the auto-generated backup: `fptw64.exe -f BACKUP_BIOS_PRE_P8D3.BIN -bios`.
+Use R in 一键刷写BIOS.bat to restore a verified local BIOS backup.
   - **Restore official factory BIOS**: Copy [`bak/XP8D3005.bin`](bak/XP8D3005.bin) to the kit root directory and run `fptw64.exe -f XP8D3005.bin`.
-  - **Restore stock Win10/11 Intel microcode**: Run **`WIN10_11_MCUPDATE_TOGGLE.bat`** again and press **`R`** for one-click lossless restoration.
+  - **Restore stock Win10/11 Intel microcode**: Run **`微码开关工具.bat`** again and press **`R`** for one-click lossless restoration.
 
 ---
 
@@ -124,10 +128,10 @@ Angxun-X99-P8D3/
 ├─ P8D3ZH_DEF_8M.bin                    # Stock-defaults 8MB BIOS region (stock defaults, legacy GPU compatible)
 ├─ P8D3ZH.ROM                           # 16MB full image (factory IFD/ME + modded BIOS region)
 ├─ P8D3ZH_DEF.ROM                       # Stock-defaults 16MB full image (stock defaults, legacy GPU compatible)
-├─ FLASH_WINDOWS_P8D3_BIOS_ONLY.bat     # Windows preferred: elevate + backup + 8MB BIOS-only flash + verify
-├─ FLASH_WINDOWS_P8D3_FULL.bat          # Windows fallback: elevate + backup + full 16MB flash
-├─ X_P8D3.bat / X_P8D3_NOBACKUP.bat     # DOS: full 16MB flash scripts
-├─ WIN10_11_MCUPDATE_TOGGLE.bat            # Windows 10/11 Microsoft-signed microcode bypass script
+├─ 一键刷写BIOS.bat     # SnowMod v6.5
+├─ board.json     # Board policy, images and SHA256
+├─ X_DOS.bat / X_DOS_NOBACKUP.bat     # DOS: full 16MB flash scripts
+├─ 微码开关工具.bat            # Windows 10/11 Microsoft-signed microcode bypass script
 ├─ fpt.exe / fptw64.exe / fparts.txt / idrvdll32e.DLL / pmxdll32e.DLL
 ├─ README.md                            # Chinese documentation
 └─ bak/

@@ -1,5 +1,9 @@
 # 科脑 Koenao ZX-DU99D4 双路大板 V1.41（SnowMod-X99BIOS v5.5 定制版 BIOS）
 
+> `兼容性体检.bat` 只读检测硬件，不运行 FPT。检查内容后按 C 复制。反馈时仅分享兼容性 JSON，切勿公开原始日志或备份。
+
+> **Windows 套件 v6.5**　运行 `一键刷写BIOS.bat`，以 `board.json` 和实际文件名为准，菜单编号随文件变化。`B` 仅备份，`R` 恢复本机备份，`I` 查看信息。请保存 `backups/` 和 `logs/`。`A → B` 单独备份整片，`A → E` 从已登记 ROM 提取并仅写 BIOS 区。
+
 > **适用主板**：科脑 Koenao ZX-DU99D4 双路大板 V1.41（双路 LGA2011-3，**DDR4**，正统 Intel C612 服务器南桥 `SPS 3.1.3.38`，`PCHSTRP0=0x4120D783`，`$FID = DU994400`，BIOS 日期 `2024-09-11`，16 MB SPI Flash）｜ **验证状态**：⚠️ **未实机测试（Untested on real hardware）** —— 首次刷写前请务必做好整片 16 MB SPI 备份
 > **快速入口**：[📥 下载一键刷写套件](https://github.com/snow930/SnowMod-X99BIOS/releases/download/Koenao-ZX-DU99D4-V1.41/Koenao-ZX-DU99D4-V1.41-flash-kit.zip) ｜ [English](README_EN.md)
 
@@ -23,7 +27,7 @@
 > 2. **刷写前先选对版本**：
 >    * **`[1]` 甜点默认版**（`DU99D4ZH_8M.bin`）：现代 UEFI/GOP 显卡 + GPT 系统首选，默认关闭 CSM、开启 Above 4G 与原生 ReBAR、默认 `-30/-20/0 mV` 与 `PL1 Tau = 56s`。
 >    * **`[2]` 原版默认版**（`DU99D4ZH_DEF_8M.bin`）：老显卡/矿卡/无 GOP 显卡或保守起见首选，保留全部魔改功能与汉化，默认保持原厂 CSM 开启、`0 mV`、`Tau = 1s`。
-> 3. **优先只刷 8 MB BIOS 区**：解压到纯英文短路径（如 `C:\DU99D4\`），以管理员身份运行 **`FLASH_WINDOWS_DU99D4_BIOS_ONLY.bat`**，不动前 8 MB IFD/SPS。
+> 3. **优先只刷 8 MB BIOS 区**：解压到纯英文短路径（如 `C:\DU99D4\`），以管理员身份运行 **`一键刷写BIOS.bat`**，不动前 8 MB IFD/SPS。
 > 4. **避免中文 BIOS 乱码**：使用 `_DEF` 或开启 CSM 时，切勿在 `视频 (Video) = Legacy` 状态下直接开启 `Above 4G Decoding` / `Re-Size BAR Support`；需按顺序操作：**视频改 UEFI 保存重启 → 禁用 CSM → 再开启 4G/ReBAR**。若已乱码，断电清 CMOS 即可恢复。
 
 > [!CAUTION]
@@ -33,9 +37,9 @@
 
 ## 🚀 三步刷写与校验值
 
-1. **刷入**：解压到纯英文短路径，右键以管理员身份运行 `FLASH_WINDOWS_DU99D4_BIOS_ONLY.bat`（16 MB 完整刷写用 `FLASH_WINDOWS_DU99D4_FULL.bat`，DOS 用 `X_DU99D4.bat` / `X_DU99D4_NOBACKUP.bat`）。
+> Windows 默认关闭整片写入。完整 ROM 仅供核对板型后使用编程器恢复。
 2. **清 CMOS & 调压**：刷完断电清 CMOS（或进 BIOS 按 `F3` 再按 `F4`）。双路只需配置一次，`Du99MpAll` 自动同步两颗 CPU；`Offset Prefix` 保持 `[-]`。
-3. **Win10/11 微码开关（按需）**：仅当 E5 v3 鸡血未生效时，以管理员运行 `WIN10_11_MCUPDATE_TOGGLE.bat` 按 `Y`（按 `R` 还原）。
+3. 按文件名选择固件，核对完整型号后输入 `Y`。脚本先备份到 `backups/`，写入后回读校验。
 
 ### 文件与哈希清单
 

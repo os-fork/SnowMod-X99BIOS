@@ -1,5 +1,9 @@
 # 华南金牌 HUANANZHI X99-8M-T V1.3（`X98MT005` 定制版 BIOS）
 
+> `兼容性体检.bat` 只读检测硬件，不运行 FPT。检查内容后按 C 复制。反馈时仅分享兼容性 JSON，切勿公开原始日志或备份。
+
+> **Windows 套件 v6.5**　运行 `一键刷写BIOS.bat`，以 `board.json` 和实际文件名为准，菜单编号随文件变化。`B` 仅备份，`R` 恢复本机备份，`I` 查看信息。请保存 `backups/` 和 `logs/`。`A → B` 单独备份整片，`A → E` 从已登记 ROM 提取并仅写 BIOS 区。
+
 > **适用主板**：华南金牌 HUANANZHI `X99-8M-T V1.3`（`$FID = X98MT005`，`12/01/2022` 原厂底包，ME `9.1.30.1008` / `PCHSTRP0 = 0x0020D7A2` / DDR3 / `NCT5532D` + `ALC897`，16 MB SPI Flash）
 > **验证状态**：✅ 社区已实测（GitHub 玩家 [qianyexiuci](https://github.com/snow930/SnowMod-X99BIOS/discussions/65) 实测打卡：E5 2666 V3 + 威刚 DDR3 2133MHz 8G×2（运行 1866MHz）+ AMD RX570 4G，Win10 22H2 UEFI，甜点默认版点亮，全核睿频，GPU-Z Resizable BAR 已启用）  
 > **快速入口**：[📦 下载一键刷写套件 (Huananzhi-X99-8M-T-V1.3-flash-kit.zip)](https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-8M-T-V1.3/Huananzhi-X99-8M-T-V1.3-flash-kit.zip) · [📄 原厂底包备份](bak/8MTV13.bin) ｜ [English](README_EN.md)
@@ -32,8 +36,8 @@
 ## 🚀 三步刷写与上手
 
 ### 第一步：一键刷入 BIOS
-- **Windows 推荐（仅刷 8 MB BIOS 区）**：解压到纯英文短路径（如 `C:\8MT\`），右键 **`FLASH_WINDOWS_8MT_BIOS_ONLY.bat`** → **以管理员身份运行**，按提示选择 `1` 或 `2` 并确认 `Y`。
-- **整片 16 MB / DOS 刷写**：Windows 整片刷写可用 `FLASH_WINDOWS_8MT_FULL.bat`；DOS 启动盘可用 `X_8MT.bat`（或已备份时用 `X_8MT_NOBACKUP.bat`）。**如刷后卡码/黑屏，禁止运行 Windows 刷写工具，请用编程器夹子整片写入 16 MB `8MTZH.ROM`（老卡用 `8MTZH_DEF.ROM`），严禁把 `_8M.bin` 夹写进 16 MB 芯片。**
+- **Windows 推荐（仅刷 8 MB BIOS 区）**：解压到纯英文短路径（如 `C:\8MT\`），右键 **`一键刷写BIOS.bat`** → **以管理员身份运行**，按提示选择 `1` 或 `2` 并确认 `Y`。
+> Windows 默认关闭整片写入。完整 ROM 仅供核对板型后使用编程器恢复。
 
 ### 第二步：清 CMOS 与新手调压推荐
 1. 刷完重启请**断电清 CMOS**（或进 BIOS 按 **`F3`** 加载优化默认 + **`F4`** 保存重启）。
@@ -54,7 +58,7 @@
 > **⚡ v5.5 供电与散热安全警告（必读）**：`v5.5` **甜点版**默认已开启 `PL1 Ovrd = 启用`、`PL1 / PL2 = Auto`（按 CPU 出厂熔丝 TDP **`1.2x / 1.4x`** 运行）、`长期功耗时间窗口 (PL1 Tau) = 56s`、`Core -30 mV` / `CLR -20 mV` / `SA 0 mV` 与 `C0/C1`；**`_DEF` 伴随版保持原厂保守默认**（`0 mV`、`1.0x / 1.2x TDP`、`Tau = 1s`）。**供电散热较弱、无风道直吹或 MOS 管已老化的 X99 主板，建议将 `PL1 Tau` 调回 `1s` / 关闭 `PL1 Ovrd`（或改刷 `_DEF` 版），严禁盲目拉高瓦数或关闭 SVID 通信长时间烤机，以免烧毁供电！**
 
 ### 第三步：按需开启 Win10/11 微码安全旁路
-- 先用 **CPU-Z / HWiNFO** 检查全核睿频（鸡血）是否已生效：**已生效则无需运行**（实测开启微码旁路可能导致内存延迟增加约 `11–12 ns`）；仅当鸡血未生效时，再右键以管理员身份运行 [`WIN10_11_MCUPDATE_TOGGLE.bat`](WIN10_11_MCUPDATE_TOGGLE.bat) 按 **`Y`** 启用微软签名微码旁路并重启（随时可再次运行按 **`R`** 无损还原；**切勿手动直接删除 `System32\mcupdate_GenuineIntel.dll`**，否则 Win10/11 会进开机修复蓝屏循环）。若使用 E5 v4 或 Linux / ESXi 宿主机可跳过本步。
+- 先用 **CPU-Z / HWiNFO** 检查全核睿频（鸡血）是否已生效：**已生效则无需运行**（实测开启微码旁路可能导致内存延迟增加约 `11–12 ns`）；仅当鸡血未生效时，再右键以管理员身份运行 [`微码开关工具.bat`](微码开关工具.bat) 按 **`Y`** 启用微软签名微码旁路并重启（随时可再次运行按 **`R`** 无损还原；**切勿手动直接删除 `System32\mcupdate_GenuineIntel.dll`**，否则 Win10/11 会进开机修复蓝屏循环）。若使用 E5 v4 或 Linux / ESXi 宿主机可跳过本步。
 
 ---
 
@@ -86,10 +90,10 @@ Huananzhi-X99-8M-T-V1.3/
 ├─ 8MTZH_DEF_8M.bin                  # 原版默认版 8MB 纯 BIOS 区（老显卡/矿卡兼容）
 ├─ 8MTZH.ROM                         # 甜点版 16MB 完整镜像
 ├─ 8MTZH_DEF.ROM                     # 原版默认版 16MB 完整镜像
-├─ FLASH_WINDOWS_8MT_BIOS_ONLY.bat   # Windows 首选：提权 + 备份 + 8MB 校验 + -bios 刷写 + 回读校验
-├─ FLASH_WINDOWS_8MT_FULL.bat        # Windows 备用：16MB 整片刷写
-├─ X_8MT.bat / X_8MT_NOBACKUP.bat  # DOS 刷写脚本
-├─ WIN10_11_MCUPDATE_TOGGLE.bat           # Win10/11 微码旁路开关
+├─ 一键刷写BIOS.bat     # SnowMod v6.5
+├─ board.json     # 主板策略、镜像与 SHA256
+├─ X_DOS.bat / X_DOS_NOBACKUP.bat  # DOS 刷写脚本
+├─ 微码开关工具.bat           # Win10/11 微码旁路开关
 ├─ fpt.exe / fptw64.exe / fparts.txt / idrvdll32e.DLL / pmxdll32e.DLL
 ├─ README.md / README_EN.md
 └─ bak/

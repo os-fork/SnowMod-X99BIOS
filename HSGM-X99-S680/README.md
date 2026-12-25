@@ -1,5 +1,9 @@
 # HSGM X99-S680（定制版 BIOS）
 
+> `兼容性体检.bat` 只读检测硬件，不运行 FPT。检查内容后按 C 复制。反馈时仅分享兼容性 JSON，切勿公开原始日志或备份。
+
+> **Windows 套件 v6.5**　运行 `一键刷写BIOS.bat`，以 `board.json` 和实际文件名为准，菜单编号随文件变化。`B` 仅备份，`R` 恢复本机备份，`I` 查看信息。请保存 `backups/` 和 `logs/`。`A → B` 单独备份整片，`A → E` 从已登记 ROM 提取并仅写 BIOS 区。
+
 > **适用主板**：HSGM X99-S680（单路 LGA2011-3 DDR3，非 C612 8 系桌面拆机桥 `ME 9.1.37.1002`，16MB SPI 芯片，`$FID = FLX99011`，`2022-05-07`，`NCT5532D`）｜**验证状态**：⚠️ 暂未实机测试（欢迎刷入实测打卡反馈！）  
 > **快速入口**：[📦 下载一键刷写套件](https://github.com/snow930/SnowMod-X99BIOS/releases/download/HSS680/HSGM-X99-S680-flash-kit.zip) ｜ [English Version](README_EN.md)
 
@@ -13,7 +17,7 @@
 * **E5 v3 全核鸡血 + IA/CLR/SA 独立降压 + S3 休眠恢复 (`SnowMod v5.5`)**：免外挂 EFI 驱动，内置 `A134C001` v5.5 引擎（诊断变量 `Sm17CBA134D`，针对本板 `IntelSetup` 总长 `0x17CB` 适配）以及 32 位 XIP `A134S3Pei` S3 唤醒恢复驱动，直接在 BIOS 中调节核心（IA）、缓存（CLR）、非核心/系统代理（SA）负压（`5–110 mV`）与功耗墙/倍频，甜点版默认 `Core -30 mV` / `CLR -20 mV` / `SA 0 mV`、`PL1 Tau = 56s`、`1.2x/1.4x TDP`（`_DEF` 保持 `0 mV` 原厂默认）；插 E5 v4 也可直插使用。
 * **移植原生 ReBAR 开箱即用（免工具）**：移植 `Huananzhi-X99-TF-V3.0` 的原生 ReBAR `PciBus` 引擎（重定位 `Setup=0x72`，绑定至 `Above 4G Decoding @ Setup[0x3A]`），甜点版默认开启 `大于 4G 地址解码` 与 `Resizable BAR 支持` 并关闭 `CSM`，清 CMOS 后直接生效，**不需要再运行 `ReBarState.exe`**。
 * **隐藏菜单解锁 + NVRAM 清理 + 开箱稳定性优化**：解锁隐藏超频/内存菜单；本板 `0x0081` 内存时序与电压手动调节原厂已原生开放，无需额外插入 15 字节 `EFI_IFR_REF`；甜点版默认开启 `ACPI Sleep State = S3`；实机提取遗留的脏 NVRAM 已清理为单一有效 `StdDefaults`（`FV[0]` 重建，`FV[1]` 清空为 `0xFF`）。
-* **配套 Win10/11 防蓝屏微码开关**：附带微软签名级微码旁路脚本 `WIN10_11_MCUPDATE_TOGGLE.bat`，完美适配 Win10/11。
+* **配套 Win10/11 防蓝屏微码开关**：附带微软签名级微码旁路脚本 `微码开关工具.bat`，完美适配 Win10/11。
 
 ---
 
@@ -24,7 +28,7 @@
 > 2. **刷写前先选对版本（脚本会让你二选一）**：
 >    * 选 **`[1]` 甜点默认版**（`HSS680ZH_8M.bin`）：显卡支持纯 UEFI/GOP 且系统为 GPT 分区，选这个**开箱即开原生 ReBAR**，并默认开启 `ACPI Sleep State = S3`。
 >    * 选 **`[2]` 原版默认版**（`HSS680ZH_DEF_8M.bin`）：**老显卡、矿卡、无 GOP 显卡，或不确定自己显卡/系统支不支持纯 UEFI**，强烈选这个！全部魔改功能都在，只是默认保留原厂 CSM 开启与默认睡眠设置（原厂 S3 保持禁用），**保证先安全亮机不黑屏**，进 BIOS 后再按需调整。
-> 3. **优先只刷 8MB BIOS 区**：解压到**纯英文短路径**（例如 `C:\HSS680\`），优先运行 **`FLASH_WINDOWS_HSS680_BIOS_ONLY.bat`** 仅刷后 8MB，不动原厂 IFD/ME，风险最低且自带回读校验。
+> 3. **优先只刷 8MB BIOS 区**：解压到**纯英文短路径**（例如 `C:\HSS680\`），优先运行 **`一键刷写BIOS.bat`** 仅刷后 8MB，不动原厂 IFD/ME，风险最低且自带回读校验。
 > 4. **避免中文 BIOS 乱码**：使用 `_DEF` 原版默认版或开启 CSM 时，**切勿在 `视频 (Video) = 传统模式 (Legacy)` 状态下直接开启 `大于 4G 地址解码`（Above 4G Decoding）**（会导致传统 VBE 初始化失败、回退 80×25 纯文本模式而满屏乱码）。现代 UEFI 显卡如需开启 4G/ReBAR，请直接刷甜点版并断电清 CMOS，或在 BIOS 内按顺序操作：**先将 `CSM → 视频` 改为 `UEFI` 保存重启 → 再禁用 `CSM` → 最后开启 `Above 4G` / `ReBAR`**；无 GOP 老卡/矿卡保持 `_DEF` 默认关闭 4G 即可。若已出现乱码，断电清 CMOS 即可恢复。
 
 ---
@@ -34,9 +38,9 @@
 ### 第一步：一键刷入固件
 
 1. 将目录解压到**纯英文短路径**（如 `C:\HSS680\`）。
-2. 右键 **`FLASH_WINDOWS_HSS680_BIOS_ONLY.bat`** → **以管理员身份运行**（若 Windows 报驱动拦截，请先在 Windows 安全中心关闭“内核隔离 → 内存完整性”并重启）。
-3. 按提示输入 **`1`**（甜点版）或 **`2`**（原版默认版），核对主板信息后输入 **`Y`**；脚本会先自动备份原 BIOS 并校验大小，再写入固件（FPT 提示时按 **`Y`**）并自动回读比对校验。
-   * 如需整片 16MB 刷写可用 `FLASH_WINDOWS_HSS680_FULL.bat`；DOS 环境可引导进 FreeDOS 运行 `X_HSS680.bat`（无备份变体为 `X_HSS680_NOBACKUP.bat`）；编程器救砖请整片写入 `HSS680ZH.ROM`（或 `HSS680ZH_DEF.ROM`）并断电清 CMOS。
+2. 以管理员身份运行 `一键刷写BIOS.bat`，核对型号、PCB 版本和引导模式。
+3. 按文件名选择固件，核对完整型号后输入 `Y`。脚本先备份到 `backups/`，写入后回读校验。
+> Windows 默认关闭整片写入。完整 ROM 仅供核对板型后使用编程器恢复。
 
 ### 第二步：清 CMOS 并按需调节降压
 
@@ -61,7 +65,7 @@
 
 ### 第三步：按需开启 Win10/11 微码安全旁路与验证
 
-1. 先用 **CPU-Z / HWiNFO** 检查全核睿频（鸡血）是否已生效：**已生效则无需运行**（实测开启微码旁路可能导致内存延迟增加约 `11–12 ns`）；仅当鸡血未生效时，再右键以管理员身份运行 [`WIN10_11_MCUPDATE_TOGGLE.bat`](WIN10_11_MCUPDATE_TOGGLE.bat) 按 **`Y`** 启用微软签名微码旁路并重启（随时可再次运行按 **`R`** 无损还原；**切勿手动直接删除 `System32\mcupdate_GenuineIntel.dll`**，否则 Win10/11 会进开机修复蓝屏循环）。若使用 E5 v4 或 Linux / ESXi 宿主机可跳过本步。
+1. 先用 **CPU-Z / HWiNFO** 检查全核睿频（鸡血）是否已生效：**已生效则无需运行**（实测开启微码旁路可能导致内存延迟增加约 `11–12 ns`）；仅当鸡血未生效时，再右键以管理员身份运行 [`微码开关工具.bat`](微码开关工具.bat) 按 **`Y`** 启用微软签名微码旁路并重启（随时可再次运行按 **`R`** 无损还原；**切勿手动直接删除 `System32\mcupdate_GenuineIntel.dll`**，否则 Win10/11 会进开机修复蓝屏循环）。若使用 E5 v4 或 Linux / ESXi 宿主机可跳过本步。
 2. 本版已移植原生 `PciBus` ReBAR，**无需运行 `ReBarState.exe`**。重启电脑后，在 CPU-Z / HWiNFO / GPU-Z 中即可确认全核鸡血、负压与 `Resizable BAR = Enabled`。
 
 ---
@@ -79,9 +83,9 @@ A：请依次检查：
 
 **Q：怎么回退到刷机前或官方原厂底包？**  
 A：
-* **退回刷机前备份**（最推荐）：使用刷写脚本自动生成的刷前备份文件，按 `FLASH_WINDOWS_HSS680_BIOS_ONLY.bat` / `FLASH_WINDOWS_HSS680_FULL.bat` 的刷写流程写回（或使用编程器整片写回）。
-* **退回原厂 16MB 底包**：将 [`bak/x99s680.rom`](bak/x99s680.rom) 通过 `FLASH_WINDOWS_HSS680_FULL.bat` 整片刷回，或用编程器整片写入。
-* **恢复 Win10/11 原版微码**：运行 **`WIN10_11_MCUPDATE_TOGGLE.bat`** 按 **`R`** 即可一键还原。
+> Windows 默认关闭整片写入。完整 ROM 仅供核对板型后使用编程器恢复。
+> Windows 默认关闭整片写入。完整 ROM 仅供核对板型后使用编程器恢复。
+* **恢复 Win10/11 原版微码**：运行 **`微码开关工具.bat`** 按 **`R`** 即可一键还原。
 
 ---
 
@@ -139,10 +143,10 @@ HSGM-X99-S680/
 ├─ HSS680ZH_DEF_8M.bin                  # 原版默认版 8MB BIOS 区（保持原厂默认，老显卡兼容）
 ├─ HSS680ZH.ROM                         # 16MB 完整镜像（原厂 IFD/ME + 魔改 BIOS 区）
 ├─ HSS680ZH_DEF.ROM                     # 原版默认版 16MB 完整镜像（保持原厂默认，老显卡兼容）
-├─ FLASH_WINDOWS_HSS680_BIOS_ONLY.bat   # Windows 首选：提权 + 备份 + 仅刷 8MB BIOS 区 + 回读校验
-├─ FLASH_WINDOWS_HSS680_FULL.bat        # Windows 备用：提权 + 备份 + 16MB 整片刷写
-├─ X_HSS680.bat / X_HSS680_NOBACKUP.bat # DOS：16MB 整片刷写脚本
-├─ WIN10_11_MCUPDATE_TOGGLE.bat            # Windows 10/11 微软签名微码旁路脚本
+├─ 一键刷写BIOS.bat     # SnowMod v6.5
+├─ board.json     # 主板策略、镜像与 SHA256
+├─ X_DOS.bat / X_DOS_NOBACKUP.bat # DOS：16MB 整片刷写脚本
+├─ 微码开关工具.bat            # Windows 10/11 微软签名微码旁路脚本
 ├─ README.md / README_EN.md             # 中英文说明文档
 └─ bak/
    └─ x99s680.rom                       # 原厂 16MB 底包（$FID = FLX99011，2022-05-07）

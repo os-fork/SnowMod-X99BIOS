@@ -1,5 +1,9 @@
 # JINGSHA X99-8D3 Dual-Socket (Custom BIOS)
 
+> `兼容性体检.bat` creates a local hardware report without running FPT. Review it and press C to copy. Share only the JSON, never logs or backups.
+
+> **Windows kit v6.5**　Run `一键刷写BIOS.bat`. Match the filename in `board.json` as menu numbers can change. `B` backs up, `R` restores a matching local backup, `I` shows details. Keep `backups/` and `logs/`. Use `A → B` for a full backup or `A → E` to flash only the BIOS region from a registered ROM.
+
 > **Supported Motherboard**: JINGSHA X99-8D3 Dual-Socket (Dual-Socket LGA2011-3, `$FID = KLX99017`, 16 MB SPI Flash)  
 > **Verification Status**: ⚠️ Untested on real hardware (all FV/FFS checksums, LZMA round-trips, SimSun 16px zero-missing-glyph font, 4-store default sync, byte-for-byte stock IFD/ME parity, and `capstone` disassembly audit have passed; awaiting real-hardware power-on feedback)  
 > **Quick Entry**: [📦 Download Integrated Flash Kit (Release Zip)](https://github.com/snow930/SnowMod-X99BIOS/releases/download/Jingsha-X99-8D3/Jingsha-X99-8D3-flash-kit.zip) · [📄 Official Stock BIOS Backup](bak/X99-8D3.rom) ｜ [中文说明](README.md)
@@ -23,7 +27,7 @@ This custom BIOS is deeply built on the stock JINGSHA **X99-8D3 Dual-Socket** 16
 > [!CAUTION]
 > 1. **Verify Motherboard Model & Hardware Revision**: Confirm your board is **JINGSHA X99-8D3 Dual-Socket (Dual-Socket LGA2011-3, 16 MB SPI Flash)**. This firmware is currently **⚠️ Untested on real hardware** — ensure stable power before flashing and ideally keep an SPI programmer ready or complete the automatic backup first.
 > 2. **Choose `[1]` Sweet-Spot Default or `[2]` Stock-Defaults (`_DEF`) Based on Your GPU**: The flash script prompts interactively — **for modern UEFI GOP-capable GPUs, choose `[1]` Sweet-Spot Default** (CSM off, Above 4G/ReBAR and stability presets enabled by default); **for older GPUs / non-GOP display cards, choose `[2]` Stock-Defaults (`JS8D3ZH_DEF_8M.bin` / `JS8D3ZH_DEF.ROM`)**, which restores CSM enabled and Above 4G/ReBAR disabled by default to prevent black screens while preserving 100% of modded features (Chinese–English reference & annotation UI, dual-socket turbo unlock, microcode cleanup, native ReBAR, and menu unlocks).
-> 3. **Prefer the 8 MB BIOS-Only Flash Script**: Under Windows, strongly prefer running **`FLASH_WINDOWS_JS8D3_BIOS_ONLY.bat`**, which flashes only the 8 MB BIOS region and leaves stock IFD and Intel ME partitions completely untouched for maximum safety.
+> 3. **Prefer the 8 MB BIOS-Only Flash Script**: Under Windows, strongly prefer running **`一键刷写BIOS.bat`**, which flashes only the 8 MB BIOS region and leaves stock IFD and Intel ME partitions completely untouched for maximum safety.
 > 4. **Prevent Garbled Chinese BIOS Text**: When using the `_DEF` Stock-Defaults edition or with CSM enabled, **never enable `Above 4G Decoding` while `Video = Legacy`** (this causes Legacy VBE initialization to fail and fall back to 80×25 plain text mode, resulting in full-screen garbled characters). For modern UEFI GOP GPUs, flash the Sweet-Spot edition and clear CMOS, or change BIOS settings strictly in this order: **set `CSM → Video` to `UEFI` → save & reboot → disable `CSM` → enable `Above 4G` / `ReBAR`**. Legacy/non-GOP GPUs should keep Above 4G disabled under `_DEF`. If garbled text already occurred, power off and clear CMOS to recover.
 
 ---
@@ -31,8 +35,8 @@ This custom BIOS is deeply built on the stock JINGSHA **X99-8D3 Dual-Socket** 16
 ## 🚀 3-Step Flash & Quick Start
 
 ### Step 1: Flash Firmware
-- **Windows Recommended Method (8 MB BIOS-Only)**: Place the extracted `Jingsha-X99-8D3` folder in a **short ASCII-only path** (e.g., `D:\JS8D3\`), right-click **`FLASH_WINDOWS_JS8D3_BIOS_ONLY.bat`** → **Run as administrator**. The script automatically performs hardware pre-checks, backs up the current BIOS region as **`BACKUP_BIOS_PRE_JS8D3.BIN`**, writes the image per your choice (`[1]` or `[2]`), and runs `fc /b` read-back verification (press **`Y`** when FPT prompts for confirmation).
-- **Other Flash Methods**: To flash the full 16 MB image, run **`FLASH_WINDOWS_JS8D3_FULL.bat`** (writes `JS8D3ZH.ROM` / `JS8D3ZH_DEF.ROM`); under DOS, copy the folder to a FreeDOS bootable USB drive and run `X_JS8D3.bat`, pressing `Y`.
+- **Windows Recommended Method (8 MB BIOS-Only)**: Place the extracted `Jingsha-X99-8D3` folder in a **short ASCII-only path** (e.g., `D:\JS8D3\`), right-click **`一键刷写BIOS.bat`** → **Run as administrator**. The script automatically performs hardware pre-checks, backs up the current BIOS region as **`backups/<run>-bios.bin`**, writes the image per your choice (`[1]` or `[2]`), and runs `fc /b` read-back verification (press **`Y`** when FPT prompts for confirmation).
+> Full writes are disabled by default. Reserve full ROMs for programmer recovery after checking the board.
 
 ### Step 2: Clear CMOS & Tune Undervolting / Multipliers as Needed
 1. After flashing, power off and clear CMOS, or boot into BIOS, press **`F3`** to Load Optimized Defaults, and press **`F4`** to Save & Reboot.
@@ -56,7 +60,7 @@ This custom BIOS is deeply built on the stock JINGSHA **X99-8D3 Dual-Socket** 16
 > **⚡ v5.5 VRM & Power Delivery Safety Warning (Mandatory Read)**: `v5.5` **sweet-spot builds** default to `PL1 Ovrd = Enabled`, `PL1 / PL2 = Auto` (**`1.2x / 1.4x`** factory fused TDP), `PL1 Time Window (Tau) = 56 s`, `Core -30 mV` / `CLR -20 mV` / `SA 0 mV`, and `C0/C1`; **`*_DEF` companion builds stay at stock conservative defaults** (`0 mV`, `1.0x / 1.2x TDP`, `Tau = 1 s`). **On X99 motherboards with weak VRM cooling, no direct airflow, or aging MOSFETs, lower `PL1 Tau` to `1 s` / disable `PL1 Ovrd` (or flash `_DEF`), and NEVER blindly raise wattage or disable SVID for prolonged stress tests!**
 
 ### Step 3: Optional Windows 10/11 Microcode Safe Bypass
-- Check **CPU-Z / HWiNFO** first to see if all-core turbo is already active: **if it is already active, do NOT run this toggle** (enabling the bypass can add ~`11–12 ns` RAM latency). Only if turbo fails to activate, right-click [`WIN10_11_MCUPDATE_TOGGLE.bat`](WIN10_11_MCUPDATE_TOGGLE.bat) → **Run as administrator**, press **`Y`**, and reboot (run again and press **`R`** anytime to restore losslessly; **NEVER delete `System32\mcupdate_GenuineIntel.dll` manually**, or Win10/11 will enter an automatic repair BSOD loop). E5 v4 or Linux / ESXi users can skip this step.
+- Check **CPU-Z / HWiNFO** first to see if all-core turbo is already active: **if it is already active, do NOT run this toggle** (enabling the bypass can add ~`11–12 ns` RAM latency). Only if turbo fails to activate, right-click [`微码开关工具.bat`](微码开关工具.bat) → **Run as administrator**, press **`Y`**, and reboot (run again and press **`R`** anytime to restore losslessly; **NEVER delete `System32\mcupdate_GenuineIntel.dll` manually**, or Win10/11 will enter an automatic repair BSOD loop). E5 v4 or Linux / ESXi users can skip this step.
 - This build uses native `PciBus` Resizable BAR, so **no need to run `ReBarState.exe`** — check `Resizable BAR` status directly in GPU-Z once in Windows.
 
 ---
@@ -70,9 +74,9 @@ This custom BIOS is deeply built on the stock JINGSHA **X99-8D3 Dual-Socket** 16
   - Confirm you are using the Sweet-Spot Default build (or have ensured **`大于 4G 地址解码 (Above 4G Decoding)` = `启用` (`Enabled`)** and **`CSM 兼容支持` (`CSM Support`) = `禁用` (`Disabled`)** in BIOS).
   - Note: This board links native ReBAR directly to **`大于 4G 地址解码` (`Setup[0x39]`) via a single switch**, so there is no need to look for a separate `Re-Size BAR` toggle or run `ReBarState.exe`; also verify that your GPU hardware/driver supports Resizable BAR and that your OS drive uses GPT pure UEFI boot.
 - **Q: How do I roll back to my pre-flash backup or the stock factory image?**
-  - **Roll back to pre-flash backup**: Open an elevated command prompt in this directory and run `fptw64.exe -f BACKUP_BIOS_PRE_JS8D3.BIN -bios` to restore the 8 MB BIOS region.
+Use R in 一键刷写BIOS.bat to restore a verified local BIOS backup.
   - **Roll back to stock factory image**: Copy [`bak/X99-8D3.rom`](bak/X99-8D3.rom) to the same directory and run `fptw64.exe -f X99-8D3.rom` (or flash with a programmer).
-  - **Restore original Windows Intel microcode**: Run **`WIN10_11_MCUPDATE_TOGGLE.bat`** again as Administrator and press **`R`** to restore losslessly.
+  - **Restore original Windows Intel microcode**: Run **`微码开关工具.bat`** again as Administrator and press **`R`** to restore losslessly.
 
 ---
 
@@ -113,10 +117,10 @@ Jingsha-X99-8D3/
 ├─ JS8D3ZH_DEF_8M.bin                    # Stock-defaults 8MB BIOS region (keeps stock defaults for legacy GPUs)
 ├─ JS8D3ZH.ROM                           # 16MB full image (stock IFD/ME + modded BIOS region)
 ├─ JS8D3ZH_DEF.ROM                       # Stock-defaults 16MB full image (keeps stock defaults for legacy GPUs)
-├─ FLASH_WINDOWS_JS8D3_BIOS_ONLY.bat     # Windows primary: UAC elevation + backup + 8MB BIOS-only flash + read-back verify
-├─ FLASH_WINDOWS_JS8D3_FULL.bat          # Windows alternative: UAC elevation + backup + full 16MB flash
-├─ X_JS8D3.bat / X_JS8D3_NOBACKUP.bat    # DOS: full 16MB flash scripts
-├─ WIN10_11_MCUPDATE_TOGGLE.bat             # Windows 10/11 Microsoft-signed microcode bypass script
+├─ 一键刷写BIOS.bat     # SnowMod v6.5
+├─ board.json     # Board policy, images and SHA256
+├─ X_DOS.bat / X_DOS_NOBACKUP.bat    # DOS: full 16MB flash scripts
+├─ 微码开关工具.bat             # Windows 10/11 Microsoft-signed microcode bypass script
 ├─ fpt.exe / fptw64.exe / fparts.txt / idrvdll32e.DLL / pmxdll32e.DLL
 ├─ src/                                  # Dual-socket companion driver source & binaries (A134C001 / Js8d3MpAll)
 ├─ README.md                             # Chinese documentation

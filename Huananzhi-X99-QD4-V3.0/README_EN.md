@@ -1,5 +1,9 @@
 # HUANANZHI X99-QD4 V3.0 (Modded BIOS)
 
+> `兼容性体检.bat` creates a local hardware report without running FPT. Review it and press C to copy. Share only the JSON, never logs or backups.
+
+> **Windows kit v6.5**　Run `一键刷写BIOS.bat`. Match the filename in `board.json` as menu numbers can change. `B` backs up, `R` restores a matching local backup, `I` shows details. Keep `backups/` and `logs/`. Use `A → B` for a full backup or `A → E` to flash only the BIOS region from a registered ROM.
+
 > **Board**: HUANANZHI **X99-QD4 V3.0** (Single-socket LGA2011-3, 16MB SPI Flash, `$FID = H81X9903`, stock SMBIOS `V0.1 693H` / `2024-03-09`) | **Status**: ⚠️ Untested  
 > **Vendor Page**: [X99-QD4 V3.0 - HUANANZHI](https://huananzhi.com/list_6/152.html)  
 > **Quick Link**: [📥 Download One-Click Flash Kit](https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-QD4-V3.0/X99-QD4-V3.0-flash-kit.zip)
@@ -14,7 +18,7 @@ Custom modded BIOS built directly on the official HUANANZHI **X99-QD4 V3.0** 16M
 * **E5 v3 All-Core Turbo + IA/CLR Undervolt (`v5.5`)**: Built-in `A134C001` v5.5 DXE + `A134S3Pei` S3 resume. Sweet-spot defaults: `Core -30 mV` / `CLR -20 mV` / `SA 0 mV`, `PL1 Tau = 56s`, `1.2x/1.4x TDP`, `C0/C1`. `_DEF` variant keeps stock `0 mV` / `1.0x/1.2x TDP` / CSM enabled. E5 v4 Broadwell-EP microcode (`0x0B000038`) preserved.
 * **Native Resizable BAR (Tool-Free)**: Same-source native `PciBus` bound directly to `Above 4G Decoding`; no `ReBarState.exe` required after clearing CMOS.
 * **Stability Tuning**: `C0/C1` package limit, `C3/C6` report disabled, `ASPM/L1 Substates/MemTest` disabled.
-* **Win10/11 Microcode Bypass Script**: Includes `WIN10_11_MCUPDATE_TOGGLE.bat` (reversible; never delete `mcupdate_GenuineIntel.dll` manually).
+* **Win10/11 Microcode Bypass Script**: Includes `微码开关工具.bat` (reversible; never delete `mcupdate_GenuineIntel.dll` manually).
 
 ---
 
@@ -32,11 +36,11 @@ Custom modded BIOS built directly on the official HUANANZHI **X99-QD4 V3.0** 16M
 ## Flashing (Windows)
 
 1. Extract the kit to a short ASCII path (e.g. `D:\QD4V30\`).
-2. Right-click [`FLASH_WINDOWS_QD4V30_BIOS_ONLY.bat`](FLASH_WINDOWS_QD4V30_BIOS_ONLY.bat) → **Run as administrator**.
-3. Choose `1` (sweet-spot) or `2` (stock defaults) and confirm with `Y`.
+2. Run `一键刷写BIOS.bat` as administrator. Check the board, PCB revision and boot mode.
+3. Select by filename, confirm the exact board ID and enter `Y`. The tool backs up to `backups/` and verifies readback.
 4. Reboot, enter BIOS, press `F3` (Load Optimized Defaults) and `F4` (Save & Exit) or clear CMOS.
 
-For 16MB full flash use `FLASH_WINDOWS_QD4V30_FULL.bat`; for DOS use `X_QD4V30.bat`.
+> Full writes are disabled by default. Reserve full ROMs for programmer recovery after checking the board.
 
 ---
 

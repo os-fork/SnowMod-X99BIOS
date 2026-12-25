@@ -1,5 +1,9 @@
 # 昂迅 ANGXUN X99M-DM3 V3.2（定制版 BIOS）
 
+> `兼容性体检.bat` 只读检测硬件，不运行 FPT。检查内容后按 C 复制。反馈时仅分享兼容性 JSON，切勿公开原始日志或备份。
+
+> **Windows 套件 v6.5**　运行 `一键刷写BIOS.bat`，以 `board.json` 和实际文件名为准，菜单编号随文件变化。`B` 仅备份，`R` 恢复本机备份，`I` 查看信息。请保存 `backups/` 和 `logs/`。`A → B` 单独备份整片，`A → E` 从已登记 ROM 提取并仅写 BIOS 区。
+
 > **适用主板**：昂迅 ANGXUN X99M-DM3 V3.2（LGA2011-3 DDR3，16MB SPI 芯片，`$FID = X9DM3008`）｜**验证状态**：⚠️ 暂未实机测试  
 > **快速入口**：[📦 下载一键刷写套件](https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99M-DM3-V3.2/X99M-DM3-V3.2-flash-kit.zip)
 
@@ -24,7 +28,7 @@
 > 2. **刷写前先选对版本（脚本会让你二选一）**：
 >    * 选 **`[1]` 甜点默认版**（`AXDM3ZH_8M.bin`）：显卡支持纯 UEFI/GOP 且系统为 GPT 分区，选这个**开箱即开原生 ReBAR**。
 >    * 选 **`[2]` 原版默认版**（`AXDM3ZH_DEF_8M.bin`）：**老显卡、矿卡、无 GOP 显卡，或不确定自己显卡/系统支不支持纯 UEFI**，强烈选这个！全部魔改功能都在，只是默认保留原厂 CSM 开启，**保证先安全亮机不黑屏**，进 BIOS 后再按需调整。
-> 3. **优先只刷 8MB BIOS 区**：解压到**纯英文短路径**（例如 `C:\AXDM3\`），优先运行 **`FLASH_WINDOWS_AXDM3_BIOS_ONLY.bat`** 仅刷后 8MB，不动原厂 IFD/ME，风险最低且自带回读校验。
+> 3. **优先只刷 8MB BIOS 区**：解压到**纯英文短路径**（例如 `C:\AXDM3\`），优先运行 **`一键刷写BIOS.bat`** 仅刷后 8MB，不动原厂 IFD/ME，风险最低且自带回读校验。
 > 4. **避免中文 BIOS 乱码**：使用 `_DEF` 原版默认版或开启 CSM 时，**切勿在 `视频 (Video) = 传统模式 (Legacy)` 状态下直接开启 `大于 4G 地址解码`（Above 4G Decoding）**（会导致传统 VBE 初始化失败、回退 80×25 纯文本模式而满屏乱码）。现代 UEFI 显卡如需开启 4G/ReBAR，请直接刷甜点版并断电清 CMOS，或在 BIOS 内按顺序操作：**先将 `CSM → 视频` 改为 `UEFI` 保存重启 → 再禁用 `CSM` → 最后开启 `Above 4G` / `ReBAR`**；无 GOP 老卡/矿卡保持 `_DEF` 默认关闭 4G 即可。若已出现乱码，断电清 CMOS 即可恢复。
 
 ---
@@ -34,9 +38,9 @@
 ### 第一步：一键刷入固件
 
 1. 将目录解压到**纯英文短路径**（如 `C:\AXDM3\`）。
-2. 右键 **`FLASH_WINDOWS_AXDM3_BIOS_ONLY.bat`** → **以管理员身份运行**。
-3. 按提示输入 **`1`**（甜点版）或 **`2`**（原版默认版），核对主板信息后输入 **`Y`**；脚本会先自动备份原 BIOS 为 `BACKUP_BIOS_PRE_AXDM3.BIN`（校验 `8,388,608` 字节），再写入固件（FPT 提示时按 **`Y`**）并自动回读比对校验。
-   * 如需整片 16MB 刷写可用 `FLASH_WINDOWS_AXDM3_FULL.bat`；DOS 环境可引导进 FreeDOS 运行 `X_AXDM3.bat`。
+2. 以管理员身份运行 `一键刷写BIOS.bat`，核对型号、PCB 版本和引导模式。
+3. 按文件名选择固件，核对完整型号后输入 `Y`。脚本先备份到 `backups/`，写入后回读校验。
+> Windows 默认关闭整片写入。完整 ROM 仅供核对板型后使用编程器恢复。
 
 ### 第二步：清 CMOS 并按需调节降压
 
@@ -61,7 +65,7 @@
 
 ### 第三步：按需开启 Win10/11 微码安全旁路与验证
 
-1. 先用 **CPU-Z / HWiNFO** 检查全核睿频（鸡血）是否已生效：**已生效则无需运行**（实测开启微码旁路可能导致内存延迟增加约 `11–12 ns`）；仅当鸡血未生效时，再右键以管理员身份运行 [`WIN10_11_MCUPDATE_TOGGLE.bat`](WIN10_11_MCUPDATE_TOGGLE.bat) 按 **`Y`** 启用微软签名微码旁路并重启（随时可再次运行按 **`R`** 无损还原；**切勿手动直接删除 `System32\mcupdate_GenuineIntel.dll`**，否则 Win10/11 会进开机修复蓝屏循环）。若使用 E5 v4 或 Linux / ESXi 宿主机可跳过本步。
+1. 先用 **CPU-Z / HWiNFO** 检查全核睿频（鸡血）是否已生效：**已生效则无需运行**（实测开启微码旁路可能导致内存延迟增加约 `11–12 ns`）；仅当鸡血未生效时，再右键以管理员身份运行 [`微码开关工具.bat`](微码开关工具.bat) 按 **`Y`** 启用微软签名微码旁路并重启（随时可再次运行按 **`R`** 无损还原；**切勿手动直接删除 `System32\mcupdate_GenuineIntel.dll`**，否则 Win10/11 会进开机修复蓝屏循环）。若使用 E5 v4 或 Linux / ESXi 宿主机可跳过本步。
 2. 本版已内置原生 `PciBus` ReBAR，**无需运行 `ReBarState.exe`**。重启电脑后，在 CPU-Z / HWiNFO / GPU-Z 中即可确认全核鸡血、负压与 `Resizable BAR = Enabled`。
 
 ---
@@ -71,7 +75,7 @@
 **Q：刷完开机黑屏、无法进 BIOS 或老显卡无画面显示怎么办？**  
 A：若机器已黑屏/卡自检无法进系统，**切勿**再尝试在 Windows 下刷写，请直接按下面两步用**编程器**排查恢复：
 1. 若使用的是无 UEFI GOP 老显卡/矿卡，先用编程器整片写入 16 MB 的 **[`AXDM3ZH_DEF.ROM`](AXDM3ZH_DEF.ROM)**（原版默认版，开启 CSM 且已恢复原厂未改动 `PpmInitialize` 对齐 H81 `X99-QD4`），写完后务必**拔掉电源线并扣电池清一次 CMOS** 再通电；或先用编程器写回您刷机前的原机备份确认硬件正常；
-2. 若刷入最新版 `AXDM3ZH_DEF.ROM` 并清 CMOS 后依然黑屏无法开机，请继续使用编程器整片写入单变量诊断包 **[`diag/AXDM3ZH_DIAG_NOS3PEI_DEF.ROM`](diag/AXDM3ZH_DIAG_NOS3PEI_DEF.ROM)**（与 `AXDM3ZH_DEF.ROM` 相比**仅移除了 `FV[2]` 内的 `A134S3Pei`**，其余区域 100% 一致），并反馈刷机前自动生成的 `BACKUP_BIOS_PRE_AXDM3.BIN` 以便定位是否为不同批次主板（`$FID` / SIO 芯片差异）或 `A134S3Pei` 兼容问题。
+2. 若刷入最新版 `AXDM3ZH_DEF.ROM` 并清 CMOS 后依然黑屏无法开机，请继续使用编程器整片写入单变量诊断包 **[`diag/AXDM3ZH_DIAG_NOS3PEI_DEF.ROM`](diag/AXDM3ZH_DIAG_NOS3PEI_DEF.ROM)**（与 `AXDM3ZH_DEF.ROM` 相比**仅移除了 `FV[2]` 内的 `A134S3Pei`**，其余区域 100% 一致），并反馈刷机前自动生成的 `backups/<run>-bios.bin` 以便定位是否为不同批次主板（`$FID` / SIO 芯片差异）或 `A134S3Pei` 兼容问题。
 
 **Q：进系统后 GPU-Z 显示 `Resizable BAR` 仍是 `Disabled` 怎么排查？**  
 A：请依次检查：
@@ -81,9 +85,9 @@ A：请依次检查：
 
 **Q：怎么回退到刷机前或官方原厂底包？（仅适用于仍可正常进入系统时）**  
 A：
-* **退回刷机前备份**（最推荐）：在纯英文目录中用管理员终端执行 `fptw64.exe -f BACKUP_BIOS_PRE_AXDM3.BIN -bios`。
+使用 一键刷写BIOS.bat 的 R 恢复已校验的本机 BIOS 备份。
 * **退回原厂 16MB 底包**：将 [`bak/X9DM3008.bin`](bak/X9DM3008.bin) 复制到当前目录后管理员终端执行 `fptw64.exe -f X9DM3008.bin`。
-* **恢复 Win10/11 原版微码**：运行 **`WIN10_11_MCUPDATE_TOGGLE.bat`** 按 **`R`** 即可一键还原。
+* **恢复 Win10/11 原版微码**：运行 **`微码开关工具.bat`** 按 **`R`** 即可一键还原。
 
 ---
 
@@ -128,10 +132,10 @@ Angxun-X99M-DM3-V3.2/
 ├─ AXDM3ZH_DEF_8M.bin                   # 原版默认版 8MB BIOS 区（保持原厂默认，老显卡兼容）
 ├─ AXDM3ZH.ROM                          # 16MB 完整镜像（原厂 IFD/ME + 魔改 BIOS 区）
 ├─ AXDM3ZH_DEF.ROM                      # 原版默认版 16MB 完整镜像（保持原厂默认，老显卡兼容）
-├─ FLASH_WINDOWS_AXDM3_BIOS_ONLY.bat    # Windows 首选：提权 + 备份 + 仅刷 8MB BIOS 区 + 回读校验
-├─ FLASH_WINDOWS_AXDM3_FULL.bat         # Windows 备用：提权 + 备份 + 16MB 整片刷写
-├─ X_AXDM3.bat / X_AXDM3_NOBACKUP.bat   # DOS：16MB 整片刷写脚本
-├─ WIN10_11_MCUPDATE_TOGGLE.bat            # Windows 10/11 微软签名微码旁路脚本
+├─ 一键刷写BIOS.bat     # SnowMod v6.5
+├─ board.json     # 主板策略、镜像与 SHA256
+├─ X_DOS.bat / X_DOS_NOBACKUP.bat   # DOS：16MB 整片刷写脚本
+├─ 微码开关工具.bat            # Windows 10/11 微软签名微码旁路脚本
 ├─ fpt.exe / fptw64.exe / fparts.txt / idrvdll32e.DLL / pmxdll32e.DLL
 ├─ README.md                            # 本说明文档
 ├─ diag/

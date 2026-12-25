@@ -1,5 +1,9 @@
 # Angxun X99-DD31 V1.1 Dual-Socket (Custom BIOS)
 
+> `兼容性体检.bat` creates a local hardware report without running FPT. Review it and press C to copy. Share only the JSON, never logs or backups.
+
+> **Windows kit v6.5**　Run `一键刷写BIOS.bat`. Match the filename in `board.json` as menu numbers can change. `B` backs up, `R` restores a matching local backup, `I` shows details. Keep `backups/` and `logs/`. Use `A → B` for a full backup or `A → E` to flash only the BIOS region from a registered ROM.
+
 > **Supported Board**: Angxun X99-DD31 V1.1 Dual-Socket (16 MB SPI Flash) ｜ **Verification Status**: ✅ Community-tested  
 > **Quick Entry**: [📥 Download One-Click Flash Kit](https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-DD31-V1.1/X99-DD31-flash-kit.zip) ｜ [中文说明](README.md)
 
@@ -13,7 +17,7 @@ Deeply customized from Angxun's official **X99-DD31 V1.1** "High-Benchmark Cross
 - **Dual-Socket Full-Dynamic E5 v3 Turbo Unlock + Independent IA/CLR Undervolting**: Built-in `A134C001` main engine and `Dd31MpAll` dual-socket companion driver automatically sync core turbo, power limits, and independent IA/CLR negative voltage offsets (`20–110 mV`) across both CPUs when two CPUs are installed; automatically skips remote sync on single-CPU setups, and retains undervolting while skipping multiplier unlock on E5 v4 CPUs.
 - **Official Native Resizable BAR**: Stock `PciBus` already supports ReBAR natively; the firmware enables `Above 4G` and `Resizable BAR` while disabling `CSM` by default. No `ReBarState.exe` needed, and it survives CMOS clears.
 - **Out-of-the-Box Stability Tuning**: Master OC switch enabled and sweet-spot defaults `Core -30 mV` / `CLR -20 mV` / `SA 0 mV` (`*_DEF` keeps `0 mV`) for mild sweet-spot defaults (`Core -30 mV` / `CLR -20 mV` / `SA 0 mV`, `Tau=56s`, `1.2x/1.4x TDP`; `*_DEF` stays stock `0 mV`); Package C-State limited to `C2` with `C3/C6` disabled to prevent low-load droop freezes; hidden OC and memory menus unlocked. Includes a Stock-Defaults edition image for legacy GPUs without GOP.
-- **Win10/11 Microcode Safe Bypass**: Bundled with `WIN10_11_MCUPDATE_TOGGLE.bat`, using a Microsoft WHQL-signed placeholder replacement to avoid Automatic Repair boot loops caused by deleting system files directly.
+- **Win10/11 Microcode Safe Bypass**: Bundled with `微码开关工具.bat`, using a Microsoft WHQL-signed placeholder replacement to avoid Automatic Repair boot loops caused by deleting system files directly.
 
 ---
 
@@ -21,7 +25,7 @@ Deeply customized from Angxun's official **X99-DD31 V1.1** "High-Benchmark Cross
 
 > [!CAUTION]
 > 1. **Verify Motherboard Model & Hardware Specs**: Confirm your board is **Angxun X99-DD31 V1.1 Dual-Socket (16 MB SPI Flash)** before flashing. Never blind-flash across different board revisions.
-> 3. **Prefer Flashing Only the 8 MB BIOS Region**: Preferentially run **`FLASH_WINDOWS_DD31_BIOS_ONLY.bat`** (automatically backs up the original BIOS to `BACKUP_BIOS_PRE_DD31.BIN`), leaving factory IFD/ME and NIC MAC untouched for lower risk and easy rollback.
+> 3. **Prefer Flashing Only the 8 MB BIOS Region**: Preferentially run **`一键刷写BIOS.bat`** (automatically backs up the original BIOS to `backups/<run>-bios.bin`), leaving factory IFD/ME and NIC MAC untouched for lower risk and easy rollback.
 > 4. **Prevent Garbled Chinese BIOS Text**: When using the `_DEF` Stock-Defaults edition or with CSM enabled, **never enable `Above 4G Decoding` while `Video = Legacy`** (this causes Legacy VBE initialization to fail and fall back to 80×25 plain text mode, resulting in full-screen garbled characters). For modern UEFI GOP GPUs, flash the Sweet-Spot edition and clear CMOS, or change BIOS settings strictly in this order: **set `CSM → Video` to `UEFI` → save & reboot → disable `CSM` → enable `Above 4G` / `ReBAR`**. Legacy/non-GOP GPUs should keep Above 4G disabled under `_DEF`. If garbled text already occurred, power off and clear CMOS to recover.
 
 ---
@@ -31,10 +35,10 @@ Deeply customized from Angxun's official **X99-DD31 V1.1** "High-Benchmark Cross
 ### Step 1: One-Click Flash (Windows)
 
 1. Place the extracted `Angxun-X99-DD31-V1.1` folder in a **short ASCII-only path** (e.g., `D:\DD31\`).
-2. Right-click **`FLASH_WINDOWS_DD31_BIOS_ONLY.bat`** → **Run as administrator** (the script automatically backs up `BACKUP_BIOS_PRE_DD31.BIN`).
-3. Enter **`1`** (Sweet-Spot edition `DD31ZH_8M.bin`) or **`2`** (Stock-Defaults edition `DD31ZH_DEF_8M.bin`) when prompted, press **`Y`** when FPT asks for confirmation, and wait for completion.
+2. Run `一键刷写BIOS.bat` as administrator. Check the board, PCB revision and boot mode.
+3. Select by filename, confirm the exact board ID and enter `Y`. The tool backs up to `backups/` and verifies readback.
 
-> **Alternative Methods**: To flash the full 16 MB image, run **`FLASH_WINDOWS_DD31_FULL.bat`** to flash `DD31ZH.ROM`; in DOS, copy the files to the root of a FreeDOS USB drive, run **`X_DD31.bat`**, and press `Y`.
+> Full writes are disabled by default. Reserve full ROMs for programmer recovery after checking the board.
 
 ### Step 2: Clear CMOS & Tune Undervolt as Needed
 
@@ -61,7 +65,7 @@ Deeply customized from Angxun's official **X99-DD31 V1.1** "High-Benchmark Cross
 
 > If you are using **E5 v4 processors**, you do not need the microcode bypass script and can skip directly to verifying in Windows.
 
-1. Check **CPU-Z / HWiNFO** first to see if all-core turbo is already active: **if it is already active, do NOT run this toggle** (enabling the bypass can add ~`11–12 ns` RAM latency). Only if turbo fails to activate, right-click [`WIN10_11_MCUPDATE_TOGGLE.bat`](WIN10_11_MCUPDATE_TOGGLE.bat) → **Run as administrator**, press **`Y`**, and reboot (run again and press **`R`** anytime to restore losslessly; **NEVER delete `System32\mcupdate_GenuineIntel.dll` manually**, or Win10/11 will enter an automatic repair BSOD loop). E5 v4 or Linux / ESXi users can skip this step.
+1. Check **CPU-Z / HWiNFO** first to see if all-core turbo is already active: **if it is already active, do NOT run this toggle** (enabling the bypass can add ~`11–12 ns` RAM latency). Only if turbo fails to activate, right-click [`微码开关工具.bat`](微码开关工具.bat) → **Run as administrator**, press **`Y`**, and reboot (run again and press **`R`** anytime to restore losslessly; **NEVER delete `System32\mcupdate_GenuineIntel.dll` manually**, or Win10/11 will enter an automatic repair BSOD loop). E5 v4 or Linux / ESXi users can skip this step.
 2. Reboot and open **HWiNFO / CPU-Z / GPU-Z** to verify dual-socket all-core turbo, IA/CLR negative offsets, and Resizable BAR are active (no need to run `ReBarState.exe`).
 
 ---
@@ -76,9 +80,9 @@ Deeply customized from Angxun's official **X99-DD31 V1.1** "High-Benchmark Cross
   - Confirm your GPU and driver support ReBAR (e.g., RTX 30/40, RX 6000/7000, Intel Arc, etc.) and that Windows boots in pure UEFI mode (`CSM` disabled, GPT OS drive).
   - Verify `大于 4G 地址解码` (`Above 4G Decoding`) and `Resizable BAR 支持` (`Re-Size BAR Support`) are both `启用` (`Enabled`) in BIOS. This build uses native ReBAR — do not run `ReBarState.exe`.
 - **Q: How do I roll back to my pre-flash backup or the official factory BIOS?**
-  - **Restore pre-flash backup (recommended)**: Open an Administrator Command Prompt in the kit directory and flash the auto-generated backup: `fptw64.exe -f BACKUP_BIOS_PRE_DD31.BIN -bios`.
+Use R in 一键刷写BIOS.bat to restore a verified local BIOS backup.
   - **Restore official factory BIOS**: Copy [`bak/X9D31005.bin`](bak/X9D31005.bin) to the kit root directory and run `fptw64.exe -f X9D31005.bin`.
-  - **Restore stock Win10/11 Intel microcode**: Run **`WIN10_11_MCUPDATE_TOGGLE.bat`** again and press **`R`** for one-click lossless restoration.
+  - **Restore stock Win10/11 Intel microcode**: Run **`微码开关工具.bat`** again and press **`R`** for one-click lossless restoration.
 
 ---
 
@@ -118,7 +122,7 @@ Deeply customized from Angxun's official **X99-DD31 V1.1** "High-Benchmark Cross
    - `ACPI Sleep State (S3) = Disabled` (`0x002A = 0`)
 8. **Stock-Defaults Edition (`DD31ZH_DEF_8M.bin` / `DD31ZH_DEF.ROM`)**:
    - Preserves all modded features (Chinese–English reference & annotation UI + SimSun 16px font, `A134C001`/dual-socket undervolt, microcode cleanup, native ReBAR, hidden menu unlocks, and branding) while **restoring all 4 default stores to factory defaults** (CSM enabled, Above 4G/ReBAR disabled, etc.) for out-of-the-box compatibility with **legacy / non-GOP GPUs that fail to display when CSM is off**.
-9. **Windows 10/11 Microsoft-Signed Microcode Safe Bypass (`WIN10_11_MCUPDATE_TOGGLE.bat`)**:
+9. **Windows 10/11 Microsoft-Signed Microcode Safe Bypass (`微码开关工具.bat`)**:
    - Replaces `mcupdate_GenuineIntel.dll` in-place with Microsoft's native WHQL-signed `mcupdate_AuthenticAMD.dll` (with automatic dual backup and `TrustedInstaller` ACL restoration), avoiding Automatic Repair loops caused by deleting or renaming the file directly.
 
 ### Community Real-Hardware Verification Case
@@ -146,10 +150,10 @@ Angxun-X99-DD31-V1.1/
 ├─ DD31ZH_DEF_8M.bin                   # Stock-defaults 8MB BIOS region (stock defaults, legacy GPU compatible)
 ├─ DD31ZH.ROM                          # 16MB full image (factory IFD/ME + modded BIOS region)
 ├─ DD31ZH_DEF.ROM                      # Stock-defaults 16MB full image (stock defaults, legacy GPU compatible)
-├─ FLASH_WINDOWS_DD31_BIOS_ONLY.bat    # Windows preferred: auto-elevate + backup + 8MB BIOS-only flash
-├─ FLASH_WINDOWS_DD31_FULL.bat         # Windows fallback: auto-elevate + backup + full 16MB flash
-├─ X_DD31.bat / X_DD31_NOBACKUP.bat    # DOS: full 16MB flash scripts
-├─ WIN10_11_MCUPDATE_TOGGLE.bat           # Windows 10/11 Microsoft-signed microcode bypass script
+├─ 一键刷写BIOS.bat     # SnowMod v6.5
+├─ board.json     # Board policy, images and SHA256
+├─ X_DOS.bat / X_DOS_NOBACKUP.bat    # DOS: full 16MB flash scripts
+├─ 微码开关工具.bat           # Windows 10/11 Microsoft-signed microcode bypass script
 ├─ fpt.exe / fptw64.exe / fparts.txt / idrvdll32e.DLL / pmxdll32e.DLL
 ├─ README.md                           # Chinese documentation
 └─ bak/

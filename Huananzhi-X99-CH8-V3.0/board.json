@@ -1,0 +1,70 @@
+{
+  "id": "Huananzhi-X99-CH8-V3.0",
+  "name": "Huananzhi-X99-CH8-V3.0",
+  "fid": "G3X99018",
+  "status": "untested",
+  "sockets": 1,
+  "expectedMemory": "DDR4",
+  "expectedProductRegex": "X99-CH8|G3X99018",
+  "sharedFidSiblings": [],
+  "pcbCheckNote": "请核对 PCB 丝印为华南金牌 X99-CH8 V3.0（DDR4，$FID=G3X99018，2022-08-27，8系桥 / ME 9.1.40.1000，AST2300/2400 兼容，16MB SPI）；严禁与 X99-TF/T8/F8/BD4 等混刷！",
+  "flash": {
+    "programmerOnly": false,
+    "biosOnly": true,
+    "full": false,
+    "windowsFull": false
+  },
+  "variants": [
+    {
+      "name": "CH8ZH_8M.bin",
+      "size": 8388608,
+      "role": "bios_8m_primary",
+      "sha256": "13f14977c108e4de51cb59b353c6ca54337bba94216992baaa9ad1284db9b8ad",
+      "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-CH8-V3.0/CH8ZH_8M.bin"
+    },
+    {
+      "name": "CH8ZH_DEF_8M.bin",
+      "size": 8388608,
+      "role": "bios_8m_default",
+      "sha256": "2f84d120fcefcfa2d75f4efeeb606b00093eafb70e93879f5940af5008c05cd4",
+      "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-CH8-V3.0/CH8ZH_DEF_8M.bin"
+    },
+    {
+      "name": "CH8ZH.ROM",
+      "size": 16777216,
+      "role": "full_rom",
+      "sha256": "02432a49b6165217c5238ea4f6735e247fd5626199fe997676bdbe61b67172d8",
+      "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-CH8-V3.0/CH8ZH.ROM",
+      "biosOffset": 8388608,
+      "biosSize": 8388608,
+      "biosName": "CH8ZH_8M.bin",
+      "prefixSha256": "2f9e028397c6807e96b0036a20717c6e136a9875b4076ec4a22adf6181eab828"
+    },
+    {
+      "name": "CH8ZH_DEF.ROM",
+      "size": 16777216,
+      "role": "full_rom_default",
+      "sha256": "4f5b9317502ca614f16b51a21d15b21f8b86ff56a926e2df4bb2a51a3328f657",
+      "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-CH8-V3.0/CH8ZH_DEF.ROM",
+      "biosOffset": 8388608,
+      "biosSize": 8388608,
+      "biosName": "CH8ZH_DEF_8M.bin",
+      "prefixSha256": "2f9e028397c6807e96b0036a20717c6e136a9875b4076ec4a22adf6181eab828"
+    }
+  ],
+  "dangerProductRegex": "X99-TF|X99-T8|X99-F8|X99-BD|X99-QD4",
+  "dangerVersionRegex": "G3X99916|HN368|X9BD|H81X99",
+  "dangerBiosDate": "",
+  "tools": [
+    {
+      "folder": ".",
+      "pch": [],
+      "hashes": {
+        "fptw64.exe": "b7e942e903f5f6bba84c3e9294edc8cc097c1173ca249a41a4cca1ab9e15a697",
+        "idrvdll32e.DLL": "65a34921ede066338d9717ddfa134b54294bb81509d40061d2f4bc441fc392c5",
+        "pmxdll32e.DLL": "1882c65036142fee6b89042e2b7bf383aaa8e151b65942f5b74c03ab5cc4e5f9",
+        "fparts.txt": "27182b76b42a296d9f927c4c7361f55de43d9401911cc8b6c648a50b7033c99d"
+      }
+    }
+  ]
+}

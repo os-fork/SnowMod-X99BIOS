@@ -1,5 +1,9 @@
 # HSGM X99-PF4 — SnowMod-X99BIOS v5.5
 
+> `兼容性体检.bat` creates a local hardware report without running FPT. Review it and press C to copy. Share only the JSON, never logs or backups.
+
+> **Windows kit v6.5**　Run `一键刷写BIOS.bat`. Match the filename in `board.json` as menu numbers can change. `B` backs up, `R` restores a matching local backup, `I` shows details. Keep `backups/` and `logs/`. Use `A → B` for a full backup or `A → E` to flash only the BIOS region from a registered ROM.
+
 > ⚠️ **Not yet hardware-tested** | Addresses [Discussion #68](https://github.com/snow930/SnowMod-X99BIOS/discussions/68). Please report ECC, command timing, and ReBAR test results.
 
 ## 1. Board & Stock Image Info
@@ -31,5 +35,5 @@
 ## 4. Flashing Notes
 
 - Verify your board is **HSGM X99-PF4** (DDR4, `$FID=G3X99911`). Do **not** cross-flash with `X99-S680` (`FLX99011`) or other brands.
-- Run `FLASH_WINDOWS_PF4_BIOS_ONLY.bat` (recommended) or `FLASH_WINDOWS_PF4_FULL.bat` as Administrator. Legacy non-GOP GPUs should use `_DEF`.
+> Full writes are disabled by default. Reserve full ROMs for programmer recovery after checking the board.
 - For hardware programmers, write the full 16 MB `.ROM` image and clear CMOS after flashing.

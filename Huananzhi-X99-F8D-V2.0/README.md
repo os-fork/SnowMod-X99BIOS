@@ -1,5 +1,9 @@
 # 华南金牌 X99-F8D V2.0 双路（定制版 BIOS）
 
+> `兼容性体检.bat` 只读检测硬件，不运行 FPT。检查内容后按 C 复制。反馈时仅分享兼容性 JSON，切勿公开原始日志或备份。
+
+> **Windows 套件 v6.5**　运行 `一键刷写BIOS.bat`，以 `board.json` 和实际文件名为准，菜单编号随文件变化。`B` 仅备份，`R` 恢复本机备份，`I` 查看信息。请保存 `backups/` 和 `logs/`。`A → B` 单独备份整片，`A → E` 从已登记 ROM 提取并仅写 BIOS 区。
+
 > **适用主板**：华南金牌 HUANANZHI X99-F8D V2.0 双路（16 MB SPI Flash） ｜ **验证状态**：⚠️ 暂未实机测试
 > **快速入口**：[📥 下载一键刷写套件](https://github.com/snow930/SnowMod-X99BIOS/releases/download/Huananzhi-X99-F8D-V2.0/Huananzhi-X99-F8D-V2.0-flash-kit.zip)
 
@@ -13,7 +17,7 @@
 - **双路全动态 E5 v3 鸡血 + IA/CLR/SA 三路负压 & 功耗墙解耦**：内置 `A134C001` v5.5 主引擎与 `F8dv2MpAll` 双路同步驱动，支持核心（IA）、环形总线（CLR）与系统代理（SA）三路 `5–110 mV` 独立负压，并解耦 `PpmInitialize` 覆写使 PL1/PL2（默认兜底 `205W/230W`，上限 `300W/350W`）可按菜单生效；插 E5 v4 自动跳过倍频解锁并保留调压。
 - **同系 `F8DV311` 原生 Resizable BAR**：从华南同系列新版 `F8DV311`（`$FID = X9F8D012`）移植原生 ReBAR `PciBus`（含 PCIe ExtCap `0x15` 枚举）并按 `F8DV27` 真实 `Setup`（`0x7D` 字节）指令级重定位 `GetPolicy`，绑定至 **`大于 4G 地址解码`（`Above 4G Decoding`）**，开箱默认开启并关闭 `CSM`，无需运行 `ReBarState.exe`。
 - **完整保留 Super I/O / WOL / ACPI 原厂底座并解锁隐藏菜单**：保留 `F8DV27` 原厂 `GenericSio`、`SioDxeInit` 与板载 Realtek 双网口 (`RTLG`/`RTLA`) `_PRW` 及 **`Lan Wake up Control = Enabled`** 默认值；默认开启超频、封装 `C2`、禁用 `C3`/`C6`/`DMI ASPM`/`PCIe RP L1 Substates`/`MemTest`，并解锁 `OverClocking Feature`、`Page Policy`、`Memory Training`、`XE Ratio Limit` 与原厂遗漏入口的 `Memory Timings & Voltage Override` (`Form 0x81`)。
-- **Win10/11 微码安全旁路**：配套 `WIN10_11_MCUPDATE_TOGGLE.bat`，采用微软原厂 WHQL 签名文件占位替代，避免直接删文件引发的开机修复循环。
+- **Win10/11 微码安全旁路**：配套 `微码开关工具.bat`，采用微软原厂 WHQL 签名文件占位替代，避免直接删文件引发的开机修复循环。
 
 ---
 
@@ -24,7 +28,7 @@
 > 2. **按显卡选择 `[1]` 或 `[2]`**：
 >    - 现代支持 UEFI GOP 的显卡 + GPT 系统盘（含虚拟化 ESXi/PVE UEFI 引导）请选 **`[1]` 甜点默认版**（`F8DV2ZH_8M.bin`，默认关 CSM、开 Above 4G/原生 ReBAR）；
 >    - 老显卡、无 GOP 亮机卡、传统 MBR 引导或不确定兼容性，请选 **`[2]` 原版默认版**（`F8DV2ZH_DEF_8M.bin`，保留全部魔改功能与菜单解锁但默认开启 CSM）。
-> 3. **强烈推荐仅刷 8 MB BIOS 区**：优先运行 **`FLASH_WINDOWS_F8DV2_BIOS_ONLY.bat`**（自动备份原片至 `BACKUP_BIOS_PRE_F8DV2.BIN`、8MB 硬拦截与 `SHA256` 回读校验），不触碰原厂 IFD 与 ME。
+> 3. **强烈推荐仅刷 8 MB BIOS 区**：优先运行 **`一键刷写BIOS.bat`**（自动备份原片至 `backups/<run>-bios.bin`、8MB 硬拦截与 `SHA256` 回读校验），不触碰原厂 IFD 与 ME。
 > 4. **避免中文 BIOS 乱码**：使用 `_DEF` 原版默认版或开启 CSM 时，**切勿在 `视频 (Video) = 传统模式 (Legacy)` 状态下直接开启 `大于 4G 地址解码`（Above 4G Decoding）**（会导致传统 VBE 初始化失败、回退 80×25 纯文本模式而满屏乱码）。现代 UEFI 显卡如需开启 4G/ReBAR，请直接刷甜点版并断电清 CMOS，或在 BIOS 内按顺序操作：**先将 `CSM → 视频` 改为 `UEFI` 保存重启 → 再禁用 `CSM` → 最后开启 `Above 4G` / `ReBAR`**；无 GOP 老卡/矿卡保持 `_DEF` 默认关闭 4G 即可。若已出现乱码，断电清 CMOS 即可恢复。
 
 ---
@@ -34,10 +38,10 @@
 ### 第 1 步：一键刷入（Windows）
 
 1. 将解压后的 `Huananzhi-X99-F8D-V2.0` 文件夹放到**纯英文短路径**下（例如 `D:\F8DV2\`）。
-2. 右键 **`FLASH_WINDOWS_F8DV2_BIOS_ONLY.bat`** → **以管理员身份运行**（自动备份 `BACKUP_BIOS_PRE_F8DV2.BIN` 并校验 `8,388,608` 字节）。
-3. 输入 **`1`**（甜点版 `F8DV2ZH_8M.bin`）或 **`2`**（原版默认版 `F8DV2ZH_DEF_8M.bin`），FPT 提示确认时按 **`Y`**。
+2. 以管理员身份运行 `一键刷写BIOS.bat`，核对型号、PCB 版本和引导模式。
+3. 按文件名选择固件，核对完整型号后输入 `Y`。脚本先备份到 `backups/`，写入后回读校验。
 
-> **备用方式**：完整 16 MB 刷写可运行 **`FLASH_WINDOWS_F8DV2_FULL.bat`**；DOS/FreeDOS 下运行 **`X_F8DV2.bat`**。
+> Windows 默认关闭整片写入。完整 ROM 仅供核对板型后使用编程器恢复。
 
 ### 第 2 步：清 CMOS & 按需调降压
 
@@ -64,7 +68,7 @@
 
 ### 第 3 步：按需开启 Win10/11 微码开关（仅 E5 v3 鸡血需要）
 
-- 先用 **CPU-Z / HWiNFO** 检查全核睿频（鸡血）是否已生效：**已生效则无需运行**（实测开启微码旁路可能导致内存延迟增加约 `11–12 ns`）；仅当鸡血未生效时，再右键以管理员身份运行 [`WIN10_11_MCUPDATE_TOGGLE.bat`](WIN10_11_MCUPDATE_TOGGLE.bat) 按 **`Y`** 启用微软签名微码旁路并重启（随时可再次运行按 **`R`** 无损还原；**切勿手动直接删除 `System32\mcupdate_GenuineIntel.dll`**，否则 Win10/11 会进开机修复蓝屏循环）。若使用 E5 v4 或 Linux / ESXi 宿主机可跳过本步。
+- 先用 **CPU-Z / HWiNFO** 检查全核睿频（鸡血）是否已生效：**已生效则无需运行**（实测开启微码旁路可能导致内存延迟增加约 `11–12 ns`）；仅当鸡血未生效时，再右键以管理员身份运行 [`微码开关工具.bat`](微码开关工具.bat) 按 **`Y`** 启用微软签名微码旁路并重启（随时可再次运行按 **`R`** 无损还原；**切勿手动直接删除 `System32\mcupdate_GenuineIntel.dll`**，否则 Win10/11 会进开机修复蓝屏循环）。若使用 E5 v4 或 Linux / ESXi 宿主机可跳过本步。
 
 ---
 
@@ -81,7 +85,7 @@
 - **Q：为什么不直接用 `F8DV311` 作为基础底包？**
   - 经逐模块反汇编对比，`F8DV311`（`2024-11-08`）除加入 4 个 Intel `SpsPei/SpsSmm/SpsDxe` 模块外，其 `GenericSio`（`27,872 → 28,064` B）、`SioDxeInit`（`9,888 → 10,112` B）及 IFD `0x0` 页均与 `F8DV27` 存在差异，对应主板硬件/SIO 版本可能不同。因此保留经过实机普及的 **`F8DV27`** 作为底座，仅安全移植 `F8DV311` 的原生 ReBAR `PciBus`（同厂同系、PE 层无 SIO 耦合），兼顾稳定性与原生 ReBAR。
 - **Q：怎么回退原厂 BIOS？**
-  - 回退刷前备份：`fptw64.exe -f BACKUP_BIOS_PRE_F8DV2.BIN -bios`；回退原厂底包：`fptw64.exe -f bak\F8DV27.bin`。
+使用 一键刷写BIOS.bat 的 R 恢复已校验的本机 BIOS 备份。
 
 ---
 

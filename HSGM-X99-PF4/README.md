@@ -1,5 +1,9 @@
 # 火神革命 HSGM X99-PF4 — SnowMod-X99BIOS v5.5
 
+> `兼容性体检.bat` 只读检测硬件，不运行 FPT。检查内容后按 C 复制。反馈时仅分享兼容性 JSON，切勿公开原始日志或备份。
+
+> **Windows 套件 v6.5**　运行 `一键刷写BIOS.bat`，以 `board.json` 和实际文件名为准，菜单编号随文件变化。`B` 仅备份，`R` 恢复本机备份，`I` 查看信息。请保存 `backups/` 和 `logs/`。`A → B` 单独备份整片，`A → E` 从已登记 ROM 提取并仅写 BIOS 区。
+
 > ⚠️ **未实机测试**｜对应需求：[Discussion #68](https://github.com/snow930/SnowMod-X99BIOS/discussions/68)。欢迎刷写实机后反馈 ECC、CR 时序调节与 ReBAR 实测情况。
 
 ## 1. 主板与底包信息
@@ -31,6 +35,6 @@
 ## 4. 刷写说明
 
 - **防混刷提示**：请确认主板为 **火神革命 X99-PF4**（DDR4，`$FID=G3X99911`），切勿与 `X99-S680` (`FLX99011`) 或其他品牌 X99 混刷。
-- **Windows 刷写**：以管理员身份运行 `FLASH_WINDOWS_PF4_BIOS_ONLY.bat`（仅刷 BIOS 区，推荐）或 `FLASH_WINDOWS_PF4_FULL.bat`。无 UEFI GOP 的老显卡请选择 `_DEF` 版本。
-- **DOS 刷写**：使用 `X_PF4.bat`（带备份）或 `X_PF4_NOBACKUP.bat`。
+> Windows 默认关闭整片写入。完整 ROM 仅供核对板型后使用编程器恢复。
+- **DOS 刷写**：使用 `X_DOS.bat`（带备份）或 `X_DOS_NOBACKUP.bat`。
 - **编程器**：使用编程器整片写入 16 MB `PF4ZH.ROM`（或 `PF4ZH_DEF.ROM`），刷后断电清 CMOS。

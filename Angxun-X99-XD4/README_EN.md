@@ -1,5 +1,9 @@
 # ANGXUN X99-XD4 V2.0 (Custom BIOS)
 
+> `兼容性体检.bat` creates a local hardware report without running FPT. Review it and press C to copy. Share only the JSON, never logs or backups.
+
+> **Windows kit v6.5**　Run `一键刷写BIOS.bat`. Match the filename in `board.json` as menu numbers can change. `B` backs up, `R` restores a matching local backup, `I` shows details. Keep `backups/` and `logs/`. Use `A → B` for a full backup or `A → E` to flash only the BIOS region from a registered ROM.
+
 > **Supported Motherboard**: ANGXUN X99-XD4 V2.0 (Single-Socket LGA2011-3 DDR4, C612 SPS `3.72.0.0`, `$FID = X9XD4001`, `2025-01-04`, 16 MB SPI Flash) ｜ **Verification Status**: ⚠️ Untested on real hardware
 > **Quick Entry**: [📥 Download One-Click Flash Kit](https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-XD4-V2.0/X99-XD4-flash-kit.zip) ｜ [中文说明](README.md)
 
@@ -21,16 +25,16 @@ Deeply customized from the official ANGXUN **X99-XD4 V2.0** stock BIOS [`bak/X9X
 > [!CAUTION]
 > 1. **Check Board Model — NEVER Cross-Flash XD3 or DD41**: Strictly for **ANGXUN X99-XD4 V2.0 (Single-Socket DDR4, `$FID = X9XD4001`, `2025-01-04`, 16 MB SPI Flash)**. **NEVER flash onto DDR3 `X99-XD3` (`X9XD3003`) or dual-socket `X99-DD41`**. Untested on real hardware — back up first.
 > 2. **Choose `[1]` or `[2]`**: Modern UEFI GOP + GPT → **`[1]` Sweet-Spot (`XD4ZH_8M.bin`)**; legacy/non-GOP GPUs or MBR → **`[2]` Stock-Defaults (`XD4ZH_DEF_8M.bin`)**.
-> 3. **Flash 8 MB BIOS Region First**: Run **`FLASH_WINDOWS_XD4_BIOS_ONLY.bat`** as Administrator (leaves stock IFD/ME untouched). For SPI programmer clips, always write the full 16 MB `.ROM`.
+> 3. **Flash 8 MB BIOS Region First**: Run **`一键刷写BIOS.bat`** as Administrator (leaves stock IFD/ME untouched). For SPI programmer clips, always write the full 16 MB `.ROM`.
 > 4. **Prevent Garbled Chinese BIOS Text**: On `_DEF` or with CSM enabled, **never enable `Above 4G Decoding` while `Video = Legacy`**. Switch `CSM → Video` to `UEFI`, save & reboot, disable `CSM`, then enable `Above 4G` / `ReBAR`.
 
 ---
 
 ## 🚀 3-Step Flash & Quick Start
 
-1. Extract to a **short ASCII path** (`D:\XD4\`), run **`FLASH_WINDOWS_XD4_BIOS_ONLY.bat`** as Administrator, choose **`1`** (or **`2`**), confirm with **`Y`**. (Full 16 MB: `FLASH_WINDOWS_XD4_FULL.bat`; DOS: `X_XD4.bat`.)
+> Full writes are disabled by default. Reserve full ROMs for programmer recovery after checking the board.
 2. Clear CMOS (or `F3` → `F4` in BIOS) and tune **`Intel 平台设置 → 超频设置`** (`偏移符号` MUST be `[-]`).
-3. Check **CPU-Z / HWiNFO** first to see if all-core turbo is already active: **if it is already active, do NOT run this toggle** (enabling the bypass can add ~`11–12 ns` RAM latency). Only if turbo fails to activate, right-click [`WIN10_11_MCUPDATE_TOGGLE.bat`](WIN10_11_MCUPDATE_TOGGLE.bat) → **Run as administrator**, press **`Y`**, and reboot (run again and press **`R`** anytime to restore losslessly; **NEVER delete `System32\mcupdate_GenuineIntel.dll` manually**, or Win10/11 will enter an automatic repair BSOD loop). E5 v4 or Linux / ESXi users can skip this step.
+3. Select by filename, confirm the exact board ID and enter `Y`. The tool backs up to `backups/` and verifies readback.
 
 ---
 

@@ -1,5 +1,9 @@
 # 华南金牌 HUANANZHI X99-T8D V2.4 双路（定制版 BIOS）
 
+> `兼容性体检.bat` 只读检测硬件，不运行 FPT。检查内容后按 C 复制。反馈时仅分享兼容性 JSON，切勿公开原始日志或备份。
+
+> **Windows 套件 v6.5**　运行 `一键刷写BIOS.bat`，以 `board.json` 和实际文件名为准，菜单编号随文件变化。`B` 仅备份，`R` 恢复本机备份，`I` 查看信息。请保存 `backups/` 和 `logs/`。`A → B` 单独备份整片，`A → E` 从已登记 ROM 提取并仅写 BIOS 区。
+
 > **适用主板**：华南金牌 HUANANZHI X99-T8D V2.4 双路（LGA2011-3 DDR3，正统 Intel C612 服务器南桥 `SPS 3.1.3.72`，`NCT5532D`，Intel 网卡，`$FID = X9T8D003`，`2022-07-12`，16 MB SPI Flash） ｜ **验证状态**：⚠️ 暂未实机测试（欢迎刷入实测打卡反馈！）
 > **快速入口**：[📥 下载一键刷写套件](https://github.com/snow930/SnowMod-X99BIOS/releases/download/T8DV24/Huananzhi-X99-T8D-V2.4-flash-kit.zip) ｜ [English](README_EN.md)
 
@@ -13,7 +17,7 @@
 - **双路全动态 E5 v3 鸡血 + IA/CLR/SA 三路负压 & 功耗墙解耦**：内置 `A134C001` v5.5 主引擎（`IntelSetup = 0x17CB`，诊断变量 `Sm17CBA134D`）与双路同步伴生驱动 `T8d24MpAll`，支持核心（IA）、环形总线（CLR）与系统代理（SA）三路 `5–110 mV` 独立负压，并解耦 `PpmInitialize` 覆写使 PL1/PL2（默认 `Auto` 按出厂熔丝 TDP 运行，手动上限 `300W/350W`）可按菜单生效；**在 BIOS 中配置一次即可同步作用于两颗 CPU**；插 E5 v4 自动跳过倍频解锁并保留调压。
 - **移植同源原生 Resizable BAR 开箱即用（免工具）**：移植 `Huananzhi-X99-F8D-V2.0`（`F8DV2ZH_8M.bin`）同源原生 `PciBus`（`69,376 B`，与本板同为 `Setup = 0x7D`，零重定位精确匹配），直接绑定至 **`大于 4G 地址解码`（`Above 4G Decoding @ Setup[0x48]`）**，无需独立的 `Re-Size BAR Support` 选项；甜点版默认开启 `Above 4G Decoding` 并关闭 `CSM`，**不需要运行 `ReBarState.exe`**。
 - **隐藏菜单解锁 + S3 / WOL 保留**：解锁 `0x03F0`（`OverClocking Feature`）、`0x007D`（`Page Policy`）、`0x007E`（`Memory Training`）与 `0x0381`（`XE Ratio Limit`），并插入 **`Form 0x0081`**（15B `EFI_IFR_REF`，`Memory Timings & Voltage Override`）且全量同步 `$SPF`（先干净扩容 `Platform` `.rsrc` 富余空间 `+0x20`）；完整保留原厂 **`Lan Wake up Control = Enabled`**（`Setup[0x73]=0`）与 `Other PCI OpROM = UEFI`（`Setup[0x7C]=1`）；甜点版默认将 `ACPI Sleep State` 由原厂禁用改为 `S3`（`Setup[0x2A]: 0 → 2`，`_DEF` 保持原厂 `0`），并同步调优封装 `C2`、关闭 `C3`/`C6`/`DMI ASPM`/`PCIe RP L1 Substates`/`MemTest`。
-- **Win10/11 微码安全旁路**：配套 `WIN10_11_MCUPDATE_TOGGLE.bat`，采用微软原厂 WHQL 签名文件占位替代，避免直接删文件引发的开机修复循环。
+- **Win10/11 微码安全旁路**：配套 `微码开关工具.bat`，采用微软原厂 WHQL 签名文件占位替代，避免直接删文件引发的开机修复循环。
 
 ---
 
@@ -24,7 +28,7 @@
 > 2. **刷写前先选对版本（脚本会让你二选一）**：
 >    * 选 **`[1]` 甜点默认版**（`T8DV24ZH_8M.bin`）：显卡支持纯 UEFI/GOP 且系统为 GPT 分区，选这个**开箱即开原生 ReBAR**（默认关闭 `CSM`、开启 `Above 4G Decoding`、开启 `S3`）。
 >    * 选 **`[2]` 原版默认版**（`T8DV24ZH_DEF_8M.bin`）：**老显卡、矿卡、无 GOP 显卡，或不确定自己显卡/系统支不支持纯 UEFI**，强烈选这个！全部魔改功能都在，默认保留原厂 CSM 开启、原厂睡眠设置（`ACPI Sleep State` 保持原厂 `0`）与默认设置，**保证先安全亮机不黑屏**，进 BIOS 后再按需调整。
-> 3. **优先只刷 8MB BIOS 区**：解压到**纯英文短路径**（例如 `C:\T8DV24\`），优先运行 **`FLASH_WINDOWS_T8DV24_BIOS_ONLY.bat`** 仅刷后 8MB，不动原厂 IFD/SPS，风险最低且自带回读校验。
+> 3. **优先只刷 8MB BIOS 区**：解压到**纯英文短路径**（例如 `C:\T8DV24\`），优先运行 **`一键刷写BIOS.bat`** 仅刷后 8MB，不动原厂 IFD/SPS，风险最低且自带回读校验。
 > 4. **避免中文 BIOS 乱码**：使用 `_DEF` 原版默认版或开启 CSM 时，**切勿在 `视频 (Video) = 传统模式 (Legacy)` 状态下直接开启 `大于 4G 地址解码`（Above 4G Decoding）**（会导致传统 VBE 初始化失败、回退 80×25 纯文本模式而满屏乱码）。现代 UEFI 显卡如需开启 4G/ReBAR，请直接刷甜点版并断电清 CMOS，或在 BIOS 内按顺序操作：**先将 `CSM → 视频` 改为 `UEFI` 保存重启 → 再禁用 `CSM` → 最后开启 `Above 4G` / `ReBAR`**；无 GOP 老卡/矿卡保持 `_DEF` 默认关闭 4G 即可。若已出现乱码，断电清 CMOS 即可恢复。
 
 ---
@@ -34,10 +38,10 @@
 ### 第 1 步：一键刷入（Windows）
 
 1. 将解压后的目录放到**纯英文短路径**下（例如 `C:\T8DV24\`）。
-2. 右键 **`FLASH_WINDOWS_T8DV24_BIOS_ONLY.bat`** → **以管理员身份运行**（若 Windows 报驱动拦截，请先在 Windows 安全中心关闭“内核隔离 → 内存完整性”并重启；若脚本出现硬件交叉确认提示，请核对主板 PCB 丝印与 `$FID = X9T8D003` 后再继续）。
-3. 输入 **`1`**（甜点版 `T8DV24ZH_8M.bin`）或 **`2`**（原版默认版 `T8DV24ZH_DEF_8M.bin`），核对主板信息后输入 **`Y`**；脚本会先自动备份原 BIOS 为 `BACKUP_BIOS_PRE_T8DV24.BIN`（校验 `8,388,608` 字节），再写入固件（FPT 提示确认时按 **`Y`**）并自动回读比对校验。
+2. 以管理员身份运行 `一键刷写BIOS.bat`，核对型号、PCB 版本和引导模式。
+3. 按文件名选择固件，核对完整型号后输入 `Y`。脚本先备份到 `backups/`，写入后回读校验。
 
-> **备用方式**：完整 16 MB 刷写可运行 **`FLASH_WINDOWS_T8DV24_FULL.bat`**；DOS/FreeDOS 下运行 **`X_T8DV24.bat`**（无备份脚本为 `X_T8DV24_NOBACKUP.bat`）；编程器救砖请整片写入 `T8DV24ZH.ROM`（或 `T8DV24ZH_DEF.ROM`）并断电清 CMOS。
+> Windows 默认关闭整片写入。完整 ROM 仅供核对板型后使用编程器恢复。
 
 ### 第 2 步：清 CMOS & 按需调降压
 
@@ -63,7 +67,7 @@
 
 ### 第 3 步：按需开启 Win10/11 微码开关与验证（仅 E5 v3 鸡血需要）
 
-1. 先用 **CPU-Z / HWiNFO** 检查全核睿频（鸡血）是否已生效：**已生效则无需运行**（实测开启微码旁路可能导致内存延迟增加约 `11–12 ns`）；仅当鸡血未生效时，再右键以管理员身份运行 [`WIN10_11_MCUPDATE_TOGGLE.bat`](WIN10_11_MCUPDATE_TOGGLE.bat) 按 **`Y`** 启用微软签名微码旁路并重启（随时可再次运行按 **`R`** 无损还原；**切勿手动直接删除 `System32\mcupdate_GenuineIntel.dll`**，否则 Win10/11 会进开机修复蓝屏循环）。若使用 E5 v4 或 Linux / ESXi 宿主机可跳过本步。
+1. 先用 **CPU-Z / HWiNFO** 检查全核睿频（鸡血）是否已生效：**已生效则无需运行**（实测开启微码旁路可能导致内存延迟增加约 `11–12 ns`）；仅当鸡血未生效时，再右键以管理员身份运行 [`微码开关工具.bat`](微码开关工具.bat) 按 **`Y`** 启用微软签名微码旁路并重启（随时可再次运行按 **`R`** 无损还原；**切勿手动直接删除 `System32\mcupdate_GenuineIntel.dll`**，否则 Win10/11 会进开机修复蓝屏循环）。若使用 E5 v4 或 Linux / ESXi 宿主机可跳过本步。
 2. 本版已内置移植原生 `PciBus` ReBAR，**无需运行 `ReBarState.exe`**。重启电脑后，在 CPU-Z / HWiNFO / GPU-Z 中即可确认全核鸡血、负压与 `Resizable BAR = Enabled`。
 
 ---
@@ -86,9 +90,9 @@ A：本版甜点版与 `_DEF` 均完整保留原厂 **`Lan Wake up Control = Ena
 
 **Q：怎么回退到刷机前或官方原厂底包？**  
 A：
-* **退回刷机前备份**（最推荐）：在纯英文目录中用管理员终端执行 `fptw64.exe -f BACKUP_BIOS_PRE_T8DV24.BIN -bios`。
+使用 一键刷写BIOS.bat 的 R 恢复已校验的本机 BIOS 备份。
 * **退回原厂 16MB 底包**：将 [`bak/T8DV24.bin`](bak/T8DV24.bin) 复制到当前目录后管理员终端执行 `fptw64.exe -f T8DV24.bin`（或编程器整片写入）。
-* **恢复 Win10/11 原版微码**：运行 **`WIN10_11_MCUPDATE_TOGGLE.bat`** 按 **`R`** 即可一键还原。
+* **恢复 Win10/11 原版微码**：运行 **`微码开关工具.bat`** 按 **`R`** 即可一键还原。
 
 ---
 
@@ -135,10 +139,10 @@ Huananzhi-X99-T8D-V2.4/
 ├─ T8DV24ZH_DEF_8M.bin                   # 原版默认版 8MB BIOS 区（保持原厂默认，老显卡兼容）
 ├─ T8DV24ZH.ROM                          # 16MB 完整镜像（原厂 IFD/SPS + 魔改 BIOS 区）
 ├─ T8DV24ZH_DEF.ROM                      # 原版默认版 16MB 完整镜像（保持原厂默认，老显卡兼容）
-├─ FLASH_WINDOWS_T8DV24_BIOS_ONLY.bat    # Windows 首选：提权 + 备份 + 仅刷 8MB BIOS 区 + 回读校验
-├─ FLASH_WINDOWS_T8DV24_FULL.bat         # Windows 备用：提权 + 备份 + 16MB 整片刷写
-├─ X_T8DV24.bat / X_T8DV24_NOBACKUP.bat  # DOS：16MB 整片刷写脚本
-├─ WIN10_11_MCUPDATE_TOGGLE.bat             # Windows 10/11 微软签名微码旁路脚本
+├─ 一键刷写BIOS.bat     # SnowMod v6.5
+├─ board.json     # 主板策略、镜像与 SHA256
+├─ X_DOS.bat / X_DOS_NOBACKUP.bat  # DOS：16MB 整片刷写脚本
+├─ 微码开关工具.bat             # Windows 10/11 微软签名微码旁路脚本
 ├─ fpt.exe / fptw64.exe / fparts.txt / idrvdll32e.DLL / pmxdll32e.DLL
 ├─ README.md / README_EN.md              # 中英文说明文档
 └─ bak/

@@ -1,5 +1,9 @@
 # ANGXUN X99-QD3 V2.0 (Custom BIOS)
 
+> `兼容性体检.bat` creates a local hardware report without running FPT. Review it and press C to copy. Share only the JSON, never logs or backups.
+
+> **Windows kit v6.5**　Run `一键刷写BIOS.bat`. Match the filename in `board.json` as menu numbers can change. `B` backs up, `R` restores a matching local backup, `I` shows details. Keep `backups/` and `logs/`. Use `A → B` for a full backup or `A → E` to flash only the BIOS region from a registered ROM.
+
 > **Supported Motherboard**: ANGXUN X99-QD3 V2.0 (Single-Socket LGA2011-3 DDR3, genuine C612 / Intel SPS `3.1.3.72`, 16MB SPI Flash, `$FID = X9QD3003`, `V2.0 / 2026-10-13`, `NCT5532D`, native stock ReBAR) ｜ **Verification Status**: ⚠️ Not yet hardware-tested (all static structure, container, PE, IFR, and font checks passed; always back up your stock BIOS before flashing)
 > **Quick Entry**: [📦 Download One-Click Flash Kit](https://github.com/snow930/SnowMod-X99BIOS/releases/download/Angxun-X99-QD3-V2.0/Angxun-X99-QD3-V2.0-flash-kit.zip) ｜ [中文说明](README.md)
 
@@ -29,7 +33,7 @@ Deeply customized based on the official Angxun `X99-QD3 V2.0_003_2026-10-13` bas
 > 2. **Pick the Right Variant Before Flashing (Interactive Choice in Script)**:
 >    * Choose **`[1]` Sweet-Spot Default** (`QD3V20ZH_8M.bin`): If your GPU supports pure UEFI/GOP and your OS drive uses GPT partitioning, choose this for **native ReBAR enabled out of the box**.
 >    * Choose **`[2]` Stock-Defaults Variant** (`QD3V20ZH_DEF_8M.bin`): **For older GPUs, mining cards, non-GOP GPUs, or if you are unsure whether your GPU/OS supports pure UEFI**, strongly choose this! It keeps 100% of all modded features, only leaving stock CSM enabled by default so **it is guaranteed to POST and display without a black screen**; you can adjust settings in BIOS afterward.
-> 3. **Prefer Flashing Only the 8MB BIOS Region**: Extract to a **short ASCII-only path** (e.g., `C:\QD3V20\`) and prefer running **`FLASH_WINDOWS_QD3V20_BIOS_ONLY.bat`** to flash only the latter 8MB without touching stock IFD/ME — lowest risk, with automatic read-back verification.
+> 3. **Prefer Flashing Only the 8MB BIOS Region**: Extract to a **short ASCII-only path** (e.g., `C:\QD3V20\`) and prefer running **`一键刷写BIOS.bat`** to flash only the latter 8MB without touching stock IFD/ME — lowest risk, with automatic read-back verification.
 > 4. **Prevent Garbled Chinese BIOS Text**: When using the `_DEF` Stock-Defaults edition or with CSM enabled, **never enable `Above 4G Decoding` while `Video = Legacy`** (this causes Legacy VBE initialization to fail and fall back to 80×25 plain text mode, resulting in full-screen garbled characters). For modern UEFI GOP GPUs, flash the Sweet-Spot edition and clear CMOS, or change BIOS settings strictly in this order: **set `CSM → Video` to `UEFI` → save & reboot → disable `CSM` → enable `Above 4G` / `ReBAR`**. Legacy/non-GOP GPUs should keep Above 4G disabled under `_DEF`. If garbled text already occurred, power off and clear CMOS to recover.
 
 ---
@@ -39,9 +43,9 @@ Deeply customized based on the official Angxun `X99-QD3 V2.0_003_2026-10-13` bas
 ### Step 1: One-Click Firmware Flash
 
 1. Extract the package to a **short ASCII-only path** (e.g., `C:\QD3V20\`).
-2. Right-click **`FLASH_WINDOWS_QD3V20_BIOS_ONLY.bat`** → **Run as administrator** (if Windows blocks the FPT driver, disable Windows Security → Core Isolation → Memory Integrity and reboot first).
-3. Follow the prompt and enter **`1`** (Sweet-Spot) or **`2`** (Stock-Defaults), verify the board info and enter **`Y`**; the script automatically backs up your current BIOS as `BACKUP_BIOS_PRE_QD3V20.BIN` (verifying `8,388,608` bytes), writes the firmware (press **`Y`** when FPT prompts), and performs automatic read-back verification.
-   * For a full 16MB flash, use `FLASH_WINDOWS_QD3V20_FULL.bat`; in DOS, boot into FreeDOS and run `X_QD3V20.bat` / `X_QD3V20_NOBACKUP.bat`; for SPI programmer recovery, flash the full 16MB `QD3V20ZH.ROM` (or `QD3V20ZH_DEF.ROM`) and clear CMOS.
+2. Run `一键刷写BIOS.bat` as administrator. Check the board, PCB revision and boot mode.
+3. Select by filename, confirm the exact board ID and enter `Y`. The tool backs up to `backups/` and verifies readback.
+> Full writes are disabled by default. Reserve full ROMs for programmer recovery after checking the board.
 
 ### Step 2: Clear CMOS & Tune Undervolting as Needed
 
@@ -66,7 +70,7 @@ Deeply customized based on the official Angxun `X99-QD3 V2.0_003_2026-10-13` bas
 
 ### Step 3: Optional Win10/11 Microcode Safe Bypass & Verify
 
-1. Check **CPU-Z / HWiNFO** first to see if all-core turbo is already active: **if it is already active, do NOT run this toggle** (enabling the bypass can add ~`11–12 ns` RAM latency). Only if turbo fails to activate, right-click [`WIN10_11_MCUPDATE_TOGGLE.bat`](WIN10_11_MCUPDATE_TOGGLE.bat) → **Run as administrator**, press **`Y`**, and reboot (run again and press **`R`** anytime to restore losslessly; **NEVER delete `System32\mcupdate_GenuineIntel.dll` manually**, or Win10/11 will enter an automatic repair BSOD loop). E5 v4 or Linux / ESXi users can skip this step.
+1. Check **CPU-Z / HWiNFO** first to see if all-core turbo is already active: **if it is already active, do NOT run this toggle** (enabling the bypass can add ~`11–12 ns` RAM latency). Only if turbo fails to activate, right-click [`微码开关工具.bat`](微码开关工具.bat) → **Run as administrator**, press **`Y`**, and reboot (run again and press **`R`** anytime to restore losslessly; **NEVER delete `System32\mcupdate_GenuineIntel.dll` manually**, or Win10/11 will enter an automatic repair BSOD loop). E5 v4 or Linux / ESXi users can skip this step.
 2. This build uses the native `PciBus` ReBAR engine, so **you do NOT need to run `ReBarState.exe`**. Reboot and verify all-core turbo, negative voltage offsets, and `Resizable BAR = Enabled` in CPU-Z / HWiNFO / GPU-Z.
 
 ---
@@ -84,9 +88,9 @@ A: Check the following in order:
 
 **Q: How do I roll back to my pre-flash backup or the stock factory image?**  
 A:
-* **Restore pre-flash backup** (recommended): From an elevated terminal in an ASCII-only folder, run `fptw64.exe -f BACKUP_BIOS_PRE_QD3V20.BIN -bios`.
+Use R in 一键刷写BIOS.bat to restore a verified local BIOS backup.
 * **Restore stock 16MB image**: Copy [`bak/X9QD3003.bin`](bak/X9QD3003.bin) to the current directory and run `fptw64.exe -f X9QD3003.bin` in an elevated terminal (or write via SPI programmer).
-* **Restore original Win10/11 microcode**: Run **`WIN10_11_MCUPDATE_TOGGLE.bat`** and press **`R`** to restore losslessly.
+* **Restore original Win10/11 microcode**: Run **`微码开关工具.bat`** and press **`R`** to restore losslessly.
 
 ---
 
@@ -133,10 +137,10 @@ Angxun-X99-QD3-V2.0/
 ├─ QD3V20ZH_DEF_8M.bin                   # Stock-defaults 8MB BIOS region (keeps stock defaults for legacy GPUs)
 ├─ QD3V20ZH.ROM                          # 16MB full image (stock IFD/ME + modded BIOS region)
 ├─ QD3V20ZH_DEF.ROM                      # Stock-defaults 16MB full image (keeps stock defaults for legacy GPUs)
-├─ FLASH_WINDOWS_QD3V20_BIOS_ONLY.bat    # Windows primary: UAC elevation + backup + 8MB BIOS-only flash + read-back verify
-├─ FLASH_WINDOWS_QD3V20_FULL.bat         # Windows alternative: UAC elevation + backup + full 16MB flash
-├─ X_QD3V20.bat / X_QD3V20_NOBACKUP.bat  # DOS: full 16MB flash scripts
-├─ WIN10_11_MCUPDATE_TOGGLE.bat          # Windows 10/11 Microsoft-signed microcode bypass script
+├─ 一键刷写BIOS.bat     # SnowMod v6.5
+├─ board.json     # Board policy, images and SHA256
+├─ X_DOS.bat / X_DOS_NOBACKUP.bat  # DOS: full 16MB flash scripts
+├─ 微码开关工具.bat          # Windows 10/11 Microsoft-signed microcode bypass script
 ├─ fpt.exe / fptw64.exe / fparts.txt / idrvdll32e.dll / pmxdll32e.dll
 ├─ README.md / README_EN.md              # Chinese & English documentation
 └─ bak/

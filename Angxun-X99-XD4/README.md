@@ -1,5 +1,9 @@
 # 昂迅 ANGXUN X99-XD4 V2.0（定制版 BIOS）
 
+> `兼容性体检.bat` 只读检测硬件，不运行 FPT。检查内容后按 C 复制。反馈时仅分享兼容性 JSON，切勿公开原始日志或备份。
+
+> **Windows 套件 v6.5**　运行 `一键刷写BIOS.bat`，以 `board.json` 和实际文件名为准，菜单编号随文件变化。`B` 仅备份，`R` 恢复本机备份，`I` 查看信息。请保存 `backups/` 和 `logs/`。`A → B` 单独备份整片，`A → E` 从已登记 ROM 提取并仅写 BIOS 区。
+
 > **适用主板**：昂迅 ANGXUN X99-XD4 V2.0（单路 LGA2011-3 DDR4，C612 SPS `3.72.0.0`，`$FID = X9XD4001`，`2025-01-04`，16 MB SPI Flash） ｜ **验证状态**：⚠️ 暂未实机测试
 > **快速入口**：[📥 下载一键刷写套件](https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-XD4-V2.0/X99-XD4-flash-kit.zip) ｜ [English](README_EN.md)
 
@@ -13,7 +17,7 @@
 - **全动态 E5 v3 鸡血 + 不锁倍频 XE 放行 + 三路负压 & 功耗墙解耦**：内置 `A134C001` v5.5 主引擎与 `A134S3Pei` v5.5 S3 唤醒恢复驱动，**自动识别不锁倍频 `E5-16xx v3 / i7-5xxx`（`ocBins == 7`）放行 `MSR 0x1AF` 与 `OC_LOCK` 交还原厂 `PpmInitialize` 处理 `XE 倍频限制`**，同步 `MSR 0x601` 电流墙（`Current Config`/`Current Limitation`）；支持核心（IA）、环形总线（CLR）与系统代理（SA）三路独立负压（**已解除人为 `-110 mV` 上限**，保留 OC Mailbox 11 位硬件防溢出保护；建议从 `40~60 mV` 起步、每步 `5 mV`，过激不开机断电清 CMOS 即可恢复），并解耦 `PpmInitialize` 覆写使 PL1/PL2（默认 `Auto` 按出厂熔丝 TDP 运行，手动上限 `300W/350W`）可按菜单生效；插 E5 v4 自动跳过倍频解锁并保留调压。
 - **原厂原生 Resizable BAR 开箱即用（免工具）**：原厂 `PciBus`（`69,376 B`，与社区已实测的 `Angxun-X99-XD3` 逐字节一致）原生内置 PCIe ExtCap `0x15` ReBAR 支持；甜点版默认开启 `Above 4G Decoding`、`Re-Size BAR Support` 与 `UEFI OpROM` 并关闭 `CSM`，无需运行 `ReBarState.exe`。
 - **微码精简 + 隐藏菜单解锁与稳定调优**：仅移除 `17088572` 实微码区内的 `0x306F2`（保留 E5 v4 `0x0406F1` 与 `MPDT`，同步更新 `FIT`）；解锁 `OverClocking Feature`、`Page Policy`、`Memory Training`、`XE Ratio Limit` 与 `Memory Timings & Voltage Override`；甜点版默认开启超频、封装 `C2`、禁用 `C3`/`C6`/`DMI ASPM`/`PCIe RP L1 Substates`/`MemTest`。
-- **Win10/11 微码安全旁路**：配套 `WIN10_11_MCUPDATE_TOGGLE.bat`，采用微软原厂 WHQL 签名文件占位替代。
+- **Win10/11 微码安全旁路**：配套 `微码开关工具.bat`，采用微软原厂 WHQL 签名文件占位替代。
 
 ---
 
@@ -24,7 +28,7 @@
 > 2. **按显卡选择 `[1]` 或 `[2]`**：
 >    - 现代支持 UEFI GOP 的显卡 + GPT 系统盘请选 **`[1]` 甜点默认版**（`XD4ZH_8M.bin`，默认关 CSM、开 Above 4G/原生 ReBAR）；
 >    - 老显卡、无 GOP 亮机卡或 MBR 引导，请选 **`[2]` 原版默认版**（`XD4ZH_DEF_8M.bin`，保留全部魔改功能与菜单解锁但四重默认恢复原厂设置）。
-> 3. **强烈推荐仅刷 8 MB BIOS 区**：优先运行 **`FLASH_WINDOWS_XD4_BIOS_ONLY.bat`**（自动备份原片至 `BACKUP_BIOS_PRE_XD4.BIN`、8MB 硬拦截与 `SHA256` 回读校验）。编程器夹子刷写时必须整片写入 16 MB `.ROM`（严禁夹写 `_8M.bin`）。
+> 3. **强烈推荐仅刷 8 MB BIOS 区**：优先运行 **`一键刷写BIOS.bat`**（自动备份原片至 `backups/<run>-bios.bin`、8MB 硬拦截与 `SHA256` 回读校验）。编程器夹子刷写时必须整片写入 16 MB `.ROM`（严禁夹写 `_8M.bin`）。
 > 4. **避免中文 BIOS 乱码**：使用 `_DEF` 原版默认版或开启 CSM 时，**切勿在 `视频 (Video) = 传统模式 (Legacy)` 状态下直接开启 `大于 4G 地址解码`（Above 4G Decoding）**（会导致传统 VBE 初始化失败、回退 80×25 纯文本模式而满屏乱码）。现代 UEFI 显卡如需开启 4G/ReBAR，请直接刷甜点版并断电清 CMOS，或在 BIOS 内按顺序操作：**先将 `CSM → 视频` 改为 `UEFI` 保存重启 → 再禁用 `CSM` → 最后开启 `Above 4G` / `ReBAR`**。若已出现乱码，断电清 CMOS 即可恢复。
 
 ---
@@ -34,10 +38,10 @@
 ### 第 1 步：一键刷入（Windows）
 
 1. 将解压后的目录放到**纯英文短路径**下（例如 `D:\XD4\`）。
-2. 右键 **`FLASH_WINDOWS_XD4_BIOS_ONLY.bat`** → **以管理员身份运行**（自动备份 `BACKUP_BIOS_PRE_XD4.BIN` 并校验 `8,388,608` 字节）。
-3. 输入 **`1`**（甜点版 `XD4ZH_8M.bin`）或 **`2`**（原版默认版 `XD4ZH_DEF_8M.bin`），FPT 提示确认时按 **`Y`**。
+2. 以管理员身份运行 `一键刷写BIOS.bat`，核对型号、PCB 版本和引导模式。
+3. 按文件名选择固件，核对完整型号后输入 `Y`。脚本先备份到 `backups/`，写入后回读校验。
 
-> **备用方式**：完整 16 MB 刷写可运行 **`FLASH_WINDOWS_XD4_FULL.bat`**；DOS/FreeDOS 下运行 **`X_XD4.bat`**。
+> Windows 默认关闭整片写入。完整 ROM 仅供核对板型后使用编程器恢复。
 
 ### 第 2 步：清 CMOS & 按需调降压
 
@@ -51,7 +55,7 @@
 
 ### 第 3 步：按需开启 Win10/11 微码开关（仅 E5 v3 鸡血需要）
 
-- 先用 **CPU-Z / HWiNFO** 检查全核睿频（鸡血）是否已生效：**已生效则无需运行**（实测开启微码旁路可能导致内存延迟增加约 `11–12 ns`）；仅当鸡血未生效时，再右键以管理员身份运行 [`WIN10_11_MCUPDATE_TOGGLE.bat`](WIN10_11_MCUPDATE_TOGGLE.bat) 按 **`Y`** 启用微软签名微码旁路并重启（随时可再次运行按 **`R`** 无损还原；**切勿手动直接删除 `System32\mcupdate_GenuineIntel.dll`**，否则 Win10/11 会进开机修复蓝屏循环）。若使用 E5 v4 或 Linux / ESXi 宿主机可跳过本步。
+- 先用 **CPU-Z / HWiNFO** 检查全核睿频（鸡血）是否已生效：**已生效则无需运行**（实测开启微码旁路可能导致内存延迟增加约 `11–12 ns`）；仅当鸡血未生效时，再右键以管理员身份运行 [`微码开关工具.bat`](微码开关工具.bat) 按 **`Y`** 启用微软签名微码旁路并重启（随时可再次运行按 **`R`** 无损还原；**切勿手动直接删除 `System32\mcupdate_GenuineIntel.dll`**，否则 Win10/11 会进开机修复蓝屏循环）。若使用 E5 v4 或 Linux / ESXi 宿主机可跳过本步。
 
 ---
 

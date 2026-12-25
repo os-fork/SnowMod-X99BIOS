@@ -1,5 +1,9 @@
 # Angxun X99-DD41 V1.0 Dual-Socket (Custom BIOS)
 
+> `兼容性体检.bat` creates a local hardware report without running FPT. Review it and press C to copy. Share only the JSON, never logs or backups.
+
+> **Windows kit v6.5**　Run `一键刷写BIOS.bat`. Match the filename in `board.json` as menu numbers can change. `B` backs up, `R` restores a matching local backup, `I` shows details. Keep `backups/` and `logs/`. Use `A → B` for a full backup or `A → E` to flash only the BIOS region from a registered ROM.
+
 > **Supported Board**: Angxun X99-DD41 V1.0 Dual-Socket (16 MB SPI Flash) ｜ **Verification Status**: ⚠️ Not yet hardware-tested  
 > **Quick Entry**: [📥 Download One-Click Flash Kit](https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-DD41-V1.0/X99-DD41-flash-kit.zip) ｜ [中文说明](README.md)
 
@@ -13,7 +17,7 @@ Deeply customized from Angxun's official **X99-DD41 V1.0** factory package [`bak
 - **Dual-Socket Full-Dynamic E5 v3 Turbo Unlock + IA/CLR/SA 3-Rail Undervolt & Power-Limit Decoupling**: Built-in `A134C001` v5.5 main engine and `Dd41MpAll` dual-socket sync driver, supporting 3-rail `5–110 mV` independent negative offsets on Core (IA), Ring/Cache (CLR), and System Agent (SA), and decoupling `PpmInitialize` overwrites so menu PL1/PL2 (default fallback `205W/230W`, ceiling `300W/350W`) take effect; automatically skips multiplier unlock on E5 v4 CPUs while keeping dynamic voltage tuning.
 - **Single-Switch Native Resizable BAR**: Transplants the same-lineage `X99-DD31` native `PciBus` ReBAR engine bound to `Above 4G Decoding` (no standalone ReBAR item in the menu is expected by design), enabled out of the box with `CSM` disabled — no need to run `ReBarState.exe`.
 - **Out-of-the-Box Stability Tuning**: Master OC switch enabled and sweet-spot defaults `Core -30 mV` / `CLR -20 mV` / `SA 0 mV` (`*_DEF` keeps `0 mV`) for mild sweet-spot defaults (`Core -30 mV` / `CLR -20 mV` / `SA 0 mV`, `Tau=56s`, `1.2x/1.4x TDP`; `*_DEF` stays stock `0 mV`); Package C-State limited to `C2` with `C3/C6` disabled; ASPM/L1/MemTest disabled and hidden OC & memory menus unlocked. Includes a Stock-Defaults edition image for legacy GPUs without GOP.
-- **Win10/11 Microcode Safe Bypass**: Bundled with `WIN10_11_MCUPDATE_TOGGLE.bat`, using a Microsoft WHQL-signed placeholder replacement to avoid Automatic Repair boot loops caused by deleting system files directly.
+- **Win10/11 Microcode Safe Bypass**: Bundled with `微码开关工具.bat`, using a Microsoft WHQL-signed placeholder replacement to avoid Automatic Repair boot loops caused by deleting system files directly.
 
 ---
 
@@ -22,7 +26,7 @@ Deeply customized from Angxun's official **X99-DD41 V1.0** factory package [`bak
 > [!CAUTION]
 > 1. **Verify Motherboard Model & Testing Status**: Confirm your board is **Angxun X99-DD41 V1.0 (16 MB SPI Flash)** before flashing. This release is completely rebuilt under SnowMod v5 following hardware-verified architecture with all container/PE/IFR/font checks passing, but **it has not yet been tested on real X99-DD41 V1.0 hardware** — always back up your current BIOS before proceeding.
 > 2. **Choose `[1]` or `[2]` Based on Your GPU**: The flash script prompts for one of two editions — for mainstream UEFI GOP-capable GPUs + GPT OS drives, select **`[1]` Sweet-Spot Default Edition** (`DD41ZH_8M.bin`, CSM disabled, native ReBAR enabled out of the box); if you use a legacy GPU, mining card, non-GOP GPU, or are unsure about compatibility, select **`[2]` Stock-Defaults Edition** (`DD41ZH_DEF_8M.bin`, keeps all modded features while keeping CSM enabled at factory defaults for safe display output).
-> 3. **Prefer Flashing Only the 8 MB BIOS Region**: Preferentially run **`FLASH_WINDOWS_DD41_BIOS_ONLY.bat`** (automatic hardware pre-check, backs up original BIOS to `BACKUP_BIOS_PRE_DD41.BIN`, 8MB size guard, and automatic `fc /b` read-back verification after flashing), leaving factory IFD/ME and NIC MAC untouched for lower risk.
+> 3. **Prefer Flashing Only the 8 MB BIOS Region**: Preferentially run **`一键刷写BIOS.bat`** (automatic hardware pre-check, backs up original BIOS to `backups/<run>-bios.bin`, 8MB size guard, and automatic `fc /b` read-back verification after flashing), leaving factory IFD/ME and NIC MAC untouched for lower risk.
 > 4. **Prevent Garbled Chinese BIOS Text**: When using the `_DEF` Stock-Defaults edition or with CSM enabled, **never enable `Above 4G Decoding` while `Video = Legacy`** (this causes Legacy VBE initialization to fail and fall back to 80×25 plain text mode, resulting in full-screen garbled characters). For modern UEFI GOP GPUs, flash the Sweet-Spot edition and clear CMOS, or change BIOS settings strictly in this order: **set `CSM → Video` to `UEFI` → save & reboot → disable `CSM` → enable `Above 4G` / `ReBAR`**. Legacy/non-GOP GPUs should keep Above 4G disabled under `_DEF`. If garbled text already occurred, power off and clear CMOS to recover.
 
 ---
@@ -32,10 +36,10 @@ Deeply customized from Angxun's official **X99-DD41 V1.0** factory package [`bak
 ### Step 1: One-Click Flash (Windows)
 
 1. Place the extracted `Angxun-X99-DD41-V1.0` folder in a **short ASCII-only path** (e.g., `D:\DD41\`).
-2. Right-click **`FLASH_WINDOWS_DD41_BIOS_ONLY.bat`** → **Run as administrator** (automatically backs up `BACKUP_BIOS_PRE_DD41.BIN` and verifies `8,388,608` bytes).
-3. Enter **`1`** (Sweet-Spot edition `DD41ZH_8M.bin`) or **`2`** (Stock-Defaults edition `DD41ZH_DEF_8M.bin`) when prompted, press **`Y`** when FPT asks for confirmation, and automatic `fc /b` read-back comparison runs upon completion.
+2. Run `一键刷写BIOS.bat` as administrator. Check the board, PCB revision and boot mode.
+3. Select by filename, confirm the exact board ID and enter `Y`. The tool backs up to `backups/` and verifies readback.
 
-> **Alternative Methods**: To flash the full 16 MB image, run **`FLASH_WINDOWS_DD41_FULL.bat`** to flash `DD41ZH.ROM`; in DOS/FreeDOS, copy the files to the root of a USB drive, run **`X_DD41.bat`**, and press `Y`.
+> Full writes are disabled by default. Reserve full ROMs for programmer recovery after checking the board.
 
 ### Step 2: Clear CMOS & Tune Undervolt as Needed
 
@@ -65,7 +69,7 @@ Deeply customized from Angxun's official **X99-DD41 V1.0** factory package [`bak
 
 > If you are using **E5 v4 processors**, you do not need the microcode bypass script and can skip directly to verifying in Windows.
 
-1. Check **CPU-Z / HWiNFO** first to see if all-core turbo is already active: **if it is already active, do NOT run this toggle** (enabling the bypass can add ~`11–12 ns` RAM latency). Only if turbo fails to activate, right-click [`WIN10_11_MCUPDATE_TOGGLE.bat`](WIN10_11_MCUPDATE_TOGGLE.bat) → **Run as administrator**, press **`Y`**, and reboot (run again and press **`R`** anytime to restore losslessly; **NEVER delete `System32\mcupdate_GenuineIntel.dll` manually**, or Win10/11 will enter an automatic repair BSOD loop). E5 v4 or Linux / ESXi users can skip this step.
+1. Check **CPU-Z / HWiNFO** first to see if all-core turbo is already active: **if it is already active, do NOT run this toggle** (enabling the bypass can add ~`11–12 ns` RAM latency). Only if turbo fails to activate, right-click [`微码开关工具.bat`](微码开关工具.bat) → **Run as administrator**, press **`Y`**, and reboot (run again and press **`R`** anytime to restore losslessly; **NEVER delete `System32\mcupdate_GenuineIntel.dll` manually**, or Win10/11 will enter an automatic repair BSOD loop). E5 v4 or Linux / ESXi users can skip this step.
 2. Reboot and open **HWiNFO / CPU-Z / GPU-Z** to verify dual-socket all-core turbo, 3-rail negative offsets, and Resizable BAR are active (no need to run `ReBarState.exe`).
 
 ---
@@ -80,9 +84,9 @@ Deeply customized from Angxun's official **X99-DD41 V1.0** factory package [`bak
   - The stock `Setup` layout on this board has no separate ReBAR field, so this build uses a **single-switch native ReBAR design**: ReBAR is bound directly to `大于 4G 地址解码` (`Above 4G Decoding`). Having no standalone ReBAR option in the menu **is expected by design**!
   - Verify `大于 4G 地址解码` (`Above 4G Decoding`) is `启用` (`Enabled`), `CSM` is `禁用` (`Disabled`), your OS drive is GPT-partitioned, and your GPU/driver supports ReBAR (no need to run `ReBarState.exe`).
 - **Q: How do I roll back to my pre-flash backup or the official factory BIOS?**
-  - **Restore pre-flash backup (recommended)**: Open an Administrator Command Prompt in the kit directory and flash the auto-generated backup: `fptw64.exe -f BACKUP_BIOS_PRE_DD41.BIN -bios`.
+Use R in 一键刷写BIOS.bat to restore a verified local BIOS backup.
   - **Restore official factory BIOS**: Copy [`bak/X9D41005.bin`](bak/X9D41005.bin) to the kit root directory and run `fptw64.exe -f X9D41005.bin`.
-  - **Restore stock Win10/11 Intel microcode**: Run **`WIN10_11_MCUPDATE_TOGGLE.bat`** again and press **`R`** for one-click lossless restoration.
+  - **Restore stock Win10/11 Intel microcode**: Run **`微码开关工具.bat`** again and press **`R`** for one-click lossless restoration.
 
 ---
 
@@ -138,7 +142,7 @@ Deeply customized from Angxun's official **X99-DD41 V1.0** package (`X99DD41V1.0
    - **Setup UI**: Two hardcoded UTF-16LE constant strings in `AMITSE.efi` PE `.text` overwritten in-place to `SnowMod-X99BIOS | Aptio Setup Utility (C) %04x AMI` / `SnowMod-X99BIOS | Aptio V %x.%02x.%04x (C) %04x AMI` (preserving `%04x`, `%x.%02x.%04x` placeholders, zero-padded with `0x00`) with PE `CheckSum` recalculated; `AMITSE #23` boot prompt updated to `SnowMod-X99BIOS | 按 <DEL> 进入 BIOS，按 <F7> 进入启动菜单`; `Setup Main` `BIOS Version` displays `SnowMod-DD41-V1.0` from SMBIOS Type 0 at runtime;
    - **In-OS SMBIOS**: Injected `SnowModBrandDxe` (`5A90D301-99B1-4C53-A100-536E6F774D6F`, DEPEX on `EFI_SMBIOS_PROTOCOL`), updating Type 0 Str 1/2/3, Type 1 Str 2/3, **Type 2 Str 3 only** (preserving factory `INTEL / X99-DD41` manufacturer and product), and first Type 11 via `GetNext + UpdateString` at `ReadyToBoot`; `DAF4BF89` static table untouched byte-for-byte;
    - **Boot Splash Logo** (`7BB28B99`): Factory is `568×151`, `4bpp` BMP (`43,002` bytes); verified against `Angxun-X99-P8D3` to be **byte-for-byte identical** (MD5 `72dfdd793d0eed3ca1aeb5fd42dae2f6`), so the same-resolution/same-palette SnowMod Logo from `P8D3ZH.ROM` (MD5 `7f8ba5f632b3c1f0a262b213ae31eea5`) was reused in-place with zero pixel-format risk; FFS size `3,536 → 3,856` bytes after LZMA repack.
-10. **Windows 10/11 Microsoft-Signed Microcode Safe Bypass (`WIN10_11_MCUPDATE_TOGGLE.bat`)**:
+10. **Windows 10/11 Microsoft-Signed Microcode Safe Bypass (`微码开关工具.bat`)**:
     - Replaces `mcupdate_GenuineIntel.dll` in-place with Microsoft's native WHQL-signed `mcupdate_AuthenticAMD.dll` (with automatic dual backup and `TrustedInstaller` ACL restoration), avoiding Win10/11 signature check Automatic Repair loops.
 
 ### 2. Verified `IntelSetup` Offsets (`DataSize = 0x17EC`)
@@ -203,10 +207,10 @@ Angxun-X99-DD41-V1.0/
 ├─ DD41ZH_DEF_8M.bin                   # Stock-defaults 8MB BIOS region (stock defaults, legacy GPU compatible)
 ├─ DD41ZH.ROM                          # 16MB full image (factory IFD/ME + modded BIOS region)
 ├─ DD41ZH_DEF.ROM                      # Stock-defaults 16MB full image (stock defaults, legacy GPU compatible)
-├─ FLASH_WINDOWS_DD41_BIOS_ONLY.bat    # Windows preferred: UAC elevate + pre-check + backup + 8MB guard + BIOS-only flash + fc /b verify
-├─ FLASH_WINDOWS_DD41_FULL.bat         # Windows fallback: UAC elevate + full 16MB backup and flash
-├─ X_DD41.bat / X_DD41_NOBACKUP.bat    # DOS/FreeDOS: full 16MB flash scripts
-├─ WIN10_11_MCUPDATE_TOGGLE.bat           # Windows 10/11 Microsoft-signed microcode bypass script
+├─ 一键刷写BIOS.bat     # SnowMod v6.5
+├─ board.json     # Board policy, images and SHA256
+├─ X_DOS.bat / X_DOS_NOBACKUP.bat    # DOS/FreeDOS: full 16MB flash scripts
+├─ 微码开关工具.bat           # Windows 10/11 Microsoft-signed microcode bypass script
 ├─ fpt.exe / fptw64.exe / fparts.txt / idrvdll32e.DLL / pmxdll32e.DLL
 ├─ README.md                           # Chinese documentation
 ├─ src/                                # A134C001 / Dd41MpAll / SnowModBrandDxe source & .efi

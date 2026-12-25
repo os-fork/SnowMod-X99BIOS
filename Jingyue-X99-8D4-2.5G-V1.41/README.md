@@ -1,5 +1,9 @@
 # 精粤 JGINYUE X99-8D4/2.5G 双路大板 V1.41（定制版 BIOS）
 
+> `兼容性体检.bat` 只读检测硬件，不运行 FPT。检查内容后按 C 复制。反馈时仅分享兼容性 JSON，切勿公开原始日志或备份。
+
+> **Windows 套件 v6.5**　运行 `一键刷写BIOS.bat`，以 `board.json` 和实际文件名为准，菜单编号随文件变化。`B` 仅备份，`R` 恢复本机备份，`I` 查看信息。请保存 `backups/` 和 `logs/`。`A → B` 单独备份整片，`A → E` 从已登记 ROM 提取并仅写 BIOS 区。
+
 > **适用主板**：精粤 JGINYUE X99-8D4/2.5G 双路大板 V1.41（双路 LGA2011-3，DDR4 8 槽，正统 Intel C612 服务器南桥 `SPS`，`PCHSTRP0=0x4120D783`，Super I/O `NCT5532D`，`$FID = J9984402`，`2024-09-19`，16 MB SPI Flash） ｜ **验证状态**：⚠️ 暂未实机测试（欢迎刷入实测打卡反馈！）
 > **快速入口**：[📥 下载一键刷写套件](https://github.com/snow930/SnowMod-X99BIOS/releases/download/JY8D4/Jingyue-X99-8D4-2.5G-V1.41-flash-kit.zip) ｜ [English](README_EN.md)
 
@@ -13,7 +17,7 @@
 - **双路全动态 E5 v3 鸡血 + IA/CLR/SA 三路负压 & 功耗墙解耦**：内置 `A134C001` v5.5 主引擎（`IntelSetup = 0x17C5`，诊断变量 `Jy8d4A134Dig`）与双路同步伴生驱动 `Jy8d4MpAll`，支持核心（IA）、环形总线（CLR）与系统代理（SA）三路 `5–110 mV` 独立负压，并解耦 `PpmInitialize` 覆写使 PL1/PL2（默认 `Auto` 按出厂熔丝 TDP 运行，手动上限 `300W/350W`）可按菜单生效；**在 BIOS 中配置一次即可同步作用于两颗 CPU**；插 E5 v4 自动跳过倍频解锁并保留调压。
 - **原厂原生 Resizable BAR 开箱即用（免工具）**：**未改动原厂 `PciBus`**（原厂原生 ReBAR），直接绑定至 **`大于 4G 地址解码`（`Above 4G Decoding @ Setup[0x0034]`）** 与 **`Resizable BAR 支持`（`Re-Size BAR Support @ Setup[0x0035]`）**；甜点版默认同时启用 `Above 4G Decoding` 与 `Re-Size BAR Support` 并禁用 `CSM Support @ Setup[0x0060]`，**不需要运行 `ReBarState.exe`**。
 - **隐藏菜单解锁 + 原厂默认值保留**：解锁 `0x03F0`（`OverClocking Feature`）、`0x007D`（`Page Policy`）、`0x007E`（`Memory Training`）与 `0x0381`（`XE Ratio Limit`），原厂已开放 `Form 0x0081`（`Memory Timings & Voltage Override`）；甜点版默认同步 `Overclocking Lock = Disable`、`Storage/Video = UEFI`、封装 `C2`、禁用 `C3`/`C6`/`DMI ASPM` 与 `Offset Prefix = [-]`（`L1 Substates`/`MemTest` 原厂默认已禁用），`_DEF` 原版默认版保持 CSM 开启等原厂默认值；完整保留原厂 `ACPI Sleep State = Suspend Disabled`（`Setup[0x0022]=0`，原厂 `Setup` 无 S3 睡眠选项）。
-- **Win10/11 微码安全旁路**：配套 `WIN10_11_MCUPDATE_TOGGLE.bat`，采用微软原厂 WHQL 签名文件占位替代，避免直接删文件引发的开机修复循环。
+- **Win10/11 微码安全旁路**：配套 `微码开关工具.bat`，采用微软原厂 WHQL 签名文件占位替代，避免直接删文件引发的开机修复循环。
 
 ---
 
@@ -24,7 +28,7 @@
 > 2. **刷写前先选对版本（脚本会让你二选一）**：
 >    * 选 **`[1]` 甜点默认版**（`JY8D4ZH_8M.bin`）：显卡支持纯 UEFI/GOP 且系统为 GPT 分区，选这个**开箱即开原生 ReBAR**（默认关闭 `CSM`、同时开启 `Above 4G Decoding` 与 `Re-Size BAR Support`、开启 `OverClocking Feature`、`Overclocking Lock = Disable`、`Storage/Video = UEFI`、封装 `C2`、禁用 `C3`/`C6`/`DMI ASPM`、`Offset Prefix = [-]`；`ACPI Sleep State` 保持原厂 `Suspend Disabled`）。
 >    * 选 **`[2]` 原版默认版**（`JY8D4ZH_DEF_8M.bin`）：**老显卡、矿卡、无 GOP 显卡，或不确定自己显卡/系统支不支持纯 UEFI**，强烈选这个！全部魔改功能、菜单解锁与汉化字库都在，默认保持原厂 `CSM` 开启、`Storage/Video = Legacy`、`Above 4G Decoding`/`Re-Size BAR Support` 关闭、`OverClocking Feature = Disabled`、`Overclocking Lock = Enable`、封装 `C0/C1`、`C3`/`C6`/`DMI ASPM` 开启、`Offset Prefix = [+]` 与 `ACPI Sleep State = Suspend Disabled` 等原厂默认值，**保证先安全亮机不黑屏**，进 BIOS 后再按需调整。
-> 3. **优先只刷 8MB BIOS 区**：解压到**纯英文短路径**（例如 `C:\JY8D4\`），优先运行 **`FLASH_WINDOWS_JY8D4_BIOS_ONLY.bat`** 仅刷后 8MB，不动原厂 IFD/SPS，风险最低且自带回读校验。
+> 3. **优先只刷 8MB BIOS 区**：解压到**纯英文短路径**（例如 `C:\JY8D4\`），优先运行 **`一键刷写BIOS.bat`** 仅刷后 8MB，不动原厂 IFD/SPS，风险最低且自带回读校验。
 > 4. **避免中文 BIOS 乱码**：使用 `_DEF` 原版默认版或开启 `CSM` 时，**切勿在 `视频 (Video) = 传统模式 (Legacy)` 状态下直接开启 `大于 4G 地址解码`（`Above 4G Decoding`）或 `Resizable BAR 支持`（`Re-Size BAR Support`）**（会导致传统 VBE 初始化失败、回退 80×25 纯文本模式而满屏乱码）。现代 UEFI 显卡如需开启 4G/ReBAR，请直接刷甜点版并断电清 CMOS，或在 BIOS 内按顺序操作：**先将 `CSM → 视频` 改为 `UEFI` 保存重启 → 再禁用 `CSM` → 最后开启 `Above 4G Decoding` / `Re-Size BAR Support`**；无 GOP 老卡/矿卡保持 `_DEF` 默认关闭 4G 即可。若已出现乱码，断电清 CMOS 即可恢复。
 
 ---
@@ -34,10 +38,10 @@
 ### 第 1 步：一键刷入（Windows）
 
 1. 将解压后的目录放到**纯英文短路径**下（例如 `C:\JY8D4\`）。
-2. 右键 **`FLASH_WINDOWS_JY8D4_BIOS_ONLY.bat`** → **以管理员身份运行**（若 Windows 报驱动拦截，请先在 Windows 安全中心关闭“内核隔离 → 内存完整性”并重启；若脚本出现硬件交叉确认提示，请核对主板 PCB 丝印为精粤 X99-8D4/2.5G 双路大板 V1.41、DDR4 8 槽与 `$FID = J9984402` 后再继续）。
-3. 输入 **`1`**（甜点版 `JY8D4ZH_8M.bin`）或 **`2`**（原版默认版 `JY8D4ZH_DEF_8M.bin`），核对主板信息后输入 **`Y`**；脚本会先自动备份原 BIOS 为 `BACKUP_BIOS_PRE_JY8D4.BIN`（校验 `8,388,608` 字节），再写入固件（FPT 提示确认时按 **`Y`**）并自动回读比对校验。
+2. 以管理员身份运行 `一键刷写BIOS.bat`，核对型号、PCB 版本和引导模式。
+3. 按文件名选择固件，核对完整型号后输入 `Y`。脚本先备份到 `backups/`，写入后回读校验。
 
-> **备用方式**：完整 16 MB 刷写可运行 **`FLASH_WINDOWS_JY8D4_FULL.bat`**（自动备份为 `BACKUP_PRE_JY8D4.BIN`；若遇 `Error 280` 表示 ME 区锁定，属正常硬件保护，请改用 `FLASH_WINDOWS_JY8D4_BIOS_ONLY.bat`）；DOS/FreeDOS 下运行 **`X_JY8D4.bat`**（无备份脚本为 `X_JY8D4_NOBACKUP.bat`）；编程器救砖请整片写入 `JY8D4ZH.ROM`（或 `JY8D4ZH_DEF.ROM`）并断电清 CMOS。
+> Windows 默认关闭整片写入。完整 ROM 仅供核对板型后使用编程器恢复。
 
 ### 第 2 步：清 CMOS & 按需调降压
 
@@ -63,7 +67,7 @@
 
 ### 第 3 步：按需开启 Win10/11 微码开关与验证（仅 E5 v3 鸡血需要）
 
-1. 先用 **CPU-Z / HWiNFO** 检查全核睿频（鸡血）是否已生效：**已生效则无需运行**（实测开启微码旁路可能导致内存延迟增加约 `11–12 ns`）；仅当鸡血未生效时，再右键以管理员身份运行 [`WIN10_11_MCUPDATE_TOGGLE.bat`](WIN10_11_MCUPDATE_TOGGLE.bat) 按 **`Y`** 启用微软签名微码旁路并重启（随时可再次运行按 **`R`** 无损还原；**切勿手动直接删除 `System32\mcupdate_GenuineIntel.dll`**，否则 Win10/11 会进开机修复蓝屏循环）。若使用 E5 v4 或 Linux / ESXi 宿主机可跳过本步。
+1. 先用 **CPU-Z / HWiNFO** 检查全核睿频（鸡血）是否已生效：**已生效则无需运行**（实测开启微码旁路可能导致内存延迟增加约 `11–12 ns`）；仅当鸡血未生效时，再右键以管理员身份运行 [`微码开关工具.bat`](微码开关工具.bat) 按 **`Y`** 启用微软签名微码旁路并重启（随时可再次运行按 **`R`** 无损还原；**切勿手动直接删除 `System32\mcupdate_GenuineIntel.dll`**，否则 Win10/11 会进开机修复蓝屏循环）。若使用 E5 v4 或 Linux / ESXi 宿主机可跳过本步。
 2. 本版使用原厂原生 `PciBus` ReBAR，**无需运行 `ReBarState.exe`**。重启电脑后，在 CPU-Z / HWiNFO / GPU-Z 中即可确认全核鸡血、负压与 `Resizable BAR = Enabled`。
 
 ---
@@ -89,9 +93,9 @@ A：本板在 `Intel 平台设置 → PCH 配置 (PCH Configuration) → PCH 设
 
 **Q：怎么回退到刷机前或官方原厂底包？**  
 A：
-* **退回刷机前备份**（最推荐）：在纯英文目录中用管理员终端执行 `fptw64.exe -f BACKUP_BIOS_PRE_JY8D4.BIN -bios`（若使用完整 16 MB 脚本，备份文件为 `BACKUP_PRE_JY8D4.BIN`，执行 `fptw64.exe -f BACKUP_PRE_JY8D4.BIN`）。
+使用 一键刷写BIOS.bat 的 R 恢复已校验的本机 BIOS 备份。
 * **退回原厂 16 MB 底包**：将 [`bak/J9984402_stock.bin`](bak/J9984402_stock.bin) 复制到当前目录后管理员终端执行 `fptw64.exe -f J9984402_stock.bin`（或编程器整片写入）。
-* **恢复 Win10/11 原版微码**：运行 **`WIN10_11_MCUPDATE_TOGGLE.bat`** 按 **`R`** 即可一键还原。
+* **恢复 Win10/11 原版微码**：运行 **`微码开关工具.bat`** 按 **`R`** 即可一键还原。
 
 ---
 
@@ -137,10 +141,10 @@ Jingyue-X99-8D4-2.5G-V1.41/
 ├─ JY8D4ZH_DEF_8M.bin                    # 原版默认版 8MB BIOS 区（保持原厂默认，老显卡兼容）
 ├─ JY8D4ZH.ROM                           # 16MB 完整镜像（原厂 IFD/SPS + 魔改 BIOS 区）
 ├─ JY8D4ZH_DEF.ROM                       # 原版默认版 16MB 完整镜像（保持原厂默认，老显卡兼容）
-├─ FLASH_WINDOWS_JY8D4_BIOS_ONLY.bat     # Windows 首选：提权 + 备份 + 仅刷 8MB BIOS 区 + 回读校验
-├─ FLASH_WINDOWS_JY8D4_FULL.bat          # Windows 备用：提权 + 备份 + 16MB 整片刷写
-├─ X_JY8D4.bat / X_JY8D4_NOBACKUP.bat    # DOS：16MB 整片刷写脚本
-├─ WIN10_11_MCUPDATE_TOGGLE.bat             # Windows 10/11 微软签名微码旁路脚本
+├─ 一键刷写BIOS.bat     # SnowMod v6.5
+├─ board.json     # 主板策略、镜像与 SHA256
+├─ X_DOS.bat / X_DOS_NOBACKUP.bat    # DOS：16MB 整片刷写脚本
+├─ 微码开关工具.bat             # Windows 10/11 微软签名微码旁路脚本
 ├─ fpt.exe / fptw64.exe / fparts.txt / idrvdll32e.DLL / pmxdll32e.DLL
 ├─ README.md / README_EN.md              # 中英文说明文档
 └─ bak/

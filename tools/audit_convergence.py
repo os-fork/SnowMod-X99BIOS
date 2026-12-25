@@ -802,8 +802,8 @@ def format_markdown(results: list[BoardAudit]) -> str:
         f"   - 全部 {total} 款主板活跃 `FV0/FV1` 的 `StdDefaults` 与 `Setup`/`IntelSetup` 活跃尾节点均已全量恢复并对齐 `StdDefaults`（清除实机备份尾节点残留的旧机历史设置，0 字节差异），首刷即可按干净默认生效无需依赖清 CMOS。",
         "3. **`PpmInitialize` 与 PE CheckSum 统一收口**",
         f"   - 全部 {ppm_patched} 款适用主板主镜像已统一应用 3 点补丁并重算 PE OptionalHeader `CheckSum`；仅 {ppm_orig_v5} 款特殊兼容性主板（{ppm_orig_v5_boards}）保留原厂 `PpmInitialize` 搭配 `A134C001 v5.5`。",
-        "4. **使用 `tools/SNOWMOD_DIAG.bat` 打通实机反馈闭环**",
-        f"   - 玩家在 Windows 下以管理员运行 `tools/SNOWMOD_DIAG.bat` 即可免 UEFI Shell 读取 `*A134D`/`*Dig`/`*Log` 运行态变量、GPT/UEFI 与 `mcupdate` 旁路状态，用于加速完成剩余 {total - verified} 款未实机主板的验证。",
+        "4. **使用 `tools/运行态诊断.bat` 打通实机反馈闭环**",
+        f"   - 玩家在 Windows 下以管理员运行 `tools/运行态诊断.bat` 即可免 UEFI Shell 读取 `*A134D`/`*Dig`/`*Log` 运行态变量、GPT/UEFI 与 `mcupdate` 旁路状态，用于加速完成剩余 {total - verified} 款未实机主板的验证。",
         "",
     ])
     return "\n".join(lines)

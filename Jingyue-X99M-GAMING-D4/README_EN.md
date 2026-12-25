@@ -1,5 +1,9 @@
 # JGINYUE X99M GAMING D4 (Custom BIOS)
 
+> `兼容性体检.bat` creates a local hardware report without running FPT. Review it and press C to copy. Share only the JSON, never logs or backups.
+
+> **Windows kit v6.5**　Run `一键刷写BIOS.bat`. Match the filename in `board.json` as menu numbers can change. `B` backs up, `R` restores a matching local backup, `I` shows details. Keep `backups/` and `logs/`. Use `A → B` for a full backup or `A → E` to flash only the BIOS region from a registered ROM.
+
 > **Supported Motherboard**: JGINYUE X99M GAMING D4 (LGA2011-3 DDR4, 16MB SPI chip, `$FID = X9MPA002`) ｜ **Verification Status**: ⚠️ Untested on real hardware  
 > **Quick Entry**: [📦 Download One-Click Flash Kit](https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99M-GAMING-D4/X99M-GAMING-D4-flash-kit.zip) ｜ [中文说明](README.md)
 
@@ -24,7 +28,7 @@ Deeply customized based on the official JGINYUE `X99M GAMING D4` package `JGINYU
 > 2. **Pick the Right Variant Before Flashing (Script Prompts You to Choose 1 of 2)**:
 >    * Choose **`[1]` Sweet-Spot Default (`甜点默认版`)** (`MGD4ZH_8M.bin`): If your GPU supports pure UEFI/GOP and your OS drive uses GPT partitioning, pick this for **native ReBAR enabled out of the box**.
 >    * Choose **`[2]` Stock Default (`原版默认版`)** (`MGD4ZH_DEF_8M.bin`): **For legacy GPUs, mining cards, non-GOP GPUs, or if you are unsure whether your GPU/OS supports pure UEFI**, strongly choose this! All modded features are included, except stock CSM Enabled defaults are preserved to **guarantee a safe POST without a black screen**; you can adjust settings in BIOS afterward.
-> 3. **Prefer Flashing Only the 8MB BIOS Region**: Extract to a **short ASCII-only path** (e.g. `C:\MGD4\`), and prefer running **`FLASH_WINDOWS_MGD4_BIOS_ONLY.bat`** to flash only the upper 8MB without touching the stock IFD/ME—lowest risk and includes automatic read-back verification.
+> 3. **Prefer Flashing Only the 8MB BIOS Region**: Extract to a **short ASCII-only path** (e.g. `C:\MGD4\`), and prefer running **`一键刷写BIOS.bat`** to flash only the upper 8MB without touching the stock IFD/ME—lowest risk and includes automatic read-back verification.
 > 4. **Prevent Garbled Chinese BIOS Text**: When using the `_DEF` Stock-Defaults edition or with CSM enabled, **never enable `Above 4G Decoding` while `Video = Legacy`** (this causes Legacy VBE initialization to fail and fall back to 80×25 plain text mode, resulting in full-screen garbled characters). For modern UEFI GOP GPUs, flash the Sweet-Spot edition and clear CMOS, or change BIOS settings strictly in this order: **set `CSM → Video` to `UEFI` → save & reboot → disable `CSM` → enable `Above 4G` / `ReBAR`**. Legacy/non-GOP GPUs should keep Above 4G disabled under `_DEF`. If garbled text already occurred, power off and clear CMOS to recover.
 
 ---
@@ -34,9 +38,9 @@ Deeply customized based on the official JGINYUE `X99M GAMING D4` package `JGINYU
 ### Step 1: One-Click Firmware Flash
 
 1. Extract the folder to a **short ASCII-only path** (e.g. `C:\MGD4\`).
-2. Right-click **`FLASH_WINDOWS_MGD4_BIOS_ONLY.bat`** → **Run as Administrator**.
-3. Follow the prompt to enter **`1`** (Sweet-Spot Default) or **`2`** (Stock Default), verify the board info and enter **`Y`**; the script first backs up your current BIOS as `BACKUP_BIOS_PRE_MGD4.BIN` (verifying `8,388,608` bytes), then writes the firmware (press **`Y`** when FPT prompts) and performs automatic read-back verification.
-   * To flash the full 16MB chip, use `FLASH_WINDOWS_MGD4_FULL.bat`; under DOS, boot into FreeDOS and run `X_MGD4.bat`.
+2. Run `一键刷写BIOS.bat` as administrator. Check the board, PCB revision and boot mode.
+3. Select by filename, confirm the exact board ID and enter `Y`. The tool backs up to `backups/` and verifies readback.
+> Full writes are disabled by default. Reserve full ROMs for programmer recovery after checking the board.
 
 ### Step 2: Clear CMOS & Tune Undervolting as Needed
 
@@ -61,7 +65,7 @@ Deeply customized based on the official JGINYUE `X99M GAMING D4` package `JGINYU
 
 ### Step 3: Optional Win10/11 Microcode Bypass & Verify
 
-1. Check **CPU-Z / HWiNFO** first to see if all-core turbo is already active: **if it is already active, do NOT run this toggle** (enabling the bypass can add ~`11–12 ns` RAM latency). Only if turbo fails to activate, right-click [`WIN10_11_MCUPDATE_TOGGLE.bat`](WIN10_11_MCUPDATE_TOGGLE.bat) → **Run as administrator**, press **`Y`**, and reboot (run again and press **`R`** anytime to restore losslessly; **NEVER delete `System32\mcupdate_GenuineIntel.dll` manually**, or Win10/11 will enter an automatic repair BSOD loop). E5 v4 or Linux / ESXi users can skip this step.
+1. Check **CPU-Z / HWiNFO** first to see if all-core turbo is already active: **if it is already active, do NOT run this toggle** (enabling the bypass can add ~`11–12 ns` RAM latency). Only if turbo fails to activate, right-click [`微码开关工具.bat`](微码开关工具.bat) → **Run as administrator**, press **`Y`**, and reboot (run again and press **`R`** anytime to restore losslessly; **NEVER delete `System32\mcupdate_GenuineIntel.dll` manually**, or Win10/11 will enter an automatic repair BSOD loop). E5 v4 or Linux / ESXi users can skip this step.
 2. This build includes native `PciBus` ReBAR—**no need to run `ReBarState.exe`**. After rebooting, check CPU-Z / HWiNFO / GPU-Z to confirm all-core turbo unlock, undervolt, and `Resizable BAR = Enabled`.
 
 ---
@@ -79,9 +83,9 @@ A: Check the following in order:
 
 **Q: How do I roll back to my pre-flash backup or the stock base BIOS?**  
 A:
-* **Restore pre-flash backup** (recommended): In an Administrator terminal inside a short ASCII-only directory, run `fptw64.exe -f BACKUP_BIOS_PRE_MGD4.BIN -bios`.
+Use R in 一键刷写BIOS.bat to restore a verified local BIOS backup.
 * **Restore stock 16MB base image**: Copy [`bak/JGINYUE_X99M.bin`](bak/JGINYUE_X99M.bin) to the current directory and run `fptw64.exe -f JGINYUE_X99M.bin` as Administrator.
-* **Restore Win10/11 stock microcode**: Run **`WIN10_11_MCUPDATE_TOGGLE.bat`** and press **`R`** for one-click restoration.
+* **Restore Win10/11 stock microcode**: Run **`微码开关工具.bat`** and press **`R`** for one-click restoration.
 
 ---
 
@@ -125,10 +129,10 @@ Jingyue-X99M-GAMING-D4/
 ├─ MGD4ZH_DEF_8M.bin                   # Stock-default 8MB BIOS region (keeps stock defaults, legacy GPU compatible)
 ├─ MGD4ZH.ROM                          # 16MB full image (stock IFD/ME + modded BIOS region)
 ├─ MGD4ZH_DEF.ROM                      # Stock-default 16MB full image (keeps stock defaults, legacy GPU compatible)
-├─ FLASH_WINDOWS_MGD4_BIOS_ONLY.bat    # Windows primary: elevate + backup + flash 8MB BIOS region only + read-back verify
-├─ FLASH_WINDOWS_MGD4_FULL.bat         # Windows fallback: elevate + backup + full 16MB flash
-├─ X_MGD4.bat / X_MGD4_NOBACKUP.bat    # DOS: full 16MB flash scripts
-├─ WIN10_11_MCUPDATE_TOGGLE.bat           # Windows 10/11 Microsoft-signed microcode bypass script
+├─ 一键刷写BIOS.bat     # SnowMod v6.5
+├─ board.json     # Board policy, images and SHA256
+├─ X_DOS.bat / X_DOS_NOBACKUP.bat    # DOS: full 16MB flash scripts
+├─ 微码开关工具.bat           # Windows 10/11 Microsoft-signed microcode bypass script
 ├─ fpt.exe / fptw64.exe / fparts.txt / idrvdll32e.DLL / pmxdll32e.DLL
 ├─ README.md                           # Chinese documentation
 └─ bak/

@@ -1,5 +1,9 @@
 # 华南金牌 X99-TF V3.0（定制版 BIOS）
 
+> `兼容性体检.bat` 只读检测硬件，不运行 FPT。检查内容后按 C 复制。反馈时仅分享兼容性 JSON，切勿公开原始日志或备份。
+
+> **Windows 套件 v6.5**　运行 `一键刷写BIOS.bat`，以 `board.json` 和实际文件名为准，菜单编号随文件变化。`B` 仅备份，`R` 恢复本机备份，`I` 查看信息。请保存 `backups/` 和 `logs/`。`A → B` 单独备份整片，`A → E` 从已登记 ROM 提取并仅写 BIOS 区。
+
 > **适用主板**：HUANANZHI X99-TF V3.0（已实测兼容早期 **V1.0 / V1.1** 及 V2.0，16 MB SPI Flash；严禁刷入 V6.0 硬件批次）  
 > **验证状态**：✅ 已实机验证（B 站网友 [脑容量](https://www.bilibili.com/video/BV1bi1RzKEr2#reply327849167456) 12-23 09:06 反馈：2696v4 调整后「可以了，睿频正常了」）  
 > **快速入口**：[📦 下载 Release 刷写套件 (X99-TF-V3.0-flash-kit.zip)](https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-TF-V3.0/X99-TF-V3.0-flash-kit.zip) ｜ [English](README_EN.md)
@@ -11,7 +15,7 @@
 ## ✨ 刷完能带来什么？
 
 - **E5 v3 全核动态鸡血（支持菜单随时限频）**：开机自动识别 CPU 并解锁全核最高睿频（保持 `0` 即满血，也可在 BIOS 内直接手动限频降温），智能放宽功耗墙；换插 E5 v4 时自动跳过倍频解锁，无需重刷固件。
-- **三路独立负压调节（SnowMod v5.5）**：支持处理器核心（IA）、环形总线（CLR）与非核心/系统代理（SA）三路独立负压降压（已解除 `-110 mV` 人为上限，保留 OC Mailbox 11 位防溢出保护 `<= 1000 mV`），甜点版默认 `Core -30 mV`、`CLR -20 mV`、`SA 0 mV` 且**`偏移符号` 已默认设为 `[-]`**；同时支持不锁倍频 XE / E5-16xx v3 CPU（`ocBins == 7`）`MSR 0x150` 接管、`Core Max OC Ratio = 0` 保留出厂/分核 `XE 倍频限制`、`MSR 0x601 <= 2040`（255 A）电流上限钳位，并导出 56 B `SmOcSnap` 运行态快照（配合 `tools/SNOWMOD_OC_CHECK.bat` 读取）。
+- **三路独立负压调节（SnowMod v5.5）**：支持处理器核心（IA）、环形总线（CLR）与非核心/系统代理（SA）三路独立负压降压（已解除 `-110 mV` 人为上限，保留 OC Mailbox 11 位防溢出保护 `<= 1000 mV`），甜点版默认 `Core -30 mV`、`CLR -20 mV`、`SA 0 mV` 且**`偏移符号` 已默认设为 `[-]`**；同时支持不锁倍频 XE / E5-16xx v3 CPU（`ocBins == 7`）`MSR 0x150` 接管、`Core Max OC Ratio = 0` 保留出厂/分核 `XE 倍频限制`、`MSR 0x601 <= 2040`（255 A）电流上限钳位，并导出 56 B `SmOcSnap` 运行态快照（配合 `tools/鸡血超频检测.bat` 读取）。
 - **移植 V6.0 原生 Resizable BAR（免工具）**：移除外挂 `ReBarDxe`，开机默认启用 `大于 4G 地址解码` 与 `显存智取支持 (ReBAR)` 并关闭 CSM；即使扣电池清 CMOS，进系统后也**无需再运行 `ReBarState.exe`**。
 - **专为玩家重构的中英对照与批注菜单**：左栏精简专业中文，右栏首行置顶 `[Original English Name]` 英文原名对照，关键项补充 `[本固件]` 实效批注；内置 `SimSun 16px` 点阵字库，显示锐利清晰、全固件 0 缺字。
 - **V3.0 稳定硬件底座 + V6.0 稳定性优化**：完整保留 2021 版 Realtek 网卡驱动、NVMe 与 `NCT5532D` 温控风扇链路，同时默认关闭 `PCH DMI ASPM`、`PCIe L1 Substates` 与 `MemTest`，附带微软签名级 Win10/11 微码旁路脚本。
@@ -25,7 +29,7 @@
 > 2. **刷写时请在 `[1]` 甜点默认版 与 `[2]` 原版默认版（`_DEF`）之间选对版本**：
 >    - **`[1]` 甜点默认版**（`TFZH_V30_8M.bin` / `TFZH_V30.ROM`，绝大多数用户首选）：默认开启鸡血总开关、C0/C1 封装限制（关 C6）、PL1 Ovrd 开启 + Auto（`1.2x/1.4x` 出厂 TDP）+ `Tau = 56s`、三路默认负压（`Core -30 mV` / `CLR -20 mV` / `SA 0 mV`）、纯 UEFI（关 CSM）与原生 ReBAR，适合近十年支持 UEFI GOP 的主流显卡。
 >    - **`[2]` 原版默认版**（`TFZH_V30_DEF_8M.bin` / `TFZH_V30_DEF.ROM`，老显卡/无 GOP 亮机卡专用）：完整保留全部魔改功能，但恢复原厂默认设置（**默认开启 CSM、关闭 Above 4G/ReBAR**），避免老显卡刷完黑屏。
-> 3. **强烈建议优先仅刷 8MB BIOS 区**：请优先使用 [`FLASH_WINDOWS_V30_BIOS_ONLY.bat`](FLASH_WINDOWS_V30_BIOS_ONLY.bat)，它会自动核对主板、备份当前 8MB BIOS（`BACKUP_BIOS_PRE_V30.BIN`）并做回读校验，不动原厂 IFD/ME 区，最安全也最方便回退。
+> 3. **强烈建议优先仅刷 8MB BIOS 区**：请优先使用 [`一键刷写BIOS.bat`](一键刷写BIOS.bat)，它会自动核对主板、备份当前 8MB BIOS（`backups/<run>-bios.bin`）并做回读校验，不动原厂 IFD/ME 区，最安全也最方便回退。
 > 4. **避免中文 BIOS 乱码**：使用 `_DEF` 原版默认版或开启 CSM 时，**切勿在 `视频 (Video) = 传统模式 (Legacy)` 状态下直接开启 `大于 4G 地址解码`（Above 4G Decoding）**（会导致传统 VBE 初始化失败、回退 80×25 纯文本模式而满屏乱码）。现代 UEFI 显卡如需开启 4G/ReBAR，请直接刷甜点版并断电清 CMOS，或在 BIOS 内按顺序操作：**先将 `CSM → 视频` 改为 `UEFI` 保存重启 → 再禁用 `CSM` → 最后开启 `Above 4G` / `ReBAR`**；无 GOP 老卡/矿卡保持 `_DEF` 默认关闭 4G 即可。若已出现乱码，断电清 CMOS 即可恢复。
 
 ---
@@ -35,9 +39,9 @@
 ### 第一步：备份并刷入固件
 
 1. 将本套件解压到**纯英文短路径**（例如 `D:\TF_V3R\`）。
-2. 右键 [`FLASH_WINDOWS_V30_BIOS_ONLY.bat`](FLASH_WINDOWS_V30_BIOS_ONLY.bat) → **以管理员身份运行**，按提示选择 `[1]`（甜点默认版）或 `[2]`（原版默认版），FPT 工具提示确认时按 `Y`。
-   - 脚本会自动备份当前 8MB BIOS 至 `BACKUP_BIOS_PRE_V30.BIN` 后写入 `TFZH_V30_8M.bin`（或 `_DEF_8M.bin`）。
-   - 如确需刷写完整 16MB 镜像，可使用 [`FLASH_WINDOWS_V30_FULL.bat`](FLASH_WINDOWS_V30_FULL.bat)（刷写 `TFZH_V30.ROM`）。
+2. 以管理员身份运行 `一键刷写BIOS.bat`，核对型号、PCB 版本和引导模式。
+   - 脚本会自动备份当前 8MB BIOS 至 `backups/<run>-bios.bin` 后写入 `TFZH_V30_8M.bin`（或 `_DEF_8M.bin`）。
+> Windows 默认关闭整片写入。完整 ROM 仅供核对板型后使用编程器恢复。
 
 ### 第二步：清 CMOS 并按需调节参数
 
@@ -66,7 +70,7 @@
 
 ### 第三步：按需开启 Win10/11 微码安全旁路
 
-1. 先用 **CPU-Z / HWiNFO** 检查全核睿频（鸡血）是否已生效：**已生效则无需运行**（实测开启微码旁路可能导致内存延迟增加约 `11–12 ns`）；仅当鸡血未生效时，再右键以管理员身份运行 [`WIN10_11_MCUPDATE_TOGGLE.bat`](WIN10_11_MCUPDATE_TOGGLE.bat) 按 **`Y`** 启用微软签名微码旁路并重启（随时可再次运行按 **`R`** 无损还原；**切勿手动直接删除 `System32\mcupdate_GenuineIntel.dll`**，否则 Win10/11 会进开机修复蓝屏循环）。若使用 E5 v4 或 Linux / ESXi 宿主机可跳过本步。
+1. 先用 **CPU-Z / HWiNFO** 检查全核睿频（鸡血）是否已生效：**已生效则无需运行**（实测开启微码旁路可能导致内存延迟增加约 `11–12 ns`）；仅当鸡血未生效时，再右键以管理员身份运行 [`微码开关工具.bat`](微码开关工具.bat) 按 **`Y`** 启用微软签名微码旁路并重启（随时可再次运行按 **`R`** 无损还原；**切勿手动直接删除 `System32\mcupdate_GenuineIntel.dll`**，否则 Win10/11 会进开机修复蓝屏循环）。若使用 E5 v4 或 Linux / ESXi 宿主机可跳过本步。
 2. 本版已内置 V6.0 原生 ReBAR，**无需再运行 `ReBarState.exe`**。重启电脑后，用 GPU-Z、HWiNFO 或 FanControl 确认 ReBAR 显示 `Enabled` 及全核频率、温度风扇正常即可。
 
 ---
@@ -86,13 +90,13 @@ A：请依次核对以下几点：
 A：
 - **回退到刷机前的 BIOS**：以管理员身份在套件目录打开终端，执行以下命令刷回刷机前自动备份的 8MB 镜像：
   ```bat
-  fptw64.exe -f BACKUP_BIOS_PRE_V30.BIN -bios
+使用 一键刷写BIOS.bat 的 R 恢复已校验的本机 BIOS 备份。
   ```
 - **回退到官方原厂底包**：使用本目录内官方原厂 16MB 底包 [TFV30JX.bin](bak/TFV30JX.bin)，将其复制到当前目录并执行：
   ```bat
   fptw64.exe -f TFV30JX.bin
   ```
-- **还原 Windows 原版微码**：运行 [`WIN10_11_MCUPDATE_TOGGLE.bat`](WIN10_11_MCUPDATE_TOGGLE.bat) 并按 `R` 即可一键无损恢复。
+- **还原 Windows 原版微码**：运行 [`微码开关工具.bat`](微码开关工具.bat) 并按 `R` 即可一键无损恢复。
 
 ---
 
@@ -141,7 +145,7 @@ A：
 4. **`A134C001` v5.5 全动态鸡血与三路调压引擎 + `PpmInitialize` 防覆写**
    - **总闸门可控**：绑定 `超频功能总开关`（`OverClocking Feature`，默认 `启用`），设为 `禁用` 时一键跳过全部倍频与电压写入；
    - **IA / CLR / SA 三路独立负压调节**：独立读取核心（Plane 0 `0x80000011`）、环形总线（Plane 2 `0x80000211`）与非核心/系统代理（Plane 3 `0x80000310` 探测后写 `0x80000311`）电压偏移，已解除 `-110 mV` 人为负压上限（保留 OC Mailbox 11 位防溢出保护 `<= 1000 mV`），写前后轮询 `MSR 0x150[63] RUN_BUSY`，甜点版默认 `Core -30 mV`、`CLR -20 mV`、`SA 0 mV`（`_DEF` 保持 `0 mV`）且 **`偏移符号` 默认已是 `[-]`**；
-   - **SDM 标准自检 + XE/16xx v3 接管 + 免重刷动态倍频 + `SmOcSnap` 快照**：严格按 `wrmsr(0x8B, 0) → cpuid(1) → rdmsr(0x8B)` 识别 Haswell-EP（`0x306F2`）并自动读取熔丝最高睿频（如 E5-2696 v3 满血 `38x` 核心 / `30x` 环形总线）；自动识别不锁倍频 XE / 16xx v3 CPU（`ocBins == 7`）接管 `MSR 0x150`（IA/CLR/SA `MaxOcRatio`、Override 与 `[+]`/`[-]` 偏移），`Core Max OC Ratio = 0` 时保留出厂/分核 `XE 倍频限制`；菜单保持 `0` 即自动满血，也可随时在 BIOS 内手动限频（如核心 `36x`、CLR `28/29x`）而无需反复改固件重刷；DXE 阶段导出 56 B 纯内存 `BS|RT` 快照变量 **`SmOcSnap`**（配合 `tools/SNOWMOD_OC_CHECK.bat` 读取）；
+   - **SDM 标准自检 + XE/16xx v3 接管 + 免重刷动态倍频 + `SmOcSnap` 快照**：严格按 `wrmsr(0x8B, 0) → cpuid(1) → rdmsr(0x8B)` 识别 Haswell-EP（`0x306F2`）并自动读取熔丝最高睿频（如 E5-2696 v3 满血 `38x` 核心 / `30x` 环形总线）；自动识别不锁倍频 XE / 16xx v3 CPU（`ocBins == 7`）接管 `MSR 0x150`（IA/CLR/SA `MaxOcRatio`、Override 与 `[+]`/`[-]` 偏移），`Core Max OC Ratio = 0` 时保留出厂/分核 `XE 倍频限制`；菜单保持 `0` 即自动满血，也可随时在 BIOS 内手动限频（如核心 `36x`、CLR `28/29x`）而无需反复改固件重刷；DXE 阶段导出 56 B 纯内存 `BS|RT` 快照变量 **`SmOcSnap`**（配合 `tools/鸡血超频检测.bat` 读取）；
    - **IFR 功耗墙优先 + `Auto` TDP 分档缩放 + `Tau` 时间窗口 + `SVID` 通信直控 + `MSR 0x601` 钳位 + `PpmInitialize` 防覆写**：解锁 `Form 0x3C0`（PL1/PL2/`Tau`）与 `CPU C State` 菜单；`PL1 Ovrd = 启用` + `PL1 = Auto` 时自动放宽至 **`1.2x / 1.4x` 出厂 TDP**（`PL1 Ovrd = 禁用` 或 `_DEF` 严格保持 `1.0x / 1.2x`），并支持 IFR 手动功耗（钳位 300W/350W）与 `Tau` 时间窗口（`0x13B8`，`1–56 s`）同步写入 `MSR 0x610[23:17]` 与 PCU CSR `0x0A0040E8[23:17]`；支持 `SVID 调压通信支持 (0x168D)` 直控与 `MSR 0x601 <= 2040`（255 A）PP0 ICC 电流限制钳位（避免填 `2048` 溢出卡 POST `92`）；配合 `PpmInitialize (3FFCAE95)` 三点补丁跳过覆写与锁定，最后置位 `MSR 0x194[20]` (`OC_LOCK`，`ocBins == 7` 不锁）并记录 UEFI 诊断变量 `TFV30A134Dg`（`SnowModBrandDxe` 更新为 `SnowMod-TF-V30-v5.5`，日期 `12/23/2026`）。
    - **S3 睡眠唤醒全状态恢复（`A134S3Pei` v5.5）**：在 `FV[2]` 末尾空闲 `PAD` 槽位（`0xE93710`，紧邻 `VTF` 之前，按 XIP 基址重定位并保持 `17088572` 微码与 `VTF` 偏移不变）注入 32 位 PEI 驱动 `A134S3Pei`（`A134C001-0002-...`）。当 `BootMode == BOOT_ON_S3_RESUME (0x11)` 时，在 `DxeIpl → S3Resume2Pei` 执行 BootScript 与 `PiSmmCpuDxeSmm` 锁定 `MSR 0x194[20]` 前读取 `IntelSetup`，自动恢复 `MSR 0x1AD/1AE/1AF`（`ocBins == 7` 不锁）、`MSR 0x620`、`MSR 0x150` 三路负压与 SVID 状态、`MSR 0x601` PP0 电流限制（`<= 2040`），以及 `MSR 0x610` / PCU PCI `Dev 30 Fun 0` `0xE8/0xEC` 功耗墙与 `Tau`。
 5. **四路默认库同步 + V6.0 稳定性调优（开箱即用）**
@@ -149,7 +153,7 @@ A：
    - **超频与低负载稳压预设**：默认开启 `OverClocking Feature`、`Overclocking Lock = Disable`、`CPU C State = Enable`、`Package C State limit = C0/C1`（消除轻载表显低频并提升负压稳定性）、`CPU C6 report = Disable`、`PL1 Ovrd = Enable` + `PL1 = Auto`（`1.2x/1.4x` TDP）+ `PL1 Tau = 56s`、`Core -30 mV`、`CLR -20 mV`、`SA 0 mV`（`[-]`）、`CSM Support = Disabled`、`Above 4G Decoding = Enabled`、`ACPI Sleep State = S3 (挂起到内存)`（甜点版；`_DEF` 保持原厂 `0 mV`、`1.0x/1.2x` TDP、CSM 与禁用挂起）；
    - **同步 V6.0 PCIe / 内存稳定性默认项**：默认关闭 `PCH DMI ASPM` 与 `PCIe Root Port 1~8 L1 Substates`（降低独显与 NVMe 节能状态切换延迟及掉卡风险），默认设置 `MemTest = Disable` 与 `Command Timing = Auto`（加快大容量多通道内存自检启动并提升兼容性）。
 6. **配套 Win10/11 微软签名级微码旁路脚本**
-   - 附带 `WIN10_11_MCUPDATE_TOGGLE.bat`，采用系统同目录微软 WHQL 内核签名的 `mcupdate_AuthenticAMD.dll` 原位覆盖 `mcupdate_GenuineIntel.dll`（自动双备份并恢复 `TrustedInstaller` 权限），彻底规避 Win10/11 新版系统直接删改微码 DLL 导致的开机蓝屏修复循环。
+   - 附带 `微码开关工具.bat`，采用系统同目录微软 WHQL 内核签名的 `mcupdate_AuthenticAMD.dll` 原位覆盖 `mcupdate_GenuineIntel.dll`（自动双备份并恢复 `TrustedInstaller` 权限），彻底规避 Win10/11 新版系统直接删改微码 DLL 导致的开机蓝屏修复循环。
 7. **实机诊断结果**
    - 已在 HUANANZHI X99-TF V3.0 与 X99-TF V1.1 实机刷入并验证通过——开机自动开启 Resizable BAR，无需运行 `ReBarState.exe`；V3.0 网卡、NVMe、NCT5532D 风扇/温度监控与`高级 → NCT5532D 监控芯片配置 → 断电恢复状态`（来电自启）全部正常；**SnowMod v5** 实机诊断 `TFV30A134Dg = 0x000013BE`（IA/CLR/SA 三路负压、`MSR 0x610` + PCU CSR `0x0A0040E8/EC` 同步、全核睿频与 `OC_LOCK` 全部命中且无锁定标志）。
    - **2026-12-15 `$SPF` 64 位条件指针与 PCH 断电自启修复**：修正此前 `$SPF` (`FE612B72`) 同步 `Setup` (`899407D7`) 偏移时 `Form 0x2711[5]`（`构建日期和时间`）的 64 位 `ControlConditionalPtr` 被按 32 位写入（`0x00000000FFFFFFFC` → 修正为 `-4` / `0xFFFFFFFFFFFFFFFC`）的问题，并同步解锁 `Intel 平台设置 → PCH 芯片组配置 → PCH 设备 → 断电恢复后的 AC 电源状态`（`Form 0x0060 @0x0099D: 46 → 47`），使断电来电自启选项在 PCH 菜单中直接可见可调。
@@ -167,9 +171,9 @@ Huananzhi-X99-TF-V3.0/
 ├─ TFZH_V30_DEF.ROM                 # 原版默认版 16MB 完整镜像（保持原厂默认，老显卡兼容）
 ├─ TFZH_V30_8M.bin                  # 对应 8MB BIOS 区镜像（推荐仅刷此区）
 ├─ TFZH_V30_DEF_8M.bin              # 原版默认版 8MB BIOS 区（保持原厂默认，老显卡兼容）
-├─ FLASH_WINDOWS_V30_BIOS_ONLY.bat  # Windows 推荐：备份并仅刷写 8MB BIOS 区
-├─ FLASH_WINDOWS_V30_FULL.bat       # Windows 整片：备份并刷写 16MB 完整镜像
-├─ WIN10_11_MCUPDATE_TOGGLE.bat        # Windows 10/11 微软签名微码安全旁路脚本
+├─ 一键刷写BIOS.bat     # SnowMod v6.5
+├─ board.json     # 主板策略、镜像与 SHA256
+├─ 微码开关工具.bat        # Windows 10/11 微软签名微码安全旁路脚本
 ├─ fpt.exe / fptw64.exe / ...       # 官方 FPT 9.1 刷写工具链
 ├─ screenshots/                      # 实机 BIOS 界面效果图（8 张）
 ├─ README.md / README_EN.md         # 中英文说明文档

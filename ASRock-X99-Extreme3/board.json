@@ -1,0 +1,40 @@
+{
+  "id": "ASRock-X99-Extreme3",
+  "name": "ASRock-X99-Extreme3",
+  "fid": "A1219",
+  "status": "untested",
+  "sockets": 1,
+  "expectedMemory": "DDR4",
+  "expectedProductRegex": "X99 Extreme3|X99EX3",
+  "sharedFidSiblings": [],
+  "pcbCheckNote": "仅限华擎 ASRock X99 Extreme3（官方 BIOS 3.70，非标准 14 MB BIOS IFD 布局，16MB SPI）；严禁使用华擎 Instant Flash 或常规 8MB Windows 脚本，请仅用 SPI 编程器整片 16MB 刷写！",
+  "flash": {
+    "programmerOnly": true,
+    "biosOnly": false,
+    "full": false,
+    "windowsFull": false
+  },
+  "variants": [
+    {
+      "name": "ASRX99E3.ROM",
+      "size": 16777216,
+      "role": "full_rom",
+      "sha256": "d43ec4abb8295132b345c7178e3d7673791fba60df910866a1763c1bb39bf643",
+      "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/ASRock-X99-Extreme3/ASRX99E3.ROM",
+      "biosOffset": 2097152,
+      "biosSize": 14680064
+    },
+    {
+      "name": "ASRX99E3_DEF.ROM",
+      "size": 16777216,
+      "role": "full_rom_default",
+      "sha256": "8209a4440e48013b74cabbb5ed12b158066b1ac2eb290c9cc154e5b2e3353899",
+      "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/ASRock-X99-Extreme3/ASRX99E3_DEF.ROM",
+      "biosOffset": 2097152,
+      "biosSize": 14680064
+    }
+  ],
+  "dangerProductRegex": "Extreme4|Extreme6|Taichi|Killer|Fatal1ty",
+  "dangerVersionRegex": "",
+  "dangerBiosDate": ""
+}

@@ -1,12 +1,16 @@
 # 科脑 KOENAO ZX-X99D3 V1.2（`KLX99109` 8MB 纯 BIOS 定制版）
 
+> `兼容性体检.bat` 只读检测硬件，不运行 FPT。检查内容后按 C 复制。反馈时仅分享兼容性 JSON，切勿公开原始日志或备份。
+
+> **Windows 套件 v6.5**　运行 `一键刷写BIOS.bat`，以 `board.json` 和实际文件名为准，菜单编号随文件变化。`B` 仅备份，`R` 恢复本机备份，`I` 查看信息。请保存 `backups/` 和 `logs/`。
+
 > **适用主板**：科脑 KOENAO `ZX-X99D3 V1.2`（`$FID = KLX99109`，DDR3，**8MB 纯 BIOS Region 底包**，`2020-12-23`，`NCT5532D`）｜**验证状态**：⚠️ 暂未实机测试（欢迎刷入实测打卡反馈！）  
 > **快速入口**：[📦 下载一键刷写套件](https://github.com/snow930/SnowMod-X99BIOS/releases/download/ZXD3V12/Koenao-ZX-X99D3-V1.2-flash-kit.zip) ｜ [English Version](README_EN.md)
 
 基于科脑 `ZX-X99D3 V1.2` 原厂 8MB 纯 BIOS Region 底包 [`bak/ZX_X99D3V1.2.rom`](bak/ZX_X99D3V1.2.rom)（`$FID = KLX99109`，GitHub Discussion #41 上传包 `ZX_X99D3V1.2.zip` 内的 `ZX_X99D3V1.2.rom`）深度定制。清理原机转储的脏 NVRAM 为纯净单 `StdDefaults`，将 Mode 0 显示模式从 `640×480` 对齐为 `800×600`，为 `Form 0x0081` 扩容 `Platform` `.rsrc` 余量并平移 `.reloc`、同步 `$SPF`，同时移植原生 ReBAR `PciBus` 与 v5.1 三路独立负压鸡血。
 
 > [!IMPORTANT]
-> **8MB 纯 BIOS Region 底包说明**：本板原厂底包仅为 **8MB 纯 BIOS Region**（不含前 8MB IFD/ME）。因此本套件**仅提供 2 个 8MB 镜像（`ZXD3V12ZH_8M.bin` / `ZXD3V12ZH_DEF_8M.bin`）与 `-bios` 刷写脚本**，**不提供 `.ROM`，也不提供 `_FULL.bat`**，完整保留主板原有 IFD/ME。
+> Windows 默认关闭整片写入。完整 ROM 仅供核对板型后使用编程器恢复。
 
 ---
 
@@ -17,18 +21,18 @@
 - 🚀 **原生 ReBAR 开箱即用（免外挂工具）**：移植自 `Huananzhi-X99-TF-V3.0` 的原生 ReBAR `PciBus` 驱动，已重定位至本板 `Setup=0x4F` 并绑定 `Above 4G Decoding = Setup[0x17]`；甜点版默认开启 `Above 4G` 与 `ReBAR` 并关闭 `CSM`，清 CMOS 后直接生效，**无需运行 `ReBarState.exe`**。
 - 🔓 **解锁隐藏超频与内存菜单**：解锁隐藏超频/页面策略/内存训练/XE 倍频限制等菜单，扩容 `Platform` `.rsrc` 空间并平移 `.reloc`，补齐 `Form 0x0081`（内存时序与电压手动调节）并同步 `$SPF` 指针与 `CONTROL_INFO`。
 - 🛡️ **开箱甜点调优 + 双版选择**：清理原机脏 NVRAM 为纯净单 `StdDefaults`；将 `GraphicsConsole` 与 `CsmVideo` Mode 0 从 `640×480` 修正为 `800×600`；`Overclocking Lock` 反向修正（`RAW=1`，即解锁状态）、OpROM 统一为 UEFI、启用 `C2` 并禁用 `C3/C6` 与 ASPM。原厂 IFR `ACPI Sleep State` 仅提供 `Suspend Disabled`（`has_s3_option=false`），甜点版保持原厂默认；另提供 **`ZXD3V12ZH_DEF_8M.bin`** 原版默认伴随版，兼容 **老显卡 / 无 GOP 显卡**。
-- 🛡️ **配套 Win10/11 防蓝屏微码开关**：附带微软签名级微码旁路脚本 `WIN10_11_MCUPDATE_TOGGLE.bat`，兼容 Win10/11。
+- 🛡️ **配套 Win10/11 防蓝屏微码开关**：附带微软签名级微码旁路脚本 `微码开关工具.bat`，兼容 Win10/11。
 
 ---
 
 ## ⚠️ 刷前必看（4 条红线）
 
 > [!CAUTION]
-> 1. **未实机测试提醒 & 严格核对主板批次（严禁跨刷）**：本固件 **⚠️ 暂未实机测试**（已完成 FV/FFS 校验和、LZMA 流、字库、`$SPF`/NVRAM 默认值、`UEFIExtract` 与 `audit-ffs` 静态审计，尚待实机反馈）。**仅限科脑 `ZX-X99D3 V1.2`（`$FID = KLX99109`，DDR3，8MB 纯 BIOS Region）**；**严禁与 `ZX-X99D3 V1.5 (KLX99117)`、`ZX-X99D3 V2.0` 或其它科脑 X99 型号混刷！** 本套件不含 `.ROM` 与 `_FULL.bat`，**严禁把 8MB 纯 BIOS 区镜像当作整片固件用编程器整片写入**；如刷后卡码/黑屏，请使用编程器写回整片原机完整备份，或通过 `-bios` 回刷完整原机备份。
+> Windows 默认关闭整片写入。完整 ROM 仅供核对板型后使用编程器恢复。
 > 2. **刷写前先选对版本（脚本会让你二选一）**：
 >    - 选 **`[1]` 甜点默认版**（`ZXD3V12ZH_8M.bin`）：显卡支持纯 UEFI/GOP 且系统盘为 GPT 分区，选这个**开箱即开原生 ReBAR**。
 >    - 选 **`[2]` 原版默认版**（`ZXD3V12ZH_DEF_8M.bin`）：**老显卡、矿卡、无 GOP 显卡，或不确定自己显卡/系统支不支持纯 UEFI**，强烈选这个！全部魔改功能都在，仅将默认值恢复为原厂默认（保留原厂 CSM 开启），**保证先安全亮机不黑屏**，进 BIOS 后再按需调整。
-> 3. **仅支持 `-bios` 刷写 8MB BIOS 区**：解压到**纯英文短路径**（例如 `C:\ZXD3V12\`），Windows 请运行 **`FLASH_WINDOWS_ZXD3V12_BIOS_ONLY.bat`**（自动备份 + 校验 + `-bios` 刷写 + 回读校验）；DOS 启动盘可使用 **`X_ZXD3V12_BIOS_ONLY.bat`**（`fpt -f ... -bios`）。本套件没有 16MB 完整 `.ROM`，不要寻找或混用其它版本镜像。
+> 3. **仅支持 `-bios` 刷写 8MB BIOS 区**：解压到**纯英文短路径**（例如 `C:\ZXD3V12\`），Windows 请运行 **`一键刷写BIOS.bat`**（自动备份 + 校验 + `-bios` 刷写 + 回读校验）；DOS 启动盘可使用 **`X_DOS_BIOS_ONLY.bat`**（`fpt -f ... -bios`）。本套件没有 16MB 完整 `.ROM`，不要寻找或混用其它版本镜像。
 > 4. **避免中文 BIOS 乱码**：使用 `_DEF` 原版默认版或开启 CSM 时，**切勿在 `视频 (Video) = 传统模式 (Legacy)` 状态下直接开启 `大于 4G 地址解码`（Above 4G Decoding）**（会导致传统 VBE 初始化失败、回退 80×25 纯文本模式而满屏乱码）。现代 UEFI 显卡如需开启 4G/ReBAR，请直接刷甜点版并断电清 CMOS，或在 BIOS 内严格按顺序操作：**先将 `CSM → 视频` 改为 `UEFI` 保存重启 → 再禁用 `CSM` → 最后开启 `Above 4G` / `ReBAR`**；无 GOP 老卡/矿卡保持 `_DEF` 默认关闭 4G 即可。若已出现乱码，断电清 CMOS 即可恢复。
 
 ---
@@ -38,9 +42,9 @@
 ### 第一步：一键刷入固件
 
 1. 将目录解压到**纯英文短路径**（如 `C:\ZXD3V12\`）。
-2. Windows 下右键 **`FLASH_WINDOWS_ZXD3V12_BIOS_ONLY.bat`** → **以管理员身份运行**（若 Windows 报驱动拦截，请先在 Windows 安全中心关闭“内核隔离 → 内存完整性”并重启）。
-3. 按提示输入 **`1`**（甜点版）或 **`2`**（原版默认版），核对主板信息后输入 **`Y`**；脚本会先自动备份原 BIOS 并校验大小，再以 `-bios` 方式仅写入 8MB BIOS 区（FPT 提示时按 **`Y`**）并自动回读比对校验。
-   * DOS 环境可引导进 FreeDOS 运行 **`X_ZXD3V12_BIOS_ONLY.bat`**（`-bios`）；如刷后无法开机，请用编程器写回整片原机完整备份（切勿把 8MB BIOS 区镜像整片写入带 IFD/ME 的 SPI 芯片）。
+2. 以管理员身份运行 `一键刷写BIOS.bat`，核对型号、PCB 版本和引导模式。
+3. 按文件名选择固件，核对完整型号后输入 `Y`。脚本先备份到 `backups/`，写入后回读校验。
+   * DOS 环境可引导进 FreeDOS 运行 **`X_DOS_BIOS_ONLY.bat`**（`-bios`）；如刷后无法开机，请用编程器写回整片原机完整备份（切勿把 8MB BIOS 区镜像整片写入带 IFD/ME 的 SPI 芯片）。
 
 ### 第二步：清 CMOS 并按需调节降压
 
@@ -65,7 +69,7 @@
 
 ### 第三步：按需开启 Win10/11 微码安全旁路与验证
 
-1. 先用 **CPU-Z / HWiNFO** 检查全核睿频（鸡血）是否已生效：**已生效则无需运行**（实测开启微码旁路可能导致内存延迟增加约 `11–12 ns`）；仅当鸡血未生效时，再右键以管理员身份运行 [`WIN10_11_MCUPDATE_TOGGLE.bat`](WIN10_11_MCUPDATE_TOGGLE.bat) 按 **`Y`** 启用微软签名微码旁路并重启（随时可再次运行按 **`R`** 无损还原；**切勿手动直接删除 `System32\mcupdate_GenuineIntel.dll`**，否则 Win10/11 会进开机修复蓝屏循环）。若使用 E5 v4 或 Linux / ESXi 宿主机可跳过本步。
+1. 先用 **CPU-Z / HWiNFO** 检查全核睿频（鸡血）是否已生效：**已生效则无需运行**（实测开启微码旁路可能导致内存延迟增加约 `11–12 ns`）；仅当鸡血未生效时，再右键以管理员身份运行 [`微码开关工具.bat`](微码开关工具.bat) 按 **`Y`** 启用微软签名微码旁路并重启（随时可再次运行按 **`R`** 无损还原；**切勿手动直接删除 `System32\mcupdate_GenuineIntel.dll`**，否则 Win10/11 会进开机修复蓝屏循环）。若使用 E5 v4 或 Linux / ESXi 宿主机可跳过本步。
 2. 本版已内置移植的原生 ReBAR `PciBus`，**无需运行 `ReBarState.exe`**。重启电脑后在 CPU-Z / HWiNFO / GPU-Z 中确认全核鸡血、负压与 `Resizable BAR = Enabled`。
 
 ---
@@ -85,7 +89,7 @@ A：请依次检查：
 A：
 * **退回刷机前备份**（最推荐）：在纯英文目录中用管理员终端执行 `fptw64.exe -f <脚本生成的原机备份文件> -bios`。
 * **退回原厂 8MB 底包**：将 [`bak/ZX_X99D3V1.2.rom`](bak/ZX_X99D3V1.2.rom) 复制到当前目录后，管理员终端执行 `fptw64.exe -f ZX_X99D3V1.2.rom -bios`。
-* **恢复 Win10/11 原版微码**：运行 **`WIN10_11_MCUPDATE_TOGGLE.bat`** 按 **`R`** 即可一键还原。
+* **恢复 Win10/11 原版微码**：运行 **`微码开关工具.bat`** 按 **`R`** 即可一键还原。
 
 ---
 
@@ -122,9 +126,9 @@ A：
 Koenao-ZX-X99D3-V1.2/
 ├─ ZXD3V12ZH_8M.bin                       # 甜点版 8MB 纯 BIOS Region（Windows/DOS -bios 刷写）
 ├─ ZXD3V12ZH_DEF_8M.bin                   # 原版默认版 8MB 纯 BIOS Region（老显卡/矿卡兼容）
-├─ FLASH_WINDOWS_ZXD3V12_BIOS_ONLY.bat    # Windows 首选：提权 + 备份 + 校验 + -bios 刷写 + 回读校验
-├─ X_ZXD3V12_BIOS_ONLY.bat                # DOS：备份 + fpt -f ... -bios 刷写
-├─ WIN10_11_MCUPDATE_TOGGLE.bat              # Win10/11 微软签名微码旁路开关
+├─ 一键刷写BIOS.bat     # SnowMod v6.5
+├─ X_DOS_BIOS_ONLY.bat                # DOS：备份 + fpt -f ... -bios 刷写
+├─ 微码开关工具.bat              # Win10/11 微软签名微码旁路开关
 ├─ fpt.exe / fptw64.exe / fparts.txt / idrvdll32e.DLL / pmxdll32e.DLL
 ├─ README.md / README_EN.md               # 中英文说明文档
 └─ bak/

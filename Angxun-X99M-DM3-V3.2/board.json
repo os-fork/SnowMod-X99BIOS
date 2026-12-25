@@ -1,0 +1,70 @@
+{
+  "id": "Angxun-X99M-DM3-V3.2",
+  "name": "Angxun-X99M-DM3-V3.2",
+  "fid": "X9DM3008",
+  "status": "untested",
+  "sockets": 1,
+  "expectedMemory": "DDR3",
+  "expectedProductRegex": "",
+  "sharedFidSiblings": [],
+  "pcbCheckNote": "",
+  "flash": {
+    "programmerOnly": false,
+    "biosOnly": true,
+    "full": false,
+    "windowsFull": false
+  },
+  "variants": [
+    {
+      "name": "AXDM3ZH_8M.bin",
+      "size": 8388608,
+      "role": "bios_8m_primary",
+      "sha256": "cb0dda46360b2b5723b05df53790a9ce9bfd9a08b471d9703ca3bb7c21de72ff",
+      "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99M-DM3-V3.2/AXDM3ZH_8M.bin"
+    },
+    {
+      "name": "AXDM3ZH_DEF_8M.bin",
+      "size": 8388608,
+      "role": "bios_8m_default",
+      "sha256": "d0fe3078cb8b32ba49c698983dbc0a2449a605e58b6f5c3e4b853941d21647b7",
+      "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99M-DM3-V3.2/AXDM3ZH_DEF_8M.bin"
+    },
+    {
+      "name": "AXDM3ZH.ROM",
+      "size": 16777216,
+      "role": "full_rom",
+      "sha256": "e2f5c1d967287f3fde17768f73edefd77212093c9d09714ef038ce593d43eba4",
+      "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99M-DM3-V3.2/AXDM3ZH.ROM",
+      "biosOffset": 8388608,
+      "biosSize": 8388608,
+      "biosName": "AXDM3ZH_8M.bin",
+      "prefixSha256": "f96557489415277327bad0a6991288f46a2bb56994f144ad9574fedab8f99fdb"
+    },
+    {
+      "name": "AXDM3ZH_DEF.ROM",
+      "size": 16777216,
+      "role": "full_rom_default",
+      "sha256": "233a1f2de5dbe5cc3d097ffb5f308b8e65606b641ea1020c3b26acb09a2df8fc",
+      "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99M-DM3-V3.2/AXDM3ZH_DEF.ROM",
+      "biosOffset": 8388608,
+      "biosSize": 8388608,
+      "biosName": "AXDM3ZH_DEF_8M.bin",
+      "prefixSha256": "f96557489415277327bad0a6991288f46a2bb56994f144ad9574fedab8f99fdb"
+    }
+  ],
+  "dangerProductRegex": "",
+  "dangerVersionRegex": "",
+  "dangerBiosDate": "",
+  "tools": [
+    {
+      "folder": ".",
+      "pch": [],
+      "hashes": {
+        "fptw64.exe": "b7e942e903f5f6bba84c3e9294edc8cc097c1173ca249a41a4cca1ab9e15a697",
+        "idrvdll32e.DLL": "65a34921ede066338d9717ddfa134b54294bb81509d40061d2f4bc441fc392c5",
+        "pmxdll32e.DLL": "1882c65036142fee6b89042e2b7bf383aaa8e151b65942f5b74c03ab5cc4e5f9",
+        "fparts.txt": "27182b76b42a296d9f927c4c7361f55de43d9401911cc8b6c648a50b7033c99d"
+      }
+    }
+  ]
+}

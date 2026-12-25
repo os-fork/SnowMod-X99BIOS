@@ -1,0 +1,34 @@
+@echo off
+setlocal
+set "FLASH_BAT=%~f0"
+title SnowMod Flash Kit v6.5
+fltmc >nul 2>&1
+if errorlevel 1 (
+    powershell -NoProfile -Command "Start-Process -FilePath $env:FLASH_BAT -Verb RunAs"
+    exit /b
+)
+powershell -NoProfile -ExecutionPolicy Bypass -Command "$t=[IO.File]::ReadAllText($env:FLASH_BAT,[Text.Encoding]::UTF8); $m='#==='+'PS==='; $i=$t.IndexOf($m); & ([scriptblock]::Create($t.Substring($i+$m.Length))) $env:FLASH_BAT"
+exit /b %errorlevel%
+#===PS===
+param([string]$BatPath)
+[Console]::OutputEncoding = [System.Text.Encoding]::UTF8
+[Console]::InputEncoding  = [System.Text.Encoding]::UTF8
+$WorkDir = Split-Path -Parent $BatPath
+Set-Location -LiteralPath $WorkDir
+try { [Console]::Title = 'SnowMod X99 BIOS 刷写套件 v6.5' } catch {}
+Clear-Host
+
+function Wait-KeyExit {
+    param([int]$Code = 0)
+    Write-Host ''
+    Write-Host '操作已结束，按空格键或回车键关闭窗口...' -ForegroundColor DarkGray
+    try {
+        if (-not [Console]::IsInputRedirected) {
+            do {
+                $k = $Host.UI.RawUI.ReadKey('NoEcho,IncludeKeyDown')
+            } while ($k.VirtualKeyCode -notin 13, 32)
+        }
+    } catch {}
+    exit $Code
+}
+

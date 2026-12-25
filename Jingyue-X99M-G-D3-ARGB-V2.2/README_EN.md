@@ -1,5 +1,9 @@
 # JGINYUE X99M-G D3/ARGB V2.2 — SnowMod-X99BIOS v5.5
 
+> `兼容性体检.bat` creates a local hardware report without running FPT. Review it and press C to copy. Share only the JSON, never logs or backups.
+
+> **Windows kit v6.5**　Run `一键刷写BIOS.bat`. Match the filename in `board.json` as menu numbers can change. `B` backs up, `R` restores a matching local backup, `I` shows details. Keep `backups/` and `logs/`. Use `A → B` for a full backup or `A → E` to flash only the BIOS region from a registered ROM.
+
 > ⚠️ **Untested on physical hardware** | Built from the clean stock BIOS inside `X99M-G D3 ARGB v2.2.rar` (`原版BIOS`, not the bundled turbo mod). Passed `x99_rom_inspect.py`, `x99_bios_localize.py`, `audit_dxe_driver.py`, and `UEFIExtract_win64.exe` verification. Please share test feedback in [GitHub Discussions](https://github.com/snow930/SnowMod-X99BIOS/discussions).
 
 ## 1. Motherboard & Stock Image
@@ -32,6 +36,6 @@
 ## 4. Flashing Notes
 
 - **Anti-cross-flash Warning**: Confirm PCB silkscreen is **JGINYUE X99M-G D3/ARGB V2.X/V2.2** (DDR3, `$FID=X9MG3006`). Never cross-flash with DDR4 `X99M-G D4/ARGB V2.3` (`X99MG007`), `X99M GAMING D3/ARGB` (`X9MPS007`), or other revisions!
-- **Windows**: Run `FLASH_WINDOWS_MG3V2_BIOS_ONLY.bat` (recommended) or `FLASH_WINDOWS_MG3V2_FULL.bat` as Administrator. Use `_DEF` for legacy GPUs without UEFI GOP.
-- **DOS**: Use `X_MG3V2.bat` (with backup) or `X_MG3V2_NOBACKUP.bat`.
+> Full writes are disabled by default. Reserve full ROMs for programmer recovery after checking the board.
+- **DOS**: Use `X_DOS.bat` (with backup) or `X_DOS_NOBACKUP.bat`.
 - **SPI Programmer**: Write full 16 MB `MG3V2ZH.ROM` (or `MG3V2ZH_DEF.ROM`), then clear CMOS with power disconnected.

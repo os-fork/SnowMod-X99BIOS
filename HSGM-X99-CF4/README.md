@@ -1,5 +1,9 @@
 # 火神革命 HSGM X99-CF4 — SnowMod-X99BIOS v5.5
 
+> `兼容性体检.bat` 只读检测硬件，不运行 FPT。检查内容后按 C 复制。反馈时仅分享兼容性 JSON，切勿公开原始日志或备份。
+
+> **Windows 套件 v6.5**　运行 `一键刷写BIOS.bat`，以 `board.json` 和实际文件名为准，菜单编号随文件变化。`B` 仅备份，`R` 恢复本机备份，`I` 查看信息。请保存 `backups/` 和 `logs/`。`A → B` 单独备份整片，`A → E` 从已登记 ROM 提取并仅写 BIOS 区。
+
 > ⚠️ **未实机测试**｜基于玩家提供的 16 MB 完整备份 `火神革命CF4备份.rom`（`$FID = G3X99907`，`10/12/2020`）适配。**已彻底清洗玩家备份中残留的 273+195 条运行 NVRAM 变量**（含个人启动项与自定义 BIOS 设置），由原厂 `9221315B` 干净工厂模板重构 `FV[0]` 并清空 `FV[1]`。
 
 ## 1. 主板与底包信息
@@ -37,6 +41,6 @@
 ## 4. 刷写说明
 
 - **防混刷提示**：请确认主板为 **火神革命 X99-CF4**（DDR4，`$FID=G3X99907`，`10/12/2020`），严禁与 `PF4/PF7/YF3 (G3X99911)` 或 `S680 (FLX99011)` 混刷！
-- **Windows 刷写**：管理员运行 `FLASH_WINDOWS_CF4_BIOS_ONLY.bat`（推荐）或 `FLASH_WINDOWS_CF4_FULL.bat`。无 UEFI GOP 老显卡请选择 `_DEF` 版。
-- **DOS 刷写**：使用 `X_CF4.bat` 或 `X_CF4_NOBACKUP.bat`。
+> Windows 默认关闭整片写入。完整 ROM 仅供核对板型后使用编程器恢复。
+- **DOS 刷写**：使用 `X_DOS.bat` 或 `X_DOS_NOBACKUP.bat`。
 - **编程器**：整片写入 16 MB `CF4ZH.ROM`（或 `CF4ZH_DEF.ROM`），刷后断电清 CMOS。

@@ -1,5 +1,9 @@
 # Angxun ANGXUN X99-P3 V1.6 (Custom BIOS)
 
+> `兼容性体检.bat` creates a local hardware report without running FPT. Review it and press C to copy. Share only the JSON, never logs or backups.
+
+> **Windows kit v6.5**　Run `一键刷写BIOS.bat`. Match the filename in `board.json` as menu numbers can change. `B` backs up, `R` restores a matching local backup, `I` shows details. Keep `backups/` and `logs/`. Use `A → B` for a full backup or `A → E` to flash only the BIOS region from a registered ROM.
+
 > [!CAUTION]
 > **ANGXUN `X99-P3` has 10+ official revisions spanning incompatible chipsets (C612 server PCH with SPS vs. desktop 8-series PCH with ME 9.1). Cross-flashing causes an immediate black screen — ALWAYS check the exact revision silk-screened on your motherboard PCB before flashing!**
 > * **This page is ONLY for `X99-P3 V1.6`** (desktop 8-series PCH / ME 9.1, `$FID = X99P3010`, DDR3).
@@ -16,7 +20,7 @@ Deeply customized from `X99P3010.bin` inside Angxun's official `X99-P3 (V1.6)` p
 ## ✨ Key Features
 
 * **Bilingual Reference UI + SimSun 16px Font**: Concise Chinese left pane with `[Original English Name]` and `[本固件]` notes in help pane; **899 glyphs**, 0 missing.
-* **E5 v3 All-Core Turbo + IA/CLR/SA Undervolt (`SnowMod-X99BIOS v5.5`)**: Built-in `A134C001 v5.5` + `A134S3Pei v5.5` + 3-site `PpmInitialize` patch (`SmOcSnap` snapshot readable via `SNOWMOD_OC_CHECK.bat`). Sweet-spot defaults: `Core -30 mV` / `CLR -20 mV` / `SA 0 mV`, `PL1 Tau = 56s`, `1.2x/1.4x TDP`, `C0/C1` (`_DEF` keeps stock defaults). E5 v4 drop-in compatible.
+* **E5 v3 All-Core Turbo + IA/CLR/SA Undervolt (`SnowMod-X99BIOS v5.5`)**: Built-in `A134C001 v5.5` + `A134S3Pei v5.5` + 3-site `PpmInitialize` patch (`SmOcSnap` snapshot readable via `鸡血超频检测.bat`). Sweet-spot defaults: `Core -30 mV` / `CLR -20 mV` / `SA 0 mV`, `PL1 Tau = 56s`, `1.2x/1.4x TDP`, `C0/C1` (`_DEF` keeps stock defaults). E5 v4 drop-in compatible.
 * **Factory Native ReBAR Out-of-the-Box**: Keeps stock native `PciBus` ReBAR engine with `Above 4G` (`Setup[0x47]`) and `Re-Size BAR` (`Setup[0x48]`) enabled and `CSM` (`Setup[0x74]`) disabled — no `ReBarState.exe` needed.
 * **Hidden Menus Unlocked & Stability Tuning**: Unlocks `OverClocking Feature (0x03F0)`, `Page Policy (0x007D)`, `Memory Training (0x007E)`, `XE Ratio Limit (0x0381)` (`Memory Timings 0x0081` is natively open); disables C3/C6, PCIe ASPM/L1, and MemTest by default.
 
@@ -33,16 +37,16 @@ Deeply customized from `X99P3010.bin` inside Angxun's official `X99-P3 (V1.6)` p
 > 2. **Untested Notice**: **⚠️ Not yet hardware-tested** (passed `x99_rom_inspect.py verify`, `x99_bios_localize.py verify`, `audit-ffs`, and `UEFIExtract` with 0 BIOS-region warnings). Keep a backup and consider having an SPI programmer ready.
 > 3. **Pick the right variant**: `[1]` Sweet-Spot (`AXP3V16ZH_8M.bin`) for UEFI/GOP GPUs + GPT; `[2]` Stock-Defaults (`AXP3V16ZH_DEF_8M.bin`) for legacy/non-GOP GPUs or Legacy/MBR installs.
 > 4. **Avoid garbled Chinese BIOS text**: Never enable `Above 4G Decoding` while `CSM → Video = Legacy`.
-> 5. **Prefer 8MB BIOS-region flash**: Extract to a short ASCII path (e.g., `C:\AXP3V16\`) and run `FLASH_WINDOWS_AXP3V16_BIOS_ONLY.bat` as Administrator.
+> 5. **Prefer 8MB BIOS-region flash**: Extract to a short ASCII path (e.g., `C:\AXP3V16\`) and run `一键刷写BIOS.bat` as Administrator.
 
 ---
 
 ## 🚀 Quick Flash & Recovery
 
-1. Run `FLASH_WINDOWS_AXP3V16_BIOS_ONLY.bat` as Admin, choose `1` or `2`, confirm with `Y`. (Full 16MB: `FLASH_WINDOWS_AXP3V16_FULL.bat`; DOS: `X_AXP3V16.bat`.)
+> Full writes are disabled by default. Reserve full ROMs for programmer recovery after checking the board.
 2. Clear CMOS (or press `F3` → `F4` in BIOS).
-3. Check turbo/ReBAR in CPU-Z/HWiNFO/GPU-Z; run `WIN10_11_MCUPDATE_TOGGLE.bat` only if all-core turbo is not active.
-* **Recovery**: `fptw64.exe -f BACKUP_BIOS_PRE_AXP3V16.BIN -bios`, or `fptw64.exe -f X99P3010.bin` (if black-screened, flash `bak/X99P3010.bin` with an SPI programmer and clear CMOS).
+3. Check turbo/ReBAR in CPU-Z/HWiNFO/GPU-Z; run `微码开关工具.bat` only if all-core turbo is not active.
+Use R in 一键刷写BIOS.bat to restore a verified local BIOS backup.
 
 | File | Size (Bytes) | Description | MD5 | SHA-256 |
 |---|---:|---|---|---|

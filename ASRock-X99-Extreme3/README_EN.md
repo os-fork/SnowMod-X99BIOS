@@ -1,5 +1,7 @@
 # ASRock X99 Extreme3 (BIOS 3.70, SnowMod-X99BIOS v5.5 Programmer-Only Custom BIOS)
 
+> `兼容性体检.bat` creates a local hardware report without running FPT. Review it and press C to copy. Share only the JSON, never logs or backups.
+
 > **Board**: ASRock X99 Extreme3 (Single LGA2011-3, DDR4, `$FID = A1219`, Official BIOS `3.70`, 16 MB SPI Flash, **non-standard 14 MB BIOS layout**) | **Status**: ⚠️ **Untested on real hardware** — **SPI Programmer 16 MB full-chip flash only!**
 > **Links**: [Discussion #72](https://github.com/snow930/SnowMod-X99BIOS/discussions/72) | [中文说明](README.md)
 

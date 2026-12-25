@@ -1,5 +1,11 @@
 # Changelog
 
+- Windows kit v6.5 adds local compatibility JSON, opt-in clipboard copying and a standalone hardware checker. No automatic submission.
+
+- Windows kit v6.4 adds full backups, IFD-checked BIOS extraction, ROM-only staging and an isolated FPT catalog.
+
+- Windows kit v6.3 uses a single FLASH_WINDOWS.bat with board.json, dated backups and readback verification. EFI staging is experimental for P8D3 only.
+
 > 中文更新记录: [CHANGELOG.md](CHANGELOG.md) ｜ Portal: [Release Changelog ↗](https://snow930.github.io/changelog/) ｜ Convergence Matrix: [docs/CONVERGENCE_MATRIX.md](docs/CONVERGENCE_MATRIX.md)
 
 Because each motherboard's one-click flash kit (`*-flash-kit.zip`) is updated in-place under its Release tag, this file tracks **new board additions**, **core firmware fixes & improvements**, **verification status updates**, and **whether existing users need to re-flash** in reverse chronological order.

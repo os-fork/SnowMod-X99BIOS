@@ -1,12 +1,16 @@
 # KOENAO ZX-X99D3 V1.2 (`KLX99109` 8MB-Only Modded BIOS)
 
+> `兼容性体检.bat` creates a local hardware report without running FPT. Review it and press C to copy. Share only the JSON, never logs or backups.
+
+> **Windows kit v6.5**　Run `一键刷写BIOS.bat`. Match the filename in `board.json` as menu numbers can change. `B` backs up, `R` restores a matching local backup, `I` shows details. Keep `backups/` and `logs/`.
+
 > **Supported Motherboard**: KOENAO `ZX-X99D3 V1.2` (`$FID = KLX99109`, DDR3, **8 MB Pure BIOS Region base**, `2020-12-23`, `NCT5532D`) ｜ **Verification Status**: ⚠️ Not yet hardware-tested (community check-ins welcome!)  
 > **Quick Entry**: [📦 Download One-Click Flash Kit](https://github.com/snow930/SnowMod-X99BIOS/releases/download/ZXD3V12/Koenao-ZX-X99D3-V1.2-flash-kit.zip) ｜ [中文说明](README.md)
 
 Deeply customized from the KOENAO `ZX-X99D3 V1.2` stock 8 MB pure BIOS Region image [`bak/ZX_X99D3V1.2.rom`](bak/ZX_X99D3V1.2.rom) (`$FID = KLX99109`, `ZX_X99D3V1.2.rom` inside the GitHub Discussion #41 upload `ZX_X99D3V1.2.zip`). Cleans dirty live-dumped NVRAM into a pure single-`StdDefaults` store, aligns Mode 0 display from `640×480` to `800×600`, expands `Platform` `.rsrc` slack and shifts `.reloc` for `Form 0x0081` with `$SPF` synchronization, and ports native ReBAR `PciBus` with v5.1 3-rail independent undervolting.
 
 > [!IMPORTANT]
-> **8 MB Pure BIOS Region Notice**: The stock base is an **8 MB pure BIOS Region** image (without the first 8 MB IFD/ME). Accordingly, this kit **provides ONLY two 8 MB images (`ZXD3V12ZH_8M.bin` / `ZXD3V12ZH_DEF_8M.bin`) and `-bios` flash scripts** — **no `.ROM` and no `_FULL.bat`** — fully preserving your board's original IFD/ME.
+> Full writes are disabled by default. Reserve full ROMs for programmer recovery after checking the board.
 
 ---
 
@@ -17,18 +21,18 @@ Deeply customized from the KOENAO `ZX-X99D3 V1.2` stock 8 MB pure BIOS Region im
 - 🚀 **Native ReBAR Out of the Box (No External Tool)**: Ported native ReBAR `PciBus` from `Huananzhi-X99-TF-V3.0`, relocated to `Setup=0x4F` and bound to `Above 4G Decoding = Setup[0x17]`; the Sweet-Spot edition enables `Above 4G` and `ReBAR` and disables `CSM` by default — works after clearing CMOS, with **no need to run `ReBarState.exe`**.
 - 🔓 **Hidden Overclocking & Memory Menus Unlocked**: Unlocks hidden overclocking, Page Policy, Memory Training, and XE Ratio Limit menus; expands `Platform` `.rsrc` slack and shifts `.reloc` to add `Form 0x0081` (Memory Timings & Voltage Override) with full `$SPF` `IfrInfo` / `CONTROL_INFO` sync.
 - 🛡️ **Out-of-the-Box Sweet-Spot Tuning + Dual Variant Choice**: Rebuilds dirty NVRAM into pure single `StdDefaults`; fixes `GraphicsConsole` and `CsmVideo` Mode 0 from `640×480` to `800×600`; fixes `Overclocking Lock` with inverted logic (`RAW=1`, unlocked), unifies OpROMs to UEFI, sets `C2` and disables `C3/C6` & ASPM. Stock IFR `ACPI Sleep State` only offers `Suspend Disabled` (`has_s3_option=false`), kept at stock default; also includes the **`ZXD3V12ZH_DEF_8M.bin`** Stock-Defaults companion edition compatible with **legacy / non-GOP GPUs**.
-- 🛡️ **Win10/11 Anti-BSOD Microcode Toggle Included**: Includes the Microsoft-signed microcode bypass script `WIN10_11_MCUPDATE_TOGGLE.bat`, compatible with Win10/11.
+- 🛡️ **Win10/11 Anti-BSOD Microcode Toggle Included**: Includes the Microsoft-signed microcode bypass script `微码开关工具.bat`, compatible with Win10/11.
 
 ---
 
 ## ⚠️ Must-Read Before Flashing (4 Red Lines)
 
 > [!CAUTION]
-> 1. **Untested Notice & Strict Board Batch Verification (Never Cross-Flash)**: This firmware is **⚠️ not yet hardware-tested** (FV/FFS checksums, LZMA streams, font, `$SPF`/NVRAM defaults, `UEFIExtract`, and `audit-ffs` static audits passed; real-hardware feedback is pending). **Strictly for KOENAO `ZX-X99D3 V1.2` (`$FID = KLX99109`, DDR3, 8 MB Pure BIOS Region)**; **NEVER cross-flash with `ZX-X99D3 V1.5 (KLX99117)`, `ZX-X99D3 V2.0`, or any other KOENAO X99 model!** This kit contains no `.ROM` and no `_FULL.bat`; **never write an 8 MB pure BIOS Region image as a full-chip image with an SPI programmer**. If the board fails to POST or hangs, write back your full original-chip backup with an SPI programmer, or restore the full original backup via `-bios`.
+> Full writes are disabled by default. Reserve full ROMs for programmer recovery after checking the board.
 > 2. **Pick the Right Variant Before Flashing (Interactive Choice in Script)**:
 >    - Choose **`[1]` Sweet-Spot Default** (`ZXD3V12ZH_8M.bin`): If your GPU supports pure UEFI/GOP and your OS drive is GPT, choose this for **native ReBAR enabled out of the box**.
 >    - Choose **`[2]` Stock-Defaults Variant** (`ZXD3V12ZH_DEF_8M.bin`): **For older GPUs, mining cards, non-GOP GPUs, or if you are unsure whether your GPU/OS supports pure UEFI**, strongly choose this! It keeps all modded features while restoring defaults to stock (keeping stock CSM enabled) so **it safely POSTs without a black screen**; adjust settings in BIOS afterward.
-> 3. **`-bios` 8 MB BIOS Region Flash Only**: Extract to a **short ASCII-only path** (e.g., `C:\ZXD3V12\`); on Windows run **`FLASH_WINDOWS_ZXD3V12_BIOS_ONLY.bat`** (automatic backup + verification + `-bios` flash + read-back verify); from a DOS boot drive use **`X_ZXD3V12_BIOS_ONLY.bat`** (`fpt -f ... -bios`). This kit has no 16 MB full `.ROM` — do not look for or mix in other variants' images.
+> 3. **`-bios` 8 MB BIOS Region Flash Only**: Extract to a **short ASCII-only path** (e.g., `C:\ZXD3V12\`); on Windows run **`一键刷写BIOS.bat`** (automatic backup + verification + `-bios` flash + read-back verify); from a DOS boot drive use **`X_DOS_BIOS_ONLY.bat`** (`fpt -f ... -bios`). This kit has no 16 MB full `.ROM` — do not look for or mix in other variants' images.
 > 4. **Prevent Garbled Chinese BIOS Text**: When using the `_DEF` Stock-Defaults edition or with CSM enabled, **never enable `Above 4G Decoding` while `Video = Legacy`** (this causes Legacy VBE initialization to fail and fall back to 80×25 plain text mode, resulting in full-screen garbled characters). For modern UEFI GOP GPUs, flash the Sweet-Spot edition and clear CMOS, or change BIOS settings strictly in this order: **set `CSM → Video` to `UEFI` → save & reboot → disable `CSM` → enable `Above 4G` / `ReBAR`**. Legacy/non-GOP GPUs should keep Above 4G disabled under `_DEF`. If garbled text already occurred, power off and clear CMOS to recover.
 
 ---
@@ -38,9 +42,9 @@ Deeply customized from the KOENAO `ZX-X99D3 V1.2` stock 8 MB pure BIOS Region im
 ### Step 1: One-Click Firmware Flash
 
 1. Extract the package to a **short ASCII-only path** (e.g., `C:\ZXD3V12\`).
-2. On Windows, right-click **`FLASH_WINDOWS_ZXD3V12_BIOS_ONLY.bat`** → **Run as administrator** (if Windows blocks the FPT driver, disable Windows Security → Core Isolation → Memory Integrity and reboot first).
-3. Enter **`1`** (Sweet-Spot) or **`2`** (Stock-Defaults), verify the board info and enter **`Y`**; the script automatically backs up your current BIOS and verifies its size, writes only the 8 MB BIOS region via `-bios` (press **`Y`** when FPT prompts), and performs read-back verification.
-   * From DOS, boot into FreeDOS and run **`X_ZXD3V12_BIOS_ONLY.bat`** (`-bios`). If the board cannot boot, use an SPI programmer to write back your full original-chip backup (never write an 8 MB BIOS-region image as a full chip image onto an SPI chip with IFD/ME).
+2. Run `一键刷写BIOS.bat` as administrator. Check the board, PCB revision and boot mode.
+3. Select by filename, confirm the exact board ID and enter `Y`. The tool backs up to `backups/` and verifies readback.
+   * From DOS, boot into FreeDOS and run **`X_DOS_BIOS_ONLY.bat`** (`-bios`). If the board cannot boot, use an SPI programmer to write back your full original-chip backup (never write an 8 MB BIOS-region image as a full chip image onto an SPI chip with IFD/ME).
 
 ### Step 2: Clear CMOS & Tune Undervolting as Needed
 
@@ -65,7 +69,7 @@ Deeply customized from the KOENAO `ZX-X99D3 V1.2` stock 8 MB pure BIOS Region im
 
 ### Step 3: Optional Win10/11 Microcode Safe Bypass & Verify
 
-1. Check **CPU-Z / HWiNFO** first to see if all-core turbo is already active: **if it is already active, do NOT run this toggle** (enabling the bypass can add ~`11–12 ns` RAM latency). Only if turbo fails to activate, right-click [`WIN10_11_MCUPDATE_TOGGLE.bat`](WIN10_11_MCUPDATE_TOGGLE.bat) → **Run as administrator**, press **`Y`**, and reboot (run again and press **`R`** anytime to restore losslessly; **NEVER delete `System32\mcupdate_GenuineIntel.dll` manually**, or Win10/11 will enter an automatic repair BSOD loop). E5 v4 or Linux / ESXi users can skip this step.
+1. Check **CPU-Z / HWiNFO** first to see if all-core turbo is already active: **if it is already active, do NOT run this toggle** (enabling the bypass can add ~`11–12 ns` RAM latency). Only if turbo fails to activate, right-click [`微码开关工具.bat`](微码开关工具.bat) → **Run as administrator**, press **`Y`**, and reboot (run again and press **`R`** anytime to restore losslessly; **NEVER delete `System32\mcupdate_GenuineIntel.dll` manually**, or Win10/11 will enter an automatic repair BSOD loop). E5 v4 or Linux / ESXi users can skip this step.
 2. This build integrates the ported native ReBAR `PciBus`, so **you do NOT need to run `ReBarState.exe`**. Reboot and verify all-core turbo, negative voltage offsets, and `Resizable BAR = Enabled` in CPU-Z / HWiNFO / GPU-Z.
 
 ---
@@ -85,7 +89,7 @@ A: Check the following in order:
 A:
 * **Restore pre-flash backup** (recommended): From an elevated terminal in an ASCII-only folder, run `fptw64.exe -f <backup file generated by the script> -bios`.
 * **Restore stock 8 MB base**: Copy [`bak/ZX_X99D3V1.2.rom`](bak/ZX_X99D3V1.2.rom) to the current directory and run `fptw64.exe -f ZX_X99D3V1.2.rom -bios` in an elevated terminal.
-* **Restore original Win10/11 microcode**: Run **`WIN10_11_MCUPDATE_TOGGLE.bat`** and press **`R`** to restore losslessly.
+* **Restore original Win10/11 microcode**: Run **`微码开关工具.bat`** and press **`R`** to restore losslessly.
 
 ---
 
@@ -122,9 +126,9 @@ Deeply customized from the KOENAO `ZX-X99D3 V1.2` stock 8 MB pure BIOS Region im
 Koenao-ZX-X99D3-V1.2/
 ├─ ZXD3V12ZH_8M.bin                       # Sweet-Spot 8MB pure BIOS Region (Windows/DOS -bios flash)
 ├─ ZXD3V12ZH_DEF_8M.bin                   # Stock-Defaults 8MB pure BIOS Region (legacy GPU / mining-card compatible)
-├─ FLASH_WINDOWS_ZXD3V12_BIOS_ONLY.bat    # Windows preferred: elevation + backup + verify + -bios flash + read-back verify
-├─ X_ZXD3V12_BIOS_ONLY.bat                # DOS: backup + fpt -f ... -bios flash
-├─ WIN10_11_MCUPDATE_TOGGLE.bat              # Win10/11 Microsoft-signed microcode bypass toggle
+├─ 一键刷写BIOS.bat     # SnowMod v6.5
+├─ X_DOS_BIOS_ONLY.bat                # DOS: backup + fpt -f ... -bios flash
+├─ 微码开关工具.bat              # Win10/11 Microsoft-signed microcode bypass toggle
 ├─ fpt.exe / fptw64.exe / fparts.txt / idrvdll32e.DLL / pmxdll32e.DLL
 ├─ README.md / README_EN.md               # Chinese & English documentation
 └─ bak/

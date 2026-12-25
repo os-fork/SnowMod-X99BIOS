@@ -1,5 +1,9 @@
 # Angxun X99-XD3 (Custom BIOS)
 
+> `兼容性体检.bat` creates a local hardware report without running FPT. Review it and press C to copy. Share only the JSON, never logs or backups.
+
+> **Windows kit v6.5**　Run `一键刷写BIOS.bat`. Match the filename in `board.json` as menu numbers can change. `B` backs up, `R` restores a matching local backup, `I` shows details. Keep `backups/` and `logs/`. Use `A → B` for a full backup or `A → E` to flash only the BIOS region from a registered ROM.
+
 > **Supported Board**: Angxun X99-XD3 V2.11 (16 MB SPI Flash) ｜ **Verification Status**: ✅ Community-tested (Bilibili user [诗歌诗歌剧](https://www.bilibili.com/video/BV1mQCqz5ExC#reply327815908016), 12-22 21:35: "Angxun XD3 succeeded"; followed up at 23:59 about high voltage and AVX2 throttling)  
 >
 > [Discussion #63](https://github.com/snow930/SnowMod-X99BIOS/discussions/63) — jcss01 booted with sweet-spot defaults on an E5-2673 v3, 2×8 GB DDR3-1600 and an RX 580 2048SP. All-core turbo reached 3.1 GHz with ReBAR enabled.
@@ -15,7 +19,7 @@ Deeply customized from the already-localized **X99-XD3** BIOS base [`bak/X9XD300
 - **E5 v3 All-Core Turbo Unlock + PowerCut Power-Limit Spoofing + Independent IA/CLR Undervolting**: Built-in `A134C001` full-dynamic engine with triple-gated `PowerCut` power-limit unlock (more stable under 18-core FPU full load), allowing independent Core (IA) and Ring/Cache (CLR) negative voltage offsets (`20–110 mV`); automatically skips multiplier unlock and PowerCut on E5 v4 CPUs while keeping dynamic voltage tuning.
 - **Official Native Resizable BAR**: Base `PciBus` already supports ReBAR natively; the firmware enables `Above 4G` and `Resizable BAR` while disabling `CSM` by default. No `ReBarState.exe` needed, and it survives CMOS clears.
 - **Out-of-the-Box Stability Tuning**: Master OC switch enabled and sweet-spot defaults `Core -30 mV` / `CLR -20 mV` / `SA 0 mV` (`*_DEF` keeps `0 mV`) for mild sweet-spot defaults (`Core -30 mV` / `CLR -20 mV` / `SA 0 mV`, `Tau=56s`, `1.2x/1.4x TDP`; `*_DEF` stays stock `0 mV`); Package C-State restored to factory-matching `C0/C1` with `C3/C6` disabled to prevent low-load droop freezes; hidden OC and memory menus unlocked. Includes a Stock-Defaults edition image for legacy GPUs without GOP.
-- **Win10/11 Microcode Safe Bypass**: Bundled with `WIN10_11_MCUPDATE_TOGGLE.bat`, using a Microsoft WHQL-signed placeholder replacement to avoid Automatic Repair boot loops caused by deleting system files directly.
+- **Win10/11 Microcode Safe Bypass**: Bundled with `微码开关工具.bat`, using a Microsoft WHQL-signed placeholder replacement to avoid Automatic Repair boot loops caused by deleting system files directly.
 
 ---
 
@@ -23,7 +27,7 @@ Deeply customized from the already-localized **X99-XD3** BIOS base [`bak/X9XD300
 
 > [!CAUTION]
 > 1. **Verify Motherboard Model & Hardware Specs**: Confirm your board is **Angxun X99-XD3 (16 MB SPI Flash)** before flashing. Never blind-flash across different board revisions.
-> 3. **Prefer Flashing Only the 8 MB BIOS Region**: Preferentially run **`FLASH_WINDOWS_XD3_BIOS_ONLY.bat`** (automatically backs up the original BIOS to `BACKUP_BIOS_PRE_XD3.BIN`), leaving factory IFD/ME and NIC MAC untouched for lower risk and easy rollback.
+> 3. **Prefer Flashing Only the 8 MB BIOS Region**: Preferentially run **`一键刷写BIOS.bat`** (automatically backs up the original BIOS to `backups/<run>-bios.bin`), leaving factory IFD/ME and NIC MAC untouched for lower risk and easy rollback.
 > 4. **Prevent Garbled Chinese BIOS Text**: When using the `_DEF` Stock-Defaults edition or with CSM enabled, **never enable `Above 4G Decoding` while `Video = Legacy`** (this causes Legacy VBE initialization to fail and fall back to 80×25 plain text mode, resulting in full-screen garbled characters). For modern UEFI GOP GPUs, flash the Sweet-Spot edition and clear CMOS, or change BIOS settings strictly in this order: **set `CSM → Video` to `UEFI` → save & reboot → disable `CSM` → enable `Above 4G` / `ReBAR`**. Legacy/non-GOP GPUs should keep Above 4G disabled under `_DEF`. If garbled text already occurred, power off and clear CMOS to recover.
 
 ---
@@ -33,10 +37,10 @@ Deeply customized from the already-localized **X99-XD3** BIOS base [`bak/X9XD300
 ### Step 1: One-Click Flash (Windows)
 
 1. Place the extracted `Angxun-X99-XD3` folder in a **short ASCII-only path** (e.g., `D:\XD3\`).
-2. Right-click **`FLASH_WINDOWS_XD3_BIOS_ONLY.bat`** → **Run as administrator** (the script automatically backs up `BACKUP_BIOS_PRE_XD3.BIN`).
-3. Enter **`1`** (Sweet-Spot edition `XD3ZH_8M.bin`) or **`2`** (Stock-Defaults edition `XD3ZH_DEF_8M.bin`) when prompted, press **`Y`** when FPT asks for confirmation, and wait for completion.
+2. Run `一键刷写BIOS.bat` as administrator. Check the board, PCB revision and boot mode.
+3. Select by filename, confirm the exact board ID and enter `Y`. The tool backs up to `backups/` and verifies readback.
 
-> **Alternative Methods**: To flash the full 16 MB image, run **`FLASH_WINDOWS_XD3_FULL.bat`** to flash `XD3ZH.ROM`; in DOS, copy the files to the root of a FreeDOS USB drive, run **`X_XD3.bat`**, and press `Y`.
+> Full writes are disabled by default. Reserve full ROMs for programmer recovery after checking the board.
 
 ### Step 2: Clear CMOS & Tune Undervolt as Needed
 
@@ -63,7 +67,7 @@ Deeply customized from the already-localized **X99-XD3** BIOS base [`bak/X9XD300
 
 > If you are using an **E5 v4 processor**, you do not need the microcode bypass script and can skip directly to verifying in Windows.
 
-1. Check **CPU-Z / HWiNFO** first to see if all-core turbo is already active: **if it is already active, do NOT run this toggle** (enabling the bypass can add ~`11–12 ns` RAM latency). Only if turbo fails to activate, right-click [`WIN10_11_MCUPDATE_TOGGLE.bat`](WIN10_11_MCUPDATE_TOGGLE.bat) → **Run as administrator**, press **`Y`**, and reboot (run again and press **`R`** anytime to restore losslessly; **NEVER delete `System32\mcupdate_GenuineIntel.dll` manually**, or Win10/11 will enter an automatic repair BSOD loop). E5 v4 or Linux / ESXi users can skip this step.
+1. Check **CPU-Z / HWiNFO** first to see if all-core turbo is already active: **if it is already active, do NOT run this toggle** (enabling the bypass can add ~`11–12 ns` RAM latency). Only if turbo fails to activate, right-click [`微码开关工具.bat`](微码开关工具.bat) → **Run as administrator**, press **`Y`**, and reboot (run again and press **`R`** anytime to restore losslessly; **NEVER delete `System32\mcupdate_GenuineIntel.dll` manually**, or Win10/11 will enter an automatic repair BSOD loop). E5 v4 or Linux / ESXi users can skip this step.
 2. Reboot and open **HWiNFO / CPU-Z / GPU-Z** to verify all-core turbo, IA/CLR negative offsets, and Resizable BAR are active (no need to run `ReBarState.exe`).
 
 ---
@@ -79,14 +83,14 @@ Deeply customized from the already-localized **X99-XD3** BIOS base [`bak/X9XD300
   - Verify `大于 4G 地址解码` (`Above 4G Decoding`) and `Resizable BAR 支持` (`Re-Size BAR Support`) are both `启用` (`Enabled`) in BIOS. This build uses native ReBAR — do not run `ReBarState.exe`.
   - **Special Note for NVIDIA Turing GPUs (GTX 16xx / RTX 20xx / CMP 30HX / CMP 40HX)**: Turing stock VBIOS does not expose PCIe Extended Capability `0x15` (Resizable BAR), so even with `Above 4G` and `Re-Size BAR Support` enabled and `CSM` disabled on the board side, GPU-Z will still report `Resizable BAR enabled in BIOS: No` and `BAR1: 64 MB`. These GPUs require injecting [`terminatorul/NvStrapsReBar`](https://github.com/terminatorul/NvStrapsReBar):
     1. Open `XD3ZH_8M.bin` in **UEFITool 0.28.0 (non-NE)**, locate the `FV_MAIN` volume containing `PciBus` (GUID `3C1DE39F-D207-408A-AACC-731CFB7F1DD7`, approx. `1.71 MB` free space reserved at the end), right-click the last module in that volume (`SnowModBrandDxe`) → `Insert after...` to insert **`NvStrapsReBar.ffs`** (~13.3 KB), and save as a new image (e.g., `XD3ZH_8M_NvStraps.bin`).
-    2. Open an Administrator Command Prompt to back up and flash only the 8 MB BIOS region: `fptw64.exe -d BACKUP_BIOS_PRE_NVSTRAPS.BIN -bios`, then `fptw64.exe -f XD3ZH_8M_NvStraps.bin -bios`.
+Use R in 一键刷写BIOS.bat to restore a verified local BIOS backup.
     3. In Windows, run `NvStrapsReBar.exe` as Administrator (enter `E` → `S` → `Q` in sequence; if ineffective after reboot, try `P` to set the PCI-side BAR size manually), and import the Turing ReBAR profile in [NVIDIA Profile Inspector](https://github.com/Orbmu2k/nvidiaProfileInspector) (`rBAR - Feature = 1`, `rBAR - Options = 1`, `rBAR - Size Limit = 0`; CMP 30HX users can also run `Setup_ReBar_CMP30HX.bat` from [`ngthaihoc/CMP30HXmodtoGEN2`](https://github.com/ngthaihoc/CMP30HXmodtoGEN2) to automate this and profile persistence).
     4. After rebooting, check **`BAR1`** expansion in GPU-Z `Advanced → PCIe Resizable BAR` or `nvidia-smi -q -d memory` (e.g., `8192 MiB` is typical for a 6 GB card; `BAR0` staying at `16 MB` is normal).
     5. **Notes**: Changing any BIOS setting automatically invalidates `NvStrapsReBar` and requires re-enabling it in Windows; disable `NvStrapsReBar` before swapping or adding GPUs; if an incompatible BAR size prevents POST, clear CMOS (or roll the BIOS date back by one year) to disable it and recover automatically.
 - **Q: How do I roll back to my pre-flash backup or the original localized base image?**
-  - **Restore pre-flash backup (recommended)**: Open an Administrator Command Prompt in the kit directory and flash the auto-generated backup: `fptw64.exe -f BACKUP_BIOS_PRE_XD3.BIN -bios`.
+Use R in 一键刷写BIOS.bat to restore a verified local BIOS backup.
   - **Restore original localized base image**: Copy [`bak/X9XD3003_ZH_16M.bin`](bak/X9XD3003_ZH_16M.bin) to the kit root directory and run `fptw64.exe -f X9XD3003_ZH_16M.bin`.
-  - **Restore stock Win10/11 Intel microcode**: Run **`WIN10_11_MCUPDATE_TOGGLE.bat`** again and press **`R`** for one-click lossless restoration.
+  - **Restore stock Win10/11 Intel microcode**: Run **`微码开关工具.bat`** again and press **`R`** for one-click lossless restoration.
 
 ---
 
@@ -123,7 +127,7 @@ Deeply customized from the already-localized **X99-XD3** BIOS base `X9XD3003_ZH_
 7. **Hidden Overclocking & Memory Menu Unlocks (`Platform` IFR)**:
    - Removes the `SUPPRESS_IF` restriction for non-K Xeon E5 CPUs on **`超频功能总开关` (`OverClocking Feature`, Form `0x03F0`)** (`OverclockingSupport == 0 → 0xFF`), ensuring Xeon CPUs can access core/ring multiplier and voltage menus directly under `Intel 平台设置`;
    - Also removes hidden restrictions on **`页面策略 / 内存训练` (`Page Policy / Memory Training`, Form `0x007D`)** and **`XE 倍频限制` (`XE Ratio Limit`, Form `0x0381`)**.
-8. **Windows 10/11 Microsoft-Signed Microcode Safe Bypass (`WIN10_11_MCUPDATE_TOGGLE.bat`)**:
+8. **Windows 10/11 Microsoft-Signed Microcode Safe Bypass (`微码开关工具.bat`)**:
    - Replaces `mcupdate_GenuineIntel.dll` in-place with Microsoft's native WHQL-signed `mcupdate_AuthenticAMD.dll` (with automatic dual backup and `TrustedInstaller` ACL restoration), avoiding Automatic Repair loops caused by deleting or renaming the file directly.
 9. **Binary Revision Notes (Rev `2026-12-04`, only 5 FFS modified; remaining 307 FFS byte-identical)**:
    - In-place incremental patch to `A134C001` PE32: added an 83 B `PowerCut` gated stub in the trailing free space of `.text@0x403000` (`0x403180`, `VirtualSize 0x177 → 0x1E0 ≤ SizeOfRawData 0x200`), patched 5 B at `0x403144` to `jmp 0x403180` (moving the original `mov ecx, 0x194` to the end of the stub), and recalculated PE CheckSum (`0x69A6 → 0xFA50`); `MSR 0x610` fallback thresholds remain unchanged at `205W/230W` (`0x6E0/0x7D0`);
@@ -141,10 +145,10 @@ Angxun-X99-XD3/
 ├─ XD3ZH_DEF_8M.bin                  # Stock-defaults 8MB BIOS region (stock defaults, legacy GPU compatible)
 ├─ XD3ZH.ROM                         # 16MB full image (factory IFD/ME + modded BIOS region)
 ├─ XD3ZH_DEF.ROM                     # Stock-defaults 16MB full image (stock defaults, legacy GPU compatible)
-├─ FLASH_WINDOWS_XD3_BIOS_ONLY.bat   # Windows preferred: auto-elevate + backup + 8MB BIOS-only flash
-├─ FLASH_WINDOWS_XD3_FULL.bat        # Windows fallback: auto-elevate + backup + full 16MB flash
-├─ X_XD3.bat / X_XD3_NOBACKUP.bat    # DOS: full 16MB flash scripts
-├─ WIN10_11_MCUPDATE_TOGGLE.bat         # Windows 10/11 Microsoft-signed microcode bypass script
+├─ 一键刷写BIOS.bat     # SnowMod v6.5
+├─ board.json     # Board policy, images and SHA256
+├─ X_DOS.bat / X_DOS_NOBACKUP.bat    # DOS: full 16MB flash scripts
+├─ 微码开关工具.bat         # Windows 10/11 Microsoft-signed microcode bypass script
 ├─ fpt.exe / fptw64.exe / fparts.txt / idrvdll32e.DLL / pmxdll32e.DLL
 ├─ README.md                         # Chinese documentation
 └─ bak/

@@ -1,5 +1,9 @@
 # KOENAO ZX-X99D3 V2.0 (Modded BIOS)
 
+> `兼容性体检.bat` creates a local hardware report without running FPT. Review it and press C to copy. Share only the JSON, never logs or backups.
+
+> **Windows kit v6.5**　Run `一键刷写BIOS.bat`. Match the filename in `board.json` as menu numbers can change. `B` backs up, `R` restores a matching local backup, `I` shows details. Keep `backups/` and `logs/`. Use `A → B` for a full backup or `A → E` to flash only the BIOS region from a registered ROM.
+
 > **Supported Motherboard**: KOENAO `ZX-X99D3 V2.0` (`$FID = JX9D3205`, 2026-09-17 vendor public release, SIO `NCT6796D`, 16 MB SPI Flash)
 > **Verification Status**: ✅ Community-tested (Bilibili user [大西瓜没你甜](https://www.bilibili.com/video/BV1mQCqz5ExC) confirmed 8M Sweet-Spot build `JX9D3205` flashed and running normally; note: isolated reports mentioned missing memory timing menu or garbled BIOS UI on differing revisions—verify `$FID = JX9D3205` and keep a backup)
 >
@@ -27,7 +31,7 @@ Deeply customized from the KOENAO `ZX-X99D3 V2.0` stock 16 MB public image [`bak
 > 2. **Choose `[1]` or `[2]` When Flashing?**:
 >    - **`[1]` Sweet-Spot Defaults Edition (`ZXD3V2ZH_8M.bin` / `ZXD3V2ZH.ROM`, recommended for modern GPUs)**: Disables CSM, enables Above 4G and native ReBAR by default, and applies turbo/C-State/ASPM tuning.
 >    - **`[2]` Stock-Defaults Edition (`ZXD3V2ZH_DEF_8M.bin` / `ZXD3V2ZH_DEF.ROM`, legacy GPU compatibility)**: Keeps all modded features and Chinese–English reference menus while restoring all 4 default stores to stock factory defaults (CSM enabled, Above 4G/ReBAR disabled)—**specifically prepared for legacy or non-GOP GPUs that black-screen when CSM is disabled**.
-> 3. **Prefer Flashing Only the 8 MB BIOS Region**: Extract to a short ASCII-only path, then right-click **`FLASH_WINDOWS_ZXD3V2_BIOS_ONLY.bat`** → Run as administrator (automatically verifies `8388608` bytes, backs up the existing region, and performs read-back verification after flashing without touching IFD/ME).
+> 3. **Prefer Flashing Only the 8 MB BIOS Region**: Extract to a short ASCII-only path, then right-click **`一键刷写BIOS.bat`** → Run as administrator (automatically verifies `8388608` bytes, backs up the existing region, and performs read-back verification after flashing without touching IFD/ME).
 > 4. **Prevent Garbled Chinese BIOS Text**: When using the `_DEF` Stock-Defaults edition or with CSM enabled, **never enable `Above 4G Decoding` while `Video = Legacy`** (this causes Legacy VBE initialization to fail and fall back to 80×25 plain text mode, resulting in full-screen garbled characters). For modern UEFI GOP GPUs, flash the Sweet-Spot edition and clear CMOS, or change BIOS settings strictly in this order: **set `CSM → Video` to `UEFI` → save & reboot → disable `CSM` → enable `Above 4G` / `ReBAR`**. Legacy/non-GOP GPUs should keep Above 4G disabled under `_DEF`. If garbled text already occurred, power off and clear CMOS to recover.
 
 ---
@@ -35,8 +39,8 @@ Deeply customized from the KOENAO `ZX-X99D3 V2.0` stock 16 MB public image [`bak
 ## 🚀 Three-Step Flash & Quick Start
 
 ### Step 1: One-Click BIOS Flash
-- **Windows Recommended (8 MB BIOS Region Only)**: Extract to a short ASCII-only path (e.g., `C:\ZXD3V2\`), right-click **`FLASH_WINDOWS_ZXD3V2_BIOS_ONLY.bat`** → **Run as administrator**, select `1` or `2` when prompted, and confirm with `Y`.
-- **Full 16 MB / DOS Flashing**: For a full 16 MB flash in Windows, use `FLASH_WINDOWS_ZXD3V2_FULL.bat`; from a DOS boot drive, use `X_ZXD3V2.bat` (or `X_ZXD3V2_NOBACKUP.bat` if already backed up).
+- **Windows Recommended (8 MB BIOS Region Only)**: Extract to a short ASCII-only path (e.g., `C:\ZXD3V2\`), right-click **`一键刷写BIOS.bat`** → **Run as administrator**, select `1` or `2` when prompted, and confirm with `Y`.
+> Full writes are disabled by default. Reserve full ROMs for programmer recovery after checking the board.
 
 ### Step 2: Clear CMOS & Beginner Undervolting Guide
 1. After flashing and rebooting, **power off and clear CMOS** (or enter BIOS, press **`F3`** to load optimized defaults + **`F4`** to save and reboot).
@@ -57,7 +61,7 @@ Deeply customized from the KOENAO `ZX-X99D3 V2.0` stock 16 MB public image [`bak
 > **⚡ v5.5 VRM & Power Delivery Safety Warning (Mandatory Read)**: `v5.5` **sweet-spot builds** default to `PL1 Ovrd = Enabled`, `PL1 / PL2 = Auto` (**`1.2x / 1.4x`** factory fused TDP), `PL1 Time Window (Tau) = 56 s`, `Core -30 mV` / `CLR -20 mV` / `SA 0 mV`, and `C0/C1`; **`*_DEF` companion builds stay at stock conservative defaults** (`0 mV`, `1.0x / 1.2x TDP`, `Tau = 1 s`). **On X99 motherboards with weak VRM cooling, no direct airflow, or aging MOSFETs, lower `PL1 Tau` to `1 s` / disable `PL1 Ovrd` (or flash `_DEF`), and NEVER blindly raise wattage or disable SVID for prolonged stress tests!**
 
 ### Step 3: Optional Win10/11 Microcode Safe Bypass
-- Check **CPU-Z / HWiNFO** first to see if all-core turbo is already active: **if it is already active, do NOT run this toggle** (enabling the bypass can add ~`11–12 ns` RAM latency). Only if turbo fails to activate, right-click [`WIN10_11_MCUPDATE_TOGGLE.bat`](WIN10_11_MCUPDATE_TOGGLE.bat) → **Run as administrator**, press **`Y`**, and reboot (run again and press **`R`** anytime to restore losslessly; **NEVER delete `System32\mcupdate_GenuineIntel.dll` manually**, or Win10/11 will enter an automatic repair BSOD loop). E5 v4 or Linux / ESXi users can skip this step.
+- Check **CPU-Z / HWiNFO** first to see if all-core turbo is already active: **if it is already active, do NOT run this toggle** (enabling the bypass can add ~`11–12 ns` RAM latency). Only if turbo fails to activate, right-click [`微码开关工具.bat`](微码开关工具.bat) → **Run as administrator**, press **`Y`**, and reboot (run again and press **`R`** anytime to restore losslessly; **NEVER delete `System32\mcupdate_GenuineIntel.dll` manually**, or Win10/11 will enter an automatic repair BSOD loop). E5 v4 or Linux / ESXi users can skip this step.
 
 ---
 
@@ -90,10 +94,10 @@ Koenao-ZX-X99D3-V2.0/
 ├─ ZXD3V2ZH_DEF_8M.bin                  # Stock-defaults 8MB BIOS-only region (legacy GPU compatible)
 ├─ ZXD3V2ZH.ROM                         # Sweet-Spot 16MB full image
 ├─ ZXD3V2ZH_DEF.ROM                     # Stock-defaults 16MB full image
-├─ FLASH_WINDOWS_ZXD3V2_BIOS_ONLY.bat   # Windows preferred: elevation + backup + 8MB verify + -bios flash + read-back verify
-├─ FLASH_WINDOWS_ZXD3V2_FULL.bat        # Windows fallback: full 16MB flash
-├─ X_ZXD3V2.bat / X_ZXD3V2_NOBACKUP.bat # DOS flash scripts
-├─ WIN10_11_MCUPDATE_TOGGLE.bat            # Win10/11 microcode bypass toggle
+├─ 一键刷写BIOS.bat     # SnowMod v6.5
+├─ board.json     # Board policy, images and SHA256
+├─ X_DOS.bat / X_DOS_NOBACKUP.bat # DOS flash scripts
+├─ 微码开关工具.bat            # Win10/11 microcode bypass toggle
 ├─ fpt.exe / fptw64.exe / fparts.txt / idrvdll32e.DLL / pmxdll32e.DLL
 ├─ README.md
 └─ bak/

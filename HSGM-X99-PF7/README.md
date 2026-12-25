@@ -1,5 +1,9 @@
 # 火神革命 X99-PF7（定制版 BIOS）
 
+> `兼容性体检.bat` 只读检测硬件，不运行 FPT。检查内容后按 C 复制。反馈时仅分享兼容性 JSON，切勿公开原始日志或备份。
+
+> **Windows 套件 v6.5**　运行 `一键刷写BIOS.bat`，以 `board.json` 和实际文件名为准，菜单编号随文件变化。`B` 仅备份，`R` 恢复本机备份，`I` 查看信息。请保存 `backups/` 和 `logs/`。`A → B` 单独备份整片，`A → E` 从已登记 ROM 提取并仅写 BIOS 区。
+
 > **适用主板**：火神革命（HSGM）X99-PF7（单路 LGA2011-3，16 MB SPI Flash，`$FID = G3X99911`）
 > **验证状态**：✅ 社区已实测
 > **快速入口**：[📦 下载一键刷写套件 (X99-PF7-flash-kit.zip)](https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-PF7-2021.06/X99-PF7-flash-kit.zip)
@@ -12,7 +16,7 @@
 - 🚀 **双 ReBAR 方案随心选（支持免工具原生版）**：提供 **`PF7ZH_NATIVE` 原生版**（推荐，清 CMOS 后自动开箱生效，不用额外运行工具）和 **`PF7ZH` ReBarDxe 版**（进 Windows 用 `ReBarState.exe` 输入 `32` 启用）。
 - 🔓 **隐藏超频与内存菜单全开放**：直接解锁原本被隐藏的 `超频设置`、`内存时序与电压手动调节`（Form `0x0081`）、`页面策略 / 内存训练` 与 `XE 倍频限制` 菜单，调时序、调电压、调倍频更直观。
 - 🌐 **专为玩家重构的中英对照与批注菜单**：左栏精简专业中文，右栏首行置顶 `[Original English Name]` 英文原名对照，关键项补充 `[本固件]` 实效批注；完整保留原厂中文界面、开机 Logo 与 `HSGM` 主板标识；全部字符 0 缺字。
-- 🛡️ **开箱甜点调优 + Win10/11 微码安全旁路**：默认已开鸡血总开关、关 S3 睡眠、优化 C2 状态防掉压重启；配套 `WIN10_11_MCUPDATE_TOGGLE.bat` 一键安全旁路 Win10/11 系统微码，避免误删系统文件导致无法开机。
+- 🛡️ **开箱甜点调优 + Win10/11 微码安全旁路**：默认已开鸡血总开关、关 S3 睡眠、优化 C2 状态防掉压重启；配套 `微码开关工具.bat` 一键安全旁路 Win10/11 系统微码，避免误删系统文件导致无法开机。
 
 ## ⚠️ 刷前必看
 
@@ -22,7 +26,7 @@
 >    - **`[3]` 原生 ReBAR 甜点默认版（`PF7ZH_NATIVE_8M.bin`，现代显卡首选推荐）**：默认关闭 CSM、开启 Above 4G 与原生 ReBAR，清 CMOS 后**免运行 `ReBarState.exe`** 直接生效。
 >    - **`[1]` ReBarDxe 甜点默认版（`PF7ZH_8M.bin`）**：沿用 `ReBarDxe` 方案，默认关闭 CSM，进系统后需运行一次 `ReBarState.exe` 输入 `32` 开启 ReBAR。
 >    - **`[2]` / `[4]` 原版默认版（`*_DEF_*`，老显卡兼容）**：保留全部魔改功能与汉字菜单，仅把默认设置恢复为原厂默认（默认开启 CSM、关闭 Above 4G/ReBAR），**专为关闭 CSM 后黑屏的老显卡 / 无 GOP 显卡准备**。
-> 3. **优先只刷 8 MB BIOS 区**：解压后请把文件夹放到**纯英文短路径**（例如 `C:\PF7\`），优先运行 **`FLASH_WINDOWS_PF7_BIOS_ONLY.bat`** 仅刷写 8 MB BIOS 区域——这样能完整保留你主板原机的 IFD/ME 与网卡 MAC 地址，风险最低。
+> 3. **优先只刷 8 MB BIOS 区**：解压后请把文件夹放到**纯英文短路径**（例如 `C:\PF7\`），优先运行 **`一键刷写BIOS.bat`** 仅刷写 8 MB BIOS 区域——这样能完整保留你主板原机的 IFD/ME 与网卡 MAC 地址，风险最低。
 > 4. **避免中文 BIOS 乱码**：使用 `_DEF` 原版默认版或开启 CSM 时，**切勿在 `视频 (Video) = 传统模式 (Legacy)` 状态下直接开启 `大于 4G 地址解码`（Above 4G Decoding）**（会导致传统 VBE 初始化失败、回退 80×25 纯文本模式而满屏乱码）。现代 UEFI 显卡如需开启 4G/ReBAR，请直接刷甜点版并断电清 CMOS，或在 BIOS 内按顺序操作：**先将 `CSM → 视频` 改为 `UEFI` 保存重启 → 再禁用 `CSM` → 最后开启 `Above 4G` / `ReBAR`**；无 GOP 老卡/矿卡保持 `_DEF` 默认关闭 4G 即可。若已出现乱码，断电清 CMOS 即可恢复。
 
 ## 🚀 三步刷写与上手
@@ -30,9 +34,9 @@
 ### 第一步：一键刷入 BIOS
 
 1. 将下载的套件解压到纯英文短路径（例如 `C:\PF7\`，切勿放在中文桌面或带空格的长路径中）。
-2. 右键 **`FLASH_WINDOWS_PF7_BIOS_ONLY.bat`** → 选择 **以管理员身份运行**。
-3. 根据你的显卡和偏好输入编号（现代 UEFI 显卡推荐选 **`3`** 原生 ReBAR 甜点默认版，清 CMOS 免工具；老显卡防黑屏选 `4` 或 `2`），按提示确认后脚本会自动备份原 BIOS 到 `BACKUP_BIOS_PRE_PF7.BIN`；当 FPT 工具询问是否继续时按 **`Y`**。
-4. 刷写完成后按提示重启电脑。（如确实需要整片 16 MB 刷写可用 `FLASH_WINDOWS_PF7_FULL.bat`，DOS 启动盘环境可用 `X_PF7.bat`。）
+2. 以管理员身份运行 `一键刷写BIOS.bat`，核对型号、PCB 版本和引导模式。
+3. 按文件名选择固件，核对完整型号后输入 `Y`。脚本先备份到 `backups/`，写入后回读校验。
+> Windows 默认关闭整片写入。完整 ROM 仅供核对板型后使用编程器恢复。
 
 ### 第二步：清 CMOS 与新手调压推荐
 
@@ -57,7 +61,7 @@
 
 ### 第三步：按需开启 Win10/11 微码安全旁路与确认 ReBAR
 
-1. 先用 **CPU-Z / HWiNFO** 检查全核睿频（鸡血）是否已生效：**已生效则无需运行**（实测开启微码旁路可能导致内存延迟增加约 `11–12 ns`）；仅当鸡血未生效时，再右键以管理员身份运行 [`WIN10_11_MCUPDATE_TOGGLE.bat`](WIN10_11_MCUPDATE_TOGGLE.bat) 按 **`Y`** 启用微软签名微码旁路并重启（随时可再次运行按 **`R`** 无损还原；**切勿手动直接删除 `System32\mcupdate_GenuineIntel.dll`**，否则 Win10/11 会进开机修复蓝屏循环）。若使用 E5 v4 或 Linux / ESXi 宿主机可跳过本步。
+1. 先用 **CPU-Z / HWiNFO** 检查全核睿频（鸡血）是否已生效：**已生效则无需运行**（实测开启微码旁路可能导致内存延迟增加约 `11–12 ns`）；仅当鸡血未生效时，再右键以管理员身份运行 [`微码开关工具.bat`](微码开关工具.bat) 按 **`Y`** 启用微软签名微码旁路并重启（随时可再次运行按 **`R`** 无损还原；**切勿手动直接删除 `System32\mcupdate_GenuineIntel.dll`**，否则 Win10/11 会进开机修复蓝屏循环）。若使用 E5 v4 或 Linux / ESXi 宿主机可跳过本步。
 2. **ReBAR 启用方式（按你第一步选的版本区分）**：
    - 如果你刷的是 **`PF7ZH_NATIVE_8M.bin` / `PF7ZH_NATIVE.ROM`**（选项 `[3]`/`[4]`，原生 PciBus 版）：**不用运行 `ReBarState.exe`**，清 CMOS 后直接生效（`PF7ZH_NATIVE_DEF*` 需手动进 BIOS 开 Above 4G 并关 CSM）。
    - 如果你刷的是 **`PF7ZH_8M.bin` / `PF7ZH.ROM`**（选项 `[1]`/`[2]`，ReBarDxe 版）：请右键以管理员身份运行 **`ReBarState.exe`**，输入 **`32`** 回车写入设置。
@@ -73,10 +77,10 @@
 
 **Q：怎么回退到刷机前或官方原厂底包？**
 1. **方式一（最推荐，还原刷机前备份）**：在纯英文目录中用管理员终端执行（还原刷写脚本自动保存的 8 MB 备份）：
-   `fptw64.exe -f BACKUP_BIOS_PRE_PF7.BIN -bios`
+使用 一键刷写BIOS.bat 的 R 恢复已校验的本机 BIOS 备份。
 2. **方式二（刷回原已汉化底包）**：将 [`bak/火神革命X99_PF7_ZH_16M.rom`](bak/火神革命X99_PF7_ZH_16M.rom) 复制到当前纯英文目录并重命名为 `PF7_ORIG.rom`，执行：
    `fptw64.exe -f PF7_ORIG.rom`
-3. **还原 Win10/11 原版微码**：运行 **`WIN10_11_MCUPDATE_TOGGLE.bat`** 按 **`R`** 即可一键无损恢复系统原版 Intel 微码。
+3. **还原 Win10/11 原版微码**：运行 **`微码开关工具.bat`** 按 **`R`** 即可一键无损恢复系统原版 Intel 微码。
 
 ## 🔧 技术细节、文件清单与校验值（进阶参考）
 
@@ -118,7 +122,7 @@
    - `CSM 兼容支持 (CSM Support) = 禁用`（`Setup+0x004A = 0`）
    - `ACPI 睡眠状态 (ACPI Sleep State / S3) = 禁用挂起`（`Setup+0x000A = 0`，防止 S3 唤醒丢失 MSR 状态）
    - **原版默认版（`*_DEF_*`）**：完整保留全部魔改功能，同时将四重默认存储全量恢复为原厂默认设置（默认开启 CSM、关闭 Above 4G/ReBAR 等）。
-7. **Windows 10/11 微软签名级微码安全旁路 (`WIN10_11_MCUPDATE_TOGGLE.bat`)**：
+7. **Windows 10/11 微软签名级微码安全旁路 (`微码开关工具.bat`)**：
    - 原位使用微软原生 WHQL 签名的 `mcupdate_AuthenticAMD.dll` 占位替代 `mcupdate_GenuineIntel.dll`（双备份并恢复 `TrustedInstaller` 权限），避免直接删/改名微码 DLL 导致的开机修复循环。
 
 </details>
@@ -136,11 +140,11 @@ HSGM-X99-PF7/
 ├─ PF7ZH_NATIVE_DEF_8M.bin         # 原版默认版 8MB BIOS 区（保持原厂默认，老显卡兼容）
 ├─ PF7ZH_NATIVE.ROM                # 16MB 完整镜像（新增：移植原生 PciBus ReBAR，原厂 IFD/ME + 魔改 BIOS 区）
 ├─ PF7ZH_NATIVE_DEF.ROM            # 原版默认版 16MB 完整镜像（保持原厂默认，老显卡兼容）
-├─ FLASH_WINDOWS_PF7_BIOS_ONLY.bat # Windows 首选：自动提权 + 备份 + 仅刷 8MB BIOS 区
-├─ FLASH_WINDOWS_PF7_FULL.bat      # Windows 备用：自动提权 + 备份 + 16MB 整片刷写
-├─ X_PF7.bat / X_PF7_NOBACKUP.bat  # DOS：16MB 整片刷写脚本
+├─ 一键刷写BIOS.bat     # SnowMod v6.5
+├─ board.json     # 主板策略、镜像与 SHA256
+├─ X_DOS.bat / X_DOS_NOBACKUP.bat  # DOS：16MB 整片刷写脚本
 ├─ ReBarState.exe                  # ReBAR 启用工具（仅 PF7ZH 版需要，PF7ZH_NATIVE 版免用）
-├─ WIN10_11_MCUPDATE_TOGGLE.bat       # Windows 10/11 微软签名微码旁路脚本
+├─ 微码开关工具.bat       # Windows 10/11 微软签名微码旁路脚本
 ├─ fpt.exe / fptw64.exe / fparts.txt / idrvdll32e.DLL / pmxdll32e.DLL
 ├─ README.md                       # 本说明文档
 └─ bak/

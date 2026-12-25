@@ -1,5 +1,9 @@
 # 科脑 / 巨械师 MACHINIST X99Z V102（定制版 BIOS）
 
+> `兼容性体检.bat` 只读检测硬件，不运行 FPT。检查内容后按 C 复制。反馈时仅分享兼容性 JSON，切勿公开原始日志或备份。
+
+> **Windows 套件 v6.5**　运行 `一键刷写BIOS.bat`，以 `board.json` 和实际文件名为准，菜单编号随文件变化。`B` 仅备份，`R` 恢复本机备份，`I` 查看信息。请保存 `backups/` 和 `logs/`。`A → B` 单独备份整片，`A → E` 从已登记 ROM 提取并仅写 BIOS 区。
+
 > **适用主板**：科脑 / 巨械师 MACHINIST X99Z V102（单路 LGA2011-3，非 C612 8 系桌面拆机桥 Intel ME `9.1.37.1002`，16MB SPI 芯片，`$FID = C612RD23`，SMBIOS `MACHINIST / X99Z V102 / C612RD24 / 2020-11-02`，`NCT5532D`）｜**验证状态**：✅ 社区已实测（B 站网友 [EalenH](https://www.bilibili.com/video/BV1mQCqz5ExC#reply323853507809) 12-21 21:34 评论：已经刷上了，目前没问题；前一天反馈的 `_DEF` 缺 ReBAR 选项更新后已通过；B 站网友 [黑夜和远方](https://www.bilibili.com/video/BV1mQCqz5ExC#reply324021472001) 12-23 19:02 反馈：已刷上可用，并问「刷了之后没有关核心的功能了么，找了半天没找到」）  
 > **快速入口**：[English Version](README_EN.md)
 
@@ -16,7 +20,7 @@
 
 > 主版本的两份 `Setup` 沿用底包的不同布局。FV[0] 长度为 `0x72`，嵌套记录为 `0x80`。CSM、启动过滤、存储和显卡 OpROM 分别对应 `65/69/6B/6C` 与 `73/77/79/7A`（十六进制）。Above 4G 在 FV[0] 的 `0x3A` 为 1，嵌套记录中的对应字段尚未确认。
 
-* **Win10/11 微码安全旁路**：附带 `WIN10_11_MCUPDATE_TOGGLE.bat`，采用微软签名级微码旁路占位替代。
+* **Win10/11 微码安全旁路**：附带 `微码开关工具.bat`，采用微软签名级微码旁路占位替代。
 
 ---
 
@@ -27,16 +31,16 @@
 > 2. **刷写前先选对版本（脚本二选一）**：
 >    * **`[1]` 甜点默认版（`X99ZZH_8M.bin`）**：现代 UEFI GOP 显卡 + GPT 系统盘推荐，开箱即开原生 ReBAR（单开关联动 `Above 4G Decoding`）。
 >    * **`[2]` 原版默认版（`X99ZZH_DEF_8M.bin`）**：老显卡、矿卡、无 GOP 亮机卡或 MBR 引导推荐，保留全部魔改功能与菜单解锁但默认恢复原厂 CSM 开启。
-> 3. **优先只刷 8MB BIOS 区**：解压到**纯英文短路径**（如 `C:\X99Z\`），优先运行 **`FLASH_WINDOWS_X99Z_BIOS_ONLY.bat`** 仅刷后 8MB，不动原厂 IFD/ME。
+> 3. **优先只刷 8MB BIOS 区**：解压到**纯英文短路径**（如 `C:\X99Z\`），优先运行 **`一键刷写BIOS.bat`** 仅刷后 8MB，不动原厂 IFD/ME。
 > 4. **避免中文 BIOS 乱码**：使用 `_DEF` 原版默认版或开启 CSM 时，**切勿在 `视频 (Video) = 传统模式 (Legacy)` 状态下直接开启 `大于 4G 地址解码`（Above 4G Decoding）**。现代 UEFI 显卡请直接刷甜点版并断电清 CMOS，或在 BIOS 内按顺序操作：**先将 `CSM → 视频` 改为 `UEFI` 保存重启 → 再禁用 `CSM` → 最后开启 `Above 4G`**。若已出现乱码，断电清 CMOS 即可恢复。
 
 ---
 
 ## 🚀 三步刷写与上手
 
-1. 解压到**纯英文短路径**（如 `C:\X99Z\`），以管理员身份运行 **`FLASH_WINDOWS_X99Z_BIOS_ONLY.bat`**，选 **`1`**（甜点版）或 **`2`**（原版默认版），核对预检后输入 **`Y`**。（整片 16MB 用 `FLASH_WINDOWS_X99Z_FULL.bat`；DOS 下用 `X_X99Z.bat` / `X_X99Z_NOBACKUP.bat`；编程器整片写 `X99ZZH.ROM` / `X99ZZH_DEF.ROM`。）
+> Windows 默认关闭整片写入。完整 ROM 仅供核对板型后使用编程器恢复。
 2. 刷完重启后**清一次 CMOS**（或进 BIOS 按 `F3` 加载优化默认值再按 `F4` 保存）。默认负压为 `0 mV`，`偏移符号` 预设为 **`[-]`**；进入 **`Intel 平台设置 → 超频设置`** 按需调节（`5–110 mV`，`5 mV` 步进）。
-3. 先用 **CPU-Z / HWiNFO** 检查全核睿频（鸡血）是否已生效：**已生效则无需运行**（实测开启微码旁路可能导致内存延迟增加约 `11–12 ns`）；仅当鸡血未生效时，再右键以管理员身份运行 [`WIN10_11_MCUPDATE_TOGGLE.bat`](WIN10_11_MCUPDATE_TOGGLE.bat) 按 **`Y`** 启用微软签名微码旁路并重启（随时可再次运行按 **`R`** 无损还原；**切勿手动直接删除 `System32\mcupdate_GenuineIntel.dll`**，否则 Win10/11 会进开机修复蓝屏循环）。若使用 E5 v4 或 Linux / ESXi 宿主机可跳过本步。
+3. 按文件名选择固件，核对完整型号后输入 `Y`。脚本先备份到 `backups/`，写入后回读校验。
 
 > [!CAUTION]
 > **⚡ v5.5 供电与散热安全警告（必读）**：`v5.5` **甜点版**默认已开启 `PL1 Ovrd = 启用`、`PL1 / PL2 = Auto`（按 CPU 出厂熔丝 TDP **`1.2x / 1.4x`** 运行）、`长期功耗时间窗口 (PL1 Tau) = 56s`、`Core -30 mV` / `CLR -20 mV` / `SA 0 mV` 与 `C0/C1`；**`_DEF` 伴随版保持原厂保守默认**（`0 mV`、`1.0x / 1.2x TDP`、`Tau = 1s`）。**供电散热较弱、无风道直吹或 MOS 管已老化的 X99 主板，建议将 `PL1 Tau` 调回 `1s` / 关闭 `PL1 Ovrd`（或改刷 `_DEF` 版），严禁盲目拉高瓦数或关闭 SVID 通信长时间烤机，以免烧毁供电！**

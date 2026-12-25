@@ -1,5 +1,9 @@
 # HUANANZHI X99-AD3 (Custom BIOS)
 
+> `兼容性体检.bat` creates a local hardware report without running FPT. Review it and press C to copy. Share only the JSON, never logs or backups.
+
+> **Windows kit v6.5**　Run `一键刷写BIOS.bat`. Match the filename in `board.json` as menu numbers can change. `B` backs up, `R` restores a matching local backup, `I` shows details. Keep `backups/` and `logs/`. Use `A → B` for a full backup or `A → E` to flash only the BIOS region from a registered ROM.
+
 > **Supported Board**: HUANANZHI X99-AD3 (10-phase VRM edition, **V1 / V2 compatible**, 16 MB SPI Flash; **V3 / V4 require a dedicated build — do NOT cross-flash**)  
 > **Verification Status**: ✅ Community-tested (real-hardware community feedback confirms OC/turbo unlock, native ReBAR, and manual memory timing tuning all work properly)  
 > **Quick Entry**: [📦 Download Release Flash Kit (X99-AD3-flash-kit.zip)](https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-AD3-V4.4/X99-AD3-flash-kit.zip) ｜ [中文说明](README.md)
@@ -14,7 +18,7 @@ Deeply customized from HUANANZHI's official **X99-AD3 V4.4 (2023-03-01)** stock 
 - **2-Rail Independent Undervolting + Manual Memory Timing & Voltage Tuning**: Supports independent Core (IA) and Ring/Cache (CLR) negative voltage offsets (`20–110 mV`, `5 mV` steps), and adds the **`内存时序与电压手动调节` (`Memory Timings & Voltage Override`)** menu under `内存配置` (`Memory Configuration`) (set `DIMM 配置文件` / `DIMM profile` to `手动` / `Manual` inside to tune Command Rate, primary/secondary timings, and DRAM voltage).
 - **Transplanted Native Resizable BAR (Single-Switch Linked, No `ReBarState.exe`)**: Bound directly to **`大于 4G 地址解码` (`Above 4G Decoding`)** (enabled by default, CSM disabled by default), enabling ReBAR automatically after clearing CMOS — **having no separate ReBAR option in the BIOS menu is expected by design**.
 - **Player-Focused Chinese–English Reference & Annotation UI**: Concise professional Chinese in the left pane; the right pane pins `[Original English Name]` on the top line, with practical `[本固件]` ("This Firmware") notes on key items. Built-in `SimSun 16px` font with 0 missing glyphs across the entire firmware.
-- **Win10/11 Microcode Safe Bypass**: Includes `WIN10_11_MCUPDATE_TOGGLE.bat`, using a Microsoft official signature replacement scheme to avoid Win10/11 microcode-deletion BSOD Automatic Repair loops.
+- **Win10/11 Microcode Safe Bypass**: Includes `微码开关工具.bat`, using a Microsoft official signature replacement scheme to avoid Win10/11 microcode-deletion BSOD Automatic Repair loops.
 
 ---
 
@@ -25,7 +29,7 @@ Deeply customized from HUANANZHI's official **X99-AD3 V4.4 (2023-03-01)** stock 
 > 2. **Choose Correctly Between `[1]` Sweet-Spot Default Edition and `[2]` Stock-Defaults Edition (`_DEF`)**:
 >    - **`[1]` Sweet-Spot Default Edition** (`AD3ZH_8M.bin` / `AD3ZH.ROM`, top choice for most users): Enables the master turbo switch, Package C2 limit (C3/C6 off), pure UEFI (CSM off), and native ReBAR (via `Above 4G`) by default — ideal for mainstream UEFI GOP GPUs from the past decade.
 >    - **`[2]` Stock-Defaults Edition** (`AD3ZH_DEF_8M.bin` / `AD3ZH_DEF.ROM`, for legacy / non-GOP display-only GPUs): Keeps 100% of modded features while restoring factory default settings (**CSM enabled, Above 4G/ReBAR disabled by default**) to prevent black screens on older GPUs.
-> 3. **Strongly Prefer Flashing Only the 8MB BIOS Region**: Use [`FLASH_WINDOWS_AD3_BIOS_ONLY.bat`](FLASH_WINDOWS_AD3_BIOS_ONLY.bat) first (flashes only the upper 8MB BIOS region without touching factory IFD/ME, with hardware pre-check, backup, and read-back verification) — safest and easiest to roll back. Use [`FLASH_WINDOWS_AD3_FULL.bat`](FLASH_WINDOWS_AD3_FULL.bat) only if writing the full 16MB image is genuinely needed.
+> Full writes are disabled by default. Reserve full ROMs for programmer recovery after checking the board.
 > 4. **Prevent Garbled Chinese BIOS Text**: When using the `_DEF` Stock-Defaults edition or with CSM enabled, **never enable `Above 4G Decoding` while `Video = Legacy`** (this causes Legacy VBE initialization to fail and fall back to 80×25 plain text mode, resulting in full-screen garbled characters). For modern UEFI GOP GPUs, flash the Sweet-Spot edition and clear CMOS, or change BIOS settings strictly in this order: **set `CSM → Video` to `UEFI` → save & reboot → disable `CSM` → enable `Above 4G` / `ReBAR`**. Legacy/non-GOP GPUs should keep Above 4G disabled under `_DEF`. If garbled text already occurred, power off and clear CMOS to recover.
 
 ---
@@ -34,9 +38,9 @@ Deeply customized from HUANANZHI's official **X99-AD3 V4.4 (2023-03-01)** stock 
 
 ### Step 1: Back Up & Flash Firmware
 
-1. **Windows (8MB-Only Recommended)**: Place `Huananzhi-X99-AD3` in a **short ASCII-only path** (e.g., `D:\X99AD3\`), right-click [`FLASH_WINDOWS_AD3_BIOS_ONLY.bat`](FLASH_WINDOWS_AD3_BIOS_ONLY.bat) → **Run as administrator**, select `[1]` (Sweet-Spot edition) or `[2]` (Stock-Defaults edition), and press `Y` when FPT asks for confirmation.
-   - The script automatically backs up the current 8MB BIOS to `BACKUP_BIOS_PRE_AD3.BIN`, flashes `AD3ZH_8M.bin` (or `_DEF_8M.bin`), and performs read-back verification.
-   - To flash the full 16MB image if truly needed, run [`FLASH_WINDOWS_AD3_FULL.bat`](FLASH_WINDOWS_AD3_FULL.bat) (flashes `AD3ZH.ROM`); in DOS, boot into FreeDOS, run `X_AD3.bat`, and press `Y`.
+1. **Windows (8MB-Only Recommended)**: Place `Huananzhi-X99-AD3` in a **short ASCII-only path** (e.g., `D:\X99AD3\`), right-click [`一键刷写BIOS.bat`](一键刷写BIOS.bat) → **Run as administrator**, select `[1]` (Sweet-Spot edition) or `[2]` (Stock-Defaults edition), and press `Y` when FPT asks for confirmation.
+   - The script automatically backs up the current 8MB BIOS to `backups/<run>-bios.bin`, flashes `AD3ZH_8M.bin` (or `_DEF_8M.bin`), and performs read-back verification.
+> Full writes are disabled by default. Reserve full ROMs for programmer recovery after checking the board.
 
 ### Step 2: Clear CMOS & Tune Parameters as Needed
 
@@ -61,7 +65,7 @@ Deeply customized from HUANANZHI's official **X99-AD3 V4.4 (2023-03-01)** stock 
 
 ### Step 3: Optional Win10/11 Microcode Safe Bypass & Verify ReBAR
 
-1. Check **CPU-Z / HWiNFO** first to see if all-core turbo is already active: **if it is already active, do NOT run this toggle** (enabling the bypass can add ~`11–12 ns` RAM latency). Only if turbo fails to activate, right-click [`WIN10_11_MCUPDATE_TOGGLE.bat`](WIN10_11_MCUPDATE_TOGGLE.bat) → **Run as administrator**, press **`Y`**, and reboot (run again and press **`R`** anytime to restore losslessly; **NEVER delete `System32\mcupdate_GenuineIntel.dll` manually**, or Win10/11 will enter an automatic repair BSOD loop). E5 v4 or Linux / ESXi users can skip this step.
+1. Check **CPU-Z / HWiNFO** first to see if all-core turbo is already active: **if it is already active, do NOT run this toggle** (enabling the bypass can add ~`11–12 ns` RAM latency). Only if turbo fails to activate, right-click [`微码开关工具.bat`](微码开关工具.bat) → **Run as administrator**, press **`Y`**, and reboot (run again and press **`R`** anytime to restore losslessly; **NEVER delete `System32\mcupdate_GenuineIntel.dll` manually**, or Win10/11 will enter an automatic repair BSOD loop). E5 v4 or Linux / ESXi users can skip this step.
 2. This build transplants native `PciBus` Resizable BAR bound directly to `大于 4G 地址解码` (`Above 4G Decoding`, enabled by default). **No need to run `ReBarState.exe`** — reboot into Windows and verify `Resizable BAR` shows `Enabled` in **GPU-Z**.
 
 ---
@@ -84,13 +88,13 @@ A: Check the following in order:
 A:
 - **Restore pre-flash BIOS**: Open an Administrator terminal in the kit directory and run the following command to flash back the auto-generated 8MB backup:
   ```bat
-  fptw64.exe -f BACKUP_BIOS_PRE_AD3.BIN -bios
+Use R in 一键刷写BIOS.bat to restore a verified local BIOS backup.
   ```
 - **Restore official factory base image**: Copy the official factory 16MB image [`bak/AD3V44.bin`](bak/AD3V44.bin) from this directory to the current directory and run:
   ```bat
   fptw64.exe -f AD3V44.bin
   ```
-- **Restore stock Windows microcode**: Run [`WIN10_11_MCUPDATE_TOGGLE.bat`](WIN10_11_MCUPDATE_TOGGLE.bat) and press `R` for one-click lossless restoration.
+- **Restore stock Windows microcode**: Run [`微码开关工具.bat`](微码开关工具.bat) and press `R` for one-click lossless restoration.
 
 ---
 
@@ -140,10 +144,10 @@ Huananzhi-X99-AD3/
 ├─ AD3ZH_DEF_8M.bin                  # Stock-defaults 8MB BIOS region (stock defaults, legacy GPU compatible)
 ├─ AD3ZH.ROM                         # 16MB full image (factory IFD/ME + modded BIOS region)
 ├─ AD3ZH_DEF.ROM                     # Stock-defaults 16MB full image (stock defaults, legacy GPU compatible)
-├─ FLASH_WINDOWS_AD3_BIOS_ONLY.bat   # Windows preferred: elevate + backup + 8MB BIOS-only flash + verify
-├─ FLASH_WINDOWS_AD3_FULL.bat        # Windows fallback: elevate + backup + full 16MB flash
-├─ X_AD3.bat / X_AD3_NOBACKUP.bat    # DOS: full 16MB flash scripts
-├─ WIN10_11_MCUPDATE_TOGGLE.bat         # Windows 10/11 Microsoft-signed microcode bypass script
+├─ 一键刷写BIOS.bat     # SnowMod v6.5
+├─ board.json     # Board policy, images and SHA256
+├─ X_DOS.bat / X_DOS_NOBACKUP.bat    # DOS: full 16MB flash scripts
+├─ 微码开关工具.bat         # Windows 10/11 Microsoft-signed microcode bypass script
 ├─ fpt.exe / fptw64.exe / fparts.txt / idrvdll32e.DLL / pmxdll32e.DLL
 ├─ README.md                         # Chinese documentation
 └─ bak/

@@ -1,5 +1,9 @@
 # Koenao / MACHINIST X99Z V102 (Custom BIOS)
 
+> `兼容性体检.bat` creates a local hardware report without running FPT. Review it and press C to copy. Share only the JSON, never logs or backups.
+
+> **Windows kit v6.5**　Run `一键刷写BIOS.bat`. Match the filename in `board.json` as menu numbers can change. `B` backs up, `R` restores a matching local backup, `I` shows details. Keep `backups/` and `logs/`. Use `A → B` for a full backup or `A → E` to flash only the BIOS region from a registered ROM.
+
 > **Supported Motherboard**: Koenao / MACHINIST X99Z V102 (Single-Socket LGA2011-3, non-C612 8-series desktop PCH Intel ME `9.1.37.1002`, 16MB SPI Flash, `$FID = C612RD23`, SMBIOS `MACHINIST / X99Z V102 / C612RD24 / 2020-11-02`, `NCT5532D`) ｜ **Verification Status**: ✅ Community-tested (Bilibili user [EalenH](https://www.bilibili.com/video/BV1mQCqz5ExC#reply323853507809), 12-21 21:34: flashed, no issues so far; the previously reported missing `_DEF` ReBAR option passed after the update; Bilibili user [黑夜和远方](https://www.bilibili.com/video/BV1mQCqz5ExC#reply324021472001), 12-23 19:02: flashed and usable, asked whether the core-disable feature is gone after flashing (couldn't find it after searching))  
 > **Quick Entry**: [中文说明](README.md)
 
@@ -16,7 +20,7 @@ Deeply customized from the stock BIOS [`bak/C612RD24R.BIN`](bak/C612RD24R.BIN) u
 
 > The primary image retains two stock `Setup` layouts, `0x72` bytes in FV[0] and `0x80` in the nested record. CSM, boot filter, storage and video OpROM use offsets `65/69/6B/6C` and `73/77/79/7A` respectively (hex). Above 4G is 1 at FV[0] offset `0x3A`. Its nested field remains unverified.
 
-* **Win10/11 Microcode Bypass**: Bundles `WIN10_11_MCUPDATE_TOGGLE.bat`.
+* **Win10/11 Microcode Bypass**: Bundles `微码开关工具.bat`.
 
 ---
 
@@ -25,7 +29,7 @@ Deeply customized from the stock BIOS [`bak/C612RD24R.BIN`](bak/C612RD24R.BIN) u
 > [!CAUTION]
 > 1. **Verify board & `$FID`**: Strictly for **Koenao / MACHINIST X99Z V102** (`$FID = C612RD23`, SMBIOS `MACHINIST X99Z V102 / C612RD24`, `ME 9.1.37.1002`, 16MB SPI). **Do NOT flash onto `HSGM-X99-S680`, `X99-K9`, or other X99 boards.** Back up first; for SPI programmer recovery, always write a full 16MB `.ROM`.
 > 2. **Choose `[1]` Sweet-Spot (`X99ZZH_8M.bin`)** for UEFI GOP + GPT, or **`[2]` Stock-Defaults (`X99ZZH_DEF_8M.bin`)** for legacy/non-GOP GPUs or MBR.
-> 3. **Flash 8MB BIOS region first** from a short ASCII path (`C:\X99Z\`) using `FLASH_WINDOWS_X99Z_BIOS_ONLY.bat` as Administrator.
+> 3. **Flash 8MB BIOS region first** from a short ASCII path (`C:\X99Z\`) using `一键刷写BIOS.bat` as Administrator.
 > 4. **Prevent garbled Chinese text**: Never enable `Above 4G Decoding` while `CSM → Video = Legacy`.
 
 ---

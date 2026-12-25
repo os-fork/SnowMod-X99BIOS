@@ -1,5 +1,9 @@
 # Koenao ZX-X99D3T V1.01 (Custom BIOS)
 
+> `兼容性体检.bat` creates a local hardware report without running FPT. Review it and press C to copy. Share only the JSON, never logs or backups.
+
+> **Windows kit v6.5**　Run `一键刷写BIOS.bat`. Match the filename in `board.json` as menu numbers can change. `B` backs up, `R` restores a matching local backup, `I` shows details. Keep `backups/` and `logs/`. Use `A → B` for a full backup or `A → E` to flash only the BIOS region from a registered ROM.
+
 > **Supported Motherboard**: Koenao ZX-X99D3T V1.01 (Single-Socket LGA2011-3 DDR3, non-C612 8-series desktop pulled PCH with `ME 9.1.37.1002`, 16MB SPI Flash, `$FID = X993T001`, `2020-07-02`, `NCT5532D`) ｜ **Verification Status**: ⚠️ Not yet hardware-tested (community check-ins welcome!)  
 > **Quick Entry**: [📦 Download One-Click Flash Kit](https://github.com/snow930/SnowMod-X99BIOS/releases/download/ZXD3T101/Koenao-ZX-X99D3T-V1.01-flash-kit.zip) ｜ [中文说明](README.md)
 
@@ -13,7 +17,7 @@ Deeply customized based on the stock base image [`bak/x99.rom`](bak/x99.rom) ins
 * **E5 v3 All-Core Turbo Unlock + Independent IA/CLR/SA Undervolting + S3 Resume Driver (`SnowMod v5.5`)**: No external EFI driver required — built-in `A134C001` v5.5 engine (diagnostic variable `Sm17CAA134D`, tailored to this board's `IntelSetup` total length `0x17CA`) plus the 32-bit XIP `A134S3Pei` S3 resume driver lets you directly tune Core (IA), Ring/Cache (CLR), and Uncore/System Agent (SA) negative voltage offsets (`5–110 mV`) and power limits/multipliers in BIOS, starting safely at `0 mV` by default; E5 v4 CPUs also work drop-in. This board's stock `ACPI Sleep State` only offers `Suspend Disabled`, so both the Sweet-Spot and `_DEF` builds keep the stock setting (`A134S3Pei` is still injected).
 * **Ported Native ReBAR Out of the Box (No Tool Needed)**: Ports the native ReBAR `PciBus` engine from `Huananzhi-X99-TF-V3.0` (relocated `Setup=0x4F`, bound to `Above 4G Decoding @ Setup[0x17]`), with `Above 4G Decoding` and `Resizable BAR Support` enabled and `CSM` disabled by default on the Sweet-Spot build — works immediately after clearing CMOS, with **no need to run `ReBarState.exe`**.
 * **Hidden Menus Unlocked + Display Mode Fix + NVRAM Cleanup**: Unlocks hidden overclocking/memory menus, inserts `0x0081` memory timings & voltage manual override via a 15-byte `EFI_IFR_REF` with `$SPF` sync, and reverses `Overclocking Lock` (`RAW=1`) to unlock overclocking; patches `GraphicsConsole` and `CsmVideo` Mode 0 from `640×480` to `800×600`; dirty NVRAM from live dumps has been cleaned to a single active `StdDefaults` (`FV[0]` rebuilt, `FV[1]` wiped to `0xFF`).
-* **Win10/11 Anti-BSOD Microcode Toggle Included**: Includes the Microsoft-signed microcode bypass script `WIN10_11_MCUPDATE_TOGGLE.bat`, fully compatible with Win10/11.
+* **Win10/11 Anti-BSOD Microcode Toggle Included**: Includes the Microsoft-signed microcode bypass script `微码开关工具.bat`, fully compatible with Win10/11.
 
 ---
 
@@ -24,7 +28,7 @@ Deeply customized based on the stock base image [`bak/x99.rom`](bak/x99.rom) ins
 > 2. **Pick the Right Variant Before Flashing (Interactive Choice in Script)**:
 >    * Choose **`[1]` Sweet-Spot Default** (`ZXD3T101ZH_8M.bin`): If your GPU supports pure UEFI/GOP and your OS drive uses GPT partitioning, choose this for **native ReBAR enabled out of the box**.
 >    * Choose **`[2]` Stock-Defaults Variant** (`ZXD3T101ZH_DEF_8M.bin`): **For older GPUs, mining cards, non-GOP GPUs, or if you are unsure whether your GPU/OS supports pure UEFI**, strongly choose this! It keeps 100% of all modded features, only leaving stock CSM enabled and stock sleep settings by default so **it is guaranteed to POST and display without a black screen**; you can adjust settings in BIOS afterward.
-> 3. **Prefer Flashing Only the 8MB BIOS Region**: Extract to a **short ASCII-only path** (e.g., `C:\ZXD3T101\`) and prefer running **`FLASH_WINDOWS_ZXD3T101_BIOS_ONLY.bat`** to flash only the latter 8MB without touching stock IFD/ME — lowest risk, with automatic read-back verification.
+> 3. **Prefer Flashing Only the 8MB BIOS Region**: Extract to a **short ASCII-only path** (e.g., `C:\ZXD3T101\`) and prefer running **`一键刷写BIOS.bat`** to flash only the latter 8MB without touching stock IFD/ME — lowest risk, with automatic read-back verification.
 > 4. **Prevent Garbled Chinese BIOS Text**: When using the `_DEF` Stock-Defaults edition or with CSM enabled, **never enable `Above 4G Decoding` while `Video = Legacy`** (this causes Legacy VBE initialization to fail and fall back to 80×25 plain text mode, resulting in full-screen garbled characters). For modern UEFI GOP GPUs, flash the Sweet-Spot edition and clear CMOS, or change BIOS settings strictly in this order: **set `CSM → 视频 (Video)` to `UEFI` → save & reboot → disable `CSM` → enable `Above 4G` / `ReBAR`**. Legacy/non-GOP GPUs should keep Above 4G disabled under `_DEF`. If garbled text already occurred, power off and clear CMOS to recover.
 
 ---
@@ -34,9 +38,9 @@ Deeply customized based on the stock base image [`bak/x99.rom`](bak/x99.rom) ins
 ### Step 1: One-Click Firmware Flash
 
 1. Extract the package to a **short ASCII-only path** (e.g., `C:\ZXD3T101\`).
-2. Right-click **`FLASH_WINDOWS_ZXD3T101_BIOS_ONLY.bat`** → **Run as administrator** (if Windows blocks the FPT driver, disable Windows Security → Core Isolation → Memory Integrity and reboot first).
-3. Follow the prompt and enter **`1`** (Sweet-Spot) or **`2`** (Stock-Defaults), verify the board info and enter **`Y`**; the script automatically backs up your current BIOS and verifies its size, writes the firmware (press **`Y`** when FPT prompts), and performs automatic read-back verification.
-   * For a full 16MB flash, use `FLASH_WINDOWS_ZXD3T101_FULL.bat`; in DOS, boot into FreeDOS and run `X_ZXD3T101_NOBACKUP.bat` (with-backup full flash: `X_ZXD3T101.bat`); for SPI programmer recovery, flash the full 16MB `ZXD3T101ZH.ROM` (or `ZXD3T101ZH_DEF.ROM`) and clear CMOS.
+2. Run `一键刷写BIOS.bat` as administrator. Check the board, PCB revision and boot mode.
+3. Select by filename, confirm the exact board ID and enter `Y`. The tool backs up to `backups/` and verifies readback.
+> Full writes are disabled by default. Reserve full ROMs for programmer recovery after checking the board.
 
 ### Step 2: Clear CMOS & Tune Undervolting as Needed
 
@@ -61,7 +65,7 @@ Deeply customized based on the stock base image [`bak/x99.rom`](bak/x99.rom) ins
 
 ### Step 3: Optional Win10/11 Microcode Safe Bypass & Verify
 
-1. Check **CPU-Z / HWiNFO** first to see if all-core turbo is already active: **if it is already active, do NOT run this toggle** (enabling the bypass can add ~`11–12 ns` RAM latency). Only if turbo fails to activate, right-click [`WIN10_11_MCUPDATE_TOGGLE.bat`](WIN10_11_MCUPDATE_TOGGLE.bat) → **Run as administrator**, press **`Y`**, and reboot (run again and press **`R`** anytime to restore losslessly; **NEVER delete `System32\mcupdate_GenuineIntel.dll` manually**, or Win10/11 will enter an automatic repair BSOD loop). E5 v4 or Linux / ESXi users can skip this step.
+1. Check **CPU-Z / HWiNFO** first to see if all-core turbo is already active: **if it is already active, do NOT run this toggle** (enabling the bypass can add ~`11–12 ns` RAM latency). Only if turbo fails to activate, right-click [`微码开关工具.bat`](微码开关工具.bat) → **Run as administrator**, press **`Y`**, and reboot (run again and press **`R`** anytime to restore losslessly; **NEVER delete `System32\mcupdate_GenuineIntel.dll` manually**, or Win10/11 will enter an automatic repair BSOD loop). E5 v4 or Linux / ESXi users can skip this step.
 2. This build uses the ported native `PciBus` ReBAR engine, so **you do NOT need to run `ReBarState.exe`**. Reboot and verify all-core turbo, negative voltage offsets, and `Resizable BAR = Enabled` in CPU-Z / HWiNFO / GPU-Z.
 
 ---
@@ -82,9 +86,9 @@ A: This board's stock `ACPI Sleep State` only offers `Suspend Disabled`; this cu
 
 **Q: How do I roll back to my pre-flash backup or the stock factory image?**  
 A:
-* **Restore pre-flash backup** (recommended): Use the backup file automatically generated by the flash script and write it back through the `FLASH_WINDOWS_ZXD3T101_BIOS_ONLY.bat` / `FLASH_WINDOWS_ZXD3T101_FULL.bat` flow (or via an SPI programmer).
-* **Restore stock 16MB image**: Flash [`bak/x99.rom`](bak/x99.rom) back with `FLASH_WINDOWS_ZXD3T101_FULL.bat`, or write it via an SPI programmer.
-* **Restore original Win10/11 microcode**: Run **`WIN10_11_MCUPDATE_TOGGLE.bat`** and press **`R`** to restore losslessly.
+> Full writes are disabled by default. Reserve full ROMs for programmer recovery after checking the board.
+> Full writes are disabled by default. Reserve full ROMs for programmer recovery after checking the board.
+* **Restore original Win10/11 microcode**: Run **`微码开关工具.bat`** and press **`R`** to restore losslessly.
 
 ---
 
@@ -142,10 +146,10 @@ Koenao-ZX-X99D3T-V1.01/
 ├─ ZXD3T101ZH_DEF_8M.bin                   # Stock-defaults 8MB BIOS region (keeps stock defaults for legacy GPUs)
 ├─ ZXD3T101ZH.ROM                          # 16MB full image (stock IFD/ME + modded BIOS region)
 ├─ ZXD3T101ZH_DEF.ROM                      # Stock-defaults 16MB full image (keeps stock defaults for legacy GPUs)
-├─ FLASH_WINDOWS_ZXD3T101_BIOS_ONLY.bat    # Windows primary: UAC elevation + backup + 8MB BIOS-only flash + read-back verify
-├─ FLASH_WINDOWS_ZXD3T101_FULL.bat         # Windows alternative: UAC elevation + backup + full 16MB flash
-├─ X_ZXD3T101.bat / X_ZXD3T101_NOBACKUP.bat # DOS: full 16MB flash scripts
-├─ WIN10_11_MCUPDATE_TOGGLE.bat               # Windows 10/11 Microsoft-signed microcode bypass script
+├─ 一键刷写BIOS.bat     # SnowMod v6.5
+├─ board.json     # Board policy, images and SHA256
+├─ X_DOS.bat / X_DOS_NOBACKUP.bat # DOS: full 16MB flash scripts
+├─ 微码开关工具.bat               # Windows 10/11 Microsoft-signed microcode bypass script
 ├─ README.md / README_EN.md                # Chinese & English documentation
 └─ bak/
    └─ x99.rom                              # Stock 16MB base image ($FID = X993T001, 2020-07-02)

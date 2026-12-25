@@ -1,0 +1,70 @@
+{
+  "id": "Aigo-X99L-D3",
+  "name": "Aigo-X99L-D3",
+  "fid": "AGX99111",
+  "status": "untested",
+  "sockets": 1,
+  "expectedMemory": "DDR3",
+  "expectedProductRegex": "X99L|AGX99",
+  "sharedFidSiblings": [],
+  "pcbCheckNote": "请确认主板为爱国者 aigo X99L D3 V1.0（DDR3，$FID=AGX99111，ME 9.1.37.1002，16MB SPI）；严禁与 C612 南桥的爱国者 X99-D3MAX (X9MD3001) 混刷！",
+  "flash": {
+    "programmerOnly": false,
+    "biosOnly": true,
+    "full": false,
+    "windowsFull": false
+  },
+  "variants": [
+    {
+      "name": "X99LD3ZH_8M.bin",
+      "size": 8388608,
+      "role": "bios_8m_primary",
+      "sha256": "2feadaf8d847e377aa9c0e69cd192c8df8b0a6ceb09a3e8f0a892f492ddd75c6",
+      "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/Aigo-X99L-D3/X99LD3ZH_8M.bin"
+    },
+    {
+      "name": "X99LD3ZH_DEF_8M.bin",
+      "size": 8388608,
+      "role": "bios_8m_default",
+      "sha256": "e6d944eaf3307223f1f05d34c7db2f39ba8ba0330e1f91beb827080b7627e228",
+      "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/Aigo-X99L-D3/X99LD3ZH_DEF_8M.bin"
+    },
+    {
+      "name": "X99LD3ZH.ROM",
+      "size": 16777216,
+      "role": "full_rom",
+      "sha256": "8826458d87b120047816642368c02cd57d88a954790c0d913dcaefa3fccde3e0",
+      "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/Aigo-X99L-D3/X99LD3ZH.ROM",
+      "biosOffset": 8388608,
+      "biosSize": 8388608,
+      "biosName": "X99LD3ZH_8M.bin",
+      "prefixSha256": "bdf322162948818d4897c9d16527015f4b816746adc13217fac280efbd361a1e"
+    },
+    {
+      "name": "X99LD3ZH_DEF.ROM",
+      "size": 16777216,
+      "role": "full_rom_default",
+      "sha256": "39c257d30f097da05e3e2c8457c81f18954a9a362a1142b41de6bb46413d0449",
+      "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/Aigo-X99L-D3/X99LD3ZH_DEF.ROM",
+      "biosOffset": 8388608,
+      "biosSize": 8388608,
+      "biosName": "X99LD3ZH_DEF_8M.bin",
+      "prefixSha256": "bdf322162948818d4897c9d16527015f4b816746adc13217fac280efbd361a1e"
+    }
+  ],
+  "dangerProductRegex": "D3MAX|X99-TF|X99-F8|X99-T8",
+  "dangerVersionRegex": "X9MD3001|D3MAX",
+  "dangerBiosDate": "",
+  "tools": [
+    {
+      "folder": ".",
+      "pch": [],
+      "hashes": {
+        "fptw64.exe": "b7e942e903f5f6bba84c3e9294edc8cc097c1173ca249a41a4cca1ab9e15a697",
+        "idrvdll32e.DLL": "65a34921ede066338d9717ddfa134b54294bb81509d40061d2f4bc441fc392c5",
+        "pmxdll32e.DLL": "1882c65036142fee6b89042e2b7bf383aaa8e151b65942f5b74c03ab5cc4e5f9",
+        "fparts.txt": "27182b76b42a296d9f927c4c7361f55de43d9401911cc8b6c648a50b7033c99d"
+      }
+    }
+  ]
+}

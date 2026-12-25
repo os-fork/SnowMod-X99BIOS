@@ -1,5 +1,9 @@
 # 昂迅 X99-2D3 V1.02（定制版 BIOS）
 
+> `兼容性体检.bat` 只读检测硬件，不运行 FPT。检查内容后按 C 复制。反馈时仅分享兼容性 JSON，切勿公开原始日志或备份。
+
+> **Windows 套件 v6.5**　运行 `一键刷写BIOS.bat`，以 `board.json` 和实际文件名为准，菜单编号随文件变化。`B` 仅备份，`R` 恢复本机备份，`I` 查看信息。请保存 `backups/` 和 `logs/`。`A → B` 单独备份整片，`A → E` 从已登记 ROM 提取并仅写 BIOS 区。
+
 > **适用主板**：昂迅 X99-2D3 V1.02（16 MB SPI Flash） ｜ **验证状态**：⚠️ 暂未实机测试
 > **快速入口**：[📥 下载一键刷写套件](https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-2D3-V1.02/X99-2D3-flash-kit.zip)
 
@@ -15,7 +19,7 @@
 - **E5 v3 全核鸡血 + IA/CLR/SA 三路独立负压 + 双路 `2D3MpAll` 同步**：内置 `A134C001` v5.5 全动态引擎（配合 `PpmInitialize` 3 点安全补丁防止锁死功耗墙与倍频）与 `2D3MpAll` 双路伴随驱动（`425CA10D`，在 DXE 期抢在 `ExitPmAuth` 前同步 Socket 1），默认开启总开关；只需在 BIOS 中设置一次即可同步双路 CPU。插 E5 v3 自动解锁全核最高睿频，核心（IA）、环形总线（CLR）与非核心/系统代理（SA）可独立设定负压（`5–110 mV`），插 E5 v4 则自动跳过倍频解锁并保留动态调压。
 - **官方原生 Resizable BAR**：原厂 `PciBus` 已原生支持 ReBAR，固件内默认启用 `Above 4G` 与 `Resizable BAR` 并关闭 `CSM`，无需运行 `ReBarState.exe`，清 CMOS 后依然有效。
 - **开箱即用稳定性调优**：甜点版默认 `Core -30 mV` / `CLR -20 mV` / `SA 0 mV`、`PL1 Tau = 56s`、`1.2x/1.4x TDP`、`C0/C1`（`_DEF` 保持 `0 mV` 原厂默认）。，封装 C 状态默认设为 `C2` 并关闭 `C3/C6` 防止低负载掉压冻屏，同时解锁隐藏超频与内存菜单；另附原版默认版镜像兼容无 GOP 老显卡。
-- **Win10/11 微码安全旁路**：配套 `WIN10_11_MCUPDATE_TOGGLE.bat`，采用微软原厂 WHQL 签名文件占位替代，避免直接删文件引发的开机修复循环。
+- **Win10/11 微码安全旁路**：配套 `微码开关工具.bat`，采用微软原厂 WHQL 签名文件占位替代，避免直接删文件引发的开机修复循环。
 
 ---
 
@@ -24,7 +28,7 @@
 > [!CAUTION]
 > 1. **核对主板型号与测试状态**：请务必确认主板为 **昂迅 X99-2D3 V1.02（16 MB SPI Flash）** 后再刷写。本版本已完成容器、PE、IFR 与字库校验，但**暂未在真实主板上实机测试**，请务必先做好备份再动手。
 > 2. **刷机时按显卡选择 `[1]` 或 `[2]`**：运行刷写脚本时会提示二选一——主流支持 UEFI GOP 的显卡 + GPT 系统盘请选 **`[1]` 甜点默认版**（`2D3ZH_8M.bin`，默认关 CSM、直接开原生 ReBAR）；若使用老显卡、矿卡、无 GOP 显卡或不确定兼容性，请先选 **`[2]` 原版默认版**（`2D3ZH_DEF_8M.bin`，保留全部魔改功能但保持原厂默认开启 CSM，确保先安全点亮画面）。
-> 3. **优先仅刷 8 MB BIOS 区**：推荐优先运行 **`FLASH_WINDOWS_2D3_BIOS_ONLY.bat`**（自动备份原片至 `BACKUP_BIOS_PRE_2D3.BIN`），不动主板原厂 IFD/ME 与网卡 MAC，风险更低、也方便随时回退。
+> 3. **优先仅刷 8 MB BIOS 区**：推荐优先运行 **`一键刷写BIOS.bat`**（自动备份原片至 `backups/<run>-bios.bin`），不动主板原厂 IFD/ME 与网卡 MAC，风险更低、也方便随时回退。
 > 4. **避免中文 BIOS 乱码**：使用 `_DEF` 原版默认版或开启 CSM 时，**切勿在 `视频 (Video) = 传统模式 (Legacy)` 状态下直接开启 `大于 4G 地址解码`（Above 4G Decoding）**（会导致传统 VBE 初始化失败、回退 80×25 纯文本模式而满屏乱码）。现代 UEFI 显卡如需开启 4G/ReBAR，请直接刷甜点版并断电清 CMOS，或在 BIOS 内按顺序操作：**先将 `CSM → 视频` 改为 `UEFI` 保存重启 → 再禁用 `CSM` → 最后开启 `Above 4G` / `ReBAR`**；无 GOP 老卡/矿卡保持 `_DEF` 默认关闭 4G 即可。若已出现乱码，断电清 CMOS 即可恢复。
 
 ---
@@ -34,10 +38,10 @@
 ### 第 1 步：一键刷入（Windows）
 
 1. 将解压后的 `Angxun-X99-2D3` 文件夹放到**纯英文短路径**下（例如 `D:\2D3\`）。
-2. 右键 **`FLASH_WINDOWS_2D3_BIOS_ONLY.bat`** → **以管理员身份运行**（脚本会自动备份 `BACKUP_BIOS_PRE_2D3.BIN`）。
-3. 按提示输入 **`1`**（甜点默认版 `2D3ZH_8M.bin`）或 **`2`**（原版默认版 `2D3ZH_DEF_8M.bin`），FPT 提示确认时按 **`Y`** 等待完成即可。
+2. 以管理员身份运行 `一键刷写BIOS.bat`，核对型号、PCB 版本和引导模式。
+3. 按文件名选择固件，核对完整型号后输入 `Y`。脚本先备份到 `backups/`，写入后回读校验。
 
-> **备用方式**：如需写入完整 16 MB 镜像，可运行 **`FLASH_WINDOWS_2D3_FULL.bat`** 刷入 `2D3ZH.ROM`；DOS 下可将文件复制到 FreeDOS U 盘根目录后运行 **`X_2D3.bat`** 并按 `Y`。
+> Windows 默认关闭整片写入。完整 ROM 仅供核对板型后使用编程器恢复。
 
 ### 第 2 步：清 CMOS & 按需调降压
 
@@ -65,7 +69,7 @@
 
 > 若你使用的是 **E5 v4 处理器**，无需运行微码旁路脚本，可跳过此步直接进系统验证。
 
-1. 先用 **CPU-Z / HWiNFO** 检查全核睿频（鸡血）是否已生效：**已生效则无需运行**（实测开启微码旁路可能导致内存延迟增加约 `11–12 ns`）；仅当鸡血未生效时，再右键以管理员身份运行 [`WIN10_11_MCUPDATE_TOGGLE.bat`](WIN10_11_MCUPDATE_TOGGLE.bat) 按 **`Y`** 启用微软签名微码旁路并重启（随时可再次运行按 **`R`** 无损还原；**切勿手动直接删除 `System32\mcupdate_GenuineIntel.dll`**，否则 Win10/11 会进开机修复蓝屏循环）。若使用 E5 v4 或 Linux / ESXi 宿主机可跳过本步。
+1. 先用 **CPU-Z / HWiNFO** 检查全核睿频（鸡血）是否已生效：**已生效则无需运行**（实测开启微码旁路可能导致内存延迟增加约 `11–12 ns`）；仅当鸡血未生效时，再右键以管理员身份运行 [`微码开关工具.bat`](微码开关工具.bat) 按 **`Y`** 启用微软签名微码旁路并重启（随时可再次运行按 **`R`** 无损还原；**切勿手动直接删除 `System32\mcupdate_GenuineIntel.dll`**，否则 Win10/11 会进开机修复蓝屏循环）。若使用 E5 v4 或 Linux / ESXi 宿主机可跳过本步。
 2. 重启电脑，打开 **HWiNFO / CPU-Z / GPU-Z** 确认全核睿频、IA/CLR/SA 负压与 Resizable BAR 均已生效（无需运行 `ReBarState.exe`）。
 
 ---
@@ -80,9 +84,9 @@
   - 请确认显卡与驱动支持 ReBAR（如 RTX 30/40、RX 6000/7000、Intel Arc 等），且系统为纯 UEFI 引导（`CSM` 已关闭、系统盘为 GPT 分区）。
   - 检查 BIOS 中 `大于 4G 地址解码` 与 `Resizable BAR 支持` 均为 `启用`；本版为原生 ReBAR，无需且不要再运行 `ReBarState.exe`。
 - **Q：怎么回退到刷机前或官方原厂底包？**
-  - **回退到刷机前备份（推荐）**：以管理员身份打开命令行进入套件目录，使用自动生成的备份文件执行 `fptw64.exe -f BACKUP_BIOS_PRE_2D3.BIN -bios`。
+使用 一键刷写BIOS.bat 的 R 恢复已校验的本机 BIOS 备份。
   - **回退到官方原厂底包**：将 [`bak/X92D3006.bin`](bak/X92D3006.bin) 复制到套件根目录并执行 `fptw64.exe -f X92D3006.bin`。
-  - **还原 Win10/11 原版 Intel 微码**：再次运行 **`WIN10_11_MCUPDATE_TOGGLE.bat`** 按 **`R`** 即可一键无损恢复。
+  - **还原 Win10/11 原版 Intel 微码**：再次运行 **`微码开关工具.bat`** 按 **`R`** 即可一键无损恢复。
 
 ---
 
@@ -120,7 +124,7 @@
    - `ACPI Sleep State (S3) = Disabled`（`0x002A = 0`）
 8. **原版默认版（`2D3ZH_DEF_8M.bin` / `2D3ZH_DEF.ROM`）**：
    - 完整保留全部魔改功能（中英对照与批注界面 + SimSun 16px 字库、`A134C001`/双路调压、微码精简、原生 ReBAR、隐藏菜单解锁与品牌印记），同时将四重默认存储**全量恢复为原厂默认设置**（默认开启 CSM、关闭 Above 4G/ReBAR 等），专为**关闭 CSM 后无法显示的老显卡 / 无 GOP 显卡**提供开箱兼容。
-9. **Windows 10/11 微软签名级微码安全旁路 (`WIN10_11_MCUPDATE_TOGGLE.bat`)**：
+9. **Windows 10/11 微软签名级微码安全旁路 (`微码开关工具.bat`)**：
    - 原位使用微软原生 WHQL 签名的 `mcupdate_AuthenticAMD.dll` 占位替代 `mcupdate_GenuineIntel.dll`（自动双备份并恢复 `TrustedInstaller` 权限），避免直接删/改名导致的开机修复循环。
 
 </details>
@@ -134,10 +138,10 @@ Angxun-X99-2D3/
 ├─ 2D3ZH_DEF_8M.bin                  # 原版默认版 8MB BIOS 区（保持原厂默认，老显卡兼容）
 ├─ 2D3ZH.ROM                         # 16MB 完整镜像（原厂 IFD/ME + 魔改 BIOS 区）
 ├─ 2D3ZH_DEF.ROM                     # 原版默认版 16MB 完整镜像（保持原厂默认，老显卡兼容）
-├─ FLASH_WINDOWS_2D3_BIOS_ONLY.bat   # Windows 首选：自动提权 + 备份 + 仅刷 8MB BIOS 区
-├─ FLASH_WINDOWS_2D3_FULL.bat        # Windows 备用：自动提权 + 备份 + 16MB 整片刷写
-├─ X_2D3.bat / X_2D3_NOBACKUP.bat    # DOS：16MB 整片刷写脚本
-├─ WIN10_11_MCUPDATE_TOGGLE.bat         # Windows 10/11 微软签名微码旁路脚本
+├─ 一键刷写BIOS.bat     # SnowMod v6.5
+├─ board.json     # 主板策略、镜像与 SHA256
+├─ X_DOS.bat / X_DOS_NOBACKUP.bat    # DOS：16MB 整片刷写脚本
+├─ 微码开关工具.bat         # Windows 10/11 微软签名微码旁路脚本
 ├─ fpt.exe / fptw64.exe / fparts.txt / idrvdll32e.DLL / pmxdll32e.DLL
 ├─ README.md                         # 本说明文档
 └─ bak/

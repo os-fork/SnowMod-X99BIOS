@@ -1,5 +1,9 @@
 # Angxun ANGXUN X99M-DM3 V3.2 (Custom BIOS)
 
+> `兼容性体检.bat` creates a local hardware report without running FPT. Review it and press C to copy. Share only the JSON, never logs or backups.
+
+> **Windows kit v6.5**　Run `一键刷写BIOS.bat`. Match the filename in `board.json` as menu numbers can change. `B` backs up, `R` restores a matching local backup, `I` shows details. Keep `backups/` and `logs/`. Use `A → B` for a full backup or `A → E` to flash only the BIOS region from a registered ROM.
+
 > **Supported Board**: Angxun ANGXUN X99M-DM3 V3.2 (LGA2011-3 DDR3, 16MB SPI chip, `$FID = X9DM3008`) ｜ **Verification Status**: ⚠️ Not yet hardware-tested  
 > **Quick Entry**: [📦 Download One-Click Flash Kit](https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99M-DM3-V3.2/X99M-DM3-V3.2-flash-kit.zip) ｜ [中文说明](README.md)
 
@@ -24,7 +28,7 @@ Deeply customized from `X9DM3008.bin` inside Angxun's official `X99M-DM3 V3.2` p
 > 2. **Choose the Right Variant Before Flashing (the script offers two choices)**:
 >    * Choose **`[1]` Sweet-Spot Default Edition** (`AXDM3ZH_8M.bin`): Pick this if your GPU supports pure UEFI/GOP and your OS drive uses GPT partitioning for **native ReBAR enabled out of the box**.
 >    * Choose **`[2]` Stock-Defaults Edition** (`AXDM3ZH_DEF_8M.bin`): **Strongly recommended for legacy GPUs, mining cards, non-GOP GPUs, or if you are unsure whether your GPU/OS supports pure UEFI!** All modded features remain included, while factory default settings (CSM enabled) are preserved to **guarantee safe display output without a black screen**; you can adjust settings in BIOS afterward as needed.
-> 3. **Prefer Flashing Only the 8MB BIOS Region**: Extract to a **short ASCII-only path** (e.g., `C:\AXDM3\`) and preferentially run **`FLASH_WINDOWS_AXDM3_BIOS_ONLY.bat`** to flash only the upper 8MB BIOS region without touching the factory IFD/ME — lowest risk and includes automatic read-back verification.
+> 3. **Prefer Flashing Only the 8MB BIOS Region**: Extract to a **short ASCII-only path** (e.g., `C:\AXDM3\`) and preferentially run **`一键刷写BIOS.bat`** to flash only the upper 8MB BIOS region without touching the factory IFD/ME — lowest risk and includes automatic read-back verification.
 > 4. **Prevent Garbled Chinese BIOS Text**: When using the `_DEF` Stock-Defaults edition or with CSM enabled, **never enable `Above 4G Decoding` while `Video = Legacy`** (this causes Legacy VBE initialization to fail and fall back to 80×25 plain text mode, resulting in full-screen garbled characters). For modern UEFI GOP GPUs, flash the Sweet-Spot edition and clear CMOS, or change BIOS settings strictly in this order: **set `CSM → Video` to `UEFI` → save & reboot → disable `CSM` → enable `Above 4G` / `ReBAR`**. Legacy/non-GOP GPUs should keep Above 4G disabled under `_DEF`. If garbled text already occurred, power off and clear CMOS to recover.
 
 ---
@@ -34,9 +38,9 @@ Deeply customized from `X9DM3008.bin` inside Angxun's official `X99M-DM3 V3.2` p
 ### Step 1: One-Click Firmware Flash
 
 1. Extract the directory to a **short ASCII-only path** (such as `C:\AXDM3\`).
-2. Right-click **`FLASH_WINDOWS_AXDM3_BIOS_ONLY.bat`** → **Run as administrator**.
-3. Enter **`1`** (Sweet-Spot edition) or **`2`** (Stock-Defaults edition) when prompted, verify the motherboard info and enter **`Y`**. The script automatically backs up your current BIOS to `BACKUP_BIOS_PRE_AXDM3.BIN` (verified at `8,388,608` bytes), writes the firmware (press **`Y`** when FPT prompts), and performs automatic read-back comparison.
-   * To flash the full 16MB chip, use `FLASH_WINDOWS_AXDM3_FULL.bat`; in DOS, boot into FreeDOS and run `X_AXDM3.bat`.
+2. Run `一键刷写BIOS.bat` as administrator. Check the board, PCB revision and boot mode.
+3. Select by filename, confirm the exact board ID and enter `Y`. The tool backs up to `backups/` and verifies readback.
+> Full writes are disabled by default. Reserve full ROMs for programmer recovery after checking the board.
 
 ### Step 2: Clear CMOS & Tune Undervolt as Needed
 
@@ -61,7 +65,7 @@ Deeply customized from `X9DM3008.bin` inside Angxun's official `X99M-DM3 V3.2` p
 
 ### Step 3: Optional Win10/11 Microcode Safe Bypass & Verify
 
-1. Check **CPU-Z / HWiNFO** first to see if all-core turbo is already active: **if it is already active, do NOT run this toggle** (enabling the bypass can add ~`11–12 ns` RAM latency). Only if turbo fails to activate, right-click [`WIN10_11_MCUPDATE_TOGGLE.bat`](WIN10_11_MCUPDATE_TOGGLE.bat) → **Run as administrator**, press **`Y`**, and reboot (run again and press **`R`** anytime to restore losslessly; **NEVER delete `System32\mcupdate_GenuineIntel.dll` manually**, or Win10/11 will enter an automatic repair BSOD loop). E5 v4 or Linux / ESXi users can skip this step.
+1. Check **CPU-Z / HWiNFO** first to see if all-core turbo is already active: **if it is already active, do NOT run this toggle** (enabling the bypass can add ~`11–12 ns` RAM latency). Only if turbo fails to activate, right-click [`微码开关工具.bat`](微码开关工具.bat) → **Run as administrator**, press **`Y`**, and reboot (run again and press **`R`** anytime to restore losslessly; **NEVER delete `System32\mcupdate_GenuineIntel.dll` manually**, or Win10/11 will enter an automatic repair BSOD loop). E5 v4 or Linux / ESXi users can skip this step.
 2. This build includes native `PciBus` ReBAR — **no need to run `ReBarState.exe`**. Reboot and verify all-core turbo, negative voltage offsets, and `Resizable BAR = Enabled` in CPU-Z / HWiNFO / GPU-Z.
 
 ---
@@ -71,7 +75,7 @@ Deeply customized from `X9DM3008.bin` inside Angxun's official `X99M-DM3 V3.2` p
 **Q: What if the screen stays black after flashing, POST hangs, or an older GPU shows no display?**  
 A: If the machine is black-screen / unable to boot into Windows, **do NOT** retry flashing from Windows — use an **SPI programmer** directly as follows:
 1. If you use an older GPU or mining card without UEFI GOP, flash the full 16MB **[`AXDM3ZH_DEF.ROM`](AXDM3ZH_DEF.ROM)** (Stock-Defaults edition with CSM enabled and stock unmodified `PpmInitialize` aligned with H81 `X99-QD4`) using an SPI programmer, then **unplug power and clear CMOS (remove coin cell)** before powering on — or restore your original pre-flash backup to verify hardware health;
-2. If the latest `AXDM3ZH_DEF.ROM` still fails to POST after clearing CMOS, flash the single-variable diagnostic image **[`diag/AXDM3ZH_DIAG_NOS3PEI_DEF.ROM`](diag/AXDM3ZH_DIAG_NOS3PEI_DEF.ROM)** (identical to `AXDM3ZH_DEF.ROM` except **`A134S3Pei` is removed from `FV[2]`**) via SPI programmer, and share the pre-flash `BACKUP_BIOS_PRE_AXDM3.BIN` so we can check for board-revision (`$FID` / Super-I/O) or `A134S3Pei` differences.
+2. If the latest `AXDM3ZH_DEF.ROM` still fails to POST after clearing CMOS, flash the single-variable diagnostic image **[`diag/AXDM3ZH_DIAG_NOS3PEI_DEF.ROM`](diag/AXDM3ZH_DIAG_NOS3PEI_DEF.ROM)** (identical to `AXDM3ZH_DEF.ROM` except **`A134S3Pei` is removed from `FV[2]`**) via SPI programmer, and share the pre-flash `backups/<run>-bios.bin` so we can check for board-revision (`$FID` / Super-I/O) or `A134S3Pei` differences.
 
 **Q: GPU-Z still shows `Resizable BAR` as `Disabled` in Windows. How do I troubleshoot?**  
 A: Check the following in order:
@@ -81,9 +85,9 @@ A: Check the following in order:
 
 **Q: How do I roll back to my pre-flash backup or the official factory base image? (Only when the system still boots)**  
 A:
-* **Restore pre-flash backup** (recommended): From an Administrator terminal in a short ASCII-only directory, run `fptw64.exe -f BACKUP_BIOS_PRE_AXDM3.BIN -bios`.
+Use R in 一键刷写BIOS.bat to restore a verified local BIOS backup.
 * **Restore factory 16MB base image**: Copy [`bak/X9DM3008.bin`](bak/X9DM3008.bin) to the current directory and run `fptw64.exe -f X9DM3008.bin` as Administrator.
-* **Restore stock Win10/11 microcode**: Run **`WIN10_11_MCUPDATE_TOGGLE.bat`** and press **`R`** for one-click restoration.
+* **Restore stock Win10/11 microcode**: Run **`微码开关工具.bat`** and press **`R`** for one-click restoration.
 
 ---
 
@@ -128,10 +132,10 @@ Angxun-X99M-DM3-V3.2/
 ├─ AXDM3ZH_DEF_8M.bin                   # Stock-defaults 8MB BIOS region (stock defaults, legacy GPU compatible)
 ├─ AXDM3ZH.ROM                          # 16MB full image (factory IFD/ME + modded BIOS region)
 ├─ AXDM3ZH_DEF.ROM                      # Stock-defaults 16MB full image (stock defaults, legacy GPU compatible)
-├─ FLASH_WINDOWS_AXDM3_BIOS_ONLY.bat    # Windows preferred: UAC elevation + backup + 8MB BIOS-only flash + verify
-├─ FLASH_WINDOWS_AXDM3_FULL.bat         # Windows fallback: UAC elevation + backup + full 16MB flash
-├─ X_AXDM3.bat / X_AXDM3_NOBACKUP.bat   # DOS: full 16MB flash scripts
-├─ WIN10_11_MCUPDATE_TOGGLE.bat            # Windows 10/11 Microsoft-signed microcode bypass script
+├─ 一键刷写BIOS.bat     # SnowMod v6.5
+├─ board.json     # Board policy, images and SHA256
+├─ X_DOS.bat / X_DOS_NOBACKUP.bat   # DOS: full 16MB flash scripts
+├─ 微码开关工具.bat            # Windows 10/11 Microsoft-signed microcode bypass script
 ├─ fpt.exe / fptw64.exe / fparts.txt / idrvdll32e.DLL / pmxdll32e.DLL
 ├─ README.md                            # Chinese documentation
 ├─ diag/

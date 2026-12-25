@@ -1,0 +1,48 @@
+{
+  "id": "Kingbox-X99-Ultra-D3",
+  "name": "Kingbox-X99-Ultra-D3",
+  "fid": "X9UD3001",
+  "status": "community",
+  "sockets": 1,
+  "expectedMemory": "DDR3",
+  "expectedProductRegex": "X99",
+  "sharedFidSiblings": [],
+  "pcbCheckNote": "",
+  "flash": {
+    "programmerOnly": false,
+    "biosOnly": true,
+    "full": false,
+    "windowsFull": false
+  },
+  "variants": [
+    {
+      "name": "KBD3ZH_8M.bin",
+      "size": 8388608,
+      "role": "bios_8m_primary",
+      "sha256": "0239e2e9e274b6d11ce1a05c9a8c4d1488bdc3748ac45231f12487d055cb35a3",
+      "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/Kingbox-X99-Ultra-D3/KBD3ZH_8M.bin"
+    },
+    {
+      "name": "KBD3ZH_DEF_8M.bin",
+      "size": 8388608,
+      "role": "bios_8m_default",
+      "sha256": "bf605a53d1d95e37a190d1a83e767ef9bd85fb69f7985fb40ae92c038d9df9e8",
+      "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/Kingbox-X99-Ultra-D3/KBD3ZH_DEF_8M.bin"
+    }
+  ],
+  "dangerProductRegex": "",
+  "dangerVersionRegex": "",
+  "dangerBiosDate": "",
+  "tools": [
+    {
+      "folder": ".",
+      "pch": [],
+      "hashes": {
+        "fptw64.exe": "b7e942e903f5f6bba84c3e9294edc8cc097c1173ca249a41a4cca1ab9e15a697",
+        "idrvdll32e.DLL": "65a34921ede066338d9717ddfa134b54294bb81509d40061d2f4bc441fc392c5",
+        "pmxdll32e.DLL": "1882c65036142fee6b89042e2b7bf383aaa8e151b65942f5b74c03ab5cc4e5f9",
+        "fparts.txt": "27182b76b42a296d9f927c4c7361f55de43d9401911cc8b6c648a50b7033c99d"
+      }
+    }
+  ]
+}

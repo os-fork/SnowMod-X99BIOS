@@ -1,5 +1,9 @@
 # Koenao-Family X99 (`KLX99115`) — SnowMod-X99BIOS v5.5
 
+> `兼容性体检.bat` creates a local hardware report without running FPT. Review it and press C to copy. Share only the JSON, never logs or backups.
+
+> **Windows kit v6.5**　Run `一键刷写BIOS.bat`. Match the filename in `board.json` as menu numbers can change. `B` backs up, `R` restores a matching local backup, `I` shows details. Keep `backups/` and `logs/`. Use `A → B` for a full backup or `A → E` to flash only the BIOS region from a registered ROM.
+
 > ⚠️ **Untested on hardware** | Adapted from a user-provided 16 MB full dump `YBIOS.rom` (`$FID = KLX99115`, `12/03/2024`, SMBIOS `INTEL / X99`). Deduplicated against the entire repo with no match; shares the Koenao `KLX99` OEM lineage (`ZX-X99D3 V1.5` / `EV3 V2.0` / `D3M4`). **All 904+856 live runtime NVRAM variables were wiped**, rebuilding `FV[0]` from the clean factory `9221315B` template and erasing `FV[1]`.
 
 ## 1. Board & Stock Baseline
@@ -37,6 +41,6 @@
 ## 4. Flashing Instructions
 
 - **Anti-Cross-Flash Notice**: Verify `$FID = KLX99115` (`12/03/2024`, 8-series PCH `ME 9.1.37.1002`, `NCT5532D`). Do NOT cross-flash with `KLX99109 / KLX99117 / 99EV3408 / X99M4005 / JX9D3205`.
-- **Windows**: Run `FLASH_WINDOWS_KL115_BIOS_ONLY.bat` (recommended) or `FLASH_WINDOWS_KL115_FULL.bat` as Administrator.
-- **DOS**: Use `X_KL115.bat` or `X_KL115_NOBACKUP.bat`.
+> Full writes are disabled by default. Reserve full ROMs for programmer recovery after checking the board.
+- **DOS**: Use `X_DOS.bat` or `X_DOS_NOBACKUP.bat`.
 - **SPI Programmer**: Flash the full 16 MB `KL115ZH.ROM` (or `KL115ZH_DEF.ROM`) and clear CMOS afterwards.

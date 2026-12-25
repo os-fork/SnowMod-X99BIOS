@@ -1,5 +1,9 @@
 # JGINYUE X99M-G D4/ARGB V2.3 — SnowMod-X99BIOS v5.5
 
+> `兼容性体检.bat` creates a local hardware report without running FPT. Review it and press C to copy. Share only the JSON, never logs or backups.
+
+> **Windows kit v6.5**　Run `一键刷写BIOS.bat`. Match the filename in `board.json` as menu numbers can change. `B` backs up, `R` restores a matching local backup, `I` shows details. Keep `backups/` and `logs/`. Use `A → B` for a full backup or `A → E` to flash only the BIOS region from a registered ROM.
+
 > ✅ **Community-tested** | Bilibili user [三三三工鸟](https://www.bilibili.com/video/BV1mQCqz5ExC#reply323859640257) reported success on 12-21 20:03 (only low power readings); corrected the board to JGINYUE X99M-G D4/ARGB at 22:38 (official id/302). On 12-22 07:39, [你们觉得我应该叫啥](https://www.bilibili.com/video/BV1mQCqz5ExC#reply327751585952) reported "successfully booted after flashing yesterday" (previously reported not finding the overclock master switch); on 12-23 16:44, [三三三工鸟](https://www.bilibili.com/video/BV1mQCqz5ExC#reply324009467185) followed up: "All good now, power readings display normally". Please report stability, sensor, and ReBAR results in [GitHub Discussions](https://github.com/snow930/SnowMod-X99BIOS/discussions).
 
 ## 1. Board & Stock Image Info
@@ -31,5 +35,5 @@
 ## 4. Flashing Notes
 
 - Verify PCB silk-screen is **JGINYUE X99M-G D4/ARGB V2.3** (`$FID=X99MG007`). Do **not** cross-flash with `X99M GAMING D4/ARGB` (`X9MPA005`) or other revisions.
-- Run `FLASH_WINDOWS_MGV23_BIOS_ONLY.bat` (recommended) or `FLASH_WINDOWS_MGV23_FULL.bat` as Administrator. Legacy non-GOP GPUs should use `_DEF`.
+> Full writes are disabled by default. Reserve full ROMs for programmer recovery after checking the board.
 - For hardware programmers, write the full 16 MB `.ROM` image and clear CMOS after flashing.

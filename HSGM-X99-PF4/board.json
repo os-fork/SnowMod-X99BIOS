@@ -1,0 +1,73 @@
+{
+  "id": "HSGM-X99-PF4",
+  "name": "HSGM-X99-PF4",
+  "fid": "G3X99911",
+  "status": "untested",
+  "sockets": 1,
+  "expectedMemory": "DDR4",
+  "expectedProductRegex": "X99|PF4|HSGM",
+  "sharedFidSiblings": [
+    "HSGM-X99-PF7",
+    "HSGM-X99-YF3"
+  ],
+  "pcbCheckNote": "火神革命 (HSGM) X99-PF4（DDR4，$FID=G3X99911，2021-06-28，16MB SPI）；与同 FID 的 PF7/YF3 共组，请务必确认主板为火神革命 X99-PF4！",
+  "flash": {
+    "programmerOnly": false,
+    "biosOnly": true,
+    "full": false,
+    "windowsFull": false
+  },
+  "variants": [
+    {
+      "name": "PF4ZH_8M.bin",
+      "size": 8388608,
+      "role": "bios_8m_primary",
+      "sha256": "679fd61e5c5f60ff67c137896f09b0d8fac7cc2f996868416066b7ef3a17f60b",
+      "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/HSGM-X99-PF4/PF4ZH_8M.bin"
+    },
+    {
+      "name": "PF4ZH_DEF_8M.bin",
+      "size": 8388608,
+      "role": "bios_8m_default",
+      "sha256": "b3167fab8b7bd6cb5f1a3e22c7625afbb426127bc2a1e24e4e5697bdb5f0c82c",
+      "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/HSGM-X99-PF4/PF4ZH_DEF_8M.bin"
+    },
+    {
+      "name": "PF4ZH.ROM",
+      "size": 16777216,
+      "role": "full_rom",
+      "sha256": "0873bc874ecd1a022c5aa3e43b6c693a801e6ed0dbd0f80b166a9cf5542daa3d",
+      "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/HSGM-X99-PF4/PF4ZH.ROM",
+      "biosOffset": 8388608,
+      "biosSize": 8388608,
+      "biosName": "PF4ZH_8M.bin",
+      "prefixSha256": "62353a2a1e7970ac9f362a9a89d3b518dbe3709ea2b224dcbcaa979de685969e"
+    },
+    {
+      "name": "PF4ZH_DEF.ROM",
+      "size": 16777216,
+      "role": "full_rom_default",
+      "sha256": "2b9077950d9155510a92b511bea1a0c2daf8ef9d06275df16359f6f4bb2fb45f",
+      "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/HSGM-X99-PF4/PF4ZH_DEF.ROM",
+      "biosOffset": 8388608,
+      "biosSize": 8388608,
+      "biosName": "PF4ZH_DEF_8M.bin",
+      "prefixSha256": "62353a2a1e7970ac9f362a9a89d3b518dbe3709ea2b224dcbcaa979de685969e"
+    }
+  ],
+  "dangerProductRegex": "X99-TF|X99-F8|X99-T8|X99-S680",
+  "dangerVersionRegex": "G3X99916|HN368|FLX99",
+  "dangerBiosDate": "",
+  "tools": [
+    {
+      "folder": ".",
+      "pch": [],
+      "hashes": {
+        "fptw64.exe": "b7e942e903f5f6bba84c3e9294edc8cc097c1173ca249a41a4cca1ab9e15a697",
+        "idrvdll32e.DLL": "65a34921ede066338d9717ddfa134b54294bb81509d40061d2f4bc441fc392c5",
+        "pmxdll32e.DLL": "1882c65036142fee6b89042e2b7bf383aaa8e151b65942f5b74c03ab5cc4e5f9",
+        "fparts.txt": "27182b76b42a296d9f927c4c7361f55de43d9401911cc8b6c648a50b7033c99d"
+      }
+    }
+  ]
+}

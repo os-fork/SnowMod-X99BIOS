@@ -1,5 +1,9 @@
 # KOENAO ZX-X99D3 V1.5 (`KLX99117` 8MB-Only Modded BIOS)
 
+> `兼容性体检.bat` creates a local hardware report without running FPT. Review it and press C to copy. Share only the JSON, never logs or backups.
+
+> **Windows kit v6.5**　Run `一键刷写BIOS.bat`. Match the filename in `board.json` as menu numbers can change. `B` backs up, `R` restores a matching local backup, `I` shows details. Keep `backups/` and `logs/`.
+
 > **Supported Motherboard**: KOENAO `ZX-X99D3 V1.5` (`$FID = KLX99117`, Quad-channel DDR3, **8 MB Pure BIOS Region**)
 > **Verification Status**: ⚠️ Not yet hardware-tested (full firmware structure, checksums, font, `$SPF`/NVAR 4-store defaults, `UEFIExtract`, and `audit-ffs` static audits passed; real-hardware power-on feedback pending)
 > **Quick Entry**: [📦 Download One-Click Flash Kit (Koenao-ZX-X99D3-V1.5-flash-kit.zip)](https://github.com/snow930/SnowMod-X99BIOS/releases/download/Koenao-ZX-X99D3-V1.5/Koenao-ZX-X99D3-V1.5-flash-kit.zip) · [📄 Stock Base Backup](bak/afuwin.rom) ｜ [中文说明](README.md)
@@ -35,7 +39,7 @@ Deeply customized from the KOENAO `ZX-X99D3 V1.5` stock 8 MB pure BIOS Region im
 ## 🚀 Three-Step Flash & Quick Start
 
 ### Step 1: One-Click BIOS Flash
-- **Windows Recommended (8 MB BIOS Region Only)**: Extract to a short ASCII-only path (e.g., `C:\ZXD3V15\`), right-click **`FLASH_WINDOWS_ZXD3V15_BIOS_ONLY.bat`** → **Run as administrator**, select `1` or `2` when prompted, and confirm with `Y`; from a DOS boot drive, use `X_ZXD3V15_BIOS_ONLY.bat` (`-bios`).
+- **Windows Recommended (8 MB BIOS Region Only)**: Extract to a short ASCII-only path (e.g., `C:\ZXD3V15\`), right-click **`一键刷写BIOS.bat`** → **Run as administrator**, select `1` or `2` when prompted, and confirm with `Y`; from a DOS boot drive, use `X_DOS_BIOS_ONLY.bat` (`-bios`).
 
 ### Step 2: Clear CMOS & Beginner Undervolting Guide
 1. After flashing and rebooting, **power off and clear CMOS** (or enter BIOS, press **`F3`** to load optimized defaults + **`F4`** to save and reboot).
@@ -56,7 +60,7 @@ Deeply customized from the KOENAO `ZX-X99D3 V1.5` stock 8 MB pure BIOS Region im
 > **⚡ v5.5 VRM & Power Delivery Safety Warning (Mandatory Read)**: `v5.5` **sweet-spot builds** default to `PL1 Ovrd = Enabled`, `PL1 / PL2 = Auto` (**`1.2x / 1.4x`** factory fused TDP), `PL1 Time Window (Tau) = 56 s`, `Core -30 mV` / `CLR -20 mV` / `SA 0 mV`, and `C0/C1`; **`*_DEF` companion builds stay at stock conservative defaults** (`0 mV`, `1.0x / 1.2x TDP`, `Tau = 1 s`). **On X99 motherboards with weak VRM cooling, no direct airflow, or aging MOSFETs, lower `PL1 Tau` to `1 s` / disable `PL1 Ovrd` (or flash `_DEF`), and NEVER blindly raise wattage or disable SVID for prolonged stress tests!**
 
 ### Step 3: Optional Win10/11 Microcode Safe Bypass
-- Check **CPU-Z / HWiNFO** first to see if all-core turbo is already active: **if it is already active, do NOT run this toggle** (enabling the bypass can add ~`11–12 ns` RAM latency). Only if turbo fails to activate, right-click [`WIN10_11_MCUPDATE_TOGGLE.bat`](WIN10_11_MCUPDATE_TOGGLE.bat) → **Run as administrator**, press **`Y`**, and reboot (run again and press **`R`** anytime to restore losslessly; **NEVER delete `System32\mcupdate_GenuineIntel.dll` manually**, or Win10/11 will enter an automatic repair BSOD loop). E5 v4 or Linux / ESXi users can skip this step.
+- Check **CPU-Z / HWiNFO** first to see if all-core turbo is already active: **if it is already active, do NOT run this toggle** (enabling the bypass can add ~`11–12 ns` RAM latency). Only if turbo fails to activate, right-click [`微码开关工具.bat`](微码开关工具.bat) → **Run as administrator**, press **`Y`**, and reboot (run again and press **`R`** anytime to restore losslessly; **NEVER delete `System32\mcupdate_GenuineIntel.dll` manually**, or Win10/11 will enter an automatic repair BSOD loop). E5 v4 or Linux / ESXi users can skip this step.
 
 ---
 
@@ -88,9 +92,9 @@ Deeply customized from the KOENAO `ZX-X99D3 V1.5` stock 8 MB pure BIOS Region im
 Koenao-ZX-X99D3-V1.5/
 ├─ ZXD3V15ZH_8M.bin                      # Sweet-Spot 8MB BIOS-only region (Windows/DOS -bios flash)
 ├─ ZXD3V15ZH_DEF_8M.bin                  # Stock-defaults 8MB BIOS-only region (legacy GPU compatible)
-├─ FLASH_WINDOWS_ZXD3V15_BIOS_ONLY.bat   # Windows preferred: elevation + backup + 8MB verify + -bios flash + read-back verify
-├─ X_ZXD3V15_BIOS_ONLY.bat               # DOS: backup + fpt -f ZXD3V15ZH_8M.bin -bios
-├─ WIN10_11_MCUPDATE_TOGGLE.bat           # Win10/11 microcode bypass toggle
+├─ 一键刷写BIOS.bat     # SnowMod v6.5
+├─ X_DOS_BIOS_ONLY.bat               # DOS: backup + fpt -f ZXD3V15ZH_8M.bin -bios
+├─ 微码开关工具.bat           # Win10/11 microcode bypass toggle
 ├─ fpt.exe / fptw64.exe / fparts.txt / idrvdll32e.DLL / pmxdll32e.DLL
 ├─ README.md / README_EN.md
 └─ bak/

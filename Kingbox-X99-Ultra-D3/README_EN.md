@@ -1,5 +1,9 @@
 # KINGBOX X99Ultra-D3 (Modded BIOS)
 
+> `兼容性体检.bat` creates a local hardware report without running FPT. Review it and press C to copy. Share only the JSON, never logs or backups.
+
+> **Windows kit v6.5**　Run `一键刷写BIOS.bat`. Match the filename in `board.json` as menu numbers can change. `B` backs up, `R` restores a matching local backup, `I` shows details. Keep `backups/` and `logs/`.
+
 > **Supported Motherboard**: KINGBOX X99Ultra-D3 (including `KINGBOX X99Ultra-V2.0-D3`, `$FID = X9UD3001`, SMBIOS `KINGBOX / X99Ultra-D3`, 8 MB BIOS-only Region)
 > **Verification Status**: ✅ Community-tested (confirmed on real hardware by community users)
 >
@@ -23,7 +27,7 @@ Deeply customized from the KINGBOX X99Ultra-D3 stock 8 MB BIOS-only Region image
 > 2. **Choose `[1]` or `[2]` When Flashing?**: The script prompts you to select a variant:
 >    - **`[1]` Sweet-Spot Defaults Edition (`KBD3ZH_8M.bin`, recommended for modern GPUs)**: Disables CSM, enables Above 4G and native ReBAR by default, and applies turbo/C-State/ASPM tuning.
 >    - **`[2]` Stock-Defaults Edition (`KBD3ZH_DEF_8M.bin`, legacy GPU compatibility)**: Keeps all modded features and Chinese–English reference-and-annotation menus, while restoring default settings to stock (CSM enabled, Above 4G/ReBAR disabled)—**specifically prepared for legacy or non-GOP GPUs that black-screen when CSM is disabled**.
-> 3. **8 MB BIOS Region Images Only (Never Touches IFD/ME)**: Since this board's stock base is an 8 MB BIOS-only Region (excluding IFD/ME/GbE), this kit **provides only 8 MB images (`KBD3ZH_8M.bin` / `KBD3ZH_DEF_8M.bin`) and `-bios` flash scripts**. Extract to a short ASCII-only path, then right-click **`FLASH_WINDOWS_KBD3_BIOS_ONLY.bat`** → Run as administrator (automatically verifies `8388608` bytes, backs up the existing region, and performs read-back verification after flashing).
+> 3. **8 MB BIOS Region Images Only (Never Touches IFD/ME)**: Since this board's stock base is an 8 MB BIOS-only Region (excluding IFD/ME/GbE), this kit **provides only 8 MB images (`KBD3ZH_8M.bin` / `KBD3ZH_DEF_8M.bin`) and `-bios` flash scripts**. Extract to a short ASCII-only path, then right-click **`一键刷写BIOS.bat`** → Run as administrator (automatically verifies `8388608` bytes, backs up the existing region, and performs read-back verification after flashing).
 > 4. **Prevent Garbled Chinese BIOS Text**: When using the `_DEF` Stock-Defaults edition or with CSM enabled, **never enable `Above 4G Decoding` while `Video = Legacy`** (this causes Legacy VBE initialization to fail and fall back to 80×25 plain text mode, resulting in full-screen garbled characters). For modern UEFI GOP GPUs, flash the Sweet-Spot edition and clear CMOS, or change BIOS settings strictly in this order: **set `CSM → Video` to `UEFI` → save & reboot → disable `CSM` → enable `Above 4G` / `ReBAR`**. Legacy/non-GOP GPUs should keep Above 4G disabled under `_DEF`. If garbled text already occurred, power off and clear CMOS to recover.
 
 ## 🚀 Three-Step Flash & Quick Start
@@ -31,8 +35,8 @@ Deeply customized from the KINGBOX X99Ultra-D3 stock 8 MB BIOS-only Region image
 ### Step 1: One-Click BIOS Flash
 
 1. Extract the kit to a **short ASCII-only path** (e.g., `C:\KBD3\`, avoiding non-ASCII paths that cause FPT errors).
-2. Right-click **`FLASH_WINDOWS_KBD3_BIOS_ONLY.bat`** → **Run as administrator**.
-3. Choose **`1`** (Sweet-Spot edition, recommended for modern GPUs) or **`2`** (Stock-Defaults edition, prevents black screen on legacy GPUs) according to your graphics card, verify the motherboard model and enter **`Y`**; the script first backs up the current 8 MB BIOS region to `BACKUP_BIOS_PRE_KBD3.BIN` and checks byte size, then begins flashing (press **`Y`** when FPT prompts to continue) and automatically verifies read-back. (`X_KBD3_BIOS_ONLY.bat` is available for DOS boot drives.)
+2. Run `一键刷写BIOS.bat` as administrator. Check the board, PCB revision and boot mode.
+3. Select by filename, confirm the exact board ID and enter `Y`. The tool backs up to `backups/` and verifies readback.
 4. Reboot as prompted once verification passes.
 
 ### Step 2: Clear CMOS & Beginner Undervolting Guide
@@ -58,7 +62,7 @@ Deeply customized from the KINGBOX X99Ultra-D3 stock 8 MB BIOS-only Region image
 
 ### Step 3: Optional Win10/11 Microcode Safe Bypass
 
-1. Check **CPU-Z / HWiNFO** first to see if all-core turbo is already active: **if it is already active, do NOT run this toggle** (enabling the bypass can add ~`11–12 ns` RAM latency). Only if turbo fails to activate, right-click [`WIN10_11_MCUPDATE_TOGGLE.bat`](WIN10_11_MCUPDATE_TOGGLE.bat) → **Run as administrator**, press **`Y`**, and reboot (run again and press **`R`** anytime to restore losslessly; **NEVER delete `System32\mcupdate_GenuineIntel.dll` manually**, or Win10/11 will enter an automatic repair BSOD loop). E5 v4 or Linux / ESXi users can skip this step.
+1. Check **CPU-Z / HWiNFO** first to see if all-core turbo is already active: **if it is already active, do NOT run this toggle** (enabling the bypass can add ~`11–12 ns` RAM latency). Only if turbo fails to activate, right-click [`微码开关工具.bat`](微码开关工具.bat) → **Run as administrator**, press **`Y`**, and reboot (run again and press **`R`** anytime to restore losslessly; **NEVER delete `System32\mcupdate_GenuineIntel.dll` manually**, or Win10/11 will enter an automatic repair BSOD loop). E5 v4 or Linux / ESXi users can skip this step.
 2. This build uses the stock native `PciBus` ReBAR engine—**no need to run `ReBarState.exe`**.
 3. **Reboot**, then open HWiNFO / CPU-Z / GPU-Z to verify all-core turbo, 3-rail undervolting, and ReBAR status.
 
@@ -72,10 +76,10 @@ Deeply customized from the KINGBOX X99Ultra-D3 stock 8 MB BIOS-only Region image
 
 **Q: How do I roll back to my pre-flash backup or the stock base image?**
 1. **Method 1 (Restore pre-flash backup)**: In an ASCII-only directory, run in an Administrator terminal:
-   `fptw64.exe -f BACKUP_BIOS_PRE_KBD3.BIN -bios`
+Use R in 一键刷写BIOS.bat to restore a verified local BIOS backup.
 2. **Method 2 (Flash back stock 8 MB base image)**: Use [`bak/X9UD3001_8M.rom`](bak/X9UD3001_8M.rom) (copy it to the current directory or specify its path), **making sure to include `-bios`**:
    `fptw64.exe -f X9UD3001_8M.rom -bios`
-3. **Restore stock Win10/11 microcode**: Run **`WIN10_11_MCUPDATE_TOGGLE.bat`** and press **`R`** for a one-click lossless restore.
+3. **Restore stock Win10/11 microcode**: Run **`微码开关工具.bat`** and press **`R`** for a one-click lossless restore.
 
 ## 🔧 Technical Details, File Manifest & Checksums (Advanced Reference)
 
@@ -111,9 +115,9 @@ Deeply customized from the KINGBOX **X99Ultra-D3** stock 8 MB BIOS-only Region i
 Kingbox-X99-Ultra-D3/
 ├─ KBD3ZH_8M.bin                        # Modded 8MB BIOS-only region (Windows/DOS -bios flash)
 ├─ KBD3ZH_DEF_8M.bin                    # Stock-defaults 8MB BIOS region (keeps stock defaults, legacy GPU compatible)
-├─ FLASH_WINDOWS_KBD3_BIOS_ONLY.bat     # Windows preferred: elevation + backup + 8MB verify + -bios flash + read-back verify
-├─ X_KBD3_BIOS_ONLY.bat                 # DOS: backup + fpt -f KBD3ZH_8M.bin -bios
-├─ WIN10_11_MCUPDATE_TOGGLE.bat            # Windows 10/11 Microsoft-signed microcode bypass script
+├─ 一键刷写BIOS.bat     # SnowMod v6.5
+├─ X_DOS_BIOS_ONLY.bat                 # DOS: backup + fpt -f KBD3ZH_8M.bin -bios
+├─ 微码开关工具.bat            # Windows 10/11 Microsoft-signed microcode bypass script
 ├─ fpt.exe / fptw64.exe / fparts.txt / idrvdll32e.DLL / pmxdll32e.DLL
 ├─ README.md                            # Chinese documentation
 └─ bak/

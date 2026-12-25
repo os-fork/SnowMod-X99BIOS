@@ -1,5 +1,9 @@
 # 火神革命 X99-YF3（定制版 BIOS）
 
+> `兼容性体检.bat` 只读检测硬件，不运行 FPT。检查内容后按 C 复制。反馈时仅分享兼容性 JSON，切勿公开原始日志或备份。
+
+> **Windows 套件 v6.5**　运行 `一键刷写BIOS.bat`，以 `board.json` 和实际文件名为准，菜单编号随文件变化。`B` 仅备份，`R` 恢复本机备份，`I` 查看信息。请保存 `backups/` 和 `logs/`。`A → B` 单独备份整片，`A → E` 从已登记 ROM 提取并仅写 BIOS 区。
+
 > **适用主板**：火神革命（HSGM）**X99-YF3**（单路 LGA2011-3，16MB SPI 芯片，`$FID = G3X99911`，`2021-06-28`）｜**验证状态**：✅ 社区已实测（感谢 QQ 群友 **小手不要抖** 实机验证：`E5-2696 v3` 12 核 24 线程全核 `3.7 GHz` 稳定鸡血、`1N` 命令时序生效，并实测发现开启 Windows 微码旁路会导致内存延迟由约 `71 ns` 升至 `83 ns`）  
 > **快速入口**：[📥 下载一键刷写套件](https://github.com/snow930/SnowMod-X99BIOS/releases/download/HSGM-X99-YF3/HSGM-X99-YF3-flash-kit.zip) ｜ [English](README_EN.md)
 
@@ -24,7 +28,7 @@
 > 2. **刷写前先选对版本（脚本会让你二选一）**：
 >    * 选 **`[1]` 甜点默认版**（`YF3ZH_8M.bin`）：显卡支持纯 UEFI/GOP 且系统为 GPT 分区，选这个**开箱即开原生 ReBAR**。
 >    * 选 **`[2]` 原版默认版**（`YF3ZH_DEF_8M.bin`）：**老显卡、矿卡、无 GOP 显卡，或不确定自己显卡/系统支不支持纯 UEFI**，强烈选这个！全部魔改功能都在，只是默认保留原厂 CSM 开启，**保证先安全亮机不黑屏**，进 BIOS 后再按需调整。
-> 3. **优先只刷 8MB BIOS 区**：使用 `FLASH_WINDOWS_YF3_BIOS_ONLY.bat` 最安全，不动原机 ME 和网卡 MAC，且刷前会自动备份 `BACKUP_BIOS_PRE_YF3.BIN`。若已卡代码/黑屏无法进系统，请使用编程器整片写入 16MB 完整 `.ROM`（现代显卡用 `YF3ZH.ROM`，老无 GOP 卡用 `YF3ZH_DEF.ROM`）并断电清 CMOS，切勿将 `_8M.bin` 夹写进 16MB 芯片。
+> 3. **优先只刷 8MB BIOS 区**：使用 `一键刷写BIOS.bat` 最安全，不动原机 ME 和网卡 MAC，且刷前会自动备份 `backups/<run>-bios.bin`。若已卡代码/黑屏无法进系统，请使用编程器整片写入 16MB 完整 `.ROM`（现代显卡用 `YF3ZH.ROM`，老无 GOP 卡用 `YF3ZH_DEF.ROM`）并断电清 CMOS，切勿将 `_8M.bin` 夹写进 16MB 芯片。
 > 4. **避免中文 BIOS 乱码**：使用 `_DEF` 原版默认版或开启 CSM 时，**切勿在 `视频 (Video) = 传统模式 (Legacy)` 状态下直接开启 `大于 4G 地址解码`（Above 4G Decoding）**（会导致传统 VBE 初始化失败、回退 80×25 纯文本模式而满屏乱码）。现代 UEFI 显卡如需开启 4G/ReBAR，请直接刷甜点版并断电清 CMOS，或在 BIOS 内按顺序操作：**先将 `CSM → 视频` 改为 `UEFI` 保存重启 → 再禁用 `CSM` → 最后开启 `Above 4G` / `ReBAR`**；无 GOP 老卡/矿卡保持 `_DEF` 默认关闭 4G 即可。若已出现乱码，断电清 CMOS 即可恢复。
 
 ---
@@ -33,9 +37,9 @@
 
 ### 第 1 步：一键刷入（Windows）
 1. 下载并解压刷写套件到**纯英文短路径**（例如 `D:\YF3\`，不要放桌面或带中文的文件夹）。
-2. 右键 [`FLASH_WINDOWS_YF3_BIOS_ONLY.bat`](FLASH_WINDOWS_YF3_BIOS_ONLY.bat) → **以管理员身份运行**。
-3. 按提示输入 **`1`**（甜点版）或 **`2`**（原版默认/老卡兼容版），遇到 FPT 确认提示按 **`Y`**。
-   > 脚本会自动备份当前 BIOS 并进行回读比对校验。如需 16MB 整片刷写可用 `FLASH_WINDOWS_YF3_FULL.bat`，DOS 下可用 `X_YF3.bat`。
+2. 以管理员身份运行 `一键刷写BIOS.bat`，核对型号、PCB 版本和引导模式。
+3. 按文件名选择固件，核对完整型号后输入 `Y`。脚本先备份到 `backups/`，写入后回读校验。
+> Windows 默认关闭整片写入。完整 ROM 仅供核对板型后使用编程器恢复。
 
 ### 第 2 步：清 CMOS & 按需调降压
 1. 刷完重启，进 BIOS 按 **`F3`** 加载优化默认值并按 **`F4`** 保存重启（或关机断电清 CMOS），确保原生 ReBAR 与新默认项生效。
@@ -58,7 +62,7 @@
 > **⚡ v5.5 供电与散热安全警告（必读）**：`v5.5` **甜点版**默认已开启 `PL1 Ovrd = 启用`、`PL1 / PL2 = Auto`（按 CPU 出厂熔丝 TDP **`1.2x / 1.4x`** 运行）、`长期功耗时间窗口 (PL1 Tau) = 56s`、`Core -30 mV` / `CLR -20 mV` / `SA 0 mV` 与 `C0/C1`；**`_DEF` 伴随版保持原厂保守默认**（`0 mV`、`1.0x / 1.2x TDP`、`Tau = 1s`）。**供电散热较弱、无风道直吹或 MOS 管已老化的 X99 主板，建议将 `PL1 Tau` 调回 `1s` / 关闭 `PL1 Ovrd`（或改刷 `_DEF` 版），严禁盲目拉高瓦数或关闭 SVID 通信长时间烤机，以免烧毁供电！**
 
 ### 第 3 步：按需开启 按需开启 Win10/11 微码开关（仅 E5 v3 鸡血需要）
-1. 先用 **CPU-Z / HWiNFO** 检查全核睿频（鸡血）是否已生效：**已生效则无需运行**（实测开启微码旁路可能导致内存延迟增加约 `11–12 ns`）；仅当鸡血未生效时，再右键以管理员身份运行 [`WIN10_11_MCUPDATE_TOGGLE.bat`](WIN10_11_MCUPDATE_TOGGLE.bat) 按 **`Y`** 启用微软签名微码旁路并重启（随时可再次运行按 **`R`** 无损还原；**切勿手动直接删除 `System32\mcupdate_GenuineIntel.dll`**，否则 Win10/11 会进开机修复蓝屏循环）。若使用 E5 v4 或 Linux / ESXi 宿主机可跳过本步。
+1. 先用 **CPU-Z / HWiNFO** 检查全核睿频（鸡血）是否已生效：**已生效则无需运行**（实测开启微码旁路可能导致内存延迟增加约 `11–12 ns`）；仅当鸡血未生效时，再右键以管理员身份运行 [`微码开关工具.bat`](微码开关工具.bat) 按 **`Y`** 启用微软签名微码旁路并重启（随时可再次运行按 **`R`** 无损还原；**切勿手动直接删除 `System32\mcupdate_GenuineIntel.dll`**，否则 Win10/11 会进开机修复蓝屏循环）。若使用 E5 v4 或 Linux / ESXi 宿主机可跳过本步。
    > **切勿手动直接删除** `System32\mcupdate_GenuineIntel.dll`，Win10/11 会触发蓝屏修复循环！
 2. **重启电脑**，打开 **GPU-Z / CPU-Z / HWiNFO** 即可确认全核睿频、三路负压与 Resizable BAR 已生效（**全程无需运行 `ReBarState.exe`**）。
 
@@ -73,9 +77,9 @@
 * **Q：GPU-Z 显示 Resizable BAR 是 Disabled 怎么办？**
   * 点开 GPU-Z 的 `Resizable BAR` 按钮查看哪一项为 `No`。常见原因：① 显卡本身不支持（如 RTX 20 系及更老 N 卡、矿卡）；② 手动开启了 CSM；③ 系统为 MBR 而非 GPT 纯 UEFI 引导。
 * **Q：怎么回退到刷机前或官方原厂 BIOS？**
-  * **方式 1（最推荐，退回你刷机前的状态）**：以管理员身份打开命令行进入刷写目录，运行 `fptw64.exe -f BACKUP_BIOS_PRE_YF3.BIN -bios`（脚本刷写前自动生成的 8MB 备份）。
+使用 一键刷写BIOS.bat 的 R 恢复已校验的本机 BIOS 备份。
   * **方式 2（退回原厂底包）**：下载仓库留存的原厂底包 [`X99YF3.bin`](bak/X99YF3.bin) 放到刷写目录，以管理员身份运行 `fptw64.exe -f X99YF3.bin` 整片刷回即可。
-  * **还原 Win10/11 官方微码**：再次运行 `WIN10_11_MCUPDATE_TOGGLE.bat` 按 **`R`** 即可无损恢复。
+  * **还原 Win10/11 官方微码**：再次运行 `微码开关工具.bat` 按 **`R`** 即可无损恢复。
 
 ---
 
@@ -119,10 +123,10 @@ HSGM-X99-YF3/
 ├─ YF3ZH_DEF_8M.bin                  # 原版默认版 8MB BIOS 区（保持原厂默认，老显卡兼容）
 ├─ YF3ZH.ROM                         # 16MB 完整镜像（原厂 IFD/ME + 魔改 BIOS 区）
 ├─ YF3ZH_DEF.ROM                     # 原版默认版 16MB 完整镜像（保持原厂默认，老显卡兼容）
-├─ FLASH_WINDOWS_YF3_BIOS_ONLY.bat   # Windows 首选：提权 + 备份 + 仅刷 8MB BIOS 区 + 回读校验
-├─ FLASH_WINDOWS_YF3_FULL.bat        # Windows 备用：提权 + 备份 + 16MB 整片刷写
-├─ X_YF3.bat / X_YF3_NOBACKUP.bat    # DOS：16MB 整片刷写脚本
-├─ WIN10_11_MCUPDATE_TOGGLE.bat         # Windows 10/11 微软签名微码旁路脚本
+├─ 一键刷写BIOS.bat     # SnowMod v6.5
+├─ board.json     # 主板策略、镜像与 SHA256
+├─ X_DOS.bat / X_DOS_NOBACKUP.bat    # DOS：16MB 整片刷写脚本
+├─ 微码开关工具.bat         # Windows 10/11 微软签名微码旁路脚本
 ├─ fpt.exe / fptw64.exe / fparts.txt / idrvdll32e.DLL / pmxdll32e.DLL
 ├─ README.md                         # 中文说明文档
 ├─ README_EN.md                      # 英文说明文档

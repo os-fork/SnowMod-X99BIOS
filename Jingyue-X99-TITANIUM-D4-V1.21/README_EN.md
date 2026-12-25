@@ -1,5 +1,9 @@
 # JGINYUE X99 TITANIUM D4 ATX V1.21 (Custom BIOS)
 
+> `兼容性体检.bat` creates a local hardware report without running FPT. Review it and press C to copy. Share only the JSON, never logs or backups.
+
+> **Windows kit v6.5**　Run `一键刷写BIOS.bat`. Match the filename in `board.json` as menu numbers can change. `B` backs up, `R` restores a matching local backup, `I` shows details. Keep `backups/` and `logs/`. Use `A → B` for a full backup or `A → E` to flash only the BIOS region from a registered ROM.
+
 > **Supported Motherboard**: JGINYUE X99 TITANIUM D4 ATX V1.21 / V1.01 (Single-Socket LGA2011-3 DDR4, 8-series desktop ME, `$FID = X99H8816`, `2023-12-06` stock base, 16 MB SPI Flash) ｜ **Verification Status**: ✅ Community-tested (GitHub user [Zhyupe2468](https://github.com/snow930/SnowMod-X99BIOS/discussions/61) check-in: V1.01 cross-flashed cleanly with identical `$FID` & ME checksum; `E5 2690 v3` + DDR4 12G (8+4) + GT 720/P106-100, Sweet-Spot Default booted, dynamic all-core 3.5 GHz, IA `-60 mV` / CLR `-50 mV` / SA `-30 mV` stable; `Above 4G` enabled, keep CR 2T for mixed RAM; QQ group member **亚** check-in (2026-12-24): `E5-2696 v4` + 32 GB DDR4 (4×8 GB / 2400 MHz) + `AMD Radeon RX 580 2048SP` (GPT), `SnowMod-TID4-v5.1` flashed successfully and boots cleanly)
 > **Quick Entry**: [📥 Download One-Click Flash Kit](https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-TITANIUM-D4-V1.21/X99-TITANIUM-D4-V1.21-flash-kit.zip) ｜ [中文说明](README.md)
 
@@ -21,16 +25,16 @@ Deeply customized from the official JGINYUE **X99 TITANIUM D4 ATX V1.21** stock 
 > [!CAUTION]
 > 1. **Check Board Model — NEVER Cross-Flash Shared-FID Boards**: `$FID = X99H8816` is shared across several JGINYUE 8/9-series desktop-PCH boards. Strictly for **JGINYUE X99 TITANIUM D4 ATX V1.21 / V1.01 (DDR4, `12/06/2023` native ReBAR stock base, 16 MB SPI Flash; V1.01 community-confirmed compatible with identical `$FID` & ME checksum)**. **NEVER flash onto DDR3 `X99M-H D3` or `X99-TI D3/D4 PLUS` (`J99TI302`)**. Now **✅ Community-tested** — still verify board model and back up first.
 > 2. **Choose `[1]` or `[2]`**: Modern UEFI GOP + GPT → **`[1]` Sweet-Spot (`TID4ZH_8M.bin`)**; legacy/non-GOP GPUs or MBR → **`[2]` Stock-Defaults (`TID4ZH_DEF_8M.bin`)**.
-> 3. **Flash 8 MB BIOS Region First**: Run **`FLASH_WINDOWS_TID4_BIOS_ONLY.bat`** as Administrator (leaves stock IFD/ME untouched). For SPI programmer clips, always write the full 16 MB `.ROM`.
+> 3. **Flash 8 MB BIOS Region First**: Run **`一键刷写BIOS.bat`** as Administrator (leaves stock IFD/ME untouched). For SPI programmer clips, always write the full 16 MB `.ROM`.
 > 4. **Prevent Garbled Chinese BIOS Text**: On `_DEF` or with CSM enabled, **never enable `Above 4G Decoding` while `Video = Legacy`**. Switch `CSM → Video` to `UEFI`, save & reboot, disable `CSM`, then enable `Above 4G` / `ReBAR`.
 
 ---
 
 ## 🚀 3-Step Flash & Quick Start
 
-1. Extract to a **short ASCII path** (`D:\TID4\`), run **`FLASH_WINDOWS_TID4_BIOS_ONLY.bat`** as Administrator, choose **`1`** (or **`2`**), confirm with **`Y`**. (Full 16 MB: `FLASH_WINDOWS_TID4_FULL.bat`; DOS: `X_TID4.bat`.)
+> Full writes are disabled by default. Reserve full ROMs for programmer recovery after checking the board.
 2. Clear CMOS (or `F3` → `F4` in BIOS) and tune **`Intel 平台设置 → 超频设置`** (`偏移符号` MUST be `[-]`).
-3. Check **CPU-Z / HWiNFO** first to see if all-core turbo is already active: **if it is already active, do NOT run this toggle** (enabling the bypass can add ~`11–12 ns` RAM latency). Only if turbo fails to activate, right-click [`WIN10_11_MCUPDATE_TOGGLE.bat`](WIN10_11_MCUPDATE_TOGGLE.bat) → **Run as administrator**, press **`Y`**, and reboot (run again and press **`R`** anytime to restore losslessly; **NEVER delete `System32\mcupdate_GenuineIntel.dll` manually**, or Win10/11 will enter an automatic repair BSOD loop). E5 v4 or Linux / ESXi users can skip this step.
+3. Select by filename, confirm the exact board ID and enter `Y`. The tool backs up to `backups/` and verifies readback.
 
 ---
 

@@ -1,5 +1,9 @@
 # 精粤 JGINYUE X99-8D3/2.5G 双路（定制版 BIOS）
 
+> `兼容性体检.bat` 只读检测硬件，不运行 FPT。检查内容后按 C 复制。反馈时仅分享兼容性 JSON，切勿公开原始日志或备份。
+
+> **Windows 套件 v6.5**　运行 `一键刷写BIOS.bat`，以 `board.json` 和实际文件名为准，菜单编号随文件变化。`B` 仅备份，`R` 恢复本机备份，`I` 查看信息。请保存 `backups/` 和 `logs/`。`A → B` 单独备份整片，`A → E` 从已登记 ROM 提取并仅写 BIOS 区。
+
 > **适用主板**：精粤 X99-8D3/2.5G 双路主板（`$FID = J9984301`，2024-09-20，双路 Dual-Socket LGA2011-3 DDR3，16 MB SPI Flash）
 >
 > **验证状态**：`✅ 社区已实测`（B 站玩家 [拖延派再快点](https://www.bilibili.com/video/BV1bi1RzKEr2#reply323058766369) 反馈精粤 8D3 已刷入；3060m 无法开启 ReBAR，580 正常（原版亦可））
@@ -18,7 +22,7 @@
 - **专为玩家重构的中英对照与批注菜单**：左栏精简专业中文，右栏首行置顶 `[Original English Name]` 英文原名对照，关键项补充 `[本固件]` 实效批注；嵌入 `SimSun 16px` 点阵字库，保留精粤双路专有风扇、双 2.5G 网卡与电源唤醒控制，所有提示文字 0 缺字显示。
 - **原生 Resizable BAR 开箱即用（免工具）**：主板原厂 `PciBus` 已原生支持 Resizable BAR，本版默认启用 `Above 4G` 与 `Re-Size BAR Support` 并关闭 `CSM`，清 CMOS 后自动生效，**不需要再运行 `ReBarState.exe`**。
 - **解锁隐藏菜单 + 降压防冻屏调优**：解锁被原厂隐藏的超频设置、内存页面策略/训练和 XE 倍频限制；默认设为封装 `C2` 状态并关闭 `C3/C6`，降低大幅降压后轻载待机掉压重启或冻屏的概率。
-- **保留原厂底层 + Win10/11 防蓝屏脚本**：前 8 MB（IFD/ME）与官方原片逐字节一致，完整保留板载双 2.5G 网卡、声卡与智能温控；随附 `WIN10_11_MCUPDATE_TOGGLE.bat` 一键安全旁路系统热加载微码。
+- **保留原厂底层 + Win10/11 防蓝屏脚本**：前 8 MB（IFD/ME）与官方原片逐字节一致，完整保留板载双 2.5G 网卡、声卡与智能温控；随附 `微码开关工具.bat` 一键安全旁路系统热加载微码。
 
 ---
 
@@ -27,7 +31,7 @@
 > [!CAUTION]
 > 1. **本版本当前为 `⚠️ 暂未实机测试`**：请务必先核对主板确认为 **精粤 X99-8D3/2.5G 双路主板**（16 MB SPI Flash），切勿跨型号混刷；建议提前留存原厂备份或准备编程器以防万一。
 > 2. **刷写脚本交互选择 `[1]` 甜点默认版 vs `[2]` 原版默认版（`_DEF`）**：运行刷写脚本时会提示选择版本——**现代支持 UEFI 的显卡请选 `[1]`（甜点默认版）**，默认关闭 CSM 并开启 Above 4G/ReBAR 与稳定性调优；如果您使用的是**关闭 CSM 后无法显示的老显卡 / 无 GOP 亮机卡**，请选择 **`[2]`（原版默认版 `8D3ZH_DEF_8M.bin` / `8D3ZH_DEF.ROM`）**，它会完整保留全部魔改功能与菜单解锁，但保留原厂默认开关（默认开启 CSM、关闭 Above 4G/ReBAR）。
-> 3. **优先使用 8 MB 纯 BIOS 区刷写脚本（[`FLASH_WINDOWS_8D3_BIOS_ONLY.bat`](FLASH_WINDOWS_8D3_BIOS_ONLY.bat)）**：仅刷写后 8 MB BIOS 区，不动主板原厂前 8 MB IFD/ME 区域，风险最低且会自动备份当前固件；请将整个套件解压到**纯英文短路径**（如 `D:\8D3\`）再运行，刷写期间切勿断电。
+> 3. **优先使用 8 MB 纯 BIOS 区刷写脚本（[`一键刷写BIOS.bat`](一键刷写BIOS.bat)）**：仅刷写后 8 MB BIOS 区，不动主板原厂前 8 MB IFD/ME 区域，风险最低且会自动备份当前固件；请将整个套件解压到**纯英文短路径**（如 `D:\8D3\`）再运行，刷写期间切勿断电。
 > 4. **避免中文 BIOS 乱码**：使用 `_DEF` 原版默认版或开启 CSM 时，**切勿在 `视频 (Video) = 传统模式 (Legacy)` 状态下直接开启 `大于 4G 地址解码`（Above 4G Decoding）**（会导致传统 VBE 初始化失败、回退 80×25 纯文本模式而满屏乱码）。现代 UEFI 显卡如需开启 4G/ReBAR，请直接刷甜点版并断电清 CMOS，或在 BIOS 内按顺序操作：**先将 `CSM → 视频` 改为 `UEFI` 保存重启 → 再禁用 `CSM` → 最后开启 `Above 4G` / `ReBAR`**；无 GOP 老卡/矿卡保持 `_DEF` 默认关闭 4G 即可。若已出现乱码，断电清 CMOS 即可恢复。
 
 ---
@@ -35,9 +39,9 @@
 ## 🚀 三步刷写与上手
 
 ### 第一步：刷入固件
-- **Windows 首选（仅刷 8 MB BIOS 区）**：将目录放到纯英文短路径（如 `D:\8D3\`），右键 [`FLASH_WINDOWS_8D3_BIOS_ONLY.bat`](FLASH_WINDOWS_8D3_BIOS_ONLY.bat) → **以管理员身份运行**。按提示选 `[1]` 甜点默认版（或老显卡选 `[2]` 原版默认版），脚本会自动备份当前 BIOS 到 `BACKUP_BIOS_PRE_8D3.BIN` 并写入 `8D3ZH_8M.bin`，当 FPT 询问是否继续时按 `Y`。
-- **Windows 整片刷写（16 MB 备用）**：仅在明确需要整片覆写且 ME/IFD 未锁定时，运行 [`FLASH_WINDOWS_8D3_FULL.bat`](FLASH_WINDOWS_8D3_FULL.bat) 刷入 `8D3ZH.ROM`。
-- **DOS 方式**：将文件复制到 FreeDOS 启动 U 盘，引导进入 DOS 后运行 [`X_8D3.bat`](X_8D3.bat) 并按 `Y`。
+- **Windows 首选（仅刷 8 MB BIOS 区）**：将目录放到纯英文短路径（如 `D:\8D3\`），右键 [`一键刷写BIOS.bat`](一键刷写BIOS.bat) → **以管理员身份运行**。按提示选 `[1]` 甜点默认版（或老显卡选 `[2]` 原版默认版），脚本会自动备份当前 BIOS 到 `backups/<run>-bios.bin` 并写入 `8D3ZH_8M.bin`，当 FPT 询问是否继续时按 `Y`。
+> Windows 默认关闭整片写入。完整 ROM 仅供核对板型后使用编程器恢复。
+- **DOS 方式**：将文件复制到 FreeDOS 启动 U 盘，引导进入 DOS 后运行 [`X_DOS.bat`](X_DOS.bat) 并按 `Y`。
 
 ### 第二步：清 CMOS 并按需调节降压与倍频
 1. 刷写完成后关机断电清 CMOS（抠电池或短接跳线），或开机进 BIOS 按 **`F3`** 加载优化默认值并按 **`F4`** 保存重启。
@@ -62,7 +66,7 @@
 > **⚡ v5.5 供电与散热安全警告（必读）**：`v5.5` **甜点版**默认已开启 `PL1 Ovrd = 启用`、`PL1 / PL2 = Auto`（按 CPU 出厂熔丝 TDP **`1.2x / 1.4x`** 运行）、`长期功耗时间窗口 (PL1 Tau) = 56s`、`Core -30 mV` / `CLR -20 mV` / `SA 0 mV` 与 `C0/C1`；**`_DEF` 伴随版保持原厂保守默认**（`0 mV`、`1.0x / 1.2x TDP`、`Tau = 1s`）。**供电散热较弱、无风道直吹或 MOS 管已老化的 X99 主板，建议将 `PL1 Tau` 调回 `1s` / 关闭 `PL1 Ovrd`（或改刷 `_DEF` 版），严禁盲目拉高瓦数或关闭 SVID 通信长时间烤机，以免烧毁供电！**
 
 ### 第三步：按需开启 Windows 10/11 微码安全旁路与核验
-- 先用 **CPU-Z / HWiNFO** 检查全核睿频（鸡血）是否已生效：**已生效则无需运行**（实测开启微码旁路可能导致内存延迟增加约 `11–12 ns`）；仅当鸡血未生效时，再右键以管理员身份运行 [`WIN10_11_MCUPDATE_TOGGLE.bat`](WIN10_11_MCUPDATE_TOGGLE.bat) 按 **`Y`** 启用微软签名微码旁路并重启（随时可再次运行按 **`R`** 无损还原；**切勿手动直接删除 `System32\mcupdate_GenuineIntel.dll`**，否则 Win10/11 会进开机修复蓝屏循环）。若使用 E5 v4 或 Linux / ESXi 宿主机可跳过本步。
+- 先用 **CPU-Z / HWiNFO** 检查全核睿频（鸡血）是否已生效：**已生效则无需运行**（实测开启微码旁路可能导致内存延迟增加约 `11–12 ns`）；仅当鸡血未生效时，再右键以管理员身份运行 [`微码开关工具.bat`](微码开关工具.bat) 按 **`Y`** 启用微软签名微码旁路并重启（随时可再次运行按 **`R`** 无损还原；**切勿手动直接删除 `System32\mcupdate_GenuineIntel.dll`**，否则 Win10/11 会进开机修复蓝屏循环）。若使用 E5 v4 或 Linux / ESXi 宿主机可跳过本步。
 - **ReBAR 说明**：本版使用原生 `PciBus` Resizable BAR，**无需再运行 `ReBarState.exe`**，进系统用 GPU-Z 查看 `Resizable BAR` 显示 `Enabled` 即可。
 
 ---
@@ -81,9 +85,9 @@
   - 可直接在 BIOS 中将 `OverClocking Feature` 设为 `Disabled`，`J8d3MpAll` 与 `A134C001` 会立即跳过写入；进阶用户也可读取 EFI 变量 `J8d3Dig` / `J8d3Log`（GUID `{425CA10D-E3B7-0A4F-9C3D-5E7A1B2C4D6E}`）查看启动期两路 MSR 执行状态。
 
 - **Q：怎么回退到刷机前或官方原厂底包？**
-  - **退回刷机前备份**：在管理员命令行中执行 `fptw64.exe -f BACKUP_BIOS_PRE_8D3.BIN -bios` 即可刷回刷写前自动保存的 8 MB BIOS 区。
+使用 一键刷写BIOS.bat 的 R 恢复已校验的本机 BIOS 备份。
   - **退回官方原厂底包**：将 [`bak/J9984301.bin`](bak/J9984301.bin) 复制到当前目录后执行 `fptw64.exe -f J9984301.bin`（或使用 `-bios` 刷写截取的后 8 MB），或在 DOS 下执行 `fpt.exe -f bak\J9984301.bin` 全片恢复；若已无法点亮，可使用 CH341A 等编程器烧录 16 MB [`bak/J9984301.bin`](bak/J9984301.bin)。
-  - **恢复 Win10/11 原版微码**：再次以管理员身份运行 [`WIN10_11_MCUPDATE_TOGGLE.bat`](WIN10_11_MCUPDATE_TOGGLE.bat) 并按 `R` 即可无损还原。
+  - **恢复 Win10/11 原版微码**：再次以管理员身份运行 [`微码开关工具.bat`](微码开关工具.bat) 并按 `R` 即可无损还原。
 
 ---
 
@@ -95,7 +99,7 @@
 1. **双路全核睿频解锁 + 三路独立负压降压（`A134C001` v5.5 + `J8d3MpAll` v5）**
    - 移植并重编译偏移适配 `J9984301`（`IntelSetup` 长度 `0x17C5`，`OverClocking Feature` 偏移 `0x1619`，`PL1/PL2` 偏移 `0x13B0/0x13B7`，Core 偏移 `0x163F`/`0x1641`，CLR 偏移 `0x167A`/`0x167C`，SA 偏移 `0x167F`/`0x1681`）的超频解锁驱动 `A134C001` v5.5 与双路 Socket 1 同步伴随驱动 [`src/J8d3MpAll.efi`](src/J8d3MpAll.efi)（详见 [`src/README.md`](src/README.md)，完整保留原厂未改动的 `PpmInitialize`）。
    - 在主板固件使用的 `EFI_MP_SERVICES_PROTOCOL` GUID `{3FDDA605-A76E-4F46-AD29-12F4531B3D08}`（兼容回退 `…3C08`）上同步双路 Socket 0 / Socket 1 的 MSR `0x610`（PL1/PL2）、双路 PCU CSR `0x0A0040E8/EC`、`0x1AD..0x1AF`（倍频墙）、`0x620`（Ring 倍频）、`0x194` 与 Core/CLR/SA OC Mailbox 负压设置（`5` 至 `110 mV`，Domain 3 先以 `0x80000310` 探测）。
-   - **已移除 `0x000306F2`（Haswell-EP）微码并同步更新 FIT 表**（保留 `0x406F1 rev 0x0B00002E`、`0x406F0`、`0x306F1`、`0x306F0`）；Windows 10/11 用户若需屏蔽系统热加载微码可配合 [`WIN10_11_MCUPDATE_TOGGLE.bat`](WIN10_11_MCUPDATE_TOGGLE.bat)。
+   - **已移除 `0x000306F2`（Haswell-EP）微码并同步更新 FIT 表**（保留 `0x406F1 rev 0x0B00002E`、`0x406F0`、`0x306F1`、`0x306F0`）；Windows 10/11 用户若需屏蔽系统热加载微码可配合 [`微码开关工具.bat`](微码开关工具.bat)。
    - 诊断 EFI 变量：`J8d3Dig` / `J8d3Log`（GUID `{425CA10D-E3B7-0A4F-9C3D-5E7A1B2C4D6E}`）。
 2. **原生 Resizable BAR + 纯 UEFI 开箱即用（免工具）**
    - 经反汇编确认原厂 `PciBus`（`3C1DE39F`）已原生内置 PCIe Ext Cap `0x15`（读取 `Setup+0x34` Above 4G 与 `Setup+0x35` Re-Size BAR Support），无需注入额外 `ReBarDxe` 或在系统下运行工具。
@@ -120,10 +124,10 @@ Jingyue-X99-8D3-2.5G/
 ├─ 8D3ZH_DEF_8M.bin                   # 原版默认版 8MB 纯 BIOS 区（保持原厂默认，老显卡/无 GOP 兼容）
 ├─ 8D3ZH.ROM                          # 完整 16 MB 魔改镜像（编程器 / DOS 全片刷写）
 ├─ 8D3ZH_DEF.ROM                      # 原版默认版 16MB 完整镜像（保持原厂默认，老显卡兼容）
-├─ FLASH_WINDOWS_8D3_BIOS_ONLY.bat    # Windows 管理员推荐：备份 + 仅刷 8MB BIOS 区
-├─ FLASH_WINDOWS_8D3_FULL.bat         # Windows 备用：整片 16MB 刷写
-├─ X_8D3.bat / X_8D3_NOBACKUP.bat     # DOS / FreeDOS 整片 16MB 刷写脚本
-├─ WIN10_11_MCUPDATE_TOGGLE.bat          # Windows 10/11 一键禁用/恢复系统级 mcupdate_GenuineIntel.dll
+├─ 一键刷写BIOS.bat     # SnowMod v6.5
+├─ board.json     # 主板策略、镜像与 SHA256
+├─ X_DOS.bat / X_DOS_NOBACKUP.bat     # DOS / FreeDOS 整片 16MB 刷写脚本
+├─ 微码开关工具.bat          # Windows 10/11 一键禁用/恢复系统级 mcupdate_GenuineIntel.dll
 ├─ fpt.exe / fptw64.exe / fparts.txt / idrvdll32e.DLL / pmxdll32e.DLL
 ├─ README.md                          # 本说明文档
 ├─ src/                               # 双路伴随驱动源码与编译打包脚本
@@ -143,9 +147,9 @@ Jingyue-X99-8D3-2.5G/
 | [`src/J8d3MpAll.efi`](src/J8d3MpAll.efi) | `7,680` | `4db194ba165200d679225c51da476f2a` | `7711455a6376ab7e4e3bfcfa613d212500a2d9b68632198c58bdefa1fb30eaed` | 双路 Socket 1 同步驱动（PE 校验和 `0x0000708D`） |
 
 **配套脚本与工具说明**：
-- [`FLASH_WINDOWS_8D3_BIOS_ONLY.bat`](FLASH_WINDOWS_8D3_BIOS_ONLY.bat)：**Windows 管理员推荐**（先备份原厂 BIOS 到 `BACKUP_BIOS_PRE_8D3.BIN`，再通过 `fptw64.exe -bios` 仅刷入 `8D3ZH_8M.bin` 或 `8D3ZH_DEF_8M.bin`，不触碰 ME/IFD）。
-- [`FLASH_WINDOWS_8D3_FULL.bat`](FLASH_WINDOWS_8D3_FULL.bat)：Windows 下刷写完整 16 MB `8D3ZH.ROM` / `8D3ZH_DEF.ROM`（仅在 ME/IFD 解锁时适用，通常优先选 `_BIOS_ONLY`）。
-- [`X_8D3.bat`](X_8D3.bat) / [`X_8D3_NOBACKUP.bat`](X_8D3_NOBACKUP.bat)：DOS / FreeDOS 下使用精粤原版 `fpt.exe` + `fparts.txt` 刷写 16 MB 镜像。
-- [`WIN10_11_MCUPDATE_TOGGLE.bat`](WIN10_11_MCUPDATE_TOGGLE.bat)：Windows 10/11 一键禁用/恢复系统级 `mcupdate_GenuineIntel.dll`（供 `0x306F2` Haswell-EP 处理器鸡血调试使用）。
+- [`一键刷写BIOS.bat`](一键刷写BIOS.bat)：**Windows 管理员推荐**（先备份原厂 BIOS 到 `backups/<run>-bios.bin`，再通过 `fptw64.exe -bios` 仅刷入 `8D3ZH_8M.bin` 或 `8D3ZH_DEF_8M.bin`，不触碰 ME/IFD）。
+> Windows 默认关闭整片写入。完整 ROM 仅供核对板型后使用编程器恢复。
+- [`X_DOS.bat`](X_DOS.bat) / [`X_DOS_NOBACKUP.bat`](X_DOS_NOBACKUP.bat)：DOS / FreeDOS 下使用精粤原版 `fpt.exe` + `fparts.txt` 刷写 16 MB 镜像。
+- [`微码开关工具.bat`](微码开关工具.bat)：Windows 10/11 一键禁用/恢复系统级 `mcupdate_GenuineIntel.dll`（供 `0x306F2` Haswell-EP 处理器鸡血调试使用）。
 
 </details>

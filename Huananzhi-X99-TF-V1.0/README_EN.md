@@ -1,5 +1,9 @@
 # HUANANZHI X99-TF V1.0 (`G3X99016` Custom BIOS)
 
+> `兼容性体检.bat` creates a local hardware report without running FPT. Review it and press C to copy. Share only the JSON, never logs or backups.
+
+> **Windows kit v6.5**　Run `一键刷写BIOS.bat`. Match the filename in `board.json` as menu numbers can change. `B` backs up, `R` restores a matching local backup, `I` shows details. Keep `backups/` and `logs/`. Use `A → B` for a full backup or `A → E` to flash only the BIOS region from a registered ROM.
+
 > **Supported Motherboard**: HUANANZHI `X99-TF V1.0` (`$FID = G3X99016`, DDR4/DDR3 (subject to actual DIMM slots), non-C612 8-series desktop bridge `ME 9.1.40.1000`, `2021-10-01`, `NCT5532D`) ｜ **Verification Status**: ✅ Community-tested (official site check-in: E5-2696 v3 + 64GB Samsung DDR3 + RX 570 booted cleanly on `_DEF` edition)  
 > **Quick Entry**: [📦 Download One-Click Flash Kit](https://github.com/snow930/SnowMod-X99BIOS/releases/download/TFV10/Huananzhi-X99-TF-V1.0-flash-kit.zip) ｜ [中文说明](README.md)
 
@@ -15,7 +19,7 @@ Deeply customized from the QQ-group HUANANZHI `X99-TF V1.0` live-extracted dump 
 - 🧹 **Base Sanitization & FIT Repair**: Cleanly strips the third-party `XFMod` (`98171327`) to `PAD` and repairs the broken 2021 `FIT[3]` / `FIT[4]` (`0xFFE8ADB0`, `FIT[4]` cleared `0xFF`); unlocks hidden overclocking / Page Policy / Memory Training / XE Ratio Limit menus, adds `Form 0x0081` (Memory Timings & Voltage Override), and synchronizes `$SPF` `IfrInfo` / `CONTROL_INFO` / `PageParentID`.
 - 🛡️ **Out-of-the-Box Sweet-Spot Tuning + Dual Variant Choice**: Sweet-Spot syncs `CPU C2` package limit, disables `C3/C6` and PCIe ASPM/L1, and disables MemTest fast-boot memory check; also includes **`TFV10ZH_DEF_8M.bin` / `TFV10ZH_DEF.ROM`** Stock-Defaults companion edition (keeping stock defaults and CSM enabled) for **legacy / non-GOP GPUs**.
 - 🧬 **Microcode Policy**: Stock `tfjix30.bin` already had `0x0306F2` removed; this build retains `0x0306F1`, `0x0406F0`, and E5 v4 `0x0406F1`, supporting both E5 v3 turbo unlock and E5 v4 drop-in.
-- 🛡️ **Win10/11 Anti-BSOD Microcode Toggle Included**: Includes the Microsoft-signed microcode bypass script `WIN10_11_MCUPDATE_TOGGLE.bat`, compatible with Win10/11.
+- 🛡️ **Win10/11 Anti-BSOD Microcode Toggle Included**: Includes the Microsoft-signed microcode bypass script `微码开关工具.bat`, compatible with Win10/11.
 
 ---
 
@@ -26,7 +30,7 @@ Deeply customized from the QQ-group HUANANZHI `X99-TF V1.0` live-extracted dump 
 > 2. **Pick the Right Variant Before Flashing (Interactive Choice in Script)**:
 >    - Choose **`[1]` Sweet-Spot Default** (`TFV10ZH_8M.bin` / `TFV10ZH.ROM`): If your GPU supports pure UEFI/GOP and your OS drive is GPT, choose this for **native ReBAR and S3 resume enabled out of the box**.
 >    - Choose **`[2]` Stock-Defaults Variant** (`TFV10ZH_DEF_8M.bin` / `TFV10ZH_DEF.ROM`): **For older GPUs, mining cards, non-GOP GPUs, or if you are unsure whether your GPU/OS supports pure UEFI**, strongly choose this! It keeps all modded features while restoring defaults to stock (keeping stock CSM enabled and stock sleep settings) so **it safely POSTs without a black screen**; adjust settings in BIOS afterward.
-> 3. **Prefer Flashing Only the 8MB BIOS Region**: Extract to a **short ASCII-only path** (e.g., `C:\TFV10\`) and prefer running **`FLASH_WINDOWS_TFV10_BIOS_ONLY.bat`** to flash only the latter 8MB without touching stock first-8MB IFD/ME — lowest risk, with automatic read-back verification; for a full 16MB flash, use `FLASH_WINDOWS_TFV10_FULL.bat`; from DOS, boot into FreeDOS and run `X_TFV10.bat`.
+> Full writes are disabled by default. Reserve full ROMs for programmer recovery after checking the board.
 > 4. **Prevent Garbled Chinese BIOS Text**: When using the `_DEF` Stock-Defaults edition or with CSM enabled, **never enable `Above 4G Decoding` while `Video = Legacy`** (this causes Legacy VBE initialization to fail and fall back to 80×25 plain text mode, resulting in full-screen garbled characters). For modern UEFI GOP GPUs, flash the Sweet-Spot edition and clear CMOS, or change BIOS settings strictly in this order: **set `CSM → Video` to `UEFI` → save & reboot → disable `CSM` → enable `Above 4G` / `ReBAR`**. Legacy/non-GOP GPUs should keep Above 4G disabled under `_DEF`. If garbled text already occurred, power off and clear CMOS to recover.
 
 ---
@@ -36,9 +40,9 @@ Deeply customized from the QQ-group HUANANZHI `X99-TF V1.0` live-extracted dump 
 ### Step 1: One-Click Firmware Flash
 
 1. Extract the package to a **short ASCII-only path** (e.g., `C:\TFV10\`).
-2. Right-click **`FLASH_WINDOWS_TFV10_BIOS_ONLY.bat`** → **Run as administrator** (if Windows blocks the FPT driver, disable Windows Security → Core Isolation → Memory Integrity and reboot first).
-3. Enter **`1`** (Sweet-Spot) or **`2`** (Stock-Defaults), verify the board info and enter **`Y`**; the script automatically backs up your current BIOS and verifies its size, writes the 8 MB BIOS region (press **`Y`** when FPT prompts), and performs automatic read-back verification.
-   * For a full 16MB flash, use **`FLASH_WINDOWS_TFV10_FULL.bat`**; from DOS, boot into FreeDOS and run **`X_TFV10.bat`** (or `X_TFV10_NOBACKUP.bat` to skip backup); for SPI programmer recovery, flash the full 16MB **`TFV10ZH.ROM`** (or **`TFV10ZH_DEF.ROM`**) and clear CMOS.
+2. Run `一键刷写BIOS.bat` as administrator. Check the board, PCB revision and boot mode.
+3. Select by filename, confirm the exact board ID and enter `Y`. The tool backs up to `backups/` and verifies readback.
+> Full writes are disabled by default. Reserve full ROMs for programmer recovery after checking the board.
 
 ### Step 2: Clear CMOS & Tune Undervolting as Needed
 
@@ -63,7 +67,7 @@ Deeply customized from the QQ-group HUANANZHI `X99-TF V1.0` live-extracted dump 
 
 ### Step 3: Optional Win10/11 Microcode Safe Bypass & Verify
 
-1. Check **CPU-Z / HWiNFO** first to see if all-core turbo is already active: **if it is already active, do NOT run this toggle** (enabling the bypass can add ~`11–12 ns` RAM latency). Only if turbo fails to activate, right-click [`WIN10_11_MCUPDATE_TOGGLE.bat`](WIN10_11_MCUPDATE_TOGGLE.bat) → **Run as administrator**, press **`Y`**, and reboot (run again and press **`R`** anytime to restore losslessly; **NEVER delete `System32\mcupdate_GenuineIntel.dll` manually**, or Win10/11 will enter an automatic repair BSOD loop). E5 v4 or Linux / ESXi users can skip this step.
+1. Check **CPU-Z / HWiNFO** first to see if all-core turbo is already active: **if it is already active, do NOT run this toggle** (enabling the bypass can add ~`11–12 ns` RAM latency). Only if turbo fails to activate, right-click [`微码开关工具.bat`](微码开关工具.bat) → **Run as administrator**, press **`Y`**, and reboot (run again and press **`R`** anytime to restore losslessly; **NEVER delete `System32\mcupdate_GenuineIntel.dll` manually**, or Win10/11 will enter an automatic repair BSOD loop). E5 v4 or Linux / ESXi users can skip this step.
 2. This build integrates the ported native ReBAR `PciBus`, so **you do NOT need to run `ReBarState.exe`**. Reboot and verify all-core turbo, negative voltage offsets, and `Resizable BAR = Enabled` in CPU-Z / HWiNFO / GPU-Z.
 
 ---
@@ -83,7 +87,7 @@ A: Check the following in order:
 A:
 * **Restore pre-flash backup** (recommended): From an elevated terminal in an ASCII-only folder, run `fptw64.exe -f <backup file generated by the script> -bios`.
 * **Restore stock 16MB base**: Copy [`bak/tfjix30.bin`](bak/tfjix30.bin) to the current directory and run `fptw64.exe -f tfjix30.bin` in an elevated terminal (or write it via SPI programmer).
-* **Restore original Win10/11 microcode**: Run **`WIN10_11_MCUPDATE_TOGGLE.bat`** and press **`R`** to restore losslessly.
+* **Restore original Win10/11 microcode**: Run **`微码开关工具.bat`** and press **`R`** to restore losslessly.
 
 ---
 
@@ -122,10 +126,10 @@ Huananzhi-X99-TF-V1.0/
 ├─ TFV10ZH_8M.bin                         # Sweet-Spot 8MB BIOS-only region (leaves first-8MB IFD/ME untouched)
 ├─ TFV10ZH_DEF.ROM                        # Stock-Defaults 16MB full image (stock defaults, legacy GPU compatible)
 ├─ TFV10ZH_DEF_8M.bin                     # Stock-Defaults 8MB BIOS-only region (stock defaults, legacy GPU compatible)
-├─ FLASH_WINDOWS_TFV10_BIOS_ONLY.bat      # Windows preferred: elevation + backup + 8MB BIOS-only flash + read-back verify
-├─ FLASH_WINDOWS_TFV10_FULL.bat           # Windows alternative: elevation + backup + full 16MB flash
-├─ X_TFV10.bat / X_TFV10_NOBACKUP.bat     # DOS: full 16MB flash scripts
-├─ WIN10_11_MCUPDATE_TOGGLE.bat              # Win10/11 Microsoft-signed microcode bypass toggle
+├─ 一键刷写BIOS.bat     # SnowMod v6.5
+├─ board.json     # Board policy, images and SHA256
+├─ X_DOS.bat / X_DOS_NOBACKUP.bat     # DOS: full 16MB flash scripts
+├─ 微码开关工具.bat              # Win10/11 Microsoft-signed microcode bypass toggle
 ├─ fpt.exe / fptw64.exe / fparts.txt / idrvdll32e.DLL / pmxdll32e.DLL
 ├─ README.md / README_EN.md               # Chinese & English documentation
 └─ bak/

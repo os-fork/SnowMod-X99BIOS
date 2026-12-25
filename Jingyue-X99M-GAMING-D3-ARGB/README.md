@@ -1,5 +1,9 @@
 # 精粤 JGINYUE X99M GAMING D3/ARGB（定制版 BIOS）
 
+> `兼容性体检.bat` 只读检测硬件，不运行 FPT。检查内容后按 C 复制。反馈时仅分享兼容性 JSON，切勿公开原始日志或备份。
+
+> **Windows 套件 v6.5**　运行 `一键刷写BIOS.bat`，以 `board.json` 和实际文件名为准，菜单编号随文件变化。`B` 仅备份，`R` 恢复本机备份，`I` 查看信息。请保存 `backups/` 和 `logs/`。`A → B` 单独备份整片，`A → E` 从已登记 ROM 提取并仅写 BIOS 区。
+
 > **适用主板**：精粤 X99M GAMING D3/ARGB（`$FID = X9MPS007`，2026-03-18，单路 LGA2011-3 DDR3，16 MB SPI Flash）
 >
 > **验证状态**：`✅ 社区已实测`（B 站玩家 [肆肆幺零](https://space.bilibili.com/393610056) 实机刷入成功，搭配 `E5-2696 v3`（`IA -70 / CLR -50`）AIDA64 烤鸡全核 `3.5GHz` 稳定；同时已为 `fparts.txt` 补齐 `FM25W128` 16MB 芯片定义，已完成全部 FV/FFS 校验和、LZMA 回环、SimSun 16px 零缺字点阵、四重默认存储同步及原厂 IFD/ME 逐字节一致性校验）
@@ -18,7 +22,7 @@
 - **专为玩家重构的中英对照与批注菜单**：左栏精简专业中文，右栏首行置顶 `[Original English Name]` 英文原名对照，关键项补充 `[本固件]` 实效批注；嵌入 `SimSun 16px` 点阵字库（0 缺字、0 空白点阵）。
 - **原生 Resizable BAR 开箱即用（免工具）**：主板原厂 `PciBus` 已原生内置 Resizable BAR 引擎，本版默认启用 `Above 4G Decoding` 与 `Re-Size BAR Support` 并禁用 `CSM`，清 CMOS 后直接生效，**无需运行 `ReBarState.exe`**。
 - **解锁隐藏超频菜单 + 稳定性默认调优**：解除 `超频功能总开关` 与 `至尊版 (XE) 倍频限制` 的隐藏限制（并保留原厂已开放的内存时序调节菜单）；默认启用 `C2` 封装状态、禁用 `C3/C6` 与多余 PCIe 节能，减少大幅降压轻载掉压冻屏问题。
-- **保留原厂底层 + Win10/11 微码安全旁路**：前 8 MB（IFD/ME）与官方底包逐字节一致，完整保留原厂 NVRAM、SmartFan 温控与板载网卡 / ARGB / 音频驱动；随附 `WIN10_11_MCUPDATE_TOGGLE.bat` 一键旁路系统微码热更新。
+- **保留原厂底层 + Win10/11 微码安全旁路**：前 8 MB（IFD/ME）与官方底包逐字节一致，完整保留原厂 NVRAM、SmartFan 温控与板载网卡 / ARGB / 音频驱动；随附 `微码开关工具.bat` 一键旁路系统微码热更新。
 
 ---
 
@@ -27,7 +31,7 @@
 > [!CAUTION]
 > 1. **核对主板型号与实测说明**：本版本已获 **`✅ 社区已实测`**（B 站玩家 [肆肆幺零](https://space.bilibili.com/393610056) 实机刷入成功）。刷写前仍请务必核对主板型号为 **精粤 X99M GAMING D3/ARGB**（单路 LGA2011-3 DDR3，16 MB SPI Flash），切勿跨型号刷写，建议保留原厂备份或自备编程器应急。
 > 2. **刷写脚本交互选择 `[1]` 甜点默认版 vs `[2]` 原版默认版（`_DEF`）**：运行刷写脚本时会提示选择版本——**现代支持 UEFI 的显卡请选 `[1]`（甜点默认版）**，默认关闭 CSM 并开启 Above 4G/ReBAR 与鸡血能效优化；如果您使用的是**关闭 CSM 后无法显示的老显卡 / 无 GOP 亮机卡**，请选择 **`[2]`（原版默认版 `MGD3ZH_DEF_8M.bin` / `MGD3ZH_DEF.ROM`）**，它会完整保留 SimSun 16px 点阵字库、鸡血调压、菜单解锁等全部魔改功能，但恢复原厂默认开关（默认开启 CSM、关闭 Above 4G/ReBAR）。
-> 3. **优先使用 8 MB 纯 BIOS 区刷写脚本（[`FLASH_WINDOWS_MGD3_BIOS_ONLY.bat`](FLASH_WINDOWS_MGD3_BIOS_ONLY.bat)）**：仅刷写后 8 MB BIOS 区，不动主板原厂前 8 MB IFD/ME 区域，风险最低，且自带硬件预检、自动备份与回读校验；请将目录解压到**纯英文短路径**（如 `D:\MGD3\`）再以管理员身份运行，刷写期间切勿断电。
+> 3. **优先使用 8 MB 纯 BIOS 区刷写脚本（[`一键刷写BIOS.bat`](一键刷写BIOS.bat)）**：仅刷写后 8 MB BIOS 区，不动主板原厂前 8 MB IFD/ME 区域，风险最低，且自带硬件预检、自动备份与回读校验；请将目录解压到**纯英文短路径**（如 `D:\MGD3\`）再以管理员身份运行，刷写期间切勿断电。
 > 4. **避免中文 BIOS 乱码**：使用 `_DEF` 原版默认版或开启 CSM 时，**切勿在 `视频 (Video) = 传统模式 (Legacy)` 状态下直接开启 `大于 4G 地址解码`（Above 4G Decoding）**（会导致传统 VBE 初始化失败、回退 80×25 纯文本模式而满屏乱码）。现代 UEFI 显卡如需开启 4G/ReBAR，请直接刷甜点版并断电清 CMOS，或在 BIOS 内按顺序操作：**先将 `CSM → 视频` 改为 `UEFI` 保存重启 → 再禁用 `CSM` → 最后开启 `Above 4G` / `ReBAR`**；无 GOP 老卡/矿卡保持 `_DEF` 默认关闭 4G 即可。若已出现乱码，断电清 CMOS 即可恢复。
 
 ---
@@ -35,9 +39,9 @@
 ## 🚀 三步刷写与上手
 
 ### 第一步：刷入固件
-- **Windows 首选（仅刷 8 MB BIOS 区）**：将目录放到纯英文短路径下（如 `D:\MGD3\`），右键 [`FLASH_WINDOWS_MGD3_BIOS_ONLY.bat`](FLASH_WINDOWS_MGD3_BIOS_ONLY.bat) → **以管理员身份运行**。按提示选 `[1]` 甜点默认版（或老显卡选 `[2]` 原版默认版），脚本会自动硬件预检、备份 `BACKUP_BIOS_PRE_MGD3.BIN`、刷入 `MGD3ZH_8M.bin` 并执行回读校验，FPT 提示时按 `Y`。
-- **Windows 整片刷写（16 MB 备用）**：如需写入完整 16 MB 镜像，可运行 [`FLASH_WINDOWS_MGD3_FULL.bat`](FLASH_WINDOWS_MGD3_FULL.bat) 刷入 `MGD3ZH.ROM`。
-- **DOS 方式**：复制到 FreeDOS 启动 U 盘，引导进入 DOS 后运行 [`X_MGD3.bat`](X_MGD3.bat) 并按 `Y`。
+- **Windows 首选（仅刷 8 MB BIOS 区）**：将目录放到纯英文短路径下（如 `D:\MGD3\`），右键 [`一键刷写BIOS.bat`](一键刷写BIOS.bat) → **以管理员身份运行**。按提示选 `[1]` 甜点默认版（或老显卡选 `[2]` 原版默认版），脚本会自动硬件预检、备份 `backups/<run>-bios.bin`、刷入 `MGD3ZH_8M.bin` 并执行回读校验，FPT 提示时按 `Y`。
+> Windows 默认关闭整片写入。完整 ROM 仅供核对板型后使用编程器恢复。
+- **DOS 方式**：复制到 FreeDOS 启动 U 盘，引导进入 DOS 后运行 [`X_DOS.bat`](X_DOS.bat) 并按 `Y`。
 
 ### 第二步：清 CMOS 并按需调节降压与倍频
 1. 刷写完成后重启并清 CMOS，或进 BIOS 按 **`F3`** 加载优化默认值并按 **`F4`** 保存重启；
@@ -61,7 +65,7 @@
 > **⚡ v5.5 供电与散热安全警告（必读）**：`v5.5` **甜点版**默认已开启 `PL1 Ovrd = 启用`、`PL1 / PL2 = Auto`（按 CPU 出厂熔丝 TDP **`1.2x / 1.4x`** 运行）、`长期功耗时间窗口 (PL1 Tau) = 56s`、`Core -30 mV` / `CLR -20 mV` / `SA 0 mV` 与 `C0/C1`；**`_DEF` 伴随版保持原厂保守默认**（`0 mV`、`1.0x / 1.2x TDP`、`Tau = 1s`）。**供电散热较弱、无风道直吹或 MOS 管已老化的 X99 主板，建议将 `PL1 Tau` 调回 `1s` / 关闭 `PL1 Ovrd`（或改刷 `_DEF` 版），严禁盲目拉高瓦数或关闭 SVID 通信长时间烤机，以免烧毁供电！**
 
 ### 第三步：按需开启 Windows 10/11 微码安全旁路与验证 ReBAR
-- 先用 **CPU-Z / HWiNFO** 检查全核睿频（鸡血）是否已生效：**已生效则无需运行**（实测开启微码旁路可能导致内存延迟增加约 `11–12 ns`）；仅当鸡血未生效时，再右键以管理员身份运行 [`WIN10_11_MCUPDATE_TOGGLE.bat`](WIN10_11_MCUPDATE_TOGGLE.bat) 按 **`Y`** 启用微软签名微码旁路并重启（随时可再次运行按 **`R`** 无损还原；**切勿手动直接删除 `System32\mcupdate_GenuineIntel.dll`**，否则 Win10/11 会进开机修复蓝屏循环）。若使用 E5 v4 或 Linux / ESXi 宿主机可跳过本步。
+- 先用 **CPU-Z / HWiNFO** 检查全核睿频（鸡血）是否已生效：**已生效则无需运行**（实测开启微码旁路可能导致内存延迟增加约 `11–12 ns`）；仅当鸡血未生效时，再右键以管理员身份运行 [`微码开关工具.bat`](微码开关工具.bat) 按 **`Y`** 启用微软签名微码旁路并重启（随时可再次运行按 **`R`** 无损还原；**切勿手动直接删除 `System32\mcupdate_GenuineIntel.dll`**，否则 Win10/11 会进开机修复蓝屏循环）。若使用 E5 v4 或 Linux / ESXi 宿主机可跳过本步。
 - 本版采用官方原生 `PciBus` Resizable BAR，**无需运行 `ReBarState.exe`**，直接在 Windows 下使用 GPU-Z 查看 `Resizable BAR` 显示 `Enabled` 即可。
 
 ---
@@ -81,9 +85,9 @@
   - 同时确认 Windows 系统盘为 GPT 分区、以纯 UEFI 模式启动，且显卡本身支持 ReBAR 并已安装最新驱动。
 
 - **Q：怎么回退到刷机前或官方原厂底包？**
-  - **退回刷机前备份**：使用刷机时自动生成的 `BACKUP_BIOS_PRE_MGD3.BIN`，在管理员命令行中执行 `fptw64.exe -f BACKUP_BIOS_PRE_MGD3.BIN -bios`。
+使用 一键刷写BIOS.bat 的 R 恢复已校验的本机 BIOS 备份。
   - **退回官方原厂底包**：将 [`bak/X9MPS007.bin`](bak/X9MPS007.bin) 复制到目录并执行 `fptw64.exe -f X9MPS007.bin`（或使用编程器烧录该 16 MB 原厂底包）。
-  - **恢复 Win10/11 原版微码**：再次运行 [`WIN10_11_MCUPDATE_TOGGLE.bat`](WIN10_11_MCUPDATE_TOGGLE.bat) 按 `R` 即可无损还原。
+  - **恢复 Win10/11 原版微码**：再次运行 [`微码开关工具.bat`](微码开关工具.bat) 按 `R` 即可无损还原。
 
 ---
 
@@ -130,10 +134,10 @@ Jingyue-X99M-GAMING-D3-ARGB/
 ├─ MGD3ZH_DEF_8M.bin                   # 原版默认版 8MB BIOS 区（保持原厂默认，老显卡兼容）
 ├─ MGD3ZH.ROM                          # 16MB 完整镜像（原厂 IFD/ME + 魔改 BIOS 区）
 ├─ MGD3ZH_DEF.ROM                      # 原版默认版 16MB 完整镜像（保持原厂默认，老显卡兼容）
-├─ FLASH_WINDOWS_MGD3_BIOS_ONLY.bat    # Windows 首选：提权 + 备份 + 仅刷 8MB BIOS 区 + 回读校验
-├─ FLASH_WINDOWS_MGD3_FULL.bat         # Windows 备用：提权 + 备份 + 16MB 整片刷写
-├─ X_MGD3.bat / X_MGD3_NOBACKUP.bat    # DOS：16MB 整片刷写脚本
-├─ WIN10_11_MCUPDATE_TOGGLE.bat           # Windows 10/11 微软签名微码旁路脚本
+├─ 一键刷写BIOS.bat     # SnowMod v6.5
+├─ board.json     # 主板策略、镜像与 SHA256
+├─ X_DOS.bat / X_DOS_NOBACKUP.bat    # DOS：16MB 整片刷写脚本
+├─ 微码开关工具.bat           # Windows 10/11 微软签名微码旁路脚本
 ├─ fpt.exe / fptw64.exe / fparts.txt / idrvdll32e.DLL / pmxdll32e.DLL
 ├─ README.md                           # 本说明文档
 └─ bak/

@@ -1,0 +1,70 @@
+{
+  "id": "Yingjie-ZX-X99D3M-V2.1",
+  "name": "Yingjie-ZX-X99D3M-V2.1",
+  "fid": "9D3MR202",
+  "status": "untested",
+  "sockets": 1,
+  "expectedMemory": "DDR3",
+  "expectedProductRegex": "X99",
+  "sharedFidSiblings": [],
+  "pcbCheckNote": "请核对主板 PCB 丝印为 鹰捷 ZX-X99D3M V2.1（$FID=9D3MR202，2026-01-29，8系拆机桥 ME 9.1.37.1002，DDR3 四通道，16MB SPI Flash）；严禁与科脑 ZX-X99D3 V2.0 (X99D3201 / JX9D3205) 或其他 X99D3 批次混刷！",
+  "flash": {
+    "programmerOnly": false,
+    "biosOnly": true,
+    "full": false,
+    "windowsFull": false
+  },
+  "variants": [
+    {
+      "name": "YJD3MZH_8M.bin",
+      "size": 8388608,
+      "role": "bios_8m_primary",
+      "sha256": "14573a3c26a755839cfa1e796b0f9ef5f2360715580a146be2c4a5e50f76f04b",
+      "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/Yingjie-ZX-X99D3M-V2.1/YJD3MZH_8M.bin"
+    },
+    {
+      "name": "YJD3MZH_DEF_8M.bin",
+      "size": 8388608,
+      "role": "bios_8m_default",
+      "sha256": "2215707ecd512ffe7e778d6173b75f4935df30241975c7f38ce879bd10a6c64a",
+      "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/Yingjie-ZX-X99D3M-V2.1/YJD3MZH_DEF_8M.bin"
+    },
+    {
+      "name": "YJD3MZH.ROM",
+      "size": 16777216,
+      "role": "full_rom",
+      "sha256": "e5f569a8cb05826c90bd32f2db145c8b7f904ff053031568559f4262ddb6242f",
+      "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/Yingjie-ZX-X99D3M-V2.1/YJD3MZH.ROM",
+      "biosOffset": 8388608,
+      "biosSize": 8388608,
+      "biosName": "YJD3MZH_8M.bin",
+      "prefixSha256": "093ceebba39201cd1c36e46819f78a091b576ae51ecc83174e637a911457f28b"
+    },
+    {
+      "name": "YJD3MZH_DEF.ROM",
+      "size": 16777216,
+      "role": "full_rom_default",
+      "sha256": "666eff4e53bfca7c237f2510a4713f21a309a49f11ebe332fbb853b2d81d5ee3",
+      "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/Yingjie-ZX-X99D3M-V2.1/YJD3MZH_DEF.ROM",
+      "biosOffset": 8388608,
+      "biosSize": 8388608,
+      "biosName": "YJD3MZH_DEF_8M.bin",
+      "prefixSha256": "093ceebba39201cd1c36e46819f78a091b576ae51ecc83174e637a911457f28b"
+    }
+  ],
+  "dangerProductRegex": "X99-F8|X99-T8|X99-TF|X99-AD3|X99-QD4|X99D4M4|X99-EV3",
+  "dangerVersionRegex": "X99D3201|JX9D3205",
+  "dangerBiosDate": "",
+  "tools": [
+    {
+      "folder": ".",
+      "pch": [],
+      "hashes": {
+        "fptw64.exe": "b7e942e903f5f6bba84c3e9294edc8cc097c1173ca249a41a4cca1ab9e15a697",
+        "idrvdll32e.DLL": "65a34921ede066338d9717ddfa134b54294bb81509d40061d2f4bc441fc392c5",
+        "pmxdll32e.DLL": "1882c65036142fee6b89042e2b7bf383aaa8e151b65942f5b74c03ab5cc4e5f9",
+        "fparts.txt": "27182b76b42a296d9f927c4c7361f55de43d9401911cc8b6c648a50b7033c99d"
+      }
+    }
+  ]
+}

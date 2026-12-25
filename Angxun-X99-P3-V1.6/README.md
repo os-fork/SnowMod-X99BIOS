@@ -1,5 +1,9 @@
 # 昂迅 ANGXUN X99-P3 V1.6（定制版 BIOS）
 
+> `兼容性体检.bat` 只读检测硬件，不运行 FPT。检查内容后按 C 复制。反馈时仅分享兼容性 JSON，切勿公开原始日志或备份。
+
+> **Windows 套件 v6.5**　运行 `一键刷写BIOS.bat`，以 `board.json` 和实际文件名为准，菜单编号随文件变化。`B` 仅备份，`R` 恢复本机备份，`I` 查看信息。请保存 `backups/` 和 `logs/`。`A → B` 单独备份整片，`A → E` 从已登记 ROM 提取并仅写 BIOS 区。
+
 > [!CAUTION]
 > **昂迅 `X99-P3` 版本众多，官网存在 10+ 个跨南桥批次（横跨 C612 服务器南桥 SPS 与桌面 8 系南桥 ME 9.1，混刷必黑屏），刷写前务必核对主板 PCB 丝印准确版本号！**
 > * **本页仅适用于 `X99-P3 V1.6`**（桌面 8 系南桥 / ME 9.1，`$FID = X99P3010`，DDR3）。
@@ -16,7 +20,7 @@
 ## ✨ 刷完能带来什么？
 
 * **中英对照与批注菜单 + SimSun 16px 点阵字库**：左栏精简专业中文，右栏首行保留 `[Original English Name]` 英文原名对照与 `[本固件]` 实效批注，内置 **899 字形** `SimSun 16px` 点阵字库，0 缺字。
-* **E5 v3 全核鸡血 + IA/CLR/SA 独立降压**：内置 `A134C001` v5.5 引擎 + `A134S3Pei` v5.5 + `PpmInitialize` 3 点防覆写补丁（`SmOcSnap` 只读快照可用 `SNOWMOD_OC_CHECK.bat` 查看），支持 `5–1000 mV` 负压保护钳位与 `MSR 0x601` 电流上限控制；甜点版默认 `Core -30 mV` / `CLR -20 mV` / `SA 0 mV`、`PL1 Tau = 56s`、`1.2x/1.4x TDP`、`C0/C1`（`_DEF` 版保持原厂默认）。插 E5 v4 也可直插使用。
+* **E5 v3 全核鸡血 + IA/CLR/SA 独立降压**：内置 `A134C001` v5.5 引擎 + `A134S3Pei` v5.5 + `PpmInitialize` 3 点防覆写补丁（`SmOcSnap` 只读快照可用 `鸡血超频检测.bat` 查看），支持 `5–1000 mV` 负压保护钳位与 `MSR 0x601` 电流上限控制；甜点版默认 `Core -30 mV` / `CLR -20 mV` / `SA 0 mV`、`PL1 Tau = 56s`、`1.2x/1.4x TDP`、`C0/C1`（`_DEF` 版保持原厂默认）。插 E5 v4 也可直插使用。
 * **原厂原生 ReBAR 开箱即用（免工具）**：保留原厂原生 `PciBus` ReBAR 引擎，默认开启 `大于 4G 地址解码`（`Setup[0x47]`）与 `Resizable BAR 支持`（`Setup[0x48]`）并禁用 `CSM`（`Setup[0x74]`），清 CMOS 后无需运行 `ReBarState.exe`。
 * **解锁隐藏菜单 + 稳定性调优**：解除 `超频设置 (0x03F0)`、`页面策略 (0x007D)`、`内存训练 (0x007E)`、`XE 倍频限制 (0x0381)` 隐藏限制（原厂已开放 `内存时序与电压手动调节 0x0081`），默认关闭 C3/C6、PCIe ASPM/L1 节能与 MemTest。
 
@@ -33,21 +37,21 @@
 > 2. **未实机测试提示**：本固件 **⚠️ 暂未实机测试**（已通过 `x99_rom_inspect.py verify`、`x99_bios_localize.py verify`、`audit-ffs` 与 `UEFIExtract` BIOS 区 0 告警审计），首次刷写请保留备份并建议备好编程器。
 > 3. **选对变体**：现代 UEFI/GOP 显卡 + GPT 系统选 **`[1]` 甜点默认版**（`AXP3V16ZH_8M.bin`）；老显卡、矿卡、无 GOP 显卡或 MBR/Legacy 系统选 **`[2]` 原版默认版**（`AXP3V16ZH_DEF_8M.bin`，保持 CSM 开启保底亮机）。
 > 4. **避免中文 BIOS 乱码**：在 `_DEF` 版或 CSM 开启时，切勿在 `视频 = 传统模式 (Legacy)` 下直接开启 `大于 4G 地址解码`。
-> 5. **优先只刷 8MB BIOS 区**：解压到纯英文短路径（如 `C:\AXP3V16\`），右键以管理员身份运行 `FLASH_WINDOWS_AXP3V16_BIOS_ONLY.bat`（仅刷后 8MB，自动备份并回读校验）。
+> 5. **优先只刷 8MB BIOS 区**：解压到纯英文短路径（如 `C:\AXP3V16\`），右键以管理员身份运行 `一键刷写BIOS.bat`（仅刷后 8MB，自动备份并回读校验）。
 
 ---
 
 ## 🚀 三步刷写与上手
 
-1. **刷入**：管理员运行 `FLASH_WINDOWS_AXP3V16_BIOS_ONLY.bat`，选 `1`（甜点版）或 `2`（`_DEF` 原版默认版），核对信息后输入 `Y` 完成备份、刷写与校验。（整片 16MB 用 `FLASH_WINDOWS_AXP3V16_FULL.bat`；DOS 用 `X_AXP3V16.bat`。）
+> Windows 默认关闭整片写入。完整 ROM 仅供核对板型后使用编程器恢复。
 2. **清 CMOS**：重启后断电清 CMOS（或进 BIOS 按 `F3` 加载优化默认值再按 `F4` 保存重启）。
-3. **验证与微码旁路**：先用 CPU-Z / HWiNFO 检查全核鸡血与 GPU-Z 检查 `Resizable BAR`；**仅当鸡血未生效时**，再以管理员身份运行 `WIN10_11_MCUPDATE_TOGGLE.bat` 按 `Y` 启用微软签名微码旁路（随时可按 `R` 还原）。供电较弱主板建议将 `PL1 Tau` 调回 `1s` 或使用 `_DEF` 版。
+3. 按文件名选择固件，核对完整型号后输入 `Y`。脚本先备份到 `backups/`，写入后回读校验。
 
 ---
 
 ## 🔧 回退与校验值
 
-* **回退刷机前备份**：管理员终端执行 `fptw64.exe -f BACKUP_BIOS_PRE_AXP3V16.BIN -bios`。
+使用 一键刷写BIOS.bat 的 R 恢复已校验的本机 BIOS 备份。
 * **回退原厂 16MB 底包**：将 `bak/X99P3010.bin` 复制到当前目录后执行 `fptw64.exe -f X99P3010.bin`（若已黑屏无法开机，请直接用**编程器**整片写入 `bak/X99P3010.bin` 或备份文件并清 CMOS）。
 
 | 文件 | 大小 (Bytes) | 说明 | MD5 | SHA-256 |

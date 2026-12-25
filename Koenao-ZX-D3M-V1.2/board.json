@@ -1,0 +1,70 @@
+{
+  "id": "Koenao-ZX-D3M-V1.2",
+  "name": "Koenao-ZX-D3M-V1.2",
+  "fid": "99D3M005",
+  "status": "untested",
+  "sockets": 1,
+  "expectedMemory": "ANY",
+  "expectedProductRegex": "D3M",
+  "sharedFidSiblings": [],
+  "pcbCheckNote": "",
+  "flash": {
+    "programmerOnly": false,
+    "biosOnly": true,
+    "full": false,
+    "windowsFull": false
+  },
+  "variants": [
+    {
+      "name": "D3M12ZH_8M.bin",
+      "size": 8388608,
+      "role": "bios_8m_primary",
+      "sha256": "3dda9e4a3276541b02dd6c32a78bcd2629525df84d8b8d22d49ad33829abf9a2",
+      "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/Koenao-ZX-D3M-V1.2/D3M12ZH_8M.bin"
+    },
+    {
+      "name": "D3M12ZH_DEF_8M.bin",
+      "size": 8388608,
+      "role": "bios_8m_default",
+      "sha256": "9feb0754bc09af6ee70e7d3a181097bfb64fa5f61911c5b9f27107c0c344686a",
+      "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/Koenao-ZX-D3M-V1.2/D3M12ZH_DEF_8M.bin"
+    },
+    {
+      "name": "D3M12ZH.ROM",
+      "size": 16777216,
+      "role": "full_rom",
+      "sha256": "3fd1cc678d86c806463372f89c7fac1b7ec3b70a43ebf9205a3c743618224dd2",
+      "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/Koenao-ZX-D3M-V1.2/D3M12ZH.ROM",
+      "biosOffset": 8388608,
+      "biosSize": 8388608,
+      "biosName": "D3M12ZH_8M.bin",
+      "prefixSha256": "75dfb4b64f08fabac3164f4326f45cea9b0dc1b43142ea6e17ac8fcbcb42d37c"
+    },
+    {
+      "name": "D3M12ZH_DEF.ROM",
+      "size": 16777216,
+      "role": "full_rom_default",
+      "sha256": "e122807106e6d8bba29b2b9e6f540889b63a23f8e38f74fc5653958c0b06b9cd",
+      "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/Koenao-ZX-D3M-V1.2/D3M12ZH_DEF.ROM",
+      "biosOffset": 8388608,
+      "biosSize": 8388608,
+      "biosName": "D3M12ZH_DEF_8M.bin",
+      "prefixSha256": "75dfb4b64f08fabac3164f4326f45cea9b0dc1b43142ea6e17ac8fcbcb42d37c"
+    }
+  ],
+  "dangerProductRegex": "",
+  "dangerVersionRegex": "",
+  "dangerBiosDate": "",
+  "tools": [
+    {
+      "folder": ".",
+      "pch": [],
+      "hashes": {
+        "fptw64.exe": "b7e942e903f5f6bba84c3e9294edc8cc097c1173ca249a41a4cca1ab9e15a697",
+        "idrvdll32e.DLL": "65a34921ede066338d9717ddfa134b54294bb81509d40061d2f4bc441fc392c5",
+        "pmxdll32e.DLL": "1882c65036142fee6b89042e2b7bf383aaa8e151b65942f5b74c03ab5cc4e5f9",
+        "fparts.txt": "27182b76b42a296d9f927c4c7361f55de43d9401911cc8b6c648a50b7033c99d"
+      }
+    }
+  ]
+}

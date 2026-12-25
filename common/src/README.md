@@ -25,6 +25,6 @@ python tools/board_pipeline.py verify-all
 # 为指定主板编译 DXE 驱动产物（输出至临时/构建目录或指定目录）
 python tools/board_pipeline.py build-drivers --board Jingsha-X99-V1.0
 
-# 刷新全部 91 款主板 FLASH_WINDOWS_*_BIOS_ONLY.bat 预检逻辑
+# 生成全部主板的 board.json 和适用的 FLASH_WINDOWS.bat
 python tools/board_pipeline.py gen-flash-scripts
 ```

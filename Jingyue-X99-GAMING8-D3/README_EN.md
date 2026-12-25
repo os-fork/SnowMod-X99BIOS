@@ -1,5 +1,9 @@
 # JGINYUE X99 GAMING8 D3 — SnowMod-X99BIOS Bilingual Modded BIOS (`SnowMod-GM8D3-v5.5`)
 
+> `兼容性体检.bat` creates a local hardware report without running FPT. Review it and press C to copy. Share only the JSON, never logs or backups.
+
+> **Windows kit v6.5**　Run `一键刷写BIOS.bat`. Match the filename in `board.json` as menu numbers can change. `B` backs up, `R` restores a matching local backup, `I` shows details. Keep `backups/` and `logs/`. Use `A → B` for a full backup or `A → E` to flash only the BIOS region from a registered ROM.
+
 > **Related Docs**: [中文说明](README.md)
 
 > [!WARNING]

@@ -31,3 +31,6 @@ Jingyue-X99-8D3-2.5G/src/*.obj
 Jingsha-X99-8D3/src/*.obj
 __pycache__/
 *.py[cod]
+/*/backups/
+/*/logs/
+SnowMod-compat.json

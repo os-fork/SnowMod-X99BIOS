@@ -1,5 +1,9 @@
 # 梅捷 SY-X99E-D3（定制版 BIOS）
 
+> `兼容性体检.bat` 只读检测硬件，不运行 FPT。检查内容后按 C 复制。反馈时仅分享兼容性 JSON，切勿公开原始日志或备份。
+
+> **Windows 套件 v6.5**　运行 `一键刷写BIOS.bat`，以 `board.json` 和实际文件名为准，菜单编号随文件变化。`B` 仅备份，`R` 恢复本机备份，`I` 查看信息。请保存 `backups/` 和 `logs/`。`A → B` 单独备份整片，`A → E` 从已登记 ROM 提取并仅写 BIOS 区。
+
 > **适用主板**：梅捷 SOYO SY-X99E-D3（单路 LGA2011-3，16 MB SPI Flash，`$FID = X9P31003`）
 > **验证状态**：⚠️ 暂未实机测试
 > **快速入口**：[📦 下载一键刷写套件 (Soyo-X99E-D3-flash-kit.zip)](https://github.com/snow930/SnowMod-X99BIOS/releases/download/Soyo-X99E-D3/Soyo-X99E-D3-flash-kit.zip)
@@ -12,7 +16,7 @@
 - 🌐 **专为玩家重构的中英对照与批注菜单**：左栏精简专业中文，右栏首行置顶 `[Original English Name]` 英文原名对照，关键项补充 `[本固件]` 实效批注；内置 907 字形 `SimSun 16px` 点阵字库，全部字符 0 缺字、0 术语黑名单命中，保留原厂 `SOYO / X99E-D3` 型号标识与 SnowMod 品牌印记。
 - 🚀 **原厂原生 ReBAR 开箱即用**：保留原厂原生 `PciBus` ReBAR 引擎并默认开启，清 CMOS 后自动生效，**无需运行 `ReBarState.exe`**。
 - 🔓 **解锁隐藏超频菜单**：开放 `超频设置`、`页面策略`、`内存训练`、`XE 倍频限制`、`SOCKET RAPL Config` 与 `CPU C State` 隐藏限制（原厂已开放内存时序与电压调节）。
-- 🛡️ **开箱甜点调优 + Win10/11 微码安全旁路**：默认关闭 CSM、优化 C2 状态与 PCIe L1/ASPM 稳定性，关掉 S3 睡眠防止唤醒丢设置；配套 `WIN10_11_MCUPDATE_TOGGLE.bat` 一键安全旁路 Win10/11 系统微码。
+- 🛡️ **开箱甜点调优 + Win10/11 微码安全旁路**：默认关闭 CSM、优化 C2 状态与 PCIe L1/ASPM 稳定性，关掉 S3 睡眠防止唤醒丢设置；配套 `微码开关工具.bat` 一键安全旁路 Win10/11 系统微码。
 
 ## ⚠️ 刷前必看
 
@@ -21,7 +25,7 @@
 > 2. **刷写时选 `[1]` 还是 `[2]`？**：运行脚本时会提示选择版本：
 >    - **`[1]` 甜点默认版（`X99ED3ZH_8M.bin` / `X99ED3ZH.ROM`，现代显卡推荐）**：默认关闭 CSM、开启 Above 4G 与原生 ReBAR，并启用鸡血/C-State/ASPM 调优。
 >    - **`[2]` 原版默认版（`X99ED3ZH_DEF_8M.bin` / `X99ED3ZH_DEF.ROM`，老显卡兼容）**：保留全部魔改功能及中英对照与批注菜单，同时把默认设置恢复为原厂默认（默认开启 CSM、关闭 Above 4G/ReBAR），**专为关闭 CSM 后黑屏的老显卡 / 无 GOP 显卡准备**。
-> 3. **优先只刷 8 MB BIOS 区**：解压后请把目录放到**纯英文短路径**（例如 `C:\X99ED3\`），优先右键以管理员身份运行 **`FLASH_WINDOWS_X99ED3_BIOS_ONLY.bat`** 仅刷写 8 MB BIOS 区——不动原厂 IFD 与 ME，风险最低且自带字节校验与回读核对。
+> 3. **优先只刷 8 MB BIOS 区**：解压后请把目录放到**纯英文短路径**（例如 `C:\X99ED3\`），优先右键以管理员身份运行 **`一键刷写BIOS.bat`** 仅刷写 8 MB BIOS 区——不动原厂 IFD 与 ME，风险最低且自带字节校验与回读核对。
 > 4. **避免中文 BIOS 乱码**：使用 `_DEF` 原版默认版或开启 CSM 时，**切勿在 `视频 (Video) = 传统模式 (Legacy)` 状态下直接开启 `大于 4G 地址解码`（Above 4G Decoding）**（会导致传统 VBE 初始化失败、回退 80×25 纯文本模式而满屏乱码）。现代 UEFI 显卡如需开启 4G/ReBAR，请直接刷甜点版并断电清 CMOS，或在 BIOS 内按顺序操作：**先将 `CSM → 视频` 改为 `UEFI` 保存重启 → 再禁用 `CSM` → 最后开启 `Above 4G` / `ReBAR`**；无 GOP 老卡/矿卡保持 `_DEF` 默认关闭 4G 即可。若已出现乱码，断电清 CMOS 即可恢复。
 
 ## 🚀 三步刷写与上手
@@ -29,8 +33,8 @@
 ### 第一步：一键刷入 BIOS
 
 1. 将套件解压到**纯英文短路径**（例如 `C:\X99ED3\`，避免中文路径导致 FPT 报错）。
-2. 右键 **`FLASH_WINDOWS_X99ED3_BIOS_ONLY.bat`** → 选择 **以管理员身份运行**。
-3. 根据你的显卡选择 **`1`**（甜点默认版，现代显卡推荐）或 **`2`**（原版默认版，老显卡防黑屏），确认主板型号后输入 **`Y`**；脚本会先备份当前 8 MB BIOS 区到 `BACKUP_BIOS_PRE_X99ED3.BIN`，随后写入固件（FPT 询问是否继续时按 **`Y`**）并自动回读校验。（如需 16 MB 整片刷写可用 `FLASH_WINDOWS_X99ED3_FULL.bat`，DOS 启动盘环境可用 `X_X99ED3.bat`。）
+2. 以管理员身份运行 `一键刷写BIOS.bat`，核对型号、PCB 版本和引导模式。
+> Windows 默认关闭整片写入。完整 ROM 仅供核对板型后使用编程器恢复。
 4. 校验通过后按提示重启电脑。
 
 ### 第二步：清 CMOS 与新手调压推荐
@@ -56,7 +60,7 @@
 
 ### 第三步：按需开启 Win10/11 微码安全旁路
 
-1. 先用 **CPU-Z / HWiNFO** 检查全核睿频（鸡血）是否已生效：**已生效则无需运行**（实测开启微码旁路可能导致内存延迟增加约 `11–12 ns`）；仅当鸡血未生效时，再右键以管理员身份运行 [`WIN10_11_MCUPDATE_TOGGLE.bat`](WIN10_11_MCUPDATE_TOGGLE.bat) 按 **`Y`** 启用微软签名微码旁路并重启（随时可再次运行按 **`R`** 无损还原；**切勿手动直接删除 `System32\mcupdate_GenuineIntel.dll`**，否则 Win10/11 会进开机修复蓝屏循环）。若使用 E5 v4 或 Linux / ESXi 宿主机可跳过本步。
+1. 先用 **CPU-Z / HWiNFO** 检查全核睿频（鸡血）是否已生效：**已生效则无需运行**（实测开启微码旁路可能导致内存延迟增加约 `11–12 ns`）；仅当鸡血未生效时，再右键以管理员身份运行 [`微码开关工具.bat`](微码开关工具.bat) 按 **`Y`** 启用微软签名微码旁路并重启（随时可再次运行按 **`R`** 无损还原；**切勿手动直接删除 `System32\mcupdate_GenuineIntel.dll`**，否则 Win10/11 会进开机修复蓝屏循环）。若使用 E5 v4 或 Linux / ESXi 宿主机可跳过本步。
 2. 本版使用原厂原生 `PciBus` ReBAR 引擎，**无需运行 `ReBarState.exe`**。
 3. **重启电脑**，打开 HWiNFO / CPU-Z / GPU-Z 即可确认全核睿频、三路负压与 ReBAR 全部生效。
 
@@ -70,10 +74,10 @@
 
 **Q：怎么回退到刷机前或官方原厂底包？**
 1. **方式一（最推荐，还原刷机前备份）**：在纯英文目录中用管理员终端执行（还原刷写脚本自动生成的 8 MB 备份）：
-   `fptw64.exe -f BACKUP_BIOS_PRE_X99ED3.BIN -bios`
+使用 一键刷写BIOS.bat 的 R 恢复已校验的本机 BIOS 备份。
 2. **方式二（刷回原厂 16 MB 底包）**：将 [`bak/x9p31003-soyo.bin`](bak/x9p31003-soyo.bin) 复制到当前纯英文目录，用管理员终端执行：
    `fptw64.exe -f x9p31003-soyo.bin`
-3. **还原 Win10/11 原版微码**：运行 **`WIN10_11_MCUPDATE_TOGGLE.bat`** 按 **`R`** 即可一键无损恢复。
+3. **还原 Win10/11 原版微码**：运行 **`微码开关工具.bat`** 按 **`R`** 即可一键无损恢复。
 
 ## 🔧 技术细节、文件清单与校验值（进阶参考）
 
@@ -116,10 +120,10 @@ Soyo-X99E-D3/
 ├─ X99ED3ZH_DEF_8M.bin                   # 原版默认版 8MB BIOS 区（保持原厂默认，老显卡兼容）
 ├─ X99ED3ZH.ROM                          # 16MB 完整镜像（原厂 IFD/ME + 魔改 BIOS 区）
 ├─ X99ED3ZH_DEF.ROM                      # 原版默认版 16MB 完整镜像（保持原厂默认，老显卡兼容）
-├─ FLASH_WINDOWS_X99ED3_BIOS_ONLY.bat    # Windows 首选：提权 + 备份 + 仅刷 8MB BIOS 区 + 回读校验
-├─ FLASH_WINDOWS_X99ED3_FULL.bat         # Windows 备用：提权 + 备份 + 16MB 整片刷写
-├─ X_X99ED3.bat / X_X99ED3_NOBACKUP.bat  # DOS：16MB 整片刷写脚本
-├─ WIN10_11_MCUPDATE_TOGGLE.bat             # Windows 10/11 微软签名微码旁路脚本
+├─ 一键刷写BIOS.bat     # SnowMod v6.5
+├─ board.json     # 主板策略、镜像与 SHA256
+├─ X_DOS.bat / X_DOS_NOBACKUP.bat  # DOS：16MB 整片刷写脚本
+├─ 微码开关工具.bat             # Windows 10/11 微软签名微码旁路脚本
 ├─ fpt.exe / fptw64.exe / fparts.txt / idrvdll32e.DLL / pmxdll32e.DLL
 ├─ README.md                             # 本说明文档
 └─ bak/

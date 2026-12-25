@@ -1,5 +1,9 @@
 # HUANANZHI X99-TF V3.0 (V3.0 Stable Base + Native V6.0 ReBAR + Stability Defaults)
 
+> `兼容性体检.bat` creates a local hardware report without running FPT. Review it and press C to copy. Share only the JSON, never logs or backups.
+
+> **Windows kit v6.5**　Run `一键刷写BIOS.bat`. Match the filename in `board.json` as menu numbers can change. `B` backs up, `R` restores a matching local backup, `I` shows details. Keep `backups/` and `logs/`. Use `A → B` for a full backup or `A → E` to flash only the BIOS region from a registered ROM.
+
 > 中文说明: [README.md](README.md)  
 > **Naming**: this directory `Huananzhi-X99-TF-V3.0/` is **`V3.0`** (V3 + ReBAR Native); image files are `TFZH_V30.ROM` / `TFZH_V30_8M.bin`.
 
@@ -10,7 +14,7 @@
 
 > [!WARNING]
 > **Mind the offset sign: `Offset Prefix` must be `-` (negative); positive values do nothing**  
-> Now upgraded to **SnowMod v5.5**: IA / CLR / SA `Offset Prefix` **defaults to `[-]`** (sweet-spot defaults: `Core -30 mV`, `CLR -20 mV`, `SA 0 mV`; `-110 mV` artificial cap removed while keeping the OC Mailbox 11-bit overflow guard `<= 1000 mV`; positive `+` values are ignored by the engine). Also adds `ocBins == 7` (unlocked XE / E5-16xx v3) `MSR 0x150` takeover with `Core Max OC Ratio = 0` XE ratio preservation, `MSR 0x601 <= 2040` (255 A) clamp, and the 56 B `SmOcSnap` `BS|RT` runtime snapshot (for `tools/SNOWMOD_OC_CHECK.bat`).
+> Now upgraded to **SnowMod v5.5**: IA / CLR / SA `Offset Prefix` **defaults to `[-]`** (sweet-spot defaults: `Core -30 mV`, `CLR -20 mV`, `SA 0 mV`; `-110 mV` artificial cap removed while keeping the OC Mailbox 11-bit overflow guard `<= 1000 mV`; positive `+` values are ignored by the engine). Also adds `ocBins == 7` (unlocked XE / E5-16xx v3) `MSR 0x150` takeover with `Core Max OC Ratio = 0` XE ratio preservation, `MSR 0x601 <= 2040` (255 A) clamp, and the 56 B `SmOcSnap` `BS|RT` runtime snapshot (for `tools/鸡血超频检测.bat`).
 
 > [!CAUTION]
 > **⚡ v5.5 VRM & Power Delivery Safety Warning (Mandatory Read)**: `v5.5` sweet-spot enables **`PL1 Ovrd = Enabled` + `PL1 = Auto` (`1.2x / 1.4x` factory fused TDP)** with **`PL1 Time Window (Tau) = 56 s`** (`_DEF` / `PL1 Ovrd = Disabled` stays at **`1.0x / 1.2x` factory TDP** and stock `Tau`). **On X99 motherboards with weak VRM cooling, no direct airflow, or aging MOSFETs, lower `PL1 Tau` back to `1 s`, keep `SVID = Enabled`, cap PL1/PL2 manually, or use the `_DEF` variant — NEVER blindly run prolonged extreme stress tests, or you risk burning out the VRM!**
@@ -21,7 +25,7 @@
 > **Flashing Risk: Strictly for `HUANANZHI X99-TF V3.0` (and legacy `V1.0` / `V1.1` / `V2.0`, 16 MB SPI Flash) — Do NOT cross-flash onto `V6.0` hardware or other models**
 > - **Verify PCB Revision**: Built on `TFV30JX` and hardware-verified on both `X99-TF V3.0` and **`X99-TF V1.1`** (the separate `X99-TF V1.1` subproject has been merged and retired into `V3.0`). Legacy `X99-TF V1` and `V2` boards can also flash V3-series BIOS images (including `V3.0`), whereas **none of V1 / V2 / V3 can flash `V6.0` BIOS**. Flashing even the 8 MB `-bios` region onto a newer `V6.0` board or a different X99 model can cause LAN/sensor loss or a no-POST brick due to VRM PWM, clock generator, or IFD layout differences.
 > - **Clear CMOS After Cross-Version Flashing**: If upgrading from an older modded BIOS (especially legacy builds with external `ReBarDxe`), you **must** clear CMOS or press `F9` (`Load Optimized Defaults`) in BIOS after flashing to purge stale NVRAM variables, or Native ReBAR and voltage offsets may misbehave.
-> - **Prefer 8 MB Region Flash**: Use [`FLASH_WINDOWS_V30_BIOS_ONLY.bat`](FLASH_WINDOWS_V30_BIOS_ONLY.bat) (includes SMBIOS board pre-check, 8 MB partition size guard, and read-back verification). To roll back to the stock BIOS at any time, copy [`bak/TFV30JX.bin`](bak/TFV30JX.bin) to the kit root and run `fptw64.exe -f TFV30JX.bin`.
+> - **Prefer 8 MB Region Flash**: Use [`一键刷写BIOS.bat`](一键刷写BIOS.bat) (includes SMBIOS board pre-check, 8 MB partition size guard, and read-back verification). To roll back to the stock BIOS at any time, copy [`bak/TFV30JX.bin`](bak/TFV30JX.bin) to the kit root and run `fptw64.exe -f TFV30JX.bin`.
 > - **Prevent Garbled Chinese BIOS Text**: When using the `_DEF` Stock-Defaults edition or with CSM enabled, **never enable `Above 4G Decoding` while `Video = Legacy`** (this causes Legacy VBE initialization to fail and fall back to 80×25 plain text mode, resulting in full-screen garbled characters). For modern UEFI GOP GPUs, flash the Sweet-Spot edition and clear CMOS, or change BIOS settings strictly in this order: **set `CSM → Video` to `UEFI` → save & reboot → disable `CSM` → enable `Above 4G` / `ReBAR`**. Legacy/non-GOP GPUs should keep Above 4G disabled under `_DEF`. If garbled text already occurred, power off and clear CMOS to recover.
 
 
@@ -125,6 +129,6 @@ All 8 shots below were taken on a real **HUANANZHI X99-TF V3.0** running the **`
 
 ## 3. Quick Start
 
-1. **Flash 8 MB BIOS Region**: Right-click [`FLASH_WINDOWS_V30_BIOS_ONLY.bat`](FLASH_WINDOWS_V30_BIOS_ONLY.bat) → **Run as administrator** (backs up current BIOS region to `BACKUP_BIOS_PRE_V30.BIN` and flashes `TFZH_V30_8M.bin`; press `Y` when prompted).
+1. **Flash 8 MB BIOS Region**: Right-click [`一键刷写BIOS.bat`](一键刷写BIOS.bat) → **Run as administrator** (backs up current BIOS region to `backups/<run>-bios.bin` and flashes `TFZH_V30_8M.bin`; press `Y` when prompted).
 2. **Clear CMOS / Load Defaults**: Clear CMOS or load optimized defaults in BIOS, then re-apply your preferred IA/CLR voltage offsets and ratios under `Intel 平台设置` (**`Offset Prefix` must be `-`: positive values are ignored**; e.g. IA `-50 ~ -65 mV`, CLR `-35 ~ -45 mV`, `5 mV` steps).
-3. Check **CPU-Z / HWiNFO** first to see if all-core turbo is already active: **if it is already active, do NOT run this toggle** (enabling the bypass can add ~`11–12 ns` RAM latency). Only if turbo fails to activate, right-click [`WIN10_11_MCUPDATE_TOGGLE.bat`](WIN10_11_MCUPDATE_TOGGLE.bat) → **Run as administrator**, press **`Y`**, and reboot (run again and press **`R`** anytime to restore losslessly; **NEVER delete `System32\mcupdate_GenuineIntel.dll` manually**, or Win10/11 will enter an automatic repair BSOD loop). E5 v4 or Linux / ESXi users can skip this step.
+3. Select by filename, confirm the exact board ID and enter `Y`. The tool backs up to `backups/` and verifies readback.

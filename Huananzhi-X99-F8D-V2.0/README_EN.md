@@ -1,5 +1,9 @@
 # HUANANZHI X99-F8D V2.0 Dual-Socket (Custom BIOS)
 
+> `兼容性体检.bat` creates a local hardware report without running FPT. Review it and press C to copy. Share only the JSON, never logs or backups.
+
+> **Windows kit v6.5**　Run `一键刷写BIOS.bat`. Match the filename in `board.json` as menu numbers can change. `B` backs up, `R` restores a matching local backup, `I` shows details. Keep `backups/` and `logs/`. Use `A → B` for a full backup or `A → E` to flash only the BIOS region from a registered ROM.
+
 > **Supported Motherboard**: HUANANZHI X99-F8D V2.0 Dual-Socket (16 MB SPI Flash) ｜ **Verification Status**: ⚠️ Untested on real hardware  
 > **Quick Entry**: [📦 Download One-Click Flash Kit](https://github.com/snow930/SnowMod-X99BIOS/releases/download/Huananzhi-X99-F8D-V2.0/Huananzhi-X99-F8D-V2.0-flash-kit.zip) ｜ [中文说明](README.md)
 
@@ -13,7 +17,7 @@ Deeply customized based on the stock HUANANZHI **X99-F8D V2.0** base image [`bak
 - **Dual-Socket Dynamic E5 v3 Turbo Unlock + 3-Rail IA/CLR/SA Undervolt & Power-Limit Decoupling**: Integrates the `A134C001` v5.5 main engine and `F8dv2MpAll` dual-socket sync driver, supporting independent `5–110 mV` undervolting for Core (IA), Ring/Cache (CLR), and System Agent (SA), and decouples `PpmInitialize` overwrites so PL1/PL2 (default fallback `205W/230W`, clamped at `300W/350W`) take effect from the BIOS menu; automatically skips turbo multiplier unlock on E5 v4 while preserving voltage tuning.
 - **Native Resizable BAR from Homologous `F8DV311`**: Transplanted native ReBAR `PciBus` (with PCIe ExtCap `0x15` enumeration) from HUANANZHI's newer homologous `F8DV311` (`$FID = X9F8D012`) and instruction-level relocated `GetPolicy` to match `F8DV27`'s actual `Setup` (`0x7D` bytes), bound to **`大于 4G 地址解码` (`Above 4G Decoding`)** — enabled out of the box with `CSM` disabled, no need to run `ReBarState.exe`.
 - **Preserves Stock Super I/O / WOL / ACPI Stack & Unlocks Hidden Menus**: Retains `F8DV27`'s stock `GenericSio`, `SioDxeInit`, onboard Realtek dual-NIC (`RTLG`/`RTLA`) `_PRW`, and **`Lan Wake up Control = Enabled`** default; defaults OC On, Package `C2`, `C3`/`C6`/`DMI ASPM`/`PCIe RP L1 Substates`/`MemTest` Disabled, and unlocks `OverClocking Feature`, `Page Policy`, `Memory Training`, `XE Ratio Limit`, and the stock-omitted `Memory Timings & Voltage Override` (`Form 0x81`).
-- **Win10/11 Microcode Safe Bypass**: Bundles `WIN10_11_MCUPDATE_TOGGLE.bat`, using a Microsoft WHQL-signed placeholder file to prevent the automatic repair boot loop caused by deleting the file directly.
+- **Win10/11 Microcode Safe Bypass**: Bundles `微码开关工具.bat`, using a Microsoft WHQL-signed placeholder file to prevent the automatic repair boot loop caused by deleting the file directly.
 
 ---
 
@@ -24,7 +28,7 @@ Deeply customized based on the stock HUANANZHI **X99-F8D V2.0** base image [`bak
 > 2. **Choose `[1]` or `[2]` Based on Your GPU**:
 >    - For modern UEFI GOP-capable GPUs + GPT OS drives (including ESXi/PVE UEFI hypervisor boots), choose **`[1]` Sweet-Spot Default** (`F8DV2ZH_8M.bin`, CSM off, Above 4G/native ReBAR on by default);
 >    - For legacy GPUs, non-GOP display cards, legacy MBR boot, or if unsure of compatibility, choose **`[2]` Stock-Defaults Variant** (`F8DV2ZH_DEF_8M.bin`, keeps all modded features and menu unlocks while enabling CSM by default).
-> 3. **Strongly Recommend Flashing Only the 8 MB BIOS Region**: Run **`FLASH_WINDOWS_F8DV2_BIOS_ONLY.bat`** first (auto-backs up to `BACKUP_BIOS_PRE_F8DV2.BIN`, enforces 8MB boundary guard, and runs `SHA256` read-back verification), leaving stock IFD and ME untouched.
+> 3. **Strongly Recommend Flashing Only the 8 MB BIOS Region**: Run **`一键刷写BIOS.bat`** first (auto-backs up to `backups/<run>-bios.bin`, enforces 8MB boundary guard, and runs `SHA256` read-back verification), leaving stock IFD and ME untouched.
 > 4. **Prevent Garbled Chinese BIOS Text**: When using the `_DEF` Stock-Defaults edition or with CSM enabled, **never enable `Above 4G Decoding` while `Video = Legacy`** (this causes Legacy VBE initialization to fail and fall back to 80×25 plain text mode, resulting in full-screen garbled characters). For modern UEFI GOP GPUs, flash the Sweet-Spot edition and clear CMOS, or change BIOS settings strictly in this order: **set `CSM → Video` to `UEFI` → save & reboot → disable `CSM` → enable `Above 4G` / `ReBAR`**. Legacy/non-GOP GPUs should keep Above 4G disabled under `_DEF`. If garbled text already occurred, power off and clear CMOS to recover.
 
 ---
@@ -34,10 +38,10 @@ Deeply customized based on the stock HUANANZHI **X99-F8D V2.0** base image [`bak
 ### Step 1: One-Click Flash (Windows)
 
 1. Place the extracted `Huananzhi-X99-F8D-V2.0` folder in a **short ASCII-only path** (e.g., `D:\F8DV2\`).
-2. Right-click **`FLASH_WINDOWS_F8DV2_BIOS_ONLY.bat`** → **Run as administrator** (automatically backs up `BACKUP_BIOS_PRE_F8DV2.BIN` and verifies `8,388,608` bytes).
-3. Enter **`1`** (Sweet-Spot `F8DV2ZH_8M.bin`) or **`2`** (Stock-Defaults `F8DV2ZH_DEF_8M.bin`), and press **`Y`** when FPT asks for confirmation.
+2. Run `一键刷写BIOS.bat` as administrator. Check the board, PCB revision and boot mode.
+3. Select by filename, confirm the exact board ID and enter `Y`. The tool backs up to `backups/` and verifies readback.
 
-> **Alternative Methods**: For a full 16 MB flash, run **`FLASH_WINDOWS_F8DV2_FULL.bat`**; under DOS/FreeDOS, run **`X_F8DV2.bat`**.
+> Full writes are disabled by default. Reserve full ROMs for programmer recovery after checking the board.
 
 ### Step 2: Clear CMOS & Tune Undervolting as Needed
 
@@ -64,7 +68,7 @@ Deeply customized based on the stock HUANANZHI **X99-F8D V2.0** base image [`bak
 
 ### Step 3: Optional Win10/11 Microcode Toggle (Required Only for E5 v3 Turbo Unlock)
 
-- Check **CPU-Z / HWiNFO** first to see if all-core turbo is already active: **if it is already active, do NOT run this toggle** (enabling the bypass can add ~`11–12 ns` RAM latency). Only if turbo fails to activate, right-click [`WIN10_11_MCUPDATE_TOGGLE.bat`](WIN10_11_MCUPDATE_TOGGLE.bat) → **Run as administrator**, press **`Y`**, and reboot (run again and press **`R`** anytime to restore losslessly; **NEVER delete `System32\mcupdate_GenuineIntel.dll` manually**, or Win10/11 will enter an automatic repair BSOD loop). E5 v4 or Linux / ESXi users can skip this step.
+- Check **CPU-Z / HWiNFO** first to see if all-core turbo is already active: **if it is already active, do NOT run this toggle** (enabling the bypass can add ~`11–12 ns` RAM latency). Only if turbo fails to activate, right-click [`微码开关工具.bat`](微码开关工具.bat) → **Run as administrator**, press **`Y`**, and reboot (run again and press **`R`** anytime to restore losslessly; **NEVER delete `System32\mcupdate_GenuineIntel.dll` manually**, or Win10/11 will enter an automatic repair BSOD loop). E5 v4 or Linux / ESXi users can skip this step.
 
 ---
 
@@ -81,7 +85,7 @@ Deeply customized based on the stock HUANANZHI **X99-F8D V2.0** base image [`bak
 - **Q: Why wasn't `F8DV311` used directly as the base image?**
   - Per-module disassembly comparison showed that besides adding 4 Intel `SpsPei/SpsSmm/SpsDxe` modules, `F8DV311` (`2024-11-08`) differs from `F8DV27` in `GenericSio` (`27,872 → 28,064` B), `SioDxeInit` (`9,888 → 10,112` B), and IFD page `0x0`, likely corresponding to a different board hardware/SIO revision. Therefore, we kept the field-proven **`F8DV27`** base and safely transplanted only `F8DV311`'s native ReBAR `PciBus` (same vendor family, zero SIO coupling at the PE layer), combining stability with native ReBAR.
 - **Q: How do I roll back to the stock BIOS?**
-  - Roll back to pre-flash backup: `fptw64.exe -f BACKUP_BIOS_PRE_F8DV2.BIN -bios`; roll back to stock base image: `fptw64.exe -f bak\F8DV27.bin`.
+Use R in 一键刷写BIOS.bat to restore a verified local BIOS backup.
 
 ---
 

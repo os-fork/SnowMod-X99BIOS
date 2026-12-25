@@ -1,5 +1,9 @@
 # 黑金刚 X99 Ultra D4（定制版 BIOS）
 
+> `兼容性体检.bat` 只读检测硬件，不运行 FPT。检查内容后按 C 复制。反馈时仅分享兼容性 JSON，切勿公开原始日志或备份。
+
+> **Windows 套件 v6.5**　运行 `一键刷写BIOS.bat`，以 `board.json` 和实际文件名为准，菜单编号随文件变化。`B` 仅备份，`R` 恢复本机备份，`I` 查看信息。请保存 `backups/` 和 `logs/`。
+
 > **适用主板**：黑金刚 KINGBOX X99 Ultra D4（`$FID = X9UD4001`，SMBIOS `KINGBOX / X99Ultra-D4`，8 MB 纯 BIOS Region）
 > **验证状态**：✅ 社区已实测（B 站评论玩家「蓝雨地」反馈黑金刚 X99 Ultra D4 实机刷入正常无问题）
 > **快速入口**：[📦 下载一键刷写套件 (Kingbox-X99-Ultra-D4-flash-kit.zip)](https://github.com/snow930/SnowMod-X99BIOS/releases/download/Kingbox-X99-Ultra-D4/Kingbox-X99-Ultra-D4-flash-kit.zip)
@@ -21,7 +25,7 @@
 > 2. **刷写时选 `[1]` 还是 `[2]`？**：运行脚本时会提示选择版本：
 >    - **`[1]` 甜点默认版（`KBUD4ZH_8M.bin`，现代显卡推荐）**：默认关闭 CSM、开启 Above 4G 与原生 ReBAR，并启用鸡血/C-State/ASPM 调优。
 >    - **`[2]` 原版默认版（`KBUD4ZH_DEF_8M.bin`，老显卡兼容）**：保留全部魔改功能及中英对照与批注菜单，同时把默认设置恢复为原厂默认（默认开启 CSM、关闭 Above 4G/ReBAR），**专为关闭 CSM 后黑屏的老显卡 / 无 GOP 显卡准备**。
-> 3. **仅提供 8 MB BIOS 区镜像（绝对不动 IFD/ME）**：本板原厂底包为 8 MB 纯 BIOS Region（不含 IFD/ME/GbE），因此本套件**仅提供 8 MB 镜像（`KBUD4ZH_8M.bin` / `KBUD4ZH_DEF_8M.bin`）与 `-bios` 刷写脚本**。请解压到纯英文短路径后，右键以管理员身份运行 **`FLASH_WINDOWS_KBUD4_BIOS_ONLY.bat`**（会自动校验 `8388608` 字节、备份原片并在刷后回读校验）。
+> 3. **仅提供 8 MB BIOS 区镜像（绝对不动 IFD/ME）**：本板原厂底包为 8 MB 纯 BIOS Region（不含 IFD/ME/GbE），因此本套件**仅提供 8 MB 镜像（`KBUD4ZH_8M.bin` / `KBUD4ZH_DEF_8M.bin`）与 `-bios` 刷写脚本**。请解压到纯英文短路径后，右键以管理员身份运行 **`一键刷写BIOS.bat`**（会自动校验 `8388608` 字节、备份原片并在刷后回读校验）。
 > 4. **避免中文 BIOS 乱码**：使用 `_DEF` 原版默认版或开启 CSM 时，**切勿在 `视频 (Video) = 传统模式 (Legacy)` 状态下直接开启 `大于 4G 地址解码`（Above 4G Decoding）**（会导致传统 VBE 初始化失败、回退 80×25 纯文本模式而满屏乱码）。现代 UEFI 显卡如需开启 4G/ReBAR，请直接刷甜点版并断电清 CMOS，或在 BIOS 内按顺序操作：**先将 `CSM → 视频` 改为 `UEFI` 保存重启 → 再禁用 `CSM` → 最后开启 `Above 4G` / `ReBAR`**；无 GOP 老卡/矿卡保持 `_DEF` 默认关闭 4G 即可。若已出现乱码，断电清 CMOS 即可恢复。
 
 ## 🚀 三步刷写与上手
@@ -29,8 +33,8 @@
 ### 第一步：一键刷入 BIOS
 
 1. 将套件解压到**纯英文短路径**（例如 `C:\KBUD4\`，避免中文路径导致 FPT 工具报错）。
-2. 右键 **`FLASH_WINDOWS_KBUD4_BIOS_ONLY.bat`** → 选择 **以管理员身份运行**。
-3. 根据显卡选择 **`1`**（甜点默认版，现代显卡推荐）或 **`2`**（原版默认版，老显卡防黑屏），确认主板型号后输入 **`Y`**；脚本会先备份当前 8 MB BIOS 区到 `BACKUP_BIOS_PRE_KBUD4.BIN` 并核对字节大小，随后开始刷写（FPT 提示是否继续时按 **`Y`**）并自动回读校验。（DOS 启动盘环境可用 `X_KBUD4_BIOS_ONLY.bat`。）
+2. 以管理员身份运行 `一键刷写BIOS.bat`，核对型号、PCB 版本和引导模式。
+3. 按文件名选择固件，核对完整型号后输入 `Y`。脚本先备份到 `backups/`，写入后回读校验。
 4. 校验通过后按提示重启电脑。
 
 ### 第二步：清 CMOS 与新手调压推荐
@@ -56,7 +60,7 @@
 
 ### 第三步：按需开启 Win10/11 微码安全旁路
 
-1. 先用 **CPU-Z / HWiNFO** 检查全核睿频（鸡血）是否已生效：**已生效则无需运行**（实测开启微码旁路可能导致内存延迟增加约 `11–12 ns`）；仅当鸡血未生效时，再右键以管理员身份运行 [`WIN10_11_MCUPDATE_TOGGLE.bat`](WIN10_11_MCUPDATE_TOGGLE.bat) 按 **`Y`** 启用微软签名微码旁路并重启（随时可再次运行按 **`R`** 无损还原；**切勿手动直接删除 `System32\mcupdate_GenuineIntel.dll`**，否则 Win10/11 会进开机修复蓝屏循环）。若使用 E5 v4 或 Linux / ESXi 宿主机可跳过本步。
+1. 先用 **CPU-Z / HWiNFO** 检查全核睿频（鸡血）是否已生效：**已生效则无需运行**（实测开启微码旁路可能导致内存延迟增加约 `11–12 ns`）；仅当鸡血未生效时，再右键以管理员身份运行 [`微码开关工具.bat`](微码开关工具.bat) 按 **`Y`** 启用微软签名微码旁路并重启（随时可再次运行按 **`R`** 无损还原；**切勿手动直接删除 `System32\mcupdate_GenuineIntel.dll`**，否则 Win10/11 会进开机修复蓝屏循环）。若使用 E5 v4 或 Linux / ESXi 宿主机可跳过本步。
 2. 本版使用原厂原生 `PciBus` ReBAR 引擎，**无需运行 `ReBarState.exe`**。
 3. **重启电脑**，打开 HWiNFO / CPU-Z / GPU-Z 即可查看全核睿频、三路负压与 ReBAR 状态。
 
@@ -70,10 +74,10 @@
 
 **Q：怎么回退到刷机前或官方原厂底包？**
 1. **方式一（还原刷机前备份）**：在纯英文目录中用管理员终端执行：
-   `fptw64.exe -f BACKUP_BIOS_PRE_KBUD4.BIN -bios`
+使用 一键刷写BIOS.bat 的 R 恢复已校验的本机 BIOS 备份。
 2. **方式二（刷回原厂 8 MB 底包）**：使用 [`bak/X9UD4001_8M.rom`](bak/X9UD4001_8M.rom)（将其复制到当前目录，或指定完整路径），**务必带上 `-bios` 参数**：
    `fptw64.exe -f X9UD4001_8M.rom -bios`
-3. **还原 Win10/11 原版微码**：运行 **`WIN10_11_MCUPDATE_TOGGLE.bat`** 按 **`R`** 即可一键无损恢复。
+3. **还原 Win10/11 原版微码**：运行 **`微码开关工具.bat`** 按 **`R`** 即可一键无损恢复。
 
 ## 🔧 技术细节、文件清单与校验值（进阶参考）
 
@@ -109,9 +113,9 @@
 Kingbox-X99-Ultra-D4/
 ├─ KBUD4ZH_8M.bin                       # 魔改 8MB 纯 BIOS 区（Windows/DOS -bios 刷写）
 ├─ KBUD4ZH_DEF_8M.bin                   # 原版默认版 8MB BIOS 区（保持原厂默认，老显卡兼容）
-├─ FLASH_WINDOWS_KBUD4_BIOS_ONLY.bat    # Windows 首选：提权 + 备份 + 8MB 校验 + -bios 刷写 + 回读校验
-├─ X_KBUD4_BIOS_ONLY.bat                # DOS：备份 + fpt -f KBUD4ZH_8M.bin -bios
-├─ WIN10_11_MCUPDATE_TOGGLE.bat            # Windows 10/11 微软签名微码旁路脚本
+├─ 一键刷写BIOS.bat     # SnowMod v6.5
+├─ X_DOS_BIOS_ONLY.bat                # DOS：备份 + fpt -f KBUD4ZH_8M.bin -bios
+├─ 微码开关工具.bat            # Windows 10/11 微软签名微码旁路脚本
 ├─ fpt.exe / fptw64.exe / fparts.txt / idrvdll32e.DLL / pmxdll32e.DLL
 ├─ README.md                            # 本说明文档
 └─ bak/

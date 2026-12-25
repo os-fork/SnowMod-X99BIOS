@@ -1,0 +1,70 @@
+{
+  "id": "Jingyue-X99-8D4-2.5G-V1.41",
+  "name": "Jingyue-X99-8D4-2.5G-V1.41",
+  "fid": "J9984402",
+  "status": "untested",
+  "sockets": 2,
+  "expectedMemory": "DDR4",
+  "expectedProductRegex": "X99-8D4",
+  "sharedFidSiblings": [],
+  "pcbCheckNote": "请核对主板 PCB 丝印为 精粤 X99-8D4/2.5G 双路大板 V1.41（DDR4 8 槽，正统 C612 服务器南桥，$FID=J9984402，2024-09-19，16MB SPI，NCT5532D）；严禁与 DDR3 版 X99-8D3/2.5G 混刷！",
+  "flash": {
+    "programmerOnly": false,
+    "biosOnly": true,
+    "full": false,
+    "windowsFull": false
+  },
+  "variants": [
+    {
+      "name": "JY8D4ZH_8M.bin",
+      "size": 8388608,
+      "role": "bios_8m_primary",
+      "sha256": "cab71aae459b54d1170b45933370a0bf6e5d37b6df98e7c0e2b8e7b2cebbfa45",
+      "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/JY8D4/JY8D4ZH_8M.bin"
+    },
+    {
+      "name": "JY8D4ZH_DEF_8M.bin",
+      "size": 8388608,
+      "role": "bios_8m_default",
+      "sha256": "6dbe31370051e54bcc559b865b2d27b5b9441b7fb34c98ba1dfd512597574275",
+      "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/JY8D4/JY8D4ZH_DEF_8M.bin"
+    },
+    {
+      "name": "JY8D4ZH.ROM",
+      "size": 16777216,
+      "role": "full_rom",
+      "sha256": "7f336c2c59101cd3717f09abff9d40195da2ea76736a498a4e6c82f9090547e4",
+      "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/JY8D4/JY8D4ZH.ROM",
+      "biosOffset": 8388608,
+      "biosSize": 8388608,
+      "biosName": "JY8D4ZH_8M.bin",
+      "prefixSha256": "b5307cd7b1fb3bf27929f48e3f11138d57f6b0470d286f673c3a7975760fe1aa"
+    },
+    {
+      "name": "JY8D4ZH_DEF.ROM",
+      "size": 16777216,
+      "role": "full_rom_default",
+      "sha256": "2a8a0e0d9c44d1db77a72c0afb756e62235431b38fcc76df51485e35cf1c2815",
+      "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/JY8D4/JY8D4ZH_DEF.ROM",
+      "biosOffset": 8388608,
+      "biosSize": 8388608,
+      "biosName": "JY8D4ZH_DEF_8M.bin",
+      "prefixSha256": "b5307cd7b1fb3bf27929f48e3f11138d57f6b0470d286f673c3a7975760fe1aa"
+    }
+  ],
+  "dangerProductRegex": "X99-8D3|X99-F8D|X99-T8D|X99M|TITANIUM",
+  "dangerVersionRegex": "8D3|X9F8P|X9T8D|X9MP2",
+  "dangerBiosDate": "",
+  "tools": [
+    {
+      "folder": ".",
+      "pch": [],
+      "hashes": {
+        "fptw64.exe": "b7e942e903f5f6bba84c3e9294edc8cc097c1173ca249a41a4cca1ab9e15a697",
+        "idrvdll32e.DLL": "65a34921ede066338d9717ddfa134b54294bb81509d40061d2f4bc441fc392c5",
+        "pmxdll32e.DLL": "1882c65036142fee6b89042e2b7bf383aaa8e151b65942f5b74c03ab5cc4e5f9",
+        "fparts.txt": "27182b76b42a296d9f927c4c7361f55de43d9401911cc8b6c648a50b7033c99d"
+      }
+    }
+  ]
+}

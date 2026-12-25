@@ -1,5 +1,9 @@
 # 科脑 X99E3 V1.4（`X99P3003`）— SnowMod-X99BIOS v5.5
 
+> `兼容性体检.bat` 只读检测硬件，不运行 FPT。检查内容后按 C 复制。反馈时仅分享兼容性 JSON，切勿公开原始日志或备份。
+
+> **Windows 套件 v6.5**　运行 `一键刷写BIOS.bat`，以 `board.json` 和实际文件名为准，菜单编号随文件变化。`B` 仅备份，`R` 恢复本机备份，`I` 查看信息。请保存 `backups/` 和 `logs/`。`A → B` 单独备份整片，`A → E` 从已登记 ROM 提取并仅写 BIOS 区。
+
 > ⚠️ **未实机测试**｜基于 16 MB 编程器备份 `Koenao_X99E3_V1_4_MX25L12833F.BIN`（`$FID = X99P3003`，`02/22/2024`，SMBIOS `INTEL / X99E / V1.0`）适配。**已彻底清洗原备份中残留的 1,505 条运行期脏 NVRAM 变量**，由原厂 `9221315B` 干净工厂模板重建 `FV[0]`。
 
 ## 1. 主板与底包信息
@@ -37,6 +41,6 @@
 ## 4. 刷写说明
 
 - **防混刷提示**：请确认主板为科脑 `X99E3 V1.4`（`$FID = X99P3003`，`02/22/2024`，8 系桥 `ME 6.0.30.1199`，`NCT5532D`，SPI `MX25L12833F`），严禁与 `Soyo X99E-D3 (X9P31003)`、`Angxun X99-P3 (X99P3005)`、`KLX99115` 等混刷！
-- **Windows 刷写**：管理员运行 `FLASH_WINDOWS_X99E3_BIOS_ONLY.bat`（推荐）或 `FLASH_WINDOWS_X99E3_FULL.bat`。无 UEFI GOP 老显卡请选择 `_DEF` 版。
-- **DOS 刷写**：使用 `X_X99E3.bat` 或 `X_X99E3_NOBACKUP.bat`。
+> Windows 默认关闭整片写入。完整 ROM 仅供核对板型后使用编程器恢复。
+- **DOS 刷写**：使用 `X_DOS.bat` 或 `X_DOS_NOBACKUP.bat`。
 - **编程器**：整片写入 16 MB `X99E3ZH.ROM`（或 `X99E3ZH_DEF.ROM`），刷后断电清 CMOS。

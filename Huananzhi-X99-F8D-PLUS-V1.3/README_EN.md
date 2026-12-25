@@ -1,5 +1,9 @@
 # HUANANZHI X99-F8D PLUS V1.3 Dual-Socket (Custom BIOS)
 
+> `兼容性体检.bat` creates a local hardware report without running FPT. Review it and press C to copy. Share only the JSON, never logs or backups.
+
+> **Windows kit v6.5**　Run `一键刷写BIOS.bat`. Match the filename in `board.json` as menu numbers can change. `B` backs up, `R` restores a matching local backup, `I` shows details. Keep `backups/` and `logs/`. Use `A → B` for a full backup or `A → E` to flash only the BIOS region from a registered ROM.
+
 > **Supported Motherboard**: HUANANZHI X99-F8D PLUS V1.3 Dual-Socket (LGA2011-3 DDR4, 12-layer PCB, 8+8 phase VRM, dual RTL8125BG 2.5GbE, `$FID = X9F8P009`, `2023-12-12`, 16 MB SPI Flash) ｜ **Verification Status**: ✅ Community-tested (verified by GitHub user [GaleFu](https://github.com/snow930/SnowMod-X99BIOS/issues/34#issuecomment-7691423453): dual-socket boot, 38x all-core turbo unlock, native ReBAR variant, and thermals all working; ~30x under full load with PL Auto is normal fused-TDP power-limit behavior)
 > **Quick Entry**: [📥 Download One-Click Flash Kit](https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-F8D-PLUS-V1.3/X99-F8D-PLUS-V1.3-flash-kit.zip) ｜ [中文说明](README.md)
 
@@ -13,7 +17,7 @@ Deeply customized based on the official HUANANZHI **X99-F8D PLUS V1.3** stock BI
 - **Dual-Socket Dynamic E5 v3 Turbo Unlock + 3-Rail IA/CLR/SA Undervolt & S3 Resume**: Integrates `A134C001` v5.5, `F8dpMpAll` dual-socket sync driver, and `A134S3Pei` S3 resume driver, supporting independent `5–110 mV` undervolting for Core (IA), Ring/Cache (CLR), and System Agent (SA), and decoupling `PpmInitialize` so PL1/PL2 (default `Auto` fused TDP, clamped at `300W/350W`) work from the BIOS menu; automatically skips multiplier unlock on E5 v4 while retaining voltage tuning.
 - **Stock Native Resizable BAR (No Tool Required)**: Uses the stock `PciBus` (`69,312 B`) native ReBAR engine (PCIe ExtCap `0x15` enumeration); the Sweet-Spot variant enables `Above 4G Decoding`, `Re-Size BAR Support`, and `UEFI OpROM` with `CSM` disabled by default.
 - **Microcode Cleanup & Hidden Menu Unlocks**: Removes `0x306F2` from `FV[2]` microcode (`17088572`) while preserving E5 v4 `0x0406F1`, `MPDT`, and `FIT`; unlocks `OverClocking Feature`, `Page Policy`, `Memory Training`, `XE Ratio Limit`, and `Memory Timings & Voltage Override`.
-- **Win10/11 Microcode Safe Bypass**: Bundles `WIN10_11_MCUPDATE_TOGGLE.bat` using a Microsoft WHQL-signed placeholder.
+- **Win10/11 Microcode Safe Bypass**: Bundles `微码开关工具.bat` using a Microsoft WHQL-signed placeholder.
 
 ---
 
@@ -24,16 +28,16 @@ Deeply customized based on the official HUANANZHI **X99-F8D PLUS V1.3** stock BI
 > 2. **Choose `[1]` or `[2]` Based on Your GPU**:
 >    - Modern UEFI GOP GPUs + GPT OS drives: choose **`[1]` Sweet-Spot Default** (`F8DPZH_8M.bin`, CSM off, Above 4G/native ReBAR on);
 >    - Legacy/non-GOP GPUs or MBR boot: choose **`[2]` Stock-Defaults Variant** (`F8DPZH_DEF_8M.bin`, keeps all mods/menus/localization while reverting defaults to stock).
-> 3. **Strongly Recommend Flashing Only the 8 MB BIOS Region**: Run **`FLASH_WINDOWS_F8DP_BIOS_ONLY.bat`** first (auto-backup `BACKUP_BIOS_PRE_F8DP.BIN` + 8MB boundary guard + `SHA256` verify). For an external SPI programmer clip, always write the full 16 MB `.ROM` (never clip-flash `_8M.bin`).
+> 3. **Strongly Recommend Flashing Only the 8 MB BIOS Region**: Run **`一键刷写BIOS.bat`** first (auto-backup `backups/<run>-bios.bin` + 8MB boundary guard + `SHA256` verify). For an external SPI programmer clip, always write the full 16 MB `.ROM` (never clip-flash `_8M.bin`).
 > 4. **Prevent Garbled Chinese BIOS Text**: On `_DEF` or with CSM enabled, **never enable `Above 4G Decoding` while `Video = Legacy`**. Switch `CSM → Video` to `UEFI`, save & reboot, disable `CSM`, then enable `Above 4G` / `ReBAR`. Clear CMOS to recover if garbled.
 
 ---
 
 ## 🚀 3-Step Flash & Quick Start
 
-1. Extract to a **short ASCII-only path** (e.g., `D:\F8DP\`), right-click **`FLASH_WINDOWS_F8DP_BIOS_ONLY.bat`** → **Run as administrator**, select **`1`** (or **`2`**), and confirm with **`Y`**. (Full 16 MB: `FLASH_WINDOWS_F8DP_FULL.bat`; DOS: `X_F8DP.bat`.)
+> Full writes are disabled by default. Reserve full ROMs for programmer recovery after checking the board.
 2. Power off and clear CMOS (or press `F3` → `F4` in BIOS), then tune **`Intel 平台设置 → 超频设置`** (`F8dpMpAll` automatically syncs to both CPUs). **`偏移符号` (`Offset Prefix`) MUST be `[-]`**.
-3. Check **CPU-Z / HWiNFO** first to see if all-core turbo is already active: **if it is already active, do NOT run this toggle** (enabling the bypass can add ~`11–12 ns` RAM latency). Only if turbo fails to activate, right-click [`WIN10_11_MCUPDATE_TOGGLE.bat`](WIN10_11_MCUPDATE_TOGGLE.bat) → **Run as administrator**, press **`Y`**, and reboot (run again and press **`R`** anytime to restore losslessly; **NEVER delete `System32\mcupdate_GenuineIntel.dll` manually**, or Win10/11 will enter an automatic repair BSOD loop). E5 v4 or Linux / ESXi users can skip this step.
+3. Select by filename, confirm the exact board ID and enter `Y`. The tool backs up to `backups/` and verifies readback.
 
 > [!CAUTION]
 > **⚡ v5.5 VRM & Power Delivery Safety Warning (Mandatory Read)**: `v5.5` **sweet-spot builds** default to `PL1 Ovrd = Enabled`, `PL1 / PL2 = Auto` (**`1.2x / 1.4x`** factory fused TDP), `PL1 Time Window (Tau) = 56 s`, `Core -30 mV` / `CLR -20 mV` / `SA 0 mV`, and `C0/C1`; **`*_DEF` companion builds stay at stock conservative defaults** (`0 mV`, `1.0x / 1.2x TDP`, `Tau = 1 s`). **On X99 motherboards with weak VRM cooling, no direct airflow, or aging MOSFETs, lower `PL1 Tau` to `1 s` / disable `PL1 Ovrd` (or flash `_DEF`), and NEVER blindly raise wattage or disable SVID for prolonged stress tests!**

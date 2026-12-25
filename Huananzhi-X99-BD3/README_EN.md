@@ -1,5 +1,9 @@
 # HUANANZHI X99-BD3 V1.35 (Custom BIOS)
 
+> `兼容性体检.bat` creates a local hardware report without running FPT. Review it and press C to copy. Share only the JSON, never logs or backups.
+
+> **Windows kit v6.5**　Run `一键刷写BIOS.bat`. Match the filename in `board.json` as menu numbers can change. `B` backs up, `R` restores a matching local backup, `I` shows details. Keep `backups/` and `logs/`. Use `A → B` for a full backup or `A → E` to flash only the BIOS region from a registered ROM.
+
 > **Supported Motherboard**: HUANANZHI X99-BD3 V1.35 (Single-Socket LGA2011-3, 16 MB SPI Flash)  
 > **Verification Status**: ✅ Community-tested (GitHub user [zhenghwen04](https://github.com/snow930/SnowMod-X99BIOS/discussions/28) check-in: 2666v3 + DDR3 1600 16GB×4 + GTX 1080, Windows 10 Pro UEFI, Sweet-Spot Default booted, all-core 3.5 GHz, IA -70 mV / CLR -20 mV / SA 0 mV; GPU-Z Resizable BAR not enabled, GTX 1080 does not support ReBAR)  
 > **Quick Entry**: [📦 Download Release Flash Kit (X99-BD3-flash-kit.zip)](https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-BD3/X99-BD3-flash-kit.zip) ｜ [中文说明](README.md)
@@ -14,7 +18,7 @@ Deeply customized based on the stock HUANANZHI **X99-BD3 V1.35** 16 MB firmware 
 - **3-Rail Independent Undervolting (SnowMod v5)**: Supports independent negative voltage offsets for Core (IA), Ring/Cache (CLR), and Uncore/System Agent (SA) (`5–110 mV`, `5 mV` steps), starting safely at `0 mV` by default with **`偏移符号` (`Offset Prefix`) pre-set to `[-]`**; also unlocks hidden OC menus (memory timings are already stock-exposed).
 - **Stock Native Resizable BAR Out of the Box (No Tool Needed)**: Keeps the stock native `PciBus` ReBAR engine with `Above 4G` and `Re-Size BAR` enabled and CSM disabled by default — works right after clearing CMOS with **no need to run `ReBarState.exe`**.
 - **Player-Focused Chinese–English Reference & Annotation Menus**: Concise professional Chinese in the left pane, `[Original English Name]` pinned on the first line of the right-pane help, and practical `[本固件]` notes on key items; includes a built-in `SimSun 16px` bitmap font with 0 missing glyphs and preserves stock SMBIOS board identification.
-- **Win10/11 Microcode Safe Bypass**: Bundles `WIN10_11_MCUPDATE_TOGGLE.bat`, using a Microsoft-signed placeholder replacement to avoid the Win10/11 microcode-deletion BSOD repair loop.
+- **Win10/11 Microcode Safe Bypass**: Bundles `微码开关工具.bat`, using a Microsoft-signed placeholder replacement to avoid the Win10/11 microcode-deletion BSOD repair loop.
 
 ---
 
@@ -25,7 +29,7 @@ Deeply customized based on the stock HUANANZHI **X99-BD3 V1.35** 16 MB firmware 
 > 2. **Choose Carefully Between `[1]` Sweet-Spot Default and `[2]` Stock-Defaults (`_DEF`) When Flashing**:
 >    - **`[1]` Sweet-Spot Default** (`BD3ZH_8M.bin` / `BD3ZH.ROM`, best for most users): Enables the OC master switch, C2 Package limit (C3/C6 disabled), pure UEFI (CSM off), and native ReBAR by default — ideal for mainstream GPUs with UEFI GOP support from the last decade.
 >    - **`[2]` Stock-Defaults Variant** (`BD3ZH_DEF_8M.bin` / `BD3ZH_DEF.ROM`, for legacy/non-GOP display cards): Retains 100% of modded features while restoring stock default settings (**CSM enabled, Above 4G/ReBAR disabled by default**), preventing black screens on older GPUs.
-> 3. **Strongly Prefer Flashing Only the 8MB BIOS Region**: Use [`FLASH_WINDOWS_BD3_BIOS_ONLY.bat`](FLASH_WINDOWS_BD3_BIOS_ONLY.bat) first (flashes only the latter 8MB BIOS region, leaving stock IFD/ME untouched, with hardware pre-check, automatic backup, and `fc /b` read-back verification) — safest and easiest to roll back; only use [`FLASH_WINDOWS_BD3_FULL.bat`](FLASH_WINDOWS_BD3_FULL.bat) if you specifically need a full 16MB write.
+> Full writes are disabled by default. Reserve full ROMs for programmer recovery after checking the board.
 > 4. **Prevent Garbled Chinese BIOS Text**: When using the `_DEF` Stock-Defaults edition or with CSM enabled, **never enable `Above 4G Decoding` while `Video = Legacy`** (this causes Legacy VBE initialization to fail and fall back to 80×25 plain text mode, resulting in full-screen garbled characters). For modern UEFI GOP GPUs, flash the Sweet-Spot edition and clear CMOS, or change BIOS settings strictly in this order: **set `CSM → Video` to `UEFI` → save & reboot → disable `CSM` → enable `Above 4G` / `ReBAR`**. Legacy/non-GOP GPUs should keep Above 4G disabled under `_DEF`. If garbled text already occurred, power off and clear CMOS to recover.
 
 ---
@@ -34,9 +38,9 @@ Deeply customized based on the stock HUANANZHI **X99-BD3 V1.35** 16 MB firmware 
 
 ### Step 1: Back Up & Flash Firmware
 
-1. **Windows Method (8MB BIOS-only recommended)**: Place `Huananzhi-X99-BD3` in a **short ASCII-only path** (e.g., `D:\BD3\`), right-click [`FLASH_WINDOWS_BD3_BIOS_ONLY.bat`](FLASH_WINDOWS_BD3_BIOS_ONLY.bat) → **Run as administrator**, choose `[1]` (Sweet-Spot Default) or `[2]` (Stock-Defaults), and press `Y` when FPT asks for confirmation.
-   - The script automatically backs up the current 8MB BIOS as `BACKUP_BIOS_PRE_BD3.BIN`, flashes `BD3ZH_8M.bin` (or `_DEF_8M.bin`), and runs `fc /b` read-back verification.
-   - If a full 16MB flash is needed, run [`FLASH_WINDOWS_BD3_FULL.bat`](FLASH_WINDOWS_BD3_FULL.bat) (flashes `BD3ZH.ROM`); under DOS, boot into FreeDOS and run `X_BD3.bat`, pressing `Y`.
+1. **Windows Method (8MB BIOS-only recommended)**: Place `Huananzhi-X99-BD3` in a **short ASCII-only path** (e.g., `D:\BD3\`), right-click [`一键刷写BIOS.bat`](一键刷写BIOS.bat) → **Run as administrator**, choose `[1]` (Sweet-Spot Default) or `[2]` (Stock-Defaults), and press `Y` when FPT asks for confirmation.
+   - The script automatically backs up the current 8MB BIOS as `backups/<run>-bios.bin`, flashes `BD3ZH_8M.bin` (or `_DEF_8M.bin`), and runs `fc /b` read-back verification.
+> Full writes are disabled by default. Reserve full ROMs for programmer recovery after checking the board.
 
 ### Step 2: Clear CMOS & Tune Parameters as Needed
 
@@ -62,7 +66,7 @@ Deeply customized based on the stock HUANANZHI **X99-BD3 V1.35** 16 MB firmware 
 
 ### Step 3: Optional Win10/11 Microcode Safe Bypass
 
-1. Check **CPU-Z / HWiNFO** first to see if all-core turbo is already active: **if it is already active, do NOT run this toggle** (enabling the bypass can add ~`11–12 ns` RAM latency). Only if turbo fails to activate, right-click [`WIN10_11_MCUPDATE_TOGGLE.bat`](WIN10_11_MCUPDATE_TOGGLE.bat) → **Run as administrator**, press **`Y`**, and reboot (run again and press **`R`** anytime to restore losslessly; **NEVER delete `System32\mcupdate_GenuineIntel.dll` manually**, or Win10/11 will enter an automatic repair BSOD loop). E5 v4 or Linux / ESXi users can skip this step.
+1. Check **CPU-Z / HWiNFO** first to see if all-core turbo is already active: **if it is already active, do NOT run this toggle** (enabling the bypass can add ~`11–12 ns` RAM latency). Only if turbo fails to activate, right-click [`微码开关工具.bat`](微码开关工具.bat) → **Run as administrator**, press **`Y`**, and reboot (run again and press **`R`** anytime to restore losslessly; **NEVER delete `System32\mcupdate_GenuineIntel.dll` manually**, or Win10/11 will enter an automatic repair BSOD loop). E5 v4 or Linux / ESXi users can skip this step.
 2. This build uses native `PciBus` Resizable BAR, so **no need to run `ReBarState.exe`** — simply reboot and verify in GPU-Z and HWiNFO.
 
 ---
@@ -82,13 +86,13 @@ A: Check the following in order:
 A:
 - **Roll back to pre-flash BIOS**: Open an elevated terminal in the kit directory and run the following command to flash back the auto-generated 8MB backup:
   ```bat
-  fptw64.exe -f BACKUP_BIOS_PRE_BD3.BIN -bios
+Use R in 一键刷写BIOS.bat to restore a verified local BIOS backup.
   ```
 - **Roll back to stock factory image**: Copy [`bak/X9BD3011.bin`](bak/X9BD3011.bin) to the current directory and run:
   ```bat
   fptw64.exe -f X9BD3011.bin
   ```
-- **Restore original Windows microcode**: Run [`WIN10_11_MCUPDATE_TOGGLE.bat`](WIN10_11_MCUPDATE_TOGGLE.bat) and press `R` to restore losslessly.
+- **Restore original Windows microcode**: Run [`微码开关工具.bat`](微码开关工具.bat) and press `R` to restore losslessly.
 
 ---
 
@@ -130,10 +134,10 @@ Huananzhi-X99-BD3/
 ├─ BD3ZH_DEF_8M.bin                    # Stock-defaults 8MB BIOS region (keeps stock defaults for legacy GPUs)
 ├─ BD3ZH.ROM                           # 16MB full image (stock IFD/ME + modded BIOS region)
 ├─ BD3ZH_DEF.ROM                       # Stock-defaults 16MB full image (keeps stock defaults for legacy GPUs)
-├─ FLASH_WINDOWS_BD3_BIOS_ONLY.bat     # Windows primary: UAC elevation + backup + 8MB BIOS-only flash + read-back verify
-├─ FLASH_WINDOWS_BD3_FULL.bat          # Windows alternative: UAC elevation + backup + full 16MB flash
-├─ X_BD3.bat / X_BD3_NOBACKUP.bat      # DOS: full 16MB flash scripts
-├─ WIN10_11_MCUPDATE_TOGGLE.bat           # Windows 10/11 Microsoft-signed microcode bypass script
+├─ 一键刷写BIOS.bat     # SnowMod v6.5
+├─ board.json     # Board policy, images and SHA256
+├─ X_DOS.bat / X_DOS_NOBACKUP.bat      # DOS: full 16MB flash scripts
+├─ 微码开关工具.bat           # Windows 10/11 Microsoft-signed microcode bypass script
 ├─ fpt.exe / fptw64.exe / fparts.txt / idrvdll32e.DLL / pmxdll32e.DLL
 ├─ README.md                           # Chinese documentation
 └─ bak/

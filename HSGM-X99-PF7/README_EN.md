@@ -1,5 +1,9 @@
 # HSGM X99-PF7 (Custom BIOS)
 
+> `兼容性体检.bat` creates a local hardware report without running FPT. Review it and press C to copy. Share only the JSON, never logs or backups.
+
+> **Windows kit v6.5**　Run `一键刷写BIOS.bat`. Match the filename in `board.json` as menu numbers can change. `B` backs up, `R` restores a matching local backup, `I` shows details. Keep `backups/` and `logs/`. Use `A → B` for a full backup or `A → E` to flash only the BIOS region from a registered ROM.
+
 > **Supported Board**: HSGM (Huoshengeming) X99-PF7 (Single-Socket LGA2011-3, 16 MB SPI Flash, `$FID = G3X99911`)  
 > **Verification Status**: ✅ Community-tested  
 > **Quick Entry**: [📦 Download One-Click Flash Kit (X99-PF7-flash-kit.zip)](https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-PF7-2021.06/X99-PF7-flash-kit.zip) ｜ [中文说明](README.md)
@@ -12,7 +16,7 @@ Deeply customized from the already-localized HSGM X99-PF7 firmware [`bak/火神�
 - 🚀 **Dual ReBAR Editions (Including Tool-Free Native Edition)**: Offers both **`PF7ZH_NATIVE` Native Edition** (recommended, active out of the box after clearing CMOS with no extra tool required) and **`PF7ZH` ReBarDxe Edition** (run `ReBarState.exe` in Windows and enter `32` to enable).
 - 🔓 **Hidden Overclocking & Memory Menus Unlocked**: Directly unlocks the previously hidden `超频设置` (`OverClocking Feature`), `内存时序与电压手动调节` (`Memory Timings & Voltage Override`, Form `0x0081`), `页面策略 / 内存训练` (`Page Policy / Memory Training`), and `XE 倍频限制` (`XE Ratio Limit`) menus for intuitive timing, voltage, and multiplier tuning.
 - 🌐 **Player-Focused Chinese–English Reference & Annotation UI**: Concise professional Chinese in the left pane; the right pane pins `[Original English Name]` on the top line, with practical `[本固件]` ("This Firmware") notes on key items. Completely preserves the stock Chinese UI, boot Logo, and `HSGM` board branding with 0 missing glyphs across all characters.
-- Check **CPU-Z / HWiNFO** first to see if all-core turbo is already active: **if it is already active, do NOT run this toggle** (enabling the bypass can add ~`11–12 ns` RAM latency). Only if turbo fails to activate, right-click [`WIN10_11_MCUPDATE_TOGGLE.bat`](WIN10_11_MCUPDATE_TOGGLE.bat) → **Run as administrator**, press **`Y`**, and reboot (run again and press **`R`** anytime to restore losslessly; **NEVER delete `System32\mcupdate_GenuineIntel.dll` manually**, or Win10/11 will enter an automatic repair BSOD loop). E5 v4 or Linux / ESXi users can skip this step.
+- Check **CPU-Z / HWiNFO** first to see if all-core turbo is already active: **if it is already active, do NOT run this toggle** (enabling the bypass can add ~`11–12 ns` RAM latency). Only if turbo fails to activate, right-click [`微码开关工具.bat`](微码开关工具.bat) → **Run as administrator**, press **`Y`**, and reboot (run again and press **`R`** anytime to restore losslessly; **NEVER delete `System32\mcupdate_GenuineIntel.dll` manually**, or Win10/11 will enter an automatic repair BSOD loop). E5 v4 or Linux / ESXi users can skip this step.
 
 ## ⚠️ Must-Read Before Flashing
 
@@ -22,7 +26,7 @@ Deeply customized from the already-localized HSGM X99-PF7 firmware [`bak/火神�
 >    - **`[3]` Native ReBAR Sweet-Spot Default Edition (`PF7ZH_NATIVE_8M.bin`, top recommendation for modern GPUs)**: Disables CSM by default, enables Above 4G and native ReBAR, taking effect right after clearing CMOS **without running `ReBarState.exe`**.
 >    - **`[1]` ReBarDxe Sweet-Spot Default Edition (`PF7ZH_8M.bin`)**: Uses the `ReBarDxe` approach with CSM disabled by default; requires running `ReBarState.exe` once in Windows and entering `32` to enable ReBAR.
 >    - **`[2]` / `[4]` Stock-Defaults Editions (`*_DEF_*`, legacy GPU compatible)**: Keeps all modded features and localized menus while restoring defaults to stock factory values (CSM enabled, Above 4G/ReBAR disabled), **specifically for legacy / non-GOP GPUs that black-screen when CSM is disabled**.
-> 3. **Prefer Flashing Only the 8 MB BIOS Region**: After extracting, place the folder in a **short ASCII-only path** (e.g., `C:\PF7\`) and preferentially run **`FLASH_WINDOWS_PF7_BIOS_ONLY.bat`** to flash only the 8 MB BIOS region — preserving your board's factory IFD/ME and NIC MAC address with lowest risk.
+> 3. **Prefer Flashing Only the 8 MB BIOS Region**: After extracting, place the folder in a **short ASCII-only path** (e.g., `C:\PF7\`) and preferentially run **`一键刷写BIOS.bat`** to flash only the 8 MB BIOS region — preserving your board's factory IFD/ME and NIC MAC address with lowest risk.
 > 4. **Prevent Garbled Chinese BIOS Text**: When using the `_DEF` Stock-Defaults edition or with CSM enabled, **never enable `Above 4G Decoding` while `Video = Legacy`** (this causes Legacy VBE initialization to fail and fall back to 80×25 plain text mode, resulting in full-screen garbled characters). For modern UEFI GOP GPUs, flash the Sweet-Spot edition and clear CMOS, or change BIOS settings strictly in this order: **set `CSM → Video` to `UEFI` → save & reboot → disable `CSM` → enable `Above 4G` / `ReBAR`**. Legacy/non-GOP GPUs should keep Above 4G disabled under `_DEF`. If garbled text already occurred, power off and clear CMOS to recover.
 
 ## 🚀 3-Step Flashing & Setup
@@ -30,9 +34,9 @@ Deeply customized from the already-localized HSGM X99-PF7 firmware [`bak/火神�
 ### Step 1: One-Click BIOS Flash
 
 1. Extract the downloaded kit to a short ASCII-only path (e.g., `C:\PF7\`, never on a non-ASCII Desktop or long path with spaces).
-2. Right-click **`FLASH_WINDOWS_PF7_BIOS_ONLY.bat`** → **Run as administrator**.
-3. Enter the number matching your GPU and preference (for modern UEFI GPUs, **`3`** Native ReBAR Sweet-Spot edition is recommended for tool-free operation after clearing CMOS; choose `4` or `2` for legacy GPUs to avoid a black screen). Confirm when prompted and the script automatically backs up your BIOS to `BACKUP_BIOS_PRE_PF7.BIN`; press **`Y`** when FPT asks to proceed.
-4. Reboot when prompted after flashing finishes. (If a full 16 MB flash is genuinely needed, use `FLASH_WINDOWS_PF7_FULL.bat`, or `X_PF7.bat` on a DOS bootable drive.)
+2. Run `一键刷写BIOS.bat` as administrator. Check the board, PCB revision and boot mode.
+3. Select by filename, confirm the exact board ID and enter `Y`. The tool backs up to `backups/` and verifies readback.
+> Full writes are disabled by default. Reserve full ROMs for programmer recovery after checking the board.
 
 ### Step 2: Clear CMOS & Beginner Undervolt Guide
 
@@ -57,7 +61,7 @@ Deeply customized from the already-localized HSGM X99-PF7 firmware [`bak/火神�
 
 ### Step 3: Optional Win10/11 Microcode Safe Bypass & Verify ReBAR
 
-1. Check **CPU-Z / HWiNFO** first to see if all-core turbo is already active: **if it is already active, do NOT run this toggle** (enabling the bypass can add ~`11–12 ns` RAM latency). Only if turbo fails to activate, right-click [`WIN10_11_MCUPDATE_TOGGLE.bat`](WIN10_11_MCUPDATE_TOGGLE.bat) → **Run as administrator**, press **`Y`**, and reboot (run again and press **`R`** anytime to restore losslessly; **NEVER delete `System32\mcupdate_GenuineIntel.dll` manually**, or Win10/11 will enter an automatic repair BSOD loop). E5 v4 or Linux / ESXi users can skip this step.
+1. Check **CPU-Z / HWiNFO** first to see if all-core turbo is already active: **if it is already active, do NOT run this toggle** (enabling the bypass can add ~`11–12 ns` RAM latency). Only if turbo fails to activate, right-click [`微码开关工具.bat`](微码开关工具.bat) → **Run as administrator**, press **`Y`**, and reboot (run again and press **`R`** anytime to restore losslessly; **NEVER delete `System32\mcupdate_GenuineIntel.dll` manually**, or Win10/11 will enter an automatic repair BSOD loop). E5 v4 or Linux / ESXi users can skip this step.
 2. **Enabling ReBAR (depends on your choice in Step 1)**:
    - If you flashed **`PF7ZH_NATIVE_8M.bin` / `PF7ZH_NATIVE.ROM`** (options `[3]`/`[4]`, Native `PciBus` edition): **Do not run `ReBarState.exe`** — it takes effect directly after clearing CMOS (`PF7ZH_NATIVE_DEF*` requires manually enabling Above 4G and disabling CSM in BIOS).
    - If you flashed **`PF7ZH_8M.bin` / `PF7ZH.ROM`** (options `[1]`/`[2]`, `ReBarDxe` edition): Right-click **`ReBarState.exe`** → **Run as administrator**, enter **`32`**, and press Enter.
@@ -73,10 +77,10 @@ Deeply customized from the already-localized HSGM X99-PF7 firmware [`bak/火神�
 
 **Q: How do I roll back to my pre-flash backup or the original base firmware?**
 1. **Method 1 (recommended, restore pre-flash backup)**: In an Administrator terminal inside a short ASCII-only directory, restore the 8 MB backup automatically saved by the flash script:
-   `fptw64.exe -f BACKUP_BIOS_PRE_PF7.BIN -bios`
+Use R in 一键刷写BIOS.bat to restore a verified local BIOS backup.
 2. **Method 2 (flash back the original localized base)**: Copy [`bak/火神革命X99_PF7_ZH_16M.rom`](bak/火神革命X99_PF7_ZH_16M.rom) to the current ASCII-only directory, rename it to `PF7_ORIG.rom`, and run:
    `fptw64.exe -f PF7_ORIG.rom`
-3. **Restore stock Win10/11 microcode**: Run **`WIN10_11_MCUPDATE_TOGGLE.bat`** and press **`R`** for one-click lossless restoration of the stock Intel microcode.
+3. **Restore stock Win10/11 microcode**: Run **`微码开关工具.bat`** and press **`R`** for one-click lossless restoration of the stock Intel microcode.
 
 ## 🔧 Technical Details, File Manifest & Checksums (Advanced Reference)
 
@@ -118,7 +122,7 @@ Deeply customized from the already-localized firmware `火神革命X99_PF7_ZH_16
    - `CSM 兼容支持 (CSM Support) = 禁用` (`Setup+0x004A = 0`)
    - `ACPI 睡眠状态 (ACPI Sleep State / S3) = 禁用挂起` (`Setup+0x000A = 0`, prevents S3 wake from losing MSR state)
    - **Stock-Defaults Editions (`*_DEF_*`)**: Preserve all modded features while restoring all 4 default stores to factory defaults (CSM enabled, Above 4G/ReBAR disabled, etc.).
-7. **Windows 10/11 Microsoft-Signed Microcode Safe Bypass (`WIN10_11_MCUPDATE_TOGGLE.bat`)**:
+7. **Windows 10/11 Microsoft-Signed Microcode Safe Bypass (`微码开关工具.bat`)**:
    - Replaces `mcupdate_GenuineIntel.dll` in-place with Microsoft's native WHQL-signed `mcupdate_AuthenticAMD.dll` (dual backup and `TrustedInstaller` ACL restoration), avoiding Automatic Repair loops caused by deleting or renaming the microcode DLL directly.
 
 </details>
@@ -136,11 +140,11 @@ HSGM-X99-PF7/
 ├─ PF7ZH_NATIVE_DEF_8M.bin         # Stock-defaults 8MB BIOS region (stock defaults, legacy GPU compatible)
 ├─ PF7ZH_NATIVE.ROM                # 16MB full image (New: transplanted native PciBus ReBAR, factory IFD/ME + modded BIOS region)
 ├─ PF7ZH_NATIVE_DEF.ROM            # Stock-defaults 16MB full image (stock defaults, legacy GPU compatible)
-├─ FLASH_WINDOWS_PF7_BIOS_ONLY.bat # Windows preferred: auto-elevate + backup + 8MB BIOS-only flash
-├─ FLASH_WINDOWS_PF7_FULL.bat      # Windows fallback: auto-elevate + backup + full 16MB flash
-├─ X_PF7.bat / X_PF7_NOBACKUP.bat  # DOS: full 16MB flash scripts
+├─ 一键刷写BIOS.bat     # SnowMod v6.5
+├─ board.json     # Board policy, images and SHA256
+├─ X_DOS.bat / X_DOS_NOBACKUP.bat  # DOS: full 16MB flash scripts
 ├─ ReBarState.exe                  # ReBAR enable utility (only needed for PF7ZH edition, not PF7ZH_NATIVE)
-├─ WIN10_11_MCUPDATE_TOGGLE.bat       # Windows 10/11 Microsoft-signed microcode bypass script
+├─ 微码开关工具.bat       # Windows 10/11 Microsoft-signed microcode bypass script
 ├─ fpt.exe / fptw64.exe / fparts.txt / idrvdll32e.DLL / pmxdll32e.DLL
 ├─ README.md                       # Chinese documentation
 └─ bak/

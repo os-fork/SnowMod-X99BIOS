@@ -1,5 +1,9 @@
 # HSGM X99-CF4 — SnowMod-X99BIOS v5.5
 
+> `兼容性体检.bat` creates a local hardware report without running FPT. Review it and press C to copy. Share only the JSON, never logs or backups.
+
+> **Windows kit v6.5**　Run `一键刷写BIOS.bat`. Match the filename in `board.json` as menu numbers can change. `B` backs up, `R` restores a matching local backup, `I` shows details. Keep `backups/` and `logs/`. Use `A → B` for a full backup or `A → E` to flash only the BIOS region from a registered ROM.
+
 > ⚠️ **Not yet hardware-tested** | Adapted from user-supplied 16 MB backup `火神革命CF4备份.rom` (`$FID = G3X99907`, `10/12/2020`). **All 273+195 dirty runtime NVAR entries from the player backup were completely wiped** and rebuilt from clean factory `9221315B` `StdDefaults` (`FV[1]` erased to `0xFF`).
 
 ## 1. Board & Stock Base Info
@@ -37,6 +41,6 @@
 ## 4. Flashing Instructions
 
 - **Anti-Brick Check**: Confirm motherboard is **HSGM X99-CF4** (DDR4, `$FID=G3X99907`, `10/12/2020`). Do NOT mix with `PF4/PF7/YF3 (G3X99911)` or `S680 (FLX99011)`.
-- **Windows**: Run `FLASH_WINDOWS_CF4_BIOS_ONLY.bat` (recommended) or `FLASH_WINDOWS_CF4_FULL.bat` as Administrator. Use `_DEF` for non-GOP legacy GPUs.
-- **DOS**: Use `X_CF4.bat` or `X_CF4_NOBACKUP.bat`.
+> Full writes are disabled by default. Reserve full ROMs for programmer recovery after checking the board.
+- **DOS**: Use `X_DOS.bat` or `X_DOS_NOBACKUP.bat`.
 - **Programmer**: Flash full 16 MB `CF4ZH.ROM` (or `CF4ZH_DEF.ROM`) and clear CMOS after flashing.

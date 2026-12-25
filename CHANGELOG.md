@@ -1,5 +1,11 @@
 # 更新记录（Changelog）
 
+- Windows 套件 v6.5 新增本地兼容性报告、按 C 复制和独立只读检测，GUI 使用相同的 JSON 格式。不自动上传。
+
+- Windows 套件 v6.4 新增独立整片备份、IFD 布局检查、从 ROM 提取 BIOS、精简打包和独立 FPT 候选库。
+
+- Windows 套件 v6.3 统一为 FLASH_WINDOWS.bat 和 board.json，支持按文件选择、分次备份与回读校验。EFI 仅提供 P8D3 实验性构建。
+
 > English version: [CHANGELOG_EN.md](CHANGELOG_EN.md) ｜ 官网门户：[更新公告 ↗](https://snow930.github.io/changelog/) ｜ 固件基线：[全仓收敛审计矩阵](docs/CONVERGENCE_MATRIX.md)
 
 由于本仓库各主板的一键刷写套件（`*-flash-kit.zip`）会在对应 Release Tag 下就地更新，本文件按时间倒序记录各阶段的**新增主板**、**核心固件修复与改进**、**验证状态变化**，以及**老用户是否需要重刷**的建议。

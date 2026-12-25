@@ -1,0 +1,73 @@
+{
+  "id": "HSGM-X99-YF3",
+  "name": "HSGM-X99-YF3",
+  "fid": "G3X99911",
+  "status": "community",
+  "sockets": 1,
+  "expectedMemory": "ANY",
+  "expectedProductRegex": "X99",
+  "sharedFidSiblings": [
+    "HSGM-X99-PF4",
+    "HSGM-X99-PF7"
+  ],
+  "pcbCheckNote": "火神革命 (HSGM) X99-YF3（16 MB SPI Flash，$FID=G3X99911，2021-06-28；与 X99-PF7 同底包架构，请确认主板为火神革命 X99-YF3，勿刷入其他品牌或非 G3X99911 批次）",
+  "flash": {
+    "programmerOnly": false,
+    "biosOnly": true,
+    "full": false,
+    "windowsFull": false
+  },
+  "variants": [
+    {
+      "name": "YF3ZH_8M.bin",
+      "size": 8388608,
+      "role": "bios_8m_primary",
+      "sha256": "c14a8508019acf2c7b8a96f68beba1be90da4bfdd4ac49b87227eb094df789e7",
+      "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/HSGM-X99-YF3/YF3ZH_8M.bin"
+    },
+    {
+      "name": "YF3ZH_DEF_8M.bin",
+      "size": 8388608,
+      "role": "bios_8m_default",
+      "sha256": "feb77eee154635cf3c722d54eab2cba8a743e84bfba621cc58d20283a6f4709e",
+      "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/HSGM-X99-YF3/YF3ZH_DEF_8M.bin"
+    },
+    {
+      "name": "YF3ZH.ROM",
+      "size": 16777216,
+      "role": "full_rom",
+      "sha256": "c51cd227e885c58cdfb1b84e2efeb3c4d32bb853e52c02b8f7edc425b71cae6b",
+      "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/HSGM-X99-YF3/YF3ZH.ROM",
+      "biosOffset": 8388608,
+      "biosSize": 8388608,
+      "biosName": "YF3ZH_8M.bin",
+      "prefixSha256": "33616cfa071a9ab75c1903f45a21ee5fb8b4294f427129f858985599a5b360ea"
+    },
+    {
+      "name": "YF3ZH_DEF.ROM",
+      "size": 16777216,
+      "role": "full_rom_default",
+      "sha256": "5b3126375b9ae916837226a0ed397c7cffd9fd0c6831384f85722a336aabc494",
+      "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/HSGM-X99-YF3/YF3ZH_DEF.ROM",
+      "biosOffset": 8388608,
+      "biosSize": 8388608,
+      "biosName": "YF3ZH_DEF_8M.bin",
+      "prefixSha256": "33616cfa071a9ab75c1903f45a21ee5fb8b4294f427129f858985599a5b360ea"
+    }
+  ],
+  "dangerProductRegex": "",
+  "dangerVersionRegex": "",
+  "dangerBiosDate": "",
+  "tools": [
+    {
+      "folder": ".",
+      "pch": [],
+      "hashes": {
+        "fptw64.exe": "b7e942e903f5f6bba84c3e9294edc8cc097c1173ca249a41a4cca1ab9e15a697",
+        "idrvdll32e.DLL": "65a34921ede066338d9717ddfa134b54294bb81509d40061d2f4bc441fc392c5",
+        "pmxdll32e.DLL": "1882c65036142fee6b89042e2b7bf383aaa8e151b65942f5b74c03ab5cc4e5f9",
+        "fparts.txt": "27182b76b42a296d9f927c4c7361f55de43d9401911cc8b6c648a50b7033c99d"
+      }
+    }
+  ]
+}

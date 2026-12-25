@@ -1,5 +1,7 @@
 # 华擎 ASRock X99 Extreme3（BIOS 3.70，SnowMod-X99BIOS v5.5 编程器专用定制版）
 
+> `兼容性体检.bat` 只读检测硬件，不运行 FPT。检查内容后按 C 复制。反馈时仅分享兼容性 JSON，切勿公开原始日志或备份。
+
 > **适用主板**：华擎 ASRock X99 Extreme3（单路 LGA2011-3，DDR4，`$FID = A1219`，官方 BIOS `3.70`，16 MB SPI Flash，**非标准 14 MB BIOS 布局**）｜ **验证状态**：⚠️ **未实机测试（Untested on real hardware）** —— **仅限 SPI 编程器整片 16 MB 刷写！**
 > **快速入口**：[Discussion #72](https://github.com/snow930/SnowMod-X99BIOS/discussions/72) ｜ [English](README_EN.md)
 
@@ -28,7 +30,7 @@
 > 1. **仅限 SPI 编程器整片 16 MB 刷写**：刷前务必保存好原机 CH341A 完整备份！**严禁使用华擎 Instant Flash 或常规 8 MB Windows 刷写脚本**。
 > 2. **清 CMOS**：编程器写入完成装回后，务必**断电清一次 CMOS**（或开机进 BIOS 按 `F9` 加载默认再按 `F10` 保存重启）。
 > 3. **开启 Resizable BAR**：在纯 UEFI + GPT 系统下，以管理员身份运行目录内 `ReBarState.exe`，输入 **`32`** 回车后重启即可（GPU-Z 验证 `Resizable BAR = Enabled`）。
-> 4. **Win10/11 E5 v3 鸡血旁路（按需）**：若 CPU-Z/HWiNFO 显示全核睿频未生效，以管理员身份运行 `WIN10_11_MCUPDATE_TOGGLE.bat` 按 **`Y`** 重启（按 **`R`** 随时还原）。
+> 4. **Win10/11 E5 v3 鸡血旁路（按需）**：若 CPU-Z/HWiNFO 显示全核睿频未生效，以管理员身份运行 `微码开关工具.bat` 按 **`Y`** 重启（按 **`R`** 随时还原）。
 > 5. **供电与散热提示**：甜点版默认 `PL1/PL2 = Auto (1.2x/1.4x TDP)`、`Tau = 56s`；如散热较弱请进 BIOS 调回 `Tau = 1s` 或改用 `ASRX99E3_DEF.ROM`。
 
 ---

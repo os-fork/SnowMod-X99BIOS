@@ -1,5 +1,9 @@
 # 精粤 JGINYUE X99M-PLUS D4 V5.X（定制版 BIOS）
 
+> `兼容性体检.bat` 只读检测硬件，不运行 FPT。检查内容后按 C 复制。反馈时仅分享兼容性 JSON，切勿公开原始日志或备份。
+
+> **Windows 套件 v6.5**　运行 `一键刷写BIOS.bat`，以 `board.json` 和实际文件名为准，菜单编号随文件变化。`B` 仅备份，`R` 恢复本机备份，`I` 查看信息。请保存 `backups/` 和 `logs/`。`A → B` 单独备份整片，`A → E` 从已登记 ROM 提取并仅写 BIOS 区。
+
 > **适用主板**：精粤 X99M-PLUS D4 V5.X（`$FID = X9MP2014`，2024-06-14 套件，单路 LGA2011-3 DDR4，16 MB SPI Flash）
 >
 > **验证状态**：`⚠️ 暂未实机测试`（已完整验证全部 FV/FFS 校验、HII/IFR 结构、0 缺字点阵字库及四路默认存储同步，尚待实机上电反馈）
@@ -16,7 +20,7 @@
 - **专为玩家重构的中英对照与批注菜单**：左栏精简专业中文，右栏首行置顶 `[Original English Name]` 英文原名对照，关键项补充 `[本固件]` 实效批注；保留 `F3 / F4` 热键体系并嵌入 `SimSun 16px` 点阵字库（全固件 0 缺字）。
 - **原生 Resizable BAR 开箱即用（免工具）**：主板原厂 `PciBus` 已原生内置 Resizable BAR 引擎，默认开启 `大于 4G 地址解码` 与 `Resizable BAR 支持` 并关闭 `CSM 兼容支持`，清 CMOS 后直接生效，**不需要运行 `ReBarState.exe`**。
 - **解锁隐藏菜单 + 稳定性默认调优**：解除 `超频设置`、`页面策略 / 内存训练`、`XE 倍频限制` 的隐藏限制；默认开启 `C2` 封装状态并禁用 `C3/C6`、S3 休眠与多余 PCIe ASPM/L1 节能，降低大幅降压轻载冻屏与掉压风险。
-- **保留原厂底层 + Win10/11 防蓝屏脚本**：前 8 MB（IFD/ME）与官网原版逐字节一致，完整保留 SmartFan 温控、NVMe/TPM 栈及原厂驱动；随附 `WIN10_11_MCUPDATE_TOGGLE.bat` 一键安全旁路系统微码更新。
+- **保留原厂底层 + Win10/11 防蓝屏脚本**：前 8 MB（IFD/ME）与官网原版逐字节一致，完整保留 SmartFan 温控、NVMe/TPM 栈及原厂驱动；随附 `微码开关工具.bat` 一键安全旁路系统微码更新。
 
 ---
 
@@ -25,7 +29,7 @@
 > [!CAUTION]
 > 1. **本版本当前为 `⚠️ 暂未实机测试`**：请务必在刷写前核对主板型号确认为 **精粤 X99M-PLUS D4 V5.X**（单路 LGA2011-3，DDR4，16 MB SPI Flash），切勿跨型号刷写；建议先备份原片或自备编程器应急。
 > 2. **刷写脚本交互选择 `[1]` 甜点默认版 vs `[2]` 原版默认版（`_DEF`）**：运行刷写脚本时会提示选择版本——**现代支持 UEFI 的显卡请选 `[1]`（甜点默认版）**，默认关闭 CSM 并开启 Above 4G/ReBAR 与鸡血能效优化；如果您使用的是**关闭 CSM 后无法显示的老显卡 / 无 GOP 亮机卡**，请选择 **`[2]`（原版默认版 `X99MZH_DEF_8M.bin` / `X99MZH_DEF.ROM`）**，它会完整保留 SimSun 16px 点阵字库、鸡血调压、菜单解锁等全部魔改功能，但恢复原厂默认开关（默认开启 CSM、关闭 Above 4G/ReBAR）。
-> 3. **优先使用 8 MB 纯 BIOS 区刷写脚本（[`FLASH_WINDOWS_X99M_BIOS_ONLY.bat`](FLASH_WINDOWS_X99M_BIOS_ONLY.bat)）**：仅刷写后 8 MB BIOS 区，不动主板原厂前 8 MB IFD/ME 区域，风险最低且自动备份并回读校验；请将目录置于**纯英文短路径**（如 `C:\X99M\`）再以管理员身份运行，刷写期间切勿断电。
+> 3. **优先使用 8 MB 纯 BIOS 区刷写脚本（[`一键刷写BIOS.bat`](一键刷写BIOS.bat)）**：仅刷写后 8 MB BIOS 区，不动主板原厂前 8 MB IFD/ME 区域，风险最低且自动备份并回读校验；请将目录置于**纯英文短路径**（如 `C:\X99M\`）再以管理员身份运行，刷写期间切勿断电。
 > 4. **避免中文 BIOS 乱码**：使用 `_DEF` 原版默认版或开启 CSM 时，**切勿在 `视频 (Video) = 传统模式 (Legacy)` 状态下直接开启 `大于 4G 地址解码`（Above 4G Decoding）**（会导致传统 VBE 初始化失败、回退 80×25 纯文本模式而满屏乱码）。现代 UEFI 显卡如需开启 4G/ReBAR，请直接刷甜点版并断电清 CMOS，或在 BIOS 内按顺序操作：**先将 `CSM → 视频` 改为 `UEFI` 保存重启 → 再禁用 `CSM` → 最后开启 `Above 4G` / `ReBAR`**；无 GOP 老卡/矿卡保持 `_DEF` 默认关闭 4G 即可。若已出现乱码，断电清 CMOS 即可恢复。
 
 ---
@@ -33,9 +37,9 @@
 ## 🚀 三步刷写与上手
 
 ### 第一步：刷入固件
-- **Windows 首选（仅刷 8 MB BIOS 区）**：将目录置于纯英文短路径下（如 `C:\X99M\`），右键 [`FLASH_WINDOWS_X99M_BIOS_ONLY.bat`](FLASH_WINDOWS_X99M_BIOS_ONLY.bat) → **以管理员身份运行**。按提示选 `[1]` 甜点默认版（或老显卡选 `[2]` 原版默认版），脚本会自动备份 `BACKUP_BIOS_PRE_X99M.BIN`、刷入 `X99MZH_8M.bin` 并执行回读比对校验，FPT 提示时按 `Y`。
-- **Windows 整片刷写（16 MB 备用）**：如需完整写入 16 MB 镜像，可运行 [`FLASH_WINDOWS_X99M_FULL.bat`](FLASH_WINDOWS_X99M_FULL.bat) 刷入 `X99MZH.ROM`。
-- **DOS 方式**：复制到 FreeDOS U 盘根目录启动，运行 [`X_X99M.bat`](X_X99M.bat) 并按 `Y`。
+- **Windows 首选（仅刷 8 MB BIOS 区）**：将目录置于纯英文短路径下（如 `C:\X99M\`），右键 [`一键刷写BIOS.bat`](一键刷写BIOS.bat) → **以管理员身份运行**。按提示选 `[1]` 甜点默认版（或老显卡选 `[2]` 原版默认版），脚本会自动备份 `backups/<run>-bios.bin`、刷入 `X99MZH_8M.bin` 并执行回读比对校验，FPT 提示时按 `Y`。
+> Windows 默认关闭整片写入。完整 ROM 仅供核对板型后使用编程器恢复。
+- **DOS 方式**：复制到 FreeDOS U 盘根目录启动，运行 [`X_DOS.bat`](X_DOS.bat) 并按 `Y`。
 
 ### 第二步：清 CMOS 并按需调节降压与倍频
 1. 刷完关机拔电清 CMOS，或进 BIOS 按 **`F3`** 加载优化默认值并按 **`F4`** 保存重启；
@@ -59,7 +63,7 @@
 > **⚡ v5.5 供电与散热安全警告（必读）**：`v5.5` **甜点版**默认已开启 `PL1 Ovrd = 启用`、`PL1 / PL2 = Auto`（按 CPU 出厂熔丝 TDP **`1.2x / 1.4x`** 运行）、`长期功耗时间窗口 (PL1 Tau) = 56s`、`Core -30 mV` / `CLR -20 mV` / `SA 0 mV` 与 `C0/C1`；**`_DEF` 伴随版保持原厂保守默认**（`0 mV`、`1.0x / 1.2x TDP`、`Tau = 1s`）。**供电散热较弱、无风道直吹或 MOS 管已老化的 X99 主板，建议将 `PL1 Tau` 调回 `1s` / 关闭 `PL1 Ovrd`（或改刷 `_DEF` 版），严禁盲目拉高瓦数或关闭 SVID 通信长时间烤机，以免烧毁供电！**
 
 ### 第三步：按需开启 Windows 10/11 微码安全旁路与验证 ReBAR
-- 先用 **CPU-Z / HWiNFO** 检查全核睿频（鸡血）是否已生效：**已生效则无需运行**（实测开启微码旁路可能导致内存延迟增加约 `11–12 ns`）；仅当鸡血未生效时，再右键以管理员身份运行 [`WIN10_11_MCUPDATE_TOGGLE.bat`](WIN10_11_MCUPDATE_TOGGLE.bat) 按 **`Y`** 启用微软签名微码旁路并重启（随时可再次运行按 **`R`** 无损还原；**切勿手动直接删除 `System32\mcupdate_GenuineIntel.dll`**，否则 Win10/11 会进开机修复蓝屏循环）。若使用 E5 v4 或 Linux / ESXi 宿主机可跳过本步。
+- 先用 **CPU-Z / HWiNFO** 检查全核睿频（鸡血）是否已生效：**已生效则无需运行**（实测开启微码旁路可能导致内存延迟增加约 `11–12 ns`）；仅当鸡血未生效时，再右键以管理员身份运行 [`微码开关工具.bat`](微码开关工具.bat) 按 **`Y`** 启用微软签名微码旁路并重启（随时可再次运行按 **`R`** 无损还原；**切勿手动直接删除 `System32\mcupdate_GenuineIntel.dll`**，否则 Win10/11 会进开机修复蓝屏循环）。若使用 E5 v4 或 Linux / ESXi 宿主机可跳过本步。
 - 本版采用官方原生 `PciBus` Resizable BAR，**无需运行 `ReBarState.exe`**，重启系统后即可在 HWiNFO / CPU-Z / GPU-Z 确认全核鸡血、IA/CLR/SA 独立负压与 Resizable BAR 全部生效。
 
 ---
@@ -75,9 +79,9 @@
   - 同时确认 Windows 系统盘为 GPT 分区、以纯 UEFI 模式启动，且显卡本身支持 ReBAR 并已更新驱动。
 
 - **Q：怎么回退到刷机前或官方原厂底包？**
-  - **退回刷机前备份**：使用刷写前自动生成的 `BACKUP_BIOS_PRE_X99M.BIN`，在管理员命令行中执行 `fptw64.exe -f BACKUP_BIOS_PRE_X99M.BIN -bios`。
+使用 一键刷写BIOS.bat 的 R 恢复已校验的本机 BIOS 备份。
   - **退回官方原厂底包**：将 [`bak/JGINYUE_X99M.bin`](bak/JGINYUE_X99M.bin) 复制至当前目录并执行 `fptw64.exe -f JGINYUE_X99M.bin`（或使用编程器烧录该 16 MB 原厂底包）。
-  - **恢复 Win10/11 原版微码**：再次运行 [`WIN10_11_MCUPDATE_TOGGLE.bat`](WIN10_11_MCUPDATE_TOGGLE.bat) 按 `R` 即可一键恢复。
+  - **恢复 Win10/11 原版微码**：再次运行 [`微码开关工具.bat`](微码开关工具.bat) 按 `R` 即可一键恢复。
 
 ---
 
@@ -113,7 +117,7 @@
    - `Above 4G Decoding = Enabled`（`0x0047 = 1`）、`Re-Size BAR Support = Enabled`（`0x0048 = 1`）、`CSM Support = Disabled`（`0x0074 = 0`）
    - `PCH DMI ASPM = Disabled`（`0x01B5 = 0`）、`PCIe Root Port 1~8 L1 Substates = Disabled`（`0x0281–0x0288 = 0`）
    - `ACPI Sleep State (S3) = Disabled`（`0x002A = 0`）、`MemTest = Disabled`（`0x11EF = 0`）、`Command Timing = Auto`（`0x1245 = 0`）
-8. **Windows 10/11 微软签名级微码安全旁路 (`WIN10_11_MCUPDATE_TOGGLE.bat`)**
+8. **Windows 10/11 微软签名级微码安全旁路 (`微码开关工具.bat`)**
    - 原位使用微软原生 WHQL 签名的 `mcupdate_AuthenticAMD.dll` 占位替代 `mcupdate_GenuineIntel.dll`（自动双备份并恢复 `TrustedInstaller` 权限），避免直接删/改名导致的开机修复循环。
 
 </details>
@@ -127,10 +131,10 @@ Jingyue-X99M-PLUS-D4-V5.X/
 ├─ X99MZH_DEF_8M.bin                   # 原版默认版 8MB BIOS 区（保持原厂默认，老显卡兼容）
 ├─ X99MZH.ROM                          # 16MB 完整镜像（原厂 IFD/ME + 魔改 BIOS 区）
 ├─ X99MZH_DEF.ROM                      # 原版默认版 16MB 完整镜像（保持原厂默认，老显卡兼容）
-├─ FLASH_WINDOWS_X99M_BIOS_ONLY.bat    # Windows 首选：提权 + 备份 + 仅刷 8MB BIOS 区 + 回读校验
-├─ FLASH_WINDOWS_X99M_FULL.bat         # Windows 备用：提权 + 备份 + 16MB 整片刷写
-├─ X_X99M.bat / X_X99M_NOBACKUP.bat    # DOS：16MB 整片刷写脚本
-├─ WIN10_11_MCUPDATE_TOGGLE.bat           # Windows 10/11 微软签名微码旁路脚本
+├─ 一键刷写BIOS.bat     # SnowMod v6.5
+├─ board.json     # 主板策略、镜像与 SHA256
+├─ X_DOS.bat / X_DOS_NOBACKUP.bat    # DOS：16MB 整片刷写脚本
+├─ 微码开关工具.bat           # Windows 10/11 微软签名微码旁路脚本
 ├─ fpt.exe / fptw64.exe / fparts.txt / idrvdll32e.DLL / pmxdll32e.DLL
 ├─ README.md                           # 本说明文档
 └─ bak/

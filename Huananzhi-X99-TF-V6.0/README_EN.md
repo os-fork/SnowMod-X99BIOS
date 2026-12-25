@@ -1,5 +1,9 @@
 # HUANANZHI X99-TF V6.0 (Custom BIOS)
 
+> `兼容性体检.bat` creates a local hardware report without running FPT. Review it and press C to copy. Share only the JSON, never logs or backups.
+
+> **Windows kit v6.5**　Run `一键刷写BIOS.bat`. Match the filename in `board.json` as menu numbers can change. `B` backs up, `R` restores a matching local backup, `I` shows details. Keep `backups/` and `logs/`. Use `A → B` for a full backup or `A → E` to flash only the BIOS region from a registered ROM.
+
 > **Supported Motherboard**: HUANANZHI X99-TF V6.0 (Intel C612, 16 MB SPI Flash, `$FID = HN368001`)  
 > **Verification Status**: ✅ Community-tested (Bilibili user [義束红杏涩过墙](https://www.bilibili.com/video/BV1hhyUzHERz#reply321733918721) reports the V6 board works fine)  
 > **Quick Entry**: [📦 Download Release Flash Kit (X99-TF-V60-flash-kit.zip)](https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-TF-V6.0/X99-TF-V60-flash-kit.zip) ｜ [Board Portal Page](https://snow930.github.io/boards/huananzhi-x99-tf-v6-0/) ｜ [中文说明](README.md)
@@ -14,7 +18,7 @@ Deeply customized based on the official HUANANZHI **X99-TF V6.0** BIOS `TFV60.bi
 - **3-Rail Independent Undervolting + Hidden Menu Unlocks**: Built-in `A134C001` v5.5 engine (paired with the 3-site `PpmInitialize` patch to remove power-limit locks, identical to `X99-T8 V6.0`), supports independent Core (IA), Ring/Cache (CLR), and Uncore/System Agent (SA) undervolting (`-5 ~ -110 mV`, `5 mV` steps, starting at `0 mV`), and unlocks the hidden Xeon E5 `超频功能总开关` (`OverClocking Feature`), `页面策略 / 内存训练` (`Page Policy / Memory Training`), and `XE 倍频限制` (`XE Ratio Limit`) menus.
 - **V6.0 Official Native Resizable BAR (No Tool Needed)**: Enables V6.0 `PciBus`'s native ReBAR engine (`Setup[0x42] Above 4G` / `Setup[0x43] Re-Size BAR`); the Sweet-Spot build (`TFZH_V60`) enables `Above 4G` and `Re-Size BAR 显存智取` (`Re-Size BAR Support`), disables CSM, and sets **`Storage / Video / Other PCI OpROM` all to `UEFI`** by default — working out of the box after clearing CMOS, with **no need to run `ReBarState.exe`**.
 - **Player-Focused Chinese–English Reference & Annotation Menus**: Concise professional Chinese in the left pane, `[Original English Name]` pinned on the first line of the right-pane help, and practical `[本固件]` notes on key items; includes a built-in homologous `SimSun 16px` bitmap font with **0 missing glyphs** across the entire firmware.
-- **Retains V6.0 Stock Features + Win10/11 Bypass Script**: Preserves stock `DAF4BF89` SMBIOS static data (`HUANANZHI / X99-TF / V6.0 / HNZ-202604172026`) and motherboard DMI identifiers, keeps all V6.0 stock feature modules (TPM / SmartFan / RTC scheduled power-on / NVMe info page), and includes the Microsoft-signed Win10/11 microcode bypass script `WIN10_11_MCUPDATE_TOGGLE.bat`.
+- **Retains V6.0 Stock Features + Win10/11 Bypass Script**: Preserves stock `DAF4BF89` SMBIOS static data (`HUANANZHI / X99-TF / V6.0 / HNZ-202604172026`) and motherboard DMI identifiers, keeps all V6.0 stock feature modules (TPM / SmartFan / RTC scheduled power-on / NVMe info page), and includes the Microsoft-signed Win10/11 microcode bypass script `微码开关工具.bat`.
 
 ---
 
@@ -26,7 +30,7 @@ Deeply customized based on the official HUANANZHI **X99-TF V6.0** BIOS `TFV60.bi
 > 3. **Choose Carefully Between `[1]` Sweet-Spot Default and `[2]` Stock-Defaults (`_DEF`) When Flashing**:
 >    - **`[1]` Sweet-Spot Default** (`TFZH_V60_8M.bin` / `TFZH_V60.ROM`, best for most users): Enables the OC master switch, C2 Package limit (C3/C6 disabled), pure UEFI (CSM off, `Storage / Video / Other PCI OpROM = UEFI`), and native ReBAR by default — ideal for mainstream GPUs with UEFI GOP support from the last decade.
 >    - **`[2]` Stock-Defaults Variant** (`TFZH_V60_DEF_8M.bin` / `TFZH_V60_DEF.ROM`, for legacy/non-GOP display cards): Retains 100% of modded features while restoring stock default settings (**CSM enabled, `Legacy` OpROM, Above 4G/ReBAR disabled by default**), preventing black screens on older GPUs.
-> 4. **Strongly Prefer Flashing Only the 8MB BIOS Region**: Use [`FLASH_WINDOWS_TF_V60_BIOS_ONLY.bat`](FLASH_WINDOWS_TF_V60_BIOS_ONLY.bat) first (flashes only the latter 8MB BIOS region, leaving stock IFD/ME untouched, with automatic backup and `fc /b` read-back verification) — safer and easier to roll back than a full-chip write; only use [`FLASH_WINDOWS_TF_V60_FULL.bat`](FLASH_WINDOWS_TF_V60_FULL.bat) if you specifically need a full 16MB write.
+> Full writes are disabled by default. Reserve full ROMs for programmer recovery after checking the board.
 > 5. **Prevent Garbled Chinese BIOS Text**: When using the `_DEF` Stock-Defaults edition or with CSM enabled, **never enable `Above 4G Decoding` while `Video = Legacy`** (this causes Legacy VBE initialization to fail and fall back to 80×25 plain text mode, resulting in full-screen garbled characters). For modern UEFI GOP GPUs, flash the Sweet-Spot edition and clear CMOS, or change BIOS settings strictly in this order: **set `CSM → Video` to `UEFI` → save & reboot → disable `CSM` → enable `Above 4G` / `ReBAR`**. Legacy/non-GOP GPUs should keep Above 4G disabled under `_DEF`. If garbled text already occurred, power off and clear CMOS to recover.
 
 ---
@@ -35,10 +39,10 @@ Deeply customized based on the official HUANANZHI **X99-TF V6.0** BIOS `TFV60.bi
 
 ### Step 1: Back Up & Flash Firmware
 
-1. **Windows Method (8MB BIOS-only recommended)**: Place `Huananzhi-X99-TF-V6.0` in a **short ASCII-only path** (e.g., `D:\TF_V60\`), right-click [`FLASH_WINDOWS_TF_V60_BIOS_ONLY.bat`](FLASH_WINDOWS_TF_V60_BIOS_ONLY.bat) → **Run as administrator**, choose `[1]` (Sweet-Spot Default) or `[2]` (Stock-Defaults), and press `Y` when FPT prompts for confirmation.
-   - The script automatically backs up the current 8MB BIOS as `BACKUP_BIOS_PRE_TFV60.BIN` and flashes `TFZH_V60_8M.bin` (or `_DEF_8M.bin`).
-   - If a full 16MB flash is needed, run [`FLASH_WINDOWS_TF_V60_FULL.bat`](FLASH_WINDOWS_TF_V60_FULL.bat) (flashes `TFZH_V60.ROM`, backup saved as `BACKUP_PRE_TFV60.BIN`); under DOS, boot into FreeDOS and run [`X_TF_V60.bat`](X_TF_V60.bat), pressing `Y`.
-2. **FPT Error Notes**: If `Error 280` appears (ME/descriptor region locked), that is normal hardware protection — use `*_BIOS_ONLY.bat` to flash only the 8MB BIOS region; if `PCH 0x...` read failure occurs, verify the "BIOS write-protect jumper / switch" is off and retry.
+1. **Windows Method (8MB BIOS-only recommended)**: Place `Huananzhi-X99-TF-V6.0` in a **short ASCII-only path** (e.g., `D:\TF_V60\`), right-click [`一键刷写BIOS.bat`](一键刷写BIOS.bat) → **Run as administrator**, choose `[1]` (Sweet-Spot Default) or `[2]` (Stock-Defaults), and press `Y` when FPT prompts for confirmation.
+   - The script automatically backs up the current 8MB BIOS as `backups/<run>-bios.bin` and flashes `TFZH_V60_8M.bin` (or `_DEF_8M.bin`).
+> Full writes are disabled by default. Reserve full ROMs for programmer recovery after checking the board.
+2. Run `一键刷写BIOS.bat` as administrator. Check the board, PCB revision and boot mode.
 
 ### Step 2: Clear CMOS & Tune Parameters as Needed
 
@@ -64,7 +68,7 @@ Deeply customized based on the official HUANANZHI **X99-TF V6.0** BIOS `TFV60.bi
 
 ### Step 3: Optional Win10/11 Microcode Safe Bypass
 
-1. Check **CPU-Z / HWiNFO** first to see if all-core turbo is already active: **if it is already active, do NOT run this toggle** (enabling the bypass can add ~`11–12 ns` RAM latency). Only if turbo fails to activate, right-click [`WIN10_11_MCUPDATE_TOGGLE.bat`](WIN10_11_MCUPDATE_TOGGLE.bat) → **Run as administrator**, press **`Y`**, and reboot (run again and press **`R`** anytime to restore losslessly; **NEVER delete `System32\mcupdate_GenuineIntel.dll` manually**, or Win10/11 will enter an automatic repair BSOD loop). E5 v4 or Linux / ESXi users can skip this step.
+1. Check **CPU-Z / HWiNFO** first to see if all-core turbo is already active: **if it is already active, do NOT run this toggle** (enabling the bypass can add ~`11–12 ns` RAM latency). Only if turbo fails to activate, right-click [`微码开关工具.bat`](微码开关工具.bat) → **Run as administrator**, press **`Y`**, and reboot (run again and press **`R`** anytime to restore losslessly; **NEVER delete `System32\mcupdate_GenuineIntel.dll` manually**, or Win10/11 will enter an automatic repair BSOD loop). E5 v4 or Linux / ESXi users can skip this step.
 2. This build uses V6.0 native ReBAR, so **no need to run `ReBarState.exe`**. Reboot and verify all-core turbo, independent negative offsets, and Resizable BAR in HWiNFO / CPU-Z / GPU-Z.
 
 ---
@@ -84,13 +88,13 @@ A: Check the following in order:
 A:
 - **Roll back to pre-flash BIOS**: Open an elevated terminal in the kit directory and run the following command to restore the auto-generated 8MB backup:
   ```bat
-  fptw64.exe -f BACKUP_BIOS_PRE_TFV60.BIN -bios
+Use R in 一键刷写BIOS.bat to restore a verified local BIOS backup.
   ```
 - **Roll back to stock factory image**: Copy the official stock 16MB image [`bak/TFV60.bin`](bak/TFV60.bin) in this directory to the current directory and run:
   ```bat
   fptw64.exe -f TFV60.bin
   ```
-- **Restore original Windows microcode**: Run [`WIN10_11_MCUPDATE_TOGGLE.bat`](WIN10_11_MCUPDATE_TOGGLE.bat) and press `R` to restore losslessly.
+- **Restore original Windows microcode**: Run [`微码开关工具.bat`](微码开关工具.bat) and press `R` to restore losslessly.
 
 ---
 
@@ -135,7 +139,7 @@ Deeply customized following the [X99-TF V3.0 Mod](../Huananzhi-X99-TF-V3.0/READM
 8. **Hidden OC & Memory Menu Unlocks (`Platform` IFR)**:
    - Removes `SUPPRESS_IF` hiding restriction under non-K Xeon E5 CPUs for **`超频功能总开关` (`OverClocking Feature`)** (`OverclockingSupport == 0 → 0xFF`), ensuring Xeon CPUs can directly access Core/Ring multiplier and voltage menus under `Intel 平台设置`;
    - Also removes hiding restrictions for **`页面策略 / 内存训练` (`Page Policy / Memory Training`)** and **`XE 倍频限制` (`XE Ratio Limit`, Form `0x0381`)**, and opens `内存时序与电压手动调节` (`Memory Timings & Voltage Override`, Form `0x0081`).
-9. **Windows 10/11 Microsoft-Signed Microcode Safe Bypass (`WIN10_11_MCUPDATE_TOGGLE.bat`)**:
+9. **Windows 10/11 Microsoft-Signed Microcode Safe Bypass (`微码开关工具.bat`)**:
    - Replaces `mcupdate_GenuineIntel.dll` in place with Microsoft's native WHQL-signed `mcupdate_AuthenticAMD.dll` (with automatic dual backup and `TrustedInstaller` ACL restoration), avoiding the automatic repair loop caused by deleting or renaming directly.
 
 </details>
@@ -149,10 +153,10 @@ Huananzhi-X99-TF-V6.0/
 ├─ TFZH_V60_DEF_8M.bin                # Stock-defaults 8MB BIOS region (keeps stock defaults for legacy GPUs)
 ├─ TFZH_V60.ROM                       # 16MB full image (official TFV60 IFD/ME + modded BIOS region)
 ├─ TFZH_V60_DEF.ROM                   # Stock-defaults 16MB full image (keeps stock defaults for legacy GPUs)
-├─ FLASH_WINDOWS_TF_V60_BIOS_ONLY.bat # Windows primary: auto UAC elevation + backup + 8MB BIOS-only flash + fc /b verify
-├─ FLASH_WINDOWS_TF_V60_FULL.bat      # Windows alternative: auto UAC elevation + backup + full 16MB flash + fc /b verify
-├─ X_TF_V60.bat / X_TF_V60_NOBACKUP.bat # DOS: full 16MB flash scripts (optional backup)
-├─ WIN10_11_MCUPDATE_TOGGLE.bat          # Windows 10/11 Microsoft-signed microcode bypass script
+├─ 一键刷写BIOS.bat     # SnowMod v6.5
+├─ board.json     # Board policy, images and SHA256
+├─ X_DOS.bat / X_DOS_NOBACKUP.bat # DOS: full 16MB flash scripts (optional backup)
+├─ 微码开关工具.bat          # Windows 10/11 Microsoft-signed microcode bypass script
 ├─ fpt.exe / fptw64.exe / fparts.txt / idrvdll32e.DLL / pmxdll32e.DLL
 ├─ README.md                          # Chinese documentation
 └─ bak/

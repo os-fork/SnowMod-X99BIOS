@@ -1,0 +1,70 @@
+{
+  "id": "HSGM-X99-S680",
+  "name": "HSGM-X99-S680",
+  "fid": "FLX99011",
+  "status": "untested",
+  "sockets": 1,
+  "expectedMemory": "DDR3",
+  "expectedProductRegex": "X99|S680|FLX99",
+  "sharedFidSiblings": [],
+  "pcbCheckNote": "请核对主板为 火神革命 X99-S680（DDR3，$FID=FLX99011，2022-05-07，非 C612 ME 9.1.37.1002，16MB SPI）；严禁与 PF7/YF3 (G3X99911) 或其他品牌 X99 混刷！",
+  "flash": {
+    "programmerOnly": false,
+    "biosOnly": true,
+    "full": false,
+    "windowsFull": false
+  },
+  "variants": [
+    {
+      "name": "HSS680ZH_8M.bin",
+      "size": 8388608,
+      "role": "bios_8m_primary",
+      "sha256": "a76ed43e67bddb445ae3f9192fbb20bcf8d0c2a2d34aa252001cee07b55ea49a",
+      "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/HSS680/HSS680ZH_8M.bin"
+    },
+    {
+      "name": "HSS680ZH_DEF_8M.bin",
+      "size": 8388608,
+      "role": "bios_8m_default",
+      "sha256": "26438621ae843ff62184b5b59f0638fe5bd72d7bc0dfaad04529d018455b3d5e",
+      "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/HSS680/HSS680ZH_DEF_8M.bin"
+    },
+    {
+      "name": "HSS680ZH.ROM",
+      "size": 16777216,
+      "role": "full_rom",
+      "sha256": "db091a178a236e434ad4361be5e5599fb9e5f032e847335f64fcef5c805f46cb",
+      "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/HSS680/HSS680ZH.ROM",
+      "biosOffset": 8388608,
+      "biosSize": 8388608,
+      "biosName": "HSS680ZH_8M.bin",
+      "prefixSha256": "3f8c0805a04aa373ec2f67197f590863cb38f5cedca42007d5eb6412c1fac96b"
+    },
+    {
+      "name": "HSS680ZH_DEF.ROM",
+      "size": 16777216,
+      "role": "full_rom_default",
+      "sha256": "0bc86ecc7270c27866a8806cf6a8cce7bff13df5c3205b770cb9b45914150118",
+      "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/HSS680/HSS680ZH_DEF.ROM",
+      "biosOffset": 8388608,
+      "biosSize": 8388608,
+      "biosName": "HSS680ZH_DEF_8M.bin",
+      "prefixSha256": "3f8c0805a04aa373ec2f67197f590863cb38f5cedca42007d5eb6412c1fac96b"
+    }
+  ],
+  "dangerProductRegex": "X99-PF7|X99-YF3|X99-TF|X99-F8|X99-T8",
+  "dangerVersionRegex": "G3X99911|G3X99916|HN368001",
+  "dangerBiosDate": "",
+  "tools": [
+    {
+      "folder": ".",
+      "pch": [],
+      "hashes": {
+        "fptw64.exe": "b7e942e903f5f6bba84c3e9294edc8cc097c1173ca249a41a4cca1ab9e15a697",
+        "idrvdll32e.DLL": "65a34921ede066338d9717ddfa134b54294bb81509d40061d2f4bc441fc392c5",
+        "pmxdll32e.DLL": "1882c65036142fee6b89042e2b7bf383aaa8e151b65942f5b74c03ab5cc4e5f9",
+        "fparts.txt": "27182b76b42a296d9f927c4c7361f55de43d9401911cc8b6c648a50b7033c99d"
+      }
+    }
+  ]
+}

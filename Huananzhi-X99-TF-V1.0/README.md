@@ -1,5 +1,9 @@
 # 华南金牌 HUANANZHI X99-TF V1.0（`G3X99016` 定制版 BIOS）
 
+> `兼容性体检.bat` 只读检测硬件，不运行 FPT。检查内容后按 C 复制。反馈时仅分享兼容性 JSON，切勿公开原始日志或备份。
+
+> **Windows 套件 v6.5**　运行 `一键刷写BIOS.bat`，以 `board.json` 和实际文件名为准，菜单编号随文件变化。`B` 仅备份，`R` 恢复本机备份，`I` 查看信息。请保存 `backups/` 和 `logs/`。`A → B` 单独备份整片，`A → E` 从已登记 ROM 提取并仅写 BIOS 区。
+
 > **适用主板**：华南金牌 HUANANZHI `X99-TF V1.0`（`$FID = G3X99016`，DDR4/DDR3（以实机插槽为准），非 C612 8 系桌面拆机桥 `ME 9.1.40.1000`，`2021-10-01`，`NCT5532D`）｜**验证状态**：✅ 社区已实测（官网玩家实测 E5-2696 v3 + 64GB 三星 DDR3 + RX 570 刷 `_DEF` 原版默认版正常点亮）  
 > **快速入口**：[📦 下载一键刷写套件](https://github.com/snow930/SnowMod-X99BIOS/releases/download/TFV10/Huananzhi-X99-TF-V1.0-flash-kit.zip) ｜ [English Version](README_EN.md)
 
@@ -15,7 +19,7 @@
 - 🧹 **基底净化与 FIT 修复**：将原机第三方 `XFMod`（`98171327`）干净清除并回填 `PAD`，修复 `2021` 年残缺的 `FIT[3]` / `FIT[4]`（`0xFFE8ADB0`，`FIT[4]` 清零 `0xFF`）；解锁隐藏超频/页面策略/内存训练/XE 倍频菜单，补齐 `Form 0x0081`（内存时序与电压手动调节）并同步 `$SPF` 的 `IfrInfo` / `CONTROL_INFO` / `PageParentID`。
 - 🛡️ **开箱甜点调优 + 双版选择**：甜点版同步 `CPU C2` 封装限制、禁用 `C3/C6` 与 PCIe ASPM/L1、关闭快速开机自检中的内存测试项目；另提供 **`TFV10ZH_DEF_8M.bin` / `TFV10ZH_DEF.ROM`** 原版默认伴随版（保留原厂默认设置与 CSM 开启），兼容 **老显卡 / 无 GOP 显卡**。
 - 🧬 **微码策略**：原厂 `tfjix30.bin` 中已移除 `0x0306F2`，本版完整保留 `0x0306F1`、`0x0406F0` 与 E5 v4 `0x0406F1`，兼顾 E5 v3 鸡血与 E5 v4 直插。
-- 🛡️ **配套 Win10/11 防蓝屏微码开关**：附带微软签名级微码旁路脚本 `WIN10_11_MCUPDATE_TOGGLE.bat`，兼容 Win10/11。
+- 🛡️ **配套 Win10/11 防蓝屏微码开关**：附带微软签名级微码旁路脚本 `微码开关工具.bat`，兼容 Win10/11。
 
 ---
 
@@ -26,7 +30,7 @@
 > 2. **刷写前先选对版本（脚本会让你二选一）**：
 >    - 选 **`[1]` 甜点默认版**（`TFV10ZH_8M.bin` / `TFV10ZH.ROM`）：显卡支持纯 UEFI/GOP 且系统盘为 GPT 分区，选这个**开箱即开原生 ReBAR 并启用 S3 唤醒恢复**。
 >    - 选 **`[2]` 原版默认版**（`TFV10ZH_DEF_8M.bin` / `TFV10ZH_DEF.ROM`）：**老显卡、矿卡、无 GOP 显卡，或不确定自己显卡/系统支不支持纯 UEFI**，强烈选这个！全部魔改功能都在，仅将默认值恢复为原厂默认（保留原厂 CSM 开启与默认睡眠设置），**保证先安全亮机不黑屏**，进 BIOS 后再按需调整。
-> 3. **优先只刷 8MB BIOS 区**：解压到**纯英文短路径**（例如 `C:\TFV10\`），优先运行 **`FLASH_WINDOWS_TFV10_BIOS_ONLY.bat`** 仅刷后 8MB，不动原厂前 8MB IFD/ME，风险最低且自带回读校验；如需整片 16MB 刷写可用 `FLASH_WINDOWS_TFV10_FULL.bat`，DOS 环境可引导进 FreeDOS 运行 `X_TFV10.bat`。
+> Windows 默认关闭整片写入。完整 ROM 仅供核对板型后使用编程器恢复。
 > 4. **避免中文 BIOS 乱码**：使用 `_DEF` 原版默认版或开启 CSM 时，**切勿在 `视频 (Video) = 传统模式 (Legacy)` 状态下直接开启 `大于 4G 地址解码`（Above 4G Decoding）**（会导致传统 VBE 初始化失败、回退 80×25 纯文本模式而满屏乱码）。现代 UEFI 显卡如需开启 4G/ReBAR，请直接刷甜点版并断电清 CMOS，或在 BIOS 内严格按顺序操作：**先将 `CSM → 视频` 改为 `UEFI` 保存重启 → 再禁用 `CSM` → 最后开启 `Above 4G` / `ReBAR`**；无 GOP 老卡/矿卡保持 `_DEF` 默认关闭 4G 即可。若已出现乱码，断电清 CMOS 即可恢复。
 
 ---
@@ -36,9 +40,9 @@
 ### 第一步：一键刷入固件
 
 1. 将目录解压到**纯英文短路径**（如 `C:\TFV10\`）。
-2. 右键 **`FLASH_WINDOWS_TFV10_BIOS_ONLY.bat`** → **以管理员身份运行**（若 Windows 报驱动拦截，请先在 Windows 安全中心关闭“内核隔离 → 内存完整性”并重启）。
-3. 按提示输入 **`1`**（甜点版）或 **`2`**（原版默认版），核对主板信息后输入 **`Y`**；脚本会先自动备份原 BIOS 并校验大小，再写入 8MB BIOS 区（FPT 提示时按 **`Y`**）并自动回读比对校验。
-   * 如需整片 16MB 刷写可用 **`FLASH_WINDOWS_TFV10_FULL.bat`**；DOS 环境可引导进 FreeDOS 运行 **`X_TFV10.bat`**（不保留备份可用 `X_TFV10_NOBACKUP.bat`）；编程器救砖请整片写入 **`TFV10ZH.ROM`**（或 **`TFV10ZH_DEF.ROM`**）并断电清 CMOS。
+2. 以管理员身份运行 `一键刷写BIOS.bat`，核对型号、PCB 版本和引导模式。
+3. 按文件名选择固件，核对完整型号后输入 `Y`。脚本先备份到 `backups/`，写入后回读校验。
+> Windows 默认关闭整片写入。完整 ROM 仅供核对板型后使用编程器恢复。
 
 ### 第二步：清 CMOS 并按需调节降压
 
@@ -63,7 +67,7 @@
 
 ### 第三步：按需开启 Win10/11 微码安全旁路与验证
 
-1. 先用 **CPU-Z / HWiNFO** 检查全核睿频（鸡血）是否已生效：**已生效则无需运行**（实测开启微码旁路可能导致内存延迟增加约 `11–12 ns`）；仅当鸡血未生效时，再右键以管理员身份运行 [`WIN10_11_MCUPDATE_TOGGLE.bat`](WIN10_11_MCUPDATE_TOGGLE.bat) 按 **`Y`** 启用微软签名微码旁路并重启（随时可再次运行按 **`R`** 无损还原；**切勿手动直接删除 `System32\mcupdate_GenuineIntel.dll`**，否则 Win10/11 会进开机修复蓝屏循环）。若使用 E5 v4 或 Linux / ESXi 宿主机可跳过本步。
+1. 先用 **CPU-Z / HWiNFO** 检查全核睿频（鸡血）是否已生效：**已生效则无需运行**（实测开启微码旁路可能导致内存延迟增加约 `11–12 ns`）；仅当鸡血未生效时，再右键以管理员身份运行 [`微码开关工具.bat`](微码开关工具.bat) 按 **`Y`** 启用微软签名微码旁路并重启（随时可再次运行按 **`R`** 无损还原；**切勿手动直接删除 `System32\mcupdate_GenuineIntel.dll`**，否则 Win10/11 会进开机修复蓝屏循环）。若使用 E5 v4 或 Linux / ESXi 宿主机可跳过本步。
 2. 本版已内置移植的原生 ReBAR `PciBus`，**无需运行 `ReBarState.exe`**。重启电脑后在 CPU-Z / HWiNFO / GPU-Z 中确认全核鸡血、负压与 `Resizable BAR = Enabled`。
 
 ---
@@ -83,7 +87,7 @@ A：请依次检查：
 A：
 * **退回刷机前备份**（最推荐）：在纯英文目录中用管理员终端执行 `fptw64.exe -f <脚本生成的原机备份文件> -bios`。
 * **退回原厂 16MB 底包**：将 [`bak/tfjix30.bin`](bak/tfjix30.bin) 复制到当前目录后，管理员终端执行 `fptw64.exe -f tfjix30.bin`（或编程器整片写入）。
-* **恢复 Win10/11 原版微码**：运行 **`WIN10_11_MCUPDATE_TOGGLE.bat`** 按 **`R`** 即可一键还原。
+* **恢复 Win10/11 原版微码**：运行 **`微码开关工具.bat`** 按 **`R`** 即可一键还原。
 
 ---
 
@@ -122,10 +126,10 @@ Huananzhi-X99-TF-V1.0/
 ├─ TFV10ZH_8M.bin                         # 甜点版 8MB 纯 BIOS 区（不动前 8MB IFD/ME）
 ├─ TFV10ZH_DEF.ROM                        # 原版默认版 16MB 完整镜像（保留原厂默认，老显卡兼容）
 ├─ TFV10ZH_DEF_8M.bin                     # 原版默认版 8MB 纯 BIOS 区（保留原厂默认，老显卡兼容）
-├─ FLASH_WINDOWS_TFV10_BIOS_ONLY.bat      # Windows 首选：提权 + 备份 + 仅刷 8MB BIOS 区 + 回读校验
-├─ FLASH_WINDOWS_TFV10_FULL.bat           # Windows 备用：提权 + 备份 + 16MB 整片刷写
-├─ X_TFV10.bat / X_TFV10_NOBACKUP.bat     # DOS：16MB 整片刷写脚本
-├─ WIN10_11_MCUPDATE_TOGGLE.bat              # Win10/11 微软签名微码旁路开关
+├─ 一键刷写BIOS.bat     # SnowMod v6.5
+├─ board.json     # 主板策略、镜像与 SHA256
+├─ X_DOS.bat / X_DOS_NOBACKUP.bat     # DOS：16MB 整片刷写脚本
+├─ 微码开关工具.bat              # Win10/11 微软签名微码旁路开关
 ├─ fpt.exe / fptw64.exe / fparts.txt / idrvdll32e.DLL / pmxdll32e.DLL
 ├─ README.md / README_EN.md               # 中英文说明文档
 └─ bak/

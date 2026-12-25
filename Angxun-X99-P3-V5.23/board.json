@@ -1,0 +1,70 @@
+{
+  "id": "Angxun-X99-P3-V5.23",
+  "name": "Angxun-X99-P3-V5.23",
+  "fid": "X99P3005",
+  "status": "untested",
+  "sockets": 1,
+  "expectedMemory": "DDR3",
+  "expectedProductRegex": "X99-P3|X99P3005",
+  "sharedFidSiblings": [],
+  "pcbCheckNote": "请务必核对 PCB 丝印为 昂迅 X99-P3 V5.23（DDR3，C612/X99 服务器南桥 SPS，$FID=X99P3005，2025-11-05，16MB SPI）；昂迅同名 X99-P3 官网存在 V1.2/V1.4/V1.5/V1.6/V1.61/V1.62 及 V9.01/V9.02 等桌面 8 系南桥 (ME 9.1) 批次及 P32/P33/P3X，与本版南桥架构完全不兼容，严禁跨版本混刷（混刷必黑屏）！",
+  "flash": {
+    "programmerOnly": false,
+    "biosOnly": true,
+    "full": false,
+    "windowsFull": false
+  },
+  "variants": [
+    {
+      "name": "AXP3ZH_8M.bin",
+      "size": 8388608,
+      "role": "bios_8m_primary",
+      "sha256": "8c3c2752575cda4a89b5e7c7b60866c69b06ace1af3421484e42e6f90f87fa43",
+      "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-P3-V5.23/AXP3ZH_8M.bin"
+    },
+    {
+      "name": "AXP3ZH_DEF_8M.bin",
+      "size": 8388608,
+      "role": "bios_8m_default",
+      "sha256": "30c2d7b87664ff88e30b80a5a43b2eba193f8cfe5870fc4d2bcac5ed066ae845",
+      "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-P3-V5.23/AXP3ZH_DEF_8M.bin"
+    },
+    {
+      "name": "AXP3ZH.ROM",
+      "size": 16777216,
+      "role": "full_rom",
+      "sha256": "344be7e24ba48abef929493a2e91afe590d8c57b570e85a6b5ea7926406d229d",
+      "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-P3-V5.23/AXP3ZH.ROM",
+      "biosOffset": 8388608,
+      "biosSize": 8388608,
+      "biosName": "AXP3ZH_8M.bin",
+      "prefixSha256": "b5c3cc2c5f029bad3b2dba84f927717cc10ec73dda22ba2dd85b6bcc2e5e46fe"
+    },
+    {
+      "name": "AXP3ZH_DEF.ROM",
+      "size": 16777216,
+      "role": "full_rom_default",
+      "sha256": "d25ee18125ac57dd2b40641b3fdb507d04996f7fc6a1489127acd56377350ffa",
+      "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-P3-V5.23/AXP3ZH_DEF.ROM",
+      "biosOffset": 8388608,
+      "biosSize": 8388608,
+      "biosName": "AXP3ZH_DEF_8M.bin",
+      "prefixSha256": "b5c3cc2c5f029bad3b2dba84f927717cc10ec73dda22ba2dd85b6bcc2e5e46fe"
+    }
+  ],
+  "dangerProductRegex": "X99-P32|X99-P33|X99-P3X|X99-XD4|X99-DD41|X99-DS4",
+  "dangerVersionRegex": "V1\\.|V9\\.|X99P3002|X99P3003|X99P3006|X99P3009|X99P3010",
+  "dangerBiosDate": "",
+  "tools": [
+    {
+      "folder": ".",
+      "pch": [],
+      "hashes": {
+        "fptw64.exe": "b7e942e903f5f6bba84c3e9294edc8cc097c1173ca249a41a4cca1ab9e15a697",
+        "idrvdll32e.DLL": "65a34921ede066338d9717ddfa134b54294bb81509d40061d2f4bc441fc392c5",
+        "pmxdll32e.DLL": "1882c65036142fee6b89042e2b7bf383aaa8e151b65942f5b74c03ab5cc4e5f9",
+        "fparts.txt": "27182b76b42a296d9f927c4c7361f55de43d9401911cc8b6c648a50b7033c99d"
+      }
+    }
+  ]
+}

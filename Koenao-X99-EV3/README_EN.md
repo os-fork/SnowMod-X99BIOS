@@ -1,5 +1,9 @@
 # KOENAO / PlexHD X99-EV3 (Modded BIOS)
 
+> `兼容性体检.bat` creates a local hardware report without running FPT. Review it and press C to copy. Share only the JSON, never logs or backups.
+
+> **Windows kit v6.5**　Run `一键刷写BIOS.bat`. Match the filename in `board.json` as menu numbers can change. `B` backs up, `R` restores a matching local backup, `I` shows details. Keep `backups/` and `logs/`. Use `A → B` for a full backup or `A → E` to flash only the BIOS region from a registered ROM.
+
 > **Supported Motherboard**: KOENAO / PlexHD / Atermiter `ZX-99EV3 V1.51` (`$FID: A9EV3403`, 16 MB SPI Flash; verified to share the same hardware base as earlier `V1.31 (KLX99109)`)
 > **Verification Status**: ✅ Community-tested (Bilibili user [梅麗阿泰斯](https://www.bilibili.com/video/BV1mQCqz5ExC) confirmed earlier `ZX-99EV3 V1.31` hardware flashes and runs this `X99-EV3 V1.51` build normally, confirming `V1.31 / V1.51` base compatibility)
 > **Quick Entry**: [📦 Download All-in-One Flash Kit (Release Zip)](https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-EV3-V1.51/X99-EV3-flash-kit.zip) · [📄 Stock Base Image Backup](bak/ZX-99EV3_V1.51.rom) ｜ [中文说明](README.md)
@@ -23,7 +27,7 @@ This modded BIOS is deeply customized from the **`ZX-99EV3 V1.51` (`$FID: A9EV34
 > [!CAUTION]
 > 1. **Verify Motherboard Model & Hardware Revision**: Confirm your board is **KOENAO / PlexHD / Atermiter `ZX-99EV3` (`V1.51 / A9EV3403` and compatible `V1.31 / KLX99109` base, 16 MB SPI Flash)**. This firmware is **✅ Community-tested** (Bilibili user [梅麗阿泰斯](https://www.bilibili.com/video/BV1mQCqz5ExC) confirmed earlier `ZX-99EV3 V1.31` running normally with it); still ensure stable power before flashing and keep a backup or hardware programmer ready.
 > 2. **Select `[1]` Sweet-Spot Defaults or `[2]` Stock-Defaults (`_DEF`) Based on Your GPU**: The flash script interactively asks you to select a version—**for modern UEFI GOP GPUs, choose `[1]` Sweet-Spot Defaults Edition** (CSM disabled, Above 4G/ReBAR and turbo/C-State/ASPM tuning enabled by default); **for legacy / non-GOP display GPUs, choose `[2]` Stock-Defaults Edition (`EV3ZH_DEF_8M.bin` / `EV3ZH_DEF.ROM`)**, which restores CSM enabled and Above 4G/ReBAR disabled by default to prevent a black screen while keeping 100% of modded features (Chinese–English reference-and-annotation UI, turbo/undervolt, microcode cleanup, native ReBAR, and menu unlocks).
-> 3. **Prefer the 8 MB BIOS-Only Flash Script**: On Windows, strongly prefer running **`FLASH_WINDOWS_EV3_BIOS_ONLY.bat`**, which overwrites only the 8 MB BIOS region and leaves stock IFD and Intel ME partitions untouched for maximum safety.
+> 3. **Prefer the 8 MB BIOS-Only Flash Script**: On Windows, strongly prefer running **`一键刷写BIOS.bat`**, which overwrites only the 8 MB BIOS region and leaves stock IFD and Intel ME partitions untouched for maximum safety.
 > 4. **Prevent Garbled Chinese BIOS Text**: When using the `_DEF` Stock-Defaults edition or with CSM enabled, **never enable `Above 4G Decoding` while `Video = Legacy`** (this causes Legacy VBE initialization to fail and fall back to 80×25 plain text mode, resulting in full-screen garbled characters). For modern UEFI GOP GPUs, flash the Sweet-Spot edition and clear CMOS, or change BIOS settings strictly in this order: **set `CSM → Video` to `UEFI` → save & reboot → disable `CSM` → enable `Above 4G` / `ReBAR`**. Legacy/non-GOP GPUs should keep Above 4G disabled under `_DEF`. If garbled text already occurred, power off and clear CMOS to recover.
 
 ---
@@ -31,8 +35,8 @@ This modded BIOS is deeply customized from the **`ZX-99EV3 V1.51` (`$FID: A9EV34
 ## 🚀 Three-Step Flash & Quick Start
 
 ### Step 1: Flash Firmware
-- **Windows Recommended (8 MB BIOS Region Only)**: Extract the entire `Koenao-X99-EV3` folder to a **short ASCII-only path** (e.g., `D:\Koenao-X99-EV3`), right-click **`FLASH_WINDOWS_EV3_BIOS_ONLY.bat`** → **Run as administrator**. After selecting `[1]` or `[2]`, the script automatically backs up the current 8 MB BIOS region to **`BACKUP_BIOS_PRE_EV3.BIN`** and writes the firmware (press **`Y`** when FPT asks to continue).
-- **Other Flashing Methods**: To flash the full 16 MB image, run **`FLASH_WINDOWS_EV3_FULL.bat`** (backs up `BACKUP_PRE_EV3.BIN` and flashes `EV3ZH.ROM`); under DOS, copy files to a FAT32 DOS bootable USB drive and run `X_EV3.bat` (or `X_EV3_NOBACKUP.bat` if you have already backed up).
+- **Windows Recommended (8 MB BIOS Region Only)**: Extract the entire `Koenao-X99-EV3` folder to a **short ASCII-only path** (e.g., `D:\Koenao-X99-EV3`), right-click **`一键刷写BIOS.bat`** → **Run as administrator**. After selecting `[1]` or `[2]`, the script automatically backs up the current 8 MB BIOS region to **`backups/<run>-bios.bin`** and writes the firmware (press **`Y`** when FPT asks to continue).
+> Full writes are disabled by default. Reserve full ROMs for programmer recovery after checking the board.
 
 ### Step 2: Clear CMOS & Tune Undervolting / Multipliers as Needed
 1. After flashing, power off and clear CMOS (or enter BIOS, press **`F3`** to load optimized defaults + **`F4`** to save and exit).
@@ -56,7 +60,7 @@ This modded BIOS is deeply customized from the **`ZX-99EV3 V1.51` (`$FID: A9EV34
 > **⚡ v5.5 VRM & Power Delivery Safety Warning (Mandatory Read)**: `v5.5` **sweet-spot builds** default to `PL1 Ovrd = Enabled`, `PL1 / PL2 = Auto` (**`1.2x / 1.4x`** factory fused TDP), `PL1 Time Window (Tau) = 56 s`, `Core -30 mV` / `CLR -20 mV` / `SA 0 mV`, and `C0/C1`; **`*_DEF` companion builds stay at stock conservative defaults** (`0 mV`, `1.0x / 1.2x TDP`, `Tau = 1 s`). **On X99 motherboards with weak VRM cooling, no direct airflow, or aging MOSFETs, lower `PL1 Tau` to `1 s` / disable `PL1 Ovrd` (or flash `_DEF`), and NEVER blindly raise wattage or disable SVID for prolonged stress tests!**
 
 ### Step 3: Optional Windows 10/11 Microcode Safe Bypass
-- Check **CPU-Z / HWiNFO** first to see if all-core turbo is already active: **if it is already active, do NOT run this toggle** (enabling the bypass can add ~`11–12 ns` RAM latency). Only if turbo fails to activate, right-click [`WIN10_11_MCUPDATE_TOGGLE.bat`](WIN10_11_MCUPDATE_TOGGLE.bat) → **Run as administrator**, press **`Y`**, and reboot (run again and press **`R`** anytime to restore losslessly; **NEVER delete `System32\mcupdate_GenuineIntel.dll` manually**, or Win10/11 will enter an automatic repair BSOD loop). E5 v4 or Linux / ESXi users can skip this step.
+- Check **CPU-Z / HWiNFO** first to see if all-core turbo is already active: **if it is already active, do NOT run this toggle** (enabling the bypass can add ~`11–12 ns` RAM latency). Only if turbo fails to activate, right-click [`微码开关工具.bat`](微码开关工具.bat) → **Run as administrator**, press **`Y`**, and reboot (run again and press **`R`** anytime to restore losslessly; **NEVER delete `System32\mcupdate_GenuineIntel.dll` manually**, or Win10/11 will enter an automatic repair BSOD loop). E5 v4 or Linux / ESXi users can skip this step.
 - This build uses native `PciBus` Resizable BAR—**no need to run `ReBarState.exe`**; check GPU-Z in Windows to confirm `Resizable BAR` shows `Enabled`.
 
 ---
@@ -70,9 +74,9 @@ This modded BIOS is deeply customized from the **`ZX-99EV3 V1.51` (`$FID: A9EV34
   - **This is normal, not a missing ReBAR feature**: `ZX-99EV3 V1.51` stock menus and `$SPF` do not reserve a standalone `Re-Size BAR Support` item, so under `高级 → PCI 子系统设置` (`Advanced → PCI Subsystem Settings`), **`SR-IOV 虚拟化支持` (`SR-IOV Support`) sits directly below `大于 4G 地址解码` (`Above 4G Decoding`)**.
   - This firmware binds native `Re-Size BAR` directly to the **`大于 4G 地址解码` (`Setup[0x17]`) single-switch link** (no `ReBarState.exe` required). As long as **`大于 4G 地址解码` = `启用`** (`Enabled`) and **`CSM 兼容支持` = `禁用`** (`Disabled`), GPU-Z in Windows will show `Resizable BAR: Enabled`; if a specific legacy device requires disabling ReBAR, simply set `大于 4G 地址解码` to `禁用` (`Disabled`).
 - **Q: How do I roll back to my pre-flash backup or the stock factory image?**
-  - **Restore pre-flash backup**: Run `fptw64.exe -f BACKUP_BIOS_PRE_EV3.BIN -bios` as Administrator in the kit directory to restore the 8 MB BIOS region (or `BACKUP_PRE_EV3.BIN` if you used the `FULL` script).
+Use R in 一键刷写BIOS.bat to restore a verified local BIOS backup.
   - **Restore stock factory image**: Copy [`bak/ZX-99EV3_V1.51.rom`](bak/ZX-99EV3_V1.51.rom) to the same directory and run `fptw64.exe -f ZX-99EV3_V1.51.rom` (or flash using a CH341A / XGecu programmer).
-  - **Restore stock Windows Intel microcode**: Run **`WIN10_11_MCUPDATE_TOGGLE.bat`** again as Administrator and press **`R`** for a lossless restore.
+  - **Restore stock Windows Intel microcode**: Run **`微码开关工具.bat`** again as Administrator and press **`R`** for a lossless restore.
 
 ---
 
@@ -118,10 +122,10 @@ Koenao-X99-EV3/
 ├─ EV3ZH_DEF_8M.bin                     # Stock-defaults 8MB BIOS region (legacy GPU compatibility)
 ├─ EV3ZH.ROM                            # 16MB full image (stock IFD/ME + modded BIOS region)
 ├─ EV3ZH_DEF.ROM                        # Stock-defaults 16MB full image (legacy GPU compatibility)
-├─ FLASH_WINDOWS_EV3_BIOS_ONLY.bat      # Windows preferred: elevation + backup + 8MB BIOS-only flash
-├─ FLASH_WINDOWS_EV3_FULL.bat           # Windows fallback: elevation + backup + full 16MB flash
-├─ X_EV3.bat / X_EV3_NOBACKUP.bat       # DOS: full 16MB flash scripts
-├─ WIN10_11_MCUPDATE_TOGGLE.bat            # Windows 10/11 Microsoft-signed microcode bypass script
+├─ 一键刷写BIOS.bat     # SnowMod v6.5
+├─ board.json     # Board policy, images and SHA256
+├─ X_DOS.bat / X_DOS_NOBACKUP.bat       # DOS: full 16MB flash scripts
+├─ 微码开关工具.bat            # Windows 10/11 Microsoft-signed microcode bypass script
 ├─ fpt.exe / fptw64.exe / fparts.txt / idrvdll32e.DLL / pmxdll32e.DLL
 ├─ README.md                            # Chinese documentation
 └─ bak/

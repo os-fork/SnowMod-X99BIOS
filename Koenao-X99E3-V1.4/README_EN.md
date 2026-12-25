@@ -1,5 +1,9 @@
 # Koenao X99E3 V1.4 (`X99P3003`) — SnowMod-X99BIOS v5.5
 
+> `兼容性体检.bat` creates a local hardware report without running FPT. Review it and press C to copy. Share only the JSON, never logs or backups.
+
+> **Windows kit v6.5**　Run `一键刷写BIOS.bat`. Match the filename in `board.json` as menu numbers can change. `B` backs up, `R` restores a matching local backup, `I` shows details. Keep `backups/` and `logs/`. Use `A → B` for a full backup or `A → E` to flash only the BIOS region from a registered ROM.
+
 > ⚠️ **Untested on physical hardware** | Modded from the 16 MB programmer dump `Koenao_X99E3_V1_4_MX25L12833F.BIN` (`$FID = X99P3003`, `02/22/2024`, SMBIOS `INTEL / X99E / V1.0`). **All 1,505 runtime dirty NVARs in the stock dump have been wiped**, rebuilding `FV[0]` cleanly from the factory `9221315B` template.
 
 ## 1. Board & Stock Baseline
@@ -37,6 +41,6 @@
 ## 4. Flashing
 
 - **Cross-flash warning**: Verify `$FID = X99P3003` (`02/22/2024`, 8-series PCH `ME 6.0.30.1199`, `NCT5532D`, SPI `MX25L12833F`). Do NOT cross-flash with `Soyo X99E-D3 (X9P31003)`, `Angxun X99-P3 (X99P3005)`, `KLX99115`, etc.
-- **Windows**: Run `FLASH_WINDOWS_X99E3_BIOS_ONLY.bat` (recommended) or `FLASH_WINDOWS_X99E3_FULL.bat` as Administrator. Use `_DEF` for legacy non-GOP GPUs.
-- **DOS**: Use `X_X99E3.bat` or `X_X99E3_NOBACKUP.bat`.
+> Full writes are disabled by default. Reserve full ROMs for programmer recovery after checking the board.
+- **DOS**: Use `X_DOS.bat` or `X_DOS_NOBACKUP.bat`.
 - **SPI Programmer**: Write the full 16 MB `X99E3ZH.ROM` (or `X99E3ZH_DEF.ROM`), then unplug AC and clear CMOS.

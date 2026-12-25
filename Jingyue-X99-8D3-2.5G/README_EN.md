@@ -1,5 +1,9 @@
 # JGINYUE X99-8D3/2.5G Dual-Socket (Custom BIOS)
 
+> `兼容性体检.bat` creates a local hardware report without running FPT. Review it and press C to copy. Share only the JSON, never logs or backups.
+
+> **Windows kit v6.5**　Run `一键刷写BIOS.bat`. Match the filename in `board.json` as menu numbers can change. `B` backs up, `R` restores a matching local backup, `I` shows details. Keep `backups/` and `logs/`. Use `A → B` for a full backup or `A → E` to flash only the BIOS region from a registered ROM.
+
 > **Supported Motherboard**: JGINYUE X99-8D3/2.5G Dual-Socket Motherboard (`$FID = J9984301`, 2024-09-20, Dual-Socket LGA2011-3 DDR3, 16 MB SPI Flash)
 >
 > **Verification Status**: `✅ Community-tested` (Bilibili user [拖延派再快点](https://www.bilibili.com/video/BV1bi1RzKEr2#reply323058766369) reports the JGINYUE 8D3 flashed; 3060m cannot enable ReBAR, 580 works (stock also does))
@@ -18,7 +22,7 @@ A dynamic all-core turbo unlock BIOS deeply customized from the official JGINYUE
 - **Player-Focused Chinese–English Reference & Annotation Menu**: Concise professional Chinese in the left pane, `[Original English Name]` pinned on the first line of the right pane, and `[本固件]` practical effect notes on key items; embeds a `SimSun 16px` bitmap font while preserving JGINYUE dual-socket fan control, dual 2.5G NICs, and wake-on-power options with 0 missing glyphs.
 - **Native Resizable BAR Out of the Box (Tool-Free)**: The stock `PciBus` natively supports Resizable BAR. This build enables `Above 4G` and `Re-Size BAR Support` and disables `CSM` by default, taking effect automatically after clearing CMOS—**no need to run `ReBarState.exe`**.
 - **Hidden Menus Unlocked + Undervolt Freeze-Prevention Tuning**: Unlocks hidden OverClocking Feature, Memory Page Policy/Training, and XE Ratio Limit menus; defaults Package C-State to `C2` and disables `C3/C6` to reduce the risk of light-load idle voltage-droop reboots or freezes under deep undervolting.
-- **Stock Low-Level Base Preserved + Win10/11 Anti-BSOD Script**: Lower 8 MB (IFD/ME) is byte-for-byte identical to the official stock image, fully preserving onboard dual 2.5G LAN, audio, and SmartFan control; includes `WIN10_11_MCUPDATE_TOGGLE.bat` for safe one-click bypass of OS runtime microcode updates.
+- **Stock Low-Level Base Preserved + Win10/11 Anti-BSOD Script**: Lower 8 MB (IFD/ME) is byte-for-byte identical to the official stock image, fully preserving onboard dual 2.5G LAN, audio, and SmartFan control; includes `微码开关工具.bat` for safe one-click bypass of OS runtime microcode updates.
 
 ---
 
@@ -27,7 +31,7 @@ A dynamic all-core turbo unlock BIOS deeply customized from the official JGINYUE
 > [!CAUTION]
 > 1. **This release is currently `⚠️ Untested on real hardware`**: Double-check that your board is indeed the **JGINYUE X99-8D3/2.5G Dual-Socket Motherboard** (16 MB SPI Flash) and never cross-flash across different models; keep a stock backup or SPI programmer ready just in case.
 > 2. **Interactive Prompt Choice `[1]` Sweet-Spot Default vs `[2]` Stock Default (`_DEF`)**: The flash script asks you to pick a variant—**for modern UEFI-capable GPUs, choose `[1]` (Sweet-Spot Default)**, which disables CSM and enables Above 4G/ReBAR plus stability tuning by default; if you use a **legacy GPU / non-GOP display card that shows no output with CSM disabled**, choose **`[2]` (Stock Default `8D3ZH_DEF_8M.bin` / `8D3ZH_DEF.ROM`)**, which preserves all modded features and unlocked menus while keeping stock default switches (CSM Enabled, Above 4G/ReBAR Disabled).
-> 3. **Prefer the 8 MB BIOS-Only Flash Script ([`FLASH_WINDOWS_8D3_BIOS_ONLY.bat`](FLASH_WINDOWS_8D3_BIOS_ONLY.bat))**: Writes only the upper 8 MB BIOS region without touching the stock lower 8 MB IFD/ME region—lowest risk and automatically backs up your current firmware; extract the entire kit to a **short ASCII-only path** (e.g. `D:\8D3\`) before running, and never cut power during flashing.
+> 3. **Prefer the 8 MB BIOS-Only Flash Script ([`一键刷写BIOS.bat`](一键刷写BIOS.bat))**: Writes only the upper 8 MB BIOS region without touching the stock lower 8 MB IFD/ME region—lowest risk and automatically backs up your current firmware; extract the entire kit to a **short ASCII-only path** (e.g. `D:\8D3\`) before running, and never cut power during flashing.
 > 4. **Prevent Garbled Chinese BIOS Text**: When using the `_DEF` Stock-Defaults edition or with CSM enabled, **never enable `Above 4G Decoding` while `Video = Legacy`** (this causes Legacy VBE initialization to fail and fall back to 80×25 plain text mode, resulting in full-screen garbled characters). For modern UEFI GOP GPUs, flash the Sweet-Spot edition and clear CMOS, or change BIOS settings strictly in this order: **set `CSM → Video` to `UEFI` → save & reboot → disable `CSM` → enable `Above 4G` / `ReBAR`**. Legacy/non-GOP GPUs should keep Above 4G disabled under `_DEF`. If garbled text already occurred, power off and clear CMOS to recover.
 
 ---
@@ -35,9 +39,9 @@ A dynamic all-core turbo unlock BIOS deeply customized from the official JGINYUE
 ## 🚀 3-Step Flash & Quick Start
 
 ### Step 1: Flash the Firmware
-- **Windows Primary (8 MB BIOS Region Only)**: Place the folder in a short ASCII-only path (e.g. `D:\8D3\`), right-click [`FLASH_WINDOWS_8D3_BIOS_ONLY.bat`](FLASH_WINDOWS_8D3_BIOS_ONLY.bat) → **Run as Administrator**. Choose `[1]` Sweet-Spot Default (or `[2]` Stock Default for legacy GPUs) when prompted; the script automatically backs up your current BIOS to `BACKUP_BIOS_PRE_8D3.BIN` and writes `8D3ZH_8M.bin`—press `Y` when FPT asks to proceed.
-- **Windows Full-Chip Flash (16 MB Fallback)**: Only if a full-chip overwrite is explicitly required and ME/IFD is unlocked, run [`FLASH_WINDOWS_8D3_FULL.bat`](FLASH_WINDOWS_8D3_FULL.bat) to flash `8D3ZH.ROM`.
-- **DOS Method**: Copy the files to a FreeDOS bootable USB drive, boot into DOS, run [`X_8D3.bat`](X_8D3.bat), and press `Y`.
+- **Windows Primary (8 MB BIOS Region Only)**: Place the folder in a short ASCII-only path (e.g. `D:\8D3\`), right-click [`一键刷写BIOS.bat`](一键刷写BIOS.bat) → **Run as Administrator**. Choose `[1]` Sweet-Spot Default (or `[2]` Stock Default for legacy GPUs) when prompted; the script automatically backs up your current BIOS to `backups/<run>-bios.bin` and writes `8D3ZH_8M.bin`—press `Y` when FPT asks to proceed.
+> Full writes are disabled by default. Reserve full ROMs for programmer recovery after checking the board.
+- **DOS Method**: Copy the files to a FreeDOS bootable USB drive, boot into DOS, run [`X_DOS.bat`](X_DOS.bat), and press `Y`.
 
 ### Step 2: Clear CMOS & Tune Undervolting / Ratios as Needed
 1. After flashing, power off, unplug AC, and clear CMOS (remove battery or short jumper), or boot into BIOS, press **`F3`** to Load Optimized Defaults, and press **`F4`** to Save & Exit.
@@ -62,7 +66,7 @@ A dynamic all-core turbo unlock BIOS deeply customized from the official JGINYUE
 > **⚡ v5.5 VRM & Power Delivery Safety Warning (Mandatory Read)**: `v5.5` **sweet-spot builds** default to `PL1 Ovrd = Enabled`, `PL1 / PL2 = Auto` (**`1.2x / 1.4x`** factory fused TDP), `PL1 Time Window (Tau) = 56 s`, `Core -30 mV` / `CLR -20 mV` / `SA 0 mV`, and `C0/C1`; **`*_DEF` companion builds stay at stock conservative defaults** (`0 mV`, `1.0x / 1.2x TDP`, `Tau = 1 s`). **On X99 motherboards with weak VRM cooling, no direct airflow, or aging MOSFETs, lower `PL1 Tau` to `1 s` / disable `PL1 Ovrd` (or flash `_DEF`), and NEVER blindly raise wattage or disable SVID for prolonged stress tests!**
 
 ### Step 3: Optional Windows 10/11 Microcode Bypass & Verify
-- Check **CPU-Z / HWiNFO** first to see if all-core turbo is already active: **if it is already active, do NOT run this toggle** (enabling the bypass can add ~`11–12 ns` RAM latency). Only if turbo fails to activate, right-click [`WIN10_11_MCUPDATE_TOGGLE.bat`](WIN10_11_MCUPDATE_TOGGLE.bat) → **Run as administrator**, press **`Y`**, and reboot (run again and press **`R`** anytime to restore losslessly; **NEVER delete `System32\mcupdate_GenuineIntel.dll` manually**, or Win10/11 will enter an automatic repair BSOD loop). E5 v4 or Linux / ESXi users can skip this step.
+- Check **CPU-Z / HWiNFO** first to see if all-core turbo is already active: **if it is already active, do NOT run this toggle** (enabling the bypass can add ~`11–12 ns` RAM latency). Only if turbo fails to activate, right-click [`微码开关工具.bat`](微码开关工具.bat) → **Run as administrator**, press **`Y`**, and reboot (run again and press **`R`** anytime to restore losslessly; **NEVER delete `System32\mcupdate_GenuineIntel.dll` manually**, or Win10/11 will enter an automatic repair BSOD loop). E5 v4 or Linux / ESXi users can skip this step.
 - **ReBAR Note**: This build uses native `PciBus` Resizable BAR—**no need to run `ReBarState.exe`**. Verify `Resizable BAR` shows `Enabled` in GPU-Z inside Windows.
 
 ---
@@ -81,9 +85,9 @@ A dynamic all-core turbo unlock BIOS deeply customized from the official JGINYUE
   - Set `OverClocking Feature` to `Disabled` directly in BIOS so `J8d3MpAll` and `A134C001` skip writes immediately; advanced users can also inspect EFI variables `J8d3Dig` / `J8d3Log` (GUID `{425CA10D-E3B7-0A4F-9C3D-5E7A1B2C4D6E}`) for boot-time dual-socket MSR status.
 
 - **Q: How do I roll back to my pre-flash backup or the official stock base BIOS?**
-  - **Restore pre-flash backup**: Run `fptw64.exe -f BACKUP_BIOS_PRE_8D3.BIN -bios` in an Administrator terminal to restore the 8 MB BIOS region saved before flashing.
+Use R in 一键刷写BIOS.bat to restore a verified local BIOS backup.
   - **Restore official stock base image**: Copy [`bak/J9984301.bin`](bak/J9984301.bin) to the current directory and run `fptw64.exe -f J9984301.bin` (or flash the upper 8 MB with `-bios`), or run `fpt.exe -f bak\J9984301.bin` under DOS for a full-chip restore; if unable to POST, flash the 16 MB [`bak/J9984301.bin`](bak/J9984301.bin) via a CH341A or similar SPI programmer.
-  - **Restore Win10/11 stock microcode**: Run [`WIN10_11_MCUPDATE_TOGGLE.bat`](WIN10_11_MCUPDATE_TOGGLE.bat) as Administrator again and press `R`.
+  - **Restore Win10/11 stock microcode**: Run [`微码开关工具.bat`](微码开关工具.bat) as Administrator again and press `R`.
 
 ---
 
@@ -95,7 +99,7 @@ A dynamic all-core turbo unlock BIOS deeply customized from the official JGINYUE
 1. **Dual-Socket All-Core Turbo Unlock + Independent 3-Rail Undervolt (`A134C001` v5.5 + `J8d3MpAll` v5)**
    - Ported and recompiled `A134C001` v5.5 and dual-socket Socket 1 sync companion driver [`src/J8d3MpAll.efi`](src/J8d3MpAll.efi) with offsets matched to `J9984301` (`IntelSetup` length `0x17C5`, `OverClocking Feature` offset `0x1619`, `PL1/PL2` offsets `0x13B0/0x13B7`, Core offsets `0x163F`/`0x1641`, CLR offsets `0x167A`/`0x167C`, SA offsets `0x167F`/`0x1681`; see [`src/README.md`](src/README.md), keeping stock `PpmInitialize` untouched).
    - Synchronizes Socket 0 / Socket 1 MSR `0x610` (PL1/PL2), dual-socket PCU CSR `0x0A0040E8/EC`, `0x1AD..0x1AF` (ratio limits), `0x620` (Ring ratio), `0x194`, and Core/CLR/SA OC Mailbox negative offsets (`5` to `110 mV`, Domain 3 probed via `0x80000310` first) over the firmware's `EFI_MP_SERVICES_PROTOCOL` GUID `{3FDDA605-A76E-4F46-AD29-12F4531B3D08}` (with fallback to `…3C08`).
-   - **Removed `0x000306F2` (Haswell-EP) microcode and updated the FIT table** (preserving `0x406F1 rev 0x0B00002E`, `0x406F0`, `0x306F1`, `0x306F0`); Windows 10/11 users can pair with [`WIN10_11_MCUPDATE_TOGGLE.bat`](WIN10_11_MCUPDATE_TOGGLE.bat) to block OS runtime microcode loading.
+   - **Removed `0x000306F2` (Haswell-EP) microcode and updated the FIT table** (preserving `0x406F1 rev 0x0B00002E`, `0x406F0`, `0x306F1`, `0x306F0`); Windows 10/11 users can pair with [`微码开关工具.bat`](微码开关工具.bat) to block OS runtime microcode loading.
    - Diagnostic EFI variables: `J8d3Dig` / `J8d3Log` (GUID `{425CA10D-E3B7-0A4F-9C3D-5E7A1B2C4D6E}`).
 2. **Native Resizable BAR + Pure UEFI Out of the Box (Tool-Free)**
    - Disassembly confirmed that stock `PciBus` (`3C1DE39F`) natively includes PCIe Ext Cap `0x15` (reading `Setup+0x34` Above 4G and `Setup+0x35` Re-Size BAR Support), requiring no extra `ReBarDxe` injection or OS-side tools.
@@ -120,10 +124,10 @@ Jingyue-X99-8D3-2.5G/
 ├─ 8D3ZH_DEF_8M.bin                   # Stock-default 8MB pure BIOS region (keeps stock defaults, legacy/non-GOP GPU compatible)
 ├─ 8D3ZH.ROM                          # Full 16 MB modded image (programmer / DOS full-chip flash)
 ├─ 8D3ZH_DEF.ROM                      # Stock-default 16MB full image (keeps stock defaults, legacy GPU compatible)
-├─ FLASH_WINDOWS_8D3_BIOS_ONLY.bat    # Windows Admin recommended: backup + flash 8MB BIOS region only
-├─ FLASH_WINDOWS_8D3_FULL.bat         # Windows fallback: full 16MB flash
-├─ X_8D3.bat / X_8D3_NOBACKUP.bat     # DOS / FreeDOS full 16MB flash scripts
-├─ WIN10_11_MCUPDATE_TOGGLE.bat          # Windows 10/11 one-click disable/restore for OS-level mcupdate_GenuineIntel.dll
+├─ 一键刷写BIOS.bat     # SnowMod v6.5
+├─ board.json     # Board policy, images and SHA256
+├─ X_DOS.bat / X_DOS_NOBACKUP.bat     # DOS / FreeDOS full 16MB flash scripts
+├─ 微码开关工具.bat          # Windows 10/11 one-click disable/restore for OS-level mcupdate_GenuineIntel.dll
 ├─ fpt.exe / fptw64.exe / fparts.txt / idrvdll32e.DLL / pmxdll32e.DLL
 ├─ README.md                          # Chinese documentation
 ├─ src/                               # Dual-socket companion driver source and build/pack scripts
@@ -143,9 +147,9 @@ Jingyue-X99-8D3-2.5G/
 | [`src/J8d3MpAll.efi`](src/J8d3MpAll.efi) | `7,680` | `4db194ba165200d679225c51da476f2a` | `7711455a6376ab7e4e3bfcfa613d212500a2d9b68632198c58bdefa1fb30eaed` | Dual-socket Socket 1 sync driver (PE CheckSum `0x0000708D`) |
 
 **Bundled Scripts & Tools**:
-- [`FLASH_WINDOWS_8D3_BIOS_ONLY.bat`](FLASH_WINDOWS_8D3_BIOS_ONLY.bat): **Windows Admin recommended** (backs up stock BIOS to `BACKUP_BIOS_PRE_8D3.BIN`, then flashes `8D3ZH_8M.bin` or `8D3ZH_DEF_8M.bin` only via `fptw64.exe -bios`, without touching ME/IFD).
-- [`FLASH_WINDOWS_8D3_FULL.bat`](FLASH_WINDOWS_8D3_FULL.bat): Flashes the full 16 MB `8D3ZH.ROM` / `8D3ZH_DEF.ROM` under Windows (only applicable when ME/IFD is unlocked; prefer `_BIOS_ONLY` in general).
-- [`X_8D3.bat`](X_8D3.bat) / [`X_8D3_NOBACKUP.bat`](X_8D3_NOBACKUP.bat): Flashes the 16 MB image under DOS / FreeDOS using JGINYUE's bundled `fpt.exe` + `fparts.txt`.
-- [`WIN10_11_MCUPDATE_TOGGLE.bat`](WIN10_11_MCUPDATE_TOGGLE.bat): One-click disable/restore for Windows 10/11 system-level `mcupdate_GenuineIntel.dll` (for `0x306F2` Haswell-EP turbo unlock use).
+- [`一键刷写BIOS.bat`](一键刷写BIOS.bat): **Windows Admin recommended** (backs up stock BIOS to `backups/<run>-bios.bin`, then flashes `8D3ZH_8M.bin` or `8D3ZH_DEF_8M.bin` only via `fptw64.exe -bios`, without touching ME/IFD).
+> Full writes are disabled by default. Reserve full ROMs for programmer recovery after checking the board.
+- [`X_DOS.bat`](X_DOS.bat) / [`X_DOS_NOBACKUP.bat`](X_DOS_NOBACKUP.bat): Flashes the 16 MB image under DOS / FreeDOS using JGINYUE's bundled `fpt.exe` + `fparts.txt`.
+- [`微码开关工具.bat`](微码开关工具.bat): One-click disable/restore for Windows 10/11 system-level `mcupdate_GenuineIntel.dll` (for `0x306F2` Haswell-EP turbo unlock use).
 
 </details>

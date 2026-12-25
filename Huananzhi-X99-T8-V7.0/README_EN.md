@@ -1,5 +1,9 @@
 # HUANANZHI X99-T8 V7.0 Single-Socket (Custom BIOS)
 
+> `兼容性体检.bat` creates a local hardware report without running FPT. Review it and press C to copy. Share only the JSON, never logs or backups.
+
+> **Windows kit v6.5**　Run `一键刷写BIOS.bat`. Match the filename in `board.json` as menu numbers can change. `B` backs up, `R` restores a matching local backup, `I` shows details. Keep `backups/` and `logs/`. Use `A → B` for a full backup or `A → E` to flash only the BIOS region from a registered ROM.
+
 > **Supported Motherboard**: HUANANZHI X99-T8 V7.0 Single-Socket (LGA2011-3 DDR3, non-C612 8-series chipset `ME 9.1.40.1000` family / `PCHSTRP0=0x0020D483`, Super I/O `NCT6796D`, `$FID = HN368206`, `2026-09-11`, 16 MB SPI Flash) ｜ **Verification Status**: ⚠️ Not yet hardware-tested (community check-ins welcome!)
 > **Quick Entry**: [📥 Download One-Click Flash Kit](https://github.com/snow930/SnowMod-X99BIOS/releases/download/T8V70/Huananzhi-X99-T8-V7.0-flash-kit.zip) ｜ [中文说明](README.md)
 > **4 Variants Included — pick `[1/2/3/4]` in the Windows / DOS flash scripts**: `[1]` Bilingual Sweet-Spot `T8V70ZH_8M.bin` / `T8V70ZH.ROM` ｜ `[2]` Bilingual Stock-Defaults `T8V70ZH_DEF_8M.bin` / `T8V70ZH_DEF.ROM` ｜ `[3]` Pure-English Sweet-Spot `T8V70EN_8M.bin` / `T8V70EN.ROM` ｜ `[4]` Pure-English Stock-Defaults `T8V70EN_DEF_8M.bin` / `T8V70EN_DEF.ROM`
@@ -14,7 +18,7 @@ Deeply customized based on the stock base image [`bak/T8V70stock.rom`](bak/T8V70
 - **Single-Socket Dynamic E5 v3 Turbo Unlock + 3-Rail IA/CLR/SA Undervolt & Power-Limit Decoupling**: Integrates the `A134C001` v5.5 engine (`IntelSetup = 0x17A4`, diagnostic variable `HnT8v70A134Dig`) supporting independent `5–110 mV` undervolting for Core (IA), Ring/Cache (CLR), and System Agent (SA), plus decouples the `PpmInitialize` override so PL1/PL2 (default `Auto` fused TDP, manual cap `300W/350W`) apply from the BIOS menu; this is a **single-socket board**, so no `*MpAll` dual-socket sync driver is included. E5 v4 CPUs automatically skip turbo-multiplier unlock while retaining voltage tuning.
 - **Stock Native Resizable BAR Out of the Box (No Tool Required)**: The stock base image already contains a native ReBAR `PciBus`, which is **kept untouched** (no porting needed); `Setup` exposes both **`Above 4G Decoding @ Setup[0x0037]`** and **`Re-Size BAR Support @ Setup[0x0038]`** as independent toggles, and the Sweet-Spot builds enable both while disabling **`CSM Support @ Setup[0x0063]`** by default — **no `ReBarState.exe` is needed**.
 - **Hidden Menus Unlocked + S3 / Power-Saving Tuning + Four-Way Default Sync**: Unlocks `0x03F0` (`OverClocking Feature`), `0x007D` (`Page Policy`), `0x007E` (`Memory Training`), and `0x0381` (`XE Ratio Limit`); `Form 0x0081` (`Memory Timings & Voltage Override`) is already stock-exposed. The Sweet-Spot builds default `ACPI Sleep State = S3` from the stock disabled default (`Setup[0x002A]: 0 → 2`, while `_DEF` keeps stock `0`), set `Storage / Video / Other PCI devices` to `UEFI` (`Other PCI devices @ Setup[0x006B]: 2 → 1`), and tune C-State (`Package C State limit = C2 state`, `CPU C3/C6 report` disabled), disable `PCH DMI ASPM` / `PCIe RP L1 Substates` / `MemTest`, clean legacy dirty NVARs in `FV[0]` and wipe `FV[1]`, and complete **four-way default storage sync**.
-- **Win10/11 Microcode Safe Bypass**: Bundles `WIN10_11_MCUPDATE_TOGGLE.bat`, replacing the file in place with a Microsoft WHQL-signed placeholder to avoid the boot-repair loop caused by deleting it. The stock base already contains no `0x306F2`; this build keeps `0x306F1 (rev=0x80000013)`, `0x406F0 (rev=0x14)`, and `0x406F1 (rev=0x0B00002E)` and syncs `FIT`; **under Win10/11, E5 v3 turbo unlock still requires running this toggle to bypass the OS microcode**.
+- **Win10/11 Microcode Safe Bypass**: Bundles `微码开关工具.bat`, replacing the file in place with a Microsoft WHQL-signed placeholder to avoid the boot-repair loop caused by deleting it. The stock base already contains no `0x306F2`; this build keeps `0x306F1 (rev=0x80000013)`, `0x406F0 (rev=0x14)`, and `0x406F1 (rev=0x0B00002E)` and syncs `FIT`; **under Win10/11, E5 v3 turbo unlock still requires running this toggle to bypass the OS microcode**.
 
 ---
 
@@ -27,7 +31,7 @@ Deeply customized based on the stock base image [`bak/T8V70stock.rom`](bak/T8V70
 >    * Choose **`[2]` Bilingual Stock-Defaults** (`T8V70ZH_DEF_8M.bin` / `T8V70ZH_DEF.ROM`): Chinese–English reference UI; **for older GPUs, mining cards, non-GOP GPUs, or if you are unsure whether your GPU/OS supports pure UEFI**, strongly choose this! It keeps 100% of all modded features while preserving stock CSM enabled, stock sleep settings (`ACPI Sleep State` remains stock `0`), and stock defaults so **it is guaranteed to POST and display without a black screen**.
 >    * Choose **`[3]` Pure-English Sweet-Spot** (`T8V70EN_8M.bin` / `T8V70EN.ROM`): **stock pure-English UI and stock English bitmap font** (direct response to Issue #42); same features and defaults as `[1]` (`CSM` disabled, `Above 4G Decoding` + `Re-Size BAR Support` enabled, `S3` enabled), retaining `A134C001` v5.5, `PpmInitialize` 3-site patch, `A134S3Pei`, stock native `PciBus` ReBAR, hidden-menu unlocks, four-way default sync, and `SnowMod-T8V70-v5.5` branding.
 >    * Choose **`[4]` Pure-English Stock-Defaults** (`T8V70EN_DEF_8M.bin` / `T8V70EN_DEF.ROM`): pure-English UI; same features and defaults as `[2]` (stock CSM enabled, `Above 4G`/`ReBAR` disabled, stock sleep settings) — the safe pick for legacy/non-GOP GPUs on English-only setups.
-> 3. **Prefer Flashing Only the 8MB BIOS Region**: Extract to a **short ASCII-only path** (e.g., `C:\T8V70\`) and prefer running **`FLASH_WINDOWS_T8V70_BIOS_ONLY.bat`** to flash only the latter 8MB without touching stock IFD/ME — lowest risk, with automatic read-back verification.
+> 3. **Prefer Flashing Only the 8MB BIOS Region**: Extract to a **short ASCII-only path** (e.g., `C:\T8V70\`) and prefer running **`一键刷写BIOS.bat`** to flash only the latter 8MB without touching stock IFD/ME — lowest risk, with automatic read-back verification.
 > 4. **Prevent Garbled Chinese BIOS Text (`_DEF` / CSM scenarios)**: When using the `_DEF` Stock-Defaults builds (`T8V70ZH_DEF*` / `T8V70EN_DEF*`) or with CSM enabled, **never enable `Above 4G Decoding` while `Video = Legacy`** (this causes Legacy VBE initialization to fail and fall back to 80×25 plain text mode, resulting in full-screen garbled characters; the Chinese UI relies on the `SimSun 16px` bitmap font, making garbling even more obvious). For modern UEFI GOP GPUs, flash a Sweet-Spot build and clear CMOS, or change BIOS settings strictly in this order: **set `CSM → 视频 (Video)` to `UEFI` → save & reboot → disable `CSM` → enable `Above 4G Decoding` / `Re-Size BAR Support`**. Legacy/non-GOP GPUs should keep Above 4G disabled under `_DEF`. If garbled text already occurred, power off and clear CMOS to recover.
 
 ---
@@ -46,10 +50,10 @@ Deeply customized based on the stock base image [`bak/T8V70stock.rom`](bak/T8V70
 | `[4]` | — | `T8V70EN_DEF_8M.bin` / `T8V70EN_DEF.ROM` | Pure-English UI + Stock defaults |
 
 1. Extract the package to a **short ASCII-only path** (e.g., `C:\T8V70\`).
-2. Right-click **`FLASH_WINDOWS_T8V70_BIOS_ONLY.bat`** → **Run as administrator** (if Windows blocks the FPT driver, disable Windows Security → Core Isolation → Memory Integrity and reboot first; the script performs a read-only hardware/boot-mode pre-check and prompts you to verify the PCB silkscreen `$FID = HN368206`. On Legacy/MBR systems it warns that a `_DEF` variant is recommended, and requires a secondary confirmation if you choose a CSM-disabled variant).
-3. Enter **`1` / `2` / `3` / `4`**, verify the board info and enter **`Y`**; the script automatically backs up your current 8MB BIOS as `BACKUP_BIOS_PRE_T8V70.BIN` (verifying `8,388,608` bytes and copying to `BACKUP_INITIAL_BIOS_8M.BIN`), writes the firmware (press **`Y`** when FPT prompts), and performs automatic SHA-256 read-back verification.
+2. Run `一键刷写BIOS.bat` as administrator. Check the board, PCB revision and boot mode.
+3. Select by filename, confirm the exact board ID and enter `Y`. The tool backs up to `backups/` and verifies readback.
 
-> **Alternative Methods**: For a full 16MB flash, use **`FLASH_WINDOWS_T8V70_FULL.bat`** (also features the `[1/2/3/4]` menu; backup is `BACKUP_PRE_T8V70.BIN`); in DOS/FreeDOS run **`X_T8V70.bat`** (backup `BACKUP.BIN`, `[1/2/3/4]` menu) or **`X_T8V70_NOBACKUP.bat`** (only if you already have a full 16MB backup); for SPI programmer recovery, flash the full `T8V70ZH.ROM` / `T8V70ZH_DEF.ROM` / `T8V70EN.ROM` / `T8V70EN_DEF.ROM` and clear CMOS.
+> Full writes are disabled by default. Reserve full ROMs for programmer recovery after checking the board.
 
 ### Step 2: Clear CMOS & Tune Undervolting as Needed
 
@@ -75,7 +79,7 @@ Deeply customized based on the stock base image [`bak/T8V70stock.rom`](bak/T8V70
 
 ### Step 3: Optional Win10/11 Microcode Toggle & Verification (E5 v3 Turbo Unlock Only)
 
-1. Check **CPU-Z / HWiNFO** first to see if all-core turbo is already active: **if it is already active, do NOT run this toggle** (enabling the bypass can add ~`11–12 ns` RAM latency). Only if turbo fails to activate, right-click [`WIN10_11_MCUPDATE_TOGGLE.bat`](WIN10_11_MCUPDATE_TOGGLE.bat) → **Run as administrator**, press **`Y`**, and reboot (run again and press **`R`** anytime to restore losslessly; **NEVER delete `System32\mcupdate_GenuineIntel.dll` manually**, or Win10/11 will enter an automatic repair BSOD loop). E5 v4 or Linux / ESXi users can skip this step.
+1. Check **CPU-Z / HWiNFO** first to see if all-core turbo is already active: **if it is already active, do NOT run this toggle** (enabling the bypass can add ~`11–12 ns` RAM latency). Only if turbo fails to activate, right-click [`微码开关工具.bat`](微码开关工具.bat) → **Run as administrator**, press **`Y`**, and reboot (run again and press **`R`** anytime to restore losslessly; **NEVER delete `System32\mcupdate_GenuineIntel.dll` manually**, or Win10/11 will enter an automatic repair BSOD loop). E5 v4 or Linux / ESXi users can skip this step.
 2. This build uses the stock native `PciBus` ReBAR, so **you do NOT need to run `ReBarState.exe`**. Reboot and verify all-core turbo, negative voltage offsets, and `Resizable BAR = Enabled` in CPU-Z / HWiNFO / GPU-Z.
 
 ---
@@ -96,9 +100,9 @@ A: Check the following in order:
 
 **Q: How do I roll back to my pre-flash backup or the stock factory image?**  
 A:
-* **Restore pre-flash 8MB backup** (recommended): From an elevated terminal in an ASCII-only folder, run `fptw64.exe -f BACKUP_BIOS_PRE_T8V70.BIN -bios` (if you used `FLASH_WINDOWS_T8V70_FULL.bat`, run `fptw64.exe -f BACKUP_PRE_T8V70.BIN`).
+* Use `R` in `一键刷写BIOS.bat` to restore a matching backup.
 * **Restore stock 16MB image**: Copy [`bak/T8V70stock.rom`](bak/T8V70stock.rom) to the current directory and run `fptw64.exe -f T8V70stock.rom` in an elevated terminal (or write via SPI programmer).
-* **Restore original Win10/11 microcode**: Run **`WIN10_11_MCUPDATE_TOGGLE.bat`** and press **`R`** to restore losslessly.
+* **Restore original Win10/11 microcode**: Run **`微码开关工具.bat`** and press **`R`** to restore losslessly.
 
 ---
 
@@ -133,7 +137,7 @@ Deeply customized based on the stock base image `bak/T8V70stock.rom` from the op
 6. **Precision Microcode Baseline (Stock Already Free of `0x306F2`, E5 v4 Kept, `FIT` Synced, `MPDT` Locked)**
    * The stock base already contains no `0x306F2` (`removed=0`); this firmware keeps `0x306F1 (rev=0x80000013)`, `0x406F0 (rev=0x14)`, and `0x406F1 (rev=0x0B00002E)` intact;
    * Syncs the `FIT` `Type 0x01` microcode entries (3 entries total) and keeps the trailing `MPDT` locked;
-   * Because Win10/11's built-in microcode still limits Haswell-EP all-core turbo, E5 v3 turbo unlock requires `WIN10_11_MCUPDATE_TOGGLE.bat` to bypass the OS microcode; E5 v4 drop-in works directly.
+   * Because Win10/11's built-in microcode still limits Haswell-EP all-core turbo, E5 v3 turbo unlock requires `微码开关工具.bat` to bypass the OS microcode; E5 v4 drop-in works directly.
 
 </details>
 
@@ -150,10 +154,10 @@ Huananzhi-X99-T8-V7.0/
 ├─ T8V70EN_DEF_8M.bin                 # [4] Stock-defaults 8MB BIOS region image (Pure-English)
 ├─ T8V70EN.ROM                        # [3] 16MB full image (Pure-English Sweet-Spot)
 ├─ T8V70EN_DEF.ROM                    # [4] Stock-defaults 16MB full image (Pure-English)
-├─ FLASH_WINDOWS_T8V70_BIOS_ONLY.bat  # Windows primary: elevation + BACKUP_BIOS_PRE_T8V70.BIN + 8MB BIOS-only flash + read-back verify ([1/2/3/4])
-├─ FLASH_WINDOWS_T8V70_FULL.bat       # Windows alternative: elevation + backup + full 16MB flash ([1/2/3/4])
-├─ X_T8V70.bat / X_T8V70_NOBACKUP.bat # DOS: full 16MB flash scripts ([1/2/3/4])
-├─ WIN10_11_MCUPDATE_TOGGLE.bat          # Windows 10/11 Microsoft-signed microcode bypass script
+├─ 一键刷写BIOS.bat     # SnowMod v6.5
+├─ board.json     # Board policy, images and SHA256
+├─ X_DOS.bat / X_DOS_NOBACKUP.bat # DOS: full 16MB flash scripts ([1/2/3/4])
+├─ 微码开关工具.bat          # Windows 10/11 Microsoft-signed microcode bypass script
 ├─ fpt.exe / fptw64.exe / fparts.txt / idrvdll32e.DLL / pmxdll32e.DLL
 ├─ README.md / README_EN.md           # Chinese & English documentation
 └─ bak/

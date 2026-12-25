@@ -1,5 +1,9 @@
 # 华南金牌 X99-BD3 V1.35（定制版 BIOS）
 
+> `兼容性体检.bat` 只读检测硬件，不运行 FPT。检查内容后按 C 复制。反馈时仅分享兼容性 JSON，切勿公开原始日志或备份。
+
+> **Windows 套件 v6.5**　运行 `一键刷写BIOS.bat`，以 `board.json` 和实际文件名为准，菜单编号随文件变化。`B` 仅备份，`R` 恢复本机备份，`I` 查看信息。请保存 `backups/` 和 `logs/`。`A → B` 单独备份整片，`A → E` 从已登记 ROM 提取并仅写 BIOS 区。
+
 > **适用主板**：HUANANZHI X99-BD3 V1.35（单路 LGA2011-3，16 MB SPI Flash）  
 > **验证状态**：✅ 社区已实测（GitHub 玩家 [zhenghwen04](https://github.com/snow930/SnowMod-X99BIOS/discussions/28) 实测打卡：2666v3 + DDR3 1600 16GB×4 + GTX 1080，Win10 专业版 UEFI，甜点默认版点亮，全核 3.5 GHz，IA -70 mV / CLR -20 mV / SA 0 mV；GPU-Z Resizable BAR 未开启，GTX 1080 属显卡自身不支持）  
 > **快速入口**：[📦 下载 Release 刷写套件 (X99-BD3-flash-kit.zip)](https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-BD3/X99-BD3-flash-kit.zip)
@@ -14,7 +18,7 @@
 - **三路独立负压调节（SnowMod v5）**：支持核心（IA）、环形总线（CLR）与非核心/系统代理（SA）三路独立负压降压（`5–110 mV`，`5 mV` 步进），甜点版默认 `Core -30 mV` / `CLR -20 mV` / `SA 0 mV`、`PL1 Tau = 56s`、`1.2x/1.4x TDP`（`_DEF` 保持 `0 mV` 原厂默认）且**`偏移符号` 已默认设为 `[-]`**；同时解锁隐藏超频菜单（原厂已开放内存时序调节）。
 - **原厂原生 Resizable BAR 开箱启用（免工具）**：保留原厂原生 `PciBus` ReBAR 引擎，默认开启 `Above 4G` 与 `Re-Size BAR`、关闭 CSM，清 CMOS 后直接生效，**无需运行 `ReBarState.exe`**。
 - **专为玩家重构的中英对照与批注菜单**：左栏精简专业中文，右栏首行置顶 `[Original English Name]` 英文原名对照，关键项补充 `[本固件]` 实效批注；内置 `SimSun 16px` 点阵字库，全固件 0 缺字，并保留原厂 SMBIOS 机型识别。
-- **Win10/11 微码安全旁路**：附带 `WIN10_11_MCUPDATE_TOGGLE.bat`，微软官方签名替换方案规避 Win10/11 删微码蓝屏修复循环。
+- **Win10/11 微码安全旁路**：附带 `微码开关工具.bat`，微软官方签名替换方案规避 Win10/11 删微码蓝屏修复循环。
 
 ---
 
@@ -25,7 +29,7 @@
 > 2. **刷写时请在 `[1]` 甜点默认版 与 `[2]` 原版默认版（`_DEF`）之间选对版本**：
 >    - **`[1]` 甜点默认版**（`BD3ZH_8M.bin` / `BD3ZH.ROM`，绝大多数用户首选）：默认开启鸡血总开关、C0/C1 封装限制（关 C3/C6）、纯 UEFI（关 CSM）与原生 ReBAR，适合近十年支持 UEFI GOP 的主流显卡。
 >    - **`[2]` 原版默认版**（`BD3ZH_DEF_8M.bin` / `BD3ZH_DEF.ROM`，老显卡/无 GOP 亮机卡专用）：完整保留全部魔改功能，但恢复原厂默认设置（**默认开启 CSM、关闭 Above 4G/ReBAR**），避免老显卡刷完黑屏。
-> 3. **强烈建议优先仅刷 8MB BIOS 区**：请优先使用 [`FLASH_WINDOWS_BD3_BIOS_ONLY.bat`](FLASH_WINDOWS_BD3_BIOS_ONLY.bat)（仅刷后 8MB BIOS 区，不动原厂 IFD/ME，自带硬件预检、自动备份与 `fc /b` 回读校验），最安全也最方便回退；如确需写入完整 16MB 镜像再使用 [`FLASH_WINDOWS_BD3_FULL.bat`](FLASH_WINDOWS_BD3_FULL.bat)。
+> Windows 默认关闭整片写入。完整 ROM 仅供核对板型后使用编程器恢复。
 > 4. **避免中文 BIOS 乱码**：使用 `_DEF` 原版默认版或开启 CSM 时，**切勿在 `视频 (Video) = 传统模式 (Legacy)` 状态下直接开启 `大于 4G 地址解码`（Above 4G Decoding）**（会导致传统 VBE 初始化失败、回退 80×25 纯文本模式而满屏乱码）。现代 UEFI 显卡如需开启 4G/ReBAR，请直接刷甜点版并断电清 CMOS，或在 BIOS 内按顺序操作：**先将 `CSM → 视频` 改为 `UEFI` 保存重启 → 再禁用 `CSM` → 最后开启 `Above 4G` / `ReBAR`**；无 GOP 老卡/矿卡保持 `_DEF` 默认关闭 4G 即可。若已出现乱码，断电清 CMOS 即可恢复。
 
 ---
@@ -34,9 +38,9 @@
 
 ### 第一步：备份并刷入固件
 
-1. **Windows 方式（推荐仅刷 8MB）**：将 `Huananzhi-X99-BD3` 放到**纯英文短路径**（例如 `D:\BD3\`），右键 [`FLASH_WINDOWS_BD3_BIOS_ONLY.bat`](FLASH_WINDOWS_BD3_BIOS_ONLY.bat) → **以管理员身份运行**，按提示选择 `[1]`（甜点默认版）或 `[2]`（原版默认版），FPT 工具提示确认时按 `Y`。
-   - 脚本会自动备份当前 8MB BIOS 为 `BACKUP_BIOS_PRE_BD3.BIN` 后写入 `BD3ZH_8M.bin`（或 `_DEF_8M.bin`）并执行 `fc /b` 回读校验。
-   - 如确需刷写完整 16MB 镜像，可运行 [`FLASH_WINDOWS_BD3_FULL.bat`](FLASH_WINDOWS_BD3_FULL.bat)（刷入 `BD3ZH.ROM`）；DOS 下可引导至 FreeDOS 运行 `X_BD3.bat` 并按 `Y`。
+1. **Windows 方式（推荐仅刷 8MB）**：将 `Huananzhi-X99-BD3` 放到**纯英文短路径**（例如 `D:\BD3\`），右键 [`一键刷写BIOS.bat`](一键刷写BIOS.bat) → **以管理员身份运行**，按提示选择 `[1]`（甜点默认版）或 `[2]`（原版默认版），FPT 工具提示确认时按 `Y`。
+   - 脚本会自动备份当前 8MB BIOS 为 `backups/<run>-bios.bin` 后写入 `BD3ZH_8M.bin`（或 `_DEF_8M.bin`）并执行 `fc /b` 回读校验。
+> Windows 默认关闭整片写入。完整 ROM 仅供核对板型后使用编程器恢复。
 
 ### 第二步：清 CMOS 并按需调节参数
 
@@ -62,7 +66,7 @@
 
 ### 第三步：按需开启 Win10/11 微码安全旁路
 
-1. 先用 **CPU-Z / HWiNFO** 检查全核睿频（鸡血）是否已生效：**已生效则无需运行**（实测开启微码旁路可能导致内存延迟增加约 `11–12 ns`）；仅当鸡血未生效时，再右键以管理员身份运行 [`WIN10_11_MCUPDATE_TOGGLE.bat`](WIN10_11_MCUPDATE_TOGGLE.bat) 按 **`Y`** 启用微软签名微码旁路并重启（随时可再次运行按 **`R`** 无损还原；**切勿手动直接删除 `System32\mcupdate_GenuineIntel.dll`**，否则 Win10/11 会进开机修复蓝屏循环）。若使用 E5 v4 或 Linux / ESXi 宿主机可跳过本步。
+1. 先用 **CPU-Z / HWiNFO** 检查全核睿频（鸡血）是否已生效：**已生效则无需运行**（实测开启微码旁路可能导致内存延迟增加约 `11–12 ns`）；仅当鸡血未生效时，再右键以管理员身份运行 [`微码开关工具.bat`](微码开关工具.bat) 按 **`Y`** 启用微软签名微码旁路并重启（随时可再次运行按 **`R`** 无损还原；**切勿手动直接删除 `System32\mcupdate_GenuineIntel.dll`**，否则 Win10/11 会进开机修复蓝屏循环）。若使用 E5 v4 或 Linux / ESXi 宿主机可跳过本步。
 2. 本版采用原生 `PciBus` Resizable BAR，**无需运行 `ReBarState.exe`**，重启系统后用 GPU-Z 与 HWiNFO 验证即可。
 
 ---
@@ -82,13 +86,13 @@ A：请依次检查：
 A：
 - **回退到刷机前的 BIOS**：以管理员身份在套件目录打开终端，执行以下命令刷回刷机前自动生成的 8MB 备份：
   ```bat
-  fptw64.exe -f BACKUP_BIOS_PRE_BD3.BIN -bios
+使用 一键刷写BIOS.bat 的 R 恢复已校验的本机 BIOS 备份。
   ```
 - **回退到官方原厂底包**：将本目录下的原厂 16MB 镜像 [`bak/X9BD3011.bin`](bak/X9BD3011.bin) 复制到当前目录并执行：
   ```bat
   fptw64.exe -f X9BD3011.bin
   ```
-- **还原 Windows 原版微码**：运行 [`WIN10_11_MCUPDATE_TOGGLE.bat`](WIN10_11_MCUPDATE_TOGGLE.bat) 并按 `R` 即可一键无损恢复。
+- **还原 Windows 原版微码**：运行 [`微码开关工具.bat`](微码开关工具.bat) 并按 `R` 即可一键无损恢复。
 
 ---
 
@@ -130,10 +134,10 @@ Huananzhi-X99-BD3/
 ├─ BD3ZH_DEF_8M.bin                    # 原版默认版 8MB BIOS 区（保持原厂默认，老显卡兼容）
 ├─ BD3ZH.ROM                           # 16MB 完整镜像（原厂 IFD/ME + 魔改 BIOS 区）
 ├─ BD3ZH_DEF.ROM                       # 原版默认版 16MB 完整镜像（保持原厂默认，老显卡兼容）
-├─ FLASH_WINDOWS_BD3_BIOS_ONLY.bat     # Windows 首选：提权 + 备份 + 仅刷 8MB BIOS 区 + 回读校验
-├─ FLASH_WINDOWS_BD3_FULL.bat          # Windows 备用：提权 + 备份 + 16MB 整片刷写
-├─ X_BD3.bat / X_BD3_NOBACKUP.bat      # DOS：16MB 整片刷写脚本
-├─ WIN10_11_MCUPDATE_TOGGLE.bat           # Windows 10/11 微软签名微码旁路脚本
+├─ 一键刷写BIOS.bat     # SnowMod v6.5
+├─ board.json     # 主板策略、镜像与 SHA256
+├─ X_DOS.bat / X_DOS_NOBACKUP.bat      # DOS：16MB 整片刷写脚本
+├─ 微码开关工具.bat           # Windows 10/11 微软签名微码旁路脚本
 ├─ fpt.exe / fptw64.exe / fparts.txt / idrvdll32e.DLL / pmxdll32e.DLL
 ├─ README.md                           # 本说明文档
 └─ bak/

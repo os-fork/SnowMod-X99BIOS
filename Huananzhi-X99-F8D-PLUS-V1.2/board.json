@@ -1,0 +1,70 @@
+{
+  "id": "Huananzhi-X99-F8D-PLUS-V1.2",
+  "name": "Huananzhi-X99-F8D-PLUS-V1.2",
+  "fid": "X9F8P003",
+  "status": "untested",
+  "sockets": 2,
+  "expectedMemory": "DDR4",
+  "expectedProductRegex": "X99-F8D|X9F8P",
+  "sharedFidSiblings": [],
+  "pcbCheckNote": "请核对主板为 华南金牌 X99-F8D PLUS V1.2 双路（DDR4，$FID=X9F8P003，2022-12-10，C612 SPS 3.1.3.72，双 Realtek 千兆网卡）；严禁与 F8D PLUS V1.3 (X9F8P009)、F8D V2/V3 或 T8D (DDR3) 混刷！",
+  "flash": {
+    "programmerOnly": false,
+    "biosOnly": true,
+    "full": false,
+    "windowsFull": false
+  },
+  "variants": [
+    {
+      "name": "F8DPV12ZH_8M.bin",
+      "size": 8388608,
+      "role": "bios_8m_primary",
+      "sha256": "edf5e6fc68ba81ddc168aad2fc47f5fcc3c1918e4d075b091937bfa8f22c0284",
+      "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/F8DPV12/F8DPV12ZH_8M.bin"
+    },
+    {
+      "name": "F8DPV12ZH_DEF_8M.bin",
+      "size": 8388608,
+      "role": "bios_8m_default",
+      "sha256": "030d4324a9e307683294ac86bad0aff4915b5c36cf53337062bb5461ca90ef9b",
+      "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/F8DPV12/F8DPV12ZH_DEF_8M.bin"
+    },
+    {
+      "name": "F8DPV12ZH.ROM",
+      "size": 16777216,
+      "role": "full_rom",
+      "sha256": "0e01b391ca5dea8dbee8e9e9195794523f816739605c8d61d1974008600aa5c2",
+      "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/F8DPV12/F8DPV12ZH.ROM",
+      "biosOffset": 8388608,
+      "biosSize": 8388608,
+      "biosName": "F8DPV12ZH_8M.bin",
+      "prefixSha256": "6c1f359f8c9c9cdb8df4c32358b3ed458fb6e8e27ead146945b4db025b61be70"
+    },
+    {
+      "name": "F8DPV12ZH_DEF.ROM",
+      "size": 16777216,
+      "role": "full_rom_default",
+      "sha256": "7cba54712c7fb1d07688bb2998a3bf4e1723a5b2df2b0671dd6836eeac585bd4",
+      "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/F8DPV12/F8DPV12ZH_DEF.ROM",
+      "biosOffset": 8388608,
+      "biosSize": 8388608,
+      "biosName": "F8DPV12ZH_DEF_8M.bin",
+      "prefixSha256": "6c1f359f8c9c9cdb8df4c32358b3ed458fb6e8e27ead146945b4db025b61be70"
+    }
+  ],
+  "dangerProductRegex": "X99-T8|X99-TF|X99-AD|X99-BD|X99-QD|X99-4MT",
+  "dangerVersionRegex": "X9F8P009|X9F8D006|X9F8D012|X9T8D003",
+  "dangerBiosDate": "2023-12-12",
+  "tools": [
+    {
+      "folder": ".",
+      "pch": [],
+      "hashes": {
+        "fptw64.exe": "b7e942e903f5f6bba84c3e9294edc8cc097c1173ca249a41a4cca1ab9e15a697",
+        "idrvdll32e.DLL": "65a34921ede066338d9717ddfa134b54294bb81509d40061d2f4bc441fc392c5",
+        "pmxdll32e.DLL": "1882c65036142fee6b89042e2b7bf383aaa8e151b65942f5b74c03ab5cc4e5f9",
+        "fparts.txt": "27182b76b42a296d9f927c4c7361f55de43d9401911cc8b6c648a50b7033c99d"
+      }
+    }
+  ]
+}

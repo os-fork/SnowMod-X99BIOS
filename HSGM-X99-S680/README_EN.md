@@ -1,5 +1,9 @@
 # HSGM X99-S680 (Custom BIOS)
 
+> `兼容性体检.bat` creates a local hardware report without running FPT. Review it and press C to copy. Share only the JSON, never logs or backups.
+
+> **Windows kit v6.5**　Run `一键刷写BIOS.bat`. Match the filename in `board.json` as menu numbers can change. `B` backs up, `R` restores a matching local backup, `I` shows details. Keep `backups/` and `logs/`. Use `A → B` for a full backup or `A → E` to flash only the BIOS region from a registered ROM.
+
 > **Supported Motherboard**: HSGM X99-S680 (Single-Socket LGA2011-3 DDR3, non-C612 8-series desktop pulled PCH with `ME 9.1.37.1002`, 16MB SPI Flash, `$FID = FLX99011`, `2022-05-07`, `NCT5532D`) ｜ **Verification Status**: ⚠️ Not yet hardware-tested (community check-ins welcome!)  
 > **Quick Entry**: [📦 Download One-Click Flash Kit](https://github.com/snow930/SnowMod-X99BIOS/releases/download/HSS680/HSGM-X99-S680-flash-kit.zip) ｜ [中文说明](README.md)
 
@@ -13,7 +17,7 @@ Deeply customized based on the stock base image [`bak/x99s680.rom`](bak/x99s680.
 * **E5 v3 All-Core Turbo Unlock + Independent IA/CLR/SA Undervolting + S3 Resume (`SnowMod v5.5`)**: No external EFI driver required — built-in `A134C001` v5.5 engine (diagnostic variable `Sm17CBA134D`, tailored to this board's `IntelSetup` total length `0x17CB`) plus the 32-bit XIP `A134S3Pei` S3 resume driver lets you directly tune Core (IA), Ring/Cache (CLR), and Uncore/System Agent (SA) negative voltage offsets (`5–110 mV`) and power limits/multipliers in BIOS, starting safely at `0 mV` by default; E5 v4 CPUs also work drop-in.
 * **Ported Native ReBAR Out of the Box (No Tool Needed)**: Ports the native ReBAR `PciBus` engine from `Huananzhi-X99-TF-V3.0` (relocated `Setup=0x72`, bound to `Above 4G Decoding @ Setup[0x3A]`), with `Above 4G Decoding` and `Resizable BAR Support` enabled and `CSM` disabled by default on the Sweet-Spot build — works immediately after clearing CMOS, with **no need to run `ReBarState.exe`**.
 * **Hidden Menus Unlocked + NVRAM Cleanup + Out-of-the-Box Stability**: Unlocks hidden overclocking/memory menus; this board's `0x0081` memory timings & voltage manual override is already natively exposed, so no 15-byte `EFI_IFR_REF` insertion is needed; the Sweet-Spot build enables `ACPI Sleep State = S3` by default; dirty NVRAM from live dumps has been cleaned to a single active `StdDefaults` (`FV[0]` rebuilt, `FV[1]` wiped to `0xFF`).
-* **Win10/11 Anti-BSOD Microcode Toggle Included**: Includes the Microsoft-signed microcode bypass script `WIN10_11_MCUPDATE_TOGGLE.bat`, fully compatible with Win10/11.
+* **Win10/11 Anti-BSOD Microcode Toggle Included**: Includes the Microsoft-signed microcode bypass script `微码开关工具.bat`, fully compatible with Win10/11.
 
 ---
 
@@ -24,7 +28,7 @@ Deeply customized based on the stock base image [`bak/x99s680.rom`](bak/x99s680.
 > 2. **Pick the Right Variant Before Flashing (Interactive Choice in Script)**:
 >    * Choose **`[1]` Sweet-Spot Default** (`HSS680ZH_8M.bin`): If your GPU supports pure UEFI/GOP and your OS drive uses GPT partitioning, choose this for **native ReBAR enabled out of the box** and `ACPI Sleep State = S3` enabled by default.
 >    * Choose **`[2]` Stock-Defaults Variant** (`HSS680ZH_DEF_8M.bin`): **For older GPUs, mining cards, non-GOP GPUs, or if you are unsure whether your GPU/OS supports pure UEFI**, strongly choose this! It keeps 100% of all modded features, only leaving stock CSM enabled and the stock sleep setting (stock S3 disabled) by default so **it is guaranteed to POST and display without a black screen**; you can adjust settings in BIOS afterward.
-> 3. **Prefer Flashing Only the 8MB BIOS Region**: Extract to a **short ASCII-only path** (e.g., `C:\HSS680\`) and prefer running **`FLASH_WINDOWS_HSS680_BIOS_ONLY.bat`** to flash only the latter 8MB without touching stock IFD/ME — lowest risk, with automatic read-back verification.
+> 3. **Prefer Flashing Only the 8MB BIOS Region**: Extract to a **short ASCII-only path** (e.g., `C:\HSS680\`) and prefer running **`一键刷写BIOS.bat`** to flash only the latter 8MB without touching stock IFD/ME — lowest risk, with automatic read-back verification.
 > 4. **Prevent Garbled Chinese BIOS Text**: When using the `_DEF` Stock-Defaults edition or with CSM enabled, **never enable `Above 4G Decoding` while `Video = Legacy`** (this causes Legacy VBE initialization to fail and fall back to 80×25 plain text mode, resulting in full-screen garbled characters). For modern UEFI GOP GPUs, flash the Sweet-Spot edition and clear CMOS, or change BIOS settings strictly in this order: **set `CSM → 视频 (Video)` to `UEFI` → save & reboot → disable `CSM` → enable `Above 4G` / `ReBAR`**. Legacy/non-GOP GPUs should keep Above 4G disabled under `_DEF`. If garbled text already occurred, power off and clear CMOS to recover.
 
 ---
@@ -34,9 +38,9 @@ Deeply customized based on the stock base image [`bak/x99s680.rom`](bak/x99s680.
 ### Step 1: One-Click Firmware Flash
 
 1. Extract the package to a **short ASCII-only path** (e.g., `C:\HSS680\`).
-2. Right-click **`FLASH_WINDOWS_HSS680_BIOS_ONLY.bat`** → **Run as administrator** (if Windows blocks the FPT driver, disable Windows Security → Core Isolation → Memory Integrity and reboot first).
-3. Follow the prompt and enter **`1`** (Sweet-Spot) or **`2`** (Stock-Defaults), verify the board info and enter **`Y`**; the script automatically backs up your current BIOS and verifies its size, writes the firmware (press **`Y`** when FPT prompts), and performs automatic read-back verification.
-   * For a full 16MB flash, use `FLASH_WINDOWS_HSS680_FULL.bat`; in DOS, boot into FreeDOS and run `X_HSS680.bat` (no-backup variant: `X_HSS680_NOBACKUP.bat`); for SPI programmer recovery, flash the full 16MB `HSS680ZH.ROM` (or `HSS680ZH_DEF.ROM`) and clear CMOS.
+2. Run `一键刷写BIOS.bat` as administrator. Check the board, PCB revision and boot mode.
+3. Select by filename, confirm the exact board ID and enter `Y`. The tool backs up to `backups/` and verifies readback.
+> Full writes are disabled by default. Reserve full ROMs for programmer recovery after checking the board.
 
 ### Step 2: Clear CMOS & Tune Undervolting as Needed
 
@@ -61,7 +65,7 @@ Deeply customized based on the stock base image [`bak/x99s680.rom`](bak/x99s680.
 
 ### Step 3: Optional Win10/11 Microcode Safe Bypass & Verify
 
-1. Check **CPU-Z / HWiNFO** first to see if all-core turbo is already active: **if it is already active, do NOT run this toggle** (enabling the bypass can add ~`11–12 ns` RAM latency). Only if turbo fails to activate, right-click [`WIN10_11_MCUPDATE_TOGGLE.bat`](WIN10_11_MCUPDATE_TOGGLE.bat) → **Run as administrator**, press **`Y`**, and reboot (run again and press **`R`** anytime to restore losslessly; **NEVER delete `System32\mcupdate_GenuineIntel.dll` manually**, or Win10/11 will enter an automatic repair BSOD loop). E5 v4 or Linux / ESXi users can skip this step.
+1. Check **CPU-Z / HWiNFO** first to see if all-core turbo is already active: **if it is already active, do NOT run this toggle** (enabling the bypass can add ~`11–12 ns` RAM latency). Only if turbo fails to activate, right-click [`微码开关工具.bat`](微码开关工具.bat) → **Run as administrator**, press **`Y`**, and reboot (run again and press **`R`** anytime to restore losslessly; **NEVER delete `System32\mcupdate_GenuineIntel.dll` manually**, or Win10/11 will enter an automatic repair BSOD loop). E5 v4 or Linux / ESXi users can skip this step.
 2. This build uses the ported native `PciBus` ReBAR engine, so **you do NOT need to run `ReBarState.exe`**. Reboot and verify all-core turbo, negative voltage offsets, and `Resizable BAR = Enabled` in CPU-Z / HWiNFO / GPU-Z.
 
 ---
@@ -79,9 +83,9 @@ A: Check the following in order:
 
 **Q: How do I roll back to my pre-flash backup or the stock factory image?**  
 A:
-* **Restore pre-flash backup** (recommended): Use the backup file automatically generated by the flash script and write it back through the `FLASH_WINDOWS_HSS680_BIOS_ONLY.bat` / `FLASH_WINDOWS_HSS680_FULL.bat` flow (or via an SPI programmer).
-* **Restore stock 16MB image**: Flash [`bak/x99s680.rom`](bak/x99s680.rom) back with `FLASH_WINDOWS_HSS680_FULL.bat`, or write it via an SPI programmer.
-* **Restore original Win10/11 microcode**: Run **`WIN10_11_MCUPDATE_TOGGLE.bat`** and press **`R`** to restore losslessly.
+> Full writes are disabled by default. Reserve full ROMs for programmer recovery after checking the board.
+> Full writes are disabled by default. Reserve full ROMs for programmer recovery after checking the board.
+* **Restore original Win10/11 microcode**: Run **`微码开关工具.bat`** and press **`R`** to restore losslessly.
 
 ---
 
@@ -139,10 +143,10 @@ HSGM-X99-S680/
 ├─ HSS680ZH_DEF_8M.bin                  # Stock-defaults 8MB BIOS region (keeps stock defaults for legacy GPUs)
 ├─ HSS680ZH.ROM                         # 16MB full image (stock IFD/ME + modded BIOS region)
 ├─ HSS680ZH_DEF.ROM                     # Stock-defaults 16MB full image (keeps stock defaults for legacy GPUs)
-├─ FLASH_WINDOWS_HSS680_BIOS_ONLY.bat   # Windows primary: UAC elevation + backup + 8MB BIOS-only flash + read-back verify
-├─ FLASH_WINDOWS_HSS680_FULL.bat        # Windows alternative: UAC elevation + backup + full 16MB flash
-├─ X_HSS680.bat / X_HSS680_NOBACKUP.bat # DOS: full 16MB flash scripts
-├─ WIN10_11_MCUPDATE_TOGGLE.bat            # Windows 10/11 Microsoft-signed microcode bypass script
+├─ 一键刷写BIOS.bat     # SnowMod v6.5
+├─ board.json     # Board policy, images and SHA256
+├─ X_DOS.bat / X_DOS_NOBACKUP.bat # DOS: full 16MB flash scripts
+├─ 微码开关工具.bat            # Windows 10/11 Microsoft-signed microcode bypass script
 ├─ README.md / README_EN.md             # Chinese & English documentation
 └─ bak/
    └─ x99s680.rom                       # Stock 16MB base image ($FID = FLX99011, 2022-05-07)

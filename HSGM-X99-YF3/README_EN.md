@@ -1,5 +1,9 @@
 # HSGM X99-YF3 (Custom BIOS)
 
+> `兼容性体检.bat` creates a local hardware report without running FPT. Review it and press C to copy. Share only the JSON, never logs or backups.
+
+> **Windows kit v6.5**　Run `一键刷写BIOS.bat`. Match the filename in `board.json` as menu numbers can change. `B` backs up, `R` restores a matching local backup, `I` shows details. Keep `backups/` and `logs/`. Use `A → B` for a full backup or `A → E` to flash only the BIOS region from a registered ROM.
+
 > **Supported Motherboard**: HSGM **X99-YF3** (Single-Socket LGA2011-3, 16MB SPI Flash, `$FID = G3X99911`, `2021-06-28`) ｜ **Verification Status**: ✅ Community-tested (Thanks to QQ group member **小手不要抖**: verified `E5-2696 v3` 12C/24T all-core `3.7 GHz` turbo, `1N` Command Timing working, and discovered that enabling the Windows microcode bypass increases memory latency from ~71 ns to ~83 ns)  
 > **Quick Entry**: [📦 Download One-Click Flash Kit](https://github.com/snow930/SnowMod-X99BIOS/releases/download/HSGM-X99-YF3/HSGM-X99-YF3-flash-kit.zip) ｜ [中文说明](README.md)
 
@@ -24,7 +28,7 @@ Deeply customized based on the stock HSGM **X99-YF3** English 16MB firmware [`ba
 > 2. **Pick the Right Variant Before Flashing (Interactive Choice in Script)**:
 >    * Choose **`[1]` Sweet-Spot Default** (`YF3ZH_8M.bin`): If your GPU supports pure UEFI/GOP and your OS drive uses GPT partitioning, choose this for **native ReBAR enabled out of the box**.
 >    * Choose **`[2]` Stock-Defaults Variant** (`YF3ZH_DEF_8M.bin`): **For older GPUs, mining cards, non-GOP GPUs, or if you are unsure whether your GPU/OS supports pure UEFI**, strongly choose this! It keeps 100% of all modded features, only leaving stock CSM enabled by default so **it is guaranteed to POST and display without a black screen**; you can adjust settings in BIOS afterward.
-> 3. **Prefer Flashing Only the 8MB BIOS Region**: Using `FLASH_WINDOWS_YF3_BIOS_ONLY.bat` is safest — it leaves your stock ME and LAN MAC untouched and automatically creates `BACKUP_BIOS_PRE_YF3.BIN` before flashing. If the board is already stuck on a POST code or black screen, use an **SPI programmer** to write a full 16MB `.ROM` (`YF3ZH.ROM` for modern UEFI GPUs, `YF3ZH_DEF.ROM` for non-GOP legacy GPUs) and clear CMOS — NEVER flash an `_8M.bin` image across the entire 16MB chip.
+> 3. **Prefer Flashing Only the 8MB BIOS Region**: Using `一键刷写BIOS.bat` is safest — it leaves your stock ME and LAN MAC untouched and automatically creates `backups/<run>-bios.bin` before flashing. If the board is already stuck on a POST code or black screen, use an **SPI programmer** to write a full 16MB `.ROM` (`YF3ZH.ROM` for modern UEFI GPUs, `YF3ZH_DEF.ROM` for non-GOP legacy GPUs) and clear CMOS — NEVER flash an `_8M.bin` image across the entire 16MB chip.
 > 4. **Prevent Garbled Chinese BIOS Text**: When using the `_DEF` Stock-Defaults edition or with CSM enabled, **never enable `Above 4G Decoding` while `Video = Legacy`** (this causes Legacy VBE initialization to fail and fall back to 80×25 plain text mode, resulting in full-screen garbled characters). For modern UEFI GOP GPUs, flash the Sweet-Spot edition and clear CMOS, or change BIOS settings strictly in this order: **set `CSM → Video` to `UEFI` → save & reboot → disable `CSM` → enable `Above 4G` / `ReBAR`**. Legacy/non-GOP GPUs should keep Above 4G disabled under `_DEF`. If garbled text already occurred, power off and clear CMOS to recover.
 
 ---
@@ -33,9 +37,9 @@ Deeply customized based on the stock HSGM **X99-YF3** English 16MB firmware [`ba
 
 ### Step 1: One-Click Flash (Windows)
 1. Download and extract the flash kit to a **short ASCII-only path** (e.g., `D:\YF3\`, not on the Desktop or in folders with non-ASCII characters).
-2. Right-click [`FLASH_WINDOWS_YF3_BIOS_ONLY.bat`](FLASH_WINDOWS_YF3_BIOS_ONLY.bat) → **Run as administrator**.
-3. Follow the prompt and enter **`1`** (Sweet-Spot) or **`2`** (Stock-Defaults / Legacy-GPU-compatible), and press **`Y`** when FPT prompts for confirmation.
-   > The script automatically backs up your current BIOS and runs read-back verification. For a full 16MB flash, use `FLASH_WINDOWS_YF3_FULL.bat`; under DOS, use `X_YF3.bat`.
+2. Run `一键刷写BIOS.bat` as administrator. Check the board, PCB revision and boot mode.
+3. Select by filename, confirm the exact board ID and enter `Y`. The tool backs up to `backups/` and verifies readback.
+> Full writes are disabled by default. Reserve full ROMs for programmer recovery after checking the board.
 
 ### Step 2: Clear CMOS & Tune Undervolting as Needed
 1. After rebooting from the flash, enter BIOS and press **`F3`** (Load Optimized Defaults) followed by **`F4`** (Save & Reboot) (or power off and clear CMOS) so native ReBAR and the new defaults take effect.
@@ -58,7 +62,7 @@ Deeply customized based on the stock HSGM **X99-YF3** English 16MB firmware [`ba
 > **⚡ v5.5 VRM & Power Delivery Safety Warning (Mandatory Read)**: `v5.5` **sweet-spot builds** default to `PL1 Ovrd = Enabled`, `PL1 / PL2 = Auto` (**`1.2x / 1.4x`** factory fused TDP), `PL1 Time Window (Tau) = 56 s`, `Core -30 mV` / `CLR -20 mV` / `SA 0 mV`, and `C0/C1`; **`*_DEF` companion builds stay at stock conservative defaults** (`0 mV`, `1.0x / 1.2x TDP`, `Tau = 1 s`). **On X99 motherboards with weak VRM cooling, no direct airflow, or aging MOSFETs, lower `PL1 Tau` to `1 s` / disable `PL1 Ovrd` (or flash `_DEF`), and NEVER blindly raise wattage or disable SVID for prolonged stress tests!**
 
 ### Step 3: Optional Optional Win10/11 Microcode Toggle (Required Only for E5 v3 Turbo Unlock)
-1. Check **CPU-Z / HWiNFO** first to see if all-core turbo is already active: **if it is already active, do NOT run this toggle** (enabling the bypass can add ~`11–12 ns` RAM latency). Only if turbo fails to activate, right-click [`WIN10_11_MCUPDATE_TOGGLE.bat`](WIN10_11_MCUPDATE_TOGGLE.bat) → **Run as administrator**, press **`Y`**, and reboot (run again and press **`R`** anytime to restore losslessly; **NEVER delete `System32\mcupdate_GenuineIntel.dll` manually**, or Win10/11 will enter an automatic repair BSOD loop). E5 v4 or Linux / ESXi users can skip this step.
+1. Check **CPU-Z / HWiNFO** first to see if all-core turbo is already active: **if it is already active, do NOT run this toggle** (enabling the bypass can add ~`11–12 ns` RAM latency). Only if turbo fails to activate, right-click [`微码开关工具.bat`](微码开关工具.bat) → **Run as administrator**, press **`Y`**, and reboot (run again and press **`R`** anytime to restore losslessly; **NEVER delete `System32\mcupdate_GenuineIntel.dll` manually**, or Win10/11 will enter an automatic repair BSOD loop). E5 v4 or Linux / ESXi users can skip this step.
    > **NEVER manually delete** `System32\mcupdate_GenuineIntel.dll` — Win10/11 will enter an automatic repair BSOD loop!
 2. **Reboot your PC** and open **GPU-Z / CPU-Z / HWiNFO** to verify all-core turbo, 3-rail undervolting, and Resizable BAR are active (**no need to run `ReBarState.exe`**).
 
@@ -73,9 +77,9 @@ Deeply customized based on the stock HSGM **X99-YF3** English 16MB firmware [`ba
 * **Q: What if GPU-Z shows Resizable BAR as Disabled?**
   * Click the `Resizable BAR` button in GPU-Z to see which item says `No`. Common causes: ① the GPU itself does not support it (e.g., RTX 20-series or older NVIDIA cards, mining cards); ② CSM was manually enabled; ③ the OS uses MBR instead of pure GPT UEFI boot.
 * **Q: How do I roll back to my pre-flash BIOS or the official stock BIOS?**
-  * **Method 1 (Recommended — restore your pre-flash state)**: Open an elevated command prompt in the flash directory and run `fptw64.exe -f BACKUP_BIOS_PRE_YF3.BIN -bios` (the 8MB backup auto-created before flashing).
+Use R in 一键刷写BIOS.bat to restore a verified local BIOS backup.
   * **Method 2 (Restore stock HSGM factory BIOS)**: Place the archived stock image [`X99YF3.bin`](bak/X99YF3.bin) in the flash directory and run `fptw64.exe -f X99YF3.bin` as Administrator for a full-chip restore.
-  * **Restore official Win10/11 microcode**: Run `WIN10_11_MCUPDATE_TOGGLE.bat` again and press **`R`** to restore losslessly.
+  * **Restore official Win10/11 microcode**: Run `微码开关工具.bat` again and press **`R`** to restore losslessly.
 
 ---
 
@@ -119,10 +123,10 @@ HSGM-X99-YF3/
 ├─ YF3ZH_DEF_8M.bin                  # Stock-defaults 8MB BIOS region (keeps stock defaults for legacy GPUs)
 ├─ YF3ZH.ROM                         # 16MB full image (stock IFD/ME + modded BIOS region)
 ├─ YF3ZH_DEF.ROM                     # Stock-defaults 16MB full image (keeps stock defaults for legacy GPUs)
-├─ FLASH_WINDOWS_YF3_BIOS_ONLY.bat   # Windows primary: UAC elevation + backup + 8MB BIOS-only flash + read-back verify
-├─ FLASH_WINDOWS_YF3_FULL.bat        # Windows alternative: UAC elevation + backup + full 16MB flash
-├─ X_YF3.bat / X_YF3_NOBACKUP.bat    # DOS: full 16MB flash scripts
-├─ WIN10_11_MCUPDATE_TOGGLE.bat         # Windows 10/11 Microsoft-signed microcode bypass script
+├─ 一键刷写BIOS.bat     # SnowMod v6.5
+├─ board.json     # Board policy, images and SHA256
+├─ X_DOS.bat / X_DOS_NOBACKUP.bat    # DOS: full 16MB flash scripts
+├─ 微码开关工具.bat         # Windows 10/11 Microsoft-signed microcode bypass script
 ├─ fpt.exe / fptw64.exe / fparts.txt / idrvdll32e.DLL / pmxdll32e.DLL
 ├─ README.md                         # Chinese documentation
 ├─ README_EN.md                      # English documentation

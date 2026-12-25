@@ -1,0 +1,276 @@
+[
+  {
+    "id": "EVGA-208",
+    "version": "9.1.2.1000",
+    "source": {
+      "origin": "EVGA E097_flashtool_208/FPTWIN/64"
+    },
+    "status": "candidate",
+    "files": [
+      {
+        "path": "win64/fparts.txt",
+        "sha256": "1c5478b6ce1113ee31770ef4e7d161bc6b0b61ca9f1ffac9537cca6c53a2686b",
+        "signature": "",
+        "signer": ""
+      },
+      {
+        "path": "win64/fptw64.exe",
+        "sha256": "f6b0d91eeaa68600c5dddbfaea416264ec63a259178d10853981889dfdbd28e3",
+        "signature": "Valid",
+        "signer": "CN=Intel Corporation - Intel® Management Engine Firmware, OU=Intel Architecture Group, O=Intel Corporation"
+      },
+      {
+        "path": "win64/idrvdll32e.DLL",
+        "sha256": "65a34921ede066338d9717ddfa134b54294bb81509d40061d2f4bc441fc392c5",
+        "signature": "NotSigned",
+        "signer": ""
+      },
+      {
+        "path": "win64/pmxdll32e.DLL",
+        "sha256": "1882c65036142fee6b89042e2b7bf383aaa8e151b65942f5b74c03ab5cc4e5f9",
+        "signature": "NotSigned",
+        "signer": ""
+      }
+    ]
+  },
+  {
+    "id": "ME-10.0",
+    "version": "10.0.30.1054",
+    "source": {
+      "url": "https://raw.githubusercontent.com/mostav02/Remove_IntelME_FPT/28714d4817b34355db96b6dfed883cd0a5458410/Intel_ME_System_Tools/Intel%20ME%20System%20Tools%20v10.0%20r7.7z",
+      "blob": "d0cb03a988cc245f3fb5674b5c1b00046b9c951b",
+      "sha256": "07e87ae156eb050c01ad2c4061b726b34b403d8b8a474585081f740517987700"
+    },
+    "status": "candidate",
+    "files": [
+      {
+        "path": "dos/fparts.txt",
+        "sha256": "bdfa0e3bcb17185892978d563055ae3e3f2cb3548b080cc7ef78e06b92363c96",
+        "signature": "",
+        "signer": ""
+      },
+      {
+        "path": "dos/fpt.exe",
+        "sha256": "ccdb8aa882decd0c7c885a35df5ebefbfae4e896473d6184ea7b328d313a6e63",
+        "signature": "UnknownError",
+        "signer": ""
+      },
+      {
+        "path": "efi/fparts.txt",
+        "sha256": "bdfa0e3bcb17185892978d563055ae3e3f2cb3548b080cc7ef78e06b92363c96",
+        "signature": "",
+        "signer": ""
+      },
+      {
+        "path": "efi/fpt.efi",
+        "sha256": "02378e9d07f8e3da7d27cac993b12668ca48a3e79c02e1a888a7845aacaaf0ef",
+        "signature": "NotSigned",
+        "signer": ""
+      },
+      {
+        "path": "win64/fparts.txt",
+        "sha256": "bdfa0e3bcb17185892978d563055ae3e3f2cb3548b080cc7ef78e06b92363c96",
+        "signature": "",
+        "signer": ""
+      },
+      {
+        "path": "win64/fptw64.exe",
+        "sha256": "73e8633ac2c2c4fde7a71b7063a30d0999bf239ea52a210bafd82ab8c00b05dd",
+        "signature": "Valid",
+        "signer": "CN=Intel Corporation - Embedded Subsystems and IP Blocks Group, O=Intel Corporation, L=Santa Clara, S=CA, C=US"
+      },
+      {
+        "path": "win64/idrvdll32e.DLL",
+        "sha256": "65a34921ede066338d9717ddfa134b54294bb81509d40061d2f4bc441fc392c5",
+        "signature": "NotSigned",
+        "signer": ""
+      },
+      {
+        "path": "win64/pmxdll32e.DLL",
+        "sha256": "1882c65036142fee6b89042e2b7bf383aaa8e151b65942f5b74c03ab5cc4e5f9",
+        "signature": "NotSigned",
+        "signer": ""
+      }
+    ]
+  },
+  {
+    "id": "ME-8",
+    "version": "8.1.60.1561",
+    "source": {
+      "url": "https://raw.githubusercontent.com/mostav02/Remove_IntelME_FPT/28714d4817b34355db96b6dfed883cd0a5458410/Intel_ME_System_Tools/Intel%20ME%20System%20Tools%20v8%20r3.7z",
+      "blob": "cfc926a28c5763920c217b4a2bb5ad7f085b66f1",
+      "sha256": "a322fbda30d3d0dfef6a08e5f511a03d95333be87c014f73bb5e94bacdb8e771"
+    },
+    "status": "candidate",
+    "files": [
+      {
+        "path": "dos/fparts.txt",
+        "sha256": "1167c7a63abee1d28556b5e7a42e9b4202dac8315eb6a183ebdc7f4341b85bc7",
+        "signature": "",
+        "signer": ""
+      },
+      {
+        "path": "dos/fpt.exe",
+        "sha256": "52ac5906e78358c10aec03844716b668ed2945918fc3fecbc2f6decec4d72e2d",
+        "signature": "UnknownError",
+        "signer": ""
+      },
+      {
+        "path": "efi/fparts.txt",
+        "sha256": "1167c7a63abee1d28556b5e7a42e9b4202dac8315eb6a183ebdc7f4341b85bc7",
+        "signature": "",
+        "signer": ""
+      },
+      {
+        "path": "efi/fpt.efi",
+        "sha256": "fe0f9644025e2fa2eb27c688e57d25eedb1bbb33260dc275b3f4cfad3fe78c0c",
+        "signature": "NotSigned",
+        "signer": ""
+      },
+      {
+        "path": "win64/fparts.txt",
+        "sha256": "1167c7a63abee1d28556b5e7a42e9b4202dac8315eb6a183ebdc7f4341b85bc7",
+        "signature": "",
+        "signer": ""
+      },
+      {
+        "path": "win64/fptw64.exe",
+        "sha256": "f5d98af8dc283b3e64809b23134c10846321270896e0714c36f3246658de46e3",
+        "signature": "Valid",
+        "signer": "CN=Intel Corporation - Embedded Subsystems and IP Blocks Group, O=Intel Corporation, L=Santa Clara, S=CA, C=US"
+      },
+      {
+        "path": "win64/idrvdll32e.DLL",
+        "sha256": "65a34921ede066338d9717ddfa134b54294bb81509d40061d2f4bc441fc392c5",
+        "signature": "NotSigned",
+        "signer": ""
+      },
+      {
+        "path": "win64/pmxdll32e.DLL",
+        "sha256": "1882c65036142fee6b89042e2b7bf383aaa8e151b65942f5b74c03ab5cc4e5f9",
+        "signature": "NotSigned",
+        "signer": ""
+      }
+    ]
+  },
+  {
+    "id": "ME-9.1",
+    "version": "9.1.10.1000",
+    "source": {
+      "url": "https://raw.githubusercontent.com/mostav02/Remove_IntelME_FPT/28714d4817b34355db96b6dfed883cd0a5458410/Intel_ME_System_Tools/Intel%20ME%20System%20Tools%20v9.1%20r7.7z",
+      "blob": "eca5aec9ee7ac686cd68954ec761d410bb3d1428",
+      "sha256": "bf683761d726a4e9d5033083565dca87437573d47bd823c9cf0c7014bf20c674"
+    },
+    "status": "candidate",
+    "files": [
+      {
+        "path": "dos/fparts.txt",
+        "sha256": "bdfa0e3bcb17185892978d563055ae3e3f2cb3548b080cc7ef78e06b92363c96",
+        "signature": "",
+        "signer": ""
+      },
+      {
+        "path": "dos/fpt.exe",
+        "sha256": "96f4785b1488b9b2dbe7a33aa32fcadceb79ef7f28d0296bb183355fc002598b",
+        "signature": "UnknownError",
+        "signer": ""
+      },
+      {
+        "path": "efi/fparts.txt",
+        "sha256": "bdfa0e3bcb17185892978d563055ae3e3f2cb3548b080cc7ef78e06b92363c96",
+        "signature": "",
+        "signer": ""
+      },
+      {
+        "path": "efi/fpt.efi",
+        "sha256": "7f24f6a91889d10af06d3be77c78d9f2b24f6ef9c6460ef1e016457cc288a8a0",
+        "signature": "NotSigned",
+        "signer": ""
+      },
+      {
+        "path": "win64/fparts.txt",
+        "sha256": "bdfa0e3bcb17185892978d563055ae3e3f2cb3548b080cc7ef78e06b92363c96",
+        "signature": "",
+        "signer": ""
+      },
+      {
+        "path": "win64/fptw64.exe",
+        "sha256": "b7e942e903f5f6bba84c3e9294edc8cc097c1173ca249a41a4cca1ab9e15a697",
+        "signature": "Valid",
+        "signer": "CN=Intel Corporation - Intel® Management Engine Firmware, OU=Intel Architecture Group, O=Intel Corporation"
+      },
+      {
+        "path": "win64/idrvdll32e.DLL",
+        "sha256": "65a34921ede066338d9717ddfa134b54294bb81509d40061d2f4bc441fc392c5",
+        "signature": "NotSigned",
+        "signer": ""
+      },
+      {
+        "path": "win64/pmxdll32e.DLL",
+        "sha256": "1882c65036142fee6b89042e2b7bf383aaa8e151b65942f5b74c03ab5cc4e5f9",
+        "signature": "NotSigned",
+        "signer": ""
+      }
+    ]
+  },
+  {
+    "id": "ME-9.5",
+    "version": "9.5.40.1868",
+    "source": {
+      "url": "https://raw.githubusercontent.com/mostav02/Remove_IntelME_FPT/28714d4817b34355db96b6dfed883cd0a5458410/Intel_ME_System_Tools/Intel%20ME%20System%20Tools%20v9.5%20r6.7z",
+      "blob": "f8d97c7631a36d6ef5f51729ed8d26bca5570dd7",
+      "sha256": "cb3436678e2817846c049f918f4c74b70d01c9e4a7e84e907fa2c82783d1136f"
+    },
+    "status": "candidate",
+    "files": [
+      {
+        "path": "dos/fparts.txt",
+        "sha256": "1167c7a63abee1d28556b5e7a42e9b4202dac8315eb6a183ebdc7f4341b85bc7",
+        "signature": "",
+        "signer": ""
+      },
+      {
+        "path": "dos/fpt.exe",
+        "sha256": "0c4d2fe0a5f00e9b4caefe80042f30a4ab8a4b5306a3c8102806820c26bf862c",
+        "signature": "UnknownError",
+        "signer": ""
+      },
+      {
+        "path": "efi/fparts.txt",
+        "sha256": "1167c7a63abee1d28556b5e7a42e9b4202dac8315eb6a183ebdc7f4341b85bc7",
+        "signature": "",
+        "signer": ""
+      },
+      {
+        "path": "efi/fpt.efi",
+        "sha256": "272eed7e25615b5f7de561d7351099e4c6481cd52caf0efcd1528269d0edf841",
+        "signature": "NotSigned",
+        "signer": ""
+      },
+      {
+        "path": "win64/fparts.txt",
+        "sha256": "1167c7a63abee1d28556b5e7a42e9b4202dac8315eb6a183ebdc7f4341b85bc7",
+        "signature": "",
+        "signer": ""
+      },
+      {
+        "path": "win64/fptw64.exe",
+        "sha256": "385c184dcc6244edb702060286d216a60bc66b0631574980aaabb8398476a072",
+        "signature": "Valid",
+        "signer": "CN=Intel Corporation - Intel® Management Engine Firmware, OU=Intel Architecture Group, O=Intel Corporation"
+      },
+      {
+        "path": "win64/idrvdll32e.DLL",
+        "sha256": "65a34921ede066338d9717ddfa134b54294bb81509d40061d2f4bc441fc392c5",
+        "signature": "NotSigned",
+        "signer": ""
+      },
+      {
+        "path": "win64/pmxdll32e.DLL",
+        "sha256": "1882c65036142fee6b89042e2b7bf383aaa8e151b65942f5b74c03ab5cc4e5f9",
+        "signature": "NotSigned",
+        "signer": ""
+      }
+    ]
+  }
+]

@@ -1,0 +1,48 @@
+{
+  "id": "Koenao-ZX-X99D3-V1.2",
+  "name": "Koenao-ZX-X99D3-V1.2",
+  "fid": "KLX99109",
+  "status": "untested",
+  "sockets": 1,
+  "expectedMemory": "DDR3",
+  "expectedProductRegex": "X99|KLX99",
+  "sharedFidSiblings": [],
+  "pcbCheckNote": "本固件为 8MB 纯 BIOS 区底包（$FID=KLX99109，2020-12-23，科脑 ZX-X99D3 V1.2，DDR3），仅支持 -bios 刷写 8MB BIOS 区；严禁与 V1.5 (KLX99117)、V2.0 (JX9D3205/X99D3201) 或 D3T 混刷！",
+  "flash": {
+    "programmerOnly": false,
+    "biosOnly": true,
+    "full": false,
+    "windowsFull": false
+  },
+  "variants": [
+    {
+      "name": "ZXD3V12ZH_8M.bin",
+      "size": 8388608,
+      "role": "bios_8m_primary",
+      "sha256": "f2c017e65ea87a36b04f0edb7110368f1cb4f0a1fe26b1c46aee1c71af6c3d14",
+      "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/ZXD3V12/ZXD3V12ZH_8M.bin"
+    },
+    {
+      "name": "ZXD3V12ZH_DEF_8M.bin",
+      "size": 8388608,
+      "role": "bios_8m_default",
+      "sha256": "04d306f79e66c3cf10d069377f4ee8dfaf492d04f573f4d2d3cf416f3c2df9d0",
+      "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/ZXD3V12/ZXD3V12ZH_DEF_8M.bin"
+    }
+  ],
+  "dangerProductRegex": "X99-F8|X99-T8|X99-TF|X99-AD3|X99D4M4|X99-EV3",
+  "dangerVersionRegex": "KLX99117|X993T001|JX9D3205|X99D3201|9D3MR202",
+  "dangerBiosDate": "",
+  "tools": [
+    {
+      "folder": ".",
+      "pch": [],
+      "hashes": {
+        "fptw64.exe": "b7e942e903f5f6bba84c3e9294edc8cc097c1173ca249a41a4cca1ab9e15a697",
+        "idrvdll32e.DLL": "65a34921ede066338d9717ddfa134b54294bb81509d40061d2f4bc441fc392c5",
+        "pmxdll32e.DLL": "1882c65036142fee6b89042e2b7bf383aaa8e151b65942f5b74c03ab5cc4e5f9",
+        "fparts.txt": "27182b76b42a296d9f927c4c7361f55de43d9401911cc8b6c648a50b7033c99d"
+      }
+    }
+  ]
+}

@@ -1,5 +1,9 @@
 # 精粤 X99M-G D3/ARGB V2.2 — SnowMod-X99BIOS v5.5
 
+> `兼容性体检.bat` 只读检测硬件，不运行 FPT。检查内容后按 C 复制。反馈时仅分享兼容性 JSON，切勿公开原始日志或备份。
+
+> **Windows 套件 v6.5**　运行 `一键刷写BIOS.bat`，以 `board.json` 和实际文件名为准，菜单编号随文件变化。`B` 仅备份，`R` 恢复本机备份，`I` 查看信息。请保存 `backups/` 和 `logs/`。`A → B` 单独备份整片，`A → E` 从已登记 ROM 提取并仅写 BIOS 区。
+
 > ⚠️ **未实机测试**｜基于精粤官方压缩包 `X99M-G D3 ARGB v2.2.rar` 内“原版BIOS”制作（未采用包内旧版鸡血 BIOS），已通过 `x99_rom_inspect.py`、`x99_bios_localize.py`、`audit_dxe_driver.py` 与 `UEFIExtract_win64.exe` 全量机审。欢迎前往 [GitHub Discussions](https://github.com/snow930/SnowMod-X99BIOS/discussions) 反馈稳定性与传感器/ReBAR 表现。
 
 ## 1. 主板与底包信息
@@ -32,6 +36,6 @@
 ## 4. 刷写说明
 
 - **防混刷提示**：请核对 PCB 丝印为 **精粤 X99M-G D3/ARGB V2.X/V2.2**（DDR3，`$FID=X9MG3006`），严禁与 DDR4 版 `X99M-G D4/ARGB V2.3` (`X99MG007`)、`X99M GAMING D3/ARGB` (`X9MPS007`) 或其他版本混刷！
-- **Windows 刷写**：以管理员身份运行 `FLASH_WINDOWS_MG3V2_BIOS_ONLY.bat`（仅刷 BIOS 区，推荐）或 `FLASH_WINDOWS_MG3V2_FULL.bat`（全片刷写）。无 UEFI GOP 的老显卡请选择 `_DEF` 版本。
-- **DOS 刷写**：使用 `X_MG3V2.bat`（带备份）或 `X_MG3V2_NOBACKUP.bat`。
+> Windows 默认关闭整片写入。完整 ROM 仅供核对板型后使用编程器恢复。
+- **DOS 刷写**：使用 `X_DOS.bat`（带备份）或 `X_DOS_NOBACKUP.bat`。
 - **编程器**：使用编程器整片写入 16 MB `MG3V2ZH.ROM`（或 `MG3V2ZH_DEF.ROM`），刷后断电清 CMOS。

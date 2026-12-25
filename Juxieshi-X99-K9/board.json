@@ -1,0 +1,70 @@
+{
+  "id": "Juxieshi-X99-K9",
+  "name": "Juxieshi-X99-K9",
+  "fid": "X9XK9008",
+  "status": "untested",
+  "sockets": 1,
+  "expectedMemory": "DDR4",
+  "expectedProductRegex": "X99",
+  "sharedFidSiblings": [],
+  "pcbCheckNote": "",
+  "flash": {
+    "programmerOnly": false,
+    "biosOnly": true,
+    "full": false,
+    "windowsFull": false
+  },
+  "variants": [
+    {
+      "name": "K9D4ZH_8M.bin",
+      "size": 8388608,
+      "role": "bios_8m_primary",
+      "sha256": "7db15b9e65a215160493c6aee7e9572f61d05fe3c0469fb08cb32bd9c99d4092",
+      "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/Juxieshi-X99-K9/K9D4ZH_8M.bin"
+    },
+    {
+      "name": "K9D4ZH_DEF_8M.bin",
+      "size": 8388608,
+      "role": "bios_8m_default",
+      "sha256": "6445caa4a275590d9de38b63aee44f647abb1f044bc23cf0e975329e4d46674f",
+      "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/Juxieshi-X99-K9/K9D4ZH_DEF_8M.bin"
+    },
+    {
+      "name": "K9D4ZH.ROM",
+      "size": 16777216,
+      "role": "full_rom",
+      "sha256": "ee49cff4f3837d3629baf7e99af178dcb9e3f76b8c1a8d18d854f2b79c90f082",
+      "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/Juxieshi-X99-K9/K9D4ZH.ROM",
+      "biosOffset": 8388608,
+      "biosSize": 8388608,
+      "biosName": "K9D4ZH_8M.bin",
+      "prefixSha256": "b5c3cc2c5f029bad3b2dba84f927717cc10ec73dda22ba2dd85b6bcc2e5e46fe"
+    },
+    {
+      "name": "K9D4ZH_DEF.ROM",
+      "size": 16777216,
+      "role": "full_rom_default",
+      "sha256": "c8597e6b975506864776fb510bf7d001afc93be9dafa9356d5df78995b1c47e8",
+      "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/Juxieshi-X99-K9/K9D4ZH_DEF.ROM",
+      "biosOffset": 8388608,
+      "biosSize": 8388608,
+      "biosName": "K9D4ZH_DEF_8M.bin",
+      "prefixSha256": "b5c3cc2c5f029bad3b2dba84f927717cc10ec73dda22ba2dd85b6bcc2e5e46fe"
+    }
+  ],
+  "dangerProductRegex": "",
+  "dangerVersionRegex": "",
+  "dangerBiosDate": "",
+  "tools": [
+    {
+      "folder": ".",
+      "pch": [],
+      "hashes": {
+        "fptw64.exe": "b7e942e903f5f6bba84c3e9294edc8cc097c1173ca249a41a4cca1ab9e15a697",
+        "idrvdll32e.DLL": "65a34921ede066338d9717ddfa134b54294bb81509d40061d2f4bc441fc392c5",
+        "pmxdll32e.DLL": "1882c65036142fee6b89042e2b7bf383aaa8e151b65942f5b74c03ab5cc4e5f9",
+        "fparts.txt": "27182b76b42a296d9f927c4c7361f55de43d9401911cc8b6c648a50b7033c99d"
+      }
+    }
+  ]
+}

@@ -1,5 +1,9 @@
 # JGINYUE X99M-PLUS D4 V5.X (Custom BIOS)
 
+> `兼容性体检.bat` creates a local hardware report without running FPT. Review it and press C to copy. Share only the JSON, never logs or backups.
+
+> **Windows kit v6.5**　Run `一键刷写BIOS.bat`. Match the filename in `board.json` as menu numbers can change. `B` backs up, `R` restores a matching local backup, `I` shows details. Keep `backups/` and `logs/`. Use `A → B` for a full backup or `A → E` to flash only the BIOS region from a registered ROM.
+
 > **Supported Motherboard**: JGINYUE X99M-PLUS D4 V5.X (`$FID = X9MP2014`, 2024-06-14 package, Single-Socket LGA2011-3 DDR4, 16 MB SPI Flash)
 >
 > **Verification Status**: `⚠️ Untested on real hardware` (all FV/FFS checksums, HII/IFR structures, zero-missing-glyph bitmap font, and 4-store defaults sync fully verified, awaiting real-hardware power-on feedback)
@@ -16,7 +20,7 @@ A dynamic all-core turbo unlock BIOS deeply customized from the official JGINYUE
 - **Player-Focused Chinese–English Reference & Annotation Menu**: Concise professional Chinese in the left pane, `[Original English Name]` pinned on the first line of the right pane, and `[本固件]` practical effect notes on key items; preserves the `F3 / F4` hotkey scheme and embeds a `SimSun 16px` bitmap font (0 missing glyphs across the entire firmware).
 - **Native Resizable BAR Out of the Box (Tool-Free)**: The stock `PciBus` natively includes a Resizable BAR engine. This build enables `大于 4G 地址解码` (`Above 4G Decoding`) and `Resizable BAR 支持` (`Re-Size BAR Support`) and disables `CSM 兼容支持` (`CSM Support`) by default—active directly after clearing CMOS, **no need to run `ReBarState.exe`**.
 - **Hidden Menus Unlocked + Stability Defaults Tuned**: Unlocks hidden `超频设置` (`OverClocking Feature`), `页面策略 / 内存训练` (`Page Policy / Memory Training`), and `XE 倍频限制` (`XE Ratio Limit`) menus; enables Package `C2` state and disables `C3/C6`, S3 sleep, and redundant PCIe ASPM/L1 power saving by default to reduce light-load idle freezes and voltage-droop risks under heavy undervolting.
-- **Stock Low-Level Base Preserved + Win10/11 Anti-BSOD Script**: Lower 8 MB (IFD/ME) is byte-for-byte identical to the official release, preserving SmartFan control, the NVMe/TPM stack, and stock drivers; includes `WIN10_11_MCUPDATE_TOGGLE.bat` for safe one-click OS microcode update bypass.
+- **Stock Low-Level Base Preserved + Win10/11 Anti-BSOD Script**: Lower 8 MB (IFD/ME) is byte-for-byte identical to the official release, preserving SmartFan control, the NVMe/TPM stack, and stock drivers; includes `微码开关工具.bat` for safe one-click OS microcode update bypass.
 
 ---
 
@@ -25,7 +29,7 @@ A dynamic all-core turbo unlock BIOS deeply customized from the official JGINYUE
 > [!CAUTION]
 > 1. **This release is currently `⚠️ Untested on real hardware`**: Double-check that your board is **JGINYUE X99M-PLUS D4 V5.X** (Single-Socket LGA2011-3, DDR4, 16 MB SPI Flash) before flashing; never cross-flash across models, and keep a stock backup or SPI programmer ready.
 > 2. **Interactive Prompt Choice `[1]` Sweet-Spot Default vs `[2]` Stock Default (`_DEF`)**: The flash script asks you to pick a variant—**for modern UEFI-capable GPUs, choose `[1]` (Sweet-Spot Default)**, which disables CSM and enables Above 4G/ReBAR plus turbo efficiency tuning by default; if you use a **legacy GPU / non-GOP display card that shows no output with CSM disabled**, choose **`[2]` (Stock Default `X99MZH_DEF_8M.bin` / `X99MZH_DEF.ROM`)**, which preserves all modded features (SimSun 16px bitmap font, turbo/undervolt tuning, unlocked menus) while restoring stock default switches (CSM Enabled, Above 4G/ReBAR Disabled).
-> 3. **Prefer the 8 MB BIOS-Only Flash Script ([`FLASH_WINDOWS_X99M_BIOS_ONLY.bat`](FLASH_WINDOWS_X99M_BIOS_ONLY.bat))**: Writes only the upper 8 MB BIOS region without touching the stock lower 8 MB IFD/ME—lowest risk, with automatic backup and read-back verification; place the folder in a **short ASCII-only path** (e.g. `C:\X99M\`) and run as Administrator, and never cut power during flashing.
+> 3. **Prefer the 8 MB BIOS-Only Flash Script ([`一键刷写BIOS.bat`](一键刷写BIOS.bat))**: Writes only the upper 8 MB BIOS region without touching the stock lower 8 MB IFD/ME—lowest risk, with automatic backup and read-back verification; place the folder in a **short ASCII-only path** (e.g. `C:\X99M\`) and run as Administrator, and never cut power during flashing.
 > 4. **Prevent Garbled Chinese BIOS Text**: When using the `_DEF` Stock-Defaults edition or with CSM enabled, **never enable `Above 4G Decoding` while `Video = Legacy`** (this causes Legacy VBE initialization to fail and fall back to 80×25 plain text mode, resulting in full-screen garbled characters). For modern UEFI GOP GPUs, flash the Sweet-Spot edition and clear CMOS, or change BIOS settings strictly in this order: **set `CSM → Video` to `UEFI` → save & reboot → disable `CSM` → enable `Above 4G` / `ReBAR`**. Legacy/non-GOP GPUs should keep Above 4G disabled under `_DEF`. If garbled text already occurred, power off and clear CMOS to recover.
 
 ---
@@ -33,9 +37,9 @@ A dynamic all-core turbo unlock BIOS deeply customized from the official JGINYUE
 ## 🚀 3-Step Flash & Quick Start
 
 ### Step 1: Flash the Firmware
-- **Windows Primary (8 MB BIOS Region Only)**: Place the folder in a short ASCII-only path (e.g. `C:\X99M\`), right-click [`FLASH_WINDOWS_X99M_BIOS_ONLY.bat`](FLASH_WINDOWS_X99M_BIOS_ONLY.bat) → **Run as Administrator**. Choose `[1]` Sweet-Spot Default (or `[2]` Stock Default for legacy GPUs); the script backs up `BACKUP_BIOS_PRE_X99M.BIN`, flashes `X99MZH_8M.bin`, and runs read-back comparison verification—press `Y` when FPT prompts.
-- **Windows Full-Chip Flash (16 MB Fallback)**: To write the full 16 MB image, run [`FLASH_WINDOWS_X99M_FULL.bat`](FLASH_WINDOWS_X99M_FULL.bat) to flash `X99MZH.ROM`.
-- **DOS Method**: Copy to the root of a FreeDOS USB drive, boot into DOS, run [`X_X99M.bat`](X_X99M.bat), and press `Y`.
+- **Windows Primary (8 MB BIOS Region Only)**: Place the folder in a short ASCII-only path (e.g. `C:\X99M\`), right-click [`一键刷写BIOS.bat`](一键刷写BIOS.bat) → **Run as Administrator**. Choose `[1]` Sweet-Spot Default (or `[2]` Stock Default for legacy GPUs); the script backs up `backups/<run>-bios.bin`, flashes `X99MZH_8M.bin`, and runs read-back comparison verification—press `Y` when FPT prompts.
+> Full writes are disabled by default. Reserve full ROMs for programmer recovery after checking the board.
+- **DOS Method**: Copy to the root of a FreeDOS USB drive, boot into DOS, run [`X_DOS.bat`](X_DOS.bat), and press `Y`.
 
 ### Step 2: Clear CMOS & Tune Undervolting / Ratios as Needed
 1. After flashing, power off, unplug AC, and clear CMOS, or enter BIOS, press **`F3`** to Load Optimized Defaults, and press **`F4`** to Save & Exit;
@@ -59,7 +63,7 @@ A dynamic all-core turbo unlock BIOS deeply customized from the official JGINYUE
 > **⚡ v5.5 VRM & Power Delivery Safety Warning (Mandatory Read)**: `v5.5` **sweet-spot builds** default to `PL1 Ovrd = Enabled`, `PL1 / PL2 = Auto` (**`1.2x / 1.4x`** factory fused TDP), `PL1 Time Window (Tau) = 56 s`, `Core -30 mV` / `CLR -20 mV` / `SA 0 mV`, and `C0/C1`; **`*_DEF` companion builds stay at stock conservative defaults** (`0 mV`, `1.0x / 1.2x TDP`, `Tau = 1 s`). **On X99 motherboards with weak VRM cooling, no direct airflow, or aging MOSFETs, lower `PL1 Tau` to `1 s` / disable `PL1 Ovrd` (or flash `_DEF`), and NEVER blindly raise wattage or disable SVID for prolonged stress tests!**
 
 ### Step 3: Optional Windows 10/11 Microcode Bypass & Verify ReBAR
-- Check **CPU-Z / HWiNFO** first to see if all-core turbo is already active: **if it is already active, do NOT run this toggle** (enabling the bypass can add ~`11–12 ns` RAM latency). Only if turbo fails to activate, right-click [`WIN10_11_MCUPDATE_TOGGLE.bat`](WIN10_11_MCUPDATE_TOGGLE.bat) → **Run as administrator**, press **`Y`**, and reboot (run again and press **`R`** anytime to restore losslessly; **NEVER delete `System32\mcupdate_GenuineIntel.dll` manually**, or Win10/11 will enter an automatic repair BSOD loop). E5 v4 or Linux / ESXi users can skip this step.
+- Check **CPU-Z / HWiNFO** first to see if all-core turbo is already active: **if it is already active, do NOT run this toggle** (enabling the bypass can add ~`11–12 ns` RAM latency). Only if turbo fails to activate, right-click [`微码开关工具.bat`](微码开关工具.bat) → **Run as administrator**, press **`Y`**, and reboot (run again and press **`R`** anytime to restore losslessly; **NEVER delete `System32\mcupdate_GenuineIntel.dll` manually**, or Win10/11 will enter an automatic repair BSOD loop). E5 v4 or Linux / ESXi users can skip this step.
 - This build uses official native `PciBus` Resizable BAR—**no need to run `ReBarState.exe`**. After rebooting, confirm all-core turbo unlock, independent IA/CLR/SA undervolt, and Resizable BAR are all active in HWiNFO / CPU-Z / GPU-Z.
 
 ---
@@ -75,9 +79,9 @@ A dynamic all-core turbo unlock BIOS deeply customized from the official JGINYUE
   - Also ensure Windows boots in pure UEFI mode on a GPT partition, and that your GPU supports ReBAR with updated drivers.
 
 - **Q: How do I roll back to my pre-flash backup or the official stock base BIOS?**
-  - **Restore pre-flash backup**: Use the `BACKUP_BIOS_PRE_X99M.BIN` auto-generated before flashing and run `fptw64.exe -f BACKUP_BIOS_PRE_X99M.BIN -bios` in an Administrator command prompt.
+Use R in 一键刷写BIOS.bat to restore a verified local BIOS backup.
   - **Restore official stock base image**: Copy [`bak/JGINYUE_X99M.bin`](bak/JGINYUE_X99M.bin) to the current directory and run `fptw64.exe -f JGINYUE_X99M.bin` (or flash this 16 MB stock base image with an SPI programmer).
-  - **Restore Win10/11 stock microcode**: Run [`WIN10_11_MCUPDATE_TOGGLE.bat`](WIN10_11_MCUPDATE_TOGGLE.bat) again and press `R` for one-click restoration.
+  - **Restore Win10/11 stock microcode**: Run [`微码开关工具.bat`](微码开关工具.bat) again and press `R` for one-click restoration.
 
 ---
 
@@ -113,7 +117,7 @@ A dynamic all-core turbo unlock BIOS deeply customized from the official JGINYUE
    - `Above 4G Decoding = Enabled` (`0x0047 = 1`), `Re-Size BAR Support = Enabled` (`0x0048 = 1`), `CSM Support = Disabled` (`0x0074 = 0`)
    - `PCH DMI ASPM = Disabled` (`0x01B5 = 0`), `PCIe Root Port 1~8 L1 Substates = Disabled` (`0x0281–0x0288 = 0`)
    - `ACPI Sleep State (S3) = Disabled` (`0x002A = 0`), `MemTest = Disabled` (`0x11EF = 0`), `Command Timing = Auto` (`0x1245 = 0`)
-8. **Windows 10/11 Microsoft-Signed Microcode Safe Bypass (`WIN10_11_MCUPDATE_TOGGLE.bat`)**
+8. **Windows 10/11 Microsoft-Signed Microcode Safe Bypass (`微码开关工具.bat`)**
    - Uses Microsoft's native WHQL-signed `mcupdate_AuthenticAMD.dll` in-place to replace `mcupdate_GenuineIntel.dll` (with automatic dual backups and `TrustedInstaller` permission restoration), avoiding boot-repair loops caused by direct deletion or renaming.
 
 </details>
@@ -127,10 +131,10 @@ Jingyue-X99M-PLUS-D4-V5.X/
 ├─ X99MZH_DEF_8M.bin                   # Stock-default 8MB BIOS region (keeps stock defaults, legacy GPU compatible)
 ├─ X99MZH.ROM                          # 16MB full image (stock IFD/ME + modded BIOS region)
 ├─ X99MZH_DEF.ROM                      # Stock-default 16MB full image (keeps stock defaults, legacy GPU compatible)
-├─ FLASH_WINDOWS_X99M_BIOS_ONLY.bat    # Windows primary: elevate + backup + flash 8MB BIOS region only + read-back verify
-├─ FLASH_WINDOWS_X99M_FULL.bat         # Windows fallback: elevate + backup + full 16MB flash
-├─ X_X99M.bat / X_X99M_NOBACKUP.bat    # DOS: full 16MB flash scripts
-├─ WIN10_11_MCUPDATE_TOGGLE.bat           # Windows 10/11 Microsoft-signed microcode bypass script
+├─ 一键刷写BIOS.bat     # SnowMod v6.5
+├─ board.json     # Board policy, images and SHA256
+├─ X_DOS.bat / X_DOS_NOBACKUP.bat    # DOS: full 16MB flash scripts
+├─ 微码开关工具.bat           # Windows 10/11 Microsoft-signed microcode bypass script
 ├─ fpt.exe / fptw64.exe / fparts.txt / idrvdll32e.DLL / pmxdll32e.DLL
 ├─ README.md                           # Chinese documentation
 └─ bak/

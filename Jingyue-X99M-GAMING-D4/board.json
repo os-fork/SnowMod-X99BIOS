@@ -1,0 +1,70 @@
+{
+  "id": "Jingyue-X99M-GAMING-D4",
+  "name": "Jingyue-X99M-GAMING-D4",
+  "fid": "X9MPA002",
+  "status": "untested",
+  "sockets": 1,
+  "expectedMemory": "ANY",
+  "expectedProductRegex": "X99M",
+  "sharedFidSiblings": [],
+  "pcbCheckNote": "",
+  "flash": {
+    "programmerOnly": false,
+    "biosOnly": true,
+    "full": false,
+    "windowsFull": false
+  },
+  "variants": [
+    {
+      "name": "MGD4ZH_8M.bin",
+      "size": 8388608,
+      "role": "bios_8m_primary",
+      "sha256": "b07357f2017635b01ccb5d36987e7eca41258078afc6d246e692cfd78fbcf2b1",
+      "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99M-GAMING-D4/MGD4ZH_8M.bin"
+    },
+    {
+      "name": "MGD4ZH_DEF_8M.bin",
+      "size": 8388608,
+      "role": "bios_8m_default",
+      "sha256": "5d0b5ccda03e73a3f52f39a94a6f7bf099a6055b662b5e406d0146d35f15f0cd",
+      "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99M-GAMING-D4/MGD4ZH_DEF_8M.bin"
+    },
+    {
+      "name": "MGD4ZH.ROM",
+      "size": 16777216,
+      "role": "full_rom",
+      "sha256": "f212b34be5d97db3a8ee944ec6b084dfa664b778186dcadca02b1a684578cc0e",
+      "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99M-GAMING-D4/MGD4ZH.ROM",
+      "biosOffset": 8388608,
+      "biosSize": 8388608,
+      "biosName": "MGD4ZH_8M.bin",
+      "prefixSha256": "b5c3cc2c5f029bad3b2dba84f927717cc10ec73dda22ba2dd85b6bcc2e5e46fe"
+    },
+    {
+      "name": "MGD4ZH_DEF.ROM",
+      "size": 16777216,
+      "role": "full_rom_default",
+      "sha256": "b81a1c4fdd64c8fb688a3221f062f8ff3250e37094a7f1186d8dae26ccda9629",
+      "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99M-GAMING-D4/MGD4ZH_DEF.ROM",
+      "biosOffset": 8388608,
+      "biosSize": 8388608,
+      "biosName": "MGD4ZH_DEF_8M.bin",
+      "prefixSha256": "b5c3cc2c5f029bad3b2dba84f927717cc10ec73dda22ba2dd85b6bcc2e5e46fe"
+    }
+  ],
+  "dangerProductRegex": "",
+  "dangerVersionRegex": "",
+  "dangerBiosDate": "",
+  "tools": [
+    {
+      "folder": ".",
+      "pch": [],
+      "hashes": {
+        "fptw64.exe": "b7e942e903f5f6bba84c3e9294edc8cc097c1173ca249a41a4cca1ab9e15a697",
+        "idrvdll32e.DLL": "65a34921ede066338d9717ddfa134b54294bb81509d40061d2f4bc441fc392c5",
+        "pmxdll32e.DLL": "1882c65036142fee6b89042e2b7bf383aaa8e151b65942f5b74c03ab5cc4e5f9",
+        "fparts.txt": "27182b76b42a296d9f927c4c7361f55de43d9401911cc8b6c648a50b7033c99d"
+      }
+    }
+  ]
+}

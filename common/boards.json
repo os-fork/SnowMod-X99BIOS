@@ -5087,7 +5087,7 @@
         "danger_product_regex": "X99-TF|X99-T8",
         "danger_version_regex": "V6\\.?0",
         "danger_bios_date": "",
-        "pcb_check_note": "G3X99916 为 X99-F8 V5.0 / X99-T8 V2.0 / X99-TF V3.0 共用 $FID，请确认主板为 X99-F8 V5.0 (DDR4)！",
+        "pcb_check_note": "目标板为 X99-F8 V5.0（DDR4）。请核对 V5.0 丝印和内存规格。",
         "static_smbios_sample": [
           "American Megatrends Inc.",
           "5.11",
@@ -5935,7 +5935,7 @@
         "danger_product_regex": "X99-TF|X99-F8",
         "danger_version_regex": "V6\\.?0|T8-?V60|HN368001",
         "danger_bios_date": "2026-04-17",
-        "pcb_check_note": "G3X99916 为 X99-T8 V2.0 / X99-F8 V5.0 / X99-TF V3.0 共用 $FID；本板仅限 DDR3 初版 X99-T8 V2.0，严禁刷入 V6.0！",
+        "pcb_check_note": "目标板为 X99-T8 V2.0（DDR3），不适用于 T8 V6.0 / V7.0。请核对完整版本号，不能仅凭 DDR3 判断。",
         "static_smbios_sample": [
           "American Megatrends Inc.",
           "5.11",
@@ -6548,7 +6548,6 @@
         "primary_8m": "TFZH_V30_8M.bin",
         "def_8m": "TFZH_V30_DEF_8M.bin",
         "all_8m": [
-          "BACKUP_INITIAL_BIOS_8M.BIN",
           "TFZH_V30_8M.bin",
           "TFZH_V30_DEF_8M.bin"
         ],
@@ -6665,7 +6664,7 @@
         "danger_product_regex": "X99-F8|X99-T8",
         "danger_version_regex": "V6\\.?0|TF-?V60|HN368001",
         "danger_bios_date": "2026-04-17",
-        "pcb_check_note": "请务必肉眼核对主板 PCB 丝印为 X99-TF V1.0 / V1.1 / V2.0 / V3.0！严禁刷入 X99-TF V6.0，也勿刷入共 $FID(G3X99916) 的 X99-F8 / X99-T8！",
+        "pcb_check_note": "X99-TF V3.0、V1.1 有实测记录。V1.0 / V2.0 请另核对原厂底包批次。此版不适用于 TF V6.0 / V7.0。",
         "static_smbios_sample": [
           "American Megatrends Inc.",
           "5.11",
