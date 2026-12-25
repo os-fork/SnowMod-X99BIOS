@@ -13,7 +13,7 @@ exit /b %errorlevel%
 param([string]$BatPath)
 [Console]::OutputEncoding = [System.Text.Encoding]::UTF8
 [Console]::InputEncoding  = [System.Text.Encoding]::UTF8
-$WorkDir = Split-Path -Parent $BatPath
+$WorkDir = (Resolve-Path -LiteralPath (Split-Path -Parent $BatPath)).Path
 Set-Location -LiteralPath $WorkDir
 try { [Console]::Title = 'SnowMod X99 BIOS 刷写套件 v6.5' } catch {}
 Clear-Host
