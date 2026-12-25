@@ -4,6 +4,13 @@
 
 > **Windows 套件 v6.5**　运行 `一键刷写BIOS.bat`，以 `board.json` 和实际文件名为准，菜单编号随文件变化。`B` 仅备份，`R` 恢复本机备份，`I` 查看信息。请保存 `backups/` 和 `logs/`。`A → B` 单独备份整片，`A → E` 从已登记 ROM 提取并仅写 BIOS 区。
 
+### 选版必看（MBR 系统盘必选 `_DEF`）
+
+| 版本 | 镜像文件 | 默认预设 | 适用场景 |
+| :--- | :--- | :--- | :--- |
+| **原版默认版（`_DEF`）** | `ZXD3V2ZH_DEF_8M.bin` | 保留全部魔改功能；开 CSM、关 4G/ReBAR、`0 mV` | **MBR 系统盘（传统 Legacy 引导）必选！** 老显卡（如 `R9 390` 等不支持 ReBAR 的老卡）/ 矿卡 / 无 UEFI GOP 亮机卡 / 不确定分区表或兼容性 |
+| **甜点默认版** | `ZXD3V2ZH_8M.bin` | 关 CSM、开 4G/ReBAR、鸡血甜点预设 | **仅限**：已确认 **GPT 分区系统盘（UEFI 引导）** + 支持纯 UEFI/GOP 且兼容 Above 4G/ReBAR 的主流显卡 |
+
 > **适用主板**：科脑 KOENAO `ZX-X99D3 V2.0`（`$FID = JX9D3205`，2026-09-17 商家公包，SIO `NCT6796D`，16 MB SPI Flash）
 > **验证状态**：✅ 社区已实测（B 站玩家 [大西瓜没你甜](https://www.bilibili.com/video/BV1mQCqz5ExC) 刷入 8M 甜点版 `JX9D3205` 正常使用；注：个别批次有反馈未见内存时序调节或进 BIOS 乱码，请务必先核对 `$FID = JX9D3205` 并留存备份）
 >

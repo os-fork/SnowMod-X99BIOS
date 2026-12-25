@@ -4,6 +4,13 @@
 
 > **Windows kit v6.5**　Run `一键刷写BIOS.bat`. Match the filename in `board.json` as menu numbers can change. `B` backs up, `R` restores a matching local backup, `I` shows details. Keep `backups/` and `logs/`. Use `A → B` for a full backup or `A → E` to flash only the BIOS region from a registered ROM.
 
+### Variant Selection (MBR OS Drives MUST Use `_DEF`)
+
+| Edition | File | Defaults | Best For |
+| :--- | :--- | :--- | :--- |
+| **Stock Defaults (`_DEF`)** | `XD4ZH_DEF_8M.bin` | All modded features kept; CSM on, 4G/ReBAR off, `0 mV` | **Required for MBR OS drives (Legacy boot)!** Also legacy/non-ReBAR GPUs (e.g. `R9 390`), mining/non-GOP cards, or when unsure |
+| **Sweet-Spot Default** | `XD4ZH_8M.bin` | CSM off, 4G/ReBAR on, tuned turbo preset | **Only if** OS drive is confirmed **GPT (UEFI boot)** + UEFI/GOP GPU compatible with Above 4G/ReBAR |
+
 > **Supported Motherboard**: ANGXUN X99-XD4 V2.0 (Single-Socket LGA2011-3 DDR4, C612 SPS `3.72.0.0`, `$FID = X9XD4001`, `2025-01-04`, 16 MB SPI Flash) ｜ **Verification Status**: ⚠️ Untested on real hardware
 > **Quick Entry**: [📥 Download One-Click Flash Kit](https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-XD4-V2.0/X99-XD4-flash-kit.zip) ｜ [中文说明](README.md)
 

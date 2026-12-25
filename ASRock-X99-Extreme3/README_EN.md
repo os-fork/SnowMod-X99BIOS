@@ -2,6 +2,13 @@
 
 > `兼容性体检.bat` creates a local hardware report without running FPT. Review it and press C to copy. Share only the JSON, never logs or backups.
 
+### Variant Selection (MBR OS Drives MUST Use `_DEF`)
+
+| Edition | File | Defaults | Best For |
+| :--- | :--- | :--- | :--- |
+| **Stock Defaults (`_DEF`)** | `ASRX99E3_DEF.ROM` | All modded features kept; CSM on, 4G/ReBAR off, `0 mV` | **Required for MBR OS drives (Legacy boot)!** Also legacy/non-ReBAR GPUs (e.g. `R9 390`), mining/non-GOP cards, or when unsure |
+| **Sweet-Spot Default** | `ASRX99E3.ROM` | CSM off, 4G/ReBAR on, tuned turbo preset | **Only if** OS drive is confirmed **GPT (UEFI boot)** + UEFI/GOP GPU compatible with Above 4G/ReBAR |
+
 > **Board**: ASRock X99 Extreme3 (Single LGA2011-3, DDR4, `$FID = A1219`, Official BIOS `3.70`, 16 MB SPI Flash, **non-standard 14 MB BIOS layout**) | **Status**: ⚠️ **Untested on real hardware** — **SPI Programmer 16 MB full-chip flash only!**
 > **Links**: [Discussion #72](https://github.com/snow930/SnowMod-X99BIOS/discussions/72) | [中文说明](README.md)
 

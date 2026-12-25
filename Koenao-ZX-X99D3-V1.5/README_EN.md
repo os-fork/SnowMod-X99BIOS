@@ -4,6 +4,13 @@
 
 > **Windows kit v6.5**　Run `一键刷写BIOS.bat`. Match the filename in `board.json` as menu numbers can change. `B` backs up, `R` restores a matching local backup, `I` shows details. Keep `backups/` and `logs/`.
 
+### Variant Selection (MBR OS Drives MUST Use `_DEF`)
+
+| Edition | File | Defaults | Best For |
+| :--- | :--- | :--- | :--- |
+| **Stock Defaults (`_DEF`)** | `ZXD3V15ZH_DEF_8M.bin` | All modded features kept; CSM on, 4G/ReBAR off, `0 mV` | **Required for MBR OS drives (Legacy boot)!** Also legacy/non-ReBAR GPUs (e.g. `R9 390`), mining/non-GOP cards, or when unsure |
+| **Sweet-Spot Default** | `ZXD3V15ZH_8M.bin` | CSM off, 4G/ReBAR on, tuned turbo preset | **Only if** OS drive is confirmed **GPT (UEFI boot)** + UEFI/GOP GPU compatible with Above 4G/ReBAR |
+
 > **Supported Motherboard**: KOENAO `ZX-X99D3 V1.5` (`$FID = KLX99117`, Quad-channel DDR3, **8 MB Pure BIOS Region**)
 > **Verification Status**: ⚠️ Not yet hardware-tested (full firmware structure, checksums, font, `$SPF`/NVAR 4-store defaults, `UEFIExtract`, and `audit-ffs` static audits passed; real-hardware power-on feedback pending)
 > **Quick Entry**: [📦 Download One-Click Flash Kit (Koenao-ZX-X99D3-V1.5-flash-kit.zip)](https://github.com/snow930/SnowMod-X99BIOS/releases/download/Koenao-ZX-X99D3-V1.5/Koenao-ZX-X99D3-V1.5-flash-kit.zip) · [📄 Stock Base Backup](bak/afuwin.rom) ｜ [中文说明](README.md)

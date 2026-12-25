@@ -4,6 +4,13 @@
 
 > **Windows kit v6.5**　Run `一键刷写BIOS.bat`. Match the filename in `board.json` as menu numbers can change. `B` backs up, `R` restores a matching local backup, `I` shows details. Keep `backups/` and `logs/`. Use `A → B` for a full backup or `A → E` to flash only the BIOS region from a registered ROM.
 
+### Variant Selection (MBR OS Drives MUST Use `_DEF`)
+
+| Edition | File | Defaults | Best For |
+| :--- | :--- | :--- | :--- |
+| **Stock Defaults (`_DEF`)** | `YJD3MZH_DEF_8M.bin` | All modded features kept; CSM on, 4G/ReBAR off, `0 mV` | **Required for MBR OS drives (Legacy boot)!** Also legacy/non-ReBAR GPUs (e.g. `R9 390`), mining/non-GOP cards, or when unsure |
+| **Sweet-Spot Default** | `YJD3MZH_8M.bin` | CSM off, 4G/ReBAR on, tuned turbo preset | **Only if** OS drive is confirmed **GPT (UEFI boot)** + UEFI/GOP GPU compatible with Above 4G/ReBAR |
+
 > **Supported Motherboard**: YINGJIE `ZX-X99D3M V2.1` (`$FID = 9D3MR202`, 2026-01-29 factory base, 8-series chipset ME `9.1.37.1002` / `PCHSTRP0 = 0x0020D783` / Quad-channel DDR3, 16 MB SPI Flash)
 > **Verification Status**: ✅ Community-tested (official site check-in: E5-2673 v3 + 4×16GB RAM + RX 9070 XT on Sweet-Spot edition with IA `-60mV` / CLR `-20mV`, booted cleanly with ReBAR enabled)
 > **Quick Entry**: [📦 Download One-Click Flash Kit (Yingjie-ZX-X99D3M-V2.1-flash-kit.zip)](https://github.com/snow930/SnowMod-X99BIOS/releases/download/Yingjie-ZX-X99D3M-V2.1/Yingjie-ZX-X99D3M-V2.1-flash-kit.zip) · [📄 Stock 16MB Official Base](bak/9D3MR202.bin) · [🔗 Requested in Issue #24](https://github.com/snow930/SnowMod-X99BIOS/issues/24) ｜ [中文说明](README.md)

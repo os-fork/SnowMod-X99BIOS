@@ -4,6 +4,13 @@
 
 > **Windows kit v6.5**　Run `一键刷写BIOS.bat`. Match the filename in `board.json` as menu numbers can change. `B` backs up, `R` restores a matching local backup, `I` shows details. Keep `backups/` and `logs/`. Use `A → B` for a full backup or `A → E` to flash only the BIOS region from a registered ROM.
 
+### Variant Selection (MBR OS Drives MUST Use `_DEF`)
+
+| Edition | File | Defaults | Best For |
+| :--- | :--- | :--- | :--- |
+| **Stock Defaults (`_DEF`)** | `D8IZH_DEF_8M.bin` | All modded features kept; CSM on, 4G/ReBAR off, `0 mV` | **Required for MBR OS drives (Legacy boot)!** Also legacy/non-ReBAR GPUs (e.g. `R9 390`), mining/non-GOP cards, or when unsure |
+| **Sweet-Spot Default** | `D8IZH_8M.bin` | CSM off, 4G/ReBAR on, tuned turbo preset | **Only if** OS drive is confirmed **GPT (UEFI boot)** + UEFI/GOP GPU compatible with Above 4G/ReBAR |
+
 > **Supported Motherboard**: JINGSHA X99-D8I+ / X99-D8I (Single-Socket LGA2011-3, `$FID = X99-D007`, `Ver: X99-D8I 007` / `10/17/2020`, 16 MB SPI Flash — both share the exact same stock base with identical IFD/ME/drivers and use this firmware directly; no separate X99-D8I request needed; strictly excludes dual-socket companion drivers)  
 > **Verification Status**: ✅ Community-tested (official site check-in: E5-2698 v3 booted cleanly with ReBAR enabled; builds on `v5.3` POST `79` fix and `v5.5` FV1 NVRAM tail default sync; all FV/FFS checksums, LZMA round-trips, SimSun 16px zero-missing-glyph font, 4-store default sync, byte-for-byte stock IFD/ME parity, and `UEFIExtract` 0-warning checks passed)  
 > **Quick Entry**: [📦 Download Integrated Flash Kit (Release Zip)](https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-D8I-PLUS/X99-D8I-PLUS-flash-kit.zip) · [📄 Official Stock BIOS Backup](bak/Jingsha_X99-D8I-PLUS_orig.rom) ｜ [中文说明](README.md)
@@ -66,6 +73,13 @@ This custom BIOS is deeply built on the stock JINGSHA **X99-D8I+** 16 MB firmwar
 ---
 
 ## ❓ FAQ & Rollback
+
+| Symptom | Likely Cause | Fix |
+| :--- | :--- | :--- |
+| Every reboot enters BIOS | Flashed Sweet-Spot (CSM off) on an **MBR** OS drive | **Disable `Above 4G` & `Re-Size BAR` first** → enable **`CSM`** → set **`Storage = Legacy`** (keep **`Video = UEFI`** to avoid garbled text) → save; or re-flash **`D8IZH_DEF_8M.bin`** |
+| Boots to `640×480` / `Microsoft Basic Display Adapter` / grayscale | Legacy GPU (e.g. `R9 390`) conflicts with `Above 4G` / `ReBAR`, or missing driver | Disable **`Above 4G`** & **`Re-Size BAR`** (or re-flash **`D8IZH_DEF_8M.bin`**) and reinstall GPU driver; press `Win + Ctrl + C` to check grayscale filter |
+| Black screen / no display after flash | Legacy / mining GPU lacks UEFI GOP | Clear CMOS or use a GOP GPU to re-flash **`D8IZH_DEF_8M.bin`** |
+| Garbled Chinese BIOS text | `Above 4G` enabled with `CSM Video = Legacy` | Power off and clear CMOS; never combine both |
 
 - **Q: What if I get a black screen on boot, cannot enter OS, or get no display on an older GPU?**
   - The Sweet-Spot Default build disables `CSM` and enables `Above 4G Decoding` by default; some older GPUs or cards without UEFI GOP firmware cannot display in pure UEFI mode.

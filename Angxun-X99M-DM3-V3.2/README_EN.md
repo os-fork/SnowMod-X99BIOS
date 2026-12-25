@@ -4,6 +4,13 @@
 
 > **Windows kit v6.5**　Run `一键刷写BIOS.bat`. Match the filename in `board.json` as menu numbers can change. `B` backs up, `R` restores a matching local backup, `I` shows details. Keep `backups/` and `logs/`. Use `A → B` for a full backup or `A → E` to flash only the BIOS region from a registered ROM.
 
+### Variant Selection (MBR OS Drives MUST Use `_DEF`)
+
+| Edition | File | Defaults | Best For |
+| :--- | :--- | :--- | :--- |
+| **Stock Defaults (`_DEF`)** | `AXDM3ZH_DEF_8M.bin` | All modded features kept; CSM on, 4G/ReBAR off, `0 mV` | **Required for MBR OS drives (Legacy boot)!** Also legacy/non-ReBAR GPUs (e.g. `R9 390`), mining/non-GOP cards, or when unsure |
+| **Sweet-Spot Default** | `AXDM3ZH_8M.bin` | CSM off, 4G/ReBAR on, tuned turbo preset | **Only if** OS drive is confirmed **GPT (UEFI boot)** + UEFI/GOP GPU compatible with Above 4G/ReBAR |
+
 > **Supported Board**: Angxun ANGXUN X99M-DM3 V3.2 (LGA2011-3 DDR3, 16MB SPI chip, `$FID = X9DM3008`) ｜ **Verification Status**: ⚠️ Not yet hardware-tested  
 > **Quick Entry**: [📦 Download One-Click Flash Kit](https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99M-DM3-V3.2/X99M-DM3-V3.2-flash-kit.zip) ｜ [中文说明](README.md)
 
@@ -25,9 +32,7 @@ Deeply customized from `X9DM3008.bin` inside Angxun's official `X99M-DM3 V3.2` p
 
 > [!CAUTION]
 > 1. **Verify Motherboard Model & Untested Notice**: This firmware is **⚠️ not yet hardware-tested** (all FV/FFS checksums, LZMA stream round-trips, bitmap font checks, 4-store default sync, byte-for-byte factory IFD/ME verification, and `audit-ffs` DXE audit have passed; real-hardware feedback is pending). Always keep a backup on your first flash, and having an SPI programmer ready is recommended.
-> 2. **Choose the Right Variant Before Flashing (the script offers two choices)**:
->    * Choose **`[1]` Sweet-Spot Default Edition** (`AXDM3ZH_8M.bin`): Pick this if your GPU supports pure UEFI/GOP and your OS drive uses GPT partitioning for **native ReBAR enabled out of the box**.
->    * Choose **`[2]` Stock-Defaults Edition** (`AXDM3ZH_DEF_8M.bin`): **Strongly recommended for legacy GPUs, mining cards, non-GOP GPUs, or if you are unsure whether your GPU/OS supports pure UEFI!** All modded features remain included, while factory default settings (CSM enabled) are preserved to **guarantee safe display output without a black screen**; you can adjust settings in BIOS afterward as needed.
+> 2. **Pick the Right Variant**: Follow the **Variant Selection** table above; **MBR OS drives and non-ReBAR legacy GPUs MUST use `AXDM3ZH_DEF_8M.bin`**.
 > 3. **Prefer Flashing Only the 8MB BIOS Region**: Extract to a **short ASCII-only path** (e.g., `C:\AXDM3\`) and preferentially run **`一键刷写BIOS.bat`** to flash only the upper 8MB BIOS region without touching the factory IFD/ME — lowest risk and includes automatic read-back verification.
 > 4. **Prevent Garbled Chinese BIOS Text**: When using the `_DEF` Stock-Defaults edition or with CSM enabled, **never enable `Above 4G Decoding` while `Video = Legacy`** (this causes Legacy VBE initialization to fail and fall back to 80×25 plain text mode, resulting in full-screen garbled characters). For modern UEFI GOP GPUs, flash the Sweet-Spot edition and clear CMOS, or change BIOS settings strictly in this order: **set `CSM → Video` to `UEFI` → save & reboot → disable `CSM` → enable `Above 4G` / `ReBAR`**. Legacy/non-GOP GPUs should keep Above 4G disabled under `_DEF`. If garbled text already occurred, power off and clear CMOS to recover.
 
@@ -71,6 +76,13 @@ Deeply customized from `X9DM3008.bin` inside Angxun's official `X99M-DM3 V3.2` p
 ---
 
 ## ❓ FAQ & Rollback
+
+| Symptom | Likely Cause | Fix |
+| :--- | :--- | :--- |
+| Every reboot enters BIOS | Flashed Sweet-Spot (CSM off) on an **MBR** OS drive | **Disable `Above 4G` & `Re-Size BAR` first** → enable **`CSM`** → set **`Storage = Legacy`** (keep **`Video = UEFI`** to avoid garbled text) → save; or re-flash **`AXDM3ZH_DEF_8M.bin`** |
+| Boots to `640×480` / `Microsoft Basic Display Adapter` / grayscale | Legacy GPU (e.g. `R9 390`) conflicts with `Above 4G` / `ReBAR`, or missing driver | Disable **`Above 4G`** & **`Re-Size BAR`** (or re-flash **`AXDM3ZH_DEF_8M.bin`**) and reinstall GPU driver; press `Win + Ctrl + C` to check grayscale filter |
+| Black screen / no display after flash | Legacy / mining GPU lacks UEFI GOP | Clear CMOS or use a GOP GPU to re-flash **`AXDM3ZH_DEF_8M.bin`** |
+| Garbled Chinese BIOS text | `Above 4G` enabled with `CSM Video = Legacy` | Power off and clear CMOS; never combine both |
 
 **Q: What if the screen stays black after flashing, POST hangs, or an older GPU shows no display?**  
 A: If the machine is black-screen / unable to boot into Windows, **do NOT** retry flashing from Windows — use an **SPI programmer** directly as follows:

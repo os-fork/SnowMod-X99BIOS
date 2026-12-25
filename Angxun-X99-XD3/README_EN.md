@@ -4,6 +4,13 @@
 
 > **Windows kit v6.5**　Run `一键刷写BIOS.bat`. Match the filename in `board.json` as menu numbers can change. `B` backs up, `R` restores a matching local backup, `I` shows details. Keep `backups/` and `logs/`. Use `A → B` for a full backup or `A → E` to flash only the BIOS region from a registered ROM.
 
+### Variant Selection (MBR OS Drives MUST Use `_DEF`)
+
+| Edition | File | Defaults | Best For |
+| :--- | :--- | :--- | :--- |
+| **Stock Defaults (`_DEF`)** | `XD3ZH_DEF_8M.bin` | All modded features kept; CSM on, 4G/ReBAR off, `0 mV` | **Required for MBR OS drives (Legacy boot)!** Also legacy/non-ReBAR GPUs (e.g. `R9 390`), mining/non-GOP cards, or when unsure |
+| **Sweet-Spot Default** | `XD3ZH_8M.bin` | CSM off, 4G/ReBAR on, tuned turbo preset | **Only if** OS drive is confirmed **GPT (UEFI boot)** + UEFI/GOP GPU compatible with Above 4G/ReBAR |
+
 > **Supported Board**: Angxun X99-XD3 V2.11 (16 MB SPI Flash) ｜ **Verification Status**: ✅ Community-tested (Bilibili user [诗歌诗歌剧](https://www.bilibili.com/video/BV1mQCqz5ExC#reply327815908016), 12-22 21:35: "Angxun XD3 succeeded"; followed up at 23:59 about high voltage and AVX2 throttling)  
 >
 > [Discussion #63](https://github.com/snow930/SnowMod-X99BIOS/discussions/63) — jcss01 booted with sweet-spot defaults on an E5-2673 v3, 2×8 GB DDR3-1600 and an RX 580 2048SP. All-core turbo reached 3.1 GHz with ReBAR enabled.
@@ -73,6 +80,13 @@ Deeply customized from the already-localized **X99-XD3** BIOS base [`bak/X9XD300
 ---
 
 ## ❓ FAQ & Rollback
+
+| Symptom | Likely Cause | Fix |
+| :--- | :--- | :--- |
+| Every reboot enters BIOS | Flashed Sweet-Spot (CSM off) on an **MBR** OS drive | **Disable `Above 4G` & `Re-Size BAR` first** → enable **`CSM`** → set **`Storage = Legacy`** (keep **`Video = UEFI`** to avoid garbled text) → save; or re-flash **`XD3ZH_DEF_8M.bin`** |
+| Boots to `640×480` / `Microsoft Basic Display Adapter` / grayscale | Legacy GPU (e.g. `R9 390`) conflicts with `Above 4G` / `ReBAR`, or missing driver | Disable **`Above 4G`** & **`Re-Size BAR`** (or re-flash **`XD3ZH_DEF_8M.bin`**) and reinstall GPU driver; press `Win + Ctrl + C` to check grayscale filter |
+| Black screen / no display after flash | Legacy / mining GPU lacks UEFI GOP | Clear CMOS or use a GOP GPU to re-flash **`XD3ZH_DEF_8M.bin`** |
+| Garbled Chinese BIOS text | `Above 4G` enabled with `CSM Video = Legacy` | Power off and clear CMOS; never combine both |
 
 - **Q: Black screen, cannot boot into Windows, or stuck booting back into BIOS after flashing?**
   - Power off, disconnect power, and clear CMOS once.

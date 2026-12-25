@@ -4,6 +4,13 @@
 
 > **Windows 套件 v6.5**　运行 `一键刷写BIOS.bat`，以 `board.json` 和实际文件名为准，菜单编号随文件变化。`B` 仅备份，`R` 恢复本机备份，`I` 查看信息。请保存 `backups/` 和 `logs/`。`A → B` 单独备份整片，`A → E` 从已登记 ROM 提取并仅写 BIOS 区。
 
+### 选版必看（MBR 系统盘必选 `_DEF`）
+
+| 版本 | 镜像文件 | 默认预设 | 适用场景 |
+| :--- | :--- | :--- | :--- |
+| **原版默认版（`_DEF`）** | `JY8D4ZH_DEF_8M.bin` | 保留全部魔改功能；开 CSM、关 4G/ReBAR、`0 mV` | **MBR 系统盘（传统 Legacy 引导）必选！** 老显卡（如 `R9 390` 等不支持 ReBAR 的老卡）/ 矿卡 / 无 UEFI GOP 亮机卡 / 不确定分区表或兼容性 |
+| **甜点默认版** | `JY8D4ZH_8M.bin` | 关 CSM、开 4G/ReBAR、鸡血甜点预设 | **仅限**：已确认 **GPT 分区系统盘（UEFI 引导）** + 支持纯 UEFI/GOP 且兼容 Above 4G/ReBAR 的主流显卡 |
+
 > **适用主板**：精粤 JGINYUE X99-8D4/2.5G 双路大板 V1.41（双路 LGA2011-3，DDR4 8 槽，正统 Intel C612 服务器南桥 `SPS`，`PCHSTRP0=0x4120D783`，Super I/O `NCT5532D`，`$FID = J9984402`，`2024-09-19`，16 MB SPI Flash） ｜ **验证状态**：⚠️ 暂未实机测试（欢迎刷入实测打卡反馈！）
 > **快速入口**：[📥 下载一键刷写套件](https://github.com/snow930/SnowMod-X99BIOS/releases/download/JY8D4/Jingyue-X99-8D4-2.5G-V1.41-flash-kit.zip) ｜ [English](README_EN.md)
 
@@ -25,9 +32,7 @@
 
 > [!CAUTION]
 > 1. **核对主板版本与内存类型（DDR4 8 槽双路大板，严禁跨刷）**：本固件**仅限精粤 JGINYUE X99-8D4/2.5G 双路大板 V1.41（双路 LGA2011-3，DDR4 8 槽，正统 Intel C612 服务器南桥 `SPS`，`PCHSTRP0=0x4120D783`，`NCT5532D`，`$FID = J9984402`，`2024-09-19`，16 MB SPI Flash）**；**严禁与 DDR3 版 `Jingyue-X99-8D3/2.5G`（`8D3`）或华南 `X99-F8D`/`X99-T8D` 等任何他板跨刷，跨刷必砖！** 本版本容器、PE 校验和、ReBAR 策略偏移、IFR 表单与字库覆盖检查均已通过，但**暂未实机测试**，首次刷写务必保留原厂备份；如刷后卡码/黑屏，请直接使用编程器整片写回 16 MB 完整 `.ROM` 或原机备份（严禁把 `_8M.bin` 夹写进 16 MB 芯片）。
-> 2. **刷写前先选对版本（脚本会让你二选一）**：
->    * 选 **`[1]` 甜点默认版**（`JY8D4ZH_8M.bin`）：显卡支持纯 UEFI/GOP 且系统为 GPT 分区，选这个**开箱即开原生 ReBAR**（默认关闭 `CSM`、同时开启 `Above 4G Decoding` 与 `Re-Size BAR Support`、开启 `OverClocking Feature`、`Overclocking Lock = Disable`、`Storage/Video = UEFI`、封装 `C2`、禁用 `C3`/`C6`/`DMI ASPM`、`Offset Prefix = [-]`；`ACPI Sleep State` 保持原厂 `Suspend Disabled`）。
->    * 选 **`[2]` 原版默认版**（`JY8D4ZH_DEF_8M.bin`）：**老显卡、矿卡、无 GOP 显卡，或不确定自己显卡/系统支不支持纯 UEFI**，强烈选这个！全部魔改功能、菜单解锁与汉化字库都在，默认保持原厂 `CSM` 开启、`Storage/Video = Legacy`、`Above 4G Decoding`/`Re-Size BAR Support` 关闭、`OverClocking Feature = Disabled`、`Overclocking Lock = Enable`、封装 `C0/C1`、`C3`/`C6`/`DMI ASPM` 开启、`Offset Prefix = [+]` 与 `ACPI Sleep State = Suspend Disabled` 等原厂默认值，**保证先安全亮机不黑屏**，进 BIOS 后再按需调整。
+> 2. **选对版本**：请严格按上方「选版必看」对照表选择；**MBR 系统盘与不支持 ReBAR 的老卡必选 `JY8D4ZH_DEF_8M.bin`**。
 > 3. **优先只刷 8MB BIOS 区**：解压到**纯英文短路径**（例如 `C:\JY8D4\`），优先运行 **`一键刷写BIOS.bat`** 仅刷后 8MB，不动原厂 IFD/SPS，风险最低且自带回读校验。
 > 4. **避免中文 BIOS 乱码**：使用 `_DEF` 原版默认版或开启 `CSM` 时，**切勿在 `视频 (Video) = 传统模式 (Legacy)` 状态下直接开启 `大于 4G 地址解码`（`Above 4G Decoding`）或 `Resizable BAR 支持`（`Re-Size BAR Support`）**（会导致传统 VBE 初始化失败、回退 80×25 纯文本模式而满屏乱码）。现代 UEFI 显卡如需开启 4G/ReBAR，请直接刷甜点版并断电清 CMOS，或在 BIOS 内按顺序操作：**先将 `CSM → 视频` 改为 `UEFI` 保存重启 → 再禁用 `CSM` → 最后开启 `Above 4G Decoding` / `Re-Size BAR Support`**；无 GOP 老卡/矿卡保持 `_DEF` 默认关闭 4G 即可。若已出现乱码，断电清 CMOS 即可恢复。
 
@@ -73,6 +78,13 @@
 ---
 
 ## ❓ 常见问题、WOL 排查与回退
+
+| 现象 | 常见原因 | 处理方式 |
+| :--- | :--- | :--- |
+| 刷完一直进 BIOS、进不了系统 | 误刷甜点版（关 CSM），但原盘是 **MBR 分区** | **先关 `大于 4G 地址解码` 与 `Resizable BAR 支持`** → 开 **`CSM 兼容支持`** → **`存储`** 改 `传统模式 (Legacy)`（**`视频`** 保持 `UEFI` 防乱码）→ 保存重启；或直接改刷 **`JY8D4ZH_DEF_8M.bin`** |
+| 进系统变 `640×480` / `Microsoft 基本显示适配器` / 黑白屏 | `R9 390` 等老卡与甜点版 `Above 4G` / `ReBAR` 冲突，或未装驱动 | 进 BIOS 关 **`大于 4G 地址解码`** 与 **`Resizable BAR 支持`**（或改刷 **`JY8D4ZH_DEF_8M.bin`**）并重装显卡驱动；黑白屏顺手按 `Win + Ctrl + C` |
+| 刷完开机黑屏 / 无画面 | 老显卡 / 矿卡无 UEFI GOP 支持 | 清 CMOS 或换亮机卡进系统改刷 **`JY8D4ZH_DEF_8M.bin`** |
+| 进 BIOS 全屏乱码 | `CSM 视频 = 传统 (Legacy)` 下开了 `Above 4G` | 断电清 CMOS 恢复；切勿两者同开 |
 
 **Q：刷完开机黑屏或老显卡无画面显示怎么办？**  
 A：甜点版默认关闭了 CSM（纯 UEFI）。如果您使用的是不支持 UEFI GOP 的老旧显卡/矿卡，请改刷 **`[2]` 原版默认版（`JY8D4ZH_DEF_8M.bin`）**，或临时用带 GOP 的显卡进入 BIOS 开启 `CSM 兼容支持`。

@@ -4,6 +4,13 @@
 
 > **Windows kit v6.5**　Run `一键刷写BIOS.bat`. Match the filename in `board.json` as menu numbers can change. `B` backs up, `R` restores a matching local backup, `I` shows details. Keep `backups/` and `logs/`. Use `A → B` for a full backup or `A → E` to flash only the BIOS region from a registered ROM.
 
+### Variant Selection (MBR OS Drives MUST Use `_DEF`)
+
+| Edition | File | Defaults | Best For |
+| :--- | :--- | :--- | :--- |
+| **Stock Defaults (`_DEF`)** | `EV3ZH_DEF_8M.bin` | All modded features kept; CSM on, 4G/ReBAR off, `0 mV` | **Required for MBR OS drives (Legacy boot)!** Also legacy/non-ReBAR GPUs (e.g. `R9 390`), mining/non-GOP cards, or when unsure |
+| **Sweet-Spot Default** | `EV3ZH_8M.bin` | CSM off, 4G/ReBAR on, tuned turbo preset | **Only if** OS drive is confirmed **GPT (UEFI boot)** + UEFI/GOP GPU compatible with Above 4G/ReBAR |
+
 > **Supported Motherboard**: KOENAO / PlexHD / Atermiter `ZX-99EV3 V1.51` (`$FID: A9EV3403`, 16 MB SPI Flash; verified to share the same hardware base as earlier `V1.31 (KLX99109)`)
 > **Verification Status**: ✅ Community-tested (Bilibili user [梅麗阿泰斯](https://www.bilibili.com/video/BV1mQCqz5ExC) confirmed earlier `ZX-99EV3 V1.31` hardware flashes and runs this `X99-EV3 V1.51` build normally, confirming `V1.31 / V1.51` base compatibility)
 > **Quick Entry**: [📦 Download All-in-One Flash Kit (Release Zip)](https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-EV3-V1.51/X99-EV3-flash-kit.zip) · [📄 Stock Base Image Backup](bak/ZX-99EV3_V1.51.rom) ｜ [中文说明](README.md)
@@ -66,6 +73,13 @@ This modded BIOS is deeply customized from the **`ZX-99EV3 V1.51` (`$FID: A9EV34
 ---
 
 ## ❓ FAQ & Rollback
+
+| Symptom | Likely Cause | Fix |
+| :--- | :--- | :--- |
+| Every reboot enters BIOS | Flashed Sweet-Spot (CSM off) on an **MBR** OS drive | **Disable `Above 4G` & `Re-Size BAR` first** → enable **`CSM`** → set **`Storage = Legacy`** (keep **`Video = UEFI`** to avoid garbled text) → save; or re-flash **`EV3ZH_DEF_8M.bin`** |
+| Boots to `640×480` / `Microsoft Basic Display Adapter` / grayscale | Legacy GPU (e.g. `R9 390`) conflicts with `Above 4G` / `ReBAR`, or missing driver | Disable **`Above 4G`** & **`Re-Size BAR`** (or re-flash **`EV3ZH_DEF_8M.bin`**) and reinstall GPU driver; press `Win + Ctrl + C` to check grayscale filter |
+| Black screen / no display after flash | Legacy / mining GPU lacks UEFI GOP | Clear CMOS or use a GOP GPU to re-flash **`EV3ZH_DEF_8M.bin`** |
+| Garbled Chinese BIOS text | `Above 4G` enabled with `CSM Video = Legacy` | Power off and clear CMOS; never combine both |
 
 - **Q: Black screen on boot, cannot enter OS, or older GPU shows no display?**
   - The Sweet-Spot edition disables `CSM` and enables `Above 4G Decoding` by default; some older GPUs or non-UEFI-GOP display cards cannot initialize display output in pure UEFI mode.

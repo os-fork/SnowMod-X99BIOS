@@ -4,6 +4,13 @@
 
 > **Windows kit v6.5**　Run `一键刷写BIOS.bat`. Match the filename in `board.json` as menu numbers can change. `B` backs up, `R` restores a matching local backup, `I` shows details. Keep `backups/` and `logs/`. Use `A → B` for a full backup or `A → E` to flash only the BIOS region from a registered ROM.
 
+### Variant Selection (MBR OS Drives MUST Use `_DEF`)
+
+| Edition | File | Defaults | Best For |
+| :--- | :--- | :--- | :--- |
+| **Stock Defaults (`_DEF`)** | `K9D4ZH_DEF_8M.bin` | All modded features kept; CSM on, 4G/ReBAR off, `0 mV` | **Required for MBR OS drives (Legacy boot)!** Also legacy/non-ReBAR GPUs (e.g. `R9 390`), mining/non-GOP cards, or when unsure |
+| **Sweet-Spot Default** | `K9D4ZH_8M.bin` | CSM off, 4G/ReBAR on, tuned turbo preset | **Only if** OS drive is confirmed **GPT (UEFI boot)** + UEFI/GOP GPU compatible with Above 4G/ReBAR |
+
 > **Supported Motherboard**: MACHINIST X99-K9 (D4) V5.2 (LGA2011-3 DDR4, C612 PCH / SPS 3.1.3.72, 16MB SPI Flash, `$FID = X9XK9008`) | **Verification Status**: ⚠️ BIOS setup reached, features unverified ([Discussion #67](https://github.com/snow930/SnowMod-X99BIOS/discussions/67) confirmed POST into BIOS only; full validation pending)<br>
 > **Compatibility Note**: Per [Discussion #62](https://github.com/snow930/SnowMod-X99BIOS/discussions/62), this kit uses support-provided `X9XK9008` (V5.2, `2025-05-05`). If your `X99-K9 D4` ships with official `X9XK9007` (V5.1, `2023-12-25`) or encounters issues on `X9XK9008`, use [`Juxieshi-X99-K9-D3`](../Juxieshi-X99-K9-D3/README_EN.md) instead (309/310 FFS modules byte-identical; only `DAF4BF89` SMBIOS model string differs, identical first 8MB IFD/SPS).  
 > **Quick Entry**: [📦 Download One-Click Flash Kit](https://github.com/snow930/SnowMod-X99BIOS/releases/download/Juxieshi-X99-K9/Juxieshi-X99-K9-flash-kit.zip) ｜ [中文说明](README.md)
@@ -72,6 +79,13 @@ Deeply customized based on the MACHINIST `X99-K9 D4` stock image `X99K9D450.bin`
 ---
 
 ## ❓ FAQ & Rollback
+
+| Symptom | Likely Cause | Fix |
+| :--- | :--- | :--- |
+| Every reboot enters BIOS | Flashed Sweet-Spot (CSM off) on an **MBR** OS drive | **Disable `Above 4G` & `Re-Size BAR` first** → enable **`CSM`** → set **`Storage = Legacy`** (keep **`Video = UEFI`** to avoid garbled text) → save; or re-flash **`K9D4ZH_DEF_8M.bin`** |
+| Boots to `640×480` / `Microsoft Basic Display Adapter` / grayscale | Legacy GPU (e.g. `R9 390`) conflicts with `Above 4G` / `ReBAR`, or missing driver | Disable **`Above 4G`** & **`Re-Size BAR`** (or re-flash **`K9D4ZH_DEF_8M.bin`**) and reinstall GPU driver; press `Win + Ctrl + C` to check grayscale filter |
+| Black screen / no display after flash | Legacy / mining GPU lacks UEFI GOP | Clear CMOS or use a GOP GPU to re-flash **`K9D4ZH_DEF_8M.bin`** |
+| Garbled Chinese BIOS text | `Above 4G` enabled with `CSM Video = Legacy` | Power off and clear CMOS; never combine both |
 
 **Q: Black screen on boot or no display on an older GPU after flashing?**  
 A: The Sweet-Spot edition disables CSM by default (pure UEFI). If you are using an older GPU or mining card without UEFI GOP, flash **`[2]` Stock-Defaults Edition (`K9D4ZH_DEF_8M.bin`)** instead, or temporarily boot with a GOP-capable GPU to enable `CSM 兼容支持` (`CSM Support`) in BIOS.

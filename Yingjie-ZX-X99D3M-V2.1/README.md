@@ -4,6 +4,13 @@
 
 > **Windows 套件 v6.5**　运行 `一键刷写BIOS.bat`，以 `board.json` 和实际文件名为准，菜单编号随文件变化。`B` 仅备份，`R` 恢复本机备份，`I` 查看信息。请保存 `backups/` 和 `logs/`。`A → B` 单独备份整片，`A → E` 从已登记 ROM 提取并仅写 BIOS 区。
 
+### 选版必看（MBR 系统盘必选 `_DEF`）
+
+| 版本 | 镜像文件 | 默认预设 | 适用场景 |
+| :--- | :--- | :--- | :--- |
+| **原版默认版（`_DEF`）** | `YJD3MZH_DEF_8M.bin` | 保留全部魔改功能；开 CSM、关 4G/ReBAR、`0 mV` | **MBR 系统盘（传统 Legacy 引导）必选！** 老显卡（如 `R9 390` 等不支持 ReBAR 的老卡）/ 矿卡 / 无 UEFI GOP 亮机卡 / 不确定分区表或兼容性 |
+| **甜点默认版** | `YJD3MZH_8M.bin` | 关 CSM、开 4G/ReBAR、鸡血甜点预设 | **仅限**：已确认 **GPT 分区系统盘（UEFI 引导）** + 支持纯 UEFI/GOP 且兼容 Above 4G/ReBAR 的主流显卡 |
+
 > **适用主板**：鹰捷 YINGJIE `ZX-X99D3M V2.1`（`$FID = 9D3MR202`，2026-01-29 原厂底包，8 系拆机桥 ME `9.1.37.1002` / `PCHSTRP0 = 0x0020D783` / DDR3 四通道，16 MB SPI Flash）
 > **验证状态**：✅ 社区已实测（官网玩家实测 E5-2673 v3 + 4×16GB 内存 + RX 9070 XT 甜点默认版，IA `-60mV` / CLR `-20mV`，正常点亮并开启 ReBAR）
 > **快速入口**：[📦 下载一键刷写套件 (Yingjie-ZX-X99D3M-V2.1-flash-kit.zip)](https://github.com/snow930/SnowMod-X99BIOS/releases/download/Yingjie-ZX-X99D3M-V2.1/Yingjie-ZX-X99D3M-V2.1-flash-kit.zip) · [📄 原厂 16MB 公包底包](bak/9D3MR202.bin) · [🔗 需求来源 Issue #24](https://github.com/snow930/SnowMod-X99BIOS/issues/24)

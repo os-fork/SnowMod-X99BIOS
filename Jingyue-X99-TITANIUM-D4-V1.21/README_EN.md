@@ -4,6 +4,13 @@
 
 > **Windows kit v6.5**　Run `一键刷写BIOS.bat`. Match the filename in `board.json` as menu numbers can change. `B` backs up, `R` restores a matching local backup, `I` shows details. Keep `backups/` and `logs/`. Use `A → B` for a full backup or `A → E` to flash only the BIOS region from a registered ROM.
 
+### Variant Selection (MBR OS Drives MUST Use `_DEF`)
+
+| Edition | File | Defaults | Best For |
+| :--- | :--- | :--- | :--- |
+| **Stock Defaults (`_DEF`)** | `TID4ZH_DEF_8M.bin` | All modded features kept; CSM on, 4G/ReBAR off, `0 mV` | **Required for MBR OS drives (Legacy boot)!** Also legacy/non-ReBAR GPUs (e.g. `R9 390`), mining/non-GOP cards, or when unsure |
+| **Sweet-Spot Default** | `TID4ZH_8M.bin` | CSM off, 4G/ReBAR on, tuned turbo preset | **Only if** OS drive is confirmed **GPT (UEFI boot)** + UEFI/GOP GPU compatible with Above 4G/ReBAR |
+
 > **Supported Motherboard**: JGINYUE X99 TITANIUM D4 ATX V1.21 / V1.01 (Single-Socket LGA2011-3 DDR4, 8-series desktop ME, `$FID = X99H8816`, `2023-12-06` stock base, 16 MB SPI Flash) ｜ **Verification Status**: ✅ Community-tested (GitHub user [Zhyupe2468](https://github.com/snow930/SnowMod-X99BIOS/discussions/61) check-in: V1.01 cross-flashed cleanly with identical `$FID` & ME checksum; `E5 2690 v3` + DDR4 12G (8+4) + GT 720/P106-100, Sweet-Spot Default booted, dynamic all-core 3.5 GHz, IA `-60 mV` / CLR `-50 mV` / SA `-30 mV` stable; `Above 4G` enabled, keep CR 2T for mixed RAM; QQ group member **亚** check-in (2026-12-24): `E5-2696 v4` + 32 GB DDR4 (4×8 GB / 2400 MHz) + `AMD Radeon RX 580 2048SP` (GPT), `SnowMod-TID4-v5.1` flashed successfully and boots cleanly)
 > **Quick Entry**: [📥 Download One-Click Flash Kit](https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-TITANIUM-D4-V1.21/X99-TITANIUM-D4-V1.21-flash-kit.zip) ｜ [中文说明](README.md)
 

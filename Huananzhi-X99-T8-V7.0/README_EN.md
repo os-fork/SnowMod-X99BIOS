@@ -4,6 +4,13 @@
 
 > **Windows kit v6.5**　Run `一键刷写BIOS.bat`. Match the filename in `board.json` as menu numbers can change. `B` backs up, `R` restores a matching local backup, `I` shows details. Keep `backups/` and `logs/`. Use `A → B` for a full backup or `A → E` to flash only the BIOS region from a registered ROM.
 
+### Variant Selection (MBR OS Drives MUST Use `_DEF`)
+
+| Edition | File | Defaults | Best For |
+| :--- | :--- | :--- | :--- |
+| **Stock Defaults (`_DEF`)** | `T8V70EN_DEF_8M.bin` | All modded features kept; CSM on, 4G/ReBAR off, `0 mV` | **Required for MBR OS drives (Legacy boot)!** Also legacy/non-ReBAR GPUs (e.g. `R9 390`), mining/non-GOP cards, or when unsure |
+| **Sweet-Spot Default** | `T8V70EN_8M.bin` | CSM off, 4G/ReBAR on, tuned turbo preset | **Only if** OS drive is confirmed **GPT (UEFI boot)** + UEFI/GOP GPU compatible with Above 4G/ReBAR |
+
 > **Supported Motherboard**: HUANANZHI X99-T8 V7.0 Single-Socket (LGA2011-3 DDR3, non-C612 8-series chipset `ME 9.1.40.1000` family / `PCHSTRP0=0x0020D483`, Super I/O `NCT6796D`, `$FID = HN368206`, `2026-09-11`, 16 MB SPI Flash) ｜ **Verification Status**: ⚠️ Not yet hardware-tested (community check-ins welcome!)
 > **Quick Entry**: [📥 Download One-Click Flash Kit](https://github.com/snow930/SnowMod-X99BIOS/releases/download/T8V70/Huananzhi-X99-T8-V7.0-flash-kit.zip) ｜ [中文说明](README.md)
 > **4 Variants Included — pick `[1/2/3/4]` in the Windows / DOS flash scripts**: `[1]` Bilingual Sweet-Spot `T8V70ZH_8M.bin` / `T8V70ZH.ROM` ｜ `[2]` Bilingual Stock-Defaults `T8V70ZH_DEF_8M.bin` / `T8V70ZH_DEF.ROM` ｜ `[3]` Pure-English Sweet-Spot `T8V70EN_8M.bin` / `T8V70EN.ROM` ｜ `[4]` Pure-English Stock-Defaults `T8V70EN_DEF_8M.bin` / `T8V70EN_DEF.ROM`
@@ -85,6 +92,13 @@ Deeply customized based on the stock base image [`bak/T8V70stock.rom`](bak/T8V70
 ---
 
 ## ❓ FAQ & Rollback
+
+| Symptom | Likely Cause | Fix |
+| :--- | :--- | :--- |
+| Every reboot enters BIOS | Flashed Sweet-Spot (CSM off) on an **MBR** OS drive | **Disable `Above 4G` & `Re-Size BAR` first** → enable **`CSM`** → set **`Storage = Legacy`** (keep **`Video = UEFI`** to avoid garbled text) → save; or re-flash **`T8V70EN_DEF_8M.bin`** |
+| Boots to `640×480` / `Microsoft Basic Display Adapter` / grayscale | Legacy GPU (e.g. `R9 390`) conflicts with `Above 4G` / `ReBAR`, or missing driver | Disable **`Above 4G`** & **`Re-Size BAR`** (or re-flash **`T8V70EN_DEF_8M.bin`**) and reinstall GPU driver; press `Win + Ctrl + C` to check grayscale filter |
+| Black screen / no display after flash | Legacy / mining GPU lacks UEFI GOP | Clear CMOS or use a GOP GPU to re-flash **`T8V70EN_DEF_8M.bin`** |
+| Garbled Chinese BIOS text | `Above 4G` enabled with `CSM Video = Legacy` | Power off and clear CMOS; never combine both |
 
 **Q: What if I get a black screen on boot or no display on an older GPU after flashing?**  
 A: The Sweet-Spot builds disable CSM by default (pure UEFI). If you are using a legacy or mining GPU without UEFI GOP support, flash **`[2]` Bilingual Stock-Defaults (`T8V70ZH_DEF_8M.bin`)** or **`[4]` Pure-English Stock-Defaults (`T8V70EN_DEF_8M.bin`)** instead, or temporarily use a GOP-capable GPU to enter BIOS and enable `CSM 兼容支持` (`CSM Support`).

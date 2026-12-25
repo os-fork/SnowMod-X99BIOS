@@ -4,6 +4,13 @@
 
 > **Windows kit v6.5**　Run `一键刷写BIOS.bat`. Match the filename in `board.json` as menu numbers can change. `B` backs up, `R` restores a matching local backup, `I` shows details. Keep `backups/` and `logs/`.
 
+### Variant Selection (MBR OS Drives MUST Use `_DEF`)
+
+| Edition | File | Defaults | Best For |
+| :--- | :--- | :--- | :--- |
+| **Stock Defaults (`_DEF`)** | `KBD3ZH_DEF_8M.bin` | All modded features kept; CSM on, 4G/ReBAR off, `0 mV` | **Required for MBR OS drives (Legacy boot)!** Also legacy/non-ReBAR GPUs (e.g. `R9 390`), mining/non-GOP cards, or when unsure |
+| **Sweet-Spot Default** | `KBD3ZH_8M.bin` | CSM off, 4G/ReBAR on, tuned turbo preset | **Only if** OS drive is confirmed **GPT (UEFI boot)** + UEFI/GOP GPU compatible with Above 4G/ReBAR |
+
 > **Supported Motherboard**: KINGBOX X99Ultra-D3 (including `KINGBOX X99Ultra-V2.0-D3`, `$FID = X9UD3001`, SMBIOS `KINGBOX / X99Ultra-D3`, 8 MB BIOS-only Region)
 > **Verification Status**: ✅ Community-tested (confirmed on real hardware by community users)
 >
@@ -67,6 +74,13 @@ Deeply customized from the KINGBOX X99Ultra-D3 stock 8 MB BIOS-only Region image
 3. **Reboot**, then open HWiNFO / CPU-Z / GPU-Z to verify all-core turbo, 3-rail undervolting, and ReBAR status.
 
 ## ❓ FAQ & Rollback
+
+| Symptom | Likely Cause | Fix |
+| :--- | :--- | :--- |
+| Every reboot enters BIOS | Flashed Sweet-Spot (CSM off) on an **MBR** OS drive | **Disable `Above 4G` & `Re-Size BAR` first** → enable **`CSM`** → set **`Storage = Legacy`** (keep **`Video = UEFI`** to avoid garbled text) → save; or re-flash **`KBD3ZH_DEF_8M.bin`** |
+| Boots to `640×480` / `Microsoft Basic Display Adapter` / grayscale | Legacy GPU (e.g. `R9 390`) conflicts with `Above 4G` / `ReBAR`, or missing driver | Disable **`Above 4G`** & **`Re-Size BAR`** (or re-flash **`KBD3ZH_DEF_8M.bin`**) and reinstall GPU driver; press `Win + Ctrl + C` to check grayscale filter |
+| Black screen / no display after flash | Legacy / mining GPU lacks UEFI GOP | Clear CMOS or use a GOP GPU to re-flash **`KBD3ZH_DEF_8M.bin`** |
+| Garbled Chinese BIOS text | `Above 4G` enabled with `CSM Video = Legacy` | Power off and clear CMOS; never combine both |
 
 **Q: Black screen on boot (fans spin, no monitor signal) after flashing?**
 - Legacy or non-GOP GPUs cannot display when CSM is disabled. First try powering off and clearing CMOS by removing the battery; if still black, temporarily swap in a display-capable GOP GPU or use a programmer to flash **`[2]` Stock-Defaults Edition (`KBD3ZH_DEF_8M.bin`)** (CSM enabled by default), or enter BIOS and manually set `CSM` back to `Enabled`.

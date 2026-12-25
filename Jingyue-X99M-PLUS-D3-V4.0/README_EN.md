@@ -4,6 +4,13 @@
 
 > **Windows kit v6.5**　Run `一键刷写BIOS.bat`. Match the filename in `board.json` as menu numbers can change. `B` backs up, `R` restores a matching local backup, `I` shows details. Keep `backups/` and `logs/`. Use `A → B` for a full backup or `A → E` to flash only the BIOS region from a registered ROM.
 
+### Variant Selection (MBR OS Drives MUST Use `_DEF`)
+
+| Edition | File | Defaults | Best For |
+| :--- | :--- | :--- | :--- |
+| **Stock Defaults (`_DEF`)** | `X99MD3ZH_V40_DEF_8M.bin` | All modded features kept; CSM on, 4G/ReBAR off, `0 mV` | **Required for MBR OS drives (Legacy boot)!** Also legacy/non-ReBAR GPUs (e.g. `R9 390`), mining/non-GOP cards, or when unsure |
+| **Sweet-Spot Default** | `X99MD3ZH_V40_8M.bin` | CSM off, 4G/ReBAR on, tuned turbo preset | **Only if** OS drive is confirmed **GPT (UEFI boot)** + UEFI/GOP GPU compatible with Above 4G/ReBAR |
+
 > **Supported Motherboard**: JGINYUE X99M-PLUS D3 V3.1 / V4.0 (`$FID = X9MP2004`, 2022-02-23, Single-Socket LGA2011-3 DDR3, 16 MB SPI Flash)
 >
 > **Verification Status**: `✅ Community-tested` (Bilibili user [Destroy毁海](https://www.bilibili.com/video/BV1mQCqz5ExC) confirmed V3.1/V4.0 `X9MP2004` 6-phase quad-channel DDR3 memory OC working, and [本心依旧在](https://www.bilibili.com/video/BV1mQCqz5ExC) confirmed V3.1 flashing and FPU running; all FV/FFS checksums, LZMA round-trips, zero-missing-glyph SimSun 16px bitmap font, `$SPF` offset relocation, 4-store defaults sync, native `PciBus` relocation, byte-for-byte stock IFD/ME verification, and `capstone` disassembly audits passed)
@@ -69,6 +76,13 @@ A dynamic all-core turbo unlock BIOS deeply customized under the **SnowMod v5** 
 ---
 
 ## ❓ FAQ & Rollback
+
+| Symptom | Likely Cause | Fix |
+| :--- | :--- | :--- |
+| Every reboot enters BIOS | Flashed Sweet-Spot (CSM off) on an **MBR** OS drive | **Disable `Above 4G` & `Re-Size BAR` first** → enable **`CSM`** → set **`Storage = Legacy`** (keep **`Video = UEFI`** to avoid garbled text) → save; or re-flash **`X99MD3ZH_V40_DEF_8M.bin`** |
+| Boots to `640×480` / `Microsoft Basic Display Adapter` / grayscale | Legacy GPU (e.g. `R9 390`) conflicts with `Above 4G` / `ReBAR`, or missing driver | Disable **`Above 4G`** & **`Re-Size BAR`** (or re-flash **`X99MD3ZH_V40_DEF_8M.bin`**) and reinstall GPU driver; press `Win + Ctrl + C` to check grayscale filter |
+| Black screen / no display after flash | Legacy / mining GPU lacks UEFI GOP | Clear CMOS or use a GOP GPU to re-flash **`X99MD3ZH_V40_DEF_8M.bin`** |
+| Garbled Chinese BIOS text | `Above 4G` enabled with `CSM Video = Legacy` | Power off and clear CMOS; never combine both |
 
 - **Q: Why is there no separate `ReBAR / Re-Size BAR` option under "大于 4G 地址解码" (`Above 4G Decoding`) in the BIOS menu?**
   - **ReBAR is NOT missing—it is single-toggle linked to `大于 4G 地址解码` (`Above 4G Decoding`)**: The stock JGINYUE X99M-PLUS D3 base image (`X9D33104.bin`, `X9MP2004`) has no standalone `Re-Size BAR Support` control in its menu or `$SPF` table, so under `高级 → PCI 子系统设置` (`Advanced → PCI Subsystem Settings`), **`大于 4G 地址解码` is immediately followed by `SR-IOV 虚拟化支持` (`SR-IOV Support`)—this is normal**.

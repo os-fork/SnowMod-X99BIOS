@@ -4,6 +4,13 @@
 
 > **Windows kit v6.5**　Run `一键刷写BIOS.bat`. Match the filename in `board.json` as menu numbers can change. `B` backs up, `R` restores a matching local backup, `I` shows details. Keep `backups/` and `logs/`. Use `A → B` for a full backup or `A → E` to flash only the BIOS region from a registered ROM.
 
+### Variant Selection (MBR OS Drives MUST Use `_DEF`)
+
+| Edition | File | Defaults | Best For |
+| :--- | :--- | :--- | :--- |
+| **Stock Defaults (`_DEF`)** | `A3V12ZH_DEF_8M.bin` | All modded features kept; CSM on, 4G/ReBAR off, `0 mV` | **Required for MBR OS drives (Legacy boot)!** Also legacy/non-ReBAR GPUs (e.g. `R9 390`), mining/non-GOP cards, or when unsure |
+| **Sweet-Spot Default** | `A3V12ZH_8M.bin` | CSM off, 4G/ReBAR on, tuned turbo preset | **Only if** OS drive is confirmed **GPT (UEFI boot)** + UEFI/GOP GPU compatible with Above 4G/ReBAR |
+
 > **Supported Board**: Angxun ANGXUN `X99-A3 V1.2` (`$FID = X99A3004`, 2024-03-14, SMBIOS `INTEL / X99-A3 / V1.2`, SIO `NCT5532D`, 16 MB SPI Flash)  
 > **Verification Status**: ⚠️ Not yet hardware-tested (completed full firmware structure, checksum, bitmap font, `$SPF`/NVAR 4-store defaults, and instruction-level static audits; pending real-hardware power-on feedback)  
 > **Quick Entry**: [📦 Download One-Click Flash Kit (Angxun-X99-A3-V1.2-flash-kit.zip)](https://github.com/snow930/SnowMod-X99BIOS/releases/download/Angxun-X99-A3-V1.2/Angxun-X99-A3-V1.2-flash-kit.zip) · [📄 Stock 16MB Base Backup](bak/X99A3004.bin) ｜ [中文说明](README.md)

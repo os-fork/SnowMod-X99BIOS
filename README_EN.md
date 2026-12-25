@@ -70,8 +70,8 @@
 
 | Option | Default Preset | Best For |
 | :--- | :--- | :--- |
-| **Sweet-Spot Default** (Recommended) | Turbo on, mild undervolt (`-30/-20 mV`), `56s` power limits, CSM off, native ReBAR, `C0/C1` | Modern UEFI GPUs + GPT Windows drives |
-| **Stock Defaults (`_DEF`)** | All modded features kept, stock defaults restored (CSM on, 4G/ReBAR off, `0 mV`) | Legacy GPUs, mining cards, non-GOP cards, or when unsure |
+| **Sweet-Spot Default** | Turbo on, mild undervolt (`-30/-20 mV`), `56s` power limits, CSM off, native ReBAR, `C0/C1` | **Only if** your OS drive is confirmed **GPT (UEFI boot)** + GPU supports pure UEFI/GOP & Above 4G/ReBAR |
+| **Stock Defaults (`_DEF`)** | All modded features kept, stock defaults restored (CSM on, 4G/ReBAR off, `0 mV`) | **Required for MBR OS drives (Legacy boot)!** Also required for legacy GPUs (e.g. R9 390 / non-ReBAR cards), mining/non-GOP cards, or when unsure |
 
 #### 2. Post-Flash BIOS Setup (1 Step for Plug-and-Play, 3 Steps for Tuning)
 
@@ -105,7 +105,8 @@
 
 | Symptom | Likely Cause | Fix |
 | :--- | :--- | :--- |
-| Loops into BIOS, won't boot Windows | OS drive is MBR | Re-enable **CSM** in BIOS |
+| Loops into BIOS, won't boot Windows | Flashed Sweet-Spot (CSM off) on an **MBR** OS drive | **Disable `Above 4G Decoding` & `Re-Size BAR` first** → enable **`CSM Support`** → set **`Storage = Legacy`** (keep **`Video = UEFI`** to avoid garbled text) → `F10`; or re-flash **`_DEF`** |
+| Boots at `640×480` / `Microsoft Basic Display Adapter` / grayscale | Legacy GPU (e.g. `R9 390`) conflicts with Sweet-Spot `Above 4G` / `ReBAR`, or missing driver | Disable **`Above 4G Decoding`** & **`Re-Size BAR`** in BIOS (or re-flash **`_DEF`**) and reinstall GPU driver; press `Win + Ctrl + C` to check grayscale filter |
 | Black screen with power on | Legacy / mining GPU lacks UEFI GOP | Clear CMOS or swap in a GOP GPU and re-flash **Stock Defaults (`_DEF`)** |
 | Garbled BIOS screen | Above 4G enabled with CSM Video = Legacy | Power off and clear CMOS; never combine both |
 | E5 v4 single/dual-core turbo stuck at all-core clock | Sweet-Spot disables CPU C6 Report by default | Enter BIOS **Adv. Power Mgmt → CPU C State Control** and set **`CPU C6 Report`** to **`Enabled`** (keep Package C State at `C0/C1`) |
@@ -164,8 +165,8 @@ All 91 boards in this repository are now unified on **SnowMod v5.5**. Numbers in
 | Category | Description |
 | :--- | :--- |
 | **Dual firmware files** | `*.ROM` (full 16MB image for SPI programmers) and `*_8M.bin` (8MB BIOS region only, **recommended for Windows flashing** without touching ME/MAC; 4 pure-8MB boards ship 8MB only) |
-| **Sweet-Spot Default** | Standard filename (e.g. `TFZH_V30_8M.bin`); turbo on, mild undervolt (`-30/-20 mV`), `56s` power limits, CSM off, native ReBAR, and `C0/C1` for modern UEFI GPUs + GPT drives |
-| **Stock Defaults (`_DEF`)** | `_DEF` suffix (e.g. `TFZH_V30_DEF_8M.bin`); **keeps 100% of modded features** while restoring factory defaults (CSM on, 4G/ReBAR off, `0 mV`) for legacy GPUs, mining cards, and non-GOP cards |
+| **Sweet-Spot Default** | Standard filename (e.g. `TFZH_V30_8M.bin`); turbo on, mild undervolt (`-30/-20 mV`), `56s` power limits, CSM off, native ReBAR, and `C0/C1` — **only for confirmed GPT drives + UEFI/GOP GPUs compatible with Above 4G/ReBAR** |
+| **Stock Defaults (`_DEF`)** | `_DEF` suffix (e.g. `TFZH_V30_DEF_8M.bin`); **keeps 100% of modded features** while restoring factory defaults (CSM on, 4G/ReBAR off, `0 mV`) — **required for MBR OS drives**, legacy/non-ReBAR GPUs (e.g. R9 390), mining/non-GOP cards, or when unsure |
 | **Flash kits & tools** | Each board ships a `*-flash-kit.zip` archive. Prefer `一键刷写BIOS.bat` or GUI **[SnowMod Helper (Beta)](https://github.com/snow930/SnowMod-X99-Safe-Flasher/releases)**; also bundles `微码开关工具.bat` and `运行态诊断.bat` |
 | **ReBAR modes** | **Native (no tool)** activates automatically and survives CMOS resets; a few legacy bases marked **ReBarDxe + tool** require re-running `ReBarState.exe` after clearing CMOS |
 | **Stock backup (`bak/`)** | Each board folder's `bak/` directory holds the stock/base image for verification or SPI programmer rollback |
@@ -1625,8 +1626,8 @@ All 91 boards in this repository are now unified on **SnowMod v5.5**. Numbers in
 
 1. **Verify hardware & revision**: Click your motherboard model in the table above to confirm **PCB silk-screen revision, memory type (DDR3/DDR4), single/dual-socket layout, and `$FID`**. Never cross-flash blindly by listing name.
 2. **Pick the right variant**:
-   - **Sweet-Spot Primary Build** (default for most users): Ships with pure UEFI (CSM disabled), native ReBAR, and **v5.5 sweet-spot defaults** (`C0/C1`, `PL1/PL2 Auto 1.2x/1.4x TDP`, `Tau = 56s`, `Core -30 mV` / `CLR -20 mV` / `SA 0 mV`) — ideal for modern UEFI-GOP GPUs with GPT UEFI OS installs.
-   - **Stock-Defaults Companion Build (`*_DEF`)**: Retains 100% of modded features (dynamic turbo, 3-domain undervolt, native ReBAR engine) while keeping factory BIOS defaults (CSM enabled, Above 4G/ReBAR disabled) for **non-GOP legacy/mining GPUs or Legacy MBR OS drives**.
+   - **Sweet-Spot Primary Build**: Ships with pure UEFI (CSM disabled), native ReBAR, and **v5.5 sweet-spot defaults** (`C0/C1`, `PL1/PL2 Auto 1.2x/1.4x TDP`, `Tau = 56s`, `Core -30 mV` / `CLR -20 mV` / `SA 0 mV`) — **only if** your OS drive is confirmed **GPT (UEFI boot)** and your GPU supports UEFI GOP plus Above 4G/ReBAR.
+   - **Stock-Defaults Companion Build (`*_DEF`)**: Retains 100% of modded features (dynamic turbo, 3-domain undervolt, native ReBAR engine) while keeping factory BIOS defaults (CSM enabled, Above 4G/ReBAR disabled, `0 mV`) — **required for Legacy MBR OS drives**, legacy/non-ReBAR GPUs (e.g. R9 390), mining/non-GOP cards, or whenever you are unsure of your partition style or GPU compatibility.
 3. **Choose a flashing method (either option)**:
    - **Option A | [SnowMod Helper (GUI Safe Flasher, Beta)](https://github.com/snow930/SnowMod-X99-Safe-Flasher)**: Standalone Windows desktop app ([download from Releases](https://github.com/snow930/SnowMod-X99-Safe-Flasher/releases)) with a guarded pipeline (read-only inspection → auto board matching & SHA-256 verification → dual-read backup → 7 safety gates → read-back verification), plus menu presets and boot logo customization (currently in `Beta`; report app bugs in its own repo).
    - **Option B | Offline kit** Extract the matching kit and run `一键刷写BIOS.bat` for registered BIOS regions. Programmer-only boards are excluded.
@@ -1767,8 +1768,8 @@ Whether a specific board firmware unlocks the OC SuppressIf/GrayOutIf gates, bun
 ### 🖥️ GPU Resizable BAR & Pure UEFI (CSM Disabled) Compatibility
 
 > **Which Build Should You Flash?**:
-> - **GPU confirmed to support UEFI GOP (with GPT pure-UEFI OS boot)**: Flash the **default primary build** directly (ships ready with pure UEFI, native ReBAR, and tuned defaults).
-> - **GPU lacks UEFI GOP (legacy/mining cards), OS uses Legacy MBR, or you are unsure about your GPU/boot setup**: **Prefer the "Stock Defaults Preserved" `_DEF` companion build** (`*_DEF.ROM` / `*_DEF_8M.bin`, keeping stock CSM and factory defaults) to guarantee safe POST first, then adjust settings manually in BIOS as needed.
+> - **Only if your OS drive is confirmed GPT (pure-UEFI boot) and your GPU supports UEFI GOP + Above 4G/ReBAR**: Flash the **Sweet-Spot primary build** directly (ships ready with pure UEFI, native ReBAR, and tuned defaults).
+> - **Legacy MBR OS drives MUST use `_DEF`!** If your OS uses MBR (Legacy boot), your GPU lacks UEFI GOP / ReBAR (e.g. R9 390, legacy/mining cards), or you are unsure about your partition style/GPU setup, **flash the "Stock Defaults Preserved" `_DEF` companion build first** (`*_DEF.ROM` / `*_DEF_8M.bin`, keeping stock CSM and 4G/ReBAR off) to guarantee safe boot, then adjust settings manually as needed.
 
 If you encounter **no display / black screen at boot** or **GPU-Z reports Resizable BAR disabled**, check the two tables below before assuming a motherboard BIOS issue:
 

@@ -4,6 +4,13 @@
 
 > **Windows kit v6.5**　Run `一键刷写BIOS.bat`. Match the filename in `board.json` as menu numbers can change. `B` backs up, `R` restores a matching local backup, `I` shows details. Keep `backups/` and `logs/`. Use `A → B` for a full backup or `A → E` to flash only the BIOS region from a registered ROM.
 
+### Variant Selection (MBR OS Drives MUST Use `_DEF`)
+
+| Edition | File | Defaults | Best For |
+| :--- | :--- | :--- | :--- |
+| **Stock Defaults (`_DEF`)** | `AXP3ZH_DEF_8M.bin` | All modded features kept; CSM on, 4G/ReBAR off, `0 mV` | **Required for MBR OS drives (Legacy boot)!** Also legacy/non-ReBAR GPUs (e.g. `R9 390`), mining/non-GOP cards, or when unsure |
+| **Sweet-Spot Default** | `AXP3ZH_8M.bin` | CSM off, 4G/ReBAR on, tuned turbo preset | **Only if** OS drive is confirmed **GPT (UEFI boot)** + UEFI/GOP GPU compatible with Above 4G/ReBAR |
+
 > [!CAUTION]
 > **ANGXUN `X99-P3` has 10+ official revisions spanning incompatible chipsets (C612 server PCH with SPS vs. desktop 8-series PCH with ME 9.1). Cross-flashing causes an immediate black screen — ALWAYS check the exact revision silk-screened on your motherboard PCB before flashing!**
 > * **This page is ONLY for `X99-P3 V5.23`** (C612/X99 server PCH with SPS, `$FID = X99P3005`, DDR3).
@@ -31,9 +38,7 @@ Deeply customized from `X99P3005.bin` inside Angxun's official `X99-P3 (V5.23)` 
 
 > [!CAUTION]
 > 1. **Verify Motherboard Model & Untested Notice**: This firmware is **⚠️ not yet hardware-tested** (all FV/FFS checksums, LZMA stream round-trips, bitmap font checks, 4-store default sync, byte-for-byte factory IFD/ME verification, and `audit-ffs` DXE audit have passed; real-hardware feedback is pending). Always keep a backup on your first flash, and having an SPI programmer ready is recommended. **⚠️ Do NOT cross-flash across revisions: Angxun's official site hosts 10+ `X99-P3` revisions spanning incompatible chipsets — this firmware is ONLY for `V5.23` (C612/X99 server PCH with SPS, `$FID = X99P3005`), whereas `V1.2/V1.4/V1.5/V1.6/V1.61/V1.62` and `V9.01/V9.02` use desktop 8-series PCH (ME 9.1). Flashing `V5.23` onto a `V1.x`/`V9.x` desktop-PCH board will cause an immediate black screen!** (Use [`Angxun-X99-P3-V1.6`](../Angxun-X99-P3-V1.6/README_EN.md) for `V1.6`, or [`Angxun-X99-P3-V9.01`](../Angxun-X99-P3-V9.01/README_EN.md) for `V9.01`.)
-> 2. **Choose the Right Variant Before Flashing (the script offers two choices)**:
->    * Choose **`[1]` Sweet-Spot Default Edition** (`AXP3ZH_8M.bin`): Pick this if your GPU supports pure UEFI/GOP and your OS drive uses GPT partitioning for **native ReBAR enabled out of the box**.
->    * Choose **`[2]` Stock-Defaults Edition** (`AXP3ZH_DEF_8M.bin`): **Strongly recommended for legacy GPUs, mining cards, non-GOP GPUs, or if you are unsure whether your GPU/OS supports pure UEFI!** All modded features remain included, while factory default settings (CSM enabled) are preserved to **guarantee safe display output without a black screen**; you can adjust settings in BIOS afterward as needed.
+> 2. **Pick the Right Variant**: Follow the **Variant Selection** table above; **MBR OS drives and non-ReBAR legacy GPUs MUST use `AXP3ZH_DEF_8M.bin`**.
 > 3. **Prefer Flashing Only the 8MB BIOS Region**: Extract to a **short ASCII-only path** (e.g., `C:\AXP3\`) and preferentially run **`一键刷写BIOS.bat`** to flash only the upper 8MB BIOS region without touching the factory IFD/ME — lowest risk and includes automatic read-back verification.
 > 4. **Prevent Garbled Chinese BIOS Text**: When using the `_DEF` Stock-Defaults edition or with CSM enabled, **never enable `Above 4G Decoding` while `Video = Legacy`** (this causes Legacy VBE initialization to fail and fall back to 80×25 plain text mode, resulting in full-screen garbled characters). For modern UEFI GOP GPUs, flash the Sweet-Spot edition and clear CMOS, or change BIOS settings strictly in this order: **set `CSM → Video` to `UEFI` → save & reboot → disable `CSM` → enable `Above 4G` / `ReBAR`**. Legacy/non-GOP GPUs should keep Above 4G disabled under `_DEF`. If garbled text already occurred, power off and clear CMOS to recover.
 
@@ -50,7 +55,7 @@ Deeply customized from `X99P3005.bin` inside Angxun's official `X99-P3 (V5.23)` 
 
 ### Step 2: Clear CMOS & Tune Undervolt as Needed
 
-1. After flashing and rebooting, **clear CMOS once** (or enter BIOS, press **`F3`** to load Optimized Defaults, then **`F4`** to save and reboot).
+1. After flashing and rebooting, **clear CMOS once** (or enter BIOS, press **`F9`** to load Optimized Defaults, then **`F10`** to save and reboot).
 2. Sweet-spot builds default to **`Core -30 mV` / `CLR -20 mV` / `SA 0 mV`, `PL1 Tau = 56s`, `1.2x/1.4x TDP`, `C0/C1`** (`*_DEF` keeps `0 mV` stock). Navigate to **`Intel 平台设置 → 超频设置` (`Intel Platform Setup → OverClocking Feature`)** and adjust as needed:
 
 | Menu Path (`Intel 平台设置 → 超频设置`) | Beginner Recommended | Plain-English Effect |
@@ -77,6 +82,13 @@ Deeply customized from `X99P3005.bin` inside Angxun's official `X99-P3 (V5.23)` 
 ---
 
 ## ❓ FAQ & Rollback
+
+| Symptom | Likely Cause | Fix |
+| :--- | :--- | :--- |
+| Every reboot enters BIOS | Flashed Sweet-Spot (CSM off) on an **MBR** OS drive | **Disable `Above 4G` & `Re-Size BAR` first** → enable **`CSM`** → set **`Storage = Legacy`** (keep **`Video = UEFI`** to avoid garbled text) → save; or re-flash **`AXP3ZH_DEF_8M.bin`** |
+| Boots to `640×480` / `Microsoft Basic Display Adapter` / grayscale | Legacy GPU (e.g. `R9 390`) conflicts with `Above 4G` / `ReBAR`, or missing driver | Disable **`Above 4G`** & **`Re-Size BAR`** (or re-flash **`AXP3ZH_DEF_8M.bin`**) and reinstall GPU driver; press `Win + Ctrl + C` to check grayscale filter |
+| Black screen / no display after flash | Legacy / mining GPU lacks UEFI GOP | Clear CMOS or use a GOP GPU to re-flash **`AXP3ZH_DEF_8M.bin`** |
+| Garbled Chinese BIOS text | `Above 4G` enabled with `CSM Video = Legacy` | Power off and clear CMOS; never combine both |
 
 **Q: What if the screen stays black after flashing or an older GPU shows no display?**  
 A: The Sweet-Spot edition disables CSM by default (pure UEFI). If you use an older GPU or mining card without UEFI GOP support, re-flash **`[2]` Stock-Defaults Edition (`AXP3ZH_DEF_8M.bin`)**, or temporarily install a GOP-capable GPU to enter BIOS and enable `CSM 兼容支持` (`CSM Support`).

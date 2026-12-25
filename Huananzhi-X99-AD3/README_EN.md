@@ -8,6 +8,13 @@
 > **Verification Status**: ✅ Community-tested (real-hardware community feedback confirms OC/turbo unlock, native ReBAR, and manual memory timing tuning all work properly)  
 > **Quick Entry**: [📦 Download Release Flash Kit (X99-AD3-flash-kit.zip)](https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-AD3-V4.4/X99-AD3-flash-kit.zip) ｜ [中文说明](README.md)
 
+### Variant Selection (MBR OS Drives MUST Use `_DEF`)
+
+| Edition | File | Defaults | Best For |
+| :--- | :--- | :--- | :--- |
+| **Stock Defaults (`_DEF`)** | `AD3ZH_DEF_8M.bin` | All modded features kept; CSM on, 4G/ReBAR off, `0 mV` | **Required for MBR OS drives (Legacy boot)!** Also legacy/non-ReBAR GPUs (e.g. `R9 390`), mining/non-GOP cards, or when unsure |
+| **Sweet-Spot Default** | `AD3ZH_8M.bin` | CSM off, 4G/ReBAR on, tuned turbo preset | **Only if** OS drive is confirmed **GPT (UEFI boot)** + UEFI/GOP GPU compatible with Above 4G/ReBAR |
+
 Deeply customized from HUANANZHI's official **X99-AD3 V4.4 (2023-03-01)** stock image `AD3V44.bin` (`$FID = X9AD3008`). Integrates full-dynamic E5 v3 turbo unlock, independent IA/CLR undervolting, unlocked hidden overclocking and manual memory timing/voltage tuning menus, transplanted native Resizable BAR (linked directly to `大于 4G 地址解码` / `Above 4G Decoding`, no `ReBarState.exe` needed), and Chinese–English reference & annotation menus.
 
 ---
@@ -71,6 +78,13 @@ Deeply customized from HUANANZHI's official **X99-AD3 V4.4 (2023-03-01)** stock 
 ---
 
 ## ❓ FAQ & Rollback
+
+| Symptom | Likely Cause | Fix |
+| :--- | :--- | :--- |
+| Every reboot enters BIOS | Flashed Sweet-Spot (CSM off) on an **MBR** OS drive | **Disable `Above 4G` & `Re-Size BAR` first** → enable **`CSM`** → set **`Storage = Legacy`** (keep **`Video = UEFI`** to avoid garbled text) → save; or re-flash **`AD3ZH_DEF_8M.bin`** |
+| Boots to `640×480` / `Microsoft Basic Display Adapter` / grayscale | Legacy GPU (e.g. `R9 390`) conflicts with `Above 4G` / `ReBAR`, or missing driver | Disable **`Above 4G`** & **`Re-Size BAR`** (or re-flash **`AD3ZH_DEF_8M.bin`**) and reinstall GPU driver; press `Win + Ctrl + C` to check grayscale filter |
+| Black screen / no display after flash | Legacy / mining GPU lacks UEFI GOP | Clear CMOS or use a GOP GPU to re-flash **`AD3ZH_DEF_8M.bin`** |
+| Garbled Chinese BIOS text | `Above 4G` enabled with `CSM Video = Legacy` | Power off and clear CMOS; never combine both |
 
 **Q: Why is there no standalone `Re-Size BAR` option below "Above 4G Decoding" in the BIOS menu?**  
 A: This is **expected by design**, not an omission! The HUANANZHI X99-AD3 stock base menu structure has no reserved standalone ReBAR control, so under `高级 → PCI 子系统设置` (`Advanced → PCI Subsystem Settings`), `SR-IOV 虚拟化支持` (`SR-IOV Support`) follows immediately below `大于 4G 地址解码` (`Above 4G Decoding`). This firmware binds native ReBAR directly to **`大于 4G 地址解码` (`Above 4G Decoding`)** (enabled by default, also noted in the right-hand help pane): keeping it enabled turns ReBAR on automatically; if a specific legacy device needs ReBAR disabled, simply set `大于 4G 地址解码` (`Above 4G Decoding`) to `禁用` (`Disabled`).
