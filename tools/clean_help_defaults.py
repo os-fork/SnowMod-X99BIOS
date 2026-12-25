@@ -41,15 +41,7 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 TOOLS = ROOT / "tools"
 sys.path.insert(0, str(TOOLS))
 
-# Reuse battle-tested FFS/FV/LZMA/PE/HII helpers from x99bios.py
-_X99BIOS_CANDIDATES = [
-    pathlib.Path(r"g:\X99-BIOS\_work_angxun_x99_a3_v12\src"),
-]
-for _c in _X99BIOS_CANDIDATES:
-    if _c.exists():
-        sys.path.insert(0, str(_c))
-        break
-
+# Reuse battle-tested FFS/FV/LZMA/PE/HII helpers from tools/x99bios.py
 import audit_convergence as ac  # noqa: E402
 import x99_bios_localize as xbl  # noqa: E402
 import x99bios as xb  # noqa: E402
