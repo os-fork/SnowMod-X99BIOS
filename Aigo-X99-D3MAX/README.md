@@ -153,10 +153,10 @@ Aigo-X99-D3MAX/
 
 | 文件 | 大小 (Bytes) | 说明 | MD5 | SHA-256 |
 |---|---:|---|---|---|
-| **`D3MAXZH_8M.bin`** | `8,388,608` | 魔改 8MB 纯 BIOS 区（`0x800000–0xFFFFFF`，Windows `-bios` 首选） | `f121e2b340e392e3a140af59dc1d1145` | `e0c73997997f038fd2667497b51e95040c63de69f008516e5852269bf9a683ac` |
-| **`D3MAXZH_DEF_8M.bin`** | `8,388,608` | 原版默认版 8MB 纯 BIOS 区（保持原厂默认设置，老显卡/无 GOP 兼容） | `eba8c5f25cc43679e32a0ca9bd07940f` | `5048125fbdd8890d04cf55ab43cd5c65a2b19df430168e0c69c378808c5dff4c` |
-| **`D3MAXZH.ROM`** | `16,777,216` | 魔改 16MB 完整镜像（前 8MB IFD/ME 与原厂逐字节一致） | `38e40bb1307100a47f1f4a06224ae28e` | `e6e780bfbd419c2b78f8c193631ea66bfd0b0dde82524bd925f996da5531fe40` |
-| **`D3MAXZH_DEF.ROM`** | `16,777,216` | 原版默认版 16MB 完整镜像（前 8MB 原厂 IFD/ME，保持原厂默认设置，老显卡兼容） | `e41d7837a53fe25c3df47d8f289b64e0` | `266b0a6aca3d8e438c4cbb1648a9c5fe041b8a2d538d082fd8dee331eb420fe1` |
+| **`D3MAXZH_8M.bin`** | `8,388,608` | 魔改 8MB 纯 BIOS 区（`0x800000–0xFFFFFF`，Windows `-bios` 首选） | `052d365b437b9f1877e51861ff1d4fa4` | `cb9bf963c0f1596fd839619b544e5f51a30142b1a3e8e1f43ddea01cb2f19f25` |
+| **`D3MAXZH_DEF_8M.bin`** | `8,388,608` | 原版默认版 8MB 纯 BIOS 区（保持原厂默认设置，老显卡/无 GOP 兼容） | `b427d25428ae39d5631ace7661a6b84b` | `6e761b1c0fe66db5af763a7be5c4fd2605ec1f049cfcca7f551cf5cac23bb28c` |
+| **`D3MAXZH.ROM`** | `16,777,216` | 魔改 16MB 完整镜像（前 8MB IFD/ME 与原厂逐字节一致） | `381bede32b8bd978344025db4d3e7b0b` | `fb456296111aca10c6537d34876606d702a7577a536a6193924d1f7c17b7d71d` |
+| **`D3MAXZH_DEF.ROM`** | `16,777,216` | 原版默认版 16MB 完整镜像（前 8MB 原厂 IFD/ME，保持原厂默认设置，老显卡兼容） | `7f6b3ca116a5d3f283230e7a3c519214` | `85fee19604c1d6cf63ca329525f6f5006dbce7a166c8459bd224a0284f3c148a` |
 | [`bak/fullbackup_020826_115501.bin`](bak/fullbackup_020826_115501.bin) | `16,777,216` | 原厂 16MB 底包（`X9MD3001`，2024-11-05） | `7d2694db41149eff999b159a80682f67` | `7e54f10a445312f64490b95d85f138568b32a910c0cf97ddce2bb3025b260259` |
 
 </details>

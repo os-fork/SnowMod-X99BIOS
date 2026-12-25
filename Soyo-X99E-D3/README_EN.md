@@ -146,10 +146,10 @@ Soyo-X99E-D3/
 
 | File | Size (Bytes) | Description | MD5 | SHA-256 |
 |---|---:|---|---|---|
-| **`X99ED3ZH_8M.bin`** | `8,388,608` | Modded 8MB BIOS-only region (`0x800000–0xFFFFFF`, preferred for Windows `-bios`) | `1f4bc7f45d7cce1897c913616a1d1f3e` | `57f8440aa8e3751f7a2bf71277baf05367d395d074d40f234c1d840d823e2159` |
-| **`X99ED3ZH_DEF_8M.bin`** | `8,388,608` | Stock-defaults 8MB BIOS-only region (keeps stock defaults, legacy/non-GOP GPU compatible) | `ec60381e4b281b51f12ae24cc6a2b4dc` | `1a43560017f7274210f760a1797ac29d4f19e00945d42b57d10e789afd9f65ac` |
-| **`X99ED3ZH.ROM`** | `16,777,216` | Modded 16MB full image (first 8MB IFD/ME byte-identical to stock) | `a80fdd936c6c4d38a41171c47177cf66` | `76f019a0a65929886d3ac9a45230d2c994dc8fb707a8a9b3815e6d6f0dbfc86d` |
-| **`X99ED3ZH_DEF.ROM`** | `16,777,216` | Stock-defaults 16MB full image (first 8MB stock IFD/ME, keeps stock defaults, legacy GPU compatible) | `69b08e9109dbbf0fc62c50e3b060c77b` | `8bea1ba227d6afd4611224053b8e30c16cda7672e7ac5fad10004e71676b0fce` |
+| **`X99ED3ZH_8M.bin`** | `8,388,608` | Modded 8MB BIOS-only region (`0x800000–0xFFFFFF`, preferred for Windows `-bios`) | `675e0c6bbdffd35a10664d5c6ceb518c` | `8958c212ac829ae5df8206b39ac1858715fa2b146bfa8ffd615e99ae390362dc` |
+| **`X99ED3ZH_DEF_8M.bin`** | `8,388,608` | Stock-defaults 8MB BIOS-only region (keeps stock defaults, legacy/non-GOP GPU compatible) | `6fd520790735c59e509ad302899264c7` | `d0cab3bd4e8326e17100dfea3d8a6f1211fa1ee36d75a8f725b0f81fa7d73741` |
+| **`X99ED3ZH.ROM`** | `16,777,216` | Modded 16MB full image (first 8MB IFD/ME byte-identical to stock) | `4d38d5bb50d7ad4c00a50267b3b64596` | `ebf561305b975810254c3e9f393b0a1e954fcb312e0511795fae68a81c5f7c61` |
+| **`X99ED3ZH_DEF.ROM`** | `16,777,216` | Stock-defaults 16MB full image (first 8MB stock IFD/ME, keeps stock defaults, legacy GPU compatible) | `8078a68e6e98d1b8a5dc220ba4ff1abf` | `8f5a44e76571934504fcb668880645a3b3429f002f5e4ae4212b2c7b78507afe` |
 | [`bak/x9p31003-soyo.bin`](bak/x9p31003-soyo.bin) | `16,777,216` | Stock 16MB base image (`X9P31003`) | `4a66901b28c128bcf01f101aa4f6b512` | `0c761eecdaf4fa87e0d4ab1466806aed67810b07bc911cc0f922e2d8804a8aac` |
 
 </details>

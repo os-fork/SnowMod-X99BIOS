@@ -19,21 +19,21 @@
       "name": "GM8D3ZH_8M.bin",
       "size": 8388608,
       "role": "bios_8m_primary",
-      "sha256": "1e679e05fd2df7814e3fa607aa7ecfb7bfcf6ad5998105d5979f7f59d2e43f7d",
+      "sha256": "62b9de8831eb6afcb453c100aec7922aae6d966b33035acc8cb21b70623498fe",
       "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-GAMING8-D3/GM8D3ZH_8M.bin"
     },
     {
       "name": "GM8D3ZH_DEF_8M.bin",
       "size": 8388608,
       "role": "bios_8m_default",
-      "sha256": "a589006794fe0b83cc25e921d64fea23774ce0769868cf0318f40d87ba03134a",
+      "sha256": "6b2344d195165666ebb0278c18a3d020b2a0a0b840d54632ffaf458740948d33",
       "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-GAMING8-D3/GM8D3ZH_DEF_8M.bin"
     },
     {
       "name": "GM8D3ZH.ROM",
       "size": 16777216,
       "role": "full_rom",
-      "sha256": "e65c94a4c6872c8bc818b8472523e13e9e0cfb77901c003a7729c72d4b3539d4",
+      "sha256": "1cd07c8db558f184fdee153caf24e75d453a4ac505b0510b4ce70a2d8866d464",
       "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-GAMING8-D3/GM8D3ZH.ROM",
       "biosOffset": 8388608,
       "biosSize": 8388608,
@@ -44,7 +44,7 @@
       "name": "GM8D3ZH_DEF.ROM",
       "size": 16777216,
       "role": "full_rom_default",
-      "sha256": "f67b628a26c70ac54017f98f421df835c4b60d9de649824d5b3303ea2fd9c3c3",
+      "sha256": "bf9dd4e0c641a81f67698be7311e79d22e9fedddbf2de599b88ac4703d052549",
       "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-GAMING8-D3/GM8D3ZH_DEF.ROM",
       "biosOffset": 8388608,
       "biosSize": 8388608,

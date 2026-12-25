@@ -169,10 +169,10 @@ Koenao-ZX-X99D3T-V1.01/
 
 | 文件 | 大小 (Bytes) | 说明 | MD5 | SHA-256 |
 |---|---:|---|---|---|
-| **`ZXD3T101ZH_8M.bin`** | `8,388,608` | 魔改 8MB 纯 BIOS 区（`0x800000–0xFFFFFF`，Windows `-bios` 首选） | `cd47833f710077538fa1ec28ced4796f` | `16d274dc15dc52cc0931cd3351a02300936e5f5f80149b96d9d856df8865bbe2` |
-| **`ZXD3T101ZH_DEF_8M.bin`** | `8,388,608` | 原版默认版 8MB 纯 BIOS 区（保持原厂默认设置，老显卡/无 GOP 兼容） | `10968f6890e6db601cf4a921164e77b2` | `dda87133ceefbd9b4f2898023274e16da2d44d445153f45d5532b719225c175e` |
-| **`ZXD3T101ZH.ROM`** | `16,777,216` | 魔改 16MB 完整镜像（前 8MB IFD/ME 与原厂逐字节一致） | `a1903ad84cf63e0e3a78239d1c7177e2` | `c6f461904d3317544795c427db91cc85dfc399da48bcdd41a160700582e94ac5` |
-| **`ZXD3T101ZH_DEF.ROM`** | `16,777,216` | 原版默认版 16MB 完整镜像（前 8MB 原厂 IFD/ME，保持原厂默认设置，老显卡兼容） | `44e60718cf515ecaf9a96d718da9ff4a` | `d96c4e15d71bd252053699d6ddaac74848c855165b65dbe1acf92fff6859bc89` |
+| **`ZXD3T101ZH_8M.bin`** | `8,388,608` | 魔改 8MB 纯 BIOS 区（`0x800000–0xFFFFFF`，Windows `-bios` 首选） | `04fcae5c42c010a3cc4c8c61988b05e5` | `4c6a65f529334dc2ccf27bb8be177586b4b20d3f667baa7304555700c9cf13d4` |
+| **`ZXD3T101ZH_DEF_8M.bin`** | `8,388,608` | 原版默认版 8MB 纯 BIOS 区（保持原厂默认设置，老显卡/无 GOP 兼容） | `aa56790b79ba360d0aa23530cb628174` | `4677335163f99b2c9111605f91505b01e2b4e627ae63c2fbbdc9f894ffccaae9` |
+| **`ZXD3T101ZH.ROM`** | `16,777,216` | 魔改 16MB 完整镜像（前 8MB IFD/ME 与原厂逐字节一致） | `3931894e118fb51b08df07f945d43b9c` | `236f6a9eb40a739f1fde80a6bb559938c88232b92c5e5c8a990f73f534406ab3` |
+| **`ZXD3T101ZH_DEF.ROM`** | `16,777,216` | 原版默认版 16MB 完整镜像（前 8MB 原厂 IFD/ME，保持原厂默认设置，老显卡兼容） | `1a332ee1c9ceab5d94d412e97de38cc5` | `9c508246ec1a1bb62d3aa36f7f6a40cd67b70f2f05f272b272eab126a0171afa` |
 | [`bak/x99.rom`](bak/x99.rom) | `16,777,216` | 原厂 16MB 底包（`$FID = X993T001`，2020-07-02） | `69FB86E236D5726A3105344E4C2AF881` | `AA68BB880E8D136A83956A6CD8FB9C33C5C87C83ECC39F0212B876470E6A0A5F` |
 
 </details>

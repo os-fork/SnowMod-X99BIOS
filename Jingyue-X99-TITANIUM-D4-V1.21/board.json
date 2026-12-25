@@ -23,21 +23,21 @@
       "name": "TID4ZH_8M.bin",
       "size": 8388608,
       "role": "bios_8m_primary",
-      "sha256": "c9097929d5955f12b543ecc29f212bbecca65ec797aeeb50d623799f235ba978",
+      "sha256": "8f0190cdc642c97aab1056ec05d0c11e2d730da2095d39438e9c15f057f5b5df",
       "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-TITANIUM-D4-V1.21/TID4ZH_8M.bin"
     },
     {
       "name": "TID4ZH_DEF_8M.bin",
       "size": 8388608,
       "role": "bios_8m_default",
-      "sha256": "8983808fc66220caa57ff035bdfd1e787ef55eb77fb291519ff0245a2945ac36",
+      "sha256": "511d3a89ad20791f9528cf0b7624f93f463a9d3283ec8a58a598d61a75e7c363",
       "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-TITANIUM-D4-V1.21/TID4ZH_DEF_8M.bin"
     },
     {
       "name": "TID4ZH.ROM",
       "size": 16777216,
       "role": "full_rom",
-      "sha256": "ed3c222118ffd5c0ae5d96e083286bb588e15482af21c03100b47613f2147099",
+      "sha256": "0aa24192d315be87592e743a798e2857090d0ff809d480a0a5cc217a1654494c",
       "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-TITANIUM-D4-V1.21/TID4ZH.ROM",
       "biosOffset": 8388608,
       "biosSize": 8388608,
@@ -48,7 +48,7 @@
       "name": "TID4ZH_DEF.ROM",
       "size": 16777216,
       "role": "full_rom_default",
-      "sha256": "c030864c8f58e07f6f1fd3749c01040b956117ae9a0f689709d8430bf96faf58",
+      "sha256": "5aa455103bfe1065186a10681e3950ec6574f5e28a0d7849cb869e2fea71582b",
       "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-TITANIUM-D4-V1.21/TID4ZH_DEF.ROM",
       "biosOffset": 8388608,
       "biosSize": 8388608,

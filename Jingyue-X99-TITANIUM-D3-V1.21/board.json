@@ -23,21 +23,21 @@
       "name": "TID3ZH_8M.bin",
       "size": 8388608,
       "role": "bios_8m_primary",
-      "sha256": "ebea4f8c4ac0657b4a63d512dafd0a90a0efc3dcc9d7b51ae275ac08fbfd6b95",
+      "sha256": "dda934c234f455c0f3af72639bbf8a5f8602a77714ba234567eea2790ec67453",
       "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-TITANIUM-D3-V1.21/TID3ZH_8M.bin"
     },
     {
       "name": "TID3ZH_DEF_8M.bin",
       "size": 8388608,
       "role": "bios_8m_default",
-      "sha256": "2b15ed6ff951d47fd18015f2a80798b71b1f1d09422a1745c72c3d41aecf3551",
+      "sha256": "de3f111a7f2750aa6d59a272ea2a6c5a55ff498d61e1a41c48c1494f196468bf",
       "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-TITANIUM-D3-V1.21/TID3ZH_DEF_8M.bin"
     },
     {
       "name": "TID3ZH.ROM",
       "size": 16777216,
       "role": "full_rom",
-      "sha256": "d5e67412a6611a60b3581f9b0ff0719f45874b64531d8ff1c4d7390ba23c66d2",
+      "sha256": "8a1a8860d83fcdc2a653fdd37f1589ef7140b43d72f664a33b74c0657d73e3fe",
       "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-TITANIUM-D3-V1.21/TID3ZH.ROM",
       "biosOffset": 8388608,
       "biosSize": 8388608,
@@ -48,7 +48,7 @@
       "name": "TID3ZH_DEF.ROM",
       "size": 16777216,
       "role": "full_rom_default",
-      "sha256": "a1a386278a7f28c53c1c0e3d6410c7feb44360da6cdeba5250d056b3594fc041",
+      "sha256": "94735bf54783891a85efc9d3548f588f854ae572c8953a9eab600510899ee444",
       "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-TITANIUM-D3-V1.21/TID3ZH_DEF.ROM",
       "biosOffset": 8388608,
       "biosSize": 8388608,

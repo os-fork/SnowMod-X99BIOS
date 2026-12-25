@@ -156,10 +156,10 @@ Juxieshi-X99-K9/
 
 | File | Size (Bytes) | Description | MD5 | SHA-256 |
 |---|---:|---|---|---|
-| **`K9D4ZH_8M.bin`** | `8,388,608` | Modded 8MB BIOS-only region (`0x800000–0xFFFFFF`, preferred for Windows `-bios`) | `d6ca1eb612d461dc8fd17a5ba3cbcb6e` | `7db15b9e65a215160493c6aee7e9572f61d05fe3c0469fb08cb32bd9c99d4092` |
-| **`K9D4ZH_DEF_8M.bin`** | `8,388,608` | Stock-defaults 8MB BIOS-only region (keeps stock defaults, legacy/non-GOP GPU compatible) | `1563bbecb4ce937998d879371fd3f2c0` | `6445caa4a275590d9de38b63aee44f647abb1f044bc23cf0e975329e4d46674f` |
-| **`K9D4ZH.ROM`** | `16,777,216` | Modded 16MB full image (first 8MB IFD/ME byte-identical to stock) | `d28159536dc611f0e53ef9f492e1f244` | `ee49cff4f3837d3629baf7e99af178dcb9e3f76b8c1a8d18d854f2b79c90f082` |
-| **`K9D4ZH_DEF.ROM`** | `16,777,216` | Stock-defaults 16MB full image (first 8MB stock IFD/ME, keeps stock defaults, legacy GPU compatible) | `729a056eb195abfac3def240fada05d0` | `c8597e6b975506864776fb510bf7d001afc93be9dafa9356d5df78995b1c47e8` |
+| **`K9D4ZH_8M.bin`** | `8,388,608` | Modded 8MB BIOS-only region (`0x800000–0xFFFFFF`, preferred for Windows `-bios`) | `bc86de6c20e12ba264f8e9a6351584fb` | `6e7f7e4b015f0f566c865581d52186a837ba717289ea4c56e7bf86c627b0d202` |
+| **`K9D4ZH_DEF_8M.bin`** | `8,388,608` | Stock-defaults 8MB BIOS-only region (keeps stock defaults, legacy/non-GOP GPU compatible) | `6c128fb76e6d278572e238a3d1c53b7e` | `49abde0cf83be4ce16fbe5d26bc8a399a0a42f58f9ee7ed03215431f8fd4c5b3` |
+| **`K9D4ZH.ROM`** | `16,777,216` | Modded 16MB full image (first 8MB IFD/ME byte-identical to stock) | `2edf1ff7ab24f5b67377debb7e2d71f6` | `73d8e0113ca807871b368dad4b9fd7165c9d1149f5395655bba3efe14902239c` |
+| **`K9D4ZH_DEF.ROM`** | `16,777,216` | Stock-defaults 16MB full image (first 8MB stock IFD/ME, keeps stock defaults, legacy GPU compatible) | `73ab44aaf78ac7b4deeb9161520697dd` | `3e1707a940161053704608309716845e6dd809adb901fc2ed355834ff878715f` |
 | [`bak/X99K9D450.bin`](bak/X99K9D450.bin) | `16,777,216` | Stock 16MB base image (`X9XK9008`, 2025-05-05) | `d0002b68b7d0823fc06983bdde20fbb8` | `743e3b15a83282961127db3ad8aba03579d335095144e2f553e7221eace717d8` |
 
 </details>

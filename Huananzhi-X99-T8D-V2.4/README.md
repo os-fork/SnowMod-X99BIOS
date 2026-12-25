@@ -163,10 +163,10 @@ Huananzhi-X99-T8D-V2.4/
 
 | 文件 | 大小 (Bytes) | 说明 | MD5 | SHA-256 |
 |---|---:|---|---|---|
-| **`T8DV24ZH_8M.bin`** | `8,388,608` | 魔改 8MB 纯 BIOS 区（`0x800000–0xFFFFFF`，Windows `-bios` 首选） | `8523bfaa1cf3734ec4608f236a1644dc` | `01d63d043ee654c2c75054b066052c36fda20c8a30fa945f6fe6bd2875aca424` |
-| **`T8DV24ZH_DEF_8M.bin`** | `8,388,608` | 原版默认版 8MB 纯 BIOS 区（保持原厂默认设置，老显卡/无 GOP 兼容） | `fc537ea5bb26ccf65d7ccb8eb1c96777` | `465b12b00ed9bd54733fe097ab2437c9eac7019ce19135fddf5bff8cd46962d0` |
-| **`T8DV24ZH.ROM`** | `16,777,216` | 魔改 16MB 完整镜像（前 8MB IFD/SPS 与原厂逐字节一致） | `a6daa559b7091aa69bbba7c215237b47` | `077377b87cc2c9fd0d3f16d02ed62664665a82d3ee16e5fc31ec00c5152575f9` |
-| **`T8DV24ZH_DEF.ROM`** | `16,777,216` | 原版默认版 16MB 完整镜像（前 8MB 原厂 IFD/SPS，保持原厂默认设置，老显卡兼容） | `60784e7614bd2db68ea7832af97c8493` | `8728d23b012f14e4862b80209c655657c1fd6b1d87a28ad7e0c17acc82a1e3d1` |
+| **`T8DV24ZH_8M.bin`** | `8,388,608` | 魔改 8MB 纯 BIOS 区（`0x800000–0xFFFFFF`，Windows `-bios` 首选） | `fd58c17bc79b17c59763231aeaaed70e` | `07335ebd0d6002acd53e7cf712641a7319ba3ec06f64cad18ca2e8c8a989ecf9` |
+| **`T8DV24ZH_DEF_8M.bin`** | `8,388,608` | 原版默认版 8MB 纯 BIOS 区（保持原厂默认设置，老显卡/无 GOP 兼容） | `9eec18756843dff00fd0452295021a80` | `5f726de3008d9a321cc7ebd58f9945cc05a40234d983f9999c881e37df46aba4` |
+| **`T8DV24ZH.ROM`** | `16,777,216` | 魔改 16MB 完整镜像（前 8MB IFD/SPS 与原厂逐字节一致） | `fac58629c471b455d571b515e574e4fd` | `cfd25f8992792c4c54f60af8b6b192ae0a91b08ae776f9fb7256799ca865a80f` |
+| **`T8DV24ZH_DEF.ROM`** | `16,777,216` | 原版默认版 16MB 完整镜像（前 8MB 原厂 IFD/SPS，保持原厂默认设置，老显卡兼容） | `6e2978ec4c1864620740235397581955` | `08870cff86438496226ae80e781b4ed033a0d0eb3ca2190644ceb33427f04e9b` |
 | [`bak/T8DV24.bin`](bak/T8DV24.bin) | `16,777,216` | 原厂 16MB 底包（`$FID = X9T8D003`，`2022-07-12`） | `DF6F97DF91C89FA2664C46AB7C754E0C` | `E6E06AD7175F820E037591E5A7F166474E778748A8472DCF008644CC60817962` |
 
 </details>

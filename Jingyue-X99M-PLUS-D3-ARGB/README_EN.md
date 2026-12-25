@@ -155,10 +155,10 @@ Jingyue-X99M-PLUS-D3-ARGB/
 
 | File | Size (Bytes) | Description | MD5 | SHA-256 |
 |---|---:|---|---|---|
-| **`JYMPD3AZH_8M.bin`** | `8,388,608` | Modded 8MB BIOS-only region (`0x800000–0xFFFFFF`, preferred for Windows `-bios`) | `6de28c11e33c9313ca940808a81c8d48` | `044c88d7bd26382b34ecb5721b375c8a62c126b613c537bab524d4abc83b25e0` |
-| **`JYMPD3AZH_DEF_8M.bin`** | `8,388,608` | Stock-defaults 8MB BIOS-only region (retains stock defaults for legacy/non-GOP GPUs) | `d158e6ebe03b1c6967d11906371d7935` | `ed6d2a7863a1869f4a4aaca3326517ebb559d950dcc5dda1090b53fcc69acb1c` |
-| **`JYMPD3AZH.ROM`** | `16,777,216` | Modded 16MB full image (first 8MB IFD/ME byte-identical to stock) | `b02507be67681f1448c7ef20030e7bff` | `5a57d53b6bb4b14782db02dcf1b9ecc7fbad55331fdb173662ad888a6b65f60a` |
-| **`JYMPD3AZH_DEF.ROM`** | `16,777,216` | Stock-defaults 16MB full image (first 8MB stock IFD/ME, stock defaults for legacy GPUs) | `225d2e787ad37c90560bee0b8d68745f` | `bea1e1e960b838ee458bea165c58cd18e64dba0bc114b99941a049b1dc7c6537` |
+| **`JYMPD3AZH_8M.bin`** | `8,388,608` | Modded 8MB BIOS-only region (`0x800000–0xFFFFFF`, preferred for Windows `-bios`) | `786b8ef67bd3f49ba0bdb1c1a57fb527` | `987797d7af13e5830a3e107b3aef837a2dc1770ad258ae339a958d668b1ba88d` |
+| **`JYMPD3AZH_DEF_8M.bin`** | `8,388,608` | Stock-defaults 8MB BIOS-only region (retains stock defaults for legacy/non-GOP GPUs) | `648046ce54635fa5c13c71af3e9b994d` | `ab8e24b992e06f0a9690d48a1b6b99c8a7e27d0f5a2a678559841550fd3cd408` |
+| **`JYMPD3AZH.ROM`** | `16,777,216` | Modded 16MB full image (first 8MB IFD/ME byte-identical to stock) | `e645e8727b2189056422ad34d37131de` | `ff527054474a4e29f417dcf0b9e2ce1416a7320ae38750d2a09b39b4a8d0c29e` |
+| **`JYMPD3AZH_DEF.ROM`** | `16,777,216` | Stock-defaults 16MB full image (first 8MB stock IFD/ME, stock defaults for legacy GPUs) | `11fed157661020b68e11a2b7a8302531` | `10764bec5732a7f341fc3f826ffe113b01696c75192fa0c088c8feb72599b907` |
 | [`bak/X9MP2016_D3A.bin`](bak/X9MP2016_D3A.bin) | `16,777,216` | Stock 16MB base image (`X9MP2016`, 2024-03-22) | `e1b9d40030427cedcaf7728ea2b321b6` | `e4e5b051bcad6ca6a7427c161795be1ee8383395a71e45618271ce8b4c964f21` |
 
 </details>

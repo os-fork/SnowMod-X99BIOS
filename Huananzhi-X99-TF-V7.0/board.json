@@ -21,21 +21,21 @@
       "name": "TFV70ZH_8M.bin",
       "size": 8388608,
       "role": "bios_8m_primary",
-      "sha256": "61e583e4421efe4d0959e7444acbcb33949f74f4a6435cac87608681fddc7341",
+      "sha256": "78d70b93c19c90db3c640a7d04e6b43e7f8b3943612da801d0b469ae2be599a5",
       "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-TF-V7.0/TFV70ZH_8M.bin"
     },
     {
       "name": "TFV70ZH_DEF_8M.bin",
       "size": 8388608,
       "role": "bios_8m_default",
-      "sha256": "61b31d6680aea985bf2dd42b4b9e1854c8a18bd01a7ef0c59d76647858ec43fb",
+      "sha256": "ea23fcd31821f8c5c4cba39fec0293330944938d3afbc9364e83a933ac6851b6",
       "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-TF-V7.0/TFV70ZH_DEF_8M.bin"
     },
     {
       "name": "TFV70ZH.ROM",
       "size": 16777216,
       "role": "full_rom",
-      "sha256": "6708220789e480b4792a03214ea0bc835112921e93e1ef17fafd9c31efc1c9fa",
+      "sha256": "65262dfaa01ef163c6cca6692b76fec6a8ee4e3b959c02e7eb8056c5b3444477",
       "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-TF-V7.0/TFV70ZH.ROM",
       "biosOffset": 8388608,
       "biosSize": 8388608,
@@ -46,7 +46,7 @@
       "name": "TFV70ZH_DEF.ROM",
       "size": 16777216,
       "role": "full_rom_default",
-      "sha256": "d0a47d1597e4ad61e7bb74ab32e415746cff4e39c5fba675a22a9397360893b0",
+      "sha256": "2ee223b2fa3b647c513f1ea70d9cab29b301ffd51b1d3cdc3061780bb7a693b6",
       "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-TF-V7.0/TFV70ZH_DEF.ROM",
       "biosOffset": 8388608,
       "biosSize": 8388608,

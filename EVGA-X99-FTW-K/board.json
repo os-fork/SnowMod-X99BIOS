@@ -19,21 +19,21 @@
       "name": "E097ZH_8M.bin",
       "size": 8388608,
       "role": "bios_8m_primary",
-      "sha256": "795b4e53f799c6102260f7c13b66a9be970e639b9e13dddaf956911747399380",
+      "sha256": "ac47e33169bd2ccbe822d6b0a45f1cd938aae81ba1d01e5337dd3082c6467a3f",
       "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/EVGA-X99-FTW-K/E097ZH_8M.bin"
     },
     {
       "name": "E097ZH_DEF_8M.bin",
       "size": 8388608,
       "role": "bios_8m_default",
-      "sha256": "d9d311b90b109318ed4ebbf07d2e142e2582db86f5cbe6604eb0037f26beb430",
+      "sha256": "288562101e00c440e553ed0e86b89cd3b5ec427b07a2917a8b3b22b90dbf6c97",
       "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/EVGA-X99-FTW-K/E097ZH_DEF_8M.bin"
     },
     {
       "name": "E097ZH.ROM",
       "size": 16777216,
       "role": "full_rom",
-      "sha256": "dfb033d490544d35b13d0e2bc18ae17a350640abc892aa3c619645a1f3081eac",
+      "sha256": "0672af501ae7fe69d285d1a815138ea1ca416271ce05ec1ac88d665b279f80c7",
       "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/EVGA-X99-FTW-K/E097ZH.ROM",
       "biosOffset": 8388608,
       "biosSize": 8388608,
@@ -44,7 +44,7 @@
       "name": "E097ZH_DEF.ROM",
       "size": 16777216,
       "role": "full_rom_default",
-      "sha256": "b49f845412511f75145467a647241ef7a0eb111f1ed3385bb14251e351e099ae",
+      "sha256": "dd7511a838473b0390732c0b495d85bb772d5c1b69703fcdeb5540c9ee3d4221",
       "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/EVGA-X99-FTW-K/E097ZH_DEF.ROM",
       "biosOffset": 8388608,
       "biosSize": 8388608,

@@ -110,8 +110,8 @@ Koenao-ZX-X99D3-V1.5/
 
 | 文件 | 大小 (Bytes) | 说明 | MD5 | SHA-256 |
 |---|---:|---|---|---|
-| **`ZXD3V15ZH_8M.bin`** | `8,388,608` | 甜点版 8MB 纯 BIOS Region | `4e335d72adcce87e23a7bcf4e0ee3855` | `225a7a24ec2bc1f089678ee31b4419318b416d3aa476ac20dbf18b6e699e80ec` |
-| **`ZXD3V15ZH_DEF_8M.bin`** | `8,388,608` | 原版默认版 8MB 纯 BIOS 区（老显卡兼容） | `6e287ebe96b1f4da92d2bf44a0ac9d13` | `3b5fe0360ba006b25c1c88c6b878e6d56d787f90676ac0389d0e2243c5591245` |
+| **`ZXD3V15ZH_8M.bin`** | `8,388,608` | 甜点版 8MB 纯 BIOS Region | `53e3583422ef99d75bfef74d5804e079` | `b4175d6858f184c7b024eb0802df609ca3dd8c568d92723431f6160b7e8e1116` |
+| **`ZXD3V15ZH_DEF_8M.bin`** | `8,388,608` | 原版默认版 8MB 纯 BIOS 区（老显卡兼容） | `395309556dcc38716d8a4f1263899a7d` | `5b43dadc32163d8689194b5e074d023547f916c474af2bbe1544fd8e3e68a37c` |
 | [`bak/afuwin.rom`](bak/afuwin.rom) | `8,388,608` | 原厂 8MB 纯 BIOS 底包（`KLX99117`） | `e6755117c0bbc53cd78b2bf4d0d39e29` | `0a2648b508b18e7052a57a997ddcec4d330323fabe4895081a4b79037b12f11c` |
 
 </details>

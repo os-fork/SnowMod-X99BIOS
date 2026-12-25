@@ -164,10 +164,10 @@ Angxun-X99-2D3/
 
 | File | Size (Bytes) | MD5 | SHA-256 |
 |---|---:|---|---|
-| **`2D3ZH_8M.bin`** | 8,388,608 | `be99ca5e3adc1694cb670d48ff3069ea` | `3f058e6240ceb4d4e7e9cc7a5a41dd0848499def590f4e67c82a2c69c6254591` |
-| **`2D3ZH_DEF_8M.bin`** | 8,388,608 | `cdb2acfe693b884856c60ca0a6a4ff8b` | `9117a6df4b2eb2f72abd6315aff6c99100372934ea90c1a1add59efd9e6167b2` |
-| **`2D3ZH.ROM`** | 16,777,216 | `77a0aeba7d5da2e168ad2a8527b18eaf` | `0a4c1acfc0b552564bd40d531df552bba870c4afb18f41f8c7d334f78f0ba663` |
-| **`2D3ZH_DEF.ROM`** | 16,777,216 | `931e0fa90a357fdea9eecdee7b500ca9` | `591aa7c870ad6f37d852f461769361e9c5fa0aadcd2735fb1b9bb44d246e4fed` |
+| **`2D3ZH_8M.bin`** | 8,388,608 | `9dda2cd4107733d129167214922f12a7` | `e93d7166d8ec63a067654da446caefabea2b7fd06dcd0c7c15d2d2fbbef9c078` |
+| **`2D3ZH_DEF_8M.bin`** | 8,388,608 | `609abed89f1dbbd1a3ac70487748b776` | `4620736d75284e7ce01e958a913084ce7cd4034a37f66010fccc42f59639842e` |
+| **`2D3ZH.ROM`** | 16,777,216 | `8779c7c5875128181f84df49660549a1` | `1165fb3f41c52e9d12eb8f39cd7ecbbb057830871a0f606b553519a026ccc7c3` |
+| **`2D3ZH_DEF.ROM`** | 16,777,216 | `5badcb911ca980af4dc05bf93b9a945d` | `abb9e4a27b003d95e927cec8d108e8ff04cda36eb31b965782d037e511ce065c` |
 | [`bak/X92D3006.bin`](bak/X92D3006.bin) | 16,777,216 | `0671b228dbb6f59eef0e6c5ddfbc4b67` | `064491b0ea9a2d800861f9d04fa54afbb147660ad551958005adb53646d49f7d` |
 
 </details>

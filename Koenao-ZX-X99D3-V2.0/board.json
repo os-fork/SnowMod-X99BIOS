@@ -19,21 +19,21 @@
       "name": "ZXD3V2ZH_8M.bin",
       "size": 8388608,
       "role": "bios_8m_primary",
-      "sha256": "fabab106ae687f1b4d5c6626311b7052d5567539cf971d0843e0a1dd0fce5095",
+      "sha256": "9d99e12d35bc83e01abbefb478142b8da937731fe5479a497f1aaeb1ca013ccf",
       "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/Koenao-ZX-X99D3-V2.0/ZXD3V2ZH_8M.bin"
     },
     {
       "name": "ZXD3V2ZH_DEF_8M.bin",
       "size": 8388608,
       "role": "bios_8m_default",
-      "sha256": "9a31d872170b413d63727b9ffb4b022493c457e6798387e5842f1237b31b2108",
+      "sha256": "4f780b60e767d0e6f97787cd388b6407f67562397f03ec04f37678f69c4c8973",
       "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/Koenao-ZX-X99D3-V2.0/ZXD3V2ZH_DEF_8M.bin"
     },
     {
       "name": "ZXD3V2ZH.ROM",
       "size": 16777216,
       "role": "full_rom",
-      "sha256": "fb40fc2daccc55e99fe3049a4d55f97a5e1f5b6c62cec69043f61c50c9674f71",
+      "sha256": "b19ad9c44a077a146b692553f994a4c1667974c765a29c3244ec5a7669ee38dc",
       "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/Koenao-ZX-X99D3-V2.0/ZXD3V2ZH.ROM",
       "biosOffset": 8388608,
       "biosSize": 8388608,
@@ -44,7 +44,7 @@
       "name": "ZXD3V2ZH_DEF.ROM",
       "size": 16777216,
       "role": "full_rom_default",
-      "sha256": "0a28b80485ae7e367b8f8c14aebe492b22667180b1c853546e5bf975c9a7cf6d",
+      "sha256": "18711ace6e2d4ab830974d63ee764dd8399156bc0031d179ea5b0b403b20f3e0",
       "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/Koenao-ZX-X99D3-V2.0/ZXD3V2ZH_DEF.ROM",
       "biosOffset": 8388608,
       "biosSize": 8388608,

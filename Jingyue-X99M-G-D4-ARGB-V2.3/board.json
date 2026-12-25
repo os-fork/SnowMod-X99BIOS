@@ -19,21 +19,21 @@
       "name": "MGV23ZH_8M.bin",
       "size": 8388608,
       "role": "bios_8m_primary",
-      "sha256": "9d5812a22a130a844121e043d5537aff568394410c2e2f5f0424413daa6f2f2b",
+      "sha256": "3fcb3db69d4d03454c3b75ea53310854cc580c8e66471e59943a0c29a533ea29",
       "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99M-G-D4-ARGB-V2.3/MGV23ZH_8M.bin"
     },
     {
       "name": "MGV23ZH_DEF_8M.bin",
       "size": 8388608,
       "role": "bios_8m_default",
-      "sha256": "5fded0ffeb6d5b0e97918623253d69ab0de3d920946964ba0d192565c9150903",
+      "sha256": "8df84729b070c41dc29156ea4d3df2af2dbcd1475971dffe7c20534ed8aafab3",
       "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99M-G-D4-ARGB-V2.3/MGV23ZH_DEF_8M.bin"
     },
     {
       "name": "MGV23ZH.ROM",
       "size": 16777216,
       "role": "full_rom",
-      "sha256": "adb07ae5588f6f6fc94fcf9a9501ec34b708723641a603412a598e074753a8b1",
+      "sha256": "0e8f40c34c9ee14ad9224f09d5abf28aa52de307c4a4c09af5f10ecae3976b76",
       "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99M-G-D4-ARGB-V2.3/MGV23ZH.ROM",
       "biosOffset": 8388608,
       "biosSize": 8388608,
@@ -44,7 +44,7 @@
       "name": "MGV23ZH_DEF.ROM",
       "size": 16777216,
       "role": "full_rom_default",
-      "sha256": "97f0c38accaf3ddd93049d85065c7781343e63955500c3ed8946cc287ba238df",
+      "sha256": "c4468604435dabb59a20ab6d26860c65e72a5596d862671afc093f4a5897a4ac",
       "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99M-G-D4-ARGB-V2.3/MGV23ZH_DEF.ROM",
       "biosOffset": 8388608,
       "biosSize": 8388608,

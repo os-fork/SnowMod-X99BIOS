@@ -19,21 +19,21 @@
       "name": "JY8D4ZH_8M.bin",
       "size": 8388608,
       "role": "bios_8m_primary",
-      "sha256": "cab71aae459b54d1170b45933370a0bf6e5d37b6df98e7c0e2b8e7b2cebbfa45",
+      "sha256": "f5da1b71e99a3737156700f9b900c03629cdb7f70d8df5e5afe5d903900e36d4",
       "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/JY8D4/JY8D4ZH_8M.bin"
     },
     {
       "name": "JY8D4ZH_DEF_8M.bin",
       "size": 8388608,
       "role": "bios_8m_default",
-      "sha256": "6dbe31370051e54bcc559b865b2d27b5b9441b7fb34c98ba1dfd512597574275",
+      "sha256": "6ff24feaacab57dcf4faa2d4fc95ca214a2ca6a61c8b190ac0fc490688085a41",
       "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/JY8D4/JY8D4ZH_DEF_8M.bin"
     },
     {
       "name": "JY8D4ZH.ROM",
       "size": 16777216,
       "role": "full_rom",
-      "sha256": "7f336c2c59101cd3717f09abff9d40195da2ea76736a498a4e6c82f9090547e4",
+      "sha256": "c1e6444a9e3eac42672c60055d9875f8020ead32b5fda6e4f635fbbc73600575",
       "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/JY8D4/JY8D4ZH.ROM",
       "biosOffset": 8388608,
       "biosSize": 8388608,
@@ -44,7 +44,7 @@
       "name": "JY8D4ZH_DEF.ROM",
       "size": 16777216,
       "role": "full_rom_default",
-      "sha256": "2a8a0e0d9c44d1db77a72c0afb756e62235431b38fcc76df51485e35cf1c2815",
+      "sha256": "da4c70b7fd2faa704bd713813a37962b7b109e96cf54cca93d90a2fbaddc0617",
       "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/JY8D4/JY8D4ZH_DEF.ROM",
       "biosOffset": 8388608,
       "biosSize": 8388608,

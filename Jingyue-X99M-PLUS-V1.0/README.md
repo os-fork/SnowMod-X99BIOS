@@ -155,10 +155,10 @@ Jingyue-X99M-PLUS-V1.0/
 
 | 文件 | 大小 (Bytes) | 说明 | MD5 | SHA-256 |
 |---|---:|---|---|---|
-| **`JYMPV10ZH_8M.bin`** | `8,388,608` | 魔改 8MB 纯 BIOS 区（`0x800000–0xFFFFFF`，Windows `-bios` 首选） | `02166e61059283ce7754eca0aa87c039` | `2dc912b696d272b5416d7c2094c1d69964dee2e18ee2951998ae714f9a0ac5c8` |
-| **`JYMPV10ZH_DEF_8M.bin`** | `8,388,608` | 原版默认版 8MB 纯 BIOS 区（保持原厂默认设置，老显卡/无 GOP 兼容） | `36356a196a5680c2ebdd9184e1780ce2` | `7e79e110a6ba30add08937bde47e1d37e7057a0ca377996c2db491b2d462669f` |
-| **`JYMPV10ZH.ROM`** | `16,777,216` | 魔改 16MB 完整镜像（前 8MB IFD/SPS 与原厂逐字节一致） | `4a6b5e6d164daf82e8125c077f796851` | `5d663b7404069928bcd216854313c052b5180a43591545fc293f16b9e42287c0` |
-| **`JYMPV10ZH_DEF.ROM`** | `16,777,216` | 原版默认版 16MB 完整镜像（前 8MB 原厂 IFD/SPS，保持原厂默认设置，老显卡兼容） | `7f96b521d00beae12a41c98f9db312ab` | `9cdc9252959bb25ab359c49675c46f02eb10a7e702528c3ebb8518adb2f6236a` |
+| **`JYMPV10ZH_8M.bin`** | `8,388,608` | 魔改 8MB 纯 BIOS 区（`0x800000–0xFFFFFF`，Windows `-bios` 首选） | `bbf45f959d31fa77f32b31d497e01865` | `d4c1c217c75488b01579d6b61261f2e0bbf394e6c1469d1fff1da5a4cd44f580` |
+| **`JYMPV10ZH_DEF_8M.bin`** | `8,388,608` | 原版默认版 8MB 纯 BIOS 区（保持原厂默认设置，老显卡/无 GOP 兼容） | `73ae7fbd01547eca0b9c5d7221360a88` | `402263ea7f32bbeddaa1d254dceae0cd6557bc889297cced1e1140c3bfb672c5` |
+| **`JYMPV10ZH.ROM`** | `16,777,216` | 魔改 16MB 完整镜像（前 8MB IFD/SPS 与原厂逐字节一致） | `f24345be9fdd45a52359c98415e9bf77` | `1ce4278ab89496bd2df1386321e0e3ba95ece0e3cd270e636dc68c133de9b23d` |
+| **`JYMPV10ZH_DEF.ROM`** | `16,777,216` | 原版默认版 16MB 完整镜像（前 8MB 原厂 IFD/SPS，保持原厂默认设置，老显卡兼容） | `d5b773e2135bbe2de36a40fdfe38b393` | `a1c9b54a5a2c6fc00dd8484de2a13be63f3b5fc8f37ad8f3d8b9c78b884d6d0b` |
 | [`bak/X99MPLUSV10.rom`](bak/X99MPLUSV10.rom) | `16,777,216` | 原厂 16MB 底包（`X9MPS002`，2023-11-27） | `1616B9943DE6E49109069823C2F94B15` | `B745A5BF335913B787CCF55482D9CE57436A9D29F367DFB72DE3F42F564F8BF3` |
 
 </details>

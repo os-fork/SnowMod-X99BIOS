@@ -149,9 +149,9 @@ Koenao-X99-EV3/
 | 文件 | 大小 | 说明 | MD5 | SHA-256 |
 | :--- | :--- | :--- | :--- | :--- |
 | [`bak/ZX-99EV3_V1.51.rom`](bak/ZX-99EV3_V1.51.rom) | `16,777,216` 字节 (`16MB`) | 原厂 `ZX-99EV3 V1.51` 16MB 底包备份（`A9EV3403`） | `a7030e1c38acf8245fcc83eb81bfcaa6` | `375734107e30855a40ab459a4d63aeda12cb10788d9ebc22f7767f0487a6d756` |
-| `EV3ZH.ROM` | `16,777,216` 字节 (`16MB`) | 魔改 16MB 完整镜像（前 8MB IFD/ME 与原厂逐字节一致） | `a0202988b40f9ed372e82a92c26c0e70` | `529b494c797e0a7cd92858dff7d9a11fdfea4786461187432b7f53198f7a4ebc` |
-| `EV3ZH_DEF.ROM` | `16,777,216` 字节 (`16MB`) | 原版默认版 16MB 完整镜像（前 8MB 原厂 IFD/ME，保持原厂默认设置，老显卡兼容） | `be1bed35c3bd6ae40c68c0e3d9b14a3d` | `e274422ebb401cbf2562541a096842fcb55b16f31a67724a951984f47ed7f0f4` |
-| `EV3ZH_8M.bin` | `8,388,608` 字节 (`8MB`) | 魔改 8MB 纯 BIOS 区（`0x800000..0xFFFFFF`，Windows 下 FPT `-bios` 推荐） | `20c994cb02659a133123ed6ad2c33102` | `55409ac826c18c21fbd4af87a80d1a93cb1e3851ba61669b6212c5626c5e0911` |
-| `EV3ZH_DEF_8M.bin` | `8,388,608` 字节 (`8MB`) | 原版默认版 8MB 纯 BIOS 区（保持原厂默认设置，老显卡/无 GOP 兼容） | `4457b2afbae2cbc844a0551e61a38f1c` | `9cb883dc4481aa73bf6ffcdbe2dedabbf602079f0e5ececfdcf1cac8879036b8` |
+| `EV3ZH.ROM` | `16,777,216` 字节 (`16MB`) | 魔改 16MB 完整镜像（前 8MB IFD/ME 与原厂逐字节一致） | `3087b7ee35c3d3b53e8430aeb9034748` | `7c706a1c8194eb5e0b576d575e5593eaf703eb66843e62bec00a9d7e7f93a723` |
+| `EV3ZH_DEF.ROM` | `16,777,216` 字节 (`16MB`) | 原版默认版 16MB 完整镜像（前 8MB 原厂 IFD/ME，保持原厂默认设置，老显卡兼容） | `a8f98bcbaffee2e228974539857b9f0a` | `a90e2b046589c95137a2095ae64328d5a87d9b55aed8f53ea3e741482650372d` |
+| `EV3ZH_8M.bin` | `8,388,608` 字节 (`8MB`) | 魔改 8MB 纯 BIOS 区（`0x800000..0xFFFFFF`，Windows 下 FPT `-bios` 推荐） | `2d0d46e6562901117240d2eff91f1a1b` | `88aa6aa0f76f5117890c25ba7524eb9476515af3a32fc4cdca6b013895d93f68` |
+| `EV3ZH_DEF_8M.bin` | `8,388,608` 字节 (`8MB`) | 原版默认版 8MB 纯 BIOS 区（保持原厂默认设置，老显卡/无 GOP 兼容） | `4fff5807cfb7cf80323bd82a4af1ea78` | `6c794dd475c65124b568fa9e8a4bfaa736bd82d69de036ae3166740f279a798e` |
 
 </details>

@@ -165,10 +165,10 @@ Huananzhi-X99-F8D-PLUS-V1.2/
 
 | File | Size (Bytes) | Description | MD5 | SHA-256 |
 |---|---:|---|---|---|
-| **`F8DPV12ZH_8M.bin`** | `8,388,608` | Modded 8MB BIOS-only region (`0x800000–0xFFFFFF`, preferred for Windows `-bios`) | `e68eb080dfa385b6c7ee6025963f10d7` | `edf5e6fc68ba81ddc168aad2fc47f5fcc3c1918e4d075b091937bfa8f22c0284` |
-| **`F8DPV12ZH_DEF_8M.bin`** | `8,388,608` | Stock-defaults 8MB BIOS-only region (retains stock defaults for legacy/non-GOP GPUs) | `cf09b184022e53b90dd04d3c777444d4` | `030d4324a9e307683294ac86bad0aff4915b5c36cf53337062bb5461ca90ef9b` |
-| **`F8DPV12ZH.ROM`** | `16,777,216` | Modded 16MB full image (first 8MB IFD/SPS byte-identical to stock) | `7a8f1576e465d65153454433142fd8dd` | `0e01b391ca5dea8dbee8e9e9195794523f816739605c8d61d1974008600aa5c2` |
-| **`F8DPV12ZH_DEF.ROM`** | `16,777,216` | Stock-defaults 16MB full image (first 8MB stock IFD/SPS, stock defaults for legacy GPUs) | `4e79d6ee3271ab9ebccd4e8ef753dbb2` | `7cba54712c7fb1d07688bb2998a3bf4e1723a5b2df2b0671dd6836eeac585bd4` |
+| **`F8DPV12ZH_8M.bin`** | `8,388,608` | Modded 8MB BIOS-only region (`0x800000–0xFFFFFF`, preferred for Windows `-bios`) | `8e376471c566b37d1c7e972f72a811d1` | `e1b14a8d36b8fc4ed391189800ee34655e913229f0ca3ec3ad46e43ad4d9cef3` |
+| **`F8DPV12ZH_DEF_8M.bin`** | `8,388,608` | Stock-defaults 8MB BIOS-only region (retains stock defaults for legacy/non-GOP GPUs) | `7b017ae34c86ab993642c976622626af` | `f04b0fdcf586147a65e86c3f90286eae64067e7fb88209d96d5415cd78a8b0f5` |
+| **`F8DPV12ZH.ROM`** | `16,777,216` | Modded 16MB full image (first 8MB IFD/SPS byte-identical to stock) | `9bfed6ef818a5dc879b13b41a7e8d95a` | `7846ac6d5db92c1c7d464ff0978077c38d83665737a12c8ddc28088692b33997` |
+| **`F8DPV12ZH_DEF.ROM`** | `16,777,216` | Stock-defaults 16MB full image (first 8MB stock IFD/SPS, stock defaults for legacy GPUs) | `7c921937a663a34cd1425b4801a2b562` | `4382dda3da9ebd92d04ebb6102b619e4b63236b9cf35dac801cb0e0025b4eae6` |
 | [`bak/F8DPV12.bin`](bak/F8DPV12.bin) | `16,777,216` | Stock 16MB base image (`$FID = X9F8P003`, `2022-12-10`) | `79BE30D903C458F411AF32CC06C9486A` | `657368742AA47515BA4BBC45F5E30E6793C1B212058BFD6FBC217D13C3DC69DA` |
 
 </details>

@@ -19,21 +19,21 @@
       "name": "P8D3ZH_8M.bin",
       "size": 8388608,
       "role": "bios_8m_primary",
-      "sha256": "6d4ac2cb74fc3028a8864dd24ed1e4f48285f8749d71e9f2b8a00f2e065e69fc",
+      "sha256": "73dd77fbc0ca4f250c24565afbcc62609b47ddcc07714c70ee705522fb3e5aad",
       "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-P8D3/P8D3ZH_8M.bin"
     },
     {
       "name": "P8D3ZH_DEF_8M.bin",
       "size": 8388608,
       "role": "bios_8m_default",
-      "sha256": "64096b246fd18cf51215e6da0f585d21c76689f564a04ba293937a8b5eb9a18c",
+      "sha256": "6bfb90ae160736d5b1ad690894f3400212b71102fa8611b2f37f3b35594a0158",
       "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-P8D3/P8D3ZH_DEF_8M.bin"
     },
     {
       "name": "P8D3ZH.ROM",
       "size": 16777216,
       "role": "full_rom",
-      "sha256": "8784945210b4e5bdf23b508a90d4f922244a61a7f88d4b77dd1aa59125145a91",
+      "sha256": "c0db6c47dd13bbe0d1fcb49fc65200e0d2672bb6c2eda42a44752f310e55d498",
       "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-P8D3/P8D3ZH.ROM",
       "biosOffset": 8388608,
       "biosSize": 8388608,
@@ -44,7 +44,7 @@
       "name": "P8D3ZH_DEF.ROM",
       "size": 16777216,
       "role": "full_rom_default",
-      "sha256": "ff08923a8ff80f198b1d0fa15875ea19d3c38084be75587d2e225e248ec51309",
+      "sha256": "07787468dc6427d2d97703fd61eadf7a702bf954162b1fcc9fcf669a68e5fe86",
       "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-P8D3/P8D3ZH_DEF.ROM",
       "biosOffset": 8388608,
       "biosSize": 8388608,

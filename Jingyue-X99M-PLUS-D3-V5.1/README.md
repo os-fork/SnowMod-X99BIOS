@@ -154,10 +154,10 @@ Jingyue-X99M-PLUS-D3-V5.1/
 
 | 文件 | 大小 (Bytes) | 说明 | MD5 | SHA-256 |
 |---|---:|---|---|---|
-| **`JYMPD3V5ZH_8M.bin`** | `8,388,608` | 魔改 8MB 纯 BIOS 区（`0x800000–0xFFFFFF`，Windows `-bios` 首选） | `f1db613dfed22a30facfe9975e41f654` | `65726d6f4e08d77a510110ba4e47f46805908f11629bdda48f48714740d812a0` |
-| **`JYMPD3V5ZH_DEF_8M.bin`** | `8,388,608` | 原版默认版 8MB 纯 BIOS 区（保持原厂默认设置，老显卡/无 GOP 兼容） | `9f0c8c800d62c3111ac482c8ff063957` | `58376cb17862f09d9b52f3f04b013c83423abbc01d51d79273ff57eb2e96e9c1` |
-| **`JYMPD3V5ZH.ROM`** | `16,777,216` | 魔改 16MB 完整镜像（前 8MB IFD/ME 与原厂逐字节一致） | `b78d84e34c8ec5fd8d0e05db8a68cb8b` | `627917b79ec602fbaff1e5b758c6092f6ff2b097f284952366f6053ec8d39926` |
-| **`JYMPD3V5ZH_DEF.ROM`** | `16,777,216` | 原版默认版 16MB 完整镜像（前 8MB 原厂 IFD/ME，保持原厂默认设置，老显卡兼容） | `bb3d8158d40960952828b2a36ed35372` | `6c44fe41661f81dcee580e3f7dfbae1522deea88bfeed4de111cf3f995537327` |
+| **`JYMPD3V5ZH_8M.bin`** | `8,388,608` | 魔改 8MB 纯 BIOS 区（`0x800000–0xFFFFFF`，Windows `-bios` 首选） | `844a595b242c7fa6dfa27c26df651bb6` | `a92f65a0302c461141a7b7e08d573f6ab4d5b3501cf74d4d9a902a4a59008415` |
+| **`JYMPD3V5ZH_DEF_8M.bin`** | `8,388,608` | 原版默认版 8MB 纯 BIOS 区（保持原厂默认设置，老显卡/无 GOP 兼容） | `763f55047946be96fdeb6825c825f9e8` | `c2916544bd199249a8e2fae2c7953157040c36ed03fb1ccb1faa6f08a6d4046f` |
+| **`JYMPD3V5ZH.ROM`** | `16,777,216` | 魔改 16MB 完整镜像（前 8MB IFD/ME 与原厂逐字节一致） | `4ffa04eb20e04df94c1c93e3494c5aed` | `8630a8bf9ac8860022e9af3e8aca3e7de297a095eded017fe14f1fdb7708673f` |
+| **`JYMPD3V5ZH_DEF.ROM`** | `16,777,216` | 原版默认版 16MB 完整镜像（前 8MB 原厂 IFD/ME，保持原厂默认设置，老显卡兼容） | `1cc573fef68de789d41a66f1e2da2d21` | `f80b839ca689cf2f970417171707c99a933d94a58cca68789c13d7532a479357` |
 | [`bak/X9MP2014_D3.bin`](bak/X9MP2014_D3.bin) | `16,777,216` | 原厂 16MB 底包（`X9MP2014`，2024-01-17） | `c4ccfc0d73a3cd41106fb363f7f04139` | `6baddf6a433b04dd4d500bf84fae270f4c4ba9bc18d98883c6b97471bdea917f` |
 
 </details>

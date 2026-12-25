@@ -140,8 +140,8 @@ Kingbox-X99-Ultra-D3/
 
 | 文件 | 大小 (Bytes) | 说明 | MD5 | SHA-256 |
 |---|---:|---|---|---|
-| **`KBD3ZH_8M.bin`** | `8,388,608` | 魔改 8MB 纯 BIOS Region（`fptw64 -bios` 刷写） | `efe8890792a805a974dd70d5e85a2787` | `0239e2e9e274b6d11ce1a05c9a8c4d1488bdc3748ac45231f12487d055cb35a3` |
-| **`KBD3ZH_DEF_8M.bin`** | `8,388,608` | 原版默认版 8MB 纯 BIOS 区（保持原厂默认设置，老显卡/无 GOP 兼容） | `e33caacb6c34218a190a400b49310324` | `bf605a53d1d95e37a190d1a83e767ef9bd85fb69f7985fb40ae92c038d9df9e8` |
+| **`KBD3ZH_8M.bin`** | `8,388,608` | 魔改 8MB 纯 BIOS Region（`fptw64 -bios` 刷写） | `dc165787e201165315a34e39f6853a75` | `06223e21dd367fce849eae1c003b7973f259032a081f1eb57fe46c4ba76065d1` |
+| **`KBD3ZH_DEF_8M.bin`** | `8,388,608` | 原版默认版 8MB 纯 BIOS 区（保持原厂默认设置，老显卡/无 GOP 兼容） | `7c2575d502db6743d8796b9a3a67b1d9` | `427cacd57391a154992e3b6939d25a97a2b618b664dae6eb88de43d8994ce096` |
 | [`bak/X9UD3001_8M.rom`](bak/X9UD3001_8M.rom) | `8,388,608` | 原厂 8MB BIOS Region 底包（`X9UD3001`） | `16b067c34990fb37c9f388746562ebfe` | `f50cbd2f949932242b8eda6783fc5c119efd8d1482b2a0f6521558a1203cd9f0` |
 
 </details>

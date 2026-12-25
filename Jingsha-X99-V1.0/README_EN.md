@@ -163,10 +163,10 @@ Jingsha-X99-V1.0/
 
 | File | Size (Bytes) | Description | MD5 | SHA-256 |
 |---|---:|---|---|---|
-| **`JSV10ZH_8M.bin`** | `8,388,608` | Modded 8MB pure BIOS region (`0x800000–0xFFFFFF`, primary for Windows `-bios`) | `bf80baa2ce4458767e53beb660c7a17a` | `4fc7f6f5decb05cf13aaed0f6945adb7dc264260ffcfbe735fe32c009cfa8c9a` |
-| **`JSV10ZH_DEF_8M.bin`** | `8,388,608` | Stock-default 8MB pure BIOS region (stock defaults kept, legacy/non-GOP GPU compatible) | `1dd8fc1830e863825d446d89692f6fdb` | `461efed1eae98ce51e9e8405a92ed535a406ee704f5db94e06ff39d38214d6c9` |
-| **`JSV10ZH.ROM`** | `16,777,216` | Modded 16MB full image (lower 8MB IFD/ME byte-for-byte identical to stock) | `efb1a279a3f903c92c4b225540f291b6` | `b415cc8426e6ab900ea0960e8e844191b3c5109afedad89021b01d172ba17c04` |
-| **`JSV10ZH_DEF.ROM`** | `16,777,216` | Stock-default 16MB full image (lower 8MB stock IFD/ME, stock defaults kept, legacy GPU compatible) | `3523b32d447163ac0cf6ff660b57b8c0` | `b66f747134e30c117d6ce41988d969c65793ad8a8c0d953606ca856fda91822b` |
+| **`JSV10ZH_8M.bin`** | `8,388,608` | Modded 8MB pure BIOS region (`0x800000–0xFFFFFF`, primary for Windows `-bios`) | `a8ffb508a5e131c05924ca48fa1ff09d` | `eb93635f3f0c0eea31e3e019c1c0db1c1611361e5975ebdff826efbc0df2b5f0` |
+| **`JSV10ZH_DEF_8M.bin`** | `8,388,608` | Stock-default 8MB pure BIOS region (stock defaults kept, legacy/non-GOP GPU compatible) | `d0866e980e8a77c570edfdf4bd25f842` | `a0dc384ebe6a47206f3971b20709f3d618ccda523bd4839e54d326d05b7edf69` |
+| **`JSV10ZH.ROM`** | `16,777,216` | Modded 16MB full image (lower 8MB IFD/ME byte-for-byte identical to stock) | `f2b394c5a36af90117ca29aec03bc276` | `2497d70b942c7456d4ec84cdba2bf7277e089d59dc7400a2c02491d214ce13b9` |
+| **`JSV10ZH_DEF.ROM`** | `16,777,216` | Stock-default 16MB full image (lower 8MB stock IFD/ME, stock defaults kept, legacy GPU compatible) | `788eb396499afe4ccfe782656ed5b7fd` | `411561bba68b416e45d7a1eb4f6c0359314f6ae39037e129c771dbfea9a34d05` |
 | [`bak/jingsha_x99_orig.bin`](bak/jingsha_x99_orig.bin) | `16,777,216` | Stock 16MB base image (`KLX99018`, 2023-04-21) | `317f4f488b2a55b13beba918e4932970` | `75e969fe379af247292e9537aff5d4d007619b9061222f3344d5ee1f60690a1b` |
 
 </details>

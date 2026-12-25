@@ -155,10 +155,10 @@ Jingyue-X99M-GAMING-D4/
 
 | File | Size (Bytes) | Description | MD5 | SHA-256 |
 |---|---:|---|---|---|
-| **`MGD4ZH_8M.bin`** | `8,388,608` | Modded 8MB pure BIOS region (`0x800000–0xFFFFFF`, primary for Windows `-bios`) | `e10fd2b85e0dd0fa2ee33861e48b1359` | `b07357f2017635b01ccb5d36987e7eca41258078afc6d246e692cfd78fbcf2b1` |
-| **`MGD4ZH_DEF_8M.bin`** | `8,388,608` | Stock-default 8MB pure BIOS region (stock defaults kept, legacy/non-GOP GPU compatible) | `7806aa6e881f7a5978b8b65392169550` | `5d0b5ccda03e73a3f52f39a94a6f7bf099a6055b662b5e406d0146d35f15f0cd` |
-| **`MGD4ZH.ROM`** | `16,777,216` | Modded 16MB full image (lower 8MB IFD/ME byte-for-byte identical to stock) | `624c664c4327c22017f2618844ffcec5` | `f212b34be5d97db3a8ee944ec6b084dfa664b778186dcadca02b1a684578cc0e` |
-| **`MGD4ZH_DEF.ROM`** | `16,777,216` | Stock-default 16MB full image (lower 8MB stock IFD/ME, stock defaults kept, legacy GPU compatible) | `4712562d3af53ac9c90d912f3adf1313` | `b81a1c4fdd64c8fb688a3221f062f8ff3250e37094a7f1186d8dae26ccda9629` |
+| **`MGD4ZH_8M.bin`** | `8,388,608` | Modded 8MB pure BIOS region (`0x800000–0xFFFFFF`, primary for Windows `-bios`) | `c567b38c570a9562b97ae3805cfb00e5` | `f5e0eefb79f300c7befcbb203987470460a13377a434d43c725f5af22fd61165` |
+| **`MGD4ZH_DEF_8M.bin`** | `8,388,608` | Stock-default 8MB pure BIOS region (stock defaults kept, legacy/non-GOP GPU compatible) | `34e05acadff4587838803bdcdb5e77eb` | `0a0bec22bf88c980cf7eb9aabc11f50867612a8dec0ee695497326f71739ef66` |
+| **`MGD4ZH.ROM`** | `16,777,216` | Modded 16MB full image (lower 8MB IFD/ME byte-for-byte identical to stock) | `2194b1e5f5f27ffb18b84fef1acaf3ba` | `2bb2f6df5dfc307a1ee1a26c2043ad6cbb7805becabf28ac8bd25ac1fe9decbf` |
+| **`MGD4ZH_DEF.ROM`** | `16,777,216` | Stock-default 16MB full image (lower 8MB stock IFD/ME, stock defaults kept, legacy GPU compatible) | `cf596abcd739dec6078f8c4ffdbe197c` | `007fc344ce7f5bd3fcc7f020c07cd9095e9bfcd03490ef66d6f7b69f1b21b26c` |
 | [`bak/JGINYUE_X99M.bin`](bak/JGINYUE_X99M.bin) | `16,777,216` | Stock 16MB base image (`X9MPA002`, 2024-10-09) | `01ca6353b7c48c2321721a9677221589` | `c26ee0fc1ef5e3e2bd7a1d072e1ae9636fcbe6fd2f6705abb71d394c44b9d450` |
 
 </details>

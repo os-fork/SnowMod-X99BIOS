@@ -152,10 +152,10 @@ Huananzhi-X99-TF-V1.0/
 
 | File | Size (Bytes) | Description | MD5 | SHA-256 |
 |---|---:|---|---|---|
-| **`TFV10ZH_8M.bin`** | `8,388,608` | Sweet-Spot 8MB BIOS-only region (preferred for Windows `-bios`) | `be444264e40d23bc048acc34087d7c78` | `2f3c8d1dd6f3f8a2b34d85d5cbdd662bc47f54c39a11c08d28bc04fe1865362e` |
-| **`TFV10ZH_DEF_8M.bin`** | `8,388,608` | Stock-Defaults 8MB BIOS-only region (stock defaults, legacy/non-GOP GPU compatible) | `c626407349102252f6530680c08c2c27` | `37f7b8c24ba00f799658469b08c3de3f6c18a46dc10540079c507c3b3be94ff2` |
-| **`TFV10ZH.ROM`** | `16,777,216` | Modded 16MB full image (stock IFD/ME + modded BIOS region) | `98a791d6aedb2d397850bc029d35498e` | `e62b62d8a5b1cb1b49572ace5af0cfec370871339ee463781609fbd1ea0f759c` |
-| **`TFV10ZH_DEF.ROM`** | `16,777,216` | Stock-Defaults 16MB full image (stock defaults, legacy GPU compatible) | `41bef2498a7289b08fcf48155764db60` | `26634456dc99fc1b2e62a84ecbc4fc7b90ca3d0f45ff6498178dfcce48bec532` |
+| **`TFV10ZH_8M.bin`** | `8,388,608` | Sweet-Spot 8MB BIOS-only region (preferred for Windows `-bios`) | `bbd9ffa78d394a5c31bbb396721177ac` | `e1b5f2defff4979c9b665da49bf4530cd5ae010b61a69569cfa41e0946222eef` |
+| **`TFV10ZH_DEF_8M.bin`** | `8,388,608` | Stock-Defaults 8MB BIOS-only region (stock defaults, legacy/non-GOP GPU compatible) | `83643d217045ccde1320afb780fc0325` | `f50c93800c3b26d4f2b1da5feb233ce62bc1ed04643d9c29d0ee82f5793207d2` |
+| **`TFV10ZH.ROM`** | `16,777,216` | Modded 16MB full image (stock IFD/ME + modded BIOS region) | `a547a0a84148a1aab3ec9f6f19d71b0c` | `4f9b1ccff1b4f63325613792d9ff128ca848d9fdc76f40dd026c97c9d4c771e6` |
+| **`TFV10ZH_DEF.ROM`** | `16,777,216` | Stock-Defaults 16MB full image (stock defaults, legacy GPU compatible) | `e3404b2ae763fe943e966f90e8249d5b` | `df6ba397aa5a30295bc953c2ccb0495a3fee1c538213a5b26ddba48c2c17dd7b` |
 | [`bak/tfjix30.bin`](bak/tfjix30.bin) | `16,777,216` | Stock 16MB base image (`$FID = G3X99016`, `2021-10-01`) | `9ABE039FA76410561C410122F502F2E4` | `BCBD7594CA66F4D18D26A1D2980F238ACAFEDB8E2ED646DCBAA0E5D2297EE7AC` |
 
 </details>

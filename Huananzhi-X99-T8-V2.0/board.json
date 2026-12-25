@@ -22,21 +22,21 @@
       "name": "T8V20ZH_8M.bin",
       "size": 8388608,
       "role": "bios_8m_primary",
-      "sha256": "6a6a7ef3ea261c07d08e536eb29842b9125fba8d2f7f44ad39944f364aa45c30",
+      "sha256": "d38959b44433de13867d77087c2277c90edcbc02a5a8bf5e5b0eeb3af703e1a5",
       "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-T8-V2.0/T8V20ZH_8M.bin"
     },
     {
       "name": "T8V20ZH_DEF_8M.bin",
       "size": 8388608,
       "role": "bios_8m_default",
-      "sha256": "8fc6962b8b8371e891796caf100698c3aab40908fc753372e40cb00e154228e4",
+      "sha256": "6db69537b472e5a7696b0d8237db0bb8e490c0dea054c7d31e519f70413e2778",
       "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-T8-V2.0/T8V20ZH_DEF_8M.bin"
     },
     {
       "name": "T8V20ZH.ROM",
       "size": 16777216,
       "role": "full_rom",
-      "sha256": "952201c0770fbef33a3c82d16cc3ab3df3f0c694fbd71f9b618bdd2f6f087589",
+      "sha256": "8c6b66912562776a21d0f8efaac430e272e5737646a36d430eabe1fa9d2b1036",
       "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-T8-V2.0/T8V20ZH.ROM",
       "biosOffset": 8388608,
       "biosSize": 8388608,
@@ -47,7 +47,7 @@
       "name": "T8V20ZH_DEF.ROM",
       "size": 16777216,
       "role": "full_rom_default",
-      "sha256": "203e279e5f5260c66a60dafb4ceda8494e8807eb65b4abcc12422cfab15180e5",
+      "sha256": "9bdfc2506d060aae7efcc3ebfff0d7390eab333b7fe97d658223bd78009074d1",
       "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-T8-V2.0/T8V20ZH_DEF.ROM",
       "biosOffset": 8388608,
       "biosSize": 8388608,

@@ -160,10 +160,10 @@ Jingyue-X99M-GAMING-D3-ARGB/
 
 | File | Size (Bytes) | Description | MD5 | SHA-256 |
 |---|---:|---|---|---|
-| **`MGD3ZH_8M.bin`** | `8,388,608` | Modded 8MB pure BIOS region (`0x800000–0xFFFFFF`, primary for Windows `-bios`) | `dbfab78ff2a20b93800771cf89e5631e` | `268eeae2cbabe1c1bc362240cf738f5db6001ee6087f2864e9b1e2818867c93d` |
-| **`MGD3ZH_DEF_8M.bin`** | `8,388,608` | Stock-default 8MB pure BIOS region (stock defaults kept, legacy/non-GOP GPU compatible) | `97bc11b1e502dbb31d7ecad6c96bdb2f` | `e68fcc114049a4279cabda558b7519f7f294031ed10850c657713a42edc8a02f` |
-| **`MGD3ZH.ROM`** | `16,777,216` | Modded 16MB full image (lower 8MB IFD/ME byte-for-byte identical to stock) | `84efc110baf48c79d57fbe0cfc43c48b` | `1f50b7e95a88ddae91fbc07373f1e61682a6b044820b3a1f7dfb1554b92c10d1` |
-| **`MGD3ZH_DEF.ROM`** | `16,777,216` | Stock-default 16MB full image (lower 8MB stock IFD/ME, stock defaults kept, legacy GPU compatible) | `5604240b017e9f6c3825c2878f524a5e` | `3de8e9e7083d570aba46b8ab9e8f46d5ec86d5b2ccebf99c9cedee3711809ea3` |
+| **`MGD3ZH_8M.bin`** | `8,388,608` | Modded 8MB pure BIOS region (`0x800000–0xFFFFFF`, primary for Windows `-bios`) | `99669918de2a0e590b78dd7e4463c019` | `8fe0a003128c0105ea6f9c063cc03c49bf1d00428680fc5bb73d12ade6d26fe1` |
+| **`MGD3ZH_DEF_8M.bin`** | `8,388,608` | Stock-default 8MB pure BIOS region (stock defaults kept, legacy/non-GOP GPU compatible) | `d10dc9e6ee4d2314d1520ea22ec42d95` | `be13114737171c1b065a4d4bef1908abec51ebc1b967703591199b857900c060` |
+| **`MGD3ZH.ROM`** | `16,777,216` | Modded 16MB full image (lower 8MB IFD/ME byte-for-byte identical to stock) | `c658171b4173ea35f3ec4ffe240becd9` | `cf8634956129e8f61e51b38b54c89924760a47569d4da6db9bc8aa8a04fe97d0` |
+| **`MGD3ZH_DEF.ROM`** | `16,777,216` | Stock-default 16MB full image (lower 8MB stock IFD/ME, stock defaults kept, legacy GPU compatible) | `7c9065ab07df8df57c5b7795f96c673c` | `7e9fcdecb8f80da95c772be5be0f7eca90be9d2f90f067a6847ebb8503fcb352` |
 | [`bak/X9MPS007.bin`](bak/X9MPS007.bin) | `16,777,216` | Official stock 16MB base image (`X9MPS007`, 2026-03-18) | `b62f01a279a195a18cd700e56e66a5ba` | `9d52305975bcf093741eb7f0c39bfa95cabd12c3d3ab3f82f8ae7ab9b68713fd` |
 
 </details>

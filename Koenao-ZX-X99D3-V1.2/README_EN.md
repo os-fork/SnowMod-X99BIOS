@@ -151,8 +151,8 @@ Koenao-ZX-X99D3-V1.2/
 
 | File | Size (Bytes) | Description | MD5 | SHA-256 |
 |---|---:|---|---|---|
-| **`ZXD3V12ZH_8M.bin`** | `8,388,608` | Sweet-Spot 8MB pure BIOS Region (preferred for `-bios`) | `438c37f24c838e724033a64acafeefd8` | `f2c017e65ea87a36b04f0edb7110368f1cb4f0a1fe26b1c46aee1c71af6c3d14` |
-| **`ZXD3V12ZH_DEF_8M.bin`** | `8,388,608` | Stock-Defaults 8MB pure BIOS Region (stock defaults, legacy/non-GOP GPU compatible) | `7bae5878b4fab67059aeccc68da3f035` | `04d306f79e66c3cf10d069377f4ee8dfaf492d04f573f4d2d3cf416f3c2df9d0` |
+| **`ZXD3V12ZH_8M.bin`** | `8,388,608` | Sweet-Spot 8MB pure BIOS Region (preferred for `-bios`) | `b027a7ad87c1fc61690ab218425e1a7f` | `cd2e53764fcd6ef986d7d3ec61942afad1106ae4fc3b05551fab63cac5ffb220` |
+| **`ZXD3V12ZH_DEF_8M.bin`** | `8,388,608` | Stock-Defaults 8MB pure BIOS Region (stock defaults, legacy/non-GOP GPU compatible) | `c5ef39e09e807bbdbb9154785cd0a5cd` | `f789ab3a3c916c008a9fde95cd87cb764959282258f7e99274676b7cd946b903` |
 | [`bak/ZX_X99D3V1.2.rom`](bak/ZX_X99D3V1.2.rom) | `8,388,608` | Stock 8MB pure BIOS Region base (`$FID = KLX99109`, `2020-12-23`) | `7D173807FE95B23319352CA9DDE11971` | `4389AB526AA31FEE7708C9A3414A92854E19F65208FFF2BBBE533F5FD7A02E6F` |
 
 </details>

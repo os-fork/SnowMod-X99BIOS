@@ -19,21 +19,21 @@
       "name": "D8IZH_8M.bin",
       "size": 8388608,
       "role": "bios_8m_primary",
-      "sha256": "dd14f38ca8fda425e4608bb58370d3f59cdf5090dd077227b075c901a1ccfb3c",
+      "sha256": "6924384973d578c366888e3a38b183ae99c91e3753a363503715a9ae180dc6a8",
       "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-D8I-PLUS/D8IZH_8M.bin"
     },
     {
       "name": "D8IZH_DEF_8M.bin",
       "size": 8388608,
       "role": "bios_8m_default",
-      "sha256": "c165594aaa038d3c022af428642d92156e11fed8d23d8e56b61b24584c1f9742",
+      "sha256": "f538bdbb4a20649ccd12fcc02d033a74f6526d6d44986719a16047c4889b723f",
       "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-D8I-PLUS/D8IZH_DEF_8M.bin"
     },
     {
       "name": "D8IZH.ROM",
       "size": 16777216,
       "role": "full_rom",
-      "sha256": "54f42d03cf533ce163d577658ce4e4745a104e40b9c822fb1ec6598240ef920b",
+      "sha256": "eea865c1f684af54aaab362f63c79f709941bfbcad989af4b73a9b978b36883b",
       "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-D8I-PLUS/D8IZH.ROM",
       "biosOffset": 8388608,
       "biosSize": 8388608,
@@ -44,7 +44,7 @@
       "name": "D8IZH_DEF.ROM",
       "size": 16777216,
       "role": "full_rom_default",
-      "sha256": "edd25dba8ca6510b5ef2b9c93a30d68ec1b61ac51b4e82f41b072634c6bbc208",
+      "sha256": "c5ea0c16932739f6b9986eb56f802e0a9a222dc8426b08d394747caac7b96cd8",
       "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-D8I-PLUS/D8IZH_DEF.ROM",
       "biosOffset": 8388608,
       "biosSize": 8388608,

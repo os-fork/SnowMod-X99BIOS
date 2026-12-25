@@ -156,10 +156,10 @@ Angxun-X99-DS4-V1.6/
 
 | File | Size (Bytes) | Description | MD5 | SHA-256 |
 |---|---:|---|---|---|
-| **`AXDS4ZH_8M.bin`** | `8,388,608` | Modded 8MB BIOS-only region (`0x800000–0xFFFFFF`, preferred for Windows `-bios`) | `82e4f3c716d24c35877d9c21fd71026e` | `df7aede250949d3ce141225cc8e91cdd755518822832679d3b80cec61a93ef3d` |
-| **`AXDS4ZH_DEF_8M.bin`** | `8,388,608` | Stock-defaults 8MB BIOS-only region (retains stock defaults for legacy/non-GOP GPUs) | `5dc919ff1204d170b1328499a259805b` | `b770b96a3c96e51534ebf1ece9ae41a173a671703f9da345c119a4206633259f` |
-| **`AXDS4ZH.ROM`** | `16,777,216` | Modded 16MB full image (first 8MB IFD/ME byte-identical to stock) | `bfd339e0d75f30741fc50114a7f7e9c1` | `2bcac6ef34055b694b9b2201d0021ae22c6bb35625377aa9ef59c89907010852` |
-| **`AXDS4ZH_DEF.ROM`** | `16,777,216` | Stock-defaults 16MB full image (first 8MB stock IFD/ME, stock defaults for legacy GPUs) | `72163608aa16a1b5fa36a90dba37814d` | `a241bb991d6b0c39b7bae1f1c0b8579f0747b46baa96230843900c0804fad8c6` |
+| **`AXDS4ZH_8M.bin`** | `8,388,608` | Modded 8MB BIOS-only region (`0x800000–0xFFFFFF`, preferred for Windows `-bios`) | `993ea740955b053be10bd8d2849ea1da` | `5fd9b4c88e8ba4fae4d1c6201693b3ed529c76e3a13f578466b6ea6b4a204849` |
+| **`AXDS4ZH_DEF_8M.bin`** | `8,388,608` | Stock-defaults 8MB BIOS-only region (retains stock defaults for legacy/non-GOP GPUs) | `244ef3728dde4ec0b5266972f939dd56` | `b36c2d8e64a9e23edb7a659aa67b4c2484180a6c8188c509b995e7283f8698e6` |
+| **`AXDS4ZH.ROM`** | `16,777,216` | Modded 16MB full image (first 8MB IFD/ME byte-identical to stock) | `124ec6e3e0f4aaecda1b773dc9f1b000` | `7fe791556f988ff8719ad07e8349bdc10baedb2ea9966882dec969101d6fc6a3` |
+| **`AXDS4ZH_DEF.ROM`** | `16,777,216` | Stock-defaults 16MB full image (first 8MB stock IFD/ME, stock defaults for legacy GPUs) | `719f4c1040f16b29d1a55c04d0b50df0` | `0f6400f4030d4f6ad0a9782e12e178d4d298b147f4e0fcde8a2969b2e1bd9a4d` |
 | [`bak/X9DS4006.bin`](bak/X9DS4006.bin) | `16,777,216` | Stock 16MB base image (`X9DS4006`, 2025-11-17) | `6364a26ce7be7159434a2418dabc7681` | `f4be519790349df8dd6ab46e24d97b4cfcc9efdcc1ff49e21699f24775794adc` |
 
 </details>

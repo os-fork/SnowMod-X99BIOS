@@ -19,21 +19,21 @@
       "name": "A3V12ZH_8M.bin",
       "size": 8388608,
       "role": "bios_8m_primary",
-      "sha256": "8bb6d541cd5b13ac380096a47aba2f5b29ad101f7e35f4a30c59f5b890c74ed7",
+      "sha256": "ef883f0b670b935b6ab1f74fc9c3d39c7b54155efded63a8f6230ee033babf7b",
       "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/Angxun-X99-A3-V1.2/A3V12ZH_8M.bin"
     },
     {
       "name": "A3V12ZH_DEF_8M.bin",
       "size": 8388608,
       "role": "bios_8m_default",
-      "sha256": "9df3632139b9750e94d05f34ab421374abdbbaa3a80ecb90cc0ce5d5e585656e",
+      "sha256": "d81ee8cfa2c3d67882a4d2c492b84228e7f7148fd443e5a2b2d41f6f7dbff56c",
       "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/Angxun-X99-A3-V1.2/A3V12ZH_DEF_8M.bin"
     },
     {
       "name": "A3V12ZH.ROM",
       "size": 16777216,
       "role": "full_rom",
-      "sha256": "0783b4e46c6afd9940626fa162c8eb3d8d02b5e91a06a5d53ee587f79caa07d4",
+      "sha256": "ffef347203be3032b7c26baf00b26128bd6750b9ba4273c435f7818d361fcd5f",
       "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/Angxun-X99-A3-V1.2/A3V12ZH.ROM",
       "biosOffset": 8388608,
       "biosSize": 8388608,
@@ -44,7 +44,7 @@
       "name": "A3V12ZH_DEF.ROM",
       "size": 16777216,
       "role": "full_rom_default",
-      "sha256": "d9737e856d51206fea50ad617799682feb2dd8280a81b32bc5c1e802a5e8c39a",
+      "sha256": "34da93724117803396ae913cb9765877373f29279168bd3ec1e3251eb1b272e4",
       "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/Angxun-X99-A3-V1.2/A3V12ZH_DEF.ROM",
       "biosOffset": 8388608,
       "biosSize": 8388608,

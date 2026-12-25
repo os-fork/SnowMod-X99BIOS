@@ -145,10 +145,10 @@ Huananzhi-X99-QD4-V1.0/
 
 | 文件 | 大小 (Bytes) | 说明 | MD5 | SHA-256 |
 |---|---:|---|---|---|
-| **`QD4ZH_8M.bin`** | `8,388,608` | 魔改 8MB 纯 BIOS 区（`0x800000–0xFFFFFF`，Windows `-bios` 首选） | `b0e7904ce22c9f0b1fe96ede7250f525` | `29d0c7a70469a1032eb24bdd3f1d732af8cbec4e393d43522902718a80d843bf` |
-| **`QD4ZH_DEF_8M.bin`** | `8,388,608` | 原版默认版 8MB 纯 BIOS 区（保持原厂默认设置，老显卡/无 GOP 兼容） | `eab055e13432c6802479d7696fa4a8d9` | `7d8a0fa9de66fd0b103b9e42cb538ca44d3cd8640f5677734fe5cc8bd2f8ac6d` |
-| **`QD4ZH.ROM`** | `16,777,216` | 魔改 16MB 完整镜像（前 8MB IFD/ME 与原厂逐字节一致） | `5a0b5f42afb2ddc8f4e81b7e360d72a4` | `8ea34970b0fd6f521a94a45f23b4c1bc89195c34ea70dabed22d2cf73d608e58` |
-| **`QD4ZH_DEF.ROM`** | `16,777,216` | 原版默认版 16MB 完整镜像（前 8MB 原厂 IFD/ME，保持原厂默认设置，老显卡兼容） | `227c61469f28ab7edeaf79765821e892` | `44fb4ee2efa9c9dcdf2dd2836a09829753388ffd78726f34841fca7f228728b3` |
+| **`QD4ZH_8M.bin`** | `8,388,608` | 魔改 8MB 纯 BIOS 区（`0x800000–0xFFFFFF`，Windows `-bios` 首选） | `4824a9237bea6d46ffb02f5eb761c0b3` | `1e0b9831022cc4061570a32c51afd1b291f89b56f3eb3d975f03258410ae3541` |
+| **`QD4ZH_DEF_8M.bin`** | `8,388,608` | 原版默认版 8MB 纯 BIOS 区（保持原厂默认设置，老显卡/无 GOP 兼容） | `5b24c8c4bb0a1e6d6875e690f1983658` | `c38c4943651e8edfdd68936fc3222946db11729d48599a9c737801f3867d186e` |
+| **`QD4ZH.ROM`** | `16,777,216` | 魔改 16MB 完整镜像（前 8MB IFD/ME 与原厂逐字节一致） | `befac79291e00096d31fee4da1392dbd` | `85f48e97ca2254ad985d0e96c0c387d852a31d28fa1a73d57c5d76574cb6652d` |
+| **`QD4ZH_DEF.ROM`** | `16,777,216` | 原版默认版 16MB 完整镜像（前 8MB 原厂 IFD/ME，保持原厂默认设置，老显卡兼容） | `e92d3e9dc7f93d53958bd2467d9fe554` | `0d24f7001e03862d39a3ebbad0204b2d9f34679062bcea615bf91b1954d644ae` |
 | [`bak/QD4V10.bin`](bak/QD4V10.bin) | `16,777,216` | 原厂 16MB 底包（`H81X9903`，2022-10-10） | `1b8da14b7968af4f76f35c1204ccd7e5` | `67fb351308197c5a4fa4dd9343b0470ed99a682e7e6e4f18ee060337ea2447c0` |
 
 </details>

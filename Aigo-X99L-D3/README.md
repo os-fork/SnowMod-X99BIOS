@@ -110,10 +110,10 @@ Aigo-X99L-D3/
 
 | 文件 | 大小 (Bytes) | 说明 | MD5 | SHA-256 |
 |---|---:|---|---|---|
-| **`X99LD3ZH.ROM`** | `16,777,216` | 甜点版 16MB 完整镜像 | `7452fd08fc86a9409b76265fe9d8837d` | `8826458d87b120047816642368c02cd57d88a954790c0d913dcaefa3fccde3e0` |
-| **`X99LD3ZH_8M.bin`** | `8,388,608` | 甜点版 8MB 纯 BIOS Region | `897074f15e5cd549c913e0c27e92a8d7` | `2feadaf8d847e377aa9c0e69cd192c8df8b0a6ceb09a3e8f0a892f492ddd75c6` |
-| **`X99LD3ZH_DEF.ROM`** | `16,777,216` | 原版默认版 16MB 完整镜像（老显卡兼容） | `e45d595af8ea0a9c7670e57869915a0d` | `39c257d30f097da05e3e2c8457c81f18954a9a362a1142b41de6bb46413d0449` |
-| **`X99LD3ZH_DEF_8M.bin`** | `8,388,608` | 原版默认版 8MB 纯 BIOS 区（老显卡兼容） | `050fcdceeeeb662b94e59e9755bf7470` | `e6d944eaf3307223f1f05d34c7db2f39ba8ba0330e1f91beb827080b7627e228` |
+| **`X99LD3ZH.ROM`** | `16,777,216` | 甜点版 16MB 完整镜像 | `7b0882b03bd8053a05496c4df646c0b9` | `58759f1d3b8dfb5b5ad2b9453527581d0268158f0a25e05e7fe252a51f94935a` |
+| **`X99LD3ZH_8M.bin`** | `8,388,608` | 甜点版 8MB 纯 BIOS Region | `8b65f4a30f4fc34d4572e575a2449e04` | `3e170b2ffa05c7a586e5cd4bc1ecb56d8a24d57f6947063fbd51435a14cc1fa2` |
+| **`X99LD3ZH_DEF.ROM`** | `16,777,216` | 原版默认版 16MB 完整镜像（老显卡兼容） | `cc154aa5eebec9dc2dd37349ea5d2a11` | `f11e5b315ac9cffe6e2deee6d2c10161427b8bfcddd639326ab7dfef4cdd93ba` |
+| **`X99LD3ZH_DEF_8M.bin`** | `8,388,608` | 原版默认版 8MB 纯 BIOS 区（老显卡兼容） | `caaa91bdd03ab3c76c5afc2c9d9a5441` | `e057b0ad908296e0edfda4e0210aa64961a7fc63082662f21b59a6fc1eac82ad` |
 | [`bak/AGX99111_stock.rom`](bak/AGX99111_stock.rom) | `16,777,216` | 原厂 16MB 备份底包（`AGX99111`） | `4ca4f1b07465205d4a3995df8163a455` | `ded865af9a3101edcd41a19272427435ce2e1db9a2a6ff50599f966176b94ba0` |
 
 </details>

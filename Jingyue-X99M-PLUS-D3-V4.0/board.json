@@ -19,21 +19,21 @@
       "name": "X99MD3ZH_V40_8M.bin",
       "size": 8388608,
       "role": "bios_8m_primary",
-      "sha256": "233b0be1f9540b5d70878bc56a86b98e9573fceadd884e00a0b0b0141a5b1d70",
+      "sha256": "4fa150aef70529774247520134b34ed1cc753580a12eee3a10f967dc25b93cf2",
       "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99M-PLUS-D3-V4.0/X99MD3ZH_V40_8M.bin"
     },
     {
       "name": "X99MD3ZH_V40_DEF_8M.bin",
       "size": 8388608,
       "role": "bios_8m_default",
-      "sha256": "737cf33335f62ac34da91d40ad0319a38bf4d4f48a40c5c140f9bb06d86d467d",
+      "sha256": "155230082873b6f3f28c8390fab04e5f6dee47e4f9e3c808a68f9e077cf5ca50",
       "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99M-PLUS-D3-V4.0/X99MD3ZH_V40_DEF_8M.bin"
     },
     {
       "name": "X99MD3ZH_V40.ROM",
       "size": 16777216,
       "role": "full_rom",
-      "sha256": "00232c71de3a6171997f806d33fc3dee5c75cec85ffc848462ef245004e0ae94",
+      "sha256": "f0e1baa0d1465601f4a3da5f8022890bdd4ac3637e00f8e2d22a2b178e78c4aa",
       "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99M-PLUS-D3-V4.0/X99MD3ZH_V40.ROM",
       "biosOffset": 8388608,
       "biosSize": 8388608,
@@ -44,7 +44,7 @@
       "name": "X99MD3ZH_V40_DEF.ROM",
       "size": 16777216,
       "role": "full_rom_default",
-      "sha256": "1b2547ce806a85b2e0783040f721297e9c78023b1916cf1b6e15c82d085dca20",
+      "sha256": "5dbb0726392787b52b884cdf38f55d39eb26840f6fb626f6249f77c0c7750756",
       "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99M-PLUS-D3-V4.0/X99MD3ZH_V40_DEF.ROM",
       "biosOffset": 8388608,
       "biosSize": 8388608,

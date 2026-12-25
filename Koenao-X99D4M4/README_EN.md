@@ -152,9 +152,9 @@ Koenao-X99D4M4/
 | File | Size | Description | MD5 | SHA-256 |
 | :--- | :--- | :--- | :--- | :--- |
 | [`bak/X99D4M4.ROM`](bak/X99D4M4.ROM) | `16,777,216` bytes (`16MB`) | Official/stock 16MB full base image backup (`X99M4004`) | `be54a67067be40407e3c471a7e393621` | `383d618828c9de9202b06f4d3247f1a583b6cc3a45ce16514092ddd2ba40d522` |
-| `D4M4ZH.ROM` | `16,777,216` bytes (`16MB`) | Modded 16MB full image (first 8MB IFD/ME byte-identical to stock) | `a8b37a3bfbfcea636bda6d7bd9367d0a` | `6214e1ad3352e6a6be210c6bef524135e2b70f58dcb7f2c1fb6251eb3a66c018` |
-| `D4M4ZH_DEF.ROM` | `16,777,216` bytes (`16MB`) | Stock-defaults 16MB full image (first 8MB stock IFD/ME, keeps stock defaults, legacy GPU compatible) | `1de84e60ca31e000b5683034b7ba2e20` | `2fe85cc3c456a80f76ca17ba6930a9568dfb56565d6e3e580c68fc22ec7ece39` |
-| `D4M4ZH_8M.bin` | `8,388,608` bytes (`8MB`) | Modded 8MB BIOS-only region (`0x800000..0xFFFFFF`, recommended for Windows FPT `-bios`) | `0f8b2de5041b5b614d6b257cafbcb1c0` | `e1583dc8bc7da3e64c5eabd302422bf4444fc1eeee9c68d9c682bcd17256cc54` |
-| `D4M4ZH_DEF_8M.bin` | `8,388,608` bytes (`8MB`) | Stock-defaults 8MB BIOS-only region (keeps stock defaults, legacy/non-GOP GPU compatible) | `6ba988b2b4e1c6db4b5d0cb06d9eb673` | `21e3338e539e7fe1d57a0c42651cb52b1dfabdf7fdc4f485e42d8b408c9806da` |
+| `D4M4ZH.ROM` | `16,777,216` bytes (`16MB`) | Modded 16MB full image (first 8MB IFD/ME byte-identical to stock) | `cef57578e82e9fd1ecf796b479baf48e` | `ac1c81986d3567740b517e1b20e7b0fe0f921e735ef9e293d8f582f0282a7b56` |
+| `D4M4ZH_DEF.ROM` | `16,777,216` bytes (`16MB`) | Stock-defaults 16MB full image (first 8MB stock IFD/ME, keeps stock defaults, legacy GPU compatible) | `aab8de6602188b774e5c083a30c39e64` | `9cfc11a1839a65f19828a570b794eda7a35cffb462019711d9b8cebc028e7124` |
+| `D4M4ZH_8M.bin` | `8,388,608` bytes (`8MB`) | Modded 8MB BIOS-only region (`0x800000..0xFFFFFF`, recommended for Windows FPT `-bios`) | `0639a23a670aa0043c6fc2044957f73c` | `f69fedc57dc85102a26ac743d83b2aa09d68bbe5ea4a2109e9ea57d0d0a6c9fa` |
+| `D4M4ZH_DEF_8M.bin` | `8,388,608` bytes (`8MB`) | Stock-defaults 8MB BIOS-only region (keeps stock defaults, legacy/non-GOP GPU compatible) | `83c3fcca9873e05421faaedac8e3471a` | `856f51b2a0f21726b288bc6636fa0162b654717004a8e406bac1c499db8c7423` |
 
 </details>

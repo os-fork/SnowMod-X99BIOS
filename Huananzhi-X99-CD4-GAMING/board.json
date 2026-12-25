@@ -19,21 +19,21 @@
       "name": "CD4ZH_8M.bin",
       "size": 8388608,
       "role": "bios_8m_primary",
-      "sha256": "641cc2a29868e26e00628530342dffef0c935c0723ecf6fe6ade9f2d5642e9f1",
+      "sha256": "11be88b3981de27b70e0bcdf4bbfa7b701c7640d076d23f5ece78515283c4b66",
       "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-CD4-GAMING/CD4ZH_8M.bin"
     },
     {
       "name": "CD4ZH_DEF_8M.bin",
       "size": 8388608,
       "role": "bios_8m_default",
-      "sha256": "0575fe4bff5a34064e4dff91451ffbfdc72bbfff1f0e6b5b2da211f615105b36",
+      "sha256": "a73ccc1f3fb4eae117862818b2ceecfcb65fc82583f24a25e193b585338aade0",
       "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-CD4-GAMING/CD4ZH_DEF_8M.bin"
     },
     {
       "name": "CD4ZH.ROM",
       "size": 16777216,
       "role": "full_rom",
-      "sha256": "ad6a61d26b357f387d1573a4dfd61f9e0baf2c5b27a4eed79961828990a5d22c",
+      "sha256": "72f5f257d49327bff3ff4998f8ed75bf17274bf25047e84c495547162a248b08",
       "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-CD4-GAMING/CD4ZH.ROM",
       "biosOffset": 8388608,
       "biosSize": 8388608,
@@ -44,7 +44,7 @@
       "name": "CD4ZH_DEF.ROM",
       "size": 16777216,
       "role": "full_rom_default",
-      "sha256": "ef156f2a46eee190d9128a53f0dee2c70e9ba54632eb5d32b6f2f637040226d9",
+      "sha256": "62181139841de981904f59d4125fa5c5cd5b9864e95be2449729c91811c6399a",
       "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-CD4-GAMING/CD4ZH_DEF.ROM",
       "biosOffset": 8388608,
       "biosSize": 8388608,
