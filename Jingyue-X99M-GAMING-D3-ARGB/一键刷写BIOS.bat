@@ -72,7 +72,7 @@ function Test-Image($Path, $Size, $Hash) {
 }
 
 function Invoke-FlashTool([string[]]$Options, [switch]$Allow26, [switch]$Quiet) {
-    if ($ToolDir -ne $WorkDir) {
+    if ($profile -and $profile.folder -ne '.') {
         $Options = @($Options | ForEach-Object { if ($_ -like '-*') { $_ } else { "..\..\$_" } })
     }
     Push-Location -LiteralPath $ToolDir
