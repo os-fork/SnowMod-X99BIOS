@@ -2,7 +2,7 @@
   "id": "Aigo-X99-D3MAX",
   "name": "Aigo-X99-D3MAX",
   "fid": "X9MD3001",
-  "status": "untested",
+  "status": "community",
   "sockets": 1,
   "expectedMemory": "DDR3",
   "expectedProductRegex": "X99",

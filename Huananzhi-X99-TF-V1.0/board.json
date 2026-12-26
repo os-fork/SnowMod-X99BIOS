@@ -2,7 +2,7 @@
   "id": "Huananzhi-X99-TF-V1.0",
   "name": "Huananzhi-X99-TF-V1.0",
   "fid": "G3X99016",
-  "status": "untested",
+  "status": "community",
   "sockets": 1,
   "expectedMemory": "ANY",
   "expectedProductRegex": "X99-TF|G3X99",

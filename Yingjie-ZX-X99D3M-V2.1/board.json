@@ -2,7 +2,7 @@
   "id": "Yingjie-ZX-X99D3M-V2.1",
   "name": "Yingjie-ZX-X99D3M-V2.1",
   "fid": "9D3MR202",
-  "status": "untested",
+  "status": "community",
   "sockets": 1,
   "expectedMemory": "DDR3",
   "expectedProductRegex": "X99",

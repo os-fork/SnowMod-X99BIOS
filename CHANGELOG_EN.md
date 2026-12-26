@@ -12,6 +12,13 @@ Because each motherboard's one-click flash kit (`*-flash-kit.zip`) is updated in
 
 ---
 
+## 2026-12-26
+
+### 🆕 Added HUANANZHI `X99-4MF V1.0` (102 Boards / 14 Brands, Unified on `SnowMod-X99BIOS v5.5`)
+
+* **HUANANZHI X99-4MF V1.0** ([README](Huananzhi-X99-4MF/README_EN.md)): `$FID = X94MF005` (2023-11-20), DDR4, desktop 8-series PCH (`PCHSTRP0 = 0x0020D7A2` / `ME 9.1.30.1008`), `NCT5532D`, 16 MB SPI, `IntelSetup = 0x17CB`, `Setup = 0x7E`. Removed `0x306F2:0x3D` from `FV[2]` (keeping `0x306F1`/`0x406F0`/`0x406F1:0xB000038`, pinned `MPDT` at `0x6AEC30`, updated `FIT`); injected `A134C001 v5.5` (`X94MFA134Dg`) + `A134S3Pei v5.5` + 3-site `sigA` `PpmInitialize` patch; kept stock native `PciBus` ReBAR (`Setup[0x47]` Above 4G / `Setup[0x48]` Re-Size BAR); unlocked `Form 0x03F0`/`0x007D`/`0x0381` (`0x007E`/`0x0081` already open); synced all 4 default stores (incl. LZMA-wrapped `9221315B`, `FE612B72 ($SPF)` 13+7 base + v5.5 10 controls, and explicit `0x5B` defaults for `CSM`/`ReBAR`); 3-layer branding + bilingual `SimSun 16px` UI (925 glyphs / 0 missing). Ships `X94MFZH` (sweet-spot) and `X94MFZH_DEF` (stock defaults).
+* **Verified `X9AD3010.bin`**: Confirmed the submitted `X9AD3010.bin` (`X99 AD3-V4.5`) is byte-identical to existing [Huananzhi-X99-AD3-V3.0/bak/X9AD3010.bin](Huananzhi-X99-AD3-V3.0/bak/X9AD3010.bin) (SHA-256 `a910fe04...`); no duplicate directory needed.
+
 ## 2026-12-24
 
 ### ✅ Community Check-in: JGINYUE X99 TITANIUM D4 ATX V1.21 / V1.01

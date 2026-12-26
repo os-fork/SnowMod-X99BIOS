@@ -12,6 +12,13 @@
 
 ---
 
+## 2026-12-26
+
+### 🆕 新增华南金牌 `X99-4MF V1.0` 适配（全仓扩至 102 款 / 14 品牌，统一 `SnowMod-X99BIOS v5.5`）
+
+* **华南金牌 X99-4MF V1.0**（[说明](Huananzhi-X99-4MF/README.md)）：`$FID = X94MF005`（2023-11-20），DDR4，桌面 8 系南桥（`PCHSTRP0 = 0x0020D7A2` / `ME 9.1.30.1008`），`NCT5532D`，16 MB SPI，`IntelSetup = 0x17CB`，`Setup = 0x7E`。移除 `FV[2]` 微码区 `0x306F2:0x3D`（保留 `0x306F1`/`0x406F0`/`0x406F1:0xB000038`、`MPDT` 固定于 `0x6AEC30` 与更新 `FIT`）；注入 `A134C001 v5.5`（`X94MFA134Dg`）+ `A134S3Pei v5.5` + `PpmInitialize` 3 点防覆写（`sigA`）；保留原厂原生 `PciBus` ReBAR（`Setup[0x47]` Above 4G / `Setup[0x48]` Re-Size BAR）；解锁 `Form 0x03F0`/`0x007D`/`0x0381`（`0x007E`/`0x0081` 原厂已开放）；四重默认全同步（含 LZMA 封装 `9221315B`、`FE612B72 ($SPF)` 13+7 项基础与 v5.5 10 项、`CSM/ReBAR` 显式 `0x5B` 默认值）；三层品牌印记 + 双语 `SimSun 16px`（925 字形 / 0 缺字）；产出甜点版 `X94MFZH` 与原版默认伴随版 `X94MFZH_DEF`。
+* **复核 `X9AD3010.bin`**：确认用户提供的 `X9AD3010.bin`（`X99 AD3-V4.5`）与仓库已有 [Huananzhi-X99-AD3-V3.0/bak/X9AD3010.bin](Huananzhi-X99-AD3-V3.0/bak/X9AD3010.bin) 逐字节一致（SHA-256 `a910fe04...`），无需重复建目录。
+
 ## 2026-12-24
 
 ### ✅ 社区实测同步：精粤 X99 TITANIUM D4 大板 V1.21 / V1.01

@@ -2,7 +2,7 @@
   "id": "Jingsha-X99-V1.0",
   "name": "Jingsha-X99-V1.0",
   "fid": "KLX99018",
-  "status": "untested",
+  "status": "community",
   "sockets": 1,
   "expectedMemory": "DDR3",
   "expectedProductRegex": "",

@@ -468,6 +468,15 @@ CURATED_BOARD_META: dict[str, dict] = {
         "danger_bios_date": "",
         "pcb_check_note": "请核对主板 PCB 丝印为 华南金牌 X99-4MT PLUS V1.0（DDR3，正统 C612 服务器南桥 SPS 3.1.3.72，$FID=X94TP001，2024-12-26，16MB SPI）；严禁与 X99-8M-T/F 或非 PLUS 老款 4MT 混刷！",
     },
+    "Huananzhi-X99-4MF": {
+        "expected_memory": "DDR4",
+        "expected_sockets": 1,
+        "expected_product_regex": r"X99-4MF|X94MF",
+        "danger_product_regex": r"X99-4MT|X99-AD3|X99-BD3|X99-8M|X99-TF|X99-F8|X99-T8|X99-QD4",
+        "danger_version_regex": r"X94TP|X9AD3|X98MT|X98MF|G3X99|HN368",
+        "danger_bios_date": "",
+        "pcb_check_note": "请核对主板 PCB 丝印为 华南金牌 X99-4MF V1.0（DDR4，桌面 8 系南桥 H81 / ME 9.1.30.1008，$FID=X94MF005，2023-11-20，NCT5532D，16MB SPI）；严禁与 DDR3 版 X99-4MT PLUS (X94TP001) 或 C612 平台 X99-AD3 V3.0/V4.5 (X9AD3010) 混刷！",
+    },
     "HSGM-X99-S680": {
         "expected_memory": "DDR3",
         "expected_sockets": 1,
@@ -602,6 +611,7 @@ STRICT_MEMORY_BOARDS: dict[str, str] = {
     "Angxun-X99-DS3-V4.0": "DDR3",
     "Juxieshi-X99-K9-D3": "DDR3",
     "Huananzhi-X99-4MT-PLUS-V1.0": "DDR3",
+    "Huananzhi-X99-4MF": "DDR4",
     "HSGM-X99-S680": "DDR3",
     "Koenao-ZX-X99D3T-V1.01": "DDR3",
     "Koenao-ZX-X99D3-V1.2": "DDR3",
