@@ -19,21 +19,21 @@
       "name": "XD3201ZH_8M.bin",
       "size": 8388608,
       "role": "bios_8m_primary",
-      "sha256": "356fd4b82741bdc6df37ec30910d442efc7667e6c863d436d622da16d0985218",
+      "sha256": "0bd5033bd8d94e9653affeda6eba3ab25dabf7cacde7d133cf76f40db18a4cc7",
       "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/Koenao-ZX-X99D3-V2.0-X99D3201/XD3201ZH_8M.bin"
     },
     {
       "name": "XD3201ZH_DEF_8M.bin",
       "size": 8388608,
       "role": "bios_8m_default",
-      "sha256": "912ea6d945d27965dfdcafa04d397a33a49da6b22d59295c82ad9b0dfbcba665",
+      "sha256": "f3d4d5c3c07763e7780832f932ab638e0bc66bf1510ca2c9db412bf32525bc8e",
       "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/Koenao-ZX-X99D3-V2.0-X99D3201/XD3201ZH_DEF_8M.bin"
     },
     {
       "name": "XD3201ZH.ROM",
       "size": 16777216,
       "role": "full_rom",
-      "sha256": "7e701b5ab2734e4834c71ae39a36b6ae04c51a739713f8d76515773ef8b4d806",
+      "sha256": "f7c193d2cbe1dd029885fc5fe8e33687c15f2fab80a6e0d138bfcb233764015b",
       "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/Koenao-ZX-X99D3-V2.0-X99D3201/XD3201ZH.ROM",
       "biosOffset": 8388608,
       "biosSize": 8388608,
@@ -44,7 +44,7 @@
       "name": "XD3201ZH_DEF.ROM",
       "size": 16777216,
       "role": "full_rom_default",
-      "sha256": "7b867c60b9ad47a6d702c1b7fdf8a1102bf1012c948cee7faad3da838e049b9a",
+      "sha256": "50334e6fa8a94fbe13398ceb00abab92a3cbbf02156816c972ea4a151593a5ab",
       "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/Koenao-ZX-X99D3-V2.0-X99D3201/XD3201ZH_DEF.ROM",
       "biosOffset": 8388608,
       "biosSize": 8388608,

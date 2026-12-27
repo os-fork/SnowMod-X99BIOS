@@ -22,21 +22,21 @@
       "name": "PF4ZH_8M.bin",
       "size": 8388608,
       "role": "bios_8m_primary",
-      "sha256": "8440fae12e82c4afd72d9ffc7e634fc13ffa52985b3b8b2f8e124660782d1288",
+      "sha256": "bb393782e856cc6c405a8f44aa2a57089ca960eeaea9583cedfda839d9acfa6b",
       "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/HSGM-X99-PF4/PF4ZH_8M.bin"
     },
     {
       "name": "PF4ZH_DEF_8M.bin",
       "size": 8388608,
       "role": "bios_8m_default",
-      "sha256": "716b2c15ecfc6339c4ff5aa980eaafd5d4250209783591c14e16594e18cfcc80",
+      "sha256": "4b5ad56058759f6cb90400dfe3d1854b90253397089f9a2a410ea3444537a7f6",
       "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/HSGM-X99-PF4/PF4ZH_DEF_8M.bin"
     },
     {
       "name": "PF4ZH.ROM",
       "size": 16777216,
       "role": "full_rom",
-      "sha256": "a4927f556752391f30b2c84c2dfd03b273bb0b6882b2623b6ed8938cdb4f068e",
+      "sha256": "c3a6e3c1593eb56fbcf9291aacbf9792dc0831ac8d00320c592cde520d2cb883",
       "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/HSGM-X99-PF4/PF4ZH.ROM",
       "biosOffset": 8388608,
       "biosSize": 8388608,
@@ -47,7 +47,7 @@
       "name": "PF4ZH_DEF.ROM",
       "size": 16777216,
       "role": "full_rom_default",
-      "sha256": "f4d5ade6700fe8525094405e4e1f8873fdf47c8eabb91979b250cab738d5199e",
+      "sha256": "d605d9853261dae4e0fa867bc256fba3667d54665072378ed63cc28ab532ca8b",
       "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/HSGM-X99-PF4/PF4ZH_DEF.ROM",
       "biosOffset": 8388608,
       "biosSize": 8388608,

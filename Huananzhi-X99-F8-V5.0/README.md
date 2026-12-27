@@ -145,10 +145,10 @@ Huananzhi-X99-F8-V5.0/
 
 | 文件 | 大小 (Bytes) | 说明 | MD5 | SHA-256 |
 |---|---:|---|---|---|
-| **`F8ZH_V50_8M.bin`** | `8,388,608` | 魔改 8MB 纯 BIOS 区（`0x800000–0xFFFFFF`，Windows `-bios` 首选） | `8db425963a289860bee10610794f18fe` | `db2dd30295116ee7301e5a26da5f0cbff1ff54817dd059e458c99c86459fd0a8` |
-| **`F8ZH_V50_DEF_8M.bin`** | `8,388,608` | 原版默认版 8MB 纯 BIOS 区（保持原厂默认设置，老显卡/无 GOP 兼容） | `0b00c49e31316afcbc9821850f46d1df` | `ad0056a5fd75f8816355d80cf12f08cf3e46de33a04fbe8c3442f7dccca654c3` |
-| **`F8ZH_V50.ROM`** | `16,777,216` | 魔改 16MB 完整镜像（前 8MB IFD/ME 与原厂逐字节一致） | `d23f3e44725ad42ef1793a5f3112eefb` | `024e404a008a8414827033db6af0fb9567a1daba3f5fe6ec560f5d00ff9f3460` |
-| **`F8ZH_V50_DEF.ROM`** | `16,777,216` | 原版默认版 16MB 完整镜像（前 8MB 原厂 IFD/ME，保持原厂默认设置，老显卡兼容） | `6a2733e5d116ac04ba608f99121e505c` | `34ec26a751de750b975d3238eeef71d7a3ffb2c2de4c01f9e8e95cc5c0d3d001` |
+| **`F8ZH_V50_8M.bin`** | `8,388,608` | 魔改 8MB 纯 BIOS 区（`0x800000–0xFFFFFF`，Windows `-bios` 首选） | `3cf79471f86056e0dcb208c53e846433` | `5ec942836ce2c07fa9009dbf6278576f5bc09dab0e2ebb2324f2bb09422d1e7b` |
+| **`F8ZH_V50_DEF_8M.bin`** | `8,388,608` | 原版默认版 8MB 纯 BIOS 区（保持原厂默认设置，老显卡/无 GOP 兼容） | `570fd128d65ea20a8d0393aa37f0835b` | `3ae9b6c6010176316d1578ae8a646eed8b864a4ce7dda8106bf35de3bbf4e9b2` |
+| **`F8ZH_V50.ROM`** | `16,777,216` | 魔改 16MB 完整镜像（前 8MB IFD/ME 与原厂逐字节一致） | `6b8c41a10f3452ec9e0d30ac16778c75` | `71ee9c7b7355f5e36c3d186fc592899066cccca8a3f8dcb3034521cd9a5f9a43` |
+| **`F8ZH_V50_DEF.ROM`** | `16,777,216` | 原版默认版 16MB 完整镜像（前 8MB 原厂 IFD/ME，保持原厂默认设置，老显卡兼容） | `6073686174c59acca3a9a9f390314fe8` | `a20994e890275e5fc3e3a2d1529d619c4a21fff3b379a2035fc532c667d5e10b` |
 | [`bak/99F8V50.bin`](bak/99F8V50.bin) | `16,777,216` | 原厂 16MB 底包（`G3X99916`） | `0779c56835c60a7ba796efcf933a6124` | `b4ff1c496cec146c2c1dfd191759e81f6c377eb6f4e904d7d098a2725f93c44f` |
 
 </details>

@@ -111,10 +111,10 @@ Angxun-X99-A3-V1.2/
 
 | 文件 | 大小 (Bytes) | 说明 | MD5 | SHA-256 |
 |---|---:|---|---|---|
-| **`A3V12ZH.ROM`** | `16,777,216` | 甜点版 16MB 完整镜像 | `c28840d3acd7b15ceb69d55493437022` | `ffef347203be3032b7c26baf00b26128bd6750b9ba4273c435f7818d361fcd5f` |
-| **`A3V12ZH_8M.bin`** | `8,388,608` | 甜点版 8MB 纯 BIOS Region | `033c88894340f85431f7b56f8772ba4f` | `ef883f0b670b935b6ab1f74fc9c3d39c7b54155efded63a8f6230ee033babf7b` |
-| **`A3V12ZH_DEF.ROM`** | `16,777,216` | 原版默认版 16MB 完整镜像（老显卡兼容） | `8a956e86c8a0125cf7059de321ea3f8c` | `34da93724117803396ae913cb9765877373f29279168bd3ec1e3251eb1b272e4` |
-| **`A3V12ZH_DEF_8M.bin`** | `8,388,608` | 原版默认版 8MB 纯 BIOS 区（老显卡兼容） | `6cc8aca43cee0242a3145a6dbf7a1f22` | `d81ee8cfa2c3d67882a4d2c492b84228e7f7148fd443e5a2b2d41f6f7dbff56c` |
+| **`A3V12ZH.ROM`** | `16,777,216` | 甜点版 16MB 完整镜像 | `304778f33717b6d32602323c4456dd0d` | `5fbe7c389a4ca62b87e8861cfa090e419a93ec533d3c3610da239795e1f59c6a` |
+| **`A3V12ZH_8M.bin`** | `8,388,608` | 甜点版 8MB 纯 BIOS Region | `021040c6453ed7e1220bc78469c6cb96` | `129e396b09d4d22b1be0927bd61a835c547306f768865a5787811bf1261953f2` |
+| **`A3V12ZH_DEF.ROM`** | `16,777,216` | 原版默认版 16MB 完整镜像（老显卡兼容） | `bcb979b04af4e131d3478e8b9b0902fa` | `a6ee3c26e97b350de639e17485aa3e6cc800205e95b9f49d4b9fc1dc5f9568de` |
+| **`A3V12ZH_DEF_8M.bin`** | `8,388,608` | 原版默认版 8MB 纯 BIOS 区（老显卡兼容） | `82f67b1b105955a70c8ee25440b8ad89` | `e6bf23192efae380fe596560cef303728e1072372fe348b912e4451ebd793168` |
 | [`bak/X99A3004.bin`](bak/X99A3004.bin) | `16,777,216` | 原厂 16MB 底包（`X99A3004`） | `b905e3141015e644b5e69a55966e4e72` | `135693ec1a413adb0b81ef979b67857c40ee8e94eae8e09ff793dcf8541641e0` |
 
 </details>

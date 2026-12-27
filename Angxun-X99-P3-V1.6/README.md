@@ -63,10 +63,10 @@
 
 | 文件 | 大小 (Bytes) | 说明 | MD5 | SHA-256 |
 |---|---:|---|---|---|
-| **`AXP3V16ZH_8M.bin`** | `8,388,608` | 魔改 8MB 纯 BIOS 区（Windows `-bios` 首选） | `31fd796ba780b8a0de0c80316b6fb8b1` | `e2ab43aad5b77d3d1ca0267bf3aef0cf4f8aba02f87faa4f166c7a9aa802ef3e` |
-| **`AXP3V16ZH_DEF_8M.bin`** | `8,388,608` | 原版默认版 8MB 纯 BIOS 区（老显卡/无 GOP 兼容） | `d9bb7ea5e1babbb4dffa44f0feed62d1` | `578e3a25140fbc3af86fbe1c7c0c559543b98319bbcbdd734ae2302432f4cc6b` |
-| **`AXP3V16ZH.ROM`** | `16,777,216` | 魔改 16MB 完整镜像（前 8MB 原厂 IFD/ME） | `06f3feaeb70a183b7356fe83631c3c66` | `b7e95a7f313ad628baa6a2881f462145030db2178ab6f6c7a8fd931c60e59f10` |
-| **`AXP3V16ZH_DEF.ROM`** | `16,777,216` | 原版默认版 16MB 完整镜像（前 8MB 原厂 IFD/ME） | `8cf761a2a35b07b788cee7858c676069` | `fadf2744786b5fc8592ab88a123fc4bbaa866ac362c8d80edc725c35b36c6d9a` |
+| **`AXP3V16ZH_8M.bin`** | `8,388,608` | 魔改 8MB 纯 BIOS 区（Windows `-bios` 首选） | `35ee32d8ca491c9b818efbf911f9b1b4` | `5b9721a3173d139ffd7b02920b36a4aefc07b000b730c9a71eca5690a7f625b1` |
+| **`AXP3V16ZH_DEF_8M.bin`** | `8,388,608` | 原版默认版 8MB 纯 BIOS 区（老显卡/无 GOP 兼容） | `c46acf53e21a37be765d13fc7a91b568` | `62024f67a6dee860b5a7823f9ca1800ef0d0075fd1e16fb627788cc2bba4cfc4` |
+| **`AXP3V16ZH.ROM`** | `16,777,216` | 魔改 16MB 完整镜像（前 8MB 原厂 IFD/ME） | `25329bd91bf504383c2730143b5880b3` | `1496b740cd685ed5bc4f73385299db319426bba91c10af3eef529a4375a13f57` |
+| **`AXP3V16ZH_DEF.ROM`** | `16,777,216` | 原版默认版 16MB 完整镜像（前 8MB 原厂 IFD/ME） | `8fda8419956d654be2491e35939732bc` | `e689c07799d77fda23d29b955eafb6ee01bf6268fadf4b66ee7fe2fb893d8ac5` |
 | [`bak/X99P3010.bin`](bak/X99P3010.bin) | `16,777,216` | 原厂 16MB 底包（`X99P3010`，2026-03-11） | `69aa48296498739fc3e3a8ad5ac3e79b` | `cce5d169c9d3f17a3f3782ae04e0f3ff2f69639abf14d922cc04e7dbfba2dbf1` |
 
 <details>

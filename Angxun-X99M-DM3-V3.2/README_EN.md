@@ -159,10 +159,10 @@ Angxun-X99M-DM3-V3.2/
 
 | File | Size (Bytes) | Description | MD5 | SHA-256 |
 |---|---:|---|---|---|
-| **`AXDM3ZH_8M.bin`** | `8,388,608` | Modded 8MB BIOS-only region (`0x800000–0xFFFFFF`, preferred for Windows `-bios`) | `3f101423c957f36a84a1e1a57b724eb7` | `337cb6f0bd1080d3f7406ea3ce131fc6e2ab315c55af1625e1385e9dfb870c99` |
-| **`AXDM3ZH_DEF_8M.bin`** | `8,388,608` | Stock-defaults 8MB BIOS-only region (factory defaults, legacy/non-GOP GPU compatible) | `c90a8c3d33749123e99007c8a5c51e10` | `97b059fa0d8dd5adb0977d8a91c3e4f4b774aedb6e78651008828ef42b3ca373` |
-| **`AXDM3ZH.ROM`** | `16,777,216` | Modded 16MB full image (first 8MB IFD/ME byte-identical to factory) | `281299c9a20cbb751abc496184c774fc` | `054054a0f0ea9c0ce73ec68477b9db53384c0d56558c4e1ae4ddb040d10ef74b` |
-| **`AXDM3ZH_DEF.ROM`** | `16,777,216` | Stock-defaults 16MB full image (first 8MB factory IFD/ME, stock defaults, legacy GPU compatible) | `129865310b55e5fad6874a2a859fa1a8` | `dab31c4a06f24577dbdc165e83974cc4ccbf93dbd7d0039730cb05853af9e08c` |
+| **`AXDM3ZH_8M.bin`** | `8,388,608` | Modded 8MB BIOS-only region (`0x800000–0xFFFFFF`, preferred for Windows `-bios`) | `09c64a7d7182b5371da11e1c7a6e2391` | `05c8bd8fea1115196c4c91dffa0c8a35dd93641ffe2620c9afce0d44388c0e89` |
+| **`AXDM3ZH_DEF_8M.bin`** | `8,388,608` | Stock-defaults 8MB BIOS-only region (factory defaults, legacy/non-GOP GPU compatible) | `2bd005d43db426072e003ec29702f009` | `af51a735f80a661bf0d33dec84df4e0a676b51c98d1f963fce9a5f9688a6323f` |
+| **`AXDM3ZH.ROM`** | `16,777,216` | Modded 16MB full image (first 8MB IFD/ME byte-identical to factory) | `65f0272cefcbf85e9ed0a23328f16c93` | `cbcc311d78f9f9c62b39bb83cd759a0170a1c472f56c96864d0b1891dc042476` |
+| **`AXDM3ZH_DEF.ROM`** | `16,777,216` | Stock-defaults 16MB full image (first 8MB factory IFD/ME, stock defaults, legacy GPU compatible) | `368dbc11785552447fa8fc8f6225ed9b` | `c9c1f677e61c2dc33dd96c8275dcad819847d64947e1d56d2615b8d2bb8eadc1` |
 | [`diag/AXDM3ZH_DIAG_NOS3PEI_DEF_8M.bin`](diag/AXDM3ZH_DIAG_NOS3PEI_DEF_8M.bin) | `8,388,608` | Single-variable diag 8MB image (`_DEF` with only `A134S3Pei` removed) | `b4704bb14fd1068d84546e1eb90a4f0e` | `97e160096df2e048da9270157e4e5cf827d1119edfc8d427e59fa7b3db8f5580` |
 | [`diag/AXDM3ZH_DIAG_NOS3PEI_DEF.ROM`](diag/AXDM3ZH_DIAG_NOS3PEI_DEF.ROM) | `16,777,216` | Single-variable diag 16MB image (`_DEF` with only `A134S3Pei` removed; SPI programmer) | `5e5559607255e8b352d2e6eaa0027c80` | `1cb90c2009c3a8050c15d4a30dcbfb8bf1b99106b21e1762703779f37af4540a` |
 | [`bak/X9DM3008.bin`](bak/X9DM3008.bin) | `16,777,216` | Factory 16MB base dump (`X9DM3008`, 2024-07-19) | `88ead35f85ee9054fc23866c6522b6f4` | `75debd9bf304d2df75f48cf555c2c0c365a444ecad11d8bba2f8f504109204e8` |

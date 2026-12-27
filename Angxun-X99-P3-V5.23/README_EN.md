@@ -159,10 +159,10 @@ Angxun-X99-P3-V5.23/
 
 | File | Size (Bytes) | Description | MD5 | SHA-256 |
 |---|---:|---|---|---|
-| **`AXP3ZH_8M.bin`** | `8,388,608` | Modded 8MB BIOS-only region (`0x800000–0xFFFFFF`, preferred for Windows `-bios`) | `6a4cb53190fa0098c72106d9ebce4179` | `2125e30e25bac9ca31f447723a59d97c99bf45f9d39d63a8d7dc853fac192a96` |
-| **`AXP3ZH_DEF_8M.bin`** | `8,388,608` | Stock-defaults 8MB BIOS-only region (factory defaults, legacy/non-GOP GPU compatible) | `95a86ee535944383765d26cd0e5b2eb8` | `e212844376a01a5871a7219c8a49cc5d0200940e1006b4ebb326cb52bdd7a0bf` |
-| **`AXP3ZH.ROM`** | `16,777,216` | Modded 16MB full image (first 8MB IFD/ME byte-identical to factory) | `f9830ed5f6225ce5ce6ad4bb53125f5d` | `759b37f4bdbc9c5e08d0db2513f827da19749014014506ea6debf8020448cde8` |
-| **`AXP3ZH_DEF.ROM`** | `16,777,216` | Stock-defaults 16MB full image (first 8MB factory IFD/ME, stock defaults, legacy GPU compatible) | `bbaefa89180e131c569435bce81d9ffa` | `3c7e6a828bc2d68d79c0167db8b0a5615808daa9ad3e844ddb1ffad6cde50112` |
+| **`AXP3ZH_8M.bin`** | `8,388,608` | Modded 8MB BIOS-only region (`0x800000–0xFFFFFF`, preferred for Windows `-bios`) | `1d3d6d4d17973ff8e1c65ba50ff93384` | `5fac10041937c1fc6f8dba9cf847c9e11939e8b1d4e656066a8445940cf1f594` |
+| **`AXP3ZH_DEF_8M.bin`** | `8,388,608` | Stock-defaults 8MB BIOS-only region (factory defaults, legacy/non-GOP GPU compatible) | `1b03ff103d20b7de087d1f5c64acf69a` | `d9d51f697842dabfbc51c5bbf811a76f2e30ceaeb466bc091931566b8fe2330d` |
+| **`AXP3ZH.ROM`** | `16,777,216` | Modded 16MB full image (first 8MB IFD/ME byte-identical to factory) | `c462a0a728038df8b5d1778039aaa9f1` | `823bb950e515f9473f786d186661df88c5db59b1f8b23918df31750130979c28` |
+| **`AXP3ZH_DEF.ROM`** | `16,777,216` | Stock-defaults 16MB full image (first 8MB factory IFD/ME, stock defaults, legacy GPU compatible) | `43f62cdaeaf9ad4a17664436a29275f1` | `e53cf41838ac9f639f08e184cba551b8f40336aee11f77380a58f7e25d3a2b13` |
 | [`bak/X99P3005.bin`](bak/X99P3005.bin) | `16,777,216` | Factory 16MB base dump (`X99P3005`, 2025-11-05) | `c5064e687c29d82e96a7a58db292370c` | `f4f705bedea5388ecc192fee59afba97927b17c510942856a5986fd945fef040` |
 
 </details>

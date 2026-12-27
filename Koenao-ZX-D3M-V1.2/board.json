@@ -19,21 +19,21 @@
       "name": "D3M12ZH_8M.bin",
       "size": 8388608,
       "role": "bios_8m_primary",
-      "sha256": "0371e96db0289a1d2a583335f3c2eff127a6a6c96dc6ea0df0408ace3aa6f536",
+      "sha256": "4025ab476f463a2fc127e6aeccc1135715b9245bed6b9fe56a2b1513bd8c8561",
       "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/Koenao-ZX-D3M-V1.2/D3M12ZH_8M.bin"
     },
     {
       "name": "D3M12ZH_DEF_8M.bin",
       "size": 8388608,
       "role": "bios_8m_default",
-      "sha256": "d01dac76cc2acefb7bd2f879a50bd49c9ec8addad17a2be6eab07fffa7631290",
+      "sha256": "421e7cd08f4ff160a2f0b7ecef1f1e0ec02742a7f660a7fb52662da81341d05f",
       "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/Koenao-ZX-D3M-V1.2/D3M12ZH_DEF_8M.bin"
     },
     {
       "name": "D3M12ZH.ROM",
       "size": 16777216,
       "role": "full_rom",
-      "sha256": "cae90c418d0024ee7f4bf939e5251d14dd055ef0f93b6219eda8567594943302",
+      "sha256": "422489a742c6923107b1da812496554c2b7d4729e54da6342b82ddaad4e0cb23",
       "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/Koenao-ZX-D3M-V1.2/D3M12ZH.ROM",
       "biosOffset": 8388608,
       "biosSize": 8388608,
@@ -44,7 +44,7 @@
       "name": "D3M12ZH_DEF.ROM",
       "size": 16777216,
       "role": "full_rom_default",
-      "sha256": "236cf048b9692b5272a9b6a496097096d75fdbfd0f4261ec716b53745f13649f",
+      "sha256": "c02eaa710fa3f14f733bf48036d0e749b7b164e8069b2d50dc56f45a2942bc15",
       "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/Koenao-ZX-D3M-V1.2/D3M12ZH_DEF.ROM",
       "biosOffset": 8388608,
       "biosSize": 8388608,

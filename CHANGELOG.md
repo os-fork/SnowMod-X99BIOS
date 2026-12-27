@@ -12,6 +12,21 @@
 
 ---
 
+## 2026-12-28
+
+### 🔓 全仓 104 块主板统一解锁 BIOS 电流墙菜单（`Form 0x03A3` / `MSR 0x601`）
+
+* **解锁范围**：覆盖全仓 **104 块主板 / 212 个变体 / 412 个镜像文件**（原已解锁 **3 块 / 6 变体**：`Huananzhi-X99-AD4-V2.3`、`Jingyue-X99M-GAMING-D4-ARGB`、`Koenao-X99-EV3-V1.23`；本次新解锁 **101 块 / 206 变体**，含甜点版、`_DEF` 版、双路、无 `$SPF` 板及 `ASRock-X99-Extreme3` / `Gigabyte-GA-X99-UD4-V1.0` 两块 14 MB 编程器专用板）。
+* **技术实现与安全保护**：
+  * 在 `Platform (ABBCE13D)` 的 `Form 0x03A0` 中原地将包裹 `Ref(0x03A3)` 的 `SuppressIf TRUE (0x46 0x02)` 改为 `FALSE (0x47 0x02)`，零偏移位移，`$SPF` 指针、HII 词条、字库、`SnowModBrandDxe` 版本号与 IFD/ME 前缀均保持不变；保留 `Form 0x03A0` 上既有 `GrayOutIf (0x19)`。
+  * 新增 [`tools/unlock_pp0_current_limit.py`](tools/unlock_pp0_current_limit.py)（支持 `--dry-run` / `--apply` / `--board`），并针对 `ASRock-X99-Extreme3` `FV @ 0x290000` 尾部裸 `_FIT_` 表（`0xDF0000`）增加**原地空闲区替换 / 等长 `PAD (0xF0)` + 末尾追加**与 `assert_fit_intact()` 强校验，彻底避免重打包位移 FIT。
+  * 同步更新 [`tools/sync_readme_checksums.py`](tools/sync_readme_checksums.py)（按 `board.json` 枚举全部 104 块主板，修复此前跳过 `ASRock-X99-Extreme3`）与 [`tools/audit_convergence.py`](tools/audit_convergence.py)（将 `Gigabyte-GA-X99-UD4-V1.0` 并入 14 MB 排除列表）。
+* **校验结果**：幂等复检 `0` 待改；全量只读校验 `104 boards, 212 variants, 412 files, 412 FIT pointers, 200 IFD/ME prefixes, 1648 README hashes, 0 errors`；`flash_kit.py --check` `104: 0 changed []`；`test_kits.py` `PASS 104 kits 412 images`；`audit_convergence.py` 102 块标准板 `exit=0`；代表板（含 `ASRX99E3.ROM` / `ASRX99E3_DEF.ROM` / `GAX99UD4.ROM` / `KBUD4ZH_8M.bin` / `TFZH_V30.ROM` / `E097ZH.ROM`）`UEFIExtract` `exit=0, 0 warnings`。
+* **菜单路径与安全提示**：`Intel 平台设置 → 高级电源管理配置 → CPU - 高级电源管理调优 → 配置 PP0_CURT_CFG_CTRL_MSR`（开启 `电流配置` 后调节 `电流限制 (TDC)`，步进 `0.125 A`；`A134C001`/`A134S3Pei`/`X99MpAll` v5.5 驱动侧已钳位 `<= 2040` 即 `255 A` 防 POST `92`；拉高电流墙须确保 VRM 散热充足，严禁关闭 `FIVR 故障保护`）。
+* **重刷建议**：需要在 BIOS 界面直调电流墙的玩家可按需重刷；已稳定运行且无需调整的用户无需重刷。
+
+---
+
 ## 2026-12-27
 
 ### 🆕 新增技嘉 `GA-X99-UD4 (rev. 1.0)` 编程器专用定制版（全仓扩至 104 款 / 15 品牌）

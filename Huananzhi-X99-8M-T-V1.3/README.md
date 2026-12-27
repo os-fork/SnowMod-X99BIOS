@@ -109,10 +109,10 @@ Huananzhi-X99-8M-T-V1.3/
 
 | 文件 | 大小 (Bytes) | 说明 | MD5 | SHA-256 |
 |---|---:|---|---|---|
-| **`8MTZH.ROM`** | `16,777,216` | 甜点版 16MB 完整镜像 | `0c33e14f36b32a2322b3b990e0f3a02f` | `9bd2e70c1b63e76064dea297846e1dcc05569cbf08c7d9863ebe0411e14ee301` |
-| **`8MTZH_8M.bin`** | `8,388,608` | 甜点版 8MB 纯 BIOS Region | `00eafc5dfe1aae3ac6d46e652e1fff36` | `cc14854555fc1eb8c7b3179f0b149cd5e6f746878e0ef689e756fced672b2ca1` |
-| **`8MTZH_DEF.ROM`** | `16,777,216` | 原版默认版 16MB 完整镜像（老显卡兼容） | `2a2402da067691bfde657d1ed8add43c` | `8a77ef029c8634c785acad495ae5681d723defbf711cc10e2e03b131f9bfb9a2` |
-| **`8MTZH_DEF_8M.bin`** | `8,388,608` | 原版默认版 8MB 纯 BIOS 区（老显卡兼容） | `c6f1f5ceee5bc265b347da1649818571` | `5b42f89b1ffda91764b81cb2105fccc6214c99f34a77ec6589b2373450a67be4` |
+| **`8MTZH.ROM`** | `16,777,216` | 甜点版 16MB 完整镜像 | `7eafdd2a534f997b0381c77bec2aa8d3` | `cd5be12dd268ba3e62964cc45074412b73dae9ff198f46f9980d31e4ccda3286` |
+| **`8MTZH_8M.bin`** | `8,388,608` | 甜点版 8MB 纯 BIOS Region | `e8990f414e88e466240e1c0360f58be5` | `e46cea466f62f0bb620216e6f99c5f917e0dca1c4a2046fb379144a4334b1344` |
+| **`8MTZH_DEF.ROM`** | `16,777,216` | 原版默认版 16MB 完整镜像（老显卡兼容） | `5f4351c49e7db5e185c10bf01729e7bf` | `43683442efee79fcba587e6bb6b01278fc9fa175a6feae81fddb9fc95568999c` |
+| **`8MTZH_DEF_8M.bin`** | `8,388,608` | 原版默认版 8MB 纯 BIOS 区（老显卡兼容） | `ab91fe5bd2d6f2de5ba7a36560f7915c` | `322ba1939a25e3e4911e595327a96d392bebb3a7bd613eb2b076c6048ba99e40` |
 | [`bak/8MTV13.bin`](bak/8MTV13.bin) | `16,777,216` | 原厂 16MB 备份底包（`X98MT005`） | `d6891fa9de5b152aa62641e237bbeddb` | `4d227726d2fd216845742d536b49d8cc7c664e16ef792310f028758879c645f8` |
 
 </details>

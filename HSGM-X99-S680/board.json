@@ -19,21 +19,21 @@
       "name": "HSS680ZH_8M.bin",
       "size": 8388608,
       "role": "bios_8m_primary",
-      "sha256": "9b1868859a855b16b03b92408c2161a9d501e812a200ad4d5a7e684a538eb6d1",
+      "sha256": "94739c06eeb575a15b7663f7bcfb6fcaa65f50471ceb248e57f8724a18b69957",
       "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/HSS680/HSS680ZH_8M.bin"
     },
     {
       "name": "HSS680ZH_DEF_8M.bin",
       "size": 8388608,
       "role": "bios_8m_default",
-      "sha256": "62aaa7c91b2ad2e588c2000997318da62e247d3ac4bf2ef360de49cada14ab21",
+      "sha256": "c63ea0cbb24fcbe1ae48cd0c64d89294ea0624960744054eb11a66430ddf96c2",
       "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/HSS680/HSS680ZH_DEF_8M.bin"
     },
     {
       "name": "HSS680ZH.ROM",
       "size": 16777216,
       "role": "full_rom",
-      "sha256": "e088127807bdebf6cbcb0bf597dbf53ef3db95797467a8291eedc5426d79a264",
+      "sha256": "f6f5f35d59003812e5776404b760b95bc029ecaebc3c66f15a241f58b2291e4a",
       "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/HSS680/HSS680ZH.ROM",
       "biosOffset": 8388608,
       "biosSize": 8388608,
@@ -44,7 +44,7 @@
       "name": "HSS680ZH_DEF.ROM",
       "size": 16777216,
       "role": "full_rom_default",
-      "sha256": "cbcc31fca9c34e178e1c510da8a1d941fa992f58af184ce0afab7372dcf76b11",
+      "sha256": "ac1fbca9185315d061f67e8ad5d9064a91751a5be4d3d40fef82d47753af81b6",
       "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/HSS680/HSS680ZH_DEF.ROM",
       "biosOffset": 8388608,
       "biosSize": 8388608,

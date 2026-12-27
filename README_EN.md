@@ -35,7 +35,7 @@
 
 | Section | Summary | Section | Summary |
 | :--- | :--- | :--- | :--- |
-| [✨ Key Features](#key-features) | 5 improvements over stock | [📋 Supported Boards](#supported-boards) | **103 boards & downloads** |
+| [✨ Key Features](#key-features) | 5 improvements over stock | [📋 Supported Boards](#supported-boards) | **104 boards & downloads** |
 | [🚀 Beginner Guide](#quick-start) | Flash, tune & troubleshoot | [🏷️ File Naming & Versions](#naming-conventions) | `.ROM` / `_8M` / Sweet-Spot / `_DEF` |
 | [📢 Recent Updates](#recent-updates) | Latest releases & check-ins | [📖 Detailed Flashing & Tuning](#step-1-flash) | Advanced options & microcode |
 | [🖥️ ReBAR & Legacy GPU](#rebar-compat) | Pure UEFI & non-GOP notes | [⚠️ Warnings & Notes](#warnings) | Safety & recovery tips |
@@ -50,7 +50,7 @@
 | :--- | :--- | :--- |
 | 🌐 **Bilingual Menu** | English-only, hard for beginners | Clean Chinese menu with original English labels and notes on the right; complete built-in font with zero missing glyphs |
 | ⚡ **Turbo / Undervolt / OC** | Multi-core turbo capped; requires manual EFI mod; no direct undervolt or OC | Unlocks E5 v3 all-core turbo out of the box with in-BIOS undervolting (persists after sleep/wake); supports unlocked CPU multiplier & +/- offset or fixed voltage; dual-socket synced; ships **Sweet-Spot** & **`_DEF`** variants ([Convergence Matrix](docs/CONVERGENCE_MATRIX.md)) |
-| 🔓 **Hidden Menus** | OC switch and memory timings/voltage hidden | Unlocks OC master switch, memory timings, memory voltage, and multiplier limits |
+| 🔓 **Hidden Menus** | OC switch and memory timings/voltage hidden | Unlocks OC master switch, memory timings, memory voltage, multiplier limits, and **PP0 current limit (`MSR 0x601`)** |
 | 🚀 **Resizable BAR** | Unsupported on most stock X99 boards | Native ReBAR built in on almost all boards; auto-enabled on modern GPUs and survives CMOS resets (a few legacy bases need the bundled tool) |
 | 🛠️ **Microcode & Kits** | Redundant microcode blocks turbo; hard to flash | Removes blocking E5 v3 microcode (keeps E5 v4 support); bundles one-click BIOS-region-only scripts, microcode toggle & stock backups |
 
@@ -85,6 +85,7 @@
 | **OverClocking Feature** → Ring / Cache (CLR) | Voltage Offset / Offset Prefix | **`35`** / **`[-]`** | Keep conservative with large/multi-DIMM RAM to avoid WHEA |
 | **Adv. Power Mgmt** → CPU Package RAPL | PL1 Ovrd / PL2 Enable / PL1 / PL2 | `Enabled` / `Enabled` / **`160~200`** / **`200~240`** | Replace `0` (Auto) with target watts, keep `PL2 ≥ PL1` (cap `300/350W`) |
 | **Adv. Power Mgmt** → CPU Package RAPL | Long Duration Time Window (Tau) | **`56`** (56s) | **Essential!** Raising PL1/PL2 without Tau still throttles quickly |
+| **Adv. Power Mgmt** → CPU - Advanced PM Tuning → Program PP0_CURT_CFG_CTRL_MSR | Current Config / Current Limitation (TDC) | **`Enabled`** as needed (`0.125 A` step) | Default unchanged; unlocked CPUs can raise for heavy OC (driver-clamped `<= 2040` / `255 A` to prevent POST `92`). **Ensure VRM cooling; never disable `FIVR Faults`!** |
 | **OverClocking Feature** → SVID Support | SVID Support | Daily **`Enabled`** / Heavy OC **`Disabled`** | Disabled = PowerCut fused-wall bypass (low power readings are normal); **strong VRMs + direct VRM airflow only!** |
 | **Adv. Power Mgmt** → CPU C State Control | Package C State Limit (Gaming) | **`C0/C1`** | Already `C0/C1` on Sweet-Spot; change if on `_DEF` or `C2` |
 | **Adv. Power Mgmt** → CPU C State Control | CPU C6 Report (**E5 v4 Required**) | E5 v3 **`Disabled`** / E5 v4 **`Enabled`** | **Recommended Disabled on E5 v3** (on a single-board test, `E5-2696 v3` froze with C6 enabled even under Windows High Performance; results may vary by CPU/board); **E5 v4 needs C6 enabled so idle cores can park and single/dual-core turbo can boost above the all-core cap** (keep Package C State at `C0/C1`; disable again if unstable) |
@@ -127,7 +128,9 @@
 
 ### 📢 Recent Updates
 
-> Only the most recent updates (2026-12-21 ~ 2026-12-27) are shown below; see [CHANGELOG_EN.md](CHANGELOG_EN.md) for the full history.
+> Only the most recent updates (2026-12-21 ~ 2026-12-28) are shown below; see [CHANGELOG_EN.md](CHANGELOG_EN.md) for the full history.
+
+* **2026-12-28 (Unlocked BIOS PP0 Current Limit Menu `Form 0x03A3` Across All 104 Boards)**: Flipped the `SuppressIf TRUE (0x46 02 → 0x47 02)` gate on `Form 0x03A0` → `Form 0x03A3` (`Program PP0_CURT_CFG_CTRL_MSR` / `MSR 0x601`) in-place inside `Platform (ABBCE13D)` with zero byte shift and zero `$SPF` changes (3 boards already unlocked + 101 newly unlocked, covering all 212 variants / 412 image files). Added in-place slack / equal-size `PAD (0xF0)` append and `assert_fit_intact()` guards to protect the raw `_FIT_` table in `ASRock-X99-Extreme3`'s `FV @ 0x290000` tail. Menu path: `Intel 平台设置 → 高级电源管理配置 → CPU - 高级电源管理调优 → 配置 PP0_CURT_CFG_CTRL_MSR` (driver clamps `<= 2040` / `255 A` to prevent POST `92`; keep VRM cooling sufficient and never disable `FIVR Faults`). Optional re-flash for users who want in-BIOS current limit control.
 
 * **2026-12-27 (Added Gigabyte `GA-X99-UD4 (rev. 1.0)` Programmer-Only Build; 104 Boards / 15 Brands)**: Added [Gigabyte GA-X99-UD4 (rev. 1.0)](Gigabyte-GA-X99-UD4-V1.0/README_EN.md) (`$FID = 8A07AG07`, BIOS `F22`, non-standard 14 MB BIOS layout + DualBIOS, SPI programmer 16 MB full-chip only; preserves stock UI/Logo, M.I.T. menus, and clean `PpmInitialize`; `0x306F2` removed + `A134C001 v5.5` + `ReBarDxe` + `ReBarState.exe` + `SnowModBrandDxe v5.5`; unlocks `Page Policy`/`Memory Training`; sweet-spot synced across 3 stores).
 * **2026-12-27 (Added KOENAO `X99-Turbo V1.31`; 103 Boards / 14 Brands)**: Added [KOENAO X99-Turbo V1.31](Koenao-X99-Turbo-V1.31/README_EN.md) (Discussion #74, `$FID=X99H8816`, `2023-02-24`, desktop 8-series PCH / ME `9.1.30.1008`, `IT8772E`, removed legacy `Ser8989_DXETurboHack`, rebuilt clean `FV[0]`, `A134C001 v5.5` + `A134S3Pei v5.5` + 3-site `PpmInitialize` patch + transplanted native `PciBus` ReBAR linked to `Above 4G` + `640×480 → 800×600` fix + `SimSun 16px` bilingual UI with 895 glyphs / 0 missing; ships `TB131ZH` and `TB131ZH_DEF`).

@@ -165,10 +165,10 @@ Huananzhi-X99-T8D-V2.4/
 
 | File | Size (Bytes) | Description | MD5 | SHA-256 |
 |---|---:|---|---|---|
-| **`T8DV24ZH_8M.bin`** | `8,388,608` | Modded 8MB BIOS-only region (`0x800000–0xFFFFFF`, preferred for Windows `-bios`) | `fd58c17bc79b17c59763231aeaaed70e` | `07335ebd0d6002acd53e7cf712641a7319ba3ec06f64cad18ca2e8c8a989ecf9` |
-| **`T8DV24ZH_DEF_8M.bin`** | `8,388,608` | Stock-defaults 8MB BIOS-only region (retains stock defaults for legacy/non-GOP GPUs) | `9eec18756843dff00fd0452295021a80` | `5f726de3008d9a321cc7ebd58f9945cc05a40234d983f9999c881e37df46aba4` |
-| **`T8DV24ZH.ROM`** | `16,777,216` | Modded 16MB full image (first 8MB IFD/SPS byte-identical to stock) | `fac58629c471b455d571b515e574e4fd` | `cfd25f8992792c4c54f60af8b6b192ae0a91b08ae776f9fb7256799ca865a80f` |
-| **`T8DV24ZH_DEF.ROM`** | `16,777,216` | Stock-defaults 16MB full image (first 8MB stock IFD/SPS, stock defaults for legacy GPUs) | `6e2978ec4c1864620740235397581955` | `08870cff86438496226ae80e781b4ed033a0d0eb3ca2190644ceb33427f04e9b` |
+| **`T8DV24ZH_8M.bin`** | `8,388,608` | Modded 8MB BIOS-only region (`0x800000–0xFFFFFF`, preferred for Windows `-bios`) | `bcc3c6503c655e16f8aca78b41f74d98` | `3e372dd01fe8cfbc4c1a00dacd817781ee6c3fda20ed29cbad51a7f4b7396968` |
+| **`T8DV24ZH_DEF_8M.bin`** | `8,388,608` | Stock-defaults 8MB BIOS-only region (retains stock defaults for legacy/non-GOP GPUs) | `b04a039900b42092f630573e71f0f3dd` | `2847cd48e47d86e54c073d4bfade175953b81d64a3102c3d9ad7b8c4510187a7` |
+| **`T8DV24ZH.ROM`** | `16,777,216` | Modded 16MB full image (first 8MB IFD/SPS byte-identical to stock) | `f6a540233bf8163a69c866945bfcc25e` | `b598ad6c4368b620eeb547d52396a81d38414156c36f3ca107b45a756c07fd71` |
+| **`T8DV24ZH_DEF.ROM`** | `16,777,216` | Stock-defaults 16MB full image (first 8MB stock IFD/SPS, stock defaults for legacy GPUs) | `2861090166b3e4d484e9acbb4f1bd4a1` | `e22cc615f661ca751fbad32a80f94e097df1639e3a737a7fab84b39147023cde` |
 | [`bak/T8DV24.bin`](bak/T8DV24.bin) | `16,777,216` | Stock 16MB base image (`$FID = X9T8D003`, `2022-07-12`) | `DF6F97DF91C89FA2664C46AB7C754E0C` | `E6E06AD7175F820E037591E5A7F166474E778748A8472DCF008644CC60817962` |
 
 </details>

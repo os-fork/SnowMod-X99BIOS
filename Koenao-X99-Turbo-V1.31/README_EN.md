@@ -48,10 +48,10 @@ Built from the community dump `REC_16M_X9H8A00X_20230224.bin` (`$FID = X99H8816`
 
 | File | Size (Bytes) | Description | MD5 | SHA-256 |
 |---|---:|---|---|---|
-| **`TB131ZH_8M.bin`** | `8,388,608` | 8MB BIOS region (sweet-spot, Windows `-bios`) | `4490a7aeaf713e2f13a29b9d8392d031` | `bb46102a788c003db9bdb71da46ffe6a7db073cf43b3d6ede16bab2e1a29f071` |
-| **`TB131ZH_DEF_8M.bin`** | `8,388,608` | 8MB BIOS region (stock defaults, MBR/legacy GPU) | `a3a69b69f88ba5bd81238e724c2c021f` | `26bf8aefb54e99517af677c78086443d9c7507ef9cf170d511ce194195eafb39` |
-| **`TB131ZH.ROM`** | `16,777,216` | Full 16MB ROM (sweet-spot, stock first 8MB) | `979fc2bbac17d4203d5d2b54a28425ae` | `593aff65188842945a3c91982fdd4abbcfed61226f52bfd17f85989c9917a9c2` |
-| **`TB131ZH_DEF.ROM`** | `16,777,216` | Full 16MB ROM (clean stock defaults) | `b5ecf9a0eb41e6e08b89333ee6b09638` | `7ba0ca475e23224043399cd514964286cf11140ed2045d52dc372250ed764efb` |
+| **`TB131ZH_8M.bin`** | `8,388,608` | 8MB BIOS region (sweet-spot, Windows `-bios`) | `297472169b84180647640e82daec13c4` | `3aa68af6e4ce83491fd110a59f833f1c634b8445526b7ac809112464942e9da2` |
+| **`TB131ZH_DEF_8M.bin`** | `8,388,608` | 8MB BIOS region (stock defaults, MBR/legacy GPU) | `97c6769a32cb3ffd8b8b6964c9c7d2e3` | `f31965dcf41c3500bac9d66dadf393fa78a7136667b67e6d0188163252f53d00` |
+| **`TB131ZH.ROM`** | `16,777,216` | Full 16MB ROM (sweet-spot, stock first 8MB) | `e95ee399fead5a8729520a54d8f81c4f` | `f5398c59c5ff611332367d3aa94dd8c1a331c546fbd91deba1fcc90b4416785e` |
+| **`TB131ZH_DEF.ROM`** | `16,777,216` | Full 16MB ROM (clean stock defaults) | `57a2ba679d5ebed50ba4145642c8d02a` | `04c90486762d847b9ba3146ac0133cb3fa9fdb1d6d71379a2c933dba6451561f` |
 | [`bak/REC_16M_X9H8A00X_20230224.bin`](bak/REC_16M_X9H8A00X_20230224.bin) | `16,777,216` | Source 16MB community dump (`X99H8816`, `2023-02-24`) | `3706d71a15686b4ed11af948d8def5da` | `49f76396bee11ed44dd217aeab808ea1b43b5c7f0440267e93a398600a8d3a93` |
 
 </details>

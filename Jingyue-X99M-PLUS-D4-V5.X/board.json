@@ -21,21 +21,21 @@
       "name": "X99MZH_8M.bin",
       "size": 8388608,
       "role": "bios_8m_primary",
-      "sha256": "63812aeec0ea4467bc09adef95f75cc0125698ef4d3d26bbcfe80afcc811d395",
+      "sha256": "e3e48139f89e3155fb95143211926605e56b6110d07a8917d7bacf0aaabc8cce",
       "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99M-PLUS-D4-V5.X/X99MZH_8M.bin"
     },
     {
       "name": "X99MZH_DEF_8M.bin",
       "size": 8388608,
       "role": "bios_8m_default",
-      "sha256": "a44bf33e694d81cdd287d6d286afb843e2afa0eb4913045817132e0222f3a9b5",
+      "sha256": "78e5354a48d3e28b8909517c220d5a65864e8cf0c75af9f552c4db45954d9ad8",
       "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99M-PLUS-D4-V5.X/X99MZH_DEF_8M.bin"
     },
     {
       "name": "X99MZH.ROM",
       "size": 16777216,
       "role": "full_rom",
-      "sha256": "1323c01d86825001bc1eb660013c7d946986c28d2be287762d3b3cde4890f888",
+      "sha256": "1e1bb321019a80a464c478a30a7fa29881f68b811f9a1de3852767ba32915e68",
       "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99M-PLUS-D4-V5.X/X99MZH.ROM",
       "biosOffset": 8388608,
       "biosSize": 8388608,
@@ -46,7 +46,7 @@
       "name": "X99MZH_DEF.ROM",
       "size": 16777216,
       "role": "full_rom_default",
-      "sha256": "96b642e6d18b034f3a83ff7949eefe7cb6bcdd890c6500acc179d99ca9d936a9",
+      "sha256": "33e363516f34333d92bc0e0833eb9a680f7ae5d72fe4749eb227f34bfa121d4d",
       "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99M-PLUS-D4-V5.X/X99MZH_DEF.ROM",
       "biosOffset": 8388608,
       "biosSize": 8388608,

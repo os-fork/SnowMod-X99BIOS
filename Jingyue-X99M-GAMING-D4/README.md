@@ -153,10 +153,10 @@ Jingyue-X99M-GAMING-D4/
 
 | 文件 | 大小 (Bytes) | 说明 | MD5 | SHA-256 |
 |---|---:|---|---|---|
-| **`MGD4ZH_8M.bin`** | `8,388,608` | 魔改 8MB 纯 BIOS 区（`0x800000–0xFFFFFF`，Windows `-bios` 首选） | `c567b38c570a9562b97ae3805cfb00e5` | `f5e0eefb79f300c7befcbb203987470460a13377a434d43c725f5af22fd61165` |
-| **`MGD4ZH_DEF_8M.bin`** | `8,388,608` | 原版默认版 8MB 纯 BIOS 区（保持原厂默认设置，老显卡/无 GOP 兼容） | `34e05acadff4587838803bdcdb5e77eb` | `0a0bec22bf88c980cf7eb9aabc11f50867612a8dec0ee695497326f71739ef66` |
-| **`MGD4ZH.ROM`** | `16,777,216` | 魔改 16MB 完整镜像（前 8MB IFD/ME 与原厂逐字节一致） | `2194b1e5f5f27ffb18b84fef1acaf3ba` | `2bb2f6df5dfc307a1ee1a26c2043ad6cbb7805becabf28ac8bd25ac1fe9decbf` |
-| **`MGD4ZH_DEF.ROM`** | `16,777,216` | 原版默认版 16MB 完整镜像（前 8MB 原厂 IFD/ME，保持原厂默认设置，老显卡兼容） | `cf596abcd739dec6078f8c4ffdbe197c` | `007fc344ce7f5bd3fcc7f020c07cd9095e9bfcd03490ef66d6f7b69f1b21b26c` |
+| **`MGD4ZH_8M.bin`** | `8,388,608` | 魔改 8MB 纯 BIOS 区（`0x800000–0xFFFFFF`，Windows `-bios` 首选） | `83d34bcbd73d4ac9719846879a7746e6` | `bf85e724dadb3b592541ce50c29b9826cf7a812678220f9f21627bbf1fe916e3` |
+| **`MGD4ZH_DEF_8M.bin`** | `8,388,608` | 原版默认版 8MB 纯 BIOS 区（保持原厂默认设置，老显卡/无 GOP 兼容） | `3360d5115ca8a964a00707caacd6fb08` | `895f45441de36fdacf5acc4259b88ff3c030febaecfbb9697f5cc5adcd4534b1` |
+| **`MGD4ZH.ROM`** | `16,777,216` | 魔改 16MB 完整镜像（前 8MB IFD/ME 与原厂逐字节一致） | `260ab11159a20a75f0460cb56a39cd0a` | `3688dcfb0cc4b843137cb124903194284a9e701954701836ac75b3d3b9133af1` |
+| **`MGD4ZH_DEF.ROM`** | `16,777,216` | 原版默认版 16MB 完整镜像（前 8MB 原厂 IFD/ME，保持原厂默认设置，老显卡兼容） | `47d73caca7a2c1ca4fa26df12a4efdc4` | `a898ca1d45c3d4a9095bc1dc112f6c16a26add78b7c9b70f10295ecec639be2b` |
 | [`bak/JGINYUE_X99M.bin`](bak/JGINYUE_X99M.bin) | `16,777,216` | 原厂 16MB 底包（`X9MPA002`，2024-10-09） | `01ca6353b7c48c2321721a9677221589` | `c26ee0fc1ef5e3e2bd7a1d072e1ae9636fcbe6fd2f6705abb71d394c44b9d450` |
 
 </details>

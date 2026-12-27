@@ -160,10 +160,10 @@ Huananzhi-X99-BD3/
 
 | 文件 | 大小 (Bytes) | 说明 | MD5 | SHA-256 |
 |---|---:|---|---|---|
-| **`BD3ZH_8M.bin`** | `8,388,608` | 魔改 8MB 纯 BIOS 区（`0x800000–0xFFFFFF`，Windows `-bios` 首选） | `2b731fc02581631d72c6c92d272b56e5` | `1fed2e3be868c0acbd675f99f9d8853687cf758e3b83aba8d5828bd51d45ab09` |
-| **`BD3ZH_DEF_8M.bin`** | `8,388,608` | 原版默认版 8MB 纯 BIOS 区（保持原厂默认设置，老显卡/无 GOP 兼容） | `05bfc5c3408f86f2aab080743f827bd8` | `042142a4f783b26b81da2827d1736d4f5e70476de4f49572e02694be5b83f468` |
-| **`BD3ZH.ROM`** | `16,777,216` | 魔改 16MB 完整镜像（前 8MB IFD/ME 与原厂逐字节一致） | `961ed0a431679e3ce6c01b474055d784` | `4b8249c156562b36fdf93e7655e73f3b2fa3be9389a7dcc91f950eca1b41689f` |
-| **`BD3ZH_DEF.ROM`** | `16,777,216` | 原版默认版 16MB 完整镜像（前 8MB 原厂 IFD/ME，保持原厂默认设置，老显卡兼容） | `c879ef5ad2d8a30b5aea4e6024c3a6d6` | `4da256bb42889e36d85067630e2196120acfa8da3ddd5ba636b7287fd66f6e11` |
+| **`BD3ZH_8M.bin`** | `8,388,608` | 魔改 8MB 纯 BIOS 区（`0x800000–0xFFFFFF`，Windows `-bios` 首选） | `82a4b1dd99ce87ee9307ab155694192a` | `4f535541b52e4b4c5b95078af17fde24da3f1f5a4a19a264fab9b89df7b7ffb0` |
+| **`BD3ZH_DEF_8M.bin`** | `8,388,608` | 原版默认版 8MB 纯 BIOS 区（保持原厂默认设置，老显卡/无 GOP 兼容） | `85376349a6ba7f40a617c24203f76661` | `03a83b8e840bb2164ac57b4b4410461fbc7d8154413945e6c0dee084044a1503` |
+| **`BD3ZH.ROM`** | `16,777,216` | 魔改 16MB 完整镜像（前 8MB IFD/ME 与原厂逐字节一致） | `ebdb663ad4c4d766361fcabe9df06e24` | `6eed4dbd03cc2d62d072ebbb1284b29450051dcb79b52af1ba476b46b4b16b56` |
+| **`BD3ZH_DEF.ROM`** | `16,777,216` | 原版默认版 16MB 完整镜像（前 8MB 原厂 IFD/ME，保持原厂默认设置，老显卡兼容） | `e2dda19f015dff343b74ededc638d488` | `d2f10fe92e8196290efb79e0fadea4ac0cc338bcf669cc45de89ba1c48def392` |
 | [`bak/X9BD3011.bin`](bak/X9BD3011.bin) | `16,777,216` | 原厂 16MB 底包 | `87167ba6dc10efe86b1a1849b73b8109` | `8b652b6a9a7bc23b8cfbd6473472b52a1a107554aea4216c45a30aba1f7731c9` |
 
 </details>

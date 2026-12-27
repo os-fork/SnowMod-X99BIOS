@@ -153,10 +153,10 @@ Juxieshi-F-X9D-D4/
 
 | 文件 | 大小 (Bytes) | 说明 | MD5 | SHA-256 |
 |---|---:|---|---|---|
-| **`FX9D4ZH_8M.bin`** | `8,388,608` | 魔改 8MB 纯 BIOS 区（`0x800000–0xFFFFFF`，Windows `-bios` 首选） | `eb2fcd818f62aa8c7b63b68c81bbdba2` | `17b8edce4f3d2b97982c62974bb0c7c4e25d2559872eba1ca7eae02516558d17` |
-| **`FX9D4ZH_DEF_8M.bin`** | `8,388,608` | 原版默认版 8MB 纯 BIOS 区（保持原厂默认设置，老显卡/无 GOP 兼容） | `e786333cf83ab983e5857b96f11cf1d4` | `7e01aaa9de5fbc4df8c5534e4c69abf7aabeb95fd3bef202a4a726d4033b3671` |
-| **`FX9D4ZH.ROM`** | `16,777,216` | 魔改 16MB 完整镜像（前 8MB IFD/ME 与原厂逐字节一致） | `de3a4f9314d89eef3e91ebb338272625` | `04ffde43b21be8f4ba480a53d0a619da5cde9080db8a0d98f0cff0ebe970549b` |
-| **`FX9D4ZH_DEF.ROM`** | `16,777,216` | 原版默认版 16MB 完整镜像（前 8MB 原厂 IFD/ME，保持原厂默认设置，老显卡兼容） | `57834b67a2290ffd782a8b4bb9c969ae` | `6a950065a6ef6a347801ab04e259b1d5fff1092ae32b31ff10111c6daeb06ea7` |
+| **`FX9D4ZH_8M.bin`** | `8,388,608` | 魔改 8MB 纯 BIOS 区（`0x800000–0xFFFFFF`，Windows `-bios` 首选） | `41ffef0e55405be684c4a9e6c75b82e1` | `bf34368aee43acea7281c4e1b9939080e2d01d7c63b550bea1032f4576e09ff5` |
+| **`FX9D4ZH_DEF_8M.bin`** | `8,388,608` | 原版默认版 8MB 纯 BIOS 区（保持原厂默认设置，老显卡/无 GOP 兼容） | `851d6797e0eec6ca581bd7494842aa2a` | `157a2dc9c6e69fdde60b8cd2a135365a04ab357ce34d21b3089285f98683bf22` |
+| **`FX9D4ZH.ROM`** | `16,777,216` | 魔改 16MB 完整镜像（前 8MB IFD/ME 与原厂逐字节一致） | `0b373339bd00bd1454adf50b961956ee` | `43340d05265ea8bbe237a355a86881806024a3c2432b31c6a4fd78931a8b6546` |
+| **`FX9D4ZH_DEF.ROM`** | `16,777,216` | 原版默认版 16MB 完整镜像（前 8MB 原厂 IFD/ME，保持原厂默认设置，老显卡兼容） | `525b3c9c973c933a64238fabdb438a71` | `7112afa7c312b470acdc8b71309358c1d4be2c8d072c722daaf5ccc118dc62ee` |
 | [`bak/YBIOS.rom`](bak/YBIOS.rom) | `16,777,216` | 原厂 16MB 底包（`FX9D1001`，2026-06-02） | `e81da53b71b463877c84483720c8549c` | `dbcf0a0b094505a800c42d34a65ee57f6c8a3e440c1a4bfe1be6c298abc05a65` |
 
 </details>

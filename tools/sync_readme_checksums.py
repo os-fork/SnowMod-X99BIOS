@@ -77,7 +77,7 @@ def sync_markdown(md_path: pathlib.Path, files: dict[str, tuple[str, str, int]])
 
 def main() -> int:
     bdirs = sorted(
-        [d for d in ROOT.iterdir() if d.is_dir() and d.name not in ac.EXCLUDED_DIRS and list(d.glob("*_8M.bin"))],
+        [d for d in ROOT.iterdir() if d.is_dir() and (d / "board.json").exists()],
         key=lambda p: p.name,
     )
     total_files = 0

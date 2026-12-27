@@ -161,10 +161,10 @@ EVGA-X99-FTW-K/
 
 | File | Size (Bytes) | Description | MD5 | SHA-256 |
 |---|---:|---|---|---|
-| **`E097ZH_8M.bin`** | `8,388,608` | Modded 8MB BIOS-only region (`0x800000–0xFFFFFF`, preferred for Windows `-bios`) | `dbb2831e1d14fcabc3bde634172600fb` | `ac47e33169bd2ccbe822d6b0a45f1cd938aae81ba1d01e5337dd3082c6467a3f` |
-| **`E097ZH_DEF_8M.bin`** | `8,388,608` | Stock-defaults 8MB BIOS-only region (retains stock defaults for legacy/non-GOP GPUs) | `40ff434b440dd53d124b64e8fb96edf1` | `288562101e00c440e553ed0e86b89cd3b5ec427b07a2917a8b3b22b90dbf6c97` |
-| **`E097ZH.ROM`** | `16,777,216` | Modded 16MB full image (first 8MB IFD/ME byte-identical to stock) | `017f2a0ed9e0a7bd387cb21064af60dd` | `0672af501ae7fe69d285d1a815138ea1ca416271ce05ec1ac88d665b279f80c7` |
-| **`E097ZH_DEF.ROM`** | `16,777,216` | Stock-defaults 16MB full image (first 8MB stock IFD/ME, stock defaults for legacy GPUs) | `9e28dac040f248f5df7eaf8c08e0e283` | `dd7511a838473b0390732c0b495d85bb772d5c1b69703fcdeb5540c9ee3d4221` |
+| **`E097ZH_8M.bin`** | `8,388,608` | Modded 8MB BIOS-only region (`0x800000–0xFFFFFF`, preferred for Windows `-bios`) | `89a7385000f94bad7d3c5b2315ce9248` | `3116b28a89c4ba0723def9c5ae2467e9618f97d63666487458ff6d1beab5fd51` |
+| **`E097ZH_DEF_8M.bin`** | `8,388,608` | Stock-defaults 8MB BIOS-only region (retains stock defaults for legacy/non-GOP GPUs) | `ac2e04540d03d53f21296bc89cafd8c8` | `08b1efa4d1a57ed972072db413a6ba297667dfb1f0bc91a1a00bdc81972c04d7` |
+| **`E097ZH.ROM`** | `16,777,216` | Modded 16MB full image (first 8MB IFD/ME byte-identical to stock) | `82e00d942c97aec29c2611a9b53a9339` | `8cdfe365afb44a8c4d41c0b5d3e895e8de051db24a369ef0f420a788d3d8d5a7` |
+| **`E097ZH_DEF.ROM`** | `16,777,216` | Stock-defaults 16MB full image (first 8MB stock IFD/ME, stock defaults for legacy GPUs) | `4d798f1e65347f4b914e0df8ce2b29a8` | `4e9b42609b8a317070a311e817ed8c2a021dbaa4cf46f9b16877023735f564e2` |
 | [`bak/1E097208.bin`](bak/1E097208.bin) | `16,777,216` | Stock 16MB base image (`1ASUX208`, BIOS 2.08, `2019-06-28`, official `E097_flashtool_208.zip`) | `b22f05a632c9f37ccfb908cd83f44269` | `2a30c17b73b6b28b453a70e44d20a80503ef2f6064822028dc69796fe03ef52f` |
 
 </details>

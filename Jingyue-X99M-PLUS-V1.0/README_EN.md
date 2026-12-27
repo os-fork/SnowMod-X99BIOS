@@ -157,10 +157,10 @@ Jingyue-X99M-PLUS-V1.0/
 
 | File | Size (Bytes) | Description | MD5 | SHA-256 |
 |---|---:|---|---|---|
-| **`JYMPV10ZH_8M.bin`** | `8,388,608` | Modded 8MB BIOS-only region (`0x800000–0xFFFFFF`, preferred for Windows `-bios`) | `bbf45f959d31fa77f32b31d497e01865` | `d4c1c217c75488b01579d6b61261f2e0bbf394e6c1469d1fff1da5a4cd44f580` |
-| **`JYMPV10ZH_DEF_8M.bin`** | `8,388,608` | Stock-defaults 8MB BIOS-only region (retains stock defaults for legacy/non-GOP GPUs) | `73ae7fbd01547eca0b9c5d7221360a88` | `402263ea7f32bbeddaa1d254dceae0cd6557bc889297cced1e1140c3bfb672c5` |
-| **`JYMPV10ZH.ROM`** | `16,777,216` | Modded 16MB full image (first 8MB IFD/SPS byte-identical to stock) | `f24345be9fdd45a52359c98415e9bf77` | `1ce4278ab89496bd2df1386321e0e3ba95ece0e3cd270e636dc68c133de9b23d` |
-| **`JYMPV10ZH_DEF.ROM`** | `16,777,216` | Stock-defaults 16MB full image (first 8MB stock IFD/SPS, stock defaults for legacy GPUs) | `d5b773e2135bbe2de36a40fdfe38b393` | `a1c9b54a5a2c6fc00dd8484de2a13be63f3b5fc8f37ad8f3d8b9c78b884d6d0b` |
+| **`JYMPV10ZH_8M.bin`** | `8,388,608` | Modded 8MB BIOS-only region (`0x800000–0xFFFFFF`, preferred for Windows `-bios`) | `1b1ad653dda99f2ec633bc876867732f` | `06b15c5d206dcf1d57b0a963e33a754b4b4fa4f4093e841fb209a79cf33f73b6` |
+| **`JYMPV10ZH_DEF_8M.bin`** | `8,388,608` | Stock-defaults 8MB BIOS-only region (retains stock defaults for legacy/non-GOP GPUs) | `949f6e0e0f7f491352f0cbcd7d1064c8` | `82ba0b090f5a78499617f33e273560b0c078a1e1638603be326ca1c7c60c12cc` |
+| **`JYMPV10ZH.ROM`** | `16,777,216` | Modded 16MB full image (first 8MB IFD/SPS byte-identical to stock) | `b5650aaf4c85cb0173552497d457174d` | `cd02c1160d5283db02ccced11d1242dab0b68f48378c07d8c32aefdc4a4d5a28` |
+| **`JYMPV10ZH_DEF.ROM`** | `16,777,216` | Stock-defaults 16MB full image (first 8MB stock IFD/SPS, stock defaults for legacy GPUs) | `b6d35135b35a94368e5a0add2f484019` | `fae2aacdbb8d369b010f11a386376ae5e3b5ab0f3b79593ff1b12a79f611fb7b` |
 | [`bak/X99MPLUSV10.rom`](bak/X99MPLUSV10.rom) | `16,777,216` | Stock 16MB base image (`X9MPS002`, 2023-11-27) | `1616B9943DE6E49109069823C2F94B15` | `B745A5BF335913B787CCF55482D9CE57436A9D29F367DFB72DE3F42F564F8BF3` |
 
 </details>

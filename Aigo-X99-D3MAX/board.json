@@ -19,21 +19,21 @@
       "name": "D3MAXZH_8M.bin",
       "size": 8388608,
       "role": "bios_8m_primary",
-      "sha256": "cb9bf963c0f1596fd839619b544e5f51a30142b1a3e8e1f43ddea01cb2f19f25",
+      "sha256": "7cfa4db0884ac346aea8618e1303d5ec0181079e02c602a5ddd8d70655c8cbd4",
       "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/Aigo-X99-D3MAX/D3MAXZH_8M.bin"
     },
     {
       "name": "D3MAXZH_DEF_8M.bin",
       "size": 8388608,
       "role": "bios_8m_default",
-      "sha256": "6e761b1c0fe66db5af763a7be5c4fd2605ec1f049cfcca7f551cf5cac23bb28c",
+      "sha256": "8726b26e9fa55c0246719278034ee675d4a7cc3849414f3f85c569ddaa91b920",
       "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/Aigo-X99-D3MAX/D3MAXZH_DEF_8M.bin"
     },
     {
       "name": "D3MAXZH.ROM",
       "size": 16777216,
       "role": "full_rom",
-      "sha256": "fb456296111aca10c6537d34876606d702a7577a536a6193924d1f7c17b7d71d",
+      "sha256": "d97cea3f33f1ae384a4dd5f4d5438906bbf317ffab8186f4a2f44ffdb226c0c7",
       "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/Aigo-X99-D3MAX/D3MAXZH.ROM",
       "biosOffset": 8388608,
       "biosSize": 8388608,
@@ -44,7 +44,7 @@
       "name": "D3MAXZH_DEF.ROM",
       "size": 16777216,
       "role": "full_rom_default",
-      "sha256": "85fee19604c1d6cf63ca329525f6f5006dbce7a166c8459bd224a0284f3c148a",
+      "sha256": "649e555f426f9cfd372ac9aa3fa21405d13da48c791a3c4e0273047d2539c3cb",
       "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/Aigo-X99-D3MAX/D3MAXZH_DEF.ROM",
       "biosOffset": 8388608,
       "biosSize": 8388608,

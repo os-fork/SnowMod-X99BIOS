@@ -19,7 +19,7 @@
       "name": "GAX99UD4.ROM",
       "size": 16777216,
       "role": "full_rom",
-      "sha256": "aec52d9503e105e73a1c09a851a311b2259453e232e2885008877a79060a39db",
+      "sha256": "8ca0da01f005957ee011fc233ad0592ad44a55778a0e6d5e0752b887c9c56dd5",
       "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/Gigabyte-GA-X99-UD4-V1.0/GAX99UD4.ROM",
       "biosOffset": 0,
       "biosSize": 16777216
@@ -28,7 +28,7 @@
       "name": "GAX99UD4_DEF.ROM",
       "size": 16777216,
       "role": "full_rom_default",
-      "sha256": "ae7028abc87c93d3ea975e7c05bc9cb8b9cc29b8bd478051c86ebb3f46e9bf34",
+      "sha256": "785aede9a80b18de43521e8cbad8f5218849569ba585a83fafc91b24590220c9",
       "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/Gigabyte-GA-X99-UD4-V1.0/GAX99UD4_DEF.ROM",
       "biosOffset": 0,
       "biosSize": 16777216

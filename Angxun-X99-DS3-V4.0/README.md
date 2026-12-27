@@ -154,10 +154,10 @@ Angxun-X99-DS3-V4.0/
 
 | 文件 | 大小 (Bytes) | 说明 | MD5 | SHA-256 |
 |---|---:|---|---|---|
-| **`AXDS3ZH_8M.bin`** | `8,388,608` | 魔改 8MB 纯 BIOS 区（`0x800000–0xFFFFFF`，Windows `-bios` 首选） | `70a5fd33ccdaad5261e85862d63a5567` | `f25642747d465673d4c740e5b269ff78086109927a92fb84f061674dc2a8c35e` |
-| **`AXDS3ZH_DEF_8M.bin`** | `8,388,608` | 原版默认版 8MB 纯 BIOS 区（保持原厂默认设置，老显卡/无 GOP 兼容） | `81bbc880419f85eb5c8bc02f0d80b452` | `fc34fa3b011eac6e0e0276fb940daf8d87d8d0a8475d420fd09d70a791b7a83b` |
-| **`AXDS3ZH.ROM`** | `16,777,216` | 魔改 16MB 完整镜像（前 8MB IFD/ME 与原厂逐字节一致） | `896002478df1ae3911665323fbab9656` | `7a12b993d45b743d00989a2f7ad3d6745f318e499e8947e79a3cf018103b73db` |
-| **`AXDS3ZH_DEF.ROM`** | `16,777,216` | 原版默认版 16MB 完整镜像（前 8MB 原厂 IFD/ME，保持原厂默认设置，老显卡兼容） | `3e70cfdabab5c68011bc7de34706b4d1` | `df98165dae451ccc0d79310f4c5ddb9f5def639c0211a30d5780658eba18c60f` |
+| **`AXDS3ZH_8M.bin`** | `8,388,608` | 魔改 8MB 纯 BIOS 区（`0x800000–0xFFFFFF`，Windows `-bios` 首选） | `57ce7459b9d1019d774c787fe03c3818` | `231efc757be3e5b8963221d237537bbeb91ea586021686ddf4845cf50110965f` |
+| **`AXDS3ZH_DEF_8M.bin`** | `8,388,608` | 原版默认版 8MB 纯 BIOS 区（保持原厂默认设置，老显卡/无 GOP 兼容） | `1949cca09200031ce746ebcf3c5592a9` | `32e1f5dd2c3807b31714aecff050c0b5fa5f6b7a1d2598e905c40746e49ac2c1` |
+| **`AXDS3ZH.ROM`** | `16,777,216` | 魔改 16MB 完整镜像（前 8MB IFD/ME 与原厂逐字节一致） | `77626537c571720becf9bf3ba907b3f1` | `65544cd93a344db70584b0e309bb61a85f25372a03e5276121cf2b0c3d14c9b5` |
+| **`AXDS3ZH_DEF.ROM`** | `16,777,216` | 原版默认版 16MB 完整镜像（前 8MB 原厂 IFD/ME，保持原厂默认设置，老显卡兼容） | `81d40ab54c39fb73ea66cefc9922acbc` | `d41d32db4321f36ff0b6ffb6bef5ff5590fc83797ce6b0535aac72f6b86fd9e0` |
 | [`bak/X9DS3009.bin`](bak/X9DS3009.bin) | `16,777,216` | 原厂 16MB 底包（`X9DS3009`，2026-06-30 最新官方版） | `d5b825207f686e9711c93c11a41255d8` | `eee8bcd53d0cfda57a13ca8fa14fa645c1064121077f38eb9fd447761e532426` |
 
 </details>

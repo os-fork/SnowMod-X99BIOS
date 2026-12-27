@@ -155,10 +155,10 @@ Jingyue-X99-TI-D3-PLUS/
 
 | File | Size (Bytes) | Description | MD5 | SHA-256 |
 |---|---:|---|---|---|
-| **`TID3ZH_8M.bin`** | `8,388,608` | Modded 8MB pure BIOS region (`0x800000–0xFFFFFF`, primary for Windows `-bios`) | `5ba07940584b445d6a5b3def15a93f7c` | `347127e2fee1927e3a25d8d37c4276d6b9b362e003c5e8a0564cf970a5371206` |
-| **`TID3ZH_DEF_8M.bin`** | `8,388,608` | Stock-default 8MB pure BIOS region (stock defaults kept, legacy/non-GOP GPU compatible) | `f5e4f073d82ba7516ae2a417a1240024` | `f400969c68ad187de4a471e4e520d8a75e7dcc2933d15d6a73b65eb291ca9057` |
-| **`TID3ZH.ROM`** | `16,777,216` | Modded 16MB full image (lower 8MB IFD/ME byte-for-byte identical to stock) | `9410f662265472fff3a18d19de2cebb7` | `3675c268a6863481274b27e1f5f97d03c1b82d9fa7946c0267ab4e65e7c8fe37` |
-| **`TID3ZH_DEF.ROM`** | `16,777,216` | Stock-default 16MB full image (lower 8MB stock IFD/ME, stock defaults kept, legacy GPU compatible) | `bd785770bb9dc524a1f5e26aa1608e6e` | `b175b6610d867b07b32fa4783db6e7cce57fd0ba054a4d56efa7411371625f0e` |
+| **`TID3ZH_8M.bin`** | `8,388,608` | Modded 8MB pure BIOS region (`0x800000–0xFFFFFF`, primary for Windows `-bios`) | `e79eebcf1d8755ac7a24e9dfd9e68044` | `cf9e89f8eef0887f8e7a36c88c72f38c2c5671aefb46e63f31642c6eb1f91ad7` |
+| **`TID3ZH_DEF_8M.bin`** | `8,388,608` | Stock-default 8MB pure BIOS region (stock defaults kept, legacy/non-GOP GPU compatible) | `ba851bf2fea784a64059cee7209743c0` | `e14bf716aae13f40d7cef4f6360d0d3b7502d42a4b0199856758dac2fc74cdb5` |
+| **`TID3ZH.ROM`** | `16,777,216` | Modded 16MB full image (lower 8MB IFD/ME byte-for-byte identical to stock) | `8579bd31dc9882c773d2d5dd0e1b0c89` | `108d477b075aca58164da7a628b006472424a4deb6bf8c8ef0d9c3fb9044cc9a` |
+| **`TID3ZH_DEF.ROM`** | `16,777,216` | Stock-default 16MB full image (lower 8MB stock IFD/ME, stock defaults kept, legacy GPU compatible) | `fc48978cb6ef2453e89f789713390afc` | `4802d3126af6c799b4b2e406fc941e9be25012aa9b799ff57b4db34769354103` |
 | [`bak/J99TI302.bin`](bak/J99TI302.bin) | `16,777,216` | Official stock 16MB base image (`J99TI302`, 2025-08-14) | `f6fe5d276a0d533bc4494b1c265683aa` | `ca3b97a78a903281a332311357864b1a2facd35bdb4649c156fcb9ea3e526a20` |
 
 </details>

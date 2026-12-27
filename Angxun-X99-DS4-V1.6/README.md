@@ -154,10 +154,10 @@ Angxun-X99-DS4-V1.6/
 
 | 文件 | 大小 (Bytes) | 说明 | MD5 | SHA-256 |
 |---|---:|---|---|---|
-| **`AXDS4ZH_8M.bin`** | `8,388,608` | 魔改 8MB 纯 BIOS 区（`0x800000–0xFFFFFF`，Windows `-bios` 首选） | `993ea740955b053be10bd8d2849ea1da` | `5fd9b4c88e8ba4fae4d1c6201693b3ed529c76e3a13f578466b6ea6b4a204849` |
-| **`AXDS4ZH_DEF_8M.bin`** | `8,388,608` | 原版默认版 8MB 纯 BIOS 区（保持原厂默认设置，老显卡/无 GOP 兼容） | `244ef3728dde4ec0b5266972f939dd56` | `b36c2d8e64a9e23edb7a659aa67b4c2484180a6c8188c509b995e7283f8698e6` |
-| **`AXDS4ZH.ROM`** | `16,777,216` | 魔改 16MB 完整镜像（前 8MB IFD/ME 与原厂逐字节一致） | `124ec6e3e0f4aaecda1b773dc9f1b000` | `7fe791556f988ff8719ad07e8349bdc10baedb2ea9966882dec969101d6fc6a3` |
-| **`AXDS4ZH_DEF.ROM`** | `16,777,216` | 原版默认版 16MB 完整镜像（前 8MB 原厂 IFD/ME，保持原厂默认设置，老显卡兼容） | `719f4c1040f16b29d1a55c04d0b50df0` | `0f6400f4030d4f6ad0a9782e12e178d4d298b147f4e0fcde8a2969b2e1bd9a4d` |
+| **`AXDS4ZH_8M.bin`** | `8,388,608` | 魔改 8MB 纯 BIOS 区（`0x800000–0xFFFFFF`，Windows `-bios` 首选） | `af7c0b97aa0dee7399d2ee819e4ea883` | `525cd333e0030038d6685b2ce6b3b4602ed046d42406fdb54e7e3835b1fda077` |
+| **`AXDS4ZH_DEF_8M.bin`** | `8,388,608` | 原版默认版 8MB 纯 BIOS 区（保持原厂默认设置，老显卡/无 GOP 兼容） | `8e42beb17aa01fc8edd42d687ba7ac68` | `2929e6207edd3d65cd30bd591f6ff68ae8dd2279f8b9a2cf553c241482363fed` |
+| **`AXDS4ZH.ROM`** | `16,777,216` | 魔改 16MB 完整镜像（前 8MB IFD/ME 与原厂逐字节一致） | `ac2ba62db1c3e5705636064141f0d029` | `b5c288ce43d792538a5e8b36b0dee31611043c02d3507301ad4fd94a4f859486` |
+| **`AXDS4ZH_DEF.ROM`** | `16,777,216` | 原版默认版 16MB 完整镜像（前 8MB 原厂 IFD/ME，保持原厂默认设置，老显卡兼容） | `2265bf02bc4609c77ed4d9b403faa686` | `770910058fb66ce868ebf797cb2315a7c37926cc298a99cabc25c758236aae7c` |
 | [`bak/X9DS4006.bin`](bak/X9DS4006.bin) | `16,777,216` | 原厂 16MB 底包（`X9DS4006`，2025-11-17） | `6364a26ce7be7159434a2418dabc7681` | `f4be519790349df8dd6ab46e24d97b4cfcc9efdcc1ff49e21699f24775794adc` |
 
 </details>

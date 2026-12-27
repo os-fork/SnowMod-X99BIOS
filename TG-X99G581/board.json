@@ -23,21 +23,21 @@
       "name": "G581ZH_8M.bin",
       "size": 8388608,
       "role": "bios_8m_primary",
-      "sha256": "958a785e551e7fb324454f01f3f97235caea53cace4cc2f392e10d369f9d34a5",
+      "sha256": "15a361b5ab631cd04b7302df762e8963e22cb778a5049b3f02f73f15b7d59274",
       "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/TG-X99G581/G581ZH_8M.bin"
     },
     {
       "name": "G581ZH_DEF_8M.bin",
       "size": 8388608,
       "role": "bios_8m_default",
-      "sha256": "02852dc5d993624903c894b59ad769a484bcfa287ae21f508afc3244c8a0b414",
+      "sha256": "178a14974afb9581cb2b4e6e67556a63fc2b606c7e98a9cd9ae68578b70dbb81",
       "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/TG-X99G581/G581ZH_DEF_8M.bin"
     },
     {
       "name": "G581ZH.ROM",
       "size": 16777216,
       "role": "full_rom",
-      "sha256": "5b905172ef4eb5cb5f04a964153afff89bef6e2ea70de8a9a65c9731826b978a",
+      "sha256": "04177b8441c10c2c9613e4b8c069252f67211ce2904190b584ac4b06c605695a",
       "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/TG-X99G581/G581ZH.ROM",
       "biosOffset": 8388608,
       "biosSize": 8388608,
@@ -48,7 +48,7 @@
       "name": "G581ZH_DEF.ROM",
       "size": 16777216,
       "role": "full_rom_default",
-      "sha256": "e6f2ed13a699eb194ef938a289f0b91486cd5c7360c52dc82aa19f614f2622cd",
+      "sha256": "3ff64d97f9327b6c5a1db0c78c20f1973a7194364abcc8087d1a68e3141bbbf7",
       "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/TG-X99G581/G581ZH_DEF.ROM",
       "biosOffset": 8388608,
       "biosSize": 8388608,

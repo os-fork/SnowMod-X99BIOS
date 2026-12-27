@@ -12,6 +12,21 @@ Because each motherboard's one-click flash kit (`*-flash-kit.zip`) is updated in
 
 ---
 
+## 2026-12-28
+
+### 🔓 Unlocked BIOS PP0 Current Limit Menu (`Form 0x03A3` / `MSR 0x601`) Across All 104 Boards
+
+* **Scope**: All **104 motherboards / 212 variants / 412 image files** (**3 boards / 6 variants** already unlocked: `Huananzhi-X99-AD4-V2.3`, `Jingyue-X99M-GAMING-D4-ARGB`, `Koenao-X99-EV3-V1.23`; **101 boards / 206 variants** newly unlocked, including Sweet-Spot, `_DEF`, dual-socket, non-`$SPF`, and 14 MB programmer-only `ASRock-X99-Extreme3` / `Gigabyte-GA-X99-UD4-V1.0`).
+* **Implementation & Safety Guards**:
+  * Flipped the single byte `0x46 → 0x47` (`EFI_IFR_TRUE → EFI_IFR_FALSE`) inside `Form 0x03A0`'s `SuppressIf` block enclosing `Ref(0x03A3)` in `Platform (ABBCE13D)` with zero byte shift — `$SPF` pointers, HII strings, font glyphs, `SnowModBrandDxe` version, and IFD/ME prefixes remain untouched; existing `GrayOutIf (0x19)` on `Form 0x03A0` is preserved.
+  * Added [`tools/unlock_pp0_current_limit.py`](tools/unlock_pp0_current_limit.py) (`--dry-run` / `--apply` / `--board`) with **in-place trailing `0xFF` slack write / equal-size `PAD (0xF0)` append** and `assert_fit_intact()` guards to protect `ASRock-X99-Extreme3`'s raw `_FIT_` table at `0xDF0000` inside `FV @ 0x290000`.
+  * Updated [`tools/sync_readme_checksums.py`](tools/sync_readme_checksums.py) to iterate all 104 `board.json` directories (fixes skipping `ASRock-X99-Extreme3`) and added `Gigabyte-GA-X99-UD4-V1.0` to `EXCLUDED_DIRS` in [`tools/audit_convergence.py`](tools/audit_convergence.py).
+* **Verification**: Idempotent `--dry-run` `0` pending; full read-only check `104 boards, 212 variants, 412 files, 412 FIT pointers, 200 IFD/ME prefixes, 1648 README hashes, 0 errors`; `flash_kit.py --check` `104: 0 changed []`; `test_kits.py` `PASS 104 kits 412 images`; `audit_convergence.py` 102 standard boards `exit=0`; `UEFIExtract` spot checks (incl. `ASRX99E3.ROM`, `ASRX99E3_DEF.ROM`, `GAX99UD4.ROM`, `KBUD4ZH_8M.bin`, `TFZH_V30.ROM`, `E097ZH.ROM`) `exit=0, 0 warnings`.
+* **Menu Path & Safety**: `Intel 平台设置 → 高级电源管理配置 → CPU - 高级电源管理调优 → 配置 PP0_CURT_CFG_CTRL_MSR` (enable `Current Config`, tune `Current Limitation (TDC)` in `0.125 A` steps; v5.5 drivers clamp `<= 2040` / `255 A` to prevent POST `92`; keep VRM cooling sufficient and never disable `FIVR Faults`).
+* **Re-flash Advice**: Optional — re-flash only if you want in-BIOS PP0 current limit tuning.
+
+---
+
 ## 2026-12-27
 
 ### 🆕 Added Gigabyte `GA-X99-UD4 (rev. 1.0)` Programmer-Only Custom Build (104 Boards / 15 Brands)

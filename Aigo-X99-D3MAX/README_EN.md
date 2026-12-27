@@ -153,10 +153,10 @@ Aigo-X99-D3MAX/
 
 | File | Size (Bytes) | Description | MD5 | SHA-256 |
 |---|---:|---|---|---|
-| **`D3MAXZH_8M.bin`** | `8,388,608` | Modded 8MB BIOS-only region (`0x800000–0xFFFFFF`, preferred for Windows `-bios`) | `052d365b437b9f1877e51861ff1d4fa4` | `cb9bf963c0f1596fd839619b544e5f51a30142b1a3e8e1f43ddea01cb2f19f25` |
-| **`D3MAXZH_DEF_8M.bin`** | `8,388,608` | Stock-defaults 8MB BIOS-only region (factory defaults, legacy/non-GOP GPU compatible) | `b427d25428ae39d5631ace7661a6b84b` | `6e761b1c0fe66db5af763a7be5c4fd2605ec1f049cfcca7f551cf5cac23bb28c` |
-| **`D3MAXZH.ROM`** | `16,777,216` | Modded 16MB full image (first 8MB IFD/ME byte-identical to factory) | `381bede32b8bd978344025db4d3e7b0b` | `fb456296111aca10c6537d34876606d702a7577a536a6193924d1f7c17b7d71d` |
-| **`D3MAXZH_DEF.ROM`** | `16,777,216` | Stock-defaults 16MB full image (first 8MB factory IFD/ME, stock defaults, legacy GPU compatible) | `7f6b3ca116a5d3f283230e7a3c519214` | `85fee19604c1d6cf63ca329525f6f5006dbce7a166c8459bd224a0284f3c148a` |
+| **`D3MAXZH_8M.bin`** | `8,388,608` | Modded 8MB BIOS-only region (`0x800000–0xFFFFFF`, preferred for Windows `-bios`) | `cfdd6f93b1323814a30958dbf992a804` | `7cfa4db0884ac346aea8618e1303d5ec0181079e02c602a5ddd8d70655c8cbd4` |
+| **`D3MAXZH_DEF_8M.bin`** | `8,388,608` | Stock-defaults 8MB BIOS-only region (factory defaults, legacy/non-GOP GPU compatible) | `86abb09c1b6e152e82cab577857d4458` | `8726b26e9fa55c0246719278034ee675d4a7cc3849414f3f85c569ddaa91b920` |
+| **`D3MAXZH.ROM`** | `16,777,216` | Modded 16MB full image (first 8MB IFD/ME byte-identical to factory) | `2e2d63ec434d501a787331b2ea15a2f3` | `d97cea3f33f1ae384a4dd5f4d5438906bbf317ffab8186f4a2f44ffdb226c0c7` |
+| **`D3MAXZH_DEF.ROM`** | `16,777,216` | Stock-defaults 16MB full image (first 8MB factory IFD/ME, stock defaults, legacy GPU compatible) | `35e372b099d918f9001cc659402f452a` | `649e555f426f9cfd372ac9aa3fa21405d13da48c791a3c4e0273047d2539c3cb` |
 | [`bak/fullbackup_020826_115501.bin`](bak/fullbackup_020826_115501.bin) | `16,777,216` | Factory 16MB base dump (`X9MD3001`, 2024-11-05) | `7d2694db41149eff999b159a80682f67` | `7e54f10a445312f64490b95d85f138568b32a910c0cf97ddce2bb3025b260259` |
 
 </details>
