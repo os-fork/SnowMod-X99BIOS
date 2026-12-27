@@ -13,7 +13,6 @@ function Read-Input([string]$Prompt) {
 }
 $Run = (Get-Date -Format 'yyyyMMdd-HHmmss') + '-' + [guid]::NewGuid().ToString('N').Substring(0,8)
 $script:Writing = $false
-$script:CompatPrompted = $false
 $ExitCode = 1
 $script:CompatStage='precheck'
 $script:CompatCode=$script:CompatMe=$script:CompatSpi=$null
@@ -77,30 +76,29 @@ try {
     }
     $roms = @($Cfg.variants | Where-Object { $_.biosName -and $_.name -match '^[a-z0-9][\w.-]*\.ROM$' -and (Test-Path -LiteralPath $_.name -PathType Leaf) })
     $choices += @($roms | Where-Object { $_.biosName -notin $choices.name })
-    Show-Menu
-    $advanced = @($Cfg.variants | Where-Object biosName).Count -gt 0
-    Write-Host '----------------------------------------------------------------' -ForegroundColor DarkGray
-    Write-Host '  [B] 仅备份当前 BIOS    [I] 仅查看信息    [R] 恢复本机 BIOS 备份' -ForegroundColor White
-    if ($advanced) {
-        Write-Host '  [A] 高级操作 (16 MB SPI)                 [0] 退出' -ForegroundColor DarkYellow
-    } else {
-        Write-Host '  [0] 退出' -ForegroundColor Gray
+    while ($true) {
+        Show-Menu
+        $advanced = @($Cfg.variants | Where-Object biosName).Count -gt 0
+        Write-Host '----------------------------------------------------------------' -ForegroundColor DarkGray
+        Write-Host '  [B] 仅备份当前 BIOS    [I] 仅查看信息    [R] 恢复 BIOS 备份（含旧版）' -ForegroundColor White
+        if ($advanced) {
+            Write-Host '  [A] 高级操作 (16 MB SPI)                 [0] 退出' -ForegroundColor DarkYellow
+        } else {
+            Write-Host '  [0] 退出' -ForegroundColor Gray
+        }
+        Write-Host ''
+        $choice = Read-Input '请输入选项并回车'
+        if (!$choice) { continue }
+        if ($choice -ne 'R') { break }
+        $backup = Read-RestoreChoice
+        if (!$backup) { continue }
+        $choices = @($backup)
+        $choice = '1'
+        break
     }
-    Write-Host ''
-    $choice = Read-Input '请输入选项并回车'
     if ($choice -eq 'B') { Write-Host (Save-Original $false); $ExitCode=0; return }
     if ($choice -eq 'I' -or $choice -eq '0') { $ExitCode=0; return }
-    if ($choice -eq 'R') {
-        $uuid = [string](Get-CimInstance Win32_ComputerSystemProduct).UUID
-        $choices = @(foreach ($item in Get-ChildItem '备份' -Filter '*-BIOS备份.bin.json' -File) {
-            $info = Get-Content -LiteralPath $item.FullName -Raw -Encoding UTF8 | ConvertFrom-Json
-            if ($uuid -match '^[\da-f-]{36}$' -and $uuid -notmatch '^[0-]+$|^[f-]+$' -and $info.uuid -eq $uuid -and $info.board -eq $Cfg.id) {
-                [pscustomobject]@{name="备份\$($item.BaseName)";size=8MB;sha256=$info.sha256;role='restore'}
-            }
-        })
-        for ($i=0; $i -lt $choices.Count; $i++) { Write-Host "  [$($i+1)] $($choices[$i].name)" }
-        $choice = Read-Input '恢复本机备份编号'
-    } elseif ($choice -eq 'A' -and $advanced) {
+    if ($choice -eq 'A' -and $advanced) {
         Write-Host '  [B] 仅备份完整 16 MB SPI    [E] 从 ROM 提取并仅写 BIOS    [0] 退出' -ForegroundColor White
         $canFull = $Cfg.flash.windowsFull -eq $true -and !$IsGenericProd -and $BbProd -match $Cfg.expectedProductRegex
         if ($canFull) { Write-Host '  [F] 整片写入（要求本机非 BIOS 区完全一致）' -ForegroundColor DarkYellow }
@@ -132,7 +130,6 @@ try {
     if (!$IsUefiGpt -and $target.role -notmatch '_default$') {
         if ((Read-Input 'CSM 关闭可能导致无法引导，输入 GOP 确认风险') -cne 'GOP') { throw '已取消' }
     }
-    if ((Read-Input "请核对 PCB 丝印 ($($Cfg.id)) 并确保供电稳定，刷写中禁止断电。输入 Y 或 YES 开始写入") -notin 'Y','YES') { throw '已取消' }
     $script:CompatStage='precheck'
     Invoke-VerifiedWrite $target $Full
     $ExitCode = 0
@@ -155,6 +152,5 @@ try {
             Show-CompatReport $report (Join-Path $WorkDir "日志\$Run-兼容性报告.json")
         }
     } catch { Write-Host '报告生成失败，不影响原操作结果。' }
-    if ($script:CompatPrompted -and !$script:Writing) { exit $ExitCode }
     Wait-KeyExit $ExitCode
 }

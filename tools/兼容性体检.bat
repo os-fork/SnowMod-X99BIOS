@@ -16,12 +16,12 @@ Clear-Host
 function Wait-KeyExit {
     param([int]$Code = 0)
     Write-Host ''
-    Write-Host '操作已结束，按空格键或回车键关闭窗口...' -ForegroundColor DarkGray
+    Write-Host '操作已结束，仅按空格键关闭窗口...' -ForegroundColor DarkGray
     try {
         if (-not [Console]::IsInputRedirected) {
             do {
                 $k = $Host.UI.RawUI.ReadKey('NoEcho,IncludeKeyDown')
-            } while ($k.VirtualKeyCode -notin 13, 32)
+            } while ($k.VirtualKeyCode -ne 32)
         }
     } catch {}
     exit $Code

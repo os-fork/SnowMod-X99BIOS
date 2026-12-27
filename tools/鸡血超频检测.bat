@@ -22,12 +22,12 @@ Clear-Host
 function Wait-KeyExit {
     param([int]$Code = 0)
     Write-Host ''
-    Write-Host '已完成，报告已保存并自动复制到剪贴板，按空格键或回车键关闭窗口...' -ForegroundColor DarkGray
+    Write-Host '已完成，报告已保存并自动复制到剪贴板，仅按空格键关闭窗口...' -ForegroundColor DarkGray
     try {
         if (-not [Console]::IsInputRedirected) {
             do {
                 $k = $Host.UI.RawUI.ReadKey('NoEcho,IncludeKeyDown')
-            } while ($k.VirtualKeyCode -notin 13, 32)
+            } while ($k.VirtualKeyCode -ne 32)
         }
     } catch {}
     exit $Code

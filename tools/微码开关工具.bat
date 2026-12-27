@@ -35,12 +35,12 @@ function Read-Input {
 function Wait-KeyExit {
     param([int]$Code = 0)
     Write-Host ''
-    Write-Host '操作已结束，按空格键或回车键关闭窗口...' -ForegroundColor DarkGray
+    Write-Host '操作已结束，仅按空格键关闭窗口...' -ForegroundColor DarkGray
     try {
         if (-not [Console]::IsInputRedirected) {
             do {
                 $k = $Host.UI.RawUI.ReadKey('NoEcho,IncludeKeyDown')
-            } while ($k.VirtualKeyCode -notin 13, 32)
+            } while ($k.VirtualKeyCode -ne 32)
         }
     } catch {}
     exit $Code
@@ -148,7 +148,7 @@ if (-not $IsBypassed) {
     Write-Host '[当前状态]' -ForegroundColor Cyan
     Write-Host '  全核鸡血微码旁路已启用（已使用微软签名占位模块）' -ForegroundColor Green
     Write-Host ''
-    $Choice = (Read-Input '如需恢复官方原版 Intel 微码请输入 R，直接回车保持当前状态并退出').ToUpperInvariant()
+    $Choice = (Read-Input '如需恢复官方原版 Intel 微码请输入 R，直接回车保持当前状态').ToUpperInvariant()
     if ($Choice -ne 'R') {
         Write-Host '保持当前旁路状态并退出。' -ForegroundColor DarkYellow
         Wait-KeyExit 0

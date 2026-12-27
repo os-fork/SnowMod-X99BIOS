@@ -19,6 +19,7 @@ function Select-Tool($Profiles, $Devices) {
 function Get-Choices($Config, [bool]$Full) {
     $files = @(Get-ChildItem -LiteralPath . -File | Where-Object Extension -in '.bin','.rom')
     foreach ($file in $files) {
+        if ($file.Name -match '^BACKUP_.*\.bin$|-BIOS备份\.bin$') { continue }
         if ($file.Name -notin $Config.variants.name) { Write-Host "  [跳过] 未登记文件: $($file.Name)" -ForegroundColor DarkGray }
     }
     foreach ($v in $Config.variants) {
@@ -34,6 +35,68 @@ function Test-Image($Path, $Size, $Hash) {
     $actual = (Get-FileHash -LiteralPath $Path -Algorithm SHA256).Hash
     if (!$actual -or ($Hash -and $Hash -ne $actual)) { throw "SHA256 校验失败: $Path" }
     return $actual
+}
+
+function Get-RestoreChoices {
+    $uuid = [string](Get-CimInstance Win32_ComputerSystemProduct).UUID
+    foreach ($dir in '.', '备份') {
+        if (!(Test-Path -LiteralPath $dir -PathType Container)) { continue }
+        if ((Get-Item -LiteralPath $dir).Attributes -band [IO.FileAttributes]::ReparsePoint) { continue }
+        foreach ($file in Get-ChildItem -LiteralPath $dir -File -Filter '*.bin') {
+            $legacy = $file.Name -match '^BACKUP_.+\.bin$'
+            if (!$legacy -and $file.Name -notmatch '-BIOS备份\.bin$') { continue }
+            $path = Join-Path $dir $file.Name
+            try {
+                $recorded = Test-Path -LiteralPath "$path.json"
+                $expected = $null
+                if ($recorded) {
+                    $info = Get-Content -LiteralPath "$path.json" -Raw -Encoding UTF8 | ConvertFrom-Json
+                    if ($uuid -notmatch '^[\da-f-]{36}$' -or $uuid -match '^[0-]+$|^[f-]+$' -or
+                        $info.uuid -ne $uuid -or $info.board -ne $Cfg.id) { throw '主板或 UUID 不匹配' }
+                    $expected = [string]$info.sha256
+                    if ($expected -notmatch '^[a-f0-9]{64}$') { throw '备份记录缺少有效 SHA256' }
+                } elseif (!$legacy) { throw '缺少配套 JSON 记录' }
+                $hash = Test-Image $path 8MB $expected
+                if (Test-Path -LiteralPath "$path.sha256") {
+                    $checksum = (Get-Content -LiteralPath "$path.sha256" -Raw -Encoding ASCII).Trim()
+                    if ($checksum -ne $hash) { throw 'SHA256 文件校验失败' }
+                }
+                # 检查首个固件卷和复位向量，不能据此证明备份来自本机。
+                $raw = [IO.File]::ReadAllBytes($file.FullName)
+                $length = [BitConverter]::ToUInt64($raw,32)
+                $header = [BitConverter]::ToUInt16($raw,48)
+                if ([Text.Encoding]::ASCII.GetString($raw,40,4) -ne '_FVH' -or
+                    $header -lt 56 -or $header -gt $length -or $length -gt 8MB -or
+                    @($raw[-16..-1] -ne 0 -ne 255).Count -eq 0) { throw 'BIOS 区结构异常' }
+                [pscustomobject]@{name=$path;size=8MB;sha256=$hash;role='restore'
+                    modified=$file.LastWriteTime;unverified=(!$recorded)}
+            } catch { Write-Host "  [跳过] $path  $_" -ForegroundColor Yellow }
+        }
+    }
+}
+
+function Read-RestoreChoice {
+    $items = @(Get-RestoreChoices | Sort-Object modified -Descending)
+    if (!$items.Count) {
+        Write-Host '  未找到可恢复的 8 MB BIOS 备份。已检查当前目录和“备份”目录，返回主菜单。' -ForegroundColor Yellow
+        return
+    }
+    Write-Host '  编号  备份文件 | 大小 | 文件修改时间 | 验证状态'
+    for ($i=0; $i -lt $items.Count; $i++) {
+        $item = $items[$i]
+        $row = "  [$($i+1)] $($item.name) | 8 MB | $($item.modified.ToString('yyyy-MM-dd HH:mm:ss'))"
+        if ($item.unverified) { Write-Host "$row | 高风险：旧备份，来源未验证" -ForegroundColor Red }
+        else { Write-Host "$row | 板号、UUID 和 SHA256 匹配" -ForegroundColor Green }
+    }
+    while ($true) {
+        $answer = Read-Input '请输入上方备份编号，0 返回主菜单'
+        if (!$answer -or $answer -eq '0') { return }
+        $number = 0
+        if ([int]::TryParse($answer,[ref]$number) -and $number -ge 1 -and $number -le $items.Count) {
+            return $items[$number-1]
+        }
+        Write-Host '  编号无效，请重新选择。' -ForegroundColor Yellow
+    }
 }
 
 function Invoke-FlashTool([string[]]$Options, [switch]$Allow26, [switch]$Quiet) {
@@ -70,9 +133,21 @@ function Invoke-FlashTool([string[]]$Options, [switch]$Allow26, [switch]$Quiet) 
     }
 }
 
-function Confirm-BoardId($Path) {
-    $data = [Text.Encoding]::ASCII.GetString([IO.File]::ReadAllBytes((Resolve-Path -LiteralPath $Path).Path))
-    if (!$Cfg.fid -or !$data.Contains([string]$Cfg.fid)) { throw "未找到目标 FID $($Cfg.fid)，停止刷写" }
+function Confirm-BoardId($Path, [string]$Label, [switch]$HighRisk) {
+    if ([string]::IsNullOrWhiteSpace($Cfg.fid)) { throw '套件缺少 FID，停止刷写' }
+    $bytes = [IO.File]::ReadAllBytes((Resolve-Path -LiteralPath $Path).Path)
+    $data = [Text.Encoding]::GetEncoding(28591).GetString($bytes)
+    if ($data.Contains([string]$Cfg.fid)) { return }
+    # 避免把全 00 或全 FF 的无效回读当作旧版固件。
+    if ($data.Trim([char[]]@(0,255)).Length -eq 0) {
+        throw "${Label}内容为空，停止刷写"
+    }
+    if ($HighRisk) {
+        Write-Host "  [高风险] ${Label}中未找到登记 FID $($Cfg.fid)。请核对主板型号、PCB 版本和固件来源，误刷可能导致无法启动。无法确认请按回车取消。" -ForegroundColor Red
+        return
+    }
+    Write-Host "  [提醒] ${Label}中未找到套件 FID $($Cfg.fid)。同一硬件版本的新旧 BIOS 可能使用不同 FID。" -ForegroundColor Yellow
+    Write-Host '  请核对主板型号、PCB 版本和批次，无法确认时请取消。' -ForegroundColor Yellow
 }
 
 function Get-SpiPrefix($Path) {
@@ -133,8 +208,18 @@ function Invoke-VerifiedWrite($Image, [bool]$Full) {
     $saved = Save-Original $Full
     $script:CompatStage='precheck'
     Write-Host "  备份已保存: $saved" -ForegroundColor Gray
-    Confirm-BoardId $saved
-    Confirm-BoardId $Image.name
+    if ($Full) {
+        Confirm-BoardId $saved '本机整片备份' -HighRisk
+        Confirm-BoardId $Image.name '待刷整片镜像' -HighRisk
+    } else {
+        Confirm-BoardId $saved '当前 BIOS 备份'
+        if ($Image.role -eq 'restore') { Confirm-BoardId $Image.name '待恢复的本机备份' }
+        else { Confirm-BoardId $Image.name '待刷 BIOS 镜像' -HighRisk }
+    }
+    if ($Image.role -eq 'restore' -and $Image.unverified) {
+        Write-Host '  [高风险] 旧备份没有本机身份记录。请确认来自这块主板，来源不明请按回车取消。' -ForegroundColor Red
+    }
+    if ((Read-Input "请核对 PCB 丝印 ($($Cfg.id)) 并确保供电稳定，刷写中禁止断电。输入 Y 或 YES 开始写入") -notin 'Y','YES') { throw '已取消' }
     $verify = "日志\$Run-回读校验.bin"
     $lock = [IO.File]::Open((Resolve-Path -LiteralPath $Image.name).Path,'Open','Read','Read')
     try {
