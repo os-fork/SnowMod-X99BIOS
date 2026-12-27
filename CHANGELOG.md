@@ -12,6 +12,14 @@
 
 ---
 
+## 2026-12-27
+
+### 🆕 新增科脑 `X99-Turbo V1.31` 适配（全仓扩至 103 款 / 14 品牌，统一 `SnowMod-X99BIOS v5.5`）
+
+* **科脑 X99-Turbo V1.31**（[说明](Koenao-X99-Turbo-V1.31/README.md)，[Discussion #74](https://github.com/snow930/SnowMod-X99BIOS/discussions/74)）：`$FID = X99H8816`（2023-02-24），桌面 8 系拆机桥（`PCHSTRP0 = 0x0020D7A2` / `ME 9.1.30.1008`），`IT8772E`，16 MB SPI，`IntelSetup = 0x17A4`，`Setup = 0x5E`。移除底包自带旧版 `Ser8989_DXETurboHack`，以原厂 `9221315B` 重建纯净 `FV[0]` 并擦除脏备份 `FV[1]`；注入 `A134C001 v5.5`（`Tb131A134Dg`）+ `A134S3Pei v5.5`（`@0x699670`）+ `PpmInitialize` 3 点防覆写（`sigB`）；从同 `$FID` 族系 `TG-X99G581` 移植原生 `PciBus` ReBAR 并重定位至 `Setup(0x5E)` 联动 `Above 4G`；修复 `GraphicsConsole` 与 `CsmVideo` `640×480 → 800×600` Mode 0；四重默认存储全同步（`Setup[0x0A]` 保留原厂 `0`）；双语 `SimSun 16px`（895 字形 / 0 缺字）；产出甜点版 `TB131ZH` 与原版默认伴随版 `TB131ZH_DEF`。
+
+---
+
 ## 2026-12-26
 
 ### 🆕 新增华南金牌 `X99-4MF V1.0` 适配（全仓扩至 102 款 / 14 品牌，统一 `SnowMod-X99BIOS v5.5`）

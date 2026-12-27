@@ -12,6 +12,14 @@ Because each motherboard's one-click flash kit (`*-flash-kit.zip`) is updated in
 
 ---
 
+## 2026-12-27
+
+### 🆕 Added KOENAO `X99-Turbo V1.31` (103 Boards / 14 Brands, Unified on `SnowMod-X99BIOS v5.5`)
+
+* **KOENAO X99-Turbo V1.31** ([README](Koenao-X99-Turbo-V1.31/README_EN.md), [Discussion #74](https://github.com/snow930/SnowMod-X99BIOS/discussions/74)): `$FID = X99H8816` (2023-02-24), desktop 8-series PCH (`PCHSTRP0 = 0x0020D7A2` / `ME 9.1.30.1008`), `IT8772E`, 16 MB SPI, `IntelSetup = 0x17A4`, `Setup = 0x5E`. Removed legacy `Ser8989_DXETurboHack`, rebuilt clean `FV[0]` from `9221315B` and erased dirty `FV[1]`; injected `A134C001 v5.5` (`Tb131A134Dg`) + `A134S3Pei v5.5` (`@0x699670`) + 3-site `sigB` `PpmInitialize` patch; transplanted native `PciBus` ReBAR from `TG-X99G581` relocated to `Setup(0x5E)` linked to `Above 4G`; fixed `GraphicsConsole` & `CsmVideo` Mode 0 `640×480 → 800×600`; synced all 4 default stores (`Setup[0x0A]` kept at stock `0`); bilingual `SimSun 16px` UI (895 glyphs / 0 missing). Ships `TB131ZH` (sweet-spot) and `TB131ZH_DEF` (stock defaults).
+
+---
+
 ## 2026-12-26
 
 ### 🆕 Added HUANANZHI `X99-4MF V1.0` (102 Boards / 14 Brands, Unified on `SnowMod-X99BIOS v5.5`)

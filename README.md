@@ -35,7 +35,7 @@
 
 | 板块 | 说明 | 板块 | 说明 |
 | :--- | :--- | :--- | :--- |
-| [✨ 核心特性](#key-features) | 相对原厂的 5 大改进 | [📋 支持主板一览](#supported-boards) | **102 款主板固件下载** |
+| [✨ 核心特性](#key-features) | 相对原厂的 5 大改进 | [📋 支持主板一览](#supported-boards) | **103 款主板固件下载** |
 | [🚀 新手刷写指南](#quick-start) | 刷前必看 + 抄作业 + 排错 | [🏷️ 文件命名与版本说明](#naming-conventions) | `.ROM` / `_8M` / 甜点 / `_DEF` |
 | [📢 最近更新](#recent-updates) | 最新版本与社区实测 | [📖 详细刷写与调优](#step-1-flash) | 进阶参数与微码说明 |
 | [🖥️ ReBAR 与老卡兼容](#rebar-compat) | 纯 UEFI 与无 GOP 说明 | [⚡ 功耗墙与鸡血原理](#power-limit-deep-dive) | 熔丝墙对比 · [⚠️ 风险提示](#warnings) |
@@ -46,7 +46,7 @@
 
 ### ✨ Snow X99 核心特性
 
-| 改进方向 | 原厂 BIOS | Snow X99 定制版（全仓 102 款已统一升级至 v5.5） |
+| 改进方向 | 原厂 BIOS | Snow X99 定制版（全仓 103 款已统一升级至 v5.5） |
 | :--- | :--- | :--- |
 | 🌐 **中英对照菜单** | 纯英文菜单，新手难上手 | 规范中文菜单 + 右侧英文原名与实用批注，内置完整中文字库不缺字 |
 | ⚡ **鸡血 / 降压 / 超倍频** | 锁多核睿频，需外挂 EFI；不支持直接调压或超倍频 | 刷入即解锁 E5 v3 全核睿频，BIOS 内直接降压降温（睡眠唤醒不失效）；支持不锁倍频 U 拉倍频与正负调压/定压；双路同步生效；提供**甜点版**与 **`_DEF` 原厂默认版**（[收敛基线](docs/CONVERGENCE_MATRIX.md) · [深度原理](#power-limit-deep-dive)） |
@@ -131,6 +131,7 @@
 
 * **2026-12-24（社区实测）**：QQ 群友反馈 [昂迅 X99-P8D3](Angxun-X99-P8D3/README.md) 刷后正常点亮，未注明 PCB 版本和所刷镜像。[劲鲨 X99 V1.0](Jingsha-X99-V1.0/README.md)（`KLX99018`）甜点版已点亮，全核 3.3 GHz，GPU-Z 显示 ReBAR 已启用，详见 [Discussion #70](https://github.com/snow930/SnowMod-X99BIOS/discussions/70)。
 * **2026-12-24（社区实测同步：精粤 `X99 TITANIUM D4 大板 V1.21 / V1.01`）**：[精粤 X99 TITANIUM D4 大板 V1.21 / V1.01](Jingyue-X99-TITANIUM-D4-V1.21/README.md) 新增 QQ 群友 **亚** 实机打卡（`E5-2696 v4` + 32 GB DDR4 4×8 GB 2400 MHz + `AMD Radeon RX 580 2048SP`，GPT，`SnowMod-TID4-v5.1` 更新成功并正常进系统）。本次仅更新验证记录，不涉及 BIOS 镜像改动，已刷机用户无需重刷。
+* **2026-12-27（新增科脑 `X99-Turbo V1.31`，全仓扩至 103 款 / 14 品牌）**：新增 [科脑 X99-Turbo V1.31](Koenao-X99-Turbo-V1.31/README.md)（Discussion #74，`$FID = X99H8816`，`2023-02-24`，8 系拆机桥 `ME 9.1.30.1008`，`IT8772E`，移除旧版 `Ser8989_DXETurboHack`，重建纯净 `FV[0]`，`A134C001 v5.5` + `A134S3Pei v5.5` + `PpmInitialize` 3 点补丁 + 同源移植原生 `PciBus` ReBAR 联动 `Above 4G` + `640×480 → 800×600` + `895` 字形 `SimSun 16px` / `0` 缺字；产出 `TB131ZH` 与 `TB131ZH_DEF`）。
 * **2026-12-26（新增华南金牌 `X99-4MF V1.0`，全仓扩至 102 款 / 14 品牌）**：新增 [华南金牌 X99-4MF V1.0](Huananzhi-X99-4MF/README.md)（`$FID=X94MF005`，DDR4，桌面 8 系南桥 / ME `9.1.30.1008`，`NCT5532D`，原生 ReBAR，`SnowMod-X99BIOS v5.5` + 四重默认同步（含 LZMA `9221315B` 与 `CSM/ReBAR` 显式 `0x5B`）+ 双语 `SimSun 16px` 925 字形 0 缺字，产出 `X94MFZH` 与 `X94MFZH_DEF`）；同步复核 `X9AD3010.bin` 与已有 [Huananzhi-X99-AD3-V3.0](Huananzhi-X99-AD3-V3.0/README.md) 原厂备份逐字节一致。
 * **2026-12-24（新增精粤 `X99M-G D3/ARGB V2.2`，全仓扩至 101 款 / 14 品牌）**：新增 [精粤 X99M-G D3/ARGB V2.2](Jingyue-X99M-G-D3-ARGB-V2.2/README.md)（`$FID=X9MG3006`，DDR3，`NCT5532D`，原生 ReBAR，采用官方包内“原版BIOS”制作，`SnowMod-X99BIOS v5.5` + 四重默认同步 + 双语 `SimSun 16px` 0 缺字，产出 `MG3V2ZH` 与 `MG3V2ZH_DEF`）。
 * **2026-12-24（新增精粤 `X99 GAMING8 D3`，全仓扩至 99 款 / 14 品牌）**：新增 [精粤 X99 GAMING8 D3](Jingyue-X99-GAMING8-D3/README.md)（`$FID = KLX99107`，`2019-08-28`，DDR3，桌面 8 系南桥 / ME `9.1.37.1002`，`NCT5532D`；移除 `0x306F2` + `A134C001 v5.5` + `PpmInitialize` `sigB` 3 点补丁 + 同源移植 `KLX99109` 原生 ReBAR `PciBus` + 扩容 `.rsrc` 插入 `Form 0x0081` 同步 `$SPF` + `SimSun 16px` `903` 字形 / `0` 缺字）。
@@ -176,9 +177,9 @@
 
 <a id="supported-boards"></a>
 
-### 📋 支持主板一览（共 14 品牌 / 102 款主板）
+### 📋 支持主板一览（共 14 品牌 / 103 款主板）
 
-#### 华南金牌 (Huananzhi)（24）
+#### 华南金牌 (Huananzhi)（25）
 
 <table>
   <thead>
@@ -674,7 +675,7 @@
   </tbody>
 </table>
 
-#### 科脑 (KOENAO)（15）
+#### 科脑 (KOENAO)（16）
 
 <table>
   <thead>
@@ -687,6 +688,13 @@
     </tr>
   </thead>
   <tbody>
+    <tr>
+      <td><a href="Koenao-X99-Turbo-V1.31/README.md"><strong>X99-Turbo V1.31</strong>（<code>X99H8816</code> · <code>ME 9.1.30</code> · <code>IT8772E</code> · 同源移植 ReBAR）</a></td>
+      <td>原生（免工具）</td>
+      <td>⚠️ 未实机测试</td>
+      <td><a href="https://github.com/snow930/SnowMod-X99BIOS/releases/download/TB131/Koenao-X99-Turbo-V1.31-flash-kit.zip">刷写套件</a></td>
+      <td><a href="https://snow930.github.io/boards/koenao-x99-turbo-v1-31/#checkin">打卡反馈</a></td>
+    </tr>
     <tr>
       <td><a href="Koenao-X99D4M4/README.md"><strong>X99D4M4</strong>（<code>ZX-X99D4M4 V1.13</code>）</a></td>
       <td>原生（免工具）</td>

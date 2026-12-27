@@ -50,6 +50,7 @@ SHARED_FID_GROUPS: dict[str, list[str]] = {
         "Jingyue-X99-TITANIUM-D4-V1.21",
         "Jingyue-X99-TITANIUM-D3-V1.21",
         "TG-X99G581",
+        "Koenao-X99-Turbo-V1.31",
     ],
     "HN368206": [
         "Huananzhi-X99-T8-V7.0",
@@ -107,6 +108,15 @@ CURATED_BOARD_META: dict[str, dict] = {
         "danger_version_regex": r"G3X99|HN368|J99TI|X9MPA|X9MPS",
         "danger_bios_date": "",
         "pcb_check_note": "TG-X99G581（Discussion #71 实机备份底包，$FID=X99H8816，H6.1，2022-11-02，ME 9.1.30.1008，16MB SPI）；与 Jingyue X99M-H D3 / TITANIUM D3/D4 V1.21 共享 FID=X99H8816，切勿盲目混刷！",
+    },
+    "Koenao-X99-Turbo-V1.31": {
+        "expected_memory": "ANY",
+        "expected_sockets": 1,
+        "expected_product_regex": r"X99-Turbo|X99H8816|X99",
+        "danger_product_regex": r"TITANIUM D4|TITANIUM D3|X99M-H D3|TG-X99G581|X99-TF|X99-F8|X99-T8|ZX-X99D3|X99D4M4|X99-AD4",
+        "danger_version_regex": r"G3X99|HN368|J99TI|X9MPA|X9MPS|X9AD4|99EV3|X99M4|JX9D3|KLX99",
+        "danger_bios_date": "",
+        "pcb_check_note": "科脑 X99-Turbo V1.31（Discussion #74 实机备份底包，$FID=X99H8816，2023-02-24，8系拆机桥 ME 9.1.30.1008，PCHSTRP0=0x0020D7A2，IT8772E，16MB SPI）；与精粤 X99M-H D3 / TITANIUM D3/D4 V1.21 / TG-X99G581 共享 FID=X99H8816，请务必核对板面丝印为 X99-Turbo V1.31，严禁盲目混刷！",
     },
     "Angxun-X99-QD3-V2.0": {
         "expected_memory": "DDR3",
