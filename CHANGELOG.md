@@ -14,6 +14,10 @@
 
 ## 2026-12-27
 
+### 🆕 新增技嘉 `GA-X99-UD4 (rev. 1.0)` 编程器专用定制版（全仓扩至 104 款 / 15 品牌）
+
+* **技嘉 GA-X99-UD4 (rev. 1.0) (`BIOS F22`)**（[说明](Gigabyte-GA-X99-UD4-V1.0/README.md)）：`$FID = 8A07AG07`，**非标准 14 MB BIOS IFD 布局 + DualBIOS**（`Desc 4 KB` + `GbE 8 KB` + `ME 2,036 KB` + `BIOS 14 MB`），仅限 SPI 编程器整片 16 MB 刷写（不提供 `_8M.bin` 与 Windows 刷写脚本，严禁 Q-Flash / Efiflash）。保留技嘉原厂 UI/Logo、M.I.T. 超频调压菜单、干净原厂 `PpmInitialize` 与 `PciBus`；移除 `FV[2]` 微码区 `0x000306F2`（保留 E5 v4 `0x0406F1` rev `0xB00001B` 与固定末尾 `MPDT` + `FIT`）；为 `common/src/A134C001.c` 补齐无条件越界保护（含 `ApplySvidConfig`/`ApplyCurrentLimit`/`ApplyXeDomain`）后注入 `A134C001 v5.5`（`IntelSetup = 0x17CD`、`PL1/PL2 = 1.2x/1.4x TDP`、`Tau = 56s`）+ `ReBarDxe`（配套 `ReBarState.exe`）+ `SnowModBrandDxe v5.5`；解锁 `Page Policy (0x7D)` 与 `Memory Training (0x7E)`；产出甜点版 `GAX99UD4.ROM`（`FV[0]` / `9221315B` / IFR 三处默认值同步）与原版默认版 `GAX99UD4_DEF.ROM`，`UEFIExtract` 全镜像 0 告警。
+
 ### 🆕 新增科脑 `X99-Turbo V1.31` 适配（全仓扩至 103 款 / 14 品牌，统一 `SnowMod-X99BIOS v5.5`）
 
 * **科脑 X99-Turbo V1.31**（[说明](Koenao-X99-Turbo-V1.31/README.md)，[Discussion #74](https://github.com/snow930/SnowMod-X99BIOS/discussions/74)）：`$FID = X99H8816`（2023-02-24），桌面 8 系拆机桥（`PCHSTRP0 = 0x0020D7A2` / `ME 9.1.30.1008`），`IT8772E`，16 MB SPI，`IntelSetup = 0x17A4`，`Setup = 0x5E`。移除底包自带旧版 `Ser8989_DXETurboHack`，以原厂 `9221315B` 重建纯净 `FV[0]` 并擦除脏备份 `FV[1]`；注入 `A134C001 v5.5`（`Tb131A134Dg`）+ `A134S3Pei v5.5`（`@0x699670`）+ `PpmInitialize` 3 点防覆写（`sigB`）；从同 `$FID` 族系 `TG-X99G581` 移植原生 `PciBus` ReBAR 并重定位至 `Setup(0x5E)` 联动 `Above 4G`；修复 `GraphicsConsole` 与 `CsmVideo` `640×480 → 800×600` Mode 0；四重默认存储全同步（`Setup[0x0A]` 保留原厂 `0`）；双语 `SimSun 16px`（895 字形 / 0 缺字）；产出甜点版 `TB131ZH` 与原版默认伴随版 `TB131ZH_DEF`。
@@ -42,14 +46,10 @@
 
 * **精粤 X99 GAMING8 D3**（[说明](Jingyue-X99-GAMING8-D3/README.md)）：`$FID = KLX99107`（2019-08-28），DDR3，桌面 8 系南桥（`PCHSTRP0 = 0x0020D783`，`ME 9.1.37.1002`），`NCT5532D`，16 MB SPI，`IntelSetup = 0x17CA`，`Setup = 0x4E`。移除 `FV[3]` 微码区 `0x306F2:0x43`（保留 E5 v4 `0x406F1:0xB000036` 与固定末尾 `MPDT` + 清空 `FIT[5]`）；注入 `A134C001 v5.5`（`Gm8d3A134Dg`）+ `PpmInitialize` 3 点防覆写补丁（`sigB`）；同源移植 `KLX99109` 原生 `PciBus` ReBAR 并重定位至 `Setup=0x4E` / `Above 4G=0x17`；解锁隐藏菜单并扩容 `.rsrc` 插入 `Form 0x0081` 同步 `$SPF`（2,111 条 `ControlPtr`、`IfrInfo` `206992→207007`）；四重默认与活跃 `FV[1]` NVRAM 尾节点全对齐；三层品牌印记 + 双语 `SimSun 16px`（903 字模 / `0` 缺字）；产出甜点版 `GM8D3ZH` 与原版默认伴随版 `GM8D3ZH_DEF`。
 
-## 2026-12-24
-
 ### 🆕 新增华南金牌 `X99-QD4 V3.0` 适配 & 重命名原 V1.0 目录（全仓扩至 98 款 / 13 品牌，统一 `SnowMod-X99BIOS v5.5`）
 
 * **华南金牌 X99-QD4 V3.0**（[说明](Huananzhi-X99-QD4-V3.0/README.md)）：官方 `X99-QD4 V0.1 693H 24-03-09 出厂BIOS`（`bak/QD4V01.bin`，`$FID = H81X9903`，DDR4，16 MB SPI，`IntelSetup = 0x17CB`，`Setup = 0x53`）。逐字节比对确认与 V1.0 共享 `$FID` 且前 8 MB（IFD+ME）、NVRAM、FIT、微码与 264/266 个功能模块一致，仅 `$SGN$`（`03/09/2024 Ver: X99-QD4 693H`）与静态 SMBIOS（`V0.1 693H`）不同；完整保留原厂 IFD/ME、`$SGN$`、SMBIOS 与原厂 `PpmInitialize`（规避锁频），注入 V3.0 专属 `SnowModBrandDxe v5.5`、`A134C001 v5.5`、`A134S3Pei v5.5`、`SnowModGopLogoDxe` 与同源原生 ReBAR `PciBus`，双语 `SimSun 16px` 0 缺字，产出甜点版与 `_DEF` 伴随版（`UEFIExtract` 0 告警）。
 * **目录规范化重命名**：原 `Huananzhi-X99-QD4` 目录重命名为 `Huananzhi-X99-QD4-V1.0`（[说明](Huananzhi-X99-QD4-V1.0/README.md)），保留原有镜像名（`QD4ZH*.ROM`/`_8M.bin`）与 Release Tag（`X99-QD4-V1.0`）向后兼容，同步更新 `common/boards.json`、`shared_fid_groups["H81X9903"]`、CI 工作流与全仓文档引用。
-
-## 2026-12-24
 
 ### 🆕 新增华擎 `X99 Extreme3` 编程器专用定制版（全仓扩至 98 款 / 14 品牌）
 

@@ -39,7 +39,7 @@ def encode(data):
     return (json.dumps(data, ensure_ascii=False, indent=2) + "\n").encode()
 
 
-def bios_region(data):
+def bios_region(data, allow_zero_start=False):
     # Intel IFD FLMAP0.FRBA 以 16 字节为单位，FREG1 的上限包含最后一页。
     if len(data) != 16*M or data[16:20] != bytes.fromhex("5aa5f00f"):
         raise ValueError("Invalid Intel descriptor")
@@ -48,7 +48,7 @@ def bios_region(data):
         raise ValueError("Invalid FRBA")
     reg = int.from_bytes(data[table+4:table+8], "little")
     start, end = (reg & 0xffff)*4096, ((reg >> 16)+1)*4096
-    if not 0 < start < end == len(data):
+    if not ((0 <= start if allow_zero_start else 0 < start) and start < end == len(data)):
         raise ValueError("Invalid BIOS range")
     return start, end
 
@@ -84,7 +84,7 @@ def config(entry, tag):
     indexed = {v["name"]: v for v in variants}
     for name in rom:
         raw = (folder/name).read_bytes()
-        start, end = bios_region(raw)
+        start, end = bios_region(raw, allow_zero_start=programmer)
         v = indexed[name]
         v.update(biosOffset=start, biosSize=end-start)
         if programmer:
@@ -197,11 +197,26 @@ def build(board=None, check=False, output=None, dry=False, rom_only=False):
         raise SystemExit("stale kit")
 
 
+def sync_gui_manifest(gui_dir: pathlib.Path, check: bool = False) -> bool:
+    target = gui_dir/"manifest.json"
+    source = ROOT/"manifest.json"
+    same = target.is_file() and json.loads(target.read_bytes()) == json.loads(source.read_bytes())
+    if check:
+        if not same:
+            raise SystemExit("stale GUI manifest")
+        return False
+    if same:
+        return False
+    shutil.copyfile(source, target)
+    return True
+
+
 if __name__ == "__main__":
     p = argparse.ArgumentParser()
     p.add_argument("--board")
     p.add_argument("--register", nargs="+")
     p.add_argument("--gui", type=pathlib.Path, help="同步 GUI 内置索引，或与 --check 一起核验")
+    p.add_argument("--no-gui-sync", action="store_true", help="跳过自动同步同级 SnowMod-X99-Safe-Flasher/source/manifest.json")
     p.add_argument("--rom-only", action="store_true")
     p.add_argument("--stage", type=pathlib.Path)
     p.add_argument("--check", action="store_true")
@@ -237,10 +252,9 @@ if __name__ == "__main__":
                 raise SystemExit("stale GUI compat.ps1")
         else:
             helper.write_text(shared, encoding="utf8", newline="\n")
-        target = a.gui/"manifest.json"
-        source = ROOT/"manifest.json"
-        if a.check:
-            if json.loads(target.read_bytes()) != json.loads(source.read_bytes()):
-                raise SystemExit("stale GUI manifest")
-        else:
-            shutil.copyfile(source, target)
+        sync_gui_manifest(a.gui, check=a.check)
+    elif not a.check and not a.dry_run and not a.no_gui_sync:
+        default_gui = ROOT.parent/"SnowMod-X99-Safe-Flasher"/"source"
+        if (default_gui/"src-tauri/src/manifest.rs").is_file():
+            if sync_gui_manifest(default_gui, check=False):
+                print(f"auto-synced GUI manifest: {default_gui/'manifest.json'}")

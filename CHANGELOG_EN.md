@@ -14,6 +14,10 @@ Because each motherboard's one-click flash kit (`*-flash-kit.zip`) is updated in
 
 ## 2026-12-27
 
+### 🆕 Added Gigabyte `GA-X99-UD4 (rev. 1.0)` Programmer-Only Custom Build (104 Boards / 15 Brands)
+
+* **Gigabyte GA-X99-UD4 (rev. 1.0) (`BIOS F22`)** ([README](Gigabyte-GA-X99-UD4-V1.0/README_EN.md)): `$FID = 8A07AG07`, **non-standard 14 MB BIOS IFD layout + DualBIOS** (`Desc 4 KB` + `GbE 8 KB` + `ME 2,036 KB` + `BIOS 14 MB`), SPI programmer 16 MB full-chip flash only (no `_8M.bin` or Windows `fptw64` script; never use Q-Flash / Efiflash). Preserves stock Gigabyte UI/Logo, M.I.T. overclocking menus, clean stock `PpmInitialize`, and `PciBus`; removes `0x000306F2` from `FV[2]` (keeping E5 v4 `0x0406F1` rev `0xB00001B`, pinned `MPDT` & synced `FIT`); adds unconditional bounds guards to `common/src/A134C001.c` (incl. `ApplySvidConfig`/`ApplyCurrentLimit`/`ApplyXeDomain`) and injects `A134C001 v5.5` (`IntelSetup = 0x17CD`, `PL1/PL2 = 1.2x/1.4x TDP`, `Tau = 56s`), `ReBarDxe` (with `ReBarState.exe`), and `SnowModBrandDxe v5.5`; unlocks `Page Policy (0x7D)` and `Memory Training (0x7E)`. Ships `GAX99UD4.ROM` (sweet-spot synced across `FV[0]`, `9221315B`, and IFR) and `GAX99UD4_DEF.ROM` (stock defaults); `UEFIExtract` 0 warnings.
+
 ### 🆕 Added KOENAO `X99-Turbo V1.31` (103 Boards / 14 Brands, Unified on `SnowMod-X99BIOS v5.5`)
 
 * **KOENAO X99-Turbo V1.31** ([README](Koenao-X99-Turbo-V1.31/README_EN.md), [Discussion #74](https://github.com/snow930/SnowMod-X99BIOS/discussions/74)): `$FID = X99H8816` (2023-02-24), desktop 8-series PCH (`PCHSTRP0 = 0x0020D7A2` / `ME 9.1.30.1008`), `IT8772E`, 16 MB SPI, `IntelSetup = 0x17A4`, `Setup = 0x5E`. Removed legacy `Ser8989_DXETurboHack`, rebuilt clean `FV[0]` from `9221315B` and erased dirty `FV[1]`; injected `A134C001 v5.5` (`Tb131A134Dg`) + `A134S3Pei v5.5` (`@0x699670`) + 3-site `sigB` `PpmInitialize` patch; transplanted native `PciBus` ReBAR from `TG-X99G581` relocated to `Setup(0x5E)` linked to `Above 4G`; fixed `GraphicsConsole` & `CsmVideo` Mode 0 `640×480 → 800×600`; synced all 4 default stores (`Setup[0x0A]` kept at stock `0`); bilingual `SimSun 16px` UI (895 glyphs / 0 missing). Ships `TB131ZH` (sweet-spot) and `TB131ZH_DEF` (stock defaults).
@@ -42,14 +46,10 @@ Because each motherboard's one-click flash kit (`*-flash-kit.zip`) is updated in
 
 * **JGINYUE X99 GAMING8 D3** ([README](Jingyue-X99-GAMING8-D3/README_EN.md)): `$FID = KLX99107` (2019-08-28), DDR3, desktop 8-series PCH (`PCHSTRP0 = 0x0020D783`, `ME 9.1.37.1002`), `NCT5532D`, 16 MB SPI, `IntelSetup = 0x17CA`, `Setup = 0x4E`. Removed `0x306F2:0x43` from `FV[3]` (keeping E5 v4 `0x406F1:0xB000036`, pinned `MPDT`, cleared `FIT[5]`); injected `A134C001 v5.5` (`Gm8d3A134Dg`) + 3-site `sigB` `PpmInitialize` patch; ported native `PciBus` ReBAR from `KLX99109` (`Setup=0x4E`, `Above 4G=0x17`); unlocked hidden menus and expanded `.rsrc` to insert `Form 0x0081` with full `$SPF` sync (2,111 `ControlPtr`s, `IfrInfo` `206992->207007`); synced 4-store defaults and active `FV[1]` NVRAM tails; 3-layer branding + `SimSun 16px` bilingual localization (903 glyphs / 0 missing). Ships `GM8D3ZH` (sweet-spot) and `GM8D3ZH_DEF` (stock defaults).
 
-## 2026-12-24
-
 ### 🆕 Added HUANANZHI `X99-QD4 V3.0` & Renamed V1.0 Directory (98 Boards / 13 Brands, Unified on `SnowMod-X99BIOS v5.5`)
 
 * **HUANANZHI X99-QD4 V3.0** ([README](Huananzhi-X99-QD4-V3.0/README_EN.md)): Official `X99-QD4 V0.1 693H 24-03-09` stock BIOS (`bak/QD4V01.bin`, `$FID = H81X9903`, DDR4, 16 MB SPI, `IntelSetup = 0x17CB`, `Setup = 0x53`). Byte-level diff confirms it shares `$FID` with V1.0 and matches IFD+ME (first 8 MB), NVRAM, FIT, microcode, and 264/266 FFS modules — only `$SGN$` (`03/09/2024 Ver: X99-QD4 693H`) and static SMBIOS (`V0.1 693H`) differ. Preserves stock IFD/ME, `$SGN$`, SMBIOS, and stock `PpmInitialize` (avoids 1.2 GHz clock-lock), and injects V3.0-specific `SnowModBrandDxe v5.5`, `A134C001 v5.5`, `A134S3Pei v5.5`, `SnowModGopLogoDxe`, and same-source native ReBAR `PciBus`. Localized with `SimSun 16px` (0 missing glyphs), shipping sweet-spot + `_DEF` builds (`UEFIExtract` 0 warnings).
 * **Directory Rename**: Renamed `Huananzhi-X99-QD4` to `Huananzhi-X99-QD4-V1.0` ([README](Huananzhi-X99-QD4-V1.0/README_EN.md)), keeping existing image filenames (`QD4ZH*.ROM`/`_8M.bin`) and Release tag (`X99-QD4-V1.0`) backwards-compatible, and synced `common/boards.json`, `shared_fid_groups["H81X9903"]`, CI workflow, and all repo references.
-
-## 2026-12-24
 
 ### 🆕 Added ASRock `X99 Extreme3` Programmer-Only Custom Build (98 Boards / 14 Brands)
 

@@ -523,10 +523,8 @@ static u32 EncodeVccinU2_10(u32 mv)
 
 static void ApplySvidConfig(const u8 *s, u32 *diag)
 {
-#ifdef SNOWMOD_DYNAMIC_CFG
     uptr cfgSize = INTEL_SETUP_SIZE;
     if (OFF_SVID_SUPPORT >= cfgSize || OFF_SVID_VOLT_MV + 2U > cfgSize) return;
-#endif
     u8 svidSup = s[OFF_SVID_SUPPORT];
     u16 svidMv = Rd16(s + OFF_SVID_VOLT_MV);
     u64 cmd, resp;
@@ -585,10 +583,17 @@ static u64 FillTurboRatio(u64 msr, u32 ratio)
 
 static void ApplyRingRatio(const u8 *s)
 {
-    u64 msr620 = __readmsr(0x620UL);
-    u32 clrMax = (u32)s[OFF_CLR_MAX_RATIO];
-    u32 clrMin = (u32)s[OFF_CLR_MIN_RATIO];
+    u64 msr620;
+    u32 clrMax;
+    u32 clrMin;
     u32 mn, mx;
+
+    if (OFF_CLR_MAX_RATIO >= INTEL_SETUP_SIZE && OFF_CLR_MIN_RATIO >= INTEL_SETUP_SIZE) {
+        return;
+    }
+    msr620 = __readmsr(0x620UL);
+    clrMax = (u32)SafeU8(s, INTEL_SETUP_SIZE, OFF_CLR_MAX_RATIO);
+    clrMin = (u32)SafeU8(s, INTEL_SETUP_SIZE, OFF_CLR_MIN_RATIO);
 
     /* MSR 0x620 (MSR_UNCORE_RATIO_LIMIT): [6:0] = MAX_RATIO, [14:8] = MIN_RATIO. */
     mx = (u32)(msr620 & 0x7FULL);
@@ -613,7 +618,7 @@ static void ApplyTurbo(const u8 *s, int lockSemaphore)
     u64 msr1af = __readmsr(0x1AFUL);
     u64 v1af;
     u32 ratio = MaxTurboRatio(msr1ad);
-    u32 ocRatio = (u32)s[OFF_CORE_MAX_RATIO];
+    u32 ocRatio = (u32)SafeU8(s, INTEL_SETUP_SIZE, OFF_CORE_MAX_RATIO);
 
     if (ratio == 0U) ratio = 0x1EU;
     if (ocRatio >= 8U && ocRatio <= 0x50U) ratio = ocRatio;
@@ -636,11 +641,8 @@ static void ApplyCurrentLimit(const u8 *s, u32 *diag)
 {
     u16 curLim;
     u64 msr601;
-
-#ifdef SNOWMOD_DYNAMIC_CFG
     uptr cfgSize = INTEL_SETUP_SIZE;
     if (OFF_PP0_CUR_EN >= cfgSize || OFF_PP0_CUR_LIM + 2U > cfgSize) return;
-#endif
     if (s[OFF_PP0_CUR_EN] != 1U) return;
     curLim = Rd16(s + OFF_PP0_CUR_LIM);
     if (curLim == 0U) return;
@@ -826,7 +828,7 @@ efi_status_t EFIAPI EfiDriverEntry(void *ImageHandle, system_table_t *SystemTabl
     ocBins = (u32)((msr194 >> 17) & 7ULL);
     SetOcSnap(rt, gSetup, size, (u8)ocBins);
 
-    if (gSetup[OFF_OC_FEATURE] != 1U) {
+    if (OFF_OC_FEATURE < size && gSetup[OFF_OC_FEATURE] != 1U) {
         gDiag = DIAG_OC_OFF;
         SetDiag(rt, gDiag);
         return EFI_SUCCESS;
@@ -855,17 +857,20 @@ efi_status_t EFIAPI EfiDriverEntry(void *ImageHandle, system_table_t *SystemTabl
         u16 clrTgt  = clrMode ? SafeU16(gSetup, size, OFF_CLR_MAX_RATIO + 2U)
                               : SafeU16(gSetup, size, OFF_CLR_VOLT_NEG + 1U);
 
-        if (ApplyXeDomain(DOMAIN_IA, (u32)SafeU8(gSetup, size, OFF_CORE_MAX_RATIO),
+        if (OFF_CORE_VOLT_NEG < size && OFF_CORE_VOLT_MV + 2U <= size &&
+            ApplyXeDomain(DOMAIN_IA, (u32)SafeU8(gSetup, size, OFF_CORE_MAX_RATIO),
                           iaMode, iaTgt, SafeU16(gSetup, size, OFF_CORE_VOLT_MV),
                           SafeU8(gSetup, size, OFF_CORE_VOLT_NEG))) {
             diag |= DIAG_IA_UV;
         }
-        if (ApplyXeDomain(DOMAIN_CLR, (u32)SafeU8(gSetup, size, OFF_CLR_MAX_RATIO),
+        if (OFF_CLR_VOLT_NEG < size && OFF_CLR_VOLT_MV + 2U <= size &&
+            ApplyXeDomain(DOMAIN_CLR, (u32)SafeU8(gSetup, size, OFF_CLR_MAX_RATIO),
                           clrMode, clrTgt, SafeU16(gSetup, size, OFF_CLR_VOLT_MV),
                           SafeU8(gSetup, size, OFF_CLR_VOLT_NEG))) {
             diag |= DIAG_CLR_UV;
         }
-        if (ApplyXeDomain(DOMAIN_SA, 0U, 0U, 0U,
+        if (OFF_SA_VOLT_NEG < size && OFF_SA_VOLT_MV + 2U <= size &&
+            ApplyXeDomain(DOMAIN_SA, 0U, 0U, 0U,
                           SafeU16(gSetup, size, OFF_SA_VOLT_MV),
                           SafeU8(gSetup, size, OFF_SA_VOLT_NEG))) {
             diag |= DIAG_SA_UV;
@@ -888,17 +893,17 @@ efi_status_t EFIAPI EfiDriverEntry(void *ImageHandle, system_table_t *SystemTabl
             ApplyTurbo(gSetup, 1);
             diag |= DIAG_TURBO;
         }
-        if (gSetup[OFF_CORE_VOLT_NEG] == 1U) {
+        if (OFF_CORE_VOLT_NEG < size && OFF_CORE_VOLT_MV + 2U <= size && gSetup[OFF_CORE_VOLT_NEG] == 1U) {
             u32 mv = (u32)Rd16(gSetup + OFF_CORE_VOLT_MV);
             u32 enc = EncodeNegMv(mv);
             if (enc != 0U && ApplyDomain(DOMAIN_IA, enc)) diag |= DIAG_IA_UV;
         }
-        if (gSetup[OFF_CLR_VOLT_NEG] == 1U) {
+        if (OFF_CLR_VOLT_NEG < size && OFF_CLR_VOLT_MV + 2U <= size && gSetup[OFF_CLR_VOLT_NEG] == 1U) {
             u32 mv = (u32)Rd16(gSetup + OFF_CLR_VOLT_MV);
             u32 enc = EncodeNegMv(mv);
             if (enc != 0U && ApplyDomain(DOMAIN_CLR, enc)) diag |= DIAG_CLR_UV;
         }
-        if (gSetup[OFF_SA_VOLT_NEG] == 1U) {
+        if (OFF_SA_VOLT_NEG < size && OFF_SA_VOLT_MV + 2U <= size && gSetup[OFF_SA_VOLT_NEG] == 1U) {
             u32 mv = (u32)Rd16(gSetup + OFF_SA_VOLT_MV);
             u32 enc = EncodeNegMv(mv);
             if (enc != 0U && ApplyDomain(DOMAIN_SA, enc)) diag |= DIAG_SA_UV;

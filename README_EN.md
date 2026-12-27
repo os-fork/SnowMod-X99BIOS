@@ -46,7 +46,7 @@
 
 ### ✨ Key Features
 
-| Area | Stock BIOS | Snow X99 (All 103 Boards Unified on v5.5) |
+| Area | Stock BIOS | Snow X99 (All 104 Boards Unified on v5.5) |
 | :--- | :--- | :--- |
 | 🌐 **Bilingual Menu** | English-only, hard for beginners | Clean Chinese menu with original English labels and notes on the right; complete built-in font with zero missing glyphs |
 | ⚡ **Turbo / Undervolt / OC** | Multi-core turbo capped; requires manual EFI mod; no direct undervolt or OC | Unlocks E5 v3 all-core turbo out of the box with in-BIOS undervolting (persists after sleep/wake); supports unlocked CPU multiplier & +/- offset or fixed voltage; dual-socket synced; ships **Sweet-Spot** & **`_DEF`** variants ([Convergence Matrix](docs/CONVERGENCE_MATRIX.md)) |
@@ -127,12 +127,13 @@
 
 ### 📢 Recent Updates
 
-> Only the most recent updates (2026-12-21 ~ 2026-12-24) are shown below; see [CHANGELOG_EN.md](CHANGELOG_EN.md) for the full history.
+> Only the most recent updates (2026-12-21 ~ 2026-12-27) are shown below; see [CHANGELOG_EN.md](CHANGELOG_EN.md) for the full history.
 
-* **2026-12-24 (Community reports)** — A QQ group member confirmed POST on the [Angxun X99-P8D3](Angxun-X99-P8D3/README_EN.md) after flashing. The PCB revision and image were unspecified. The [JINGSHA X99 V1.0](Jingsha-X99-V1.0/README_EN.md) (`KLX99018`) booted with sweet-spot defaults, reached 3.3 GHz all-core and showed ReBAR enabled in GPU-Z. See [Discussion #70](https://github.com/snow930/SnowMod-X99BIOS/discussions/70).
-* **2026-12-24 (Community Check-in: JGINYUE `X99 TITANIUM D4 ATX V1.21 / V1.01`)**: Added a new real-hardware check-in for [JGINYUE X99 TITANIUM D4 ATX V1.21 / V1.01](Jingyue-X99-TITANIUM-D4-V1.21/README_EN.md) from QQ group member **亚** (`E5-2696 v4` + 32 GB DDR4 4×8 GB / 2400 MHz + `AMD Radeon RX 580 2048SP`, GPT, `SnowMod-TID4-v5.1` flashed successfully and boots cleanly). Docs-only verification update — no BIOS image changes, existing users do not need to re-flash.
+* **2026-12-27 (Added Gigabyte `GA-X99-UD4 (rev. 1.0)` Programmer-Only Build; 104 Boards / 15 Brands)**: Added [Gigabyte GA-X99-UD4 (rev. 1.0)](Gigabyte-GA-X99-UD4-V1.0/README_EN.md) (`$FID = 8A07AG07`, BIOS `F22`, non-standard 14 MB BIOS layout + DualBIOS, SPI programmer 16 MB full-chip only; preserves stock UI/Logo, M.I.T. menus, and clean `PpmInitialize`; `0x306F2` removed + `A134C001 v5.5` + `ReBarDxe` + `ReBarState.exe` + `SnowModBrandDxe v5.5`; unlocks `Page Policy`/`Memory Training`; sweet-spot synced across 3 stores).
 * **2026-12-27 (Added KOENAO `X99-Turbo V1.31`; 103 Boards / 14 Brands)**: Added [KOENAO X99-Turbo V1.31](Koenao-X99-Turbo-V1.31/README_EN.md) (Discussion #74, `$FID=X99H8816`, `2023-02-24`, desktop 8-series PCH / ME `9.1.30.1008`, `IT8772E`, removed legacy `Ser8989_DXETurboHack`, rebuilt clean `FV[0]`, `A134C001 v5.5` + `A134S3Pei v5.5` + 3-site `PpmInitialize` patch + transplanted native `PciBus` ReBAR linked to `Above 4G` + `640×480 → 800×600` fix + `SimSun 16px` bilingual UI with 895 glyphs / 0 missing; ships `TB131ZH` and `TB131ZH_DEF`).
 * **2026-12-26 (Added HUANANZHI `X99-4MF V1.0`; 102 Boards / 14 Brands)**: Added [HUANANZHI X99-4MF V1.0](Huananzhi-X99-4MF/README_EN.md) (`$FID=X94MF005`, DDR4, desktop 8-series PCH / ME `9.1.30.1008`, `NCT5532D`, native ReBAR, `SnowMod-X99BIOS v5.5` + 4-store sync incl. LZMA `9221315B` & explicit `CSM/ReBAR` `0x5B` defaults + `SimSun 16px` bilingual UI with 925 glyphs / 0 missing; ships `X94MFZH` and `X94MFZH_DEF`). Also confirmed `X9AD3010.bin` is byte-identical to existing [Huananzhi-X99-AD3-V3.0](Huananzhi-X99-AD3-V3.0/README_EN.md).
+* **2026-12-24 (Community reports)** — A QQ group member confirmed POST on the [Angxun X99-P8D3](Angxun-X99-P8D3/README_EN.md) after flashing. The PCB revision and image were unspecified. The [JINGSHA X99 V1.0](Jingsha-X99-V1.0/README_EN.md) (`KLX99018`) booted with sweet-spot defaults, reached 3.3 GHz all-core and showed ReBAR enabled in GPU-Z. See [Discussion #70](https://github.com/snow930/SnowMod-X99BIOS/discussions/70).
+* **2026-12-24 (Community Check-in: JGINYUE `X99 TITANIUM D4 ATX V1.21 / V1.01`)**: Added a new real-hardware check-in for [JGINYUE X99 TITANIUM D4 ATX V1.21 / V1.01](Jingyue-X99-TITANIUM-D4-V1.21/README_EN.md) from QQ group member **亚** (`E5-2696 v4` + 32 GB DDR4 4×8 GB / 2400 MHz + `AMD Radeon RX 580 2048SP`, GPT, `SnowMod-TID4-v5.1` flashed successfully and boots cleanly). Docs-only verification update — no BIOS image changes, existing users do not need to re-flash.
 * **2026-12-24 (Added JGINYUE `X99M-G D3/ARGB V2.2`; 101 Boards / 14 Brands)**: Added [JGINYUE X99M-G D3/ARGB V2.2](Jingyue-X99M-G-D3-ARGB-V2.2/README_EN.md) (`$FID=X9MG3006`, DDR3, `NCT5532D`, native ReBAR, built from the clean stock BIOS inside the official archive, `SnowMod-X99BIOS v5.5` + 4-store sync + `SimSun 16px` bilingual UI with 0 missing glyphs; ships `MG3V2ZH` and `MG3V2ZH_DEF`).
 * **2026-12-24 (Added JGINYUE `X99 GAMING8 D3`; 99 Boards / 14 Brands)**: Added [JGINYUE X99 GAMING8 D3](Jingyue-X99-GAMING8-D3/README_EN.md) (`$FID = KLX99107`, `2019-08-28`, DDR3, desktop 8-series PCH / ME `9.1.37.1002`, `NCT5532D`; `0x306F2` removed + `A134C001 v5.5` + 3-site `sigB` `PpmInitialize` patch + ported native ReBAR `PciBus` from `KLX99109` + `.rsrc` expansion for `Form 0x0081` & `$SPF` sync + `SimSun 16px` `903` glyphs / `0` missing).
 * **2026-12-24 (Added ASRock `X99 Extreme3` Programmer-Only Build; 98 Boards / 14 Brands)**: Added [ASRock X99 Extreme3](ASRock-X99-Extreme3/README_EN.md) (`$FID = A1219`, BIOS `3.70`, non-standard 14 MB BIOS layout, SPI programmer 16 MB full-chip only; stock UI/Logo preserved, `0x306F2` removed + `A134C001 v5.5` + custom 3-site `PpmInitialize` patch + `ReBarDxe` + `ReBarState.exe`).
@@ -177,7 +178,7 @@ All 91 boards in this repository are now unified on **SnowMod v5.5**. Numbers in
 
 <a id="supported-boards"></a>
 
-### 📋 Supported Motherboards (14 Brands / 103 Models)
+### 📋 Supported Motherboards (15 Brands / 104 Models)
 
 #### HUANANZHI (25)
 
@@ -1120,6 +1121,29 @@ All 91 boards in this repository are now unified on **SnowMod v5.5**. Numbers in
       <td>⚠️ Untested</td>
       <td><a href="ASRock-X99-Extreme3/README_EN.md">Details</a></td>
       <td><a href="https://github.com/snow930/SnowMod-X99BIOS/discussions/72">Check-in</a></td>
+    </tr>
+  </tbody>
+</table>
+
+#### Gigabyte (1 Board)
+
+<table>
+  <thead>
+    <tr>
+      <th align="left" width="370">Motherboard &amp; Notes (click for details)</th>
+      <th align="left" width="132">ReBAR</th>
+      <th align="left" width="186">Status</th>
+      <th align="left" width="96">Download</th>
+      <th align="left" width="96">Feedback</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><a href="Gigabyte-GA-X99-UD4-V1.0/README_EN.md"><strong>GA-X99-UD4 (rev. 1.0)</strong> (<code>8A07AG07</code> · BIOS F22 · 14MB layout · programmer-only · stock UI)</a></td>
+      <td>ReBarDxe (tool)</td>
+      <td>⚠️ Untested</td>
+      <td><a href="Gigabyte-GA-X99-UD4-V1.0/README_EN.md">Details</a></td>
+      <td><a href="https://github.com/snow930/SnowMod-X99BIOS/discussions">Check-in</a></td>
     </tr>
   </tbody>
 </table>
