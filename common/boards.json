@@ -13044,7 +13044,7 @@
     },
     {
       "board": "Koenao-ZX-X99D3-V1.2",
-      "status": "untested",
+      "status": "community",
       "fid": "KLX99109",
       "bak_file": "bak/ZX_X99D3V1.2.rom",
       "bak_size": 8388608,

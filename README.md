@@ -774,7 +774,7 @@
     <tr>
       <td><a href="Koenao-ZX-X99D3-V1.2/README.md"><strong>ZX-X99D3 V1.2</strong>（<code>KLX99109</code> · 仅 8MB BIOS 区 · 移植原生 ReBAR + <code>0x0081</code>）</a></td>
       <td>原生（免工具）</td>
-      <td>⚠️ 未实机测试</td>
+      <td>✅ 社区已实测</td>
       <td><a href="https://github.com/snow930/SnowMod-X99BIOS/releases/download/ZXD3V12/Koenao-ZX-X99D3-V1.2-flash-kit.zip">刷写套件</a></td>
       <td><a href="https://snow930.github.io/boards/koenao-zx-x99d3-v1-2/#checkin">打卡反馈</a></td>
     </tr>

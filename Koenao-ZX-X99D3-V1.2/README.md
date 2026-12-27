@@ -11,7 +11,7 @@
 | **原版默认版（`_DEF`）** | `ZXD3V12ZH_DEF_8M.bin` | 保留全部魔改功能；开 CSM、关 4G/ReBAR、`0 mV` | **MBR 系统盘（传统 Legacy 引导）必选！** 老显卡（如 `R9 390` 等不支持 ReBAR 的老卡）/ 矿卡 / 无 UEFI GOP 亮机卡 / 不确定分区表或兼容性 |
 | **甜点默认版** | `ZXD3V12ZH_8M.bin` | 关 CSM、开 4G/ReBAR、鸡血甜点预设 | **仅限**：已确认 **GPT 分区系统盘（UEFI 引导）** + 支持纯 UEFI/GOP 且兼容 Above 4G/ReBAR 的主流显卡 |
 
-> **适用主板**：科脑 KOENAO `ZX-X99D3 V1.2`（`$FID = KLX99109`，DDR3，**8MB 纯 BIOS Region 底包**，`2020-12-23`，`NCT5532D`）｜**验证状态**：⚠️ 暂未实机测试（欢迎刷入实测打卡反馈！）  
+> **适用主板**：科脑 KOENAO `ZX-X99D3 V1.2`（`$FID = KLX99109`，DDR3，**8MB 纯 BIOS Region 底包**，`2020-12-23`，`NCT5532D`）｜**验证状态**：✅ 社区已实测（[Discussion #75](https://github.com/snow930/SnowMod-X99BIOS/discussions/75)：`E5-2673 v3` + DDR3 64GB 1333MHz，甜点默认版正常点亮，全核睿频及 IA/CLR/SA 调压正常；ReBAR 与具体固件版本未确认）  
 > **快速入口**：[📦 下载一键刷写套件](https://github.com/snow930/SnowMod-X99BIOS/releases/download/ZXD3V12/Koenao-ZX-X99D3-V1.2-flash-kit.zip) ｜ [English Version](README_EN.md)
 
 基于科脑 `ZX-X99D3 V1.2` 原厂 8MB 纯 BIOS Region 底包 [`bak/ZX_X99D3V1.2.rom`](bak/ZX_X99D3V1.2.rom)（`$FID = KLX99109`，GitHub Discussion #41 上传包 `ZX_X99D3V1.2.zip` 内的 `ZX_X99D3V1.2.rom`）深度定制。清理原机转储的脏 NVRAM 为纯净单 `StdDefaults`，将 Mode 0 显示模式从 `640×480` 对齐为 `800×600`，为 `Form 0x0081` 扩容 `Platform` `.rsrc` 余量并平移 `.reloc`、同步 `$SPF`，同时移植原生 ReBAR `PciBus` 与 v5.1 三路独立负压鸡血。

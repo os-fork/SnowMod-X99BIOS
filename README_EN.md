@@ -774,7 +774,7 @@ All 91 boards in this repository are now unified on **SnowMod v5.5**. Numbers in
     <tr>
       <td><a href="Koenao-ZX-X99D3-V1.2/README_EN.md"><strong>ZX-X99D3 V1.2</strong> (<code>KLX99109</code> · 8MB BIOS only · ported native ReBAR + <code>0x0081</code>)</a></td>
       <td>Native (no tool)</td>
-      <td>⚠️ Untested</td>
+      <td>✅ Community-tested</td>
       <td><a href="https://github.com/snow930/SnowMod-X99BIOS/releases/download/ZXD3V12/Koenao-ZX-X99D3-V1.2-flash-kit.zip">Flash Kit</a></td>
       <td><a href="https://snow930.github.io/boards/koenao-zx-x99d3-v1-2/#checkin">Check-in</a></td>
     </tr>
