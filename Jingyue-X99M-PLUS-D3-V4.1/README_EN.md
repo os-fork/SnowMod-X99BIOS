@@ -155,10 +155,10 @@ Jingyue-X99M-PLUS-D3-V4.1/
 
 | File | Size (Bytes) | Description | MD5 | SHA-256 |
 |---|---:|---|---|---|
-| **`X99MD3ZH_8M.bin`** | `8,388,608` | Modded 8MB pure BIOS region (`0x800000–0xFFFFFF`, primary for Windows `-bios`) | `d9268f27c1a6e78b936205240f0c67ac` | `4ccc8dc8d16aabdd303846420d5cd678b0b25e250d95a74a68b152e86c0445d9` |
-| **`X99MD3ZH_DEF_8M.bin`** | `8,388,608` | Stock-default 8MB pure BIOS region (stock defaults kept, legacy/non-GOP GPU compatible) | `43b5de923e3f24e7bdd4d03f6cfa5943` | `bd0403481422d35249cea54f4dc1af4126b43dd8a3890b3ceb0afc074da6fee4` |
-| **`X99MD3ZH.ROM`** | `16,777,216` | Modded 16MB full image (lower 8MB IFD/ME byte-for-byte identical to stock) | `fd45cc50ac13dd68c2afb1490190063f` | `c5d3eee7b396f3ab18061cca9fbb208a809961282ce35bd6d774eea8704ee781` |
-| **`X99MD3ZH_DEF.ROM`** | `16,777,216` | Stock-default 16MB full image (lower 8MB stock IFD/ME, stock defaults kept, legacy GPU compatible) | `ad9d5187acb7687dd6e54167d99c6f4e` | `d605718b04d07c34a027d860720897b11594255c18d6d8ef1026647e4583c456` |
+| **`X99MD3ZH_8M.bin`** | `8,388,608` | Modded 8MB pure BIOS region (`0x800000–0xFFFFFF`, primary for Windows `-bios`) | `5b4f78d95f4c3352ee276c36875e5797` | `7f5c58092a8dd8a07dc028fde9c984bebdbfd96b362b0bdeaf76c0513edb134a` |
+| **`X99MD3ZH_DEF_8M.bin`** | `8,388,608` | Stock-default 8MB pure BIOS region (stock defaults kept, legacy/non-GOP GPU compatible) | `6950c0796d392b8a1c95f4683093b467` | `16c776de369508144535cd5ff0c9da9e586161391408a4661ff9401b59416d46` |
+| **`X99MD3ZH.ROM`** | `16,777,216` | Modded 16MB full image (lower 8MB IFD/ME byte-for-byte identical to stock) | `1ead73d5832158cd840f07f7ff232b58` | `f3b54993af550c843b9270f1894ac3d562635265440d20a04b3429694f556743` |
+| **`X99MD3ZH_DEF.ROM`** | `16,777,216` | Stock-default 16MB full image (lower 8MB stock IFD/ME, stock defaults kept, legacy GPU compatible) | `6d4ad7dc09a94d4d3f0dc429a17c1b5e` | `c6243f5ae9bed9603f95b20275ceb02d80dce48501ad3b360d28fbcfa80c2ec1` |
 | [`bak/JGINYUE_X99M.bin`](bak/JGINYUE_X99M.bin) | `16,777,216` | Official stock 16MB base image (`X9MP2009`, 2024-07-03 package) | `a3be99fb46aaf7d32822b8fc7b7e89c8` | `f2608a749e1efbf34f296f34278513f3a8044e56f12b453eaa4bef34915d66d4` |
 
 </details>

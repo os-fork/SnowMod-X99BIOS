@@ -19,21 +19,21 @@
       "name": "JS8D3ZH_8M.bin",
       "size": 8388608,
       "role": "bios_8m_primary",
-      "sha256": "9e8e0c5c241c6e66aff2b1aaa8905c8e80df0eaa5420b4314891832f0952a0d5",
+      "sha256": "c2dee7adf69bcf9bffcd0d40632bd742618068b080fa91a614657875f133f6ca",
       "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/Jingsha-X99-8D3/JS8D3ZH_8M.bin"
     },
     {
       "name": "JS8D3ZH_DEF_8M.bin",
       "size": 8388608,
       "role": "bios_8m_default",
-      "sha256": "43e101d9eb8c9ddb29ba62a92b136a7d7a905fa181487222ee3fcfbf37896bc7",
+      "sha256": "61a3732f0c30ffeac9f855428575b61e8a7dca58929c17db894e1bb273c430e1",
       "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/Jingsha-X99-8D3/JS8D3ZH_DEF_8M.bin"
     },
     {
       "name": "JS8D3ZH.ROM",
       "size": 16777216,
       "role": "full_rom",
-      "sha256": "f19e087b9090889a32266ae0eeaf797792786b1ca7f7c6e6d1cdd7ce59155a2b",
+      "sha256": "7c411f55ebd3b5bf92701a309c4c3f1a8b7bcaf487dcf25a87c1cec79dc65140",
       "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/Jingsha-X99-8D3/JS8D3ZH.ROM",
       "biosOffset": 8388608,
       "biosSize": 8388608,
@@ -44,7 +44,7 @@
       "name": "JS8D3ZH_DEF.ROM",
       "size": 16777216,
       "role": "full_rom_default",
-      "sha256": "3b1fbc9b652e0ef2ed1843de86ed213a022a469a2606ca5816790a3c1edf2c99",
+      "sha256": "51b45b9790749d7e49e0b2d2c6c791d64e4efd8ee2412180efa3db15c094f4f5",
       "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/Jingsha-X99-8D3/JS8D3ZH_DEF.ROM",
       "biosOffset": 8388608,
       "biosSize": 8388608,

@@ -161,9 +161,9 @@ Angxun-X99-QD3-V2.0/
 
 | 文件 | 大小 (Bytes) | 说明 | MD5 | SHA-256 |
 |---|---:|---|---|---|
-| **`QD3V20ZH_8M.bin`** | `8,388,608` | 魔改 8MB 纯 BIOS 区（`0x800000–0xFFFFFF`，Windows `-bios` 首选） | `f051447dc58ccb5b3e17667d2c0a22c3` | `40317624418226ffa79e28892a12527c53e04016f70b04a3ffb37c2405e4ffe6` |
+| **`QD3V20ZH_8M.bin`** | `8,388,608` | 魔改 8MB 纯 BIOS 区（`0x800000–0xFFFFFF`，Windows `-bios` 首选） | `8fdf61c53ced8e2d53d0fb32e46d25b5` | `150d0bfa6d7e9f6a1026789e775c3da1856102b09d69da5a118c6dcabb9a6f6a` |
 | **`QD3V20ZH_DEF_8M.bin`** | `8,388,608` | 原版默认版 8MB 纯 BIOS 区（保持原厂默认设置，老显卡/无 GOP 兼容） | `85b3ee61bfd7c3b99ebd714e4df6814e` | `241d41448852b56c5a181c3dfe7dde29611021bb63b3951716d7fa9c2da4af28` |
-| **`QD3V20ZH.ROM`** | `16,777,216` | 魔改 16MB 完整镜像（前 8MB IFD/ME 与原厂逐字节一致） | `471e8b73e8fbef2e2285901255c75157` | `ff71ca5507004cf2356fcb04e80f431d278b0bcbf06827cfd30d29618c692686` |
+| **`QD3V20ZH.ROM`** | `16,777,216` | 魔改 16MB 完整镜像（前 8MB IFD/ME 与原厂逐字节一致） | `c956210cc611281aa98d711ed8f3a438` | `44e169f091d5759cdf6f76589c80fc30fff0bf24954571b86fa80f095c3b40d6` |
 | **`QD3V20ZH_DEF.ROM`** | `16,777,216` | 原版默认版 16MB 完整镜像（前 8MB 原厂 IFD/ME，保持原厂默认设置，老显卡兼容） | `9af372845f81c5c83e6eca6a2a405a0f` | `79ee271a213ef806f443a66a43d4b712f94b44f148d5479dda9280c8df708570` |
 | [`bak/X9QD3003.bin`](bak/X9QD3003.bin) | `16,777,216` | 原厂 16MB 底包（`X9QD3003`，V2.0 / 2026-10-13 官方版） | `f23f48dfafa09da20e373264b37079f9` | `286a7b580b64c60cb785d77a7f9c0f922cdb2a59d41d27c0fe3ad867fb7a28f5` |
 

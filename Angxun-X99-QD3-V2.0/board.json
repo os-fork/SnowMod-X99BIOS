@@ -19,7 +19,7 @@
       "name": "QD3V20ZH_8M.bin",
       "size": 8388608,
       "role": "bios_8m_primary",
-      "sha256": "40317624418226ffa79e28892a12527c53e04016f70b04a3ffb37c2405e4ffe6",
+      "sha256": "150d0bfa6d7e9f6a1026789e775c3da1856102b09d69da5a118c6dcabb9a6f6a",
       "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/Angxun-X99-QD3-V2.0/QD3V20ZH_8M.bin"
     },
     {
@@ -33,7 +33,7 @@
       "name": "QD3V20ZH.ROM",
       "size": 16777216,
       "role": "full_rom",
-      "sha256": "ff71ca5507004cf2356fcb04e80f431d278b0bcbf06827cfd30d29618c692686",
+      "sha256": "44e169f091d5759cdf6f76589c80fc30fff0bf24954571b86fa80f095c3b40d6",
       "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/Angxun-X99-QD3-V2.0/QD3V20ZH.ROM",
       "biosOffset": 8388608,
       "biosSize": 8388608,

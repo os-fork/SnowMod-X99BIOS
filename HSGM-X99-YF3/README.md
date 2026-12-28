@@ -148,10 +148,10 @@ HSGM-X99-YF3/
 
 | 文件 | 大小 (Bytes) | 说明 | MD5 | SHA-256 |
 |---|---:|---|---|---|
-| **`YF3ZH_8M.bin`** | `8,388,608` | 魔改 8MB 纯 BIOS 区（`0x800000–0xFFFFFF`，Windows `-bios` 首选） | `9fb676f43630e14370996722eba6bad6` | `dcd0a22d9a41e3a258079fc91fb0ab184e5caf02d21c005bf277e5aee11bd813` |
-| **`YF3ZH_DEF_8M.bin`** | `8,388,608` | 原版默认版 8MB 纯 BIOS 区（保持原厂默认设置，老显卡/无 GOP 兼容） | `25094e8ed4ce8651dcf532bc1b530e69` | `b29c82297e3e30eb1631e030cb080c5992f9f8ac9be8b66ae73373c33167e505` |
-| **`YF3ZH.ROM`** | `16,777,216` | 魔改 16MB 完整镜像（前 8MB IFD/ME 与原厂逐字节一致） | `c42279865eb8fb7fab6942c31b626a95` | `a0a868d0872406ce66dec4b944357898148f7633cfcf5e42fd26a2e58c867d42` |
-| **`YF3ZH_DEF.ROM`** | `16,777,216` | 原版默认版 16MB 完整镜像（前 8MB 原厂 IFD/ME，保持原厂默认设置，老显卡兼容） | `6c904015da7b57b0191c65af4cb627ac` | `033eaed8b95e8eb41e855f272447f058b2a74412d87fb1ba6025e21d0cb90e39` |
+| **`YF3ZH_8M.bin`** | `8,388,608` | 魔改 8MB 纯 BIOS 区（`0x800000–0xFFFFFF`，Windows `-bios` 首选） | `ad70cd07c196af6f3b636da9a45470bb` | `0228d5804e4b31ebc7079ca526e7f9c9528bad2b38bfc02f2226b257132927af` |
+| **`YF3ZH_DEF_8M.bin`** | `8,388,608` | 原版默认版 8MB 纯 BIOS 区（保持原厂默认设置，老显卡/无 GOP 兼容） | `74ab1acd9fc814a410bf7f1609573804` | `379555ab3d856d0075fda5d7e27ed22f8fd08995be73d662d8ad57de62804b9a` |
+| **`YF3ZH.ROM`** | `16,777,216` | 魔改 16MB 完整镜像（前 8MB IFD/ME 与原厂逐字节一致） | `950e55bff69e9e5c14ea8cb665ebbf96` | `b338603932668fcc65d539f79d326ba3e329815ae2a21eac5785ba0bc32a001b` |
+| **`YF3ZH_DEF.ROM`** | `16,777,216` | 原版默认版 16MB 完整镜像（前 8MB 原厂 IFD/ME，保持原厂默认设置，老显卡兼容） | `31965d011708cc523f8611116903c5e8` | `e4e60eb0c362fcf01d1b223c34a2933e28452f446aedf6851180637cd634637d` |
 | [`bak/X99YF3.bin`](bak/X99YF3.bin) | `16,777,216` | 原厂 16MB 底包（`G3X99911`，`2021-06-28`） | `dfe48c0ae50056f9c78f54b1bc80eced` | `21f3e9ffcf88e8701661c49f6b756dd5264760427e79c8cf86c3bd5870da8a57` |
 
 </details>

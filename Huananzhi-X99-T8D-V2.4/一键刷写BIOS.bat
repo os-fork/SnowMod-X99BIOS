@@ -366,6 +366,7 @@ function Read-Input([string]$Prompt) {
 }
 $Run = (Get-Date -Format 'yyyyMMdd-HHmmss') + '-' + [guid]::NewGuid().ToString('N').Substring(0,8)
 $script:Writing = $false
+$script:UserCancelled = $false
 $ExitCode = 1
 $script:CompatStage='precheck'
 $script:CompatCode=$script:CompatMe=$script:CompatSpi=$null
@@ -541,7 +542,6 @@ if ($HwRiskLevel -eq 'HIGH') {
 Write-Host ''
 
 
-    if ($HwRiskLevel -in 'HIGH','WARN') { throw '主板不匹配，停止写入' }
     $devices = @($pnp | ForEach-Object { if ($_.Name -match 'LPC|ISA bridge' -and $_.PNPDeviceID -match '^PCI\\VEN_8086&DEV_([0-9A-F]{4})') { $Matches[1] } })
     $profile = Select-Tool $Cfg.tools $devices
     if ($profile.folder -notmatch '^(\.|tools/[\w-]+)$') { throw '无效的 FPT 目录' }
@@ -587,6 +587,9 @@ Write-Host ''
     while ($true) {
         Show-Menu
         $advanced = @($Cfg.variants | Where-Object biosName).Count -gt 0
+        if ($HwRiskLevel -in 'HIGH','WARN') {
+            Write-Host '  [安全锁定] 检测到主板不匹配，仅允许 [B] 备份 / [I] 查看信息 / [R] 恢复备份 / [0] 退出，禁止写入新固件。' -ForegroundColor Red
+        }
         Write-Host '----------------------------------------------------------------' -ForegroundColor DarkGray
         Write-Host '  [B] 仅备份当前 BIOS    [I] 仅查看信息    [R] 恢复 BIOS 备份（含旧版）' -ForegroundColor White
         if ($advanced) {
@@ -605,15 +608,17 @@ Write-Host ''
         break
     }
     if ($choice -eq 'B') { Write-Host (Save-Original $false); $ExitCode=0; return }
-    if ($choice -eq 'I' -or $choice -eq '0') { $ExitCode=0; return }
+    if ($choice -eq '0') { $script:UserCancelled=$true; $ExitCode=0; return }
+    if ($choice -eq 'I') { $ExitCode=0; return }
     if ($choice -eq 'A' -and $advanced) {
         Write-Host '  [B] 仅备份完整 16 MB SPI    [E] 从 ROM 提取并仅写 BIOS    [0] 退出' -ForegroundColor White
         $canFull = $Cfg.flash.windowsFull -eq $true -and !$IsGenericProd -and $BbProd -match $Cfg.expectedProductRegex
         if ($canFull) { Write-Host '  [F] 整片写入（要求本机非 BIOS 区完全一致）' -ForegroundColor DarkYellow }
         else { Write-Host '  (提示: 此板型或当前识别结果未开放整片写入)' -ForegroundColor DarkGray }
         $mode = Read-Input '请选择高级操作'
-        if ($mode -eq '0') { $ExitCode=0; return }
+        if ($mode -eq '0') { $script:UserCancelled=$true; $ExitCode=0; return }
         if ($mode -eq 'B') { Write-Host (Save-Original $true); $ExitCode=0; return }
+        if ($mode -in 'E','F' -and $HwRiskLevel -in 'HIGH','WARN') { throw '主板不匹配，停止写入' }
         if ($mode -eq 'F' -and $canFull) {
             $Full = $true
             $choices = @(Get-Choices $Cfg $true)
@@ -626,6 +631,7 @@ Write-Host ''
     }
     if ($choice -notmatch '^[1-9]\d*$' -or [int]$choice -gt $choices.Count) { throw '选择无效' }
     $target = $choices[([int]$choice-1)]
+    if ($HwRiskLevel -in 'HIGH','WARN' -and $target.role -ne 'restore') { throw '主板不匹配，停止写入' }
     if (!$Full -and $target.biosName) {
         $script:CompatStage='precheck'
         Write-Host "  仅提取 BIOS: $($target.name) -> $($target.biosName)" -ForegroundColor Cyan
@@ -635,7 +641,7 @@ Write-Host ''
     Write-Host "  已选固件 : $($Cfg.id)  |  $($target.name)" -ForegroundColor White
     Write-Host "  SHA256   : $($target.sha256)" -ForegroundColor Gray
     $script:CompatStage='menu'
-    if (!$IsUefiGpt -and $target.role -notmatch '_default$') {
+    if (!$IsUefiGpt -and $target.role -ne 'restore' -and $target.role -notmatch '_default$') {
         if ((Read-Input 'CSM 关闭可能导致无法引导，输入 GOP 确认风险') -cne 'GOP') { throw '已取消' }
     }
     $script:CompatStage='precheck'
@@ -647,7 +653,7 @@ Write-Host ''
 } finally {
     Stop-Transcript -ErrorAction SilentlyContinue | Out-Null
     try {
-        if ($script:CompatStage -ne 'menu' -or $ExitCode -eq 0) {
+        if (!$script:UserCancelled -and ($script:CompatStage -ne 'menu' -or $ExitCode -eq 0)) {
             $stage = if ($script:CompatStage -eq 'menu') { 'probe' } else { $script:CompatStage }
             $result = if ($ExitCode -eq 0) { 'success' } else { 'failed' }
             $facts=@{

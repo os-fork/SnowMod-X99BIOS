@@ -19,21 +19,21 @@
       "name": "X99E3ZH_8M.bin",
       "size": 8388608,
       "role": "bios_8m_primary",
-      "sha256": "dfccd37ada7aab2008918693f67d19d07616ce4a08978bd58e9d81615f168dbc",
+      "sha256": "175ce81a7f831fcda0a754de4e3ab6f2ca4e762ad9ce0dcf0bc14a8c36fd316d",
       "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/Koenao-X99E3-V1.4/X99E3ZH_8M.bin"
     },
     {
       "name": "X99E3ZH_DEF_8M.bin",
       "size": 8388608,
       "role": "bios_8m_default",
-      "sha256": "9fe07a71fb22f6fb38a4bae10bedba4f740e8a753278843bcc7d303f4faf27f2",
+      "sha256": "06faf9a646b9eebee463709a57fb38313ccb3bbae3fb6a692d88a31cd4498706",
       "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/Koenao-X99E3-V1.4/X99E3ZH_DEF_8M.bin"
     },
     {
       "name": "X99E3ZH.ROM",
       "size": 16777216,
       "role": "full_rom",
-      "sha256": "f70068a25e048d44cf8dd0ffb92e3d1fe112ce65e86676d50776853a528e22c4",
+      "sha256": "d58647409fda6301caa8b25a754955fa4a09da06578a4f818874348e672932c2",
       "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/Koenao-X99E3-V1.4/X99E3ZH.ROM",
       "biosOffset": 8388608,
       "biosSize": 8388608,
@@ -44,7 +44,7 @@
       "name": "X99E3ZH_DEF.ROM",
       "size": 16777216,
       "role": "full_rom_default",
-      "sha256": "b6f99780b2a2256c383488606cbba7dcaf0a7cf8d8df9a82baccda7cf5fdbfa8",
+      "sha256": "d4edf864bc2df80aa2c2a98b59686e4050abd8e803d1d386d3213656230d6e39",
       "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/Koenao-X99E3-V1.4/X99E3ZH_DEF.ROM",
       "biosOffset": 8388608,
       "biosSize": 8388608,

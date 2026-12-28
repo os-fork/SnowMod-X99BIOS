@@ -19,21 +19,21 @@
       "name": "KL115ZH_8M.bin",
       "size": 8388608,
       "role": "bios_8m_primary",
-      "sha256": "c61e4b84cf837496516060d5413e210b495041b312851a60137efe80201de07b",
+      "sha256": "fe81bc97d4974606784db8e984a1898ec8b09e18f260b821d96b7d7af4f4b20f",
       "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/Koenao-X99-KLX99115/KL115ZH_8M.bin"
     },
     {
       "name": "KL115ZH_DEF_8M.bin",
       "size": 8388608,
       "role": "bios_8m_default",
-      "sha256": "3769c9cbcd0b9a5da3455dc9fa95352cbac15ef6a713e30c68bd842745030671",
+      "sha256": "15d8a9016168e98fb967e59d6d8d7bd132eb2aff0bd55932e8e8c2757f5422b8",
       "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/Koenao-X99-KLX99115/KL115ZH_DEF_8M.bin"
     },
     {
       "name": "KL115ZH.ROM",
       "size": 16777216,
       "role": "full_rom",
-      "sha256": "b12b19595089edba984deec4ff8fd01f8dfaf6653114099a7526432869765b66",
+      "sha256": "eccbe0fc688028dea194071d59661ea4368cba5825a72a45dc8af7ae48c23e01",
       "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/Koenao-X99-KLX99115/KL115ZH.ROM",
       "biosOffset": 8388608,
       "biosSize": 8388608,
@@ -44,7 +44,7 @@
       "name": "KL115ZH_DEF.ROM",
       "size": 16777216,
       "role": "full_rom_default",
-      "sha256": "b7a182d820382f855aca871f3b73f3f32f798fe1199fe1a893aeb1d9ad4c0b7f",
+      "sha256": "3204a2253e052bbb4db51cc01bc0510dc1e3a78f70c36b4c9b43ac3ab6a2c653",
       "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/Koenao-X99-KLX99115/KL115ZH_DEF.ROM",
       "biosOffset": 8388608,
       "biosSize": 8388608,

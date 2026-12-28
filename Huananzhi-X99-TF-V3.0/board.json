@@ -22,21 +22,21 @@
       "name": "TFZH_V30_8M.bin",
       "size": 8388608,
       "role": "bios_8m_primary",
-      "sha256": "6de74adc61d626d54c374f371363031cf6a3aa23d139fcaa84ce05cd97b5b134",
+      "sha256": "5a42a4a37d992d49afaf5c243c5d804010c65eccf3552cfd76e7b70d340a5d42",
       "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-TF-V3.0/TFZH_V30_8M.bin"
     },
     {
       "name": "TFZH_V30_DEF_8M.bin",
       "size": 8388608,
       "role": "bios_8m_default",
-      "sha256": "d8dd4048a4905211382a6c2d85fde819cbd9166bb1a016157d1e558367f381db",
+      "sha256": "67dcdc739d9ec9bbe369f13a3d4f31610ff504d5c81b1d64257f6fee9b5de585",
       "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-TF-V3.0/TFZH_V30_DEF_8M.bin"
     },
     {
       "name": "TFZH_V30.ROM",
       "size": 16777216,
       "role": "full_rom",
-      "sha256": "784da8e9bbc16199f22a3c726f2bc93bc4d8d70d898072f334c8ee2a22fec399",
+      "sha256": "6c7d4e68a5c731632b321d5cf15f4e94ed7c07aa47cc15679aac19cc049bea14",
       "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-TF-V3.0/TFZH_V30.ROM",
       "biosOffset": 8388608,
       "biosSize": 8388608,
@@ -47,7 +47,7 @@
       "name": "TFZH_V30_DEF.ROM",
       "size": 16777216,
       "role": "full_rom_default",
-      "sha256": "604caeaadc871ea60119e913cfaff7efd32cf1163c90233881bf496bd00b9d3a",
+      "sha256": "5b9c7d09562b2d9417abc7413f7a6844caaa964c612735edcdfe99666a23f983",
       "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-TF-V3.0/TFZH_V30_DEF.ROM",
       "biosOffset": 8388608,
       "biosSize": 8388608,

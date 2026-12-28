@@ -1,7 +1,7 @@
 @echo off
 cls
 echo ============================================================
-echo  HSGM X99-PF4 (X9PF4001) - BIOS FLASH (DOS/FPT)
+echo  HSGM X99-PF4 (G3X99911) - BIOS FLASH (DOS/FPT)
 echo  Image: PF4ZH.ROM / PF4ZH_DEF.ROM
 echo ============================================================
 
@@ -61,7 +61,10 @@ if not exist BACKUP8M.BIN goto backup_fail_all
 echo.
 echo 8MB BIOS backup done: BACKUP8M.BIN
 echo [INFO] 16MB region is locked; aborting full 16MB flash.
-echo        Use the *_BIOS_ONLY.bat script to flash the 8MB BIOS region.
+echo        Recommended: flash the 8MB BIOS region in Windows using the v6.5 kit.
+echo        If flashing an 8MB .bin manually in DOS, you MUST add "-bios":
+echo          fpt -f [8M_FILE].bin -bios
+echo        WARNING: omitting "-bios" overwrites IFD/ME from 0x0 and bricks (FF)!
 pause
 goto end
 :backup_fail_all
@@ -75,6 +78,7 @@ echo.
 echo FLASH FAILED. Do not power off immediately.
 echo Note the error above and use a hardware programmer if needed.
 pause
+goto end
 :img_missing
 echo.
 echo [ERROR] Missing image file: %TARGET_IMG%

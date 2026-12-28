@@ -1,7 +1,7 @@
 @echo off
 cls
 echo ============================================================
-echo  科脑/巨械师 X99Z V102 (ME 9.1.37.1002) (C612RD23) - FLASH (no backup)
+echo  KOENAO/JUXIESHI X99Z V102 (ME 9.1.37.1002) (C612RD23) - FLASH (no backup)
 echo  Image: X99ZZH.ROM / X99ZZH_DEF.ROM
 echo ============================================================
 
@@ -32,6 +32,18 @@ pause
 echo Writing %TARGET_IMG%...
 echo When FPT asks to continue, press Y.
 fpt -f %TARGET_IMG%
+if errorlevel 1 goto flash_fail
+echo.
+echo ============================================================
+echo  Flash completed. Remove USB and reboot.
+echo  After reboot: clear CMOS or Load Optimized Defaults + Save.
+echo ============================================================
+pause
+goto end
+:flash_fail
+echo.
+echo FLASH FAILED. Do not power off immediately.
+echo Note the error above and use a hardware programmer if needed.
 pause
 goto end
 :img_missing

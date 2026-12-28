@@ -1,7 +1,7 @@
 @echo off
 cls
 echo ============================================================
-echo  HSGM X99-PF4 (X9PF4001) - FLASH (no backup)
+echo  HSGM X99-PF4 (G3X99911) - FLASH (no backup)
 echo  Image: PF4ZH.ROM / PF4ZH_DEF.ROM
 echo ============================================================
 
@@ -32,6 +32,18 @@ pause
 echo Writing %TARGET_IMG%...
 echo When FPT asks to continue, press Y.
 fpt -f %TARGET_IMG%
+if errorlevel 1 goto flash_fail
+echo.
+echo ============================================================
+echo  Flash completed. Remove USB and reboot.
+echo  After reboot: clear CMOS or Load Optimized Defaults + Save.
+echo ============================================================
+pause
+goto end
+:flash_fail
+echo.
+echo FLASH FAILED. Do not power off immediately.
+echo Note the error above and use a hardware programmer if needed.
 pause
 goto end
 :img_missing

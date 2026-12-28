@@ -19,21 +19,21 @@
       "name": "D4M4ZH_8M.bin",
       "size": 8388608,
       "role": "bios_8m_primary",
-      "sha256": "8976623295010bf1a6a928e177d012e23b3f42cce4f90ef704584af82cfa474f",
+      "sha256": "1c7df86fe1285132229af9e273316451c26d74f87b94cf997f957f5fc971770e",
       "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-D4M4-V1.13/D4M4ZH_8M.bin"
     },
     {
       "name": "D4M4ZH_DEF_8M.bin",
       "size": 8388608,
       "role": "bios_8m_default",
-      "sha256": "a0377252967517131855220c656a4d0c3cb2b448284a22b65a7da73f911286f9",
+      "sha256": "7a5c4194d16e512f741a4017f9e05daf97b5050f22c6c2f3913993c01831090f",
       "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-D4M4-V1.13/D4M4ZH_DEF_8M.bin"
     },
     {
       "name": "D4M4ZH.ROM",
       "size": 16777216,
       "role": "full_rom",
-      "sha256": "ff58fe5c74840417f63f355ac7d5e61c06ff43aa666135b2853d3998dfeee81b",
+      "sha256": "48e39b65b7d54b6bd899e3be3aab877556bd070e50ed3efe5648bb997d2f2fac",
       "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-D4M4-V1.13/D4M4ZH.ROM",
       "biosOffset": 8388608,
       "biosSize": 8388608,
@@ -44,7 +44,7 @@
       "name": "D4M4ZH_DEF.ROM",
       "size": 16777216,
       "role": "full_rom_default",
-      "sha256": "44f9a4783f0f8f818208ca5bb705eb969d27d89a56ad19162f9dae1e2a9b44b8",
+      "sha256": "5592d7399dc741f8d2bfb7dc9f6ca867ece2e087fd0d94ed5b0a0565d4bdd7ca",
       "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-D4M4-V1.13/D4M4ZH_DEF.ROM",
       "biosOffset": 8388608,
       "biosSize": 8388608,

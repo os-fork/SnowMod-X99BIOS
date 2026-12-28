@@ -56,7 +56,7 @@ Custom modded BIOS built directly on the official HUANANZHI **X99-QD4 V3.0** 16M
 | File | Size (Bytes) | MD5 | SHA-256 |
 | :--- | ---: | :--- | :--- |
 | `bak/QD4V01.bin` (Stock 16MB) | `16,777,216` | `b40a9908c496d1e36c77761d6a44a490` | `7c7abaf8c33041e4272da4bb65020b31692279ef81b9ad01faead5fd7258711d` |
-| `QD4V30ZH.ROM` (16MB Sweet-spot) | `16,777,216` | `6d382a36bad320c072bda97f5112094a` | `d86cb74fcbbcf16bbc48191b3e3ed02b0ee085bb58627b4cba7086024d8c645d` |
-| `QD4V30ZH_8M.bin` (8MB Sweet-spot · Recommended) | `8,388,608` | `30ae502210d93e07b0868dff8fd90764` | `a563012825a656a52e3790e4acab49d9f5f440121ba54837ba3b95c3d2237c03` |
-| `QD4V30ZH_DEF.ROM` (16MB Stock Defaults) | `16,777,216` | `f3315500a6c052eb3507c566a3d6f4d9` | `c3441dbc835557022b1e769eee6ccaa0b58509ec52d2ff0b1b7b16e90486e967` |
-| `QD4V30ZH_DEF_8M.bin` (8MB Stock Defaults) | `8,388,608` | `f638cc17d039d6ccefce3bacb5a9656d` | `faab21cb3a1a5204fd13495763b93daf80da8139a97c4e90079c1ae1bdafcb13` |
+| `QD4V30ZH.ROM` (16MB Sweet-spot) | `16,777,216` | `ef91f54ea9f451217b0c465822ce4854` | `962a67e62e15f1ab1b317c9378b36fdeb0755f4d5c7030e010e0d36673d0fc94` |
+| `QD4V30ZH_8M.bin` (8MB Sweet-spot · Recommended) | `8,388,608` | `61361fbbaf004402e2753d175f370394` | `1aaf84dd7a0616f1cfa612f3cd8997a7d607115e9768415a75e7f38a6fc92287` |
+| `QD4V30ZH_DEF.ROM` (16MB Stock Defaults) | `16,777,216` | `8f6495277ed00ad2b0d6a440266d925d` | `ed1abfe788dfdfa066ce44095b61fa0dcdb06283ed7c15112c110f1e2fac4268` |
+| `QD4V30ZH_DEF_8M.bin` (8MB Stock Defaults) | `8,388,608` | `d509aa73ccc3529a9d411bce8d34746f` | `648d3e71fc03057ee9b7a66363cfd3a1243b3796ee79f8852c0c652e776794b6` |

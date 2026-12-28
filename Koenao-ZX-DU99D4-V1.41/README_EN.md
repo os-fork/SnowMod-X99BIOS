@@ -28,7 +28,7 @@ Built on the CH341 full backup [`bak/zxdu99d4-1.41-ch341-ftp-fullbackup.rom`](ba
 | File | Size | MD5 | SHA-256 |
 |---|---|---|---|
 | `bak/zxdu99d4-1.41-ch341-ftp-fullbackup.rom` | `16,777,216` B | `f6ee82c0b0103d819a47ac4cfc9d0e49` | `0c464a94ccc9077b5a30f9d9d08a67299d5564138234042f814877ebc9dbbec6` |
-| `DU99D4ZH.ROM` | `16,777,216` B | `6f07b43825dd18e6a2d85b68a4b4ffa8` | `6babd5ebb0b9ac88ee84f146e717eecb3a43cc8859b14f93f0ce6ae6aca9913a` |
-| `DU99D4ZH_8M.bin` | `8,388,608` B | `151f92b50f875341447923a353b1e66a` | `0ad3c3d5eaed32a316b63cbeb45ec32e9d3a93472fca1647ae785b70ceaab38d` |
-| `DU99D4ZH_DEF.ROM` | `16,777,216` B | `abb8094413bb8237003b719443f80110` | `faf737d63d9ee64cb6bc4a08f902eda9e227de1917a88a68e29559719251fc0f` |
-| `DU99D4ZH_DEF_8M.bin` | `8,388,608` B | `035f575a3e89d26b1238b96e8af14162` | `f81007fde605cac8cb79b2bc84151c1f0129111280bc49a230a782879b71ddd8` |
+| `DU99D4ZH.ROM` | `16,777,216` B | `725bc6c94022864833bcec5ddc7a7625` | `a700861f024a48b6e8cab4ce335c8a7e72ccb2021579a6a5f640db47cf11b72a` |
+| `DU99D4ZH_8M.bin` | `8,388,608` B | `ce787b5464fb761fcee142f5f4b8488a` | `36fc360d619ff41ce32993f7ccd41b3a2e9d6c75a541db2a17f4422f1aead5f4` |
+| `DU99D4ZH_DEF.ROM` | `16,777,216` B | `3eceab6b7a7e21741e063ebaadaf2586` | `0ec8d1baadea9ab803586d4ecfeda363ecd57cb0f5276aa03ab45806b4487cd5` |
+| `DU99D4ZH_DEF_8M.bin` | `8,388,608` B | `d1e693b50cd9fa9d80ce96f05660dd9b` | `cb25be6758872fb5c204a2d064b6089b4c187e2a64719dfeaa2ae7728c945a96` |

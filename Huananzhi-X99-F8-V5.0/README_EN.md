@@ -11,7 +11,7 @@
 | **Stock Defaults (`_DEF`)** | `F8ZH_V50_DEF_8M.bin` | All modded features kept; CSM on, 4G/ReBAR off, `0 mV` | **Required for MBR OS drives (Legacy boot)!** Also legacy/non-ReBAR GPUs (e.g. `R9 390`), mining/non-GOP cards, or when unsure |
 | **Sweet-Spot Default** | `F8ZH_V50_8M.bin` | CSM off, 4G/ReBAR on, tuned turbo preset | **Only if** OS drive is confirmed **GPT (UEFI boot)** + UEFI/GOP GPU compatible with Above 4G/ReBAR |
 
-> **Supported Motherboard**: HUANANZHI **X99-F8 V5.0** (Single-Socket LGA2011-3, 16MB SPI Flash, `$FID = G3X99916`) ｜ **Verification Status**: ⚠️ Untested on real hardware  
+> **Supported Motherboard**: HUANANZHI **X99-F8 V5.0** (Single-Socket LGA2011-3, 16MB SPI Flash, `$FID = G3X99916`) ｜ **Verification Status**: ✅ Community-tested ([Issue #78](https://github.com/snow930/SnowMod-X99BIOS/issues/78): `@kimouser64` confirmed clean boot into Windows with 16M image)  
 > **Quick Entry**: [📦 Download One-Click Flash Kit](https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-F8-V5.0/X99-F8-V5.0-flash-kit.zip) ｜ [中文说明](README.md)
 
 Deeply customized based on the stock HUANANZHI **X99-F8 V5.0** 16MB firmware [`bak/99F8V50.bin`](bak/99F8V50.bin), with stock IFD/ME and hardware drivers fully preserved. Once flashed, you immediately get **Chinese–English reference & annotation menus, E5 v3 dynamic all-core turbo unlock + 3-rail independent undervolting, native ReBAR, and out-of-the-box stability tuning**, without any external EFI driver.
@@ -31,7 +31,7 @@ Deeply customized based on the stock HUANANZHI **X99-F8 V5.0** 16MB firmware [`b
 ## ⚠️ Must-Read Before Flashing (3 Red Lines)
 
 > [!CAUTION]
-> 1. **Verify Motherboard Model & Untested Notice**: Strictly for **HUANANZHI X99-F8 V5.0** (16MB SPI Flash) — NEVER cross-flash across different models. All containers, bitmap font, default values, and disassembly audits have passed, though it is **untested on real hardware**; always keep a backup on your first flash.
+> 1. **Verify Motherboard Model**: Strictly for **HUANANZHI X99-F8 V5.0** (16MB SPI Flash) — NEVER cross-flash across different models. Community-verified to boot cleanly ([Issue #78](https://github.com/snow930/SnowMod-X99BIOS/issues/78)); always keep a backup on your first flash.
 > 2. **Pick the Right Variant Before Flashing (Interactive Choice in Script)**:
 >    * Choose **`[1]` Sweet-Spot Default** (`F8ZH_V50_8M.bin`): If your GPU supports pure UEFI/GOP and your OS drive uses GPT partitioning, choose this for **native ReBAR enabled out of the box**.
 >    * Choose **`[2]` Stock-Defaults Variant** (`F8ZH_V50_DEF_8M.bin`): **For older GPUs, mining cards, non-GOP GPUs, or if you are unsure whether your GPU/OS supports pure UEFI**, strongly choose this! It keeps 100% of all modded features, only leaving stock CSM enabled by default so **it is guaranteed to POST and display without a black screen**; you can adjust settings in BIOS afterward.

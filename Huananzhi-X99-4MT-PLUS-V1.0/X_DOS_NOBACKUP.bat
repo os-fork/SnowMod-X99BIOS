@@ -32,6 +32,18 @@ pause
 echo Writing %TARGET_IMG%...
 echo When FPT asks to continue, press Y.
 fpt -f %TARGET_IMG%
+if errorlevel 1 goto flash_fail
+echo.
+echo ============================================================
+echo  Flash completed. Remove USB and reboot.
+echo  After reboot: clear CMOS or Load Optimized Defaults + Save.
+echo ============================================================
+pause
+goto end
+:flash_fail
+echo.
+echo FLASH FAILED. Do not power off immediately.
+echo Note the error above and use a hardware programmer if needed.
 pause
 goto end
 :img_missing

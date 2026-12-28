@@ -74,6 +74,7 @@ echo.
 echo FLASH FAILED. Do not power off immediately.
 echo Note the error above and use a hardware programmer if needed.
 pause
+goto end
 :img_missing
 echo.
 echo [ERROR] Missing image file: %TARGET_IMG%

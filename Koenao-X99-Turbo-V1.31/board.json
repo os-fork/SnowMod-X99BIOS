@@ -24,21 +24,21 @@
       "name": "TB131ZH_8M.bin",
       "size": 8388608,
       "role": "bios_8m_primary",
-      "sha256": "3aa68af6e4ce83491fd110a59f833f1c634b8445526b7ac809112464942e9da2",
+      "sha256": "43fcfb8d329e4780912ffceb7ac369b4b98abfceb864bd85f8e6da1d6218ec27",
       "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/TB131/TB131ZH_8M.bin"
     },
     {
       "name": "TB131ZH_DEF_8M.bin",
       "size": 8388608,
       "role": "bios_8m_default",
-      "sha256": "f31965dcf41c3500bac9d66dadf393fa78a7136667b67e6d0188163252f53d00",
+      "sha256": "8791930a7ba3215b0b2dec403293075306ad6976d32430f9577fb8e09d7b8137",
       "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/TB131/TB131ZH_DEF_8M.bin"
     },
     {
       "name": "TB131ZH.ROM",
       "size": 16777216,
       "role": "full_rom",
-      "sha256": "f5398c59c5ff611332367d3aa94dd8c1a331c546fbd91deba1fcc90b4416785e",
+      "sha256": "35386fc2d399813d8b676671b969bd8a8c8c42cd8c9d22d2953353f523de1894",
       "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/TB131/TB131ZH.ROM",
       "biosOffset": 8388608,
       "biosSize": 8388608,
@@ -49,7 +49,7 @@
       "name": "TB131ZH_DEF.ROM",
       "size": 16777216,
       "role": "full_rom_default",
-      "sha256": "04c90486762d847b9ba3146ac0133cb3fa9fdb1d6d71379a2c933dba6451561f",
+      "sha256": "a2bdbd26a04ed91ae9e17e1963be4d5ae7f717cda03ad626cf2643e086daebc2",
       "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/TB131/TB131ZH_DEF.ROM",
       "biosOffset": 8388608,
       "biosSize": 8388608,
