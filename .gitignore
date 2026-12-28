@@ -34,3 +34,15 @@ __pycache__/
 /*/backups/
 /*/logs/
 SnowMod-compat.json
+
+# ---- local workspace scratch / release zips / UEFIExtract reports / runtime logs ----
+/_work/
+/*.zip
+*.report.txt
+/*/error.log
+/*/日志/
+/*/备份/
+/tools/备份/
+*.intel_orig
+/x99-bios--skills/
+/tools/Threads-*.csv

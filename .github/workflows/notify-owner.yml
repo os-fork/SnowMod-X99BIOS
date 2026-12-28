@@ -13,6 +13,7 @@ permissions:
 jobs:
   notify-owner:
     runs-on: ubuntu-latest
+    timeout-minutes: 5
     steps:
       - name: Mention owner in the discussion
         uses: actions/github-script@v7
@@ -35,13 +36,18 @@ jobs:
               core.info('Owner already mentioned in the post body; skip extra comment.');
               return;
             }
-            const quote = sourceText
+            const sanitize = (s, maxLen) => String(s || '')
+              .replace(/<!--[\s\S]*?-->/g, '')
+              .replace(/<[^>]*>/g, '')
+              .replace(/@([A-Za-z0-9-]+)/g, '@\u200B$1')
               .replace(/\s+/g, ' ')
               .trim()
-              .slice(0, 200);
+              .slice(0, maxLen);
+            const safeTitle = sanitize(discussion.title, 120);
+            const quote = sanitize(sourceText, 200);
             const link = isComment ? payload.comment?.html_url : discussion.html_url;
             const text = [
-              `🔔 @snow930 有新的${isComment ? '评论' : '帖子'}：**${discussion.title}**`,
+              `🔔 @snow930 有新的${isComment ? '评论' : '帖子'}：**${safeTitle}**`,
               '',
               `- 作者：@${actor}`,
               `- 分类：${discussion.category?.name || '未分类'}`,

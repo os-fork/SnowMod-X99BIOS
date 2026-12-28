@@ -21,6 +21,7 @@ concurrency:
 jobs:
   sync:
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
       - name: Poll Waline and notify owner in Discussions
         uses: actions/github-script@v7
@@ -55,6 +56,27 @@ jobs:
                 .replace(/&amp;/gi, '&');
             }
 
+            function neutralizeMentions(str) {
+              return String(str || '').replace(/@([A-Za-z0-9](?:[A-Za-z0-9-]{0,37}[A-Za-z0-9])?)/g, '`@$1`');
+            }
+
+            function stripHtmlCommentsAndAngles(str) {
+              return String(str || '')
+                .replace(/<!--/g, '&lt;!--')
+                .replace(/-->/g, '--&gt;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;');
+            }
+
+            function sanitizeNick(raw, maxLen = 24) {
+              let cleaned = stripHtmlCommentsAndAngles(String(raw || '').replace(/[\r\n]+/g, ' '))
+                .replace(/\s+/g, ' ')
+                .trim();
+              if (!cleaned) cleaned = '匿名';
+              if (cleaned.length > maxLen) cleaned = `${cleaned.slice(0, maxLen)}…`;
+              return neutralizeMentions(cleaned);
+            }
+
             function htmlToMarkdown(html, maxLen = 2800) {
               let text = String(html || '');
               // Strip inline base64 images to avoid GitHub's 65,536-char comment limit
@@ -78,7 +100,10 @@ jobs:
                 .replace(/<\/p>/gi, '\n\n')
                 .replace(/<\/div>/gi, '\n')
                 .replace(/<[^>]+>/g, '');
-              text = decodeEntities(text)
+              text = decodeEntities(text);
+              // Re-escape any HTML comments / angle brackets introduced by entity decoding
+              text = stripHtmlCommentsAndAngles(text);
+              text = neutralizeMentions(text)
                 .replace(/\r\n/g, '\n')
                 .replace(/[ \t]+\n/g, '\n')
                 .replace(/\n{3,}/g, '\n\n')
@@ -103,14 +128,22 @@ jobs:
 
             function pageUrlOf(path) {
               const p = String(path || '/').trim();
-              if (/^https?:\/\//i.test(p)) return p;
+              if (/^https?:\/\//i.test(p)) {
+                if (p === siteBase || p.startsWith(`${siteBase}/`)) {
+                  return p;
+                }
+                return `${siteBase}/`;
+              }
               return `${siteBase}${p.startsWith('/') ? '' : '/'}${p}`;
             }
 
             function isOwnerReply(item) {
-              if (item.type === 'administrator') return true;
-              const nick = String(item.nick || '').trim().toLowerCase();
-              return nick === 'snow930';
+              return item.type === 'administrator';
+            }
+
+            function isTrustedBotAuthor(author) {
+              const login = String(author?.login || '').trim().toLowerCase();
+              return login === 'github-actions' || login === 'github-actions[bot]';
             }
 
             // 1. Fetch recent comments from Waline
@@ -180,9 +213,15 @@ jobs:
                       title
                       url
                       body
+                      author {
+                        login
+                      }
                       comments(last: 50) {
                         nodes {
                           body
+                          author {
+                            login
+                          }
                         }
                       }
                     }
@@ -205,7 +244,7 @@ jobs:
                 const url = pageUrlOf(item.url);
                 const pageLabel = String(item.url || '/').replace(/^\/+|\/+$/g, '') || '/';
                 const summary = tableCell(htmlToMarkdown(item.comment, 120), 100);
-                const nick = tableCell(item.nick || '匿名', 24);
+                const nick = tableCell(sanitizeNick(item.nick, 24), 24);
                 return `| #${item.id} | ${formatTimeCST(item.time)} | [${tableCell(pageLabel, 40)}](${url}) | ${nick} | ${summary} |`;
               });
 
@@ -246,10 +285,18 @@ jobs:
               return;
             }
 
-            // 4. Incremental sync
+            // 4. Incremental sync (only trust markers emitted by github-actions[bot])
             let maxWatermark = 0;
             const seenIds = new Set();
-            const scanTexts = [hub.body || '', ...(hub.comments?.nodes || []).map((c) => c.body || '')];
+            const scanTexts = [];
+            if (isTrustedBotAuthor(hub.author)) {
+              scanTexts.push(hub.body || '');
+            }
+            for (const c of hub.comments?.nodes || []) {
+              if (isTrustedBotAuthor(c.author)) {
+                scanTexts.push(c.body || '');
+              }
+            }
 
             for (const txt of scanTexts) {
               for (const m of txt.matchAll(/<!--\s*waline-watermark:(\d+)\s*-->/g)) {
@@ -292,7 +339,7 @@ jobs:
             if (newItems.length <= 3) {
               for (const item of newItems) {
                 const url = pageUrlOf(item.url);
-                const nick = String(item.nick || '匿名').trim() || '匿名';
+                const nick = sanitizeNick(item.nick, 24);
                 const md = htmlToMarkdown(item.comment, 2800);
                 const commentBody = [
                   `🔔 @snow930 官网收到新的免登录打卡/留言（Waline #${item.id}）`,
@@ -314,7 +361,7 @@ jobs:
               const batchMaxId = newItems[newItems.length - 1].id;
               const sections = newItems.map((item) => {
                 const url = pageUrlOf(item.url);
-                const nick = String(item.nick || '匿名').trim() || '匿名';
+                const nick = sanitizeNick(item.nick, 24);
                 const md = htmlToMarkdown(item.comment, 2000);
                 return [
                   `### Waline #${item.id} · ${nick} · ${formatTimeCST(item.time)} (UTC+8)`,

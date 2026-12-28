@@ -15,6 +15,8 @@ on:
       - "CHANGELOG.md"
       - "CHANGELOG_EN.md"
       - "*/README.md"
+      - "*/README_EN.md"
+      - "manifest.json"
   workflow_dispatch:
 
 permissions:
@@ -27,6 +29,7 @@ concurrency:
 jobs:
   dispatch:
     runs-on: ubuntu-latest
+    timeout-minutes: 5
     steps:
       - name: Trigger snow930.github.io rebuild
         env:

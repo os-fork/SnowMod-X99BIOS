@@ -1,0 +1,52 @@
+name: Sync Flasher Manifest
+
+on:
+  push:
+    branches: ["main"]
+    paths:
+      - "manifest.json"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: sync-flasher-manifest
+  cancel-in-progress: true
+
+jobs:
+  dispatch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Trigger SnowMod-X99-Safe-Flasher manifest sync
+        env:
+          DISPATCH_TOKEN: ${{ secrets.FLASHER_SYNC_TOKEN }}
+          EVENT_NAME: ${{ github.event_name }}
+        run: |
+          set -euo pipefail
+
+          if [ -z "${DISPATCH_TOKEN}" ]; then
+            echo "::warning::FLASHER_SYNC_TOKEN secret is not configured in SnowMod-X99BIOS; skipping SnowMod-X99-Safe-Flasher repository_dispatch. Add a Fine-grained PAT (Contents: Read and write on snow930/SnowMod-X99-Safe-Flasher) as FLASHER_SYNC_TOKEN to enable instant manifest sync."
+            exit 0
+          fi
+
+          payload=$(jq -n \
+            --arg event "${EVENT_NAME}" \
+            --arg ref "${GITHUB_REF}" \
+            --arg sha "${GITHUB_SHA}" \
+            '{
+              event_type: "manifest-updated",
+              client_payload: {
+                event: $event,
+                ref: $ref,
+                sha: $sha
+              }
+            }')
+
+          curl -fsSL -X POST \
+            -H "Accept: application/vnd.github+json" \
+            -H "Authorization: Bearer ${DISPATCH_TOKEN}" \
+            -H "X-GitHub-Api-Version: 2022-11-28" \
+            "https://api.github.com/repos/snow930/SnowMod-X99-Safe-Flasher/dispatches" \
+            -d "${payload}"
