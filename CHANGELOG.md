@@ -14,6 +14,11 @@
 
 ## 2026-12-28
 
+### ✅ 社区实测同步：科脑 `ZX-X99D3M V1.21`（Discussion #79）
+
+* **[科脑 ZX-X99D3M V1.21](Koenao-ZX-X99D3M-V1.21/README.md)**（`$FID=99D3M006`）：晋级 `✅ 社区已实测`——`@TigerShota` 在 [Discussion #79](https://github.com/snow930/SnowMod-X99BIOS/discussions/79) 提交实测反馈（`E5-2698B v3` + 32 GB DDR3 8G×4 + `HD 6850 2G`），刷入 `_DEF` 版 `D3M121ZH_DEF_8M.bin` 后正常点亮，中文 BIOS 菜单、`SmOcSnap` 运行态检测及 10 核满载全核鸡血 `3.39–3.40 GHz` 均正常。
+* 本次仅更新验证状态与实测记录，**不涉及 BIOS 镜像改动**，已刷机用户无需重刷。
+
 ### ➕ 新增科脑 `ZX-X99D3M V1.21`（`$FID=99D3M006` · 8 MB 纯 BIOS 底包 · Discussion #79，全仓扩至 105 款）
 
 * 新增 [`Koenao-ZX-X99D3M-V1.21/`](Koenao-ZX-X99D3M-V1.21/README.md)（`D3M121ZH_8M.bin` / `D3M121ZH_DEF_8M.bin`），基于 `@TigerShota` 在 [Discussion #79](https://github.com/snow930/SnowMod-X99BIOS/discussions/79) 提供的 8 MB 纯 BIOS Region 底包（`2024-03-05`，`NCT5532D`，`ALC892`），严格仅提供 8 MB 镜像与 `-bios` 脚本，严禁与 `ZX-D3M V1.2 (99D3M005)` 或鹰捷 `ZX-X99D3M V2.1 (9D3MR202)` 混刷。

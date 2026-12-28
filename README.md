@@ -130,6 +130,7 @@
 
 > 以下仅保留最近更新（2026-12-21 ~ 2026-12-28），完整历史见 [CHANGELOG.md](CHANGELOG.md)。
 
+* **2026-12-28（社区实测同步：科脑 `ZX-X99D3M V1.21`）**：[科脑 ZX-X99D3M V1.21](Koenao-ZX-X99D3M-V1.21/README.md)（`$FID = 99D3M006`）晋级 `✅ 社区已实测`（[Discussion #79](https://github.com/snow930/SnowMod-X99BIOS/discussions/79)：`@TigerShota` 使用 `E5-2698B v3` + 32 GB DDR3 8G×4 + `HD 6850 2G` 实测 `_DEF` 版 `D3M121ZH_DEF_8M.bin` 正常点亮，中文 BIOS 菜单、`SmOcSnap` 诊断及 10 核满载全核鸡血 `3.39–3.40 GHz` 均正常）。本次仅更新验证状态，不涉及 BIOS 镜像改动，已刷机用户无需重刷。
 * **2026-12-28（新增科脑 `ZX-X99D3M V1.21` 8MB 纯 BIOS 定制版，全仓扩至 105 款 / 15 品牌）**：基于 `@TigerShota` 在 [Discussion #79](https://github.com/snow930/SnowMod-X99BIOS/discussions/79) 提供的 8 MB 纯 BIOS Region 底包（`$FID = 99D3M006`，`2024-03-05`，DDR3，`NCT5532D`，`ALC892`）新增 [科脑 ZX-X99D3M V1.21](Koenao-ZX-X99D3M-V1.21/README.md)（严格仅提供 `D3M121ZH_8M.bin` / `D3M121ZH_DEF_8M.bin` 与 `-bios` 脚本，严禁与 `99D3M005` / `9D3MR202` 混刷）；完整集成 **SnowMod v5.5**（移除 `0x306F2`、保留 E5 v4 `0x406F1`、`A134C001`/`A134S3Pei` v5.5、`PpmInitialize` 三点防覆写、原厂原生 ReBAR、`0x03F0`/`0x007D`/`0x007E`/`0x0381`/`0x03A3` 解锁、`Form 0x0081` 入口及 `$SPF` 同步、`800×600` 对齐、四重默认同步、`894` 字形 `SimSun 16px` / `0` 缺字、`SnowModBrandDxe` 与 `SnowModGopLogoDxe`）。
 
 * **2026-12-28（全仓 104 块主板统一解锁 BIOS 电流墙菜单 `Form 0x03A3`）**：原地解除 `Platform (ABBCE13D)` 中 `Form 0x03A0` → `Form 0x03A3`（`配置 PP0_CURT_CFG_CTRL_MSR` / `MSR 0x601`）的 `SuppressIf TRUE (0x46 02 → 0x47 02)` 隐藏门控（零偏移，`$SPF` 零改动；3 块原已解锁 + 101 块本次新解锁，覆盖全部 212 个变体 / 412 个镜像文件）；针对 `ASRock-X99-Extreme3` `FV @ 0x290000` 尾部裸 `_FIT_` 表新增原地空闲区替换 / 等长 `PAD (0xF0)` + 末尾追加及 `assert_fit_intact()` 强校验。菜单路径：`Intel 平台设置 → 高级电源管理配置 → CPU - 高级电源管理调优 → 配置 PP0_CURT_CFG_CTRL_MSR`（驱动侧钳位 `<= 2040` / `255 A` 防 POST `92`，拉高时请紧盯 VRM 供电散热且勿关 `FIVR 故障保护`）。已在 BIOS 内需要直调电流墙的玩家可按需重刷，其余稳定用户无需重刷。
@@ -809,7 +810,7 @@
     <tr>
       <td><a href="Koenao-ZX-X99D3M-V1.21/README.md"><strong>ZX-X99D3M V1.21</strong>（<code>99D3M006</code> · DDR3 · 仅8M）</a></td>
       <td>原生（免工具）</td>
-      <td>⚠️ 未实机测试</td>
+      <td>✅ 社区已实测</td>
       <td><a href="https://github.com/snow930/SnowMod-X99BIOS/releases/download/Koenao-ZX-X99D3M-V1.21/Koenao-ZX-X99D3M-V1.21-flash-kit.zip">刷写套件</a></td>
       <td><a href="https://snow930.github.io/boards/koenao-zx-x99d3m-v1-21/#checkin">打卡反馈</a></td>
     </tr>

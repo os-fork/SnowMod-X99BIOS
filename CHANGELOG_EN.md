@@ -14,6 +14,11 @@ Because each motherboard's one-click flash kit (`*-flash-kit.zip`) is updated in
 
 ## 2026-12-28
 
+### ✅ Community Check-in: KOENAO `ZX-X99D3M V1.21` (Discussion #79)
+
+* **[KOENAO ZX-X99D3M V1.21](Koenao-ZX-X99D3M-V1.21/README_EN.md)** (`$FID=99D3M006`): Promoted to `✅ Community-tested` — `@TigerShota` verified `_DEF` build `D3M121ZH_DEF_8M.bin` in [Discussion #79](https://github.com/snow930/SnowMod-X99BIOS/discussions/79) (`E5-2698B v3` + 32 GB DDR3 8G×4 + `HD 6850 2G`), confirming clean boot, bilingual BIOS menu, `SmOcSnap` diagnostics, and 10-core full-load all-core turbo at `3.39–3.40 GHz`.
+* This update only records the verification status; **no BIOS image changes** — existing users do not need to re-flash.
+
 ### ➕ Added KOENAO `ZX-X99D3M V1.21` (`$FID=99D3M006` · 8 MB BIOS-Only · Discussion #79, 105 Boards Total)
 
 * Added [`Koenao-ZX-X99D3M-V1.21/`](Koenao-ZX-X99D3M-V1.21/README_EN.md) (`D3M121ZH_8M.bin` / `D3M121ZH_DEF_8M.bin`), built from the 8 MB pure BIOS Region dump submitted by `@TigerShota` in [Discussion #79](https://github.com/snow930/SnowMod-X99BIOS/discussions/79) (`2024-03-05`, `NCT5532D`, `ALC892`). Ships 8 MB images and `-bios` scripts only; never cross-flash with `ZX-D3M V1.2 (99D3M005)` or `Yingjie ZX-X99D3M V2.1 (9D3MR202)`.

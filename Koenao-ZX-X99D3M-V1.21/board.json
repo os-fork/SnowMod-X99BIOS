@@ -2,7 +2,7 @@
   "id": "Koenao-ZX-X99D3M-V1.21",
   "name": "Koenao-ZX-X99D3M-V1.21",
   "fid": "99D3M006",
-  "status": "untested",
+  "status": "community",
   "sockets": 1,
   "expectedMemory": "DDR3",
   "expectedProductRegex": "ZX-X99D3M|D3M|99D3M006|X99",

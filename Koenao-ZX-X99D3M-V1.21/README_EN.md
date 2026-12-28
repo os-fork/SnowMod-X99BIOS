@@ -12,7 +12,7 @@
 | **Sweet-Spot Defaults** | `D3M121ZH_8M.bin` | CSM Off, Above 4G/ReBAR On, v5.5 sweet-spot preset | Confirmed **GPT (UEFI boot)** systems with UEFI/GOP GPUs supporting Above 4G/ReBAR |
 
 > **Board**: KOENAO `ZX-X99D3M V1.21` (`$FID = 99D3M006`, BIOS date `2024-03-05`, DDR3, Nuvoton `NCT5532D`, Realtek `ALC892`, **8 MB pure BIOS region**)
-> **Verification**: ⚠️ Untested on real hardware (static audits, checksums, font coverage, 4-store defaults, `UEFIExtract`, and `audit-ffs` all passed)
+> **Verification**: ✅ Community-tested ([Discussion #79](https://github.com/snow930/SnowMod-X99BIOS/discussions/79): `@TigerShota`, `E5-2698B v3` + 32 GB DDR3 8G×4 + `HD 6850 2G`, `_DEF` build `D3M121ZH_DEF_8M.bin` booted cleanly, bilingual BIOS menu, `SmOcSnap` diagnostics, and 10-core full-load all-core turbo `3.39–3.40 GHz` verified)
 > **Source**: [Discussion #79](https://github.com/snow930/SnowMod-X99BIOS/discussions/79) (`@TigerShota`) | [中文说明](README.md)
 
 > [!IMPORTANT]

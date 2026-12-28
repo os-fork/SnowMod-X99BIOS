@@ -12,7 +12,7 @@
 | **甜点默认版** | `D3M121ZH_8M.bin` | 关 CSM、开 4G/ReBAR、鸡血甜点预设 | **仅限**：已确认 **GPT 分区系统盘（UEFI 引导）** + 支持纯 UEFI/GOP 且兼容 Above 4G/ReBAR 的主流显卡 |
 
 > **适用主板**：科脑 KOENAO `ZX-X99D3M V1.21`（`$FID = 99D3M006`，BIOS 日期 `2024-03-05`，DDR3 四槽双通道，Nuvoton `NCT5532D`，Realtek `ALC892`，**8 MB 纯 BIOS Region 底包**）
-> **验证状态**：⚠️ 未实机测试（已完成完整固件结构、校验和、字库、`$SPF`/NVAR 四重默认值、`UEFIExtract` 与 `audit-ffs` 静态审计，尚待实机反馈）
+> **验证状态**：✅ 社区已实测（[Discussion #79](https://github.com/snow930/SnowMod-X99BIOS/discussions/79)：`@TigerShota`，`E5-2698B v3` + 32 GB DDR3 8G×4 + `HD 6850 2G`，`_DEF` 版 `D3M121ZH_DEF_8M.bin` 正常点亮，中文 BIOS 菜单、`SmOcSnap` 诊断与 10 核满载全核鸡血 `3.39–3.40 GHz` 均正常）
 > **反馈来源**：[Discussion #79](https://github.com/snow930/SnowMod-X99BIOS/discussions/79)（`@TigerShota`）｜ [English](README_EN.md)
 
 > [!IMPORTANT]

@@ -13760,7 +13760,7 @@
     },
     {
       "board": "Koenao-ZX-X99D3M-V1.21",
-      "status": "untested",
+      "status": "community",
       "fid": "99D3M006",
       "bak_file": "bak/ZX-X99D3M_V1.21.rom",
       "bak_size": 8388608,
