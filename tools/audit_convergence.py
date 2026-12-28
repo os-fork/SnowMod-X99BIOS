@@ -40,7 +40,7 @@ GUID_SPF = "FE612B72-203C-47B1-8560-A66D946EB371"
 GUID_PLAT = "ABBCE13D-E25A-4D9F-A1F9-2F7710786892"
 FORMSET_PLAT_LE = uuid.UUID("EC87D643-EBA4-4BB5-A1E5-3F3E36B20DA9").bytes_le
 
-EXCLUDED_DIRS = {".git", ".github", "_work", "assets", "common", "docs", "tools", "x99-bios--skills", "ASRock-X99-Extreme3", "Gigabyte-GA-X99-UD4-V1.0"}
+EXCLUDED_DIRS = {".git", ".github", "_work", "assets", "common", "docs", "tools", "x99-bios--skills", "ASRock-X99-Extreme3", "Gigabyte-GA-X99-UD4-V1.0", "Supermicro-X10DRi"}
 
 
 def fmt_guid(b: bytes) -> str:
@@ -753,7 +753,7 @@ def format_markdown(results: list[BoardAudit]) -> str:
     lines = [
         "# SnowMod-X99BIOS 固件架构收敛与稳定性审计基线",
         "",
-        f"> 本文件由 `python tools/audit_convergence.py --markdown docs/CONVERGENCE_MATRIX.md` 自动扫描全部 {total} 款主板二进制镜像生成。",
+        f"> 本文件由 `python tools/audit_convergence.py --markdown docs/CONVERGENCE_MATRIX.md` 自动扫描全部 {total} 款标准主板二进制镜像生成（另 3 款 `programmer_only` 板不在矩阵内，全仓共 {total + 3} 款）。",
         "",
         "## 一、核心收敛指标汇总",
         "",
@@ -770,14 +770,16 @@ def format_markdown(results: list[BoardAudit]) -> str:
     nvram_issues = [r for r in results if r.nvram["issues"]]
     container_errs = [r for r in results if r.container_errs]
 
+    v55_cnt = sum(1 for r in results if r.a134["gen"].startswith("v5.5"))
+    v56_cnt = sum(1 for r in results if r.a134["gen"].startswith("v5.6"))
     lines.extend([
-        f"- **覆盖主板**：{total} 款（已验证 {verified} 款 / 未实机测试 {total - verified} 款）",
+        f"- **覆盖主板**：{total} 款标准板（已验证 {verified} 款 / 未实机测试 {total - verified} 款；另 3 款 `programmer_only` 非标准/锁写板 `ASRock-X99-Extreme3`、`Gigabyte-GA-X99-UD4-V1.0`、`Supermicro-X10DRi` 不在矩阵内，全仓共 {total + 3} 款）",
         f"- **容器 / FIT / 微码 / `_DEF` 一致性**：异常镜像 **{len(container_errs)}** 款（{total} 款全部通过 `IFD/ME`、`8M==ROM[8M:]`、`FIT`、`0x306F2` 清除、`MPDT` 与 LZMA 校验）",
-        f"- **`A134C001` 主线**：`v5` 主镜像 **{v5_primary}** 款 / 经典主镜像 **{total - v5_primary}** 款；存在 `MSR 0x620`（`MIN/MAX` 字节序互换）缺陷的主镜像：**{msr620_bug}** 款",
-        f"- **`PpmInitialize (3FFCAE95)` 策略收敛**：已打 3 点补丁 **{ppm_patched}** 款（PE CheckSum 未更新：**{ppm_bad_csum}** 款）；保留原厂 `PpmInitialize` 的 `v5.5` 主镜像：**{ppm_orig_v5}** 款（{ppm_orig_v5_boards}）",
+        f"- **`A134C001` 主线**：`v5.5` 主镜像 **{v55_cnt}** 款 / `v5.6` 主镜像 **{v56_cnt}** 款（其余 **{total - v55_cnt - v56_cnt}** 款）；存在 `MSR 0x620`（`MIN/MAX` 字节序互换）缺陷的主镜像：**{msr620_bug}** 款",
+        f"- **`PpmInitialize (3FFCAE95)` 策略收敛**：已打 3 点补丁 **{ppm_patched}** 款（PE CheckSum 未更新：**{ppm_bad_csum}** 款）；保留原厂 `PpmInitialize` 的 `v5.5`/`v5.6` 主镜像：**{ppm_orig_v5}** 款（{ppm_orig_v5_boards}）",
         f"- **活跃 NVRAM 未同步风险**：检出 **{len(nvram_issues)}** 款主板存在活跃 `FV0/FV1` 或活跃 `Setup`/`IntelSetup` 尾节点与 `StdDefaults` 不一致",
         "",
-        f"## 二、全 {total} 款主板逐项审计矩阵",
+        f"## 二、全 {total} 款标准主板逐项审计矩阵",
         "",
         "| 主板目录 | 状态 | 主镜像 | `A134C001` | 诊断变量 | `620`缺陷 | `PpmInitialize` | `CheckSum` | 活跃 NVRAM 问题 | `_DEF`一致性 | 可选 `_V5` |",
         "|---|---|---|---|---|---|---|---|---|---|---|",
@@ -796,12 +798,12 @@ def format_markdown(results: list[BoardAudit]) -> str:
         "",
         "## 三、收敛状态与实机验证闭环",
         "",
-        "1. **`A134C001` `MSR 0x620` 修复与 `v5.5` 统一发布**",
-        f"   - 全部 {total} 款主板的 `v5.5` 主镜像与 `_DEF` 伴随镜像已统一使用 `A134C001 v5.5`（含 `ocBins == 7` `MSR 0x150` 接管、`0x50`/80x 边界统一、`MSR 0x601 <= 2040` 钳位与 `SmOcSnap` 快照）及 `A134S3Pei v5.5` 构建。",
+        "1. **`A134C001` `MSR 0x620` 修复与 `v5.5`/`v5.6` 基线**",
+        f"   - 既有 **{v55_cnt}** 款标准主板使用 `A134C001 v5.5` / `A134S3Pei v5.5`，新适配 **{v56_cnt}** 款标准主板（`Huananzhi-X99-QD3`、`Juxieshi-X99-V9S-MV872000`）基于当前 `HEAD` 编译并使用 `A134C001 v5.6` / `A134S3Pei v5.6`（默认甜点参数均保持一致）。",
         "2. **活跃 NVRAM（`FV0/FV1` 与链表尾节点）全同步与归零恢复**",
         f"   - 全部 {total} 款主板活跃 `FV0/FV1` 的 `StdDefaults` 与 `Setup`/`IntelSetup` 活跃尾节点均已全量恢复并对齐 `StdDefaults`（清除实机备份尾节点残留的旧机历史设置，0 字节差异），首刷即可按干净默认生效无需依赖清 CMOS。",
         "3. **`PpmInitialize` 与 PE CheckSum 统一收口**",
-        f"   - 全部 {ppm_patched} 款适用主板主镜像已统一应用 3 点补丁并重算 PE OptionalHeader `CheckSum`；仅 {ppm_orig_v5} 款特殊兼容性主板（{ppm_orig_v5_boards}）保留原厂 `PpmInitialize` 搭配 `A134C001 v5.5`。",
+        f"   - 全部 {ppm_patched} 款适用主板主镜像已统一应用 3 点补丁并重算 PE OptionalHeader `CheckSum`；仅 {ppm_orig_v5} 款特殊兼容性主板（{ppm_orig_v5_boards}）保留原厂 `PpmInitialize` 搭配 `A134C001 v5.5`/`v5.6`。",
         "4. **使用 `tools/运行态诊断.bat` 打通实机反馈闭环**",
         f"   - 玩家在 Windows 下以管理员运行 `tools/运行态诊断.bat` 即可免 UEFI Shell 读取 `*A134D`/`*Dig`/`*Log` 运行态变量、GPT/UEFI 与 `mcupdate` 旁路状态，用于加速完成剩余 {total - verified} 款未实机主板的验证。",
         "",

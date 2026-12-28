@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-28T12:42:28.326398+00:00",
+  "generatedAt": "2026-12-28T13:38:31.773355+00:00",
   "source": "snow930/SnowMod-X99BIOS common/boards.json + local build artifacts",
-  "boardCount": 105,
+  "boardCount": 108,
   "boards": [
     {
       "id": "ASRock-X99-Extreme3",
@@ -81,6 +81,46 @@
         }
       ],
       "dangerProductRegex": "UD4P|UD3|UD5|UD7|Gaming|SOC|SLI|Ultra|Designare",
+      "dangerVersionRegex": "",
+      "dangerBiosDate": ""
+    },
+    {
+      "id": "Supermicro-X10DRi",
+      "name": "Supermicro-X10DRi",
+      "fid": "00728007",
+      "status": "untested",
+      "sockets": 2,
+      "expectedMemory": "DDR4",
+      "expectedProductRegex": "X10DRi|X10DRI",
+      "sharedFidSiblings": [],
+      "pcbCheckNote": "仅限超微 Supermicro X10DRi（双路 DDR4，真 C612 / SPS 3.1.3.72，官方 BIOS 3.4a X10DRI1.816，16MB SPI，BIOS 锁写保护）；严禁用于 X10DRi-T / X10DRi-LN4F / X10DAi 等其他型号！严禁使用 Windows FPT 刷写，请仅用 SPI 编程器整片 16MB 刷写（或官方带授权的 BMC/IPMI）！",
+      "flash": {
+        "programmerOnly": true,
+        "biosOnly": false,
+        "full": false,
+        "windowsFull": false
+      },
+      "variants": [
+        {
+          "name": "X10DRIZH.ROM",
+          "size": 16777216,
+          "role": "full_rom",
+          "sha256": "3ecd6faa61f336d385e195ea0dbd940591c1f80b67dd28bf01be76586f972c49",
+          "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/Supermicro-X10DRi/X10DRIZH.ROM",
+          "biosOffset": 8388608,
+          "biosSize": 8388608
+        },
+        {
+          "name": "X10DRIZH_DEF.ROM",
+          "size": 16777216,
+          "role": "full_rom_default",
+          "sha256": "53ae927ebc469510a7c3d373af933cd0cac8867dbb42b84378a06171215db762",
+          "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/Supermicro-X10DRi/X10DRIZH_DEF.ROM",
+          "biosOffset": 8388608,
+          "biosSize": 8388608
+        }
+      ],
+      "dangerProductRegex": "X10DRi-T|X10DRi-LN4|X10DAI|X10DAX|X10SRL|X10SRi|X10DAL|X10DRL",
       "dangerVersionRegex": "",
       "dangerBiosDate": ""
     },
@@ -2453,6 +2493,67 @@
       "dangerBiosDate": ""
     },
     {
+      "id": "Huananzhi-X99-QD3",
+      "name": "Huananzhi-X99-QD3",
+      "fid": "H81X9903",
+      "status": "untested",
+      "sockets": 1,
+      "expectedMemory": "DDR3",
+      "expectedProductRegex": "X99-QD3|H81X9903",
+      "sharedFidSiblings": [
+        "Huananzhi-X99-QD4-V1.0",
+        "Huananzhi-X99-QD4-V3.0"
+      ],
+      "pcbCheckNote": "请核对 PCB 丝印为华南金牌 X99-QD3 V1.0（DDR3，非 C612 8 系桥 ME 9.1.30.1008，$FID=H81X9903，2023-06-16，16MB SPI，保留原厂 PpmInitialize 防 12x 锁频，移植原生 ReBAR PciBus）；与华南 X99-QD4 V1.0/V3.0 (DDR4) 共享 $FID=H81X9903，严禁跨内存类型混刷（混刷必不开机）！",
+      "flash": {
+        "programmerOnly": false,
+        "biosOnly": true,
+        "full": false,
+        "windowsFull": false
+      },
+      "variants": [
+        {
+          "name": "QD3ZH_8M.bin",
+          "size": 8388608,
+          "role": "bios_8m_primary",
+          "sha256": "1e4e16eedb97e11fc5ac1badd8dbfd2910f75112e0a8ba5f7296cf5f6d1ac034",
+          "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-QD3/QD3ZH_8M.bin"
+        },
+        {
+          "name": "QD3ZH_DEF_8M.bin",
+          "size": 8388608,
+          "role": "bios_8m_default",
+          "sha256": "1af58da003efd3bd41d939224f2467a748a0dbfd547ea7c2cd6ae5e53e67ae2d",
+          "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-QD3/QD3ZH_DEF_8M.bin"
+        },
+        {
+          "name": "QD3ZH.ROM",
+          "size": 16777216,
+          "role": "full_rom",
+          "sha256": "a324f123872e9ce6ced1f1f4425ff25a039ac8acb8fbd5708a656ac904ef606e",
+          "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-QD3/QD3ZH.ROM",
+          "biosOffset": 8388608,
+          "biosSize": 8388608,
+          "biosName": "QD3ZH_8M.bin",
+          "prefixSha256": "5aaed355dbe486a374ba6e2ac262c1c327322474f0e0aba6716c59950788e5dd"
+        },
+        {
+          "name": "QD3ZH_DEF.ROM",
+          "size": 16777216,
+          "role": "full_rom_default",
+          "sha256": "3e4993a6b9d62be2ca13676197c8eaf561b9d364f2b0ddaefd9dc4ac8df90b9a",
+          "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-QD3/QD3ZH_DEF.ROM",
+          "biosOffset": 8388608,
+          "biosSize": 8388608,
+          "biosName": "QD3ZH_DEF_8M.bin",
+          "prefixSha256": "5aaed355dbe486a374ba6e2ac262c1c327322474f0e0aba6716c59950788e5dd"
+        }
+      ],
+      "dangerProductRegex": "X99-QD4|X99-TF|X99-T8|X99-F8|X99-BD|X99-AD",
+      "dangerVersionRegex": "GHX99|G3X99|HN368|X9BD|X9AD",
+      "dangerBiosDate": ""
+    },
+    {
       "id": "Huananzhi-X99-QD4-V1.0",
       "name": "Huananzhi-X99-QD4-V1.0",
       "fid": "H81X9903",
@@ -2461,9 +2562,10 @@
       "expectedMemory": "DDR4",
       "expectedProductRegex": "X99",
       "sharedFidSiblings": [
-        "Huananzhi-X99-QD4-V3.0"
+        "Huananzhi-X99-QD4-V3.0",
+        "Huananzhi-X99-QD3"
       ],
-      "pcbCheckNote": "",
+      "pcbCheckNote": "请核对 PCB 丝印为华南金牌 X99-QD4 V1.0（DDR4）；与 X99-QD3 (DDR3) 共享 $FID=H81X9903，严禁跨内存类型混刷！",
       "flash": {
         "programmerOnly": false,
         "biosOnly": true,
@@ -2508,7 +2610,7 @@
           "prefixSha256": "5aaed355dbe486a374ba6e2ac262c1c327322474f0e0aba6716c59950788e5dd"
         }
       ],
-      "dangerProductRegex": "",
+      "dangerProductRegex": "X99-QD3",
       "dangerVersionRegex": "",
       "dangerBiosDate": ""
     },
@@ -2521,9 +2623,10 @@
       "expectedMemory": "DDR4",
       "expectedProductRegex": "X99",
       "sharedFidSiblings": [
-        "Huananzhi-X99-QD4-V1.0"
+        "Huananzhi-X99-QD4-V1.0",
+        "Huananzhi-X99-QD3"
       ],
-      "pcbCheckNote": "",
+      "pcbCheckNote": "请核对 PCB 丝印为华南金牌 X99-QD4 V3.0（DDR4）；与 X99-QD3 (DDR3) 共享 $FID=H81X9903，严禁跨内存类型混刷！",
       "flash": {
         "programmerOnly": false,
         "biosOnly": true,
@@ -2568,7 +2671,7 @@
           "prefixSha256": "5aaed355dbe486a374ba6e2ac262c1c327322474f0e0aba6716c59950788e5dd"
         }
       ],
-      "dangerProductRegex": "",
+      "dangerProductRegex": "X99-QD3",
       "dangerVersionRegex": "",
       "dangerBiosDate": ""
     },
@@ -4858,7 +4961,7 @@
       "expectedMemory": "DDR4",
       "expectedProductRegex": "X99|G796K",
       "sharedFidSiblings": [],
-      "pcbCheckNote": "请核对主板 PCB 丝印与底包为 巨械师 MACHINIST X99-V9S (G796K-V1.0，DDR4，$FID=G796K010，2025-09-05，非 C612 8 系桥 PCHSTRP0=0x0020D483，16MB SPI)；严禁与 X99-K9 / K9-D3 或其他品牌 X99 混刷！",
+      "pcbCheckNote": "请核对主板 PCB 丝印与底包为 巨械师 MACHINIST X99-V9S (G796K-V1.0，DDR4，$FID=G796K010，2025-09-05，非 C612 8 系桥 PCHSTRP0=0x0020D483，16MB SPI)；严禁与新批次 X99-V9S (MV872000，2026-07-08，NCT6796D) 或 X99-K9 / K9-D3 及其他品牌 X99 混刷！",
       "flash": {
         "programmerOnly": false,
         "biosOnly": true,
@@ -4904,7 +5007,65 @@
         }
       ],
       "dangerProductRegex": "X99-K9|F-X9D|X99-TF|X99-F8|X99-T8",
-      "dangerVersionRegex": "X9XK9008|X9XK9007|G3X99916|HN368",
+      "dangerVersionRegex": "MV872000|X9XK9008|X9XK9007|G3X99916|HN368",
+      "dangerBiosDate": ""
+    },
+    {
+      "id": "Juxieshi-X99-V9S-MV872000",
+      "name": "Juxieshi-X99-V9S-MV872000",
+      "fid": "MV872000",
+      "status": "untested",
+      "sockets": 1,
+      "expectedMemory": "DDR4",
+      "expectedProductRegex": "X99-V9S|MV872000",
+      "sharedFidSiblings": [],
+      "pcbCheckNote": "请核对主板底包为巨械师 MACHINIST X99-V9S 新批次（DDR4，$FID=MV872000，2026-07-08，NCT6796D，非 C612 8 系桥 ME 9.1.40.1000，PCHSTRP0=0x0020D483，16MB SPI，原厂原生 ReBAR 双开关）；严禁与旧批次 X99-V9S (G796K010，2025-09-05) 或 X99-K9 / K9-D3 混刷！",
+      "flash": {
+        "programmerOnly": false,
+        "biosOnly": true,
+        "full": false,
+        "windowsFull": false
+      },
+      "variants": [
+        {
+          "name": "V9SMVZH_8M.bin",
+          "size": 8388608,
+          "role": "bios_8m_primary",
+          "sha256": "f355358d107b4e303a46ab104194497923bd97eed631f5567d5b4ff00eade764",
+          "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/Juxieshi-X99-V9S-MV872000/V9SMVZH_8M.bin"
+        },
+        {
+          "name": "V9SMVZH_DEF_8M.bin",
+          "size": 8388608,
+          "role": "bios_8m_default",
+          "sha256": "1fd22547fc10347d65bd3df738a62984363f3a866d55e533f56e57126dd04334",
+          "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/Juxieshi-X99-V9S-MV872000/V9SMVZH_DEF_8M.bin"
+        },
+        {
+          "name": "V9SMVZH.ROM",
+          "size": 16777216,
+          "role": "full_rom",
+          "sha256": "b78f438e3a7bb9450018f74af9db9dac7de7bed4136f1e6d5943a1a4d7638cf5",
+          "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/Juxieshi-X99-V9S-MV872000/V9SMVZH.ROM",
+          "biosOffset": 8388608,
+          "biosSize": 8388608,
+          "biosName": "V9SMVZH_8M.bin",
+          "prefixSha256": "a83ae561f611b7089ed329cc7caaa12fec14ac5970cd2adddbd55462b4abd088"
+        },
+        {
+          "name": "V9SMVZH_DEF.ROM",
+          "size": 16777216,
+          "role": "full_rom_default",
+          "sha256": "8318ee1b2eb7157844f29ed3a6edf4d2af835886a9598d3c2060e0de907d63ac",
+          "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/Juxieshi-X99-V9S-MV872000/V9SMVZH_DEF.ROM",
+          "biosOffset": 8388608,
+          "biosSize": 8388608,
+          "biosName": "V9SMVZH_DEF_8M.bin",
+          "prefixSha256": "a83ae561f611b7089ed329cc7caaa12fec14ac5970cd2adddbd55462b4abd088"
+        }
+      ],
+      "dangerProductRegex": "X99-K9|F-X9D|X99-TF|X99-F8|X99-T8",
+      "dangerVersionRegex": "G796K010|X9XK9008|X9XK9007|G3X99916|HN368",
       "dangerBiosDate": ""
     },
     {

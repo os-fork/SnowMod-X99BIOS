@@ -133,6 +133,8 @@ def stage(cfg, dest, rom_only=False):
     paired = {v.get("biosName") for v in cfg["variants"]} if rom_only else set()
     shutil.copyfile(ROOT/"tools"/COMPAT_BAT, dest/COMPAT_BAT)
     names = ["board.json", "README.md", "README_EN.md"] + [v["name"] for v in cfg["variants"] if v["name"] not in paired]
+    if (folder / "ReBarState.exe").is_file():
+        names.append("ReBarState.exe")
     if cfg["flash"]["biosOnly"]:
         names += [FLASH_BAT, "fpt.exe"]
         names += [p.name for p in folder.glob("X_*.bat") if re.fullmatch(r"X_[A-Za-z0-9_.-]+\.bat", p.name)

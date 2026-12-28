@@ -7,9 +7,10 @@
   "expectedMemory": "DDR4",
   "expectedProductRegex": "X99",
   "sharedFidSiblings": [
-    "Huananzhi-X99-QD4-V1.0"
+    "Huananzhi-X99-QD4-V1.0",
+    "Huananzhi-X99-QD3"
   ],
-  "pcbCheckNote": "",
+  "pcbCheckNote": "请核对 PCB 丝印为华南金牌 X99-QD4 V3.0（DDR4）；与 X99-QD3 (DDR3) 共享 $FID=H81X9903，严禁跨内存类型混刷！",
   "flash": {
     "programmerOnly": false,
     "biosOnly": true,
@@ -54,7 +55,7 @@
       "prefixSha256": "5aaed355dbe486a374ba6e2ac262c1c327322474f0e0aba6716c59950788e5dd"
     }
   ],
-  "dangerProductRegex": "",
+  "dangerProductRegex": "X99-QD3",
   "dangerVersionRegex": "",
   "dangerBiosDate": "",
   "tools": [

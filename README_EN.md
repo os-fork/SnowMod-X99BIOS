@@ -35,7 +35,7 @@
 
 | Section | Summary | Section | Summary |
 | :--- | :--- | :--- | :--- |
-| [✨ Key Features](#key-features) | 5 improvements over stock | [📋 Supported Boards](#supported-boards) | **105 boards & downloads** |
+| [✨ Key Features](#key-features) | 5 improvements over stock | [📋 Supported Boards](#supported-boards) | **108 boards &amp; downloads** |
 | [🚀 Beginner Guide](#quick-start) | Flash, tune & troubleshoot | [🏷️ File Naming & Versions](#naming-conventions) | `.ROM` / `_8M` / Sweet-Spot / `_DEF` |
 | [📢 Recent Updates](#recent-updates) | Latest releases & check-ins | [📖 Detailed Flashing & Tuning](#step-1-flash) | Advanced options & microcode |
 | [🖥️ ReBAR & Legacy GPU](#rebar-compat) | Pure UEFI & non-GOP notes | [⚠️ Warnings & Notes](#warnings) | Safety & recovery tips |
@@ -46,7 +46,7 @@
 
 ### ✨ Key Features
 
-| Area | Stock BIOS | Snow X99 (All 105 Boards Unified on v5.5) |
+| Area | Stock BIOS | Snow X99 (108 Boards; New Boards Built on v5.6) |
 | :--- | :--- | :--- |
 | 🌐 **Bilingual Menu** | English-only, hard for beginners | Clean Chinese menu with original English labels and notes on the right; complete built-in font with zero missing glyphs |
 | ⚡ **Turbo / Undervolt / OC** | Multi-core turbo capped; requires manual EFI mod; no direct undervolt or OC | Unlocks E5 v3 all-core turbo out of the box with in-BIOS undervolting (persists after sleep/wake); supports unlocked CPU multiplier & +/- offset or fixed voltage; dual-socket synced; ships **Sweet-Spot** & **`_DEF`** variants ([Convergence Matrix](docs/CONVERGENCE_MATRIX.md)) |
@@ -130,6 +130,7 @@
 
 > Only the most recent updates (2026-12-21 ~ 2026-12-28) are shown below; see [CHANGELOG_EN.md](CHANGELOG_EN.md) for the full history.
 
+* **2026-12-28 (Added HUANANZHI `X99-QD3`, Supermicro `X10DRi`, &amp; MACHINIST `X99-V9S MV872000`; 108 Boards / 16 Brands, `v5.6` Stack)**: All 3 new boards are built from current `HEAD` `v5.6` (RC3) source and honestly stamped `-v5.6` (default sweet-spot values match the `v5.5` baseline; all marked `⚠️ Untested`). Added [HUANANZHI X99-QD3 V1.0](Huananzhi-X99-QD3/README_EN.md) (`$FID = H81X9903`, DDR3, stock `PpmInitialize` kept to prevent `12x` clock lock + ported `QD4-V1.0` native ReBAR, `908` glyphs; **never cross-flash with DDR4 `X99-QD4`**), [Supermicro X10DRi](Supermicro-X10DRi/README_EN.md) ([Discussion #80](https://github.com/snow930/SnowMod-X99BIOS/discussions/80), `$FID = 00728007`, dual-socket DDR4 / C612 / official `3.4a`, **SPI programmer 16MB only**, `SmX10MpAll v5.6` + `ReBarDxe` + `ReBarState.exe`, zeroed `AMITSE` `gPagesToRemove` to expose `IntelRCSetup` + unlocked hidden menus, stock `7BB28B99` logo preserved for BMC/iKVM, `934` glyphs), and [MACHINIST X99-V9S (`MV872000`)](Juxieshi-X99-V9S-MV872000/README_EN.md) (`2026-07-08`, DDR4, `NCT6796D`, stock dual-switch native ReBAR, `910` glyphs; **never cross-flash with `G796K010`**).
 * **2026-12-28 (Community Check-in: HUANANZHI `X99-F8 V5.0` & `X_DOS.bat` Anti-Brick Warning Fix)**: [HUANANZHI X99-F8 V5.0](Huananzhi-X99-F8-V5.0/README_EN.md) (`$FID = G3X99916`) promoted to `✅ Community-tested` ([Issue #78](https://github.com/snow930/SnowMod-X99BIOS/issues/78): `@kimouser64` confirmed clean boot into Windows with the 16M image via programmer). Also updated all 95 `X_DOS.bat` scripts to replace the stale `*_BIOS_ONLY.bat` fallback hint with an explicit `-bios` anti-brick warning (`fpt -f <8M_FILE>.bin -bios`). Docs and DOS script hint updates only; no BIOS image changes.
 * **2026-12-28 (Community Check-in: KOENAO `ZX-X99D3M V1.21`)**: [KOENAO ZX-X99D3M V1.21](Koenao-ZX-X99D3M-V1.21/README_EN.md) (`$FID = 99D3M006`) promoted to `✅ Community-tested` ([Discussion #79](https://github.com/snow930/SnowMod-X99BIOS/discussions/79): `@TigerShota` verified `_DEF` build `D3M121ZH_DEF_8M.bin` on `E5-2698B v3` + 32 GB DDR3 8G×4 + `HD 6850 2G` — bilingual BIOS menu, `SmOcSnap` diagnostics, and 10-core full-load all-core turbo `3.39–3.40 GHz` confirmed). Docs-only verification update; no BIOS image changes, existing users do not need to re-flash.
 * **2026-12-28 (Added KOENAO `ZX-X99D3M V1.21` 8MB BIOS-Only Build; 105 Boards / 15 Brands)**: Added [KOENAO ZX-X99D3M V1.21](Koenao-ZX-X99D3M-V1.21/README_EN.md) (Discussion #79 by `@TigerShota`, `$FID = 99D3M006`, `2024-03-05`, DDR3, `NCT5532D`, `ALC892`; ships 8 MB `D3M121ZH_8M.bin` / `D3M121ZH_DEF_8M.bin` and `-bios` scripts only; never cross-flash with `99D3M005` / `9D3MR202`) with full **SnowMod v5.5** (`0x306F2` removed, E5 v4 `0x406F1` kept, `A134C001`/`A134S3Pei` v5.5, 3-site `PpmInitialize`, untouched native ReBAR, unlocked `0x03F0`/`0x007D`/`0x007E`/`0x0381`/`0x03A3` + `Form 0x0081` & `$SPF` sync, `800×600` Mode 0, 4-store sync, `SimSun 16px` 894 glyphs / 0 missing, `SnowModBrandDxe`, `SnowModGopLogoDxe`).
@@ -170,7 +171,7 @@
 
 ### 🏷️ File Naming & Versions
 
-All 105 boards in this repository are now unified on **SnowMod v5.5**. Numbers in filenames only identify firmware revisions or PCB variants—they are **not factory vendor versions**:
+All 108 boards in this repository use **SnowMod v5.5** (existing 105 boards) or **SnowMod v5.6** (the 3 boards added on 2026-12-28 from `HEAD`). Numbers in filenames only identify firmware revisions or PCB variants—they are **not factory vendor versions**:
 
 | Category | Description |
 | :--- | :--- |
@@ -185,9 +186,9 @@ All 105 boards in this repository are now unified on **SnowMod v5.5**. Numbers i
 
 <a id="supported-boards"></a>
 
-### 📋 Supported Motherboards (15 Brands / 105 Models)
+### 📋 Supported Motherboards (16 Brands / 108 Models)
 
-#### HUANANZHI (25)
+#### HUANANZHI (26)
 
 <table>
   <thead>
@@ -275,6 +276,13 @@ All 105 boards in this repository are now unified on **SnowMod v5.5**. Numbers i
       <td>Native (no tool)</td>
       <td>⚠️ Untested</td>
       <td><a href="https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-CH8-V3.0/Huananzhi-X99-CH8-V3.0-flash-kit.zip">Flash Kit</a></td>
+      <td><a href="https://github.com/snow930/SnowMod-X99BIOS/discussions">Check-in</a></td>
+    </tr>
+    <tr>
+      <td><a href="Huananzhi-X99-QD3/README_EN.md"><strong>X99-QD3 V1.0</strong> (<code>H81X9903</code> · DDR3 · ported ReBAR · v5.6)</a></td>
+      <td>Native (no tool)</td>
+      <td>⚠️ Untested</td>
+      <td><a href="https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-QD3/X99-QD3-flash-kit.zip">Flash Kit</a></td>
       <td><a href="https://github.com/snow930/SnowMod-X99BIOS/discussions">Check-in</a></td>
     </tr>
     <tr>
@@ -959,7 +967,7 @@ All 105 boards in this repository are now unified on **SnowMod v5.5**. Numbers i
   </tbody>
 </table>
 
-#### MACHINIST (5)
+#### MACHINIST (6)
 
 <table>
   <thead>
@@ -999,6 +1007,13 @@ All 105 boards in this repository are now unified on **SnowMod v5.5**. Numbers i
       <td>⚠️ Untested</td>
       <td><a href="https://github.com/snow930/SnowMod-X99BIOS/releases/download/JXV9S/Juxieshi-X99-V9S-flash-kit.zip">Flash Kit</a></td>
       <td><a href="https://snow930.github.io/boards/juxieshi-x99-v9s/#checkin">Check-in</a></td>
+    </tr>
+    <tr>
+      <td><a href="Juxieshi-X99-V9S-MV872000/README_EN.md"><strong>X99-V9S</strong> (<code>MV872000</code> · DDR4 · <code>2026-07-08</code> · v5.6)</a></td>
+      <td>Native (no tool)</td>
+      <td>⚠️ Untested</td>
+      <td><a href="https://github.com/snow930/SnowMod-X99BIOS/releases/download/Juxieshi-X99-V9S-MV872000/Juxieshi-X99-V9S-MV872000-flash-kit.zip">Flash Kit</a></td>
+      <td><a href="https://github.com/snow930/SnowMod-X99BIOS/discussions">Check-in</a></td>
     </tr>
     <tr>
       <td><a href="Juxieshi-X99-MR9D-PLUS-V2.1/README_EN.md"><strong>X99-MR9D PLUS V2.1</strong> (<code>X9D48002</code> · ALC897 · transplanted ReBAR)</a></td>
@@ -1157,6 +1172,29 @@ All 105 boards in this repository are now unified on **SnowMod v5.5**. Numbers i
       <td>ReBarDxe (tool)</td>
       <td>⚠️ Untested</td>
       <td><a href="Gigabyte-GA-X99-UD4-V1.0/README_EN.md">Details</a></td>
+      <td><a href="https://github.com/snow930/SnowMod-X99BIOS/discussions">Check-in</a></td>
+    </tr>
+  </tbody>
+</table>
+
+#### Supermicro (1 Board)
+
+<table>
+  <thead>
+    <tr>
+      <th align="left" width="370">Motherboard &amp; Notes (click for details)</th>
+      <th align="left" width="132">ReBAR</th>
+      <th align="left" width="186">Status</th>
+      <th align="left" width="96">Download</th>
+      <th align="left" width="96">Feedback</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><a href="Supermicro-X10DRi/README_EN.md"><strong>X10DRi</strong> (<code>00728007</code> · dual-socket · BIOS 3.4a · programmer-only · v5.6)</a></td>
+      <td>ReBarDxe (tool)</td>
+      <td>⚠️ Untested</td>
+      <td><a href="Supermicro-X10DRi/README_EN.md">Details</a></td>
       <td><a href="https://github.com/snow930/SnowMod-X99BIOS/discussions">Check-in</a></td>
     </tr>
   </tbody>
@@ -1724,7 +1762,7 @@ All SnowMod firmware standardizes the top-level `IntelRCSetup` tab as **`Intel �
 >   - **External `ReBarDxe` exceptions**: Only **`KOENAO X99-EV3 V1.23`** and **`HSGM X99-PF7` (non-NATIVE build)** use `ReBarDxe + ReBarState.exe` (re-run the tool in OS after clearing CMOS; `PF7ZH_NATIVE` uses single-switch native ReBAR).
 > - **C-States & S3 Resume Defaults**: v5.5 sweet-spot builds unify `Package C State limit = C0/C1` with C3/C6 reports disabled for E5 v3 undervolt stability and low latency; **E5 v4 (Broadwell-EP) users should set `CPU C6 Report` to `Enabled`** (while keeping `Package C State limit = C0/C1`) so single/dual-core turbo is not capped at the all-core clock. S3-capable boards default `ACPI 睡眠状态` (`高级 → ACPI 电源设置` / `[ACPI Settings]` → `[ACPI Sleep State]`) to `S3 (挂起到内存)`, with `A134S3Pei` restoring turbo, undervolt, and power limits on wake.
 > - **Dual-Socket Sync Scope**: Dual-socket boards (HUANANZHI F8D series / T8D V2.4, JGINYUE 8D3, ANGXUN DD31 / DD41, JINGSHA 8D3 / X99 V1.0) share the same BIOS menu — **configure once in BIOS** and `*MpAll` syncs **all-core turbo, Dynamic Uncore, IA/CLR/SA undervolts, and PL1/PL2/Tau** to both sockets. **Disabling SVID is not recommended on dual-socket boards** (`*MpAll` does not mirror SVID PowerCut, and `A134S3Pei` executes on Socket 0 only).
-> - **Boards Retaining Stock `PpmInitialize`**: HUANANZHI `X99-QD4`, KOENAO `X99D4M4`, and ANGXUN `X99M-DM3 V3.2` retain stock `PpmInitialize` to avoid `1.2 GHz` clock-lock bugs on those bases; verify effective power behavior in HWiNFO inside Windows.
+> - **Boards Retaining Stock `PpmInitialize`**: HUANANZHI `X99-QD3` / `X99-QD4`, KOENAO `X99D4M4`, and ANGXUN `X99M-DM3 V3.2` retain stock `PpmInitialize` to avoid `1.2 GHz` clock-lock bugs on those bases; verify effective power behavior in HWiNFO inside Windows.
 
 <a id="step-2-unlocked-oc"></a>
 

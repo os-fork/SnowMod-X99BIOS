@@ -7,7 +7,7 @@
   "expectedMemory": "DDR4",
   "expectedProductRegex": "X99|G796K",
   "sharedFidSiblings": [],
-  "pcbCheckNote": "请核对主板 PCB 丝印与底包为 巨械师 MACHINIST X99-V9S (G796K-V1.0，DDR4，$FID=G796K010，2025-09-05，非 C612 8 系桥 PCHSTRP0=0x0020D483，16MB SPI)；严禁与 X99-K9 / K9-D3 或其他品牌 X99 混刷！",
+  "pcbCheckNote": "请核对主板 PCB 丝印与底包为 巨械师 MACHINIST X99-V9S (G796K-V1.0，DDR4，$FID=G796K010，2025-09-05，非 C612 8 系桥 PCHSTRP0=0x0020D483，16MB SPI)；严禁与新批次 X99-V9S (MV872000，2026-07-08，NCT6796D) 或 X99-K9 / K9-D3 及其他品牌 X99 混刷！",
   "flash": {
     "programmerOnly": false,
     "biosOnly": true,
@@ -53,7 +53,7 @@
     }
   ],
   "dangerProductRegex": "X99-K9|F-X9D|X99-TF|X99-F8|X99-T8",
-  "dangerVersionRegex": "X9XK9008|X9XK9007|G3X99916|HN368",
+  "dangerVersionRegex": "MV872000|X9XK9008|X9XK9007|G3X99916|HN368",
   "dangerBiosDate": "",
   "tools": [
     {

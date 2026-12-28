@@ -14,6 +14,22 @@
 
 ## 2026-12-28
 
+### ➕ 新增华南 `X99-QD3`、超微 `X10DRi`（Discussion #80）、巨械师 `X99-V9S`（`MV872000`）适配（全仓扩至 108 款 / 16 品牌，新板基于 `v5.6` 驱动栈）
+
+> **驱动版本说明**：当前仓库 `HEAD` 的 `common/src/`（`A134C001` / `A134S3Pei` / `X99MpAll` / `SnowModGopLogoDxe`）已处于 `v5.6`（RC3，含 `SnowPerf.h` / `SmPerfSnap` 及 `SnowModGopLogoDxe` 同句柄 EDID 修复，默认 Mode 0 与满血动态鸡血一致），三款新板直接基于当前 `HEAD` 编译并如实标记 **`-v5.6`**（`12/28/2026`），默认甜点参数仍与 `v5.5` 基线一致（`Core -30 mV` / `CLR -20 mV` / `SA 0 mV`、`PL1 Ovrd=1` / `Auto 1.2x/1.4x TDP` / `Tau=56s`、`Pkg C-State=C0/C1`、`CSM=0`、`Above 4G=1`、`OpROM=UEFI`）。三款当前均为 **`⚠️ 未实机测试`**。
+
+* **[华南金牌 X99-QD3 V1.0](Huananzhi-X99-QD3/README.md)**（`$FID = H81X9903`，DDR3，桌面 8 系南桥 / `ME 9.1.30.1008`，`PCHSTRP0 = 0x0020D7A2`，`2023-06-16`）：
+  * 产出 `QD3ZH.ROM` / `QD3ZH_8M.bin`（甜点版）与 `QD3ZH_DEF.ROM` / `QD3ZH_DEF_8M.bin`（原版默认版）。
+  * 移除 `0x306F2:0x3D`（保留 `0x306F1`/`0x406F0`/`0x406F1:0xB000038`、`MPDT` 与 `FIT @ 0xFFD90000`）；注入 `A134C001 v5.6`（`Qd3A134Dig`）与 `A134S3Pei v5.6`；**保留原厂未改动 `PpmInitialize`（`15,040 B`）防 `12x` 锁频**；移植 `QD4-V1.0` 原生 ReBAR `PciBus`；解锁 `Platform` 隐藏菜单（含 `0x03A3` 电流墙）；四重默认同步（含 `UINT16` `ACPI Sleep State=2`）；双语 `SimSun 16px`（`908` 字形 / `0` 缺字）；`SnowModBrandDxe` + `SnowModGopLogoDxe`。
+  * **防混刷警示**：与华南 `X99-QD4 V1.0/V3.0`（DDR4）共享 `$FID = H81X9903`，**严禁跨内存类型混刷**（已双向更新 `shared_fid_siblings`、`danger_product_regex` 与 README）。
+* **[超微 Supermicro X10DRi](Supermicro-X10DRi/README.md)**（[Discussion #80](https://github.com/snow930/SnowMod-X99BIOS/discussions/80)，`$FID = 00728007`，双路 DDR4，真 C612 / `SPS 3.1.3.72`，官方 `3.4a` `X10DRI1.816`）：
+  * **仅限编程器整片 16 MB 刷写**（不提供 `_8M.bin` 与 Windows `fptw64` 脚本）：产出 `X10DRIZH.ROM`（甜点版）与 `X10DRIZH_DEF.ROM`（原版默认版），配套 `ReBarState.exe`。未采用 Discussion #80 附带的第三方修改 dump（含联想/英业达标贴与旧版注入驱动），改用官方干净 `3.4a` 底包重构。
+  * 移除 `0x306F2:0x46`（保留 `0x406F1:0xB00003E` 等 4 份微码、`MPDT` 与 `FIT @ 0xFFDD0000`）；注入 `A134C001 v5.6`（`SmX10A134Dig`）+ **`SmX10MpAll v5.6`** 双路伴随驱动 + 3 点特征签名补丁 `PpmInitialize`（`0x1FAC`/`0x300F`/`0x32DE`，`audit_convergence` 分类 `other`）+ `A134S3Pei v5.6`；保留原厂 `PciBus` 并注入 `ReBarDxe`；清零 `AMITSE` `0x1CE0..0x1CFF` 解除 `gPagesToRemove` 隐藏以显示顶栏 **`IntelRCSetup`** 标签页，解锁 `Setup`/`Platform` 隐藏高级菜单（含 `ACPI`/`SMART`/`PCI 子系统`/`OC Feature`/`Mem`/`XE`/`PP0 0x03A3`）；保留原厂 `7BB28B99` 开机 Logo 以保障 BMC/iKVM 兼容；`SimSun 16px`（`934` 字形 / `0` 缺字）；`AMITSE` 版权栏通过 `.rsrc` 词条汉化更新，三层默认同步（注意 `OC Lock @ 0x13DC` 极性为 `1=Disable`）。
+* **[巨械师 X99-V9S（`MV872000`）](Juxieshi-X99-V9S-MV872000/README.md)**（`$FID = MV872000`，DDR4，`2026-07-08`，桌面 8 系南桥 / `ME 9.1.40.1000`，`PCHSTRP0 = 0x0020D483`，`NCT6796D`）：
+  * 产出 `V9SMVZH.ROM` / `V9SMVZH_8M.bin`（甜点版）与 `V9SMVZH_DEF.ROM` / `V9SMVZH_DEF_8M.bin`（原版默认版）。
+  * 移除 `0x306F2:0x43`（保留 `0x406F1:0xB000036` 等 4 份微码、`MPDT` 与 `FIT @ 0xFFD90000`）；注入 `A134C001 v5.6`（`V9sMvA134Dig`）+ 3 点特征签名补丁 `PpmInitialize`（`sigB`）+ `A134S3Pei v5.6`；保留原厂原生 ReBAR 双开关 `PciBus`；解锁 `Platform` 隐藏菜单（含 `0x03A3` 电流墙）；四重默认同步（含 `UINT16` `ACPI Sleep State=2`）；双语 `SimSun 16px`（`910` 字形 / `0` 缺字）；`SnowModBrandDxe` + `SnowModGopLogoDxe`。
+  * **防混刷警示**：与仓库既有 [`Juxieshi-X99-V9S`](Juxieshi-X99-V9S/README.md)（`$FID = G796K010`，`2025-09-05`）为不同批次与 SIO，**严禁互刷**（已双向更新 `danger_version_regex` 与 README）。
+
 ### ✅ 社区实测同步：华南 `X99-F8 V5.0`（Issue #78）& 全仓 `X_DOS.bat` 防呆修复
 
 * **[华南金牌 X99-F8 V5.0](Huananzhi-X99-F8-V5.0/README.md)**（`$FID=G3X99916`）：晋级 `✅ 社区已实测`——`@kimouser64` 在 [Issue #78](https://github.com/snow930/SnowMod-X99BIOS/issues/78) 反馈拆芯片使用编程器烧录 16M 镜像后已正常开机进系统。

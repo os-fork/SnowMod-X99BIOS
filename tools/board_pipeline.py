@@ -66,6 +66,7 @@ SHARED_FID_GROUPS: dict[str, list[str]] = {
         "Jingyue-X99M-PLUS-D4-V5.X",
     ],
     "H81X9903": [
+        "Huananzhi-X99-QD3",
         "Huananzhi-X99-QD4-V1.0",
         "Huananzhi-X99-QD4-V3.0",
     ],
@@ -550,14 +551,32 @@ CURATED_BOARD_META: dict[str, dict] = {
         "danger_bios_date": "",
         "pcb_check_note": "请核对主板为 华南金牌 X99-T8D V2.4 双路（DDR3，$FID=X9T8D003，2022-07-12，C612 SPS 3.1.3.72）；严禁与单路 X99-T8 V2.0/V6.0 或 DDR4 版 X99-F8D 系列混刷！",
     },
+    "Huananzhi-X99-QD3": {
+        "expected_memory": "DDR3",
+        "expected_sockets": 1,
+        "expected_product_regex": r"X99-QD3|H81X9903",
+        "danger_product_regex": r"X99-QD4|X99-TF|X99-T8|X99-F8|X99-BD|X99-AD",
+        "danger_version_regex": r"GHX99|G3X99|HN368|X9BD|X9AD",
+        "danger_bios_date": "",
+        "pcb_check_note": "请核对 PCB 丝印为华南金牌 X99-QD3 V1.0（DDR3，非 C612 8 系桥 ME 9.1.30.1008，$FID=H81X9903，2023-06-16，16MB SPI，保留原厂 PpmInitialize 防 12x 锁频，移植原生 ReBAR PciBus）；与华南 X99-QD4 V1.0/V3.0 (DDR4) 共享 $FID=H81X9903，严禁跨内存类型混刷（混刷必不开机）！",
+    },
+    "Juxieshi-X99-V9S-MV872000": {
+        "expected_memory": "DDR4",
+        "expected_sockets": 1,
+        "expected_product_regex": r"X99-V9S|MV872000",
+        "danger_product_regex": r"X99-K9|F-X9D|X99-TF|X99-F8|X99-T8",
+        "danger_version_regex": r"G796K010|X9XK9008|X9XK9007|G3X99916|HN368",
+        "danger_bios_date": "",
+        "pcb_check_note": "请核对主板底包为巨械师 MACHINIST X99-V9S 新批次（DDR4，$FID=MV872000，2026-07-08，NCT6796D，非 C612 8 系桥 ME 9.1.40.1000，PCHSTRP0=0x0020D483，16MB SPI，原厂原生 ReBAR 双开关）；严禁与旧批次 X99-V9S (G796K010，2025-09-05) 或 X99-K9 / K9-D3 混刷！",
+    },
     "Juxieshi-X99-V9S": {
         "expected_memory": "DDR4",
         "expected_sockets": 1,
         "expected_product_regex": r"X99|G796K",
         "danger_product_regex": r"X99-K9|F-X9D|X99-TF|X99-F8|X99-T8",
-        "danger_version_regex": r"X9XK9008|X9XK9007|G3X99916|HN368",
+        "danger_version_regex": r"MV872000|X9XK9008|X9XK9007|G3X99916|HN368",
         "danger_bios_date": "",
-        "pcb_check_note": "请核对主板 PCB 丝印与底包为 巨械师 MACHINIST X99-V9S (G796K-V1.0，DDR4，$FID=G796K010，2025-09-05，非 C612 8 系桥 PCHSTRP0=0x0020D483，16MB SPI)；严禁与 X99-K9 / K9-D3 或其他品牌 X99 混刷！",
+        "pcb_check_note": "请核对主板 PCB 丝印与底包为 巨械师 MACHINIST X99-V9S (G796K-V1.0，DDR4，$FID=G796K010，2025-09-05，非 C612 8 系桥 PCHSTRP0=0x0020D483，16MB SPI)；严禁与新批次 X99-V9S (MV872000，2026-07-08，NCT6796D) 或 X99-K9 / K9-D3 及其他品牌 X99 混刷！",
     },
     "Jingyue-X99-8D4-2.5G-V1.41": {
         "expected_memory": "DDR4",
@@ -653,6 +672,7 @@ DUAL_SOCKET_BOARDS = {
     "Jingsha-X99-8D3",
     "Jingyue-X99-8D3-2.5G",
     "Jingyue-X99-8D4-2.5G-V1.41",
+    "Supermicro-X10DRi",
 }
 
 # Boards where base product regex shouldn't warn on generic OEM/rebadged SMBIOS

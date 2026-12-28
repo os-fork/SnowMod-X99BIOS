@@ -31,7 +31,7 @@ Deeply customized based on the stock HUANANZHI **X99-QD4 V1.0** 16MB firmware [`
 ## ⚠️ Must-Read Before Flashing (3 Red Lines)
 
 > [!CAUTION]
-> 1. **Verify Motherboard Model & Testing Notes**: Strictly for **HUANANZHI X99-QD4 V1.0** (16MB SPI Flash) — NEVER cross-flash across models. Verified on real hardware by a community member (`E5-2660 v3` turbo unlock + native ReBAR both working normally); still keep a backup on your first flash.
+> 1. **Verify Motherboard Model & Testing Notes**: Strictly for **HUANANZHI X99-QD4 V1.0** (16MB SPI Flash, DDR4) — NEVER cross-flash across models; **in particular, [`X99-QD3`](../Huananzhi-X99-QD3/README_EN.md) (DDR3) shares `$FID = H81X9903` — NEVER cross-flash between DDR3 and DDR4 boards (will not POST)!** Verified on real hardware by a community member (`E5-2660 v3` turbo unlock + native ReBAR both working normally); still keep a backup on your first flash.
 > 2. **Pick the Right Variant Before Flashing (Interactive Choice in Script)**:
 >    * Choose **`[1]` Sweet-Spot Default** (`QD4ZH_8M.bin`): If your GPU supports pure UEFI/GOP and your OS drive uses GPT partitioning, choose this for **native ReBAR enabled out of the box**.
 >    * Choose **`[2]` Stock-Defaults Variant** (`QD4ZH_DEF_8M.bin`): **For older GPUs, mining cards, non-GOP GPUs, or if you are unsure whether your GPU/OS supports pure UEFI**, strongly choose this! It keeps 100% of all modded features, only leaving stock CSM enabled by default so **it is guaranteed to POST and display without a black screen**; you can adjust settings in BIOS afterward.

@@ -1,0 +1,40 @@
+{
+  "id": "Supermicro-X10DRi",
+  "name": "Supermicro-X10DRi",
+  "fid": "00728007",
+  "status": "untested",
+  "sockets": 2,
+  "expectedMemory": "DDR4",
+  "expectedProductRegex": "X10DRi|X10DRI",
+  "sharedFidSiblings": [],
+  "pcbCheckNote": "仅限超微 Supermicro X10DRi（双路 DDR4，真 C612 / SPS 3.1.3.72，官方 BIOS 3.4a X10DRI1.816，16MB SPI，BIOS 锁写保护）；严禁用于 X10DRi-T / X10DRi-LN4F / X10DAi 等其他型号！严禁使用 Windows FPT 刷写，请仅用 SPI 编程器整片 16MB 刷写（或官方带授权的 BMC/IPMI）！",
+  "flash": {
+    "programmerOnly": true,
+    "biosOnly": false,
+    "full": false,
+    "windowsFull": false
+  },
+  "variants": [
+    {
+      "name": "X10DRIZH.ROM",
+      "size": 16777216,
+      "role": "full_rom",
+      "sha256": "3ecd6faa61f336d385e195ea0dbd940591c1f80b67dd28bf01be76586f972c49",
+      "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/Supermicro-X10DRi/X10DRIZH.ROM",
+      "biosOffset": 8388608,
+      "biosSize": 8388608
+    },
+    {
+      "name": "X10DRIZH_DEF.ROM",
+      "size": 16777216,
+      "role": "full_rom_default",
+      "sha256": "53ae927ebc469510a7c3d373af933cd0cac8867dbb42b84378a06171215db762",
+      "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/Supermicro-X10DRi/X10DRIZH_DEF.ROM",
+      "biosOffset": 8388608,
+      "biosSize": 8388608
+    }
+  ],
+  "dangerProductRegex": "X10DRi-T|X10DRi-LN4|X10DAI|X10DAX|X10SRL|X10SRi|X10DAL|X10DRL",
+  "dangerVersionRegex": "",
+  "dangerBiosDate": ""
+}
