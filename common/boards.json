@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "board_count": 104,
+  "board_count": 105,
   "shared_fid_groups": {
     "G3X99916": [
       "Huananzhi-X99-F8-V5.0",
@@ -13751,6 +13751,146 @@
           "X99",
           "Default string",
           "Default string",
+          "Default string",
+          "Default string",
+          "Default string",
+          "Default string"
+        ]
+      }
+    },
+    {
+      "board": "Koenao-ZX-X99D3M-V1.21",
+      "status": "untested",
+      "fid": "99D3M006",
+      "bak_file": "bak/ZX-X99D3M_V1.21.rom",
+      "bak_size": 8388608,
+      "images": {
+        "primary_8m": "D3M121ZH_8M.bin",
+        "def_8m": "D3M121ZH_DEF_8M.bin",
+        "all_8m": [
+          "D3M121ZH_8M.bin",
+          "D3M121ZH_DEF_8M.bin"
+        ],
+        "all_rom": []
+      },
+      "flash_script_prefix": "D3M121ZH",
+      "sockets": 1,
+      "a134": {
+        "primary_gen": "v5-C",
+        "diag_tag": "D3m121A134Dg",
+        "has_opt_v5": false,
+        "intel_setup_size": "0x17CA",
+        "intel_setup_offsets": {
+          "INTEL_SETUP_SIZE": "0x17CA",
+          "OFF_OC_FEATURE": "0x161E",
+          "OFF_CORE_MAX_RATIO": "0x1640",
+          "OFF_CORE_VOLT_MV": "0x1644",
+          "OFF_CORE_VOLT_NEG": "0x1646",
+          "OFF_PL1_EN": "0x13B7",
+          "OFF_PL1_VAL": "0x13B5",
+          "OFF_PL1_TIME_WIN": "0x13B8",
+          "OFF_PL2_EN": "0x13BB",
+          "OFF_PL2_VAL": "0x13BC",
+          "OFF_CLR_MAX_RATIO": "0x167B",
+          "OFF_CLR_VOLT_MV": "0x167F",
+          "OFF_CLR_VOLT_NEG": "0x1681",
+          "OFF_CLR_MIN_RATIO": "0x17A6",
+          "OFF_SA_VOLT_MV": "0x1684",
+          "OFF_SA_VOLT_NEG": "0x1686",
+          "OFF_SVID_SUPPORT": "0x168D",
+          "OFF_SVID_VOLT_MV": "0x168E"
+        }
+      },
+      "mp_all": {
+        "enabled": false
+      },
+      "ppm": {
+        "strategy": "patched_3site",
+        "sig": "sigB"
+      },
+      "setup": {
+        "setup_size": "0x55",
+        "sweetspot_deltas": [
+          {
+            "offset": "0x1D",
+            "stock": 0,
+            "sweetspot": 1
+          },
+          {
+            "offset": "0x1E",
+            "stock": 0,
+            "sweetspot": 1
+          },
+          {
+            "offset": "0x48",
+            "stock": 1,
+            "sweetspot": 0
+          },
+          {
+            "offset": "0x4D",
+            "stock": 0,
+            "sweetspot": 1
+          },
+          {
+            "offset": "0x4E",
+            "stock": 2,
+            "sweetspot": 1
+          },
+          {
+            "offset": "0x4F",
+            "stock": 2,
+            "sweetspot": 1
+          }
+        ]
+      },
+      "rebar": {
+        "strategy": "native_stock_pcibus",
+        "has_rebar_dxe": false,
+        "pcibus_modified": false
+      },
+      "microcode": {
+        "strategy": "remove_0x306F2_keep_v4_mpdt",
+        "removed": [
+          "0x306F2:0x43"
+        ],
+        "kept": [
+          "0x406F0:0x14",
+          "0x406F1:0xB000036",
+          "0x306F0:0xFFFF0017",
+          "0x306F1:0x14"
+        ],
+        "has_mpdt": true
+      },
+      "brand": {
+        "brand_vendor": "SnowMod-X99BIOS (AMI)",
+        "brand_tag": "SnowMod-D3M121-v5.5",
+        "brand_bios_date": "12/28/2026",
+        "brand_sys_product": "ZX-X99D3M V1.21 (SnowMod-X99BIOS)",
+        "brand_bb_version": "V1.21 / SnowMod-v5.5",
+        "brand_oem_string": "SnowMod-X99BIOS | Build: SnowMod-D3M121-v5.5 | https://github.com/snow930/SnowMod-X99BIOS"
+      },
+      "flash_precheck": {
+        "fid": "99D3M006",
+        "shared_fid_siblings": [],
+        "expected_memory": "DDR3",
+        "expected_sockets": 1,
+        "expected_product_regex": "ZX-X99D3M|D3M|99D3M006|X99",
+        "danger_product_regex": "X99-TF|X99-F8|X99-T8|X99-AD3|X99-QD4|X99D4M4|X99-EV3",
+        "danger_version_regex": "99D3M005|9D3MR202|JX9D3205|X99D3201|KLX99109|KLX99117",
+        "danger_bios_date": "",
+        "pcb_check_note": "本固件为 8MB 纯 BIOS 区底包（Discussion #79 实机备份，$FID=99D3M006，2024-03-05，科脑 ZX-X99D3M V1.21，DDR3，NCT5532D），仅支持 -bios 刷写 8MB BIOS 区；严禁与 ZX-D3M V1.2 (99D3M005) 或鹰捷 ZX-X99D3M V2.1 (9D3MR202) 混刷！",
+        "static_smbios_sample": [
+          "American Megatrends Inc.",
+          "5.11",
+          "03/05/2024",
+          "INTEL",
+          "X99",
+          "Default string",
+          "Default string",
+          "Default string",
+          "Default string",
+          "INTEL",
+          "X99",
           "Default string",
           "Default string",
           "Default string",

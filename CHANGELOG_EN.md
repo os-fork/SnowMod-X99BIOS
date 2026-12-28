@@ -14,6 +14,11 @@ Because each motherboard's one-click flash kit (`*-flash-kit.zip`) is updated in
 
 ## 2026-12-28
 
+### ➕ Added KOENAO `ZX-X99D3M V1.21` (`$FID=99D3M006` · 8 MB BIOS-Only · Discussion #79, 105 Boards Total)
+
+* Added [`Koenao-ZX-X99D3M-V1.21/`](Koenao-ZX-X99D3M-V1.21/README_EN.md) (`D3M121ZH_8M.bin` / `D3M121ZH_DEF_8M.bin`), built from the 8 MB pure BIOS Region dump submitted by `@TigerShota` in [Discussion #79](https://github.com/snow930/SnowMod-X99BIOS/discussions/79) (`2024-03-05`, `NCT5532D`, `ALC892`). Ships 8 MB images and `-bios` scripts only; never cross-flash with `ZX-D3M V1.2 (99D3M005)` or `Yingjie ZX-X99D3M V2.1 (9D3MR202)`.
+* Full **SnowMod v5.5** stack: `0x306F2:0x43` removal with E5 v4 `0x406F1:0x0B000036` / `MPDT` / `FIT` preservation, `A134C001` v5.5, `A134S3Pei` v5.5, 3-site `PpmInitialize` patch, untouched native ReBAR `PciBus`, unlocked `0x03F0`/`0x007D`/`0x007E`/`0x0381`/`0x03A3` + `Form 0x0081` & `$SPF` sync, `800×600` Mode 0, clean `FV[0]` StdDefaults, 4-store sync, `SimSun 16px` (894 glyphs, 0 missing), `SnowModBrandDxe`, and `SnowModGopLogoDxe`.
+
 ### 🔓 Unlocked BIOS PP0 Current Limit Menu (`Form 0x03A3` / `MSR 0x601`) Across All 104 Boards
 
 * **Scope**: All **104 motherboards / 212 variants / 412 image files** (**3 boards / 6 variants** already unlocked: `Huananzhi-X99-AD4-V2.3`, `Jingyue-X99M-GAMING-D4-ARGB`, `Koenao-X99-EV3-V1.23`; **101 boards / 206 variants** newly unlocked, including Sweet-Spot, `_DEF`, dual-socket, non-`$SPF`, and 14 MB programmer-only `ASRock-X99-Extreme3` / `Gigabyte-GA-X99-UD4-V1.0`).

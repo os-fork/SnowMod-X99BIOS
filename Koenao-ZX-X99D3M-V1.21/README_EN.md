@@ -1,0 +1,37 @@
+# KOENAO ZX-X99D3M V1.21 (`99D3M006` 8MB BIOS-Only SnowMod v5.5)
+
+> `兼容性体检.bat` is read-only and never runs FPT. Press C after review to copy the report. Share only the compatibility JSON—never raw logs or backups.
+
+> **Windows Flash Kit v6.5**: Run `一键刷写BIOS.bat`. Menu numbers follow `board.json` and the actual files present. `B` = backup only, `R` = restore backup, `I` = info. Keep `backups/` and `logs/`.
+
+### Variant Selection Guide (MBR Systems MUST Use `_DEF`)
+
+| Variant | Image File | Default Preset | Recommended For |
+| :--- | :--- | :--- | :--- |
+| **Stock Defaults (`_DEF`)** | `D3M121ZH_DEF_8M.bin` | All mods kept; CSM On, Above 4G/ReBAR Off, `0 mV` | **MBR system drives (Legacy boot)**, legacy GPUs (`R9 390`, `HD 6850`, non-GOP cards), or uncertain compatibility |
+| **Sweet-Spot Defaults** | `D3M121ZH_8M.bin` | CSM Off, Above 4G/ReBAR On, v5.5 sweet-spot preset | Confirmed **GPT (UEFI boot)** systems with UEFI/GOP GPUs supporting Above 4G/ReBAR |
+
+> **Board**: KOENAO `ZX-X99D3M V1.21` (`$FID = 99D3M006`, BIOS date `2024-03-05`, DDR3, Nuvoton `NCT5532D`, Realtek `ALC892`, **8 MB pure BIOS region**)
+> **Verification**: ⚠️ Untested on real hardware (static audits, checksums, font coverage, 4-store defaults, `UEFIExtract`, and `audit-ffs` all passed)
+> **Source**: [Discussion #79](https://github.com/snow930/SnowMod-X99BIOS/discussions/79) (`@TigerShota`) | [中文说明](README.md)
+
+> [!IMPORTANT]
+> **8 MB Pure BIOS Region Only**: The stock dump contains only the 8 MB BIOS region (no IFD/ME prefix). This kit ships **ONLY 8 MB images (`D3M121ZH_8M.bin` / `D3M121ZH_DEF_8M.bin`) and `-bios` scripts**. Never cross-flash with `ZX-D3M V1.2 (99D3M005)`, `Yingjie ZX-X99D3M V2.1 (9D3MR202)`, or other `ZX-X99D3` revisions (`JX9D3205` / `X99D3201` / `KLX99109` / `KLX99117`).
+
+## Key Features
+- Removes `0x000306F2 rev 0x43` microcode while keeping E5 v4 `0x0406F1:0x0B000036`, `MPDT`, and `FIT`; injects `A134C001` v5.5 (`D3m121A134Dg`), `A134S3Pei` v5.5, and 3-site `PpmInitialize` anti-overwrite (`sigB`).
+- Keeps stock native `PciBus` Resizable BAR (`3C1DE39F`, 69,216 B, untouched).
+- Unlocks `OverClocking Feature` (`0x03F0`), `Page Policy` (`0x007D`), `Memory Training` (`0x007E`), `XE Ratio Limit` (`0x0381`), `PP0_CURT_CFG_CTRL_MSR` (`0x03A3` / `MSR 0x601`), and adds `Form 0x0081` (`Memory Timings & Voltage Override`) under `Form 0x0004` with full `$SPF` synchronization.
+- Aligns `GraphicsConsole` / `CsmVideo` Mode 0 to `800×600`; rebuilds clean `FV[0]` StdDefaults; syncs 4 default stores (`Core -30 mV` / `CLR -20 mV` / `SA 0 mV`, `PL1 Ovrd=Enabled/Auto (1.2x/1.4x TDP)`, `Tau=56s`, `C0/C1`, `CSM=Disabled`, `Above 4G/ReBAR=Enabled`, `OpROM=UEFI`) in the sweet-spot image, while `*_DEF` restores clean stock defaults.
+- Bilingual localization with `SimSun 16px` SimpleFont (894 glyphs, 0 missing), `SnowModBrandDxe` (`SnowMod-D3M121-v5.5`), and `SnowModGopLogoDxe`.
+
+> [!CAUTION]
+> **Anti-Garbled Warning**: Never enable `Above 4G Decoding` while `CSM = Enabled` and `Video OpROM = Legacy`. First set `Video OpROM = UEFI`, save & reboot, disable `CSM`, then enable `Above 4G` / `ReBAR`. Clear CMOS if the BIOS menu becomes garbled.
+
+## Image Checksums
+
+| File | Description | Size (Bytes) | MD5 | SHA-256 |
+| :--- | :--- | ---: | :--- | :--- |
+| `D3M121ZH_8M.bin` | Sweet-spot 8MB BIOS region (`-bios`) | `8,388,608` | `B7102D81BE50899063F3FE858DCA95F0` | `446C87408E3107B23DD4AA01F75D135821A455D16330F200F2331EAD314427DF` |
+| `D3M121ZH_DEF_8M.bin` | Stock-default companion 8MB (`-bios`) | `8,388,608` | `62CB99447BEB6993A9BC2DEA84A51E4C` | `F8356A234087F3B46BD88AAAF4FAB09EC8B5CA3A9ED43DB42AD29892B823BD27` |
+| `bak/ZX-X99D3M_V1.21.rom` | Stock 8MB BIOS backup | `8,388,608` | `49938E149BEA409BEC7BC66718FC17F3` | `6FD101B367CF487F2FD5E3D7D09D4C0881BA6F6CA256F2EF0139DF70BB969EB2` |

@@ -118,6 +118,15 @@ CURATED_BOARD_META: dict[str, dict] = {
         "danger_bios_date": "",
         "pcb_check_note": "科脑 X99-Turbo V1.31（Discussion #74 实机备份底包，$FID=X99H8816，2023-02-24，8系拆机桥 ME 9.1.30.1008，PCHSTRP0=0x0020D7A2，IT8772E，16MB SPI）；与精粤 X99M-H D3 / TITANIUM D3/D4 V1.21 / TG-X99G581 共享 FID=X99H8816，请务必核对板面丝印为 X99-Turbo V1.31，严禁盲目混刷！",
     },
+    "Koenao-ZX-X99D3M-V1.21": {
+        "expected_memory": "DDR3",
+        "expected_sockets": 1,
+        "expected_product_regex": r"ZX-X99D3M|D3M|99D3M006|X99",
+        "danger_product_regex": r"X99-TF|X99-F8|X99-T8|X99-AD3|X99-QD4|X99D4M4|X99-EV3",
+        "danger_version_regex": r"99D3M005|9D3MR202|JX9D3205|X99D3201|KLX99109|KLX99117",
+        "danger_bios_date": "",
+        "pcb_check_note": "本固件为 8MB 纯 BIOS 区底包（Discussion #79 实机备份，$FID=99D3M006，2024-03-05，科脑 ZX-X99D3M V1.21，DDR3，NCT5532D），仅支持 -bios 刷写 8MB BIOS 区；严禁与 ZX-D3M V1.2 (99D3M005) 或鹰捷 ZX-X99D3M V2.1 (9D3MR202) 混刷！",
+    },
     "Angxun-X99-QD3-V2.0": {
         "expected_memory": "DDR3",
         "expected_sockets": 1,
@@ -905,7 +914,7 @@ def compile_from_common(board_entry: dict, out_dir: pathlib.Path) -> list[pathli
     def _compile_link(src_c: pathlib.Path, out_name: str, defs: list[str]) -> pathlib.Path:
         obj = out_dir / f"{out_name}.obj"
         efi = out_dir / f"{out_name}.efi"
-        cmd_cl = [cl, "/nologo", "/c", "/O1", "/Gs999999", "/kernel", "/Zl", "/GS-", "/D_AMD64_"] + defs + [
+        cmd_cl = [cl, "/nologo", "/c", "/utf-8", "/O1", "/Gs999999", "/kernel", "/Zl", "/GS-", "/D_AMD64_"] + defs + [
             f"/Fo{obj}", str(src_c)
         ]
         p1 = subprocess.run(cmd_cl, cwd=out_dir, capture_output=True, text=True)

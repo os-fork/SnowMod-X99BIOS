@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-27T16:03:30.053409+00:00",
+  "generatedAt": "2026-12-28T04:01:33.492002+00:00",
   "source": "snow930/SnowMod-X99BIOS common/boards.json + local build artifacts",
-  "boardCount": 104,
+  "boardCount": 105,
   "boards": [
     {
       "id": "ASRock-X99-Extreme3",
@@ -5805,6 +5805,42 @@
       ],
       "dangerProductRegex": "",
       "dangerVersionRegex": "",
+      "dangerBiosDate": ""
+    },
+    {
+      "id": "Koenao-ZX-X99D3M-V1.21",
+      "name": "Koenao-ZX-X99D3M-V1.21",
+      "fid": "99D3M006",
+      "status": "untested",
+      "sockets": 1,
+      "expectedMemory": "DDR3",
+      "expectedProductRegex": "ZX-X99D3M|D3M|99D3M006|X99",
+      "sharedFidSiblings": [],
+      "pcbCheckNote": "本固件为 8MB 纯 BIOS 区底包（Discussion #79 实机备份，$FID=99D3M006，2024-03-05，科脑 ZX-X99D3M V1.21，DDR3，NCT5532D），仅支持 -bios 刷写 8MB BIOS 区；严禁与 ZX-D3M V1.2 (99D3M005) 或鹰捷 ZX-X99D3M V2.1 (9D3MR202) 混刷！",
+      "flash": {
+        "programmerOnly": false,
+        "biosOnly": true,
+        "full": false,
+        "windowsFull": false
+      },
+      "variants": [
+        {
+          "name": "D3M121ZH_8M.bin",
+          "size": 8388608,
+          "role": "bios_8m_primary",
+          "sha256": "446c87408e3107b23dd4aa01f75d135821a455d16330f200f2331ead314427df",
+          "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/Koenao-ZX-X99D3M-V1.21/D3M121ZH_8M.bin"
+        },
+        {
+          "name": "D3M121ZH_DEF_8M.bin",
+          "size": 8388608,
+          "role": "bios_8m_default",
+          "sha256": "f8356a234087f3b46bd88aaaf4fab09ec8b5ca3a9ed43db42ad29892b823bd27",
+          "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/Koenao-ZX-X99D3M-V1.21/D3M121ZH_DEF_8M.bin"
+        }
+      ],
+      "dangerProductRegex": "X99-TF|X99-F8|X99-T8|X99-AD3|X99-QD4|X99D4M4|X99-EV3",
+      "dangerVersionRegex": "99D3M005|9D3MR202|JX9D3205|X99D3201|KLX99109|KLX99117",
       "dangerBiosDate": ""
     },
     {

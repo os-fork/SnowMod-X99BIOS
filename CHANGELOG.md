@@ -14,6 +14,11 @@
 
 ## 2026-12-28
 
+### ➕ 新增科脑 `ZX-X99D3M V1.21`（`$FID=99D3M006` · 8 MB 纯 BIOS 底包 · Discussion #79，全仓扩至 105 款）
+
+* 新增 [`Koenao-ZX-X99D3M-V1.21/`](Koenao-ZX-X99D3M-V1.21/README.md)（`D3M121ZH_8M.bin` / `D3M121ZH_DEF_8M.bin`），基于 `@TigerShota` 在 [Discussion #79](https://github.com/snow930/SnowMod-X99BIOS/discussions/79) 提供的 8 MB 纯 BIOS Region 底包（`2024-03-05`，`NCT5532D`，`ALC892`），严格仅提供 8 MB 镜像与 `-bios` 脚本，严禁与 `ZX-D3M V1.2 (99D3M005)` 或鹰捷 `ZX-X99D3M V2.1 (9D3MR202)` 混刷。
+* 完整集成 **SnowMod v5.5**（移除 `0x306F2:0x43`、保留 E5 v4 `0x406F1:0x0B000036`、`MPDT` 与 `FIT`、`A134C001` v5.5、`A134S3Pei` v5.5、`PpmInitialize` 三点防覆写、原厂原生 ReBAR `PciBus` 零改动、`0x03F0`/`0x007D`/`0x007E`/`0x0381`/`0x03A3` 解锁、`Form 0x0081` 入口及 `$SPF` 同步、`800×600` 显示模式对齐、纯净 `FV[0]` StdDefaults 与四重默认同步、`SimSun 16px` 894 字形 0 缺字、`SnowModBrandDxe` 与 `SnowModGopLogoDxe`）。
+
 ### 🔓 全仓 104 块主板统一解锁 BIOS 电流墙菜单（`Form 0x03A3` / `MSR 0x601`）
 
 * **解锁范围**：覆盖全仓 **104 块主板 / 212 个变体 / 412 个镜像文件**（原已解锁 **3 块 / 6 变体**：`Huananzhi-X99-AD4-V2.3`、`Jingyue-X99M-GAMING-D4-ARGB`、`Koenao-X99-EV3-V1.23`；本次新解锁 **101 块 / 206 变体**，含甜点版、`_DEF` 版、双路、无 `$SPF` 板及 `ASRock-X99-Extreme3` / `Gigabyte-GA-X99-UD4-V1.0` 两块 14 MB 编程器专用板）。

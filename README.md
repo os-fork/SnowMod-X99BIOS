@@ -35,7 +35,7 @@
 
 | 板块 | 说明 | 板块 | 说明 |
 | :--- | :--- | :--- | :--- |
-| [✨ 核心特性](#key-features) | 相对原厂的 5 大改进 | [📋 支持主板一览](#supported-boards) | **104 款主板固件下载** |
+| [✨ 核心特性](#key-features) | 相对原厂的 5 大改进 | [📋 支持主板一览](#supported-boards) | **105 款主板固件下载** |
 | [🚀 新手刷写指南](#quick-start) | 刷前必看 + 抄作业 + 排错 | [🏷️ 文件命名与版本说明](#naming-conventions) | `.ROM` / `_8M` / 甜点 / `_DEF` |
 | [📢 最近更新](#recent-updates) | 最新版本与社区实测 | [📖 详细刷写与调优](#step-1-flash) | 进阶参数与微码说明 |
 | [🖥️ ReBAR 与老卡兼容](#rebar-compat) | 纯 UEFI 与无 GOP 说明 | [⚡ 功耗墙与鸡血原理](#power-limit-deep-dive) | 熔丝墙对比 · [⚠️ 风险提示](#warnings) |
@@ -46,7 +46,7 @@
 
 ### ✨ Snow X99 核心特性
 
-| 改进方向 | 原厂 BIOS | Snow X99 定制版（全仓 104 款已统一升级至 v5.5） |
+| 改进方向 | 原厂 BIOS | Snow X99 定制版（全仓 105 款已统一升级至 v5.5） |
 | :--- | :--- | :--- |
 | 🌐 **中英对照菜单** | 纯英文菜单，新手难上手 | 规范中文菜单 + 右侧英文原名与实用批注，内置完整中文字库不缺字 |
 | ⚡ **鸡血 / 降压 / 超倍频** | 锁多核睿频，需外挂 EFI；不支持直接调压或超倍频 | 刷入即解锁 E5 v3 全核睿频，BIOS 内直接降压降温（睡眠唤醒不失效）；支持不锁倍频 U 拉倍频与正负调压/定压；双路同步生效；提供**甜点版**与 **`_DEF` 原厂默认版**（[收敛基线](docs/CONVERGENCE_MATRIX.md) · [深度原理](#power-limit-deep-dive)） |
@@ -130,6 +130,8 @@
 
 > 以下仅保留最近更新（2026-12-21 ~ 2026-12-28），完整历史见 [CHANGELOG.md](CHANGELOG.md)。
 
+* **2026-12-28（新增科脑 `ZX-X99D3M V1.21` 8MB 纯 BIOS 定制版，全仓扩至 105 款 / 15 品牌）**：基于 `@TigerShota` 在 [Discussion #79](https://github.com/snow930/SnowMod-X99BIOS/discussions/79) 提供的 8 MB 纯 BIOS Region 底包（`$FID = 99D3M006`，`2024-03-05`，DDR3，`NCT5532D`，`ALC892`）新增 [科脑 ZX-X99D3M V1.21](Koenao-ZX-X99D3M-V1.21/README.md)（严格仅提供 `D3M121ZH_8M.bin` / `D3M121ZH_DEF_8M.bin` 与 `-bios` 脚本，严禁与 `99D3M005` / `9D3MR202` 混刷）；完整集成 **SnowMod v5.5**（移除 `0x306F2`、保留 E5 v4 `0x406F1`、`A134C001`/`A134S3Pei` v5.5、`PpmInitialize` 三点防覆写、原厂原生 ReBAR、`0x03F0`/`0x007D`/`0x007E`/`0x0381`/`0x03A3` 解锁、`Form 0x0081` 入口及 `$SPF` 同步、`800×600` 对齐、四重默认同步、`894` 字形 `SimSun 16px` / `0` 缺字、`SnowModBrandDxe` 与 `SnowModGopLogoDxe`）。
+
 * **2026-12-28（全仓 104 块主板统一解锁 BIOS 电流墙菜单 `Form 0x03A3`）**：原地解除 `Platform (ABBCE13D)` 中 `Form 0x03A0` → `Form 0x03A3`（`配置 PP0_CURT_CFG_CTRL_MSR` / `MSR 0x601`）的 `SuppressIf TRUE (0x46 02 → 0x47 02)` 隐藏门控（零偏移，`$SPF` 零改动；3 块原已解锁 + 101 块本次新解锁，覆盖全部 212 个变体 / 412 个镜像文件）；针对 `ASRock-X99-Extreme3` `FV @ 0x290000` 尾部裸 `_FIT_` 表新增原地空闲区替换 / 等长 `PAD (0xF0)` + 末尾追加及 `assert_fit_intact()` 强校验。菜单路径：`Intel 平台设置 → 高级电源管理配置 → CPU - 高级电源管理调优 → 配置 PP0_CURT_CFG_CTRL_MSR`（驱动侧钳位 `<= 2040` / `255 A` 防 POST `92`，拉高时请紧盯 VRM 供电散热且勿关 `FIVR 故障保护`）。已在 BIOS 内需要直调电流墙的玩家可按需重刷，其余稳定用户无需重刷。
 
 * **2026-12-27（新增技嘉 `GA-X99-UD4 (rev. 1.0)` 编程器专用定制版，全仓扩至 104 款 / 15 品牌）**：新增 [技嘉 GA-X99-UD4 (rev. 1.0)](Gigabyte-GA-X99-UD4-V1.0/README.md)（`$FID = 8A07AG07`，BIOS `F22`，14 MB 非标准 BIOS 布局 + DualBIOS，仅限 SPI 编程器整片 16 MB 刷写；保留原厂 UI/Logo、M.I.T. 超频菜单与干净 `PpmInitialize`，移除 `0x306F2` + `A134C001 v5.5` + `ReBarDxe` + `ReBarState.exe` + `SnowModBrandDxe v5.5`，解锁 `Page Policy`/`Memory Training`，甜点版三处默认同步）。
@@ -170,7 +172,7 @@
 
 | 类别 | 说明 |
 | :--- | :--- |
-| **双固件文件** | `*.ROM`（16MB 完整镜像，适合编程器整片写入）与 `*_8M.bin`（8MB 纯 BIOS 区，**日常 Windows 刷写首选**，不动原厂 ME/MAC；4 款纯 8MB 板仅提供 8MB 镜像） |
+| **双固件文件** | `*.ROM`（16MB 完整镜像，适合编程器整片写入）与 `*_8M.bin`（8MB 纯 BIOS 区，**日常 Windows 刷写首选**，不动原厂 ME/MAC；5 款纯 8MB 板仅提供 8MB 镜像） |
 | **甜点默认版** | 常规文件名（如 `TFZH_V30_8M.bin`），开箱默认开启鸡血、轻度降压（`-30/-20 mV`）、`56s` 功耗墙、关 CSM、原生 ReBAR 与 `C0/C1`，**仅限已确认 GPT 系统盘 + 支持 UEFI/GOP 且兼容 Above 4G/ReBAR 的显卡** |
 | **原版默认版（`_DEF`）** | 带 `_DEF` 后缀（如 `TFZH_V30_DEF_8M.bin`），**保留全部魔改功能**，仅恢复原厂默认设置（开 CSM、关 4G/ReBAR、`0 mV`）；**MBR 系统盘必选！** 老显卡（如 R9 390 等）/ 矿卡 / 无 GOP 亮机卡 / 不确定分区表或兼容性时必选 |
 | **刷写工具与套件** | 每款对应 `*-flash-kit.zip`，优先用内附 `一键刷写BIOS.bat` 或图形化 **[SnowMod 助手（Beta）](https://github.com/snow930/SnowMod-X99-Safe-Flasher/releases)**；另附微码开关 `微码开关工具.bat` 与体检工具 `运行态诊断.bat` |
@@ -181,7 +183,7 @@
 
 <a id="supported-boards"></a>
 
-### 📋 支持主板一览（共 15 品牌 / 104 款主板）
+### 📋 支持主板一览（共 15 品牌 / 105 款主板）
 
 #### 华南金牌 (Huananzhi)（25）
 
@@ -679,7 +681,7 @@
   </tbody>
 </table>
 
-#### 科脑 (KOENAO)（16）
+#### 科脑 (KOENAO)（17）
 
 <table>
   <thead>
@@ -803,6 +805,13 @@
       <td>⚠️ 未实机测试</td>
       <td><a href="https://github.com/snow930/SnowMod-X99BIOS/releases/download/Koenao-ZX-D3M-V1.2/Koenao-ZX-D3M-V1.2-flash-kit.zip">刷写套件</a></td>
       <td><a href="https://snow930.github.io/boards/koenao-zx-d3m-v1-2/#checkin">打卡反馈</a></td>
+    </tr>
+    <tr>
+      <td><a href="Koenao-ZX-X99D3M-V1.21/README.md"><strong>ZX-X99D3M V1.21</strong>（<code>99D3M006</code> · DDR3 · 仅8M）</a></td>
+      <td>原生（免工具）</td>
+      <td>⚠️ 未实机测试</td>
+      <td><a href="https://github.com/snow930/SnowMod-X99BIOS/releases/download/Koenao-ZX-X99D3M-V1.21/Koenao-ZX-X99D3M-V1.21-flash-kit.zip">刷写套件</a></td>
+      <td><a href="https://snow930.github.io/boards/koenao-zx-x99d3m-v1-21/#checkin">打卡反馈</a></td>
     </tr>
   </tbody>
 </table>
