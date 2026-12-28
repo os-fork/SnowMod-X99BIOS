@@ -85,6 +85,9 @@ public static class UefiNvram {
     [DllImport("kernel32.dll")]
     public static extern IntPtr GetCurrentProcess();
 
+    [DllImport("kernel32.dll", SetLastError = true)]
+    public static extern bool CloseHandle(IntPtr hObject);
+
     [StructLayout(LayoutKind.Sequential)]
     public struct LUID { public uint LowPart; public int HighPart; }
 
@@ -98,10 +101,14 @@ public static class UefiNvram {
     public static bool EnableEnvPrivilege() {
         IntPtr hTok;
         if (!OpenProcessToken(GetCurrentProcess(), 0x0028, out hTok)) return false;
-        LUID luid;
-        if (!LookupPrivilegeValue(null, "SeSystemEnvironmentPrivilege", out luid)) return false;
-        TOKEN_PRIVILEGES tp = new TOKEN_PRIVILEGES { PrivilegeCount = 1, Luid = luid, Attributes = 0x00000002 };
-        return AdjustTokenPrivileges(hTok, false, ref tp, 0, IntPtr.Zero, IntPtr.Zero);
+        try {
+            LUID luid;
+            if (!LookupPrivilegeValue(null, "SeSystemEnvironmentPrivilege", out luid)) return false;
+            TOKEN_PRIVILEGES tp = new TOKEN_PRIVILEGES { PrivilegeCount = 1, Luid = luid, Attributes = 0x00000002 };
+            return AdjustTokenPrivileges(hTok, false, ref tp, 0, IntPtr.Zero, IntPtr.Zero) && Marshal.GetLastWin32Error() == 0;
+        } finally {
+            CloseHandle(hTok);
+        }
     }
 
     public static byte[] ReadVar(string name, string guid, out int lastErr) {
@@ -229,7 +236,9 @@ if ($null -ne $A134Val) {
     if ($A134Val -band 0x00000020) { $fl += 'PL610_WRITTEN' }
     if ($A134Val -band 0x00000040) { $fl += 'PL610_LOCKED_SKIP' }
     if ($A134Val -band 0x00000080) { $fl += 'OC_LOCK_SET(0x194已锁!)' }
-    if ($A134Val -band 0x00000100) { $fl += 'TURBO_APPLIED' }
+    if ($A134Val -band 0x00000100) { $fl += 'TURBO_APPLIED(启动阶段标志)' }
+    if ($A134Val -band 0x00010000) { $fl += 'OC_LOCK_SKIPPED' }
+    if ($A134Val -band 0x00020000) { $fl += 'RATIO_READBACK_FAILED' }
     if ($A134Val -band 0x00000200) { $fl += 'CSR0_MIRRORED' }
     if ($A134Val -band 0x00000400) { $fl += 'CSR0_LOCKED_SKIP' }
     if ($A134Val -band 0x00000800) { $fl += 'TAU610_WRITTEN' }
@@ -244,7 +253,7 @@ if ($null -ne $A134Val) {
 
 # 3. Read SmOcSnap (BS|RT volatile snapshot exported by A134C001)
 Add-Line ''
-Add-Line '[3/4] BIOS 超频设置实时快照 (SmOcSnap)' 'Cyan'
+Add-Line '[3/4] BIOS 超频设置启动快照 (SmOcSnap)' 'Cyan'
 $snapErr = 0
 $Snap = [UefiNvram]::ReadVar('SmOcSnap', $GuidA134, [ref]$snapErr)
 
@@ -367,21 +376,84 @@ if ($null -eq $Snap) {
     }
 }
 
+# v5.6 PERF
+$perfErr = 0
+$perf = [UefiNvram]::ReadVar('SmPerfSnap',$GuidA134,[ref]$perfErr)
+if ($null -ne $perf) {
+    if ($perf.Length -ne 224 -or (Get-U32 $perf 0) -ne 0x31504653 -or (Get-U32 $perf 4) -ne 1) {
+        $Issues.Add('SmPerfSnap 大小、签名或版本异常。')
+    } else {
+        $pf = Get-U32 $perf 24
+        $pd = Get-U32 $perf 28
+        $stage = Get-U32 $perf 20
+        $pm = Get-U32 $perf 16
+        $label = @('全动态鸡血','游戏增强','高性能','未知')[$pm -band 3]
+        if ($pm -band 4) { $label += '+12x' }
+        Add-Line ("  v5.6 BSP 启动快照  {0} (raw={1}) CPUID={2:X} 微码={3:X} 标志={4:X} 诊断={5:X}" -f $label,$pm,(Get-U32 $perf 8),(Get-U32 $perf 12),$pf,$pd)
+        Add-Line '  以下为启动阶段寄存器，不代表 Windows 游戏实时频率。目标行仅显示请求的项目。'
+        for ($i=0; $i -lt 4; $i++) {
+            if ($i -eq 3 -and $stage -ne 2) { continue }
+            $title = @('原始','目标','写后','ReadyToBoot')[$i]
+            $off = 32 + $i*48
+            $row = "    $title"
+            if ($i -ne 1 -or ($pf -band 1)) {
+                foreach ($reg in 0..2) {
+                    $row += (' {0}={1:X16}' -f @('1AD','1AE','1AF')[$reg],[BitConverter]::ToUInt64($perf,($off+8*$reg)))
+                }
+            }
+            if ($i -ne 1 -or ($pf -band 2)) {
+                $ring = Get-U16 $perf ($off+24)
+                $row += (' Ring={0}..{1}x' -f (($ring -shr 8) -band 127),($ring -band 127))
+            }
+            if ($i -ne 1) {
+                $row += (' 610={0:X16} 194={1:X16}' -f [BitConverter]::ToUInt64($perf,($off+32)),[BitConverter]::ToUInt64($perf,($off+40)))
+            }
+            Add-Line $row
+        }
+        if ($pf -band 256) {
+            $prior601 = Get-U32 $perf 112
+            $want601 = Get-U32 $perf 116
+            $after601 = Get-U32 $perf 120
+            $line601 = ('  PP0 601 原始={0:X8} 目标低13位={1:X4} 处理后={2:X8}' -f $prior601,$want601,$after601)
+            if ($prior601 -ge 2147483648) { $line601 += ' 原始已锁，未写入' }
+            elseif (($after601 -band 8191) -ne $want601) { $Issues.Add('PP0 电流限制写后与目标不同。') }
+            if ($stage -eq 2) {
+                $ready601 = Get-U32 $perf 124
+                $line601 += (' ReadyToBoot={0:X8}' -f $ready601)
+                if (($ready601 -band 8191) -ne ($after601 -band 8191)) { $Issues.Add('PP0 电流限制在启动后段变化。') }
+            }
+            Add-Line $line601
+        }
+        if (($pf -band 2) -and $stage -eq 2 -and !($pf -band 40)) {
+            Add-Line '  Ring 写后及 ReadyToBoot 均与请求一致，系统运行期需另行采样。'
+        }
+        if ($pd -band 0x10000) { $Issues.Add('OC_LOCK 已锁，驱动跳过调节。') }
+        elseif (!($pf -band 1)) { $Issues.Add('本次未请求统一睿频倍率，检查总开关、微码及 XE 设置。') }
+        if ($pf -band 4) { $Issues.Add('睿频表写后回读与请求不同。') }
+        if ($pf -band 8) { $Issues.Add('Ring 写后回读与请求不同。') }
+        if ($stage -ne 2) { $Issues.Add('缺少 ReadyToBoot 快照，不能确认后续状态。') }
+        if ($pf -band 16) { $Issues.Add('ReadyToBoot 睿频表与目标不同。') }
+        if ($pf -band 32) { $Issues.Add('ReadyToBoot Ring 与目标不同。') }
+    }
+} else {
+    Add-Line '  未提供 v5.6 BSP 快照，仅可检查配置与旧版诊断标志。' 'Gray'
+}
 # 4. Summary
 Add-Line ''
 Add-Line '[4/4] 自动排查提示' 'Cyan'
 if (-not $SnapValid) {
     Add-Line '  未读到 SmOcSnap 快照（当前 BIOS 可能尚未集成 SmOcSnap）；请先确认 [2/4] 的 A134 标志位。' 'Yellow'
-} elseif ($Issues.Count -eq 0) {
-    Add-Line '  未发现明显的限频或误配置项，当前超频参数读取正常。' 'Green'
-} else {
+}
+if ($Issues.Count -gt 0) {
     foreach ($msg in $Issues) {
         $col = if ($msg -like '【关键】*') { 'Red' } elseif ($msg -like '【注意】*') { 'Yellow' } else { 'Cyan' }
         Add-Line ("  * $msg") $col
     }
+} elseif ($SnapValid) {
+    Add-Line '  已读取启动配置，未发现上述异常。运行时限频仍需另测。' 'Green'
 }
 if ($IsV4) {
-    Add-Line '  * 【E5 v4 提示】检测到 Broadwell-EP (E5 v4)：E5 v4 无鸡血且甜点版默认关闭 CPU C6 报告，若单核/双核睿频卡在全核上限，请进 BIOS [高级电源管理配置 -> CPU C 状态控制] 将「CPU C6 报告」设为「启用」（封装 C 状态限制保持 C0/C1 即可）。' 'Yellow'
+    Add-Line '  * 【E5 v4 提示】检测到 Broadwell-EP (E5 v4)：E5 v4 无鸡血且甜点版默认关闭 CPU C6 报告，若单核/双核睿频卡在全核上限，请进 BIOS [高级电源管理配置 -> CPU C 状态控制] 将「CPU C6 报告」设为「启用」（封装 C 状态限制保持 C0/C1 即可；若极少数情况不稳或冻屏请改回禁用）。' 'Yellow'
 }
 Add-Line '=== END ===' 'Cyan'
 

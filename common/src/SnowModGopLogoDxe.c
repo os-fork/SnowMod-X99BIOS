@@ -618,6 +618,7 @@ static void SyncEdidToBestGopMode(void)
     uptr handleCount = 0U;
     void **handles   = 0;
     gop_protocol_t *physGop = 0;
+    void *physGopHandle = 0;
     uptr i;
     u32 m, maxMode;
     u32 bestW = 0U, bestH = 0U;
@@ -647,6 +648,7 @@ static void SyncEdidToBestGopMode(void)
             if (gBS->HandleProtocol(handles[i], &gEfiGraphicsOutputProtocolGuid, (void **)&cand) == EFI_SUCCESS &&
                 cand && cand->QueryMode && cand->Mode) {
                 physGop = cand;
+                physGopHandle = handles[i];
                 break;
             }
         }
@@ -657,7 +659,18 @@ static void SyncEdidToBestGopMode(void)
         return;
     }
 
-    curEdid = gSavedEdidProto ? gSavedEdidProto : FindRealEdidActiveProtocol();
+    if (gSavedEdidProto) {
+        curEdid = gSavedEdidProto;
+    } else {
+        edid_active_protocol_t *sameEdid = 0;
+        if (physGopHandle && physGopHandle != gSynthEdidHandle &&
+            gBS->HandleProtocol(physGopHandle, &gEfiEdidActiveProtocolGuid, (void **)&sameEdid) == EFI_SUCCESS &&
+            sameEdid && sameEdid != &gSynthEdidProto) {
+            curEdid = sameEdid;
+        } else {
+            curEdid = FindRealEdidActiveProtocol();
+        }
+    }
     if (gSavedEdidProto) {
         origEdidPtr = gSavedEdidPtr;
         origEdidSz  = gSavedEdidSize;

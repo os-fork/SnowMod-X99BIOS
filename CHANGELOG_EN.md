@@ -14,6 +14,12 @@ Because each motherboard's one-click flash kit (`*-flash-kit.zip`) is updated in
 
 ## 2026-12-28
 
+### ✅ Community Check-in: HUANANZHI `X99-F8 V5.0` (Issue #78) & `X_DOS.bat` Anti-Brick Warning Fix
+
+* **[HUANANZHI X99-F8 V5.0](Huananzhi-X99-F8-V5.0/README_EN.md)** (`$FID=G3X99916`): Promoted to `✅ Community-tested` — `@kimouser64` confirmed clean boot into Windows in [Issue #78](https://github.com/snow930/SnowMod-X99BIOS/issues/78) after flashing the 16M image via SPI programmer.
+* **DOS Script Anti-Brick Fix**: Following the Issue #78 investigation into DOS 8M flashing bricking with `FF` boot loops, updated all **95 `X_DOS.bat`** scripts to remove the stale `*_BIOS_ONLY.bat` fallback hint and add an explicit warning that manual DOS 8M flashes must pass `-bios` (`fpt -f <8M_FILE>.bin -bios`) to avoid overwriting IFD/ME from `0x0`.
+* Docs and DOS script hint updates only; **no BIOS image changes** — existing users do not need to re-flash.
+
 ### ✅ Community Check-in: KOENAO `ZX-X99D3M V1.21` (Discussion #79)
 
 * **[KOENAO ZX-X99D3M V1.21](Koenao-ZX-X99D3M-V1.21/README_EN.md)** (`$FID=99D3M006`): Promoted to `✅ Community-tested` — `@TigerShota` verified `_DEF` build `D3M121ZH_DEF_8M.bin` in [Discussion #79](https://github.com/snow930/SnowMod-X99BIOS/discussions/79) (`E5-2698B v3` + 32 GB DDR3 8G×4 + `HD 6850 2G`), confirming clean boot, bilingual BIOS menu, `SmOcSnap` diagnostics, and 10-core full-load all-core turbo at `3.39–3.40 GHz`.
@@ -370,7 +376,7 @@ Because each motherboard's one-click flash kit (`*-flash-kit.zip`) is updated in
 
 ### 🐛 HUANANZHI `X99-TF V1.1` Switched to V3R-Compat Architecture & Repo-Wide 5-Board `PciBus` Relocation Fixes
 
-* **HUANANZHI `Huananzhi-X99-TF-V1.1`** ([README](Huananzhi-X99-TF-V1.1/README_EN.md)):
+* **HUANANZHI `Huananzhi-X99-TF-V1.1`** (legacy directory archived/removed):
   * Resolved the POST `A6` hang caused by an un-relocated `0x0e778` (`Link Training Timeout` shrunk to `1 uS`) in the transplanted `PciBus` on the legacy 2020-05 (`GHX99014`) base;
   * Switched to a **"Stock V1.1 first 8 MB IFD/ME (`9.1.37.1002` / `PCHSTRP0=0x0020D403`) + hardware-verified `X99-TF V3R (v5.1)` rear 8 MB BIOS"** hybrid architecture (4 images: Sweet-Spot & `_DEF`, 16MB/8MB), bringing 2021 Realtek UEFI UNDI, newer 14.3 KB `Nvme` + `NvmeDynamicSetup`, proven native ReBAR, and `A134C001 v5.1` (`PL1/PL2/Tau` + `SVID=Disabled` 145W fuse-wall bypass); updated `DangerVersionRegex` in the Windows flash script so V1.1 boards already on `V3R/G3X99916` can upgrade cleanly.
 * **Repo-Wide 54-Board Transplanted `PciBus` Audit & 5-Board Bug Fixes**:
@@ -396,7 +402,7 @@ Because each motherboard's one-click flash kit (`*-flash-kit.zip`) is updated in
 
 ### ✨ 4 New Boards Adapted (Total: 50 → 54 Boards)
 
-* **HUANANZHI `Huananzhi-X99-TF-V1.1`** ([README](Huananzhi-X99-TF-V1.1/README_EN.md)):
+* **HUANANZHI `Huananzhi-X99-TF-V1.1`** (legacy directory archived/removed):
   * Built on early `X99-TF V1.1` stock 16 MB `bak/HNX99TF_200525_original_E5C88C6F.bin` (`$FID = GHX99014`, `2020-05-25`, 8-series ME `9.1.37.1002`, `PCHSTRP0 = 0x0020D403`; ⚠️ **NEVER cross-flash with `X99-TF V3.0 (G3X99916)`, `X99-TF V6.0 (HN368001)`, or shared-FID Koenao `EV3 V1.23`**).
   * Removed `0x306F2 rev 0x3D` (keeping E5 v4 `0x0406F1 rev 0x0B00002E` & `FIT`/`MPDT`), integrated `SnowMod v5.1` (`A134C001` v5-C `0x17CB` + `A134S3Pei` S3 resume + 3-site `sigB` `PpmInitialize` patch), transplanted native `PciBus` ReBAR (`SetupSize=0x72`, bound to `Setup[0x3A]`), unlocked `0x03F0`/`0x0381`, synced 4-way defaults (`TF_V11ZH` + `_DEF`), and built SimSun 16px Chinese–English UI (`894` glyphs, 0 missing).
 * **HUANANZHI `Huananzhi-X99-8M-T-V1.3`** ([README](Huananzhi-X99-8M-T-V1.3/README_EN.md)):
@@ -474,7 +480,7 @@ Because each motherboard's one-click flash kit (`*-flash-kit.zip`) is updated in
 - **Additional check-ins on already-verified boards**:
   - **[ANGXUN X99-XD3](Angxun-X99-XD3/README_EN.md)** (3 users: 魔力小鱼人, 我的一切呢, 柳橙飞 on `E5-2698B v3` at `IA -60 / Ring -30`);
   - **[JGINYUE X99-TI D3 PLUS](Jingyue-X99-TI-D3-PLUS-TI-D4-PLUS/README_EN.md)** (评论不存在ljbz: memory OC/timings and v5 SA undervolt working);
-  - **[HUANANZHI X99-AD3](Huananzhi-X99-AD3/README_EN.md)** (修理锅的钢: 10-phase booted into Win11, GPU-limited ReBAR) & [X99-TF V3.0](Huananzhi-X99-TF-V3.0-ReBAR-Native/README_EN.md) (DPP8425: all features normal except 40HX mining card without ReBAR).
+  - **[HUANANZHI X99-AD3](Huananzhi-X99-AD3/README_EN.md)** (修理锅的钢: 10-phase booted into Win11, GPU-limited ReBAR) & [X99-TF V3.0](Huananzhi-X99-TF-V3.0/README_EN.md) (DPP8425: all features normal except 40HX mining card without ReBAR).
 - **Synced `FM25W128` and extra 16MB SPI flash entries across 13 `fparts.txt` files**: Updated the 13 board directories that previously omitted `FM25W128, 0xA12818, 0x8000000, 0x1000, 0x20, 64, 0` (including `Jingyue-X99M-GAMING-D3-ARGB`, `Koenao-X99-D3M4`, `Huananzhi-X99-TF-V3.0`, `Huananzhi-X99-AD3`, etc.) to prevent FPT `Error 103`.
 
 ### 🔧 `Angxun-X99M-DM3-V3.2` (H81 Chipset): Restore Stock `PpmInitialize`, Add Single-Variable `diag/` Build & Fix Flash Notice
@@ -510,7 +516,7 @@ Because each motherboard's one-click flash kit (`*-flash-kit.zip`) is updated in
 ### 🆕 New Boards, Tools & Docs
 - Added **[HUANANZHI X99-F8D V2.0 Dual-Socket](Huananzhi-X99-F8D-V2.0/README.md)** (`F8dv2MpAll` dual-socket sync + native ReBAR ported from `F8DV311`, ref [#14](https://github.com/snow930/SnowMod-X99BIOS/issues/14)).
 - Added **[KOENAO ZX-99EV3 V2.0](Koenao-X99-EV3-V2.0/README.md)** (`$FID = 99EV3408`, native ReBAR + full `SimSun 16px` font, ref [#20](https://github.com/snow930/SnowMod-X99BIOS/issues/20)).
-- Added Windows runtime diagnostic script [`tools/SNOWMOD_DIAG.bat`](tools/SNOWMOD_DIAG.bat) (no UEFI Shell required), plus diagnostics/ReBAR documentation updates for `Koenao X99-EV3 V1.23` and `Angxun X99-XD3` (refs [#2](https://github.com/snow930/SnowMod-X99BIOS/issues/2), [#11](https://github.com/snow930/SnowMod-X99BIOS/issues/11)).
+- Added Windows runtime diagnostic script [`tools/运行态诊断.bat`](tools/运行态诊断.bat) (formerly `SNOWMOD_DIAG.bat`) (no UEFI Shell required), plus diagnostics/ReBAR documentation updates for `Koenao X99-EV3 V1.23` and `Angxun X99-XD3` (refs [#2](https://github.com/snow930/SnowMod-X99BIOS/issues/2), [#11](https://github.com/snow930/SnowMod-X99BIOS/issues/11)).
 - Added deep-dive technical comparison on E5 fused TDP limits, dynamic uncore, and turbo unlock mechanisms in [README.md](README.md#power-limit-deep-dive).
 
 > [!IMPORTANT]
@@ -546,7 +552,7 @@ Because each motherboard's one-click flash kit (`*-flash-kit.zip`) is updated in
 
 ## 2026-12-07
 
-- Added **`_DEF` stock-defaults companion variants** (`*_DEF.ROM` / `*_DEF_8M.bin`) across all boards (preserving modded features while keeping CSM Enabled for legacy GPUs without UEFI GOP); updated **[Huananzhi X99-TF V3R](Huananzhi-X99-TF-V3.0-ReBAR-Native/README.md)** to `SnowMod v5`.
+- Added **`_DEF` stock-defaults companion variants** (`*_DEF.ROM` / `*_DEF_8M.bin`) across all boards (preserving modded features while keeping CSM Enabled for legacy GPUs without UEFI GOP); updated **[Huananzhi X99-TF V3R](Huananzhi-X99-TF-V3.0/README_EN.md)** to `SnowMod v5`.
 - Added **[Soyo X99E-D3](Soyo-X99E-D3/README.md)** (with `_DEF` variant).
 - Promoted **[Huananzhi X99-QD4](Huananzhi-X99-QD4-V1.0/README.md)** (`SnowMod-QD4-12` with stock `PpmInitialize` + classic `A134C001`) and marked it `✅ Community-tested`.
 - Synced CSM and UEFI OpROM defaults across four storages on `Koenao X99-EV3`; upgraded Windows flash and microcode toggle `.bat` scripts with PowerShell colored UI and restructured board READMEs.

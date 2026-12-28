@@ -8,6 +8,7 @@ if errorlevel 1 (
     exit /b
 )
 powershell -NoProfile -ExecutionPolicy Bypass -Command "$t=[IO.File]::ReadAllText($env:DIAG_BAT,[Text.Encoding]::UTF8); $m='#==='+'PS==='; $i=$t.IndexOf($m); & ([scriptblock]::Create($t.Substring($i+$m.Length))) $env:DIAG_BAT"
+if errorlevel 1 pause
 exit /b %errorlevel%
 #===PS===
 param([string]$BatPath)
@@ -89,7 +90,7 @@ try {
         $idx++
     }
     if ($isV4) {
-        Add-Line '  [E5 v4 提示] 检测到 Broadwell-EP (E5 v4)：甜点版默认关闭 CPU C6 报告，会导致单核/双核睿频卡在全核上限；请进 BIOS [高级电源管理配置 -> CPU C 状态控制] 将「CPU C6 报告」设为「启用」（封装 C 状态限制保持 C0/C1 即可）。' 'Yellow'
+        Add-Line '  [E5 v4 提示] 检测到 Broadwell-EP (E5 v4)：甜点版默认关闭 CPU C6 报告，会导致单核/双核睿频卡在全核上限；请进 BIOS [高级电源管理配置 -> CPU C 状态控制] 将「CPU C6 报告」设为「启用」（封装 C 状态限制保持 C0/C1 即可；若极少数情况不稳或冻屏请改回禁用）。' 'Yellow'
     }
 } catch {
     Add-Line "  (CPU 查询失败: $_)" 'Yellow'
@@ -142,6 +143,9 @@ public static class UefiDiag {
     [DllImport("kernel32.dll")]
     public static extern IntPtr GetCurrentProcess();
 
+    [DllImport("kernel32.dll", SetLastError = true)]
+    public static extern bool CloseHandle(IntPtr hObject);
+
     [StructLayout(LayoutKind.Sequential)]
     public struct LUID { public uint LowPart; public int HighPart; }
 
@@ -155,10 +159,14 @@ public static class UefiDiag {
     public static bool EnableEnvPrivilege() {
         IntPtr hTok;
         if (!OpenProcessToken(GetCurrentProcess(), 0x0028, out hTok)) return false;
-        LUID luid;
-        if (!LookupPrivilegeValue(null, "SeSystemEnvironmentPrivilege", out luid)) return false;
-        TOKEN_PRIVILEGES tp = new TOKEN_PRIVILEGES { PrivilegeCount = 1, Luid = luid, Attributes = 0x00000002 };
-        return AdjustTokenPrivileges(hTok, false, ref tp, 0, IntPtr.Zero, IntPtr.Zero);
+        try {
+            LUID luid;
+            if (!LookupPrivilegeValue(null, "SeSystemEnvironmentPrivilege", out luid)) return false;
+            TOKEN_PRIVILEGES tp = new TOKEN_PRIVILEGES { PrivilegeCount = 1, Luid = luid, Attributes = 0x00000002 };
+            return AdjustTokenPrivileges(hTok, false, ref tp, 0, IntPtr.Zero, IntPtr.Zero) && Marshal.GetLastWin32Error() == 0;
+        } finally {
+            CloseHandle(hTok);
+        }
     }
 
     public static byte[] ReadVar(string name, string guid) {
@@ -352,10 +360,14 @@ if ($FirmwareType -ne 'UEFI') {
         }
         $guidA134 = '{A134C001-0001-4C34-9A00-000000000001}'
         $a134Names = @(
-            'TFV30A134Dg','TFV3RA134Dg','Sm17ECA134D','Sm17A4A134D','Sm17CBA134D','Sm17CAA134D','Sm17C5A134D',
-            'Dd41A134Dig','Js8d3A134Dig','F8V50A134Dg','F8dv2A134Dig','A3v1A134Dig','Zxd3A134Dig',
-            'Md3A134Dig','Mhd3A134Dig','X9Ud4A134Dig','SoyoA134Dig','P8d3A134Dig','Bd3A134Dig',
-            'D8iA134Dig','D3m4A134Dig','Ev3vA134Dig'
+            'A3v1A134Dig','AgldA134Dig','AngxuA134Dig','Bd3A134Dig','Bd4A134Dig','Cd3A134Dig','Cf4A134Dig','Ch8A134Dig',
+            'D3m4A134Dig','D3mA134Dig','D4mA134Dig','D8iA134Dig','Dd41A134Dig','Ev3vA134Dig','F8V50A134Dg','F8dpA134Dig',
+            'F8dv2A134Dig','Gm9A134Dig','H8mtA134Dig','HnT8v70A134Dig','HuanaA134Dig','JingyA134Dig','Js8d3A134Dig',
+            'JxV9sA134Dig','Jy8d4A134Dig','Kl115A134Dg','Md3A134Dig','Mgv23A134Dig','Mhd3A134Dig','Mr9A134Dig',
+            'P8d3A134Dig','Pf4A134Dig','Pf7A134Dig','Sm17A4A134D','Sm17C5A134D','Sm17CAA134D','Sm17CBA134D',
+            'Sm17ECA134D','SoyoA134Dig','TFV30A134Dg','TFV3RA134Dg','Tf7A134Dig','Tid3A134Dig','Tid4A134Dig',
+            'X99E3A134Dg','X9Ud4A134Dig','Xd4A134Dig','XisA134Dig','XmdA134Dig','Yf3A134Dig','Yj3mA134Dig',
+            'Zd15A134Dig','Zxd3A134Dig','SnowA134Dig'
         )
         $foundA134 = $false
         foreach ($vn in $a134Names) {
@@ -373,12 +385,16 @@ if ($FirmwareType -ne 'UEFI') {
                 if ($val -band 0x00000020) { $flags += 'PL610_WRITTEN' }
                 if ($val -band 0x00000040) { $flags += 'PL610_LOCKED_SKIP' }
                 if ($val -band 0x00000080) { $flags += 'OC_LOCK_SET' }
-                if ($val -band 0x00000100) { $flags += 'TURBO_APPLIED' }
+                if ($val -band 0x00000100) { $flags += 'TURBO_APPLIED(启动阶段标志)' }
+                if ($val -band 0x00010000) { $flags += 'OC_LOCK_SKIPPED' }
+                if ($val -band 0x00020000) { $flags += 'RATIO_READBACK_FAILED' }
                 if ($val -band 0x00000200) { $flags += 'CSR0_MIRRORED' }
                 if ($val -band 0x00000400) { $flags += 'CSR0_LOCKED_SKIP' }
                 if ($val -band 0x00000800) { $flags += 'TAU610_WRITTEN' }
                 if ($val -band 0x00001000) { $flags += 'SVID_DISABLED' }
                 if ($val -band 0x00002000) { $flags += 'SVID_VR_OVERRIDE' }
+                if ($val -band 0x00004000) { $flags += 'CUR601_WRITTEN' }
+                if ($val -band 0x00008000) { $flags += 'XE_BYPASS' }
                 if ($val -band 0x40000000) { $flags += 'NO_V3_GATE(v4/ucode)' }
                 Add-Line ("  A134 Diag ($vn) : 0x{0:X8} [{1}]" -f $val, ($flags -join ', ')) 'Green'
             }
@@ -387,6 +403,10 @@ if ($FirmwareType -ne 'UEFI') {
             Add-Line '  A134 Diag   : 未找到 v5 诊断变量 (可能为经典版 / 早期无 Dig 版 / 非 SnowMod 固件)' 'Gray'
         }
 
+        $perf = [UefiDiag]::ReadVar('SmPerfSnap',$guidA134)
+        if ($perf -and $perf.Length -eq 224 -and [BitConverter]::ToUInt32($perf,0) -eq 0x31504653 -and [BitConverter]::ToUInt32($perf,4) -eq 1) {
+            Add-Line ("  v5.6 BSP    : Mode={0}, Stage={1}, Flags=0x{2:X}, Diag=0x{3:X}，详细倍率请看鸡血超频检测" -f [BitConverter]::ToUInt32($perf,16),[BitConverter]::ToUInt32($perf,20),[BitConverter]::ToUInt32($perf,24),[BitConverter]::ToUInt32($perf,28))
+        }
         $guidMp = '{425CA10D-E3B7-0A4F-9C3D-5E7A1B2C4D6E}'
         foreach ($pfx in @('Dd41','Dd31','F8dv2','J8d3','Js8d3')) {
             $dig = [UefiDiag]::ReadVar("${pfx}Dig", $guidMp)
@@ -423,7 +443,7 @@ Add-Line '```' 'DarkGray'
 
 $OutFile = Join-Path $WorkDir '运行态诊断报告.txt'
 try {
-    [IO.File]::WriteAllLines($OutFile, $Report, [Text.Encoding]::UTF8)
+    [IO.File]::WriteAllLines($OutFile, $Report, [Text.UTF8Encoding]::new($false))
     Write-Host ''
     Write-Host "报告已保存至 / Report saved: $OutFile" -ForegroundColor Green
 } catch {}

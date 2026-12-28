@@ -249,8 +249,8 @@ def compile_a134(
     cmds = [
         [ml64, "/nologo", "/c", f"/Fo{obj_chk}", str(asm_dst)],
         [
-            cl, "/nologo", "/c", "/O1", "/Gs999999", "/kernel", "/Zl", "/GS-",
-            "/D_AMD64_", *build_a134_defs(intel_size, diag_tag), f"/Fo{obj_c}", str(c_dst),
+            cl, "/nologo", "/c", "/utf-8", "/O1", "/Gs999999", "/kernel", "/Zl", "/GS-",
+            "/D_AMD64_", f"/I{TEMPLATE_C.parent}", *build_a134_defs(intel_size, diag_tag), f"/Fo{obj_c}", str(c_dst),
         ],
         [
             link, "/nologo", "/SUBSYSTEM:EFI_BOOT_SERVICE_DRIVER,5.0",

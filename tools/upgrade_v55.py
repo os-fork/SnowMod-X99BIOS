@@ -87,17 +87,17 @@ def resolve_intel_offsets(intel_size: int, board_meta: dict | None) -> dict[str,
     return dict(cr.INTEL_SETUP_PROFILES[intel_size])
 
 
-def make_v55_brand(cur_brand: dict, board_name: str) -> dict:
+def make_v55_brand(cur_brand: dict, board_name: str, version: str = V55_VERSION, bios_date: str = V55_BIOS_DATE) -> dict:
     tag = cur_brand.get("brand_tag") or f"SnowMod-{board_name}"
-    if not tag.endswith(f"-{V55_VERSION}"):
+    if not tag.endswith(f"-{version}"):
         base = re.sub(r"-(?:v5\.\d+|v5|V2\.1|V2|V10|V11|10|12|005|135)$", "", tag)
-        tag = f"{base}-{V55_VERSION}"
+        tag = f"{base}-{version}"
     bb = cur_brand.get("brand_bb_version") or ""
     if " / " in bb:
         left, right = bb.split(" / ", 1)
-        if not right.endswith(f"-{V55_VERSION}"):
+        if not right.endswith(f"-{version}"):
             rbase = re.sub(r"-(?:v5\.\d+|v5|V2\.1|V2|V10|V11|10|12|005|135)$", "", right)
-            right = f"{rbase}-{V55_VERSION}"
+            right = f"{rbase}-{version}"
         bb = f"{left} / {right}"
     else:
         bb = tag
@@ -107,7 +107,7 @@ def make_v55_brand(cur_brand: dict, board_name: str) -> dict:
     return {
         "brand_vendor": vendor,
         "brand_tag": tag,
-        "brand_bios_date": V55_BIOS_DATE,
+        "brand_bios_date": bios_date,
         "brand_sys_product": sys_prod,
         "brand_bb_version": bb,
         "brand_oem_string": oem,
@@ -157,8 +157,10 @@ def _parse_en_us_strings(pe: bytes) -> dict[int, str]:
                             sid += 1
                             p = z + 2
                         elif bt == 0x16:
-                            cnt = pe[p]
-                            p += 1
+                            if p + 2 > end:
+                                break
+                            cnt = struct.unpack_from("<H", pe, p)[0]
+                            p += 2
                             for _ in range(cnt):
                                 z = p
                                 while z + 1 < end and (pe[z] != 0 or pe[z + 1] != 0):
@@ -758,7 +760,10 @@ def main() -> int:
             pmods, _ = ac.extract_modules(prim.read_bytes())
             cur_diag = ac.analyze_a134(pmods[ac.GUID_A134]["pe"])["diag"]
             cur_brand_pe = pmods.get(ac.GUID_BRAND, {}).get("pe") or b""
-            v55_brand = make_v55_brand(bp._extract_brand_fields(cur_brand_pe), bdir.name)
+            # 公共驱动升级后，旧入口重编译时也必须标注真实版本。
+            from datetime import date
+            v55_brand = make_v55_brand(bp._extract_brand_fields(cur_brand_pe), bdir.name,
+                                       "v5.6", date.today().strftime("%m/%d/%Y"))
             brand_pe = None if args.defaults_only else u51.compile_brand(v55_brand, brand_cache, tmp_dir)
 
             for path8, kind in targets:
@@ -793,7 +798,7 @@ def main() -> int:
                         body = cr.build_sections([(0x13, cr.A134_DEPEX), (0x10, new_a134_pe), (0x15, ui)])
                         new_ffs = cr.build_ffs(cr.G_A134_LE, 0x07, 0x00, body, state=0xF8)
                         cr.replace_or_relocate_ffs(buf, cr.G_A134_LE, new_ffs)
-                        changes.append(f"A134C001_v5.5({intel_size:#x},{diag_tag})")
+                        changes.append(f"A134C001_v5.6({intel_size:#x},{diag_tag})")
 
                     # 2. X99MpAll v5.5 (dual-socket only)
                     if ac.GUID_MPALL in mods:
@@ -808,13 +813,13 @@ def main() -> int:
                             body = cr.build_sections([(0x13, cr.A134_DEPEX), (0x10, new_mp_pe), (0x15, ui)])
                             new_ffs = cr.build_ffs(u51.G_MPALL_LE, 0x07, 0x00, body, state=0xF8)
                             cr.replace_or_relocate_ffs(buf, u51.G_MPALL_LE, new_ffs)
-                            changes.append(f"{mp_ui}_v5.5")
+                            changes.append(f"{mp_ui}_v5.6")
 
                     # 3. A134S3Pei v5.5 (32-bit IA32 XIP in FV[2])
                     base_s3 = u51.compile_a134s3_base(intel_size, s3_cache, tmp_dir)
                     s3_act = u51.inject_a134s3pei(buf, base_s3)
                     if s3_act:
-                        changes.append(f"{s3_act}_v5.5")
+                        changes.append(f"{s3_act}_v5.6")
 
                     # 4. SnowModBrandDxe v5.5 (12/23/2026)
                     cur_br = mods.get(ac.GUID_BRAND)
@@ -859,8 +864,8 @@ def main() -> int:
                     if not loc_res["passed"]:
                         raise AssertionError(f"Localization failed on {path8}: {loc_res['issues']}")
                 if not args.defaults_only:
-                    if b"SmOcSnap" not in p_mods[ac.GUID_A134]["pe"]:
-                        raise AssertionError(f"SmOcSnap missing in A134C001 on {path8}")
+                    if not all(k in p_mods[ac.GUID_A134]["pe"] for k in (b"SmOcSnap", b"SmPerfSnap")):
+                        raise AssertionError(f"v5.6 snapshots missing in A134C001 on {path8}")
                     if u51.GUID_A134S3 not in p_mods:
                         raise AssertionError(f"A134S3Pei missing on {path8}")
                     s3_chk, _, _ = ac.pe_checksum_valid(p_mods[u51.GUID_A134S3]["pe"])

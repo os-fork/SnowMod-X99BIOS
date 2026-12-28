@@ -14,6 +14,12 @@
 
 ## 2026-12-28
 
+### ✅ 社区实测同步：华南 `X99-F8 V5.0`（Issue #78）& 全仓 `X_DOS.bat` 防呆修复
+
+* **[华南金牌 X99-F8 V5.0](Huananzhi-X99-F8-V5.0/README.md)**（`$FID=G3X99916`）：晋级 `✅ 社区已实测`——`@kimouser64` 在 [Issue #78](https://github.com/snow930/SnowMod-X99BIOS/issues/78) 反馈拆芯片使用编程器烧录 16M 镜像后已正常开机进系统。
+* **DOS 刷写脚本防呆修复**：针对 Issue #78 中 DOS 手动刷 8M 变砖 `FF` 循环重启的排查结果，清理全仓 **95 份 `X_DOS.bat`** 在 16M 读取失败回退分支中残留的旧版 `*_BIOS_ONLY.bat` 提示，并补上 `fpt -f <8M_FILE>.bin -bios` 明确防砖警告（漏加 `-bios` 会从 `0x0` 覆写 IFD/ME）。
+* 本次仅更新验证状态与 DOS 脚本提示，**不涉及 BIOS 镜像改动**，已刷机用户无需重刷。
+
 ### ✅ 社区实测同步：科脑 `ZX-X99D3M V1.21`（Discussion #79）
 
 * **[科脑 ZX-X99D3M V1.21](Koenao-ZX-X99D3M-V1.21/README.md)**（`$FID=99D3M006`）：晋级 `✅ 社区已实测`——`@TigerShota` 在 [Discussion #79](https://github.com/snow930/SnowMod-X99BIOS/discussions/79) 提交实测反馈（`E5-2698B v3` + 32 GB DDR3 8G×4 + `HD 6850 2G`），刷入 `_DEF` 版 `D3M121ZH_DEF_8M.bin` 后正常点亮，中文 BIOS 菜单、`SmOcSnap` 运行态检测及 10 核满载全核鸡血 `3.39–3.40 GHz` 均正常。
@@ -370,7 +376,7 @@
 
 ### 🐛 华南 `X99-TF V1.1` 转用 V3R 兼容架构 & 全仓 5 款主板 `PciBus` 重定位缺陷修复
 
-* **华南金牌 `Huananzhi-X99-TF-V1.1`**（[说明](Huananzhi-X99-TF-V1.1/README.md)）：
+* **华南金牌 `Huananzhi-X99-TF-V1.1`**（历史目录已归档下架）：
   * 解决初版 2020-05 底包（`GHX99014`）移植原生 `PciBus` 漏重定位 `0x0e778`（`Link Training Timeout` 被缩水为 `1 uS`）导致实机卡 POST `A6` 的问题；
   * 改用 **「V1.1 原厂前 8 MB IFD/ME (`9.1.37.1002` / `PCHSTRP0=0x0020D403`) + 经实机验证的 `X99-TF V3R (v5.1)` 后 8 MB BIOS」** 混合兼容方案（甜点 + `_DEF` 16MB/8MB 共 4 个镜像），同步获得 2021 版 Realtek UEFI UNDI、新版 14.3 KB `Nvme` + `NvmeDynamicSetup`、原生 ReBAR 与 `A134C001 v5.1`（含 `PL1/PL2/Tau` 与 `SVID=禁用` 解除 145W 熔丝墙），并修正刷写脚本 `DangerVersionRegex` 移除对 `V3R/G3X99916` 的误拦。
 * **全仓 54 板移植原生 `PciBus` 审计与 5 款主板批量修复**：
@@ -396,7 +402,7 @@
 
 ### ✨ 批量新增适配 4 款主板（仓库主板总数 50 → 54）
 
-* **华南金牌 `Huananzhi-X99-TF-V1.1`**（[说明](Huananzhi-X99-TF-V1.1/README.md)）：
+* **华南金牌 `Huananzhi-X99-TF-V1.1`**（历史目录已归档下架）：
   * 基于 `X99-TF V1.1` 早期 16 MB 底包 `bak/HNX99TF_200525_original_E5C88C6F.bin`（`$FID = GHX99014`、`2020-05-25`、8 系 ME `9.1.37.1002`、`PCHSTRP0 = 0x0020D403`，⚠️ **严禁与 `X99-TF V3.0 (G3X99916)`、`X99-TF V6.0 (HN368001)` 或共 `$FID` 的科脑 `EV3 V1.23` 混刷**）；
   * 移除 `0x306F2 rev 0x3D`（保留 E5 v4 `0x0406F1 rev 0x0B00002E` 与 `FIT`/`MPDT`），集成 `SnowMod v5.1`（`A134C001` v5-C `0x17CB` + `A134S3Pei` S3 保活 + `PpmInitialize` `sigB` 3 点补丁）、同源移植原生 `PciBus` ReBAR（`SetupSize=0x72`，绑定 `Setup[0x3A]`）、解锁 `0x03F0`/`0x0381`、四重默认同步（`TF_V11ZH` + `_DEF`）与 `SimSun 16px` 0 缺字汉化（`894` 字形）。
 * **华南金牌 `Huananzhi-X99-8M-T-V1.3`**（[说明](Huananzhi-X99-8M-T-V1.3/README.md)）：
@@ -474,7 +480,7 @@
 - **已实测主板复测打卡（3 款）**：
   - **[昂迅 X99-XD3](Angxun-X99-XD3/README.md)**（魔力小鱼人、我的一切呢、柳橙飞 共 3 人反馈刷入成功，其中 `E5-2698B v3` `IA -60 / Ring -30` 正常使用）；
   - **[精粤 X99-TI D3 PLUS](Jingyue-X99-TI-D3-PLUS-TI-D4-PLUS/README.md)**（评论不存在ljbz：内存超频/时序正常，SA 降压已生效）；
-  - **[华南金牌 X99-AD3](Huananzhi-X99-AD3/README.md)**（修理锅的钢：十相供电版已进入 Win11，HD7850/P104 受显卡限制未开 ReBAR）及 [X99-TF V3.0](Huananzhi-X99-TF-V3.0-ReBAR-Native/README.md)（DPP8425：40HX 矿卡外其余功能正常）。
+  - **[华南金牌 X99-AD3](Huananzhi-X99-AD3/README.md)**（修理锅的钢：十相供电版已进入 Win11，HD7850/P104 受显卡限制未开 ReBAR）及 [X99-TF V3.0](Huananzhi-X99-TF-V3.0/README.md)（DPP8425：40HX 矿卡外其余功能正常）。
 - **全仓补齐 13 个 `fparts.txt` 的 `FM25W128` 等 16MB 芯片定义**：向此前未包含 `FM25W128` 的 13 个主板目录 `fparts.txt`（含 `Jingyue-X99M-GAMING-D3-ARGB`、`Koenao-X99-D3M4`、`Huananzhi-X99-TF-V3.0`、`Huananzhi-X99-AD3` 等）统一补充 `FM25W128, 0xA12818, 0x8000000, 0x1000, 0x20, 64, 0` 等 16MB SPI 芯片条目，避免 FPT 刷写报 `Error 103`。
 
 ### 🔧 昂迅 `Angxun-X99M-DM3-V3.2`（H81 芯片组）恢复原厂 `PpmInitialize`、新增单变量排查包与刷写提示修正
@@ -510,7 +516,7 @@
 ### 🆕 新增主板、工具与文档
 - 新增 **[华南金牌 X99-F8D V2.0 双路](Huananzhi-X99-F8D-V2.0/README.md)**（双路 `F8dv2MpAll` 同步 + 同源移植 `F8DV311` 原生 ReBAR，关联 [#14](https://github.com/snow930/SnowMod-X99BIOS/issues/14)）。
 - 新增 **[科脑 ZX-99EV3 V2.0](Koenao-X99-EV3-V2.0/README.md)**（`$FID = 99EV3408`，原生 ReBAR + 全套 `SimSun 16px` 字库，关联 [#20](https://github.com/snow930/SnowMod-X99BIOS/issues/20)）。
-- 新增 Windows 免 UEFI Shell 运行态诊断脚本 [`tools/SNOWMOD_DIAG.bat`](tools/SNOWMOD_DIAG.bat)，并补充科脑 `X99-EV3 V1.23` 诊断排查与昂迅 `X99-XD3` ReBAR 兼容性说明（关联 [#2](https://github.com/snow930/SnowMod-X99BIOS/issues/2)、[#11](https://github.com/snow930/SnowMod-X99BIOS/issues/11)）。
+- 新增 Windows 免 UEFI Shell 运行态诊断脚本 [`tools/运行态诊断.bat`](tools/运行态诊断.bat)（原 `SNOWMOD_DIAG.bat`），并补充科脑 `X99-EV3 V1.23` 诊断排查与昂迅 `X99-XD3` ReBAR 兼容性说明（关联 [#2](https://github.com/snow930/SnowMod-X99BIOS/issues/2)、[#11](https://github.com/snow930/SnowMod-X99BIOS/issues/11)）。
 - 在 [README.md](README.md#power-limit-deep-dive) 新增「E5 熔丝功耗墙、动态北桥与社区“一键鸡血”对比」深度原理说明。
 
 > [!IMPORTANT]
@@ -546,7 +552,7 @@
 
 ## 2026-12-07
 
-- 全系新增 **`_DEF` 原版默认伴随版**（`*_DEF.ROM` / `*_DEF_8M.bin`），完整保留魔改功能但默认开启 CSM，解决无 UEFI GOP 老显卡黑屏问题；**[华南 X99-TF V3R](Huananzhi-X99-TF-V3.0-ReBAR-Native/README.md)** 升级至 `SnowMod v5`。
+- 全系新增 **`_DEF` 原版默认伴随版**（`*_DEF.ROM` / `*_DEF_8M.bin`），完整保留魔改功能但默认开启 CSM，解决无 UEFI GOP 老显卡黑屏问题；**[华南 X99-TF V3R](Huananzhi-X99-TF-V3.0/README.md)** 升级至 `SnowMod v5`。
 - 新增 **[梅捷 Soyo X99E-D3](Soyo-X99E-D3/README.md)**（含 `_DEF` 变体）。
 - **[华南 X99-QD4](Huananzhi-X99-QD4-V1.0/README.md)** 切回原厂 `PpmInitialize` + 经典 `A134C001`（`SnowMod-QD4-12`）并标记为 `✅ 社区已实测`。
 - 修复科脑 `X99-EV3` 四重存储 CSM / UEFI OpROM 默认值同步；全面升级 Windows 刷写与微码切换 `.bat` 脚本交互界面，并重构各主板文档。

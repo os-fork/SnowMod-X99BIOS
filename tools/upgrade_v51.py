@@ -158,7 +158,7 @@ def compile_a134s3_base(
     obj = sub / "A134S3Pei.obj"
     efi = sub / "A134S3Pei.efi"
     p1 = subprocess.run(
-        [cl32, "/nologo", "/c", "/O1", "/Gs999999", "/kernel", "/Zl", "/GS-", *defs,
+        [cl32, "/nologo", "/c", "/utf-8", "/O1", "/Gs999999", "/kernel", "/Zl", "/GS-", *defs,
          f"/Fo{obj}", str(COMMON_SRC / "A134S3Pei.c")],
         cwd=sub, capture_output=True, text=True,
     )
@@ -274,7 +274,7 @@ def compile_mpall(
     efi = sub / f"{var_prefix}MpAll.efi"
     for cmd in [
         [ml64, "/nologo", "/c", f"/Fo{obj_chk}", str(COMMON_SRC / "chkstk.asm")],
-        [cl, "/nologo", "/c", "/O1", "/Gs999999", "/kernel", "/Zl", "/GS-", "/D_AMD64_", *defs,
+        [cl, "/nologo", "/c", "/utf-8", "/O1", "/Gs999999", "/kernel", "/Zl", "/GS-", "/D_AMD64_", *defs,
          f"/Fo{obj_c}", str(COMMON_SRC / "X99MpAll.c")],
         [link, "/nologo", "/SUBSYSTEM:EFI_BOOT_SERVICE_DRIVER,5.0", "/ENTRY:EfiDriverEntry",
          "/NODEFAULTLIB", "/OPT:REF", "/OPT:ICF", "/BASE:0x10000", "/FIXED:NO", "/RELEASE",
@@ -358,7 +358,7 @@ def compile_brand(
     ]
     for cmd in [
         [ml64, "/nologo", "/c", f"/Fo{obj_chk}", str(COMMON_SRC / "chkstk.asm")],
-        [cl, "/nologo", "/c", "/O1", "/Gs999999", "/kernel", "/Zl", "/GS-", "/D_AMD64_", *bdefs,
+        [cl, "/nologo", "/c", "/utf-8", "/O1", "/Gs999999", "/kernel", "/Zl", "/GS-", "/D_AMD64_", *bdefs,
          f"/Fo{obj_c}", str(COMMON_SRC / "SnowModBrandDxe.c")],
         [link, "/nologo", "/SUBSYSTEM:EFI_BOOT_SERVICE_DRIVER,5.0", "/ENTRY:EfiDriverEntry",
          "/NODEFAULTLIB", "/OPT:REF", "/OPT:ICF", "/BASE:0x10000", "/FIXED:NO", "/RELEASE",

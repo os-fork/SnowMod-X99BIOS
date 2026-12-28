@@ -125,8 +125,10 @@ def parse_hii_strings(pe: bytes) -> dict[str, list[str]]:
                                 strs.append(pe[p:z].decode("utf-16le", "ignore"))
                                 p = z + 2
                             elif bt == 0x16:
-                                cnt = pe[p]
-                                p += 1
+                                if p + 2 > end:
+                                    break
+                                cnt = struct.unpack_from("<H", pe, p)[0]
+                                p += 2
                                 for _ in range(cnt):
                                     z = p
                                     while z + 1 < end and (pe[z] != 0 or pe[z + 1] != 0):

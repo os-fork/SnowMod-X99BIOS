@@ -369,13 +369,17 @@ static int ApplyCsrRaplOnSocket(boot_services_t *bs, u8 socId, u32 pl1Raw, u32 p
 
     e8 = csr->ReadCpuCsr(socId, 0, 0x0A0040E8U);
     if (e8Out) *e8Out = e8;
-    newE8 = (e8 & 0xFFFF0000U) | (1U << 15) | (pl1Raw & 0x7FFFU);
-    if (tauRaw != 0U) {
-        newE8 = (newE8 & ~(0x7FU << 17)) | ((tauRaw & 0x7FU) << 17);
+    if (pl1Raw != 0U) {
+        newE8 = (e8 & 0xFFFF0000U) | (1U << 15) | (pl1Raw & 0x7FFFU);
+        if (tauRaw != 0U) {
+            newE8 = (newE8 & ~(0x7FU << 17)) | ((tauRaw & 0x7FU) << 17);
+        }
+        csr->WriteCpuCsr(socId, 0, 0x0A0040E8U, newE8);
     }
-    csr->WriteCpuCsr(socId, 0, 0x0A0040E8U, newE8);
-    csr->WriteCpuCsr(socId, 0, 0x0A0040ECU,
-                     (ec & 0x7FFF0000U) | (1U << 15) | (pl2Raw & 0x7FFFU));
+    if (pl2Raw != 0U) {
+        csr->WriteCpuCsr(socId, 0, 0x0A0040ECU,
+                         (ec & 0x7FFF0000U) | (1U << 15) | (pl2Raw & 0x7FFFU));
+    }
     return 1;
 }
 #endif
@@ -390,6 +394,10 @@ static void EFIAPI ApplyMsrOnAp(void *ctx)
     p->Ap1AdBefore = __readmsr(0x1ADUL);
     p->Ap194Before = __readmsr(0x194UL);
 
+    if (p->Ap194Before & (1ULL << 20)) {
+        (void)IsUnlockedHaswellEp(&cpuid, &ucode);
+        goto report;
+    }
     WriteOcMailboxOffset(OC_DOMAIN_IA,  p->CoreOffsetEncoded);
     WriteOcMailboxOffset(OC_DOMAIN_CLR, p->ClrOffsetEncoded);
 #if MP_ENABLE_SA_CSR
@@ -405,22 +413,28 @@ static void EFIAPI ApplyMsrOnAp(void *ctx)
 
     if (p->ApplyTurboAndLimits && IsUnlockedHaswellEp(&cpuid, &ucode)) {
         cur194 = p->Ap194Before;
-        if ((cur194 & (1ULL << 20)) != 0ULL) {
-            __writemsr(0x194UL, cur194 & ~(1ULL << 20));
-            cur194 = __readmsr(0x194UL);
-        }
         if ((cur194 & (1ULL << 20)) == 0ULL) {
-            __writemsr(0x610UL, p->Msr610);
+            {
+                u64 cur610 = __readmsr(0x610UL);
+                if ((cur610 & (1ULL << 63)) == 0ULL) {
+                    const u64 mask610 = 0x00FFFFFF00FFFFFFULL;
+                    u64 next610 = (cur610 & ~mask610) | (p->Msr610 & mask610);
+                    next610 &= ~(1ULL << 63);
+                    __writemsr(0x610UL, next610);
+                }
+            }
             __writemsr(0x1ADUL, p->Msr1AD);
             __writemsr(0x1AEUL, p->Msr1AE);
-            __writemsr(0x1AFUL, p->Msr1AF);
-            __writemsr(0x620UL, p->Msr620);
+            __writemsr(0x1AFUL, (__readmsr(0x1AFUL) & ~0x800000000000FFFFULL) |
+                                  (p->Msr1AF & 0x800000000000FFFFULL));
+            __writemsr(0x620UL, (__readmsr(0x620UL) & ~0x7F7FULL) | (p->Msr620 & 0x7F7FULL));
             __writemsr(0x194UL, (cur194 & ~(1ULL << 20)) | (p->Msr194 & (1ULL << 20)));
         }
     } else {
         (void)IsUnlockedHaswellEp(&cpuid, &ucode);
     }
 
+report:
     p->ApCpuid    = cpuid;
     p->Ap8B       = ucode;
     p->Ap1AdAfter = __readmsr(0x1ADUL);
@@ -448,7 +462,7 @@ static void SnapshotPackageMsrsFromBsp(msr_payload_t *p)
     }
     p->ApplyTurboAndLimits = IsUnlockedHaswellEp(0, 0) ? 1U : 0U;
     if (p->ApplyTurboAndLimits) {
-        p->Msr610 = (u64)__readmsr(0x610UL);
+        p->Msr610 = (u64)__readmsr(0x610UL) & ~(1ULL << 63);
         p->Msr1AD = (u64)__readmsr(0x1ADUL);
         p->Msr1AE = (u64)__readmsr(0x1AEUL);
         p->Msr1AF = (u64)__readmsr(0x1AFUL);
@@ -528,8 +542,9 @@ static void WriteDiagLog(runtime_services_t *rt, const diag_log_t *logData)
     rt->SetVariable(name, &gDiagGuid, 7U /* NV|BS|RT */, sizeof(*logData), logData);
 }
 
-static u32        gSyncState[2] = { 1U, 0U };
-static diag_log_t gDiagLog      = { 1U };
+static u32           gSyncState[2] = { 1U, 0U };
+static diag_log_t    gDiagLog      = { 1U };
+static msr_payload_t gPayload      = { 1U };
 
 static int TryLocateMp(boot_services_t *bs, mp_services_t **mpOut)
 {
@@ -558,7 +573,6 @@ static int RunSync(system_table_t *st, u8 phase)
     efi_processor_info_t bspInfo, info;
     u32 donePkgs[16];
     u32 doneCount = 0;
-    msr_payload_t payload;
     u8 diag = 0;
 
     if (gSyncState[1] != 0U) return 1;
@@ -614,38 +628,46 @@ static int RunSync(system_table_t *st, u8 phase)
         }
     }
 
-    payload.CoreOffsetEncoded = 0U;
-    payload.ClrOffsetEncoded  = 0U;
-    payload.SaOffsetEncoded   = 0U;
-    payload.ApCpuid           = 0U;
-    payload.Ap194Before       = 0ULL;
-    payload.Ap194After        = 0ULL;
-    payload.Ap1AdBefore       = 0ULL;
-    payload.Ap1AdAfter        = 0ULL;
-    payload.Ap610After        = 0ULL;
-    payload.Ap8B              = 0ULL;
+    gPayload.CoreOffsetEncoded   = 0U;
+    gPayload.ClrOffsetEncoded    = 0U;
+    gPayload.SaOffsetEncoded     = 0U;
+    gPayload.ApplyTurboAndLimits = 0U;
+    gPayload.Msr601              = 0ULL;
+    gPayload.Msr610              = 0ULL;
+    gPayload.Msr1AD              = 0ULL;
+    gPayload.Msr1AE              = 0ULL;
+    gPayload.Msr1AF              = 0ULL;
+    gPayload.Msr620              = 0ULL;
+    gPayload.Msr194              = 0ULL;
+    gPayload.ApCpuid             = 0U;
+    gPayload.Ap194Before         = 0ULL;
+    gPayload.Ap194After          = 0ULL;
+    gPayload.Ap1AdBefore         = 0ULL;
+    gPayload.Ap1AdAfter          = 0ULL;
+    gPayload.Ap610After          = 0ULL;
+    gPayload.Ap8B                = 0ULL;
 
     if (!ReadSetupOffsets(st->RuntimeServices, bs,
-                          &payload.CoreOffsetEncoded, &payload.ClrOffsetEncoded,
-                          &payload.SaOffsetEncoded)) {
+                          &gPayload.CoreOffsetEncoded, &gPayload.ClrOffsetEncoded,
+                          &gPayload.SaOffsetEncoded)) {
         gDiagLog.Diag = 0x04;
         WriteDiag(st->RuntimeServices, 0x04);
         WriteDiagLog(st->RuntimeServices, &gDiagLog);
         return 1;
     }
 
-    SnapshotPackageMsrsFromBsp(&payload);
-    gDiagLog.CoreEnc = payload.CoreOffsetEncoded;
-    gDiagLog.ClrEnc  = payload.ClrOffsetEncoded;
-    gDiagLog.SaEnc   = payload.SaOffsetEncoded;
-    gDiagLog.Bsp1Ad  = payload.Msr1AD;
-    gDiagLog.Bsp610  = payload.Msr610;
-    gDiagLog.Bsp194  = payload.Msr194;
+    SnapshotPackageMsrsFromBsp(&gPayload);
+    gDiagLog.CoreEnc = gPayload.CoreOffsetEncoded;
+    gDiagLog.ClrEnc  = gPayload.ClrOffsetEncoded;
+    gDiagLog.SaEnc   = gPayload.SaOffsetEncoded;
+    gDiagLog.Bsp1Ad  = gPayload.Msr1AD;
+    gDiagLog.Bsp610  = gPayload.Msr610;
+    gDiagLog.Bsp194  = gPayload.Msr194;
 
-    if (!payload.ApplyTurboAndLimits &&
-        payload.CoreOffsetEncoded == 0U &&
-        payload.ClrOffsetEncoded == 0U &&
-        payload.SaOffsetEncoded == 0U) {
+    if (!gPayload.ApplyTurboAndLimits &&
+        gPayload.CoreOffsetEncoded == 0U &&
+        gPayload.ClrOffsetEncoded == 0U &&
+        gPayload.SaOffsetEncoded == 0U) {
         gDiagLog.Diag = 0x05;
         WriteDiag(st->RuntimeServices, 0x05);
         WriteDiagLog(st->RuntimeServices, &gDiagLog);
@@ -654,13 +676,13 @@ static int RunSync(system_table_t *st, u8 phase)
 
 #if MP_ENABLE_SA_CSR
 #ifdef SNOWMOD_DYNAMIC_CFG
-    if (payload.ApplyTurboAndLimits && (gSnowCfg.flags & 1U) != 0U) {
+    if (gPayload.ApplyTurboAndLimits && (gSnowCfg.flags & 1U) != 0U) {
 #else
-    if (payload.ApplyTurboAndLimits) {
+    if (gPayload.ApplyTurboAndLimits) {
 #endif
-        u32 pl1Raw = (u32)(payload.Msr610 & 0x7FFFU);
-        u32 pl2Raw = (u32)((payload.Msr610 >> 32) & 0x7FFFU);
-        u32 tauRaw = (u32)((payload.Msr610 >> 17) & 0x7FU);
+        u32 pl1Raw = (u32)(gPayload.Msr610 & 0x7FFFU);
+        u32 pl2Raw = (u32)((gPayload.Msr610 >> 32) & 0x7FFFU);
+        u32 tauRaw = (u32)((gPayload.Msr610 >> 17) & 0x7FU);
         gDiagLog.CsrEcSocket1 = 0U;
         gDiagLog.CsrE8Socket1 = 0U;
         gDiagLog.CsrAppliedS1 = (u32)ApplyCsrRaplOnSocket(
@@ -684,19 +706,19 @@ static int RunSync(system_table_t *st, u8 phase)
         }
         if (alreadyDone) continue;
 
-        status = mp->StartupThisAP(mp, ApplyMsrOnAp, i, 0, 100000, (void *)&payload, 0);
+        status = mp->StartupThisAP(mp, ApplyMsrOnAp, i, 0, 100000, (void *)&gPayload, 0);
         if (status == EFI_SUCCESS && doneCount < 16U) {
             donePkgs[doneCount++] = info.Location.Package;
             if (doneCount == 1U) {
-                gDiagLog.Ap194Before = payload.Ap194Before;
-                gDiagLog.Ap194After  = payload.Ap194After;
-                gDiagLog.Ap1AdBefore = payload.Ap1AdBefore;
-                gDiagLog.Ap1AdAfter  = payload.Ap1AdAfter;
-                gDiagLog.Ap610After  = payload.Ap610After;
-                gDiagLog.ApUnlocked  = (payload.ApCpuid == 0x000306F2U && (payload.Ap8B >> 32) == 0ULL) ? 1U : 0U;
-                gDiagLog.LockedSkip  = ((payload.Ap194Before & (1ULL << 20)) != 0ULL &&
-                                        (payload.Ap194After  & (1ULL << 20)) != 0ULL &&
-                                        payload.Ap1AdBefore == payload.Ap1AdAfter) ? 1U : 0U;
+                gDiagLog.Ap194Before = gPayload.Ap194Before;
+                gDiagLog.Ap194After  = gPayload.Ap194After;
+                gDiagLog.Ap1AdBefore = gPayload.Ap1AdBefore;
+                gDiagLog.Ap1AdAfter  = gPayload.Ap1AdAfter;
+                gDiagLog.Ap610After  = gPayload.Ap610After;
+                gDiagLog.ApUnlocked  = (gPayload.ApCpuid == 0x000306F2U && (gPayload.Ap8B >> 32) == 0ULL) ? 1U : 0U;
+                gDiagLog.LockedSkip  = ((gPayload.Ap194Before & (1ULL << 20)) != 0ULL &&
+                                        (gPayload.Ap194After  & (1ULL << 20)) != 0ULL &&
+                                        gPayload.Ap1AdBefore == gPayload.Ap1AdAfter) ? 1U : 0U;
             }
         }
     }

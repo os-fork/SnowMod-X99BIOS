@@ -43,6 +43,7 @@ def audit_pe_bytes(
     pe: bytes,
     require_base_10000: bool = True,
     allow_zero_csum: bool = False,
+    allow_ia32: bool = False,
 ) -> dict:
     issues: list[str] = []
     if len(pe) < 0x100 or pe[:2] != b"MZ":
@@ -56,24 +57,32 @@ def audit_pe_bytes(
     machine, num_sec, _ts, _sym, _nsym, opt_sz, chars = struct.unpack_from("<HHIIIHH", pe, coff)
     opt = coff + 20
     magic = struct.unpack_from("<H", pe, opt)[0]
-    if machine != 0x8664 or magic != 0x20B:
+    is_ia32 = allow_ia32 and machine == 0x014C and magic == 0x10B
+    if not is_ia32 and (machine != 0x8664 or magic != 0x20B):
         issues.append(f"Not PE32+ x64 (machine=0x{machine:X}, magic=0x{magic:X})")
 
     if chars & 0x0001:
         issues.append("IMAGE_FILE_RELOCS_STRIPPED is set")
 
-    image_base = struct.unpack_from("<Q", pe, opt + 24)[0]
-    maj_sub, min_sub = struct.unpack_from("<HH", pe, opt + 48)
-    subsystem = struct.unpack_from("<H", pe, opt + 68)[0]
-    reloc_rva, reloc_sz = struct.unpack_from("<II", pe, opt + 112 + 5 * 8)
+    if is_ia32:
+        image_base = struct.unpack_from("<I", pe, opt + 28)[0]
+        maj_sub, min_sub = struct.unpack_from("<HH", pe, opt + 48)
+        subsystem = struct.unpack_from("<H", pe, opt + 68)[0]
+        reloc_rva, reloc_sz = struct.unpack_from("<II", pe, opt + 96 + 5 * 8)
+    else:
+        image_base = struct.unpack_from("<Q", pe, opt + 24)[0]
+        maj_sub, min_sub = struct.unpack_from("<HH", pe, opt + 48)
+        subsystem = struct.unpack_from("<H", pe, opt + 68)[0]
+        reloc_rva, reloc_sz = struct.unpack_from("<II", pe, opt + 112 + 5 * 8)
 
-    if require_base_10000 and image_base not in (0x0, 0x10000):
+    if not is_ia32 and require_base_10000 and image_base not in (0x0, 0x10000):
         issues.append(f"ImageBase=0x{image_base:X} (expected 0x10000 or 0x0)")
-    if subsystem != 11:
-        issues.append(f"Subsystem={subsystem} (expected 11 EFI_BOOT_SERVICE_DRIVER)")
-    if maj_sub < 5:
+    allowed_sub = (10, 11) if is_ia32 else (11,)
+    if subsystem not in allowed_sub:
+        issues.append(f"Subsystem={subsystem} (expected {allowed_sub})")
+    if not is_ia32 and maj_sub < 5:
         issues.append(f"MajorSubsystemVersion={maj_sub} (expected >= 5)")
-    if reloc_rva == 0 or reloc_sz == 0:
+    if not is_ia32 and (reloc_rva == 0 or reloc_sz == 0):
         issues.append("Empty .reloc directory")
 
     csum_ok, stored_csum, calc_csum = ac.pe_checksum_valid(pe)
@@ -147,8 +156,13 @@ def audit_rom_ffs(buf8: bytes, filter_guid: str | None = None) -> list[dict]:
                 issues.append(f"Unaligned FFS offset 0x{fv_s + fpos:X}")
             if hdr_csum != exp_csum:
                 issues.append(f"FFS hdr checksum 0x{hdr_csum:02X} != 0x{exp_csum:02X}")
-            if hdr[0x11] != 0xAA:
-                issues.append(f"FFS FileCheck=0x{hdr[0x11]:02X} != 0xAA")
+            attr = hdr[0x13]
+            if (attr & 0x40) == 0:
+                if hdr[0x11] != 0xAA:
+                    issues.append(f"FFS FileCheck=0x{hdr[0x11]:02X} != 0xAA")
+            else:
+                if ((sum(fbody) + hdr[0x11]) & 0xFF) != 0:
+                    issues.append(f"FFS DataCheck=0x{hdr[0x11]:02X} invalid")
             if state != 0xF8:
                 issues.append(f"FFS State=0x{state:02X} != 0xF8")
 
@@ -164,11 +178,8 @@ def audit_rom_ffs(buf8: bytes, filter_guid: str | None = None) -> list[dict]:
                     pe,
                     require_base_10000=is_snowmod,
                     allow_zero_csum=(gstr == ac.GUID_BRAND),
+                    allow_ia32=(ftype == 0x06),
                 )
-                # Classic A134 (<= 3500B) is legacy 8086/hand-assembled without .reloc or stock CheckSum
-                if gstr == ac.GUID_A134 and len(pe) <= 3500:
-                    pe_res["issues"] = []
-                    pe_res["passed"] = True
                 issues.extend(pe_res["issues"])
 
             results.append({
@@ -213,7 +224,11 @@ def scan_mp_guids(buf8: bytes) -> dict:
 
 def _load_8m(path: pathlib.Path) -> bytes:
     raw = path.read_bytes()
-    return raw[0x800000:] if len(raw) == 0x1000000 else raw
+    if len(raw) == 0x1000000:
+        if b"_FVH" in raw[:0x800000]:
+            return raw
+        return raw[0x800000:]
+    return raw
 
 
 def cmd_audit_pe(args: argparse.Namespace) -> int:
@@ -268,6 +283,8 @@ def cmd_verify_board(args: argparse.Namespace) -> int:
     bdir = args.board
     all_ok = True
     for p in sorted(bdir.glob("*_8M.bin")):
+        if p.name.upper().startswith("BACKUP_"):
+            continue
         items = audit_rom_ffs(p.read_bytes())
         bad = [it for it in items if not it["passed"]]
         if bad:

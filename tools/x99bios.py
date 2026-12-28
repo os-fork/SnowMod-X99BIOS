@@ -22,8 +22,22 @@ import uuid
 from collections import defaultdict
 
 SKILL_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-DEFAULT_GLOSSARY = os.path.join(SKILL_DIR, 'references', 'x99_glossary.json')
-DEFAULT_NARROW_FONT = os.path.join(SKILL_DIR, 'resources', 'narrow_font_8x19.bin')
+
+
+def _resolve_asset(*rel_parts):
+    candidates = [
+        os.path.join(SKILL_DIR, *rel_parts),
+        os.path.join(os.path.dirname(SKILL_DIR), '.agents', 'skills', 'x99-bios-mod', *rel_parts),
+        os.path.join(os.path.expanduser('~'), '.gemini', 'config', 'skills', 'x99-bios-mod', *rel_parts),
+    ]
+    for path in candidates:
+        if os.path.exists(path):
+            return path
+    return candidates[0]
+
+
+DEFAULT_GLOSSARY = _resolve_asset('references', 'x99_glossary.json')
+DEFAULT_NARROW_FONT = _resolve_asset('resources', 'narrow_font_8x19.bin')
 
 u16 = lambda d, o: struct.unpack_from('<H', d, o)[0]
 u24 = lambda d, o: d[o] | (d[o + 1] << 8) | (d[o + 2] << 16)

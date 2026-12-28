@@ -661,27 +661,44 @@ def make_pad_ffs(pad_len: int) -> bytes:
     return bytes(hdr) + b"\xff" * (pad_len - 24)
 
 
+def _ffs_req_align(attr: int) -> int:
+    code = (attr >> 3) & 7
+    if attr & 0x02:  # FFS_ATTRIB_DATA_ALIGNMENT_2
+        return 1 << (16 + code)
+    return _ALIGN_TABLE[code]
+
+
 def repack_fv_bytes_aligned(fv: dict, updated_by_guid: dict[str, bytes]) -> bytes:
     """Repack an FV preserving FFS DataAlignment with valid PAD (0xF0) files."""
-    # Ensure we never accidentally shift MPDT/FIT bootblock FV
-    assert b"MPDT" not in fv["hdr_bytes"], "Refusing to repack FV with MPDT"
     files = fv["files"]
-    out = bytearray(fv["hdr_bytes"])
+    for f in files:
+        fg = f["guid"].upper()
+        if fg == "17088572-377F-44EF-8F4E-B09FFF46A070" or b"MPDT" in f["raw"][-64:]:
+            raise RuntimeError(f"Refusing to repack FV at {hex(fv['off'])}: contains microcode/MPDT file {f['guid']}")
+        if f["type"] == 0x00 or b"_FIT_   " in f["raw"]:
+            raise RuntimeError(f"Refusing to repack FV at {hex(fv['off'])}: contains bare _FIT_ / type 0x00 entry")
+        if f["type"] != 0xF0 and (f["raw"][0x13] & 0x04) != 0:
+            raise RuntimeError(f"Refusing to repack FV at {hex(fv['off'])}: contains FFS_ATTRIB_FIXED file {f['guid']}")
 
     def _try_pack(drop_old_pads_before_aligned: bool) -> bytes:
         buf = bytearray(fv["hdr_bytes"])
         for idx, f in enumerate(files):
             blob = updated_by_guid.get(f["guid"], f["raw"])
-            if drop_old_pads_before_aligned and f["type"] == 0xF0 and f["guid"] not in updated_by_guid:
+            if (
+                drop_old_pads_before_aligned
+                and idx > 0
+                and f["type"] == 0xF0
+                and f["guid"] not in updated_by_guid
+            ):
                 if idx + 1 < len(files):
                     nxt_blob = updated_by_guid.get(files[idx + 1]["guid"], files[idx + 1]["raw"])
-                    nxt_align = _ALIGN_TABLE[(nxt_blob[0x13] >> 3) & 7]
+                    nxt_align = _ffs_req_align(nxt_blob[0x13])
                     if nxt_align > 1:
                         continue
             # 8-byte boundary between FFS files
             buf += b"\xff" * ((-len(buf)) & 7)
             if blob[0x12] != 0xF0:
-                req_align = _ALIGN_TABLE[(blob[0x13] >> 3) & 7]
+                req_align = _ffs_req_align(blob[0x13])
                 if req_align > 1 and (len(buf) + 24) % req_align != 0:
                     # Need PAD >= 24 bytes, multiple of 8, such that (len(buf) + pad + 24) % req_align == 0
                     rem = (-(len(buf) + 24)) % req_align
@@ -847,8 +864,22 @@ def sanitize_bios_buf(buf: bytes, dry_run: bool = True, is_dual_socket: bool = F
     out = bytearray(buf)
     for fv_idx, fmap in outer_updates_by_fv.items():
         fv = fvs[fv_idx]
-        new_fv = repack_fv_bytes_aligned(fv, fmap)
-        out[fv["off"] : fv["off"] + fv["len"]] = new_fv
+        # Prefer zero-relocation in-place PAD + FV tail append so unedited modules (incl. 17088572) never move
+        used_in_place = False
+        try:
+            import uuid as _uuid
+            import converge_roms as _cr
+            trial = bytearray(out)
+            for g_str, new_ffs in fmap.items():
+                _cr.replace_or_relocate_ffs(trial, _uuid.UUID(g_str).bytes_le, new_ffs)
+            _cr.normalize_fvs_pads_and_alignment(trial)
+            out = trial
+            used_in_place = True
+        except Exception:
+            used_in_place = False
+        if not used_in_place:
+            new_fv = repack_fv_bytes_aligned(fv, fmap)
+            out[fv["off"] : fv["off"] + fv["len"]] = new_fv
 
     new_buf = bytes(out)
 

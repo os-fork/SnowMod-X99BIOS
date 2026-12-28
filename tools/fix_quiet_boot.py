@@ -177,6 +177,73 @@ def patch_nvram_amitsesetup(buf: bytearray) -> int:
     return patched
 
 
+def patch_9221315b_amitsesetup(buf: bytearray) -> int:
+    """Sync AMITSESetup[0x50] = 0x01 inside 9221315B FFS section 0x19."""
+    g_922_le = uuid.UUID("9221315B-30BB-46B5-813E-1B1BF4712BD3").bytes_le
+    needle = b"AMITSESetup\x00"
+    for fv_s, fv_l, fv_hl, _ in ac.parse_fvs(bytes(buf)):
+        fv_sub = bytes(buf[fv_s : fv_s + fv_l])
+        for fpos, fg, ft, fb in ac.iter_ffs(fv_sub, fv_hl):
+            if fg != g_922_le or ft == 0xF0:
+                continue
+            attr = fv_sub[fpos + 19]
+            secss = ac.parse_sections(fb)
+            lzs = next(
+                (s for s in secss if isinstance(s[0], int) and s[0] == 0x02 and s[1][:16] == ac.GUID_LZMA),
+                None,
+            )
+            if lzs:
+                orig_lzhdr = bytearray(lzs[1][:20])
+                doff = struct.unpack_from("<H", lzs[1], 16)[0]
+                orig_pl = lzs[1][doff - 4 :]
+                dec = ac.lzma_decompress_efi(orig_pl)
+                dsecs = [(t, d) for t, d in ac.parse_sections(dec) if isinstance(t, int)]
+            else:
+                dsecs = [(t, d) for t, d in secss if isinstance(t, int)]
+            raw19 = next((d for t, d in dsecs if t == 0x19), None)
+            if raw19 is None or raw19[:4] != b"NVAR":
+                return 0
+            new19 = bytearray(raw19)
+            sd_sz = struct.unpack_from("<H", new19, 4)[0]
+            changed = 0
+            pos = 0
+            while pos < sd_sz:
+                idx = new19.find(needle, pos, sd_sz)
+                if idx == -1:
+                    break
+                pos = idx + 1
+                if idx < 11:
+                    continue
+                nvar_start = idx - 11
+                if new19[nvar_start : nvar_start + 4] != b"NVAR":
+                    continue
+                sz = struct.unpack_from("<H", new19, nvar_start + 4)[0]
+                flags = new19[nvar_start + 9]
+                target_off = idx + len(needle) + 0x50
+                if sz < 11 + len(needle) + 0x51 or nvar_start + sz > sd_sz or target_off >= nvar_start + sz:
+                    continue
+                if new19[target_off] != 0x01:
+                    new19[target_off] = 0x01
+                    if flags & 0x40:
+                        csum_off = nvar_start + sz - 1
+                        new19[csum_off] = (-sum(new19[nvar_start:csum_off])) & 0xFF
+                    changed += 1
+            if changed:
+                new_dsecs = [(t, bytes(new19) if t == 0x19 else d) for t, d in dsecs]
+                if lzs:
+                    inner = cr.build_sections(new_dsecs)
+                    comp = cr.lzma_compress_efi_with_hdr(inner, orig_pl)
+                    attr_val = struct.unpack_from("<H", orig_lzhdr, 18)[0] | 0x01
+                    struct.pack_into("<H", orig_lzhdr, 18, attr_val)
+                    new_body = cr.build_sections([(0x02, bytes(orig_lzhdr) + comp)])
+                else:
+                    new_body = cr.build_sections(new_dsecs)
+                new_ffs = cr.build_ffs(g_922_le, ft, attr, new_body, state=0xF8)
+                cr.replace_or_relocate_ffs(buf, g_922_le, new_ffs)
+            return changed
+    return 0
+
+
 def find_setup_ffs(buf8: bytes) -> tuple[int, int, int, bytes]:
     """Return (ftype, attr, state, body) for top-level Setup FFS."""
     for fv_s, fv_l, fv_hl, _ in ac.parse_fvs(buf8):
@@ -206,8 +273,9 @@ def patch_image_8m(orig_8m: bytes, bak8: bytes, kind: str, is_def: bool) -> tupl
     cr.replace_or_relocate_ffs(buf, GUID_SETUP_LE, new_ffs)
     cr.normalize_fvs_pads_and_alignment(buf)
 
-    # 2. Patch NVRAM AMITSESetup[0x50] = 1 in FV0 & FV1
+    # 2. Patch NVRAM AMITSESetup[0x50] = 1 in FV0/FV1 and 9221315B
     nvar_count = patch_nvram_amitsesetup(buf)
+    patch_9221315b_amitsesetup(buf)
 
     post_8m = bytes(buf)
     assert len(post_8m) == 0x800000

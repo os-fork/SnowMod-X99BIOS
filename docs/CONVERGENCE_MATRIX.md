@@ -1,16 +1,16 @@
 # SnowMod-X99BIOS 固件架构收敛与稳定性审计基线
 
-> 本文件由 `python tools/audit_convergence.py --markdown docs/CONVERGENCE_MATRIX.md` 自动扫描全部 102 款主板二进制镜像生成。
+> 本文件由 `python tools/audit_convergence.py --markdown docs/CONVERGENCE_MATRIX.md` 自动扫描全部 103 款主板二进制镜像生成。
 
 ## 一、核心收敛指标汇总
 
-- **覆盖主板**：102 款（已验证 41 款 / 未实机测试 61 款）
-- **容器 / FIT / 微码 / `_DEF` 一致性**：异常镜像 **0** 款（102 款全部通过 `IFD/ME`、`8M==ROM[8M:]`、`FIT`、`0x306F2` 清除、`MPDT` 与 LZMA 校验）
-- **`A134C001` 主线**：`v5` 主镜像 **102** 款 / 经典主镜像 **0** 款；存在 `MSR 0x620`（`MIN/MAX` 字节序互换）缺陷的主镜像：**0** 款
-- **`PpmInitialize (3FFCAE95)` 策略收敛**：已打 3 点补丁 **98** 款（PE CheckSum 未更新：**0** 款）；保留原厂 `PpmInitialize` 的 `v5.5` 主镜像：**4** 款（`Angxun-X99M-DM3-V3.2`、`Huananzhi-X99-QD4-V1.0`、`Huananzhi-X99-QD4-V3.0`、`Koenao-X99D4M4`）
+- **覆盖主板**：103 款（已验证 43 款 / 未实机测试 60 款）
+- **容器 / FIT / 微码 / `_DEF` 一致性**：异常镜像 **0** 款（103 款全部通过 `IFD/ME`、`8M==ROM[8M:]`、`FIT`、`0x306F2` 清除、`MPDT` 与 LZMA 校验）
+- **`A134C001` 主线**：`v5` 主镜像 **103** 款 / 经典主镜像 **0** 款；存在 `MSR 0x620`（`MIN/MAX` 字节序互换）缺陷的主镜像：**0** 款
+- **`PpmInitialize (3FFCAE95)` 策略收敛**：已打 3 点补丁 **99** 款（PE CheckSum 未更新：**0** 款）；保留原厂 `PpmInitialize` 的 `v5.5` 主镜像：**4** 款（`Angxun-X99M-DM3-V3.2`、`Huananzhi-X99-QD4-V1.0`、`Huananzhi-X99-QD4-V3.0`、`Koenao-X99D4M4`）
 - **活跃 NVRAM 未同步风险**：检出 **0** 款主板存在活跃 `FV0/FV1` 或活跃 `Setup`/`IntelSetup` 尾节点与 `StdDefaults` 不一致
 
-## 二、全 102 款主板逐项审计矩阵
+## 二、全 103 款主板逐项审计矩阵
 
 | 主板目录 | 状态 | 主镜像 | `A134C001` | 诊断变量 | `620`缺陷 | `PpmInitialize` | `CheckSum` | 活跃 NVRAM 问题 | `_DEF`一致性 | 可选 `_V5` |
 |---|---|---|---|---|---|---|---|---|---|---|
@@ -50,7 +50,7 @@
 | `Huananzhi-X99-CD3-GAMING` | 未测 | `CD3GZH_8M.bin` | `v5.5(14848B)` | `Cd3A134Dig` | 无 | Patched(sigA) | OK | 正常 | OK | - |
 | `Huananzhi-X99-CD4-GAMING` | 未测 | `CD4ZH_8M.bin` | `v5.5(14848B)` | `Sm17ECA134D` | 无 | Patched(sigA) | OK | 正常 | OK | - |
 | `Huananzhi-X99-CH8-V3.0` | 未测 | `CH8ZH_8M.bin` | `v5.5(14848B)` | `Ch8A134Dig` | 无 | Patched(sigB) | OK | 正常 | OK | - |
-| `Huananzhi-X99-F8-V5.0` | 未测 | `F8ZH_V50_8M.bin` | `v5.5(14848B)` | `F8V50A134Dg` | 无 | Patched(sigA) | OK | 正常 | OK | - |
+| `Huananzhi-X99-F8-V5.0` | 社区 | `F8ZH_V50_8M.bin` | `v5.5(14848B)` | `F8V50A134Dg` | 无 | Patched(sigA) | OK | 正常 | OK | - |
 | `Huananzhi-X99-F8D-PLUS-V1.2` | 未测 | `F8DPV12ZH_8M.bin` | `v5.5(14848B)` | `Sm17CBA134D` | 无 | Patched(sigB) | OK | 正常 | OK | - |
 | `Huananzhi-X99-F8D-PLUS-V1.3` | 社区 | `F8DPZH_8M.bin` | `v5.5(14848B)` | `F8dpA134Dig` | 无 | Patched(sigA) | OK | 正常 | OK | - |
 | `Huananzhi-X99-F8D-V2.0` | 未测 | `F8DV2ZH_8M.bin` | `v5.5(14848B)` | `F8dv2A134Dig` | 无 | Patched(sigB) | OK | 正常 | OK | - |
@@ -112,6 +112,7 @@
 | `Koenao-ZX-X99D3-V1.5` | 未测 | `ZXD3V15ZH_8M.bin` | `v5.5(14848B)` | `Zd15A134Dig` | 无 | Patched(sigB) | OK | 正常 | OK | - |
 | `Koenao-ZX-X99D3-V2.0` | 社区 | `ZXD3V2ZH_8M.bin` | `v5.5(14848B)` | `Zxd3A134Dig` | 无 | Patched(sigB) | OK | 正常 | OK | - |
 | `Koenao-ZX-X99D3-V2.0-X99D3201` | 未测 | `XD3201ZH_8M.bin` | `v5.5(14848B)` | `Zxd3A134Dig` | 无 | Patched(sigB) | OK | 正常 | OK | - |
+| `Koenao-ZX-X99D3M-V1.21` | 社区 | `D3M121ZH_8M.bin` | `v5.5(14848B)` | `D3m121A134Dg` | 无 | Patched(sigB) | OK | 正常 | OK | - |
 | `Koenao-ZX-X99D3T-V1.01` | 未测 | `ZXD3T101ZH_8M.bin` | `v5.5(14848B)` | `Sm17CAA134D` | 无 | Patched(sigB) | OK | 正常 | OK | - |
 | `Soyo-X99E-D3` | 未测 | `X99ED3ZH_8M.bin` | `v5.5(14848B)` | `SoyoA134Dig` | 无 | Patched(sigB) | OK | 正常 | OK | - |
 | `TG-X99G581` | 未测 | `G581ZH_8M.bin` | `v5.5(14848B)` | `G581A134Dig` | 无 | Patched(sigB) | OK | 正常 | OK | - |
@@ -120,10 +121,10 @@
 ## 三、收敛状态与实机验证闭环
 
 1. **`A134C001` `MSR 0x620` 修复与 `v5.5` 统一发布**
-   - 全部 102 款主板的 `v5.5` 主镜像与 `_DEF` 伴随镜像已统一使用 `A134C001 v5.5`（含 `ocBins == 7` `MSR 0x150` 接管、`0x50`/80x 边界统一、`MSR 0x601 <= 2040` 钳位与 `SmOcSnap` 快照）及 `A134S3Pei v5.5` 构建。
+   - 全部 103 款主板的 `v5.5` 主镜像与 `_DEF` 伴随镜像已统一使用 `A134C001 v5.5`（含 `ocBins == 7` `MSR 0x150` 接管、`0x50`/80x 边界统一、`MSR 0x601 <= 2040` 钳位与 `SmOcSnap` 快照）及 `A134S3Pei v5.5` 构建。
 2. **活跃 NVRAM（`FV0/FV1` 与链表尾节点）全同步与归零恢复**
-   - 全部 102 款主板活跃 `FV0/FV1` 的 `StdDefaults` 与 `Setup`/`IntelSetup` 活跃尾节点均已全量恢复并对齐 `StdDefaults`（清除实机备份尾节点残留的旧机历史设置，0 字节差异），首刷即可按干净默认生效无需依赖清 CMOS。
+   - 全部 103 款主板活跃 `FV0/FV1` 的 `StdDefaults` 与 `Setup`/`IntelSetup` 活跃尾节点均已全量恢复并对齐 `StdDefaults`（清除实机备份尾节点残留的旧机历史设置，0 字节差异），首刷即可按干净默认生效无需依赖清 CMOS。
 3. **`PpmInitialize` 与 PE CheckSum 统一收口**
-   - 全部 98 款适用主板主镜像已统一应用 3 点补丁并重算 PE OptionalHeader `CheckSum`；仅 4 款特殊兼容性主板（`Angxun-X99M-DM3-V3.2`、`Huananzhi-X99-QD4-V1.0`、`Huananzhi-X99-QD4-V3.0`、`Koenao-X99D4M4`）保留原厂 `PpmInitialize` 搭配 `A134C001 v5.5`。
+   - 全部 99 款适用主板主镜像已统一应用 3 点补丁并重算 PE OptionalHeader `CheckSum`；仅 4 款特殊兼容性主板（`Angxun-X99M-DM3-V3.2`、`Huananzhi-X99-QD4-V1.0`、`Huananzhi-X99-QD4-V3.0`、`Koenao-X99D4M4`）保留原厂 `PpmInitialize` 搭配 `A134C001 v5.5`。
 4. **使用 `tools/运行态诊断.bat` 打通实机反馈闭环**
-   - 玩家在 Windows 下以管理员运行 `tools/运行态诊断.bat` 即可免 UEFI Shell 读取 `*A134D`/`*Dig`/`*Log` 运行态变量、GPT/UEFI 与 `mcupdate` 旁路状态，用于加速完成剩余 61 款未实机主板的验证。
+   - 玩家在 Windows 下以管理员运行 `tools/运行态诊断.bat` 即可免 UEFI Shell 读取 `*A134D`/`*Dig`/`*Log` 运行态变量、GPT/UEFI 与 `mcupdate` 旁路状态，用于加速完成剩余 60 款未实机主板的验证。

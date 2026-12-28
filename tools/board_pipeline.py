@@ -997,6 +997,10 @@ def _apply_pack_and_sync(entry: dict, apply_changes: bool) -> int:
     bak_raw = bak_path.read_bytes()
     bak8 = bak_raw[0x800000:] if len(bak_raw) >= 0x1000000 else bak_raw
     ifd_me = bak_raw[:0x800000] if len(bak_raw) == 0x1000000 else None
+    baks, _ = ac.extract_modules(bak8)
+    keep_stock_ppm = (entry["board"] in cr.ORIG_PPM_BOARDS) or (
+        entry.get("ppm", {}).get("strategy") == "stock"
+    )
 
     with tempfile.TemporaryDirectory() as tmp:
         tmp_dir = pathlib.Path(tmp)
@@ -1021,21 +1025,22 @@ def _apply_pack_and_sync(entry: dict, apply_changes: bool) -> int:
                     cr.replace_or_relocate_ffs(buf, cr.G_A134_LE, new_ffs)
                     changes.append(f"A134C001({len(built['A134C001'])}B)")
 
-                new_ppm_pe, ppm_changed = cr.patch_ppm_pe(mods[ac.GUID_PPM]["pe"])
-                if ppm_changed:
-                    orig_ftype, orig_attr, orig_body = 0x07, 0x00, b""
-                    for fv_s, fv_l, fv_hl, _ in ac.parse_fvs(bytes(buf)):
-                        fv_sub = bytes(buf[fv_s : fv_s + fv_l])
-                        for fpos, fguid, ft, fb in ac.iter_ffs(fv_sub, fv_hl):
-                            if fguid == cr.G_PPM_LE:
-                                orig_ftype = ft
-                                orig_attr = fv_sub[fpos + 0x13]
-                                orig_body = fb
-                                break
-                    new_body = cr.rebuild_ppm_body_with_pe(orig_body, new_ppm_pe)
-                    new_ffs = cr.build_ffs(cr.G_PPM_LE, orig_ftype, orig_attr, new_body, state=0xF8)
-                    cr.replace_or_relocate_ffs(buf, cr.G_PPM_LE, new_ffs)
-                    changes.append(f"PpmInit({len(new_ppm_pe)}B)")
+                if not keep_stock_ppm and ac.GUID_PPM in mods:
+                    new_ppm_pe, ppm_changed = cr.patch_ppm_pe(mods[ac.GUID_PPM]["pe"])
+                    if ppm_changed:
+                        orig_ftype, orig_attr, orig_body = 0x07, 0x00, b""
+                        for fv_s, fv_l, fv_hl, _ in ac.parse_fvs(bytes(buf)):
+                            fv_sub = bytes(buf[fv_s : fv_s + fv_l])
+                            for fpos, fguid, ft, fb in ac.iter_ffs(fv_sub, fv_hl):
+                                if fguid == cr.G_PPM_LE:
+                                    orig_ftype = ft
+                                    orig_attr = fv_sub[fpos + 0x13]
+                                    orig_body = fb
+                                    break
+                        new_body = cr.rebuild_ppm_body_with_pe(orig_body, new_ppm_pe)
+                        new_ffs = cr.build_ffs(cr.G_PPM_LE, orig_ftype, orig_attr, new_body, state=0xF8)
+                        cr.replace_or_relocate_ffs(buf, cr.G_PPM_LE, new_ffs)
+                        changes.append(f"PpmInit({len(new_ppm_pe)}B)")
 
             nv_actions = cr.sync_nvram(buf, bak8, is_def=("_DEF_" in img_name))
             changes.extend(nv_actions)
@@ -1045,6 +1050,13 @@ def _apply_pack_and_sync(entry: dict, apply_changes: bool) -> int:
             fit_ok, fit_msg = ac.check_fit_and_ucode(post_bytes)
             if not fit_ok:
                 raise AssertionError(f"FIT check failed on {path8}: {fit_msg}")
+            p_mods, p_errs = ac.extract_modules(post_bytes)
+            p_errs.extend(ac.check_spf_integrity(bak8, post_bytes, baks, p_mods))
+            if p_errs:
+                raise AssertionError(f"Post container/SPF errors on {path8}: {p_errs}")
+            nv_chk = ac.audit_nvram(bak8, post_bytes, is_def=("_DEF_" in img_name))
+            if nv_chk["issues"]:
+                raise AssertionError(f"Post NVRAM errors on {path8}: {nv_chk['issues']}")
             dxe_items = ad.audit_rom_ffs(post_bytes)
             dxe_bad = [it for it in dxe_items if not it["passed"]]
             if dxe_bad:
@@ -1147,7 +1159,7 @@ def main() -> int:
     p_sm = sub.add_parser("sync-manifest", help="Generate/refresh common/boards.json from repo")
     p_sm.set_defaults(func=cmd_sync_manifest)
 
-    p_va = sub.add_parser("verify-all", help="Verify all 45 boards against common/boards.json")
+    p_va = sub.add_parser("verify-all", help="Verify all boards against common/boards.json")
     p_va.set_defaults(func=cmd_verify_all)
 
     p_bd = sub.add_parser("build-drivers", help="Compile DXE drivers for a board from common/src/")
@@ -1160,7 +1172,7 @@ def main() -> int:
     p_ps.add_argument("--apply", action="store_true", help="Write changes to disk (default dry-run)")
     p_ps.set_defaults(func=cmd_pack_and_sync)
 
-    p_gf = sub.add_parser("gen-flash-scripts", help="Build v6.3 flash kits")
+    p_gf = sub.add_parser("gen-flash-scripts", help="Build v6.5 flash kits")
     p_gf.add_argument("--board", default=None)
     p_gf.add_argument("--dry-run", action="store_true")
     p_gf.set_defaults(func=cmd_gen_flash_scripts)

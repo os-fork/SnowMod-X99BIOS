@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-SnowMod-X99BIOS 43-board firmware architecture convergence & stability auditor.
+SnowMod-X99BIOS all-board firmware architecture convergence & stability auditor.
 
 Inspects all board directories (`*_8M.bin`, `*_DEF_8M.bin`, `*_V5_8M.bin`,
 `*_NATIVE*.bin`, `*.ROM`, and `bak/*`) and reports:
@@ -381,7 +381,7 @@ def analyze_a134(pe: bytes) -> dict:
     else:
         gen = f"v5.5({sz}B)" if b"SmOcSnap" in pe else f"v5-C({sz}B)"
     return {
-        "gen": gen,
+        "gen": f"v5.6({sz}B)" if b"SmPerfSnap" in pe else gen,
         "csr": has_csr,
         "sa": has_sa,
         "diag": ",".join(diag_tags) if diag_tags else "-",

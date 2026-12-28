@@ -130,6 +130,7 @@
 
 > 以下仅保留最近更新（2026-12-21 ~ 2026-12-28），完整历史见 [CHANGELOG.md](CHANGELOG.md)。
 
+* **2026-12-28（社区实测同步：华南 `X99-F8 V5.0` & 全仓 `X_DOS.bat` 防呆修复）**：[华南金牌 X99-F8 V5.0](Huananzhi-X99-F8-V5.0/README.md)（`$FID = G3X99916`）晋级 `✅ 社区已实测`（[Issue #78](https://github.com/snow930/SnowMod-X99BIOS/issues/78)：`@kimouser64` 使用编程器烧录 16M 镜像正常开机进系统）；同步排查并清理全仓 95 份 `X_DOS.bat` 在 16M 读取失败回退分支中残留的旧版 `*_BIOS_ONLY.bat` 提示，补上 DOS 手动刷 8M 必须加 `-bios`（`fpt -f <8M_FILE>.bin -bios`）的明确防砖警告。本次仅更新验证状态与 DOS 脚本提示，不涉及 BIOS 镜像改动。
 * **2026-12-28（社区实测同步：科脑 `ZX-X99D3M V1.21`）**：[科脑 ZX-X99D3M V1.21](Koenao-ZX-X99D3M-V1.21/README.md)（`$FID = 99D3M006`）晋级 `✅ 社区已实测`（[Discussion #79](https://github.com/snow930/SnowMod-X99BIOS/discussions/79)：`@TigerShota` 使用 `E5-2698B v3` + 32 GB DDR3 8G×4 + `HD 6850 2G` 实测 `_DEF` 版 `D3M121ZH_DEF_8M.bin` 正常点亮，中文 BIOS 菜单、`SmOcSnap` 诊断及 10 核满载全核鸡血 `3.39–3.40 GHz` 均正常）。本次仅更新验证状态，不涉及 BIOS 镜像改动，已刷机用户无需重刷。
 * **2026-12-28（新增科脑 `ZX-X99D3M V1.21` 8MB 纯 BIOS 定制版，全仓扩至 105 款 / 15 品牌）**：基于 `@TigerShota` 在 [Discussion #79](https://github.com/snow930/SnowMod-X99BIOS/discussions/79) 提供的 8 MB 纯 BIOS Region 底包（`$FID = 99D3M006`，`2024-03-05`，DDR3，`NCT5532D`，`ALC892`）新增 [科脑 ZX-X99D3M V1.21](Koenao-ZX-X99D3M-V1.21/README.md)（严格仅提供 `D3M121ZH_8M.bin` / `D3M121ZH_DEF_8M.bin` 与 `-bios` 脚本，严禁与 `99D3M005` / `9D3MR202` 混刷）；完整集成 **SnowMod v5.5**（移除 `0x306F2`、保留 E5 v4 `0x406F1`、`A134C001`/`A134S3Pei` v5.5、`PpmInitialize` 三点防覆写、原厂原生 ReBAR、`0x03F0`/`0x007D`/`0x007E`/`0x0381`/`0x03A3` 解锁、`Form 0x0081` 入口及 `$SPF` 同步、`800×600` 对齐、四重默认同步、`894` 字形 `SimSun 16px` / `0` 缺字、`SnowModBrandDxe` 与 `SnowModGopLogoDxe`）。
 
@@ -169,7 +170,7 @@
 
 ### 🏷️ 文件命名与版本说明
 
-全仓 91 款主板现已统一升级至 **SnowMod v5.5** 核心，文件名中的数字仅用于区分固件批次或主板硬件版本，**并非主板厂商原厂版本号**：
+全仓 105 款主板现已统一升级至 **SnowMod v5.5** 核心，文件名中的数字仅用于区分固件批次或主板硬件版本，**并非主板厂商原厂版本号**：
 
 | 类别 | 说明 |
 | :--- | :--- |
@@ -293,7 +294,7 @@
     <tr>
       <td><a href="Huananzhi-X99-F8-V5.0/README.md"><strong>X99-F8 V5.0</strong>（<code>G3X99916</code> · 同源移植 ReBAR）</a></td>
       <td>原生（免工具）</td>
-      <td>⚠️ 未实机测试</td>
+      <td>✅ 社区已实测</td>
       <td><a href="https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-F8-V5.0/X99-F8-V5.0-flash-kit.zip">刷写套件</a></td>
       <td><a href="https://snow930.github.io/boards/huananzhi-x99-f8-v5-0/#checkin">打卡反馈</a></td>
     </tr>

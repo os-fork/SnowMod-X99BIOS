@@ -53,9 +53,9 @@ def bios_region(data, allow_zero_start=False):
     return start, end
 
 
-def config(entry, tag):
+def config(entry, tag, *, image_root=None):
     board = entry["board"]
-    folder = ROOT / board
+    folder = (image_root or ROOT) / board
     images = entry["images"]
     pc = entry["flash_precheck"]
     bios = images["all_8m"]
@@ -146,6 +146,15 @@ def stage(cfg, dest, rom_only=False):
         shutil.copyfile(folder/n, dest/n)
 
 
+def source(name):
+    return (COMMON / ("flash-" + name)).read_text(encoding="utf8") + "\n"
+
+
+def windows_template():
+    script = source("header.bat.in") + source("core.ps1") + source("compat.ps1") + source("menu.ps1").replace("# HARDWARE", source("hardware.ps1"))
+    return script.replace("\n", "\r\n").encode()
+
+
 def build(board=None, check=False, output=None, dry=False, rom_only=False):
     entries = json.loads((COMMON/"boards.json").read_bytes())["boards"]
     workflow = (ROOT/".github/workflows/build-flash-kits.yml").read_text(encoding="utf8")
@@ -154,10 +163,7 @@ def build(board=None, check=False, output=None, dry=False, rom_only=False):
         raise ValueError("CI and board list differ")
     if board and board not in tags:
         raise ValueError(board)
-    def source(name):
-        return (COMMON / ("flash-" + name)).read_text(encoding="utf8") + "\n"
-    script = source("header.bat.in") + source("core.ps1") + source("compat.ps1") + source("menu.ps1").replace("# HARDWARE", source("hardware.ps1"))
-    template = script.replace("\n", "\r\n").encode()
+    template = windows_template()
     index = ROOT/"manifest.json"
     manifest = json.loads(index.read_bytes())
     existing = {b["id"]:b for b in manifest["boards"]}

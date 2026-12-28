@@ -1,5 +1,5 @@
 /* ============================================================================
- * A134C001.c -- SnowMod A134C001 v5.5 dynamic all-core turbo / undervolt driver
+ * A134C001.c -- SnowMod A134C001 v5.6 dynamic all-core turbo / undervolt driver
  *               Centralized parameterized source (common/src/A134C001.c)
  *
  * v5.5 highlights:
@@ -109,6 +109,10 @@ typedef struct {
     efi_status_t (EFIAPI *ProtocolsPerHandle)(void *, efi_guid_t ***, uptr *);
     efi_status_t (EFIAPI *LocateHandleBuffer)(u32, efi_guid_t *, void *, uptr *, void **);
     efi_status_t (EFIAPI *LocateProtocol)(const efi_guid_t *, void *, void **);
+    void *InstallMultipleProtocolInterfaces, *UninstallMultipleProtocolInterfaces;
+    void *CalculateCrc32, *CopyMem, *SetMem;
+    efi_status_t (EFIAPI *CreateEventEx)(u32, uptr, void (EFIAPI *)(void *,void *),
+                                          void *, const efi_guid_t *, void **);
 } boot_services_t;
 
 typedef struct {
@@ -287,6 +291,9 @@ static u8  gSetup[0x2400U] = { 0xA5 };
 #else
 static u8  gSetup[INTEL_SETUP_SIZE] = { 0xA5 };
 #endif
+#include "SnowPerf.h"
+#define DIAG_OC_SKIPPED 0x10000U
+#define DIAG_VERIFY_FAIL 0x20000U
 static u32 gDiag = 0;
 
 static u16 Rd16(const u8 *p) { return (u16)(p[0] | ((u16)p[1] << 8)); }
@@ -460,7 +467,7 @@ static int ApplyXeDomain(u32 domain, u32 maxRatio, u8 voltMode, u16 targetMv, u1
             }
         } else {
             low &= ~(1U << 20);
-            if (targetMv >= 500U && targetMv <= 2000U) {
+            if (targetMv >= 1U && targetMv <= 2000U) {
                 u32 v = EncodeU2_10((u32)targetMv) & 0xFFFU;
                 low = (low & ~0xFFF00U) | (v << 8);
             } else {
@@ -561,6 +568,71 @@ static void ApplySvidConfig(const u8 *s, u32 *diag)
 }
 
 /* --------------------------------------------------------------- turbo ---- */
+/* 224 字节，只读观测 BSP。stage 1 为写后，2 为 ReadyToBoot。 */
+typedef struct {
+    u64 ad, ae, af, ring, power, lock;
+} sm_regs_t;
+typedef struct {
+    u32 magic, version, cpu, ucode, mode, stage, flags, diag;
+    sm_regs_t before, target, after, ready;
+} sm_perf_t;
+typedef char sm_size_check[sizeof(sm_perf_t) == 224 ? 1 : -1];
+static sm_perf_t gPerf;
+static const efi_guid_t gReadyGuid =
+    {0x7CE88FB3U,0x4BD7U,0x4679U,{0x87,0xA8,0xA8,0xD8,0xDE,0xE5,0x0D,0x2B}};
+
+static void Capture(sm_regs_t *r)
+{
+    r->ad = __readmsr(0x1ADUL);
+    r->ae = __readmsr(0x1AEUL);
+    r->af = __readmsr(0x1AFUL);
+    r->ring = __readmsr(0x620UL);
+    r->power = __readmsr(0x610UL);
+    r->lock = __readmsr(0x194UL);
+}
+
+static u32 Mismatch(const sm_regs_t *r)
+{
+    u32 diff = 0;
+    if ((gPerf.flags & 1U) && (r->ad != gPerf.target.ad || r->ae != gPerf.target.ae ||
+        ((r->af ^ gPerf.target.af) & SM_AF_MASK))) diff |= 4U;
+    if ((gPerf.flags & 2U) && ((r->ring ^ gPerf.target.ring) & SM_RING_MASK)) diff |= 8U;
+    return diff;
+}
+
+static void PublishPerf(runtime_services_t *rt)
+{
+    static const char tag[] = "SmPerfSnap";
+    u16 name[sizeof(tag)];
+    u32 i;
+    for (i=0; i<sizeof(tag); ++i) name[i]=(u16)tag[i];
+    if (rt->SetVariable) rt->SetVariable(name,&gDiagGuid,6U,sizeof(gPerf),&gPerf);
+}
+
+static void EFIAPI OnPerfReady(void *event, void *context)
+{
+    (void)event;
+    Capture(&gPerf.ready);
+    /* 只复查本次已进入的 PP0 电流配置路径，保留旧快照布局。 */
+    if (gPerf.flags & 256U)
+        gPerf.target.lock = (u32)gPerf.target.lock | ((u64)(u32)__readmsr(0x601UL) << 32);
+    gPerf.stage = 2U;
+    gPerf.flags = (gPerf.flags & ~0x30U) | (Mismatch(&gPerf.ready) << 2);
+    PublishPerf((runtime_services_t *)context);
+}
+
+static void FinishPerf(system_table_t *st, u32 diag)
+{
+    boot_services_t *bs = st->BootServices;
+    void *event = 0;
+    gPerf.stage = 1U;
+    gPerf.diag = diag;
+    if (!bs || bs->Hdr.HeaderSize < sizeof(*bs) || !bs->CreateEventEx ||
+        bs->CreateEventEx(0x200U,8U,OnPerfReady,st->RuntimeServices,&gReadyGuid,&event) != EFI_SUCCESS)
+        gPerf.flags |= 64U;
+    PublishPerf(st->RuntimeServices);
+}
+
 static u32 MaxTurboRatio(u64 msr)
 {
     u32 i, best = 0, v;
@@ -586,32 +658,17 @@ static void ApplyRingRatio(const u8 *s)
     u64 msr620;
     u32 clrMax;
     u32 clrMin;
-    u32 mn, mx;
-
-    if (OFF_CLR_MAX_RATIO >= INTEL_SETUP_SIZE && OFF_CLR_MIN_RATIO >= INTEL_SETUP_SIZE) {
-        return;
-    }
+    if (OFF_CLR_MAX_RATIO >= INTEL_SETUP_SIZE || OFF_CLR_MIN_RATIO >= INTEL_SETUP_SIZE) return;
     msr620 = __readmsr(0x620UL);
-    clrMax = (u32)SafeU8(s, INTEL_SETUP_SIZE, OFF_CLR_MAX_RATIO);
-    clrMin = (u32)SafeU8(s, INTEL_SETUP_SIZE, OFF_CLR_MIN_RATIO);
-
-    /* MSR 0x620 (MSR_UNCORE_RATIO_LIMIT): [6:0] = MAX_RATIO, [14:8] = MIN_RATIO. */
-    mx = (u32)(msr620 & 0x7FULL);
-    mn = (u32)((msr620 >> 8) & 0x7FULL);
-    if (mx == 0U) mx = 0x1EU;
-    if (clrMax >= 8U && clrMax <= 0x50U) mx = clrMax;
-    if (clrMin != 0x0CU) {
-        u32 cm = clrMin & 0xFFU;
-        if (cm >= 8U && cm <= 0x50U) mn = cm;
-    } else if (mn == 0U) {
-        mn = 0x0CU;
-    }
-    if (mn > mx) mn = mx;
-    msr620 = (msr620 & ~0x7FFFULL) | (u64)(mx & 0x7FU) | ((u64)(mn & 0x7FU) << 8);
-    __writemsr(0x620UL, msr620);
+    clrMax = SafeU8(s, INTEL_SETUP_SIZE, OFF_CLR_MAX_RATIO);
+    clrMin = SafeU8(s, INTEL_SETUP_SIZE, OFF_CLR_MIN_RATIO);
+    gPerf.target.ring = (msr620 & 0xFFFFFFFF00000000ULL) |
+                        SmRing((u32)msr620, clrMin, clrMax, (u8)gPerf.mode);
+    gPerf.flags |= 2U;
+    if (gPerf.target.ring != msr620) __writemsr(0x620UL, gPerf.target.ring);
 }
 
-static void ApplyTurbo(const u8 *s, int lockSemaphore)
+static void ApplyTurbo(const u8 *s, int enableOverride)
 {
     u64 msr1ad = __readmsr(0x1ADUL);
     u64 msr1ae = __readmsr(0x1AEUL);
@@ -623,17 +680,70 @@ static void ApplyTurbo(const u8 *s, int lockSemaphore)
     if (ratio == 0U) ratio = 0x1EU;
     if (ocRatio >= 8U && ocRatio <= 0x50U) ratio = ocRatio;
 
-    __writemsr(0x1ADUL, FillTurboRatio(msr1ad, ratio));
-    __writemsr(0x1AEUL, FillTurboRatio(msr1ae, ratio));
-    v1af = FillTurboRatio(msr1af, ratio);
-    if (lockSemaphore) {
-        v1af |= (1ULL << 63);
-    } else {
-        v1af &= ~(1ULL << 63);
-    }
+    gPerf.target.ad = FillTurboRatio(msr1ad, ratio);
+    gPerf.target.ae = FillTurboRatio(msr1ae, ratio);
+    v1af = SmTurboLast(msr1af, ratio, enableOverride);
+    gPerf.target.af = v1af;
+    gPerf.flags |= 1U;
+    __writemsr(0x1ADUL, gPerf.target.ad);
+    __writemsr(0x1AEUL, gPerf.target.ae);
     __writemsr(0x1AFUL, v1af);
+}
 
-    ApplyRingRatio(s);
+static u32 ReadXeMaxRatio(const u8 *s, uptr sz)
+{
+    uptr xeSupOff = OFF_PL2_VAL + 0x1FU;
+    uptr xeBase = OFF_SVID_SUPPORT + 0x39U;
+    u32 r0;
+    if (OFF_PL2_VAL >= sz || xeSupOff >= sz || s[xeSupOff] != 1U) return 0U;
+    if (OFF_SVID_SUPPORT >= sz || xeBase + 36U > sz) return 0U;
+    r0 = (u32)Rd16(s + xeBase);
+    return (r0 >= 8U && r0 <= 0x50U) ? r0 : 0U;
+}
+
+static int ApplyXeTurbo(const u8 *s, uptr sz)
+{
+    uptr xeBase = OFF_SVID_SUPPORT + 0x39U;
+    u32 r0 = ReadXeMaxRatio(s, sz);
+    u32 coreCnt, i, prev, regIdx, shift, raw, origByte, v;
+    u64 orig1ad, orig1ae, orig1af, m[3];
+
+    if (r0 == 0U) return 0;
+    coreCnt = (u32)((__readmsr(0x35UL) >> 16) & 0xFFULL);
+    if (coreCnt == 0U || coreCnt > 18U) coreCnt = 18U;
+
+    orig1ad = __readmsr(0x1ADUL);
+    orig1ae = __readmsr(0x1AEUL);
+    orig1af = __readmsr(0x1AFUL);
+    m[0] = orig1ad;
+    m[1] = orig1ae;
+    m[2] = orig1af & ~(1ULL << 63);
+    prev = r0;
+
+    for (i = 0U; i < coreCnt; i++) {
+        regIdx = i >> 3;
+        shift = (i & 7U) * 8U;
+        raw = (u32)Rd16(s + xeBase + (uptr)i * 2U);
+        origByte = (u32)((m[regIdx] >> shift) & 0xFFULL);
+        if (raw >= 8U && raw <= 0x50U) {
+            v = (raw > prev) ? prev : raw;
+        } else if (origByte != 0U) {
+            v = (origByte > prev) ? prev : origByte;
+        } else {
+            v = 0U;
+        }
+        if (v != 0U) prev = v;
+        m[regIdx] = (m[regIdx] & ~(0xFFULL << shift)) | ((u64)v << shift);
+    }
+
+    gPerf.target.ad = m[0];
+    gPerf.target.ae = m[1];
+    gPerf.target.af = m[2];
+    gPerf.flags |= 1U;
+    __writemsr(0x1ADUL, m[0]);
+    if (m[1] != orig1ae) __writemsr(0x1AEUL, m[1]);
+    if (m[2] != orig1af) __writemsr(0x1AFUL, m[2]);
+    return 1;
 }
 
 /* -------------------------------------------------- MSR 0x601 (PP0 ICC) --- */
@@ -649,10 +759,16 @@ static void ApplyCurrentLimit(const u8 *s, u32 *diag)
     if (curLim > 2040U) curLim = 2040U; /* VR12.5 SVID 8-bit ICC_MAX cap: 255 A (256 A = 2048 hangs POST 92) */
 
     msr601 = __readmsr(0x601UL);
+    if (gPerf.magic) {
+        gPerf.flags |= 256U;
+        gPerf.target.power = (u32)msr601 | ((u64)curLim << 32);
+        gPerf.target.lock = (u32)msr601;
+    }
     if ((msr601 & (1ULL << 31)) != 0ULL) return;
 
     msr601 = (msr601 & ~0x1FFFULL) | (u64)(curLim & 0x1FFFU);
     __writemsr(0x601UL, msr601);
+    if (gPerf.magic) gPerf.target.lock = (u32)__readmsr(0x601UL);
     *diag |= DIAG_CUR601;
 }
 
@@ -828,21 +944,32 @@ efi_status_t EFIAPI EfiDriverEntry(void *ImageHandle, system_table_t *SystemTabl
     ocBins = (u32)((msr194 >> 17) & 7ULL);
     SetOcSnap(rt, gSetup, size, (u8)ocBins);
 
-    if (OFF_OC_FEATURE < size && gSetup[OFF_OC_FEATURE] != 1U) {
-        gDiag = DIAG_OC_OFF;
-        SetDiag(rt, gDiag);
-        return EFI_SUCCESS;
-    }
-    if ((msr194 & (1ULL << 20)) != 0ULL) {
-        __writemsr(0x194UL, msr194 & ~(1ULL << 20));
-        msr194 = __readmsr(0x194UL);
-    }
-
     __writemsr(0x8BUL, 0ULL);
     __cpuid(regs, 1);
     ucode = __readmsr(0x8BUL);
     cpuidEax = (u32)regs[0];
     ucodeEdx = (u32)(ucode >> 32);
+    if (cpuidEax == 0x000306F2U) {
+        u16 modeName[] = SM_MODE_NAME;
+        uptr n = 1;
+        u8 raw = 0;
+        status = rt->GetVariable(modeName, &gDiagGuid, &attr, &n, &raw);
+        gPerf.mode = SmMode(status == EFI_SUCCESS && n == 1 && attr == 7U, raw);
+        gPerf.flags |= 128U; /* RC2 模式策略 */
+        gPerf.magic = 0x31504653U;
+        gPerf.version = 1U;
+        gPerf.cpu = cpuidEax;
+        gPerf.ucode = ucodeEdx;
+        Capture(&gPerf.before);
+    }
+    if (OFF_OC_FEATURE >= size || gSetup[OFF_OC_FEATURE] != 1U) {
+        diag = DIAG_OC_OFF;
+        goto done;
+    }
+    if (msr194 & SM_OC_LOCK) {
+        diag = DIAG_OC_SKIPPED;
+        goto done;
+    }
     if (cpuidEax == 0x000306F2U && ucodeEdx == 0U) {
         gate = 1;
         diag |= MC_GATE_OK;
@@ -850,6 +977,8 @@ efi_status_t EFIAPI EfiDriverEntry(void *ImageHandle, system_table_t *SystemTabl
 
     if (ocBins == 7U) {
         /* Unlocked XE / E5-16xx v3: program MSR 0x150 (OcInit is skipped on non-CRB X99 boards). */
+        u32 coreMax = (u32)SafeU8(gSetup, size, OFF_CORE_MAX_RATIO);
+        u32 iaRatio = (coreMax >= 8U && coreMax <= 0x50U) ? coreMax : ReadXeMaxRatio(gSetup, size);
         u8  iaMode  = SafeU8(gSetup, size, OFF_CORE_MAX_RATIO + 1U);
         u16 iaTgt   = iaMode ? SafeU16(gSetup, size, OFF_CORE_MAX_RATIO + 2U)
                              : SafeU16(gSetup, size, OFF_CORE_VOLT_NEG + 1U);
@@ -858,7 +987,7 @@ efi_status_t EFIAPI EfiDriverEntry(void *ImageHandle, system_table_t *SystemTabl
                               : SafeU16(gSetup, size, OFF_CLR_VOLT_NEG + 1U);
 
         if (OFF_CORE_VOLT_NEG < size && OFF_CORE_VOLT_MV + 2U <= size &&
-            ApplyXeDomain(DOMAIN_IA, (u32)SafeU8(gSetup, size, OFF_CORE_MAX_RATIO),
+            ApplyXeDomain(DOMAIN_IA, iaRatio,
                           iaMode, iaTgt, SafeU16(gSetup, size, OFF_CORE_VOLT_MV),
                           SafeU8(gSetup, size, OFF_CORE_VOLT_NEG))) {
             diag |= DIAG_IA_UV;
@@ -876,17 +1005,16 @@ efi_status_t EFIAPI EfiDriverEntry(void *ImageHandle, system_table_t *SystemTabl
             diag |= DIAG_SA_UV;
         }
 
-        {
-            u32 coreMax = (u32)SafeU8(gSetup, size, OFF_CORE_MAX_RATIO);
-            if (coreMax >= 8U && coreMax <= 0x50U) {
-                /* Write 0x1AD..0x1AF without setting 0x1AF[63] semaphore lock. */
-                ApplyTurbo(gSetup, 0);
-                diag |= DIAG_XE_BYPASS | DIAG_TURBO;
-            } else {
-                /* Preserve stock / per-core XE Ratio Limit written by PpmInitialize. */
-                ApplyRingRatio(gSetup);
-                diag |= DIAG_XE_BYPASS;
-            }
+        if (coreMax >= 8U && coreMax <= 0x50U) {
+            /* Write 0x1AD..0x1AF without setting 0x1AF[63] override. */
+            ApplyTurbo(gSetup, 0);
+            diag |= DIAG_XE_BYPASS | DIAG_TURBO;
+        } else if (ApplyXeTurbo(gSetup, size)) {
+            /* Per-core XE Ratio Limit takeover (MSR 0x1AD..0x1AF, no 0x1AF[63] override). */
+            diag |= DIAG_XE_BYPASS | DIAG_TURBO;
+        } else {
+            /* Preserve stock turbo ratios. */
+            diag |= DIAG_XE_BYPASS;
         }
     } else {
         if (gate) {
@@ -910,6 +1038,10 @@ efi_status_t EFIAPI EfiDriverEntry(void *ImageHandle, system_table_t *SystemTabl
         }
     }
 
+    /* 有微码时仅响应明确的 Ring 请求，不开启倍率解锁。 */
+    if (ocBins == 7U || gate || (cpuidEax == 0x306F2U &&
+        SmRingRequested(SafeU8(gSetup,size,OFF_CLR_MIN_RATIO),
+                        SafeU8(gSetup,size,OFF_CLR_MAX_RATIO), (u8)gPerf.mode))) ApplyRingRatio(gSetup);
     ApplySvidConfig(gSetup, &diag);
     ApplyCurrentLimit(gSetup, &diag);
 
@@ -921,11 +1053,19 @@ efi_status_t EFIAPI EfiDriverEntry(void *ImageHandle, system_table_t *SystemTabl
 
     if (ocBins != 7U) {
         msr194 = __readmsr(0x194UL);
-        __writemsr(0x194UL, msr194 | (1ULL << 20));
-        diag |= DIAG_OCLOCK;
+        if (!(msr194 & SM_OC_LOCK)) __writemsr(0x194UL, msr194 | SM_OC_LOCK);
+        if (__readmsr(0x194UL) & SM_OC_LOCK) diag |= DIAG_OCLOCK;
     }
     if (gate == 0) diag |= 0x40000000U;
 
+done:
+    if (gPerf.magic) {
+        Capture(&gPerf.after);
+        gPerf.flags |= Mismatch(&gPerf.after);
+        if (gPerf.flags & 4U) diag &= ~DIAG_TURBO;
+        if (gPerf.flags & 12U) diag |= DIAG_VERIFY_FAIL;
+        FinishPerf(SystemTable,diag);
+    }
     gDiag = diag;
     SetDiag(rt, gDiag);
     return EFI_SUCCESS;

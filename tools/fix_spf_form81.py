@@ -242,6 +242,16 @@ def parse_hii_string_map(pe: bytes) -> dict[int, str]:
                                 sid += 1
                                 so = z + 2
                             elif bt == 0x15:
+                                so += 2
+                                z = so
+                                while z + 1 < end and pe[z : z + 2] != b"\x00\x00":
+                                    z += 2
+                                smap[sid] = pe[so:z].decode("utf-16le", "ignore")
+                                sid += 1
+                                so = z + 2
+                            elif bt == 0x16:
+                                if so + 3 > end:
+                                    break
                                 cnt = struct.unpack_from("<H", pe, so + 1)[0]
                                 so += 3
                                 for _ in range(cnt):

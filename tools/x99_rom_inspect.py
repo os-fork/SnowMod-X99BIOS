@@ -31,9 +31,27 @@ GUID_AMITSE = "B1DA0ADF-4F77-4070-A88E-BFFE1C60529A"
 
 
 def load_rom_slice(path: pathlib.Path) -> tuple[bytes, bytes]:
-    """Return (full_bytes, bios_8m_bytes)."""
+    """Return (full_bytes, bios_bytes), honoring board.json biosOffset when BIOS > 8MB."""
     raw = path.read_bytes()
     if len(raw) == 0x1000000:
+        if b"_FVH" in raw[:0x800000]:
+            bj = path.parent / "board.json"
+            if bj.exists():
+                try:
+                    import json as _json
+                    meta = _json.loads(bj.read_text(encoding="utf-8"))
+                    for v in meta.get("variants", []):
+                        if v.get("name") == path.name and isinstance(v.get("biosOffset"), int):
+                            off = v["biosOffset"]
+                            if 0 <= off < len(raw):
+                                return raw, raw[off:]
+                except Exception:
+                    pass
+            idx = raw.find(b"_FVH")
+            if idx >= 0x28:
+                cand = (idx - 0x28) & ~0xFFF
+                if 0 <= cand < 0x800000:
+                    return raw, raw[cand:]
         return raw, raw[0x800000:]
     if len(raw) == 0x800000:
         return raw, raw
@@ -186,20 +204,149 @@ def inspect_special_ffs(buf8: bytes) -> dict:
     return info
 
 
+def _extract_stddef_entries(buf8: bytes, rs: int) -> tuple[list[tuple[bytes, bytes]], list[str]]:
+    """Return (raw_name_bytes, data) list for active FV StdDefaults and any structural errors."""
+    pos = rs + 0x60
+    while pos + 10 < rs + 0x40000 and buf8[pos : pos + 4] == b"NVAR":
+        sz = struct.unpack_from("<H", buf8, pos + 4)[0]
+        if sz < 10 or pos + sz > rs + 0x40000:
+            break
+        z = buf8.find(b"\x00", pos + 11, pos + sz)
+        if z > pos + 11 and buf8[pos + 11 : z] == b"StdDefaults":
+            sp = z + 1
+            entries: list[tuple[bytes, bytes]] = []
+            errs: list[str] = []
+            while sp + 10 < pos + sz and buf8[sp : sp + 4] == b"NVAR":
+                ssz = struct.unpack_from("<H", buf8, sp + 4)[0]
+                if ssz < 10 or sp + ssz > pos + sz:
+                    break
+                ze = buf8.find(b"\x00", sp + 11, sp + ssz)
+                if ze > sp + 11:
+                    raw_nm = buf8[sp + 11 : ze]
+                    if not all(0x20 <= b <= 0x7E for b in raw_nm):
+                        errs.append(f"corrupt NVAR variable name: {raw_nm!r} @ 0x{sp:05X}")
+                    entries.append((raw_nm, buf8[ze + 1 : sp + ssz]))
+                sp += ssz
+            return entries, errs
+        pos += sz
+    return [], []
+
+
+def _extract_922_stddef_vars(buf8: bytes) -> dict[str, bytes]:
+    """Extract longest Setup/IntelSetup/other vars from 9221315B FFS section 0x19."""
+    for fv_s, fv_l, fv_hl, _ in ac.parse_fvs(buf8):
+        fv_sub = buf8[fv_s : fv_s + fv_l]
+        for fpos, fguid, ft, fb in ac.iter_ffs(fv_sub, fv_hl):
+            if ac.fmt_guid(fguid) != GUID_STD_DEFAULTS_FFS:
+                continue
+            raw19 = next((sd for st, sd in ac.parse_sections(fb) if st == 0x19), b"")
+            if len(raw19) < 12 or raw19[:4] != b"NVAR":
+                return {}
+            sz = struct.unpack_from("<H", raw19, 4)[0]
+            if sz < 12 or sz > len(raw19):
+                return {}
+            z = raw19.find(b"\x00", 11, sz)
+            if z <= 11 or raw19[11:z] != b"StdDefaults":
+                return {}
+            sp = z + 1
+            out: dict[str, bytes] = {}
+            while sp + 10 < sz and raw19[sp : sp + 4] == b"NVAR":
+                ssz = struct.unpack_from("<H", raw19, sp + 4)[0]
+                if ssz < 10 or sp + ssz > sz:
+                    break
+                ze = raw19.find(b"\x00", sp + 11, sp + ssz)
+                if ze > sp + 11:
+                    nm = raw19[sp + 11 : ze].decode("ascii", "ignore")
+                    d = raw19[ze + 1 : sp + ssz]
+                    if nm not in out or len(d) > len(out[nm]):
+                        out[nm] = d
+                sp += ssz
+            return out
+    return {}
+
+
+def _entries_to_longest(entries: list[tuple[bytes, bytes]]) -> dict[str, bytes]:
+    out: dict[str, bytes] = {}
+    for raw_nm, d in entries:
+        if all(0x20 <= b <= 0x7E for b in raw_nm):
+            nm = raw_nm.decode("ascii")
+            if nm not in out or len(d) > len(out[nm]):
+                out[nm] = d
+    return out
+
+
+def validate_stddef_integrity(buf8: bytes, bak8: bytes | None = None) -> tuple[list[str], list[str]]:
+    """Check active FV StdDefaults variable names and sync against 9221315B."""
+    errors: list[str] = []
+    warnings: list[str] = []
+    ffs0 = buf8[0x48 + 0x17] if buf8[0x28:0x2C] == b"_FVH" else 0
+    ffs1 = buf8[0x40048 + 0x17] if buf8[0x40028:0x4002C] == b"_FVH" else 0
+    active_fvs = []
+    if ffs0 == 0xF8:
+        active_fvs.append((0, 0x000000))
+    if ffs1 == 0xF8:
+        active_fvs.append((1, 0x040000))
+
+    m_922 = _extract_922_stddef_vars(buf8)
+    b_922 = _extract_922_stddef_vars(bak8) if bak8 is not None else {}
+
+    for fv_idx, rs in active_fvs:
+        m_entries, m_errs = _extract_stddef_entries(buf8, rs)
+        for e in m_errs:
+            errors.append(f"FV{fv_idx} StdDefaults {e}")
+        if not m_entries:
+            continue
+        m_fv = _entries_to_longest(m_entries)
+        if bak8 is not None:
+            b_entries, _ = _extract_stddef_entries(bak8, rs)
+            b_fv = _entries_to_longest(b_entries)
+            for k in sorted(b_fv.keys()):
+                if k not in m_fv:
+                    errors.append(f"FV{fv_idx} StdDefaults missing stock variable '{k}'")
+        else:
+            b_fv = {}
+
+        for var_name in sorted(set(m_fv.keys()) & set(m_922.keys())):
+            fv_val = m_fv[var_name]
+            s922_val = m_922[var_name]
+            if len(fv_val) != len(s922_val):
+                continue
+            if bak8 is not None:
+                bfv_val = b_fv.get(var_name)
+                b922_val = b_922.get(var_name)
+                if bfv_val is not None and b922_val is not None and len(bfv_val) == len(b922_val) == len(fv_val):
+                    bad = [i for i in range(len(fv_val)) if fv_val[i] != s922_val[i] and bfv_val[i] == b922_val[i]]
+                else:
+                    bad = [i for i in range(len(fv_val)) if fv_val[i] != s922_val[i]]
+                if bad:
+                    errors.append(f"FV{fv_idx} StdDefaults.{var_name} differs {len(bad)}B from 9221315B")
+            else:
+                bad = [i for i in range(len(fv_val)) if fv_val[i] != s922_val[i]]
+                if bad:
+                    warnings.append(f"FV{fv_idx} StdDefaults.{var_name} differs {len(bad)}B from 9221315B")
+    return errors, warnings
+
+
 def verify_image(path: pathlib.Path, bak_path: pathlib.Path | None = None) -> dict:
     full, buf8 = load_rom_slice(path)
     errors: list[str] = []
     warnings: list[str] = []
 
     baks = {}
+    bak8_for_sd: bytes | None = None
     if bak_path is not None and bak_path.exists():
         bak_full, bak8 = load_rom_slice(bak_path)
+        bak8_for_sd = bak8
         baks, _ = ac.extract_modules(bak8)
         if len(full) == 0x1000000 and len(bak_full) == 0x1000000:
             if full[:0x800000] != bak_full[:0x800000]:
                 errors.append("IFD/ME (0x000000..0x7FFFFF) mismatch vs bak")
         nv = ac.audit_nvram(bak8, buf8, is_def=("_DEF" in path.name))
         errors.extend(nv["issues"])
+
+    sd_errs, sd_warns = validate_stddef_integrity(buf8, bak8_for_sd)
+    errors.extend(sd_errs)
+    warnings.extend(sd_warns)
 
     fit_ok, fit_msg = ac.check_fit_and_ucode(buf8)
     if not fit_ok:

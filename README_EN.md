@@ -130,6 +130,7 @@
 
 > Only the most recent updates (2026-12-21 ~ 2026-12-28) are shown below; see [CHANGELOG_EN.md](CHANGELOG_EN.md) for the full history.
 
+* **2026-12-28 (Community Check-in: HUANANZHI `X99-F8 V5.0` & `X_DOS.bat` Anti-Brick Warning Fix)**: [HUANANZHI X99-F8 V5.0](Huananzhi-X99-F8-V5.0/README_EN.md) (`$FID = G3X99916`) promoted to `✅ Community-tested` ([Issue #78](https://github.com/snow930/SnowMod-X99BIOS/issues/78): `@kimouser64` confirmed clean boot into Windows with the 16M image via programmer). Also updated all 95 `X_DOS.bat` scripts to replace the stale `*_BIOS_ONLY.bat` fallback hint with an explicit `-bios` anti-brick warning (`fpt -f <8M_FILE>.bin -bios`). Docs and DOS script hint updates only; no BIOS image changes.
 * **2026-12-28 (Community Check-in: KOENAO `ZX-X99D3M V1.21`)**: [KOENAO ZX-X99D3M V1.21](Koenao-ZX-X99D3M-V1.21/README_EN.md) (`$FID = 99D3M006`) promoted to `✅ Community-tested` ([Discussion #79](https://github.com/snow930/SnowMod-X99BIOS/discussions/79): `@TigerShota` verified `_DEF` build `D3M121ZH_DEF_8M.bin` on `E5-2698B v3` + 32 GB DDR3 8G×4 + `HD 6850 2G` — bilingual BIOS menu, `SmOcSnap` diagnostics, and 10-core full-load all-core turbo `3.39–3.40 GHz` confirmed). Docs-only verification update; no BIOS image changes, existing users do not need to re-flash.
 * **2026-12-28 (Added KOENAO `ZX-X99D3M V1.21` 8MB BIOS-Only Build; 105 Boards / 15 Brands)**: Added [KOENAO ZX-X99D3M V1.21](Koenao-ZX-X99D3M-V1.21/README_EN.md) (Discussion #79 by `@TigerShota`, `$FID = 99D3M006`, `2024-03-05`, DDR3, `NCT5532D`, `ALC892`; ships 8 MB `D3M121ZH_8M.bin` / `D3M121ZH_DEF_8M.bin` and `-bios` scripts only; never cross-flash with `99D3M005` / `9D3MR202`) with full **SnowMod v5.5** (`0x306F2` removed, E5 v4 `0x406F1` kept, `A134C001`/`A134S3Pei` v5.5, 3-site `PpmInitialize`, untouched native ReBAR, unlocked `0x03F0`/`0x007D`/`0x007E`/`0x0381`/`0x03A3` + `Form 0x0081` & `$SPF` sync, `800×600` Mode 0, 4-store sync, `SimSun 16px` 894 glyphs / 0 missing, `SnowModBrandDxe`, `SnowModGopLogoDxe`).
 
@@ -169,7 +170,7 @@
 
 ### 🏷️ File Naming & Versions
 
-All 91 boards in this repository are now unified on **SnowMod v5.5**. Numbers in filenames only identify firmware revisions or PCB variants—they are **not factory vendor versions**:
+All 105 boards in this repository are now unified on **SnowMod v5.5**. Numbers in filenames only identify firmware revisions or PCB variants—they are **not factory vendor versions**:
 
 | Category | Description |
 | :--- | :--- |
@@ -293,7 +294,7 @@ All 91 boards in this repository are now unified on **SnowMod v5.5**. Numbers in
     <tr>
       <td><a href="Huananzhi-X99-F8-V5.0/README_EN.md"><strong>X99-F8 V5.0</strong> (<code>G3X99916</code> · same-source ReBAR)</a></td>
       <td>Native (no tool)</td>
-      <td>⚠️ Untested</td>
+      <td>✅ Community-tested</td>
       <td><a href="https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-F8-V5.0/X99-F8-V5.0-flash-kit.zip">Flash Kit</a></td>
       <td><a href="https://snow930.github.io/boards/huananzhi-x99-f8-v5-0/#checkin">Check-in</a></td>
     </tr>

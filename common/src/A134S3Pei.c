@@ -1,10 +1,10 @@
 /*
- * SnowMod-X99BIOS - A134S3Pei v5.5 (32-bit IA32 PEI S3 Resume Restorer)
+ * SnowMod-X99BIOS - A134S3Pei v5.6 (32-bit IA32 PEI S3 Resume Restorer)
  *
  * Runs during PEI when BootMode == BOOT_ON_S3_RESUME (0x11), before DxeIpl
  * invokes S3Resume2Pei/PiSmmCpuDxeSmm (so MSR 0x194[20] OC_LOCK is still 0).
  * Reads IntelSetup from NVRAM via EFI_PEI_READ_ONLY_VARIABLE2_PPI and restores:
- *   - MSR 0x1AD/0x1AE/0x1AF (E5 v3 all-core turbo; ocBins == 7 skips 0x1AF[63] lock)
+ *   - MSR 0x1AD/0x1AE/0x1AF (E5 v3 all-core turbo; ocBins == 7 skips 0x1AF[63] override)
  *   - MSR 0x620 (Ring / Uncore min/max ratio)
  *   - MSR 0x150 (IA / CLR / SA negative voltage offsets <= 1000 mV + SVID config 0x13)
  *   - MSR 0x601 (PP0 current limit, v5.5)
@@ -313,7 +313,7 @@ static void ApplyXeDomain(u32 domain, u32 maxRatio, u8 voltMode, u16 targetMv, u
             }
         } else {
             low &= ~(1U << 20);
-            if (targetMv >= 500U && targetMv <= 2000U) {
+            if (targetMv >= 1U && targetMv <= 2000U) {
                 u32 v = EncodeU2_10((u32)targetMv) & 0xFFFU;
                 low = (low & ~0xFFF00U) | (v << 8);
             } else {
@@ -408,30 +408,19 @@ static u32 MaxTurboWord(u32 w)
     return best;
 }
 
-static void ApplyRingRatio(const u8 *s)
+#include "SnowPerf.h"
+static const efi_guid_t gModeGuid =
+    {0xA134C001U,1U,0x4C34U,{0x9A,0,0,0,0,0,0,1}};
+static void ApplyRingRatio(const u8 *s, u8 mode)
 {
-    u32 lo620, hi620;
-    u32 clrMax = (u32)s[OFF_CLR_MAX_RATIO];
-    u32 clrMin = (u32)s[OFF_CLR_MIN_RATIO];
-    u32 mn, mx;
-
-    ReadMsrParts(0x620U, &lo620, &hi620);
-    mx = lo620 & 0x7FU;
-    mn = (lo620 >> 8) & 0x7FU;
-    if (mx == 0U) mx = 0x1EU;
-    if (clrMax >= 8U && clrMax <= 0x50U) mx = clrMax;
-    if (clrMin != 0x0CU) {
-        u32 cm = clrMin & 0xFFU;
-        if (cm >= 8U && cm <= 0x50U) mn = cm;
-    } else if (mn == 0U) {
-        mn = 0x0CU;
-    }
-    if (mn > mx) mn = mx;
-    lo620 = (lo620 & ~0x7FFFU) | (mx & 0x7FU) | ((mn & 0x7FU) << 8);
-    WriteMsrParts(0x620U, lo620, hi620);
+    u32 lo, hi, next;
+    if (OFF_CLR_MAX_RATIO >= INTEL_SETUP_SIZE || OFF_CLR_MIN_RATIO >= INTEL_SETUP_SIZE) return;
+    ReadMsrParts(0x620U, &lo, &hi);
+    next = SmRing(lo, s[OFF_CLR_MIN_RATIO], s[OFF_CLR_MAX_RATIO], mode);
+    if (next != lo) WriteMsrParts(0x620U, next, hi);
 }
 
-static void ApplyTurbo(const u8 *s, int lockSemaphore)
+static void ApplyTurbo(const u8 *s, int enableOverride)
 {
     u32 lo1ad, hi1ad;
     u32 b0, b1, ratio, fill;
@@ -447,9 +436,58 @@ static void ApplyTurbo(const u8 *s, int lockSemaphore)
     fill = (ratio & 0xFFU) * 0x01010101U;
     WriteMsrParts(0x1ADU, fill, fill);
     WriteMsrParts(0x1AEU, fill, fill);
-    WriteMsrParts(0x1AFU, fill, lockSemaphore ? (fill | 0x80000000U) : (fill & 0x7FFFFFFFU));
+    __writemsr(0x1AFU, SmTurboLast(__readmsr(0x1AFU),ratio,enableOverride));
+}
 
-    ApplyRingRatio(s);
+static u32 ReadXeMaxRatio(const u8 *s, u32 sz)
+{
+    u32 xeSupOff = OFF_PL2_VAL + 0x1FU;
+    u32 xeBase = OFF_SVID_SUPPORT + 0x39U;
+    u32 r0;
+    if (OFF_PL2_VAL >= sz || xeSupOff >= sz || s[xeSupOff] != 1U) return 0U;
+    if (OFF_SVID_SUPPORT >= sz || xeBase + 36U > sz) return 0U;
+    r0 = (u32)Rd16(s + xeBase);
+    return (r0 >= 8U && r0 <= 0x50U) ? r0 : 0U;
+}
+
+static void ApplyXeTurbo(const u8 *s, u32 sz)
+{
+    u32 xeBase = OFF_SVID_SUPPORT + 0x39U;
+    u32 r0 = ReadXeMaxRatio(s, sz);
+    u32 lo35, hi35, coreCnt, i, prev, wi, sh, raw, origByte, v;
+    u32 w[6], o[6];
+
+    if (r0 == 0U) return;
+    ReadMsrParts(0x35U, &lo35, &hi35);
+    coreCnt = (lo35 >> 16) & 0xFFU;
+    if (coreCnt == 0U || coreCnt > 18U) coreCnt = 18U;
+
+    ReadMsrParts(0x1ADU, &o[0], &o[1]);
+    ReadMsrParts(0x1AEU, &o[2], &o[3]);
+    ReadMsrParts(0x1AFU, &o[4], &o[5]);
+    for (i = 0U; i < 6U; i++) w[i] = o[i];
+    w[5] &= 0x7FFFFFFFU;
+    prev = r0;
+
+    for (i = 0U; i < coreCnt; i++) {
+        wi = i >> 2;
+        sh = (i & 3U) * 8U;
+        raw = (u32)Rd16(s + xeBase + i * 2U);
+        origByte = (w[wi] >> sh) & 0xFFU;
+        if (raw >= 8U && raw <= 0x50U) {
+            v = (raw > prev) ? prev : raw;
+        } else if (origByte != 0U) {
+            v = (origByte > prev) ? prev : origByte;
+        } else {
+            v = 0U;
+        }
+        if (v != 0U) prev = v;
+        w[wi] = (w[wi] & ~(0xFFU << sh)) | (v << sh);
+    }
+
+    WriteMsrParts(0x1ADU, w[0], w[1]);
+    if (w[2] != o[2] || w[3] != o[3]) WriteMsrParts(0x1AEU, w[2], w[3]);
+    if (w[4] != o[4] || w[5] != o[5]) WriteMsrParts(0x1AFU, w[4], w[5]);
 }
 
 static void ApplyCurrentLimit(const u8 *s)
@@ -618,12 +656,15 @@ efi_status_t EFIAPI PeiEntry(void *FileHandle, const pei_services_t **PeiService
      * leave OC_LOCK untouched so PiSmmCpuDxeSmm S3 replay can write 0x194 cleanly. */
     ReadMsrParts(0x194U, &msr194Lo, &msr194Hi);
 
+    if (msr194Lo & SM_OC_LOCK) return EFI_SUCCESS;
     WriteMsrParts(0x8BU, 0U, 0U);
     __cpuid(regs, 1);
     ReadMsrParts(0x8BU, &ucLo, &ucHi);
     {
         u32 ocBins = (msr194Lo >> 17) & 7U;
         if (ocBins == 7U) {
+            u32 coreMax = (u32)setup[OFF_CORE_MAX_RATIO];
+            u32 iaRatio = (coreMax >= 8U && coreMax <= 0x50U) ? coreMax : ReadXeMaxRatio(setup, size);
             if ((msr194Lo & (1U << 20)) == 0U) {
                 u8  iaMode  = setup[OFF_CORE_MAX_RATIO + 1U];
                 u16 iaTgt   = iaMode ? Rd16(setup + OFF_CORE_MAX_RATIO + 2U)
@@ -631,7 +672,7 @@ efi_status_t EFIAPI PeiEntry(void *FileHandle, const pei_services_t **PeiService
                 u8  clrMode = setup[OFF_CLR_MAX_RATIO + 1U];
                 u16 clrTgt  = clrMode ? Rd16(setup + OFF_CLR_MAX_RATIO + 2U)
                                       : Rd16(setup + OFF_CLR_VOLT_NEG + 1U);
-                ApplyXeDomain(DOMAIN_IA, (u32)setup[OFF_CORE_MAX_RATIO],
+                ApplyXeDomain(DOMAIN_IA, iaRatio,
                               iaMode, iaTgt, Rd16(setup + OFF_CORE_VOLT_MV),
                               setup[OFF_CORE_VOLT_NEG]);
                 ApplyXeDomain(DOMAIN_CLR, (u32)setup[OFF_CLR_MAX_RATIO],
@@ -642,15 +683,11 @@ efi_status_t EFIAPI PeiEntry(void *FileHandle, const pei_services_t **PeiService
                               setup[OFF_SA_VOLT_NEG]);
                 ApplySvidConfig(setup);
             }
-            {
-                u32 coreMax = (u32)setup[OFF_CORE_MAX_RATIO];
-                if (coreMax >= 8U && coreMax <= 0x50U) {
-                    /* Fully unlocked XE/16xx v3: write 0x1AD..0x1AF without setting 0x1AF[63] semaphore lock. */
-                    ApplyTurbo(setup, 0);
-                } else {
-                    /* Preserve stock / per-core XE Ratio Limit. */
-                    ApplyRingRatio(setup);
-                }
+            if (coreMax >= 8U && coreMax <= 0x50U) {
+                /* Fully unlocked XE/16xx v3: write 0x1AD..0x1AF without setting 0x1AF[63] override. */
+                ApplyTurbo(setup, 0);
+            } else {
+                ApplyXeTurbo(setup, size);
             }
         } else {
             if ((u32)regs[0] == 0x000306F2U && ucHi == 0U) {
@@ -669,6 +706,17 @@ efi_status_t EFIAPI PeiEntry(void *FileHandle, const pei_services_t **PeiService
                 ApplySvidConfig(setup);
             }
         }
+        if ((u32)regs[0] == 0x306F2U) {
+            u16 modeName[] = SM_MODE_NAME;
+            u8 raw = 0, mode;
+            u32 n = 1, attr = 0;
+            efi_status_t rc = var2->GetVariable(var2,modeName,&gModeGuid,&attr,&n,&raw);
+            mode = SmMode(rc == EFI_SUCCESS && n == 1 && attr == 7U,raw);
+            if (ocBins == 7U || !ucHi ||
+                SmRingRequested(OFF_CLR_MIN_RATIO < size ? setup[OFF_CLR_MIN_RATIO] : 0U,
+                                OFF_CLR_MAX_RATIO < size ? setup[OFF_CLR_MAX_RATIO] : 0U, mode))
+                ApplyRingRatio(setup,mode);
+        } else if (ocBins == 7U) ApplyRingRatio(setup,0);
     }
 
     ApplyCurrentLimit(setup);
