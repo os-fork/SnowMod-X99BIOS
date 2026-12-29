@@ -323,7 +323,7 @@ All 108 boards in this repository use **SnowMod v5.5** (existing 105 boards) or 
     <tr>
       <td><a href="Huananzhi-X99-CD4-GAMING/README_EN.md"><strong>X99-CD4 GAMING V1.0</strong> (<code>X9CD4002</code>)</a></td>
       <td>Native (no tool)</td>
-      <td>⚠️ Untested</td>
+      <td>✅ Community Tested</td>
       <td><a href="https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-CD4-GAMING/X99-CD4-GAMING-flash-kit.zip">Flash Kit</a></td>
       <td><a href="https://snow930.github.io/boards/huananzhi-x99-cd4-gaming/#checkin">Check-in</a></td>
     </tr>
@@ -1411,7 +1411,7 @@ All 108 boards in this repository use **SnowMod v5.5** (existing 105 boards) or 
 
 **Huananzhi-X99-CD4-GAMING** — [`Huananzhi-X99-CD4-GAMING/`](Huananzhi-X99-CD4-GAMING/README_EN.md), images `CD4ZH.ROM` / `CD4ZH_8M.bin`
 - Board: HUANANZHI X99-CD4 GAMING V1.0 (`X9CD4002`, 2025-02-12)
-- Download: [8MB image][CD4-8M] · [16MB image][CD4-16M] · [Flash Kit][CD4-KIT] (⚠️ untested on real hardware)
+- Download: [8MB image][CD4-8M] · [16MB image][CD4-16M] · [Flash Kit][CD4-KIT] (✅ community tested)
 - Base: stock production `X9CD4002.bin` (SMBIOS `HUANANZHI / X99-CD4 GAMING / V1.0`); `0x306F2` removed with `FIT`/`MPDT` preserved
 - ReBAR: stock native `PciBus` (`Above 4G` + `Re-Size BAR` enabled out-of-the-box, no `ReBarState.exe`)
 - Highlights: full Chinese–English reference & annotation UI + SimSun 16px bitmap font (906 glyphs) + `A134C001` v5 (`IntelSetup=0x17EC`, 3-rail IA/CLR/SA `[-]` undervolt + PCU CSR `0x0A0040E8/EC`, stock `PpmInitialize` untouched) + hidden OC/Memory/XE Ratio menus unlocked + 4-store defaults synced (incl. `_DEF` variant) + 3-layer SnowMod branding

@@ -323,7 +323,7 @@
     <tr>
       <td><a href="Huananzhi-X99-CD4-GAMING/README.md"><strong>X99-CD4 GAMING V1.0</strong>（<code>X9CD4002</code>）</a></td>
       <td>原生（免工具）</td>
-      <td>⚠️ 未实机测试</td>
+      <td>✅ 社区已实测</td>
       <td><a href="https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-CD4-GAMING/X99-CD4-GAMING-flash-kit.zip">刷写套件</a></td>
       <td><a href="https://snow930.github.io/boards/huananzhi-x99-cd4-gaming/#checkin">打卡反馈</a></td>
     </tr>
@@ -1411,7 +1411,7 @@
 
 **Huananzhi-X99-CD4-GAMING** — [`Huananzhi-X99-CD4-GAMING/`](Huananzhi-X99-CD4-GAMING/README.md)，镜像 `CD4ZH.ROM` / `CD4ZH_8M.bin`
 - 主板：华南金牌 X99-CD4 GAMING V1.0（`X9CD4002`，2025-02-12）
-- 下载：[8MB 镜像][CD4-8M] · [16MB 镜像][CD4-16M] · [完整刷写套件（一键刷写）][CD4-KIT]（⚠️ 暂未实机测试）
+- 下载：[8MB 镜像][CD4-8M] · [16MB 镜像][CD4-16M] · [完整刷写套件（一键刷写）][CD4-KIT]（✅ 社区已实测）
 - 基底：原厂量产底包 `X9CD4002.bin`（SMBIOS `HUANANZHI / X99-CD4 GAMING / V1.0`）；移除 `0x306F2` 并维护 `FIT`/`MPDT`
 - ReBAR：原厂原生 `PciBus`（`Above 4G` + `Re-Size BAR` 开箱默认启用，免 `ReBarState.exe`）
 - 亮点：中英对照与批注菜单 + SimSun 16px 点阵字库（906 字形）+ `A134C001` v5（`IntelSetup=0x17EC`，IA/CLR/SA 三路 `[-]` 负压 + PCU CSR `0x0A0040E8/EC`，保留原厂 `PpmInitialize`）+ 解锁隐藏超频/内存/XE 倍频限制菜单 + 四重默认同步（含 `_DEF` 伴随版）+ SnowMod 三层品牌印记

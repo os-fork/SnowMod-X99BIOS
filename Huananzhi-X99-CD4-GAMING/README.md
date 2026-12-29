@@ -11,7 +11,7 @@
 | **原版默认版（`_DEF`）** | `CD4ZH_DEF_8M.bin` | 保留全部魔改功能；开 CSM、关 4G/ReBAR、`0 mV` | **MBR 系统盘（传统 Legacy 引导）必选！** 老显卡（如 `R9 390` 等不支持 ReBAR 的老卡）/ 矿卡 / 无 UEFI GOP 亮机卡 / 不确定分区表或兼容性 |
 | **甜点默认版** | `CD4ZH_8M.bin` | 关 CSM、开 4G/ReBAR、鸡血甜点预设 | **仅限**：已确认 **GPT 分区系统盘（UEFI 引导）** + 支持纯 UEFI/GOP 且兼容 Above 4G/ReBAR 的主流显卡 |
 
-> **适用主板**：华南金牌 X99-CD4 GAMING V1.0（单路 LGA2011-3 DDR4，16MB SPI 芯片，`$FID = X9CD4002`）｜**验证状态**：⚠️ 暂未实机测试  
+> **适用主板**：华南金牌 X99-CD4 GAMING V1.0（单路 LGA2011-3 DDR4，16MB SPI 芯片，`$FID = X9CD4002`）｜**验证状态**：✅ 社区已实测（QQ 群友实测 `E5-2680 v4 + GTX 750 Ti`：`FV_MAIN` 零挪动原地 `PAD (0xF0)` 封装已修复旧版卡 `d6` 并直接点亮）  
 > **快速入口**：[📦 下载一键刷写套件](https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-CD4-GAMING/X99-CD4-GAMING-flash-kit.zip)
 
 基于华南金牌官方 `X99CD4 GAMING` 量产原厂 BIOS（`$FID = X9CD4002`，SMBIOS `HUANANZHI / X99-CD4 GAMING / V1.0 / HNZ-202502122025`，2025-02-12）深度定制，完整保留原厂 IFD/ME、硬件驱动与原厂板卡型号。追求**免外挂工具、开箱即用**：刷入后即可在 BIOS 的中英对照与批注菜单中直接调节 IA/CLR/SA 三路独立负压与全核鸡血，并原生支持 Resizable BAR。
@@ -31,7 +31,7 @@
 ## ⚠️ 刷前必看（3 条红线）
 
 > [!CAUTION]
-> 1. **核对主板型号与未实测提示**：本固件 **⚠️ 暂未实机测试**（已完成全部 FV/FFS 校验和、LZMA 流回环、点阵字库、四重默认存储、原厂 IFD/ME 逐字节一致校验及 DXE 审计，尚待实机反馈），首次刷写请务必保留备份并建议备好编程器。
+> 1. **核对主板型号与实测说明**：本固件已通过社区实机验证（**✅ 社区已实测**：QQ 群友 `E5-2680 v4 + GTX 750 Ti`，采用 `FV_MAIN` 零挪动原地 `PAD (0xF0)` 封装修复旧版 `FV1` 移位导致的卡 `d6`，刷入后直接点亮；并已完成全部 FV/FFS 校验和、LZMA 流回环、点阵字库、四重默认存储、原厂 IFD/ME 逐字节一致校验及 DXE 审计）。首次刷写仍请务必保留备份并建议备好编程器。
 > 2. **选对版本**：请严格按上方「选版必看」对照表选择；**MBR 系统盘与不支持 ReBAR 的老卡必选 `CD4ZH_DEF_8M.bin`**。
 > 3. **优先只刷 8MB BIOS 区**：解压到**纯英文短路径**（例如 `C:\CD4\`），优先运行 **`一键刷写BIOS.bat`** 仅刷后 8MB，不动原厂 IFD/ME，风险最低且自带回读校验。
 > 4. **避免中文 BIOS 乱码**：使用 `_DEF` 原版默认版或开启 CSM 时，**切勿在 `视频 (Video) = 传统模式 (Legacy)` 状态下直接开启 `大于 4G 地址解码`（Above 4G Decoding）**（会导致传统 VBE 初始化失败、回退 80×25 纯文本模式而满屏乱码）。现代 UEFI 显卡如需开启 4G/ReBAR，请直接刷甜点版并断电清 CMOS，或在 BIOS 内按顺序操作：**先将 `CSM → 视频` 改为 `UEFI` 保存重启 → 再禁用 `CSM` → 最后开启 `Above 4G` / `ReBAR`**；无 GOP 老卡/矿卡保持 `_DEF` 默认关闭 4G 即可。若已出现乱码，断电清 CMOS 即可恢复。
@@ -153,10 +153,10 @@ Huananzhi-X99-CD4-GAMING/
 
 | 文件 | 大小 (Bytes) | 说明 | MD5 | SHA-256 |
 |---|---:|---|---|---|
-| **`CD4ZH_8M.bin`** | `8,388,608` | 魔改 8MB 纯 BIOS 区（`0x800000–0xFFFFFF`，Windows `-bios` 首选） | `4df090d7d33b44bbf76d7609273fc537` | `45c4555b1a13de3eedb214824e47beb552b0552bbd757e4b373ced80caa9855b` |
-| **`CD4ZH_DEF_8M.bin`** | `8,388,608` | 原版默认版 8MB 纯 BIOS 区（保持原厂默认设置，老显卡/无 GOP 兼容） | `209473461698e85c02573423dae8b1d0` | `4057f7bd957146da5e212f33183d068d9b6d7341ad2dab9b76004ac6e1907dbd` |
-| **`CD4ZH.ROM`** | `16,777,216` | 魔改 16MB 完整镜像（前 8MB IFD/ME 与原厂逐字节一致） | `376405964c9c5d54bdb51ac978df4c8b` | `aa38b948c1abe92f234b35cf6aaf9fa3d233478a6af507c0678fe7b11621f43d` |
-| **`CD4ZH_DEF.ROM`** | `16,777,216` | 原版默认版 16MB 完整镜像（前 8MB 原厂 IFD/ME，保持原厂默认设置，老显卡兼容） | `8b6801b33391a7213d2e6303c5082296` | `09e6f71f2d7efe4da897ebb32cc33a977b4745b91713c6374abead9783e27eb5` |
+| **`CD4ZH_8M.bin`** | `8,388,608` | 魔改 8MB 纯 BIOS 区（`0x800000–0xFFFFFF`，Windows `-bios` 首选） | `2f363fe42cc8c6465222dc82fdefe4ff` | `2236193349a5780175a350cb3e4ff950b38c71c030981ebc4f09a41700e53082` |
+| **`CD4ZH_DEF_8M.bin`** | `8,388,608` | 原版默认版 8MB 纯 BIOS 区（保持原厂默认设置，老显卡/无 GOP 兼容） | `954fc84c3c403a3f9df0a65f281fcbdd` | `6492d9822a8fdc8a98b5768a9d603da896728f922a1fd254ba3bc31083a86943` |
+| **`CD4ZH.ROM`** | `16,777,216` | 魔改 16MB 完整镜像（前 8MB IFD/ME 与原厂逐字节一致） | `b58e6c26270d2ff04a32d2d37d325533` | `aa5dad18bc2f55188cad3933b6c1b30f872707a5defba6597f2e81c77f1a6703` |
+| **`CD4ZH_DEF.ROM`** | `16,777,216` | 原版默认版 16MB 完整镜像（前 8MB 原厂 IFD/ME，保持原厂默认设置，老显卡兼容） | `b448861b9cc875d7c43ce02df7caf442` | `fef74805299fca5ba3db3f65dfc7f86eda3fd453b3e8fe0c1013ae2c6eaf542c` |
 | [`bak/X9CD4002.bin`](bak/X9CD4002.bin) | `16,777,216` | 原厂 16MB 底包（`X9CD4002`，2025-02-12） | `c43835925809543ee5ad0c710faf2d18` | `cc3787f7e7c5dd216dd4240abf20f42bb9e4e6860da5e4b7d6a8a14e3c8723eb` |
 
 </details>

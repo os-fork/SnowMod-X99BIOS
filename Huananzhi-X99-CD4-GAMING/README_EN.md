@@ -11,7 +11,7 @@
 | **Stock Defaults (`_DEF`)** | `CD4ZH_DEF_8M.bin` | All modded features kept; CSM on, 4G/ReBAR off, `0 mV` | **Required for MBR OS drives (Legacy boot)!** Also legacy/non-ReBAR GPUs (e.g. `R9 390`), mining/non-GOP cards, or when unsure |
 | **Sweet-Spot Default** | `CD4ZH_8M.bin` | CSM off, 4G/ReBAR on, tuned turbo preset | **Only if** OS drive is confirmed **GPT (UEFI boot)** + UEFI/GOP GPU compatible with Above 4G/ReBAR |
 
-> **Supported Motherboard**: HUANANZHI X99-CD4 GAMING V1.0 (Single-Socket LGA2011-3 DDR4, 16MB SPI Flash, `$FID = X9CD4002`) ｜ **Verification Status**: ⚠️ Untested on real hardware  
+> **Supported Motherboard**: HUANANZHI X99-CD4 GAMING V1.0 (Single-Socket LGA2011-3 DDR4, 16MB SPI Flash, `$FID = X9CD4002`) ｜ **Verification Status**: ✅ Community Tested (QQ group member verified on `E5-2680 v4 + GTX 750 Ti`: `FV_MAIN` zero-move in-place `PAD (0xF0)` encapsulation fixed the legacy POST `d6` hang and booted directly)  
 > **Quick Entry**: [📦 Download One-Click Flash Kit](https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-CD4-GAMING/X99-CD4-GAMING-flash-kit.zip) ｜ [中文说明](README.md)
 
 Deeply customized based on the official HUANANZHI `X99CD4 GAMING` production stock BIOS (`$FID = X9CD4002`, SMBIOS `HUANANZHI / X99-CD4 GAMING / V1.0 / HNZ-202502122025`, 2025-02-12), with stock IFD/ME, hardware drivers, and factory board model fully preserved. Built for **no-external-tool, out-of-the-box use**: once flashed, you can directly adjust independent IA/CLR/SA negative voltage offsets and all-core turbo unlock in the BIOS Chinese–English reference & annotation menus, with native Resizable BAR support included.
@@ -31,7 +31,7 @@ Deeply customized based on the official HUANANZHI `X99CD4 GAMING` production sto
 ## ⚠️ Must-Read Before Flashing (3 Red Lines)
 
 > [!CAUTION]
-> 1. **Verify Motherboard Model & Untested Notice**: This firmware is **⚠️ Untested on real hardware** (all FV/FFS checksums, LZMA round-trips, bitmap font, 4-store default sync, byte-for-byte stock IFD/ME parity, and DXE audits have passed; awaiting real-hardware feedback). On your first flash, always keep a stock backup and ideally have an SPI programmer on hand.
+> 1. **Verify Motherboard Model & Real-Hardware Status**: This firmware is **✅ Community Tested** (QQ group member verified on `E5-2680 v4 + GTX 750 Ti`: rebuilt with `FV_MAIN` zero-move in-place `PAD (0xF0)` encapsulation to resolve the legacy `FV1` shift POST `d6` hang, booting directly; all FV/FFS checksums, LZMA round-trips, bitmap font, 4-store default sync, byte-for-byte stock IFD/ME parity, and DXE audits also passed). Always keep a stock backup and ideally have an SPI programmer on hand for your first flash.
 > 2. **Pick the Right Variant Before Flashing (Interactive Choice in Script)**:
 >    * Choose **`[1]` Sweet-Spot Default** (`CD4ZH_8M.bin`): If your GPU supports pure UEFI/GOP and your OS drive uses GPT partitioning, choose this for **native ReBAR enabled out of the box**.
 >    * Choose **`[2]` Stock-Defaults Variant** (`CD4ZH_DEF_8M.bin`): **For older GPUs, mining cards, non-GOP GPUs, or if you are unsure whether your GPU/OS supports pure UEFI**, strongly choose this! It keeps 100% of all modded features, only leaving stock CSM enabled by default so **it is guaranteed to POST and display without a black screen**; you can adjust settings in BIOS afterward.
@@ -155,10 +155,10 @@ Huananzhi-X99-CD4-GAMING/
 
 | File | Size (Bytes) | Description | MD5 | SHA-256 |
 |---|---:|---|---|---|
-| **`CD4ZH_8M.bin`** | `8,388,608` | Modded 8MB BIOS-only region (`0x800000–0xFFFFFF`, preferred for Windows `-bios`) | `4df090d7d33b44bbf76d7609273fc537` | `45c4555b1a13de3eedb214824e47beb552b0552bbd757e4b373ced80caa9855b` |
-| **`CD4ZH_DEF_8M.bin`** | `8,388,608` | Stock-defaults 8MB BIOS-only region (retains stock defaults for legacy/non-GOP GPUs) | `209473461698e85c02573423dae8b1d0` | `4057f7bd957146da5e212f33183d068d9b6d7341ad2dab9b76004ac6e1907dbd` |
-| **`CD4ZH.ROM`** | `16,777,216` | Modded 16MB full image (first 8MB IFD/ME byte-identical to stock) | `376405964c9c5d54bdb51ac978df4c8b` | `aa38b948c1abe92f234b35cf6aaf9fa3d233478a6af507c0678fe7b11621f43d` |
-| **`CD4ZH_DEF.ROM`** | `16,777,216` | Stock-defaults 16MB full image (first 8MB stock IFD/ME, stock defaults for legacy GPUs) | `8b6801b33391a7213d2e6303c5082296` | `09e6f71f2d7efe4da897ebb32cc33a977b4745b91713c6374abead9783e27eb5` |
+| **`CD4ZH_8M.bin`** | `8,388,608` | Modded 8MB BIOS-only region (`0x800000–0xFFFFFF`, preferred for Windows `-bios`) | `2f363fe42cc8c6465222dc82fdefe4ff` | `2236193349a5780175a350cb3e4ff950b38c71c030981ebc4f09a41700e53082` |
+| **`CD4ZH_DEF_8M.bin`** | `8,388,608` | Stock-defaults 8MB BIOS-only region (retains stock defaults for legacy/non-GOP GPUs) | `954fc84c3c403a3f9df0a65f281fcbdd` | `6492d9822a8fdc8a98b5768a9d603da896728f922a1fd254ba3bc31083a86943` |
+| **`CD4ZH.ROM`** | `16,777,216` | Modded 16MB full image (first 8MB IFD/ME byte-identical to stock) | `b58e6c26270d2ff04a32d2d37d325533` | `aa5dad18bc2f55188cad3933b6c1b30f872707a5defba6597f2e81c77f1a6703` |
+| **`CD4ZH_DEF.ROM`** | `16,777,216` | Stock-defaults 16MB full image (first 8MB stock IFD/ME, stock defaults for legacy GPUs) | `b448861b9cc875d7c43ce02df7caf442` | `fef74805299fca5ba3db3f65dfc7f86eda3fd453b3e8fe0c1013ae2c6eaf542c` |
 | [`bak/X9CD4002.bin`](bak/X9CD4002.bin) | `16,777,216` | Stock 16MB base image (`X9CD4002`, 2025-02-12) | `c43835925809543ee5ad0c710faf2d18` | `cc3787f7e7c5dd216dd4240abf20f42bb9e4e6860da5e4b7d6a8a14e3c8723eb` |
 
 </details>

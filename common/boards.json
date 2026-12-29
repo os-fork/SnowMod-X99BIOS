@@ -4948,7 +4948,7 @@
     },
     {
       "board": "Huananzhi-X99-CD4-GAMING",
-      "status": "untested",
+      "status": "community",
       "fid": "X9CD4002",
       "bak_file": "bak/X9CD4002.bin",
       "bak_size": 16777216,
