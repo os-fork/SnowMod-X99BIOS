@@ -3448,7 +3448,7 @@
     },
     {
       "board": "HSGM-X99-S680",
-      "status": "untested",
+      "status": "community",
       "fid": "FLX99011",
       "bak_file": "bak/x99s680.rom",
       "bak_size": 16777216,

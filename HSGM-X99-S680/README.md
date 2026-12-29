@@ -11,7 +11,7 @@
 | **原版默认版（`_DEF`）** | `HSS680ZH_DEF_8M.bin` | 保留全部魔改功能；开 CSM、关 4G/ReBAR、`0 mV` | **MBR 系统盘（传统 Legacy 引导）必选！** 老显卡（如 `R9 390` 等不支持 ReBAR 的老卡）/ 矿卡 / 无 UEFI GOP 亮机卡 / 不确定分区表或兼容性 |
 | **甜点默认版** | `HSS680ZH_8M.bin` | 关 CSM、开 4G/ReBAR、鸡血甜点预设 | **仅限**：已确认 **GPT 分区系统盘（UEFI 引导）** + 支持纯 UEFI/GOP 且兼容 Above 4G/ReBAR 的主流显卡 |
 
-> **适用主板**：HSGM X99-S680（单路 LGA2011-3 DDR3，非 C612 8 系桌面拆机桥 `ME 9.1.37.1002`，16MB SPI 芯片，`$FID = FLX99011`，`2022-05-07`，`NCT5532D`）｜**验证状态**：⚠️ 暂未实机测试（欢迎刷入实测打卡反馈！）  
+> **适用主板**：HSGM X99-S680（单路 LGA2011-3 DDR3，非 C612 8 系桌面拆机桥 `ME 9.1.37.1002`，16MB SPI 芯片，`$FID = FLX99011`，`2022-05-07`，`NCT5532D`）｜**验证状态**：✅ 社区已实测（[官网 Waline #45](https://snow930.github.io/boards/hsgm-x99-s680/#checkin)：`SnowMod-HSS680-v5.5` 调优版 `HSS680ZH_8M.bin` 刷写成功并进入系统，`E5-2698B v3` + DDR3 4 GB + Radeon HD 7700 Series；诊断报告显示 `ReBAR_ACTIVE`，实际全核频率与其他功能尚未确认）  
 > **快速入口**：[📦 下载一键刷写套件](https://github.com/snow930/SnowMod-X99BIOS/releases/download/HSS680/HSGM-X99-S680-flash-kit.zip) ｜ [English Version](README_EN.md)
 
 基于 GitHub Discussion #56 上传包 `x99s680.zip` 内原厂底包 [`bak/x99s680.rom`](bak/x99s680.rom)（`$FID = FLX99011`，`2022-05-07`，16MB）深度定制，完整保留原厂前 8MB IFD/ME（`ME 9.1.37.1002`）、原厂图形开机 Logo、硬件驱动与原厂板卡型号。追求**免外挂工具、开箱即用**：刷入后即可在 BIOS 的中英对照与批注菜单中直接调节 IA/CLR/SA 三路独立负压与全核鸡血，并通过移植自 `Huananzhi-X99-TF-V3.0` 的原生 `PciBus` ReBAR 引擎支持 Resizable BAR，配合 `A134S3Pei` 实现 S3 休眠唤醒全状态恢复。

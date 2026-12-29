@@ -2,7 +2,7 @@
   "id": "HSGM-X99-S680",
   "name": "HSGM-X99-S680",
   "fid": "FLX99011",
-  "status": "untested",
+  "status": "community",
   "sockets": 1,
   "expectedMemory": "DDR3",
   "expectedProductRegex": "X99|S680|FLX99",

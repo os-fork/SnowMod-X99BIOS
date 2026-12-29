@@ -900,7 +900,7 @@ All 108 boards in this repository use **SnowMod v5.5** (existing 105 boards) or 
     <tr>
       <td><a href="HSGM-X99-S680/README_EN.md"><strong>X99-S680</strong> (<code>FLX99011</code> · DDR3 · ported native ReBAR)</a></td>
       <td>Native (no tool)</td>
-      <td>⚠️ Untested</td>
+      <td>✅ Community-tested</td>
       <td><a href="https://github.com/snow930/SnowMod-X99BIOS/releases/download/HSS680/HSGM-X99-S680-flash-kit.zip">Flash Kit</a></td>
       <td><a href="https://snow930.github.io/boards/hsgm-x99-s680/#checkin">Check-in</a></td>
     </tr>

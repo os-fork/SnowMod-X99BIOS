@@ -900,7 +900,7 @@
     <tr>
       <td><a href="HSGM-X99-S680/README.md"><strong>X99-S680</strong>（<code>FLX99011</code> · DDR3 · 同源移植原生 ReBAR）</a></td>
       <td>原生（免工具）</td>
-      <td>⚠️ 未实机测试</td>
+      <td>✅ 社区已实测</td>
       <td><a href="https://github.com/snow930/SnowMod-X99BIOS/releases/download/HSS680/HSGM-X99-S680-flash-kit.zip">刷写套件</a></td>
       <td><a href="https://snow930.github.io/boards/hsgm-x99-s680/#checkin">打卡反馈</a></td>
     </tr>
