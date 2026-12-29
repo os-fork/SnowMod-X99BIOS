@@ -1,0 +1,70 @@
+{
+  "id": "PASN-X99-I9T-V1.3",
+  "name": "PASN-X99-I9T-V1.3",
+  "fid": "X9I9T006",
+  "status": "untested",
+  "sockets": 1,
+  "expectedMemory": "ANY",
+  "expectedProductRegex": "I9T|X9I9T006|PASN",
+  "sharedFidSiblings": [],
+  "pcbCheckNote": "PASN X99-I9T V1.3 普通传统文字界面固件（单路，8 系桥 ME 9.1.40.1000 / PCHSTRP0=0x0020D783，$FID=X9I9T006，2018-01-26，NCT6792D，16MB SPI，ReBarDxe + ReBarState.exe）；与 PASN-X99-I9T-V1.3-GUI（$FID=X99104，2018-10-11，MSI Click BIOS II GUI）为同一主板的两种界面固件，可按需选择切换（切换后请断电清 CMOS）；切勿与其他品牌/型号 X99 主板混刷！",
+  "flash": {
+    "programmerOnly": false,
+    "biosOnly": true,
+    "full": false,
+    "windowsFull": false
+  },
+  "variants": [
+    {
+      "name": "I9TV13ZH_8M.bin",
+      "size": 8388608,
+      "role": "bios_8m_primary",
+      "sha256": "81962cb6b6164d1683e449518d86bc4903fcd2224b5556f5dcbf72c8e5889b43",
+      "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/PASN-I9T-V1.3/I9TV13ZH_8M.bin"
+    },
+    {
+      "name": "I9TV13ZH_DEF_8M.bin",
+      "size": 8388608,
+      "role": "bios_8m_default",
+      "sha256": "52e0ba43c1b6b68749673cc1cff565f81a20d2a7b78041d13dd1636b0ae0895d",
+      "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/PASN-I9T-V1.3/I9TV13ZH_DEF_8M.bin"
+    },
+    {
+      "name": "I9TV13ZH.ROM",
+      "size": 16777216,
+      "role": "full_rom",
+      "sha256": "15ddfca53999018defb06ea207d03c11280fa8da58ad94d33f3c6522ab06af2f",
+      "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/PASN-I9T-V1.3/I9TV13ZH.ROM",
+      "biosOffset": 8388608,
+      "biosSize": 8388608,
+      "biosName": "I9TV13ZH_8M.bin",
+      "prefixSha256": "5682a9709db41b1b462654ca7a4f1a9c555ddf4c732aefde1717b2d70a74d6b5"
+    },
+    {
+      "name": "I9TV13ZH_DEF.ROM",
+      "size": 16777216,
+      "role": "full_rom_default",
+      "sha256": "e9275d055280b545f64eed60ec0daf83725510546bfb0c5ee9c8396266403cfa",
+      "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/PASN-I9T-V1.3/I9TV13ZH_DEF.ROM",
+      "biosOffset": 8388608,
+      "biosSize": 8388608,
+      "biosName": "I9TV13ZH_DEF_8M.bin",
+      "prefixSha256": "5682a9709db41b1b462654ca7a4f1a9c555ddf4c732aefde1717b2d70a74d6b5"
+    }
+  ],
+  "dangerProductRegex": "X99-TF|X99-F8|X99-T8|X99-QD4|X99-AD|X99-BD|X99D4M4|X99-EV3",
+  "dangerVersionRegex": "G3X99916|HN368|H81X99|X99M4|99EV3",
+  "dangerBiosDate": "",
+  "tools": [
+    {
+      "folder": ".",
+      "pch": [],
+      "hashes": {
+        "fptw64.exe": "b7e942e903f5f6bba84c3e9294edc8cc097c1173ca249a41a4cca1ab9e15a697",
+        "idrvdll32e.DLL": "65a34921ede066338d9717ddfa134b54294bb81509d40061d2f4bc441fc392c5",
+        "pmxdll32e.DLL": "1882c65036142fee6b89042e2b7bf383aaa8e151b65942f5b74c03ab5cc4e5f9",
+        "fparts.txt": "27182b76b42a296d9f927c4c7361f55de43d9401911cc8b6c648a50b7033c99d"
+      }
+    }
+  ]
+}

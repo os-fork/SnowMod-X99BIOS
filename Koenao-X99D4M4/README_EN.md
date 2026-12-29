@@ -11,7 +11,7 @@
 | **Stock Defaults (`_DEF`)** | `D4M4ZH_DEF_8M.bin` | All modded features kept; CSM on, 4G/ReBAR off, `0 mV` | **Required for MBR OS drives (Legacy boot)!** Also legacy/non-ReBAR GPUs (e.g. `R9 390`), mining/non-GOP cards, or when unsure |
 | **Sweet-Spot Default** | `D4M4ZH_8M.bin` | CSM off, 4G/ReBAR on, tuned turbo preset | **Only if** OS drive is confirmed **GPT (UEFI boot)** + UEFI/GOP GPU compatible with Above 4G/ReBAR |
 
-> **Supported Motherboard**: KOENAO X99D4M4 (`ZX-X99D4M4 V1.13` / `$FID: X99M4004`, 16 MB SPI Flash)
+> **Supported Motherboard**: KOENAO X99D4M4 (`ZX-X99D4M4 V1.13` / `$FID: X99M4004`, 16 MB SPI Flash); **do NOT cross-flash with the `V1.11` revision [`Koenao-ZX-X99D4M4-V1.11`](../Koenao-ZX-X99D4M4-V1.11/) (`$FID: X99M4003`, `2023-09-05`)!**
 > **Verification Status**: ✅ Community-tested (Bilibili user [激棍浩克](https://www.bilibili.com/video/BV1mQCqz5ExC) confirmed Windows tool flash running normally; note: another user reported black screen/unable to enter BIOS and missing memory timing menu/logo mismatch—for legacy/non-GOP GPUs choose `[2]` Stock-Defaults `_DEF` and always keep a stock backup)
 > **Quick Entry**: [📦 Download All-in-One Flash Kit (Release Zip)](https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-D4M4-V1.13/X99-D4M4-flash-kit.zip) · [📄 Stock Base Image Backup](bak/X99D4M4.ROM) ｜ [中文说明](README.md)
 

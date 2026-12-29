@@ -609,6 +609,23 @@ static void PublishPerf(runtime_services_t *rt)
     if (rt->SetVariable) rt->SetVariable(name,&gDiagGuid,6U,sizeof(gPerf),&gPerf);
 }
 
+/* RC4 只观察，不在回调内重写倍率或锁位。标志位 9..13 保留给 EndOfDxe。 */
+static const efi_guid_t gEndDxeGuid =
+    {0x02CE967AU,0xDD7EU,0x4FFCU,{0x9E,0xE7,0x81,0x0C,0xF0,0x47,0x08,0x80}};
+
+static void EFIAPI OnPerfEndDxe(void *event, void *context)
+{
+    u64 af;
+    (void)event; (void)context;
+    if (gPerf.stage != 1U || (gPerf.flags & 0x800U)) return;
+    af = __readmsr(0x1AFUL);
+    gPerf.flags |= 0x800U;
+    if (af >> 63) gPerf.flags |= 0x1000U;
+    if (__readmsr(0x1ADUL) != gPerf.target.ad ||
+        __readmsr(0x1AEUL) != gPerf.target.ae ||
+        ((af ^ gPerf.target.af) & 0xFFFFULL)) gPerf.flags |= 0x2000U;
+}
+
 static void EFIAPI OnPerfReady(void *event, void *context)
 {
     (void)event;
@@ -630,6 +647,11 @@ static void FinishPerf(system_table_t *st, u32 diag)
     if (!bs || bs->Hdr.HeaderSize < sizeof(*bs) || !bs->CreateEventEx ||
         bs->CreateEventEx(0x200U,8U,OnPerfReady,st->RuntimeServices,&gReadyGuid,&event) != EFI_SUCCESS)
         gPerf.flags |= 64U;
+    else if ((gPerf.flags & 1U) && (gPerf.target.af >> 63)) {
+        gPerf.flags |= 0x200U;
+        if (bs->CreateEventEx(0x200U,8U,OnPerfEndDxe,st->RuntimeServices,&gEndDxeGuid,&event) != EFI_SUCCESS)
+            gPerf.flags |= 0x400U;
+    }
     PublishPerf(st->RuntimeServices);
 }
 

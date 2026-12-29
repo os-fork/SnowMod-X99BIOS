@@ -11,7 +11,7 @@
 | **原版默认版（`_DEF`）** | `D4M4ZH_DEF_8M.bin` | 保留全部魔改功能；开 CSM、关 4G/ReBAR、`0 mV` | **MBR 系统盘（传统 Legacy 引导）必选！** 老显卡（如 `R9 390` 等不支持 ReBAR 的老卡）/ 矿卡 / 无 UEFI GOP 亮机卡 / 不确定分区表或兼容性 |
 | **甜点默认版** | `D4M4ZH_8M.bin` | 关 CSM、开 4G/ReBAR、鸡血甜点预设 | **仅限**：已确认 **GPT 分区系统盘（UEFI 引导）** + 支持纯 UEFI/GOP 且兼容 Above 4G/ReBAR 的主流显卡 |
 
-> **适用主板**：科脑 KOENAO X99D4M4（`ZX-X99D4M4 V1.13` / `$FID: X99M4004`，16 MB SPI Flash）
+> **适用主板**：科脑 KOENAO X99D4M4（`ZX-X99D4M4 V1.13` / `$FID: X99M4004`，16 MB SPI Flash）；**严禁与 `V1.11` 批次 [`Koenao-ZX-X99D4M4-V1.11`](../Koenao-ZX-X99D4M4-V1.11/)（`$FID: X99M4003`，`2023-09-05`）混刷！**
 > **验证状态**：✅ 社区已实测（B 站玩家 [激棍浩克](https://www.bilibili.com/video/BV1mQCqz5ExC) Windows 工具刷入运行正常；注：另有用户反馈黑屏/无法进 BIOS 或无内存时序调节/Logo 不一致，无 GOP 老显卡请选 `[2]` 原版默认版 `_DEF` 并务必保留原厂备份）
 > **快速入口**：[📦 下载整合刷写包（Release Zip）](https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-D4M4-V1.13/X99-D4M4-flash-kit.zip) · [📄 官方原厂底包备份](bak/X99D4M4.ROM)
 

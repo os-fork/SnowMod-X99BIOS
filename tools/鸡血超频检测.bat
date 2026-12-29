@@ -432,7 +432,22 @@ if ($null -ne $perf) {
         if ($pf -band 4) { $Issues.Add('睿频表写后回读与请求不同。') }
         if ($pf -band 8) { $Issues.Add('Ring 写后回读与请求不同。') }
         if ($stage -ne 2) { $Issues.Add('缺少 ReadyToBoot 快照，不能确认后续状态。') }
-        if ($pf -band 16) { $Issues.Add('ReadyToBoot 睿频表与目标不同。') }
+        if ($pf -band 512) {
+            if ($pf -band 1024) { Add-Line '  EndOfDxe 注册失败，无法定位中间状态。' }
+            elseif (!($pf -band 2048)) { Add-Line '  EndOfDxe 未采到，不能推断控制位状态。' }
+            else {
+                $bit = [int][bool]($pf -band 4096)
+                $same = !($pf -band 8192)
+                Add-Line "  EndOfDxe 1AF[63]=$bit 倍率字段与目标一致=$same"
+            }
+        }
+        if ($pf -band 16) {
+            $same = (Get-U16 $perf 96) -eq (Get-U16 $perf 192)
+            foreach ($j in 0..15) { if ($perf[80+$j] -ne $perf[176+$j]) { $same=$false } }
+            if ($stage -eq 2 -and $same -and (($perf[103] -bxor $perf[199]) -band 128)) {
+                $Issues.Add(('ReadyToBoot 仅 1AF[63] 改变，倍率字段一致。目标 {0}，回读 {1}。' -f ($perf[103] -shr 7),($perf[199] -shr 7)))
+            } else { $Issues.Add('ReadyToBoot 睿频表与目标不同。') }
+        }
         if ($pf -band 32) { $Issues.Add('ReadyToBoot Ring 与目标不同。') }
     }
 } else {

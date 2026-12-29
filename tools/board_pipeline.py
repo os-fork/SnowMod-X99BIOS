@@ -110,6 +110,24 @@ CURATED_BOARD_META: dict[str, dict] = {
         "danger_bios_date": "",
         "pcb_check_note": "TG-X99G581（Discussion #71 实机备份底包，$FID=X99H8816，H6.1，2022-11-02，ME 9.1.30.1008，16MB SPI）；与 Jingyue X99M-H D3 / TITANIUM D3/D4 V1.21 共享 FID=X99H8816，切勿盲目混刷！",
     },
+    "Koenao-ZX-X99D4M4-V1.11": {
+        "expected_memory": "DDR4",
+        "expected_sockets": 1,
+        "expected_product_regex": r"X99D4M4|X99M4003|X99",
+        "danger_product_regex": r"X99-TF|X99-F8|X99-T8|X99-QD4|X99-EV3|ZX-X99D3|ZX-DU99D4|X99-Turbo",
+        "danger_version_regex": r"X99M4004|X99M4005|KLX99|99EV3|JX9D3|X99D3|DU994|G3X99|HN368",
+        "danger_bios_date": "",
+        "pcb_check_note": "请核对 PCB 丝印与底包为 科脑 KOENAO ZX-X99D4M4 V1.11（DDR4，$FID=X99M4003，2023-09-05，非 C612 8 系桥 ME 9.1.37.1002，PCHSTRP0=0x0020D783，NCT5532D，16MB SPI，保留原厂 PpmInitialize 防重启循环，原厂原生 ReBAR）；严禁与 V1.13 批次 Koenao-X99D4M4 ($FID=X99M4004，2023-10-30) 或其他型号混刷！",
+    },
+    "Koenao-X99D4M4": {
+        "expected_memory": "DDR4",
+        "expected_sockets": 1,
+        "expected_product_regex": r"X99D4M4|X99M4004|X99",
+        "danger_product_regex": r"X99-TF|X99-F8|X99-T8|X99-QD4|X99-EV3|ZX-X99D3|ZX-DU99D4|X99-Turbo",
+        "danger_version_regex": r"X99M4003|X99M4005|KLX99|99EV3|JX9D3|X99D3|DU994|G3X99|HN368",
+        "danger_bios_date": "",
+        "pcb_check_note": "请核对 PCB 丝印与底包为 科脑 KOENAO ZX-X99D4M4 V1.13（DDR4，$FID=X99M4004，2023-10-30，非 C612 8 系桥 ME 9.1.37.1002，NCT5532D，16MB SPI，保留原厂 PpmInitialize 防重启循环，原厂原生 ReBAR）；严禁与 V1.11 批次 Koenao-ZX-X99D4M4-V1.11 ($FID=X99M4003，2023-09-05) 或其他型号混刷！",
+    },
     "Koenao-X99-Turbo-V1.31": {
         "expected_memory": "ANY",
         "expected_sockets": 1,
@@ -594,7 +612,16 @@ CURATED_BOARD_META: dict[str, dict] = {
         "danger_product_regex": r"X99-TF|X99-F8|X99-T8D|X99-QD4",
         "danger_version_regex": r"G3X99916|HN368001|X9T8D003|T8V20",
         "danger_bios_date": "2022-10-29",
-        "pcb_check_note": "请务必肉眼核对主板 PCB 丝印为 华南金牌 X99-T8 V7.0（DDR3，$FID=HN368206，2026-09-11，非 C612 8 系桥 PCHSTRP0=0x0020D483，NCT6796D，16MB SPI）；严禁与 X99-T8 V2.0 (G3X99916)、X99-T8 V6.0 (HN368001)、X99-TF 或双路 X99-T8D 混刷！",
+        "pcb_check_note": "请务必肉眼核对主板 PCB 丝印为 华南金牌 X99-T8 V7.0（DDR3，$FID=HN368206，2026-09-11 官方默认底包 99t8v70.bin / 2026-09-14 包，非 C612 8 系桥 ME 9.1.40.1000 / PCHSTRP0=0x0020D483，NCT6796D，16MB SPI）；严禁与 X99-T8 V2.0 (G3X99916)、X99-T8 V6.0 (HN368001)、X99-TF 或双路 X99-T8D 混刷！",
+    },
+    "PASN-X99-I9T-V1.3": {
+        "expected_memory": "ANY",
+        "expected_sockets": 1,
+        "expected_product_regex": r"I9T|X9I9T006|PASN",
+        "danger_product_regex": r"X99-TF|X99-F8|X99-T8|X99-QD4|X99-AD|X99-BD|X99D4M4|X99-EV3",
+        "danger_version_regex": r"G3X99916|HN368|H81X99|X99M4|99EV3",
+        "danger_bios_date": "",
+        "pcb_check_note": "请核对主板 PCB 丝印为 PASN I9T V1.3（单路，桌面 8 系桥 ME 9.1.40.1000 / PCHSTRP0=0x0020D783，$FID=X9I9T006，2018-01-26，NCT6792D，16MB SPI，ReBarDxe + ReBarState.exe）；原厂 SMBIOS Type 2 为 Default string / I9T，切勿与其他品牌 X99 主板混刷！",
     },
 }
 

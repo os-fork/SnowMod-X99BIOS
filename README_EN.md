@@ -35,7 +35,7 @@
 
 | Section | Summary | Section | Summary |
 | :--- | :--- | :--- | :--- |
-| [✨ Key Features](#key-features) | 5 improvements over stock | [📋 Supported Boards](#supported-boards) | **108 boards &amp; downloads** |
+| [✨ Key Features](#key-features) | 5 improvements over stock | [📋 Supported Boards](#supported-boards) | **111 boards &amp; downloads** |
 | [🚀 Beginner Guide](#quick-start) | Flash, tune & troubleshoot | [🏷️ File Naming & Versions](#naming-conventions) | `.ROM` / `_8M` / Sweet-Spot / `_DEF` |
 | [📢 Recent Updates](#recent-updates) | Latest releases & check-ins | [📖 Detailed Flashing & Tuning](#step-1-flash) | Advanced options & microcode |
 | [🖥️ ReBAR & Legacy GPU](#rebar-compat) | Pure UEFI & non-GOP notes | [⚠️ Warnings & Notes](#warnings) | Safety & recovery tips |
@@ -46,7 +46,7 @@
 
 ### ✨ Key Features
 
-| Area | Stock BIOS | Snow X99 (108 Boards; New Boards Built on v5.6) |
+| Area | Stock BIOS | Snow X99 (111 Boards; New Boards Built on v5.6) |
 | :--- | :--- | :--- |
 | 🌐 **Bilingual Menu** | English-only, hard for beginners | Clean Chinese menu with original English labels and notes on the right; complete built-in font with zero missing glyphs |
 | ⚡ **Turbo / Undervolt / OC** | Multi-core turbo capped; requires manual EFI mod; no direct undervolt or OC | Unlocks E5 v3 all-core turbo out of the box with in-BIOS undervolting (persists after sleep/wake); supports unlocked CPU multiplier & +/- offset or fixed voltage; dual-socket synced; ships **Sweet-Spot** & **`_DEF`** variants ([Convergence Matrix](docs/CONVERGENCE_MATRIX.md)) |
@@ -128,8 +128,11 @@
 
 ### 📢 Recent Updates
 
-> Only the most recent updates (2026-12-21 ~ 2026-12-28) are shown below; see [CHANGELOG_EN.md](CHANGELOG_EN.md) for the full history.
+> Only the most recent updates (2026-12-21 ~ 2026-12-29) are shown below; see [CHANGELOG_EN.md](CHANGELOG_EN.md) for the full history.
 
+* **2026-12-29 (Added KOENAO `ZX-X99D4M4 V1.11`; 109 Boards / 16 Brands, `v5.6` Stack)**: Added [KOENAO ZX-X99D4M4 V1.11](Koenao-ZX-X99D4M4-V1.11/README_EN.md) (`⚠️ Untested`, `$FID = X99M4003`, `2023-09-05`, DDR4, desktop 8-series PCH / `ME 9.1.37.1002`, `PCHSTRP0 = 0x0020D783`, `NCT5532D`): removed `0x306F2:0x43` keeping `0x406F1:0xB000036`, `MPDT` &amp; `FIT @ 0xFFD90000`; injected committed `HEAD` `A134C001 v5.6` (`D4m411A134D`) &amp; `A134S3Pei v5.6`; **kept untouched stock `PpmInitialize`** to prevent D4M4 reboot loops and stock dual-switch native ReBAR `PciBus`; unlocked `0x03F0`/`0x007D`/`0x007E`/`0x0381`/`0x03A3 (PP0)` &amp; `Form 0x0081` (`$SPF` `2,111` pointers shifted `+15`); 4-store sync incl. active `FV[1]` `attr=0x88` tails; `SimSun 16px` `896` glyphs (`0` missing); ships `D4M411ZH` &amp; `D4M411ZH_DEF` (**do NOT cross-flash with `V1.13 / X99M4004`**).
+* **2026-12-29 (Added `PASN X99-I9T V1.3` GUI Edition (`X99104`); 111 Boards / 17 Brands, `v5.6` Stack)**: Added [**PASN X99-I9T V1.3 (GUI)**](PASN-X99-I9T-V1.3-GUI/README_EN.md) (`$FID = X99104`, `2018-10-11`, DDR4, MSI Click BIOS II GUI, 8-series `ME 9.1.40.1000`, `NCT6792D`, `ReBarDxe + ReBarState.exe`, clean `FV[0]` + `Form 0x0081`/`0x03A3` unlocked, `966` glyphs, stock `OemLogo`/`MyOemLogo1`/JPEG `Logo.bmp` preserved, `v5.6`, `⚠️ Untested`; **same motherboard as classic text-UI `X9I9T006`** — clear CMOS after switching editions).
+* **2026-12-29 (Added `PASN I9T V1.3` &amp; Rebuilt HUANANZHI `X99-T8 V7.0` on Official Clean Stock; 110 Boards / 17 Brands, `v5.6` Stack)**: [**PASN I9T V1.3**](PASN-X99-I9T-V1.3/README_EN.md) (`$FID = X9I9T006`, `2018-01-26`, 8-series `ME 9.1.40.1000`, `NCT6792D`, `ReBarDxe + ReBarState.exe`, `.rsrc+0x20` unlocked `Form 0x0081` &amp; `0x03A3`, `917` glyphs, `v5.6`); [**HUANANZHI X99-T8 V7.0**](Huananzhi-X99-T8-V7.0/README_EN.md) switched to official clean factory `99t8v70.bin` (`2026-09-14` package, `0x306F2:0x3D` removed) and rebuilt all 8 ZH/EN variants on `v5.6` (`918` glyphs + `SnowModGopLogoDxe`). Both `⚠️ Untested`.
 * **2026-12-28 (Added HUANANZHI `X99-QD3`, Supermicro `X10DRi`, &amp; MACHINIST `X99-V9S MV872000`; 108 Boards / 16 Brands, `v5.6` Stack)**: All 3 new boards are built from current `HEAD` `v5.6` (RC3) source and honestly stamped `-v5.6` (default sweet-spot values match the `v5.5` baseline; all marked `⚠️ Untested`). Added [HUANANZHI X99-QD3 V1.0](Huananzhi-X99-QD3/README_EN.md) (`$FID = H81X9903`, DDR3, stock `PpmInitialize` kept to prevent `12x` clock lock + ported `QD4-V1.0` native ReBAR, `908` glyphs; **never cross-flash with DDR4 `X99-QD4`**), [Supermicro X10DRi](Supermicro-X10DRi/README_EN.md) ([Discussion #80](https://github.com/snow930/SnowMod-X99BIOS/discussions/80), `$FID = 00728007`, dual-socket DDR4 / C612 / official `3.4a`, **SPI programmer 16MB only**, `SmX10MpAll v5.6` + `ReBarDxe` + `ReBarState.exe`, zeroed `AMITSE` `gPagesToRemove` to expose `IntelRCSetup` + unlocked hidden menus, stock `7BB28B99` logo preserved for BMC/iKVM, `934` glyphs), and [MACHINIST X99-V9S (`MV872000`)](Juxieshi-X99-V9S-MV872000/README_EN.md) (`2026-07-08`, DDR4, `NCT6796D`, stock dual-switch native ReBAR, `910` glyphs; **never cross-flash with `G796K010`**).
 * **2026-12-28 (Community Check-in: HUANANZHI `X99-F8 V5.0` & `X_DOS.bat` Anti-Brick Warning Fix)**: [HUANANZHI X99-F8 V5.0](Huananzhi-X99-F8-V5.0/README_EN.md) (`$FID = G3X99916`) promoted to `✅ Community-tested` ([Issue #78](https://github.com/snow930/SnowMod-X99BIOS/issues/78): `@kimouser64` confirmed clean boot into Windows with the 16M image via programmer). Also updated all 95 `X_DOS.bat` scripts to replace the stale `*_BIOS_ONLY.bat` fallback hint with an explicit `-bios` anti-brick warning (`fpt -f <8M_FILE>.bin -bios`). Docs and DOS script hint updates only; no BIOS image changes.
 * **2026-12-28 (Community Check-in: KOENAO `ZX-X99D3M V1.21`)**: [KOENAO ZX-X99D3M V1.21](Koenao-ZX-X99D3M-V1.21/README_EN.md) (`$FID = 99D3M006`) promoted to `✅ Community-tested` ([Discussion #79](https://github.com/snow930/SnowMod-X99BIOS/discussions/79): `@TigerShota` verified `_DEF` build `D3M121ZH_DEF_8M.bin` on `E5-2698B v3` + 32 GB DDR3 8G×4 + `HD 6850 2G` — bilingual BIOS menu, `SmOcSnap` diagnostics, and 10-core full-load all-core turbo `3.39–3.40 GHz` confirmed). Docs-only verification update; no BIOS image changes, existing users do not need to re-flash.
@@ -171,7 +174,7 @@
 
 ### 🏷️ File Naming & Versions
 
-All 108 boards in this repository use **SnowMod v5.5** (existing 105 boards) or **SnowMod v5.6** (the 3 boards added on 2026-12-28 from `HEAD`). Numbers in filenames only identify firmware revisions or PCB variants—they are **not factory vendor versions**:
+All 111 boards in this repository use **SnowMod v5.5** (existing 104 boards) or **SnowMod v5.6** (the 7 boards added/rebuilt since 2026-12-28 from `HEAD`). Numbers in filenames only identify firmware revisions or PCB variants—they are **not factory vendor versions**:
 
 | Category | Description |
 | :--- | :--- |
@@ -186,7 +189,7 @@ All 108 boards in this repository use **SnowMod v5.5** (existing 105 boards) or 
 
 <a id="supported-boards"></a>
 
-### 📋 Supported Motherboards (16 Brands / 108 Models)
+### 📋 Supported Motherboards (17 Brands / 111 Models)
 
 #### HUANANZHI (26)
 
@@ -370,7 +373,7 @@ All 108 boards in this repository use **SnowMod v5.5** (existing 105 boards) or 
       <td><a href="https://snow930.github.io/boards/huananzhi-x99-t8d-v2-4/#checkin">Check-in</a></td>
     </tr>
     <tr>
-      <td><a href="Huananzhi-X99-T8-V7.0/README_EN.md"><strong>X99-T8 V7.0</strong> (<code>HN368206</code> · DDR3 · incl. English <code>T8V70EN</code>)</a></td>
+      <td><a href="Huananzhi-X99-T8-V7.0/README_EN.md"><strong>X99-T8 V7.0</strong> (<code>HN368206</code> · DDR3 · official stock · incl. English <code>T8V70EN</code> · v5.6)</a></td>
       <td>Native (no tool)</td>
       <td>⚠️ Untested</td>
       <td><a href="https://github.com/snow930/SnowMod-X99BIOS/releases/download/T8V70/Huananzhi-X99-T8-V7.0-flash-kit.zip">Flash Kit</a></td>
@@ -691,7 +694,7 @@ All 108 boards in this repository use **SnowMod v5.5** (existing 105 boards) or 
   </tbody>
 </table>
 
-#### KOENAO (17)
+#### KOENAO (18)
 
 <table>
   <thead>
@@ -710,6 +713,13 @@ All 108 boards in this repository use **SnowMod v5.5** (existing 105 boards) or 
       <td>⚠️ Untested</td>
       <td><a href="https://github.com/snow930/SnowMod-X99BIOS/releases/download/TB131/Koenao-X99-Turbo-V1.31-flash-kit.zip">Flash Kit</a></td>
       <td><a href="https://snow930.github.io/boards/koenao-x99-turbo-v1-31/#checkin">Check-in</a></td>
+    </tr>
+    <tr>
+      <td><a href="Koenao-ZX-X99D4M4-V1.11/README_EN.md"><strong>ZX-X99D4M4 V1.11</strong> (<code>X99M4003</code> · <code>ME 9.1.37</code> · <code>NCT5532D</code> · <code>v5.6</code>)</a></td>
+      <td>Native (no tool)</td>
+      <td>⚠️ Untested</td>
+      <td><a href="https://github.com/snow930/SnowMod-X99BIOS/releases/download/Koenao-ZX-X99D4M4-V1.11/Koenao-ZX-X99D4M4-V1.11-flash-kit.zip">Flash Kit</a></td>
+      <td><a href="https://snow930.github.io/boards/koenao-zx-x99d4m4-v1-11/#checkin">Check-in</a></td>
     </tr>
     <tr>
       <td><a href="Koenao-X99D4M4/README_EN.md"><strong>X99D4M4</strong> (<code>ZX-X99D4M4 V1.13</code>)</a></td>
@@ -1200,6 +1210,37 @@ All 108 boards in this repository use **SnowMod v5.5** (existing 105 boards) or 
   </tbody>
 </table>
 
+#### PASN (2 Boards)
+
+<table>
+  <thead>
+    <tr>
+      <th align="left" width="370">Motherboard &amp; Notes (click for details)</th>
+      <th align="left" width="132">ReBAR</th>
+      <th align="left" width="186">Status</th>
+      <th align="left" width="96">Download</th>
+      <th align="left" width="96">Feedback</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><a href="PASN-X99-I9T-V1.3/README_EN.md"><strong>X99-I9T V1.3</strong> (Classic UI · <code>X9I9T006</code> · single-socket · <code>NCT6792D</code> · v5.6)</a></td>
+      <td>ReBarDxe (tool)</td>
+      <td>⚠️ Untested</td>
+      <td><a href="https://github.com/snow930/SnowMod-X99BIOS/releases/download/PASN-I9T-V1.3/PASN-X99-I9T-V1.3-flash-kit.zip">Flash Kit</a></td>
+      <td><a href="https://github.com/snow930/SnowMod-X99BIOS/discussions">Check-in</a></td>
+    </tr>
+    <tr>
+      <td><a href="PASN-X99-I9T-V1.3-GUI/README_EN.md"><strong>X99-I9T V1.3</strong> (GUI · <code>X99104</code> · DDR4 · <code>NCT6792D</code> · v5.6)</a></td>
+      <td>ReBarDxe (tool)</td>
+      <td>⚠️ Untested</td>
+      <td><a href="https://github.com/snow930/SnowMod-X99BIOS/releases/download/PASN-I9T-V1.3-GUI/PASN-X99-I9T-V1.3-GUI-flash-kit.zip">Flash Kit</a></td>
+      <td><a href="https://github.com/snow930/SnowMod-X99BIOS/discussions">Check-in</a></td>
+    </tr>
+  </tbody>
+</table>
+
+
 > **Test status legend**: `Hardware-verified` = flashed and validated by the author on real hardware; `Community-tested` = confirmed by Bilibili / community members on real hardware; `Untested` = no hardware feedback yet.  
 > 📢 **Community Check-in Welcome**: If you flashed any `⚠️ Untested` (or other) build on real hardware, please report your CPU/RAM/GPU setup and results (boot, turbo, undervolt, ReBAR) on the **[Check-in Wall](https://snow930.github.io/community/#untested-boards-title)** or **[GitHub Discussions](https://github.com/snow930/SnowMod-X99BIOS/discussions)** so we can mark it as `✅ Community-tested`!
 
@@ -1317,6 +1358,13 @@ All 108 boards in this repository use **SnowMod v5.5** (existing 105 boards) or 
 - Base: stock `X9MPS007.bin` (2026-03-18, `V3.1`); `0x306F2 rev 0x3D` microcode removed with `FIT` updated (preserving `MPDT`), E5 v4 `0x406F1 rev 0x0B000038` preserved
 - ReBAR: stock native `PciBus` enabled out-of-the-box (no `ReBarDxe` or `ReBarState.exe`)
 - Highlights: full Chinese–English reference & annotation UI + SimSun 16px bitmap font + `A134C001` v5 (`IntelSetup=0x17EC`, 3-rail IA/CLR/SA `[-]` undervolt + PCU CSR `0x0A0040E8/EC`, stock `PpmInitialize` untouched) replacing fixed `Ser8989_DXETurboHack` + unlocked `OverClocking Feature`/`XE Ratio Limit` + 4-store defaults synced
+
+**Koenao-ZX-X99D4M4-V1.11** — [`Koenao-ZX-X99D4M4-V1.11/`](Koenao-ZX-X99D4M4-V1.11/README_EN.md), images `D4M411ZH.ROM` / `D4M411ZH_8M.bin` (`SnowMod-D4M411-v5.6`)
+- Board: KOENAO ZX-X99D4M4 V1.11 (`$FID = X99M4003` / `2023-09-05`, DDR4, desktop 8-series PCH / `ME 9.1.37.1002`, `NCT5532D`; do NOT cross-flash with `V1.13 / X99M4004`)
+- Download: [8MB image][D4M411-8M] · [16MB image][D4M411-16M] · [Flash Kit][D4M411-KIT] (⚠️ untested on real hardware)
+- Base: programmer dump `ZX-X99D4M4-V1.11-X99M4003.bin` (`2023-09-05`); `0x306F2 rev 0x43` microcode removed (`MPDT` &amp; `FIT` preserved), E5 v4 `0x406F1 rev 0x0B000036` preserved
+- ReBAR: stock native `PciBus` enabled out of the box (dual switches `Above 4G` / `Re-Size BAR`, no `ReBarState.exe`)
+- Highlights: full Chinese–English reference & annotation UI + SimSun 16px bitmap font (896 glyphs, 0 missing) + `A134C001` v5.6 (`D4m411A134D`) + `A134S3Pei` v5.6 + untouched stock `PpmInitialize` (prevents D4M4 reboot loops) + unlocked `0x03F0`/`0x007D`/`0x007E`/`0x0381`/`0x03A3 (PP0)` & `Form 0x0081` memory timings (`$SPF` 2,111 pointers shifted `+15`) + 4-store sync (incl. active `FV[1]` `attr=0x88` tails) + `SnowModBrandDxe` + `SnowModGopLogoDxe`
 
 **Koenao-X99D4M4** — [`Koenao-X99D4M4/`](Koenao-X99D4M4/README_EN.md), images `D4M4ZH.ROM` / `D4M4ZH_8M.bin`
 - Board: KOENAO X99D4M4 (`ZX-X99D4M4 V1.13` / `X99M4004`) Motherboard
@@ -1607,6 +1655,9 @@ All 108 boards in this repository use **SnowMod v5.5** (existing 105 boards) or 
 [MGD3-8M]: https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99M-GAMING-D3-ARGB/MGD3ZH_8M.bin
 [MGD3-16M]: https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99M-GAMING-D3-ARGB/MGD3ZH.ROM
 [MGD3-KIT]: https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99M-GAMING-D3-ARGB/X99M-GAMING-D3-ARGB-flash-kit.zip
+[D4M411-8M]: https://github.com/snow930/SnowMod-X99BIOS/releases/download/Koenao-ZX-X99D4M4-V1.11/D4M411ZH_8M.bin
+[D4M411-16M]: https://github.com/snow930/SnowMod-X99BIOS/releases/download/Koenao-ZX-X99D4M4-V1.11/D4M411ZH.ROM
+[D4M411-KIT]: https://github.com/snow930/SnowMod-X99BIOS/releases/download/Koenao-ZX-X99D4M4-V1.11/Koenao-ZX-X99D4M4-V1.11-flash-kit.zip
 [D4M4-8M]: https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-D4M4-V1.13/D4M4ZH_8M.bin
 [D4M4-16M]: https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-D4M4-V1.13/D4M4ZH.ROM
 [D4M4-KIT]: https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-D4M4-V1.13/X99-D4M4-flash-kit.zip
@@ -1748,7 +1799,7 @@ All SnowMod firmware standardizes the top-level `IntelRCSetup` tab as **`Intel �
 | `超频设置 → 环形总线 (CLR/Ring) → 环形总线最大倍频`<br>`[CLR Max OC Ratio]` | `0` (Auto Max) | `0` or `28` / `29` | Stepping down 1–2 bins improves stability with large quad-channel RAM (or `27–28` if bandwidth drops after microcode bypass) |
 | `超频设置 → 环形总线 (CLR/Ring) → 环形总线电压偏移 / 偏移符号`<br>`[CLR Voltage Offset]` | Sweet-spot **`20` / `[-]`** (`_DEF`: `0`) | E5-26xx v3: **`35` – `45`** / **`[-]`**<br>(`<= 1000 mV` guard) | Cache/ring controller tolerates less undervolt than cores; keep `10–20 mV` more conservative than Core |
 | `超频设置 → 非核心/系统代理 (Uncore) → 非核心 (SA) 电压偏移`<br>`[Uncore Voltage Offset]` | **`0` / `[-]`** | `0` or **`20` – `30`** / **`[-]`** | Optional; safely skipped if retail stepping locks SA domain; reset to `0` first if high-speed/quad-channel RAM is unstable |
-| `高级电源管理配置 → CPU 封装 RAPL 配置 → 长期功耗限制 (PL1) / 短期功耗限制 (PL2)`<br>`[SOCKET RAPL Config]` | Sweet-spot **`0` (`1.2x / 1.4x` TDP)**<br>`_DEF`: `0` (`1.0x / 1.2x` TDP) | Keep `0` or set target watts<br>(clamped at **`300W / 350W`**) | Sweet-spot enables **`长期功耗限制手动指定`** (`[Long Pwr Limit Ovrd]`) by default across all 91 boards (`1.2x / 1.4x TDP`); modest/weak VRM boards may disable it or cap watts manually |
+| `高级电源管理配置 → CPU 封装 RAPL 配置 → 长期功耗限制 (PL1) / 短期功耗限制 (PL2)`<br>`[SOCKET RAPL Config]` | Sweet-spot **`0` (`1.2x / 1.4x` TDP)**<br>`_DEF`: stock `PL1 Ovrd` | Keep `0` or set target watts<br>(clamped at **`300W / 350W`**) | Sweet-spot enables **`长期功耗限制手动指定`** (`[Long Pwr Limit Ovrd]`) by default across all 111 boards (`1.2x / 1.4x TDP`); `_DEF` preserves stock `PL1 Ovrd` (if stock enables it, `v5.6` still runs `1.2x / 1.4x TDP`) |
 | `高级电源管理配置 → CPU 封装 RAPL 配置 → 长期功耗时间窗口`<br>`[Long Dur Time Window]` | Sweet-spot **`56`** (`56s`)<br>`_DEF`: `1` (`1s`) | **`1–56`** seconds<br>(weak VRMs: lower to `1`) | **Raising PL1/PL2 without raising Tau still throttles quickly**; `56s` boosts FPU/AVX2 clocks sharply and heats up fast |
 | `超频设置 → SVID / FIVR 供电 → SVID 调压通信支持`<br>`[SVID Support]` | **`启用` (Enabled)** | Daily **`启用`**<br>Bypass fused wall: **`禁用`** | Setting **`禁用`** makes `A134C001` issue PowerCut (`0x8000079A`), masking SVID IMON telemetry to bypass E5 v3 fused TDP (software power readings become inaccurate) |
 | `高级电源管理配置 → CPU C 状态控制 → 封装 C 状态限制 / C3 / C6 报告`<br>`[CPU C State Control]` | Sweet-spot **`C0/C1`** / `Disabled` / `Disabled` | E5 v3: keep defaults; **E5 v4: set `C6 Report` to `Enabled`** | **Recommended disabled on E5 v3** (on a single-board test, `E5-2696 v3` froze with C6 enabled even under Windows High Performance; results may vary by CPU/board); **E5 v4 needs `CPU C6 Report = Enabled` so idle cores can park and single/dual-core turbo isn't capped at all-core frequency** (keep Package C State at `C0/C1`; disable again if unstable) |
@@ -1759,10 +1810,10 @@ All SnowMod firmware standardizes the top-level `IntelRCSetup` tab as **`Intel �
 > - **ReBAR Toggle Variants (`高级 → PCI 子系统设置`)**:
 >   - **Dual-switch native bases** (HUANANZHI TF V3.0 / TF V6.0 / T8 V6.0 / AD3 V3.0, JGINYUE TI D3 PLUS / X99M-PLUS D4 V5.X, ANGXUN XD3 / P3 / A3 V1.2, KOENAO ZX-X99D3 V2.0 / EV3 V2.0, etc.): Expose both `大于 4G 地址解码` (`[Above 4G Decoding]`) and `显存智取支持 (ReBAR)` (`[Re-Size BAR Support]`).
 >   - **Single-switch bound native bases** (HUANANZHI AD3 10-phase / QD4 / F8 V5.0 / T8 V2.0, JGINYUE X99M-PLUS D3 V4.0 & V4.1 / D4 V4.1, ANGXUN DD41, KOENAO EV3 V1.51, JINGSHA 8D3 / D8I+, etc.): No separate ReBAR item exists; native ReBAR is bound directly to **`大于 4G 地址解码`**.
->   - **External `ReBarDxe` exceptions**: Only **`KOENAO X99-EV3 V1.23`** and **`HSGM X99-PF7` (non-NATIVE build)** use `ReBarDxe + ReBarState.exe` (re-run the tool in OS after clearing CMOS; `PF7ZH_NATIVE` uses single-switch native ReBAR).
+>   - **External `ReBarDxe` exceptions**: **`KOENAO X99-EV3 V1.23`**, **`HSGM X99-PF7` (non-NATIVE build)**, **`Supermicro X10DRi`**, **`PASN I9T V1.3`**, **`PASN GAMER I9T V1.3 GUI`**, **`ASRock X99 Extreme3`**, and **`Gigabyte GA-X99-UD4`** use `ReBarDxe + ReBarState.exe` (re-run the tool in OS after clearing CMOS; `PF7ZH_NATIVE` uses single-switch native ReBAR).
 > - **C-States & S3 Resume Defaults**: v5.5 sweet-spot builds unify `Package C State limit = C0/C1` with C3/C6 reports disabled for E5 v3 undervolt stability and low latency; **E5 v4 (Broadwell-EP) users should set `CPU C6 Report` to `Enabled`** (while keeping `Package C State limit = C0/C1`) so single/dual-core turbo is not capped at the all-core clock. S3-capable boards default `ACPI 睡眠状态` (`高级 → ACPI 电源设置` / `[ACPI Settings]` → `[ACPI Sleep State]`) to `S3 (挂起到内存)`, with `A134S3Pei` restoring turbo, undervolt, and power limits on wake.
 > - **Dual-Socket Sync Scope**: Dual-socket boards (HUANANZHI F8D series / T8D V2.4, JGINYUE 8D3, ANGXUN DD31 / DD41, JINGSHA 8D3 / X99 V1.0) share the same BIOS menu — **configure once in BIOS** and `*MpAll` syncs **all-core turbo, Dynamic Uncore, IA/CLR/SA undervolts, and PL1/PL2/Tau** to both sockets. **Disabling SVID is not recommended on dual-socket boards** (`*MpAll` does not mirror SVID PowerCut, and `A134S3Pei` executes on Socket 0 only).
-> - **Boards Retaining Stock `PpmInitialize`**: HUANANZHI `X99-QD3` / `X99-QD4`, KOENAO `X99D4M4`, and ANGXUN `X99M-DM3 V3.2` retain stock `PpmInitialize` to avoid `1.2 GHz` clock-lock bugs on those bases; verify effective power behavior in HWiNFO inside Windows.
+> - **Boards Retaining Stock `PpmInitialize`**: HUANANZHI `X99-QD3` / `X99-QD4`, KOENAO `X99D4M4` (`V1.11` / `V1.13`), and ANGXUN `X99M-DM3 V3.2` retain stock `PpmInitialize` to avoid `1.2 GHz` clock-lock bugs or reboot loops on those bases; verify effective power behavior in HWiNFO inside Windows.
 
 <a id="step-2-unlocked-oc"></a>
 

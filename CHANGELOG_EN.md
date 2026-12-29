@@ -12,6 +12,31 @@ Because each motherboard's one-click flash kit (`*-flash-kit.zip`) is updated in
 
 ---
 
+## 2026-12-29
+
+### ➕ Added `PASN GAMER I9T V1.3 GUI` (`X99104`) (111 Boards / 17 Brands, `v5.6` Stack)
+
+* **[PASN X99-I9T V1.3 (GUI)](PASN-X99-I9T-V1.3-GUI/README_EN.md)** (`$FID = X99104`, single-socket DDR4, MSI Click BIOS II GUI base, desktop 8-series PCH / `ME 9.1.40.1000`, `PCHSTRP0 = 0x0020D783`, `NCT6792D`, `2018-10-11`, `⚠️ Untested`; **same motherboard as classic text-UI `X9I9T006`** — clear CMOS after switching editions):
+  * Built from `bak/PASNX99I9T_V1.3_GUI.rom`; ships `I9TGUIZH.ROM` / `I9TGUIZH_8M.bin` (sweet-spot) and `I9TGUIZH_DEF.ROM` / `I9TGUIZH_DEF_8M.bin` (stock defaults).
+  * Removed `0x306F2:0x3B` (shifted `0x406F0:0x14`, kept `0x306F1`/`0x406F0`/`0x406F1:0x0B000025`, `MPDT @ 0xF2D200`, cleared `FIT[5]` at `0xDF0050` in `FIT @ 0xDF0000`); injected `A134C001 v5.6` (`I9tA134Dig`) and `A134S3Pei v5.6` (`base=0xFFF2D268`); patched `PpmInitialize` (`15,168 B`) at 3 sites with fixed FFS data checksums; kept untouched stock `PciBus` (MSI `Setup=0x3B6`) and injected `ReBarDxe` (`A8EE1777`) + bundled `ReBarState.exe`; inserted `Form 0x0081` (`QID=0x3852`, `2,104` `$SPF` pointers shifted, `IfrInfo 206968 -> 206983`, `PageParentID 0x71 -> 0xE1`) plus unlocked `0x03F0`/`0x007D`/`0x007E`/`0x0381`/`0x03A3 (PP0)`; clean `FV[0]` rebuild + `FV[1]` wiped + 4-store sync; bilingual `SimSun 16px` (`966` glyphs, `0` missing, `UEFIExtract` `0` warnings); `AMITSE` bars + `SnowModBrandDxe` (`SnowMod-I9TGUI-v5.6`), stock `OemLogo`/`MyOemLogo1`/JPEG `Logo.bmp` preserved.
+
+### ➕ Added `PASN I9T V1.3` (`X9I9T006`) & Rebuilt HUANANZHI `X99-T8 V7.0` on Official Clean Stock (110 Boards / 17 Brands, `v5.6` Stack)
+
+* **[PASN I9T V1.3](PASN-X99-I9T-V1.3/README_EN.md)** (`$FID = X9I9T006`, single-socket, desktop 8-series PCH / `ME 9.1.40.1000`, `PCHSTRP0 = 0x0020D783`, PEI `NCT6792D` / stock Setup label `NCT5532D`, `2018-01-26`, `⚠️ Untested`):
+  * Built from `bak/PASN_I9T_V1.3.rom`; ships `I9TV13ZH.ROM` / `I9TV13ZH_8M.bin` (sweet-spot) and `I9TV13ZH_DEF.ROM` / `I9TV13ZH_DEF_8M.bin` (stock defaults).
+  * Removed `0x306F2:0x3B` (kept `0x306F1`/`0x406F0`/`0x406F1:0x0B000025`, `MPDT`, `FIT @ 0xFFD90000`); injected `A134C001 v5.6` (`PasnI9tA134Dig`) and `A134S3Pei v5.6`; patched `PpmInitialize` (`15,168 B`) at 3 sites; kept untouched stock `PciBus` (`Setup=0x12F` / `disp32` `0x80–0x98`) and injected `ReBarDxe` (`A8EE1777`) + bundled `ReBarState.exe`; expanded `Platform.efi` `.rsrc +0x20` and inserted `Form 0x0081` (`QID=0x2852`, `2,111` `$SPF` pointers shifted, `IfrInfo 206930 -> 206945`, `PageParentID 0x37 -> 0xA7`) plus unlocked `0x03F0`/`0x007D`/`0x007E`/`0x0381`/`0x03A3 (PP0)`; 4-store sync; bilingual `SimSun 16px` (`917` glyphs, `0` missing); `SnowModBrandDxe` (`SnowMod-I9TV13-v5.6`) + `SnowModGopLogoDxe` (`5A90D302`).
+* **[HUANANZHI X99-T8 V7.0](Huananzhi-X99-T8-V7.0/README_EN.md)** (`$FID = HN368206`, DDR3, official `2026-09-11` / `2026-09-14` factory package, `⚠️ Untested`):
+  * Replaced previous third-party dump `bak/T8V70stock.rom` with official clean factory default `bak/99t8v70.bin` (`MD5 = 4CBDB60DCBAF08FF236584AD9F7DAE5A`), cleanly removed `0x306F2:0x3D` with `FIT`/`MPDT` synced, and rebuilt all 8 variants (`T8V70ZH*` `918` glyphs + pure-English `T8V70EN*`) on `v5.6` with `SnowModGopLogoDxe` and `Pkg C-State = C0/C1`.
+
+### ➕ Added KOENAO `ZX-X99D4M4 V1.11` (`X99M4003`) (109 Boards / 16 Brands, `v5.6` Driver Stack)
+
+* **[KOENAO ZX-X99D4M4 V1.11](Koenao-ZX-X99D4M4-V1.11/README_EN.md)** (`$FID = X99M4003`, DDR4, desktop 8-series PCH / `ME 9.1.37.1002`, `PCHSTRP0 = 0x0020D783`, `NCT5532D`, `2023-09-05`, `⚠️ Untested`):
+  * Built from programmer dump `bak/ZX-X99D4M4-V1.11-X99M4003.bin`; ships `D4M411ZH.ROM` / `D4M411ZH_8M.bin` (sweet-spot) and `D4M411ZH_DEF.ROM` / `D4M411ZH_DEF_8M.bin` (stock defaults).
+  * Removed `0x306F2:0x43` (kept `0x306F0`/`0x306F1`/`0x406F0`/`0x406F1:0xB000036`, `MPDT`, `FIT @ 0xFFD90000`, fixed `17088572` FFS header checksum); injected committed `HEAD` `A134C001 v5.6` (`D4m411A134D`) and `A134S3Pei v5.6`; **kept untouched stock `PpmInitialize` (`3FFCAE95`) to prevent D4M4 reboot loops** and stock dual-switch native ReBAR `PciBus`; unlocked `0x03F0`/`0x007D`/`0x007E`/`0x0381`/`0x03A3 (PP0)` and inserted `Form 0x0081` memory timing ref into `Form 0x0004` (`QID=0x2852`, `$SPF` `2,111` pointers shifted `+15`, `IfrInfo 206978 -> 206993`, `PageParentID 0x1C -> 0x8C`); 4-store sync incl. active `FV[1]` `attr=0x88` tails & `$SPF CSM 0x272F = 0/0/0`; bilingual `SimSun 16px` (`896` glyphs, `0` missing, Above 4G garbled-screen warning included); `SnowModBrandDxe` (`SnowMod-D4M411-v5.6`) + `SnowModGopLogoDxe` (`5A90D302`).
+  * **Cross-Flash Warning**: Do NOT cross-flash with `V1.13` [`Koenao-X99D4M4`](Koenao-X99D4M4/README_EN.md) (`$FID = X99M4004`, `2023-10-30`) or any other X99 model (mutual `danger_version_regex` and README warnings updated).
+
+---
+
 ## 2026-12-28
 
 ### ➕ Added HUANANZHI `X99-QD3`, Supermicro `X10DRi` (Discussion #80), & MACHINIST `X99-V9S` (`MV872000`) (108 Boards / 16 Brands, `v5.6` Driver Stack)

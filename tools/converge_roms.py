@@ -55,6 +55,7 @@ ORIG_PPM_BOARDS = {
     "Huananzhi-X99-QD4-V1.0",
     "Huananzhi-X99-QD4-V3.0",
     "Koenao-X99D4M4",
+    "Koenao-ZX-X99D4M4-V1.11",
 }
 
 # Verified 5 IntelSetup struct offset profiles (100% matched across all 45 boards' IFR + StdDefaults)

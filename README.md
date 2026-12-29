@@ -35,7 +35,7 @@
 
 | 板块 | 说明 | 板块 | 说明 |
 | :--- | :--- | :--- | :--- |
-| [✨ 核心特性](#key-features) | 相对原厂的 5 大改进 | [📋 支持主板一览](#supported-boards) | **108 款主板固件下载** |
+| [✨ 核心特性](#key-features) | 相对原厂的 5 大改进 | [📋 支持主板一览](#supported-boards) | **111 款主板固件下载** |
 | [🚀 新手刷写指南](#quick-start) | 刷前必看 + 抄作业 + 排错 | [🏷️ 文件命名与版本说明](#naming-conventions) | `.ROM` / `_8M` / 甜点 / `_DEF` |
 | [📢 最近更新](#recent-updates) | 最新版本与社区实测 | [📖 详细刷写与调优](#step-1-flash) | 进阶参数与微码说明 |
 | [🖥️ ReBAR 与老卡兼容](#rebar-compat) | 纯 UEFI 与无 GOP 说明 | [⚡ 功耗墙与鸡血原理](#power-limit-deep-dive) | 熔丝墙对比 · [⚠️ 风险提示](#warnings) |
@@ -46,7 +46,7 @@
 
 ### ✨ Snow X99 核心特性
 
-| 改进方向 | 原厂 BIOS | Snow X99 定制版（全仓 108 款；新适配主板已采用 v5.6） |
+| 改进方向 | 原厂 BIOS | Snow X99 定制版（全仓 111 款；新适配主板已采用 v5.6） |
 | :--- | :--- | :--- |
 | 🌐 **中英对照菜单** | 纯英文菜单，新手难上手 | 规范中文菜单 + 右侧英文原名与实用批注，内置完整中文字库不缺字 |
 | ⚡ **鸡血 / 降压 / 超倍频** | 锁多核睿频，需外挂 EFI；不支持直接调压或超倍频 | 刷入即解锁 E5 v3 全核睿频，BIOS 内直接降压降温（睡眠唤醒不失效）；支持不锁倍频 U 拉倍频与正负调压/定压；双路同步生效；提供**甜点版**与 **`_DEF` 原厂默认版**（[收敛基线](docs/CONVERGENCE_MATRIX.md) · [深度原理](#power-limit-deep-dive)） |
@@ -128,8 +128,11 @@
 
 ### 📢 最近更新
 
-> 以下仅保留最近更新（2026-12-21 ~ 2026-12-28），完整历史见 [CHANGELOG.md](CHANGELOG.md)。
+> 以下仅保留最近更新（2026-12-21 ~ 2026-12-29），完整历史见 [CHANGELOG.md](CHANGELOG.md)。
 
+* **2026-12-29（新增 `PASN X99-I9T V1.3` GUI 图形化界面版 `X99104`，全仓扩至 111 款 / 17 品牌，基于 `v5.6` 驱动栈）**：基于 MSI Click BIOS II GUI 底包新增 [**PASN X99-I9T V1.3（GUI 图形界面）**](PASN-X99-I9T-V1.3-GUI/README.md)（`$FID = X99104`，`2018-10-11`，DDR4，8 系桥 `ME 9.1.40.1000`，`NCT6792D`，`ReBarDxe + ReBarState.exe`，纯净 `FV[0]` + `Form 0x0081`/`0x03A3` 解锁、`966` 字形、保留原厂 `OemLogo`/`MyOemLogo1`/JPEG `Logo.bmp`、`v5.6`，`⚠️ 未实机测试`；与普通传统界面版 `X9I9T006` 为**同一主板的两种界面固件**，切换后请断电清 CMOS）。
+* **2026-12-29（新增 `PASN I9T V1.3` + 华南 `X99-T8 V7.0` 升级官方干净底包，全仓扩至 110 款 / 17 品牌，基于 `v5.6` 驱动栈）**：[**PASN I9T V1.3**](PASN-X99-I9T-V1.3/README.md)（`$FID = X9I9T006`，`2018-01-26`，8 系桥 `ME 9.1.40.1000`，`NCT6792D`，`ReBarDxe + ReBarState.exe`，`.rsrc+0x20` 解锁 `Form 0x0081` 与 `0x03A3`、`917` 字形、双语 `v5.6`）；[**华南 X99-T8 V7.0**](Huananzhi-X99-T8-V7.0/README.md) 替换为官方默认干净底包 `99t8v70.bin`（`2026-09-14` 包，移除 `0x306F2:0x3D`）并重建全部 8 个双语/纯英文 `v5.6` 变体（`918` 字形 + `SnowModGopLogoDxe`）。均标记 `⚠️ 未实机测试`。
+* **2026-12-29（新增科脑 `ZX-X99D4M4 V1.11`，全仓扩至 109 款 / 16 品牌，基于 `v5.6` 驱动栈）**：基于实机编程器备份（`$FID = X99M4003`，`2023-09-05`，DDR4，桌面 8 系南桥 / `ME 9.1.37.1002`，`PCHSTRP0 = 0x0020D783`，`NCT5532D`）新增 [科脑 ZX-X99D4M4 V1.11](Koenao-ZX-X99D4M4-V1.11/README.md)（`⚠️ 未实机测试`）：移除 `0x306F2:0x43` 保留 E5 v4 `0x406F1:0xB000036`、`MPDT` 与 `FIT @ 0xFFD90000`，注入 committed `HEAD` `A134C001 v5.6`（`D4m411A134D`）与 `A134S3Pei v5.6`，**逐字节保留原厂 `PpmInitialize` 防重启循环**与原厂原生 ReBAR `PciBus`，解锁 `0x03F0`/`0x007D`/`0x007E`/`0x0381`/`0x03A3 (PP0)` 与 `Form 0x0081`（`$SPF` 平移 `2,111` 处指针），四重默认同步（含活跃 `FV[1]` `attr=0x88` 尾节点对齐），`SimSun 16px` `896` 字形 `0` 缺字；产出 `D4M411ZH` 与 `D4M411ZH_DEF`（**严禁与 `V1.13 / X99M4004` 互刷**）。
 * **2026-12-28（新增华南 `X99-QD3`、超微 `X10DRi`、巨械师 `X99-V9S MV872000`，全仓扩至 108 款 / 16 品牌，新板基于 `v5.6` 驱动栈）**：三款新板直接基于当前 `HEAD` 的 `v5.6`（RC3）源码编译并如实标记 `-v5.6`（默认甜点参数仍与 `v5.5` 基线一致，均标记 `⚠️ 未实机测试`）。新增 [华南金牌 X99-QD3 V1.0](Huananzhi-X99-QD3/README.md)（`$FID = H81X9903`，DDR3，保留原厂 `PpmInitialize` 防 `12x` 锁频 + 移植 `QD4-V1.0` 原生 ReBAR，`908` 字形；**严禁与 DDR4 `X99-QD4` 互刷**）、[超微 Supermicro X10DRi](Supermicro-X10DRi/README.md)（[Discussion #80](https://github.com/snow930/SnowMod-X99BIOS/discussions/80)，`$FID = 00728007`，双路 DDR4 / C612 / 官方 `3.4a`，**编程器整片 16MB 专用**，`SmX10MpAll v5.6` + `ReBarDxe` + `ReBarState.exe`，清零 `AMITSE` `gPagesToRemove` 开放顶栏 `IntelRCSetup` 与隐藏菜单，保留原厂 `7BB28B99` Logo 保障 BMC/iKVM，`934` 字形）及 [巨械师 X99-V9S（`MV872000`）](Juxieshi-X99-V9S-MV872000/README.md)（`2026-07-08`，DDR4，`NCT6796D`，原厂原生 ReBAR 双开关，`910` 字形；**严禁与旧版 `G796K010` 互刷**）。
 * **2026-12-28（社区实测同步：华南 `X99-F8 V5.0` & 全仓 `X_DOS.bat` 防呆修复）**：[华南金牌 X99-F8 V5.0](Huananzhi-X99-F8-V5.0/README.md)（`$FID = G3X99916`）晋级 `✅ 社区已实测`（[Issue #78](https://github.com/snow930/SnowMod-X99BIOS/issues/78)：`@kimouser64` 使用编程器烧录 16M 镜像正常开机进系统）；同步排查并清理全仓 95 份 `X_DOS.bat` 在 16M 读取失败回退分支中残留的旧版 `*_BIOS_ONLY.bat` 提示，补上 DOS 手动刷 8M 必须加 `-bios`（`fpt -f <8M_FILE>.bin -bios`）的明确防砖警告。本次仅更新验证状态与 DOS 脚本提示，不涉及 BIOS 镜像改动。
 * **2026-12-28（社区实测同步：科脑 `ZX-X99D3M V1.21`）**：[科脑 ZX-X99D3M V1.21](Koenao-ZX-X99D3M-V1.21/README.md)（`$FID = 99D3M006`）晋级 `✅ 社区已实测`（[Discussion #79](https://github.com/snow930/SnowMod-X99BIOS/discussions/79)：`@TigerShota` 使用 `E5-2698B v3` + 32 GB DDR3 8G×4 + `HD 6850 2G` 实测 `_DEF` 版 `D3M121ZH_DEF_8M.bin` 正常点亮，中文 BIOS 菜单、`SmOcSnap` 诊断及 10 核满载全核鸡血 `3.39–3.40 GHz` 均正常）。本次仅更新验证状态，不涉及 BIOS 镜像改动，已刷机用户无需重刷。
@@ -171,7 +174,7 @@
 
 ### 🏷️ 文件命名与版本说明
 
-全仓共 108 款主板（既有 105 款为 **SnowMod v5.5** 核心，2026-12-28 新增的 3 款采用当前 `HEAD` **SnowMod v5.6** 核心），文件名中的数字仅用于区分固件批次或主板硬件版本，**并非主板厂商原厂版本号**：
+全仓共 111 款主板（既有 104 款为 **SnowMod v5.5** 核心，2026-12-28 起新增/重建的 7 款采用当前 `HEAD` **SnowMod v5.6** 核心），文件名中的数字仅用于区分固件批次或主板硬件版本，**并非主板厂商原厂版本号**：
 
 | 类别 | 说明 |
 | :--- | :--- |
@@ -186,7 +189,7 @@
 
 <a id="supported-boards"></a>
 
-### 📋 支持主板一览（共 16 品牌 / 108 款主板）
+### 📋 支持主板一览（共 17 品牌 / 111 款主板）
 
 #### 华南金牌 (Huananzhi)（26）
 
@@ -370,7 +373,7 @@
       <td><a href="https://snow930.github.io/boards/huananzhi-x99-t8d-v2-4/#checkin">打卡反馈</a></td>
     </tr>
     <tr>
-      <td><a href="Huananzhi-X99-T8-V7.0/README.md"><strong>X99-T8 V7.0</strong>（<code>HN368206</code> · DDR3 · 含纯英文版 <code>T8V70EN</code>）</a></td>
+      <td><a href="Huananzhi-X99-T8-V7.0/README.md"><strong>X99-T8 V7.0</strong>（<code>HN368206</code> · DDR3 · 官方底包 · 含纯英文版 <code>T8V70EN</code> · v5.6）</a></td>
       <td>原生（免工具）</td>
       <td>⚠️ 未实机测试</td>
       <td><a href="https://github.com/snow930/SnowMod-X99BIOS/releases/download/T8V70/Huananzhi-X99-T8-V7.0-flash-kit.zip">刷写套件</a></td>
@@ -691,7 +694,7 @@
   </tbody>
 </table>
 
-#### 科脑 (KOENAO)（17）
+#### 科脑 (KOENAO)（18）
 
 <table>
   <thead>
@@ -710,6 +713,13 @@
       <td>⚠️ 未实机测试</td>
       <td><a href="https://github.com/snow930/SnowMod-X99BIOS/releases/download/TB131/Koenao-X99-Turbo-V1.31-flash-kit.zip">刷写套件</a></td>
       <td><a href="https://snow930.github.io/boards/koenao-x99-turbo-v1-31/#checkin">打卡反馈</a></td>
+    </tr>
+    <tr>
+      <td><a href="Koenao-ZX-X99D4M4-V1.11/README.md"><strong>ZX-X99D4M4 V1.11</strong>（<code>X99M4003</code> · <code>ME 9.1.37</code> · <code>NCT5532D</code> · <code>v5.6</code>）</a></td>
+      <td>原生（免工具）</td>
+      <td>⚠️ 未实机测试</td>
+      <td><a href="https://github.com/snow930/SnowMod-X99BIOS/releases/download/Koenao-ZX-X99D4M4-V1.11/Koenao-ZX-X99D4M4-V1.11-flash-kit.zip">刷写套件</a></td>
+      <td><a href="https://snow930.github.io/boards/koenao-zx-x99d4m4-v1-11/#checkin">打卡反馈</a></td>
     </tr>
     <tr>
       <td><a href="Koenao-X99D4M4/README.md"><strong>X99D4M4</strong>（<code>ZX-X99D4M4 V1.13</code>）</a></td>
@@ -1200,6 +1210,37 @@
   </tbody>
 </table>
 
+#### PASN（2 款）
+
+<table>
+  <thead>
+    <tr>
+      <th align="left" width="380">主板型号与说明（点击查看详情）</th>
+      <th align="left" width="142">ReBAR 方案</th>
+      <th align="left" width="166">验证状态</th>
+      <th align="left" width="96">下载</th>
+      <th align="left" width="96">反馈打卡</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><a href="PASN-X99-I9T-V1.3/README.md"><strong>X99-I9T V1.3</strong>（普通界面 · <code>X9I9T006</code> · 单路 · <code>NCT6792D</code> · v5.6）</a></td>
+      <td>ReBarDxe（工具）</td>
+      <td>⚠️ 未实机测试</td>
+      <td><a href="https://github.com/snow930/SnowMod-X99BIOS/releases/download/PASN-I9T-V1.3/PASN-X99-I9T-V1.3-flash-kit.zip">刷写套件</a></td>
+      <td><a href="https://github.com/snow930/SnowMod-X99BIOS/discussions">打卡反馈</a></td>
+    </tr>
+    <tr>
+      <td><a href="PASN-X99-I9T-V1.3-GUI/README.md"><strong>X99-I9T V1.3</strong>（GUI 图形界面 · <code>X99104</code> · DDR4 · <code>NCT6792D</code> · v5.6）</a></td>
+      <td>ReBarDxe（工具）</td>
+      <td>⚠️ 未实机测试</td>
+      <td><a href="https://github.com/snow930/SnowMod-X99BIOS/releases/download/PASN-I9T-V1.3-GUI/PASN-X99-I9T-V1.3-GUI-flash-kit.zip">刷写套件</a></td>
+      <td><a href="https://github.com/snow930/SnowMod-X99BIOS/discussions">打卡反馈</a></td>
+    </tr>
+  </tbody>
+</table>
+
+
 > **验证状态说明**：`已实机验证` = 作者本人实机刷写验证；`社区已实测` = B站网友 / 群友实机反馈通过；`未实机测试` = 暂无实机反馈。  
 > 📢 **诚邀实机打卡**：如果你成功刷入并点亮了列表中标记 `⚠️ 未实机测试`（或任意型号）的固件，欢迎前往 **[待实测主板招募墙](https://snow930.github.io/community/#untested-boards-title)** 或 **[GitHub Discussions](https://github.com/snow930/SnowMod-X99BIOS/discussions)** 提交 CPU / 内存 / 显卡配置与截图（如支持 ReBAR、全核睿频、负压参数等），确认后将点亮标记为 `✅ 社区已实测`！
 
@@ -1317,6 +1358,13 @@
 - 基底：官网 `X9MPS007.bin`（2026-03-18，`V3.1`）；移除 `0x306F2 rev 0x3D` 微码并更新 `FIT`（保留 `MPDT`），E5 v4 微码保留 `0x0B000038`
 - ReBAR：官方原生 `PciBus` 开箱默认启用（免 `ReBarDxe` 与 `ReBarState.exe`）
 - 亮点：中英对照与批注菜单 + SimSun 16px 点阵字库 + `A134C001` v5（`IntelSetup=0x17EC`，IA/CLR/SA 三路 `[-]` 负压 + PCU CSR `0x0A0040E8/EC`，保留原厂 `PpmInitialize`）取代固定 `Ser8989_DXETurboHack` + 解锁 `OverClocking Feature`/`XE Ratio Limit` + 四重默认值同步调优
+
+**Koenao-ZX-X99D4M4-V1.11** — [`Koenao-ZX-X99D4M4-V1.11/`](Koenao-ZX-X99D4M4-V1.11/README.md)，镜像 `D4M411ZH.ROM` / `D4M411ZH_8M.bin`（`SnowMod-D4M411-v5.6`）
+- 主板：科脑 ZX-X99D4M4 V1.11（`$FID = X99M4003` / `2023-09-05`，DDR4，桌面 8 系南桥 / `ME 9.1.37.1002`，`NCT5532D`；严禁与 `V1.13 / X99M4004` 混刷）
+- 下载：[8MB 镜像][D4M411-8M] · [16MB 镜像][D4M411-16M] · [完整刷写套件（一键刷写）][D4M411-KIT]（⚠️ 暂未实机测试）
+- 基底：编程器备份 `ZX-X99D4M4-V1.11-X99M4003.bin`（`2023-09-05`）；清理 `0x306F2 rev 0x43` 微码（保留 `MPDT` 与 `FIT`），保留 `0x406F1 rev 0x0B000036`
+- ReBAR：原厂原生 `PciBus` 开箱默认启用（双开关 `Above 4G` / `Re-Size BAR`，免 `ReBarState.exe`）
+- 亮点：中英对照与批注菜单 + SimSun 16px 点阵字库（896 字形 / 0 缺字）+ `A134C001` v5.6（`D4m411A134D`）+ `A134S3Pei` v5.6 + 保留原厂 `PpmInitialize`（防 D4M4 重启循环）+ 解锁 `0x03F0`/`0x007D`/`0x007E`/`0x0381`/`0x03A3 (PP0)` 与 `Form 0x0081` 内存时序（`$SPF` 平移 `2,111` 处指针）+ 四重默认同步（含 `FV[1]` `attr=0x88` 尾节点对齐）+ `SnowModBrandDxe` + `SnowModGopLogoDxe`
 
 **Koenao-X99D4M4** — [`Koenao-X99D4M4/`](Koenao-X99D4M4/README.md)，镜像 `D4M4ZH.ROM` / `D4M4ZH_8M.bin`
 - 主板：科脑 X99D4M4（`ZX-X99D4M4 V1.13` / `X99M4004`）主板
@@ -1607,6 +1655,9 @@
 [MGD3-8M]: https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99M-GAMING-D3-ARGB/MGD3ZH_8M.bin
 [MGD3-16M]: https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99M-GAMING-D3-ARGB/MGD3ZH.ROM
 [MGD3-KIT]: https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99M-GAMING-D3-ARGB/X99M-GAMING-D3-ARGB-flash-kit.zip
+[D4M411-8M]: https://github.com/snow930/SnowMod-X99BIOS/releases/download/Koenao-ZX-X99D4M4-V1.11/D4M411ZH_8M.bin
+[D4M411-16M]: https://github.com/snow930/SnowMod-X99BIOS/releases/download/Koenao-ZX-X99D4M4-V1.11/D4M411ZH.ROM
+[D4M411-KIT]: https://github.com/snow930/SnowMod-X99BIOS/releases/download/Koenao-ZX-X99D4M4-V1.11/Koenao-ZX-X99D4M4-V1.11-flash-kit.zip
 [D4M4-8M]: https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-D4M4-V1.13/D4M4ZH_8M.bin
 [D4M4-16M]: https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-D4M4-V1.13/D4M4ZH.ROM
 [D4M4-KIT]: https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-D4M4-V1.13/X99-D4M4-flash-kit.zip
@@ -1732,7 +1783,7 @@
 > [!IMPORTANT]
 > **为什么刚刷完 SnowMod 默认烤 FPU 频率比社区“S3 修改 / S3TurboTool 一键鸡血”低？**
 > - **社区“S3 鸡血 / 一键鸡血”默认开了功耗欺骗**：这类固件在驱动里**写死了固定降压（如 `-50/-70 mV`）并默认开启 `SVID / FIVR 功耗欺骗 (PowerCut)`**，直接屏蔽 CPU 向功耗控制单元上报真实电流，所以刚刷完不调任何 BIOS 参数，一烤 FPU 就能无视出厂熔丝 TDP 墙直接跑满（代价是：软件功耗读数严重失真、弱供电/老主板毫无保护直接顶满功耗有烧供电风险，且体质紧的 CPU 容易一进系统就蓝屏）。
-> - **SnowMod v5.5 甜点默认采用温和调优起步（非激进功耗欺骗）**：主镜像（甜点版）默认 **`Core -30 mV` / `CLR -20 mV` / `SA 0 mV` + `PL1 Ovrd = 启用`（`Auto`，即 `1.2x / 1.4x` 出厂熔丝 TDP）+ `PL1 Tau = 56s` + `C0/C1` + `SVID = 启用`（不开功耗欺骗）**，兼顾全仓 **91 款** X99 主板的日常满载性能与真实 HWiNFO 功耗读数；**`_DEF` 伴随版仍保持 `0 mV / 1.0x/1.2x TDP / Tau=1s` 原厂保守默认**（供老显卡/无 GOP 或供电较弱的老主板保守起步）。
+> - **SnowMod v5.5/v5.6 甜点默认采用温和调优起步（非激进功耗欺骗）**：主镜像（甜点版）默认 **`Core -30 mV` / `CLR -20 mV` / `SA 0 mV` + `PL1 Ovrd = 启用`（`Auto`，即 `1.2x / 1.4x` 出厂熔丝 TDP）+ `PL1 Tau = 56s` + `C0/C1` + `SVID = 启用`（不开功耗欺骗）**，兼顾全仓 **111 款** X99 主板的日常满载性能与真实 HWiNFO 功耗读数；**`_DEF` 伴随版保留 `0 mV` 并沿用各主板原厂 `PL1 Ovrd` 与 `Tau` 默认设置**（多数原厂为 `1.0x/1.2x TDP / Tau=1s`；若原厂默认开启 `PL1 Ovrd=1`，`v5.6` 驱动仍会按 `1.2x/1.4x TDP` 处理，可在 BIOS 中手动关闭）。
 > - **想跑出同等甚至更高的满载频率**：按下方参数自主选择档位即可——① **日常甜点**：只调负压（降温又提频，读数准确）；② **进阶解软墙**：负压 + 手动调高 `PL1/PL2` 与 `长期功耗时间窗口 (56s)`；③ **发烧破熔丝硬墙**（供电散热过硬时）：将 `SVID 调压通信支持` 设为 **`禁用`**，即开启与 `S3TurboTool` 同源的 `PowerCut` 功耗欺骗，随时可关、清 CMOS 即回退。
 > - **顺带区分**：本固件内置的 `A134S3Pei` 是 **“S3 睡眠唤醒后自动恢复鸡血/负压”** 的 32 位 PEI 驱动，并非社区 `S3TurboTool`。
 
@@ -1759,10 +1810,10 @@
 > - **ReBAR 独立开关的有无与例外机型（`高级 → PCI 子系统设置`）**：
 >   - **双开关原生基底**（华南 TF V3.0 / TF V6.0 / T8 V6.0 / AD3 V3.0、精粤 TI D3 PLUS / X99M-PLUS D4 V5.X、昂迅 XD3 / P3 / A3 V1.2、科脑 ZX-X99D3 V2.0 / EV3 V2.0 等）：同时可见 `大于 4G 地址解码` 与 `显存智取支持 (ReBAR)`。
 >   - **单开关绑定原生基底**（华南 AD3 10 相版 / QD4 / F8 V5.0 / T8 V2.0、精粤 X99M-PLUS D3 V4.0 & V4.1 / D4 V4.1、昂迅 DD41、科脑 EV3 V1.51、劲鲨 8D3 / D8I+ 等）：原厂菜单表无独立 ReBAR 控件，原生 ReBAR 已直接绑定至 **`大于 4G 地址解码`**，下方无独立 ReBAR 选项属正常设计。
->   - **外挂 `ReBarDxe` 例外机型**：仅 **`科脑 EV3 V1.23`** 与 **`火神革命 PF7` 原版**（`PF7ZH`）采用 `ReBarDxe + ReBarState.exe`（清 CMOS 后需在系统内重跑工具；`PF7ZH_NATIVE` 亦为原生单开关绑定）。
+>   - **外挂 `ReBarDxe` 例外机型**：**`科脑 EV3 V1.23`**、**`火神革命 PF7` 原版**（`PF7ZH`）、**`超微 X10DRi`**、**`PASN I9T V1.3`**、**`PASN GAMER I9T V1.3 GUI`**、**`华擎 X99 Extreme3`** 与 **`技嘉 GA-X99-UD4`** 采用 `ReBarDxe + ReBarState.exe`（清 CMOS 后需在系统内重跑工具；`PF7ZH_NATIVE` 亦为原生单开关绑定）。
 > - **C-State 与 S3 唤醒默认值**：v5.5 甜点版已统一默认 `封装 C 状态限制 = C0/C1 状态` 并关闭 C3/C6 报告以提升 E5 v3 负压稳定性与低延迟；**使用 E5 v4（Broadwell-EP）时请将 `CPU C6 报告` 改为 `启用`**（`封装 C 状态限制` 保持 `C0/C1` 即可）以免单核/双核睿频被锁死在全核上限。支持 S3 的主板已在 `高级 → ACPI 电源设置 → ACPI 睡眠状态`（`[ACPI Settings]` / `[ACPI Sleep State]`）默认开启 `S3 (挂起到内存)`，唤醒时由 `A134S3Pei` 自动恢复全部睿频、负压与功耗墙状态。
 > - **双路主板同步边界**：双路型号（华南 F8D 系列 / T8D V2.4、精粤 8D3、昂迅 2D3 V1.02 & V1.0 / DD31 / DD41、劲鲨 8D3 / X99 V1.0）菜单路径与单路一致，**只需在 BIOS 中设置一次**，伴随驱动（`*MpAll`）会自动将**全核睿频、动态北桥、IA/CLR/SA 三路负压与 PL1/PL2/Tau** 同步应用到 Socket 0 与 Socket 1 两颗 CPU；双路平台满载功耗较高，**不建议关闭 SVID**（当前 `*MpAll` 亦仅同步倍频、负压与功耗墙，不含 SVID 功耗欺骗同步，且 `A134S3Pei` 仅在 Socket 0 上执行）。
-> - **少数保留原厂 `PpmInitialize` 的主板**：华南 `X99-QD3` / `X99-QD4`、科脑 `X99D4M4`、昂迅 `X99M-DM3 V3.2` 为避免特定基底锁频 `1.2 GHz` 保留了原厂 `PpmInitialize`，功耗墙表现请以进系统后 HWiNFO 实测为准。
+> - **少数保留原厂 `PpmInitialize` 的主板**：华南 `X99-QD3` / `X99-QD4`、科脑 `X99D4M4`（`V1.11` / `V1.13`）、昂迅 `X99M-DM3 V3.2` 为避免特定基底锁频 `1.2 GHz` 或重启循环保留了原厂 `PpmInitialize`，功耗墙表现请以进系统后 HWiNFO 实测为准。
 
 <a id="step-2-unlocked-oc"></a>
 

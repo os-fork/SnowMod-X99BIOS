@@ -67,4 +67,12 @@ $perf[25]=0
 $perf[24]=63
 & ([scriptblock]::Create($section))
 if ($Issues.Count -ne 4) {throw 'mismatch reporting'}
+$Issues.Clear()
+$perf[24]=19; $perf[25]=26; $perf[103]=128
+& ([scriptblock]::Create($section))
+if ($Issues.Count -ne 1 -or !($Issues[0] -match '仅 1AF') -or !($reportLines -match 'EndOfDxe.*=1 倍率')) {throw 'RC4 bit-only mismatch'}
+$perf[176]=38
+$Issues.Clear()
+& ([scriptblock]::Create($section))
+if ($Issues.Count -ne 1 -or $Issues[0] -match '仅 1AF') {throw 'RC4 ratio mismatch'}
 Write-Output 'PASS: modes, restore, reuse, rollback, report, parser'

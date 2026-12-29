@@ -5,9 +5,9 @@
   "status": "community",
   "sockets": 1,
   "expectedMemory": "DDR4",
-  "expectedProductRegex": "",
+  "expectedProductRegex": "X99D4M4|X99M4004|X99",
   "sharedFidSiblings": [],
-  "pcbCheckNote": "",
+  "pcbCheckNote": "请核对 PCB 丝印与底包为 科脑 KOENAO ZX-X99D4M4 V1.13（DDR4，$FID=X99M4004，2023-10-30，非 C612 8 系桥 ME 9.1.37.1002，NCT5532D，16MB SPI，保留原厂 PpmInitialize 防重启循环，原厂原生 ReBAR）；严禁与 V1.11 批次 Koenao-ZX-X99D4M4-V1.11 ($FID=X99M4003，2023-09-05) 或其他型号混刷！",
   "flash": {
     "programmerOnly": false,
     "biosOnly": true,
@@ -52,8 +52,8 @@
       "prefixSha256": "5c11691025d94c0ba9343e6c5fe5fba19ca13f4f0e1e2a1d40da359a4a9cb790"
     }
   ],
-  "dangerProductRegex": "",
-  "dangerVersionRegex": "",
+  "dangerProductRegex": "X99-TF|X99-F8|X99-T8|X99-QD4|X99-EV3|ZX-X99D3|ZX-DU99D4|X99-Turbo",
+  "dangerVersionRegex": "X99M4003|X99M4005|KLX99|99EV3|JX9D3|X99D3|DU994|G3X99|HN368",
   "dangerBiosDate": "",
   "tools": [
     {

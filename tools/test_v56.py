@@ -15,7 +15,8 @@ static u64 bank[0x800];
 static u32 mockMin=12, mockMax;
 static u32 revision, skipRing, locked, off, mode, fakeCpu=0x306F2;
 static u32 ocDom[4], ocWrote[4], mockCoreMax, mockXeSup, mockXe[8];
-static int callbacks, publications, bad;
+static int callbacks, publications, bad, failEnd;
+static void (*endCb)(void*,void*);
 static runtime_services_t rt;
 static boot_services_t bs;
 static system_table_t st;
@@ -59,10 +60,15 @@ static u64 set(u16 *name,const efi_guid_t *guid,u32 attr,uptr n,const void *src)
     return 0;
 }
 static u64 event(u32 t,uptr tpl,void (*fn)(void*,void*),void *c,const efi_guid_t *g,void **e) {
-    if(t!=0x200 || tpl!=8 || g->a!=0x7CE88FB3U) bad=1;
+    if(t!=0x200 || tpl!=8) bad=1;
+    if(g->a==0x02CE967AU) {
+        if(failEnd) return 1;
+        endCb=fn; *e=c; return 0;
+    }
+    if(g->a!=0x7CE88FB3U) bad=1;
     callbacks++; cb=fn; ctx=c; *e=c; return 0;
 }
-#define CHECK(x) if(!(x)) return __LINE__
+#define CHECK(x) do { if(!(x)) return __LINE__; } while(0)
 int mainCRTStartup(void) {
     u32 i;
     u64 af=0x123456789ABC0000ULL;
@@ -91,7 +97,7 @@ int mainCRTStartup(void) {
         for(j=0;j<sizeof(gPerf);j++) mem[j]=0;
         for(j=0;j<0x800;j++) ((volatile u64*)bank)[j]=0;
         mode=i<3?i:1; locked=i==3; off=i==4; revision=i==5?42:0;
-        skipRing=i==6; callbacks=publications=0;
+        endCb=0; failEnd=i==7; skipRing=i==6; callbacks=publications=0;
         if(i==7) mode=255;
         if(i==8) bs.CreateEventEx=0;
         if(i==9) fakeCpu=0x406F1;
@@ -115,9 +121,20 @@ int mainCRTStartup(void) {
         }
         if(i==8){ CHECK(!callbacks && (gPerf.flags&64)); continue; }
         CHECK(callbacks==1);
+        if(i==7) CHECK(!endCb && (gPerf.flags&0x600U)==0x600U);
+        else if(locked || off || revision) CHECK(!endCb);
+        else {
+            CHECK(endCb && (gPerf.flags&0x600U)==0x200U);
+            if(i==2) bank[0x1AF]&=~(1ULL<<63);
+            if(i==6) bank[0x1AD]=0;
+            endCb(0,ctx);
+            CHECK((gPerf.flags&0x3800U)==(i==2?0x800U:i==6?0x3800U:0x1800U));
+            if(i==0) bank[0x1AF]&=~(1ULL<<63);
+        }
         if(i==1){bank[0x620]=0x0C1E; bank[0x1AD]=0;}
         cb(0,ctx);
         CHECK(publications==2 && gPerf.stage==2);
+        if(i==0 || i==2) CHECK((gPerf.flags&16U) && !(bank[0x1AF]>>63));
         if(i==10) CHECK(gPerf.target.power==(123ULL<<32) && gPerf.target.lock==0x7B0000007BULL);
         if(i==1) { CHECK((gPerf.flags&48)==48); }
     }

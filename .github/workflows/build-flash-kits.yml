@@ -82,7 +82,7 @@ jobs:
                       zf.write(p, arcname)
           PY
             if ! gh release view "$tag" >/dev/null 2>&1; then
-              gh release create "$tag" --title "$tag (SnowMod-X99BIOS v5.5)" --notes-file "$dir/README.md" --target "${GITHUB_SHA}"
+              gh release create "$tag" --title "$tag (SnowMod-X99BIOS)" --notes-file "$dir/README.md" --target "${GITHUB_SHA}"
             fi
             gh release upload "$tag" "/tmp/${zip_name}" "$stage"/*.ROM "$stage"/*_8M.bin --clobber
           }
@@ -98,6 +98,7 @@ jobs:
           package_and_upload "X99M-PLUS-D4-V5.X" "Jingyue-X99M-PLUS-D4-V5.X" "X99M-PLUS-D4-flash-kit.zip"
           package_and_upload "X99M-PLUS-D3-V4.0" "Jingyue-X99M-PLUS-D3-V4.0" "X99M-PLUS-D3-V4.0-flash-kit.zip"
           package_and_upload "X99M-PLUS-D3-V4.1" "Jingyue-X99M-PLUS-D3-V4.1" "X99M-PLUS-D3-flash-kit.zip"
+          package_and_upload "Koenao-ZX-X99D4M4-V1.11" "Koenao-ZX-X99D4M4-V1.11" "Koenao-ZX-X99D4M4-V1.11-flash-kit.zip"
           package_and_upload "X99-D4M4-V1.13" "Koenao-X99D4M4" "X99-D4M4-flash-kit.zip"
           package_and_upload "X99-8D3-2.5G" "Jingyue-X99-8D3-2.5G" "X99-8D3-2.5G-flash-kit.zip"
           package_and_upload "X99-EV3-V1.23" "Koenao-X99-EV3-V1.23" "X99-EV3-V1.23-flash-kit.zip"
@@ -195,3 +196,5 @@ jobs:
           package_and_upload "X99-QD3" "Huananzhi-X99-QD3" "X99-QD3-flash-kit.zip"
           package_and_upload "Supermicro-X10DRi" "Supermicro-X10DRi" "Supermicro-X10DRi-flash-kit.zip"
           package_and_upload "Juxieshi-X99-V9S-MV872000" "Juxieshi-X99-V9S-MV872000" "Juxieshi-X99-V9S-MV872000-flash-kit.zip"
+          package_and_upload "PASN-I9T-V1.3" "PASN-X99-I9T-V1.3" "PASN-X99-I9T-V1.3-flash-kit.zip"
+          package_and_upload "PASN-I9T-V1.3-GUI" "PASN-X99-I9T-V1.3-GUI" "PASN-X99-I9T-V1.3-GUI-flash-kit.zip"

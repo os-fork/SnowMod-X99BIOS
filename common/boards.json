@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "board_count": 108,
+  "board_count": 111,
   "shared_fid_groups": {
     "G3X99916": [
       "Huananzhi-X99-F8-V5.0",
@@ -6488,7 +6488,7 @@
       "board": "Huananzhi-X99-T8-V7.0",
       "status": "untested",
       "fid": "HN368206",
-      "bak_file": "bak/T8V70stock.rom",
+      "bak_file": "bak/99t8v70.bin",
       "bak_size": 16777216,
       "images": {
         "primary_8m": "T8V70ZH_8M.bin",
@@ -6588,7 +6588,9 @@
       },
       "microcode": {
         "strategy": "remove_0x306F2_keep_v4_mpdt",
-        "removed": [],
+        "removed": [
+          "0x306F2:0x3D"
+        ],
         "kept": [
           "0x306F1:0x80000013",
           "0x406F0:0x14",
@@ -6598,11 +6600,11 @@
       },
       "brand": {
         "brand_vendor": "SnowMod-X99BIOS (AMI)",
-        "brand_tag": "SnowMod-T8V70-v5.5",
-        "brand_bios_date": "12/23/2026",
+        "brand_tag": "SnowMod-T8V70-v5.6",
+        "brand_bios_date": "12/29/2026",
         "brand_sys_product": "X99-T8 V7.0 (SnowMod-X99BIOS)",
-        "brand_bb_version": "V7.0 / SnowMod-T8V70-v5.5",
-        "brand_oem_string": "SnowMod-X99BIOS | Build: SnowMod-T8V70-v5.5 | https://github.com/snow930/SnowMod-X99BIOS"
+        "brand_bb_version": "V7.0 / SnowMod-v5.6",
+        "brand_oem_string": "SnowMod-X99BIOS | Build: SnowMod-T8V70-v5.6 | https://github.com/snow930/SnowMod-X99BIOS"
       },
       "flash_precheck": {
         "fid": "HN368206",
@@ -6615,7 +6617,7 @@
         "danger_product_regex": "X99-TF|X99-F8|X99-T8D|X99-QD4",
         "danger_version_regex": "G3X99916|HN368001|X9T8D003|T8V20",
         "danger_bios_date": "2022-10-29",
-        "pcb_check_note": "请务必肉眼核对主板 PCB 丝印为 华南金牌 X99-T8 V7.0（DDR3，$FID=HN368206，2026-09-11，非 C612 8 系桥 PCHSTRP0=0x0020D483，NCT6796D，16MB SPI）；严禁与 X99-T8 V2.0 (G3X99916)、X99-T8 V6.0 (HN368001)、X99-TF 或双路 X99-T8D 混刷！",
+        "pcb_check_note": "请务必肉眼核对主板 PCB 丝印为 华南金牌 X99-T8 V7.0（DDR3，$FID=HN368206，2026-09-11 官方默认底包 99t8v70.bin / 2026-09-14 包，非 C612 8 系桥 ME 9.1.40.1000 / PCHSTRP0=0x0020D483，NCT6796D，16MB SPI）；严禁与 X99-T8 V2.0 (G3X99916)、X99-T8 V6.0 (HN368001)、X99-TF 或双路 X99-T8D 混刷！",
         "static_smbios_sample": [
           "American Megatrends Inc.",
           "5.11",
@@ -12876,7 +12878,7 @@
           "D4M4ZH_DEF.ROM"
         ]
       },
-      "flash_script_prefix": "D4M4",
+      "flash_script_prefix": "D4M4ZH",
       "sockets": 1,
       "a134": {
         "primary_gen": "v5-C",
@@ -12977,11 +12979,11 @@
         "shared_fid_siblings": [],
         "expected_memory": "DDR4",
         "expected_sockets": 1,
-        "expected_product_regex": "",
-        "danger_product_regex": "",
-        "danger_version_regex": "",
+        "expected_product_regex": "X99D4M4|X99M4004|X99",
+        "danger_product_regex": "X99-TF|X99-F8|X99-T8|X99-QD4|X99-EV3|ZX-X99D3|ZX-DU99D4|X99-Turbo",
+        "danger_version_regex": "X99M4003|X99M4005|KLX99|99EV3|JX9D3|X99D3|DU994|G3X99|HN368",
         "danger_bios_date": "",
-        "pcb_check_note": "",
+        "pcb_check_note": "请核对 PCB 丝印与底包为 科脑 KOENAO ZX-X99D4M4 V1.13（DDR4，$FID=X99M4004，2023-10-30，非 C612 8 系桥 ME 9.1.37.1002，NCT5532D，16MB SPI，保留原厂 PpmInitialize 防重启循环，原厂原生 ReBAR）；严禁与 V1.11 批次 Koenao-ZX-X99D4M4-V1.11 ($FID=X99M4003，2023-09-05) 或其他型号混刷！",
         "static_smbios_sample": [
           "American Megatrends Inc.",
           "5.11",
@@ -14400,6 +14402,402 @@
           "INTEL",
           "X99",
           "Default string",
+          "Default string",
+          "Default string",
+          "Default string"
+        ]
+      }
+    },
+    {
+      "board": "Koenao-ZX-X99D4M4-V1.11",
+      "status": "untested",
+      "fid": "X99M4003",
+      "bak_file": "bak/ZX-X99D4M4-V1.11-X99M4003.bin",
+      "bak_size": 16777216,
+      "images": {
+        "primary_8m": "D4M411ZH_8M.bin",
+        "def_8m": "D4M411ZH_DEF_8M.bin",
+        "all_8m": [
+          "D4M411ZH_8M.bin",
+          "D4M411ZH_DEF_8M.bin"
+        ],
+        "all_rom": [
+          "D4M411ZH.ROM",
+          "D4M411ZH_DEF.ROM"
+        ]
+      },
+      "flash_script_prefix": "D4M411ZH",
+      "sockets": 1,
+      "a134": {
+        "primary_gen": "v5-C",
+        "diag_tag": "D4m411A134D",
+        "has_opt_v5": false,
+        "intel_setup_size": "0x17CA",
+        "intel_setup_offsets": {
+          "INTEL_SETUP_SIZE": "0x17CA",
+          "OFF_OC_FEATURE": "0x161E",
+          "OFF_CORE_MAX_RATIO": "0x1640",
+          "OFF_CORE_VOLT_MV": "0x1644",
+          "OFF_CORE_VOLT_NEG": "0x1646",
+          "OFF_PL1_EN": "0x13B7",
+          "OFF_PL1_VAL": "0x13B5",
+          "OFF_PL1_TIME_WIN": "0x13B8",
+          "OFF_PL2_EN": "0x13BB",
+          "OFF_PL2_VAL": "0x13BC",
+          "OFF_CLR_MAX_RATIO": "0x167B",
+          "OFF_CLR_VOLT_MV": "0x167F",
+          "OFF_CLR_VOLT_NEG": "0x1681",
+          "OFF_CLR_MIN_RATIO": "0x17A6",
+          "OFF_SA_VOLT_MV": "0x1684",
+          "OFF_SA_VOLT_NEG": "0x1686",
+          "OFF_SVID_SUPPORT": "0x168D",
+          "OFF_SVID_VOLT_MV": "0x168E"
+        }
+      },
+      "mp_all": {
+        "enabled": false
+      },
+      "ppm": {
+        "strategy": "stock",
+        "sig": "sigB"
+      },
+      "setup": {
+        "setup_size": "0x56",
+        "sweetspot_deltas": [
+          {
+            "offset": "0x1D",
+            "stock": 0,
+            "sweetspot": 1
+          },
+          {
+            "offset": "0x1E",
+            "stock": 0,
+            "sweetspot": 1
+          },
+          {
+            "offset": "0x48",
+            "stock": 1,
+            "sweetspot": 0
+          },
+          {
+            "offset": "0x4F",
+            "stock": 2,
+            "sweetspot": 1
+          },
+          {
+            "offset": "0x50",
+            "stock": 2,
+            "sweetspot": 1
+          },
+          {
+            "offset": "0x51",
+            "stock": 2,
+            "sweetspot": 1
+          }
+        ]
+      },
+      "rebar": {
+        "strategy": "native_stock_pcibus",
+        "has_rebar_dxe": false,
+        "pcibus_modified": false
+      },
+      "microcode": {
+        "strategy": "remove_0x306F2_keep_v4_mpdt",
+        "removed": [
+          "0x306F2:0x43"
+        ],
+        "kept": [
+          "0x406F0:0x14",
+          "0x406F1:0xB000036",
+          "0x306F0:0xFFFF0017",
+          "0x306F1:0x14"
+        ],
+        "has_mpdt": true
+      },
+      "brand": {
+        "brand_vendor": "SnowMod-X99BIOS (AMI)",
+        "brand_tag": "SnowMod-D4M411-v5.6",
+        "brand_bios_date": "12/29/2026",
+        "brand_sys_product": "ZX-X99D4M4 V1.11 (SnowMod-X99BIOS)",
+        "brand_bb_version": "V1.11 / SnowMod-v5.6",
+        "brand_oem_string": "SnowMod-X99BIOS | Build: SnowMod-D4M411-v5.6 | https://github.com/snow930/SnowMod-X99BIOS"
+      },
+      "flash_precheck": {
+        "fid": "X99M4003",
+        "shared_fid_siblings": [],
+        "expected_memory": "DDR4",
+        "expected_sockets": 1,
+        "expected_product_regex": "X99D4M4|X99M4003|X99",
+        "danger_product_regex": "X99-TF|X99-F8|X99-T8|X99-QD4|X99-EV3|ZX-X99D3|ZX-DU99D4|X99-Turbo",
+        "danger_version_regex": "X99M4004|X99M4005|KLX99|99EV3|JX9D3|X99D3|DU994|G3X99|HN368",
+        "danger_bios_date": "",
+        "pcb_check_note": "请核对 PCB 丝印与底包为 科脑 KOENAO ZX-X99D4M4 V1.11（DDR4，$FID=X99M4003，2023-09-05，非 C612 8 系桥 ME 9.1.37.1002，PCHSTRP0=0x0020D783，NCT5532D，16MB SPI，保留原厂 PpmInitialize 防重启循环，原厂原生 ReBAR）；严禁与 V1.13 批次 Koenao-X99D4M4 ($FID=X99M4004，2023-10-30) 或其他型号混刷！",
+        "static_smbios_sample": [
+          "American Megatrends Inc.",
+          "5.11",
+          "09/05/2023",
+          "INTEL",
+          "X99",
+          "Default string",
+          "Default string",
+          "Default string",
+          "Default string",
+          "INTEL",
+          "X99",
+          "Default string",
+          "Default string",
+          "Default string",
+          "Default string"
+        ]
+      }
+    },
+    {
+      "board": "PASN-X99-I9T-V1.3",
+      "status": "untested",
+      "fid": "X9I9T006",
+      "bak_file": "bak/PASN_I9T_V1.3.rom",
+      "bak_size": 16777216,
+      "images": {
+        "primary_8m": "I9TV13ZH_8M.bin",
+        "def_8m": "I9TV13ZH_DEF_8M.bin",
+        "all_8m": [
+          "I9TV13ZH_8M.bin",
+          "I9TV13ZH_DEF_8M.bin"
+        ],
+        "all_rom": [
+          "I9TV13ZH.ROM",
+          "I9TV13ZH_DEF.ROM"
+        ]
+      },
+      "flash_script_prefix": "I9TV13ZH",
+      "sockets": 1,
+      "a134": {
+        "primary_gen": "v5-C",
+        "diag_tag": "PasnI9tA134Dig",
+        "has_opt_v5": false,
+        "intel_setup_size": "0x17CB",
+        "intel_setup_offsets": {
+          "INTEL_SETUP_SIZE": "0x17CB",
+          "OFF_OC_FEATURE": "0x161E",
+          "OFF_CORE_MAX_RATIO": "0x1640",
+          "OFF_CORE_VOLT_MV": "0x1644",
+          "OFF_CORE_VOLT_NEG": "0x1646",
+          "OFF_PL1_EN": "0x13B7",
+          "OFF_PL1_VAL": "0x13B5",
+          "OFF_PL1_TIME_WIN": "0x13B8",
+          "OFF_PL2_EN": "0x13BB",
+          "OFF_PL2_VAL": "0x13BC",
+          "OFF_CLR_MAX_RATIO": "0x167B",
+          "OFF_CLR_VOLT_MV": "0x167F",
+          "OFF_CLR_VOLT_NEG": "0x1681",
+          "OFF_CLR_MIN_RATIO": "0x17A7",
+          "OFF_SA_VOLT_MV": "0x1684",
+          "OFF_SA_VOLT_NEG": "0x1686",
+          "OFF_SVID_SUPPORT": "0x168D",
+          "OFF_SVID_VOLT_MV": "0x168E"
+        }
+      },
+      "mp_all": {
+        "enabled": false
+      },
+      "ppm": {
+        "strategy": "patched_3site",
+        "sig": "other"
+      },
+      "setup": {
+        "setup_size": "0x12F",
+        "sweetspot_deltas": []
+      },
+      "rebar": {
+        "strategy": "rebar_dxe",
+        "has_rebar_dxe": true,
+        "pcibus_modified": false
+      },
+      "microcode": {
+        "strategy": "remove_0x306F2_keep_v4_mpdt",
+        "removed": [
+          "0x306F2:0x3B"
+        ],
+        "kept": [
+          "0x406F1:0xB000025",
+          "0x406F0:0x14",
+          "0x306F1:0x14"
+        ],
+        "has_mpdt": true
+      },
+      "brand": {
+        "brand_vendor": "SnowMod-X99BIOS (AMI)",
+        "brand_tag": "SnowMod-I9TV13-v5.6",
+        "brand_bios_date": "12/29/2026",
+        "brand_sys_product": "PASN I9T V1.3 (SnowMod-X99BIOS)",
+        "brand_bb_version": "V1.3 / SnowMod-v5.6",
+        "brand_oem_string": "SnowMod-X99BIOS | Build: SnowMod-I9TV13-v5.6 | https://github.com/snow930/SnowMod-X99BIOS"
+      },
+      "flash_precheck": {
+        "fid": "X9I9T006",
+        "shared_fid_siblings": [],
+        "expected_memory": "ANY",
+        "expected_sockets": 1,
+        "expected_product_regex": "I9T|X9I9T006|PASN",
+        "danger_product_regex": "X99-TF|X99-F8|X99-T8|X99-QD4|X99-AD|X99-BD|X99D4M4|X99-EV3",
+        "danger_version_regex": "G3X99916|HN368|H81X99|X99M4|99EV3",
+        "danger_bios_date": "",
+        "pcb_check_note": "PASN X99-I9T V1.3 普通传统文字界面固件（单路，8 系桥 ME 9.1.40.1000 / PCHSTRP0=0x0020D783，$FID=X9I9T006，2018-01-26，NCT6792D，16MB SPI，ReBarDxe + ReBarState.exe）；与 PASN-X99-I9T-V1.3-GUI（$FID=X99104，2018-10-11，MSI Click BIOS II GUI）为同一主板的两种界面固件，可按需选择切换（切换后请断电清 CMOS）；切勿与其他品牌/型号 X99 主板混刷！",
+        "static_smbios_sample": [
+          "American Megatrends Inc.",
+          "X9I9T006",
+          "01/26/2018",
+          "Default string",
+          "Default string",
+          "1.2",
+          "Default string",
+          "Default string",
+          "Default string",
+          "Default string",
+          "I9T",
+          "Default string",
+          "Default string",
+          "Default string",
+          "Default string"
+        ]
+      }
+    },
+    {
+      "board": "PASN-X99-I9T-V1.3-GUI",
+      "status": "untested",
+      "fid": "X99104",
+      "bak_file": "bak/PASNX99I9T_V1.3_GUI.rom",
+      "bak_size": 16777216,
+      "images": {
+        "primary_8m": "I9TGUIZH_8M.bin",
+        "def_8m": "I9TGUIZH_DEF_8M.bin",
+        "all_8m": [
+          "I9TGUIZH_8M.bin",
+          "I9TGUIZH_DEF_8M.bin"
+        ],
+        "all_rom": [
+          "I9TGUIZH.ROM",
+          "I9TGUIZH_DEF.ROM"
+        ]
+      },
+      "flash_script_prefix": "I9TGUIZH",
+      "sockets": 1,
+      "a134": {
+        "primary_gen": "v5-C",
+        "diag_tag": "I9tA134Dig",
+        "has_opt_v5": false,
+        "intel_setup_size": "0x17CB",
+        "intel_setup_offsets": {
+          "INTEL_SETUP_SIZE": "0x17CB",
+          "OFF_OC_FEATURE": "0x161E",
+          "OFF_CORE_MAX_RATIO": "0x1640",
+          "OFF_CORE_VOLT_MV": "0x1644",
+          "OFF_CORE_VOLT_NEG": "0x1646",
+          "OFF_PL1_EN": "0x13B7",
+          "OFF_PL1_VAL": "0x13B5",
+          "OFF_PL1_TIME_WIN": "0x13B8",
+          "OFF_PL2_EN": "0x13BB",
+          "OFF_PL2_VAL": "0x13BC",
+          "OFF_CLR_MAX_RATIO": "0x167B",
+          "OFF_CLR_VOLT_MV": "0x167F",
+          "OFF_CLR_VOLT_NEG": "0x1681",
+          "OFF_CLR_MIN_RATIO": "0x17A7",
+          "OFF_SA_VOLT_MV": "0x1684",
+          "OFF_SA_VOLT_NEG": "0x1686",
+          "OFF_SVID_SUPPORT": "0x168D",
+          "OFF_SVID_VOLT_MV": "0x168E"
+        }
+      },
+      "mp_all": {
+        "enabled": false
+      },
+      "ppm": {
+        "strategy": "patched_3site",
+        "sig": "other"
+      },
+      "setup": {
+        "setup_size": "0x3B6",
+        "sweetspot_deltas": [
+          {
+            "offset": "0x25C",
+            "stock": 0,
+            "sweetspot": 1
+          },
+          {
+            "offset": "0x286",
+            "stock": 1,
+            "sweetspot": 0
+          },
+          {
+            "offset": "0x28C",
+            "stock": 2,
+            "sweetspot": 1
+          },
+          {
+            "offset": "0x28D",
+            "stock": 2,
+            "sweetspot": 1
+          },
+          {
+            "offset": "0x28E",
+            "stock": 2,
+            "sweetspot": 1
+          },
+          {
+            "offset": "0x32F",
+            "stock": 2,
+            "sweetspot": 1
+          }
+        ]
+      },
+      "rebar": {
+        "strategy": "rebar_dxe",
+        "has_rebar_dxe": true,
+        "pcibus_modified": false
+      },
+      "microcode": {
+        "strategy": "remove_0x306F2_keep_v4_mpdt",
+        "removed": [
+          "0x306F2:0x3B"
+        ],
+        "kept": [
+          "0x306F1:0x14",
+          "0x406F0:0x14",
+          "0x406F1:0xB000025"
+        ],
+        "has_mpdt": true
+      },
+      "brand": {
+        "brand_vendor": "SnowMod-X99BIOS (AMI)",
+        "brand_tag": "SnowMod-I9TGUI-v5.6",
+        "brand_bios_date": "12/29/2026",
+        "brand_sys_product": "GAMER I9T (SnowMod-X99BIOS)",
+        "brand_bb_version": "1.3 / SnowMod-v5.6",
+        "brand_oem_string": "SnowMod-X99BIOS | Build: SnowMod-I9TGUI-v5.6 | https://github.com/snow930/SnowMod-X99BIOS"
+      },
+      "flash_precheck": {
+        "fid": "X99104",
+        "shared_fid_siblings": [],
+        "expected_memory": "DDR4",
+        "expected_sockets": 1,
+        "expected_product_regex": "GAMER I9T|I9T|X99104|PASN",
+        "danger_product_regex": "X99-TF|X99-F8|X99-T8|X99-QD4|X99-AD|X99-BD|X99D4M4|X99-EV3",
+        "danger_version_regex": "G3X99916|HN368|H81X99|X99M4|99EV3",
+        "danger_bios_date": "",
+        "pcb_check_note": "PASN X99-I9T V1.3 GUI 图形化界面固件（MSI Click BIOS II GUI，单路 DDR4，8 系桥 ME 9.1.40.1000 / PCHSTRP0=0x0020D783，$FID=X99104，2018-10-11，NCT6792D，16MB SPI，ReBarDxe + ReBarState.exe）；与 PASN-X99-I9T-V1.3（$FID=X9I9T006，2018-01-26，普通传统文字界面）为同一主板的两种界面固件，可按需选择切换（切换后请断电清 CMOS）；切勿与其他品牌/型号 X99 主板混刷！",
+        "static_smbios_sample": [
+          "American Megatrends Inc.",
+          "1.04",
+          "10/11/2018",
+          "PASN",
+          "GAMER I9T",
+          "I9T",
+          "Default string",
+          "Default string",
+          "Default string",
+          "PASN",
+          "GAMER I9T",
+          "1.3",
           "Default string",
           "Default string",
           "Default string"

@@ -55,7 +55,7 @@ def package(folder, out, tmp):
     for name in (kit.COMPAT_BAT,"性能模式切换.bat","分线程测试.bat","运行态诊断.bat","鸡血超频检测.bat"):
         shutil.copyfile(v.ROOT/"tools"/name,stage/name)
     shutil.copyfile(v.ROOT/"docs"/"v5.6.md",stage/"v5.6.md")
-    archive = out.parent/f"{board}-v5.6-RC3.zip"
+    archive = out.parent/f"{board}-v5.6-RC4.zip"
     with zipfile.ZipFile(archive,"x",zipfile.ZIP_DEFLATED) as z:
         for p in sorted(stage.rglob("*")):
             # 配置保留完整备份能力，Windows 包里不提供整片目标。
@@ -154,7 +154,7 @@ def build(folder, out, tmp, caches):
         print("PASS",folder.name,src.name,tag,msg,flush=True)
     require(results, "no images")
     (out/"candidate.json").write_text(json.dumps(dict(board=folder.name,version="v5.6",
-        candidate="RC3",hardware_tested=False,images=results),indent=2),encoding="utf-8")
+        candidate="RC4",hardware_tested=False,images=results),indent=2),encoding="utf-8")
 
 
 if __name__=="__main__":

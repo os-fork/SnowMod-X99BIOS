@@ -12,6 +12,31 @@
 
 ---
 
+## 2026-12-29
+
+### ➕ 新增 `PASN GAMER I9T V1.3 GUI`（`X99104`）适配（全仓扩至 111 款 / 17 品牌，基于 `v5.6` 驱动栈）
+
+* **[PASN X99-I9T V1.3（GUI 图形界面）](PASN-X99-I9T-V1.3-GUI/README.md)**（`$FID = X99104`，单路 DDR4，MSI Click BIOS II GUI 基底，非 C612 桌面 8 系南桥 / `ME 9.1.40.1000`，`PCHSTRP0 = 0x0020D783`，`NCT6792D`，`2018-10-11`，`⚠️ 未实机测试`；与普通传统界面版 `X9I9T006` 为**同一主板的两种界面固件**，切换后请断电清 CMOS）：
+  * 基于 `bak/PASNX99I9T_V1.3_GUI.rom` 制作，产出 `I9TGUIZH.ROM` / `I9TGUIZH_8M.bin`（甜点版）与 `I9TGUIZH_DEF.ROM` / `I9TGUIZH_DEF_8M.bin`（原版默认版）。
+  * 移除 `0x306F2:0x3B`（前移 `0x406F0:0x14`，保留 `0x306F1`/`0x406F0`/`0x406F1:0x0B000025`、`MPDT @ 0xF2D200`，清理 `FIT @ 0xDF0000` 内 `FIT[5] @ 0xDF0050`）；注入 `A134C001 v5.6`（`I9tA134Dig`）与 `A134S3Pei v5.6`（`base=0xFFF2D268`）；应用 `PpmInitialize` (`15,168 B`) 3 点防覆写补丁并修复全部 FFS 数据校验和；保留原厂 `PciBus`（MSI `Setup=0x3B6` 无原生 ReBAR）并注入 `ReBarDxe` (`A8EE1777`) 附带 `ReBarState.exe`；在 `Platform` `Form 0x0004` 插入 `Form 0x0081`（`QID=0x3852`，`$SPF` 平移 `2,104` 条指针、`IfrInfo 206968 -> 206983`、`PageParentID 0x71 -> 0xE1`）并解锁 `0x03F0`/`0x007D`/`0x007E`/`0x0381`/`0x03A3 (PP0)`；重建纯净 `FV[0]` 并擦除 `FV[1]`，完成四重默认同步；双语 `SimSun 16px`（`966` 字形 / `0` 缺字 / `UEFIExtract` `0` 告警）；`AMITSE` 顶底栏 + `SnowModBrandDxe`（`SnowMod-I9TGUI-v5.6`），保留原厂 `OemLogo`/`MyOemLogo1`/JPEG `Logo.bmp`。
+
+### ➕ 新增 `PASN I9T V1.3`（`X9I9T006`）适配 + 华南 `X99-T8 V7.0` 替换官方干净底包重建（全仓扩至 110 款 / 17 品牌，基于 `v5.6` 驱动栈）
+
+* **[PASN I9T V1.3](PASN-X99-I9T-V1.3/README.md)**（`$FID = X9I9T006`，单路，桌面 8 系南桥 / `ME 9.1.40.1000`，`PCHSTRP0 = 0x0020D783`，PEI `NCT6792D` / 原厂监控页标签 `NCT5532D`，`2018-01-26`，`⚠️ 未实机测试`）：
+  * 基于 `bak/PASN_I9T_V1.3.rom` 制作，产出 `I9TV13ZH.ROM` / `I9TV13ZH_8M.bin`（甜点版）与 `I9TV13ZH_DEF.ROM` / `I9TV13ZH_DEF_8M.bin`（原版默认版）。
+  * 移除 `0x306F2:0x3B`（保留 `0x306F1`/`0x406F0`/`0x406F1:0x0B000025`、`MPDT` 与 `FIT @ 0xFFD90000`）；注入 `A134C001 v5.6`（`PasnI9tA134Dig`）与 `A134S3Pei v5.6`；应用 `PpmInitialize` (`15,168 B`) 3 点防覆写补丁；因原厂 `PciBus` 使用 `Setup=0x12F` 及 `disp32` `0x80–0x98` 偏移，逐字节保留原厂 `PciBus` 并注入 `ReBarDxe` (`A8EE1777`) 附带 `ReBarState.exe`；扩容 `Platform.efi` `.rsrc +0x20` 并插入 `Form 0x0081` 内存时序入口（`QID=0x2852`，`$SPF` 平移 `2,111` 处指针、`IfrInfo 206930 -> 206945`、`PageParentID 0x37 -> 0xA7`），同步解锁 `0x03F0`/`0x007D`/`0x007E`/`0x0381`/`0x03A3 (PP0)`；四重默认同步；双语 `SimSun 16px`（`917` 字形 / `0` 缺字）；`SnowModBrandDxe`（`SnowMod-I9TV13-v5.6`）+ `SnowModGopLogoDxe`（`5A90D302`）。
+* **[华南金牌 X99-T8 V7.0](Huananzhi-X99-T8-V7.0/README.md)**（`$FID = HN368206`，DDR3，`2026-09-11` / `2026-09-14` 官方默认包，`⚠️ 未实机测试`）：
+  * 将旧版第三方脏备份 `bak/T8V70stock.rom` 替换为华南官方干净出厂默认底包 `bak/99t8v70.bin`（`MD5 = 4CBDB60DCBAF08FF236584AD9F7DAE5A`），精准移除 `0x306F2:0x3D` 并同步 `FIT` 与 `MPDT`，基于 `v5.6` 重建全部 8 个变体（`T8V70ZH*` `918` 字形 + 纯英文 `T8V70EN*`，保留原厂原生 ReBAR，新增 `SnowModGopLogoDxe` 与 `Pkg C-State = C0/C1`）。
+
+### ➕ 新增科脑 `ZX-X99D4M4 V1.11`（`X99M4003`）适配（全仓扩至 109 款 / 16 品牌，基于 `v5.6` 驱动栈）
+
+* **[科脑 KOENAO ZX-X99D4M4 V1.11](Koenao-ZX-X99D4M4-V1.11/README.md)**（`$FID = X99M4003`，DDR4，桌面 8 系南桥 / `ME 9.1.37.1002`，`PCHSTRP0 = 0x0020D783`，`NCT5532D`，`2023-09-05`，`⚠️ 未实机测试`）：
+  * 基于实机编程器备份 `bak/ZX-X99D4M4-V1.11-X99M4003.bin` 制作，产出 `D4M411ZH.ROM` / `D4M411ZH_8M.bin`（甜点版）与 `D4M411ZH_DEF.ROM` / `D4M411ZH_DEF_8M.bin`（原版默认版）。
+  * 移除 `0x306F2:0x43`（保留 `0x306F0`/`0x306F1`/`0x406F0`/`0x406F1:0xB000036`、`MPDT` 与 `FIT @ 0xFFD90000`，修正 `17088572` FFS 头校验）；注入 committed `HEAD` `A134C001 v5.6`（`D4m411A134D`）与 `A134S3Pei v5.6`；**逐字节保留原厂 `PpmInitialize`（`3FFCAE95`）防 D4M4 重启循环**与原厂原生 ReBAR 双开关 `PciBus`；解锁 `0x03F0`/`0x007D`/`0x007E`/`0x0381`/`0x03A3 (PP0)` 并在 `Form 0x0004` 插入 `Form 0x0081` 内存时序入口（`QID=0x2852`，`$SPF` 平移 `2,111` 处指针、`IfrInfo 206978 -> 206993`、`PageParentID 0x1C -> 0x8C`）；四重默认同步（含活跃 `FV[1]` `attr=0x88` 尾节点对齐与 `$SPF CSM 0x272F = 0/0/0`）；双语 `SimSun 16px`（`896` 字形 / `0` 缺字，含 Above 4G 防乱码警示）；`SnowModBrandDxe`（`SnowMod-D4M411-v5.6`）+ `SnowModGopLogoDxe`（`5A90D302`）。
+  * **防混刷警示**：严禁与 `V1.13` 批次 [`Koenao-X99D4M4`](Koenao-X99D4M4/README.md)（`$FID = X99M4004`，`2023-10-30`）或其他型号混刷（已双向更新 `danger_version_regex` 与 README）。
+
+---
+
 ## 2026-12-28
 
 ### ➕ 新增华南 `X99-QD3`、超微 `X10DRi`（Discussion #80）、巨械师 `X99-V9S`（`MV872000`）适配（全仓扩至 108 款 / 16 品牌，新板基于 `v5.6` 驱动栈）
