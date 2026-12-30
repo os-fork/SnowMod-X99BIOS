@@ -7,9 +7,9 @@
  *         J8d3MpAll (X99-8D3-2.5G), Dd31MpAll / Dd31MpAll_v5
  *
  * Override per board via compiler /D flags:
- *   INTEL_SETUP_SIZE, OFF_OC_FEATURE, OFF_CORE_VOLT_MV, OFF_CORE_VOLT_NEG,
+ *   INTEL_SETUP_SIZE, OFF_OC_FEATURE, OFF_PL1_VAL, OFF_CORE_VOLT_MV, OFF_CORE_VOLT_NEG,
  *   OFF_CLR_VOLT_MV, OFF_CLR_VOLT_NEG, OFF_SA_VOLT_MV, OFF_SA_VOLT_NEG,
- *   MP_VAR_PREFIX ("Dd41", "Js8d3", "F8dv2", "J8d3", "Dd31"),
+ *   MP_VAR_PREFIX ("Dd41", "Js8d3", "F8dv2", "J8d3", "Dd31", "SmX10"),
  *   MP_ENABLE_SA_CSR (1 = v5 SA+CSR, 0 = Classic IA+CLR only)
  * ==========================================================================*/
 
@@ -237,12 +237,30 @@ static const volatile snowmod_cfg_t gSnowCfg = {
 #endif
 #endif /* SNOWMOD_DYNAMIC_CFG */
 
+#include "SnowPerf.h"
+#ifdef SNOWMOD_DYNAMIC_CFG
+#define OFF_PP0_CUR_EN  ((uptr)gSnowCfg.off_pp0_cur_en)
+#define OFF_PP0_CUR_LIM ((uptr)gSnowCfg.off_pp0_cur_lim)
+#else
+#ifndef OFF_PP0_CUR_EN
+#define OFF_PP0_CUR_EN (OFF_OC_FEATURE - 0x12U)
+#endif
+#ifndef OFF_PP0_CUR_LIM
+#ifdef OFF_PL1_VAL
+#define OFF_PP0_CUR_LIM (OFF_PL1_VAL - 3U)
+#else
+#define OFF_PP0_CUR_LIM 0xFFFFU /* 未传映射时不猜测 */
+#endif
+#endif
+#endif
+
 #define OC_DOMAIN_IA       0U
 #define OC_DOMAIN_CLR      2U
 #define OC_DOMAIN_SA       3U
 
 typedef struct {
-    u32 ApplyTurboAndLimits;
+    u32 ApplyTurboAndLimits, BspCores, BspBins, Reason, CurrentState;
+    u64 Ap1AeAfter, Ap1AfAfter;
     u32 CoreOffsetEncoded;
     u32 ClrOffsetEncoded;
     u32 SaOffsetEncoded;
@@ -301,12 +319,14 @@ static int IsUnlockedHaswellEp(u32 *cpuidOut, u64 *ucodeOut)
 {
     int regs[4] = { 0, 0, 0, 0 };
     u64 ucode;
-    __writemsr(0x8BUL, 0ULL);
     __cpuid(regs, 1);
     if (cpuidOut) *cpuidOut = (u32)regs[0];
+    if (ucodeOut) *ucodeOut = 0;
+    if ((u32)regs[0] != 0x000306F2U) return 0;
+    __writemsr(0x8BUL, 0ULL);
+    __cpuid(regs, 1);
     ucode = __readmsr(0x8BUL);
     if (ucodeOut) *ucodeOut = ucode;
-    if ((u32)regs[0] != 0x000306F2U) return 0;
     return ((ucode >> 32) == 0ULL) ? 1 : 0;
 }
 
@@ -384,102 +404,152 @@ static int ApplyCsrRaplOnSocket(boot_services_t *bs, u8 socId, u32 pl1Raw, u32 p
 }
 #endif
 
+/* 新诊断独立于历史 NV Log，避免旧工具按固定大小读取失败。 */
+enum { MP_OK, MP_CONFIG, MP_BSP, MP_REQUEST, MP_CPU, MP_UCODE,
+       MP_LOCKED, MP_BINS, MP_CORES, MP_DISPATCH, MP_READBACK };
+typedef struct {
+    u32 magic, version, reason, current, valid, package;
+    u64 ae, af, readyAe, readyAf;
+} mp_snap_t;
+static mp_snap_t gMpSnap = { 0x31504D53U, 1, MP_DISPATCH };
+
+static void PublishMp(runtime_services_t *rt)
+{
+    u16 name[] = { 'S','m','M','p','S','n','a','p',0 };
+    if (rt && rt->SetVariable) rt->SetVariable(name,&gDiagGuid,6U,sizeof(gMpSnap),&gMpSnap);
+}
+
 static void EFIAPI ApplyMsrOnAp(void *ctx)
 {
     msr_payload_t *p = (msr_payload_t *)ctx;
-    u32 cpuid = 0;
-    u64 ucode = 0;
-    u64 cur194;
-
-    p->Ap1AdBefore = __readmsr(0x1ADUL);
+    u64 cur, af;
+    p->CurrentState = 0;
+    p->Ap1AdBefore = p->Ap194Before = 0;
+    p->Ap1AdAfter = p->Ap1AeAfter = p->Ap1AfAfter = 0;
+    p->Ap610After = p->Ap194After = 0;
     p->Ap194Before = __readmsr(0x194UL);
-
-    if (p->Ap194Before & (1ULL << 20)) {
-        (void)IsUnlockedHaswellEp(&cpuid, &ucode);
+    p->Ap1AdBefore = __readmsr(0x1ADUL);
+    if (!p->ApplyTurboAndLimits) {
+        if (p->Ap194Before & SM_OC_LOCK) { p->Reason=MP_LOCKED; goto report; }
+        WriteOcMailboxOffset(OC_DOMAIN_IA, p->CoreOffsetEncoded);
+        WriteOcMailboxOffset(OC_DOMAIN_CLR,p->ClrOffsetEncoded);
+#if MP_ENABLE_SA_CSR
+        WriteOcMailboxOffset(OC_DOMAIN_SA,p->SaOffsetEncoded);
+#endif
+        if (p->Msr601) {
+            cur = __readmsr(0x601UL);
+            p->CurrentState = 1;
+            if (!(cur & (1ULL<<31))) {
+                __writemsr(0x601UL,(cur & ~0x1FFFULL) | p->Msr601);
+                p->CurrentState = (__readmsr(0x601UL) & 0x1FFFU) == p->Msr601 ? 2U : 3U;
+            }
+        }
         goto report;
     }
-    WriteOcMailboxOffset(OC_DOMAIN_IA,  p->CoreOffsetEncoded);
-    WriteOcMailboxOffset(OC_DOMAIN_CLR, p->ClrOffsetEncoded);
+    if (!IsUnlockedHaswellEp(&p->ApCpuid,&p->Ap8B)) {
+        p->Reason = p->ApCpuid != 0x306F2U ? MP_CPU : MP_UCODE;
+        return;
+    }
+    if (p->Ap194Before & SM_OC_LOCK) { p->Reason=MP_LOCKED; goto report; }
+    if (((p->Ap194Before >> 17) & 7U) != p->BspBins) { p->Reason=MP_BINS; goto report; }
+    if (!p->BspCores || p->BspCores > 18 ||
+        ((__readmsr(0x35UL) >> 16) & 255U) != p->BspCores) { p->Reason=MP_CORES; goto report; }
+
+    p->Reason=MP_OK;
+    WriteOcMailboxOffset(OC_DOMAIN_IA, p->CoreOffsetEncoded);
+    WriteOcMailboxOffset(OC_DOMAIN_CLR,p->ClrOffsetEncoded);
 #if MP_ENABLE_SA_CSR
-    WriteOcMailboxOffset(OC_DOMAIN_SA,  p->SaOffsetEncoded);
+    WriteOcMailboxOffset(OC_DOMAIN_SA,p->SaOffsetEncoded);
 #endif
-
-    if (p->Msr601 != 0ULL) {
-        u64 cur601 = __readmsr(0x601UL);
-        if ((cur601 & (1ULL << 31)) == 0ULL) {
-            __writemsr(0x601UL, (cur601 & ~0x1FFFULL) | (p->Msr601 & 0x1FFFULL));
+    if (p->Msr601) {
+        cur = __readmsr(0x601UL);
+        p->CurrentState = 1;
+        if (!(cur & (1ULL<<31))) {
+            __writemsr(0x601UL,(cur & ~0x1FFFULL) | p->Msr601);
+            p->CurrentState = (__readmsr(0x601UL) & 0x1FFFU) == p->Msr601 ? 2U : 3U;
         }
     }
-
-    if (p->ApplyTurboAndLimits && IsUnlockedHaswellEp(&cpuid, &ucode)) {
-        cur194 = p->Ap194Before;
-        if ((cur194 & (1ULL << 20)) == 0ULL) {
-            {
-                u64 cur610 = __readmsr(0x610UL);
-                if ((cur610 & (1ULL << 63)) == 0ULL) {
-                    const u64 mask610 = 0x00FFFFFF00FFFFFFULL;
-                    u64 next610 = (cur610 & ~mask610) | (p->Msr610 & mask610);
-                    next610 &= ~(1ULL << 63);
-                    __writemsr(0x610UL, next610);
-                }
-            }
-            __writemsr(0x1ADUL, p->Msr1AD);
-            __writemsr(0x1AEUL, p->Msr1AE);
-            __writemsr(0x1AFUL, (__readmsr(0x1AFUL) & ~0x800000000000FFFFULL) |
-                                  (p->Msr1AF & 0x800000000000FFFFULL));
-            __writemsr(0x620UL, (__readmsr(0x620UL) & ~0x7F7FULL) | (p->Msr620 & 0x7F7FULL));
-            __writemsr(0x194UL, (cur194 & ~(1ULL << 20)) | (p->Msr194 & (1ULL << 20)));
-        }
-    } else {
-        (void)IsUnlockedHaswellEp(&cpuid, &ucode);
+    cur = __readmsr(0x610UL);
+    if (!(cur >> 63)) {
+        const u64 mask = 0x00FFFFFF00FFFFFFULL;
+        __writemsr(0x610UL,(cur & ~mask) | (p->Msr610 & mask));
     }
-
+    /* 仅使用请求语义生成控制位，保留 AP 本地保留位。 */
+    af = (__readmsr(0x1AFUL) & ~SM_AF_MASK) | (p->Msr1AF & SM_AF_RATIOS);
+    if (p->BspBins != 7U) af |= SM_AF_CTRL;
+    __writemsr(0x1ADUL,p->Msr1AD);
+    __writemsr(0x1AEUL,p->Msr1AE);
+    __writemsr(0x1AFUL,af);
+    __writemsr(0x620UL,(__readmsr(0x620UL) & ~0x7F7FULL) | (p->Msr620 & SM_RING_MASK));
+    if (p->BspBins != 7U && (p->Msr194 & SM_OC_LOCK))
+        __writemsr(0x194UL,p->Ap194Before | SM_OC_LOCK);
 report:
-    p->ApCpuid    = cpuid;
-    p->Ap8B       = ucode;
     p->Ap1AdAfter = __readmsr(0x1ADUL);
+    p->Ap1AeAfter = __readmsr(0x1AEUL);
+    p->Ap1AfAfter = __readmsr(0x1AFUL);
     p->Ap610After = __readmsr(0x610UL);
     p->Ap194After = __readmsr(0x194UL);
+    if (p->Reason == MP_OK && (p->Ap1AdAfter != p->Msr1AD ||
+        p->Ap1AeAfter != p->Msr1AE || ((p->Ap1AfAfter ^ p->Msr1AF) & SM_AF_RATIOS)))
+        p->Reason=MP_READBACK;
 }
 
-typedef struct { u64 Msr1AD; u64 Msr610; u64 Msr194; } rtb_probe_t;
-
+typedef struct { u64 Msr1AD, Msr610, Msr194, Msr1AE, Msr1AF; u32 valid; } rtb_probe_t;
 static void EFIAPI ProbeMsrOnAp(void *ctx)
 {
     rtb_probe_t *r = (rtb_probe_t *)ctx;
+    int regs[4];
+    __cpuid(regs,1);
+    if (regs[0]!=0x306F2) return;
     r->Msr1AD = __readmsr(0x1ADUL);
+    r->Msr1AE = __readmsr(0x1AEUL);
+    r->Msr1AF = __readmsr(0x1AFUL);
     r->Msr610 = __readmsr(0x610UL);
     r->Msr194 = __readmsr(0x194UL);
+    r->valid=1;
 }
 
-static void SnapshotPackageMsrsFromBsp(msr_payload_t *p)
+static u32 SnapshotPackageMsrsFromBsp(msr_payload_t *p, runtime_services_t *rt)
 {
-    {
-        u64 m601 = (u64)__readmsr(0x601UL);
-        u32 lim = (u32)(m601 & 0x1FFFULL);
-        if (lim > 2040U) lim = 2040U;
-        p->Msr601 = (u64)lim;
+    static const efi_guid_t id = {0xA134C001U,1,0x4C34,{0x9A,0,0,0,0,0,0,1}};
+    u16 name[] = { 'S','m','P','e','r','f','S','n','a','p',0 };
+    sm_perf_t snap;
+    uptr len=sizeof(snap);
+    u32 attr=0, i;
+    p->ApplyTurboAndLimits=0;
+    if (!IsUnlockedHaswellEp(0,0)) return MP_BSP;
+    p->BspCores=(u32)(__readmsr(0x35UL)>>16)&255U;
+    if (!p->BspCores || p->BspCores>18) return MP_CORES;
+    p->Msr194=__readmsr(0x194UL);
+    p->BspBins=(u32)(p->Msr194>>17)&7U;
+    /* 只接受本次启动的易失请求。即便旧 DXE 将单独 bit63 变化算作失配，
+     * 仍按真实倍率字段核验。不给来自变量的任意数据直接写 MSR。 */
+    if (rt->GetVariable(name,&id,&attr,&len,&snap)!=EFI_SUCCESS ||
+        len!=sizeof(snap) || attr!=6 || snap.magic!=0x31504653U || snap.version!=1 ||
+        (snap.stage!=1 && snap.stage!=2) || snap.cpu!=0x306F2U || snap.ucode ||
+        !(snap.flags & 1U) || ((snap.before.lock>>17)&7U)!=p->BspBins ||
+        (snap.target.af>>63)!=(p->BspBins!=7U)) return MP_REQUEST;
+    p->Msr1AD=__readmsr(0x1ADUL);
+    p->Msr1AE=__readmsr(0x1AEUL);
+    p->Msr1AF=__readmsr(0x1AFUL) & SM_AF_RATIOS;
+    if (snap.target.ad!=p->Msr1AD || snap.target.ae!=p->Msr1AE ||
+        (snap.target.af & SM_AF_RATIOS)!=p->Msr1AF ||
+        snap.after.ad!=p->Msr1AD || snap.after.ae!=p->Msr1AE ||
+        (snap.after.af & SM_AF_RATIOS)!=p->Msr1AF) return MP_REQUEST;
+    for (i=0; i<p->BspCores; ++i) {
+        u64 reg=i<8 ? p->Msr1AD : i<16 ? p->Msr1AE : p->Msr1AF;
+        u32 ratio=(u32)(reg>>((i&7)*8)) & 255U;
+        if (!SmRatio(ratio) || (p->BspBins!=7 && ratio!=(p->Msr1AD & 255U)))
+            return MP_REQUEST;
     }
-    p->ApplyTurboAndLimits = IsUnlockedHaswellEp(0, 0) ? 1U : 0U;
-    if (p->ApplyTurboAndLimits) {
-        p->Msr610 = (u64)__readmsr(0x610UL) & ~(1ULL << 63);
-        p->Msr1AD = (u64)__readmsr(0x1ADUL);
-        p->Msr1AE = (u64)__readmsr(0x1AEUL);
-        p->Msr1AF = (u64)__readmsr(0x1AFUL);
-        p->Msr620 = (u64)__readmsr(0x620UL);
-        p->Msr194 = (u64)__readmsr(0x194UL);
-    } else {
-        p->Msr610 = 0ULL;
-        p->Msr1AD = 0ULL;
-        p->Msr1AE = 0ULL;
-        p->Msr1AF = 0ULL;
-        p->Msr620 = 0ULL;
-        p->Msr194 = 0ULL;
-    }
+    p->Msr610=__readmsr(0x610UL) & ~(1ULL<<63);
+    p->Msr620=__readmsr(0x620UL);
+    p->ApplyTurboAndLimits=1;
+    return MP_OK;
 }
 
 static int ReadSetupOffsets(runtime_services_t *rt, boot_services_t *bs,
-                            u32 *coreEncOut, u32 *clrEncOut, u32 *saEncOut)
+                            u32 *coreEncOut, u32 *clrEncOut, u32 *saEncOut, u64 *current)
 {
     static const char vtag[] = "IntelSetup";
     u16 varName[sizeof(vtag)];
@@ -491,11 +561,15 @@ static int ReadSetupOffsets(runtime_services_t *rt, boot_services_t *bs,
     int ocEnabled = 0;
     uptr i;
 
+    *current = 0;
     *coreEncOut = 0U;
     *clrEncOut  = 0U;
     *saEncOut   = 0U;
     if (rt == 0 || rt->GetVariable == 0) return 0;
-    if (cfgSize == 0U || cfgSize > 0x4000U) return 0;
+    if (!cfgSize || cfgSize > 0x4000U || OFF_OC_FEATURE >= cfgSize ||
+        OFF_CORE_VOLT_MV+2 > cfgSize || OFF_CORE_VOLT_NEG >= cfgSize ||
+        OFF_CLR_VOLT_MV+2 > cfgSize || OFF_CLR_VOLT_NEG >= cfgSize ||
+        OFF_SA_VOLT_MV+2 > cfgSize || OFF_SA_VOLT_NEG >= cfgSize) return 0;
 
     for (i = 0; i < sizeof(vtag); i++) varName[i] = (u16)(u8)vtag[i];
 
@@ -504,7 +578,7 @@ static int ReadSetupOffsets(runtime_services_t *rt, boot_services_t *bs,
     }
 
     status = rt->GetVariable(varName, &gIntelSetupGuid, &attrs, &size, buf);
-    if (status == EFI_SUCCESS && size >= cfgSize && buf[OFF_OC_FEATURE] == 1U) {
+    if (status == EFI_SUCCESS && size == cfgSize && buf[OFF_OC_FEATURE] == 1U) {
         u16 coreMv  = *(u16 *)(buf + OFF_CORE_VOLT_MV);
         u8  coreNeg = buf[OFF_CORE_VOLT_NEG];
         u16 clrMv   = *(u16 *)(buf + OFF_CLR_VOLT_MV);
@@ -513,6 +587,7 @@ static int ReadSetupOffsets(runtime_services_t *rt, boot_services_t *bs,
         u8  saNeg   = buf[OFF_SA_VOLT_NEG];
 
         ocEnabled = 1;
+        *current = SmRequestedCurrent(buf, (u32)size, (u32)OFF_PP0_CUR_EN, (u32)OFF_PP0_CUR_LIM);
         if (coreMv != 0U && coreNeg == 1U) *coreEncOut = EncodeNegativeOffsetMv((u32)coreMv);
         if (clrMv != 0U  && clrNeg == 1U)  *clrEncOut  = EncodeNegativeOffsetMv((u32)clrMv);
         if (saMv != 0U   && saNeg == 1U)   *saEncOut   = EncodeNegativeOffsetMv((u32)saMv);
@@ -649,67 +724,90 @@ static int RunSync(system_table_t *st, u8 phase)
 
     if (!ReadSetupOffsets(st->RuntimeServices, bs,
                           &gPayload.CoreOffsetEncoded, &gPayload.ClrOffsetEncoded,
-                          &gPayload.SaOffsetEncoded)) {
+                          &gPayload.SaOffsetEncoded, &gPayload.Msr601)) {
+        gMpSnap.reason=MP_CONFIG;
+        PublishMp(st->RuntimeServices);
         gDiagLog.Diag = 0x04;
         WriteDiag(st->RuntimeServices, 0x04);
         WriteDiagLog(st->RuntimeServices, &gDiagLog);
         return 1;
     }
 
-    SnapshotPackageMsrsFromBsp(&gPayload);
-    gDiagLog.CoreEnc = gPayload.CoreOffsetEncoded;
-    gDiagLog.ClrEnc  = gPayload.ClrOffsetEncoded;
-    gDiagLog.SaEnc   = gPayload.SaOffsetEncoded;
-    gDiagLog.Bsp1Ad  = gPayload.Msr1AD;
-    gDiagLog.Bsp610  = gPayload.Msr610;
-    gDiagLog.Bsp194  = gPayload.Msr194;
+    {
+        u32 bspReason = SnapshotPackageMsrsFromBsp(&gPayload,st->RuntimeServices);
+        int hasAuxSync = (gPayload.CoreOffsetEncoded != 0U || gPayload.ClrOffsetEncoded != 0U ||
+                          gPayload.SaOffsetEncoded != 0U || gPayload.Msr601 != 0ULL);
+        gMpSnap.reason = bspReason;
+        gDiagLog.CoreEnc = gPayload.CoreOffsetEncoded;
+        gDiagLog.ClrEnc  = gPayload.ClrOffsetEncoded;
+        gDiagLog.SaEnc   = gPayload.SaOffsetEncoded;
+        gDiagLog.Bsp1Ad  = gPayload.Msr1AD;
+        gDiagLog.Bsp610  = gPayload.Msr610;
+        gDiagLog.Bsp194  = gPayload.Msr194;
 
-    if (!gPayload.ApplyTurboAndLimits &&
-        gPayload.CoreOffsetEncoded == 0U &&
-        gPayload.ClrOffsetEncoded == 0U &&
-        gPayload.SaOffsetEncoded == 0U) {
-        gDiagLog.Diag = 0x05;
-        WriteDiag(st->RuntimeServices, 0x05);
-        WriteDiagLog(st->RuntimeServices, &gDiagLog);
-        return 1;
-    }
-
-#if MP_ENABLE_SA_CSR
-#ifdef SNOWMOD_DYNAMIC_CFG
-    if (gPayload.ApplyTurboAndLimits && (gSnowCfg.flags & 1U) != 0U) {
-#else
-    if (gPayload.ApplyTurboAndLimits) {
-#endif
-        u32 pl1Raw = (u32)(gPayload.Msr610 & 0x7FFFU);
-        u32 pl2Raw = (u32)((gPayload.Msr610 >> 32) & 0x7FFFU);
-        u32 tauRaw = (u32)((gPayload.Msr610 >> 17) & 0x7FU);
-        gDiagLog.CsrEcSocket1 = 0U;
-        gDiagLog.CsrE8Socket1 = 0U;
-        gDiagLog.CsrAppliedS1 = (u32)ApplyCsrRaplOnSocket(
-            bs, 1U, pl1Raw, pl2Raw, tauRaw, &gDiagLog.CsrEcSocket1, &gDiagLog.CsrE8Socket1);
-    }
-#endif
-
-    for (i = 0; i < total; i++) {
-        u32 pIdx;
-        int alreadyDone = 0;
-
-        if (i == bsp) continue;
-        info.ProcessorId = 0ULL; info.StatusFlag = 0U;
-        info.Location.Package = 0U; info.Location.Core = 0U; info.Location.Thread = 0U;
-        if (mp->GetProcessorInfo(mp, i, &info) != EFI_SUCCESS) continue;
-        if (info.Location.Package == bspInfo.Location.Package) continue;
-        if ((info.StatusFlag & PROCESSOR_ENABLED_BIT) == 0U) continue;
-
-        for (pIdx = 0; pIdx < doneCount; pIdx++) {
-            if (donePkgs[pIdx] == info.Location.Package) { alreadyDone = 1; break; }
+        if (bspReason != MP_OK) {
+            if (phase != 3 && bspReason == MP_REQUEST) {
+                PublishMp(st->RuntimeServices);
+                /* 若 MP 比主 DXE 先派发，只在 Ready 时再尝试一次。 */
+                gSyncState[1]=0;
+                gDiagLog.Diag = 0x05;
+                WriteDiag(st->RuntimeServices, 0x05);
+                WriteDiagLog(st->RuntimeServices, &gDiagLog);
+                return 1;
+            }
+            if (!hasAuxSync) {
+                PublishMp(st->RuntimeServices);
+                gDiagLog.Diag = 0x05;
+                WriteDiag(st->RuntimeServices, 0x05);
+                WriteDiagLog(st->RuntimeServices, &gDiagLog);
+                return 1;
+            }
         }
-        if (alreadyDone) continue;
 
-        status = mp->StartupThisAP(mp, ApplyMsrOnAp, i, 0, 100000, (void *)&gPayload, 0);
+        gMpSnap.reason = (bspReason == MP_OK) ? MP_DISPATCH : bspReason;
+        for (i = 0; i < total; i++) {
+            u32 pIdx;
+            int alreadyDone = 0;
+
+            if (i == bsp) continue;
+            info.ProcessorId = 0ULL; info.StatusFlag = 0U;
+            info.Location.Package = 0U; info.Location.Core = 0U; info.Location.Thread = 0U;
+            if (mp->GetProcessorInfo(mp, i, &info) != EFI_SUCCESS) continue;
+            if (info.Location.Package == bspInfo.Location.Package) continue;
+            if ((info.StatusFlag & PROCESSOR_ENABLED_BIT) == 0U) continue;
+
+            for (pIdx = 0; pIdx < doneCount; pIdx++) {
+                if (donePkgs[pIdx] == info.Location.Package) { alreadyDone = 1; break; }
+            }
+            if (alreadyDone) continue;
+
+            gPayload.Reason = bspReason;
+            status = mp->StartupThisAP(mp, ApplyMsrOnAp, i, 0, 100000, (void *)&gPayload, 0);
         if (status == EFI_SUCCESS && doneCount < 16U) {
             donePkgs[doneCount++] = info.Location.Package;
             if (doneCount == 1U) {
+                gMpSnap.package=info.Location.Package;
+                gMpSnap.reason=gPayload.Reason;
+                gMpSnap.current=gPayload.CurrentState;
+                gMpSnap.valid=(gPayload.ApCpuid==0x306F2U && !(gPayload.Ap8B>>32));
+                gMpSnap.ae=gPayload.Ap1AeAfter;
+                gMpSnap.af=gPayload.Ap1AfAfter;
+                if (gPayload.Reason==MP_OK && info.Location.Package <= 255U) {
+#if MP_ENABLE_SA_CSR
+#ifdef SNOWMOD_DYNAMIC_CFG
+                    if ((gSnowCfg.flags & 1U) != 0U)
+#endif
+                    {
+                        u32 pl1Raw = (u32)(gPayload.Msr610 & 0x7FFFU);
+                        u32 pl2Raw = (u32)((gPayload.Msr610 >> 32) & 0x7FFFU);
+                        u32 tauRaw = (u32)((gPayload.Msr610 >> 17) & 0x7FU);
+                        gDiagLog.CsrEcSocket1 = 0U;
+                        gDiagLog.CsrE8Socket1 = 0U;
+                        gDiagLog.CsrAppliedS1 = (u32)ApplyCsrRaplOnSocket(
+                            bs, (u8)info.Location.Package, pl1Raw, pl2Raw, tauRaw, &gDiagLog.CsrEcSocket1, &gDiagLog.CsrE8Socket1);
+                    }
+#endif
+                }
                 gDiagLog.Ap194Before = gPayload.Ap194Before;
                 gDiagLog.Ap194After  = gPayload.Ap194After;
                 gDiagLog.Ap1AdBefore = gPayload.Ap1AdBefore;
@@ -723,10 +821,12 @@ static int RunSync(system_table_t *st, u8 phase)
         }
     }
 
+    PublishMp(st->RuntimeServices);
     diag = (u8)(0x10U + (doneCount > 0x0FU ? 0x0FU : doneCount));
     gDiagLog.Diag = diag;
     WriteDiag(st->RuntimeServices, diag);
     WriteDiagLog(st->RuntimeServices, &gDiagLog);
+    }
     return 1;
 }
 
@@ -772,8 +872,14 @@ static void EFIAPI OnReadyToBoot(void *Event, void *Context)
         if (info.Location.Package == bspInfo.Location.Package) continue;
         if ((info.StatusFlag & PROCESSOR_ENABLED_BIT) == 0U) continue;
 
+        if (!(gMpSnap.valid & 1U) || info.Location.Package != gMpSnap.package) continue;
+        probe.valid=0;
         probe.Msr1AD = 0ULL; probe.Msr610 = 0ULL; probe.Msr194 = 0ULL;
-        if (mp->StartupThisAP(mp, ProbeMsrOnAp, i, 0, 100000, &probe, 0) == EFI_SUCCESS) {
+        if (mp->StartupThisAP(mp, ProbeMsrOnAp, i, 0, 100000, &probe, 0) == EFI_SUCCESS && probe.valid) {
+            gMpSnap.readyAe=probe.Msr1AE;
+            gMpSnap.readyAf=probe.Msr1AF;
+            gMpSnap.valid |= 2;
+            PublishMp(st->RuntimeServices);
             gDiagLog.Rtb1AdSocket1 = probe.Msr1AD;
             gDiagLog.Rtb610Socket1 = probe.Msr610;
             gDiagLog.Rtb194Socket1 = probe.Msr194;

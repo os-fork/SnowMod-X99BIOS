@@ -8,7 +8,18 @@ function Get-ScriptPart($name) {
 }
 $modeScript=Get-ScriptPart '性能模式切换.bat'
 $oc=Get-ScriptPart '鸡血超频检测.bat'
-$null=Get-ScriptPart '运行态诊断.bat'
+$diag=Get-ScriptPart '运行态诊断.bat'
+function Get-Decoder($text) {
+    return (($text -split '# SnowMod 快照解码开始[^\n]*',2)[1] -split '# SnowMod 快照解码结束',2)[0]
+}
+foreach ($scriptText in $oc,$diag) {
+    foreach ($tag in 'SmX10A134Dig','Qd3A134Dig','V9sMvA134Dig','D4m411A134D','PasnI9tA134Dig','I9tA134Dig','HnT8v70A134Dig','SmX10','SmPwrSnap','SmMpSnap') {
+        if (!$scriptText.Contains("'$tag'")) {throw "missing tag $tag"}
+    }
+}
+$decoder=Get-Decoder $oc
+if (!$decoder -or $decoder -cne (Get-Decoder $diag)) {throw 'decoder drift'}
+. ([scriptblock]::Create($decoder))
 $functions=($modeScript -split '# MAIN',2)[0]
 . ([scriptblock]::Create($functions)) 'mock'
 Add-Type -TypeDefinition $CSharp
@@ -70,9 +81,30 @@ if ($Issues.Count -ne 4) {throw 'mismatch reporting'}
 $Issues.Clear()
 $perf[24]=19; $perf[25]=26; $perf[103]=128
 & ([scriptblock]::Create($section))
-if ($Issues.Count -ne 1 -or !($Issues[0] -match '仅 1AF') -or !($reportLines -match 'EndOfDxe.*=1 倍率')) {throw 'RC4 bit-only mismatch'}
+if ($Issues.Count -or !($reportLines -match 'ReadyToBoot 1AF\[63\] 1 -> 0') -or !($reportLines -match 'EndOfDxe.*=1 倍率')) {throw 'RC4 bit-only mismatch'}
 $perf[176]=38
 $Issues.Clear()
 & ([scriptblock]::Create($section))
 if ($Issues.Count -ne 1 -or $Issues[0] -match '仅 1AF') {throw 'RC4 ratio mismatch'}
-Write-Output 'PASS: modes, restore, reuse, rollback, report, parser'
+$reportLines.Clear()
+$perf[176]=0; $perf[24]=3; $perf[25]=0; $perf[26]=1; $perf[194]=1
+$Issues.Clear()
+& ([scriptblock]::Create($section))
+if ($Issues.Count -or !($reportLines -match '保留位变化') -or !($reportLines -match '写后 1AF')) {throw 'new flags'}
+Show-PowerSnap $null
+Show-MpSnap $null
+$pwr=New-Object byte[] 88
+[BitConverter]::GetBytes(0x31575053).CopyTo($pwr,0)
+$pwr[4]=1; $pwr[8]=2; $pwr[16]=3; $pwr[48]=3; $pwr[50]=10; $pwr[80]=1
+$pwr[43]=128; $pwr[79]=128
+[BitConverter]::GetBytes(1160).CopyTo($pwr,56)
+Show-PowerSnap $pwr
+if (!($reportLines -match 'PU=3 TU=10.*1160') -or !($reportLines -match 'ReadyToBoot 601=.*Lock=1') -or
+    !($reportLines -match 'PP0 601 未请求') -or !($reportLines -match 'CSR 已写但读回不符') -or
+    !($reportLines -match 'EC=80000000 Lock=1')) {throw 'power snapshot'}
+$mp=New-Object byte[] 56
+[BitConverter]::GetBytes(0x31504D53).CopyTo($mp,0)
+$mp[4]=1; $mp[8]=6; $mp[16]=3; $mp[20]=1; $mp[55]=128
+Show-MpSnap $mp
+if (!($reportLines -match 'AP 已锁') -or !($reportLines -match 'ReadyToBoot 1AE=.*1AF=8000')) {throw 'mp snapshot'}
+Write-Output 'PASS: modes, restore, reuse, rollback, report, parser, AF, power, MP'

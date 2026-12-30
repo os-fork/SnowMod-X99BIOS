@@ -24,7 +24,7 @@ def sha(data):
     return hashlib.sha256(data).hexdigest()
 
 
-def package(folder, out, tmp):
+def package(folder, out, tmp, label="RC4"):
     """仅打包已登记的本地候选。临时目录沿用公共 Windows 脚本及工具白名单。"""
     board = folder.name
     entry = v.load_board_meta(board)
@@ -55,7 +55,7 @@ def package(folder, out, tmp):
     for name in (kit.COMPAT_BAT,"性能模式切换.bat","分线程测试.bat","运行态诊断.bat","鸡血超频检测.bat"):
         shutil.copyfile(v.ROOT/"tools"/name,stage/name)
     shutil.copyfile(v.ROOT/"docs"/"v5.6.md",stage/"v5.6.md")
-    archive = out.parent/f"{board}-v5.6-RC4.zip"
+    archive = out.parent/f"{board}-v5.6-{label}.zip"
     with zipfile.ZipFile(archive,"x",zipfile.ZIP_DEFLATED) as z:
         for p in sorted(stage.rglob("*")):
             # 配置保留完整备份能力，Windows 包里不提供整片目标。
@@ -68,7 +68,7 @@ def package(folder, out, tmp):
                 require(sha(z.read(board+"/"+variant["name"]))==variant["sha256"],"zip hash")
 
 
-def build(folder, out, tmp, caches):
+def build(folder, out, tmp, caches, label="RC4"):
     meta = json.loads((folder / "board.json").read_text(encoding="utf-8"))
     require(folder.name == meta["id"], "board ID mismatch")
     stock = cr.get_bak8(folder)
@@ -154,7 +154,7 @@ def build(folder, out, tmp, caches):
         print("PASS",folder.name,src.name,tag,msg,flush=True)
     require(results, "no images")
     (out/"candidate.json").write_text(json.dumps(dict(board=folder.name,version="v5.6",
-        candidate="RC4",hardware_tested=False,images=results),indent=2),encoding="utf-8")
+        candidate=label,hardware_tested=False,images=results),indent=2),encoding="utf-8")
 
 
 if __name__=="__main__":
@@ -162,7 +162,9 @@ if __name__=="__main__":
     parser.add_argument("boards",nargs="+")
     parser.add_argument("--out",type=pathlib.Path,required=True)
     parser.add_argument("--kit",action="store_true",help="另生成本地 Windows 候选包")
+    parser.add_argument("--label",default="RC4",help="候选包标签，例如 RC5")
     args = parser.parse_args()
+    require(re.fullmatch(r"[A-Za-z0-9._-]{1,24}", args.label), f"invalid label {args.label}")
     dest = args.out.resolve()
     require(not dest.is_relative_to(v.ROOT.resolve()),"choose a new directory outside repo")
     caches = [{},{},{},{}]
@@ -172,6 +174,6 @@ if __name__=="__main__":
             require(folder.parent==v.ROOT and folder.name==name, "invalid board")
             target = dest/name
             target.mkdir(parents=True,exist_ok=False)
-            build(folder,target,pathlib.Path(tmp),caches)
+            build(folder,target,pathlib.Path(tmp),caches,label=args.label)
             if args.kit:
-                package(folder,target,pathlib.Path(tmp))
+                package(folder,target,pathlib.Path(tmp),label=args.label)

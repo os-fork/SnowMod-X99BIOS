@@ -1008,7 +1008,7 @@ def compile_from_common(board_entry: dict, out_dir: pathlib.Path) -> list[pathli
     mp_cfg = board_entry["mp_all"]
     if mp_cfg.get("enabled"):
         mdefs = [f"/D{k}={v}U" for k, v in offsets.items() if k in (
-            "INTEL_SETUP_SIZE", "OFF_OC_FEATURE", "OFF_CORE_VOLT_MV", "OFF_CORE_VOLT_NEG",
+            "INTEL_SETUP_SIZE", "OFF_OC_FEATURE", "OFF_PL1_VAL", "OFF_CORE_VOLT_MV", "OFF_CORE_VOLT_NEG",
             "OFF_CLR_VOLT_MV", "OFF_CLR_VOLT_NEG", "OFF_SA_VOLT_MV", "OFF_SA_VOLT_NEG",
         )]
         mdefs.append(f'/DMP_VAR_PREFIX="{mp_cfg["var_prefix"]}"')

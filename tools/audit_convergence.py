@@ -382,6 +382,8 @@ def analyze_a134(pe: bytes) -> dict:
         gen = f"v5.5({sz}B)" if b"SmOcSnap" in pe else f"v5-C({sz}B)"
     return {
         "gen": f"v5.6({sz}B)" if b"SmPerfSnap" in pe else gen,
+        # 静态能力标识，不能据此推断事件已触发。
+        "end_of_dxe": b"SmPerfSnap" in pe and uuid.UUID("02ce967a-dd7e-4ffc-9ee7-810cf0470880").bytes_le in pe,
         "csr": has_csr,
         "sa": has_sa,
         "diag": ",".join(diag_tags) if diag_tags else "-",
@@ -781,8 +783,8 @@ def format_markdown(results: list[BoardAudit]) -> str:
         "",
         f"## 二、全 {total} 款标准主板逐项审计矩阵",
         "",
-        "| 主板目录 | 状态 | 主镜像 | `A134C001` | 诊断变量 | `620`缺陷 | `PpmInitialize` | `CheckSum` | 活跃 NVRAM 问题 | `_DEF`一致性 | 可选 `_V5` |",
-        "|---|---|---|---|---|---|---|---|---|---|---|",
+        "| 主板目录 | 状态 | 主镜像 | `A134C001` | EndOfDxe | 诊断变量 | `620`缺陷 | `PpmInitialize` | `CheckSum` | 活跃 NVRAM 问题 | `_DEF`一致性 | 可选 `_V5` |",
+        "|---|---|---|---|---|---|---|---|---|---|---|---|",
     ])
 
     for r in results:
@@ -791,7 +793,7 @@ def format_markdown(results: list[BoardAudit]) -> str:
         nv_lbl = "; ".join(r.nvram["issues"]) if r.nvram["issues"] else "正常"
         m620_lbl = "有" if r.a134["msr620_swap"] else "无"
         lines.append(
-            f"| `{r.board}` | {r.status} | `{r.primary_8m}` | `{r.a134['gen']}` | `{r.a134['diag']}` | {m620_lbl} | {ppm_lbl} | {csum_lbl} | {nv_lbl} | {r.def_parity} | {r.opt_v5} |"
+            f"| `{r.board}` | {r.status} | `{r.primary_8m}` | `{r.a134['gen']}` | {'有' if r.a134['end_of_dxe'] else '无'} | `{r.a134['diag']}` | {m620_lbl} | {ppm_lbl} | {csum_lbl} | {nv_lbl} | {r.def_parity} | {r.opt_v5} |"
         )
 
     lines.extend([
@@ -823,7 +825,7 @@ def main() -> int:
     results = [audit_board(b) for b in boards]
 
     print(
-        f"{'Board':34} {'St':4} {'A134':14} {'620':3} {'Diag':12} "
+        f"{'Board':34} {'St':4} {'A134':14} {'EndOfDxe':8} {'620':3} {'Diag':12} "
         f"{'PpmInit':14} {'CS':4} {'DEF':4} {'NVRAM Issues'}"
     )
     for r in results:
@@ -832,7 +834,7 @@ def main() -> int:
         m620 = "BUG" if r.a134["msr620_swap"] else "ok"
         nv = "; ".join(r.nvram["issues"]) if r.nvram["issues"] else "ok"
         print(
-            f"{r.board:34} {r.status:4} {r.a134['gen']:14} {m620:3} "
+            f"{r.board:34} {r.status:4} {r.a134['gen']:14} {str(r.a134['end_of_dxe']):8} {m620:3} "
             f"{r.a134['diag']:12} {ppm_lbl:14} {cs_lbl:4} {r.def_parity:4} {nv}"
         )
         if r.container_errs:

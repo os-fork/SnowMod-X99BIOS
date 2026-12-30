@@ -15,7 +15,16 @@ static u64 bank[0x800];
 static u32 mockMin=12, mockMax;
 static u32 revision, skipRing, locked, off, mode, fakeCpu=0x306F2;
 static u32 ocDom[4], ocWrote[4], mockCoreMax, mockXeSup, mockXe[8];
-static int callbacks, publications, bad, failEnd;
+static u32 writes[0x800], dropAf, drop601, pwrCount, ocCount, ppEn, ppRaw, csrReg[2], csrDrop, csrWrites;
+static u32 csrRead(u8 soc,u8 box,u32 off) { return csrReg[(off>>2)&1]; }
+static void csrWrite(u8 soc,u8 box,u32 off,u32 data) {
+    csrWrites++; if (!csrDrop) csrReg[(off>>2)&1]=data;
+}
+static EFI_CPU_CSR_ACCESS_PROTOCOL csr={0,csrRead,csrWrite};
+static u64 locate(const efi_guid_t *id,void *reg,void **out) {
+    *out=&csr; return 0;
+}
+static int callbacks, publications, bad, failEnd, failReady;
 static void (*endCb)(void*,void*);
 static runtime_services_t rt;
 static boot_services_t bs;
@@ -24,6 +33,9 @@ static void (*cb)(void*,void*);
 static void *ctx;
 u64 mockRead(unsigned long i) { return i==0x8B ? ((u64)revision<<32) : bank[i]; }
 void mockWrite(unsigned long i,u64 v) {
+    writes[i]++;
+    if (i==0x1AF) v^=dropAf==1?SM_AF_CTRL:dropAf==2?1ULL:dropAf==3?0x10000ULL:0ULL;
+    if (i==0x601 && drop601) return;
     if(i!=0x8B && (locked || off)) bad=1;
     if(i==0x620 && skipRing) return;
     if(i==0x150) {
@@ -45,6 +57,9 @@ static u64 get(u16 *name,const efi_guid_t *guid,u32 *attrs,uptr *n,void *dst) {
     for(j=0;j<*n;j++) s[j]=0;
     s[OFF_OC_FEATURE]=(u8)!off; s[OFF_CLR_MIN_RATIO]=(u8)mockMin; s[OFF_CLR_MAX_RATIO]=(u8)mockMax;
     if(mockMin==11){s[OFF_PP0_CUR_EN]=1; s[OFF_PP0_CUR_LIM]=123;}
+    if(ppEn) {
+        s[OFF_PP0_CUR_EN]=(u8)ppEn; s[OFF_PP0_CUR_LIM]=(u8)ppRaw; s[OFF_PP0_CUR_LIM+1]=(u8)(ppRaw>>8);
+    }
     s[OFF_SVID_SUPPORT]=1;
     s[OFF_CORE_MAX_RATIO]=(u8)mockCoreMax;
     s[OFF_PL2_VAL + 0x1FU]=(u8)mockXeSup;
@@ -57,6 +72,8 @@ static u64 get(u16 *name,const efi_guid_t *guid,u32 *attrs,uptr *n,void *dst) {
 }
 static u64 set(u16 *name,const efi_guid_t *guid,u32 attr,uptr n,const void *src) {
     if(n==224 && attr==6) publications++;
+    if(n==56 && attr==6) ocCount++;
+    if(n==88 && attr==6 && name[2]=='P' && name[3]=='w' && ((sm_power_t*)src)->magic==0x31575053U) pwrCount++;
     return 0;
 }
 static u64 event(u32 t,uptr tpl,void (*fn)(void*,void*),void *c,const efi_guid_t *g,void **e) {
@@ -66,6 +83,7 @@ static u64 event(u32 t,uptr tpl,void (*fn)(void*,void*),void *c,const efi_guid_t
         endCb=fn; *e=c; return 0;
     }
     if(g->a!=0x7CE88FB3U) bad=1;
+    if(failReady) return 1;
     callbacks++; cb=fn; ctx=c; *e=c; return 0;
 }
 #define CHECK(x) do { if(!(x)) return __LINE__; } while(0)
@@ -134,14 +152,14 @@ int mainCRTStartup(void) {
         if(i==1){bank[0x620]=0x0C1E; bank[0x1AD]=0;}
         cb(0,ctx);
         CHECK(publications==2 && gPerf.stage==2);
-        if(i==0 || i==2) CHECK((gPerf.flags&16U) && !(bank[0x1AF]>>63));
+        if(i==0 || i==2) CHECK(!(gPerf.flags&16U) && (gPerf.flags&(SM_AF_CHANGED<<2)) && !(bank[0x1AF]>>63));
         if(i==10) CHECK(gPerf.target.power==(123ULL<<32) && gPerf.target.lock==0x7B0000007BULL);
         if(i==1) { CHECK((gPerf.flags&48)==48); }
     }
     mockMin=12; mockMax=0;
     /* ocBins == 7 per-core XE Ratio Limit tests */
     fakeCpu=0x306F2; revision=0; skipRing=0; locked=0; off=0; mode=0; bs.CreateEventEx=event;
-    for(i=0;i<4;i++){
+    for(i=0;i<5;i++){
         u32 j;
         volatile u8 *mem=(volatile u8*)&gPerf;
         for(j=0;j<sizeof(gPerf);j++) mem[j]=0;
@@ -164,6 +182,10 @@ int mainCRTStartup(void) {
         } else if(i==2){
             mockCoreMax=46; mockXeSup=1;
             mockXe[0]=47; mockXe[1]=46; mockXe[2]=45; mockXe[3]=45; mockXe[4]=44; mockXe[5]=44;
+        } else if(i==4){
+            mockCoreMax=0; mockXeSup=1;
+            mockXe[1]=36; mockXe[2]=34;
+            ocDom[0]=40;
         } else {
             mockCoreMax=0; mockXeSup=0;
             mockXe[0]=47; mockXe[1]=46;
@@ -184,12 +206,57 @@ int mainCRTStartup(void) {
         } else if(i==2){
             CHECK((ocDom[0]&0xFFU)==46U);
             CHECK(bank[0x1AD]==0x2E2E2E2E2E2E2E2EULL);
+        } else if(i==4){
+            CHECK(!ocWrote[0] && ocDom[0]==40 && (gDiag & DIAG_TURBO));
+            CHECK(bank[0x1AD]==0x0000222222222426ULL);
         } else {
             CHECK(ocWrote[0]==0U);
             CHECK(bank[0x1AD]==0x0000242424252626ULL);
             CHECK((gDiag & DIAG_XE_BYPASS) != 0U && (gDiag & DIAG_TURBO) == 0U);
         }
     }
+    CHECK(sizeof(sm_perf_t)==224 && sizeof(snowmod_oc_snap_t)==56 && ocCount && pwrCount);
+    mockXeSup=mockCoreMax=0;
+    bs.LocateProtocol=locate;
+    for(i=0;i<10;i++) {
+        u32 j;
+        for(j=0;j<sizeof(gPerf);j++) ((volatile u8*)&gPerf)[j]=0;
+        bank[0x194]=0; bank[0x1AD]=0x2626; bank[0x1AF]=0;
+        bank[0x610]=i==5||i==6?1ULL<<63:0;
+        writes[0x610]=0;
+        bank[0x606]=0xA0003; bank[0x614]=1160;
+        bank[0x601]=i==6 ? 0x80000438U : 1080;
+        writes[0x601]=writes[0x1AF]=csrWrites=pwrCount=0;
+        ppEn=i==0?0:i==9?2:1;
+        ppRaw=i==1?0:i==2?1080:i==3?2040:2048;
+        dropAf=i<4?i:0; drop601=i==7;
+        csrReg[0]=0; csrReg[1]=i==5?0x80000000U:0; csrDrop=i==4;
+        EfiDriverEntry(0,&st);
+        CHECK(writes[0x610]==(i!=5 && i!=6));
+        CHECK(gPower.units606==0xA0003 && gPower.info614==1160 && gPower.before601==(i==6?0x80000438U:1080));
+        CHECK(gPower.after601==bank[0x601] && pwrCount==1);
+        CHECK(writes[0x601]==(i>=2 && i!=6 && i!=9));
+        CHECK(gPower.requested==(i<2||i==9?0:i==2?1080:2040));
+        CHECK(gPower.pp0==(i<2||i==9?PWR_NONE:i==6?PWR_LOCK:i==7?PWR_DIFF:PWR_WRITTEN));
+        CHECK(gPower.csr==(i==4?PWR_DIFF:i==5?PWR_LOCK:PWR_WRITTEN));
+        CHECK(csrWrites==(i==5?0:2) && gPower.csrValid);
+        CHECK(!!(gDiag & DIAG_TURBO)==(i!=2) && !!(gDiag & DIAG_VERIFY_FAIL)==(i==2));
+        CHECK(!!(gPerf.flags & SM_AF_CHANGED)==(i==1));
+        CHECK(!!(gPerf.flags & SM_AF_RESERVED)==(i==3));
+        if (i==8) bank[0x1AE]^=1;
+        bank[0x601]|=0x80000000U;
+        cb(0,ctx);
+        CHECK(gPower.ready601==bank[0x601] && pwrCount==2 && writes[0x1AF]==1);
+        CHECK(!!(gPerf.flags&16)==(i==2 || i==8));
+        CHECK(!!(gPerf.flags&(SM_AF_RESERVED<<2))==(i==3));
+    }
+    failReady=1; gPerf.flags=1; callbacks=0;
+    FinishPerf(&st,0);
+    CHECK(gPerf.flags==65 && gPerf.stage==1 && !callbacks);
+    csrWrites=0;
+    CHECK(!ApplyCsrRapl(&bs,0,0,0,&gDiag) && !csrWrites && gPower.csr==PWR_NONE && gPower.csrValid);
+    bs.LocateProtocol=0;
+    CHECK(!ApplyCsrRapl(&bs,1,2,0,&gDiag) && !csrWrites && gPower.csr==PWR_UNAVAILABLE && !gPower.csrValid);
     /* Adaptive Extra Turbo Voltage (<500 mV) regression check */
     ocDom[0] = (1U << 20) | (0x555U << 8) | 0x2DU;
     ocWrote[0] = 0U;
@@ -203,22 +270,289 @@ int mainCRTStartup(void) {
 """
 
 
+MOCK = r"""
+#define __readmsr mockRead
+#define __writemsr mockWrite
+#define __cpuid mockCpu
+#define __indword mockIn
+#define __outdword mockOut
+#ifdef S3_TEST
+#include "A134S3Pei.c"
+#elif defined(MP_TEST)
+#include "X99MpAll.c"
+#else
+#include "A134C001.c"
+#endif
+#define CHECK(x) do { if(!(x)) return __LINE__; } while(0)
+static u64 bank[0x800];
+static u32 cpu=0x306F2, rev, writes, curWrites, domainValue, domainWrites;
+static u8 setup[0x2000];
+void mockCpu(int r[4],int leaf) { r[0]=cpu; }
+unsigned long mockIn(unsigned short p) { return 0; }
+void mockOut(unsigned short p,unsigned long v) { }
+u64 mockRead(unsigned long i) { return i==0x8B ? ((u64)rev<<32) : bank[i]; }
+void mockWrite(unsigned long i,u64 v) {
+    if(i==0x8B) return;
+    ++writes;
+    if (i==0x601) curWrites++;
+    if (i==0x150) {
+        if (((v>>32)&255)==0x11) {domainValue=(u32)v; domainWrites++;}
+        bank[i]=domainValue;
+    } else bank[i]=v;
+}
+"""
+
+XE = r"""
+int mainCRTStartup(void) {
+    u32 base=OFF_SVID_SUPPORT+57, sup=OFF_PL2_VAL+31, i, j;
+    u32 w[6]={0}, max, at;
+    u32 requests[]={0,1080,2040,2048,2048,2048,2048};
+    u32 vals[]={7,8,80,81};
+    u32 counts[]={0,1,8,9,16,17,18,19};
+    setup[sup]=1;
+    bank[0x1AD]=0x242526;
+    bank[0x1AF]=0xABCDEF1234562626ULL;
+    CHECK(!ApplyXeTurbo(setup,INTEL_SETUP_SIZE,3) && !writes);
+    setup[base+2]=36; setup[base+4]=34;
+    CHECK(!ReadXeMaxRatio(setup,INTEL_SETUP_SIZE,3));
+    CHECK(!ApplyXeTurbo(setup,INTEL_SETUP_SIZE,1));
+    CHECK(!ApplyXeTurbo(setup,base+35,3));
+    CHECK(!SmXeFields(setup,INTEL_SETUP_SIZE,0xFFFF,OFF_SVID_SUPPORT,3,&at,&max));
+    CHECK(!SmXePack(setup,INTEL_SETUP_SIZE,OFF_PL2_VAL,0xFFFF,3,w));
+    setup[sup]=0;
+    CHECK(!ApplyXeTurbo(setup,INTEL_SETUP_SIZE,3));
+    setup[sup]=1; bank[0x1AD]=0;
+    CHECK(!ApplyXeTurbo(setup,INTEL_SETUP_SIZE,3) && !writes);
+    bank[0x1AD]=0x242526;
+    CHECK(ApplyXeTurbo(setup,INTEL_SETUP_SIZE,3));
+    CHECK(bank[0x1AD]==0x222426 && bank[0x1AF]==0x2BCDEF1234562626ULL);
+    setup[base]=38; setup[base+2]=0; setup[base+4]=35;
+    bank[0x1AD]=0x242526;
+    CHECK(ApplyXeTurbo(setup,INTEL_SETUP_SIZE,3) && bank[0x1AD]==0x232526);
+    for(i=0;i<4;i++){
+        setup[base]=(u8)vals[i]; setup[base+2]=0;
+        CHECK(ApplyXeTurbo(setup,INTEL_SETUP_SIZE,3)==(i==1||i==2));
+        setup[base]=38; setup[base+2]=(u8)vals[i];
+        CHECK(ApplyXeTurbo(setup,INTEL_SETUP_SIZE,3)==(i==1||i==2));
+    }
+    for(i=0;i<8;i++){
+        u32 n=counts[i];
+        for(j=0;j<18;j++) setup[base+2*j]=(u8)(50-j);
+        bank[0x1AD]=bank[0x1AE]=0; bank[0x1AF]=0xABCDEF1234560000ULL;
+        CHECK(ApplyXeTurbo(setup,INTEL_SETUP_SIZE,n)==(n>0 && n<=18));
+        if(n>0 && n<=18) {
+            for(j=0;j<18;j++)
+                CHECK(((u8*)&bank[0x1AD])[j]==(j<n?50-j:0));
+            CHECK((bank[0x1AF]&~SM_AF_RATIOS)==0x2BCDEF1234560000ULL);
+        }
+    }
+    domainValue=0xA5A00026U;
+    ApplyXeDomain(0,46,2,900,50,1);
+    CHECK(!domainWrites && domainValue==0xA5A00026U);
+    ApplyXeDomain(0,46,0,0,1001,1);
+    CHECK(domainValue==0xA5A0002EU);
+    ApplyXeDomain(0,38,0,0,0,0);
+    CHECK(domainValue==0xA5A00026U);
+    ApplyXeDomain(0,0,1,1000,1000,1);
+    CHECK((domainValue & 0x1FFFFFU)==0x140026U && (domainValue>>21)==1025);
+    for(i=0;i<7;i++) {
+        u32 raw=requests[i];
+        setup[OFF_PP0_CUR_LIM]=(u8)raw;
+        setup[OFF_PP0_CUR_LIM+1]=(u8)(raw>>8);
+        setup[OFF_PP0_CUR_EN]=i==4?0:i==5?2:1;
+        curWrites=0; bank[0x601]=i==6?0x80000005U:5;
+        CHECK(!SmRequestedCurrent(setup,INTEL_SETUP_SIZE,0xFFFF,OFF_PP0_CUR_LIM));
+        CHECK(!SmRequestedCurrent(setup,INTEL_SETUP_SIZE,OFF_PP0_CUR_EN,0xFFFF));
+#ifdef S3_TEST
+        ApplyCurrentLimit(setup);
+#else
+        ApplyCurrentLimit(setup,&j);
+#endif
+        CHECK(curWrites==(i>=1 && i<=3));
+        CHECK(bank[0x601]==(i==6?0x80000005U:!curWrites?5:i==1?1080:2040));
+    }
+    return 0;
+}
+"""
+
+MP = r"""
+static sm_perf_t snap;
+static runtime_services_t rt;
+static boot_services_t bs;
+static u32 enabled=1,pp,attr=6;
+static mp_services_t mp;
+static system_table_t sys;
+static u32 syncCalls, probes, published, oldLogs, csrCount, apLocked, uvMv;
+static u32 csrRead(u8 socket,u8 box,u32 off) { return 0; }
+static void csrWrite(u8 socket,u8 box,u32 off,u32 value) { csrCount+=socket==1?1:100; }
+static EFI_CPU_CSR_ACCESS_PROTOCOL csr={0,csrRead,csrWrite};
+static u64 locate(const efi_guid_t *guid,void *reg,void **v) {
+    *v=guid==&gCpuCsrGuid?(void*)&csr:(void*)&mp; return 0;
+}
+static u64 count(void *obj,uptr *n,uptr *en) { *n=*en=3; return 0; }
+static u64 who(void *obj,uptr *id) { *id=0; return 0; }
+static u64 info(void *obj,uptr i,efi_processor_info_t *data) {
+    data->Location.Package=i!=0; data->StatusFlag=PROCESSOR_ENABLED_BIT; return 0;
+}
+static u64 start(void *obj,void *fn,uptr i,void *event,uptr timeout,void *arg,u8 *done) {
+    if(fn==ApplyMsrOnAp) {
+        syncCalls++;
+        bank[0x194]=apLocked?SM_OC_LOCK:0;
+        bank[0x1AF]=0;
+        ApplyMsrOnAp(arg);
+    } else {
+        probes++;
+        bank[0x1AF]&=~SM_AF_CTRL;
+        ProbeMsrOnAp(arg);
+    }
+    return 0;
+}
+static u64 set(u16 *name,const efi_guid_t *id,u32 a,uptr n,const void *data) {
+    if(a==6 && n==56 && name[2]=='M') published++;
+    if(a==7 && n==120) oldLogs++;
+    return 0;
+}
+static u64 get(u16 *name,const efi_guid_t *id,u32 *a,uptr *n,void *dst) {
+    u32 i;
+    if (name[0]=='I') {
+        setup[OFF_OC_FEATURE]=(u8)enabled;
+        setup[OFF_PP0_CUR_EN]=(u8)pp;
+        setup[OFF_PP0_CUR_LIM+1]=8;
+        setup[OFF_CORE_VOLT_MV]=(u8)uvMv;
+        setup[OFF_CORE_VOLT_NEG]=uvMv?1:0;
+        setup[OFF_CLR_VOLT_MV]=(u8)(uvMv?30:0);
+        setup[OFF_CLR_VOLT_NEG]=uvMv?1:0;
+        setup[OFF_SA_VOLT_MV]=(u8)(uvMv?20:0);
+        setup[OFF_SA_VOLT_NEG]=uvMv?1:0;
+        return 0;
+    }
+    *a=attr;
+    for(i=0;i<sizeof(snap);i++) ((volatile u8*)dst)[i]=((volatile u8*)&snap)[i];
+    return 0;
+}
+static u64 alloc(u32 type,uptr size,void **p) { *p=setup; return 0; }
+static u64 release(void *p) { return 0; }
+int mainCRTStartup(void) {
+    u32 i;
+    msr_payload_t *p=&gPayload;
+    rt.GetVariable=get; bs.AllocatePool=alloc; bs.FreePool=release;
+    snap.magic=0x31504653; snap.version=1; snap.cpu=cpu; snap.stage=1; snap.flags=1;
+    snap.target.ad=snap.after.ad=0x2626262626262626ULL;
+    snap.target.ae=snap.after.ae=snap.target.ad;
+    snap.after.af=0x2626;
+    CHECK(sizeof(mp_snap_t)==56);
+    for(i=0;i<13;i++) {
+        enabled=i!=10; pp=i==2||i==3?1:i==9?2:0;
+        CHECK(ReadSetupOffsets(&rt,&bs,&p->CoreOffsetEncoded,&p->ClrOffsetEncoded,&p->SaOffsetEncoded,&p->Msr601)==enabled);
+        if(!enabled) continue;
+        cpu=0x306F2; rev=0; attr=i==11?7:6;
+        snap.flags=i==12?0:1;
+        bank[0x35]=18<<16;
+        bank[0x194]=snap.before.lock=i==1?7<<17:0;
+        bank[0x1AD]=bank[0x1AE]=snap.target.ad;
+        bank[0x1AF]=0x2626; snap.target.af=i==1?0x2626:SM_AF_CTRL|0x2626;
+        CHECK(SnapshotPackageMsrsFromBsp(p,&rt)==(i>=11?MP_REQUEST:MP_OK));
+        if(i>=11) continue;
+        bank[0x1AF]=0xFEDCBA9876540000ULL;
+        bank[0x601]=i==3?0x80000005:5;
+        if(i==4) bank[0x194]=SM_OC_LOCK;
+        if(i==5) cpu=0x406F1;
+        if(i==6) rev=1;
+        if(i==7) bank[0x194]=7<<17;
+        if(i==8) bank[0x35]=16<<16;
+        writes=curWrites=0;
+        ApplyMsrOnAp(p);
+        if(i>=4 && i<=8) {
+            CHECK(!writes && p->Reason==(i==4?MP_LOCKED:i==5?MP_CPU:i==6?MP_UCODE:i==7?MP_BINS:MP_CORES));
+        } else {
+            CHECK(p->Reason==MP_OK && p->Ap1AeAfter==snap.target.ae);
+            CHECK(p->Ap1AfAfter==(i==1?0x7EDCBA9876542626ULL:0xFEDCBA9876542626ULL));
+            CHECK(curWrites==(i==2) && (i!=2 || bank[0x601]==2040));
+            CHECK(p->CurrentState==(i==3?1:i==2?2:0));
+        }
+    }
+    /* 先于 DXE 启动时无有效请求，之后只同步一次，同包第二线程不重复写。 */
+    sys.BootServices=&bs; sys.RuntimeServices=&rt;
+    bs.LocateProtocol=locate; rt.SetVariable=set;
+    mp.WhoAmI=who; mp.GetNumberOfProcessors=count; mp.GetProcessorInfo=info; mp.StartupThisAP=start;
+    bank[0x610]=0x0043865800DE8570ULL;
+    writes=0;
+    CHECK(RunSync(&sys,1) && gMpSnap.reason==MP_REQUEST && !syncCalls && !writes && !csrCount);
+    snap.flags=1;
+    OnReadyToBoot(0,&sys);
+    CHECK(syncCalls==1 && probes==1 && gMpSnap.valid==3 && gMpSnap.reason==MP_OK);
+    CHECK(gMpSnap.af==(SM_AF_CTRL|0x2626) && gMpSnap.readyAf==0x2626 && gMpSnap.readyAe==snap.target.ae);
+    CHECK(csrCount==2 && published==3 && oldLogs==3);
+    i=writes;
+    OnReadyToBoot(0,&sys);
+    CHECK(syncCalls==1 && probes==2 && writes==i && csrCount==2);
+    gSyncState[1]=0; apLocked=1;
+    CHECK(RunSync(&sys,1) && gMpSnap.reason==MP_LOCKED && writes==i && csrCount==2);
+    /* 双路有微码 / Broadwell-EP 仅降压与 PP0 同步回归 */
+    apLocked=0; enabled=1; pp=0; uvMv=50; attr=6; snap.flags=1;
+    bank[0x610]=0x0043865800DE8570ULL; bank[0x620]=0x0C1EULL;
+    bank[0x1AD]=0x1A1B1C1DULL; bank[0x1AE]=0x11121314ULL; bank[0x1AF]=0x1C1CULL;
+    for(i=0;i<3;i++) {
+        cpu=i==1?0x406F1:0x306F2; rev=i==1?0:42;
+        apLocked=i==2; gSyncState[1]=0; csrCount=0; domainWrites=0; writes=0; syncCalls=0;
+        bank[0x194]=apLocked?SM_OC_LOCK:0;
+        CHECK(RunSync(&sys,1) && syncCalls==1 && !csrCount);
+        CHECK(gMpSnap.reason==(apLocked?MP_LOCKED:MP_BSP));
+        CHECK(domainWrites==(apLocked?0:3));
+        CHECK(bank[0x1AD]==0x1A1B1C1DULL && bank[0x1AE]==0x11121314ULL && bank[0x1AF]==0 &&
+              bank[0x610]==0x0043865800DE8570ULL && bank[0x620]==0x0C1EULL);
+        CHECK(writes==(apLocked?0:6));
+    }
+    /* phase != 3 且 MP_REQUEST 即使有降压也延迟到 ReadyToBoot；phase == 3 则降压回退 */
+    cpu=0x306F2; rev=0; apLocked=0; snap.flags=0; gSyncState[1]=0;
+    csrCount=0; domainWrites=0; writes=0; syncCalls=0;
+    bank[0x194]=0;
+    CHECK(RunSync(&sys,1) && gMpSnap.reason==MP_REQUEST && !syncCalls && !domainWrites && !csrCount && !gSyncState[1]);
+    OnReadyToBoot(0,&sys);
+    CHECK(syncCalls==1 && gMpSnap.reason==MP_REQUEST && domainWrites==3 && !csrCount &&
+          bank[0x1AD]==0x1A1B1C1DULL && bank[0x610]==0x0043865800DE8570ULL && bank[0x620]==0x0C1EULL);
+    return 0;
+}
+"""
+
+
+def run_mock(tmp, name, source, ia32=False):
+    tool = u.find_msvc_x86_tool if ia32 else cr.find_msvc_tool
+    (tmp/f"{name}.c").write_text(source,encoding="utf8")
+    subprocess.run([tool("cl.exe"),"/nologo","/TC","/c","/GS-","/Gs999999","/utf-8",
+                    "/Zl","/O1",f"/I{cr.TEMPLATE_C.parent}",f"{name}.c"],cwd=tmp,check=True)
+    subprocess.run([tool("link.exe"),"/nologo","/nodefaultlib","/opt:ref",
+                    "/entry:mainCRTStartup","/subsystem:console",f"{name}.obj"],cwd=tmp,check=True)
+    status=subprocess.run([str(tmp/f"{name}.exe")],cwd=tmp)
+    if status.returncode:
+        raise AssertionError(f"{name}.c:{status.returncode} mock failed")
+
+
 def main():
+    offsets = {0x17EC:(0x13FC,0x16E7), 0x17CB:(0x13DB,0x16C6),
+               0x17CA:(0x13DB,0x16C6), 0x17C5:(0x13D6,0x16C1), 0x17A4:(0x13B5,0x16A0)}
+    assert offsets.keys()==cr.INTEL_SETUP_PROFILES.keys()
     with tempfile.TemporaryDirectory() as work:
         tmp = pathlib.Path(work)
-        for size in cr.INTEL_SETUP_PROFILES:
-            for pe in (cr.compile_a134(size,"AngxuA134Dig",{},tmp),
-                       u.compile_a134s3_base(size,{},tmp),u.compile_mpall(size,"Test",{},tmp)):
+        for size, profile in cr.INTEL_SETUP_PROFILES.items():
+            assert (profile["OFF_PL2_VAL"]+31,profile["OFF_SVID_SUPPORT"]+57)==offsets[size]
+            assert offsets[size][1]+36<=size
+            dxe=cr.compile_a134(size,"AngxuA134Dig",{},tmp)
+            assert cr.ac.analyze_a134(dxe)["end_of_dxe"]
+            assert not cr.ac.analyze_a134(b"SmPerfSnap")["end_of_dxe"]
+            for pe in (dxe,u.compile_a134s3_base(size,{},tmp),
+                       u.compile_mpall(size,"SmX10" if size==0x17CA else "Test",{},tmp)):
                 if not cr.ac.pe_checksum_valid(pe)[0]:
                     raise ValueError("checksum")
-            print(hex(size), "DXE, S3, MpAll PASS")
-        (tmp/"mock.c").write_text(HARNESS,encoding="utf8")
-        subprocess.run([cr.find_msvc_tool("cl.exe"),"/nologo","/TC","/c","/GS-","/utf-8",
-                        "/Zl","/O1",f"/I{cr.TEMPLATE_C.parent}","mock.c"],cwd=work,check=True)
-        subprocess.run([cr.find_msvc_tool("link.exe"),"/nologo","/nodefaultlib",
-                        "/entry:mainCRTStartup","/subsystem:console","mock.obj"],cwd=work,check=True)
-        subprocess.run([str(tmp/"mock.exe")],cwd=work,check=True)
-        print("Mocked DXE and ReadyToBoot PASS")
+            print(hex(size), "DXE, S3, MpAll PE and XE offsets PASS",flush=True)
+        run_mock(tmp,"mock",HARNESS)
+        run_mock(tmp,"xe64",MOCK+XE)
+        run_mock(tmp,"xe32","#define S3_TEST\n"+MOCK+XE,True)
+        run_mock(tmp,"dyn64","#define SNOWMOD_DYNAMIC_CFG\n"+MOCK+XE)
+        run_mock(tmp,"dyn32","#define SNOWMOD_DYNAMIC_CFG\n#define S3_TEST\n"+MOCK+XE,True)
+        run_mock(tmp,"mp","#define MP_TEST\n#define OFF_PL1_VAL 0x13D6U\n"+MOCK+MP)
+        run_mock(tmp,"dynmp","#define MP_TEST\n#define SNOWMOD_DYNAMIC_CFG\n"+MOCK+MP)
+        print("Mocked DXE, ReadyToBoot, power, XE x64/IA32 and MpAll PASS")
 
 
 if __name__ == "__main__":

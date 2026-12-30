@@ -260,7 +260,7 @@ def compile_mpall(
         f"/D{k}=0x{v:04X}U"
         for k, v in prof.items()
         if k in (
-            "INTEL_SETUP_SIZE", "OFF_OC_FEATURE", "OFF_CORE_VOLT_MV", "OFF_CORE_VOLT_NEG",
+            "INTEL_SETUP_SIZE", "OFF_OC_FEATURE", "OFF_PL1_VAL", "OFF_CORE_VOLT_MV", "OFF_CORE_VOLT_NEG",
             "OFF_CLR_VOLT_MV", "OFF_CLR_VOLT_NEG", "OFF_SA_VOLT_MV", "OFF_SA_VOLT_NEG",
         )
     ]

@@ -20,7 +20,9 @@ void             __cpuid(int[4], int);
 void             _mm_pause(void);
 unsigned long    __indword(unsigned short);
 void             __outdword(unsigned short, unsigned long);
+#ifndef __readmsr
 #pragma intrinsic(__readmsr, __writemsr, __cpuid, _mm_pause, __indword, __outdword)
+#endif
 
 typedef unsigned char       u8;
 typedef unsigned short      u16;
@@ -201,9 +203,7 @@ static const volatile snowmod_cfg_t gSnowCfg = {
 #endif
 #endif /* SNOWMOD_DYNAMIC_CFG */
 
-#define DOMAIN_IA   0U
-#define DOMAIN_CLR  2U
-#define DOMAIN_SA   3U
+#include "SnowPerf.h"
 
 /* Const GUIDs live in .rdata (zero writable globals). */
 static const efi_guid_t gReadOnlyVar2Guid = {
@@ -271,60 +271,18 @@ static u32 EncodeNegMv(u32 mv)
     return field << 21;
 }
 
-static u32 EncodeSignedMv(u32 mv, u8 isNeg)
-{
-    u32 units, field;
-    if (mv == 0U || mv > 1000U) return 0U;
-    units = (mv * 1024U + 500U) / 1000U;
-    if (units == 0U) return 0U;
-    if (units > 1023U) units = 1023U;
-    field = isNeg ? ((0x800U - units) & 0x7FFU) : (units & 0x3FFU);
-    return field << 21;
-}
-
-static u32 EncodeU2_10(u32 mv)
-{
-    if (mv == 0U) return 0U;
-    if (mv > 4095U) mv = 4095U;
-    return (mv << 10) / 1000U;
-}
-
 static void ApplyXeDomain(u32 domain, u32 maxRatio, u8 voltMode, u16 targetMv, u16 offsetMv, u8 offsetNeg)
 {
     u32 lo, hi, origLow, low, i;
 
+    if (voltMode > 1U) return;
     if (!WaitRunBusy()) return;
     WriteMsrParts(0x150U, 0U, 0x80000010U | (domain << 8));
     if (!WaitRunBusy()) return;
     ReadMsrParts(0x150U, &lo, &hi);
     if ((hi & 0xFFU) != 0U) return;
     origLow = lo;
-    low = origLow;
-
-    if (domain == DOMAIN_IA || domain == DOMAIN_CLR) {
-        if (maxRatio >= 8U && maxRatio <= 80U) {
-            u32 r = (domain == DOMAIN_CLR) ? (maxRatio & 0x7FU) : (maxRatio & 0xFFU);
-            low = (low & ~0xFFU) | r;
-        }
-        if (voltMode == 1U) {
-            if (targetMv >= 500U && targetMv <= 2000U) {
-                u32 v = EncodeU2_10((u32)targetMv) & 0xFFFU;
-                low = (low & ~0x1FFF00U) | (1U << 20) | (v << 8);
-            }
-        } else {
-            low &= ~(1U << 20);
-            if (targetMv >= 1U && targetMv <= 2000U) {
-                u32 v = EncodeU2_10((u32)targetMv) & 0xFFFU;
-                low = (low & ~0xFFF00U) | (v << 8);
-            } else {
-                low &= ~0xFFF00U;
-            }
-        }
-    } else if (domain == DOMAIN_SA) {
-        low &= ~0xFFU;
-    }
-
-    low = (low & 0x001FFFFFU) | EncodeSignedMv((u32)offsetMv, offsetNeg);
+    low = SmXeDomainLow(origLow,domain,maxRatio,voltMode,targetMv,offsetMv,offsetNeg);
     if (low == origLow) return;
 
     for (i = 0U; i < 3U; i++) {
@@ -408,7 +366,6 @@ static u32 MaxTurboWord(u32 w)
     return best;
 }
 
-#include "SnowPerf.h"
 static const efi_guid_t gModeGuid =
     {0xA134C001U,1U,0x4C34U,{0x9A,0,0,0,0,0,0,1}};
 static void ApplyRingRatio(const u8 *s, u8 mode)
@@ -439,70 +396,31 @@ static void ApplyTurbo(const u8 *s, int enableOverride)
     __writemsr(0x1AFU, SmTurboLast(__readmsr(0x1AFU),ratio,enableOverride));
 }
 
-static u32 ReadXeMaxRatio(const u8 *s, u32 sz)
+static u32 ReadXeMaxRatio(const u8 *s, u32 sz, u32 cores)
 {
-    u32 xeSupOff = OFF_PL2_VAL + 0x1FU;
-    u32 xeBase = OFF_SVID_SUPPORT + 0x39U;
-    u32 r0;
-    if (OFF_PL2_VAL >= sz || xeSupOff >= sz || s[xeSupOff] != 1U) return 0U;
-    if (OFF_SVID_SUPPORT >= sz || xeBase + 36U > sz) return 0U;
-    r0 = (u32)Rd16(s + xeBase);
-    return (r0 >= 8U && r0 <= 0x50U) ? r0 : 0U;
+    u32 base, manual;
+    SmXeFields(s,sz,(u32)OFF_PL2_VAL,(u32)OFF_SVID_SUPPORT,cores,&base,&manual);
+    return manual;
 }
 
-static void ApplyXeTurbo(const u8 *s, u32 sz)
+static int ApplyXeTurbo(const u8 *s, u32 sz, u32 cores)
 {
-    u32 xeBase = OFF_SVID_SUPPORT + 0x39U;
-    u32 r0 = ReadXeMaxRatio(s, sz);
-    u32 lo35, hi35, coreCnt, i, prev, wi, sh, raw, origByte, v;
-    u32 w[6], o[6];
-
-    if (r0 == 0U) return;
-    ReadMsrParts(0x35U, &lo35, &hi35);
-    coreCnt = (lo35 >> 16) & 0xFFU;
-    if (coreCnt == 0U || coreCnt > 18U) coreCnt = 18U;
-
-    ReadMsrParts(0x1ADU, &o[0], &o[1]);
-    ReadMsrParts(0x1AEU, &o[2], &o[3]);
-    ReadMsrParts(0x1AFU, &o[4], &o[5]);
-    for (i = 0U; i < 6U; i++) w[i] = o[i];
-    w[5] &= 0x7FFFFFFFU;
-    prev = r0;
-
-    for (i = 0U; i < coreCnt; i++) {
-        wi = i >> 2;
-        sh = (i & 3U) * 8U;
-        raw = (u32)Rd16(s + xeBase + i * 2U);
-        origByte = (w[wi] >> sh) & 0xFFU;
-        if (raw >= 8U && raw <= 0x50U) {
-            v = (raw > prev) ? prev : raw;
-        } else if (origByte != 0U) {
-            v = (origByte > prev) ? prev : origByte;
-        } else {
-            v = 0U;
-        }
-        if (v != 0U) prev = v;
-        w[wi] = (w[wi] & ~(0xFFU << sh)) | (v << sh);
-    }
-
-    WriteMsrParts(0x1ADU, w[0], w[1]);
-    if (w[2] != o[2] || w[3] != o[3]) WriteMsrParts(0x1AEU, w[2], w[3]);
-    if (w[4] != o[4] || w[5] != o[5]) WriteMsrParts(0x1AFU, w[4], w[5]);
+    u32 w[6], orig[6], i;
+    for (i=0; i<3; ++i) ReadMsrParts(0x1ADU+i,&orig[i*2],&orig[i*2+1]);
+    for (i=0; i<6; ++i) w[i]=orig[i];
+    if (!SmXePack(s,sz,(u32)OFF_PL2_VAL,(u32)OFF_SVID_SUPPORT,cores,w)) return 0;
+    for (i=0; i<6; i+=2)
+        if (!i || orig[i]!=w[i] || orig[i+1]!=w[i+1])
+            WriteMsrParts(0x1ADU+i/2,w[i],w[i+1]);
+    return 1;
 }
 
 static void ApplyCurrentLimit(const u8 *s)
 {
-    u16 curLim;
     u32 lo, hi;
-
-#ifdef SNOWMOD_DYNAMIC_CFG
-    u32 cfgSize = INTEL_SETUP_SIZE;
-    if (OFF_PP0_CUR_EN >= cfgSize || OFF_PP0_CUR_LIM + 2U > cfgSize) return;
-#endif
-    if (s[OFF_PP0_CUR_EN] != 1U) return;
-    curLim = Rd16(s + OFF_PP0_CUR_LIM);
-    if (curLim == 0U) return;
-    if (curLim > 2040U) curLim = 2040U; /* VR12.5 SVID 8-bit ICC_MAX cap: 255 A (256 A = 2048 hangs POST 92) */
+    u32 curLim = SmRequestedCurrent(s, (u32)INTEL_SETUP_SIZE,
+                                    (u32)OFF_PP0_CUR_EN, (u32)OFF_PP0_CUR_LIM);
+    if (!curLim) return;
 
     ReadMsrParts(0x601U, &lo, &hi);
     if ((lo & 0x80000000U) != 0U) return;
@@ -643,7 +561,14 @@ efi_status_t EFIAPI PeiEntry(void *FileHandle, const pei_services_t **PeiService
     for (i = 0U; i < 11U; i++) varName[i] = (u16)(u8)tag[i];
     size = INTEL_SETUP_SIZE;
 #ifdef SNOWMOD_DYNAMIC_CFG
-    if (size == 0U || size > sizeof(setup)) return EFI_SUCCESS;
+    if (OFF_OC_FEATURE >= size ||
+        OFF_CORE_MAX_RATIO + 4U > size || OFF_CORE_VOLT_MV + 2U > size ||
+        OFF_CORE_VOLT_NEG + 3U > size || OFF_CLR_MAX_RATIO + 4U > size ||
+        OFF_CLR_VOLT_MV + 2U > size || OFF_CLR_VOLT_NEG + 3U > size ||
+        OFF_SA_VOLT_MV + 2U > size || OFF_SA_VOLT_NEG >= size ||
+        OFF_CLR_MIN_RATIO >= size || OFF_PL1_EN >= size || OFF_PL2_EN >= size ||
+        OFF_PL1_VAL + 2U > size || OFF_PL2_VAL + 2U > size ||
+        OFF_PL1_TIME_WIN >= size || size == 0U || size > sizeof(setup)) return EFI_SUCCESS;
 #endif
     if (var2->GetVariable(var2, varName, &gIntelSetupGuid, 0, &size, setup) != EFI_SUCCESS ||
         size != INTEL_SETUP_SIZE) {
@@ -664,7 +589,9 @@ efi_status_t EFIAPI PeiEntry(void *FileHandle, const pei_services_t **PeiService
         u32 ocBins = (msr194Lo >> 17) & 7U;
         if (ocBins == 7U) {
             u32 coreMax = (u32)setup[OFF_CORE_MAX_RATIO];
-            u32 iaRatio = (coreMax >= 8U && coreMax <= 0x50U) ? coreMax : ReadXeMaxRatio(setup, size);
+            u32 cores = (u32)(__readmsr(0x35U) >> 16) & 255U;
+            u32 iaRatio = SmRatio(coreMax) ? coreMax :
+                (coreMax ? 0U : ReadXeMaxRatio(setup, (u32)size, cores));
             if ((msr194Lo & (1U << 20)) == 0U) {
                 u8  iaMode  = setup[OFF_CORE_MAX_RATIO + 1U];
                 u16 iaTgt   = iaMode ? Rd16(setup + OFF_CORE_MAX_RATIO + 2U)
@@ -686,8 +613,8 @@ efi_status_t EFIAPI PeiEntry(void *FileHandle, const pei_services_t **PeiService
             if (coreMax >= 8U && coreMax <= 0x50U) {
                 /* Fully unlocked XE/16xx v3: write 0x1AD..0x1AF without setting 0x1AF[63] override. */
                 ApplyTurbo(setup, 0);
-            } else {
-                ApplyXeTurbo(setup, size);
+            } else if (!coreMax) {
+                ApplyXeTurbo(setup, size, cores);
             }
         } else {
             if ((u32)regs[0] == 0x000306F2U && ucHi == 0U) {

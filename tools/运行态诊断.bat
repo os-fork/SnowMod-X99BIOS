@@ -53,6 +53,74 @@ Write-Host $Sep -ForegroundColor Cyan
 Write-Host ''
 
 $Report = [System.Collections.Generic.List[string]]::new()
+# SnowMod 快照解码开始（两个独立 BAT 同步，离线测试校验）
+function Show-AfState([byte[]]$data) {
+    $flags=[BitConverter]::ToUInt32($data,24)
+    $stage=[BitConverter]::ToUInt32($data,20)
+    foreach ($slot in 2,3) {
+        if ($slot -eq 3 -and $stage -ne 2) { continue }
+        $pos=32+48*$slot
+        $phase=@('写后','ReadyToBoot')[$slot-2]
+        if ($flags -band (8 -shl (2*($slot-2)))) { Add-Line "  $phase Ring 失配" 'Yellow' }
+        if (!($flags -band 1)) { continue }
+        $same=$true
+        for ($j=0;$j -lt 18;$j++) { if ($data[80+$j] -ne $data[$pos+$j]) { $same=$false } }
+        $reserved=(($data[103] -bxor $data[$pos+23]) -band 127)
+        for ($j=18;$j -lt 23;$j++) { $reserved=$reserved -bor ($data[80+$j] -bxor $data[$pos+$j]) }
+        $want=$data[103] -shr 7
+        $got=$data[$pos+23] -shr 7
+        if (!$same) { Add-Line "  $phase 倍率字段失配" 'Yellow' }
+        if ($reserved) { Add-Line "  $phase 1AF[62:16] 保留位变化，请核查" 'Yellow' }
+        if ($want -ne $got) {
+            Add-Line "  $phase 1AF[63] $want -> $got，倍率字段一致=$same，控制位单独记录，实际频率需负载验证" 'Yellow'
+        } else { Add-Line "  $phase 1AF[63]=$got" }
+    }
+}
+
+function Show-PowerSnap([byte[]]$p) {
+    if (!$p) { return }
+    if ($p.Length -ne 88 -or [BitConverter]::ToUInt32($p,0) -ne 0x31575053 -or
+        [BitConverter]::ToUInt32($p,4) -ne 1 -or [BitConverter]::ToUInt32($p,8) -notin 1,2) {
+        Add-Line '  SmPwrSnap 格式未知，跳过' 'Yellow'
+        return
+    }
+    $states=@('未请求','已锁，跳过','已写且匹配','已写但读回不符','已请求，接口不可用')
+    $pp=[BitConverter]::ToUInt32($p,12)
+    $cs=[BitConverter]::ToUInt32($p,16)
+    if ($pp -gt 4 -or $cs -gt 4) { Add-Line '  SmPwrSnap 状态异常' 'Yellow'; return }
+    $unit=[BitConverter]::ToUInt64($p,48)
+    $info=[BitConverter]::ToUInt64($p,56)
+    $pu=$unit -band 15
+    $raw=$info -band 32767
+    Add-Line ('  SmPwrSnap 启动采样 606={0:X16} PU={1} TU={2} EU={3} 614={4:X16} TDP raw={5} ({6:N2} W)' -f $unit,$pu,(($unit -shr 16) -band 15),(($unit -shr 8) -band 31),$info,$raw,($raw/[Math]::Pow(2,$pu)))
+    Add-Line ('  PP0 601 {0}，请求 raw={1}' -f $states[$pp],[BitConverter]::ToUInt32($p,20))
+    foreach ($i in 0..2) {
+        if ($i -eq 2 -and $p[8] -ne 2) { continue }
+        $m=[BitConverter]::ToUInt64($p,(24+8*$i))
+        Add-Line ('    {0} 601={1:X16} Lock={2} 限值 raw={3} ({4:N3} A)' -f @('写前','写后','ReadyToBoot')[$i],$m,(($m -shr 31) -band 1),($m -band 8191),(($m -band 8191)/8.0))
+    }
+    Add-Line ("  PCU CSR " + $states[$cs])
+    if ($p[80] -eq 1) {
+        foreach ($i in 0,1) {
+            $ec=[BitConverter]::ToUInt32($p,(68+8*$i))
+            Add-Line ('    {0} E8={1:X8} EC={2:X8} Lock={3}' -f @('写前','处理后')[$i],[BitConverter]::ToUInt32($p,(64+8*$i)),$ec,($ec -shr 31))
+        }
+    } else { Add-Line '    CSR 未采到' }
+}
+
+function Show-MpSnap([byte[]]$p) {
+    if (!$p -or $p.Length -ne 56 -or [BitConverter]::ToUInt32($p,0) -ne 0x31504D53 -or [BitConverter]::ToUInt32($p,4) -ne 1) { return }
+    $reasons=@('已同步','配置无效或 OC 关闭','BSP 不支持','无有效覆盖请求或倍率不符','AP 型号不同','AP 微码非零','AP 已锁','ocBins 不同','核数无效或不同','AP 调度失败','AP 倍率读回不符')
+    $pp=@('未请求','已锁','已写且匹配','写后不符')
+    if ($p[8] -ge $reasons.Count -or $p[12] -ge $pp.Count) { return }
+    Add-Line ('  SmMpSnap {0}' -f $reasons[$p[8]])
+    if ($p[16] -band 1) {
+        Add-Line ('    Socket {0} 处理后 1AE={1:X16} 1AF={2:X16} PP0={3}' -f $p[20],[BitConverter]::ToUInt64($p,24),[BitConverter]::ToUInt64($p,32),$pp[$p[12]])
+    }
+    if ($p[16] -band 2) { Add-Line ('    ReadyToBoot 1AE={0:X16} 1AF={1:X16}' -f [BitConverter]::ToUInt64($p,40),[BitConverter]::ToUInt64($p,48)) }
+}
+# SnowMod 快照解码结束
+
 function Add-Line {
     param([string]$Text, [string]$Color = 'White')
     Write-Host $Text -ForegroundColor $Color
@@ -367,7 +435,7 @@ if ($FirmwareType -ne 'UEFI') {
             'P8d3A134Dig','Pf4A134Dig','Pf7A134Dig','Sm17A4A134D','Sm17C5A134D','Sm17CAA134D','Sm17CBA134D',
             'Sm17ECA134D','SoyoA134Dig','TFV30A134Dg','TFV3RA134Dg','Tf7A134Dig','Tid3A134Dig','Tid4A134Dig',
             'X99E3A134Dg','X9Ud4A134Dig','Xd4A134Dig','XisA134Dig','XmdA134Dig','Yf3A134Dig','Yj3mA134Dig',
-            'Zd15A134Dig','Zxd3A134Dig','SnowA134Dig'
+            'Zd15A134Dig','Zxd3A134Dig','SmX10A134Dig','Qd3A134Dig','V9sMvA134Dig','D4m411A134D','PasnI9tA134Dig','I9tA134Dig','SnowA134Dig'
         )
         $foundA134 = $false
         foreach ($vn in $a134Names) {
@@ -387,7 +455,7 @@ if ($FirmwareType -ne 'UEFI') {
                 if ($val -band 0x00000080) { $flags += 'OC_LOCK_SET' }
                 if ($val -band 0x00000100) { $flags += 'TURBO_APPLIED(启动阶段标志)' }
                 if ($val -band 0x00010000) { $flags += 'OC_LOCK_SKIPPED' }
-                if ($val -band 0x00020000) { $flags += 'RATIO_READBACK_FAILED' }
+                if ($val -band 0x00020000) { $flags += 'DIAG_VERIFY_FAIL(旧版含控制位差，见快照)' }
                 if ($val -band 0x00000200) { $flags += 'CSR0_MIRRORED' }
                 if ($val -band 0x00000400) { $flags += 'CSR0_LOCKED_SKIP' }
                 if ($val -band 0x00000800) { $flags += 'TAU610_WRITTEN' }
@@ -403,12 +471,15 @@ if ($FirmwareType -ne 'UEFI') {
             Add-Line '  A134 Diag   : 未找到 v5 诊断变量 (可能为经典版 / 早期无 Dig 版 / 非 SnowMod 固件)' 'Gray'
         }
 
+        Show-PowerSnap ([UefiDiag]::ReadVar('SmPwrSnap',$guidA134))
         $perf = [UefiDiag]::ReadVar('SmPerfSnap',$guidA134)
         if ($perf -and $perf.Length -eq 224 -and [BitConverter]::ToUInt32($perf,0) -eq 0x31504653 -and [BitConverter]::ToUInt32($perf,4) -eq 1) {
+            Show-AfState $perf
             Add-Line ("  v5.6 BSP    : Mode={0}, Stage={1}, Flags=0x{2:X}, Diag=0x{3:X}，详细倍率请看鸡血超频检测" -f [BitConverter]::ToUInt32($perf,16),[BitConverter]::ToUInt32($perf,20),[BitConverter]::ToUInt32($perf,24),[BitConverter]::ToUInt32($perf,28))
         }
         $guidMp = '{425CA10D-E3B7-0A4F-9C3D-5E7A1B2C4D6E}'
-        foreach ($pfx in @('Dd41','Dd31','F8dv2','J8d3','Js8d3')) {
+        Show-MpSnap ([UefiDiag]::ReadVar('SmMpSnap',$guidMp))
+        foreach ($pfx in @('SmX10','Dd41','Dd31','F8dv2','J8d3','Js8d3')) {
             $dig = [UefiDiag]::ReadVar("${pfx}Dig", $guidMp)
             if ($null -ne $dig -and $dig.Length -ge 1) {
                 Add-Line ("  MpAll (${pfx}Dig) : 0x{0:X2}" -f $dig[0]) 'Green'
