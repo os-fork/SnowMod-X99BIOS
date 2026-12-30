@@ -13,6 +13,8 @@
 
 > **适用主板**：TG-X99G581（单路 LGA2011-3，16MB SPI 芯片，Intel ME `9.1.30.1008`，`$FID = X99H8816`，`H6.1`，`2022-11-02`，Super-I/O `NCT5567D`）｜**验证状态**：⚠️ 未实机测试（已完成静态结构与校验检查，尚待实机反馈）  
 > **快速入口**：[📦 下载一键刷写套件](https://github.com/snow930/SnowMod-X99BIOS/releases/download/TG-X99G581/TG-X99G581-flash-kit.zip) ｜ [English Version](README_EN.md)
+>
+> **同源去重兼容（2026-12-30 核验）**：经逐字节比对，玩家提交的 **`X99H671 DDR3 h81芯片组双通道4插槽原bios.rom`**（`16,777,216 B`，`MD5=7dc8ae36b8d6f56185307cc2f7d01fcd`，`SHA-256=71fdda0887369c9010618e56cffb39397c03fec62d50539d7b57a1802dec65ff`，`$FID = X99H8816`，`11/02/2022`，`ME 9.1.30.1008`）与本板原厂底包在 `IFD+ME`、`FV_MAIN`、`FIT`、`FV_BB` 及 `StdDefaults`（`6,400 B`）**全部 0 字节差异**（仅运行态 NVRAM 不同），**X99H671 DDR3（H81 芯片组双通道 4 插槽）可直接使用本目录固件，无需重复建板**。
 
 基于 GitHub Discussion #71（[@cqwoo](https://github.com/snow930/SnowMod-X99BIOS/discussions/71) 上传的实机备份包 `G581H6.1.zip`）内原厂底包 [`G581H6.1_full.bin`](bak/G581H6.1_full.bin)（`$FID = X99H8816`，版本 `H6.1`，`2022-11-02`，BIOS 版本串 `X99KR002`，Intel ME `9.1.30.1008`，16MB SPI）深度定制，完整保留原厂前 8MB IFD/ME（Intel ME `9.1.30.1008`）、原厂板卡型号与主要硬件驱动。追求**免外挂工具、开箱即用**：刷入后即可在 BIOS 的中英对照与批注菜单中直接调节 IA/CLR/SA 三路独立负压与全核鸡血，并通过从精粤 X99M-H D3 移植的原生 `PciBus` ReBAR 引擎复用 `大于 4G 地址解码` 开箱启用 Resizable BAR。
 

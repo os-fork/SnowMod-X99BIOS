@@ -16,7 +16,13 @@
 > **Source**: [Discussion #79](https://github.com/snow930/SnowMod-X99BIOS/discussions/79) (`@TigerShota`) | [中文说明](README.md)
 
 > [!IMPORTANT]
-> **8 MB Pure BIOS Region Only**: The stock dump contains only the 8 MB BIOS region (no IFD/ME prefix). This kit ships **ONLY 8 MB images (`D3M121ZH_8M.bin` / `D3M121ZH_DEF_8M.bin`) and `-bios` scripts**. Never cross-flash with `ZX-D3M V1.2 (99D3M005)`, `Yingjie ZX-X99D3M V2.1 (9D3MR202)`, or other `ZX-X99D3` revisions (`JX9D3205` / `X99D3201` / `KLX99109` / `KLX99117`).
+> **8 MB Pure BIOS Region Only**: The stock dump contains only the 8 MB BIOS region (no IFD/ME prefix). This kit ships **ONLY 8 MB images (`D3M121ZH_8M.bin` / `D3M121ZH_DEF_8M.bin`) and `-bios` scripts**. Prefer matching your board's native `$FID = 99D3M006` first. Community testing confirmed 8 MB cross-flash compatibility with KOENAO `ZX-D3M V1.2 (99D3M005)` (see note below). **Never cross-flash with `Yingjie ZX-X99D3M V2.1 (9D3MR202)` or other `ZX-X99D3` revisions (`JX9D3205` / `X99D3201` / `KLX99109` / `KLX99117`).**
+
+> [!TIP]
+> **Community Cross-Flash Notes (2026-12-30 · Bilibili user 风挽寄遥舟)**
+> 1. **8 MB Cross-Flash with `V1.2`**: Confirmed on real hardware that this board (`ZX-X99D3M V1.21 / 99D3M006`, newer `2024-03-05` base) and [KOENAO ZX-D3M V1.2](../Koenao-ZX-D3M-V1.2/README_EN.md) (`99D3M005`) are 8 MB BIOS-region cross-flashable with all functions working normally.
+> 2. **Fix for `SYSFAN` Speed Control & Missing `EFI Shell`**: If `SYSFAN` cannot adjust fan speed or `EFI Shell` is missing, cross-flashing [KINGBOX X99Ultra-D3](../Kingbox-X99-Ultra-D3/README_EN.md) (`$FID = X9UD3001`, **8 MB `-bios` region only**) resolved both issues.
+> 3. **Safety Caveat**: Cross-flashing is community-tested on specific batches and hardware revisions may vary — always back up your stock BIOS first, flash only the 8 MB BIOS region (`-bios`), keep an SPI programmer handy, and clear CMOS afterward.
 
 ## Key Features
 - Removes `0x000306F2 rev 0x43` microcode while keeping E5 v4 `0x0406F1:0x0B000036`, `MPDT`, and `FIT`; injects `A134C001` v5.5 (`D3m121A134Dg`), `A134S3Pei` v5.5, and 3-site `PpmInitialize` anti-overwrite (`sigB`).

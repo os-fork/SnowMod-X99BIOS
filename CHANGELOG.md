@@ -12,6 +12,30 @@
 
 ---
 
+## 2026-12-30
+
+### ➕ 新增科脑系 `KLX99114`（8MB 纯 BIOS）与精粤 `X99M GAMING D3 V1.0`（`X9MPS004`），全仓扩至 113 款 / 17 品牌（`v5.6`）；完成 2 份底包同源去重
+
+* **[科脑系 X99 (`KLX99114`)](Koenao-X99-KLX99114/README.md)**（`$FID = KLX99114`，`2024-03-06`，SMBIOS `INTEL / X99`，`NCT5532D`，**8 MB 纯 BIOS Region 底包**，`⚠️ 未实机测试`）：
+  * 仅产出 8 MB 镜像 `KL114ZH_8M.bin`（甜点版）与 `KL114ZH_DEF_8M.bin`（原版默认版），配 `X_DOS_BIOS_ONLY.bat`（`-bios`）。
+  * 原包已不含 `0x000306F2` 微码但内置旧版固定 `Ser8989_DXETurboHack` (`E7DF4CFA`)，已彻底清除；注入 `A134C001 v5.6`（`Kl114A134Dg`）、`PpmInitialize` 3 点补丁（`7 B`）与 `A134S3Pei v5.6`；保留原厂原生 ReBAR `PciBus`（`69,216 B`，与 `KLX99115` 逐字节一致）；Mode 0 对齐 `800×600`；安全扩容 `Platform .rsrc +0x20` 并插入 `Form 0x0081` + `$SPF` 平移 `2,111` 处指针、解锁 `0x03F0`/`0x007D`/`0x007E`/`0x0381`/`0x03A3 (PP0)`；四重默认同步 + 活跃 `FV[1]` 尾节点对齐；`SimSun 16px` `895` 字形 `0` 缺字（含 `[Above 4G Decoding]` 防乱码警示）；`AMITSE` 顶底栏 + `SnowModBrandDxe`（`SnowMod-KL114-v5.6`）+ `SnowModGopLogoDxe`。
+* **[精粤 X99M GAMING D3 V1.0](Jingyue-X99M-GAMING-D3/README.md)**（`$FID = X9MPS004`，`2024-10-09`，DDR3，正统 C612 `SPS 3.1.3.72`，`PCHSTRP0 = 0x41209783`，`NCT5532D`，16 MB SPI，3 顶级 FV，`⚠️ 未实机测试`）：
+  * 基于压缩包内原厂未鸡血 `X9MPS004.bin`（弃用 `JX_BIOS.bin`），产出 `MGD304ZH.ROM` / `MGD304ZH_8M.bin` 与 `MGD304ZH_DEF.ROM` / `MGD304ZH_DEF_8M.bin`（严禁与 `ARGB V3.1` `X9MPS007` 混刷）。
+  * 移除 `0x000306F2 (0x3D)` 并锁定 `MPDT`、更新 `FIT[1..3]`；注入 `A134C001 v5.6`（`Mgd304A134D`）、`PpmInitialize` 3 点补丁（`7 B`）与 `A134S3Pei v5.6`；保留原厂原生 ReBAR `PciBus`（`69,376 B`）与原厂 `800×600` Mode 0；解锁 `0x03F0`/`0x007D`/`0x007E`/`0x0381`/`0x03A3 (PP0)`（`Form 0x0081` 原厂已开放）；四重默认同步；`SimSun 16px` `916` 字形 `0` 缺字（含 `[Above 4G Decoding]` 防乱码警示）；`UEFIExtract` `0` 告警；`AMITSE` 顶底栏 + `SnowModBrandDxe`（`SnowMod-MGD304-v5.6`）+ `SnowModGopLogoDxe`。
+* **同源去重核验（0 字节非 NVRAM 差异，不重复建板）**：
+  * **`科脑X99E V1.3 DDR3版本原BIOS.rom`**（`MD5=619ac038d2e025a68118b42925ef9525`）与 [`Koenao-X99E3-V1.4`](Koenao-X99E3-V1.4/README.md) 除运行态 NVRAM 外全片 `0 B` 差异（`StdDefaults` `6,400 B` 完全一致），已补注通用。
+  * **`X99H671 DDR3 h81芯片组双通道4插槽原bios.rom`**（`MD5=7dc8ae36b8d6f56185307cc2f7d01fcd`）与 [`TG-X99G581`](TG-X99G581/README.md) 除运行态 NVRAM 外全片 `0 B` 差异（`StdDefaults` `6,400 B` 完全一致），已补注通用。
+
+### ✅ 社区实测同步：科脑 `ZX-D3M V1.2` 晋级实测、`V1.2 / V1.21` 8M 通刷与黑金刚 `X99Ultra-D3` 跨刷修复
+
+* **[科脑 ZX-D3M V1.2](Koenao-ZX-D3M-V1.2/README.md)**（`$FID = 99D3M005`）：晋级 `✅ 社区已实测`——B 站用户 **风挽寄遥舟** 实机测试反馈：
+  * **同系通刷**：科脑 `ZX-D3M V1.2`（`99D3M005`）与 [科脑 ZX-X99D3M V1.21](Koenao-ZX-X99D3M-V1.21/README.md)（`99D3M006`）的 8 MB BIOS 区可通刷且功能均正常（`V1.21` 底包版本较新）。
+  * **跨刷修复**：该主板存在的 **`SYSFAN` 无法调速**与 **`EFI Shell` 缺失**问题，实测可通过跨刷 [黑金刚 KINGBOX X99Ultra-D3](Kingbox-X99-Ultra-D3/README.md)（`$FID = X9UD3001`，仅刷 8 MB BIOS 区）解决。
+  * **风险提示**：跨版/跨牌刷写前仍建议优先核对原板 `$FID`、务必先备份原机 BIOS、仅刷写 8 MB `-bios` 区并备好编程器（不同生产批次可能存在差异）。
+* 本次仅更新验证状态与社区实测记录，**不涉及 BIOS 镜像改动**，已刷机用户无需重刷。
+
+---
+
 ## 2026-12-29
 
 ### ➕ 新增 `PASN GAMER I9T V1.3 GUI`（`X99104`）适配（全仓扩至 111 款 / 17 品牌，基于 `v5.6` 驱动栈）

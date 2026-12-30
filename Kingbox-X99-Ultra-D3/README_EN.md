@@ -15,6 +15,8 @@
 > **Verification Status**: ✅ Community-tested (confirmed on real hardware by community users)
 >
 > [Discussion #19](https://github.com/snow930/SnowMod-X99BIOS/discussions/19) — 2190HAOCESUE reported a successful UEFI boot on an E5-2696 v3 and RX 5700 XT. GPU-Z showed ReBAR enabled.
+>
+> **Cross-Flash Report (2026-12-30)**: Bilibili user **风挽寄遥舟** confirmed that flashing this 8 MB BIOS (`-bios` region only) onto KOENAO [ZX-D3M V1.2](../Koenao-ZX-D3M-V1.2/README_EN.md) (`99D3M005`) / [ZX-X99D3M V1.21](../Koenao-ZX-X99D3M-V1.21/README_EN.md) (`99D3M006`) resolves `SYSFAN` fan speed control failure and missing `EFI Shell` (hardware batch differences may apply — always back up stock BIOS, flash only the 8 MB `-bios` region, and keep an SPI programmer ready).
 > **Quick Entry**: [📦 Download One-Click Flash Kit (Kingbox-X99-Ultra-D3-flash-kit.zip)](https://github.com/snow930/SnowMod-X99BIOS/releases/download/Kingbox-X99-Ultra-D3/Kingbox-X99-Ultra-D3-flash-kit.zip) ｜ [中文说明](README.md)
 
 Deeply customized from the KINGBOX X99Ultra-D3 stock 8 MB BIOS-only Region image [`bak/X9UD3001_8M.rom`](bak/X9UD3001_8M.rom) (FFS-by-FFS comparison confirmed that the 2026-04-24 `KINGBOX X99Ultra-V2.0-D3` 8 MB dump shares 100% identical code across all 310 modules with `X9UD3001`, differing only in SMBIOS date, so this firmware is directly compatible). **No external EFI driver setup required**—after flashing, you can directly tune Core/Cache/SA three-rail undervolting and all-core turbo unlock inside the full Chinese UI, with native ReBAR enabled out of the box.

@@ -35,7 +35,7 @@
 
 | 板块 | 说明 | 板块 | 说明 |
 | :--- | :--- | :--- | :--- |
-| [✨ 核心特性](#key-features) | 相对原厂的 5 大改进 | [📋 支持主板一览](#supported-boards) | **111 款主板固件下载** |
+| [✨ 核心特性](#key-features) | 相对原厂的 5 大改进 | [📋 支持主板一览](#supported-boards) | **113 款主板固件下载** |
 | [🚀 新手刷写指南](#quick-start) | 刷前必看 + 抄作业 + 排错 | [🏷️ 文件命名与版本说明](#naming-conventions) | `.ROM` / `_8M` / 甜点 / `_DEF` |
 | [📢 最近更新](#recent-updates) | 最新版本与社区实测 | [📖 详细刷写与调优](#step-1-flash) | 进阶参数与微码说明 |
 | [🖥️ ReBAR 与老卡兼容](#rebar-compat) | 纯 UEFI 与无 GOP 说明 | [⚡ 功耗墙与鸡血原理](#power-limit-deep-dive) | 熔丝墙对比 · [⚠️ 风险提示](#warnings) |
@@ -46,7 +46,7 @@
 
 ### ✨ Snow X99 核心特性
 
-| 改进方向 | 原厂 BIOS | Snow X99 定制版（全仓 111 款；新适配主板已采用 v5.6） |
+| 改进方向 | 原厂 BIOS | Snow X99 定制版（全仓 113 款；新适配主板已采用 v5.6） |
 | :--- | :--- | :--- |
 | 🌐 **中英对照菜单** | 纯英文菜单，新手难上手 | 规范中文菜单 + 右侧英文原名与实用批注，内置完整中文字库不缺字 |
 | ⚡ **鸡血 / 降压 / 超倍频** | 锁多核睿频，需外挂 EFI；不支持直接调压或超倍频 | 刷入即解锁 E5 v3 全核睿频，BIOS 内直接降压降温（睡眠唤醒不失效）；支持不锁倍频 U 拉倍频与正负调压/定压；双路同步生效；提供**甜点版**与 **`_DEF` 原厂默认版**（[收敛基线](docs/CONVERGENCE_MATRIX.md) · [深度原理](#power-limit-deep-dive)） |
@@ -128,8 +128,10 @@
 
 ### 📢 最近更新
 
-> 以下仅保留最近更新（2026-12-21 ~ 2026-12-29），完整历史见 [CHANGELOG.md](CHANGELOG.md)。
+> 以下仅保留最近更新（2026-12-21 ~ 2026-12-30），完整历史见 [CHANGELOG.md](CHANGELOG.md)。
 
+* **2026-12-30（社区实测同步：科脑 `ZX-D3M V1.2` 与 `ZX-X99D3M V1.21` 8M 通刷及黑金刚 `X99Ultra-D3` 跨刷修复）**：[科脑 ZX-D3M V1.2](Koenao-ZX-D3M-V1.2/README.md)（`$FID = 99D3M005`）晋级 `✅ 社区已实测`——B 站用户 **风挽寄遥舟** 实机测试反馈：**科脑 `ZX-D3M V1.2`（`99D3M005`）与 [科脑 ZX-X99D3M V1.21](Koenao-ZX-X99D3M-V1.21/README.md)（`99D3M006`）的 8 MB BIOS 区可通刷且功能均正常**（`V1.21` 底包版本较新）；同时针对该主板存在的 **`SYSFAN` 无法调速**与 **`EFI Shell` 缺失**问题，实测可通过跨刷 [黑金刚 KINGBOX X99Ultra-D3](Kingbox-X99-Ultra-D3/README.md)（`$FID = X9UD3001`，仅刷 8 MB BIOS 区）解决。跨版/跨牌刷写前请务必先备份原机 BIOS、仅刷写 8 MB `-bios` 区并备好编程器（不同生产批次可能存在差异）。本次仅更新文档与验证状态，**不涉及 BIOS 镜像改动**，已刷机用户无需重刷。
+* **2026-12-30（新增 `KLX99114` 8MB 纯 BIOS 与精粤 `X99M GAMING D3 V1.0` `X9MPS004`，全仓扩至 113 款 / 17 品牌，基于 `v5.6` 驱动栈；另完成 2 份底包同源去重）**：新增 [科脑系 X99 (`KLX99114`)](Koenao-X99-KLX99114/README.md)（8MB 纯 BIOS `-bios` 专用、清除旧 `Ser8989_DXETurboHack`、原生 ReBAR、`Form 0x0081` + `$SPF` 同步）与 [精粤 X99M GAMING D3 V1.0](Jingyue-X99M-GAMING-D3/README.md)（`$FID = X9MPS004`、`2024-10-09`、正统 C612 `SPS 3.1.3.72`、3 顶级 FV、原生 ReBAR）；核验 **`科脑 X99E V1.3 DDR3`** 与 [Koenao-X99E3-V1.4](Koenao-X99E3-V1.4/README.md) 除运行态 NVRAM 外全片 0 字节差异，**`X99H671 DDR3`** 与 [TG-X99G581](TG-X99G581/README.md) 除运行态 NVRAM 外全片 0 字节差异，均已补注兼容无需重复建板。
 * **2026-12-29（新增 `PASN X99-I9T V1.3` GUI 图形化界面版 `X99104`，全仓扩至 111 款 / 17 品牌，基于 `v5.6` 驱动栈）**：基于 MSI Click BIOS II GUI 底包新增 [**PASN X99-I9T V1.3（GUI 图形界面）**](PASN-X99-I9T-V1.3-GUI/README.md)（`$FID = X99104`，`2018-10-11`，DDR4，8 系桥 `ME 9.1.40.1000`，`NCT6792D`，`ReBarDxe + ReBarState.exe`，纯净 `FV[0]` + `Form 0x0081`/`0x03A3` 解锁、`966` 字形、保留原厂 `OemLogo`/`MyOemLogo1`/JPEG `Logo.bmp`、`v5.6`，`⚠️ 未实机测试`；与普通传统界面版 `X9I9T006` 为**同一主板的两种界面固件**，切换后请断电清 CMOS）。
 * **2026-12-29（新增 `PASN I9T V1.3` + 华南 `X99-T8 V7.0` 升级官方干净底包，全仓扩至 110 款 / 17 品牌，基于 `v5.6` 驱动栈）**：[**PASN I9T V1.3**](PASN-X99-I9T-V1.3/README.md)（`$FID = X9I9T006`，`2018-01-26`，8 系桥 `ME 9.1.40.1000`，`NCT6792D`，`ReBarDxe + ReBarState.exe`，`.rsrc+0x20` 解锁 `Form 0x0081` 与 `0x03A3`、`917` 字形、双语 `v5.6`）；[**华南 X99-T8 V7.0**](Huananzhi-X99-T8-V7.0/README.md) 替换为官方默认干净底包 `99t8v70.bin`（`2026-09-14` 包，移除 `0x306F2:0x3D`）并重建全部 8 个双语/纯英文 `v5.6` 变体（`918` 字形 + `SnowModGopLogoDxe`）。均标记 `⚠️ 未实机测试`。
 * **2026-12-29（新增科脑 `ZX-X99D4M4 V1.11`，全仓扩至 109 款 / 16 品牌，基于 `v5.6` 驱动栈）**：基于实机编程器备份（`$FID = X99M4003`，`2023-09-05`，DDR4，桌面 8 系南桥 / `ME 9.1.37.1002`，`PCHSTRP0 = 0x0020D783`，`NCT5532D`）新增 [科脑 ZX-X99D4M4 V1.11](Koenao-ZX-X99D4M4-V1.11/README.md)（`⚠️ 未实机测试`）：移除 `0x306F2:0x43` 保留 E5 v4 `0x406F1:0xB000036`、`MPDT` 与 `FIT @ 0xFFD90000`，注入 committed `HEAD` `A134C001 v5.6`（`D4m411A134D`）与 `A134S3Pei v5.6`，**逐字节保留原厂 `PpmInitialize` 防重启循环**与原厂原生 ReBAR `PciBus`，解锁 `0x03F0`/`0x007D`/`0x007E`/`0x0381`/`0x03A3 (PP0)` 与 `Form 0x0081`（`$SPF` 平移 `2,111` 处指针），四重默认同步（含活跃 `FV[1]` `attr=0x88` 尾节点对齐），`SimSun 16px` `896` 字形 `0` 缺字；产出 `D4M411ZH` 与 `D4M411ZH_DEF`（**严禁与 `V1.13 / X99M4004` 互刷**）。
@@ -174,11 +176,11 @@
 
 ### 🏷️ 文件命名与版本说明
 
-全仓共 111 款主板（既有 104 款为 **SnowMod v5.5** 核心，2026-12-28 起新增/重建的 7 款采用当前 `HEAD` **SnowMod v5.6** 核心），文件名中的数字仅用于区分固件批次或主板硬件版本，**并非主板厂商原厂版本号**：
+全仓共 113 款主板（既有 102 款标准板为 **SnowMod v5.5** 核心，2026-12-28 起新增/重建的 8 款标准板采用当前 `HEAD` **SnowMod v5.6** 核心，另 3 款 `programmer_only` 专用板不在标准矩阵内），文件名中的数字仅用于区分固件批次或主板硬件版本，**并非主板厂商原厂版本号**：
 
 | 类别 | 说明 |
 | :--- | :--- |
-| **双固件文件** | `*.ROM`（16MB 完整镜像，适合编程器整片写入）与 `*_8M.bin`（8MB 纯 BIOS 区，**日常 Windows 刷写首选**，不动原厂 ME/MAC；5 款纯 8MB 板仅提供 8MB 镜像） |
+| **双固件文件** | `*.ROM`（16MB 完整镜像，适合编程器整片写入）与 `*_8M.bin`（8MB 纯 BIOS 区，**日常 Windows 刷写首选**，不动原厂 ME/MAC；6 款纯 8MB 板仅提供 8MB 镜像） |
 | **甜点默认版** | 常规文件名（如 `TFZH_V30_8M.bin`），开箱默认开启鸡血、轻度降压（`-30/-20 mV`）、`56s` 功耗墙、关 CSM、原生 ReBAR 与 `C0/C1`，**仅限已确认 GPT 系统盘 + 支持 UEFI/GOP 且兼容 Above 4G/ReBAR 的显卡** |
 | **原版默认版（`_DEF`）** | 带 `_DEF` 后缀（如 `TFZH_V30_DEF_8M.bin`），**保留全部魔改功能**，仅恢复原厂默认设置（开 CSM、关 4G/ReBAR、`0 mV`）；**MBR 系统盘必选！** 老显卡（如 R9 390 等）/ 矿卡 / 无 GOP 亮机卡 / 不确定分区表或兼容性时必选 |
 | **刷写工具与套件** | 每款对应 `*-flash-kit.zip`，优先用内附 `一键刷写BIOS.bat` 或图形化 **[SnowMod 助手（Beta）](https://github.com/snow930/SnowMod-X99-Safe-Flasher/releases)**；另附微码开关 `微码开关工具.bat` 与体检工具 `运行态诊断.bat` |
@@ -189,7 +191,7 @@
 
 <a id="supported-boards"></a>
 
-### 📋 支持主板一览（共 17 品牌 / 111 款主板）
+### 📋 支持主板一览（共 17 品牌 / 113 款主板）
 
 #### 华南金牌 (Huananzhi)（26）
 
@@ -389,7 +391,7 @@
   </tbody>
 </table>
 
-#### 精粤 (Jingyue)（23）
+#### 精粤 (Jingyue)（24）
 
 <table>
   <thead>
@@ -463,6 +465,13 @@
       <td>原生（免工具）</td>
       <td>⚠️ 未实机测试</td>
       <td><a href="https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-TITANIUM-D3-V1.21/Jingyue-X99-TITANIUM-D3-V1.21-flash-kit.zip">刷写套件</a></td>
+      <td><a href="https://github.com/snow930/SnowMod-X99BIOS/discussions">打卡反馈</a></td>
+    </tr>
+    <tr>
+      <td><a href="Jingyue-X99M-GAMING-D3/README.md"><strong>X99M GAMING D3 V1.0</strong>（<code>X9MPS004</code> · DDR3 · C612 SPS · <code>v5.6</code>）</a></td>
+      <td>原生（免工具）</td>
+      <td>⚠️ 未实机测试</td>
+      <td><a href="https://github.com/snow930/SnowMod-X99BIOS/releases/download/Jingyue-X99M-GAMING-D3/Jingyue-X99M-GAMING-D3-flash-kit.zip">刷写套件</a></td>
       <td><a href="https://github.com/snow930/SnowMod-X99BIOS/discussions">打卡反馈</a></td>
     </tr>
     <tr>
@@ -694,7 +703,7 @@
   </tbody>
 </table>
 
-#### 科脑 (KOENAO)（18）
+#### 科脑 (KOENAO)（19）
 
 <table>
   <thead>
@@ -778,6 +787,13 @@
       <td><a href="https://snow930.github.io/boards/koenao-zx-x99d3-v1-5/#checkin">打卡反馈</a></td>
     </tr>
     <tr>
+      <td><a href="Koenao-X99-KLX99114/README.md"><strong>X99 (KLX99114)</strong>（<code>KLX99114</code> · 8MB 纯 BIOS · 原生 ReBAR + <code>0x0081</code> · <code>v5.6</code>）</a></td>
+      <td>原生（免工具）</td>
+      <td>⚠️ 未实机测试</td>
+      <td><a href="https://github.com/snow930/SnowMod-X99BIOS/releases/download/Koenao-X99-KLX99114/Koenao-X99-KLX99114-flash-kit.zip">刷写套件</a></td>
+      <td><a href="https://github.com/snow930/SnowMod-X99BIOS/discussions">打卡反馈</a></td>
+    </tr>
+    <tr>
       <td><a href="Koenao-X99-KLX99115/README.md"><strong>X99 (KLX99115)</strong>（<code>KLX99115</code> · 16MB · 科脑系未知丝印 · 原生 ReBAR + <code>0x0081</code> + FIT 修复）</a></td>
       <td>原生（免工具）</td>
       <td>⚠️ 未实机测试</td>
@@ -785,7 +801,7 @@
       <td>—</td>
     </tr>
     <tr>
-      <td><a href="Koenao-X99E3-V1.4/README.md"><strong>X99E3 V1.4</strong>（<code>X99P3003</code> · DDR3 · 16MB · 原生 ReBAR + <code>0x0081</code>）</a></td>
+      <td><a href="Koenao-X99E3-V1.4/README.md"><strong>X99E3 V1.4 / X99E V1.3</strong>（<code>X99P3003</code> · DDR3 · 16MB · 同底包通用 · 原生 ReBAR + <code>0x0081</code>）</a></td>
       <td>原生（免工具）</td>
       <td>⚠️ 未实机测试</td>
       <td><a href="https://github.com/snow930/SnowMod-X99BIOS/releases/download/Koenao-X99E3-V1.4/Koenao-X99E3-V1.4-flash-kit.zip">刷写套件</a></td>
@@ -820,14 +836,14 @@
       <td><a href="https://github.com/snow930/SnowMod-X99BIOS/discussions/58">打卡反馈</a></td>
     </tr>
     <tr>
-      <td><a href="Koenao-ZX-D3M-V1.2/README.md"><strong>ZX-D3M V1.2</strong>（<code>99D3M005</code> · DDR3 · 8系桥）</a></td>
+      <td><a href="Koenao-ZX-D3M-V1.2/README.md"><strong>ZX-D3M V1.2</strong>（<code>99D3M005</code> · DDR3 · 8系桥 · 实测与 <code>V1.21</code> 8M 通刷）</a></td>
       <td>原生（免工具）</td>
-      <td>✅ 社区已实测（_DEF）</td>
+      <td>✅ 社区已实测</td>
       <td><a href="https://github.com/snow930/SnowMod-X99BIOS/releases/download/Koenao-ZX-D3M-V1.2/Koenao-ZX-D3M-V1.2-flash-kit.zip">刷写套件</a></td>
       <td><a href="https://snow930.github.io/boards/koenao-zx-d3m-v1-2/#checkin">打卡反馈</a></td>
     </tr>
     <tr>
-      <td><a href="Koenao-ZX-X99D3M-V1.21/README.md"><strong>ZX-X99D3M V1.21</strong>（<code>99D3M006</code> · DDR3 · 仅8M）</a></td>
+      <td><a href="Koenao-ZX-X99D3M-V1.21/README.md"><strong>ZX-X99D3M V1.21</strong>（<code>99D3M006</code> · DDR3 · 仅8M · 实测与 <code>V1.2</code> 通刷）</a></td>
       <td>原生（免工具）</td>
       <td>✅ 社区已实测</td>
       <td><a href="https://github.com/snow930/SnowMod-X99BIOS/releases/download/Koenao-ZX-X99D3M-V1.21/Koenao-ZX-X99D3M-V1.21-flash-kit.zip">刷写套件</a></td>
@@ -945,7 +961,7 @@
       <td><a href="https://snow930.github.io/boards/kingbox-x99-ultra-d4/#checkin">打卡反馈</a></td>
     </tr>
     <tr>
-      <td><a href="Kingbox-X99-Ultra-D3/README.md"><strong>X99Ultra-D3</strong>（<code>X9UD3001</code> · 仅 8MB BIOS 区，兼容 <code>X99Ultra-V2.0-D3</code>）</a></td>
+      <td><a href="Kingbox-X99-Ultra-D3/README.md"><strong>X99Ultra-D3</strong>（<code>X9UD3001</code> · 仅 8MB BIOS 区，兼容 <code>X99Ultra-V2.0-D3</code>；社区实测可跨刷科脑 <code>ZX-D3M V1.2/V1.21</code> 修复 SYSFAN 调速与 EFI Shell）</a></td>
       <td>原生（免工具）</td>
       <td>✅ 社区已实测</td>
       <td><a href="https://github.com/snow930/SnowMod-X99BIOS/releases/download/Kingbox-X99-Ultra-D3/Kingbox-X99-Ultra-D3-flash-kit.zip">刷写套件</a></td>
@@ -1109,7 +1125,7 @@
   </thead>
   <tbody>
     <tr>
-      <td><a href="TG-X99G581/README.md"><strong>TG-X99G581</strong>（<code>X99H8816</code> · H6.1 · 同源移植 ReBAR · 严禁与精粤同 FID 混刷）</a></td>
+      <td><a href="TG-X99G581/README.md"><strong>TG-X99G581 / X99H671 DDR3</strong>（<code>X99H8816</code> · H6.1/H81 · 同底包通用 · 严禁与精粤同 FID 混刷）</a></td>
       <td>原生（免工具）</td>
       <td>⚠️ 未实机测试</td>
       <td><a href="https://github.com/snow930/SnowMod-X99BIOS/releases/download/TG-X99G581/TG-X99G581-flash-kit.zip">刷写套件</a></td>
@@ -1445,7 +1461,7 @@
 
 **Kingbox-X99-Ultra-D3** — [`Kingbox-X99-Ultra-D3/`](Kingbox-X99-Ultra-D3/README.md)，镜像 `KBD3ZH_8M.bin`
 - 主板：黑金刚 KINGBOX X99Ultra-D3（`X9UD3001`，仅 8 MB 纯 BIOS Region，兼容 `X99Ultra-V2.0-D3`）
-- 下载：[8MB 镜像][KBD3-8M] · [完整刷写套件（一键刷写）][KBD3-KIT]（✅ 社区已实测）
+- 下载：[8MB 镜像][KBD3-8M] · [完整刷写套件（一键刷写）][KBD3-KIT]（✅ 社区已实测；B 站「风挽寄遥舟」实测 8 MB 跨刷科脑 `ZX-D3M V1.2 / V1.21` 可修复 `SYSFAN` 调速与 `EFI Shell` 缺失）
 - 基底：原厂 8 MB 底包 `X9UD3001_8M.rom`（SMBIOS `KINGBOX / X99Ultra-D3`）；移除 `0x306F2` 并维护 `FIT`/`MPDT`，E5 v4 微码保留 `0x0B000038`
 - ReBAR：原厂原生 `PciBus` 开箱默认启用（免 `ReBarState.exe`）
 - 亮点：中英对照与批注菜单 + SimSun 16px 点阵字库（913 字形）+ `A134C001` v5（`IntelSetup=0x17EC`，三路 `[-]` 负压 + PCU CSR + `PpmInitialize` 3 补丁）+ 解锁 `OverClocking` 双门防灰显 + 反向 `Overclocking Lock = 1` + SnowMod 三层品牌印记（重渲染 `1920×1080 24bpp` Logo）

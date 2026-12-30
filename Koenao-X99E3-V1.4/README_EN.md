@@ -12,6 +12,8 @@
 | **Sweet-Spot Default** | `X99E3ZH_8M.bin` | CSM off, 4G/ReBAR on, tuned turbo preset | **Only if** OS drive is confirmed **GPT (UEFI boot)** + UEFI/GOP GPU compatible with Above 4G/ReBAR |
 
 > ⚠️ **Untested on physical hardware** | Modded from the 16 MB programmer dump `Koenao_X99E3_V1_4_MX25L12833F.BIN` (`$FID = X99P3003`, `02/22/2024`, SMBIOS `INTEL / X99E / V1.0`). **All 1,505 runtime dirty NVARs in the stock dump have been wiped**, rebuilding `FV[0]` cleanly from the factory `9221315B` template.
+>
+> **Same-Base Dedup Compatibility (verified 2026-12-30)**: Byte-by-byte comparison confirms **`科脑X99E V1.3 DDR3版本原BIOS.rom`** (`16,777,216 B`, `MD5=619ac038d2e025a68118b42925ef9525`, `SHA-256=52a0548f92d8ca32829fd72a5a36934ad49f19d2baac7f9133f662b25a946649`, `$FID = X99P3003`, `02/22/2024`, `ME 6.0.30.1199`) has **0-byte difference** across `IFD+ME`, `FV_MAIN`, `FIT`, `FV_BB`, and `StdDefaults` (`6,400 B`) — differing only in runtime NVRAM. **Koenao X99E V1.3 DDR3 uses this exact firmware; no duplicate board folder is needed.**
 
 ## 1. Board & Stock Baseline
 

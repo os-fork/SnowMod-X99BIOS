@@ -134,6 +134,14 @@ function Read-RestoreChoice {
     }
 }
 
+# FPT 的路径回显可能使用本地代码页，仅在显示时用实际传入的路径替换。
+function Format-FptDumpLine($Line, [string]$DumpPath) {
+    if ($DumpPath -and $Line -is [string] -and $Line -match '^(\s*Writing flash contents to file\s+")[^"]*(".*)$') {
+        return $Matches[1] + $DumpPath + $Matches[2]
+    }
+    return $Line
+}
+
 function Invoke-FlashTool([string[]]$Options, [switch]$Allow26, [switch]$Quiet) {
     if ($profile -and $profile.folder -ne '.') {
         $Options = @($Options | ForEach-Object { if ($_ -like '-*') { $_ } else { "..\..\$_" } })
@@ -149,7 +157,11 @@ function Invoke-FlashTool([string[]]$Options, [switch]$Allow26, [switch]$Quiet) 
             try { [IO.File]::WriteAllText((Join-Path $WorkDir "日志\$Run-闪存探测.log"), $text, [Text.Encoding]::UTF8) } catch {}
         }
     } else {
-        $out | Out-Host
+        if ($Options[0] -eq '-d') {
+            $out | ForEach-Object { Format-FptDumpLine $_ $Options[1] } | Out-Host
+        } else {
+            $out | Out-Host
+        }
     }
     if ($Options[0] -eq '-i') {
         if ($text -match '(?i)\b(?:ME|SPS|FW)\s+(?:Firmware\s+)?Version\s*[:=]\s*(\d+(?:\.\d+){3})') { $script:CompatMe=$Matches[1] }

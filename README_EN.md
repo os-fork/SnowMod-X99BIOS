@@ -35,7 +35,7 @@
 
 | Section | Summary | Section | Summary |
 | :--- | :--- | :--- | :--- |
-| [✨ Key Features](#key-features) | 5 improvements over stock | [📋 Supported Boards](#supported-boards) | **111 boards &amp; downloads** |
+| [✨ Key Features](#key-features) | 5 improvements over stock | [📋 Supported Boards](#supported-boards) | **113 boards &amp; downloads** |
 | [🚀 Beginner Guide](#quick-start) | Flash, tune & troubleshoot | [🏷️ File Naming & Versions](#naming-conventions) | `.ROM` / `_8M` / Sweet-Spot / `_DEF` |
 | [📢 Recent Updates](#recent-updates) | Latest releases & check-ins | [📖 Detailed Flashing & Tuning](#step-1-flash) | Advanced options & microcode |
 | [🖥️ ReBAR & Legacy GPU](#rebar-compat) | Pure UEFI & non-GOP notes | [⚠️ Warnings & Notes](#warnings) | Safety & recovery tips |
@@ -46,7 +46,7 @@
 
 ### ✨ Key Features
 
-| Area | Stock BIOS | Snow X99 (111 Boards; New Boards Built on v5.6) |
+| Area | Stock BIOS | Snow X99 (113 Boards; New Boards Built on v5.6) |
 | :--- | :--- | :--- |
 | 🌐 **Bilingual Menu** | English-only, hard for beginners | Clean Chinese menu with original English labels and notes on the right; complete built-in font with zero missing glyphs |
 | ⚡ **Turbo / Undervolt / OC** | Multi-core turbo capped; requires manual EFI mod; no direct undervolt or OC | Unlocks E5 v3 all-core turbo out of the box with in-BIOS undervolting (persists after sleep/wake); supports unlocked CPU multiplier & +/- offset or fixed voltage; dual-socket synced; ships **Sweet-Spot** & **`_DEF`** variants ([Convergence Matrix](docs/CONVERGENCE_MATRIX.md)) |
@@ -128,8 +128,10 @@
 
 ### 📢 Recent Updates
 
-> Only the most recent updates (2026-12-21 ~ 2026-12-29) are shown below; see [CHANGELOG_EN.md](CHANGELOG_EN.md) for the full history.
+> Only the most recent updates (2026-12-21 ~ 2026-12-30) are shown below; see [CHANGELOG_EN.md](CHANGELOG_EN.md) for the full history.
 
+* **2026-12-30 (Added Koenao `KLX99114` 8MB pure BIOS & JGINYUE `X99M GAMING D3 V1.0` `X9MPS004`; 113 Boards / 17 Brands, `v5.6` Stack; 2 Dedup Verifications)**: Added [Koenao-series X99 (`KLX99114`)](Koenao-X99-KLX99114/README_EN.md) (8MB `-bios` only, legacy `Ser8989_DXETurboHack` removed, native ReBAR, `Form 0x0081` + `$SPF` sync) and [JGINYUE X99M GAMING D3 V1.0](Jingyue-X99M-GAMING-D3/README_EN.md) (`$FID = X9MPS004`, `2024-10-09`, genuine C612 `SPS 3.1.3.72`, 3 top-level FVs, native ReBAR). Verified **`科脑X99E V1.3 DDR3`** is 0-byte identical outside runtime NVRAM to [Koenao-X99E3-V1.4](Koenao-X99E3-V1.4/README_EN.md), and **`X99H671 DDR3`** is 0-byte identical outside runtime NVRAM to [TG-X99G581](TG-X99G581/README_EN.md) (no duplicate folders needed).
+* **2026-12-30 (Community Check-in: KOENAO `ZX-D3M V1.2` ↔ `ZX-X99D3M V1.21` Cross-Flash & `KINGBOX X99Ultra-D3` Fix)**: [KOENAO ZX-D3M V1.2](Koenao-ZX-D3M-V1.2/README_EN.md) (`$FID = 99D3M005`) promoted to `✅ Community-tested` — Bilibili user **风挽寄遥舟** confirmed on real hardware that the 8 MB BIOS regions of **KOENAO `ZX-D3M V1.2` (`99D3M005`) and [KOENAO ZX-X99D3M V1.21](Koenao-ZX-X99D3M-V1.21/README_EN.md) (`99D3M006`) are cross-flashable with all functions working normally** (`V1.21` ships a newer base BIOS). Additionally, **`SYSFAN` speed control failure and missing `EFI Shell`** on these boards can be resolved by cross-flashing **[KINGBOX X99Ultra-D3](Kingbox-X99-Ultra-D3/README_EN.md)** (`$FID = X9UD3001`, 8 MB `-bios` region only). Always back up your stock BIOS first, flash only the 8 MB `-bios` region, and keep an SPI programmer handy (batch differences may apply). Docs-only update; **no BIOS image changes**, existing users do not need to re-flash.
 * **2026-12-29 (Added KOENAO `ZX-X99D4M4 V1.11`; 109 Boards / 16 Brands, `v5.6` Stack)**: Added [KOENAO ZX-X99D4M4 V1.11](Koenao-ZX-X99D4M4-V1.11/README_EN.md) (`⚠️ Untested`, `$FID = X99M4003`, `2023-09-05`, DDR4, desktop 8-series PCH / `ME 9.1.37.1002`, `PCHSTRP0 = 0x0020D783`, `NCT5532D`): removed `0x306F2:0x43` keeping `0x406F1:0xB000036`, `MPDT` &amp; `FIT @ 0xFFD90000`; injected committed `HEAD` `A134C001 v5.6` (`D4m411A134D`) &amp; `A134S3Pei v5.6`; **kept untouched stock `PpmInitialize`** to prevent D4M4 reboot loops and stock dual-switch native ReBAR `PciBus`; unlocked `0x03F0`/`0x007D`/`0x007E`/`0x0381`/`0x03A3 (PP0)` &amp; `Form 0x0081` (`$SPF` `2,111` pointers shifted `+15`); 4-store sync incl. active `FV[1]` `attr=0x88` tails; `SimSun 16px` `896` glyphs (`0` missing); ships `D4M411ZH` &amp; `D4M411ZH_DEF` (**do NOT cross-flash with `V1.13 / X99M4004`**).
 * **2026-12-29 (Added `PASN X99-I9T V1.3` GUI Edition (`X99104`); 111 Boards / 17 Brands, `v5.6` Stack)**: Added [**PASN X99-I9T V1.3 (GUI)**](PASN-X99-I9T-V1.3-GUI/README_EN.md) (`$FID = X99104`, `2018-10-11`, DDR4, MSI Click BIOS II GUI, 8-series `ME 9.1.40.1000`, `NCT6792D`, `ReBarDxe + ReBarState.exe`, clean `FV[0]` + `Form 0x0081`/`0x03A3` unlocked, `966` glyphs, stock `OemLogo`/`MyOemLogo1`/JPEG `Logo.bmp` preserved, `v5.6`, `⚠️ Untested`; **same motherboard as classic text-UI `X9I9T006`** — clear CMOS after switching editions).
 * **2026-12-29 (Added `PASN I9T V1.3` &amp; Rebuilt HUANANZHI `X99-T8 V7.0` on Official Clean Stock; 110 Boards / 17 Brands, `v5.6` Stack)**: [**PASN I9T V1.3**](PASN-X99-I9T-V1.3/README_EN.md) (`$FID = X9I9T006`, `2018-01-26`, 8-series `ME 9.1.40.1000`, `NCT6792D`, `ReBarDxe + ReBarState.exe`, `.rsrc+0x20` unlocked `Form 0x0081` &amp; `0x03A3`, `917` glyphs, `v5.6`); [**HUANANZHI X99-T8 V7.0**](Huananzhi-X99-T8-V7.0/README_EN.md) switched to official clean factory `99t8v70.bin` (`2026-09-14` package, `0x306F2:0x3D` removed) and rebuilt all 8 ZH/EN variants on `v5.6` (`918` glyphs + `SnowModGopLogoDxe`). Both `⚠️ Untested`.
@@ -174,11 +176,11 @@
 
 ### 🏷️ File Naming & Versions
 
-All 111 boards in this repository use **SnowMod v5.5** (existing 104 boards) or **SnowMod v5.6** (the 7 boards added/rebuilt since 2026-12-28 from `HEAD`). Numbers in filenames only identify firmware revisions or PCB variants—they are **not factory vendor versions**:
+All 113 boards in this repository include 102 standard boards on **SnowMod v5.5**, 8 standard boards added/rebuilt since 2026-12-28 on **SnowMod v5.6** (`HEAD`), and 3 `programmer_only` boards outside the standard matrix. Numbers in filenames only identify firmware revisions or PCB variants—they are **not factory vendor versions**:
 
 | Category | Description |
 | :--- | :--- |
-| **Dual firmware files** | `*.ROM` (full 16MB image for SPI programmers) and `*_8M.bin` (8MB BIOS region only, **recommended for Windows flashing** without touching ME/MAC; 5 pure-8MB boards ship 8MB only) |
+| **Dual firmware files** | `*.ROM` (full 16MB image for SPI programmers) and `*_8M.bin` (8MB BIOS region only, **recommended for Windows flashing** without touching ME/MAC; 6 pure-8MB boards ship 8MB only) |
 | **Sweet-Spot Default** | Standard filename (e.g. `TFZH_V30_8M.bin`); turbo on, mild undervolt (`-30/-20 mV`), `56s` power limits, CSM off, native ReBAR, and `C0/C1` — **only for confirmed GPT drives + UEFI/GOP GPUs compatible with Above 4G/ReBAR** |
 | **Stock Defaults (`_DEF`)** | `_DEF` suffix (e.g. `TFZH_V30_DEF_8M.bin`); **keeps 100% of modded features** while restoring factory defaults (CSM on, 4G/ReBAR off, `0 mV`) — **required for MBR OS drives**, legacy/non-ReBAR GPUs (e.g. R9 390), mining/non-GOP cards, or when unsure |
 | **Flash kits & tools** | Each board ships a `*-flash-kit.zip` archive. Prefer `一键刷写BIOS.bat` or GUI **[SnowMod Helper (Beta)](https://github.com/snow930/SnowMod-X99-Safe-Flasher/releases)**; also bundles `微码开关工具.bat` and `运行态诊断.bat` |
@@ -189,7 +191,7 @@ All 111 boards in this repository use **SnowMod v5.5** (existing 104 boards) or 
 
 <a id="supported-boards"></a>
 
-### 📋 Supported Motherboards (17 Brands / 111 Models)
+### 📋 Supported Motherboards (17 Brands / 113 Models)
 
 #### HUANANZHI (26)
 
@@ -389,7 +391,7 @@ All 111 boards in this repository use **SnowMod v5.5** (existing 104 boards) or 
   </tbody>
 </table>
 
-#### JGINYUE (23)
+#### JGINYUE (24)
 
 <table>
   <thead>
@@ -463,6 +465,13 @@ All 111 boards in this repository use **SnowMod v5.5** (existing 104 boards) or 
       <td>Native (no tool)</td>
       <td>⚠️ Untested</td>
       <td><a href="https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-TITANIUM-D3-V1.21/Jingyue-X99-TITANIUM-D3-V1.21-flash-kit.zip">Flash Kit</a></td>
+      <td><a href="https://github.com/snow930/SnowMod-X99BIOS/discussions">Check-in</a></td>
+    </tr>
+    <tr>
+      <td><a href="Jingyue-X99M-GAMING-D3/README_EN.md"><strong>X99M GAMING D3 V1.0</strong> (<code>X9MPS004</code> · DDR3 · C612 SPS · <code>v5.6</code>)</a></td>
+      <td>Native (no tool)</td>
+      <td>⚠️ Untested</td>
+      <td><a href="https://github.com/snow930/SnowMod-X99BIOS/releases/download/Jingyue-X99M-GAMING-D3/Jingyue-X99M-GAMING-D3-flash-kit.zip">Flash Kit</a></td>
       <td><a href="https://github.com/snow930/SnowMod-X99BIOS/discussions">Check-in</a></td>
     </tr>
     <tr>
@@ -694,7 +703,7 @@ All 111 boards in this repository use **SnowMod v5.5** (existing 104 boards) or 
   </tbody>
 </table>
 
-#### KOENAO (18)
+#### KOENAO (19)
 
 <table>
   <thead>
@@ -778,6 +787,13 @@ All 111 boards in this repository use **SnowMod v5.5** (existing 104 boards) or 
       <td><a href="https://snow930.github.io/boards/koenao-zx-x99d3-v1-5/#checkin">Check-in</a></td>
     </tr>
     <tr>
+      <td><a href="Koenao-X99-KLX99114/README_EN.md"><strong>X99 (KLX99114)</strong> (<code>KLX99114</code> · 8MB pure BIOS · native ReBAR + <code>0x0081</code> · <code>v5.6</code>)</a></td>
+      <td>Native (no tool)</td>
+      <td>⚠️ Untested</td>
+      <td><a href="https://github.com/snow930/SnowMod-X99BIOS/releases/download/Koenao-X99-KLX99114/Koenao-X99-KLX99114-flash-kit.zip">Flash Kit</a></td>
+      <td><a href="https://github.com/snow930/SnowMod-X99BIOS/discussions">Check-in</a></td>
+    </tr>
+    <tr>
       <td><a href="Koenao-X99-KLX99115/README_EN.md"><strong>X99 (KLX99115)</strong> (<code>KLX99115</code> · 16MB · Koenao-family TBD PCB · native ReBAR + <code>0x0081</code> + FIT fix)</a></td>
       <td>Native (no tool)</td>
       <td>⚠️ Untested</td>
@@ -785,7 +801,7 @@ All 111 boards in this repository use **SnowMod v5.5** (existing 104 boards) or 
       <td>—</td>
     </tr>
     <tr>
-      <td><a href="Koenao-X99E3-V1.4/README_EN.md"><strong>X99E3 V1.4</strong> (<code>X99P3003</code> · DDR3 · 16MB · native ReBAR + <code>0x0081</code>)</a></td>
+      <td><a href="Koenao-X99E3-V1.4/README_EN.md"><strong>X99E3 V1.4 / X99E V1.3</strong> (<code>X99P3003</code> · DDR3 · 16MB · same-base · native ReBAR + <code>0x0081</code>)</a></td>
       <td>Native (no tool)</td>
       <td>⚠️ Untested</td>
       <td><a href="https://github.com/snow930/SnowMod-X99BIOS/releases/download/Koenao-X99E3-V1.4/Koenao-X99E3-V1.4-flash-kit.zip">Flash Kit</a></td>
@@ -820,14 +836,14 @@ All 111 boards in this repository use **SnowMod v5.5** (existing 104 boards) or 
       <td><a href="https://github.com/snow930/SnowMod-X99BIOS/discussions/58">Check-in</a></td>
     </tr>
     <tr>
-      <td><a href="Koenao-ZX-D3M-V1.2/README_EN.md"><strong>ZX-D3M V1.2</strong> (<code>99D3M005</code> · DDR3 · 8-series)</a></td>
+      <td><a href="Koenao-ZX-D3M-V1.2/README_EN.md"><strong>ZX-D3M V1.2</strong> (<code>99D3M005</code> · DDR3 · 8-series · 8M cross-flash w/ <code>V1.21</code>)</a></td>
       <td>Native (no tool)</td>
-      <td>✅ Community-tested (_DEF)</td>
+      <td>✅ Community-tested</td>
       <td><a href="https://github.com/snow930/SnowMod-X99BIOS/releases/download/Koenao-ZX-D3M-V1.2/Koenao-ZX-D3M-V1.2-flash-kit.zip">Flash Kit</a></td>
       <td><a href="https://snow930.github.io/boards/koenao-zx-d3m-v1-2/#checkin">Check-in</a></td>
     </tr>
     <tr>
-      <td><a href="Koenao-ZX-X99D3M-V1.21/README_EN.md"><strong>ZX-X99D3M V1.21</strong> (<code>99D3M006</code> · DDR3 · 8MB only)</a></td>
+      <td><a href="Koenao-ZX-X99D3M-V1.21/README_EN.md"><strong>ZX-X99D3M V1.21</strong> (<code>99D3M006</code> · DDR3 · 8MB only · cross-flash w/ <code>V1.2</code>)</a></td>
       <td>Native (no tool)</td>
       <td>✅ Community-tested</td>
       <td><a href="https://github.com/snow930/SnowMod-X99BIOS/releases/download/Koenao-ZX-X99D3M-V1.21/Koenao-ZX-X99D3M-V1.21-flash-kit.zip">Flash Kit</a></td>
@@ -945,7 +961,7 @@ All 111 boards in this repository use **SnowMod v5.5** (existing 104 boards) or 
       <td><a href="https://snow930.github.io/boards/kingbox-x99-ultra-d4/#checkin">Check-in</a></td>
     </tr>
     <tr>
-      <td><a href="Kingbox-X99-Ultra-D3/README_EN.md"><strong>X99Ultra-D3</strong> (<code>X9UD3001</code> · 8MB BIOS Region only, compatible with <code>X99Ultra-V2.0-D3</code>)</a></td>
+      <td><a href="Kingbox-X99-Ultra-D3/README_EN.md"><strong>X99Ultra-D3</strong> (<code>X9UD3001</code> · 8MB BIOS Region only, compatible with <code>X99Ultra-V2.0-D3</code>; community cross-flash fixes <code>SYSFAN</code> &amp; EFI Shell on KOENAO <code>ZX-D3M V1.2/V1.21</code>)</a></td>
       <td>Native (no tool)</td>
       <td>✅ Community Tested</td>
       <td><a href="https://github.com/snow930/SnowMod-X99BIOS/releases/download/Kingbox-X99-Ultra-D3/Kingbox-X99-Ultra-D3-flash-kit.zip">Flash Kit</a></td>
@@ -1109,7 +1125,7 @@ All 111 boards in this repository use **SnowMod v5.5** (existing 104 boards) or 
   </thead>
   <tbody>
     <tr>
-      <td><a href="TG-X99G581/README_EN.md"><strong>TG-X99G581</strong> (<code>X99H8816</code> · H6.1 · ported native ReBAR · never cross-flash with JGINYUE same FID)</a></td>
+      <td><a href="TG-X99G581/README_EN.md"><strong>TG-X99G581 / X99H671 DDR3</strong> (<code>X99H8816</code> · H6.1/H81 · same-base · never cross-flash with JGINYUE same FID)</a></td>
       <td>Native (no tool)</td>
       <td>⚠️ Untested</td>
       <td><a href="https://github.com/snow930/SnowMod-X99BIOS/releases/download/TG-X99G581/TG-X99G581-flash-kit.zip">Flash Kit</a></td>
@@ -1445,7 +1461,7 @@ All 111 boards in this repository use **SnowMod v5.5** (existing 104 boards) or 
 
 **Kingbox-X99-Ultra-D3** — [`Kingbox-X99-Ultra-D3/`](Kingbox-X99-Ultra-D3/README_EN.md), image `KBD3ZH_8M.bin`
 - Board: KINGBOX X99Ultra-D3 (`X9UD3001`, 8MB BIOS Region only, compatible with `X99Ultra-V2.0-D3`)
-- Download: [8MB image][KBD3-8M] · [Flash Kit][KBD3-KIT] (✅ community-tested)
+- Download: [8MB image][KBD3-8M] · [Flash Kit][KBD3-KIT] (✅ community-tested; Bilibili user **风挽寄遥舟** confirmed 8 MB cross-flash onto KOENAO `ZX-D3M V1.2 / V1.21` fixes `SYSFAN` speed control and missing `EFI Shell`)
 - Base: stock 8MB BIOS-region image `X9UD3001_8M.rom` (SMBIOS `KINGBOX / X99Ultra-D3`); `0x306F2` removed with `FIT`/`MPDT` preserved, E5 v4 `0x406F1 rev 0x0B000038` preserved
 - ReBAR: stock native `PciBus` enabled out-of-the-box (no `ReBarState.exe`)
 - Highlights: full Chinese–English reference & annotation UI + SimSun 16px bitmap font (913 glyphs) + `A134C001` v5 (`IntelSetup=0x17EC`, 3-rail `[-]` undervolt + PCU CSR + 3 `PpmInitialize` patches) + `OverClocking` SuppressIf/GrayOutIf unlocked + reverse `Overclocking Lock = 1` + 3-layer SnowMod branding (`1920×1080 24bpp` re-rendered logo)

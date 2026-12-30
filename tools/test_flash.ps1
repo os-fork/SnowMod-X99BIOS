@@ -7,6 +7,11 @@ $body=($src -split '#===PS===')[1]
 $null=[scriptblock]::Create($body)
 . ([scriptblock]::Create((Get-Content "$repo\common\flash-core.ps1" -Raw -Encoding UTF8)))
 function Assert-Result($ok,$msg) { if (!$ok) { throw $msg } }
+foreach ($path in '备份\123-BIOS备份.bin','..\..\备份\123-完整SPI备份.bin') {
+    $line='Writing flash contents to file "����\123.bin"...'
+    Assert-Result ((Format-FptDumpLine $line $path) -ceq ('Writing flash contents to file "' + $path + '"...')) 'FPT dump path'
+    Assert-Result ((Format-FptDumpLine 'Error 26: denied' $path) -ceq 'Error 26: denied') 'FPT error preserved'
+}
 # 只执行退出等待函数，用模拟按键检查连续回车、Esc 和字母均不会关闭窗口。
 foreach ($bat in 'Aigo-X99-D3MAX/一键刷写BIOS.bat','tools/兼容性体检.bat','tools/微码开关工具.bat','tools/运行态诊断.bat','tools/鸡血超频检测.bat') {
     $source=Get-Content -LiteralPath (Join-Path $repo $bat) -Raw -Encoding UTF8

@@ -15,6 +15,8 @@
 > **验证状态**：✅ 社区已实测（社区玩家实机验证通过）
 >
 > [Discussion #19](https://github.com/snow930/SnowMod-X99BIOS/discussions/19) — 2190HAOCESUE 使用 E5-2696 v3 和 RX 5700 XT，UEFI 启动正常，GPU-Z 显示 ReBAR 已启用。
+>
+> **跨刷反馈（2026-12-30）**：B 站用户 **风挽寄遥舟** 实测将本板 8 MB BIOS（仅刷 `-bios` 区）跨刷至科脑 [ZX-D3M V1.2](../Koenao-ZX-D3M-V1.2/README.md)（`99D3M005`）/ [ZX-X99D3M V1.21](../Koenao-ZX-X99D3M-V1.21/README.md)（`99D3M006`），可解决 `SYSFAN` 无法调速与 `EFI Shell` 缺失问题（不同生产批次可能存在差异，跨刷前请务必备份原机 BIOS、仅刷 8 MB `-bios` 区并备好编程器）。
 > **快速入口**：[📦 下载一键刷写套件 (Kingbox-X99-Ultra-D3-flash-kit.zip)](https://github.com/snow930/SnowMod-X99BIOS/releases/download/Kingbox-X99-Ultra-D3/Kingbox-X99-Ultra-D3-flash-kit.zip)
 
 基于黑金刚 X99Ultra-D3 原厂 8 MB 纯 BIOS Region 底包 [`bak/X9UD3001_8M.rom`](bak/X9UD3001_8M.rom) 深度定制（经逐 FFS 模块比对，`KINGBOX X99Ultra-V2.0-D3` 2026-04-24 8 MB 提取包与 `X9UD3001` 全部 310 个模块代码完全一致，仅 SMBIOS 日期不同，可直接通用本固件）。**不用手动外挂 EFI 驱动**，刷完即可在全中文界面里直接调核心/缓存/SA 三路降压与全核鸡血，并原生支持 ReBAR 开箱即用。

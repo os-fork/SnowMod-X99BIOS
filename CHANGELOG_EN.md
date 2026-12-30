@@ -12,6 +12,30 @@ Because each motherboard's one-click flash kit (`*-flash-kit.zip`) is updated in
 
 ---
 
+## 2026-12-30
+
+### ➕ Added Koenao `KLX99114` (8MB Pure BIOS) & JGINYUE `X99M GAMING D3 V1.0` (`X9MPS004`) (113 Boards / 17 Brands, `v5.6` Stack) & 2 Dedup Verifications
+
+* **[Koenao-series X99 (`KLX99114`)](Koenao-X99-KLX99114/README_EN.md)** (`$FID = KLX99114`, `2024-03-06`, SMBIOS `INTEL / X99`, `NCT5532D`, **8 MB pure BIOS Region**, `⚠️ Untested`):
+  * Ships 8 MB images only (`KL114ZH_8M.bin` / `KL114ZH_DEF_8M.bin`) with `X_DOS_BIOS_ONLY.bat` (`-bios`).
+  * Stock omits `0x000306F2` but contains legacy `Ser8989_DXETurboHack` (`E7DF4CFA`), now removed; injected `A134C001 v5.6` (`Kl114A134Dg`), 3-site `PpmInitialize` patch (`7 B`), and `A134S3Pei v5.6`; kept native ReBAR `PciBus` (`69,216 B`); Mode 0 `800×600`; safely expanded `Platform .rsrc +0x20`, inserted `Form 0x0081` + `2,111` `$SPF` pointer shifts, unlocked `0x03F0`/`0x007D`/`0x007E`/`0x0381`/`0x03A3 (PP0)`; 4-store sync + active `FV[1]` tail alignment; `SimSun 16px` `895` glyphs (`0` missing, Above 4G anti-garbled warning included); `AMITSE` bars + `SnowModBrandDxe` (`SnowMod-KL114-v5.6`) + `SnowModGopLogoDxe`.
+* **[JGINYUE X99M GAMING D3 V1.0](Jingyue-X99M-GAMING-D3/README_EN.md)** (`$FID = X9MPS004`, `2024-10-09`, DDR3, genuine C612 `SPS 3.1.3.72`, `PCHSTRP0 = 0x41209783`, `NCT5532D`, 16 MB SPI, 3 top-level FVs, `⚠️ Untested`):
+  * Built from stock `X9MPS004.bin` (ignoring legacy `JX_BIOS.bin`); ships `MGD304ZH.ROM` / `MGD304ZH_8M.bin` and `MGD304ZH_DEF.ROM` / `MGD304ZH_DEF_8M.bin` (never cross-flash with `ARGB V3.1` `X9MPS007`).
+  * Removed `0x000306F2 (0x3D)`, pinned `MPDT`, updated `FIT[1..3]`; injected `A134C001 v5.6` (`Mgd304A134D`), 3-site `PpmInitialize` patch (`7 B`), and `A134S3Pei v5.6`; kept native ReBAR `PciBus` (`69,376 B`) and stock `800×600` Mode 0; unlocked `0x03F0`/`0x007D`/`0x007E`/`0x0381`/`0x03A3 (PP0)` (`Form 0x0081` already open); 4-store sync; `SimSun 16px` `916` glyphs (`0` missing, Above 4G anti-garbled warning included); `UEFIExtract` `0` warnings; `AMITSE` bars + `SnowModBrandDxe` (`SnowMod-MGD304-v5.6`) + `SnowModGopLogoDxe`.
+* **Same-Base Dedup Verifications (0 B diff outside runtime NVRAM, no duplicate folders)**:
+  * **`科脑X99E V1.3 DDR3版本原BIOS.rom`** (`MD5=619ac038d2e025a68118b42925ef9525`) is 0-byte identical outside runtime NVRAM to [`Koenao-X99E3-V1.4`](Koenao-X99E3-V1.4/README_EN.md) (`StdDefaults` `6,400 B` identical).
+  * **`X99H671 DDR3 h81芯片组双通道4插槽原bios.rom`** (`MD5=7dc8ae36b8d6f56185307cc2f7d01fcd`) is 0-byte identical outside runtime NVRAM to [`TG-X99G581`](TG-X99G581/README_EN.md) (`StdDefaults` `6,400 B` identical).
+
+### ✅ Community Check-in: KOENAO `ZX-D3M V1.2` Verified, `V1.2 ↔ V1.21` 8MB Cross-Flash & `KINGBOX X99Ultra-D3` Fix
+
+* **[KOENAO ZX-D3M V1.2](Koenao-ZX-D3M-V1.2/README_EN.md)** (`$FID = 99D3M005`): Promoted to `✅ Community-tested` — Bilibili user **风挽寄遥舟** reported real-hardware test results:
+  * **Cross-flash compatibility**: The 8 MB BIOS regions of KOENAO `ZX-D3M V1.2` (`99D3M005`) and [KOENAO ZX-X99D3M V1.21](Koenao-ZX-X99D3M-V1.21/README_EN.md) (`99D3M006`) are cross-flashable with all functions working normally (`V1.21` uses a newer base BIOS).
+  * **Cross-brand fix**: **`SYSFAN` fan speed control failure** and **missing `EFI Shell`** on these boards can be resolved by cross-flashing [KINGBOX X99Ultra-D3](Kingbox-X99-Ultra-D3/README_EN.md) (`$FID = X9UD3001`, 8 MB `-bios` region only).
+  * **Caution**: Prefer matching your board's native `$FID` first; before any cross-flash, back up the stock BIOS, flash only the 8 MB `-bios` region, and keep an SPI programmer ready (hardware batch differences may apply).
+* This update only records the verification status and community feedback; **no BIOS image changes** — existing users do not need to re-flash.
+
+---
+
 ## 2026-12-29
 
 ### ➕ Added `PASN GAMER I9T V1.3 GUI` (`X99104`) (111 Boards / 17 Brands, `v5.6` Stack)

@@ -13,9 +13,15 @@
 
 > **Related Docs**: [中文说明](README.md)
 
-> [!WARNING]
-> **✅ Community-tested (Stock Default `_DEF`)**: On Dec 30, 2026, Bilibili user “风挽寄遥舟” reported a successful boot and normal functionality with the Stock Default build. The Sweet-Spot build has not been tested because the display adapter lacks UEFI support; ReBAR, specific turbo/undervolt results, and the 8MB/16MB flashing method were not separately confirmed. Back up your stock BIOS before flashing and keep an SPI programmer handy.
+> **Verification Status**: ✅ Community-tested (2026-12-30, verified on real hardware by Bilibili user **风挽寄遥舟**)
 >
+> [!TIP]
+> **Community Cross-Flash Notes (2026-12-30 · Bilibili user 风挽寄遥舟)**
+> 1. **8 MB Cross-Flash with `V1.21`**: Confirmed on real hardware that this board (`ZX-D3M V1.2 / 99D3M005`) and [KOENAO ZX-X99D3M V1.21](../Koenao-ZX-X99D3M-V1.21/README_EN.md) (`99D3M006`, newer `2024-03-05` base) are 8 MB BIOS-region cross-flashable with all functions working normally.
+> 2. **Fix for `SYSFAN` Speed Control & Missing `EFI Shell`**: If `SYSFAN` cannot adjust fan speed or `EFI Shell` is missing, cross-flashing [KINGBOX X99Ultra-D3](../Kingbox-X99-Ultra-D3/README_EN.md) (`$FID = X9UD3001`, **8 MB `-bios` region only**) resolved both issues.
+> 3. **Safety Caveat**: Prefer matching your board's native `$FID` first. Cross-flashing is community-tested on specific batches and hardware revisions may vary — always back up your stock BIOS first, flash only the 8 MB BIOS region (`-bios`), keep an SPI programmer handy, and clear CMOS afterward.
+>
+> [!WARNING]
 > **Hardware Scope Red Line**: 请确认主板为科脑 ZX-D3M V1.2（DDR3，$FID=99D3M005，2023-10-25，8系桥 PCHSTRP0=0x0020D783，16MB SPI）；严禁与英捷 ZX-X99D3M V2.1 (9D3MR202) 或科脑其它 ZX-X99D3 型号混刷！
 
 ## Stock Baseline
