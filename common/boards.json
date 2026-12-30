@@ -13292,7 +13292,7 @@
     },
     {
       "board": "Koenao-ZX-D3M-V1.2",
-      "status": "untested",
+      "status": "community",
       "fid": "99D3M005",
       "bak_file": "bak/99D3M005.bin",
       "bak_size": 16777216,

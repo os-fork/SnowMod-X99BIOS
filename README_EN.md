@@ -822,7 +822,7 @@ All 111 boards in this repository use **SnowMod v5.5** (existing 104 boards) or 
     <tr>
       <td><a href="Koenao-ZX-D3M-V1.2/README_EN.md"><strong>ZX-D3M V1.2</strong> (<code>99D3M005</code> · DDR3 · 8-series)</a></td>
       <td>Native (no tool)</td>
-      <td>⚠️ Untested</td>
+      <td>✅ Community-tested (_DEF)</td>
       <td><a href="https://github.com/snow930/SnowMod-X99BIOS/releases/download/Koenao-ZX-D3M-V1.2/Koenao-ZX-D3M-V1.2-flash-kit.zip">Flash Kit</a></td>
       <td><a href="https://snow930.github.io/boards/koenao-zx-d3m-v1-2/#checkin">Check-in</a></td>
     </tr>

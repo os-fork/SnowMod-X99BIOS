@@ -822,7 +822,7 @@
     <tr>
       <td><a href="Koenao-ZX-D3M-V1.2/README.md"><strong>ZX-D3M V1.2</strong>（<code>99D3M005</code> · DDR3 · 8系桥）</a></td>
       <td>原生（免工具）</td>
-      <td>⚠️ 未实机测试</td>
+      <td>✅ 社区已实测（_DEF）</td>
       <td><a href="https://github.com/snow930/SnowMod-X99BIOS/releases/download/Koenao-ZX-D3M-V1.2/Koenao-ZX-D3M-V1.2-flash-kit.zip">刷写套件</a></td>
       <td><a href="https://snow930.github.io/boards/koenao-zx-d3m-v1-2/#checkin">打卡反馈</a></td>
     </tr>

@@ -14,7 +14,7 @@
 > **Related Docs**: [中文说明](README.md)
 
 > [!WARNING]
-> **⚠️ 未实机测试 / Not hardware-tested yet**: This firmware passed static build and checksum verification but has not been tested on real hardware. Back up your stock BIOS before flashing and keep an SPI programmer handy.
+> **✅ Community-tested (Stock Default `_DEF`)**: On Dec 30, 2026, Bilibili user “风挽寄遥舟” reported a successful boot and normal functionality with the Stock Default build. The Sweet-Spot build has not been tested because the display adapter lacks UEFI support; ReBAR, specific turbo/undervolt results, and the 8MB/16MB flashing method were not separately confirmed. Back up your stock BIOS before flashing and keep an SPI programmer handy.
 >
 > **Hardware Scope Red Line**: 请确认主板为科脑 ZX-D3M V1.2（DDR3，$FID=99D3M005，2023-10-25，8系桥 PCHSTRP0=0x0020D783，16MB SPI）；严禁与英捷 ZX-X99D3M V2.1 (9D3MR202) 或科脑其它 ZX-X99D3 型号混刷！
 

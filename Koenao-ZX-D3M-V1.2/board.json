@@ -2,7 +2,7 @@
   "id": "Koenao-ZX-D3M-V1.2",
   "name": "Koenao-ZX-D3M-V1.2",
   "fid": "99D3M005",
-  "status": "untested",
+  "status": "community",
   "sockets": 1,
   "expectedMemory": "ANY",
   "expectedProductRegex": "D3M",
