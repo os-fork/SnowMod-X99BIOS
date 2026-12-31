@@ -2,7 +2,7 @@
 
 > `兼容性体检.bat` creates a local hardware report without running FPT. Review it and press C to copy. Share only the JSON, never logs or backups.
 
-> **Windows kit v6.5**　Run `一键刷写BIOS.bat`. Match the filename in `board.json` as menu numbers can change. `B` backs up, `R` restores a matching local backup, `I` shows details. Keep `backups/` and `logs/`. Use `A → B` for a full backup or `A → E` to flash only the BIOS region from a registered ROM.
+> **Windows kit v6.5**  Use `一键刷写BIOS.bat` only when Windows boots normally. Select by filename because menu numbers can change. `B` backs up the BIOS region, `A → B` backs up the full chip, `I` shows details and `A → E` writes only the BIOS region from a registered ROM. Keep `备份/` and `日志/`.
 
 ### Variant Selection (MBR OS Drives MUST Use `_DEF`)
 
@@ -29,14 +29,19 @@
 **`V3.0`** builds directly on top of the hardware-proven classic V3.0 modded BIOS: it keeps V3.0's rock-solid LAN, NVMe, and NCT5532D Super I/O fan/temperature stack completely intact, while transplanting **V6.0's Native Resizable BAR `PciBus` engine** and **PCIe/memory stability defaults**, and removing the external `ReBarDxe` module so **`ReBarState.exe` is no longer needed even after clearing CMOS**.
 
 > [!CAUTION]
-> **Flashing Risk: Strictly for `HUANANZHI X99-TF V3.0` (and legacy `V1.0` / `V1.1` / `V2.0`, 16 MB SPI Flash) — Do NOT cross-flash onto `V6.0` hardware or other models**
-> - **Verify PCB Revision**: Built on `TFV30JX` and hardware-verified on both `X99-TF V3.0` and **`X99-TF V1.1`** (the separate `X99-TF V1.1` subproject has been merged and retired into `V3.0`). Legacy `X99-TF V1` and `V2` boards can also flash V3-series BIOS images (including `V3.0`), whereas **none of V1 / V2 / V3 can flash `V6.0` BIOS**. Flashing even the 8 MB `-bios` region onto a newer `V6.0` board or a different X99 model can cause LAN/sensor loss or a no-POST brick due to VRM PWM, clock generator, or IFD layout differences.
+> **Hardware-verified on HUANANZHI X99-TF V3.0 / V1.1 only (16 MB SPI). Never flash this build on TF V6.0 (`HN368001`) or TF V7.0 (`HN368206`), even for an 8 MB BIOS-only update.**
+> - Check the PCB marking, stock BIOS batch and `$FID` before using this build on V1.0 / V2.0. The V3.0 base (`TFV30JX`) uses `$FID=G3X99916`. For V1.0 boards with `$FID=G3X99016`, use the [separate V1.0 package](../Huananzhi-X99-TF-V1.0/README_EN.md). Stop if you cannot confirm the batch.
 > - **Clear CMOS After Cross-Version Flashing**: If upgrading from an older modded BIOS (especially legacy builds with external `ReBarDxe`), you **must** clear CMOS or press `F9` (`Load Optimized Defaults`) in BIOS after flashing to purge stale NVRAM variables, or Native ReBAR and voltage offsets may misbehave.
-> - **Prefer 8 MB Region Flash**: Use [`一键刷写BIOS.bat`](一键刷写BIOS.bat) (includes SMBIOS board pre-check, 8 MB partition size guard, and read-back verification). To roll back to the stock BIOS at any time, copy [`bak/TFV30JX.bin`](bak/TFV30JX.bin) to the kit root and run `fptw64.exe -f TFV30JX.bin`.
+> - For a routine update, use the 8 MB BIOS region. The kit checks the board, backs up the BIOS region and verifies the write by reading it back.
 > - **Prevent Garbled Chinese BIOS Text**: When using the `_DEF` Stock-Defaults edition or with CSM enabled, **never enable `Above 4G Decoding` while `Video = Legacy`** (this causes Legacy VBE initialization to fail and fall back to 80×25 plain text mode, resulting in full-screen garbled characters). For modern UEFI GOP GPUs, flash the Sweet-Spot edition and clear CMOS, or change BIOS settings strictly in this order: **set `CSM → Video` to `UEFI` → save & reboot → disable `CSM` → enable `Above 4G` / `ReBAR`**. Legacy/non-GOP GPUs should keep Above 4G disabled under `_DEF`. If garbled text already occurred, power off and clear CMOS to recover.
 
+## Black screen, POST code hang, no boot or rollback
 
-> **Stock-Defaults Variant (`TFZH_V30_DEF_8M.bin` / `TFZH_V30_DEF.ROM`)**: Keeps 100% of modded features (Chinese–English reference & annotation UI + SimSun 16px font, `A134C001` turbo/undervolt, `0x306F2` microcode cleanup, native ReBAR, hidden menu unlocks) while **restoring all 4 default storages to stock `bak/` defaults** (CSM Enabled, Above 4G/ReBAR Disabled, etc.). Use this if an older GPU without UEFI GOP fails to display with CSM disabled. Both Windows and DOS flash scripts offer interactive variant selection.
+The primary build disables CSM, which can leave a legacy GPU without video output. If the board cannot boot or you need to roll back, use a **hardware SPI programmer**. Ask a repair technician for help if you lack the equipment or experience.
+
+1. Confirm the PCB revision and 16 MB chip size. Use the full `TFZH_V30.ROM` for a GOP GPU with a GPT system drive, or `TFZH_V30_DEF.ROM` for a legacy non-GOP GPU or an MBR drive. For rollback, use this board’s original **16 MB full-chip backup** (`*-完整SPI备份.bin`). Never write an 8 MB BIOS-region file as a full image.
+2. Check the **MD5** against the file table below. For a personal backup, check the hash recorded when it was made. Stop on a mismatch.
+3. Disconnect motherboard power. Write the full chip with the programmer and verify the readback against the file. Disconnect the programmer and **clear CMOS with power off** before starting the board.
 
 ---
 
@@ -136,6 +141,6 @@ All 8 shots below were taken on a real **HUANANZHI X99-TF V3.0** running the **`
 
 ## 3. Quick Start
 
-1. **Flash 8 MB BIOS Region**: Right-click [`一键刷写BIOS.bat`](一键刷写BIOS.bat) → **Run as administrator** (backs up current BIOS region to `backups/<run>-bios.bin` and flashes `TFZH_V30_8M.bin`; press `Y` when prompted).
-2. **Clear CMOS / Load Defaults**: Clear CMOS or load optimized defaults in BIOS, then re-apply your preferred IA/CLR voltage offsets and ratios under `Intel 平台设置` (**`Offset Prefix` must be `-`: positive values are ignored**; e.g. IA `-50 ~ -65 mV`, CLR `-35 ~ -45 mV`, `5 mV` steps).
-3. Select by filename, confirm the exact board ID and enter `Y`. The tool backs up to `backups/` and verifies readback.
+1. When Windows boots normally, run [`一键刷写BIOS.bat`](一键刷写BIOS.bat) as administrator. Check the exact board revision and select the 8 MB image by filename.
+2. Confirm with `Y`. The kit saves the BIOS region to `备份/<run>-BIOS备份.bin` before writing. Wait for readback verification to pass.
+3. Power off and clear CMOS or load optimized defaults in BIOS. Then reapply your preferred offsets and ratios under `Intel 平台设置`. Use a negative `Offset Prefix` for undervolting.

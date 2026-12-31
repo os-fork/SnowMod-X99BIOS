@@ -97,7 +97,32 @@ function Read-Input($Prompt) {
     if ($failure -in 'cancel','cancelTarget','cancelFull') { return '' }
     return 'Y'
 }
-function Invoke-FlashTool([string[]]$Options,[switch]$Allow26) {
+# 仅模拟 FPT 输出，先验证真实工具封装在写入前后走不同的错误分支。
+& {
+    $profile = @{folder='.'}
+    $ToolDir = $repo
+    $Exe = { 'Error 284: Fail to load driver (PCI access for Windows).' }
+    function Confirm-SecureBootUEFI { $false }
+    function Get-ItemProperty { @{VulnerableDriverBlocklistEnable=0} }
+    function Write-Host($Object, $ForegroundColor) { [void]$messages.Add([string]$Object) }
+    foreach ($post in $false,$true) {
+        $messages = New-Object 'System.Collections.Generic.List[string]'
+        $errorText = ''
+        try { $null = Invoke-FlashTool @('-d','test.bin','-bios') -PostWrite:$post }
+        catch { $errorText = $_.Exception.Message }
+        $output = ($messages -join [Environment]::NewLine) + $errorText
+        Assert-Result ($errorText -match 'Error 284') "Error 284 exception PostWrite=$post"
+        if ($post) {
+            Assert-Result ($output -notmatch '未开始刷写|没有任何改动|需关闭并重启') 'Error 284 unsafe post-write hint'
+            Assert-Result ($errorText -match '已写入.*回读.*切勿重启.*SHA256.*恢复') 'Error 284 post-write recovery'
+        } else {
+            Assert-Result ($output.Contains('未开始刷写，主板 BIOS 没有任何改动')) 'Error 284 pre-write hint'
+        }
+    }
+}
+function Invoke-FlashTool([string[]]$Options,[switch]$Allow26,[switch]$PostWrite) {
+    $readback = $Options[0] -eq '-d' -and $Options[1] -like '日志*'
+    Assert-Result ($PostWrite.IsPresent -eq $readback) 'PostWrite must be set only for readback'
     $script:calls += ($Options -join ' ')
     if ($isFull) {
         if ($Options[0] -eq '-d') {
@@ -235,6 +260,70 @@ try {
         $isHigh = ($HwRiskLevel -eq 'HIGH')
         Assert-Result ($isHigh -eq $case.High) "memory check Expected=$($case.Expected) Actual=$($case.Actual) got High=$isHigh"
     }
+    # 从生成的配置执行实际交叉检测，分别隔离版本、FID 和日期，防止某一条规则掩盖另一条失效。
+    $BoardPrecheck = Get-Content "$repo\Huananzhi-X99-TF-V3.0\board.json" -Raw -Encoding UTF8 | ConvertFrom-Json
+    $BoardPrecheck | Add-Member -NotePropertyName ExpectedSockets -NotePropertyValue $BoardPrecheck.sockets
+    $riskBlock = [scriptblock]::Create($hwSrc.Substring($hwSrc.IndexOf('$HwRiskLevel = ''OK''')))
+    $BbProd = 'X99-TF'
+    $SocketCount = 1
+    $MemType = 'DDR3'
+    foreach ($case in @(
+        @{ Rev='V3.0 JX'; Bios='G3X99916'; Date='2022-09-16'; Risk='OK' },
+        @{ Rev=''; Bios='HN368001'; Date=''; Risk='HIGH' },
+        @{ Rev=''; Bios='HN368206'; Date=''; Risk='HIGH' },
+        @{ Rev='V6.0'; Bios='5.11'; Date=''; Risk='HIGH' },
+        @{ Rev='V7.0'; Bios='5.11'; Date=''; Risk='HIGH' },
+        @{ Rev=''; Bios='5.11'; Date='2026-04-17'; Risk='HIGH' },
+        @{ Rev=''; Bios='5.11'; Date='2026-09-11'; Risk='HIGH' }
+    )) {
+        $BbVer, $BiosVer, $BiosDate = $case.Rev, $case.Bios, $case.Date
+        . $riskBlock
+        Assert-Result ($HwRiskLevel -eq $case.Risk) "TF V3.0 precheck: $BbVer $BiosVer $BiosDate got $HwRiskLevel"
+    }
+    $BbVer = $BiosVer = $BiosDate = ''
+    foreach ($BbProd in 'X99-TF V6.0','X99-TF-V70','HN368001','HN368206') {
+        . $riskBlock
+        Assert-Result ($HwRiskLevel -eq 'HIGH') "TF V3.0 product-only precheck: $BbProd"
+    }
+    # TF V1.0 防混刷预检：覆盖 V6.0 / V7.0 版本、FID、日期与型号。
+    $BoardPrecheck = Get-Content "$repo\Huananzhi-X99-TF-V1.0\board.json" -Raw -Encoding UTF8 | ConvertFrom-Json
+    $BoardPrecheck | Add-Member -NotePropertyName ExpectedSockets -NotePropertyValue $BoardPrecheck.sockets
+    $BbProd = 'X99-TF'
+    $SocketCount = 1
+    $MemType = 'DDR3'
+    foreach ($case in @(
+        @{ Rev='V1.0'; Bios='G3X99016'; Date='2021-10-01'; Risk='OK' },
+        @{ Rev=''; Bios='HN368001'; Date=''; Risk='HIGH' },
+        @{ Rev=''; Bios='HN368206'; Date=''; Risk='HIGH' },
+        @{ Rev='V6.0'; Bios='5.11'; Date=''; Risk='HIGH' },
+        @{ Rev='V7.0'; Bios='5.11'; Date=''; Risk='HIGH' },
+        @{ Rev=''; Bios='5.11'; Date='2026-04-17'; Risk='HIGH' },
+        @{ Rev=''; Bios='5.11'; Date='2026-09-11'; Risk='HIGH' }
+    )) {
+        $BbVer, $BiosVer, $BiosDate = $case.Rev, $case.Bios, $case.Date
+        . $riskBlock
+        Assert-Result ($HwRiskLevel -eq $case.Risk) "TF V1.0 precheck: $BbVer $BiosVer $BiosDate got $HwRiskLevel"
+    }
+    $BbVer = $BiosVer = $BiosDate = ''
+    foreach ($BbProd in 'X99-TF V6.0','X99-TF V7.0','HN368001','HN368206') {
+        . $riskBlock
+        Assert-Result ($HwRiskLevel -eq 'HIGH') "TF V1.0 product-only precheck: $BbProd"
+    }
+    # 保留旧配置中单个日期的匹配行为。
+    $BoardPrecheck = [pscustomobject]@{ ExpectedSockets = 1; DangerBiosDate = '2026-04-17' }
+    $BbProd = 'X99-TF'
+    $BiosDate = '2026-04-17'
+    . $riskBlock
+    Assert-Result ($HwRiskLevel -eq 'HIGH') 'single danger BIOS date'
+    # 回归测试：Error 284 识别与只读诊断提示格式。
+    Assert-Result ((Get-FptCode 'Error 284: Fail to load driver (PCI access for Windows).' 1) -eq '284') 'Get-FptCode 284'
+    $hOn = (Format-Error284Hint $true 1 $true) -join "`n"
+    Assert-Result ($hOn.Contains('已开启 [需进 BIOS 关闭]') -and $hOn.Contains('已开启 [需关闭并重启]') -and $hOn.Contains('VulnerableDriverBlocklistEnable') -and $hOn.Contains('AFUWINx64')) 'Error284 hint all on'
+    $hOffLines = @(Format-Error284Hint $false 0 $false)
+    $hOffStatus = ($hOffLines[0..2]) -join "`n"
+    Assert-Result ($hOffStatus.Contains('已关闭') -and -not $hOffStatus.Contains('已开启')) 'Error284 hint all off'
+    $hNull = (Format-Error284Hint $null $null $null) -join "`n"
+    Assert-Result ($hNull.Contains('未配置')) 'Error284 hint nulls'
     'PASS flash simulation'
 } finally {
     Pop-Location

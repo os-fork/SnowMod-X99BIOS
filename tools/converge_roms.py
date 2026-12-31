@@ -25,6 +25,7 @@ from __future__ import annotations
 import argparse
 import hashlib
 import lzma
+import os
 import pathlib
 import re
 import shutil
@@ -38,7 +39,7 @@ import audit_convergence as ac
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 TEMPLATE_C = ROOT / "common" / "src" / "A134C001.c"
 CHKSTK_ASM = ROOT / "common" / "src" / "chkstk.asm"
-FALLBACK_MSVC_BIN = pathlib.Path(r"C:\Users\nanxi\AppData\Local\Programs\msvc\bin\Hostx64\x64")
+FALLBACK_MSVC_BIN = pathlib.Path(os.environ.get("LOCALAPPDATA") or (pathlib.Path.home() / "AppData" / "Local")) / "Programs" / "msvc" / "bin" / "Hostx64" / "x64"
 
 G_A134_LE = uuid.UUID(ac.GUID_A134).bytes_le
 G_PPM_LE = uuid.UUID(ac.GUID_PPM).bytes_le

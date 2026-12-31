@@ -122,9 +122,10 @@ if ($BoardPrecheck.DangerProductRegex -and $BbProd -and ($BbProd -match $BoardPr
 }
 if ($BoardPrecheck.DangerVersionRegex -and $CombinedVer -and ($CombinedVer -match $BoardPrecheck.DangerVersionRegex)) {
     $HwRiskLevel = 'HIGH'
-    $HwRiskReasons += "检测到当前版本信息 '$CombinedVer' 疑似为不兼容硬件批次（如 V1/V2/V3 与 V6.0 互刷风险）！"
+    $HwRiskReasons += "检测到当前版本信息 '$CombinedVer' 疑似为不兼容硬件批次！"
 }
-if ($BoardPrecheck.DangerBiosDate -and $BiosDate -eq $BoardPrecheck.DangerBiosDate) {
+# 兼容单个日期和多个不兼容批次的日期列表。
+if ($BiosDate -and $BiosDate -in $BoardPrecheck.DangerBiosDate) {
     $HwRiskLevel = 'HIGH'
     $HwRiskReasons += "检测到当前 BIOS 日期 '$BiosDate' 疑似属于不兼容批次固件！"
 }

@@ -7,7 +7,7 @@
   "expectedMemory": "ANY",
   "expectedProductRegex": "X99-TF|G3X99",
   "sharedFidSiblings": [],
-  "pcbCheckNote": "请核对主板 PCB 丝印与底包批次为 华南金牌 X99-TF V1.0（$FID=G3X99016，2021-10-01，ME 9.1.40.1000）；严禁刷入 X99-TF V6.0 (HN368001) 或 F8/T8 系列！",
+  "pcbCheckNote": "请核对主板 PCB 丝印与底包批次为 华南金牌 X99-TF V1.0（$FID=G3X99016，2021-10-01，ME 9.1.40.1000）；严禁刷入 X99-TF V6.0 (HN368001)、V7.0 (HN368206) 或 F8/T8 系列！",
   "flash": {
     "programmerOnly": false,
     "biosOnly": true,
@@ -52,9 +52,12 @@
       "prefixSha256": "2f9e028397c6807e96b0036a20717c6e136a9875b4076ec4a22adf6181eab828"
     }
   ],
-  "dangerProductRegex": "X99-F8|X99-T8|X99-QD4",
-  "dangerVersionRegex": "V6\\.?0|TF-?V60|HN368001",
-  "dangerBiosDate": "2026-04-17",
+  "dangerProductRegex": "X99-F8|X99-T8|X99-QD4|TF[- ]?V[67]\\.?0|HN368001|HN368206",
+  "dangerVersionRegex": "V[67]\\.?0|HN368001|HN368206",
+  "dangerBiosDate": [
+    "2026-04-17",
+    "2026-09-11"
+  ],
   "tools": [
     {
       "folder": ".",

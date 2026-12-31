@@ -142,7 +142,36 @@ function Format-FptDumpLine($Line, [string]$DumpPath) {
     return $Line
 }
 
-function Invoke-FlashTool([string[]]$Options, [switch]$Allow26, [switch]$Quiet) {
+function Format-Error284Hint($SecureBoot, $Blocklist, $MemoryIntegrity) {
+    $sbText = if ($SecureBoot -eq $true) { '已开启 [需进 BIOS 关闭]' } elseif ($SecureBoot -eq $false) { '已关闭' } else { '未知 (非 UEFI 或不可读)' }
+    $blText = if ($null -eq $Blocklist) { '未配置 (Win10/11 默认可能启用)' } elseif ([int]$Blocklist -eq 1) { '已开启 [需关闭并重启]' } elseif ([int]$Blocklist -eq 0) { '已关闭' } else { "未知 ($Blocklist)" }
+    $hvciText = if ($MemoryIntegrity -eq $true -or ($null -ne $MemoryIntegrity -and "$MemoryIntegrity" -eq '1')) { '已开启 [需关闭并重启]' } elseif ($MemoryIntegrity -eq $false -or ($null -ne $MemoryIntegrity -and "$MemoryIntegrity" -eq '0')) { '已关闭' } else { '未知' }
+    return @(
+        "    - Secure Boot (安全启动) : $sbText",
+        "    - 易受攻击驱动阻止列表   : $blText",
+        "    - 内核隔离 (内存完整性)  : $hvciText",
+        '  排查步骤:',
+        '    1. 若安全启动已开启：进 BIOS 暂时关闭 Secure Boot；',
+        '    2. 若驱动阻止列表已开启/未配置，或精简系统「安全中心」空白：',
+        '       以管理员 PowerShell 执行: reg add "HKLM\SYSTEM\CurrentControlSet\Control\CI\Config" /v VulnerableDriverBlocklistEnable /t REG_DWORD /d 0 /f',
+        '       执行后重启电脑再运行本脚本（刷完可改回 1）；',
+        '    3. 临时退出 360 / 火绒 / Defender / 游戏反作弊（Vanguard、ACE 等），右键以管理员身份运行；',
+        '    4. 备用方案：使用套件内 FreeDOS 脚本（X_DOS*.bat，免 Windows 驱动），或手动用 Aptio V 版 AFUWINx64（v5.x）刷写 *_8M.bin（刷后断电清 CMOS）。'
+    )
+}
+
+function Show-Error284Hint {
+    $sb = try { Confirm-SecureBootUEFI } catch { $null }
+    $bl = try { (Get-ItemProperty -Path 'HKLM:\SYSTEM\CurrentControlSet\Control\CI\Config' -Name 'VulnerableDriverBlocklistEnable' -ErrorAction Stop).VulnerableDriverBlocklistEnable } catch { $null }
+    $hvci = try { if (Get-Command Get-CompatIntegrity -ErrorAction SilentlyContinue) { Get-CompatIntegrity } else { $null } } catch { $null }
+    Write-Host '  [Error 284 诊断] 未开始刷写，主板 BIOS 没有任何改动（FPT 底层 PCI 驱动 pmxdrv.sys 加载被拦截）：' -ForegroundColor Yellow
+    foreach ($line in (Format-Error284Hint $sb $bl $hvci)) {
+        $color = if ($line -like '*reg add*') { 'Cyan' } else { 'Yellow' }
+        Write-Host $line -ForegroundColor $color
+    }
+}
+
+function Invoke-FlashTool([string[]]$Options, [switch]$Allow26, [switch]$Quiet, [switch]$PostWrite) {
     if ($profile -and $profile.folder -ne '.') {
         $Options = @($Options | ForEach-Object { if ($_ -like '-*') { $_ } else { "..\..\$_" } })
     }
@@ -176,6 +205,13 @@ function Invoke-FlashTool([string[]]$Options, [switch]$Allow26, [switch]$Quiet) 
         '201' { throw 'Error 201: 当前平台无法运行此 FPT。请核对 PCH 与工具版本，停止重试。' }
         '26' { if ($Allow26) { return $false }; throw 'Error 26: 区域读取权限不足' }
         '280' { throw 'Error 280: 检测到写保护，已停止' }
+        '284' {
+            if ($PostWrite) {
+                throw 'Error 284: BIOS 已写入，但 FPT 驱动加载失败，未完成回读校验。切勿重启或断电！请保留备份和日志，重新回读并与目标镜像核对 SHA256。无法确认时，请联系维修人员用 SPI 编程器恢复原机整片备份。'
+            }
+            Show-Error284Hint
+            throw 'Error 284: FPT 驱动加载失败 (PCI access for Windows)，未开始刷写。'
+        }
         default { throw "FPT 返回错误码 $code (exit $rc)" }
     }
 }
@@ -280,7 +316,7 @@ function Invoke-VerifiedWrite($Image, [bool]$Full) {
         $null = Invoke-FlashTool (@('-f',$Image.name) + $region)
         $script:CompatStage='verify'
         Write-Host '[4/4] 正在回读校验...' -ForegroundColor Cyan
-        $null = Invoke-FlashTool (@('-d',$verify) + $region)
+        $null = Invoke-FlashTool (@('-d',$verify) + $region) -PostWrite
         $null = Test-Image $verify $Image.size $Image.sha256
         $script:Writing = $false
         Write-Host '[通过] 回读校验与目标 SHA256 完全一致！' -ForegroundColor Green
@@ -522,9 +558,10 @@ if ($BoardPrecheck.DangerProductRegex -and $BbProd -and ($BbProd -match $BoardPr
 }
 if ($BoardPrecheck.DangerVersionRegex -and $CombinedVer -and ($CombinedVer -match $BoardPrecheck.DangerVersionRegex)) {
     $HwRiskLevel = 'HIGH'
-    $HwRiskReasons += "检测到当前版本信息 '$CombinedVer' 疑似为不兼容硬件批次（如 V1/V2/V3 与 V6.0 互刷风险）！"
+    $HwRiskReasons += "检测到当前版本信息 '$CombinedVer' 疑似为不兼容硬件批次！"
 }
-if ($BoardPrecheck.DangerBiosDate -and $BiosDate -eq $BoardPrecheck.DangerBiosDate) {
+# 兼容单个日期和多个不兼容批次的日期列表。
+if ($BiosDate -and $BiosDate -in $BoardPrecheck.DangerBiosDate) {
     $HwRiskLevel = 'HIGH'
     $HwRiskReasons += "检测到当前 BIOS 日期 '$BiosDate' 疑似属于不兼容批次固件！"
 }

@@ -15,9 +15,9 @@
   </p>
 
   <p>
-    <a href="https://github.com/snow930/SnowMod-X99BIOS/releases/latest"><img src="https://img.shields.io/github/v/release/snow930/SnowMod-X99BIOS?style=flat-square&label=release" alt="Latest Release"></a>
-    <a href="https://github.com/snow930/SnowMod-X99BIOS/releases"><img src="https://img.shields.io/github/downloads/snow930/SnowMod-X99BIOS/total?style=flat-square&label=downloads" alt="Downloads"></a>
-    <a href="https://github.com/snow930/SnowMod-X99BIOS/commits/main"><img src="https://img.shields.io/github/last-commit/snow930/SnowMod-X99BIOS?style=flat-square&label=last%20commit" alt="Last Commit"></a>
+    <a href="https://github.com/snow930/SnowMod-X99BIOS/releases/latest"><img src="https://img.shields.io/github/v/release/snow930/SnowMod-X99BIOS?style=flat-square&amp;label=release" alt="Latest Release"></a>
+    <a href="https://github.com/snow930/SnowMod-X99BIOS/releases"><img src="https://img.shields.io/github/downloads/snow930/SnowMod-X99BIOS/total?style=flat-square&amp;label=downloads" alt="Downloads"></a>
+    <a href="https://github.com/snow930/SnowMod-X99BIOS/commits/main"><img src="https://img.shields.io/github/last-commit/snow930/SnowMod-X99BIOS?style=flat-square&amp;label=last%20commit" alt="Last Commit"></a>
     <a href="https://snow930.github.io/community/#untested-boards-title"><img src="https://img.shields.io/badge/✅%20Verify%20%26%20Feedback-Check--in%20Wall-2EA043?style=flat-square" alt="Community Check-in"></a>
     <a href="docs/SUPPORT.md"><img src="https://img.shields.io/badge/❤️%20Support-Afdian%20%2B%20WeChat-EA4AAA?style=flat-square" alt="Support Project"></a>
   </p>
@@ -62,11 +62,11 @@
 
 #### 1. Before You Flash (Match Your Board & Pick the Right Variant)
 
-1. **Never cross-flash across different models or PCB revisions**: Verify your board silkscreen model, SPI chip size (16MB / 8MB), and layout first (**HUANANZHI X99-TF V1/V2/V3 must NEVER cross-flash with V6.0**).
-2. **Prefer the bundled Windows one-click script** (or use the GUI **[SnowMod Helper (Beta)](https://github.com/snow930/SnowMod-X99-Safe-Flasher/releases)** for guided safety checks):
+1. **Check the PCB model, revision and SPI capacity before flashing.** The HUANANZHI TF V3.0 build has been verified only on V3.0 / V1.1. Check the stock BIOS batch and `$FID` for V1.0 / V2.0. **Never flash this build on TF V6.0 or TF V7.0.**
+2. **Use the Windows script only on supported boards that boot normally** (or use the GUI **[SnowMod Helper (Beta)](https://github.com/snow930/SnowMod-X99-Safe-Flasher/releases)** for guided safety checks):
    - Right-click **`一键刷写BIOS.bat`** → **Run as Administrator** (auto-backs up stock BIOS and flashes only the 8MB BIOS region without touching ME or LAN MAC—safest method).
    - *Note*: If using AMI AFU manually, you must use the Aptio 5 version (`AFUWIN v5.x`) with `*_8M.bin`; `v3.x` throws `Error 18`.
-3. Select by filename, confirm the exact board ID and enter `Y`. The tool backs up to `backups/` and verifies readback.
+3. Select by filename, confirm the exact board ID and enter `Y`. The tool backs up to `备份/` and verifies readback.
 
 | Option | Default Preset | Best For |
 | :--- | :--- | :--- |
@@ -96,7 +96,7 @@
 | :--- | :--- | :--- |
 | **Starting Ratio** | `1~2` bins above stock all-core turbo (e.g., `38~40`) | Start with `Core / CLR` offsets at `0`; step `+1` once stable, and raise per-core `XE Ratio Limit` if capped in Windows |
 | **Voltage (v5.5)** | `[-]` (`-15~-30 mV`) to cool / `[+]` (`+20~+50 mV`) or `Override` for higher OC | v5.5 supports both +/- offsets and fixed voltage; watch temps when adding voltage |
-| **Power & Check** | Raise `PL1/PL2` and `Tau = 56s` (keep `SVID = Enabled` daily) | Verify via `tools/鸡血超频检测.bat`; **clear CMOS to recover** if no boot |
+| **Power & Check** | Raise `PL1/PL2` and `Tau = 56s` (keep `SVID = Enabled` daily) | Verify via `tools/鸡血超频检测.bat`. If tuning prevents startup, power off and clear CMOS first. |
 
 * **Step 3 (E5 v3 Only; Skip for v4): Verify All-Core Turbo in Windows** — Run `运行态诊断.bat` or check full-load clocks in CPU-Z / HWiNFO:
   - **Already at full turbo**: You're done—no further action needed! (Skip the microcode toggle; multiple players reported higher RAM latency and lower read/write speed when enabled.)
@@ -106,12 +106,20 @@
 
 | Symptom | Likely Cause | Fix |
 | :--- | :--- | :--- |
-| Loops into BIOS, won't boot Windows | Flashed Sweet-Spot (CSM off) on an **MBR** OS drive | **Disable `Above 4G Decoding` & `Re-Size BAR` first** → enable **`CSM Support`** → set **`Storage = Legacy`** (keep **`Video = UEFI`** to avoid garbled text) → `F10`; or re-flash **`_DEF`** |
-| Boots at `640×480` / `Microsoft Basic Display Adapter` / grayscale | Legacy GPU (e.g. `R9 390`) conflicts with Sweet-Spot `Above 4G` / `ReBAR`, or missing driver | Disable **`Above 4G Decoding`** & **`Re-Size BAR`** in BIOS (or re-flash **`_DEF`**) and reinstall GPU driver; press `Win + Ctrl + C` to check grayscale filter |
-| Black screen with power on | Legacy / mining GPU lacks UEFI GOP | Clear CMOS or swap in a GOP GPU and re-flash **Stock Defaults (`_DEF`)** |
+| Loops into BIOS, won't boot Windows | Flashed Sweet-Spot (CSM off) on an **MBR** OS drive | **Disable `Above 4G Decoding` & `Re-Size BAR` first** → enable **`CSM Support`** → set **`Storage = Legacy`** (keep **`Video = UEFI`** to avoid garbled text) → `F10`. If the board still fails to boot, see the recovery steps below. |
+| Boots at `640×480` / `Microsoft Basic Display Adapter` / grayscale | Legacy GPU (e.g. `R9 390`) conflicts with Sweet-Spot `Above 4G` / `ReBAR`, or missing driver | Disable **`Above 4G Decoding`** & **`Re-Size BAR`** in BIOS and reinstall GPU driver; press `Win + Ctrl + C` to check grayscale filter |
+| Black screen with power on | Legacy / mining GPU lacks UEFI GOP | Use an SPI programmer with the matching full `*_DEF.ROM`. Follow the verification and CMOS steps below. |
 | Garbled BIOS screen | Above 4G enabled with CSM Video = Legacy | Power off and clear CMOS; never combine both |
 | E5 v4 single/dual-core turbo stuck at all-core clock | Sweet-Spot disables CPU C6 Report by default | Enter BIOS **Adv. Power Mgmt → CPU C State Control** and set **`CPU C6 Report`** to **`Enabled`** (keep Package C State at `C0/C1`) |
-| Stuck on POST code / no boot | Cannot boot OS | Use an **SPI programmer** to flash full 16MB `.ROM` (`_DEF.ROM` for legacy GPUs) or restore backup, then clear CMOS |
+| Stuck on a POST code / no boot | Startup checks did not finish | Use a hardware SPI programmer with a matching full image or the original full-chip backup as described below. |
+
+<a id="spi-recovery"></a>
+
+**SPI programmer recovery for a black screen, failed boot or rollback**
+
+1. Check the PCB revision and chip capacity. For a 16 MB chip, use the full `.ROM` for that board or its original full-chip backup. For [HUANANZHI TF V3.0](Huananzhi-X99-TF-V3.0/README_EN.md) specifically, use `TFZH_V30.ROM` with a GOP GPU and GPT system drive, or `TFZH_V30_DEF.ROM` for a legacy non-GOP GPU or MBR drive. Never use an 8 MB BIOS-region file as a 16 MB image.
+2. Verify the **MD5** against the board documentation for that release. For a backup, use the hash recorded when you saved it. Stop on a mismatch.
+3. Disconnect motherboard power. Use a **hardware SPI programmer** to write the full image and verify the readback. Remove the programmer and **clear CMOS with power off** before restarting. Ask a repair technician for help if you lack the equipment or experience.
 
 > 💬 **When asking for help**, include: board model & revision, CPU, GPU, flashed filename, and symptom / POST code (advanced details: [Detailed Flashing & Tuning Guide](#step-1-flash)).
 
@@ -208,7 +216,7 @@ All 113 boards in this repository include 102 standard boards on **SnowMod v5.5*
   </thead>
   <tbody>
     <tr>
-      <td>⭐ <a href="Huananzhi-X99-TF-V3.0/README_EN.md"><strong>X99-TF V3.0</strong> (V3.0 Native · verified for TF V1.0/V1.1/V2.0/V3.0 · ported V6.0 native ReBAR)</a></td>
+      <td>⭐ <a href="Huananzhi-X99-TF-V3.0/README_EN.md"><strong>X99-TF V3.0</strong> (Verified on V3.0 / V1.1 · Check stock <code>$FID</code> on V1.0 / V2.0 · Never flash on V6.0 / V7.0)</a></td>
       <td>Native (no tool)</td>
       <td>✅ Hardware-verified</td>
       <td><a href="https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-TF-V3.0/X99-TF-V3.0-flash-kit.zip">Flash Kit</a></td>
@@ -1265,7 +1273,7 @@ All 113 boards in this repository include 102 standard boards on **SnowMod v5.5*
 <summary>🔍 Expand: Detailed base images, microcode, direct image links, and tuning notes</summary>
 
 **⭐ Huananzhi-X99-TF-V3.0** (`V3.0`) — [`Huananzhi-X99-TF-V3.0/`](Huananzhi-X99-TF-V3.0/README_EN.md), images `TFZH_V30.ROM` / `TFZH_V30_8M.bin`
-- Board: HUANANZHI X99-TF V3.0 Motherboard (also verified on TF V1.0 / V1.1 / V2.0; never flash V6.0)
+- The HUANANZHI X99-TF V3.0 build (`$FID=G3X99916`) is verified only on TF V3.0 / V1.1. For V1.0 / V2.0, check the stock BIOS batch and `$FID`. `G3X99016` has a [separate V1.0 package](Huananzhi-X99-TF-V1.0/README_EN.md). **Never flash this build on TF V6.0 (`HN368001`) or TF V7.0 (`HN368206`).**
 - Download: [8MB image][V30-8M] · [16MB image][V30-16M] · [Flash Kit][V30-KIT]
 - Base: `TFV30JX.bin` + `PciBus` transplanted from stock `TFV60`; E5 v4 microcode kept at `0x0B000038`
 - ReBAR: native engine, active at boot; dedicated toggle under `Advanced → PCI Subsystem Settings`, no `ReBarState.exe`
@@ -1871,7 +1879,7 @@ Whether a specific board firmware unlocks the OC SuppressIf/GrayOutIf gates, bun
 > [!CAUTION]
 > **VRM Safety & Zero-Risk Recovery Rules**
 > - **Never max out weak VRMs**: On boards with modest VRM phase counts, no direct VRM airflow, or aging MOSFETs, **keep `Long Dur Time Window = 1` and `SVID = Enabled`** (or manually cap `PL1 / PL2` wattage). Never combine `56s` Tau + `SVID = Disabled` for sustained stress loads — doing so risks burning out motherboard VRMs.
-> - **Instant recovery from aggressive settings**: All undervolt, ratio, power, and SVID settings are read from NVRAM at boot; if aggressive values fail to POST, **power off and clear CMOS (battery or jumper) to recover immediately** without reflashing or using a programmer.
+> - **If tuning prevents startup**, power off and clear CMOS first if you changed only offsets, ratios, power or SVID settings. For persistent POST hangs after flashing, follow the [SPI programmer recovery steps](#spi-recovery).
 
 <a id="step-3-windows-microcode"></a>
 
@@ -1913,12 +1921,12 @@ Whether a specific board firmware unlocks the OC SuppressIf/GrayOutIf gates, bun
 > [!CAUTION]
 > **1. Board Revision, PCB Markings & `$FID` Compatibility (Applies to All X99 Boards)**
 > Chinese X99 motherboards with the same model name often change VRM PWMs, Super-I/O chips, LAN controllers, chipsets (C612 / X99 / B85 / H81 / Q87), or memory types (DDR3 / DDR4) across production revisions. **Before flashing, always verify your exact PCB silk-screen model & revision, memory type (DDR3 vs. DDR4), single vs. dual-socket layout, and stock `$FID` / BIOS date** — never cross-flash blindly by listing name:
-> - **Incompatible hardware revisions under the same name**: e.g., HUANANZHI `X99-TF` (`V1/V2/V3` are generally compatible within the same generation, but must NEVER cross-flash with `V6.0`), `X99-T8` (`V2.0` vs. `V6.0`), and `X99-AD3` (10-phase `V1/V2` vs. 6-phase `V3.0`); KOENAO `X99-EV3` (`V1.23` / `V1.51` / `V2.0` use distinct bases) and `ZX-X99D3 V2.0` (distinguish `X99D3201` batches); JGINYUE `X99M-PLUS` (strictly separate `D3` vs. `D4` and `V3.1-V4.0` / `V4.1-V4.2` / `V5.X`).
+> - **Incompatible hardware revisions under the same name**: e.g., HUANANZHI `X99-TF` (the V3.0 build is verified on V3.0 / V1.1 only, requires stock BIOS batch and `$FID` checks on V1.0 / V2.0 and must never be used on V6.0 / V7.0), `X99-T8` (`V2.0` vs. `V6.0`), and `X99-AD3` (10-phase `V1/V2` vs. 6-phase `V3.0`); KOENAO `X99-EV3` (`V1.23` / `V1.51` / `V2.0` use distinct bases) and `ZX-X99D3 V2.0` (distinguish `X99D3201` batches); JGINYUE `X99M-PLUS` (strictly separate `D3` vs. `D4` and `V3.1-V4.0` / `V4.1-V4.2` / `V5.X`).
 > - **Different models sharing the same `$FID`**: Some same-vendor boards share an identical `$FID` (e.g., `G3X99916` on `F8 V5.0 / T8 V2.0 / TF V3.0`; `HN368001` on `T8 V6.0 / TF V6.0`; `X9MP2009` on JGINYUE `X99M-PLUS D3 V4.1 / D4 V4.1`). Always verify against the physical PCB silk-screen and each board directory's README.
 >
 > **2. Flashing & Backup Best Practices**
 > - Flashing custom BIOS firmware carries inherent risk. **Always back up your original SPI flash first**; for `⚠️ Untested` boards, having an external SPI programmer (e.g., CH341A) on hand is strongly recommended.
-> - **Across all models, prefer `一键刷写BIOS.bat` in the matching board directory** (flashes only the 8 MB BIOS region while preserving IFD / Intel ME / MAC, with read-only environment pre-check, 8 MB partition guard, and SHA-256 read-back verification). Clear CMOS or load Optimized Defaults in BIOS after cross-version upgrades.
+> - **Use `一键刷写BIOS.bat` only on supported boards that boot normally** (flashes only the 8 MB BIOS region while preserving IFD / Intel ME / MAC, with read-only environment pre-check, 8 MB partition guard, and SHA-256 read-back verification). Clear CMOS or load Optimized Defaults in BIOS after cross-version upgrades.
 >
 > **3. ⚡ v5.5 Power Limit Defaults & VRM Safety Warning (Mandatory Read)**
 > - `v5.5` **sweet-spot builds** default to `PL1 Ovrd = Enabled`, `PL1 / PL2 = Auto` (**`1.2x / 1.4x`** factory fused TDP), **`PL1 Time Window (Tau) = 56 s`**, `Core -30 mV` / `CLR -20 mV` / `SA 0 mV`, and `C0/C1`. **`*_DEF` companion builds stay at stock conservative defaults** (`0 mV`, `1.0x / 1.2x TDP`, `Tau = 1 s`). On X99 boards with weak VRM cooling, no direct VRM airflow, or aging MOSFETs, lower `PL1 Tau` to `1 s` / disable `PL1 Ovrd` (or flash `_DEF`) and never blindly disable SVID for prolonged stress testing!
@@ -1949,13 +1957,13 @@ If you encounter **no display / black screen at boot** or **GPU-Z reports Resiza
 
 | Scenario | Typical Examples | Cause | Recommended Action |
 | :--- | :--- | :--- | :--- |
-| **Legacy GPUs without UEFI GOP** | GTX 600 / early GTX 700 (e.g. GTX 650/660/760), early HD 7000 / R7 / R9 | Legacy-only VBIOS has no UEFI GOP output when CSM is disabled | Flash the **`_DEF` companion build** (stock defaults preserved), or enable `CSM Support` in the primary build (and disable `Above 4G Decoding` if needed), or flash a GOP-enabled VBIOS |
-| **Mining / Modded-VBIOS GPUs** | **CMP 30HX / 40HX / 50HX**, `P106 / P104`, RX 470/570/580/590 with mining/modded VBIOS | Missing, stripped, or broken UEFI GOP module (many compute/mining cards have no display outputs) | Flash the **`_DEF` companion build**, or enable `CSM Support` to POST, or pair with a UEFI GOP display card; note that enabling CSM automatically disables ReBAR |
+| **Legacy GPUs without UEFI GOP** | GTX 600 / early GTX 700 (e.g. GTX 650/660/760), early HD 7000 / R7 / R9 | Legacy-only VBIOS has no UEFI GOP output when CSM is disabled | Use an [SPI programmer](#spi-recovery) with the matching full `*_DEF.ROM` or the original full-chip backup. |
+| **Mining / Modded-VBIOS GPUs** | **CMP 30HX / 40HX / 50HX**, `P106 / P104`, RX 470/570/580/590 with mining/modded VBIOS | Missing, stripped, or broken UEFI GOP module (many compute/mining cards have no display outputs) | Check for a physical video output and try a GOP display card. If the board still fails to boot, use an [SPI programmer](#spi-recovery) with the full `*_DEF.ROM` or original full-chip backup. |
 | **Mixed Dual-GPU (Display GPU + Compute Card)** | **AMD display GPU + CMP 40HX / P104 compute card** | If the compute card is in the primary PCIe x16 slot (initialized first), pure UEFI with CSM disabled may fail to find GOP output and boot to a black screen; once booted, GPU-Z showing **ReBAR `Enabled` on the AMD display GPU while the 40HX reports disabled due to BIOS** is normal | **Place the UEFI-GOP display GPU in the primary PCIe x16 slot and the 40HX/compute card in a secondary slot**; the 40HX warning is caused by the 40HX VBIOS itself lacking ReBAR, not a motherboard BIOS bug |
 | **Older NVIDIA DP Firmware** | GTX 700 / 900 / 10 series (Maxwell / Pascal) and a few early 20-series cards over **DisplayPort 1.3/1.4** | Black screen over DP with CSM disabled (no BIOS logo), while **HDMI works** | Boot via **HDMI / DVI**, run NVIDIA's official [DisplayPort Firmware Update Tool](https://www.nvidia.com/en-us/drivers/nv-uefi-update-x64/), then switch back to DP; see the [portal troubleshooting guide](https://snow930.github.io/guides/04-troubleshooting-recovery/) for full steps |
-| **Legacy MBR OS Drive** | Windows installation migrated from Legacy BIOS + MBR | No UEFI boot entry exists when CSM is disabled | Flash the **`_DEF` companion build** to keep stock boot compatibility; or boot with CSM enabled, convert the disk losslessly using Windows `mbr2gpt`, then disable CSM |
+| **Legacy MBR OS Drive** | Windows installation migrated from Legacy BIOS + MBR | No UEFI boot entry exists when CSM is disabled | If BIOS is accessible, disable 4G/ReBAR, enable CSM and set storage to Legacy. If startup still fails, follow the [SPI recovery steps](#spi-recovery). |
 
-> **Tip**: In short, **flash the default primary build if your GPU supports UEFI; if your GPU lacks UEFI support or you are unsure of your hardware/boot setup, flash the "Stock Defaults Preserved" `_DEF` companion build (`*_DEF.ROM` / `*_DEF_8M.bin`) first and adjust settings manually in BIOS**. If you already flashed the primary build and get a black screen, try **switching to HDMI** (or moving the GOP display GPU to the primary slot in dual-GPU setups), or enable `CSM Support` in BIOS.
+> **If the screen stays black or POST hangs after flashing**, follow the [full-chip recovery steps](#spi-recovery). Check the MD5, use an SPI programmer to write the matching full image or original full-chip backup, verify the readback and clear CMOS with power off.
 
 > [!WARNING]
 > **Prevent Garbled Chinese BIOS Text (Read if using `_DEF` or enabling CSM)**: **Never enable `Above 4G Decoding` while `Video = Legacy`**! Enabling `CSM + Video = Legacy + Above 4G` together maps modern GPUs' 64-bit VRAM BAR above 4 GB, causing Legacy VBE initialization to fail and fall back to 80×25 plain text mode (turning the localized Chinese BIOS UI into full-screen garbled characters). If your modern UEFI-GOP GPU needs 4G/ReBAR, flash the Sweet-Spot primary build and clear CMOS, or change BIOS settings strictly in this order: **set `CSM → Video` to `UEFI` → save & reboot → disable `CSM` → enable `Above 4G` / `ReBAR`**. Legacy/non-GOP GPUs should keep `Above 4G Decoding` disabled under `_DEF`. If garbled text has already occurred, power off and clear CMOS to recover.

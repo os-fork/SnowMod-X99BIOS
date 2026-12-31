@@ -15,9 +15,9 @@
   </p>
 
   <p>
-    <a href="https://github.com/snow930/SnowMod-X99BIOS/releases/latest"><img src="https://img.shields.io/github/v/release/snow930/SnowMod-X99BIOS?style=flat-square&label=release" alt="Latest Release"></a>
-    <a href="https://github.com/snow930/SnowMod-X99BIOS/releases"><img src="https://img.shields.io/github/downloads/snow930/SnowMod-X99BIOS/total?style=flat-square&label=downloads" alt="Downloads"></a>
-    <a href="https://github.com/snow930/SnowMod-X99BIOS/commits/main"><img src="https://img.shields.io/github/last-commit/snow930/SnowMod-X99BIOS?style=flat-square&label=last%20commit" alt="Last Commit"></a>
+    <a href="https://github.com/snow930/SnowMod-X99BIOS/releases/latest"><img src="https://img.shields.io/github/v/release/snow930/SnowMod-X99BIOS?style=flat-square&amp;label=release" alt="Latest Release"></a>
+    <a href="https://github.com/snow930/SnowMod-X99BIOS/releases"><img src="https://img.shields.io/github/downloads/snow930/SnowMod-X99BIOS/total?style=flat-square&amp;label=downloads" alt="Downloads"></a>
+    <a href="https://github.com/snow930/SnowMod-X99BIOS/commits/main"><img src="https://img.shields.io/github/last-commit/snow930/SnowMod-X99BIOS?style=flat-square&amp;label=last%20commit" alt="Last Commit"></a>
     <a href="https://snow930.github.io/community/#untested-boards-title"><img src="https://img.shields.io/badge/✅%20玩家实测打卡-招募墙%20%2F%20反馈-2EA043?style=flat-square" alt="玩家实测打卡"></a>
     <a href="docs/SUPPORT.md"><img src="https://img.shields.io/badge/❤️%20支持项目-Afdian%20%2B%20WeChat-EA4AAA?style=flat-square" alt="Support Project"></a>
   </p>
@@ -62,11 +62,11 @@
 
 #### 一、刷前必看（选对板、选对版本）
 
-1. **严禁跨型号 / 跨批次盲刷**：务必核对主板丝印型号、芯片容量（16MB / 8MB）与板型一致（如 **华南 TF V1/V2/V3 严禁与 V6.0 互刷**）。
-2. **优先用套件内 Windows 一键脚本**（也可用图形化 **[SnowMod 助手（Beta）](https://github.com/snow930/SnowMod-X99-Safe-Flasher/releases)** 自动体检）：
+1. **严禁跨型号或跨批次盲刷。** 核对 PCB 丝印、版本和 SPI 容量。华南 TF V3.0 固件仅在 V3.0 / V1.1 实测，V1.0 / V2.0 须核对原厂 BIOS 批次与 `$FID`。**严禁刷入 TF V6.0 或 TF V7.0。**
+2. **系统能正常启动且板型支持时，优先用套件内 Windows 一键脚本**（也可用图形化 **[SnowMod 助手（Beta）](https://github.com/snow930/SnowMod-X99-Safe-Flasher/releases)** 自动体检）：
    - 右键 **【以管理员身份运行】** `一键刷写BIOS.bat`（自动备份原 BIOS，仅刷 8MB BIOS 区，不动原厂 ME / 网卡 MAC，最安全）。
    - ※ 如手动用 AMI AFU，必须用 Aptio 5 版（`AFUWIN v5.x`）刷 `*_8M.bin`，用 `v3.x` 会报 `Error 18`。
-3. 按文件名选择固件，核对完整型号后输入 `Y`。脚本先备份到 `backups/`，写入后回读校验。
+3. 按文件名选择固件，核对完整型号后输入 `Y`。脚本先备份到 `备份/`，写入后回读校验。
 
 | 脚本选项 | 默认预设 | 适用人群 |
 | :--- | :--- | :--- |
@@ -96,7 +96,7 @@
 | :--- | :--- | :--- |
 | **起步倍频** | 先比默认睿频高 `1~2` 档（如 `38~40`） | `Core / CLR` 偏移先保持 `0`（别套大负压）；稳了逐档 `+1`，进系统频率被卡则同步放开 `XE 倍频限制` |
 | **调压方式（v5.5）** | 降温选 `[-]`（`-15~-30 mV`） / 冲高选 `[+]`（`+20~+50 mV`）或定压 `Override` | v5.5 已支持正负偏移与固定电压，加压冲频时注意紧盯温度 |
-| **功耗墙与核验** | 放宽 `PL1/PL2` 与 `Tau = 56s`（日常保持 `SVID = 启用`） | 进系统可运行 `tools/鸡血超频检测.bat` 核验；超黑**断电清 CMOS 即可恢复** |
+| **功耗墙与核验** | 放宽 `PL1/PL2` 与 `Tau = 56s`（日常保持 `SVID = 启用`） | 进系统可运行 `tools/鸡血超频检测.bat` 核验；仅调参后无法启动时，先断电清 CMOS |
 
 * **第 3 步（仅 E5 v3 需要，v4 跳过）：进系统确认鸡血** — 运行套件内 `运行态诊断.bat` 或用 CPU-Z / HWiNFO 跑满载看全核频率：
   - **频率已拉满**：直接正常用，什么都不用再动！（无需运行微码开关，QQ 群多位玩家实测开启后可能导致内存延迟升高、读写速度下降）
@@ -106,12 +106,20 @@
 
 | 故障现象 | 常见原因 | 解决办法 |
 | :--- | :--- | :--- |
-| 刷完一直进 BIOS、进不了系统 | 误刷甜点版（关了 CSM），但原系统盘是 **MBR 分区** | **先关 `大于 4G 地址解码` 与 `Resizable BAR 支持`** → 开 **`CSM 兼容支持`** → **`存储`** 改 `传统模式 (Legacy)`（**`视频`** 保持 `UEFI` 防乱码）→ `F10` 保存；或直接改刷 **`_DEF`** |
-| 进系统变 `640×480` / `Microsoft 基本显示适配器` / 黑白屏 | `R9 390` 等老卡与甜点版 `Above 4G` / `ReBAR` 冲突，或未装驱动 | 进 BIOS 关 **`大于 4G 地址解码`** 与 **`Resizable BAR 支持`**（或改刷 **`_DEF`**）并重装显卡驱动；黑白屏顺手按 `Win + Ctrl + C` 排除灰度滤镜 |
-| 刷完黑屏但机器通电 | 老显卡 / 矿卡不支持纯 UEFI | 清 CMOS 或换亮机卡进系统，重刷 **原版默认版（`_DEF`）** |
+| 刷完一直进 BIOS、进不了系统 | 误刷甜点版（关了 CSM），但原系统盘是 **MBR 分区** | **先关 `大于 4G 地址解码` 与 `Resizable BAR 支持`** → 开 **`CSM 兼容支持`** → **`存储`** 改 `传统模式 (Legacy)`（**`视频`** 保持 `UEFI` 防乱码）→ `F10` 保存。仍无法启动时见下方编程器恢复步骤 |
+| 进系统变 `640×480` / `Microsoft 基本显示适配器` / 黑白屏 | `R9 390` 等老卡与甜点版 `Above 4G` / `ReBAR` 冲突，或未装驱动 | 进 BIOS 关 **`大于 4G 地址解码`** 与 **`Resizable BAR 支持`**，并重装显卡驱动；黑白屏顺手按 `Win + Ctrl + C` 排除灰度滤镜 |
+| 刷完黑屏但机器通电 | 老显卡 / 矿卡不支持纯 UEFI | 用 SPI 编程器写入对应板型的完整 `*_DEF.ROM`，按下方步骤校验并断电清 CMOS |
 | 进 BIOS 乱码满屏 | CSM 视频=传统 (Legacy) 下开了 Above 4G | 断电清 CMOS 即可恢复，切勿两者同开 |
 | E5 v4 单核/双核睿频上不去（卡全核频率） | 甜点版默认关闭了 CPU C6 报告 | 进 BIOS **高级电源管理 → CPU C 状态控制**，将 **`CPU C6 报告`** 改为 **`启用`** 即可（封装 C 状态保持 `C0/C1`） |
-| 刷完卡代码 / 无法点亮 | 已无法进系统 | 用**编程器**写入 16MB 完整 `.ROM`（老卡写 `_DEF.ROM`）或写回原机备份，再断电清 CMOS |
+| 刷完卡 POST 代码 / 无法点亮 | 开机自检未通过 | 用 SPI 编程器写入匹配的整片镜像或原机整片备份，步骤见下方 |
+
+<a id="spi-recovery"></a>
+
+**黑屏、无法启动或需要回退时，如何用 SPI 编程器恢复？**
+
+1. 核对 PCB 版本和芯片容量。16 MB 主板用对应板型的完整 `.ROM` 或本机原始整片备份。仅以 [华南 TF V3.0](Huananzhi-X99-TF-V3.0/README.md) 为例，现代 GOP 显卡配 GPT 系统盘用 `TFZH_V30.ROM`，无 GOP 老卡或 MBR 系统盘用 `TFZH_V30_DEF.ROM`。切勿把 8 MB BIOS 区文件写满 16 MB 芯片。
+2. 对照对应版本的主板说明核对文件 **MD5**。原机备份按备份时记录的校验值核对。不一致就停止。
+3. 断开主板电源，用 **SPI 编程器** 整片写入并回读比对。确认一致后移除编程器，保持断电，**清 CMOS** 后再通电。没有设备或不熟悉操作，请交给维修人员。
 
 > 💬 **发群求助请附**：主板型号 + 版本号、CPU、显卡、刷的文件名、故障现象 / 卡的代码（进阶原理与详细图文见文末 [详细刷写与调优说明](#step-1-flash)）。
 
@@ -208,7 +216,7 @@
   </thead>
   <tbody>
     <tr>
-      <td><a href="Huananzhi-X99-TF-V3.0/README.md"><strong>X99-TF V3.0</strong>（⭐V3.0 原生版 · 实测兼容 TF V1.0/V1.1/V2.0/V3.0 · 移植 V6.0 原生 ReBAR）</a></td>
+      <td><a href="Huananzhi-X99-TF-V3.0/README.md"><strong>X99-TF V3.0</strong>（⭐ 实测 V3.0 / V1.1 · V1.0 / V2.0 核对原厂 <code>$FID</code> · 禁刷 V6.0 / V7.0）</a></td>
       <td>原生（免工具）</td>
       <td>✅ 已实机验证</td>
       <td><a href="https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-TF-V3.0/X99-TF-V3.0-flash-kit.zip">刷写套件</a></td>
@@ -1265,7 +1273,7 @@
 <summary>🔍 点击展开：各主板详细基底、微码、镜像直链与调优清单</summary>
 
 **⭐ Huananzhi-X99-TF-V3.0**（`V3.0`）— [`Huananzhi-X99-TF-V3.0/`](Huananzhi-X99-TF-V3.0/README.md)，镜像 `TFZH_V30.ROM` / `TFZH_V30_8M.bin`
-- 主板：华南金牌 X99-TF V3.0 主板（实测兼容 TF V1.0/V1.1/V2.0，禁刷 V6）
+- 华南金牌 X99-TF V3.0（`$FID=G3X99916`）仅在 TF V3.0 / V1.1 实测。V1.0 / V2.0 须核对原厂 BIOS 批次与 `$FID`。`G3X99016` 对应[独立 V1.0 版本](Huananzhi-X99-TF-V1.0/README.md)。**严禁刷入 TF V6.0（`HN368001`）和 TF V7.0（`HN368206`）。**
 - 下载：[8MB 镜像][V30-8M] · [16MB 镜像][V30-16M] · [完整刷写套件（一键刷写）][V30-KIT]
 - 基底：`TFV30JX.bin` + 移植官方 `TFV60` 的 `PciBus`；E5 v4 微码保留 `0x0B000038`
 - ReBAR：原生引擎，开机自动生效；`高级 → PCI 子系统设置` 内有独立开关，免 `ReBarState.exe`
@@ -1871,7 +1879,7 @@
 > [!CAUTION]
 > **供电与容错红线**
 > - **严禁弱供电主板盲目拉满**：供电相数较少、无风道直吹 MOS 散热片或已老化的 X99 主板，**请保持 `长期功耗时间窗口 = 1` 与 `SVID = 启用`**（或手动限低 `PL1 / PL2` 瓦数），切勿拉长 `56s` 窗口并关闭 SVID 长时间烤机，以免烧毁主板供电。
-> - **调过头零风险恢复**：所有负压、倍频、功耗与 SVID 参数均为 NVRAM 实时读取；若调得过激导致不开机，**断电扣电池或短接清 CMOS 即可立即恢复**，无需重刷或编程器。
+> - **调参后无法启动**。如果只改了负压、倍频、功耗或 SVID 设置，先断电清 CMOS。若刷写后仍卡在开机自检，请按[编程器恢复步骤](#spi-recovery)处理。
 
 <a id="step-3-windows-microcode"></a>
 
@@ -1913,12 +1921,12 @@
 > [!CAUTION]
 > **1. 全系 X99 主板批次与硬件核对红线（严禁盲目混刷）**
 > 国产 X99 主板同一型号在不同出厂批次间，常存在供电 PWM、Super-I/O、网卡、芯片组（C612 / X99 / B85 / H81 / Q87）或内存规格（DDR3 / DDR4）换料差异。**刷写前请务必逐项核对：主板 PCB 丝印型号与版本号、内存类型（DDR3 / DDR4）、单/双路规格，以及原机 `$FID` / BIOS 日期**，严禁仅凭商品标题跨型号或跨批次混刷：
-> - **同型号不同硬件批次不可互刷**：如华南 `X99-TF`（`V1/V2/V3` 同代通常兼容，但严禁与 `V6.0` 互刷）、`X99-T8`（`V2.0` 与 `V6.0` 严禁互刷）、`X99-AD3`（10 相 `V1/V2` 与 6 相 `V3.0` 专用版严禁互刷）；科脑 `X99-EV3`（`V1.23` / `V1.51` / `V2.0` 基底不同）与 `ZX-X99D3 V2.0`（区分 `X99D3201` 等不同底包）；精粤 `X99M-PLUS` 需严格区分 `D3 / D4` 及 `V3.1-V4.0 / V4.1-V4.2 / V5.X` 批次。
+> - **同型号不同硬件批次不可互刷**：如华南 `X99-TF`（V3.0 版仅实测 V3.0 / V1.1，V1.0 / V2.0 须核对原厂底包和 `$FID`，严禁刷入 V6.0 / V7.0）、`X99-T8`（`V2.0` 与 `V6.0` 严禁互刷）、`X99-AD3`（10 相 `V1/V2` 与 6 相 `V3.0` 专用版严禁互刷）；科脑 `X99-EV3`（`V1.23` / `V1.51` / `V2.0` 基底不同）与 `ZX-X99D3 V2.0`（区分 `X99D3201` 等不同底包）；精粤 `X99M-PLUS` 需严格区分 `D3 / D4` 及 `V3.1-V4.0 / V4.1-V4.2 / V5.X` 批次。
 > - **共 `$FID` 不同主板严禁混刷**：部分同厂主板共用 `$FID`（如 `G3X99916` 对应 `F8 V5.0 / T8 V2.0 / TF V3.0`；`HN368001` 对应 `T8 V6.0 / TF V6.0`；`X9MP2009` 对应精粤 `X99M-PLUS D3 V4.1 / D4 V4.1`），请务必以 **PCB 丝印型号** 与对应主板目录说明为准。
 >
 > **2. 刷写与备份规范**
 > - 刷写第三方 BIOS 存在风险，**刷前务必完整备份原厂固件**；标注为 `⚠️ 未实机测试` 的型号强烈建议自备 CH341A 等 SPI 编程器。
-> - **所有型号均强烈推荐优先运行对应目录下的 `一键刷写BIOS.bat` 仅刷写 8 MB BIOS 区**（不动原机 IFD / Intel ME / MAC，自带只读环境体检、8 MB 分区拦截与 SHA-256 回读校验）；刷完跨版本升级后建议断电清 CMOS 或进 BIOS 加载优化默认值并保存重启。
+> - **仅在系统能正常启动且板型支持 Windows 刷写时，优先运行对应目录下的 `一键刷写BIOS.bat` 仅刷写 8 MB BIOS 区**（不动原机 IFD / Intel ME / MAC，自带只读环境体检、8 MB 分区拦截与 SHA-256 回读校验）；刷完跨版本升级后建议断电清 CMOS 或进 BIOS 加载优化默认值并保存重启。
 >
 > **3. v5.5 功耗墙默认策略与供电安全警告**
 > - `v5.5` **甜点版（非 `_DEF` 主镜像）** 默认 `PL1 Ovrd = 启用`、`PL1 / PL2 = Auto`（按 **`1.2x / 1.4x`** 出厂熔丝 TDP 运行）、`长期功耗时间窗口 (PL1 Tau) = 56s`、`Core -30 mV` / `CLR -20 mV` / `SA 0 mV` 与 `C0/C1`；**`_DEF` 伴随版保持原厂保守默认**（`0 mV`、`1.0x / 1.2x TDP`、`Tau = 1s`）。供电散热较弱、无风道直吹或 MOS 管已老化的 X99 主板建议优先将 `PL1 Tau` 调回 `1s` / 关闭 `PL1 Ovrd` 或使用 `_DEF` 版，严禁盲目拉高瓦数或关闭 SVID 长时间烤机，以免烧毁供电！
@@ -1949,13 +1957,13 @@
 
 | 常见类型 | 典型例子 | 现象与原因 | 处理建议 |
 | :--- | :--- | :--- | :--- |
-| **无 UEFI GOP 的老显卡** | GTX 600 / 早期 GTX 700（如 GTX 650/660/760）、早期 HD 7000 / R7 / R9 | 仅含传统 Legacy VBIOS，关闭 CSM 后无 UEFI 显示输出 | 直接改刷 **`_DEF` 伴随版本**（保持原厂默认设置），或在主版本中开启 `CSM 兼容支持`（必要时关闭 `大于 4G 地址解码`）；也可给显卡刷入带 GOP 的 VBIOS |
-| **矿卡 / 魔改 VBIOS 卡** | **CMP 30HX / 40HX / 50HX**、`P106 / P104`、刷过挖矿/魔改 VBIOS 的 RX 470/570/580/590 或魔改显存卡 | VBIOS 缺少、精简或损坏了 UEFI GOP 模块（部分矿卡本身无显示输出接口） | 直接改刷 **`_DEF` 伴随版本**，或在主版本中手动开启 `CSM 兼容支持` 亮机，或搭配一张支持 UEFI GOP 的亮机卡；注意开启 CSM 后 ReBAR 会自动关闭 |
+| **无 UEFI GOP 的老显卡** | GTX 600 / 早期 GTX 700（如 GTX 650/660/760）、早期 HD 7000 / R7 / R9 | 仅含传统 Legacy VBIOS，关闭 CSM 后无 UEFI 显示输出 | 用 [SPI 编程器](#spi-recovery)恢复对应主板的完整 `*_DEF.ROM` 或原机整片备份 |
+| **矿卡 / 魔改 VBIOS 卡** | **CMP 30HX / 40HX / 50HX**、`P106 / P104`、刷过挖矿/魔改 VBIOS 的 RX 470/570/580/590 或魔改显存卡 | VBIOS 缺少、精简或损坏了 UEFI GOP 模块（部分矿卡本身无显示输出接口） | 先确认显卡有显示接口，可用支持 GOP 的显卡排查。仍无法启动时，用 [SPI 编程器](#spi-recovery)恢复完整 `*_DEF.ROM` 或原机整片备份 |
 | **双卡混插（亮机卡 + 算力卡）** | **AMD 亮机卡 + CMP 40HX / P104 等无头算力卡** | 若算力卡插在第一条主 PCIe x16 槽（优先初始化），纯 UEFI 关 CSM 下常找不到有效 GOP 输出导致黑屏；即使亮机，在 GPU-Z 中也表现为 **AMD 亮机卡 ReBAR 正常开启、40HX 提示 BIOS 原因关闭** | **将带 UEFI GOP 的 AMD/N 卡亮机卡插在第一条主 PCIe x16 槽，40HX 等算力卡插副槽**；仅单卡环境或副卡本身兼容时保持 CSM 禁用即可；40HX 提示 BIOS 原因属显卡自身 VBIOS 不支持 ReBAR，非主板故障 |
 | **DP 固件老旧的 N 卡** | GTX 700 / 900 / 10 系（Maxwell / Pascal）及极少数早期 20 系，使用 **DP 1.3/1.4 线** | 关 CSM 下 DP 口黑屏（看不到 BIOS Logo），但 **HDMI 口正常** | 先改插 **HDMI / DVI 线** 进系统，运行 NVIDIA 官方 [DisplayPort Firmware Update Tool](https://www.nvidia.com/en-us/drivers/nv-uefi-update-x64/) 升级显卡 DP 固件；完整步骤见[门户排障教程](https://snow930.github.io/guides/04-troubleshooting-recovery/) |
-| **MBR 传统分区系统盘** | 旧机迁移过来的 Legacy + MBR 分区 Windows 系统 | 关 CSM 后找不到 UEFI 启动项，直接进 BIOS 或黑屏无引导 | 可直接刷入 **`_DEF` 伴随版本** 保持原厂引导兼容性；或先开启 CSM 进系统，使用 Windows 自带 `mbr2gpt` 无损转为 GPT 分区后再关闭 CSM |
+| **MBR 传统分区系统盘** | 旧机迁移过来的 Legacy + MBR 分区 Windows 系统 | 关 CSM 后找不到 UEFI 启动项，直接进 BIOS 或黑屏无引导 | 能进 BIOS 时先关闭 4G/ReBAR，再开启 CSM，设存储为 Legacy。仍无法启动时按[编程器恢复步骤](#spi-recovery)处理 |
 
-> **提示**：总结而言，**确认支持 UEFI 的显卡可刷默认主版本；不支持 UEFI 或不了解自身硬件/系统情况的玩家，优先刷入“保持原厂默认设置”的 `_DEF` 伴随版本（`*_DEF.ROM` / `*_DEF_8M.bin`）后再自行修改设置**。若已刷主版本遇到黑屏，请优先尝试 **更换 HDMI 线**（或双卡将 GOP 亮机卡插到首槽），或在可亮机状态下进 BIOS 手动开启 `CSM 兼容支持`。
+> **刷完黑屏或卡 POST 代码，无法启动时**，按[整片恢复步骤](#spi-recovery)核对 MD5，用 SPI 编程器写入匹配的完整镜像或原机整片备份，回读一致后断电清 CMOS。
 
 > [!WARNING]
 > **避免中文 BIOS 乱码（使用 `_DEF` 版或开启 CSM 时必看）**：**切勿在 `视频 (Video) = 传统模式 (Legacy)` 状态下直接开启 `大于 4G 地址解码`（Above 4G Decoding）**！当同时启用 `CSM`、`Video = Legacy` 与 `Above 4G` 时，现代 UEFI 显卡的 64 位显存 BAR 会映射到 4 GB 以上地址空间，导致传统 VBE 初始化失败并回退到 80×25 纯文本模式，使中文 BIOS 界面变成满屏乱码/问号。若现代显卡需开启 4G/ReBAR，请直接刷入甜点版并断电清 CMOS，或在 BIOS 内严格按顺序操作：**先将 `CSM → 视频` 改为 `UEFI` 并保存重启 → 再禁用 `CSM` → 最后开启 `Above 4G` / `ReBAR`**；无 GOP 老卡/矿卡保持 `_DEF` 默认关闭 4G 即可。如已误设导致乱码，断电并短接清除 CMOS 即可恢复。

@@ -6897,10 +6897,13 @@
         "expected_memory": "ANY",
         "expected_sockets": 1,
         "expected_product_regex": "X99-TF|G3X99",
-        "danger_product_regex": "X99-F8|X99-T8|X99-QD4",
-        "danger_version_regex": "V6\\.?0|TF-?V60|HN368001",
-        "danger_bios_date": "2026-04-17",
-        "pcb_check_note": "请核对主板 PCB 丝印与底包批次为 华南金牌 X99-TF V1.0（$FID=G3X99016，2021-10-01，ME 9.1.40.1000）；严禁刷入 X99-TF V6.0 (HN368001) 或 F8/T8 系列！",
+        "danger_product_regex": "X99-F8|X99-T8|X99-QD4|TF[- ]?V[67]\\.?0|HN368001|HN368206",
+        "danger_version_regex": "V[67]\\.?0|HN368001|HN368206",
+        "danger_bios_date": [
+          "2026-04-17",
+          "2026-09-11"
+        ],
+        "pcb_check_note": "请核对主板 PCB 丝印与底包批次为 华南金牌 X99-TF V1.0（$FID=G3X99016，2021-10-01，ME 9.1.40.1000）；严禁刷入 X99-TF V6.0 (HN368001)、V7.0 (HN368206) 或 F8/T8 系列！",
         "static_smbios_sample": [
           "American Megatrends Inc.",
           "5.11",
@@ -7043,10 +7046,13 @@
         "expected_memory": "ANY",
         "expected_sockets": 1,
         "expected_product_regex": "X99-TF|TF-V30|TF-V3R",
-        "danger_product_regex": "X99-F8|X99-T8",
-        "danger_version_regex": "V6\\.?0|TF-?V60|HN368001",
-        "danger_bios_date": "2026-04-17",
-        "pcb_check_note": "X99-TF V3.0、V1.1 有实测记录。V1.0 / V2.0 请另核对原厂底包批次。此版不适用于 TF V6.0 / V7.0。",
+        "danger_product_regex": "X99-F8|X99-T8|TF[- ]?V[67]\\.?0|HN368001|HN368206",
+        "danger_version_regex": "V[67]\\.?0|HN368001|HN368206",
+        "danger_bios_date": [
+          "2026-04-17",
+          "2026-09-11"
+        ],
+        "pcb_check_note": "X99-TF V3.0 / V1.1 已实测。V1.0 / V2.0 必须核对原厂 BIOS 批次和 $FID，本版为 G3X99916，G3X99016 请用 V1.0 专版。严禁刷入 TF V6.0 (HN368001) 或 V7.0 (HN368206)！",
         "static_smbios_sample": [
           "American Megatrends Inc.",
           "5.11",

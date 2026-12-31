@@ -40,7 +40,7 @@ GUID_SPF = "FE612B72-203C-47B1-8560-A66D946EB371"
 GUID_PLAT = "ABBCE13D-E25A-4D9F-A1F9-2F7710786892"
 FORMSET_PLAT_LE = uuid.UUID("EC87D643-EBA4-4BB5-A1E5-3F3E36B20DA9").bytes_le
 
-EXCLUDED_DIRS = {".git", ".github", "_work", "assets", "common", "docs", "tools", "x99-bios--skills", "ASRock-X99-Extreme3", "Gigabyte-GA-X99-UD4-V1.0", "Supermicro-X10DRi"}
+EXCLUDED_DIRS = {".git", ".github", "_work", "assets", "common", "docs", "tools", "ASRock-X99-Extreme3", "Gigabyte-GA-X99-UD4-V1.0", "Supermicro-X10DRi"}
 
 
 def fmt_guid(b: bytes) -> str:
@@ -819,7 +819,7 @@ def main() -> int:
     args = parser.parse_args()
 
     boards = sorted(
-        [d for d in ROOT.iterdir() if d.is_dir() and d.name not in EXCLUDED_DIRS],
+        [d for d in ROOT.iterdir() if d.is_dir() and not d.name.startswith(".") and d.name not in EXCLUDED_DIRS and not (d / ".git").exists()],
         key=lambda p: p.name,
     )
     results = [audit_board(b) for b in boards]
