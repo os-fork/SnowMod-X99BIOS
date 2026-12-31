@@ -12,7 +12,7 @@
 | **甜点默认版** | `D8IZH_8M.bin` | 关 CSM、开 4G/ReBAR、鸡血甜点预设 | **仅限**：已确认 **GPT 分区系统盘（UEFI 引导）** + 支持纯 UEFI/GOP 且兼容 Above 4G/ReBAR 的主流显卡 |
 
 > **适用主板**：劲鲨 JINGSHA X99-D8I+ / X99-D8I（单路 LGA2011-3，`$FID = X99-D007`，`Ver: X99-D8I 007` / `10/17/2020`，16 MB SPI Flash，两款实为同一原厂底包且 IFD/ME/驱动完全一致，可直接通用，无需另提 X99-D8I 适配需求；严格不含双路伴随驱动）
-> **验证状态**：✅ 社区已实测（官网玩家实测 E5-2698 v3 正常点亮并开启 ReBAR；延续 `v5.3` 修复旧版卡 POST `79` 问题并在 `v5.5` 补全 FV1 NVRAM 链尾默认值同步；已完成全部 FV/FFS 校验和、LZMA 回环、SimSun 16px 零缺字点阵、四重默认存储同步、原厂 IFD/ME 逐字节一致性校验与 `UEFIExtract` 0 告警终检）
+> **验证状态**：✅ 社区已实测（官网玩家实测 E5-2698 v3 正常点亮并开启 ReBAR；2026-12-31 QQ 群友 **2698v3-劲鲨d8i** 实测 **X99-D8I** 主板搭配 `E5-2698 v3` 编程器写回原版 BIOS 后再刷入最新 `v5.5` 8 MB 定制镜像完美使用；延续 `v5.3` 修复旧版卡 POST `79` 问题并在 `v5.4` 补全 FV1 NVRAM 链尾默认值同步后统一升级至 `v5.5`；已完成全部 FV/FFS 校验和、LZMA 回环、SimSun 16px 零缺字点阵、四重默认存储同步、原厂 IFD/ME 逐字节一致性校验与 `UEFIExtract` 0 告警终检）
 > **快速入口**：[📦 下载整合刷写包（Release Zip）](https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-D8I-PLUS/X99-D8I-PLUS-flash-kit.zip) · [📄 官方原厂底包备份](bak/Jingsha_X99-D8I-PLUS_orig.rom)
 
 本定制版 BIOS 基于劲鲨 **X99-D8I+** 原厂 16 MB 固件 [`bak/Jingsha_X99-D8I-PLUS_orig.rom`](bak/Jingsha_X99-D8I-PLUS_orig.rom)（`$FID = X99-D007`，`Ver: X99-D8I 007` / 日期 `10/17/2020`）深度定制，带来**中英对照与批注菜单、E5 v3 全核鸡血与三路独立降压、原生 Resizable BAR 开箱启用与隐藏内存时序解锁**，并完整保留原厂 IFD/ME 与硬件驱动。
@@ -32,7 +32,7 @@
 ## ⚠️ 刷前必看
 
 > [!CAUTION]
-> 1. **核对主板型号与硬件版本**：请务必确认主板为 **劲鲨 JINGSHA X99-D8I+ / X99-D8I（`$FID = X99-D007`，`Ver: X99-D8I 007` / `10/17/2020`，8 系拆机桥 `ME 9.1.40.1000` / `PCHSTRP0 = 0x0020D783`，两款同底包通用；单路 LGA2011-3，16 MB SPI Flash，严格不含双路伴随驱动）**。本固件已升级至 **`SnowMod-JSD8I-v5.5`**（v5.3 已 ✅ 实机验证点亮，v5.4 为修复版待实机反馈），刷写前仍请保证供电稳定并做好备份。
+> 1. **核对主板型号与硬件版本**：请务必确认主板为 **劲鲨 JINGSHA X99-D8I+ / X99-D8I（`$FID = X99-D007`，`Ver: X99-D8I 007` / `10/17/2020`，8 系拆机桥 `ME 9.1.40.1000` / `PCHSTRP0 = 0x0020D783`，两款同底包通用；单路 LGA2011-3，16 MB SPI Flash，严格不含双路伴随驱动）**。本固件已升级至 **`SnowMod-JSD8I-v5.5`**（v5.3 及最新 v5.5 8MB 均已 ✅ 社区实机验证正常使用），刷写前仍请保证供电稳定并做好备份。
 > 2. **按显卡新旧选择 `[1]` 甜点默认版或 `[2]` 原版默认版（`_DEF`）**：运行刷写脚本时需交互选择版本——**现代支持 UEFI GOP 的显卡请选 `[1]` 甜点默认版**（默认关闭 CSM、开启 Above 4G/ReBAR 与调优预设）；**老显卡 / 无 GOP 亮机卡请选 `[2]` 原版默认版（`D8IZH_DEF_8M.bin` / `D8IZH_DEF.ROM`）**，它会恢复默认开启 CSM、关闭 Above 4G/ReBAR 以防黑屏，同时完整保留中英对照与批注界面、鸡血调压、微码精简、原生 ReBAR 与菜单解锁等全部魔改功能。
 > 3. **优先使用仅刷 8 MB BIOS 区脚本**：Windows 下强烈推荐优先运行 **`一键刷写BIOS.bat`**，只刷写 8 MB BIOS 区域，完全不动原厂 IFD 与 Intel ME 分区，安全性最高。
 > 4. **避免中文 BIOS 乱码**：使用 `_DEF` 原版默认版或开启 CSM 时，**切勿在 `视频 (Video) = 传统模式 (Legacy)` 状态下直接开启 `大于 4G 地址解码`（Above 4G Decoding）**（会导致传统 VBE 初始化失败、回退 80×25 纯文本模式而满屏乱码）。现代 UEFI 显卡如需开启 4G/ReBAR，请直接刷甜点版并断电清 CMOS，或在 BIOS 内按顺序操作：**先将 `CSM → 视频` 改为 `UEFI` 保存重启 → 再禁用 `CSM` → 最后开启 `Above 4G` / `ReBAR`**；无 GOP 老卡/矿卡保持 `_DEF` 默认关闭 4G 即可。若已出现乱码，断电清 CMOS 即可恢复。
@@ -111,12 +111,12 @@
    - 原厂 `PciBus` 不含 ExtCap `0x15` ReBAR 分支，已从同源 `Koenao-X99D4M4` 移植原生 `PciBus (3C1DE39F)` 并指令级重定位至本板 `Setup(0x55)` / `IntelSetup(0x17A4)` / `Above 4G (0x1E)`；默认开启 `Above 4G Decoding` 并禁用 `CSM`，开箱自动启用原生 ReBAR（免 `ReBarDxe` 与 `ReBarState.exe`）。
 5. **全隐藏超频与 `0x0081` 内存时序解锁 + `$SPF` 偏移同步**
    - 解锁 `OverClocking Feature (0x03F0)`、`Page Policy (0x007D)`、`Memory Training (0x007E)`、`XE Ratio Limit (0x0381)`，插入 15 B `REF` 开放 **`Memory Timings & Voltage Override (0x0081)`**，并已对 `$SPF (FE612B72)` 内 **2,028 处**指针精确 `+15` 平移校验。
-   - **`SnowMod-JSD8I-v5.5` 修复记录（补全 FV1 NVRAM 默认值链尾）**：v5.3 只同步了 FV0 的 Setup/IntelSetup 链尾与两份 StdDefaults，漏了 FV1 的 Setup（5 B）/IntelSetup（25 B）链尾（仍是原厂值：CSM=Enabled、Above4G=Disabled、Video=Legacy），会出现「恢复默认能出启动项、改设置保存重启后又消失」；v5.4 将 FV1 两个链尾同步为各自 StdDefaults（`_DEF` 为原厂默认），并升级版本串 `SnowMod-JSD8I-v5.5` / 日期 `12/15/2026`。
-   - **`SnowMod-JSD8I-v5.3` 修复记录（解决卡 POST `79`）**：基于原厂底包改为 **`FV[2]` 零挪动原地 `PAD (0xF0)` 封装**（不再压缩前移未改动原厂模块），将微码区 `MPDT` 尾标严格保留在原厂 FFS 末尾 `0xeaa260`（`end - 0x10`），并同步修复 `AMITSE` PE 头 `DataDirectory[2].Size`（`0x2258 → 0xA609`）；实机验证完整版（含原生 `PciBus` ReBAR 与 `A134C001 v5.5`）正常点亮。
+   - **`SnowMod-JSD8I-v5.4` 修复记录（补全 FV1 NVRAM 默认值链尾，`v5.5` 完整沿用）**：v5.3 只同步了 FV0 的 Setup/IntelSetup 链尾与两份 StdDefaults，漏了 FV1 的 Setup（5 B）/IntelSetup（25 B）链尾（仍是原厂值：CSM=Enabled、Above4G=Disabled、Video=Legacy），会出现「恢复默认能出启动项、改设置保存重启后又消失」；v5.4（`12/15/2026`）将 FV1 两个链尾同步为各自 StdDefaults（`_DEF` 为原厂默认），后续已统一升级至 `SnowMod-JSD8I-v5.5`（`12/23/2026`）。
+   - **`SnowMod-JSD8I-v5.3` 修复记录（解决卡 POST `79`）**：基于原厂底包改为 **`FV[2]` 零挪动原地 `PAD (0xF0)` 封装**（不再压缩前移未改动原厂模块），将微码区 `MPDT` 尾标严格保留在原厂 FFS 末尾 `0xeaa260`（`end - 0x10`），并同步修复 `AMITSE` PE 头 `DataDirectory[2].Size`（`0x2258 → 0xA609`）；实机验证完整版（含原生 `PciBus` ReBAR 与 `A134C001`）正常点亮。
 6. **精准微码清理（保留 `0x406F1` 与 `MPDT`）**
    - 移除 2 份 `0x000306F2` 微码并紧凑前移，保留 `0x000306F0/1`、`0x000406F0` 与 **E5 v4 `0x000406F1 rev 0x0B000021`**（2017-03-01）及 `MPDT`，同步维护 `FIT`。
 7. **四重默认存储全同步**
-   - 甜点默认版配置：`OverClocking Feature = Enabled`、`Overclocking Lock = Disabled`、`Above 4G = Enabled`、`CSM = Disabled`、`S3 = Disabled`、`CPU C State = Enabled`、`Package C State limit = C2`、`CPU C3/C6 = Disabled`、`Bi-directional PROCHOT# = Enabled`、`MemTest = Disabled`。
+   - 甜点默认版配置：`OverClocking Feature = Enabled`、`Overclocking Lock = Disabled`、`Above 4G = Enabled`、`CSM = Disabled`、`S3 = Disabled`、`CPU C State = Enabled`、`Package C State limit = C0/C1`、`CPU C3/C6 = Disabled`、`Bi-directional PROCHOT# = Enabled`、`MemTest = Disabled`。
    - 原版默认版（`D8IZH_DEF_*`）：四重默认存储全量恢复为原厂默认设置（默认开启 CSM、关闭 Above 4G/ReBAR 等），完整保留上述全部魔改功能。
 
 </details>

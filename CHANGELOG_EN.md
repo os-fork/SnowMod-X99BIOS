@@ -14,6 +14,12 @@ Because each motherboard's one-click flash kit (`*-flash-kit.zip`) is updated in
 
 ## 2026-12-31
 
+### ✅ Community Check-in: JINGSHA `Jingsha-X99-D8I-PLUS` (`X99-D8I` Verified Working on `v5.5` 8MB)
+
+> **Should you re-flash?**: Docs and verification record update only — **no BIOS image changes**, existing users do not need to re-flash.
+
+* **[JINGSHA X99-D8I+ / X99-D8I](Jingsha-X99-D8I-PLUS/README_EN.md)** (`$FID = X99-D007`): QQ group member **2698v3-劲鲨d8i** confirmed on real hardware that flashing the stock BIOS via SPI programmer and then flashing the latest `v5.5` 8 MB custom image works seamlessly on a **JINGSHA X99-D8I** (`E5-2698 v3`), further confirming shared-base compatibility between `X99-D8I` and `X99-D8I+` as well as `v5.5` stability. Removed stale "v5.4 pending feedback" labels across root and board READMEs and fixed legacy `v5.4` note header and `C2` / `0 mV` typos in the board READMEs.
+
 ### 🔧 Upgraded `Koenao-X99D4M4` (`V1.13 / X99M4004`) to `v5.6` (Fixes E5-1650 v3 `OC_LOCK` No-POST)
 
 > **Should you re-flash?**: Users with **E5-1650 v3** or other unlocked CPUs who hit no-POST on v5.5 **should re-flash** (use `_DEF` for legacy GPUs / MBR drives); users already running stably do not need to re-flash.

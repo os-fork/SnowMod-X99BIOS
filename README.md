@@ -128,8 +128,9 @@
 
 ### 📢 最近更新
 
-> 以下仅保留最近更新（2026-12-21 ~ 2026-12-30），完整历史见 [CHANGELOG.md](CHANGELOG.md)。
+> 以下仅保留最近更新（2026-12-21 ~ 2026-12-31），完整历史见 [CHANGELOG.md](CHANGELOG.md)。
 
+* **2026-12-31（社区实测同步：劲鲨 `X99-D8I` 实测 `v5.5` 8MB 完美使用）**：QQ 群友 **2698v3-劲鲨d8i** 实机反馈，[劲鲨 X99-D8I+ / X99-D8I](Jingsha-X99-D8I-PLUS/README.md)（`$FID = X99-D007`）在 **X99-D8I** 主板搭配 `E5-2698 v3` 上先用编程器写回原版 BIOS、再刷入网站最新 `v5.5` 8 MB 定制镜像后完美使用；同步清除文档残留的“v5.4 待实机反馈”标注及子 README 历史笔误。本次仅更新文档与验证记录，**不涉及 BIOS 镜像改动**，已刷机用户无需重刷。
 * **2026-12-30（社区实测同步：科脑 `ZX-D3M V1.2` 与 `ZX-X99D3M V1.21` 8M 通刷及黑金刚 `X99Ultra-D3` 跨刷修复）**：[科脑 ZX-D3M V1.2](Koenao-ZX-D3M-V1.2/README.md)（`$FID = 99D3M005`）晋级 `✅ 社区已实测`——B 站用户 **风挽寄遥舟** 实机测试反馈：**科脑 `ZX-D3M V1.2`（`99D3M005`）与 [科脑 ZX-X99D3M V1.21](Koenao-ZX-X99D3M-V1.21/README.md)（`99D3M006`）的 8 MB BIOS 区可通刷且功能均正常**（`V1.21` 底包版本较新）；同时针对该主板存在的 **`SYSFAN` 无法调速**与 **`EFI Shell` 缺失**问题，实测可通过跨刷 [黑金刚 KINGBOX X99Ultra-D3](Kingbox-X99-Ultra-D3/README.md)（`$FID = X9UD3001`，仅刷 8 MB BIOS 区）解决。跨版/跨牌刷写前请务必先备份原机 BIOS、仅刷写 8 MB `-bios` 区并备好编程器（不同生产批次可能存在差异）。本次仅更新文档与验证状态，**不涉及 BIOS 镜像改动**，已刷机用户无需重刷。
 * **2026-12-30（新增科脑 `ZX99_V1.31`（`KLX99114`，8MB 纯 BIOS）与精粤 `X99M GAMING D3 V1.0` `X9MPS004`，全仓扩至 113 款 / 17 品牌，基于 `v5.6` 驱动栈；另完成 2 份底包同源去重）**：新增 [科脑 ZX99 V1.31 (`ZX99_V1.31` / `KLX99114`)](Koenao-X99-KLX99114/README.md)（8MB 纯 BIOS `-bios` 专用、清除旧 `Ser8989_DXETurboHack`、原生 ReBAR、`Form 0x0081` + `$SPF` 同步）与 [精粤 X99M GAMING D3 V1.0](Jingyue-X99M-GAMING-D3/README.md)（`$FID = X9MPS004`、`2024-10-09`、正统 C612 `SPS 3.1.3.72`、3 顶级 FV、原生 ReBAR）；核验 **`科脑 X99E V1.3 DDR3`** 与 [Koenao-X99E3-V1.4](Koenao-X99E3-V1.4/README.md) 除运行态 NVRAM 外全片 0 字节差异，**`X99H671 DDR3`** 与 [TG-X99G581](TG-X99G581/README.md) 除运行态 NVRAM 外全片 0 字节差异，均已补注兼容无需重复建板。
 * **2026-12-29（新增 `PASN X99-I9T V1.3` GUI 图形化界面版 `X99104`，全仓扩至 111 款 / 17 品牌，基于 `v5.6` 驱动栈）**：基于 MSI Click BIOS II GUI 底包新增 [**PASN X99-I9T V1.3（GUI 图形界面）**](PASN-X99-I9T-V1.3-GUI/README.md)（`$FID = X99104`，`2018-10-11`，DDR4，8 系桥 `ME 9.1.40.1000`，`NCT6792D`，`ReBarDxe + ReBarState.exe`，纯净 `FV[0]` + `Form 0x0081`/`0x03A3` 解锁、`966` 字形、保留原厂 `OemLogo`/`MyOemLogo1`/JPEG `Logo.bmp`、`v5.6`，`⚠️ 未实机测试`；与普通传统界面版 `X9I9T006` 为**同一主板的两种界面固件**，切换后请断电清 CMOS）。
@@ -1440,7 +1441,7 @@
 
 **Jingsha-X99-D8I-PLUS** — [`Jingsha-X99-D8I-PLUS/`](Jingsha-X99-D8I-PLUS/README.md)，镜像 `D8IZH.ROM` / `D8IZH_8M.bin`
 - 主板：劲鲨 X99-D8I+ / X99-D8I（`X99-D007`，`Ver: X99-D8I 007` / `2020-10-17` 同底包通用，原厂 IFD/ME/驱动完全一致，无需另提 X99-D8I 适配需求）
-- 下载：[8MB 镜像][D8I-8M] · [16MB 镜像][D8I-16M] · [完整刷写套件（一键刷写）][D8I-KIT]（🧪 v5.4 待实机反馈；v5.3 已社区实测）
+- 下载：[8MB 镜像][D8I-8M] · [16MB 镜像][D8I-16M] · [完整刷写套件（一键刷写）][D8I-KIT]（✅ 社区已实测：QQ 群友「2698v3-劲鲨d8i」实测 X99-D8I 刷 v5.5 8MB 镜像完美使用；v5.3 亦已社区实测）
 - 基底：原厂 `Jingsha_X99-D8I-PLUS_orig.rom`（2020-10-17）；移除 2 份 `0x306F2` 并维护 `FIT`/`MPDT`，E5 v4 微码保留 `0x0B000021`
 - ReBAR：移植同源 `Koenao-X99D4M4` 原生 `PciBus`（绑定 `Above 4G Decoding` 单开关联动，默认开启且禁用 CSM，免 `ReBarState.exe`）
 - 亮点：中英对照与批注菜单 + SimSun 16px 点阵字库（906 字形）+ `A134C001` v5（`IntelSetup=0x17A4`，PCU CSR + `PpmInitialize` 3 补丁）+ 开放 `0x0081` 内存时序（`$SPF` 2,028 处指针 `+15` 平移）
