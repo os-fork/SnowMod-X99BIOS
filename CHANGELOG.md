@@ -14,6 +14,23 @@
 
 ## 2026-12-31
 
+### 🔧 重建加固科脑 `Koenao-X99-D3M4`（`FV_MAIN` 零挪动 `PAD (0xF0)` + 原厂 `PpmInitialize` + `v5.6`）
+
+> **是否需要重刷**：此前遇到黑屏、过自检不亮屏或重启关机问题的 `X99-D3M4`（`$FID = X99M4005`）用户建议重刷（老卡 / MBR 盘务必选 `_DEF`）；当前稳定运行的用户无需折腾。
+
+* **[科脑 KOENAO X99-D3M4](Koenao-X99-D3M4/README.md)**（`$FID = X99M4005`，DDR3，8 系桥 `PCHSTRP0 = 0x0020D783`，16 MB SPI）：
+  * 基于 `bak/X99D3M4_dump.bin` 改用 **`FV_MAIN` 零挪动原地 `PAD (0xF0)`** 封装重建（全部未改动原厂模块 `0` 移位，修复旧版 193 个模块移位隐患），甜点版 `D3M4ZH_*` 与 `_DEF` 版 `D3M4ZH_DEF_*` 同步重建；
+  * **保留原厂未改动 `PpmInitialize (3FFCAE95)`**（原位 `0x0C3B80`，15,008 B，并加入 `ORIG_PPM_BOARDS`），与同源 `D4M4 V1.11/V1.13` 保持一致；
+  * 升级 `A134C001` / `A134S3Pei` / `SnowModBrandDxe` 至 **`v5.6`**（`SnowMod-D3M4-v5.6`，`SmPerfSnap` + `SmPwrSnap` + `1AF[63]`/`OC_LOCK` 加固）；重算补齐 `GraphicsConsole (43E7ABDD)` 与 `CsmVideo (29CF55F8)` 的 PE `CheckSum`；
+  * 补齐 `board.json` 批次防呆（防与 8 MB `ZX-X99D3M V1.21` `99D3M006` 或 DDR4 `D4M4` `X99M4003`/`X99M4004` 混刷），修正 README 中遗留的 `C2` 描述为 `C0/C1`。
+
+### 🔧 纠偏 `Jingsha-X99-8D3`（烈焰战神 / PCB `X99 V1.0Y`，`KLX99017`）为单路 8 槽 DDR3 并升级至 `v5.6`
+
+> **说明**：经核对社区提供的 `劲鲨X99-8D3烈焰战神YBIOS.rom`（与仓库 `bak/X99-8D3.rom` 除运行态 NVRAM 外逐字节一致）及实拍 PCB 丝印 `X99 V1.0Y`，确认该板实为**单路 8 槽 DDR3 大板**，并非双路。
+
+* **单路纠偏与防混刷加固**：`common/boards.json` / `board.json` / `tools/board_pipeline.py` 将 `sockets` 修正为 `1`，补充防混刷规则（`danger_bios_date: "2023-04-21"` 硬拦截 2023 新版 `X99 V1.0` `$FID=KLX99018`，严禁与 `X99-D8I-PLUS` 单路 `$FID=X99-D007` 或其他 `X99-D8` 系列混刷）；删除已废弃的 `Jingsha-X99-8D3/src/` 目录并同步更新 DOS 脚本与中英文文档。
+* **升级至 `v5.6`**：原位以等长 `PAD (0xF0)` 零挪动移除多余的 `Js8d3MpAll`（`425CA10D`），同步重编甜点版与 `_DEF` 版（`JS8D3ZH_8M.bin` / `JS8D3ZH.ROM` / `JS8D3ZH_DEF_8M.bin` / `JS8D3ZH_DEF.ROM`）为 `A134C001 v5.6` + `A134S3Pei v5.6` + `SnowModBrandDxe v5.6`（`SnowMod-JS8D3-v5.6`）。
+
 ### 🔧 修复 5 款 X99 主板超频菜单隐藏问题（零字节位移原地解锁，甜点版与 `_DEF` 同步更新）
 
 > **是否需要重刷**：若您需要在 BIOS 内直接调节鸡血/负压/功耗墙参数，建议重刷对应主板新版 8 MB 镜像（`tools/unlock_oc_menu.py` 零挪动更新，前 8 MB IFD/ME 与默认甜点配置不变）。

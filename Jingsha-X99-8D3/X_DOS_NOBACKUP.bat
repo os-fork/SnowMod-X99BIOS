@@ -1,7 +1,7 @@
 @echo off
 cls
 echo ============================================================
-echo  JINGSHA X99-8D3 Dual-Socket (KLX99017) - FLASH (no backup)
+echo  JINGSHA X99-8D3 / X99 V1.0Y Single-Socket 8-DIMM DDR3 (KLX99017) - FLASH (no backup)
 echo  Image: JS8D3ZH.ROM / JS8D3ZH_DEF.ROM
 echo ============================================================
 

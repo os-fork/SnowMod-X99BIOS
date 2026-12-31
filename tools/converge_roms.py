@@ -54,6 +54,7 @@ ORIG_PPM_BOARDS = {
     "Huananzhi-X99-QD3",
     "Huananzhi-X99-QD4-V1.0",
     "Huananzhi-X99-QD4-V3.0",
+    "Koenao-X99-D3M4",
     "Koenao-X99D4M4",
     "Koenao-ZX-X99D4M4-V1.11",
 }
@@ -1009,7 +1010,7 @@ def main() -> int:
                             rom_path.write_bytes(ifd_me_use + post_bytes)
 
             # Sync src/A134C001.efi on boards whose primary A134C001 is tracked in src/
-            if args.apply and bdir.name in ("Angxun-X99-DD41-V1.0", "Jingsha-X99-8D3"):
+            if args.apply and bdir.name in ("Angxun-X99-DD41-V1.0",):
                 src_efi = bdir / "src" / "A134C001.efi"
                 if src_efi.exists():
                     p_mods, _ = ac.extract_modules(ac.find_primary_8m(bdir).read_bytes())

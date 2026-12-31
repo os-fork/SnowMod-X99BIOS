@@ -11,7 +11,7 @@
 | **Stock Defaults (`_DEF`)** | `D3M4ZH_DEF_8M.bin` | All modded features kept; CSM on, 4G/ReBAR off, `0 mV` | **Required for MBR OS drives (Legacy boot)!** Also legacy/non-ReBAR GPUs (e.g. `R9 390`), mining/non-GOP cards, or when unsure |
 | **Sweet-Spot Default** | `D3M4ZH_8M.bin` | CSM off, 4G/ReBAR on, tuned turbo preset | **Only if** OS drive is confirmed **GPT (UEFI boot)** + UEFI/GOP GPU compatible with Above 4G/ReBAR |
 
-> **Supported Motherboard**: KOENAO X99-D3M4 (Single-socket LGA2011-3, `$FID = X99M4005`, 16 MB SPI Flash)
+> **Supported Motherboard**: KOENAO X99-D3M4 (Single-socket LGA2011-3, DDR3, `$FID = X99M4005`, `03/06/2024`, non-C612 8-series PCH ME `9.1.x` / `PCHSTRP0 = 0x0020D783`, 16 MB SPI Flash); **NEVER cross-flash with 8 MB [`Koenao-ZX-X99D3M-V1.21`](../Koenao-ZX-X99D3M-V1.21/) (`$FID = 99D3M006`) or DDR4 [`Koenao-ZX-X99D4M4-V1.11`](../Koenao-ZX-X99D4M4-V1.11/) / [`Koenao-X99D4M4`](../Koenao-X99D4M4/) (`$FID = X99M4003` / `X99M4004`)!**
 > **Verification Status**: ✅ Community-tested (confirmed flashed and running normally by Bilibili users [米咻丶](https://www.bilibili.com/video/BV1mQCqz5ExC#reply322710423329), [新时代的废弃物](https://www.bilibili.com/video/BV1mQCqz5ExC) with ReBAR active, and [起笔就很愁](https://www.bilibili.com/video/BV1mQCqz5ExC); `FM25W128` 16MB flash definition has also been added to `fparts.txt`; all FV/FFS checksums, LZMA round-trips, zero-missing-glyph SimSun 16px bitmap font, 4-store default synchronization, byte-identical stock IFD/ME verification, and `capstone` disassembly audits have passed)
 >
 > [Discussion #51](https://github.com/snow930/SnowMod-X99BIOS/discussions/51) — Yuexiq reported a first-try boot with `D3M4ZH_DEF_8M.bin` on an E5-2698B v3, P104-100 and R5 340X. All-core turbo reached 3.4 GHz. ReBAR was off.
@@ -24,17 +24,17 @@ This modded BIOS is crafted from the KOENAO **X99-D3M4** stock 16 MB firmware [`
 ## ✨ What Do You Get After Flashing?
 
 - **Enthusiast-Focused Chinese–English Reference & Annotation Menus**: Concise professional Chinese in the left pane, `[Original English Name]` pinned at the top of the right-hand help pane, and `[本固件]` practical firmware notes on key items; built-in `SimSun 16px` bitmap font with 0 missing glyphs and crisp rendering.
-- **E5 v3 All-Core Turbo Unlock + 3-Rail Independent Undervolting**: Injects the `A134C001` v5.5 driver to automatically unlock max all-core turbo and lets you tune Core / Ring / SA undervolting and ratio limits directly in BIOS—no more frequent disassembly and re-flashing.
+- **E5 v3 All-Core Turbo Unlock + 3-Rail Independent Undervolting**: Injects the `A134C001` v5.6 + `A134S3Pei` v5.6 drivers (while **retaining unmodified stock `PpmInitialize`**, matching sibling `D4M4 V1.11/V1.13` to prevent 8-series PCH black-screen/reboot loops) to automatically unlock max all-core turbo and tune Core / Ring / SA undervolting and ratio limits directly in BIOS—no more frequent disassembly and re-flashing.
 - **Stock Native Resizable BAR Out of the Box (No `ReBarState.exe` Needed)**: Preserves and directly enables stock native `PciBus` ReBAR support; the Sweet-Spot edition enables `Above 4G` and `Re-Size BAR Support` and disables `CSM` by default.
 - **Full Unlock of Hidden Overclocking & `0x0081` Memory Timings**: Exposes the stock-hidden overclocking submenu and the previously unreachable `Memory Timings & Voltage Override` menu for free tuning of memory timings and voltages.
-- **Precision Microcode Cleanup & Stability Presets**: Removes only the trailing `0x000306F2` microcode while keeping E5 v4 `0x406F1` support and `MPDT`, with Package C2 limit and Vdroop-prevention presets enabled by default.
+- **Precision Microcode Cleanup & Stability Presets**: Removes only the trailing `0x000306F2` microcode while keeping E5 v4 `0x406F1` support and `MPDT`, with Package C0/C1 limit and Vdroop-prevention presets enabled by default.
 
 ---
 
 ## ⚠️ Must-Read Before Flashing
 
 > [!CAUTION]
-> 1. **Verify Motherboard Model & Hardware Revision**: Confirm your board is **KOENAO X99-D3M4 (Single-socket LGA2011-3, 16 MB SPI Flash)**. This firmware is **✅ Community-tested** (3 Bilibili community reports confirmed flashing, ReBAR, and tuning options working); still ensure stable power before flashing and keep a backup or hardware programmer on hand.
+> 1. **Verify Motherboard Model & Hardware Revision**: Confirm your board is **KOENAO X99-D3M4 (Single-socket LGA2011-3, DDR3, `$FID = X99M4005`, `03/06/2024`, 8-series PCH `PCHSTRP0 = 0x0020D783`, 16 MB SPI Flash)**; **NEVER cross-flash with 8 MB `ZX-X99D3M V1.21` (`99D3M006`) or DDR4 `ZX-X99D4M4 V1.11/V1.13` (`X99M4003`/`X99M4004`)!** This firmware is **✅ Community-tested** (3 Bilibili community reports confirmed flashing, ReBAR, and tuning options working; on 2026-12-31, rebuilt with zero-move `PAD (0xF0)` `FV_MAIN`, stock `PpmInitialize`, and `v5.6` drivers in response to black-screen/post-no-display reports); still ensure stable power before flashing and keep a backup or hardware programmer on hand.
 > 2. **Select `[1]` Sweet-Spot Defaults or `[2]` Stock-Defaults (`_DEF`) Based on Your GPU**: The flash script interactively asks you to choose a version—**for modern UEFI GOP GPUs, choose `[1]` Sweet-Spot Defaults Edition** (CSM disabled, Above 4G / Re-Size BAR and stability tuning enabled by default); **for legacy / non-GOP display GPUs, choose `[2]` Stock-Defaults Edition (`D3M4ZH_DEF_8M.bin` / `D3M4ZH_DEF.ROM`)**, which restores CSM enabled and Above 4G/ReBAR disabled by default to prevent a black screen while keeping 100% of the modded features (Chinese–English reference-and-annotation UI, turbo/undervolt, microcode cleanup, native ReBAR, and unlocked menus).
 > 3. **Prefer the 8 MB BIOS-Only Flash Script**: On Windows, strongly prefer running **`一键刷写BIOS.bat`**, which updates only the 8 MB BIOS region and leaves stock IFD and Intel ME partitions untouched for maximum safety.
 > 4. **Prevent Garbled Chinese BIOS Text**: When using the `_DEF` Stock-Defaults edition or with CSM enabled, **never enable `Above 4G Decoding` while `Video = Legacy`** (this causes Legacy VBE initialization to fail and fall back to 80×25 plain text mode, resulting in full-screen garbled characters). For modern UEFI GOP GPUs, flash the Sweet-Spot edition and clear CMOS, or change BIOS settings strictly in this order: **set `CSM → Video` to `UEFI` → save & reboot → disable `CSM` → enable `Above 4G` / `ReBAR`**. Legacy/non-GOP GPUs should keep Above 4G disabled under `_DEF`. If garbled text already occurred, power off and clear CMOS to recover.
@@ -49,7 +49,7 @@ This modded BIOS is crafted from the KOENAO **X99-D3M4** stock 16 MB firmware [`
 
 ### Step 2: Clear CMOS & Tune Undervolting / Multipliers as Needed
 1. After flashing, power off and clear CMOS, or enter BIOS and press **`F3`** to load optimized defaults then **`F4`** to save and reboot.
-2. The overclocking master switch, native ReBAR (`Above 4G` / `Re-Size BAR`), pure UEFI, and Package C2 limit are now active by default, starting safely at **`0 mV` default undervolt**.
+2. The overclocking master switch, native ReBAR (`Above 4G` / `Re-Size BAR`), pure UEFI, and Package C0/C1 limit are now active by default (Sweet-Spot defaults: `Core -30 mV` / `CLR -20 mV` / `SA 0 mV`, `PL1 Tau = 56s`, `1.2x/1.4x TDP`; `_DEF` keeps `0 mV` stock defaults).
 3. To undervolt for lower temps or cap multipliers, open **`Intel 平台设置 → 超频设置`** (`Intel Platform Setup → OverClocking Feature`) and tune per the table below:
 
 | BIOS Menu Path (`Intel 平台设置 → 超频设置`) | Recommended Value | Plain-English Description |
@@ -60,13 +60,13 @@ This modded BIOS is crafted from the KOENAO **X99-D3M4** stock 16 MB firmware [`
 | `环形总线 (CLR/Ring) → 环形总线最大倍频` (`CLR Max OC Ratio`) | `28` / `29` (default `0` = Auto) | Stepping down 1–2 bins improves cache & IMC stability under heavy large-RAM loads |
 | `环形总线 (CLR/Ring) → 环形总线电压偏移 / 偏移符号` (`CLR Voltage Offset / Offset Prefix`) | `35` ~ `45` / `[-]` | Avoid undervolting cache too far to prevent WHEA errors (`5 mV` steps) |
 | `非核心/系统代理 (Uncore) → 非核心 (SA) 电压偏移` (`Uncore (SA) Voltage Offset`) | `0` ~ `30` / `[-]` | Probes `0x80000310` before applying; auto-skipped safely if Domain 3 is fused off on retail steppings |
-| `CPU C 状态控制 → 封装 C 状态限制 / C3 / C6 报告` (`Package C State limit / C3 / C6 report`) | `C2 状态` (`C2 state`) / `禁用` / `禁用` (default) | Prevents Vdroop freezes during sudden light-to-heavy load switches under deep undervolting |
+| `CPU C 状态控制 → 封装 C 状态限制 / C3 / C6 报告` (`Package C State limit / C3 / C6 report`) | `C0/C1 状态` (`C0/C1 state`) / `禁用` / `禁用` (default) | Prevents Vdroop freezes during sudden light-to-heavy load switches under deep undervolting |
 
 > [!WARNING]
 > **When adjusting voltage offsets, the `偏移符号` (`Offset Prefix`) below MUST be set to `[-]` (negative undervolt)! Entering `[+]` has no effect.**
 
 > [!CAUTION]
-> **⚡ v5.5 VRM & Power Delivery Safety Warning (Mandatory Read)**: `v5.5` **sweet-spot builds** default to `PL1 Ovrd = Enabled`, `PL1 / PL2 = Auto` (**`1.2x / 1.4x`** factory fused TDP), `PL1 Time Window (Tau) = 56 s`, `Core -30 mV` / `CLR -20 mV` / `SA 0 mV`, and `C0/C1`; **`*_DEF` companion builds stay at stock conservative defaults** (`0 mV`, `1.0x / 1.2x TDP`, `Tau = 1 s`). **On X99 motherboards with weak VRM cooling, no direct airflow, or aging MOSFETs, lower `PL1 Tau` to `1 s` / disable `PL1 Ovrd` (or flash `_DEF`), and NEVER blindly raise wattage or disable SVID for prolonged stress tests!**
+> **⚡ v5.6 VRM & Power Delivery Safety Warning (Mandatory Read)**: `v5.6` **sweet-spot builds** default to `PL1 Ovrd = Enabled`, `PL1 / PL2 = Auto` (**`1.2x / 1.4x`** factory fused TDP), `PL1 Time Window (Tau) = 56 s`, `Core -30 mV` / `CLR -20 mV` / `SA 0 mV`, and `C0/C1`; **`*_DEF` companion builds default to `OverClocking Feature = Disabled` (skipping `A134C001` undervolt/power-limit overrides to keep stock power/voltage behavior, `0 mV`, `Tau = 1 s`)**. **On X99 motherboards with weak VRM cooling, no direct airflow, or aging MOSFETs, lower `PL1 Tau` to `1 s` / disable `PL1 Ovrd` (or flash `_DEF`), and NEVER blindly raise wattage or disable SVID for prolonged stress tests!**
 
 ### Step 3: Optional Windows 10/11 Microcode Safe Bypass
 - Check **CPU-Z / HWiNFO** first to see if all-core turbo is already active: **if it is already active, do NOT run this toggle** (enabling the bypass can add ~`11–12 ns` RAM latency). Only if turbo fails to activate, right-click [`微码开关工具.bat`](微码开关工具.bat) → **Run as administrator**, press **`Y`**, and reboot (run again and press **`R`** anytime to restore losslessly; **NEVER delete `System32\mcupdate_GenuineIntel.dll` manually**, or Win10/11 will enter an automatic repair BSOD loop). E5 v4 or Linux / ESXi users can skip this step.
@@ -103,23 +103,24 @@ Use R in 一键刷写BIOS.bat to restore a verified local BIOS backup.
 
 1. **Full Preservation of Stock Base (IFD / ME / SMBIOS / Hardware Drivers)**
    - The first 8 MB (`0x00000000–0x007FFFFF`, IFD + Intel ME) of `D3M4ZH.ROM` is byte-for-byte identical to [`bak/X99D3M4_dump.bin`](bak/X99D3M4_dump.bin) (`$FID = X99M4005`, BIOS Version `5.11` / Date `03/06/2024`);
-   - Completely preserves stock `DAF4BF89` SMBIOS Type 2 vendor/model; `SnowModBrandDxe` updates only BIOS Brand/Version (`SnowMod-D3M4-V2`) and Type 2 Version at `ReadyToBoot`.
+   - Completely preserves stock `DAF4BF89` SMBIOS Type 2 vendor/model; `SnowModBrandDxe` updates only BIOS Brand/Version (`SnowMod-D3M4-v5.6`) and Type 2 Version at `ReadyToBoot`.
 2. **Chinese–English Reference & Annotation Menus + SimSun 16px Bitmap Font**
-   - Fully localized core interactive menus in `AMITSE`, `Setup`, and `Platform`, injecting an **888-glyph** (103 half-width + 785 wide glyphs) `SimSun 16px` 1bpp `SimpleFont` bitmap font verified by `x99_bios_localize.py verify` with **0 missing glyphs, 0 blank bitmaps, and 0 terminology blacklist hits**.
-3. **`A134C001` v5.5 Full Dynamic Turbo + 3-Rail Undervolting + PCU CSR RAPL Sync + `PpmInitialize` Decoupling**
-   - Injected `A134C001` v5.5 driver (`DEPEX = VariableWriteArch AND CpuCsrAccess`) targeting this board's `IntelSetup` (total length **`0x17CA`**: `OverClocking Feature = 0x161E`, `Core Max OC Ratio = 0x1640`, `Core Voltage Offset = 0x1644`, `CLR Max OC Ratio = 0x167B`, `CLR Voltage Offset = 0x167F`);
-   - Supports independent `[-]` undervolting for IA / CLR / SA (`5–110 mV`, `5 mV` steps), synchronous RMW updates to `MSR 0x610` and PCU CSR **`0x0A0040E8 / 0x0A0040EC`** (Lock bit never set), and 3 anti-overwrite/anti-lock patches in `PpmInitialize (3FFCAE95)` (note: sustained power on retail CPUs with `MSR 0xCE[29] == 0` such as retail `E5-2696 v3` remains bounded by the chip's 145W fuse ceiling).
-4. **Full Hidden Overclocking & `0x0081` Memory Timings Unlock + `$SPF` Offset Synchronization**
-   - Unlocked `OverClocking Feature (0x03F0)`, `Page Policy (0x007D)`, `Memory Training (0x007E)`, and `XE Ratio Limit (0x0381)`;
+   - Fully localized core interactive menus in `AMITSE`, `Setup`, and `Platform`, injecting an **897-glyph** (103 half-width + 794 wide glyphs) `SimSun 16px` 1bpp `SimpleFont` bitmap font verified by `x99_bios_localize.py verify` with **0 missing glyphs, 0 blank bitmaps, and 0 terminology blacklist hits**.
+3. **`A134C001` v5.6 + `A134S3Pei` v5.6 Full Dynamic Turbo + 3-Rail Undervolting + PCU CSR RAPL Sync + Stock `PpmInitialize` Retained**
+   - Injected `A134C001` v5.6 driver (`DEPEX = VariableWriteArch AND CpuCsrAccess`, with `SmPerfSnap` / `SmPwrSnap` / `1AF[63]` and `OC_LOCK` hardening) and `FV_BB` 32-bit XIP `A134S3Pei` v5.6 targeting this board's `IntelSetup` (total length **`0x17CA`**: `OverClocking Feature = 0x161E`, `Core Max OC Ratio = 0x1640`, `Core Voltage Offset = 0x1644`, `CLR Max OC Ratio = 0x167B`, `CLR Voltage Offset = 0x167F`);
+   - Supports independent `[-]` undervolting for IA / CLR / SA (`5–1000 mV` overflow-safe clamp, `5 mV` steps) and synchronous RMW updates to `MSR 0x610` and PCU CSR **`0x0A0040E8 / 0x0A0040EC`** (Lock bit never set); **retains unmodified stock `PpmInitialize (3FFCAE95)` in-place at `0x0C3B80` (15,008 B)**, matching sibling `D4M4 V1.11 / V1.13` (`PCHSTRP0 = 0x0020D783`) to prevent 8-series PCH reboot loops or black screens (note: sustained power on retail CPUs with `MSR 0xCE[29] == 0` such as retail `E5-2696 v3` remains bounded by the chip's 145W fuse ceiling).
+4. **Zero-Move `PAD (0xF0)` `FV_MAIN` Rebuild + Hidden Overclocking / `0x0081` Memory Timings / `0x03A3` PP0 Unlock + `$SPF` Offset Synchronization**
+   - Rebuilt from [`bak/X99D3M4_dump.bin`](bak/X99D3M4_dump.bin) using **zero-move in-place `PAD (0xF0)` `FV_MAIN`** encapsulation: every untouched stock module (including `PpmInitialize @ 0x0C3B80` and `PciBus @ 0x18D5C0`) stays at its **exact stock offset**; recomputed PE `CheckSum` on `GraphicsConsole (43E7ABDD)` and `CsmVideo (29CF55F8)` (`800×600` Mode 0);
+   - Unlocked `OverClocking Feature (0x03F0)`, `Page Policy (0x007D)`, `Memory Training (0x007E)`, `XE Ratio Limit (0x0381)`, and `PP0_CURT_CFG_CTRL_MSR (0x03A3)`;
    - Inserted a 15 B `EFI_IFR_REF` in `Platform` IFR to expose the stock-unreachable **`Memory Timings & Voltage Override (0x0081)`**, and precisely shifted and verified **2,187** `Platform` IFR pointers by `+15` inside `AMITSE $SPF (FE612B72)` (strictly monotonic and 100% aligned to valid opcode boundaries).
-   - **`SnowMod-D3M4-V2` Fix Note**: Synced `Platform` FormSet package length at `$SPF + 0x761C4` (`206978 → 206993`, `+15`), fixed `A134C001` little-endian `DEPEX`, normalized PAD GUIDs, and synced active NVRAM tails.
+   - **`SnowMod-D3M4-v5.6` Rebuild Note (2026-12-31)**: Rebuilt from stock using zero-move `PAD (0xF0)` `FV_MAIN` (per `X99-CD4-GAMING` `d6` fix), restored unmodified stock `PpmInitialize` (added to `ORIG_PPM_BOARDS`), upgraded `A134C001 / A134S3Pei / SnowModBrandDxe` to `v5.6`, fixed `43E7ABDD`/`29CF55F8` PE `CheckSum`, and added batch prechecks in `board.json`.
 5. **Precision Microcode Cleanup (Preserves `0x406F1` & `MPDT`)**
    - Removed only the trailing `0x000306F2` microcode and updated `FIT` accordingly, retaining `0x000306F0/1`, `0x000406F0`, **E5 v4 `0x000406F1 rev 0x0B000036`** (2019-03-02), and `MPDT`.
 6. **Stock Native `PciBus` Resizable BAR Enabled Out of the Box (Path A)**
    - Preserves stock native `PciBus (3C1DE39F)` with built-in ExtCap `0x15` support (bound to `Setup(0x55)`/`IntelSetup(0x17CA)`), enabling `Above 4G` / `Re-Size BAR Support` and disabling `CSM` by default.
 7. **Full 4-Store Default Synchronization**
-   - Sweet-Spot Defaults Edition settings: `OverClocking Feature = Enabled`, `Overclocking Lock = Disabled`, `Above 4G = Enabled`, `Re-Size BAR = Enabled`, `CSM = Disabled`, `S3 = Disabled`, `CPU C State = Enabled`, `Package C State limit = C2`, `CPU C3/C6 = Disabled`, `Bi-directional PROCHOT# = Enabled`, `MemTest = Disabled`.
-   - Stock-Defaults Edition (`D3M4ZH_DEF_*`): Restores all 4 default stores to stock factory defaults (CSM enabled, Above 4G/ReBAR disabled, etc.) while preserving all modded features listed above.
+   - Sweet-Spot Defaults Edition settings: `OverClocking Feature = Enabled`, `Overclocking Lock = Disabled`, `Above 4G = Enabled`, `Re-Size BAR = Enabled`, `CSM = Disabled`, `OpROM = UEFI`, `Quiet Boot = Enabled`, `Core -30 mV` / `CLR -20 mV` / `SA 0 mV`, `PL1 Ovrd = Enabled` / `PL1/PL2 = Auto (1.2x/1.4x TDP)` / `PL1 Tau = 56s`, `CPU C State = Enabled`, `Package C State limit = C0/C1`, `CPU C3/C6 = Disabled`, `Bi-directional PROCHOT# = Enabled`, `MemTest = Disabled`.
+   - Stock-Defaults Edition (`D3M4ZH_DEF_*`): Restores core stock factory defaults (`CSM = Enabled`, `Above 4G / ReBAR = Disabled`, `OverClocking Feature = Disabled`, `0 mV`, `Tau = 1 s`; keeps `Quiet Boot = Enabled` per repo unified policy) while preserving all modded features listed above.
 
 </details>
 
@@ -146,10 +147,10 @@ Koenao-X99-D3M4/
 
 | File | Size (Bytes) | Description | MD5 | SHA-256 |
 |---|---:|---|---|---|
-| **`D3M4ZH_8M.bin`** | `8,388,608` | Modded 8MB BIOS-only region (`0x800000–0xFFFFFF`, preferred for Windows `-bios`) | `d37d9b4394c6eb60d41b4e3871cd5d4b` | `a8d57ac8224394a19ddf079767282e1f25e6a4503966628b12120d34b017a107` |
-| **`D3M4ZH_DEF_8M.bin`** | `8,388,608` | Stock-defaults 8MB BIOS-only region (keeps stock defaults, legacy/non-GOP GPU compatible) | `29eceab35e0dc23d6698d232e160c661` | `a2ea63ec7fd1db30639fd27fbe788b2901f4520f10c17b11c2147e568222de5d` |
-| **`D3M4ZH.ROM`** | `16,777,216` | Modded 16MB full image (first 8MB IFD/ME byte-identical to stock) | `fa9a605619404afc5be8841149d848aa` | `51cba69df711019fc59e6f637ade31306ad4ce9fd00835f34f65f73a30947099` |
-| **`D3M4ZH_DEF.ROM`** | `16,777,216` | Stock-defaults 16MB full image (first 8MB stock IFD/ME, keeps stock defaults, legacy GPU compatible) | `53ae34e0614ff9cf3fda3f033ca77b30` | `6b1f092daa3b9aa2e092fe56d1725e105a98ca7f57fb5d21b1be65aaf4532595` |
+| **`D3M4ZH_8M.bin`** | `8,388,608` | Modded 8MB BIOS-only region (`0x800000–0xFFFFFF`, preferred for Windows `-bios`) | `c2a06b5f84adf994b78060b0b45730bf` | `d3add38b4bd53514515ab7e26850987f15327d8dd6d73a5a9c9b0a1a320a2022` |
+| **`D3M4ZH_DEF_8M.bin`** | `8,388,608` | Stock-defaults 8MB BIOS-only region (keeps stock defaults, legacy/non-GOP GPU compatible) | `de87730ba002aacfc448667083cb1cb3` | `34b8447f155775c64dbd241ca1d5217f41cf1f953938a8d9501e8ee55969c29f` |
+| **`D3M4ZH.ROM`** | `16,777,216` | Modded 16MB full image (first 8MB IFD/ME byte-identical to stock) | `8a4f59b25e2368c8b75f7abe8add5c8f` | `7f1a32d55ac5758050fa536943b23b723e1dcce632701851ad16d5347a085ca6` |
+| **`D3M4ZH_DEF.ROM`** | `16,777,216` | Stock-defaults 16MB full image (first 8MB stock IFD/ME, keeps stock defaults, legacy GPU compatible) | `24815c61bf02f4d33f472cc401f7ffb9` | `0d4adefb642ac4a45aa78e36eebc98b685b55457e70f705210a8c7bbbf39bad5` |
 | [`bak/X99D3M4_dump.bin`](bak/X99D3M4_dump.bin) | `16,777,216` | Stock 16MB base image | `74ba47493916b43838b174c2ddf3d645` | `86346ab4ebef455070440ef825da928e86d43068c386c799ae9fe3e5e1edceff` |
 
 </details>

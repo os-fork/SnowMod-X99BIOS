@@ -14,6 +14,23 @@ Because each motherboard's one-click flash kit (`*-flash-kit.zip`) is updated in
 
 ## 2026-12-31
 
+### 🔧 Rebuilt & Hardened `Koenao-X99-D3M4` (Zero-Move `PAD (0xF0)` `FV_MAIN` + Stock `PpmInitialize` + `v5.6`)
+
+> **Should you re-flash?**: `X99-D3M4` (`$FID = X99M4005`) users who hit black screens, post-without-display, or shutdowns are advised to re-flash (use `_DEF` for legacy GPUs / MBR drives); users already running stably do not need to re-flash.
+
+* **[KOENAO X99-D3M4](Koenao-X99-D3M4/README_EN.md)** (`$FID = X99M4005`, DDR3, 8-series PCH `PCHSTRP0 = 0x0020D783`, 16 MB SPI):
+  * Rebuilt from `bak/X99D3M4_dump.bin` using **zero-move in-place `PAD (0xF0)` `FV_MAIN`** encapsulation (`0` untouched stock modules moved, eliminating the 193-module shift), syncing both sweet-spot (`D3M4ZH_*`) and `_DEF` (`D3M4ZH_DEF_*`) images;
+  * **Retained unmodified stock `PpmInitialize (3FFCAE95)`** in-place at `0x0C3B80` (15,008 B, added to `ORIG_PPM_BOARDS`), matching sibling `D4M4 V1.11/V1.13`;
+  * Upgraded `A134C001` / `A134S3Pei` / `SnowModBrandDxe` to **`v5.6`** (`SnowMod-D3M4-v5.6`, `SmPerfSnap` + `SmPwrSnap` + `1AF[63]`/`OC_LOCK` hardening); recomputed PE `CheckSum` for `GraphicsConsole (43E7ABDD)` and `CsmVideo (29CF55F8)`;
+  * Populated `board.json` batch prechecks (guarding against 8 MB `ZX-X99D3M V1.21` `99D3M006` and DDR4 `D4M4` `X99M4003`/`X99M4004` cross-flashing), and fixed stale `C2` references to `C0/C1` in READMEs.
+
+### 🔧 Corrected `Jingsha-X99-8D3` (PCB `X99 V1.0Y`, `KLX99017`) to Single-Socket 8-DIMM DDR3 & Upgraded to `v5.6`
+
+> **Note**: Verified against the community dump `劲鲨X99-8D3烈焰战神YBIOS.rom` (byte-identical to `bak/X99-8D3.rom` outside runtime NVRAM) and PCB photos (`X99 V1.0Y`), this board is a **single-socket 8-DIMM DDR3** ATX motherboard rather than dual-socket.
+
+* **Single-socket correction & cross-flash guards**: Updated `sockets` to `1` in `common/boards.json`, `board.json`, and `tools/board_pipeline.py`, added cross-flash guards (`danger_bios_date: "2023-04-21"` to block the 2023 `X99 V1.0` `$FID = KLX99018`, plus warnings against single-socket `X99-D8I-PLUS` `$FID = X99-D007` and other `X99-D8` variants), removed obsolete `Jingsha-X99-8D3/src/`, and synced DOS scripts and READMEs.
+* **Upgraded to `v5.6`**: Removed the redundant `Js8d3MpAll` (`425CA10D`) in-place with a zero-move `PAD (0xF0)`, and rebuilt both Sweet-Spot and `_DEF` variants (`JS8D3ZH_8M.bin` / `JS8D3ZH.ROM` / `JS8D3ZH_DEF_8M.bin` / `JS8D3ZH_DEF.ROM`) with `A134C001 v5.6`, `A134S3Pei v5.6`, and `SnowModBrandDxe v5.6` (`SnowMod-JS8D3-v5.6`).
+
 ### 🔧 Fixed Hidden Overclocking Menus on 5 X99 Motherboards (Zero-Shift In-Place Unlock, Sweet-Spot & `_DEF` Synced)
 
 > **Should you re-flash?**: If you want to adjust turbo/undervolt/power-limit settings directly in BIOS, re-flash the updated 8 MB image for your board (applied via zero-move updates in `tools/unlock_oc_menu.py`; first-8 MB IFD/ME and default sweet-spot presets are unchanged).

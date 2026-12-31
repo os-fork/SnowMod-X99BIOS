@@ -74,6 +74,15 @@ SHARED_FID_GROUPS: dict[str, list[str]] = {
 
 # Curated safety cross-check rules per board (merged into common/boards.json)
 CURATED_BOARD_META: dict[str, dict] = {
+    "Jingsha-X99-8D3": {
+        "expected_memory": "DDR3",
+        "expected_sockets": 1,
+        "expected_product_regex": r"X99-D3|X99-8D3|KLX99017|X99",
+        "danger_product_regex": r"X99-D8|X99 V1\.0 KLX99018|X99-TF|X99-F8|X99-T8|X99-QD4|X99-AD3|X99-BD3",
+        "danger_version_regex": r"KLX99018|X99-D007|SnowMod-JSV1010|SnowMod-JSD8I|G3X99|HN368|X9MP|X99H8816",
+        "danger_bios_date": "2023-04-21",
+        "pcb_check_note": "请核对 PCB 底部丝印为 劲鲨 X99 V1.0Y（单路 8 槽 DDR3 烈焰战神/至尊大板，老版 $FID=KLX99017，2019-09-10，ME 9.1.40.1000，PCHSTRP0=0x0020D783，NCT5532D，16MB SPI）；严禁与 2023 新版 X99 V1.0 ($FID=KLX99018，2023-04-21，误刷卡 B7) 或 X99-D8I-PLUS ($FID=X99-D007，单路) / 其他 X99-D8 系列混刷！",
+    },
     "Angxun-X99-P3-V5.23": {
         "expected_memory": "DDR3",
         "expected_sockets": 1,
@@ -118,6 +127,15 @@ CURATED_BOARD_META: dict[str, dict] = {
         "danger_version_regex": r"X99M4004|X99M4005|KLX99|99EV3|JX9D3|X99D3|DU994|G3X99|HN368",
         "danger_bios_date": "",
         "pcb_check_note": "请核对 PCB 丝印与底包为 科脑 KOENAO ZX-X99D4M4 V1.11（DDR4，$FID=X99M4003，2023-09-05，非 C612 8 系桥 ME 9.1.37.1002，PCHSTRP0=0x0020D783，NCT5532D，16MB SPI，保留原厂 PpmInitialize 防重启循环，原厂原生 ReBAR）；严禁与 V1.13 批次 Koenao-X99D4M4 ($FID=X99M4004，2023-10-30) 或其他型号混刷！",
+    },
+    "Koenao-X99-D3M4": {
+        "expected_memory": "DDR3",
+        "expected_sockets": 1,
+        "expected_product_regex": r"X99-D3M4|X99D3M4|X99M4005|X99",
+        "danger_product_regex": r"X99-TF|X99-F8|X99-T8|X99-QD4|X99-EV3|ZX-X99D3|ZX-DU99D4|X99-Turbo|X99D4M4",
+        "danger_version_regex": r"X99M4003|X99M4004|99D3M005|99D3M006|9D3MR202|KLX99|99EV3|JX9D3|X99D3|DU994|G3X99|HN368",
+        "danger_bios_date": "",
+        "pcb_check_note": "请核对 PCB 丝印与底包为 科脑 KOENAO X99-D3M4（DDR3，$FID=X99M4005，2024-03-06，非 C612 8 系桥 ME 9.1.x，PCHSTRP0=0x0020D783，16MB SPI，保留原厂 PpmInitialize 防黑屏/重启，原厂原生 ReBAR）；严禁与 8MB 的 ZX-X99D3M V1.21 ($FID=99D3M006) 或 DDR4 批次 ZX-X99D4M4 V1.11/V1.13 ($FID=X99M4003/X99M4004) 混刷！",
     },
     "Koenao-X99D4M4": {
         "expected_memory": "DDR4",
@@ -715,7 +733,6 @@ DUAL_SOCKET_BOARDS = {
     "Huananzhi-X99-F8D-PLUS-V1.3",
     "Huananzhi-X99-F8D-V2.0",
     "Huananzhi-X99-T8D-V2.4",
-    "Jingsha-X99-8D3",
     "Jingyue-X99-8D3-2.5G",
     "Jingyue-X99-8D4-2.5G-V1.41",
     "Supermicro-X10DRi",

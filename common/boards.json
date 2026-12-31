@@ -7383,7 +7383,7 @@
         ]
       },
       "flash_script_prefix": "JS8D3",
-      "sockets": 2,
+      "sockets": 1,
       "a134": {
         "primary_gen": "v5-C",
         "diag_tag": "Js8d3A134Dig",
@@ -7411,10 +7411,7 @@
         }
       },
       "mp_all": {
-        "enabled": true,
-        "module_name": "Js8d3MpAll",
-        "var_prefix": "Js8d3",
-        "has_sa_csr": true
+        "enabled": false
       },
       "ppm": {
         "strategy": "patched_3site",
@@ -7468,22 +7465,22 @@
       },
       "brand": {
         "brand_vendor": "SnowMod-X99BIOS (AMI)",
-        "brand_tag": "SnowMod-JS8D3-v5.5",
-        "brand_bios_date": "12/23/2026",
+        "brand_tag": "SnowMod-JS8D3-v5.6",
+        "brand_bios_date": "12/31/2026",
         "brand_sys_product": "X99-8D3 (SnowMod-X99BIOS)",
-        "brand_bb_version": "1.0 / SnowMod-JS8D3-v5.5",
-        "brand_oem_string": "SnowMod-X99BIOS | Build: SnowMod-JS8D3-v5.5 | https://github.com/snow930/SnowMod-X99BIOS"
+        "brand_bb_version": "1.0 / SnowMod-JS8D3-v5.6",
+        "brand_oem_string": "SnowMod-X99BIOS | Build: SnowMod-JS8D3-v5.6 | https://github.com/snow930/SnowMod-X99BIOS"
       },
       "flash_precheck": {
         "fid": "KLX99017",
         "shared_fid_siblings": [],
         "expected_memory": "DDR3",
-        "expected_sockets": 2,
-        "expected_product_regex": "",
-        "danger_product_regex": "",
-        "danger_version_regex": "",
-        "danger_bios_date": "",
-        "pcb_check_note": "",
+        "expected_sockets": 1,
+        "expected_product_regex": "X99-D3|X99-8D3|KLX99017|X99",
+        "danger_product_regex": "X99-D8|X99 V1\\.0 KLX99018|X99-TF|X99-F8|X99-T8|X99-QD4|X99-AD3|X99-BD3",
+        "danger_version_regex": "KLX99018|X99-D007|SnowMod-JSV1010|SnowMod-JSD8I|G3X99|HN368|X9MP|X99H8816",
+        "danger_bios_date": "2023-04-21",
+        "pcb_check_note": "请核对 PCB 底部丝印为 劲鲨 X99 V1.0Y（单路 8 槽 DDR3 烈焰战神/至尊大板，老版 $FID=KLX99017，2019-09-10，ME 9.1.40.1000，PCHSTRP0=0x0020D783，NCT5532D，16MB SPI）；严禁与 2023 新版 X99 V1.0 ($FID=KLX99018，2023-04-21，误刷卡 B7) 或 X99-D8I-PLUS ($FID=X99-D007，单路) / 其他 X99-D8 系列混刷！",
         "static_smbios_sample": [
           "American Megatrends Inc.",
           "5.11",

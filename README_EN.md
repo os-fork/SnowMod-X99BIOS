@@ -866,7 +866,7 @@ All 113 boards in this repository include 102 standard boards on **SnowMod v5.5*
   </thead>
   <tbody>
     <tr>
-      <td><a href="Jingsha-X99-8D3/README_EN.md"><strong>X99-8D3</strong> (Dual-Socket / <code>KLX99017</code> · same-source ReBAR)</a></td>
+      <td><a href="Jingsha-X99-8D3/README_EN.md"><strong>X99-8D3</strong> (Single-Socket 8-DIMM DDR3 / <code>X99 V1.0Y</code> / <code>KLX99017</code> · same-source ReBAR)</a></td>
       <td>Native (no tool)</td>
       <td>⚠️ Untested</td>
       <td><a href="https://github.com/snow930/SnowMod-X99BIOS/releases/download/Jingsha-X99-8D3/Jingsha-X99-8D3-flash-kit.zip">Flash Kit</a></td>
@@ -1431,12 +1431,12 @@ All 113 boards in this repository include 102 standard boards on **SnowMod v5.5*
 - ReBAR: stock native `PciBus` enabled out-of-the-box (no `ReBarState.exe`)
 - Highlights: full Chinese–English reference & annotation UI + SimSun 16px bitmap font (888 glyphs) + `A134C001` v5 (`IntelSetup=0x17CA`, PCU CSR + 3 `PpmInitialize` patches) + `0x0081` memory timings unlocked (`$SPF` 2,187 pointers shifted `+15`)
 
-**Jingsha-X99-8D3** — [`Jingsha-X99-8D3/`](Jingsha-X99-8D3/README_EN.md), images `JS8D3ZH.ROM` / `JS8D3ZH_8M.bin`
-- Board: JINGSHA X99-8D3 Dual-Socket (`KLX99017`) Motherboard
+**Jingsha-X99-8D3** — [`Jingsha-X99-8D3/`](Jingsha-X99-8D3/README_EN.md), images `JS8D3ZH.ROM` / `JS8D3ZH_8M.bin` (`SnowMod-JS8D3-v5.6`)
+- Board: JINGSHA X99-8D3 Single-Socket 8-DIMM DDR3 (PCB `X99 V1.0Y`, `KLX99017`)
 - Download: [8MB image][JS8D3-8M] · [16MB image][JS8D3-16M] · [Flash Kit][JS8D3-KIT] (⚠️ untested on real hardware)
 - Base: stock `X99-8D3.rom` (2019-09-10); two `0x306F2` microcodes removed with `FIT`/`MPDT` preserved, E5 v4 `0x406F1 rev 0x0B000021` preserved
 - ReBAR: native `PciBus` transplanted from `Koenao-X99D4M4` and bound directly to `Above 4G Decoding` (Enabled by default with CSM Disabled; no `ReBarState.exe`)
-- Highlights: full Chinese–English reference & annotation UI + SimSun 16px bitmap font (909 glyphs) + `A134C001` v5 + `Js8d3MpAll` dual-socket companion driver (AP MSR + BSP dual-socket PCU CSR `0x0A0040E8/EC` sync + 3 `PpmInitialize` patches) + `0x0081` memory timings unlocked (`$SPF` 2,110 pointers shifted `+15`)
+- Highlights: full Chinese–English reference & annotation UI + SimSun 16px bitmap font (922 glyphs) + single-socket `A134C001 v5.6` + `A134S3Pei v5.6` S3 resume (redundant `Js8d3MpAll` removed; 3 `PpmInitialize` patches kept) + `PP0` current limit & `0x0081` memory timings unlocked (`$SPF` 2,110 pointers shifted `+15`)
 
 **Jingsha-X99-D8I-PLUS** — [`Jingsha-X99-D8I-PLUS/`](Jingsha-X99-D8I-PLUS/README_EN.md), images `D8IZH.ROM` / `D8IZH_8M.bin`
 - Board: JINGSHA X99-D8I+ / X99-D8I (`X99-D007`, `Ver: X99-D8I 007` / `2020-10-17` — shared stock base with identical IFD/ME/drivers; no separate X99-D8I request needed)
@@ -1828,7 +1828,7 @@ All SnowMod firmware standardizes the top-level `IntelRCSetup` tab as **`Intel �
 >   - **Single-switch bound native bases** (HUANANZHI AD3 10-phase / QD4 / F8 V5.0 / T8 V2.0, JGINYUE X99M-PLUS D3 V4.0 & V4.1 / D4 V4.1, ANGXUN DD41, KOENAO EV3 V1.51, JINGSHA 8D3 / D8I+, etc.): No separate ReBAR item exists; native ReBAR is bound directly to **`大于 4G 地址解码`**.
 >   - **External `ReBarDxe` exceptions**: **`KOENAO X99-EV3 V1.23`**, **`HSGM X99-PF7` (non-NATIVE build)**, **`Supermicro X10DRi`**, **`PASN I9T V1.3`**, **`PASN GAMER I9T V1.3 GUI`**, **`ASRock X99 Extreme3`**, and **`Gigabyte GA-X99-UD4`** use `ReBarDxe + ReBarState.exe` (re-run the tool in OS after clearing CMOS; `PF7ZH_NATIVE` uses single-switch native ReBAR).
 > - **C-States & S3 Resume Defaults**: v5.5 sweet-spot builds unify `Package C State limit = C0/C1` with C3/C6 reports disabled for E5 v3 undervolt stability and low latency; **E5 v4 (Broadwell-EP) users should set `CPU C6 Report` to `Enabled`** (while keeping `Package C State limit = C0/C1`) so single/dual-core turbo is not capped at the all-core clock. S3-capable boards default `ACPI 睡眠状态` (`高级 → ACPI 电源设置` / `[ACPI Settings]` → `[ACPI Sleep State]`) to `S3 (挂起到内存)`, with `A134S3Pei` restoring turbo, undervolt, and power limits on wake.
-> - **Dual-Socket Sync Scope**: Dual-socket boards (HUANANZHI F8D series / T8D V2.4, JGINYUE 8D3, ANGXUN DD31 / DD41, JINGSHA 8D3 / X99 V1.0) share the same BIOS menu — **configure once in BIOS** and `*MpAll` syncs **all-core turbo, Dynamic Uncore, IA/CLR/SA undervolts, and PL1/PL2/Tau** to both sockets. **Disabling SVID is not recommended on dual-socket boards** (`*MpAll` does not mirror SVID PowerCut, and `A134S3Pei` executes on Socket 0 only).
+> - **Dual-Socket Sync Scope**: Dual-socket boards (HUANANZHI F8D series / T8D V2.4, JGINYUE 8D3, ANGXUN DD31 / DD41, JINGSHA X99 V1.0) share the same BIOS menu — **configure once in BIOS** and `*MpAll` syncs **all-core turbo, Dynamic Uncore, IA/CLR/SA undervolts, and PL1/PL2/Tau** to both sockets. **Disabling SVID is not recommended on dual-socket boards** (`*MpAll` does not mirror SVID PowerCut, and `A134S3Pei` executes on Socket 0 only).
 > - **Boards Retaining Stock `PpmInitialize`**: HUANANZHI `X99-QD3` / `X99-QD4`, KOENAO `X99D4M4` (`V1.11` / `V1.13`), and ANGXUN `X99M-DM3 V3.2` retain stock `PpmInitialize` to avoid `1.2 GHz` clock-lock bugs or reboot loops on those bases; verify effective power behavior in HWiNFO inside Windows.
 
 <a id="step-2-unlocked-oc"></a>

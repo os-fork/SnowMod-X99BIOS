@@ -866,7 +866,7 @@
   </thead>
   <tbody>
     <tr>
-      <td><a href="Jingsha-X99-8D3/README.md"><strong>X99-8D3</strong>（双路主板 / <code>KLX99017</code> · 同源移植 ReBAR）</a></td>
+      <td><a href="Jingsha-X99-8D3/README.md"><strong>X99-8D3</strong>（单路 8 槽 DDR3 / 烈焰战神 <code>X99 V1.0Y</code> / <code>KLX99017</code> · 同源移植 ReBAR）</a></td>
       <td>原生（免工具）</td>
       <td>⚠️ 未实机测试</td>
       <td><a href="https://github.com/snow930/SnowMod-X99BIOS/releases/download/Jingsha-X99-8D3/Jingsha-X99-8D3-flash-kit.zip">刷写套件</a></td>
@@ -1431,12 +1431,12 @@
 - ReBAR：原厂原生 `PciBus` 开箱默认启用（免 `ReBarState.exe`）
 - 亮点：中英对照与批注菜单 + SimSun 16px 点阵字库（888 字形）+ `A134C001` v5（`IntelSetup=0x17CA`，PCU CSR + `PpmInitialize` 3 补丁）+ 开放 `0x0081` 内存时序（`$SPF` 2,187 处指针 `+15` 平移）
 
-**Jingsha-X99-8D3** — [`Jingsha-X99-8D3/`](Jingsha-X99-8D3/README.md)，镜像 `JS8D3ZH.ROM` / `JS8D3ZH_8M.bin`
-- 主板：劲鲨 X99-8D3 双路主板（`KLX99017`）
+**Jingsha-X99-8D3** — [`Jingsha-X99-8D3/`](Jingsha-X99-8D3/README.md)，镜像 `JS8D3ZH.ROM` / `JS8D3ZH_8M.bin`（`SnowMod-JS8D3-v5.6`）
+- 主板：劲鲨 X99-8D3 单路 8 槽 DDR3 主板（烈焰战神 / PCB `X99 V1.0Y`，`KLX99017`）
 - 下载：[8MB 镜像][JS8D3-8M] · [16MB 镜像][JS8D3-16M] · [完整刷写套件（一键刷写）][JS8D3-KIT]（⚠️ 暂未实机测试）
 - 基底：原厂 `X99-8D3.rom`（2019-09-10）；移除 2 份 `0x306F2` 并维护 `FIT`/`MPDT`，E5 v4 微码保留 `0x0B000021`
 - ReBAR：移植同源 `Koenao-X99D4M4` 原生 `PciBus`（绑定 `Above 4G Decoding` 单开关联动，默认开启且禁用 CSM，免 `ReBarState.exe`）
-- 亮点：中英对照与批注菜单 + SimSun 16px 点阵字库（909 字形）+ `A134C001` v5 + `Js8d3MpAll` 双路伴随驱动（AP MSR + BSP 双路 PCU CSR `0x0A0040E8/EC` 同步 + `PpmInitialize` 3 补丁）+ 开放 `0x0081` 内存时序（`$SPF` 2,110 处指针 `+15` 平移）
+- 亮点：中英对照与批注菜单 + SimSun 16px 点阵字库（922 字形）+ 单路 `A134C001 v5.6` + `A134S3Pei v5.6` S3 恢复（已移除多余的 `Js8d3MpAll`，保留 `PpmInitialize` 3 补丁）+ 开放 `PP0` 电流墙与 `0x0081` 内存时序（`$SPF` 2,110 处指针 `+15` 平移）
 
 **Jingsha-X99-D8I-PLUS** — [`Jingsha-X99-D8I-PLUS/`](Jingsha-X99-D8I-PLUS/README.md)，镜像 `D8IZH.ROM` / `D8IZH_8M.bin`
 - 主板：劲鲨 X99-D8I+ / X99-D8I（`X99-D007`，`Ver: X99-D8I 007` / `2020-10-17` 同底包通用，原厂 IFD/ME/驱动完全一致，无需另提 X99-D8I 适配需求）
@@ -1828,7 +1828,7 @@
 >   - **单开关绑定原生基底**（华南 AD3 10 相版 / QD4 / F8 V5.0 / T8 V2.0、精粤 X99M-PLUS D3 V4.0 & V4.1 / D4 V4.1、昂迅 DD41、科脑 EV3 V1.51、劲鲨 8D3 / D8I+ 等）：原厂菜单表无独立 ReBAR 控件，原生 ReBAR 已直接绑定至 **`大于 4G 地址解码`**，下方无独立 ReBAR 选项属正常设计。
 >   - **外挂 `ReBarDxe` 例外机型**：**`科脑 EV3 V1.23`**、**`火神革命 PF7` 原版**（`PF7ZH`）、**`超微 X10DRi`**、**`PASN I9T V1.3`**、**`PASN GAMER I9T V1.3 GUI`**、**`华擎 X99 Extreme3`** 与 **`技嘉 GA-X99-UD4`** 采用 `ReBarDxe + ReBarState.exe`（清 CMOS 后需在系统内重跑工具；`PF7ZH_NATIVE` 亦为原生单开关绑定）。
 > - **C-State 与 S3 唤醒默认值**：v5.5 甜点版已统一默认 `封装 C 状态限制 = C0/C1 状态` 并关闭 C3/C6 报告以提升 E5 v3 负压稳定性与低延迟；**使用 E5 v4（Broadwell-EP）时请将 `CPU C6 报告` 改为 `启用`**（`封装 C 状态限制` 保持 `C0/C1` 即可）以免单核/双核睿频被锁死在全核上限。支持 S3 的主板已在 `高级 → ACPI 电源设置 → ACPI 睡眠状态`（`[ACPI Settings]` / `[ACPI Sleep State]`）默认开启 `S3 (挂起到内存)`，唤醒时由 `A134S3Pei` 自动恢复全部睿频、负压与功耗墙状态。
-> - **双路主板同步边界**：双路型号（华南 F8D 系列 / T8D V2.4、精粤 8D3、昂迅 2D3 V1.02 & V1.0 / DD31 / DD41、劲鲨 8D3 / X99 V1.0）菜单路径与单路一致，**只需在 BIOS 中设置一次**，伴随驱动（`*MpAll`）会自动将**全核睿频、动态北桥、IA/CLR/SA 三路负压与 PL1/PL2/Tau** 同步应用到 Socket 0 与 Socket 1 两颗 CPU；双路平台满载功耗较高，**不建议关闭 SVID**（当前 `*MpAll` 亦仅同步倍频、负压与功耗墙，不含 SVID 功耗欺骗同步，且 `A134S3Pei` 仅在 Socket 0 上执行）。
+> - **双路主板同步边界**：双路型号（华南 F8D 系列 / T8D V2.4、精粤 8D3、昂迅 2D3 V1.02 & V1.0 / DD31 / DD41、劲鲨 X99 V1.0）菜单路径与单路一致，**只需在 BIOS 中设置一次**，伴随驱动（`*MpAll`）会自动将**全核睿频、动态北桥、IA/CLR/SA 三路负压与 PL1/PL2/Tau** 同步应用到 Socket 0 与 Socket 1 两颗 CPU；双路平台满载功耗较高，**不建议关闭 SVID**（当前 `*MpAll` 亦仅同步倍频、负压与功耗墙，不含 SVID 功耗欺骗同步，且 `A134S3Pei` 仅在 Socket 0 上执行）。
 > - **少数保留原厂 `PpmInitialize` 的主板**：华南 `X99-QD3` / `X99-QD4`、科脑 `X99D4M4`（`V1.11` / `V1.13`）、昂迅 `X99M-DM3 V3.2` 为避免特定基底锁频 `1.2 GHz` 或重启循环保留了原厂 `PpmInitialize`，功耗墙表现请以进系统后 HWiNFO 实测为准。
 
 <a id="step-2-unlocked-oc"></a>
