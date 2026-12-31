@@ -12213,7 +12213,7 @@
         "enabled": false
       },
       "ppm": {
-        "strategy": "patched_3site",
+        "strategy": "stock",
         "sig": "sigB"
       },
       "setup": {
@@ -12266,22 +12266,22 @@
       },
       "brand": {
         "brand_vendor": "SnowMod-X99BIOS (AMI)",
-        "brand_tag": "SnowMod-D3M4-v5.5",
-        "brand_bios_date": "12/23/2026",
+        "brand_tag": "SnowMod-D3M4-v5.6",
+        "brand_bios_date": "12/31/2026",
         "brand_sys_product": "X99-D3M4 (SnowMod-X99BIOS)",
-        "brand_bb_version": "X99M4005 / SnowMod-D3M4-v5.5",
-        "brand_oem_string": "SnowMod-X99BIOS | Build: SnowMod-D3M4-v5.5 | https://github.com/snow930/SnowMod-X99BIOS"
+        "brand_bb_version": "X99M4005 / SnowMod-D3M4-v5.6",
+        "brand_oem_string": "SnowMod-X99BIOS | Build: SnowMod-D3M4-v5.6 | https://github.com/snow930/SnowMod-X99BIOS"
       },
       "flash_precheck": {
         "fid": "X99M4005",
         "shared_fid_siblings": [],
         "expected_memory": "DDR3",
         "expected_sockets": 1,
-        "expected_product_regex": "",
-        "danger_product_regex": "",
-        "danger_version_regex": "",
+        "expected_product_regex": "X99-D3M4|X99D3M4|X99M4005|X99",
+        "danger_product_regex": "X99-TF|X99-F8|X99-T8|X99-QD4|X99-EV3|ZX-X99D3|ZX-DU99D4|X99-Turbo|X99D4M4",
+        "danger_version_regex": "X99M4003|X99M4004|99D3M005|99D3M006|9D3MR202|KLX99|99EV3|JX9D3|X99D3|DU994|G3X99|HN368",
         "danger_bios_date": "",
-        "pcb_check_note": "",
+        "pcb_check_note": "请核对 PCB 丝印与底包为 科脑 KOENAO X99-D3M4（DDR3，$FID=X99M4005，2024-03-06，非 C612 8 系桥 ME 9.1.x，PCHSTRP0=0x0020D783，16MB SPI，保留原厂 PpmInitialize 防黑屏/重启，原厂原生 ReBAR）；严禁与 8MB 的 ZX-X99D3M V1.21 ($FID=99D3M006) 或 DDR4 批次 ZX-X99D4M4 V1.11/V1.13 ($FID=X99M4003/X99M4004) 混刷！",
         "static_smbios_sample": [
           "American Megatrends Inc.",
           "5.11",
