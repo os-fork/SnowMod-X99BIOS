@@ -7,6 +7,9 @@ $body=($src -split '#===PS===')[1]
 $null=[scriptblock]::Create($body)
 . ([scriptblock]::Create((Get-Content "$repo\common\flash-core.ps1" -Raw -Encoding UTF8)))
 function Assert-Result($ok,$msg) { if (!$ok) { throw $msg } }
+Assert-Result (-not $src.Contains([char]0xFEFF)) 'Aigo-X99-D3MAX bat must not contain UTF-8 BOM'
+$klSrc=Get-Content "$repo\Koenao-X99-KLX99114\一键刷写BIOS.bat" -Raw -Encoding UTF8
+Assert-Result (-not $klSrc.Contains([char]0xFEFF)) 'Koenao-X99-KLX99114 bat must not contain UTF-8 BOM'
 foreach ($path in '备份\123-BIOS备份.bin','..\..\备份\123-完整SPI备份.bin') {
     $line='Writing flash contents to file "����\123.bin"...'
     Assert-Result ((Format-FptDumpLine $line $path) -ceq ('Writing flash contents to file "' + $path + '"...')) 'FPT dump path'
@@ -213,6 +216,24 @@ try {
         Assert-Result ($Writing -eq ($failure -eq 'verify')) "$failure guard"
         Assert-Result (@($calls -like '-f *').Count -eq [int]$writes) "$failure writes"
         if ($failure -eq 'ok') { Assert-Result ($calls[2] -like '-f * -bios') 'region' }
+    }
+    # 回归测试：flash-hardware.ps1 内存代际交叉校验不应对 Unknown / ANY 误报高危冲突。
+    $hwSrc = Get-Content -LiteralPath (Join-Path $repo 'common/flash-hardware.ps1') -Raw -Encoding UTF8
+    $memBlock = [regex]::Match($hwSrc, '(?ms)^if \(\$BoardPrecheck\.ExpectedMemory[^\r\n]*\).*?^}').Value
+    Assert-Result ($memBlock.Length -gt 0) 'flash-hardware.ps1 memory check block found'
+    foreach ($case in @(
+        @{ Expected = 'Unknown'; Actual = 'DDR3'; High = $false },
+        @{ Expected = 'ANY';     Actual = 'DDR3'; High = $false },
+        @{ Expected = 'DDR4';    Actual = 'DDR3'; High = $true  },
+        @{ Expected = 'DDR3';    Actual = 'DDR3'; High = $false }
+    )) {
+        $BoardPrecheck = [pscustomobject]@{ ExpectedMemory = $case.Expected }
+        $MemType = $case.Actual
+        $HwRiskLevel = 'OK'
+        $HwRiskReasons = @()
+        . ([scriptblock]::Create($memBlock))
+        $isHigh = ($HwRiskLevel -eq 'HIGH')
+        Assert-Result ($isHigh -eq $case.High) "memory check Expected=$($case.Expected) Actual=$($case.Actual) got High=$isHigh"
     }
     'PASS flash simulation'
 } finally {

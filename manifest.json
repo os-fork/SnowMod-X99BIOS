@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-31T03:49:23.092684+00:00",
+  "generatedAt": "2026-12-31T04:21:36.330387+00:00",
   "source": "snow930/SnowMod-X99BIOS common/boards.json + local build artifacts",
   "boardCount": 113,
   "boards": [
@@ -5436,10 +5436,10 @@
       "fid": "KLX99114",
       "status": "untested",
       "sockets": 1,
-      "expectedMemory": "Unknown",
-      "expectedProductRegex": "X99|KLX99114|KLX99",
+      "expectedMemory": "DDR3",
+      "expectedProductRegex": "X99|ZX99|KLX99114|KLX99",
       "sharedFidSiblings": [],
-      "pcbCheckNote": "本固件为 8MB 纯 BIOS 区底包（$FID=KLX99114，2024-03-06，NCT5532D，原厂含 Ser8989_DXETurboHack 已清除，原厂原生 ReBAR），仅支持 -bios 刷写 8MB BIOS 区；严禁与 KLX99115 / KLX99109 / KLX99117 / 99EV3408 / X99M4005 / JX9D3205 等混刷！",
+      "pcbCheckNote": "请核对主板为科脑 ZX99 V1.31（PCB 丝印 ZX99_V1.31，DDR3，C610/X99 芯片组 8086:8D44，$FID=KLX99114，2024-03-06，NCT5532D，8MB 纯 BIOS 区底包，原厂含 Ser8989_DXETurboHack 已清除，原厂原生 ReBAR），仅支持 -bios 刷写 8MB BIOS 区；严禁与 X99-Turbo V1.31 (X99H8816 / IT8772E) / KLX99115 / KLX99109 / KLX99117 / 99EV3408 / X99M4005 / JX9D3205 等混刷！",
       "flash": {
         "programmerOnly": false,
         "biosOnly": true,
@@ -5462,8 +5462,8 @@
           "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/Koenao-X99-KLX99114/KL114ZH_DEF_8M.bin"
         }
       ],
-      "dangerProductRegex": "X99-TF|X99-F8|X99-T8|X99-QD4|X99M-PLUS|X99-9D3|X99-8D3",
-      "dangerVersionRegex": "KLX99115|KLX99109|KLX99117|99EV3408|X99M4005|JX9D3205|X99D3201|G3X99|HN368",
+      "dangerProductRegex": "X99-Turbo|X99-TF|X99-F8|X99-T8|X99-QD4|X99M-PLUS|X99-9D3|X99-8D3",
+      "dangerVersionRegex": "X99H8816|KLX99115|KLX99109|KLX99117|99EV3408|X99M4005|JX9D3205|X99D3201|G3X99|HN368",
       "dangerBiosDate": ""
     },
     {

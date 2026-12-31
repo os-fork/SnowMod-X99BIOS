@@ -787,7 +787,7 @@ All 113 boards in this repository include 102 standard boards on **SnowMod v5.5*
       <td><a href="https://snow930.github.io/boards/koenao-zx-x99d3-v1-5/#checkin">Check-in</a></td>
     </tr>
     <tr>
-      <td><a href="Koenao-X99-KLX99114/README_EN.md"><strong>ZX99 V1.31 (ZX99_V1.31)</strong> (<code>KLX99114</code> · 8MB pure BIOS · native ReBAR + <code>0x0081</code> · <code>v5.6</code>)</a></td>
+      <td><a href="Koenao-X99-KLX99114/README_EN.md"><strong>ZX99 V1.31 (ZX99_V1.31)</strong> (<code>KLX99114</code> · DDR3 · C610/X99 · 8MB pure BIOS · native ReBAR + <code>0x0081</code> · <code>v5.6</code>)</a></td>
       <td>Native (no tool)</td>
       <td>⚠️ Untested</td>
       <td><a href="https://github.com/snow930/SnowMod-X99BIOS/releases/download/Koenao-X99-KLX99114/Koenao-X99-KLX99114-flash-kit.zip">Flash Kit</a></td>

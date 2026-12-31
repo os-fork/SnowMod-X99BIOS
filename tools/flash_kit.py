@@ -154,6 +154,8 @@ def source(name):
 
 def windows_template():
     script = source("header.bat.in") + source("core.ps1") + source("compat.ps1") + source("menu.ps1").replace("# HARDWARE", source("hardware.ps1"))
+    if "\ufeff" in script:
+        raise ValueError("UTF-8 BOM not allowed in flash template")
     return script.replace("\n", "\r\n").encode()
 
 

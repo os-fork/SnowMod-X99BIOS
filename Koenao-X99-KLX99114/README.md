@@ -1,4 +1,4 @@
-# 科脑系 X99（`KLX99114` 8MB 纯 BIOS 定制版）
+# 科脑 ZX99 V1.31（`ZX99_V1.31` / `KLX99114` 8MB 纯 BIOS 定制版）
 
 > `兼容性体检.bat` 只读检测硬件，不运行 FPT。检查内容后按 C 复制。反馈时仅分享兼容性 JSON，切勿公开原始日志或备份。
 
@@ -11,7 +11,7 @@
 | **原版默认版（`_DEF`）** | `KL114ZH_DEF_8M.bin` | 保留全部魔改功能；开 CSM、关 4G/ReBAR、`0 mV` | **MBR 系统盘（传统 Legacy 引导）必选！** 老显卡（如 `R9 390` 等不支持 ReBAR 的老卡）/ 矿卡 / 无 UEFI GOP 亮机卡 / 不确定分区表或兼容性 |
 | **甜点默认版** | `KL114ZH_8M.bin` | 关 CSM、开 4G/ReBAR、鸡血甜点预设（`-30/-20 mV`、`56s`、`C0/C1`） | **仅限**：已确认 **GPT 分区系统盘（UEFI 引导）** + 支持纯 UEFI/GOP 且兼容 Above 4G/ReBAR 的主流显卡 |
 
-> **适用主板**：科脑系 X99（`$FID = KLX99114`，BIOS 日期 `2024-03-06`，SMBIOS `INTEL / X99`，Super-I/O `NCT5532D`，**8 MB 纯 BIOS Region 底包**）
+> **适用主板**：科脑 ZX99 V1.31（`ZX99_V1.31`，DDR3，C610/X99 芯片组 `8086:8D44`，`$FID = KLX99114`，BIOS 日期 `2024-03-06`，SMBIOS `INTEL / X99`，Super-I/O `NCT5532D`，**8 MB 纯 BIOS Region 底包**）
 > **验证状态**：⚠️ 暂未实机测试（已完成静态结构、校验和与 `SimSun 16px` 零缺字机审，欢迎刷入实测打卡反馈！）
 > **快速入口**：[📥 下载一键刷写套件](https://github.com/snow930/SnowMod-X99BIOS/releases/download/Koenao-X99-KLX99114/Koenao-X99-KLX99114-flash-kit.zip) ｜ [English](README_EN.md)
 
@@ -19,19 +19,19 @@
 > **8 MB 纯 BIOS Region 底包说明**：本板原厂底包仅为 8 MB 纯 BIOS Region（不含前 8 MB IFD/ME），因此本套件**仅提供 8 MB 镜像（`KL114ZH_8M.bin` / `KL114ZH_DEF_8M.bin`）与 `-bios` 刷写脚本**，完整保留主板原有 IFD/ME。严禁自行拼接或跨板写入 16 MB 镜像。
 
 > [!WARNING]
-> **适用范围红线**：请务必核对 `$FID = KLX99114`（`2024-03-06`，`NCT5532D`，`IntelSetup = 0x17CA`，`Setup = 0x55`）；**严禁与 `Koenao-X99-KLX99115`（`KLX99115`）、`KLX99109`、`KLX99117`、`99EV3408`、`X99M4005`、`JX9D3205` 或其他品牌 X99 混刷！**
+> **适用范围红线**：请务必核对主板丝印 `ZX99_V1.31` 及 `$FID = KLX99114`（`2024-03-06`，`NCT5532D`，`IntelSetup = 0x17CA`，`Setup = 0x55`）；**严禁与 `Koenao-X99-Turbo-V1.31`（`X99H8816` / `IT8772E`）、`Koenao-X99-KLX99115`（`KLX99115`）、`KLX99109`、`KLX99117`、`99EV3408`、`X99M4005`、`JX9D3205` 或其他品牌 X99 混刷！**
 
 ---
 
 ## 原厂底包基线
 
-- **主板型号**：科脑系 X99（`$FID = KLX99114`，SMBIOS `INTEL / X99`）
+- **主板型号**：科脑 ZX99 V1.31（`ZX99_V1.31`，DDR3，C610/X99 `8086:8D44`，网卡 `RTL8168`，`$FID = KLX99114`，SMBIOS `INTEL / X99`）
 - **`$FID` / BIOS 日期**：`KLX99114` / `2024-03-06`
 - **Super-I/O**：Nuvoton `NCT5532D`
 - **`IntelSetup` / `Setup`**：`0x17CA` / `0x55`（4 顶级 FV）
 - **ReBAR 方案**：原厂原生 `PciBus`（`3C1DE39F`，`69,216 B`，与 `Koenao-X99-KLX99115` 逐字节一致，绑定 `Setup[0x1D]` / `Setup[0x1E]`）
 - **S3 睡眠**：原厂 `Setup` IFR 仅开放 `Suspend Disabled`，保持 `0`
-- **归档底包**：[`bak/KLX99114_orig_20261230_161925.bin`](bak/KLX99114_orig_20261230_161925.bin)（8 MB，MD5 `f1b703998933decef1fea3cf9c42fe92`，SHA-256 `79ed19c48bcde09cdfee16a0728380e30782254987b58f0a692b5e8b1ac25757`）
+- **归档底包**：[`bak/KLX99114_orig_20261230_161925.bin`](bak/KLX99114_orig_20261230_161925.bin)（8 MB，MD5 `f1b703998933decef1fea3cf9c42fe92`，SHA-256 `79ed19c48bcde09cdfee16a0728380e30782254987b58f0a692b5e8b1ac25757`，由 QQ 群友 **2666x99** 提供实机备份）
 
 ## 主要特性
 
@@ -50,7 +50,7 @@
 | :--- | :--- | ---: | :--- | :--- |
 | **`KL114ZH_8M.bin`** | 甜点版 8MB 纯 BIOS 区（Windows/DOS `-bios`） | `8,388,608` | `f16a964d95882ef1320e2fcdedff1d6c` | `30064516c2ea550e6ac943125696d4679020a8c42d06cc4da53ee3d483a4f0cb` |
 | **`KL114ZH_DEF_8M.bin`** | 原版默认伴随版 8MB（老显卡 / MBR 系统盘） | `8,388,608` | `42589f3a367273ee672a4dcc59db1976` | `55eeb23ea596838fff127be96d9aba45fa2e4d8e036cc35a482935dcc89e3151` |
-| [`bak/KLX99114_orig_20261230_161925.bin`](bak/KLX99114_orig_20261230_161925.bin) | 原厂 8MB 纯 BIOS 区底包备份 | `8,388,608` | `f1b703998933decef1fea3cf9c42fe92` | `79ed19c48bcde09cdfee16a0728380e30782254987b58f0a692b5e8b1ac25757` |
+| [`bak/KLX99114_orig_20261230_161925.bin`](bak/KLX99114_orig_20261230_161925.bin) | 科脑 ZX99_V1.31 原厂 8MB 纯 BIOS 区底包备份 | `8,388,608` | `f1b703998933decef1fea3cf9c42fe92` | `79ed19c48bcde09cdfee16a0728380e30782254987b58f0a692b5e8b1ac25757` |
 
 ## 刷写步骤
 

@@ -219,13 +219,13 @@ CURATED_BOARD_META: dict[str, dict] = {
         "pcb_check_note": "请核对 PCB 丝印为精粤 JGINYUE X99 GAMING8 D3（DDR3，桌面 8 系南桥 ME 9.1.37.1002，PCHSTRP0=0x0020D783，$FID=KLX99107，2019-08-28，NCT5532D，16MB SPI）；严禁与 GAMING9/X99M/TITANIUM/8D3/9D3 或科脑 KLX99109/KLX99115/KLX99117 混刷！",
     },
     "Koenao-X99-KLX99114": {
-        "expected_memory": "Unknown",
+        "expected_memory": "DDR3",
         "expected_sockets": 1,
-        "expected_product_regex": r"X99|KLX99114|KLX99",
-        "danger_product_regex": r"X99-TF|X99-F8|X99-T8|X99-QD4|X99M-PLUS|X99-9D3|X99-8D3",
-        "danger_version_regex": r"KLX99115|KLX99109|KLX99117|99EV3408|X99M4005|JX9D3205|X99D3201|G3X99|HN368",
+        "expected_product_regex": r"X99|ZX99|KLX99114|KLX99",
+        "danger_product_regex": r"X99-Turbo|X99-TF|X99-F8|X99-T8|X99-QD4|X99M-PLUS|X99-9D3|X99-8D3",
+        "danger_version_regex": r"X99H8816|KLX99115|KLX99109|KLX99117|99EV3408|X99M4005|JX9D3205|X99D3201|G3X99|HN368",
         "danger_bios_date": "",
-        "pcb_check_note": "本固件为 8MB 纯 BIOS 区底包（$FID=KLX99114，2024-03-06，NCT5532D，原厂含 Ser8989_DXETurboHack 已清除，原厂原生 ReBAR），仅支持 -bios 刷写 8MB BIOS 区；严禁与 KLX99115 / KLX99109 / KLX99117 / 99EV3408 / X99M4005 / JX9D3205 等混刷！",
+        "pcb_check_note": "请核对主板为科脑 ZX99 V1.31（PCB 丝印 ZX99_V1.31，DDR3，C610/X99 芯片组 8086:8D44，$FID=KLX99114，2024-03-06，NCT5532D，8MB 纯 BIOS 区底包，原厂含 Ser8989_DXETurboHack 已清除，原厂原生 ReBAR），仅支持 -bios 刷写 8MB BIOS 区；严禁与 X99-Turbo V1.31 (X99H8816 / IT8772E) / KLX99115 / KLX99109 / KLX99117 / 99EV3408 / X99M4005 / JX9D3205 等混刷！",
     },
     "Jingyue-X99M-GAMING-D3": {
         "expected_memory": "DDR3",

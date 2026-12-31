@@ -1,4 +1,4 @@
-# Koenao X99 (`KLX99114` 8MB Pure BIOS Custom Build)
+# Koenao ZX99 V1.31 (`ZX99_V1.31` / `KLX99114` 8MB Pure BIOS Custom Build)
 
 > `兼容性体检.bat` creates a local hardware report without running FPT. Review it and press C to copy. Share only the JSON, never logs or backups.
 
@@ -11,7 +11,7 @@
 | **Stock Defaults (`_DEF`)** | `KL114ZH_DEF_8M.bin` | All modded features kept; CSM on, 4G/ReBAR off, `0 mV` | **Required for MBR OS drives (Legacy boot)!** Also legacy/non-ReBAR GPUs (e.g. `R9 390`), mining/non-GOP cards, or when unsure |
 | **Sweet-Spot Default** | `KL114ZH_8M.bin` | CSM off, 4G/ReBAR on, tuned turbo preset (`-30/-20 mV`, `56s`, `C0/C1`) | **Only if** OS drive is confirmed **GPT (UEFI boot)** + UEFI/GOP GPU compatible with Above 4G/ReBAR |
 
-> **Target Board**: Koenao-series X99 (`$FID = KLX99114`, BIOS date `2024-03-06`, SMBIOS `INTEL / X99`, Super-I/O `NCT5532D`, **8 MB pure BIOS Region base**)
+> **Target Board**: Koenao ZX99 V1.31 (`ZX99_V1.31`, DDR3, C610/X99 PCH `8086:8D44`, `RTL8168`, `$FID = KLX99114`, BIOS date `2024-03-06`, SMBIOS `INTEL / X99`, Super-I/O `NCT5532D`, **8 MB pure BIOS Region base**, stock dump provided by QQ group member **2666x99**)
 > **Status**: ⚠️ Untested on physical hardware (static structure, checksum, and `SimSun 16px` zero-missing-glyph audits passed)
 > **Quick Entry**: [📥 Download One-Click Flash Kit](https://github.com/snow930/SnowMod-X99BIOS/releases/download/Koenao-X99-KLX99114/Koenao-X99-KLX99114-flash-kit.zip) ｜ [中文说明](README.md)
 
@@ -19,7 +19,7 @@
 > **8 MB Pure BIOS Region Base**: The stock dump contains only the 8 MB BIOS Region (no IFD/ME). This kit ships **ONLY 8 MB images (`KL114ZH_8M.bin` / `KL114ZH_DEF_8M.bin`) and `-bios` scripts**, preserving your motherboard's existing IFD/ME untouched.
 
 > [!WARNING]
-> **Cross-flash Warning**: Verify `$FID = KLX99114` (`2024-03-06`, `NCT5532D`, `IntelSetup = 0x17CA`, `Setup = 0x55`). **NEVER cross-flash with `Koenao-X99-KLX99115`, `KLX99109`, `KLX99117`, `99EV3408`, `X99M4005`, `JX9D3205`, or other X99 boards!**
+> **Cross-flash Warning**: Verify PCB `ZX99_V1.31` and `$FID = KLX99114` (`2024-03-06`, `NCT5532D`, `IntelSetup = 0x17CA`, `Setup = 0x55`). **NEVER cross-flash with `Koenao-X99-Turbo-V1.31` (`X99H8816` / `IT8772E`), `Koenao-X99-KLX99115`, `KLX99109`, `KLX99117`, `99EV3408`, `X99M4005`, `JX9D3205`, or other X99 boards!**
 
 ## Highlights
 
@@ -37,7 +37,7 @@
 | :--- | :--- | ---: | :--- | :--- |
 | **`KL114ZH_8M.bin`** | Sweet-Spot 8MB BIOS-only (`-bios`) | `8,388,608` | `f16a964d95882ef1320e2fcdedff1d6c` | `30064516c2ea550e6ac943125696d4679020a8c42d06cc4da53ee3d483a4f0cb` |
 | **`KL114ZH_DEF_8M.bin`** | Stock-Defaults 8MB BIOS-only (legacy GPUs / MBR) | `8,388,608` | `42589f3a367273ee672a4dcc59db1976` | `55eeb23ea596838fff127be96d9aba45fa2e4d8e036cc35a482935dcc89e3151` |
-| [`bak/KLX99114_orig_20261230_161925.bin`](bak/KLX99114_orig_20261230_161925.bin) | Stock 8MB BIOS-only archive | `8,388,608` | `f1b703998933decef1fea3cf9c42fe92` | `79ed19c48bcde09cdfee16a0728380e30782254987b58f0a692b5e8b1ac25757` |
+| [`bak/KLX99114_orig_20261230_161925.bin`](bak/KLX99114_orig_20261230_161925.bin) | Koenao ZX99_V1.31 stock 8MB BIOS-only archive | `8,388,608` | `f1b703998933decef1fea3cf9c42fe92` | `79ed19c48bcde09cdfee16a0728380e30782254987b58f0a692b5e8b1ac25757` |
 
 ## Flashing
 

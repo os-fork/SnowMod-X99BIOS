@@ -528,7 +528,7 @@ if ($BoardPrecheck.DangerBiosDate -and $BiosDate -eq $BoardPrecheck.DangerBiosDa
     $HwRiskLevel = 'HIGH'
     $HwRiskReasons += "检测到当前 BIOS 日期 '$BiosDate' 疑似属于不兼容批次固件！"
 }
-if ($BoardPrecheck.ExpectedMemory -ne 'ANY' -and $MemType -in @('DDR3','DDR4') -and $MemType -ne $BoardPrecheck.ExpectedMemory) {
+if ($BoardPrecheck.ExpectedMemory -in @('DDR3','DDR4') -and $MemType -in @('DDR3','DDR4') -and $MemType -ne $BoardPrecheck.ExpectedMemory) {
     $HwRiskLevel = 'HIGH'
     $HwRiskReasons += "检测到当前系统内存为 $MemType，但本固件适用 $($BoardPrecheck.ExpectedMemory) 主板！"
 }
