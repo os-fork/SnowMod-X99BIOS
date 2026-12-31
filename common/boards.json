@@ -13255,11 +13255,11 @@
       },
       "brand": {
         "brand_vendor": "SnowMod-X99BIOS (AMI)",
-        "brand_tag": "SnowMod-D4M4-v5.5",
-        "brand_bios_date": "12/23/2026",
+        "brand_tag": "SnowMod-D4M4-v5.6",
+        "brand_bios_date": "12/31/2026",
         "brand_sys_product": "X99D4M4 (SnowMod-X99BIOS)",
-        "brand_bb_version": "V1.13 / SnowMod-D4M4-v5.5",
-        "brand_oem_string": "SnowMod-X99BIOS | Build: SnowMod-D4M4-v5.5 | https://github.com/snow930/SnowMod-X99BIOS"
+        "brand_bb_version": "V1.13 / SnowMod-D4M4-v5.6",
+        "brand_oem_string": "SnowMod-X99BIOS | Build: SnowMod-D4M4-v5.6 | https://github.com/snow930/SnowMod-X99BIOS"
       },
       "flash_precheck": {
         "fid": "X99M4004",

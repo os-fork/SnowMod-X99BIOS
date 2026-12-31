@@ -14,6 +14,15 @@
 
 ## 2026-12-31
 
+### 🔧 升级科脑 `Koenao-X99D4M4`（`V1.13 / X99M4004`）至 `v5.6`（修复 E5-1650 v3 `OC_LOCK` 点不亮）
+
+> **是否需要重刷**：使用 **E5-1650 v3** 等不锁倍频 CPU 且刷旧版 v5.5 点不亮的用户**建议重刷**（老显卡 / MBR 盘务必选 `_DEF`）；当前已稳定运行的用户无需折腾。
+
+* **[科脑 KOENAO X99D4M4](Koenao-X99D4M4/README.md)**（`ZX-X99D4M4 V1.13` / `$FID = X99M4004`，16 MB SPI）：
+  * 将甜点版（`D4M4ZH_8M.bin` / `D4M4ZH.ROM`）与 `_DEF` 版（`D4M4ZH_DEF_8M.bin` / `D4M4ZH_DEF.ROM`）统一升级至 **`v5.6`**（`A134C001 v5.6` + `A134S3Pei v5.6` + `SnowModBrandDxe v5.6`，`SnowMod-D4M4-v5.6`，`12/31/2026`）；
+  * 彻底移除旧版 v5.5 在已置位 `MSR 0x194[20]`（`OC_LOCK`）时强行清锁的 `btr + wrmsr 0x194` 分支（改为记录 `DIAG_OC_SKIPPED = 0x10000` 安全退出），解决原厂 `PpmInitialize` 在 `ocBins == 7` 下触发 `#GP(0)` 死机点不亮问题；新增纯内存 `SmPerfSnap` / `SmPwrSnap` 与 `EndOfDxe` 诊断快照；
+  * 逐字节保留原厂 `IFD/ME`、原厂未改动 `PpmInitialize (3FFCAE95)` 与原厂原生 Resizable BAR `PciBus`，全部默认预设与双语汉化保持不变；同步修正 README 中遗留的 `C2` / `S3` / `v5.5` 描述。
+
 ### 🔧 重建加固科脑 `Koenao-X99-D3M4`（`FV_MAIN` 零挪动 `PAD (0xF0)` + 原厂 `PpmInitialize` + `v5.6`）
 
 > **是否需要重刷**：此前遇到黑屏、过自检不亮屏或重启关机问题的 `X99-D3M4`（`$FID = X99M4005`）用户建议重刷（老卡 / MBR 盘务必选 `_DEF`）；当前稳定运行的用户无需折腾。
@@ -48,9 +57,9 @@
 
 ## 2026-12-30
 
-### ➕ 新增科脑系 `KLX99114`（8MB 纯 BIOS）与精粤 `X99M GAMING D3 V1.0`（`X9MPS004`），全仓扩至 113 款 / 17 品牌（`v5.6`）；完成 2 份底包同源去重
+### ➕ 新增科脑 `ZX99_V1.31`（`KLX99114`，8MB 纯 BIOS）与精粤 `X99M GAMING D3 V1.0`（`X9MPS004`），全仓扩至 113 款 / 17 品牌（`v5.6`）；完成 2 份底包同源去重
 
-* **[科脑系 X99 (`KLX99114`)](Koenao-X99-KLX99114/README.md)**（`$FID = KLX99114`，`2024-03-06`，SMBIOS `INTEL / X99`，`NCT5532D`，**8 MB 纯 BIOS Region 底包**，`⚠️ 未实机测试`）：
+* **[科脑 ZX99 V1.31 (`ZX99_V1.31` / `KLX99114`)](Koenao-X99-KLX99114/README.md)**（`$FID = KLX99114`，`2024-03-06`，SMBIOS `INTEL / X99`，`NCT5532D`，**8 MB 纯 BIOS Region 底包**，`⚠️ 未实机测试`）：
   * 仅产出 8 MB 镜像 `KL114ZH_8M.bin`（甜点版）与 `KL114ZH_DEF_8M.bin`（原版默认版），配 `X_DOS_BIOS_ONLY.bat`（`-bios`）。
   * 原包已不含 `0x000306F2` 微码但内置旧版固定 `Ser8989_DXETurboHack` (`E7DF4CFA`)，已彻底清除；注入 `A134C001 v5.6`（`Kl114A134Dg`）、`PpmInitialize` 3 点补丁（`7 B`）与 `A134S3Pei v5.6`；保留原厂原生 ReBAR `PciBus`（`69,216 B`，与 `KLX99115` 逐字节一致）；Mode 0 对齐 `800×600`；安全扩容 `Platform .rsrc +0x20` 并插入 `Form 0x0081` + `$SPF` 平移 `2,111` 处指针、解锁 `0x03F0`/`0x007D`/`0x007E`/`0x0381`/`0x03A3 (PP0)`；四重默认同步 + 活跃 `FV[1]` 尾节点对齐；`SimSun 16px` `895` 字形 `0` 缺字（含 `[Above 4G Decoding]` 防乱码警示）；`AMITSE` 顶底栏 + `SnowModBrandDxe`（`SnowMod-KL114-v5.6`）+ `SnowModGopLogoDxe`。
 * **[精粤 X99M GAMING D3 V1.0](Jingyue-X99M-GAMING-D3/README.md)**（`$FID = X9MPS004`，`2024-10-09`，DDR3，正统 C612 `SPS 3.1.3.72`，`PCHSTRP0 = 0x41209783`，`NCT5532D`，16 MB SPI，3 顶级 FV，`⚠️ 未实机测试`）：

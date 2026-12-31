@@ -6,7 +6,7 @@
 
 - **覆盖主板**：110 款标准板（已验证 46 款 / 未实机测试 64 款；另 3 款 `programmer_only` 非标准/锁写板 `ASRock-X99-Extreme3`、`Gigabyte-GA-X99-UD4-V1.0`、`Supermicro-X10DRi` 不在矩阵内，全仓共 113 款）
 - **容器 / FIT / 微码 / `_DEF` 一致性**：异常镜像 **0** 款（110 款全部通过 `IFD/ME`、`8M==ROM[8M:]`、`FIT`、`0x306F2` 清除、`MPDT` 与 LZMA 校验）
-- **`A134C001` 主线**：`v5.5` 主镜像 **100** 款 / `v5.6` 主镜像 **10** 款（其余 **0** 款）；存在 `MSR 0x620`（`MIN/MAX` 字节序互换）缺陷的主镜像：**0** 款
+- **`A134C001` 主线**：`v5.5` 主镜像 **99** 款 / `v5.6` 主镜像 **11** 款（其余 **0** 款）；存在 `MSR 0x620`（`MIN/MAX` 字节序互换）缺陷的主镜像：**0** 款
 - **`PpmInitialize (3FFCAE95)` 策略收敛**：已打 3 点补丁 **103** 款（PE CheckSum 未更新：**0** 款）；保留原厂 `PpmInitialize` 的 `v5.5`/`v5.6` 主镜像：**7** 款（`Angxun-X99M-DM3-V3.2`、`Huananzhi-X99-QD3`、`Huananzhi-X99-QD4-V1.0`、`Huananzhi-X99-QD4-V3.0`、`Koenao-X99-D3M4`、`Koenao-X99D4M4`、`Koenao-ZX-X99D4M4-V1.11`）
 - **活跃 NVRAM 未同步风险**：检出 **0** 款主板存在活跃 `FV0/FV1` 或活跃 `Setup`/`IntelSetup` 尾节点与 `StdDefaults` 不一致
 
@@ -107,7 +107,7 @@
 | `Koenao-X99-KLX99114` | 未测 | `KL114ZH_8M.bin` | `v5.6(17920B)` | 有 | `Kl114A134Dg` | 无 | Patched(sigB) | OK | 正常 | OK | - |
 | `Koenao-X99-KLX99115` | 未测 | `KL115ZH_8M.bin` | `v5.5(14848B)` | 无 | `Kl115A134Dg` | 无 | Patched(sigB) | OK | 正常 | OK | - |
 | `Koenao-X99-Turbo-V1.31` | 未测 | `TB131ZH_8M.bin` | `v5.5(14848B)` | 无 | `Tb131A134Dg` | 无 | Patched(sigB) | OK | 正常 | OK | - |
-| `Koenao-X99D4M4` | 社区 | `D4M4ZH_8M.bin` | `v5.5(14848B)` | 无 | `Sm17CAA134D` | 无 | Orig(sigB) | OK | 正常 | OK | - |
+| `Koenao-X99D4M4` | 社区 | `D4M4ZH_8M.bin` | `v5.6(17920B)` | 有 | `Sm17CAA134D` | 无 | Orig(sigB) | OK | 正常 | OK | - |
 | `Koenao-X99E3-V1.4` | 未测 | `X99E3ZH_8M.bin` | `v5.5(14848B)` | 无 | `X99E3A134Dg` | 无 | Patched(sigB) | OK | 正常 | OK | - |
 | `Koenao-X99Z-V102` | 社区 | `X99ZZH_8M.bin` | `v5.5(14848B)` | 无 | `Sm17CBA134D` | 无 | Patched(sigB) | OK | 正常 | OK | - |
 | `Koenao-ZX-D3M-V1.2` | 社区 | `D3M12ZH_8M.bin` | `v5.5(14848B)` | 无 | `D3mA134Dig` | 无 | Patched(sigB) | OK | 正常 | OK | - |
@@ -128,7 +128,7 @@
 ## 三、收敛状态与实机验证闭环
 
 1. **`A134C001` `MSR 0x620` 修复与 `v5.5`/`v5.6` 基线**
-   - 既有 **100** 款标准主板使用 `A134C001 v5.5` / `A134S3Pei v5.5`，新适配 **10** 款标准主板（`Huananzhi-X99-QD3`、`Juxieshi-X99-V9S-MV872000`）基于当前 `HEAD` 编译并使用 `A134C001 v5.6` / `A134S3Pei v5.6`（默认甜点参数均保持一致）。
+   - 既有 **99** 款标准主板使用 `A134C001 v5.5` / `A134S3Pei v5.5`，新适配 **11** 款标准主板（`Huananzhi-X99-QD3`、`Juxieshi-X99-V9S-MV872000`）基于当前 `HEAD` 编译并使用 `A134C001 v5.6` / `A134S3Pei v5.6`（默认甜点参数均保持一致）。
 2. **活跃 NVRAM（`FV0/FV1` 与链表尾节点）全同步与归零恢复**
    - 全部 110 款主板活跃 `FV0/FV1` 的 `StdDefaults` 与 `Setup`/`IntelSetup` 活跃尾节点均已全量恢复并对齐 `StdDefaults`（清除实机备份尾节点残留的旧机历史设置，0 字节差异），首刷即可按干净默认生效无需依赖清 CMOS。
 3. **`PpmInitialize` 与 PE CheckSum 统一收口**

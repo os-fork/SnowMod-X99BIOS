@@ -14,6 +14,15 @@ Because each motherboard's one-click flash kit (`*-flash-kit.zip`) is updated in
 
 ## 2026-12-31
 
+### 🔧 Upgraded `Koenao-X99D4M4` (`V1.13 / X99M4004`) to `v5.6` (Fixes E5-1650 v3 `OC_LOCK` No-POST)
+
+> **Should you re-flash?**: Users with **E5-1650 v3** or other unlocked CPUs who hit no-POST on v5.5 **should re-flash** (use `_DEF` for legacy GPUs / MBR drives); users already running stably do not need to re-flash.
+
+* **[KOENAO X99D4M4](Koenao-X99D4M4/README_EN.md)** (`ZX-X99D4M4 V1.13` / `$FID = X99M4004`, 16 MB SPI):
+  * Upgraded both sweet-spot (`D4M4ZH_8M.bin` / `D4M4ZH.ROM`) and `_DEF` (`D4M4ZH_DEF_8M.bin` / `D4M4ZH_DEF.ROM`) builds to **`v5.6`** (`A134C001 v5.6` + `A134S3Pei v5.6` + `SnowModBrandDxe v5.6`, `SnowMod-D4M4-v5.6`, `12/31/2026`);
+  * Removed the v5.5 `btr + wrmsr 0x194` branch that attempted to clear an already-set `MSR 0x194[20]` (`OC_LOCK`) bit (now logs `DIAG_OC_SKIPPED = 0x10000` and exits safely), eliminating the `#GP(0)` no-POST crash when stock `PpmInitialize` locks `OC_LOCK` on `ocBins == 7` CPUs; adds RAM-only `SmPerfSnap` / `SmPwrSnap` and `EndOfDxe` diagnostic snapshots;
+  * Kept stock `IFD/ME`, unmodified stock `PpmInitialize (3FFCAE95)`, stock native-ReBAR `PciBus`, all defaults, and bilingual localization intact; cleaned up stale `C2` / `S3` / `v5.5` wording in READMEs.
+
 ### 🔧 Rebuilt & Hardened `Koenao-X99-D3M4` (Zero-Move `PAD (0xF0)` `FV_MAIN` + Stock `PpmInitialize` + `v5.6`)
 
 > **Should you re-flash?**: `X99-D3M4` (`$FID = X99M4005`) users who hit black screens, post-without-display, or shutdowns are advised to re-flash (use `_DEF` for legacy GPUs / MBR drives); users already running stably do not need to re-flash.
@@ -48,9 +57,9 @@ Because each motherboard's one-click flash kit (`*-flash-kit.zip`) is updated in
 
 ## 2026-12-30
 
-### ➕ Added Koenao `KLX99114` (8MB Pure BIOS) & JGINYUE `X99M GAMING D3 V1.0` (`X9MPS004`) (113 Boards / 17 Brands, `v5.6` Stack) & 2 Dedup Verifications
+### ➕ Added Koenao `ZX99_V1.31` (`KLX99114`, 8MB Pure BIOS) & JGINYUE `X99M GAMING D3 V1.0` (`X9MPS004`) (113 Boards / 17 Brands, `v5.6` Stack) & 2 Dedup Verifications
 
-* **[Koenao-series X99 (`KLX99114`)](Koenao-X99-KLX99114/README_EN.md)** (`$FID = KLX99114`, `2024-03-06`, SMBIOS `INTEL / X99`, `NCT5532D`, **8 MB pure BIOS Region**, `⚠️ Untested`):
+* **[Koenao ZX99 V1.31 (`ZX99_V1.31` / `KLX99114`)](Koenao-X99-KLX99114/README_EN.md)** (`$FID = KLX99114`, `2024-03-06`, SMBIOS `INTEL / X99`, `NCT5532D`, **8 MB pure BIOS Region**, `⚠️ Untested`):
   * Ships 8 MB images only (`KL114ZH_8M.bin` / `KL114ZH_DEF_8M.bin`) with `X_DOS_BIOS_ONLY.bat` (`-bios`).
   * Stock omits `0x000306F2` but contains legacy `Ser8989_DXETurboHack` (`E7DF4CFA`), now removed; injected `A134C001 v5.6` (`Kl114A134Dg`), 3-site `PpmInitialize` patch (`7 B`), and `A134S3Pei v5.6`; kept native ReBAR `PciBus` (`69,216 B`); Mode 0 `800×600`; safely expanded `Platform .rsrc +0x20`, inserted `Form 0x0081` + `2,111` `$SPF` pointer shifts, unlocked `0x03F0`/`0x007D`/`0x007E`/`0x0381`/`0x03A3 (PP0)`; 4-store sync + active `FV[1]` tail alignment; `SimSun 16px` `895` glyphs (`0` missing, Above 4G anti-garbled warning included); `AMITSE` bars + `SnowModBrandDxe` (`SnowMod-KL114-v5.6`) + `SnowModGopLogoDxe`.
 * **[JGINYUE X99M GAMING D3 V1.0](Jingyue-X99M-GAMING-D3/README_EN.md)** (`$FID = X9MPS004`, `2024-10-09`, DDR3, genuine C612 `SPS 3.1.3.72`, `PCHSTRP0 = 0x41209783`, `NCT5532D`, 16 MB SPI, 3 top-level FVs, `⚠️ Untested`):
