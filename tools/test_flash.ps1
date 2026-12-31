@@ -24,6 +24,64 @@ foreach ($bat in 'Aigo-X99-D3MAX/一键刷写BIOS.bat','tools/兼容性体检.ba
     . ([scriptblock]::Create($wait))
     Assert-Result ((Wait-KeyExit 7) -eq 7 -and $keys.Count -eq 1) "$bat space only"
 }
+# 回归测试：微码开关工具 .NET ACL 快照/授予/还原、D:PAI 保护型 DACL 与原生命令失败诊断（#83）。
+$mcPath = Join-Path $repo 'tools/微码开关工具.bat'
+$mcRaw = [IO.File]::ReadAllText($mcPath, [Text.Encoding]::UTF8)
+$mcBody = ($mcRaw -split '#===PS===', 2)[1]
+$mcErrs = $null
+$null = [System.Management.Automation.Language.Parser]::ParseInput($mcBody, [ref]$null, [ref]$mcErrs)
+Assert-Result ($mcErrs.Count -eq 0) "microcode toggle PS parse errors: $($mcErrs.Count)"
+$mcHelpers = ($mcBody -split '(?m)^\$Sys32\s*=', 2)[0]
+$mcHelpers = $mcHelpers.Substring($mcHelpers.IndexOf('$Utf8NoBom'))
+$mcTestDir = New-Item -ItemType Directory -Path (Join-Path $env:TEMP ('mcacl_' + [guid]::NewGuid().ToString('N')))
+try {
+    $WorkDir = $mcTestDir.FullName
+    $mcBakDir = Join-Path $mcTestDir.FullName '备份'
+    . ([scriptblock]::Create($mcHelpers))
+    $cmdRes = Invoke-AclCommand -Exe (Join-Path $env:SystemRoot 'System32\cmd.exe') -Arguments @('/c', 'exit', '/b', '-1')
+    Assert-Result ((-not $cmdRes.Ok) -and ($cmdRes.ExitCode -eq -1)) 'Invoke-AclCommand negative exit code'
+    $null = Enable-ProcessPrivilege 'SeChangeNotifyPrivilege'
+    Assert-Result ($null -ne ('SnowMod.TokenPrivilege' -as [type])) 'SnowMod.TokenPrivilege compiled'
+
+    $mcTmpFile = Join-Path $mcTestDir.FullName 'fake_mcupdate.dll'
+    [IO.File]::WriteAllBytes($mcTmpFile, [byte[]](1, 2, 3, 4))
+    $secOga = [System.Security.AccessControl.AccessControlSections]::Owner -bor
+              [System.Security.AccessControl.AccessControlSections]::Group -bor
+              [System.Security.AccessControl.AccessControlSections]::Access
+    $baseAcl = (Get-Item -LiteralPath $mcTmpFile -Force).GetAccessControl($secOga)
+    $oSid = $baseAcl.GetOwner([System.Security.Principal.SecurityIdentifier]).Value
+    $gSid = $baseAcl.GetGroup([System.Security.Principal.SecurityIdentifier]).Value
+    $paiSddl = "O:${oSid}G:${gSid}D:PAI(A;;0x1200a9;;;SY)(A;;0x1200a9;;;BA)(A;;0x1200a9;;;BU)(A;;FA;;;${oSid})"
+    $initFs = New-Object System.Security.AccessControl.FileSecurity
+    $initFs.SetSecurityDescriptorSddlForm($paiSddl, $secOga)
+    [IO.File]::SetAccessControl($mcTmpFile, $initFs)
+
+    $snap = Save-SystemDllAcl -Path $mcTmpFile -BackupDir $mcBakDir
+    $snapFile = Join-Path $mcBakDir 'mcupdate_GenuineIntel.dll.acl.txt'
+    Assert-Result (Test-Path -LiteralPath $snapFile) 'ACL snapshot file created'
+    $snapBytes = [IO.File]::ReadAllBytes($snapFile)
+    Assert-Result (-not ($snapBytes.Length -ge 3 -and $snapBytes[0] -eq 0xEF -and $snapBytes[1] -eq 0xBB -and $snapBytes[2] -eq 0xBF)) 'ACL snapshot UTF-8 no BOM'
+    Assert-Result ($snap.Sddl -ceq $paiSddl) 'ACL snapshot SDDL matches D:PAI'
+
+    Grant-DllAdminDaclDotNet -Path $mcTmpFile
+    $modSddl = (Get-DllAclInfo -Path $mcTmpFile).Sddl
+    Assert-Result ($modSddl -like '*(A;;FA;;;BA)*') 'Grant-DllAdminDaclDotNet added Administrators:F'
+    $rw = [IO.File]::Open($mcTmpFile, [IO.FileMode]::Open, [IO.FileAccess]::ReadWrite, [IO.FileShare]::None)
+    $rw.Dispose()
+
+    $snap2 = Save-SystemDllAcl -Path $mcTmpFile -BackupDir $mcBakDir
+    $archived = @(Get-ChildItem -LiteralPath $mcBakDir -Filter 'mcupdate_GenuineIntel.dll.acl.*.bak.txt')
+    Assert-Result ($archived.Count -eq 1 -and $snap2.Sddl -ceq $modSddl) 'Save-SystemDllAcl archived previous snapshot'
+
+    $restored = Restore-SystemDllAcl -Path $mcTmpFile -Snapshot $snap
+    Assert-Result $restored 'Restore-SystemDllAcl succeeded on D:PAI'
+    Assert-Result ((Get-DllAclInfo -Path $mcTmpFile).Sddl -ceq $paiSddl) 'Restore-SystemDllAcl SDDL exact match'
+    Assert-Result (Test-Path -LiteralPath (Join-Path $mcTestDir.FullName '日志\微码开关日志.txt')) 'microcode toggle log created'
+} finally {
+    if ($mcTestDir -and (Test-Path -LiteralPath $mcTestDir.FullName)) {
+        Remove-Item -LiteralPath $mcTestDir.FullName -Recurse -Force -ErrorAction SilentlyContinue
+    }
+}
 function Get-CimInstance { @{UUID='aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa'} }
 function Write-Host($Object, $ForegroundColor) {
     if ($ForegroundColor -eq 'Red' -and $Object -match 'FID') { $script:redWarnings++ }
