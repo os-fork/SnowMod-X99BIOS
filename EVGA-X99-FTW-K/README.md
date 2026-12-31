@@ -51,18 +51,20 @@
 ### 第二步：清 CMOS 并按需调节降压
 
 1. 刷完重启后**清一次 CMOS**（或进 BIOS 按 **`F3`** 加载优化默认值再按 **`F4`** 保存重启）。
-2. 甜点版默认 **`Core -30 mV` / `CLR -20 mV` / `SA 0 mV`、`PL1 = Auto`（`1.2x / 1.4x` TDP）、`PL1 Tau = 56s`、封装 C 状态上限 `C0/C1`、`C3/C6` 禁用**（`_DEF` 保持原厂 `0 mV`、`Tau = 1s`、`C6` 启用）。进入 **`性能调校 (Performance Tuning)`** 下的各超频子菜单按需调节：
+2. 甜点版默认 **`Core -30 mV` / `CLR -20 mV` / `SA 0 mV`、`PL1 = Auto`（`1.2x / 1.4x` TDP）、`PL1 Tau = 56s`、封装 C 状态上限 `C0/C1`、`C3/C6` 禁用**（`_DEF` 保持原厂 `0 mV`、`Tau = 1s`、`C6` 启用）。**本版已解锁全部三层超频入口**：
+   - **`Intel 平台设置` → `超频设置`（`Form 0x03F0`）**：**`A134C001` 引擎真正读取的倍频与电压偏移入口**（操作 `IntelSetup` 变量，推荐在此处修改核心/环形总线/SA 负压；功耗墙与 C 状态位于同级的 `高级电源管理配置` 下）。
+   - **`高级` → `性能调校`（`Form 0x2855`）**：EVGA 原厂性能调校菜单（主要修改原厂 `OcSetupData`/`Setup` 字段；除其中 `CPU 输入电压 (VCCIN)` 与 `VccIO 电压控制` 外，其余核心/环形总线/SA 负压项不被 `A134C001` 消费，请勿误把此页当成 `A134C001` 调压入口）。
 
-| 菜单位置（`性能调校` 下） | 新手推荐值 | 大白话作用 |
+| 菜单位置（`Intel 平台设置` 下对应子菜单） | 新手推荐值 | 大白话作用 |
 |---|---|---|
-| `SVID 与 FIVR 超频选项` 或 `CPU 超频选项` 中的超频总控 | `启用`（已默认） | 鸡血与调压总开关（`OverClocking Feature`） |
-| `CPU 超频选项 → Core Max OC Ratio`（核心最大超频倍频） | `0`（自动满血）或按需锁频 | `0` 自动解锁全核最高睿频；想降温降噪可手动填倍频封顶 |
-| `CPU 超频选项 → Core Voltage Offset / Offset Prefix` | `50` ~ `65` / **`[-]`** | 从 `-50 mV` 起步烤机测试（`5 mV` 步进，范围 `5–110 mV`） |
-| `环形总线超频选项 → CLR Voltage Offset / Offset Prefix` | `35` ~ `45` / **`[-]`** | 大内存建议别拉太低，避免报 WHEA 报错（`5–110 mV`） |
-| `环形总线超频选项 → CLR Max OC Ratio` | `28` / `29`（默认 `0` = 自动） | 大内存高负载下退 1~2 档可提升缓存与 IMC 稳定性 |
-| `非核心超频选项 → Uncore Voltage Offset / Offset Prefix`（SA） | `0` ~ `30` / **`[-]`** | 运行前自动探测 `0x80000310`，若零售步进屏蔽则安全跳过（`5–110 mV`） |
-| `CPU 超频选项 → Long Dur Time Window`（PL1 Tau） | 甜点版默认 `56` 秒；供电弱建议 `1` 秒 | 长期功耗时间窗口；`PL1/PL2` 填 `0` 表示自动按熔丝 TDP 的 `1.2x/1.4x` 下发 |
-| 电源管理 / CPU C 状态控制 → `Package C State limit` / `CPU C3 report` / `CPU C6 report` | `C0/C1 state` / `Disable` / `Disable`（甜点版已默认） | 防止大幅降压下轻重负载切换瞬间掉压冻屏 |
+| `超频设置 → 超频功能总开关` | `启用`（已默认） | 鸡血与调压总开关（`OverClocking Feature`） |
+| `超频设置 → 处理器核心 (Core) → Core Max OC Ratio`（核心最大超频倍频） | `0`（自动满血）或按需锁频 | `0` 自动解锁全核最高睿频；想降温降噪可手动填倍频封顶 |
+| `超频设置 → 处理器核心 (Core) → Core Voltage Offset / Offset Prefix` | `50` ~ `65` / **`[-]`** | 从 `-50 mV` 起步烤机测试（`5 mV` 步进，范围 `5–110 mV`） |
+| `超频设置 → 环形总线 (CLR/Ring) → CLR Voltage Offset / Offset Prefix` | `35` ~ `45` / **`[-]`** | 大内存建议别拉太低，避免报 WHEA 报错（`5–110 mV`） |
+| `超频设置 → 环形总线 (CLR/Ring) → CLR Max OC Ratio` | `28` / `29`（默认 `0` = 自动） | 大内存高负载下退 1~2 档可提升缓存与 IMC 稳定性 |
+| `超频设置 → 非核心/系统代理 (Uncore) → Uncore Voltage Offset / Offset Prefix`（SA） | `0` ~ `30` / **`[-]`** | 运行前自动探测 `0x80000310`，若零售步进屏蔽则安全跳过（`5–110 mV`） |
+| `高级电源管理配置 → CPU 封装 RAPL 配置 → 长期功耗时间窗口`（`Form 0x03C0`，PL1 Tau） | 甜点版默认 `56` 秒；供电弱建议 `1` 秒 | 长期功耗时间窗口；`PL1/PL2` 填 `0` 表示自动按熔丝 TDP 的 `1.2x/1.4x` 下发 |
+| `高级电源管理配置 → CPU C 状态控制 → Package C State limit / CPU C3 report / CPU C6 report`（`Form 0x0390`） | `C0/C1 state` / `Disable` / `Disable`（甜点版已默认） | 防止大幅降压下轻重负载切换瞬间掉压冻屏 |
 
 > [!WARNING]
 > **调压前必看：`Offset Prefix`（偏移符号）必须选 `[-]`（负号，本固件已预设）！** 切勿改成 `[+]`（引擎会安全跳过正压）；`A134C001` v5.5 保留 OC Mailbox 防溢出保护 `<= 1000 mV`（锁倍频 E5-26xx v3 仅支持 `[-]`；不锁倍频 XE / 16xx v3 已支持 `[+]` 与固定电压 Override）。
@@ -133,7 +135,12 @@ A：
    * **`E097ZH_DEF_8M.bin` / `E097ZH_DEF.ROM`**：完整保留全部魔改功能（`A134C001` v5.5、`PpmInitialize` 3 点补丁、`A134S3Pei`、字库汉化、`SnowModBrandDxe`、`SnowModGopLogoDxe`），仅将上述默认存储全量恢复为原厂默认设置（`0 mV`、`Tau = 1s`、CSM 开启、`Above 4G` 关闭、`C6` 启用）。
 7. **品牌与开机画面三层呈现**
    * 原厂 `AMITSE` `.rsrc` 横幅保持原样；`SnowModBrandDxe` v5.5 负责 SMBIOS 品牌印记；`SnowModGopLogoDxe (5A90D302)` 注入 `FV[1]`（约 `0xC53120`）替换原厂 `7BB28B99` 静态 Logo（原位 `PAD` 占位）并自适应高分显示。
-8. **当前验证状态**
+8. **超频菜单三层解锁（2026-12-31 修复）**
+   * `Platform (ABBCE13D)` `Form 0x0001` 下 `Ref(0x03F0)` 原先被 `SuppressIf UINT64(1)` 无条件隐藏，已原位改为 `UINT64(0)`；
+   * `AMITSE (B1DA0ADF)` `gPagesToRemove`（`0x2150..0x216F`）原先移除了 `Platform Form 0x0001` 导致顶栏不显示 `Intel 平台设置`（`IntelRCSetup`），已将该 32B 条目清零；
+   * `Setup (899407D7)` `Form 0x2712`（`高级`）下 `Ref(0x2855)`（`性能调校`）原先受 `Setup[0x1DF]==1` 隐藏，已仅将该条 `SuppressIf` 改为 `== 0x00FF`（未改动 `Setup[0x1DF]` 默认值，避免误放行其他 7 个共用 `QID=0x0010` 的隐藏菜单）；
+   * 全部改动采用零挪动 FV 更新（原地等长 `PAD (0xF0)` + 末尾 `0xFF` 空闲区追加），完整保留外层 `0x13 DXE_DEPEX`、内层 `0x18` 节与 PE `CheckSum`。
+9. **当前验证状态**
    * 已通过构建与回读校验（`935` 字形 0 缺字、v5.5 甜点默认存储回读 `0` 错误、前 8MB 原厂 IFD/ME 逐字节一致、`E097ZH_8M.bin` 与 `.ROM` 后 8MB 逐字节一致）；**⚠️ 尚未进行实机点亮、烤机与 S3 唤醒验证**，欢迎实机测试后反馈。
 
 </details>
@@ -159,10 +166,10 @@ EVGA-X99-FTW-K/
 
 | 文件 | 大小 (Bytes) | 说明 | MD5 | SHA-256 |
 |---|---:|---|---|---|
-| **`E097ZH_8M.bin`** | `8,388,608` | 魔改 8MB 纯 BIOS 区（`0x800000–0xFFFFFF`，Windows `-bios` 首选） | `d1d947e8783c77ebec560999dfb137da` | `872516dcd56b3442eb7f6be438e711acd4cc1c38306ce725b0699c57931146f5` |
-| **`E097ZH_DEF_8M.bin`** | `8,388,608` | 原版默认版 8MB 纯 BIOS 区（保持原厂默认设置，老显卡/无 GOP 兼容） | `cd287296fb4565c3ee1f171f72f17569` | `89923165c0c017307c50e69da627e2c8733cdca68acf57fb4985db43bd65dbe0` |
-| **`E097ZH.ROM`** | `16,777,216` | 魔改 16MB 完整镜像（前 8MB IFD/ME 与原厂逐字节一致） | `476387f7ad3bd632c2821ce0ac64e070` | `9642782351fa5b5d8e03c2a4597ce334ac931b1a0e8c6f9afc491d25b40b8e59` |
-| **`E097ZH_DEF.ROM`** | `16,777,216` | 原版默认版 16MB 完整镜像（前 8MB 原厂 IFD/ME，保持原厂默认设置，老显卡兼容） | `7380940adb071f1f5fbc6696b477db86` | `e0c9a6dceca3f362ebe99a98f32a8e04530fe30bc04e2ed5e196f308537c2e2c` |
+| **`E097ZH_8M.bin`** | `8,388,608` | 魔改 8MB 纯 BIOS 区（`0x800000–0xFFFFFF`，Windows `-bios` 首选） | `555ac13dd6f2829b7d2dab9138b7fe65` | `f8decca83c161fde1df88d5ea30973f7d97d6ff5bbffd290ee97cfa48b704509` |
+| **`E097ZH_DEF_8M.bin`** | `8,388,608` | 原版默认版 8MB 纯 BIOS 区（保持原厂默认设置，老显卡/无 GOP 兼容） | `52a7485ce8d822a307d7f14f9760eb7a` | `5f7b9303d020e0fd53131a9ff3539fe97a33c1e232455dbbdd7a581802a13958` |
+| **`E097ZH.ROM`** | `16,777,216` | 魔改 16MB 完整镜像（前 8MB IFD/ME 与原厂逐字节一致） | `90e61ece3b709d39198159db8ac65211` | `c8361a93b1270da0f6b1fa7b91ead8c14271af291b4b18e4d26b01baa852de20` |
+| **`E097ZH_DEF.ROM`** | `16,777,216` | 原版默认版 16MB 完整镜像（前 8MB 原厂 IFD/ME，保持原厂默认设置，老显卡兼容） | `255515bbfee61e11ea33524dec370222` | `e0e1badf0532eebffeb1ad3a7a2a5ca4faafe725c747daeb449600e76e9e83ad` |
 | [`bak/1E097208.bin`](bak/1E097208.bin) | `16,777,216` | 原厂 16MB 底包（`1ASUX208`，BIOS 2.08，`2019-06-28`，官方 `E097_flashtool_208.zip`） | `b22f05a632c9f37ccfb908cd83f44269` | `2a30c17b73b6b28b453a70e44d20a80503ef2f6064822028dc69796fe03ef52f` |
 
 </details>

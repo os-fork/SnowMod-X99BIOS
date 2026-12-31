@@ -53,18 +53,20 @@ Deeply customized based on the official EVGA `E097_flashtool_208.zip` package (s
 ### Step 2: Clear CMOS & Tune Undervolting as Needed
 
 1. After rebooting from the flash, **clear CMOS once** (or enter BIOS, press **`F3`** to Load Optimized Defaults, then **`F4`** to Save & Exit).
-2. Sweet-Spot defaults to **`Core -30 mV` / `CLR -20 mV` / `SA 0 mV`, `PL1 = Auto` (`1.2x / 1.4x` TDP), `PL1 Tau = 56s`, Package C-State limit `C0/C1`, `C3/C6` disabled** (`_DEF` keeps stock `0 mV`, `Tau = 1s`, `C6` enabled). Enter **`性能调校 (Performance Tuning)`** and its overclocking submenus to tune as needed:
+2. Sweet-Spot defaults to **`Core -30 mV` / `CLR -20 mV` / `SA 0 mV`, `PL1 = Auto` (`1.2x / 1.4x` TDP), `PL1 Tau = 56s`, Package C-State limit `C0/C1`, `C3/C6` disabled** (`_DEF` keeps stock `0 mV`, `Tau = 1s`, `C6` enabled). **All three overclocking entry layers are now unlocked**:
+   - **`Intel Platform Setup` (`IntelRCSetup`) → `Overclocking Settings` (`Form 0x03F0`)**: **the actual entry consumed by `A134C001` for multipliers and voltage offsets** (edits `IntelSetup` — tune Core/CLR/SA undervolting here; power limits and C-States live under sibling `Advanced Power Management Configuration`).
+   - **`Advanced` → `Performance Tuning` (`Form 0x2855`)**: stock EVGA tuning menu (mostly edits stock `OcSetupData`/`Setup`; except `VCCIN` and `VccIO`, its Core/CLR/SA offset items are not consumed by `A134C001`).
 
-| Menu Path (under `性能调校 / Performance Tuning`) | Recommended Starter Value | Plain-English Effect |
+| Menu Path (under `Intel Platform Setup`) | Recommended Starter Value | Plain-English Effect |
 |---|---|---|
-| Overclocking master switch in `SVID 与 FIVR 超频选项` or `CPU 超频选项` | `启用` (`Enabled`, already default) | Master switch for turbo unlock and voltage tuning (`OverClocking Feature`) |
-| `CPU 超频选项 → Core Max OC Ratio` | `0` (auto full turbo) or manual cap | `0` automatically unlocks max all-core turbo; enter a multiplier cap to reduce heat/noise |
-| `CPU 超频选项 → Core Voltage Offset / Offset Prefix` | `50` ~ `65` / **`[-]`** | Start stress-testing from `-50 mV` (`5 mV` steps, range `5–110 mV`) |
-| `环形总线超频选项 → CLR Voltage Offset / Offset Prefix` | `35` ~ `45` / **`[-]`** | With large RAM capacities, don't push too low to avoid WHEA errors (`5–110 mV`) |
-| `环形总线超频选项 → CLR Max OC Ratio` | `28` / `29` (default `0` = Auto) | Stepping down 1–2 bins under heavy large-RAM loads improves cache & IMC stability |
-| `非核心超频选项 → Uncore Voltage Offset / Offset Prefix` (SA) | `0` ~ `30` / **`[-]`** | Probes `0x80000310` before applying; safely skipped if fused/disabled on retail stepping (`5–110 mV`) |
-| `CPU 超频选项 → Long Dur Time Window` (PL1 Tau) | `56` s default on Sweet-Spot; use `1` s on weak VRM | Long-duration power time window; `PL1/PL2 = 0` means Auto (`1.2x/1.4x` fused TDP) |
-| Power Management / CPU C State Control → `Package C State limit` / `CPU C3 report` / `CPU C6 report` | `C0/C1 state` / `Disable` / `Disable` (already default on Sweet-Spot) | Prevents voltage-droop freezes during sudden light/heavy load transitions under heavy undervolt |
+| `Overclocking Settings → Overclocking master switch` (`超频功能总开关`) | `启用` (`Enabled`, already default) | Master switch for turbo unlock and voltage tuning (`OverClocking Feature`) |
+| `Overclocking Settings → Core → Core Max OC Ratio` | `0` (auto full turbo) or manual cap | `0` automatically unlocks max all-core turbo; enter a multiplier cap to reduce heat/noise |
+| `Overclocking Settings → Core → Core Voltage Offset / Offset Prefix` | `50` ~ `65` / **`[-]`** | Start stress-testing from `-50 mV` (`5 mV` steps, range `5–110 mV`) |
+| `Overclocking Settings → CLR/Ring → CLR Voltage Offset / Offset Prefix` | `35` ~ `45` / **`[-]`** | With large RAM capacities, don't push too low to avoid WHEA errors (`5–110 mV`) |
+| `Overclocking Settings → CLR/Ring → CLR Max OC Ratio` | `28` / `29` (default `0` = Auto) | Stepping down 1–2 bins under heavy large-RAM loads improves cache & IMC stability |
+| `Overclocking Settings → Uncore → Uncore Voltage Offset / Offset Prefix` (SA) | `0` ~ `30` / **`[-]`** | Probes `0x80000310` before applying; safely skipped if fused/disabled on retail stepping (`5–110 mV`) |
+| `Advanced Power Management Configuration → CPU Package RAPL Configuration → Long Dur Time Window` (`Form 0x03C0`, PL1 Tau) | `56` s default on Sweet-Spot; use `1` s on weak VRM | Long-duration power time window; `PL1/PL2 = 0` means Auto (`1.2x/1.4x` fused TDP) |
+| `Advanced Power Management Configuration → CPU C State Control → Package C State limit / CPU C3 report / CPU C6 report` (`Form 0x0390`) | `C0/C1 state` / `Disable` / `Disable` (already default on Sweet-Spot) | Prevents voltage-droop freezes during sudden light/heavy load transitions under heavy undervolt |
 
 > [!WARNING]
 > **Must-Check Before Tuning Voltage: `Offset Prefix` MUST be set to `[-]` (minus sign, pre-configured by default)!** Never change it to `[+]` (the engine safely ignores positive offsets); the valid `A134C001` v5.5 undervolt range is `5–110 mV` (`5 mV` steps), with the OC Mailbox `<= 1000 mV` overflow guard retained.
@@ -135,7 +137,12 @@ Deeply customized based on `1E097208.bin` (16MB, BIOS `2.08` / `2019-06-28`, `$F
    * **`E097ZH_DEF_8M.bin` / `E097ZH_DEF.ROM`**: Retains 100% of the modded features (`A134C001` v5.5, 3-site `PpmInitialize` patch, `A134S3Pei`, localized font, `SnowModBrandDxe`, `SnowModGopLogoDxe`), restoring only the default storages above back to stock factory defaults (`0 mV`, `Tau = 1 s`, CSM enabled, `Above 4G` disabled, `C6` enabled).
 7. **Three-Layer Branding & Boot Visuals**
    * Stock `AMITSE` `.rsrc` banners are kept intact; `SnowModBrandDxe` v5.5 handles SMBIOS branding; `SnowModGopLogoDxe (5A90D302)` is injected into `FV[1]` (~`0xC53120`), replacing the stock `7BB28B99` static Logo in place with `PAD` and rendering an adaptive high-res boot logo.
-8. **Current Verification Status**
+8. **3-Layer Overclocking Menu Unlock (2026-12-31 Fix)**
+   * `Platform (ABBCE13D)` `Form 0x0001` `Ref(0x03F0)` was unconditionally suppressed by `SuppressIf UINT64(1)` — patched in-place to `UINT64(0)`;
+   * `AMITSE (B1DA0ADF)` `gPagesToRemove` (`0x2150..0x216F`) removed `Platform Form 0x0001`, hiding the entire top-level `Intel Platform Setup` (`IntelRCSetup`) tab — zeroed that 32B entry;
+   * `Setup (899407D7)` `Form 0x2712` (`Advanced`) `Ref(0x2855)` (`Performance Tuning`) was hidden by `Setup[0x1DF]==1` — patched only that `SuppressIf` comparison to `== 0x00FF` (leaving `Setup[0x1DF]` default untouched so the other 7 shared `QID=0x0010` hidden entries stay hidden);
+   * Applied via zero-move FV updates (equal-size `PAD (0xF0)` + append to FV trailing `0xFF` slack), preserving outer `0x13 DXE_DEPEX`, inner `0x18` section, and PE `CheckSum`.
+9. **Current Verification Status**
    * Build and read-back checks passed (`935` glyphs / 0 missing, v5.5 Sweet-Spot default store read-back `0` errors, byte-for-byte stock first-8MB IFD/ME parity, `E097ZH_8M.bin` byte-identical to `.ROM` latter 8MB); **⚠️ hardware POST, stress testing, and S3 resume verification have NOT been performed yet** — real-hardware feedback is welcome.
 
 </details>
@@ -161,10 +168,10 @@ EVGA-X99-FTW-K/
 
 | File | Size (Bytes) | Description | MD5 | SHA-256 |
 |---|---:|---|---|---|
-| **`E097ZH_8M.bin`** | `8,388,608` | Modded 8MB BIOS-only region (`0x800000–0xFFFFFF`, preferred for Windows `-bios`) | `d1d947e8783c77ebec560999dfb137da` | `872516dcd56b3442eb7f6be438e711acd4cc1c38306ce725b0699c57931146f5` |
-| **`E097ZH_DEF_8M.bin`** | `8,388,608` | Stock-defaults 8MB BIOS-only region (retains stock defaults for legacy/non-GOP GPUs) | `cd287296fb4565c3ee1f171f72f17569` | `89923165c0c017307c50e69da627e2c8733cdca68acf57fb4985db43bd65dbe0` |
-| **`E097ZH.ROM`** | `16,777,216` | Modded 16MB full image (first 8MB IFD/ME byte-identical to stock) | `476387f7ad3bd632c2821ce0ac64e070` | `9642782351fa5b5d8e03c2a4597ce334ac931b1a0e8c6f9afc491d25b40b8e59` |
-| **`E097ZH_DEF.ROM`** | `16,777,216` | Stock-defaults 16MB full image (first 8MB stock IFD/ME, stock defaults for legacy GPUs) | `7380940adb071f1f5fbc6696b477db86` | `e0c9a6dceca3f362ebe99a98f32a8e04530fe30bc04e2ed5e196f308537c2e2c` |
+| **`E097ZH_8M.bin`** | `8,388,608` | Modded 8MB BIOS-only region (`0x800000–0xFFFFFF`, preferred for Windows `-bios`) | `555ac13dd6f2829b7d2dab9138b7fe65` | `f8decca83c161fde1df88d5ea30973f7d97d6ff5bbffd290ee97cfa48b704509` |
+| **`E097ZH_DEF_8M.bin`** | `8,388,608` | Stock-defaults 8MB BIOS-only region (retains stock defaults for legacy/non-GOP GPUs) | `52a7485ce8d822a307d7f14f9760eb7a` | `5f7b9303d020e0fd53131a9ff3539fe97a33c1e232455dbbdd7a581802a13958` |
+| **`E097ZH.ROM`** | `16,777,216` | Modded 16MB full image (first 8MB IFD/ME byte-identical to stock) | `90e61ece3b709d39198159db8ac65211` | `c8361a93b1270da0f6b1fa7b91ead8c14271af291b4b18e4d26b01baa852de20` |
+| **`E097ZH_DEF.ROM`** | `16,777,216` | Stock-defaults 16MB full image (first 8MB stock IFD/ME, stock defaults for legacy GPUs) | `255515bbfee61e11ea33524dec370222` | `e0e1badf0532eebffeb1ad3a7a2a5ca4faafe725c747daeb449600e76e9e83ad` |
 | [`bak/1E097208.bin`](bak/1E097208.bin) | `16,777,216` | Stock 16MB base image (`1ASUX208`, BIOS 2.08, `2019-06-28`, official `E097_flashtool_208.zip`) | `b22f05a632c9f37ccfb908cd83f44269` | `2a30c17b73b6b28b453a70e44d20a80503ef2f6064822028dc69796fe03ef52f` |
 
 </details>

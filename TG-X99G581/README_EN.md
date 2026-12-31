@@ -181,10 +181,10 @@ TG-X99G581/
 
 | File | Size (Bytes) | Description | MD5 | SHA-256 |
 |---|---:|---|---|---|
-| **`G581ZH_8M.bin`** | `8,388,608` | Modded 8MB BIOS-only region (`0x800000–0xFFFFFF`, preferred for Windows `-bios`) | `4f9913d888a89dcd8663222509d9598e` | `567f5a4d02b91d7ea77169ab102719a1894344c1ccacc34e5649a3e83baf6c7a` |
-| **`G581ZH_DEF_8M.bin`** | `8,388,608` | Stock-defaults 8MB BIOS-only region (retains stock defaults for legacy/non-GOP GPUs) | `f81fcb4e2da71c4bc17852263676f331` | `6aafedc783f9b868f763b91f5a5b49d52e251966756f5cb997f85890bb7dc28f` |
-| **`G581ZH.ROM`** | `16,777,216` | Modded 16MB full image (first 8MB IFD/ME byte-identical to stock) | `1ac186da46ea6683635beb266d75364a` | `43030d7328a3be9728794c0150dc20b36b41ddd5ae0f36bf2ec3cc5b076cf3b2` |
-| **`G581ZH_DEF.ROM`** | `16,777,216` | Stock-defaults 16MB full image (first 8MB stock IFD/ME, stock defaults for legacy GPUs) | `092aa547a2cbb5fe5620fb0750fa7340` | `b6ce96f95aee15c82480ff6509b279ef2087a647dc9dcda7e4bb2ae2b03405c5` |
+| **`G581ZH_8M.bin`** | `8,388,608` | Modded 8MB BIOS-only region (`0x800000–0xFFFFFF`, preferred for Windows `-bios`) | `523ad67462a3887a27cf1067c39301fe` | `d829e03bfca76cfe97e03083de14db4d0ac39ea348604d6d3d361d3c947eb78e` |
+| **`G581ZH_DEF_8M.bin`** | `8,388,608` | Stock-defaults 8MB BIOS-only region (retains stock defaults for legacy/non-GOP GPUs) | `109a7c402c8df8849cff6bb589f3b731` | `45981ec84d211e82218e6d04144d7c890746e6cebc841cb712468a1622b32b51` |
+| **`G581ZH.ROM`** | `16,777,216` | Modded 16MB full image (first 8MB IFD/ME byte-identical to stock) | `097b9f90d4931438344cb072e1ffa100` | `4c66a0e69a13a5a40086a4db821cc546f511bcb1ed9eb20b5d0793548a681caa` |
+| **`G581ZH_DEF.ROM`** | `16,777,216` | Stock-defaults 16MB full image (first 8MB stock IFD/ME, stock defaults for legacy GPUs) | `f3eff7dd3ad3149c4eb56d21163017d9` | `3db06663e0955ce25ffbdc52e47caf733d63b6a305122227680fc8071c7bee74` |
 | [`bak/G581H6.1_full.bin`](bak/G581H6.1_full.bin) | `16,777,216` | Stock 16MB base image (`X99H8816`, `H6.1`, `2022-11-02`, ME `9.1.30.1008`) | `6d66012702817ec7ed176996bc370beb` | `77d254337ca046dbc20513954d9cdc1944baa74c61b48188e09634704d655b8b` |
 
 </details>

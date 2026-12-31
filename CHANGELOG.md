@@ -12,6 +12,23 @@
 
 ---
 
+## 2026-12-31
+
+### 🔧 修复 5 款 X99 主板超频菜单隐藏问题（零字节位移原地解锁，甜点版与 `_DEF` 同步更新）
+
+> **是否需要重刷**：若您需要在 BIOS 内直接调节鸡血/负压/功耗墙参数，建议重刷对应主板新版 8 MB 镜像（`tools/unlock_oc_menu.py` 零挪动更新，前 8 MB IFD/ME 与默认甜点配置不变）。
+
+* **[华南金牌 X99-4MF](Huananzhi-X99-4MF/README.md)**（`$FID = X94MF005`）：`Platform` `Form 0x0001` 下 `Ref(0x03F0)` 的 `SuppressIf TRUE (46 02)` 原地改为 `FALSE (47 02)`（保留 `SystemAccess == 1` 权限灰显）。
+* **[昂讯 X99-QD3 V2.0](Angxun-X99-QD3-V2.0/README.md)**（`$FID = X9QD3003`）：`Platform` `Form 0x0001` 下 `Ref(0x03F0)` 的 `SuppressIf IntelSetup[0x163D]==0` 原地改为 `== 0x00FF`（保留 `SystemAccess == 1` 权限灰显）。
+* **[科脑 ZX-DU99D4 V1.41](Koenao-ZX-DU99D4-V1.41/README.md)**（`$FID = DU994400`）：`Platform` `Form 0x0001` 下 `Ref(0x03F0)` 的 `SuppressIf IntelSetup[0x1617]==0` 原地改为 `== 0x00FF`。
+* **[TG-X99G581](TG-X99G581/README.md)**（`$FID = X99H8816`）：`Platform` `Form 0x0001` 下 `Ref(0x03F0)` 的 `SuppressIf IntelSetup[0x15F6]==0` 原地改为 `== 0x00FF`。
+* **[EVGA X99 FTW K](EVGA-X99-FTW-K/README.md)**（`$FID = 1ASUX208`，三层解锁）：
+  1. `Platform` `Form 0x0001` 下 `Ref(0x03F0)` 的 `SuppressIf UINT64(1)` 原地改为 `UINT64(0)`（`A134C001` 真实消费的 `IntelSetup` 超频入口）；
+  2. `AMITSE` `gPagesToRemove`（`0x2150..0x216F`）中清零 `Platform Form 0x0001` 的 32B 隐藏项，恢复顶栏 `Intel 平台设置`（`IntelRCSetup`）标签页；
+  3. `Setup` `Form 0x2712`（`高级`）下 `Ref(0x2855)`（`性能调校`）的 `SuppressIf`（`QID=0x0010`, `Setup[0x1DF]==1`）仅将该条改为 `== 0x00FF`，不改动 `Setup[0x1DF]` 默认值，避免误放行其他 7 个隐藏菜单。
+
+---
+
 ## 2026-12-30
 
 ### ➕ 新增科脑系 `KLX99114`（8MB 纯 BIOS）与精粤 `X99M GAMING D3 V1.0`（`X9MPS004`），全仓扩至 113 款 / 17 品牌（`v5.6`）；完成 2 份底包同源去重

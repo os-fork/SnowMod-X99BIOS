@@ -12,6 +12,23 @@ Because each motherboard's one-click flash kit (`*-flash-kit.zip`) is updated in
 
 ---
 
+## 2026-12-31
+
+### 🔧 Fixed Hidden Overclocking Menus on 5 X99 Motherboards (Zero-Shift In-Place Unlock, Sweet-Spot & `_DEF` Synced)
+
+> **Should you re-flash?**: If you want to adjust turbo/undervolt/power-limit settings directly in BIOS, re-flash the updated 8 MB image for your board (applied via zero-move updates in `tools/unlock_oc_menu.py`; first-8 MB IFD/ME and default sweet-spot presets are unchanged).
+
+* **[HUANANZHI X99-4MF](Huananzhi-X99-4MF/README_EN.md)** (`$FID = X94MF005`): Patched `Platform` `Form 0x0001` `Ref(0x03F0)` `SuppressIf TRUE (46 02)` in-place to `FALSE (47 02)` (`SystemAccess == 1` grayout kept).
+* **[Angxun X99-QD3 V2.0](Angxun-X99-QD3-V2.0/README_EN.md)** (`$FID = X9QD3003`): Patched `Platform` `Form 0x0001` `Ref(0x03F0)` `SuppressIf IntelSetup[0x163D]==0` in-place to `== 0x00FF` (`SystemAccess == 1` grayout kept).
+* **[KOENAO ZX-DU99D4 V1.41](Koenao-ZX-DU99D4-V1.41/README_EN.md)** (`$FID = DU994400`): Patched `Platform` `Form 0x0001` `Ref(0x03F0)` `SuppressIf IntelSetup[0x1617]==0` in-place to `== 0x00FF`.
+* **[TG-X99G581](TG-X99G581/README_EN.md)** (`$FID = X99H8816`): Patched `Platform` `Form 0x0001` `Ref(0x03F0)` `SuppressIf IntelSetup[0x15F6]==0` in-place to `== 0x00FF`.
+* **[EVGA X99 FTW K](EVGA-X99-FTW-K/README_EN.md)** (`$FID = 1ASUX208`, 3-layer unlock):
+  1. Patched `Platform` `Form 0x0001` `Ref(0x03F0)` `SuppressIf UINT64(1)` in-place to `UINT64(0)` (the actual `IntelSetup` entry consumed by `A134C001`);
+  2. Zeroed the 32B `Platform Form 0x0001` entry in `AMITSE` `gPagesToRemove` (`0x2150..0x216F`) to restore the top-level `Intel Platform Setup` (`IntelRCSetup`) tab;
+  3. Patched only `Setup` `Form 0x2712` (`Advanced`) `Ref(0x2855)` (`Performance Tuning`) `SuppressIf` (`QID=0x0010`, `Setup[0x1DF]==1`) to `== 0x00FF` without altering the `Setup[0x1DF]` default, leaving the other 7 hidden entries untouched.
+
+---
+
 ## 2026-12-30
 
 ### ➕ Added Koenao `KLX99114` (8MB Pure BIOS) & JGINYUE `X99M GAMING D3 V1.0` (`X9MPS004`) (113 Boards / 17 Brands, `v5.6` Stack) & 2 Dedup Verifications

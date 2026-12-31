@@ -82,10 +82,10 @@ Huananzhi-X99-4MF/
 
 | File | Size (Bytes) | Description | MD5 | SHA-256 |
 |---|---:|---|---|---|
-| **`X94MFZH_8M.bin`** | `8,388,608` | Sweet-spot 8MB BIOS region (Windows `-bios` primary) | `68c32a10723c9c447f68626e8bcfd318` | `0b680e04fb8af885ec3d13799957c84fef6cf22a123e94054cd48d3ab63b7f1c` |
-| **`X94MFZH_DEF_8M.bin`** | `8,388,608` | Stock-defaults 8MB BIOS region (MBR / legacy GPU safe) | `6339792efdb83ace5c8e33a4e52e3bfb` | `672e09fa98a608cee978f4637dc4881ad050201bf1b80d391711aac96591d5db` |
-| **`X94MFZH.ROM`** | `16,777,216` | Sweet-spot 16MB full image (stock IFD/ME + modded BIOS) | `78480c20408205d55549f9fd493ee72b` | `b1775a6e45c09b9578cc69e002d4e695564ae217898410508dd4849ca041e288` |
-| **`X94MFZH_DEF.ROM`** | `16,777,216` | Stock-defaults 16MB full image (programmer recovery) | `23a33bd72b70fcf218b354be1cece69c` | `ed46c8c83388594a57b9e6f4135c208e29eb34a7ad373017fe6cb0172f8c8aaf` |
+| **`X94MFZH_8M.bin`** | `8,388,608` | Sweet-spot 8MB BIOS region (Windows `-bios` primary) | `7a344bea3e78d4b1383b79805a542dd8` | `624c6646fb08a384a9df1365456be3edaf6a3f3e3b4d6d5b221929603276dcc3` |
+| **`X94MFZH_DEF_8M.bin`** | `8,388,608` | Stock-defaults 8MB BIOS region (MBR / legacy GPU safe) | `652b7f27c4148a49f8f5debdda6c7562` | `615ace313df65b6d65641b926452d16ac0dd35854a339346a709840f8824458a` |
+| **`X94MFZH.ROM`** | `16,777,216` | Sweet-spot 16MB full image (stock IFD/ME + modded BIOS) | `f2983b9fd871fe52326006061abb771c` | `bb82c6a606f99b28b9ae54bec18ea40666237fb2cca315c151293a8aee03cf98` |
+| **`X94MFZH_DEF.ROM`** | `16,777,216` | Stock-defaults 16MB full image (programmer recovery) | `558f06ac09de82f29ec3359bc25879a5` | `70ff72b445dba1852d93b9b8b79717bf44cb45e198a1126f1e33b0b2a1052340` |
 | [`bak/X94MF005.bin`](bak/X94MF005.bin) | `16,777,216` | Stock 16MB factory ROM (`X94MF005`, 2023-11-20) | `3288856e228388f4e9d511df74da115a` | `c7b5c61340770cde6a07d38064607c51005a08c6298a6a4713a47037f1870702` |
 
 </details>
