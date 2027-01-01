@@ -24,8 +24,8 @@ def sha(data):
     return hashlib.sha256(data).hexdigest()
 
 
-def package(folder, out, tmp, label="RC4"):
-    """仅打包已登记的本地候选。临时目录沿用公共 Windows 脚本及工具白名单。"""
+def package(folder, out, tmp, label="RC4", make_zip=False):
+    """将已登记的本地候选套件直接写入单层板卡目录，仅在显式开启 make_zip 时另行打包。"""
     board = folder.name
     entry = v.load_board_meta(board)
     source = json.loads((folder/"board.json").read_bytes())
@@ -39,6 +39,7 @@ def package(folder, out, tmp, label="RC4"):
                     name.lower() in kit.TOOLS and kit.digest(folder/rel)==expected,rel)
             (stage/rel).parent.mkdir(parents=True,exist_ok=True)
             shutil.copyfile(folder/rel,stage/rel)
+    variant_names = {variant["name"] for variant in source["variants"]}
     for variant in source["variants"]:
         name = variant["name"]
         require(kit.allowed(name), name)
@@ -55,17 +56,34 @@ def package(folder, out, tmp, label="RC4"):
     for name in (kit.COMPAT_BAT,"性能模式切换.bat","分线程测试.bat","运行态诊断.bat","鸡血超频检测.bat"):
         shutil.copyfile(v.ROOT/"tools"/name,stage/name)
     shutil.copyfile(v.ROOT/"docs"/"v5.6.md",stage/"v5.6.md")
-    archive = out.parent/f"{board}-v5.6-{label}.zip"
-    with zipfile.ZipFile(archive,"x",zipfile.ZIP_DEFLATED) as z:
-        for p in sorted(stage.rglob("*")):
-            # 配置保留完整备份能力，Windows 包里不提供整片目标。
-            if p.is_file() and p.suffix.lower() != ".rom":
-                z.write(p,p.relative_to(stage.parent))
-    with zipfile.ZipFile(archive) as z:
-        require(z.testzip() is None, "zip CRC")
-        for variant in cfg["variants"]:
-            if variant["size"]==8*kit.M:
-                require(sha(z.read(board+"/"+variant["name"]))==variant["sha256"],"zip hash")
+    for p in sorted(stage.rglob("*")):
+        if not p.is_file():
+            continue
+        rel = p.relative_to(stage)
+        if rel.as_posix() in variant_names:
+            continue
+        target = out/rel
+        target.parent.mkdir(parents=True,exist_ok=True)
+        shutil.copyfile(p,target)
+    for variant in cfg["variants"]:
+        if variant["size"]==8*kit.M:
+            require(sha((out/variant["name"]).read_bytes())==variant["sha256"],"output image hash")
+    for profile in source["tools"]:
+        for name, expected in profile["hashes"].items():
+            rel = pathlib.Path(profile["folder"])/name
+            require(kit.digest(out/rel)==expected, f"tool hash mismatch {rel}")
+    if make_zip:
+        archive = out.parent/f"{board}-v5.6-{label}.zip"
+        with zipfile.ZipFile(archive,"x",zipfile.ZIP_DEFLATED) as z:
+            for p in sorted(stage.rglob("*")):
+                # 配置保留完整备份能力，Windows 包里不提供整片目标。
+                if p.is_file() and p.suffix.lower() != ".rom":
+                    z.write(p,p.relative_to(stage.parent))
+        with zipfile.ZipFile(archive) as z:
+            require(z.testzip() is None, "zip CRC")
+            for variant in cfg["variants"]:
+                if variant["size"]==8*kit.M:
+                    require(sha(z.read(board+"/"+variant["name"]))==variant["sha256"],"zip hash")
 
 
 def build(folder, out, tmp, caches, label="RC4"):
@@ -161,10 +179,12 @@ if __name__=="__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("boards",nargs="+")
     parser.add_argument("--out",type=pathlib.Path,required=True)
-    parser.add_argument("--kit",action="store_true",help="另生成本地 Windows 候选包")
+    parser.add_argument("--kit",action="store_true",help="将 Windows 刷写套件直接写入单层板卡目录（不打包 zip）")
+    parser.add_argument("--zip",action="store_true",help="配合 --kit 使用时额外生成 zip 压缩包")
     parser.add_argument("--label",default="RC4",help="候选包标签，例如 RC5")
     args = parser.parse_args()
     require(re.fullmatch(r"[A-Za-z0-9._-]{1,24}", args.label), f"invalid label {args.label}")
+    require(not args.zip or args.kit, "--zip requires --kit")
     dest = args.out.resolve()
     require(not dest.is_relative_to(v.ROOT.resolve()),"choose a new directory outside repo")
     caches = [{},{},{},{}]
@@ -176,4 +196,4 @@ if __name__=="__main__":
             target.mkdir(parents=True,exist_ok=False)
             build(folder,target,pathlib.Path(tmp),caches,label=args.label)
             if args.kit:
-                package(folder,target,pathlib.Path(tmp),label=args.label)
+                package(folder,target,pathlib.Path(tmp),label=args.label,make_zip=args.zip)

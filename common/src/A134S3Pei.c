@@ -325,13 +325,13 @@ static u32 EncodeVccinU2_10(u32 mv)
 
 static void ApplySvidConfig(const u8 *s)
 {
-#ifdef SNOWMOD_DYNAMIC_CFG
     u32 cfgSize = INTEL_SETUP_SIZE;
-    if (OFF_SVID_SUPPORT >= cfgSize || OFF_SVID_VOLT_MV + 2U > cfgSize) return;
-#endif
-    u8 svidSup = s[OFF_SVID_SUPPORT];
-    u16 svidMv = Rd16(s + OFF_SVID_VOLT_MV);
+    u8 svidSup;
+    u16 svidMv;
     u32 data, lo, hi, i;
+    if (OFF_SVID_SUPPORT >= cfgSize || OFF_SVID_VOLT_MV + 2U > cfgSize) return;
+    svidSup = s[OFF_SVID_SUPPORT];
+    svidMv = Rd16(s + OFF_SVID_VOLT_MV);
 
     if (svidSup == 0U) {
         data = (1U << 31) | 0x79AU;
@@ -455,6 +455,7 @@ static void ApplyPowerAndCsr(const u8 *s)
     u32 unit, timeUnit, tdpRaw, pl1, pl2, v1, v2, tau;
     u16 raw1 = Rd16(s + OFF_PL1_VAL);
     u16 raw2 = Rd16(s + OFF_PL2_VAL);
+    u16 tauSec;
 
     ReadMsrParts(0x606U, &lo606, &hi606);
     ReadMsrParts(0x614U, &lo614, &hi614);
@@ -491,8 +492,11 @@ static void ApplyPowerAndCsr(const u8 *s)
         return;
     }
 
-    tau = (s[OFF_PL1_EN] == 1U && s[OFF_PL1_TIME_WIN] > 0U)
-              ? EncodeTau7((u32)s[OFF_PL1_TIME_WIN], timeUnit)
+    tauSec = (OFF_PL1_TIME_WIN + 2U <= INTEL_SETUP_SIZE)
+                 ? Rd16(s + OFF_PL1_TIME_WIN)
+                 : 0U;
+    tau = (s[OFF_PL1_EN] == 1U && tauSec > 0U)
+              ? EncodeTau7((u32)tauSec, timeUnit)
               : 0U;
 
     ReadMsrParts(0x610U, &lo610, &hi610);
@@ -518,13 +522,13 @@ static void ApplyPowerAndCsr(const u8 *s)
         if (vid == 0x8086U && cls == 0x0880U) {
             u32 ec = PciRead32(bus1, 30U, 0U, 0xECU);
             u32 e8 = PciRead32(bus1, 30U, 0U, 0xE8U);
-            if ((ec & 0x80000000U) == 0U && (e8 & 0x7FFFU) != 0U) {
-                e8 = (e8 & 0xFFFF0000U) | (1U << 15) | v1;
+            if ((ec & 0x80000000U) == 0U && e8 != 0xFFFFFFFFU) {
+                e8 = (e8 & 0xFFFF0000U) | (1U << 15) | (v1 & 0x7FFFU);
                 if (tau != 0U) {
                     e8 = (e8 & ~(0x7FU << 17)) | ((tau & 0x7FU) << 17);
                 }
                 PciWrite32(bus1, 30U, 0U, 0xE8U, e8);
-                PciWrite32(bus1, 30U, 0U, 0xECU, (ec & 0x7FFF0000U) | (1U << 15) | v2);
+                PciWrite32(bus1, 30U, 0U, 0xECU, (ec & 0x7FFF0000U) | (1U << 15) | (v2 & 0x7FFFU));
             }
         }
     }
@@ -568,7 +572,7 @@ efi_status_t EFIAPI PeiEntry(void *FileHandle, const pei_services_t **PeiService
         OFF_SA_VOLT_MV + 2U > size || OFF_SA_VOLT_NEG >= size ||
         OFF_CLR_MIN_RATIO >= size || OFF_PL1_EN >= size || OFF_PL2_EN >= size ||
         OFF_PL1_VAL + 2U > size || OFF_PL2_VAL + 2U > size ||
-        OFF_PL1_TIME_WIN >= size || size == 0U || size > sizeof(setup)) return EFI_SUCCESS;
+        OFF_PL1_TIME_WIN + 2U > size || size == 0U || size > sizeof(setup)) return EFI_SUCCESS;
 #endif
     if (var2->GetVariable(var2, varName, &gIntelSetupGuid, 0, &size, setup) != EFI_SUCCESS ||
         size != INTEL_SETUP_SIZE) {

@@ -77,35 +77,128 @@ function Show-AfState([byte[]]$data) {
     }
 }
 
+function Fmt-Tau7([int]$code, [int]$tu) {
+    if ($code -eq 0) { return '0s' }
+    $sec = [Math]::Pow(2, ($code -band 31) - $tu) * (1.0 + (($code -shr 5) -band 3) / 4.0)
+    return ('0x{0:X2} ({1:G4}s)' -f $code, $sec)
+}
+
 function Show-PowerSnap([byte[]]$p) {
     if (!$p) { return }
-    if ($p.Length -ne 88 -or [BitConverter]::ToUInt32($p,0) -ne 0x31575053 -or
-        [BitConverter]::ToUInt32($p,4) -ne 1 -or [BitConverter]::ToUInt32($p,8) -notin 1,2) {
+    if ($p.Length -lt 88 -or [BitConverter]::ToUInt32($p,0) -ne 0x31575053) {
         Add-Line '  SmPwrSnap 格式未知，跳过' 'Yellow'
         return
     }
-    $states=@('未请求','已锁，跳过','已写且匹配','已写但读回不符','已请求，接口不可用')
+    $ver=[BitConverter]::ToUInt32($p,4)
+    $stage=[BitConverter]::ToUInt32($p,8)
+    if ($stage -notin 1,2 -or !(($ver -eq 1 -and $p.Length -eq 88) -or ($ver -eq 2 -and $p.Length -eq 168))) {
+        Add-Line '  SmPwrSnap 格式未知，跳过' 'Yellow'
+        return
+    }
+    $ppStates=@('未请求','已锁，跳过','已写且匹配','已写但读回不符','已请求，接口不可用')
+    $csrStates=@('未请求','已锁，跳过','写入字段已回读匹配','已写但读回不符','已请求，接口不可用')
     $pp=[BitConverter]::ToUInt32($p,12)
     $cs=[BitConverter]::ToUInt32($p,16)
     if ($pp -gt 4 -or $cs -gt 4) { Add-Line '  SmPwrSnap 状态异常' 'Yellow'; return }
     $unit=[BitConverter]::ToUInt64($p,48)
     $info=[BitConverter]::ToUInt64($p,56)
-    $pu=$unit -band 15
+    $pu=[int]($unit -band 15)
+    $tu=[int](($unit -shr 16) -band 15)
+    $eu=[int](($unit -shr 8) -band 31)
+    $pScale=[Math]::Pow(2,$pu)
     $raw=$info -band 32767
-    Add-Line ('  SmPwrSnap 启动采样 606={0:X16} PU={1} TU={2} EU={3} 614={4:X16} TDP raw={5} ({6:N2} W)' -f $unit,$pu,(($unit -shr 16) -band 15),(($unit -shr 8) -band 31),$info,$raw,($raw/[Math]::Pow(2,$pu)))
-    Add-Line ('  PP0 601 {0}，请求 raw={1}' -f $states[$pp],[BitConverter]::ToUInt32($p,20))
+    Add-Line ('  SmPwrSnap 启动采样 606={0:X16} PU={1} TU={2} EU={3} 614={4:X16} TDP raw={5} ({6:N2} W)' -f $unit,$pu,$tu,$eu,$info,$raw,($raw/$pScale))
+    if ($ver -eq 2) {
+        $minW = (($info -shr 16) -band 32767) / $pScale
+        $maxW = (($info -shr 32) -band 32767) / $pScale
+        $ce = [BitConverter]::ToUInt64($p,144)
+        $reqTau = [int][BitConverter]::ToUInt32($p,160)
+        $skuTau = [int][BitConverter]::ToUInt32($p,164)
+        Add-Line ('    v2 614 Min={0:N2} W Max={1:N2} W SKU Max Tau={2} | CE={3:X16} TDP_LIM_PROG={4} TURBO_LIM_PROG={5}' -f $minW,$maxW,(Fmt-Tau7 $skuTau $tu),$ce,(($ce -shr 29) -band 1),(($ce -shr 28) -band 1))
+        if ($reqTau -gt 0 -and $skuTau -gt 0) {
+            $reqSec = [Math]::Pow(2, ($reqTau -band 31) - $tu) * (1.0 + (($reqTau -shr 5) -band 3) / 4.0)
+            $skuSec = [Math]::Pow(2, ($skuTau -band 31) - $tu) * (1.0 + (($skuTau -shr 5) -band 3) / 4.0)
+            if ($reqSec -gt $skuSec) {
+                Add-Line ('    注意: 请求 PL1 Tau={0} 高于 SKU 最大时间窗 {1}，硬件可能按 SKU 上限钳制' -f (Fmt-Tau7 $reqTau $tu),(Fmt-Tau7 $skuTau $tu)) 'Yellow'
+            }
+        }
+    }
+    Add-Line ('  PP0 601 {0}，请求 raw={1}' -f $ppStates[$pp],[BitConverter]::ToUInt32($p,20))
     foreach ($i in 0..2) {
-        if ($i -eq 2 -and $p[8] -ne 2) { continue }
+        if ($i -eq 2 -and $stage -ne 2) { continue }
         $m=[BitConverter]::ToUInt64($p,(24+8*$i))
         Add-Line ('    {0} 601={1:X16} Lock={2} 限值 raw={3} ({4:N3} A)' -f @('写前','写后','ReadyToBoot')[$i],$m,(($m -shr 31) -band 1),($m -band 8191),(($m -band 8191)/8.0))
     }
-    Add-Line ("  PCU CSR " + $states[$cs])
+    if ($ver -eq 2) {
+        $stFlags=[BitConverter]::ToUInt32($p,152)
+        if ($stFlags -band 1) {
+            $m=[BitConverter]::ToUInt64($p,104)
+            Add-Line ('    EndOfDxe 601={0:X16} Lock={1} 限值 raw={2} ({3:N3} A)' -f $m,(($m -shr 31) -band 1),($m -band 8191),(($m -band 8191)/8.0))
+        }
+        Add-Line '  MSR 0x610 阶段采样'
+        $mRows=@(@('写前',112,$true),@('写后',120,$true),@('EndOfDxe',128,[bool]($stFlags -band 1)),@('ReadyToBoot',136,($stage -eq 2)))
+        foreach ($row in $mRows) {
+            if (!$row[2]) { continue }
+            $m=[BitConverter]::ToUInt64($p,$row[1])
+            $pl1W=($m -band 32767) / $pScale
+            $pl2W=(($m -shr 32) -band 32767) / $pScale
+            $tauC=[int](($m -shr 17) -band 127)
+            $lk=($m -shr 63) -band 1
+            Add-Line ('    {0} 610={1:X16} PL1={2:N2}W Tau={3} PL2={4:N2}W Lock={5}' -f $row[0],$m,$pl1W,(Fmt-Tau7 $tauC $tu),$pl2W,$lk)
+        }
+    }
+    Add-Line ("  PCU CSR " + $csrStates[$cs])
     if ($p[80] -eq 1) {
         foreach ($i in 0,1) {
             $ec=[BitConverter]::ToUInt32($p,(68+8*$i))
             Add-Line ('    {0} E8={1:X8} EC={2:X8} Lock={3}' -f @('写前','处理后')[$i],[BitConverter]::ToUInt32($p,(64+8*$i)),$ec,($ec -shr 31))
         }
     } else { Add-Line '    CSR 未采到' }
+    if ($ver -eq 2) {
+        $stFlags=[BitConverter]::ToUInt32($p,152)
+        $mis=[BitConverter]::ToUInt32($p,156)
+        if ($stFlags -band 8) {
+            Add-Line '    EndOfDxe 注册失败，无法采样 CSR/610' 'Yellow'
+        } elseif (!($stFlags -band 1)) {
+            Add-Line '    EndOfDxe 未触发'
+        } elseif ($stFlags -band 2) {
+            $e8=[BitConverter]::ToUInt32($p,88)
+            $ec=[BitConverter]::ToUInt32($p,92)
+            Add-Line ('    EndOfDxe E8={0:X8} EC={1:X8} Lock={2}' -f $e8,$ec,($ec -shr 31))
+        } else {
+            Add-Line '    EndOfDxe 已触发但 CSR 不可用' 'Yellow'
+        }
+        if ($stage -eq 2) {
+            if ($stFlags -band 4) {
+                $e8=[BitConverter]::ToUInt32($p,96)
+                $ec=[BitConverter]::ToUInt32($p,100)
+                Add-Line ('    ReadyToBoot E8={0:X8} EC={1:X8} Lock={2}' -f $e8,$ec,($ec -shr 31))
+            } else {
+                Add-Line '    ReadyToBoot CSR 不可用' 'Yellow'
+            }
+        }
+        $checks=@()
+        if ($p[80] -eq 1) { $checks += ,@('处理后',72,76,120) }
+        if ($stFlags -band 2) { $checks += ,@('EndOfDxe',88,92,128) }
+        if ($stage -eq 2 -and ($stFlags -band 4)) { $checks += ,@('ReadyToBoot',96,100,136) }
+        foreach ($chk in $checks) {
+            [uint32]$ce8=[BitConverter]::ToUInt32($p,$chk[1])
+            [uint32]$cec=[BitConverter]::ToUInt32($p,$chk[2])
+            [uint64]$m610=[BitConverter]::ToUInt64($p,$chk[3])
+            [uint32]$mlo=[BitConverter]::ToUInt32($p,$chk[3])
+            [uint32]$mhi=[BitConverter]::ToUInt32($p,($chk[3]+4))
+            [uint32]$x8=([uint32]($ce8 -bxor $mlo))
+            [uint32]$xc=([uint32]($cec -bxor $mhi))
+            if ($x8 -ne 0 -or $xc -ne 0) {
+                $note = if (($xc -band [uint32]0x7FFF0000) -ne 0) { '（EC 高位[30:16] 差异(PL2 Clamp/时间窗，CSR 保留原值未覆盖)）' } else { '' }
+                Add-Line ('    {0} CSR 与 MSR 0x610 差异: E8^610lo={1:X8} EC^610hi={2:X8}{3}' -f $chk[0],$x8,$xc,$note) 'Yellow'
+            }
+        }
+        if ($mis -band 0x10) { Add-Line '    漂移告警: EndOfDxe MSR 0x610 相对写后发生变化' 'Yellow' }
+        if ($mis -band 0x20) { Add-Line '    漂移告警: EndOfDxe PCU CSR 相对写后发生变化' 'Yellow' }
+        if ($mis -band 0x80) { Add-Line '    漂移告警: ReadyToBoot MSR 0x610 相对写后发生变化' 'Yellow' }
+        if ($mis -band 0x100) { Add-Line '    漂移告警: ReadyToBoot PCU CSR 相对写后发生变化' 'Yellow' }
+    }
 }
 
 function Show-MpSnap([byte[]]$p) {
@@ -435,7 +528,8 @@ if ($FirmwareType -ne 'UEFI') {
             'P8d3A134Dig','Pf4A134Dig','Pf7A134Dig','Sm17A4A134D','Sm17C5A134D','Sm17CAA134D','Sm17CBA134D',
             'Sm17ECA134D','SoyoA134Dig','TFV30A134Dg','TFV3RA134Dg','Tf7A134Dig','Tid3A134Dig','Tid4A134Dig',
             'X99E3A134Dg','X9Ud4A134Dig','Xd4A134Dig','XisA134Dig','XmdA134Dig','Yf3A134Dig','Yj3mA134Dig',
-            'Zd15A134Dig','Zxd3A134Dig','SmX10A134Dig','Qd3A134Dig','V9sMvA134Dig','D4m411A134D','PasnI9tA134Dig','I9tA134Dig','SnowA134Dig'
+            'Zd15A134Dig','Zxd3A134Dig','SmX10A134Dig','Qd3A134Dig','V9sMvA134Dig','D4m411A134D','PasnI9tA134Dig','I9tA134Dig','SnowA134Dig',
+            'D3m121A134Dg','Du99A134Dig','E097A134Dig','G581A134Dig','Gm8d3A134Dg','Kl114A134Dg','Mg3v2A134Dig','Mgd304A134D','P316A134Dig','P390A134Dig','Qd32A134Dig','Tb131A134Dg','X94MFA134Dg'
         )
         $foundA134 = $false
         foreach ($vn in $a134Names) {

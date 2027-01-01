@@ -525,16 +525,89 @@ static void ApplySvidConfig(const u8 *s, u32 *diag)
 /* --------------------------------------------------------------- turbo ---- */
 static sm_perf_t gPerf;
 
-/* SmPwrSnap v1，全部字段按自然对齐。0 未请求，1 已锁，2 已写，
- * 3 写后不符，4 请求但接口不可用。csrValid=0 表示没有 CSR 样本。 */
+/* SmPwrSnap v2，全部字段按自然对齐，前 88 字节兼容 v1。
+ * pp0/csr: 0 未请求，1 已锁，2 写入字段已匹配，3 写后不符，4 请求但接口不可用。
+ * csrValid: 0 无 DXE CSR 样本，1 有 DXE 写前/写后 CSR 样本。 */
 enum { PWR_NONE, PWR_LOCK, PWR_WRITTEN, PWR_DIFF, PWR_UNAVAILABLE };
+enum {
+    PWR_STAGE_END_SEEN     = 0x0001U,
+    PWR_STAGE_END_CSR      = 0x0002U,
+    PWR_STAGE_READY_CSR    = 0x0004U,
+    PWR_STAGE_END_REG_FAIL = 0x0008U
+};
+enum {
+    PWR_MIS_AFTER_E8        = 0x0001U,
+    PWR_MIS_AFTER_EC_LO     = 0x0002U,
+    PWR_MIS_AFTER_EC_HI     = 0x0004U, /* EC[30:16] vs 610[62:48] (PL2 Clamp/Tau) */
+    PWR_MIS_AFTER_LOCK      = 0x0008U,
+    PWR_MIS_END_610_DRIFT   = 0x0010U,
+    PWR_MIS_END_CSR_DRIFT   = 0x0020U,
+    PWR_MIS_END_CSR_MSR     = 0x0040U,
+    PWR_MIS_READY_610_DRIFT = 0x0080U,
+    PWR_MIS_READY_CSR_DRIFT = 0x0100U,
+    PWR_MIS_READY_CSR_MSR   = 0x0200U
+};
 typedef struct {
     u32 magic, version, stage, pp0, csr, requested;
     u64 before601, after601, ready601, units606, info614;
     u32 beforeE8, beforeEc, afterE8, afterEc, csrValid, reserved;
+    /* v2 extension (offset 88..167) */
+    u32 endE8, endEc;
+    u32 readyE8, readyEc;
+    u64 end601;
+    u64 before610, after610, end610, ready610;
+    u64 platformInfoCE;
+    u32 csrStageValid;
+    u32 powerMismatch;
+    u32 requestedTauRaw;
+    u32 skuMaxTauRaw;
 } sm_power_t;
-typedef char sm_power_size[sizeof(sm_power_t)==88 ? 1 : -1];
+typedef char sm_power_size[sizeof(sm_power_t)==168 ? 1 : -1];
 static sm_power_t gPower;
+
+static int ReadCsrRapl(boot_services_t *bs, u32 *e8Out, u32 *ecOut)
+{
+    EFI_CPU_CSR_ACCESS_PROTOCOL *csr = 0;
+    if (!bs || !bs->LocateProtocol) return 0;
+    if (bs->LocateProtocol(gGuidTable[2], 0, (void **)&csr) != EFI_SUCCESS ||
+        !csr || !csr->ReadCpuCsr) return 0;
+    *ecOut = csr->ReadCpuCsr(0U, 0U, 0x0A0040ECU);
+    *e8Out = csr->ReadCpuCsr(0U, 0U, 0x0A0040E8U);
+    return 1;
+}
+
+static void UpdatePowerMismatch(void)
+{
+    u32 m = 0U;
+    if (gPower.csrValid) {
+        u32 lo = (u32)gPower.after610;
+        u32 hi = (u32)(gPower.after610 >> 32);
+        u32 ecXor = gPower.afterEc ^ hi;
+        if (gPower.afterE8 != lo) m |= PWR_MIS_AFTER_E8;
+        if (ecXor & 0xFFFFU) m |= PWR_MIS_AFTER_EC_LO;
+        if (ecXor & 0x7FFF0000U) m |= PWR_MIS_AFTER_EC_HI;
+        if (ecXor & 0x80000000U) m |= PWR_MIS_AFTER_LOCK;
+    }
+    if (gPower.csrStageValid & PWR_STAGE_END_SEEN) {
+        if (gPower.end610 != gPower.after610) m |= PWR_MIS_END_610_DRIFT;
+        if (gPower.csrStageValid & PWR_STAGE_END_CSR) {
+            if (gPower.csrValid && (gPower.endE8 != gPower.afterE8 || gPower.endEc != gPower.afterEc))
+                m |= PWR_MIS_END_CSR_DRIFT;
+            if (gPower.endE8 != (u32)gPower.end610 || gPower.endEc != (u32)(gPower.end610 >> 32))
+                m |= PWR_MIS_END_CSR_MSR;
+        }
+    }
+    if (gPerf.stage == 2U) {
+        if (gPower.ready610 != gPower.after610) m |= PWR_MIS_READY_610_DRIFT;
+        if (gPower.csrStageValid & PWR_STAGE_READY_CSR) {
+            if (gPower.csrValid && (gPower.readyE8 != gPower.afterE8 || gPower.readyEc != gPower.afterEc))
+                m |= PWR_MIS_READY_CSR_DRIFT;
+            if (gPower.readyE8 != (u32)gPower.ready610 || gPower.readyEc != (u32)(gPower.ready610 >> 32))
+                m |= PWR_MIS_READY_CSR_MSR;
+        }
+    }
+    gPower.powerMismatch = m;
+}
 
 static void PublishPower(runtime_services_t *rt)
 {
@@ -586,28 +659,44 @@ static const efi_guid_t gEndDxeGuid =
 
 static void EFIAPI OnPerfEndDxe(void *event, void *context)
 {
-    u64 af;
-    (void)event; (void)context;
-    if (gPerf.stage != 1U || (gPerf.flags & 0x800U)) return;
-    af = __readmsr(0x1AFUL);
-    gPerf.flags |= 0x800U;
-    if (af >> 63) gPerf.flags |= 0x1000U;
-    if (__readmsr(0x1ADUL) != gPerf.target.ad ||
-        __readmsr(0x1AEUL) != gPerf.target.ae ||
-        ((af ^ gPerf.target.af) & SM_AF_RATIOS)) gPerf.flags |= 0x2000U;
+    system_table_t *st = (system_table_t *)context;
+    (void)event;
+    if (gPerf.stage != 1U || (gPower.csrStageValid & PWR_STAGE_END_SEEN)) return;
+    gPower.csrStageValid |= PWR_STAGE_END_SEEN;
+    gPower.end601 = __readmsr(0x601UL);
+    gPower.end610 = __readmsr(0x610UL);
+    if (st && ReadCsrRapl(st->BootServices, &gPower.endE8, &gPower.endEc))
+        gPower.csrStageValid |= PWR_STAGE_END_CSR;
+    UpdatePowerMismatch();
+    if ((gPerf.flags & 0x200U) && !(gPerf.flags & 0x800U)) {
+        u64 af = __readmsr(0x1AFUL);
+        gPerf.flags |= 0x800U;
+        if (af >> 63) gPerf.flags |= 0x1000U;
+        if (__readmsr(0x1ADUL) != gPerf.target.ad ||
+            __readmsr(0x1AEUL) != gPerf.target.ae ||
+            ((af ^ gPerf.target.af) & SM_AF_RATIOS)) gPerf.flags |= 0x2000U;
+    }
+    if (st && st->RuntimeServices) PublishPower(st->RuntimeServices);
 }
 
 static void EFIAPI OnPerfReady(void *event, void *context)
 {
+    system_table_t *st = (system_table_t *)context;
     (void)event;
     Capture(&gPerf.ready);
     gPower.ready601 = __readmsr(0x601UL);
+    gPower.ready610 = gPerf.ready.power;
+    if (st && ReadCsrRapl(st->BootServices, &gPower.readyE8, &gPower.readyEc))
+        gPower.csrStageValid |= PWR_STAGE_READY_CSR;
+    else
+        gPower.csrStageValid &= ~PWR_STAGE_READY_CSR;
     /* 保留原有快照的条件字段。 */
     if (gPerf.flags & 256U)
         gPerf.target.lock = (u32)gPerf.target.lock | ((u64)(u32)gPower.ready601 << 32);
     gPerf.stage = 2U;
     gPerf.flags = (gPerf.flags & ~(0x30U | ((SM_AF_CHANGED | SM_AF_RESERVED) << 2))) | (Mismatch(&gPerf.ready) << 2);
-    PublishPerf((runtime_services_t *)context);
+    UpdatePowerMismatch();
+    if (st && st->RuntimeServices) PublishPerf(st->RuntimeServices);
 }
 
 static void FinishPerf(system_table_t *st, u32 diag)
@@ -617,12 +706,15 @@ static void FinishPerf(system_table_t *st, u32 diag)
     gPerf.stage = 1U;
     gPerf.diag = diag;
     if (!bs || bs->Hdr.HeaderSize < sizeof(*bs) || !bs->CreateEventEx ||
-        bs->CreateEventEx(0x200U,8U,OnPerfReady,st->RuntimeServices,&gReadyGuid,&event) != EFI_SUCCESS)
+        bs->CreateEventEx(0x200U,8U,OnPerfReady,st,&gReadyGuid,&event) != EFI_SUCCESS)
         gPerf.flags |= 64U;
-    else if ((gPerf.flags & 1U) && (gPerf.target.af >> 63)) {
-        gPerf.flags |= 0x200U;
-        if (bs->CreateEventEx(0x200U,8U,OnPerfEndDxe,st->RuntimeServices,&gEndDxeGuid,&event) != EFI_SUCCESS)
-            gPerf.flags |= 0x400U;
+    else {
+        int wantAfEnd = ((gPerf.flags & 1U) && (gPerf.target.af >> 63)) ? 1 : 0;
+        if (wantAfEnd) gPerf.flags |= 0x200U;
+        if (bs->CreateEventEx(0x200U,8U,OnPerfEndDxe,st,&gEndDxeGuid,&event) != EFI_SUCCESS) {
+            gPower.csrStageValid |= PWR_STAGE_END_REG_FAIL;
+            if (wantAfEnd) gPerf.flags |= 0x400U;
+        }
     }
     PublishPerf(st->RuntimeServices);
 }
@@ -766,6 +858,7 @@ static void ApplyPowerLimit(const u8 *s, u32 *diag, u32 *pl1Raw, u32 *pl2Raw, u3
     u32 unit, timeUnit, tdpRaw, pl1, pl2, v1, v2, tau;
     u16 raw1 = Rd16(s + OFF_PL1_VAL);
     u16 raw2 = Rd16(s + OFF_PL2_VAL);
+    u16 tauSec = SafeU16(s, INTEL_SETUP_SIZE, OFF_PL1_TIME_WIN);
 
     *pl1Raw = 0U;
     *pl2Raw = 0U;
@@ -806,13 +899,14 @@ static void ApplyPowerLimit(const u8 *s, u32 *diag, u32 *pl1Raw, u32 *pl2Raw, u3
         return;
     }
 
-    tau = (s[OFF_PL1_EN] == 1U && s[OFF_PL1_TIME_WIN] > 0U)
-              ? EncodeTau7((u32)s[OFF_PL1_TIME_WIN], timeUnit)
+    tau = (s[OFF_PL1_EN] == 1U && tauSec > 0U)
+              ? EncodeTau7((u32)tauSec, timeUnit)
               : 0U;
 
     *pl1Raw = v1;
     *pl2Raw = v2;
     *tauRaw = tau;
+    if (gPower.magic) gPower.requestedTauRaw = tau;
 
     if ((msr610 & (1ULL << 63)) != 0ULL) {
         *diag |= DIAG_PL_LOCKED;
@@ -847,6 +941,14 @@ static int ApplyCsrRapl(boot_services_t *bs, u32 pl1Raw, u32 pl2Raw, u32 tauRaw,
     if (!request && !gPerf.magic) return 0;
     gPower.csrValid = 0;
     gPower.csr = request ? PWR_UNAVAILABLE : PWR_NONE;
+    if (!request) {
+        if (ReadCsrRapl(bs, &e8, &ec)) {
+            gPower.csrValid = 1;
+            gPower.beforeE8 = gPower.afterE8 = e8;
+            gPower.beforeEc = gPower.afterEc = ec;
+        }
+        return 0;
+    }
     if (!bs || !bs->LocateProtocol) return 0;
     status = bs->LocateProtocol(gGuidTable[2], 0, (void **)&csr);
     if (status != EFI_SUCCESS || !csr || !csr->ReadCpuCsr) return 0;
@@ -855,7 +957,6 @@ static int ApplyCsrRapl(boot_services_t *bs, u32 pl1Raw, u32 pl2Raw, u32 tauRaw,
     gPower.csrValid = 1;
     gPower.beforeE8 = gPower.afterE8 = e8;
     gPower.beforeEc = gPower.afterEc = ec;
-    if (!request) return 0;
     if (ec & 0x80000000U) {
         gPower.csr = PWR_LOCK;
         *diag |= DIAG_CSR0_LOCK;
@@ -911,7 +1012,7 @@ efi_status_t EFIAPI EfiDriverEntry(void *ImageHandle, system_table_t *SystemTabl
         OFF_SA_VOLT_MV + 2U > size || OFF_SA_VOLT_NEG >= size ||
         OFF_CLR_MIN_RATIO >= size || OFF_PL1_EN >= size || OFF_PL2_EN >= size ||
         OFF_PL1_VAL + 2U > size || OFF_PL2_VAL + 2U > size ||
-        OFF_PL1_TIME_WIN >= size || size == 0U || size > sizeof(gSetup)) {
+        OFF_PL1_TIME_WIN + 2U > size || size == 0U || size > sizeof(gSetup)) {
         gDiag = 0x80000000U;
         SetDiag(rt, gDiag);
         return EFI_SUCCESS;
@@ -945,13 +1046,20 @@ efi_status_t EFIAPI EfiDriverEntry(void *ImageHandle, system_table_t *SystemTabl
         gPerf.cpu = cpuidEax;
         gPerf.ucode = ucodeEdx;
         Capture(&gPerf.before);
+        {
+            uptr k;
+            volatile u8 *pmem = (volatile u8 *)&gPower;
+            for (k = 0; k < sizeof(gPower); k++) pmem[k] = 0;
+        }
         gPower.magic = 0x31575053U;
-        gPower.version = 1;
+        gPower.version = 2U;
         gPower.pp0 = gPower.csr = PWR_NONE;
-        gPower.csrValid = gPower.requested = 0;
         gPower.before601 = __readmsr(0x601UL);
+        gPower.before610 = gPerf.before.power;
         gPower.units606 = __readmsr(0x606UL);
         gPower.info614 = __readmsr(0x614UL);
+        gPower.platformInfoCE = __readmsr(0xCEUL);
+        gPower.skuMaxTauRaw = (u32)((gPower.info614 >> 48) & 0x7FULL);
     }
     if (OFF_OC_FEATURE >= size || gSetup[OFF_OC_FEATURE] != 1U) {
         diag = DIAG_OC_OFF;
@@ -1053,10 +1161,17 @@ efi_status_t EFIAPI EfiDriverEntry(void *ImageHandle, system_table_t *SystemTabl
 
 done:
     if (gPerf.magic) {
-        if (!gPower.csrValid && gPower.csr == PWR_NONE)
-            ApplyCsrRapl(SystemTable->BootServices,0,0,0,&diag);
+        if (!gPower.csrValid && gPower.csr == PWR_NONE) {
+            if (ReadCsrRapl(SystemTable->BootServices, &gPower.beforeE8, &gPower.beforeEc)) {
+                gPower.afterE8 = gPower.beforeE8;
+                gPower.afterEc = gPower.beforeEc;
+                gPower.csrValid = 1U;
+            }
+        }
         Capture(&gPerf.after);
         gPower.after601 = __readmsr(0x601UL);
+        gPower.after610 = gPerf.after.power;
+        UpdatePowerMismatch();
         gPerf.flags |= Mismatch(&gPerf.after);
         if (gPerf.flags & 4U) diag &= ~DIAG_TURBO;
         if (gPerf.flags & 12U) diag |= DIAG_VERIFY_FAIL;

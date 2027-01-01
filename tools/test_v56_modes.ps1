@@ -17,6 +17,13 @@ foreach ($scriptText in $oc,$diag) {
         if (!$scriptText.Contains("'$tag'")) {throw "missing tag $tag"}
     }
 }
+$matrixText = Get-Content (Join-Path $PSScriptRoot '..\docs\CONVERGENCE_MATRIX.md') -Encoding UTF8 -Raw
+$matrixTags = [regex]::Matches($matrixText, '\b[A-Za-z0-9_]+(?:A134Dig|A134Dg|A134D)\b') | ForEach-Object { $_.Value } | Sort-Object -Unique
+foreach ($scriptText in $oc,$diag) {
+    foreach ($tag in $matrixTags) {
+        if (!$scriptText.Contains("'$tag'")) {throw "missing matrix tag $tag"}
+    }
+}
 $decoder=Get-Decoder $oc
 if (!$decoder -or $decoder -cne (Get-Decoder $diag)) {throw 'decoder drift'}
 . ([scriptblock]::Create($decoder))
@@ -102,6 +109,36 @@ Show-PowerSnap $pwr
 if (!($reportLines -match 'PU=3 TU=10.*1160') -or !($reportLines -match 'ReadyToBoot 601=.*Lock=1') -or
     !($reportLines -match 'PP0 601 未请求') -or !($reportLines -match 'CSR 已写但读回不符') -or
     !($reportLines -match 'EC=80000000 Lock=1')) {throw 'power snapshot'}
+$reportLines.Clear()
+$pwr2=New-Object byte[] 168
+[BitConverter]::GetBytes(0x31575053).CopyTo($pwr2,0)
+[BitConverter]::GetBytes(2).CopyTo($pwr2,4)
+[BitConverter]::GetBytes(2).CopyTo($pwr2,8)
+[BitConverter]::GetBytes(0).CopyTo($pwr2,12)
+[BitConverter]::GetBytes(2).CopyTo($pwr2,16)
+[BitConverter]::GetBytes([uint64]0x00000000000A0E03).CopyTo($pwr2,48)
+[BitConverter]::GetBytes([uint64]0x002F091002280488).CopyTo($pwr2,56)
+[BitConverter]::GetBytes([uint32]0x00DE8730).CopyTo($pwr2,72)
+[BitConverter]::GetBytes([uint32]0x000087D0).CopyTo($pwr2,76)
+[BitConverter]::GetBytes(1).CopyTo($pwr2,80)
+[BitConverter]::GetBytes([uint32]0x00DE8730).CopyTo($pwr2,88)
+[BitConverter]::GetBytes([uint32]0x000087D0).CopyTo($pwr2,92)
+[BitConverter]::GetBytes([uint32]0x00148488).CopyTo($pwr2,96)
+[BitConverter]::GetBytes([uint32]0x000087D0).CopyTo($pwr2,100)
+[BitConverter]::GetBytes([uint64]0x004385AA00148488).CopyTo($pwr2,112)
+[BitConverter]::GetBytes([uint64]0x004387D000DE8730).CopyTo($pwr2,120)
+[BitConverter]::GetBytes([uint64]0x004387D000DE8730).CopyTo($pwr2,128)
+[BitConverter]::GetBytes([uint64]0x004385AA00148488).CopyTo($pwr2,136)
+[BitConverter]::GetBytes([uint64]0x20000000).CopyTo($pwr2,144)
+[BitConverter]::GetBytes([uint32]7).CopyTo($pwr2,152)
+[BitConverter]::GetBytes([uint32]0x0384).CopyTo($pwr2,156)
+[BitConverter]::GetBytes([uint32]0x6F).CopyTo($pwr2,160)
+[BitConverter]::GetBytes([uint32]0x2F).CopyTo($pwr2,164)
+Show-PowerSnap $pwr2
+if (!($reportLines -match '写入字段已回读匹配') -or !($reportLines -match '00430000') -or
+    !($reportLines -match 'EndOfDxe E8=00DE8730') -or !($reportLines -match 'ReadyToBoot E8=00148488') -or
+    !($reportLines -match '高于 SKU 最大时间窗') -or !($reportLines -match '漂移告警: ReadyToBoot MSR 0x610') -or
+    !($reportLines -match '漂移告警: ReadyToBoot PCU CSR')) {throw 'power snapshot v2'}
 $mp=New-Object byte[] 56
 [BitConverter]::GetBytes(0x31504D53).CopyTo($mp,0)
 $mp[4]=1; $mp[8]=6; $mp[16]=3; $mp[20]=1; $mp[55]=128
