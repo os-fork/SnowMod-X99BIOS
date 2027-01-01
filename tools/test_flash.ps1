@@ -119,6 +119,15 @@ function Read-Input($Prompt) {
             Assert-Result ($output.Contains('未开始刷写，主板 BIOS 没有任何改动')) 'Error 284 pre-write hint'
         }
     }
+    # 验证 Invoke-FlashTool 在 err: 31 输出下会把错误码和反作弊驱动检测结果传给 Show-Error284Hint。
+    & {
+        $Exe = { "PMXUtil: Failed to start loaded service err: 31`nError 284: Fail to load driver (PCI access for Windows)." }
+        function Get-RunningKernelBlockers { @('ACE-BOOT (开机常驻反作弊)') }
+        $messages = New-Object 'System.Collections.Generic.List[string]'
+        try { $null = Invoke-FlashTool @('-i') } catch {}
+        $outTxt = $messages -join "`n"
+        Assert-Result ($outTxt.Contains('err 31') -and $outTxt.Contains('ACE-BOOT (开机常驻反作弊)') -and $outTxt.Contains('sc.exe config ACE-BOOT start= disabled')) 'Invoke-FlashTool err 31 + blocker hint'
+    }
 }
 function Invoke-FlashTool([string[]]$Options,[switch]$Allow26,[switch]$PostWrite) {
     $readback = $Options[0] -eq '-d' -and $Options[1] -like '日志*'
@@ -321,9 +330,25 @@ try {
     Assert-Result ($hOn.Contains('已开启 [需进 BIOS 关闭]') -and $hOn.Contains('已开启 [需关闭并重启]') -and $hOn.Contains('VulnerableDriverBlocklistEnable') -and $hOn.Contains('AFUWINx64')) 'Error284 hint all on'
     $hOffLines = @(Format-Error284Hint $false 0 $false)
     $hOffStatus = ($hOffLines[0..2]) -join "`n"
-    Assert-Result ($hOffStatus.Contains('已关闭') -and -not $hOffStatus.Contains('已开启')) 'Error284 hint all off'
+    Assert-Result ($hOffStatus.Contains('已关闭') -and -not $hOffStatus.Contains('已开启') -and ($hOffLines -join "`n").Contains('未检测到常见反作弊或冲突驱动')) 'Error284 hint all off'
+    $hDrv = (Format-Error284Hint $false 0 $false @('ACE-BOOT (开机常驻反作弊)', 'PawnIO (底层内核驱动)') 31) -join "`n"
+    Assert-Result ($hDrv.Contains('检测到运行中 -> ACE-BOOT (开机常驻反作弊), PawnIO (底层内核驱动)') -and $hDrv.Contains('err 31') -and $hDrv.Contains('sc.exe config ACE-BOOT start= disabled')) 'Error284 hint active anti-cheat + err 31'
     $hNull = (Format-Error284Hint $null $null $null) -join "`n"
     Assert-Result ($hNull.Contains('未配置')) 'Error284 hint nulls'
+    # 验证 Get-RunningKernelBlockers 识别规则（模拟 Win32_SystemDriver）。
+    & {
+        function Get-CimInstance {
+            @(
+                [pscustomobject]@{ Name='ACE-BOOT' },
+                [pscustomobject]@{ Name='vgk' },
+                [pscustomobject]@{ Name='HAWK' },
+                [pscustomobject]@{ Name='PawnIO' },
+                [pscustomobject]@{ Name='ntfs' }
+            )
+        }
+        $found = @(Get-RunningKernelBlockers)
+        Assert-Result ($found.Count -eq 4 -and $found.Contains('ACE-BOOT (开机常驻反作弊)') -and $found.Contains('vgk (反作弊)') -and $found.Contains('HAWK (底层内核驱动)') -and $found.Contains('PawnIO (底层内核驱动)')) 'Get-RunningKernelBlockers match'
+    }
     'PASS flash simulation'
 } finally {
     Pop-Location

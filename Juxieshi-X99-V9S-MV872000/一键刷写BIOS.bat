@@ -142,31 +142,66 @@ function Format-FptDumpLine($Line, [string]$DumpPath) {
     return $Line
 }
 
-function Format-Error284Hint($SecureBoot, $Blocklist, $MemoryIntegrity) {
+function Get-RunningKernelBlockers {
+    try {
+        $drivers = @(Get-CimInstance -ClassName Win32_SystemDriver -Filter "State='Running'" -ErrorAction Stop)
+    } catch {
+        return @()
+    }
+    $found = New-Object 'System.Collections.Generic.List[string]'
+    foreach ($d in $drivers) {
+        $name = [string]$d.Name
+        if ($name -match '^(?i)(ACE-(?:BOOT|BASE|CORE|SSC|GAME|ADVT)|vgk|vgc|BEDaisy|BEService|EasyAntiCheat|EAC|xhunter1|navagio|Randgrid|npggNT|SGuard)$') {
+            $tag = if ($name -match '^(?i)ACE-BOOT$') { "$name (开机常驻反作弊)" } else { "$name (反作弊)" }
+            if (-not $found.Contains($tag)) { $found.Add($tag) }
+        } elseif ($name -match '^(?i)(HAWK|PawnIO|RwDrv)$') {
+            $tag = "$name (底层内核驱动)"
+            if (-not $found.Contains($tag)) { $found.Add($tag) }
+        }
+    }
+    return @($found)
+}
+
+function Format-Error284Hint($SecureBoot, $Blocklist, $MemoryIntegrity, $ActiveDrivers = @(), $ServiceErr = $null) {
     $sbText = if ($SecureBoot -eq $true) { '已开启 [需进 BIOS 关闭]' } elseif ($SecureBoot -eq $false) { '已关闭' } else { '未知 (非 UEFI 或不可读)' }
     $blText = if ($null -eq $Blocklist) { '未配置 (Win10/11 默认可能启用)' } elseif ([int]$Blocklist -eq 1) { '已开启 [需关闭并重启]' } elseif ([int]$Blocklist -eq 0) { '已关闭' } else { "未知 ($Blocklist)" }
     $hvciText = if ($MemoryIntegrity -eq $true -or ($null -ne $MemoryIntegrity -and "$MemoryIntegrity" -eq '1')) { '已开启 [需关闭并重启]' } elseif ($MemoryIntegrity -eq $false -or ($null -ne $MemoryIntegrity -and "$MemoryIntegrity" -eq '0')) { '已关闭' } else { '未知' }
-    return @(
+    $drvList = @($ActiveDrivers | Where-Object { -not [string]::IsNullOrWhiteSpace([string]$_) })
+    $drvText = if ($drvList.Count -gt 0) { "检测到运行中 -> $($drvList -join ', ')" } else { '未检测到常见反作弊或冲突驱动' }
+    $lines = @(
         "    - Secure Boot (安全启动) : $sbText",
         "    - 易受攻击驱动阻止列表   : $blText",
         "    - 内核隔离 (内存完整性)  : $hvciText",
+        "    - 冲突/反作弊驱动        : $drvText"
+    )
+    if ($null -ne $ServiceErr -and "$ServiceErr" -match '^\d+$') {
+        $errNote = if ([int]$ServiceErr -eq 31) { 'ERROR_GEN_FAILURE，常见于反作弊/第三方内核驱动拦截或服务残留' } else { '驱动服务启动返回错误' }
+        $lines += "    - 驱动服务错误码         : err $ServiceErr ($errNote)"
+    }
+    $lines += @(
         '  排查步骤:',
         '    1. 若安全启动已开启：进 BIOS 暂时关闭 Secure Boot；',
         '    2. 若驱动阻止列表已开启/未配置，或精简系统「安全中心」空白：',
         '       以管理员 PowerShell 执行: reg add "HKLM\SYSTEM\CurrentControlSet\Control\CI\Config" /v VulnerableDriverBlocklistEnable /t REG_DWORD /d 0 /f',
         '       执行后重启电脑再运行本脚本（刷完可改回 1）；',
-        '    3. 临时退出 360 / 火绒 / Defender / 游戏反作弊（Vanguard、ACE 等），右键以管理员身份运行；',
-        '    4. 备用方案：使用套件内 FreeDOS 脚本（X_DOS*.bat，免 Windows 驱动），或手动用 Aptio V 版 AFUWINx64（v5.x）刷写 *_8M.bin（刷后断电清 CMOS）。'
+        '    3. 临时退出 360 / 火绒 / Defender / FanControl / 游戏反作弊（Vanguard、ACE 等），右键以管理员身份运行；'
     )
+    if ($drvList -match 'ACE-BOOT') {
+        $lines += '       检测到 ACE-BOOT 开机常驻，仅退游戏无效；可暂时禁用并重启（刷完改回 start= system）:'
+        $lines += '       sc.exe config ACE-BOOT start= disabled'
+    }
+    $lines += '    4. 备用方案：使用套件内 FreeDOS 脚本（X_DOS*.bat，免 Windows 驱动），或手动用 Aptio V 版 AFUWINx64（v5.x）刷写 *_8M.bin（刷后断电清 CMOS）。'
+    return $lines
 }
 
-function Show-Error284Hint {
+function Show-Error284Hint([Nullable[int]]$ServiceErr = $null) {
     $sb = try { Confirm-SecureBootUEFI } catch { $null }
     $bl = try { (Get-ItemProperty -Path 'HKLM:\SYSTEM\CurrentControlSet\Control\CI\Config' -Name 'VulnerableDriverBlocklistEnable' -ErrorAction Stop).VulnerableDriverBlocklistEnable } catch { $null }
     $hvci = try { if (Get-Command Get-CompatIntegrity -ErrorAction SilentlyContinue) { Get-CompatIntegrity } else { $null } } catch { $null }
+    $drivers = try { Get-RunningKernelBlockers } catch { @() }
     Write-Host '  [Error 284 诊断] 未开始刷写，主板 BIOS 没有任何改动（FPT 底层 PCI 驱动 pmxdrv.sys 加载被拦截）：' -ForegroundColor Yellow
-    foreach ($line in (Format-Error284Hint $sb $bl $hvci)) {
-        $color = if ($line -like '*reg add*') { 'Cyan' } else { 'Yellow' }
+    foreach ($line in (Format-Error284Hint $sb $bl $hvci $drivers $ServiceErr)) {
+        $color = if ($line -like '*reg add*' -or $line -like '*sc.exe config*') { 'Cyan' } elseif ($line -like '*检测到运行中*') { 'Red' } else { 'Yellow' }
         Write-Host $line -ForegroundColor $color
     }
 }
@@ -209,7 +244,8 @@ function Invoke-FlashTool([string[]]$Options, [switch]$Allow26, [switch]$Quiet, 
             if ($PostWrite) {
                 throw 'Error 284: BIOS 已写入，但 FPT 驱动加载失败，未完成回读校验。切勿重启或断电！请保留备份和日志，重新回读并与目标镜像核对 SHA256。无法确认时，请联系维修人员用 SPI 编程器恢复原机整片备份。'
             }
-            Show-Error284Hint
+            $svcErr = if ($text -match '(?i)Failed to start loaded service err:\s*(\d+)') { [int]$Matches[1] } else { $null }
+            Show-Error284Hint $svcErr
             throw 'Error 284: FPT 驱动加载失败 (PCI access for Windows)，未开始刷写。'
         }
         default { throw "FPT 返回错误码 $code (exit $rc)" }
