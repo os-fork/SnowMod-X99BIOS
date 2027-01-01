@@ -8,6 +8,11 @@ import shutil
 import sys
 from datetime import datetime, timezone
 
+if __package__:
+    from .hardware import load_catalog
+else:
+    from hardware import load_catalog
+
 if hasattr(sys.stdout, "reconfigure"):
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 if hasattr(sys.stderr, "reconfigure"):
@@ -53,8 +58,10 @@ def bios_region(data, allow_zero_start=False):
     return start, end
 
 
-def config(entry, tag, *, image_root=None):
+def config(entry, tag, *, image_root=None, hardware_by_id=None):
     board = entry["board"]
+    if hardware_by_id is None:
+        hardware_by_id = load_catalog(COMMON, json.loads((COMMON/"boards.json").read_bytes())["boards"])
     folder = (image_root or ROOT) / board
     images = entry["images"]
     pc = entry["flash_precheck"]
@@ -122,6 +129,9 @@ def config(entry, tag, *, image_root=None):
                     raise ValueError("Tool set mismatch")
             profiles.append(dict(folder=sub, pch=tool["pch"], hashes=hashes))
         result["tools"] = profiles
+    # 只附加选板资料，绝不覆盖刷写策略、镜像、工具或身份字段。
+    if board in hardware_by_id:
+        result["hardware"] = hardware_by_id[board]
     return result
 
 
@@ -161,6 +171,7 @@ def windows_template():
 
 def build(board=None, check=False, output=None, dry=False, rom_only=False):
     entries = json.loads((COMMON/"boards.json").read_bytes())["boards"]
+    hardware_by_id = load_catalog(COMMON, entries)
     workflow = (ROOT/".github/workflows/build-flash-kits.yml").read_text(encoding="utf8")
     tags = {b:t for t,b in re.findall(r'package_and_upload "([^"]+)" "([^"]+)"', workflow)}
     if len(tags) != len(set(tags.values())) or len(tags) != len(entries) or set(tags) != {e["board"] for e in entries}:
@@ -190,7 +201,7 @@ def build(board=None, check=False, output=None, dry=False, rom_only=False):
         key = e["board"]
         if board and key != board:
             continue
-        cfg = config(e, tags[key])
+        cfg = config(e, tags[key], hardware_by_id=hardware_by_id)
         folder = ROOT/key
         sync(folder/"board.json", encode(cfg))
         if cfg["flash"]["biosOnly"]:

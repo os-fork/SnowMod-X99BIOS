@@ -19,6 +19,7 @@ def verify():
         (root/"tools").mkdir()
         tool = root/"tools/flash_kit.py"
         shutil.copyfile(ROOT/"tools/flash_kit.py", tool)
+        shutil.copyfile(ROOT/"tools/hardware.py", tool.with_name("hardware.py"))
         data = json.loads((COMMON/"boards.json").read_bytes())
         board = next(b for b in data["boards"] if b["board"] == "Aigo-X99-D3MAX")
         board["board"] = "Demo-X99"

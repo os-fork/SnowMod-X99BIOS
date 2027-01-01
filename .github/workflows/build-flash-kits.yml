@@ -38,6 +38,9 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
+      - name: Install hardware schema validator
+        run: python3 -m pip install -r tools/requirements-hardware.txt
+
       - name: Package and upload complete flash kits
         env:
           GH_TOKEN: ${{ github.token }}
