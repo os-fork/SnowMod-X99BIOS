@@ -72,6 +72,8 @@ OUTDATED_RE = re.compile(
     r"A134C001 仅读取电压偏移与偏移符号，不消费此项设置|"
     r"A134C001 仅消费电压偏移与偏移符号，此项不生效|"
     r"A134C001 不消费固定电压|A134C001 不读取固定电压|"
+    r"0 = 自动（通常为 12x 动态节能）|0x0C 为 Auto 默认值|"
+    r"向操作系统报告 CPU C3 \(ACPI C2\) 状态。建议保持禁用|"
     r"Pkg C0/C1 \| PL1 Auto 1\.2x/1\.4x TDP \| Tau 56s|"
     r"Core -30mV / CLR -20mV / SA 0mV"
 )
@@ -97,8 +99,145 @@ UPSTREAM_SKIP_HEADERS = {
 
 UPSTREAM_EXACT_SKIP = {
     "此开关控制 CAP ERR FLOW 功能。默认禁用。",
-    "[Quiet Boot]\r\n控制开机自检时是否显示详细系统信息（安静启动）。\r\n默认开启（安静启动，不显示自检信息）。",
 }
+
+# Headers unified unconditionally across all boards (not gated by OUTDATED_RE).
+UNIFIED_HEADERS = {
+    "CLR Min Ratio",
+    "CLR Max OC Ratio",
+    "Core Max OC Ratio",
+    "CPU C3 report",
+    "CPU C3 Report",
+    "CPU C6 report",
+    "CPU C6 Report",
+    "CPU C State",
+    "CPU C states",
+    "Package C State limit",
+    "Long Dur Pwr Limit",
+    "Short Dur Pwr Limit",
+    "Power Limit 1 Value(Watt)",
+    "Power Limit 2 Value(Watt)",
+    "Long Pwr Limit Ovrd",
+    "Short Dur Pwr Limit En",
+    "Power Limit 2 Switch",
+    "Long Dur Time Window",
+    "Power Limit 1 Time(Second)",
+    "Turbo Pwr Limit Lock",
+    "OverClocking Feature",
+    "Overclocking Lock",
+    "Core Voltage Mode",
+    "CLR Voltage Mode",
+    "CPU Voltage Mode",
+    "RING Voltage Mode",
+    "Core Voltage Override",
+    "CLR Voltage Override",
+    "CPU Override Voltage Target(mV)",
+    "RING Override Voltage Target(mV)",
+    "Core Extra Turbo Voltage",
+    "CLR Extra Turbo Voltage",
+    "CPU Adaptive Voltage Target(mV)",
+    "RING Adaptive Voltage Target(mV)",
+    "Core Voltage Offset",
+    "CLR Voltage Offset",
+    "Uncore Voltage Offset",
+    "Offset Prefix",
+    "CPU Offset Voltage",
+    "CPU Voltage Offset(mV)",
+    "RING Offset Voltage",
+    "RING Voltage Offset(mV)",
+    "System Agent Voltage Offset(mV)",
+    "VSA Voltage Offset",
+    "Current Limitation",
+    "SVID Support",
+    "SVID Control Enable",
+    "SVID Voltage Override",
+    "SVID Override Voltage Target(mV)",
+    "FIVR Faults",
+    "FIVR Faults Enable",
+    "FIVR Efficiency Management",
+    "FIVR Efficiency Enable",
+    "Above 4G Decoding",
+    "Re-Size BAR Support",
+    "CSM Support",
+    "Launch CSM",
+    "ACPI Sleep State",
+    "MemTest",
+    "Command Timing",
+    "Quiet Boot",
+    "Reserved Memory",
+    "Reserved Memory Alignment",
+    "Prefetchable Memory Alignment",
+    "Change PllTrim Value",
+    "Workload Configuration",
+    "P-state coordination",
+    "Fast String",
+    "Thermal Monitor",
+}
+
+
+def detect_oc_lock_reversed(pkgs: list[tuple[int, bytes]], smap: dict[int, str]) -> dict[int, bool]:
+    """Detect reverse Overclocking Lock (Disable/Disabled/禁用 == 1, Enable/Enabled/启用 == 0) from IFR."""
+    res: dict[int, bool] = {}
+    dis_labels = {"disable", "disabled", "禁用"}
+    en_labels = {"enable", "enabled", "启用"}
+    for pt, pb in pkgs:
+        if pt != 0x02 or len(pb) <= 4:
+            continue
+        ifr = pb[4:]
+        i = 0
+        n = len(ifr)
+        cur_hid: int | None = None
+        cur_opts: dict[str, int] = {}
+        depth = 0
+        while i + 2 <= n:
+            op = ifr[i]
+            ls = ifr[i + 1]
+            length = ls & 0x7F
+            scope = bool(ls & 0x80)
+            if length < 2 or i + length > n:
+                break
+            rec = ifr[i : i + length]
+            if op == 0x05 and length >= 14:  # EFI_IFR_ONE_OF
+                pid, hid = struct.unpack_from("<HH", rec, 2)
+                p_txt = smap.get(pid, "")
+                h_txt = smap.get(hid, "")
+                if "Overclocking Lock" in h_txt or "Overclocking Lock" in p_txt or "超频锁" in p_txt:
+                    cur_hid = hid
+                    cur_opts = {}
+                    depth = 1 if scope else 0
+                else:
+                    cur_hid = None
+                    depth = 0
+            elif op == 0x09 and cur_hid is not None and length >= 7:  # EFI_IFR_ONE_OF_OPTION
+                oid = struct.unpack_from("<H", rec, 2)[0]
+                vt = rec[5]
+                if vt == 0:
+                    val = rec[6]
+                elif vt == 1 and length >= 8:
+                    val = struct.unpack_from("<H", rec, 6)[0]
+                elif vt == 2 and length >= 10:
+                    val = struct.unpack_from("<I", rec, 6)[0]
+                else:
+                    val = -1
+                lbl = smap.get(oid, "").strip().lower()
+                if lbl in dis_labels:
+                    cur_opts["dis"] = val
+                elif lbl in en_labels:
+                    cur_opts["en"] = val
+            elif op == 0x29:  # EFI_IFR_END
+                if depth > 0:
+                    depth -= 1
+                    if depth == 0 and cur_hid is not None:
+                        if cur_opts.get("dis") == 1 and cur_opts.get("en") == 0:
+                            res[cur_hid] = True
+                        elif cur_opts.get("dis") == 0 and cur_opts.get("en") == 1:
+                            res[cur_hid] = False
+                        cur_hid = None
+                        cur_opts = {}
+            elif scope and depth > 0:
+                depth += 1
+            i += length
+    return res
 
 
 def has_a134_s3(buf: bytes) -> bool:
@@ -141,7 +280,13 @@ def _clean_amitse(s: str) -> str | None:
     return " | ".join(kept)
 
 
-def rewrite_string(mod: str, s: str, s3_present: bool, is_dual_socket: bool = False) -> str | None:
+def rewrite_string(
+    mod: str,
+    s: str,
+    s3_present: bool,
+    is_dual_socket: bool = False,
+    rev_lock_override: bool | None = None,
+) -> str | None:
     """Return cleaned replacement string, or None if string should stay untouched."""
     if mod == "AMITSE":
         return _clean_amitse(s)
@@ -149,10 +294,12 @@ def rewrite_string(mod: str, s: str, s3_present: bool, is_dual_socket: bool = Fa
     if s in UPSTREAM_EXACT_SKIP:
         return None
 
-    # Non-help left-pane prompts tagged with [本固件]
+    # Non-help left-pane prompts tagged with [本固件] or known IFR alignment typos
     if not s.startswith("["):
         if "[本固件]" in s:
             return s.replace(" [本固件]", "").replace("[本固件]", "").rstrip()
+        if s in ("保留内存对齐 (0-31 位)", "可预取内存对齐 (0-31 位)"):
+            return s.replace("(0-31 位)", "(1-31 位)")
         return None
 
     m = re.match(r"^\[([^\]]+)\]", s)
@@ -163,31 +310,36 @@ def rewrite_string(mod: str, s: str, s3_present: bool, is_dual_socket: bool = Fa
     if hdr in UPSTREAM_SKIP_HEADERS:
         return None
 
-    if not OUTDATED_RE.search(s):
+    if hdr not in UNIFIED_HEADERS and not OUTDATED_RE.search(s):
         return None
 
     has_mpall = is_dual_socket and ("MpAll" in s or "两颗" in s or "Socket 0/1" in s or "双路" in s)
     bound_rebar = any(k in s for k in ("无独立", "无需独立开关", "直接绑定", "同步绑定", "同时作为", "复用此项", "复用 Above 4G", "联动开启原生 ReBAR"))
-    rev_lock = any(k in s for k in ("反向", "raw=1", "RAW=1", "raw 1"))
-    is_v55 = "v5.5" in s or "1.2x" in s or "1.4x" in s
+    if rev_lock_override is not None:
+        rev_lock = rev_lock_override
+    else:
+        rev_lock = any(k in s for k in ("反向", "raw=1", "RAW=1", "raw 1"))
     has_orig_gt_typo = "GT" in s
+
+    def _ret(out: str | None) -> str | None:
+        return None if (out is None or out == s) else out
 
     # --- Platform & Setup canonical option explanations (zero default claims) ---
     if hdr == "ACPI Sleep State":
         if s3_present:
-            return (
+            return _ret(
                 "[ACPI Sleep State]\r\n"
                 "选择系统挂起时进入的最高 ACPI 睡眠状态。\r\n"
                 "Suspend Disabled：关闭 S3 睡眠；S3 (Suspend to RAM)：挂起到内存，本板已含 A134S3Pei 唤醒恢复全核睿频、负压与功耗墙。"
             )
-        return (
+        return _ret(
             "[ACPI Sleep State]\r\n"
             "选择系统挂起时进入的最高 ACPI 睡眠状态。\r\n"
             "Suspend Disabled：关闭 S3 睡眠（负压超频更稳）；S3 (Suspend to RAM)：挂起到内存。"
         )
 
     if hdr == "ASPM Support":
-        return (
+        return _ret(
             "[ASPM Support]\r\n"
             "设置 PCIe 主动状态电源管理 (ASPM) 级别：\r\n"
             "强制 L0s：启用 L0s 节能；自动：由 BIOS 配置；禁用：关闭节能（可减少掉卡/掉盘或高延迟）。"
@@ -195,13 +347,13 @@ def rewrite_string(mod: str, s: str, s3_present: bool, is_dual_socket: bool = Fa
 
     if hdr == "Above 4G Decoding":
         if bound_rebar:
-            return (
+            return _ret(
                 "[Above 4G Decoding]\r\n"
                 "允许 64 位 PCIe 设备在 4GB 以上地址空间解码，并与原生 ReBAR 共用此开关（无独立选项）。\r\n"
                 "启用：支持大显存与 ReBAR（需 CSM 关闭）；禁用：兼容无 UEFI GOP 老显卡。\r\n"
                 "注意：开启前必须先将视频改为 UEFI 重启并禁用 CSM，否则中文界面会乱码。"
             )
-        return (
+        return _ret(
             "[Above 4G Decoding]\r\n"
             "允许 64 位 PCIe 设备在 4GB 以上地址空间解码（原生 ReBAR 前置条件）。\r\n"
             "启用：支持大显存与 ReBAR（需 CSM 关闭）；禁用：兼容无 UEFI GOP 老显卡。\r\n"
@@ -209,14 +361,14 @@ def rewrite_string(mod: str, s: str, s3_present: bool, is_dual_socket: bool = Fa
         )
 
     if hdr == "Re-Size BAR Support":
-        return (
+        return _ret(
             "[Re-Size BAR Support]\r\n"
             "控制 PCIe 原生 Resizable BAR (显存智取) 支持。\r\n"
             "启用：允许 CPU 一次访问全部显存（需同时开启 Above 4G Decoding 并关闭 CSM，免 ReBarState）；禁用：回退 256 MB 传统 BAR。"
         )
 
     if hdr in ("CSM Support", "Launch CSM"):
-        return (
+        return _ret(
             f"[{hdr}]\r\n"
             "传统 BIOS 兼容支持模块 (CSM) 开关。\r\n"
             "禁用：纯 UEFI 引导（原生 ReBAR 必需）；启用：兼容传统 MBR 引导与无 UEFI GOP 老显卡。"
@@ -224,57 +376,57 @@ def rewrite_string(mod: str, s: str, s3_present: bool, is_dual_socket: bool = Fa
 
     if hdr == "Core Max OC Ratio":
         tail = "双路同步两颗 CPU。" if has_mpall else ""
-        return (
+        return _ret(
             "[Core Max OC Ratio]\r\n"
-            "设置 CPU 核心最大倍频（OC Mailbox MSR 0x150，范围 0-80）。\r\n"
-            f"0 = 自动（E5 v3 按出厂熔丝最高全核睿频解锁）；大于 0 为手动封顶倍频。{tail}"
+            "设置 CPU 核心最大倍频（OC Mailbox MSR 0x150，选项范围 0-80）。\r\n"
+            f"0 = 自动（E5 v3 按出厂熔丝最高全核睿频解锁）；8-80 为手动封顶倍频；1-7 忽略跳过。{tail}"
         )
 
     if hdr == "CLR Max OC Ratio":
-        return (
+        return _ret(
             "[CLR Max OC Ratio]\r\n"
-            "设置环形总线/缓存 (CLR/Ring) 最大倍频（OC Mailbox MSR 0x150 或 MSR 0x620）。\r\n"
-            "0 = 自动使用硬件上限；大于 0 可手动指定上限倍频（降 1-2 档可提升缓存与内存稳定性）。"
+            "设置环形总线/缓存 (CLR/Ring) 最大倍频上限（写入 MSR 0x620，选项范围 0-80）。\r\n"
+            "0 = 自动使用硬件上限；8-80 为手动上限倍频；1-7 忽略跳过。"
         )
 
     if hdr == "CLR Min Ratio":
-        return (
+        return _ret(
             "[CLR Min Ratio]\r\n"
-            "设置环形总线/缓存 (CLR/Ring) 最小倍频下限（Pcode 信箱接口命令 0xA4）。\r\n"
-            "0 = 自动（通常为 12x 动态节能）；大于 0 可手动抬高或锁定下限倍频。"
+            "设置环形总线/缓存 (CLR/Ring) 最小倍频下限（有效范围 12-30，Pcode 信箱命令 0xA4）。\r\n"
+            "12 = 自动动态节能（出厂基准）；13-30 可手动抬高或锁定下限倍频（不高于最大倍频）。"
         )
 
-    if hdr == "Core Voltage Offset":
-        tail = "双路同步两颗 CPU。" if has_mpall else ""
-        return (
-            "[Core Voltage Offset]\r\n"
+    if hdr in ("Core Voltage Offset", "CPU Offset Voltage", "CPU Voltage Offset(mV)"):
+        tail = "双路同步两颗 CPU。" if (hdr == "Core Voltage Offset" and has_mpall) else ""
+        return _ret(
+            f"[{hdr}]\r\n"
             "设置 IA 核心域偏移电压（mV），经 OC Mailbox (MSR 0x150，命令 0x11) 下发。\r\n"
-            "0 = 不偏移；锁倍频（E5-26xx 等）：仅 [-] 负压 5-1000 mV（建议 5-110 mV 起调），[+] 跳过；\r\n"
+            "0 = 不偏移；锁倍频（E5-26xx 等）：仅 [-] 负压 5-1000 mV（1-4 mV 忽略，[+] 跳过）；\r\n"
             f"不锁倍频（XE / E5-16xx）：[-] / [+] 均生效，范围 1-1000 mV。{tail}"
         )
 
-    if hdr == "CLR Voltage Offset":
-        typo_note = "（原厂误写为 GT 域，实际作用于 CLR 域）" if has_orig_gt_typo else ""
-        tail = "双路同步两颗 CPU。" if has_mpall else ""
-        return (
-            "[CLR Voltage Offset]\r\n"
+    if hdr in ("CLR Voltage Offset", "RING Offset Voltage", "RING Voltage Offset(mV)"):
+        typo_note = "（原厂误写为 GT 域，实际作用于 CLR 域）" if (hdr == "CLR Voltage Offset" and has_orig_gt_typo) else ""
+        tail = "双路同步两颗 CPU。" if (hdr == "CLR Voltage Offset" and has_mpall) else ""
+        return _ret(
+            f"[{hdr}]\r\n"
             f"设置环形总线 (CLR/Ring) 域偏移电压（mV）{typo_note}，经 OC Mailbox (MSR 0x150) 下发。\r\n"
-            "0 = 不偏移；锁倍频（E5-26xx 等）：仅 [-] 负压 5-1000 mV（建议 5-110 mV 起调），[+] 跳过；\r\n"
+            "0 = 不偏移；锁倍频（E5-26xx 等）：仅 [-] 负压 5-1000 mV（1-4 mV 忽略，[+] 跳过）；\r\n"
             f"不锁倍频（XE / E5-16xx）：[-] / [+] 均生效，范围 1-1000 mV。{tail}"
         )
 
-    if hdr == "Uncore Voltage Offset":
-        tail = "双路同步两颗 CPU。" if has_mpall else ""
-        return (
-            "[Uncore Voltage Offset]\r\n"
+    if hdr in ("Uncore Voltage Offset", "System Agent Voltage Offset(mV)", "VSA Voltage Offset"):
+        tail = "双路同步两颗 CPU。" if (hdr == "Uncore Voltage Offset" and has_mpall) else ""
+        return _ret(
+            f"[{hdr}]\r\n"
             "设置非核心/系统代理 (Uncore/SA) 域偏移电压（mV），经 OC Mailbox (MSR 0x150) 下发。\r\n"
-            "0 = 不偏移；锁倍频仅 [-] 5-1000 mV（建议 5-110 mV 起调），不锁倍频 [-] / [+] 1-1000 mV；\r\n"
+            "0 = 不偏移；锁倍频仅 [-] 5-1000 mV（1-4 mV 忽略，[+] 跳过）；不锁倍频 [-] / [+] 1-1000 mV；\r\n"
             f"先探测 0x80000310，硬件屏蔽该域时自动跳过。{tail}"
         )
 
     if hdr == "Offset Prefix":
         tail = "双路同步两颗 CPU。" if has_mpall else ""
-        return (
+        return _ret(
             "[Offset Prefix]\r\n"
             "选择上方电压偏移的方向符号：[-] = 降压（负偏移），[+] = 加压（正偏移）。\r\n"
             "锁倍频（E5-26xx 等）：仅 [-] 负压生效，选 [+] 跳过；\r\n"
@@ -282,168 +434,165 @@ def rewrite_string(mod: str, s: str, s3_present: bool, is_dual_socket: bool = Fa
         )
 
     if hdr in ("Core Voltage Mode", "CLR Voltage Mode", "CPU Voltage Mode", "RING Voltage Mode"):
-        dom = "IA 核心" if hdr.startswith(("Core", "CPU")) else "环形总线 (CLR/Ring)"
-        return (
+        dom_mode = "IA 核心电压模式" if hdr.startswith(("Core", "CPU")) else "环形总线 (CLR/Ring) 电压模式"
+        return _ret(
             f"[{hdr}]\r\n"
-            f"{dom}电压模式（自适应 / 固定模式）。\r\n"
-            "锁倍频 CPU 不生效；不锁倍频（XE / E5-16xx）生效，按所选模式写入 MSR 0x150。"
+            f"{dom_mode}（自适应 / 固定模式）。\r\n"
+            "固定模式：全频段强制指定电压；自适应模式：睿频区间按频率动态调节电压。\r\n"
+            "锁倍频 CPU 不生效；不锁倍频（XE / E5-16xx）按所选模式写入 MSR 0x150。"
         )
 
     if hdr in ("Core Voltage Override", "CLR Voltage Override", "CPU Override Voltage Target(mV)", "RING Override Voltage Target(mV)"):
-        dom = "IA 核心" if hdr.startswith(("Core", "CPU")) else "环形总线 (CLR/Ring)"
-        return (
+        dom_spec = " IA 核心域" if hdr.startswith(("Core", "CPU")) else "环形总线 (CLR/Ring) 域"
+        return _ret(
             f"[{hdr}]\r\n"
-            f"指定 {dom} 域固定电压目标（mV，有效范围 500-2000 mV）。\r\n"
+            f"指定{dom_spec}固定电压目标（mV，有效范围 500-2000 mV，0 = 不修改）。\r\n"
             "锁倍频 CPU 不生效；不锁倍频（XE / E5-16xx）仅固定模式生效。"
         )
 
     if hdr in ("CPU Adaptive Voltage Target(mV)", "RING Adaptive Voltage Target(mV)"):
-        dom = "IA 核心" if hdr.startswith("CPU") else "环形总线 (CLR/Ring)"
-        return (
+        dom_spec = " IA 核心域" if hdr.startswith("CPU") else "环形总线 (CLR/Ring) 域"
+        return _ret(
             f"[{hdr}]\r\n"
-            f"指定 {dom} 域自适应电压目标（mV，有效范围 500-2000 mV）。\r\n"
+            f"指定{dom_spec}自适应电压目标（mV，有效范围 1-2000 mV，0 = 清除/不设置）。\r\n"
             "锁倍频 CPU 不生效；不锁倍频（XE / E5-16xx）仅自适应模式生效。"
         )
 
     if hdr in ("Core Extra Turbo Voltage", "CLR Extra Turbo Voltage"):
-        dom = "IA 核心" if hdr.startswith("Core") else "环形总线 (CLR/Ring)"
-        return (
+        dom_spec = " IA 核心域" if hdr.startswith("Core") else "环形总线 (CLR/Ring) 域"
+        return _ret(
             f"[{hdr}]\r\n"
-            f"指定 {dom} 域睿频额外电压目标（mV，有效范围 500-2000 mV）。\r\n"
+            f"指定{dom_spec}睿频额外电压目标（mV，有效范围 1-2000 mV，0 = 清除/不设置）。\r\n"
             "锁倍频 CPU 不生效；不锁倍频（XE / E5-16xx）仅自适应模式生效。"
         )
 
-    if hdr in ("CPU Offset Voltage", "CPU Voltage Offset(mV)"):
-        return (
-            f"[{hdr}]\r\n"
-            "设置 IA 核心域偏移电压（mV）。\r\n"
-            "0 = 不偏移；锁倍频（E5-26xx 等）：仅 [-] 负压 5-1000 mV（建议 5-110 mV 起调），[+] 跳过；\r\n"
-            "不锁倍频（XE / E5-16xx）：[-] / [+] 均生效，范围 1-1000 mV。"
-        )
-
-    if hdr in ("RING Offset Voltage", "RING Voltage Offset(mV)"):
-        return (
-            f"[{hdr}]\r\n"
-            "设置环形总线 (CLR/Ring) 域偏移电压（mV）。\r\n"
-            "0 = 不偏移；锁倍频（E5-26xx 等）：仅 [-] 负压 5-1000 mV（建议 5-110 mV 起调），[+] 跳过；\r\n"
-            "不锁倍频（XE / E5-16xx）：[-] / [+] 均生效，范围 1-1000 mV。"
-        )
-
-    if hdr in ("System Agent Voltage Offset(mV)", "VSA Voltage Offset"):
-        return (
-            f"[{hdr}]\r\n"
-            "设置系统代理 (Uncore/SA) 域偏移电压（mV），影响内存控制器 (IMC) 与系统代理。\r\n"
-            "0 = 不偏移；锁倍频仅 [-] 5-1000 mV（建议 5-110 mV 起调），不锁倍频 [-] / [+] 1-1000 mV；\r\n"
-            "先探测 0x80000310，硬件屏蔽该域时自动跳过。"
+    if hdr == "Current Limitation":
+        return _ret(
+            "[Current Limitation]\r\n"
+            "核心电流上限（步进 1/8 A，手动模式生效，受 MSR 0x601 锁定位保护）。\r\n"
+            "A134C001 最高钳位至 2040（255 A），因 2048 曾触发 VR12.5 POST 92；部分主板选项上限更低（如 1024）。"
         )
 
     if hdr in ("IOA Voltage Offset(mV)", "IOD Voltage Offset(mV)"):
         tag = "IOA" if hdr.startswith("IOA") else "IOD"
-        return (
+        return _ret(
             f"[{hdr}]\r\n"
             f"设置 {tag} 域偏移电压（mV，范围 -1000 至 +998 mV）。\r\n"
             "0 = 不偏移；调节时注意核对偏移符号方向。"
         )
 
     if hdr == "VCCU Voltage Offset":
-        return (
+        return _ret(
             "[VCCU Voltage Offset]\r\n"
             "指定 VCCU 域偏移电压（mV）。\r\n"
             "A134C001 仅处理 IA/CLR/SA 三路偏移，此项不生效，仅保留原厂定义。"
         )
 
     if hdr == "CPU VIN":
-        return (
+        return _ret(
             "[CPU VIN]\r\n"
             "设置 CPU 输入电压 (VIN，即主板 VRM 送入 CPU FIVR 的主供电，范围 1.500-3.050 V)。\r\n"
             "Auto = 使用平台出厂自动配置；手动修改前需确保散热与供电充足。"
         )
 
     if hdr in ("FIVR Efficiency Management", "FIVR Efficiency Enable"):
-        return (
+        return _ret(
             f"[{hdr}]\r\n"
             "FIVR 能效管理开关，可提升轻载供电效率，但在高负载或超频时可能影响供电响应。\r\n"
             "A134C001 不消费此项设置。"
         )
 
     if hdr in ("FIVR Faults", "FIVR Faults Enable"):
-        return (
+        return _ret(
             f"[{hdr}]\r\n"
             "FIVR 故障保护开关；禁用会屏蔽过压 (OVP) 与过流 (OCP) 保护，存在烧毁风险。\r\n"
-            "A134C001 不消费此项设置，建议保持启用。"
+            "A134C001 不消费此项设置。"
         )
 
-    if hdr in ("SVID Control Enable", "SVID Support"):
-        if hdr == "SVID Support":
-            return (
-                "[SVID Support]\r\n"
-                "启用或禁用 CPU 与主板供电芯片间的 SVID 通信（MSR 0x150 命令 0x13）。\r\n"
-                "启用：正常上报功耗并允许调压；禁用：触发 PowerCut 功耗欺骗（高风险，仅供电散热过硬时使用）。"
-            )
-        return (
+    if hdr == "SVID Support":
+        return _ret(
+            "[SVID Support]\r\n"
+            "启用或禁用 CPU 与主板供电芯片间的 SVID 通信（MSR 0x150 命令 0x13）。\r\n"
+            "启用：正常上报功耗并允许下发输入电压目标（1200-2400 mV）；禁用：触发 PowerCut 功耗欺骗（高风险，仅供电与散热充足时使用）。"
+        )
+
+    if hdr == "SVID Control Enable":
+        return _ret(
             "[SVID Control Enable]\r\n"
             "SVID 控制开关，禁用后需 CPU 断电再上电才会恢复。\r\n"
-            "A134C001 直接经 MSR 0x150 调压，不消费此项。"
+            "A134C001 会读取 SVID 开关与输入电压目标（1200-2400 mV），经 MSR 0x150 命令 0x13 下发。"
         )
 
-    if hdr == "SVID Override Voltage Target(mV)":
-        return (
-            "[SVID Override Voltage Target(mV)]\r\n"
-            "SVID 固定电压目标（最高 2500 mV）。\r\n"
-            "A134C001 不消费此项，仅保留原厂界面。"
+    if hdr in ("SVID Voltage Override", "SVID Override Voltage Target(mV)"):
+        return _ret(
+            f"[{hdr}]\r\n"
+            "手动指定 CPU 输入电压 VCCIN（选项范围 0-2500 mV）。\r\n"
+            "SVID 启用时，A134C001 仅对 1200-2400 mV 经 OC Mailbox (MSR 0x150 命令 0x13) 下发，其余值跳过。"
         )
 
     if hdr in ("CPU C State", "CPU C states"):
-        return (
+        return _ret(
             f"[{hdr}]\r\n"
             "处理器空闲节能状态 (C-States) 总开关（重启后生效）。\r\n"
             "启用：允许 CPU 按封装限制进入空闲节能并辅助触发睿频；禁用：CPU 持续保持 C0 运行。"
         )
 
     if hdr == "Package C State limit":
-        return (
+        return _ret(
             "[Package C State limit]\r\n"
             "限制 CPU 封装可进入的最深 C 空闲状态。\r\n"
             "C0/C1：响应快、负压稳，待机功耗略高；C2：折中省电；C6 及更深：最省电，负压下易掉压不稳。"
         )
 
-    if hdr == "CPU C3 report":
-        return (
-            "[CPU C3 report]\r\n"
+    if hdr.lower() == "cpu c3 report":
+        return _ret(
+            f"[{hdr}]\r\n"
             "控制是否向操作系统报告 CPU C3 (ACPI C2) 空闲状态。\r\n"
             "启用：允许系统切入 C3 降低轻载功耗；禁用：提升负压与轻重载切换稳定性。"
         )
 
-    if hdr == "CPU C6 report":
-        return (
-            "[CPU C6 report]\r\n"
+    if hdr.lower() == "cpu c6 report":
+        return _ret(
+            f"[{hdr}]\r\n"
             "控制是否向操作系统报告 CPU C6 空闲状态。\r\n"
             "启用：允许系统切入深度 C6 降功耗；禁用：避免轻载与高低载切换掉压不稳。"
         )
 
     if hdr == "OverClocking Feature":
         tail = "双路同步两颗 CPU。" if has_mpall else ""
-        return (
+        return _ret(
             "[OverClocking Feature]\r\n"
             "处理器超频、倍频、功耗墙与电压偏移总开关。\r\n"
             f"启用：A134C001 下发全核睿频、功耗墙与负压；禁用：跳过全部 MSR 写入（一键旁路）。{tail}"
         )
 
     if hdr == "XE Ratio Limit":
-        return (
+        return _ret(
             "[XE Ratio Limit]\r\n"
             "手动设置不同核心负载数对应的 XE 睿频倍频上限。\r\n"
             "Haswell-EP 锁频至强需经 A134C001 驱动通过“超频设置”生效。"
         )
 
+    if hdr == "Disable OverClocking Lock":
+        if "反向逻辑" in s:
+            return _ret(
+                "[Disable OverClocking Lock]\r\n"
+                "控制 MSR 0x194 超频锁定位（反向逻辑项）。\r\n"
+                "禁用 (RAW=0)：清除锁定位，允许 A134C001 调节倍频与负压；启用 (RAW=1)：置位锁定位，超频设置不生效。"
+            )
+        return _ret(
+            "[Disable OverClocking Lock]\r\n"
+            "解除超频锁定，允许修改倍频与电压等超频设置。"
+        )
+
     if hdr == "Overclocking Lock":
         if rev_lock:
-            return (
+            return _ret(
                 "[Overclocking Lock]\r\n"
                 "控制 MSR 0x194 超频锁定位。注意本板为反向定义：\r\n"
                 "禁用 (RAW=1)：解除锁定，允许 A134C001 调节倍频与负压；启用 (RAW=0)：锁死超频设置。"
             )
-        return (
+        return _ret(
             "[Overclocking Lock]\r\n"
             "控制 MSR 0x194 超频锁定位。\r\n"
             "禁用：允许调节倍频与负压；启用：锁定超频寄存器，修改将无法生效。"
@@ -451,7 +600,7 @@ def rewrite_string(mod: str, s: str, s3_present: bool, is_dual_socket: bool = Fa
 
     if hdr in ("Long Dur Pwr Limit", "Power Limit 1 Value(Watt)"):
         tail = "双路同步两颗 CPU。" if has_mpall else ""
-        return (
+        return _ret(
             f"[{hdr}]\r\n"
             "长期功耗限制 (PL1，单位 W)。0 = Auto（随“长期功耗限制手动指定”："
             "启用按 1.2x 出厂熔丝 TDP，关闭按 1.0x）；\r\n"
@@ -460,7 +609,7 @@ def rewrite_string(mod: str, s: str, s3_present: bool, is_dual_socket: bool = Fa
 
     if hdr in ("Short Dur Pwr Limit", "Power Limit 2 Value(Watt)"):
         tail = "双路同步两颗 CPU。" if has_mpall else ""
-        return (
+        return _ret(
             f"[{hdr}]\r\n"
             "短时爆发功耗限制 (PL2，单位 W)。0 = Auto（随 PL1 手动指定："
             "启用按 1.4x 出厂熔丝 TDP，关闭按 1.2x）；\r\n"
@@ -468,103 +617,153 @@ def rewrite_string(mod: str, s: str, s3_present: bool, is_dual_socket: bool = Fa
         )
 
     if hdr == "Long Pwr Limit Ovrd":
-        return (
+        return _ret(
             "[Long Pwr Limit Ovrd]\r\n"
             "长期功耗限制 (PL1) 手动指定开关。\r\n"
             "启用：PL1/PL2 设为 0 时按 1.2x/1.4x 出厂熔丝 TDP 运行（可手设）；关闭：按 1.0x/1.2x 保守 TDP 运行。"
         )
 
     if hdr in ("Short Dur Pwr Limit En", "Power Limit 2 Switch"):
-        return (
+        return _ret(
             f"[{hdr}]\r\n"
-            "启用或禁用短时爆发功耗限制 (PL2)。\r\n"
-            "启用：A134C001 按 PL2 设置下发（0=Auto 按 1.4x/1.2x TDP，手设钳位 350 W）；禁用：不启用手动 PL2。"
+            "启用或禁用手动短时爆发功耗限制 (PL2)。\r\n"
+            "启用且 PL2 > 0 时按手设值下发（上限钳位 350 W）；禁用或 PL2 = 0 时并非关闭 PL2，而是回退为 1.4x（PL1 手动指定开启）或 1.2x 出厂熔丝 TDP（关闭）。"
         )
 
     if hdr in ("Long Dur Time Window", "Power Limit 1 Time(Second)"):
-        return (
+        return _ret(
             f"[{hdr}]\r\n"
-            "长期功耗限制 (PL1) 平均统计时间窗口 (Tau，单位：秒，范围 0-56)。\r\n"
-            "0 = 使用出厂熔丝值；值越大满载维持 PL2 爆发时间越长（如 56 秒）。"
+            "长期功耗限制 (PL1) 平均统计时间窗口 (Tau，单位：秒)。\r\n"
+            "仅在“长期功耗限制手动指定”启用且大于 0 时写入；驱动按 19 个离散档位映射（1/2/3/4/5/6/7/8/10/12/14/16/20/24/28/32/40/48/56 秒）。"
         )
 
     if hdr == "Turbo Pwr Limit Lock":
-        return (
+        return _ret(
             "[Turbo Pwr Limit Lock]\r\n"
             "控制是否锁定 MSR 0x610 (TURBO_POWER_LIMIT)，锁定后需复位才可解锁。\r\n"
             "禁用：允许调整功耗墙；启用：锁死功耗墙（A134C001 自身绝不置位 bit63 Lock）。"
         )
 
+    if hdr == "Reserved Memory":
+        if "(1-20MB)" in s:
+            return _ret(
+                "[Reserved Memory]\r\n"
+                "为此根桥保留内存和可预取内存范围。"
+            )
+        return None
+
+    if hdr == "Reserved Memory Alignment":
+        return _ret(
+            "[Reserved Memory Alignment]\r\n"
+            "保留内存对齐（1-31 位）。"
+        )
+
+    if hdr == "Prefetchable Memory Alignment":
+        return _ret(
+            "[Prefetchable Memory Alignment]\r\n"
+            "可预取内存对齐（1-31 位）。"
+        )
+
+    if hdr == "Change PllTrim Value":
+        return _ret(
+            "[Change PllTrim Value]\r\n"
+            "设置 PLL 微调幅值（范围 0-15，配合 PLL 微调符号组成 -15 至 +15）。"
+        )
+
+    if hdr == "Workload Configuration":
+        return _ret(
+            "[Workload Configuration]\r\n"
+            "针对工作负载特征进行调度优化（如平衡、I/O 敏感等）。"
+        )
+
+    if hdr == "P-state coordination":
+        return _ret(
+            "[P-state coordination]\r\n"
+            "设置多核 P-State 频率协调方式：硬件协调 (HW_ALL) 或软件协调 (SW_ALL / SW_ANY)。"
+        )
+
+    if hdr == "Fast String":
+        return _ret(
+            "[Fast String]\r\n"
+            "控制是否启用 REP MOVS/STOS 指令的快速内存块拷贝 (Fast Strings) 优化。"
+        )
+
+    if hdr == "Thermal Monitor":
+        return _ret(
+            "[Thermal Monitor]\r\n"
+            "控制处理器内置过热降频保护监控 (TM1/TM2)；禁用后失去硬件过热降频保护，存在过热损坏风险。"
+        )
+
     if hdr == "L1 Substates":
-        return (
+        return _ret(
             "[L1 Substates]\r\n"
             "控制 PCIe 根端口 L1 深度节能子状态 (L1.1/L1.2)。\r\n"
             "禁用：降低显卡与 NVMe 休眠唤醒掉盘/卡顿风险；启用：降低待机功耗。"
         )
 
     if hdr == "PCH DMI ASPM":
-        return (
+        return _ret(
             "[PCH DMI ASPM]\r\n"
             "控制 CPU 与 PCH 间 DMI 链路的 ASPM 节能状态。\r\n"
             "禁用：降低延迟抖动与设备异常风险；启用：降低待机功耗。"
         )
 
     if hdr == "PCH-PCIE ASPM":
-        return (
+        return _ret(
             "[PCH-PCIE ASPM]\r\n"
             "控制 PCH PCIe 根端口的 ASPM 节能状态。\r\n"
             "禁用：适合 NVMe、网卡、采集卡等低延迟敏感设备；启用：降低空闲功耗。"
         )
 
     if hdr in ("PCI-E ASPM (Global)", "PCI-E ASPM Support (Global)"):
-        return (
+        return _ret(
             f"[{hdr}]\r\n"
             "控制所有下游 PCIe 设备的全局 ASPM 节能策略。\r\n"
             "L1 Only / 自动：启用链路节能；Disable：关闭节能（遇掉卡或高延迟可禁用）。"
         )
 
     if hdr == "MemTest":
-        return (
+        return _ret(
             "[MemTest]\r\n"
             "控制正常开机自检 (POST) 期间是否执行基础内存读写测试。\r\n"
             "禁用：显著加快大容量内存启动；启用：用于排查内存稳定性问题。"
         )
 
     if hdr == "Command Timing":
-        return (
+        return _ret(
             "[Command Timing]\r\n"
             "选择内存控制器命令时序 (Command Rate / CR)。\r\n"
             "Auto：自动兼容多通道大容量内存；1N/2N/3N：手动指定命令周期（越低延迟越小，要求体质越高）。"
         )
 
     if hdr == "ECC Support":
-        return (
+        return _ret(
             "[ECC Support]\r\n"
             "控制 DDR ECC 内存纠错校验支持（需 CPU 与内存同时支持 ECC 才会实际生效）。"
         )
 
     if hdr == "Quiet Boot":
-        return (
+        return _ret(
             "[Quiet Boot]\r\n"
             "控制开机自检 (POST) 时是否隐藏详细信息。\r\n"
             "启用：直接显示开机 Logo；禁用：显示完整自检文本信息。"
         )
 
     if hdr == "Restore Defaults":
-        return (
+        return _ret(
             "[Restore Defaults]\r\n"
             "将全部 BIOS 选项恢复为本镜像内置的优化默认值。"
         )
 
     if hdr == "Setup":
-        return (
+        return _ret(
             "[Setup]\r\n"
             "BIOS 系统设置主界面。\r\n"
             "SnowMod-X99BIOS 系列 | github.com/snow930/SnowMod-X99BIOS"
         )
 
     if hdr == "System Language":
-        return (
+        return _ret(
             "[System Language]\r\n"
             "选择 BIOS 界面默认显示语言（本汉化版复用原厂 en-US 语言包，选项显示 English 属正常）。\r\n"
             "SnowMod-X99BIOS 系列 | github.com/snow930/SnowMod-X99BIOS"
@@ -573,7 +772,13 @@ def rewrite_string(mod: str, s: str, s3_present: bool, is_dual_socket: bool = Fa
     return None
 
 
-def patch_string_pkg(pkg_bytes: bytes, mod: str, s3_present: bool, is_dual_socket: bool = False) -> tuple[bytes, int, list[tuple[str, str]]]:
+def patch_string_pkg(
+    pkg_bytes: bytes,
+    mod: str,
+    s3_present: bool,
+    is_dual_socket: bool = False,
+    rev_lock_by_sid: dict[int, bool] | None = None,
+) -> tuple[bytes, int, list[tuple[str, str]]]:
     """Rewrite matching en-US strings inside an HII string package."""
     lang, hdr, smap = xb.parse_string_pkg(pkg_bytes)
     if lang != "en-US":
@@ -581,7 +786,14 @@ def patch_string_pkg(pkg_bytes: bytes, mod: str, s3_present: bool, is_dual_socke
     new_smap = dict(smap)
     changes: list[tuple[str, str]] = []
     for sid, old_s in smap.items():
-        new_s = rewrite_string(mod, old_s, s3_present, is_dual_socket=is_dual_socket)
+        rev_ov = rev_lock_by_sid.get(sid) if rev_lock_by_sid else None
+        new_s = rewrite_string(
+            mod,
+            old_s,
+            s3_present,
+            is_dual_socket=is_dual_socket,
+            rev_lock_override=rev_ov,
+        )
         if new_s is not None and new_s != old_s:
             old_fmt = FMT_RE.findall(old_s)
             new_fmt = FMT_RE.findall(new_s)
@@ -769,6 +981,14 @@ def sanitize_bios_buf(buf: bytes, dry_run: bool = True, is_dual_socket: bool = F
         lbl = guid_to_label[g]
         pe = locs[g]["info"]["pe"]
         ri, de_off, foff, pkg_guid, pkgs = xb.parse_hii_pkglist(pe)
+        en_smap: dict[int, str] = {}
+        for pt, pb in pkgs:
+            if pt == 0x04:
+                lang, _, smap = xb.parse_string_pkg(pb)
+                if lang == "en-US":
+                    en_smap = smap
+                    break
+        rev_lock_by_sid = detect_oc_lock_reversed(pkgs, en_smap)
         new_pkgs: list[tuple[int, bytes]] = []
         mod_changed = 0
         for pt, pb in pkgs:
@@ -779,7 +999,13 @@ def sanitize_bios_buf(buf: bytes, dry_run: bool = True, is_dual_socket: bool = F
                     new_pkgs.append((pt, pb))
                     continue
                 if lang == "en-US":
-                    npb, nchg, chgs = patch_string_pkg(pb, lbl, s3_present, is_dual_socket=is_dual_socket)
+                    npb, nchg, chgs = patch_string_pkg(
+                        pb,
+                        lbl,
+                        s3_present,
+                        is_dual_socket=is_dual_socket,
+                        rev_lock_by_sid=rev_lock_by_sid,
+                    )
                     new_pkgs.append((pt, npb))
                     mod_changed += nchg
                     for o, n in chgs:
@@ -790,7 +1016,7 @@ def sanitize_bios_buf(buf: bytes, dry_run: bool = True, is_dual_socket: bool = F
                         used_chars.update(sv)
                     continue
             new_pkgs.append((pt, pb))
-        updated_pkgs_cache[g] = (ri, de_off, foff, pkg_guid, new_pkgs, mod_changed)
+        updated_pkgs_cache[g] = (ri, de_off, foff, pkg_guid, new_pkgs, mod_changed, rev_lock_by_sid)
 
     if not all_changes:
         return {"changed": 0, "changes": [], "font_rebuilt": False, "new_buf": buf}
@@ -798,7 +1024,7 @@ def sanitize_bios_buf(buf: bytes, dry_run: bool = True, is_dual_socket: bool = F
     # Check whether AMITSE SimpleFont covers every non-ASCII char in final strings
     font_rebuilt = False
     if GUID_AMITSE in locs:
-        ri_a, de_a, fo_a, pg_a, pkgs_a, chg_a = updated_pkgs_cache[GUID_AMITSE]
+        ri_a, de_a, fo_a, pg_a, pkgs_a, chg_a, rev_a = updated_pkgs_cache[GUID_AMITSE]
         ami_pe = locs[GUID_AMITSE]["info"]["pe"]
         font_info = xbl.find_simple_font_package(ami_pe)
         existing_set = set(font_info["narrow_chars"]) | set(font_info["wide_chars"]) if font_info else set()
@@ -814,7 +1040,7 @@ def sanitize_bios_buf(buf: bytes, dry_run: bool = True, is_dual_socket: bool = F
                 else:
                     rebuilt_pkgs_a.append((pt, pb))
             assert replaced_font, "AMITSE SimpleFont package (0x07) not found in HII package list!"
-            updated_pkgs_cache[GUID_AMITSE] = (ri_a, de_a, fo_a, pg_a, rebuilt_pkgs_a, chg_a + 1)
+            updated_pkgs_cache[GUID_AMITSE] = (ri_a, de_a, fo_a, pg_a, rebuilt_pkgs_a, chg_a + 1, rev_a)
 
     if dry_run:
         return {"changed": len(all_changes), "changes": all_changes, "font_rebuilt": font_rebuilt, "new_buf": buf}
@@ -824,7 +1050,7 @@ def sanitize_bios_buf(buf: bytes, dry_run: bool = True, is_dual_socket: bool = F
         if g not in updated_pkgs_cache:
             continue
         lbl = guid_to_label[g]
-        ri, de_off, foff, pkg_guid, new_pkgs, mod_changed = updated_pkgs_cache[g]
+        ri, de_off, foff, pkg_guid, new_pkgs, mod_changed, _rev_map = updated_pkgs_cache[g]
         if mod_changed == 0:
             continue
         pe = locs[g]["info"]["pe"]
@@ -896,8 +1122,15 @@ def sanitize_bios_buf(buf: bytes, dry_run: bool = True, is_dual_socket: bool = F
                 if lang == "x-UEFI-AMI" and lbl in x_uefi_hashes_before:
                     assert pb == x_uefi_hashes_before[lbl], f"Post-write x-UEFI-AMI mutated in {lbl}!"
                 if lang == "en-US":
+                    rev_map = updated_pkgs_cache[g][6]
                     for sid, sv in smap.items():
-                        rem = rewrite_string(lbl, sv, s3_present, is_dual_socket=is_dual_socket)
+                        rem = rewrite_string(
+                            lbl,
+                            sv,
+                            s3_present,
+                            is_dual_socket=is_dual_socket,
+                            rev_lock_override=rev_map.get(sid),
+                        )
                         assert rem is None, f"Post-write rewrite still pending in {lbl} sid={sid}: {sv!r}"
 
     return {

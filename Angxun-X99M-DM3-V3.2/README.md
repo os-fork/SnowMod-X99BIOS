@@ -159,10 +159,10 @@ Angxun-X99M-DM3-V3.2/
 
 | 文件 | 大小 (Bytes) | 说明 | MD5 | SHA-256 |
 |---|---:|---|---|---|
-| **`AXDM3ZH_8M.bin`** | `8,388,608` | 魔改 8MB 纯 BIOS 区（`0x800000–0xFFFFFF`，Windows `-bios` 首选） | `09c64a7d7182b5371da11e1c7a6e2391` | `05c8bd8fea1115196c4c91dffa0c8a35dd93641ffe2620c9afce0d44388c0e89` |
-| **`AXDM3ZH_DEF_8M.bin`** | `8,388,608` | 原版默认版 8MB 纯 BIOS 区（保持原厂默认设置，老显卡/无 GOP 兼容） | `2bd005d43db426072e003ec29702f009` | `af51a735f80a661bf0d33dec84df4e0a676b51c98d1f963fce9a5f9688a6323f` |
-| **`AXDM3ZH.ROM`** | `16,777,216` | 魔改 16MB 完整镜像（前 8MB IFD/ME 与原厂逐字节一致） | `65f0272cefcbf85e9ed0a23328f16c93` | `cbcc311d78f9f9c62b39bb83cd759a0170a1c472f56c96864d0b1891dc042476` |
-| **`AXDM3ZH_DEF.ROM`** | `16,777,216` | 原版默认版 16MB 完整镜像（前 8MB 原厂 IFD/ME，保持原厂默认设置，老显卡兼容） | `368dbc11785552447fa8fc8f6225ed9b` | `c9c1f677e61c2dc33dd96c8275dcad819847d64947e1d56d2615b8d2bb8eadc1` |
+| **`AXDM3ZH_8M.bin`** | `8,388,608` | 魔改 8MB 纯 BIOS 区（`0x800000–0xFFFFFF`，Windows `-bios` 首选） | `afd679b45be775394cb936319674386a` | `ace0d0242bff9adddc83344b8c06c737253dade33add2db8c9323fa29812fa4e` |
+| **`AXDM3ZH_DEF_8M.bin`** | `8,388,608` | 原版默认版 8MB 纯 BIOS 区（保持原厂默认设置，老显卡/无 GOP 兼容） | `ba7d612a466ef2bbd551f0a0774706ab` | `b1f68871ad33c8ae5c600b1c401b401b994c12a1b62d2045e303c46a7178d108` |
+| **`AXDM3ZH.ROM`** | `16,777,216` | 魔改 16MB 完整镜像（前 8MB IFD/ME 与原厂逐字节一致） | `a6f8c64ec26c648fffc0d9ed90a11430` | `768f72ee66a0b92401075383a3d173ecaec5f2171f61da217ada8e4826017384` |
+| **`AXDM3ZH_DEF.ROM`** | `16,777,216` | 原版默认版 16MB 完整镜像（前 8MB 原厂 IFD/ME，保持原厂默认设置，老显卡兼容） | `5cae5976d3202e026979c4cc1fb9270c` | `60c4496c8e2e3136ba52d5f53c1c602f7e41539c18c5d7b984a6ae4cf701f8ec` |
 | [`diag/AXDM3ZH_DIAG_NOS3PEI_DEF_8M.bin`](diag/AXDM3ZH_DIAG_NOS3PEI_DEF_8M.bin) | `8,388,608` | 单变量排查 8MB 镜像（基于 `_DEF` 仅移除 `A134S3Pei`） | `b4704bb14fd1068d84546e1eb90a4f0e` | `97e160096df2e048da9270157e4e5cf827d1119edfc8d427e59fa7b3db8f5580` |
 | [`diag/AXDM3ZH_DIAG_NOS3PEI_DEF.ROM`](diag/AXDM3ZH_DIAG_NOS3PEI_DEF.ROM) | `16,777,216` | 单变量排查 16MB 镜像（基于 `_DEF` 仅移除 `A134S3Pei`，编程器排查用） | `5e5559607255e8b352d2e6eaa0027c80` | `1cb90c2009c3a8050c15d4a30dcbfb8bf1b99106b21e1762703779f37af4540a` |
 | [`bak/X9DM3008.bin`](bak/X9DM3008.bin) | `16,777,216` | 原厂 16MB 底包（`X9DM3008`，2024-07-19） | `88ead35f85ee9054fc23866c6522b6f4` | `75debd9bf304d2df75f48cf555c2c0c365a444ecad11d8bba2f8f504109204e8` |

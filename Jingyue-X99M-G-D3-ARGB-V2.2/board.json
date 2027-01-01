@@ -19,21 +19,21 @@
       "name": "MG3V2ZH_8M.bin",
       "size": 8388608,
       "role": "bios_8m_primary",
-      "sha256": "0accb462e485ae8e3026e5e1693215538a73d9772d133d692bc920477caf729f",
+      "sha256": "895079c266bd7d54c88cd1427c37a91382c05485e532f3b4a71ea4ddbe0578fa",
       "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99M-G-D3-ARGB-V2.2/MG3V2ZH_8M.bin"
     },
     {
       "name": "MG3V2ZH_DEF_8M.bin",
       "size": 8388608,
       "role": "bios_8m_default",
-      "sha256": "0d8edf5344f5d316dc66e6aed6552d8627a0445d487b251808909e7f32369e0c",
+      "sha256": "8310e4e34959be8172d8bcbdc5d53ba9fc792088501b7cf9232bae3478c34980",
       "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99M-G-D3-ARGB-V2.2/MG3V2ZH_DEF_8M.bin"
     },
     {
       "name": "MG3V2ZH.ROM",
       "size": 16777216,
       "role": "full_rom",
-      "sha256": "b1f9dd5188b886271db49413c1b0765572177f6a50c8b3b870c585c85be72955",
+      "sha256": "7ecd7298aaa6688e48b7316a70ff419909a76619210983e41c2fb5abffd1d252",
       "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99M-G-D3-ARGB-V2.2/MG3V2ZH.ROM",
       "biosOffset": 8388608,
       "biosSize": 8388608,
@@ -44,7 +44,7 @@
       "name": "MG3V2ZH_DEF.ROM",
       "size": 16777216,
       "role": "full_rom_default",
-      "sha256": "41c72d375fbf1207d11f3223b4009800aac0b74a10cfd715dd01fed903feae12",
+      "sha256": "740c570501faf52db04ef3c71dcb396f919a84c4a139c39e1eced3240a5b745b",
       "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99M-G-D3-ARGB-V2.2/MG3V2ZH_DEF.ROM",
       "biosOffset": 8388608,
       "biosSize": 8388608,

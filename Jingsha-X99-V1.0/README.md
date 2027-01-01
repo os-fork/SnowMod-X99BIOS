@@ -161,10 +161,10 @@ Jingsha-X99-V1.0/
 
 | 文件 | 大小 (Bytes) | 说明 | MD5 | SHA-256 |
 |---|---:|---|---|---|
-| **`JSV10ZH_8M.bin`** | `8,388,608` | 魔改 8MB 纯 BIOS 区（`0x800000–0xFFFFFF`，Windows `-bios` 首选） | `d697530606153e640675b6f516687c4b` | `b2b570604735ad60465ffacec151375687400c13f58413a63a35a5d67763b6ec` |
-| **`JSV10ZH_DEF_8M.bin`** | `8,388,608` | 原版默认版 8MB 纯 BIOS 区（保持原厂默认设置，老显卡/无 GOP 兼容） | `cfd76d43bc0ba19e8101014f8ca67a5a` | `b515af76dddd129c08c51aa51c1b76ba203b4801cfbe81fbbadd128235ea4494` |
-| **`JSV10ZH.ROM`** | `16,777,216` | 魔改 16MB 完整镜像（前 8MB IFD/ME 与原厂逐字节一致） | `899508a7a9f79f07a79ad3f3b3c0f381` | `59fd3a94a1ef6b60aa2b68885325136f47a7715c6f37030a8955ce3d7982a97b` |
-| **`JSV10ZH_DEF.ROM`** | `16,777,216` | 原版默认版 16MB 完整镜像（前 8MB 原厂 IFD/ME，保持原厂默认设置，老显卡兼容） | `c413cdbef803100d434003dcfcaea966` | `16c2630078414a6c03e0d8eef69a3b4b7bc696ad866b021008ab02015b532772` |
+| **`JSV10ZH_8M.bin`** | `8,388,608` | 魔改 8MB 纯 BIOS 区（`0x800000–0xFFFFFF`，Windows `-bios` 首选） | `2470be81988102b57e9d3379f5eb8515` | `d0e1a75adbd7c1924e1f7b09717ed44ee7cabdb0fc404b2bcbb739befdb0ad88` |
+| **`JSV10ZH_DEF_8M.bin`** | `8,388,608` | 原版默认版 8MB 纯 BIOS 区（保持原厂默认设置，老显卡/无 GOP 兼容） | `196d9bda15f5cf5f208e7619fb7993f4` | `f566b19ec41cb80b775e408e71c9a4406af60aa88290a6c478f22ff5b8b0599a` |
+| **`JSV10ZH.ROM`** | `16,777,216` | 魔改 16MB 完整镜像（前 8MB IFD/ME 与原厂逐字节一致） | `b8e9ebd1e91db734c078341dc7ca9875` | `cee6a31ad30bbba793fffe47f9d49369de7377267e24f9396e28f1b4fb6727fe` |
+| **`JSV10ZH_DEF.ROM`** | `16,777,216` | 原版默认版 16MB 完整镜像（前 8MB 原厂 IFD/ME，保持原厂默认设置，老显卡兼容） | `527ac01be4617c7fdd2a4066ecce74f8` | `d2acbda33ee3653dfb40cd41de6f597ad71bf4d12050e54a4e76cbfb04bba415` |
 | [`bak/jingsha_x99_orig.bin`](bak/jingsha_x99_orig.bin) | `16,777,216` | 原厂 16MB 底包（`KLX99018`，2023-04-21） | `317f4f488b2a55b13beba918e4932970` | `75e969fe379af247292e9537aff5d4d007619b9061222f3344d5ee1f60690a1b` |
 
 </details>

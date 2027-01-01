@@ -153,10 +153,10 @@ Jingyue-X99-8D3-2.5G/
 
 | 文件 | 大小（字节） | MD5 | SHA-256 | 说明 |
 | :--- | ---: | :--- | :--- | :--- |
-| [`8D3ZH.ROM`](8D3ZH.ROM) | `16,777,216` | `88b47f04f605c84f7cc88b034d554e5b` | `defabd10a5dc99dc43a86ef99716d4906f4d620436697339144638474a90a014` | 完整 16 MB 魔改镜像（编程器 / DOS 全片刷写） |
-| [`8D3ZH_DEF.ROM`](8D3ZH_DEF.ROM) | `16,777,216` | `ac9be06f682c7bd59b5a5984bd849997` | `1b39aa0226ed96861c48bd0880a8f2be9718a418bdb08d62cd245a8e18a8d0bd` | 原版默认版 16MB 完整镜像（前 8MB 原厂 IFD/ME，保持原厂默认设置，老显卡兼容） |
-| [`8D3ZH_8M.bin`](8D3ZH_8M.bin) | `8,388,608` | `b761818d236285d6e9c223ea8ae6843a` | `12558b7aaaafdf2ae884b488ade447f60b01db78a1706ccd0110d9122e2eae2e` | 后 8 MB 纯 BIOS 区域镜像（Windows 下推荐 `-bios`） |
-| [`8D3ZH_DEF_8M.bin`](8D3ZH_DEF_8M.bin) | `8,388,608` | `517138b73584116d7de4304462e84327` | `bc10f5fce864435a8bbc071844989454339de1f737134a12a8c7dc2be54b0fdc` | 原版默认版 8MB 纯 BIOS 区（保持原厂默认设置，老显卡/无 GOP 兼容） |
+| [`8D3ZH.ROM`](8D3ZH.ROM) | `16,777,216` | `d0671afa938ed0233277a8a242af83e8` | `14b30c65c3bd557fc1db520253e5a49eb786d999c4eb7bd3e346a50cb99fb369` | 完整 16 MB 魔改镜像（编程器 / DOS 全片刷写） |
+| [`8D3ZH_DEF.ROM`](8D3ZH_DEF.ROM) | `16,777,216` | `11e4403f83c4ae7ebae9ee830872161e` | `7506ab5adacf97dc11563779e4936a0d04ee955418cf0719f622abb535b7b746` | 原版默认版 16MB 完整镜像（前 8MB 原厂 IFD/ME，保持原厂默认设置，老显卡兼容） |
+| [`8D3ZH_8M.bin`](8D3ZH_8M.bin) | `8,388,608` | `9517946b589651ffcf6a848f3b7c8fc1` | `e7d1e74bb991a4e847319ac8161a7d124537cb995093f20b60aede80cf7a4aa9` | 后 8 MB 纯 BIOS 区域镜像（Windows 下推荐 `-bios`） |
+| [`8D3ZH_DEF_8M.bin`](8D3ZH_DEF_8M.bin) | `8,388,608` | `d6659d2b3fa95bfa1e40894e9e8b99bf` | `eeaade852af431692832748b9020e4d024e07dc0c07e5edf3129cb7a22d3a25c` | 原版默认版 8MB 纯 BIOS 区（保持原厂默认设置，老显卡/无 GOP 兼容） |
 | [`bak/J9984301.bin`](bak/J9984301.bin) | `16,777,216` | `e824f4e33f5718364b96df0311179707` | `8ec1eb8f3868b6058e61ad06cf05fde2f40a7adde92aa0b84d4a8757d8f5a07e` | 精粤原厂 `J9984301`（2024-09-20）备份镜像 |
 | [`src/J8d3MpAll.efi`](src/J8d3MpAll.efi) | `7,680` | `4db194ba165200d679225c51da476f2a` | `7711455a6376ab7e4e3bfcfa613d212500a2d9b68632198c58bdefa1fb30eaed` | 双路 Socket 1 同步驱动（PE 校验和 `0x0000708D`） |
 

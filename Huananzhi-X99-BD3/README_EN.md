@@ -160,10 +160,10 @@ Huananzhi-X99-BD3/
 
 | File | Size (Bytes) | Description | MD5 | SHA-256 |
 |---|---:|---|---|---|
-| **`BD3ZH_8M.bin`** | `8,388,608` | Modded 8MB BIOS-only region (`0x800000–0xFFFFFF`, preferred for Windows `-bios`) | `82a4b1dd99ce87ee9307ab155694192a` | `4f535541b52e4b4c5b95078af17fde24da3f1f5a4a19a264fab9b89df7b7ffb0` |
-| **`BD3ZH_DEF_8M.bin`** | `8,388,608` | Stock-defaults 8MB BIOS-only region (retains stock defaults for legacy/non-GOP GPUs) | `85376349a6ba7f40a617c24203f76661` | `03a83b8e840bb2164ac57b4b4410461fbc7d8154413945e6c0dee084044a1503` |
-| **`BD3ZH.ROM`** | `16,777,216` | Modded 16MB full image (first 8MB IFD/ME byte-identical to stock) | `ebdb663ad4c4d766361fcabe9df06e24` | `6eed4dbd03cc2d62d072ebbb1284b29450051dcb79b52af1ba476b46b4b16b56` |
-| **`BD3ZH_DEF.ROM`** | `16,777,216` | Stock-defaults 16MB full image (first 8MB stock IFD/ME, stock defaults for legacy GPUs) | `e2dda19f015dff343b74ededc638d488` | `d2f10fe92e8196290efb79e0fadea4ac0cc338bcf669cc45de89ba1c48def392` |
+| **`BD3ZH_8M.bin`** | `8,388,608` | Modded 8MB BIOS-only region (`0x800000–0xFFFFFF`, preferred for Windows `-bios`) | `41931cffc4fd5d464823bd4777a3f970` | `899150127b603dbd06c5124981d803acb69af4b42e3b16ede8ee3fa6c36be4b0` |
+| **`BD3ZH_DEF_8M.bin`** | `8,388,608` | Stock-defaults 8MB BIOS-only region (retains stock defaults for legacy/non-GOP GPUs) | `f4cabc8a4381f931371aeab2bdad5b25` | `a8d4e000fd5bebf181048144ab6c89ede4398812b5da41da4fb0ad433a99d002` |
+| **`BD3ZH.ROM`** | `16,777,216` | Modded 16MB full image (first 8MB IFD/ME byte-identical to stock) | `a524d77925ddcc87ebf488cba8392358` | `16031e7b76df7ad93b2cf191805bcaade07413e363b8ac2267b3721b5d252a13` |
+| **`BD3ZH_DEF.ROM`** | `16,777,216` | Stock-defaults 16MB full image (first 8MB stock IFD/ME, stock defaults for legacy GPUs) | `a139ab9d448805ecb7d1c9952e9f8547` | `2ee07dbb6f84506b6e31192b5acc243c89e34a70719b01d56d6e2a1b3615db7a` |
 | [`bak/X9BD3011.bin`](bak/X9BD3011.bin) | `16,777,216` | Stock 16MB base image | `87167ba6dc10efe86b1a1849b73b8109` | `8b652b6a9a7bc23b8cfbd6473472b52a1a107554aea4216c45a30aba1f7731c9` |
 
 </details>

@@ -147,10 +147,10 @@ Jingsha-X99-8D3/
 
 | File | Size (Bytes) | Description | MD5 | SHA-256 |
 |---|---:|---|---|---|
-| **`JS8D3ZH_8M.bin`** | `8,388,608` | Modded 8MB BIOS-only region (`v5.6` sweet-spot, preferred for Windows `-bios`) | `848bc2dd77047e2bdfa3826e068532cf` | `984f6e89055c67273c2177d47eff30709b87f010111d380c2527c8b4ba1057fd` |
-| **`JS8D3ZH_DEF_8M.bin`** | `8,388,608` | Stock-defaults 8MB BIOS-only region (`v5.6` stock defaults, legacy GPU/MBR) | `d935d623df1bf8501066198193e1e393` | `da2f1c0e37b027b4f30a32702b814d76fad3c7bd5e1b05a3470d54bcf83f7880` |
-| **`JS8D3ZH.ROM`** | `16,777,216` | Modded 16MB full image (`v5.6` sweet-spot, first 8MB identical to stock) | `686a7ea2e12fa36450cb6bde0654ca3e` | `553a1c112176a5925e81768d7e8b2ef978cd8ee6fc026636330abc74ed83b97e` |
-| **`JS8D3ZH_DEF.ROM`** | `16,777,216` | Stock-defaults 16MB full image (`v5.6` stock defaults, legacy GPU/MBR) | `a4b955cbf8e282a6e8585ed2c3aa29f7` | `251e31a4508b2cd916590aae1fd2710b618fc41270410a8d0293e45fe47f2abd` |
+| **`JS8D3ZH_8M.bin`** | `8,388,608` | Modded 8MB BIOS-only region (`v5.6` sweet-spot, preferred for Windows `-bios`) | `b2e46e804acdd26ec189df80609ad8ee` | `7ef5ac8910cce2f174aa91ad2df744041bc8a7716493db4b5b8ef2d3bc87818c` |
+| **`JS8D3ZH_DEF_8M.bin`** | `8,388,608` | Stock-defaults 8MB BIOS-only region (`v5.6` stock defaults, legacy GPU/MBR) | `85547c1615c509eaf3de83d5242e25cc` | `5c7bb0b1ab740ddc40729fd5fb940a0075717f57b06b36e9a0987431acdba7a9` |
+| **`JS8D3ZH.ROM`** | `16,777,216` | Modded 16MB full image (`v5.6` sweet-spot, first 8MB identical to stock) | `a93a7af98a9f89cd38f7a0d22cb3a2a1` | `3fbd92f2da06bb9a5bb2caebf873dc6c0732f21a9765a3728174680778a0a11e` |
+| **`JS8D3ZH_DEF.ROM`** | `16,777,216` | Stock-defaults 16MB full image (`v5.6` stock defaults, legacy GPU/MBR) | `4437599e4df98016150302d78b506b73` | `71be684be581ebd6d8d37e414bb31fb2102e745bd66b0fa8c0292d04e0362f20` |
 | [`bak/X99-8D3.rom`](bak/X99-8D3.rom) | `16,777,216` | Stock 16MB base image | `dd29d32cffb7727fe6d673cacd638e4b` | `21458135c0be8a4b323fde563d9dfc6cb477dbb05c77fe9447883e2d8a943dee` |
 
 </details>

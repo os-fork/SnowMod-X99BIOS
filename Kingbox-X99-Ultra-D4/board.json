@@ -19,14 +19,14 @@
       "name": "KBUD4ZH_8M.bin",
       "size": 8388608,
       "role": "bios_8m_primary",
-      "sha256": "297d7d4583a721d8c09ff68e3cf35db015324b176c8de03f6de53b8e5c709276",
+      "sha256": "a9faf5ebc4d9ea71bb599fef47b201e5b627387c2fc0a731a46417df0ba95421",
       "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/Kingbox-X99-Ultra-D4/KBUD4ZH_8M.bin"
     },
     {
       "name": "KBUD4ZH_DEF_8M.bin",
       "size": 8388608,
       "role": "bios_8m_default",
-      "sha256": "1874bca4b99d437426c090382660fcfca86a7d16160b292870cf59cfcbaf4c4c",
+      "sha256": "a5f432385cdcb52e0220ec0e38949285cd5f22e0e0afe4d70825e104431f03a5",
       "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/Kingbox-X99-Ultra-D4/KBUD4ZH_DEF_8M.bin"
     }
   ],

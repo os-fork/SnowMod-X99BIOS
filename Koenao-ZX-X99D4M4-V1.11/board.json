@@ -19,21 +19,21 @@
       "name": "D4M411ZH_8M.bin",
       "size": 8388608,
       "role": "bios_8m_primary",
-      "sha256": "05ac8fe1e13db47c2d0814bd1229a8983a3ee4f23a21ff7e6966ee406200d215",
+      "sha256": "75c82858b0cf161c9f85f8090e2881d081c8afed1dbd647bad7b757c04e74a25",
       "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/Koenao-ZX-X99D4M4-V1.11/D4M411ZH_8M.bin"
     },
     {
       "name": "D4M411ZH_DEF_8M.bin",
       "size": 8388608,
       "role": "bios_8m_default",
-      "sha256": "1e20f004f81134b3fad905c96967c241a3626e8a0cf7e3f755a2f73bb9eaf2c8",
+      "sha256": "7b02b80db1ad1d40c30dae03165db2a93ece9dc9d237e6690140d2e003236507",
       "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/Koenao-ZX-X99D4M4-V1.11/D4M411ZH_DEF_8M.bin"
     },
     {
       "name": "D4M411ZH.ROM",
       "size": 16777216,
       "role": "full_rom",
-      "sha256": "e9a072c68da414c2c6b260915905a5972b633be9579216df634372193d69f54d",
+      "sha256": "135b33939cfedc2b9db9f7fcf72e0051bfba6728b964047bcc72f6dc9448caab",
       "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/Koenao-ZX-X99D4M4-V1.11/D4M411ZH.ROM",
       "biosOffset": 8388608,
       "biosSize": 8388608,
@@ -44,7 +44,7 @@
       "name": "D4M411ZH_DEF.ROM",
       "size": 16777216,
       "role": "full_rom_default",
-      "sha256": "63f71cae406d3b89a30653ee402ac81ea288dfaf161ff3579f168f2b395bad1f",
+      "sha256": "c0d9ccb9a59ae6550182bb0fe5a18c7c7b042574766d9730bfdf2defd7993817",
       "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/Koenao-ZX-X99D4M4-V1.11/D4M411ZH_DEF.ROM",
       "biosOffset": 8388608,
       "biosSize": 8388608,

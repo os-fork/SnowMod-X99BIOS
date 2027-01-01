@@ -111,10 +111,10 @@ Angxun-X99-A3-V1.2/
 
 | File | Size (Bytes) | Description | MD5 | SHA-256 |
 |---|---:|---|---|---|
-| **`A3V12ZH.ROM`** | `16,777,216` | Sweet-Spot 16MB full image | `304778f33717b6d32602323c4456dd0d` | `5fbe7c389a4ca62b87e8861cfa090e419a93ec533d3c3610da239795e1f59c6a` |
-| **`A3V12ZH_8M.bin`** | `8,388,608` | Sweet-Spot 8MB BIOS Region only | `021040c6453ed7e1220bc78469c6cb96` | `129e396b09d4d22b1be0927bd61a835c547306f768865a5787811bf1261953f2` |
-| **`A3V12ZH_DEF.ROM`** | `16,777,216` | Stock-Defaults 16MB full image (legacy GPU compatible) | `bcb979b04af4e131d3478e8b9b0902fa` | `a6ee3c26e97b350de639e17485aa3e6cc800205e95b9f49d4b9fc1dc5f9568de` |
-| **`A3V12ZH_DEF_8M.bin`** | `8,388,608` | Stock-Defaults 8MB BIOS-only region (legacy GPU compatible) | `82f67b1b105955a70c8ee25440b8ad89` | `e6bf23192efae380fe596560cef303728e1072372fe348b912e4451ebd793168` |
+| **`A3V12ZH.ROM`** | `16,777,216` | Sweet-Spot 16MB full image | `35b95ca7f98cc864afba04b1bd150a25` | `96b77f4f3843f096c96ff4af8623b50dc82620523ddefbdaf737b7a348c25964` |
+| **`A3V12ZH_8M.bin`** | `8,388,608` | Sweet-Spot 8MB BIOS Region only | `d80252e232e02932ee0290a643c01a2d` | `b847cf6d53a8477c00467eea6b2d56e37cd34faf49d84b63cc7bb80c884c03a8` |
+| **`A3V12ZH_DEF.ROM`** | `16,777,216` | Stock-Defaults 16MB full image (legacy GPU compatible) | `1aefca277e30a36aeb4003375733c784` | `c7e6829749e12a2e19fe697abd1a7e9c82646520b0c3e4553f836dcc44180aab` |
+| **`A3V12ZH_DEF_8M.bin`** | `8,388,608` | Stock-Defaults 8MB BIOS-only region (legacy GPU compatible) | `e410278dfeff6d4fca27d43ad4f58189` | `810afde1276f91e16b0c8e960921963a54e6e7182b582079f9beeb09e9e9f1e1` |
 | [`bak/X99A3004.bin`](bak/X99A3004.bin) | `16,777,216` | Stock 16MB base dump (`X99A3004`) | `b905e3141015e644b5e69a55966e4e72` | `135693ec1a413adb0b81ef979b67857c40ee8e94eae8e09ff793dcf8541641e0` |
 
 </details>

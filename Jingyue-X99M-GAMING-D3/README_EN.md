@@ -33,8 +33,8 @@ Built from the clean factory **`X9MPS004`** base [`bak/X9MPS004.bin`](bak/X9MPS0
 
 | File | Size (Bytes) | MD5 | SHA-256 |
 | :--- | ---: | :--- | :--- |
-| **`MGD304ZH.ROM`** | `16,777,216` | `28b990bf43e44fae2da74442fee286cc` | `7c174ef2313d0ada83fc9a2661988975b09799545bd5d0f9fa02bcf9fbdc21c5` |
-| **`MGD304ZH_8M.bin`** | `8,388,608` | `a181da2ccfce8a4b8df31b808db43ec7` | `0bc730c11002651c3d87a8b32454651aed1301eeef0cfaadda96a205683bf875` |
-| **`MGD304ZH_DEF.ROM`** | `16,777,216` | `307e27ef0658003b442551610ead9a63` | `a2f17d2abb42bd704adce4e271d9b7d0c8d1abe56480b25f6f3dcbe2dec3cce0` |
-| **`MGD304ZH_DEF_8M.bin`** | `8,388,608` | `d357e524c82e7758460259cc71cf7fba` | `ebef31c6050721eb6a2cb0521fa432afb5128ef6932a84dbe9bcbaeb8a386842` |
+| **`MGD304ZH.ROM`** | `16,777,216` | `24f30fc6774c05519fce6095d4270391` | `2705565c98c8a41bb2a0c8bde4d359be4bbc4590218d8eb88e9e8d7923736050` |
+| **`MGD304ZH_8M.bin`** | `8,388,608` | `b63064ce47503c3cb5de4a9964731833` | `8cd240976d5c18a3c417ff0d4ecc4afb0e2319a529853d75da60d3e287b2925a` |
+| **`MGD304ZH_DEF.ROM`** | `16,777,216` | `f7426a34f2d025d5a1baa250cb6d01ec` | `3a72da491c00c0735662df86baf59c67f230c40eafdd8618056554c4f50f8676` |
+| **`MGD304ZH_DEF_8M.bin`** | `8,388,608` | `d2b060662b424825aea764f8e99d7f9b` | `9df586d814b46d1f455a688e6c6f8afc880fbe06de2e6a1d8f5b13e415d6ef55` |
 | [`bak/X9MPS004.bin`](bak/X9MPS004.bin) | `16,777,216` | `f7ff8f5b393460c50931c1202a40b831` | `d14d655761d0b968c1a1d4233f8f3ccb9f8c31dff7e5dbec641346f23239c153` |

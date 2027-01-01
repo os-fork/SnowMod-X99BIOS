@@ -156,10 +156,10 @@ Angxun-X99-DS3-V4.0/
 
 | File | Size (Bytes) | Description | MD5 | SHA-256 |
 |---|---:|---|---|---|
-| **`AXDS3ZH_8M.bin`** | `8,388,608` | Modded 8MB BIOS-only region (`0x800000–0xFFFFFF`, preferred for Windows `-bios`) | `57ce7459b9d1019d774c787fe03c3818` | `231efc757be3e5b8963221d237537bbeb91ea586021686ddf4845cf50110965f` |
-| **`AXDS3ZH_DEF_8M.bin`** | `8,388,608` | Stock-defaults 8MB BIOS-only region (retains stock defaults for legacy/non-GOP GPUs) | `1949cca09200031ce746ebcf3c5592a9` | `32e1f5dd2c3807b31714aecff050c0b5fa5f6b7a1d2598e905c40746e49ac2c1` |
-| **`AXDS3ZH.ROM`** | `16,777,216` | Modded 16MB full image (first 8MB IFD/ME byte-identical to stock) | `77626537c571720becf9bf3ba907b3f1` | `65544cd93a344db70584b0e309bb61a85f25372a03e5276121cf2b0c3d14c9b5` |
-| **`AXDS3ZH_DEF.ROM`** | `16,777,216` | Stock-defaults 16MB full image (first 8MB stock IFD/ME, stock defaults for legacy GPUs) | `81d40ab54c39fb73ea66cefc9922acbc` | `d41d32db4321f36ff0b6ffb6bef5ff5590fc83797ce6b0535aac72f6b86fd9e0` |
+| **`AXDS3ZH_8M.bin`** | `8,388,608` | Modded 8MB BIOS-only region (`0x800000–0xFFFFFF`, preferred for Windows `-bios`) | `017969fa1e0988a8edf722226d85f63c` | `a9f07623008602a5fa4972058a3f6725f29febc63e83f1bdc414da3f2e455180` |
+| **`AXDS3ZH_DEF_8M.bin`** | `8,388,608` | Stock-defaults 8MB BIOS-only region (retains stock defaults for legacy/non-GOP GPUs) | `1814d994ceaa2e37f892fbad9b251ce0` | `29c372c1db3d3019e54d7f0973ef4a557eeb0417d6014d35164a25142071a2b4` |
+| **`AXDS3ZH.ROM`** | `16,777,216` | Modded 16MB full image (first 8MB IFD/ME byte-identical to stock) | `7a18822ce008ec7baca68891556cae5f` | `db3f7c424d336d6d57bdc3ae8f9c57d52ed6fc27dc40a1544706a12f3c737ec8` |
+| **`AXDS3ZH_DEF.ROM`** | `16,777,216` | Stock-defaults 16MB full image (first 8MB stock IFD/ME, stock defaults for legacy GPUs) | `0fbf82fb53686ee1346c8347f3396d50` | `46b615e92baafa8dde626a71f4fac1380280cdb503a3db6698f5dca779037400` |
 | [`bak/X9DS3009.bin`](bak/X9DS3009.bin) | `16,777,216` | Stock 16MB base image (`X9DS3009`, 2026-06-30 latest official) | `d5b825207f686e9711c93c11a41255d8` | `eee8bcd53d0cfda57a13ca8fa14fa645c1064121077f38eb9fd447761e532426` |
 
 </details>

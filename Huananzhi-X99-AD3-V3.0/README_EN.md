@@ -156,10 +156,10 @@ Huananzhi-X99-AD3-V3.0/
 
 | File | Size (Bytes) | Description | MD5 | SHA-256 |
 |---|---:|---|---|---|
-| **`AD3V3ZH_8M.bin`** | `8,388,608` | Modded 8MB BIOS-only region (`0x800000–0xFFFFFF`, preferred for Windows `-bios`) | `7a998e8119cbb103311a8c487d86e838` | `15b0bf3f908023427babc45255d298bf248e9d932e181aaa7bc6e22a73256662` |
-| **`AD3V3ZH_DEF_8M.bin`** | `8,388,608` | Stock-defaults 8MB BIOS-only region (retains stock defaults for legacy/non-GOP GPUs) | `10585ed7abbf86bf63a2b5a158820aa0` | `df04c38f5c0487a97ce21b4c29fb5ed4abe162dce2f9eb464eba1d706fff4dcf` |
-| **`AD3V3ZH.ROM`** | `16,777,216` | Modded 16MB full image (first 8MB IFD/ME byte-identical to stock) | `a6792152bc966165cb574557ef460923` | `513492b3ab88736031a845490161d627473250da22885f066946811d0bba5db5` |
-| **`AD3V3ZH_DEF.ROM`** | `16,777,216` | Stock-defaults 16MB full image (first 8MB stock IFD/ME, stock defaults for legacy GPUs) | `729106997dc27ecda1d2eeeebfa43a34` | `b096cafb9e8683a5a5198b30a0f6c19ae498f840ea3ef479067b3f442b0fe227` |
+| **`AD3V3ZH_8M.bin`** | `8,388,608` | Modded 8MB BIOS-only region (`0x800000–0xFFFFFF`, preferred for Windows `-bios`) | `6a9aa26f2d9713b1f24d7e51ec3235e1` | `2d4ea0f2c7cb025293a3ac37955ef0b8338f6334e09c2e7c02b71815de6e247a` |
+| **`AD3V3ZH_DEF_8M.bin`** | `8,388,608` | Stock-defaults 8MB BIOS-only region (retains stock defaults for legacy/non-GOP GPUs) | `36b50421a991b8bfb4046c51a0005382` | `f296d87757a518bbd20ee02b2bf9b629b6a71acf2b67acbabfa4ea8b548e614e` |
+| **`AD3V3ZH.ROM`** | `16,777,216` | Modded 16MB full image (first 8MB IFD/ME byte-identical to stock) | `15530fe820a1065a889fa4e06237de14` | `ecbcf0820d2123db59889c0c00ffd4697b3cfb56260e052a7a91e8ddf2fa23d3` |
+| **`AD3V3ZH_DEF.ROM`** | `16,777,216` | Stock-defaults 16MB full image (first 8MB stock IFD/ME, stock defaults for legacy GPUs) | `66eab76282ac84683b345500cbbc8f4b` | `73f03935e2d6eb391d55e7836133437e1774c73b286d68f1a8e2e99b3d03579a` |
 | [`bak/X9AD3010.bin`](bak/X9AD3010.bin) | `16,777,216` | Stock 16MB base image (`X9AD3010`, 2023-11-21) | `92adbf404dbac9c9749d88d46113edf8` | `a910fe0489791385fe4f84d50bf1905473dfc8db7567498d371c32371e1406f0` |
 
 </details>

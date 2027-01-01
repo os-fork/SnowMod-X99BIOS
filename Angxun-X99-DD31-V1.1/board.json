@@ -19,21 +19,21 @@
       "name": "DD31ZH_8M.bin",
       "size": 8388608,
       "role": "bios_8m_primary",
-      "sha256": "8181b753f2e168e0e2e8f8f01504eab85f38b601b4561da8311804a7d8f62318",
+      "sha256": "aa28176006681b1bf52e3b9b871f6087fab3de24a4f36767caf0f77386a56223",
       "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-DD31-V1.1/DD31ZH_8M.bin"
     },
     {
       "name": "DD31ZH_DEF_8M.bin",
       "size": 8388608,
       "role": "bios_8m_default",
-      "sha256": "8ccbd5492b3e4f0c1b229dfff39cd743873bd839db6509afb78e055d7763f0a9",
+      "sha256": "8f5919dff5ac5fb686c5a146925e33a8eab0fc19a8ff1f879278beaa3d010319",
       "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-DD31-V1.1/DD31ZH_DEF_8M.bin"
     },
     {
       "name": "DD31ZH.ROM",
       "size": 16777216,
       "role": "full_rom",
-      "sha256": "90a07f33a9a4da33ebb243eaaf1f5cf283f98fa9696ba78bb96bbec80405c376",
+      "sha256": "d6ffa588a740fbbbbc27262de9c0dd42f13aad3d7009a782d1fdd909ee2893d6",
       "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-DD31-V1.1/DD31ZH.ROM",
       "biosOffset": 8388608,
       "biosSize": 8388608,
@@ -44,7 +44,7 @@
       "name": "DD31ZH_DEF.ROM",
       "size": 16777216,
       "role": "full_rom_default",
-      "sha256": "187f70aa5a407fcabcacc3e4e69b5c811fd0e1f139d92d3c513b58f322ffde60",
+      "sha256": "a9bb2d65a1d34c32b2696c171387ba48296e2177b014a6a37aa1ffd58053b474",
       "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-DD31-V1.1/DD31ZH_DEF.ROM",
       "biosOffset": 8388608,
       "biosSize": 8388608,

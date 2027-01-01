@@ -35,14 +35,14 @@
       "name": "T8V70ZH_8M.bin",
       "size": 8388608,
       "role": "bios_8m_primary",
-      "sha256": "becf116e8f7413bea76afd0d70decdfb9e4d716a9150b1c198e4ed78356d681e",
+      "sha256": "658cd26659b52e6093b6cf6193e3ce7e18d7a38e6365fc49e8bf90379a8c4c49",
       "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/T8V70/T8V70ZH_8M.bin"
     },
     {
       "name": "T8V70ZH_DEF_8M.bin",
       "size": 8388608,
       "role": "bios_8m_default",
-      "sha256": "c1f4266c976d14cb0942026db97793307a34d11d967e10db6087771790db47ce",
+      "sha256": "5b827e271616eb6130bd20dc16b55552e020c15bf95801764347e6f33a765ee3",
       "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/T8V70/T8V70ZH_DEF_8M.bin"
     },
     {
@@ -71,7 +71,7 @@
       "name": "T8V70ZH.ROM",
       "size": 16777216,
       "role": "full_rom",
-      "sha256": "7524a8165f47bcb1a8392acf80b32908442ec199ecae5634cba2d99b19ce9770",
+      "sha256": "d58a6f641151bb5fce926b311780caf60ca1f40221d6d1736b0127acf86733f0",
       "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/T8V70/T8V70ZH.ROM",
       "biosOffset": 8388608,
       "biosSize": 8388608,
@@ -82,7 +82,7 @@
       "name": "T8V70ZH_DEF.ROM",
       "size": 16777216,
       "role": "full_rom_default",
-      "sha256": "2ec749cab96e8e25d789af26645f7e7d128bb7faf1f4fae57cc0d49dc0a7215a",
+      "sha256": "8454381ccb96f12da6d5dbac8c15ea6131920fad47fcc7a802a2b147710d0690",
       "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/T8V70/T8V70ZH_DEF.ROM",
       "biosOffset": 8388608,
       "biosSize": 8388608,

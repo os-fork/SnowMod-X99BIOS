@@ -19,21 +19,21 @@
       "name": "AXDM3ZH_8M.bin",
       "size": 8388608,
       "role": "bios_8m_primary",
-      "sha256": "05c8bd8fea1115196c4c91dffa0c8a35dd93641ffe2620c9afce0d44388c0e89",
+      "sha256": "ace0d0242bff9adddc83344b8c06c737253dade33add2db8c9323fa29812fa4e",
       "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99M-DM3-V3.2/AXDM3ZH_8M.bin"
     },
     {
       "name": "AXDM3ZH_DEF_8M.bin",
       "size": 8388608,
       "role": "bios_8m_default",
-      "sha256": "af51a735f80a661bf0d33dec84df4e0a676b51c98d1f963fce9a5f9688a6323f",
+      "sha256": "b1f68871ad33c8ae5c600b1c401b401b994c12a1b62d2045e303c46a7178d108",
       "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99M-DM3-V3.2/AXDM3ZH_DEF_8M.bin"
     },
     {
       "name": "AXDM3ZH.ROM",
       "size": 16777216,
       "role": "full_rom",
-      "sha256": "cbcc311d78f9f9c62b39bb83cd759a0170a1c472f56c96864d0b1891dc042476",
+      "sha256": "768f72ee66a0b92401075383a3d173ecaec5f2171f61da217ada8e4826017384",
       "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99M-DM3-V3.2/AXDM3ZH.ROM",
       "biosOffset": 8388608,
       "biosSize": 8388608,
@@ -44,7 +44,7 @@
       "name": "AXDM3ZH_DEF.ROM",
       "size": 16777216,
       "role": "full_rom_default",
-      "sha256": "c9c1f677e61c2dc33dd96c8275dcad819847d64947e1d56d2615b8d2bb8eadc1",
+      "sha256": "60c4496c8e2e3136ba52d5f53c1c602f7e41539c18c5d7b984a6ae4cf701f8ec",
       "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99M-DM3-V3.2/AXDM3ZH_DEF.ROM",
       "biosOffset": 8388608,
       "biosSize": 8388608,

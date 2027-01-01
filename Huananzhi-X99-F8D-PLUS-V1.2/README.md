@@ -163,10 +163,10 @@ Huananzhi-X99-F8D-PLUS-V1.2/
 
 | 文件 | 大小 (Bytes) | 说明 | MD5 | SHA-256 |
 |---|---:|---|---|---|
-| **`F8DPV12ZH_8M.bin`** | `8,388,608` | 魔改 8MB 纯 BIOS 区（`0x800000–0xFFFFFF`，Windows `-bios` 首选） | `ae72f11962c4ae3c837a12b266e9a13a` | `f0e11bd5fd2d92b45e85cbf9e4c0758e0732c30743490cbb8324c28b7db86a6e` |
-| **`F8DPV12ZH_DEF_8M.bin`** | `8,388,608` | 原版默认版 8MB 纯 BIOS 区（保持原厂默认设置，老显卡/无 GOP 兼容） | `1ee223f93462f8aa9b9ea64bdfcbb3a1` | `80daa225d7419baadee719cc497e5bb481dcc863b287130f0271c16bdee1bcdb` |
-| **`F8DPV12ZH.ROM`** | `16,777,216` | 魔改 16MB 完整镜像（前 8MB IFD/SPS 与原厂逐字节一致） | `0658dc66dd107b1a1a77f5f25c50889c` | `e7d2583c6cdf8809066fc81d9873635d7f0d6b93556646d320b3b9d9ccdec976` |
-| **`F8DPV12ZH_DEF.ROM`** | `16,777,216` | 原版默认版 16MB 完整镜像（前 8MB 原厂 IFD/SPS，保持原厂默认设置，老显卡兼容） | `213ba71638cf672be2d8b1ff91081ef3` | `9ee7a05f73b33bd1915fa8fd0ab2d4f18b41634dda793adb69c7985eee093ede` |
+| **`F8DPV12ZH_8M.bin`** | `8,388,608` | 魔改 8MB 纯 BIOS 区（`0x800000–0xFFFFFF`，Windows `-bios` 首选） | `589df2c9038038d3b0df21c0b45d5500` | `6369e9d5972bb1a557631cbfb97a138fd50b5868f629b48af19c7967a2a69af3` |
+| **`F8DPV12ZH_DEF_8M.bin`** | `8,388,608` | 原版默认版 8MB 纯 BIOS 区（保持原厂默认设置，老显卡/无 GOP 兼容） | `e965b57a8dd278a8892b0e0a9190858d` | `b50b7621649f17f14d22e106f6447113960c0a7b3a0f7151409d334b0926f34f` |
+| **`F8DPV12ZH.ROM`** | `16,777,216` | 魔改 16MB 完整镜像（前 8MB IFD/SPS 与原厂逐字节一致） | `6ef75aa19aa97d4ae6bd1b552fc9a8f8` | `95a891e16035f6781f9853b58f5f0c4891f60104ce9ec34078778e27b4f0d59b` |
+| **`F8DPV12ZH_DEF.ROM`** | `16,777,216` | 原版默认版 16MB 完整镜像（前 8MB 原厂 IFD/SPS，保持原厂默认设置，老显卡兼容） | `5d3d229d5d0ac6893049b3f853db4531` | `a3082ee007e4c956f3dff994f600f9d8a891652f6e1e05fb9bfeaa3de6d31d95` |
 | [`bak/F8DPV12.bin`](bak/F8DPV12.bin) | `16,777,216` | 原厂 16MB 底包（`$FID = X9F8P003`，`2022-12-10`） | `79BE30D903C458F411AF32CC06C9486A` | `657368742AA47515BA4BBC45F5E30E6793C1B212058BFD6FBC217D13C3DC69DA` |
 
 </details>

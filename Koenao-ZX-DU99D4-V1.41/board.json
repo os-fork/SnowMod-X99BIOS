@@ -19,21 +19,21 @@
       "name": "DU99D4ZH_8M.bin",
       "size": 8388608,
       "role": "bios_8m_primary",
-      "sha256": "8786da8e93c287d20e631507a4d2330c8d632e141a1982501e41871ac30cc91e",
+      "sha256": "68394015ca6d393afb3204b0e9b29d900eeabcbb5da16460de2c5b381a505183",
       "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/Koenao-ZX-DU99D4-V1.41/DU99D4ZH_8M.bin"
     },
     {
       "name": "DU99D4ZH_DEF_8M.bin",
       "size": 8388608,
       "role": "bios_8m_default",
-      "sha256": "c5ea62f8d6c843b3303265486e729553f11b0d3c449779b1003c6fa7a1354b19",
+      "sha256": "b65676c11969aee624c1d4cdf6142eb953b320cd446fd2e86d6c8f08d6f4ad89",
       "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/Koenao-ZX-DU99D4-V1.41/DU99D4ZH_DEF_8M.bin"
     },
     {
       "name": "DU99D4ZH.ROM",
       "size": 16777216,
       "role": "full_rom",
-      "sha256": "eb57d6684a44f1981527ea0b1d474e6dcdd9c28673ddb49746488d58b8faf553",
+      "sha256": "0187123cc75401dd0719d7b3b23a2b570d26f694451050882c5a12a43cae1e11",
       "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/Koenao-ZX-DU99D4-V1.41/DU99D4ZH.ROM",
       "biosOffset": 8388608,
       "biosSize": 8388608,
@@ -44,7 +44,7 @@
       "name": "DU99D4ZH_DEF.ROM",
       "size": 16777216,
       "role": "full_rom_default",
-      "sha256": "bde6c844e93a3f718f26361caf28f8949f97909335ff727fefd56508cd53ae61",
+      "sha256": "5bcb6b1a045753162f7f367fdfe8fcc30ef09e10675cc2fada81889729d1147b",
       "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/Koenao-ZX-DU99D4-V1.41/DU99D4ZH_DEF.ROM",
       "biosOffset": 8388608,
       "biosSize": 8388608,

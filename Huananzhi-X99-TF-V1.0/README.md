@@ -152,10 +152,10 @@ Huananzhi-X99-TF-V1.0/
 
 | 文件 | 大小 (Bytes) | 说明 | MD5 | SHA-256 |
 |---|---:|---|---|---|
-| **`TFV10ZH_8M.bin`** | `8,388,608` | 甜点版 8MB 纯 BIOS 区（Windows `-bios` 首选） | `338857de51c01c175928d3e65b11c2ec` | `8a383dd6e2249985fe244cac1b199717f09f1fa8d79ba50c60da3e0776e6cfce` |
-| **`TFV10ZH_DEF_8M.bin`** | `8,388,608` | 原版默认版 8MB 纯 BIOS 区（保留原厂默认设置，老显卡/无 GOP 兼容） | `ef7d2717a3ef8ea8b605f4387561db85` | `f986f4f03c8d5a85eb3513bb5577c711d980fc2ab67b75773827d204aa65985d` |
-| **`TFV10ZH.ROM`** | `16,777,216` | 魔改 16MB 完整镜像（原厂 IFD/ME + 魔改 BIOS 区） | `18d0baa2b2b3c619ae6f2a89cdd71926` | `deab9ca0efeeb110fc5897e3dee1ef13ce9b558ef6f9d983506328a8bed7c8c0` |
-| **`TFV10ZH_DEF.ROM`** | `16,777,216` | 原版默认版 16MB 完整镜像（保留原厂默认设置，老显卡兼容） | `d539ee8c01eb0b57361edb51e87b93d1` | `0ad18e90c13c99c251a3993e03a16244aa8618a3f5707ff314cca75b0da4a987` |
+| **`TFV10ZH_8M.bin`** | `8,388,608` | 甜点版 8MB 纯 BIOS 区（Windows `-bios` 首选） | `1bb7b03f96fb39d60e4e4c485ed5b272` | `4878919103fecc89653ac96d66eb6780ce7d866f8de10e3853d70ef49bf01d3a` |
+| **`TFV10ZH_DEF_8M.bin`** | `8,388,608` | 原版默认版 8MB 纯 BIOS 区（保留原厂默认设置，老显卡/无 GOP 兼容） | `32d68cec406a51c6dba504f14e975cdc` | `6b3ecb1387262bf15574d569a7f5d57c48ddb81b36a4e36dd13be07a0759a597` |
+| **`TFV10ZH.ROM`** | `16,777,216` | 魔改 16MB 完整镜像（原厂 IFD/ME + 魔改 BIOS 区） | `f8acf2e265326816eac1209aa8aa53e4` | `d341644a24932bcaf2320027dba8c1414820c118f10e2d86e5c6e28161393449` |
+| **`TFV10ZH_DEF.ROM`** | `16,777,216` | 原版默认版 16MB 完整镜像（保留原厂默认设置，老显卡兼容） | `1c56246ce4364de4efa9734bdace1c8c` | `8da87d3c934c6af9925f04ba16e52e2c622760178dfd4ade6b6967cc6401fa67` |
 | [`bak/tfjix30.bin`](bak/tfjix30.bin) | `16,777,216` | 原厂 16MB 底包（`$FID = G3X99016`，`2021-10-01`） | `9ABE039FA76410561C410122F502F2E4` | `BCBD7594CA66F4D18D26A1D2980F238ACAFEDB8E2ED646DCBAA0E5D2297EE7AC` |
 
 </details>

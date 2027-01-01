@@ -155,10 +155,10 @@ Huananzhi-X99-4MT-PLUS-V1.0/
 
 | 文件 | 大小 (Bytes) | 说明 | MD5 | SHA-256 |
 |---|---:|---|---|---|
-| **`X94TPZH_8M.bin`** | `8,388,608` | 魔改 8MB 纯 BIOS 区（`0x800000–0xFFFFFF`，Windows `-bios` 首选） | `d5903c9260ccb397115b3c8e964f71ed` | `3ac7b269f33601c604d56628fd35cf408a150fc5f7e69dfb7d786c312d634bbc` |
-| **`X94TPZH_DEF_8M.bin`** | `8,388,608` | 原版默认版 8MB 纯 BIOS 区（保持原厂默认设置，老显卡/无 GOP 兼容） | `65508f6eb6d08242dee16181584dd042` | `9eb398fdbbb3c275060476d94f965f67e5137edc577d60f5fc83653c5508e590` |
-| **`X94TPZH.ROM`** | `16,777,216` | 魔改 16MB 完整镜像（前 8MB IFD/SPS 与原厂逐字节一致） | `f06baaab83111802f844184c4c2145c1` | `33600558c0074ea40f62b177162f683469bb24decef63e449cee853f973d5b4f` |
-| **`X94TPZH_DEF.ROM`** | `16,777,216` | 原版默认版 16MB 完整镜像（前 8MB 原厂 IFD/SPS，保持原厂默认设置，老显卡兼容） | `8f911f3845defdb3ea5c5b771ca0a854` | `4429e81f24c990454bb24c119fdcefe8693933c956b726a101e0f3acb3ae2acc` |
+| **`X94TPZH_8M.bin`** | `8,388,608` | 魔改 8MB 纯 BIOS 区（`0x800000–0xFFFFFF`，Windows `-bios` 首选） | `e59001f6e82cde265cba74a5a3279b77` | `b2de7340f5afc9cebd36a8655787812afb6ea32e768746410db7115f2dea8e3d` |
+| **`X94TPZH_DEF_8M.bin`** | `8,388,608` | 原版默认版 8MB 纯 BIOS 区（保持原厂默认设置，老显卡/无 GOP 兼容） | `810e960b188aa02c79c2b1fc98381123` | `ff5254de89a75d2a6b106eb459ce9d66bc5648079e5a9f92fa3d5fd7d2e8cdbd` |
+| **`X94TPZH.ROM`** | `16,777,216` | 魔改 16MB 完整镜像（前 8MB IFD/SPS 与原厂逐字节一致） | `250c75d065bd81563fb1d1da86512ab2` | `9914eb7b2848aa2492ed95c1c2ab14e98a236f35bb1cb574994b48154a4f65dc` |
+| **`X94TPZH_DEF.ROM`** | `16,777,216` | 原版默认版 16MB 完整镜像（前 8MB 原厂 IFD/SPS，保持原厂默认设置，老显卡兼容） | `57c75c776587c287b1020a68b543bc5a` | `d847911267b29dbb8dc05aa94d12f907469409cbbea8ed46b4b3259cc4832540` |
 | [`bak/X94TP001.bin`](bak/X94TP001.bin) | `16,777,216` | 原厂 16MB 底包（`X94TP001`，2024-12-26） | `BAFA30018440B85FACEF0CB989C09C48` | `EE91B7FDD3BD666C92F99A8400AEAF30A11869743451871AB406429FB343D522` |
 
 </details>

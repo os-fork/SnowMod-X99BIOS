@@ -24,21 +24,21 @@
       "name": "MHD3ZH_8M.bin",
       "size": 8388608,
       "role": "bios_8m_primary",
-      "sha256": "ec558aa839ffd417b604ffffe4358c9007f418e14f22273415f199be8a0d1a7c",
+      "sha256": "b552509dc4c66b4d3df946d0be8913218ae9fc787762904f9c8706cecd5b67c3",
       "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99M-H-D3/MHD3ZH_8M.bin"
     },
     {
       "name": "MHD3ZH_DEF_8M.bin",
       "size": 8388608,
       "role": "bios_8m_default",
-      "sha256": "583ca96c61b64a2d3218967ed37cb71a96a9084e8a16a028583a587da1116d16",
+      "sha256": "d3292afe0bab3cbe0e94cb6d327783ddd7d1064328b0e39ccaf24a6b42ace5de",
       "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99M-H-D3/MHD3ZH_DEF_8M.bin"
     },
     {
       "name": "MHD3ZH.ROM",
       "size": 16777216,
       "role": "full_rom",
-      "sha256": "f3aef35cdb5fdce17fcba9e994748bb4a35dc763064eb0314eea3b3a4949dd90",
+      "sha256": "1f93a9ce60bbe1b5121357a0b88569eda22850518c620a50558fa0c910e98e59",
       "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99M-H-D3/MHD3ZH.ROM",
       "biosOffset": 8388608,
       "biosSize": 8388608,
@@ -49,7 +49,7 @@
       "name": "MHD3ZH_DEF.ROM",
       "size": 16777216,
       "role": "full_rom_default",
-      "sha256": "ea817242a32156c253a0565e1fcf04ceb7dbdce2b901e3f6cfc20e541911765a",
+      "sha256": "3732bf2677c3a82f2d2257bdfcdb984242dd505fa92ecf9b9ea0fd414d14d40f",
       "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99M-H-D3/MHD3ZH_DEF.ROM",
       "biosOffset": 8388608,
       "biosSize": 8388608,

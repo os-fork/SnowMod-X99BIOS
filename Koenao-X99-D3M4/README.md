@@ -147,10 +147,10 @@ Koenao-X99-D3M4/
 
 | 文件 | 大小 (Bytes) | 说明 | MD5 | SHA-256 |
 |---|---:|---|---|---|
-| **`D3M4ZH_8M.bin`** | `8,388,608` | 魔改 8MB 纯 BIOS 区（`0x800000–0xFFFFFF`，Windows `-bios` 首选） | `c2a06b5f84adf994b78060b0b45730bf` | `d3add38b4bd53514515ab7e26850987f15327d8dd6d73a5a9c9b0a1a320a2022` |
-| **`D3M4ZH_DEF_8M.bin`** | `8,388,608` | 原版默认版 8MB 纯 BIOS 区（保持原厂默认设置，老显卡/无 GOP 兼容） | `de87730ba002aacfc448667083cb1cb3` | `34b8447f155775c64dbd241ca1d5217f41cf1f953938a8d9501e8ee55969c29f` |
-| **`D3M4ZH.ROM`** | `16,777,216` | 魔改 16MB 完整镜像（前 8MB IFD/ME 与原厂逐字节一致） | `8a4f59b25e2368c8b75f7abe8add5c8f` | `7f1a32d55ac5758050fa536943b23b723e1dcce632701851ad16d5347a085ca6` |
-| **`D3M4ZH_DEF.ROM`** | `16,777,216` | 原版默认版 16MB 完整镜像（前 8MB 原厂 IFD/ME，保持原厂默认设置，老显卡兼容） | `24815c61bf02f4d33f472cc401f7ffb9` | `0d4adefb642ac4a45aa78e36eebc98b685b55457e70f705210a8c7bbbf39bad5` |
+| **`D3M4ZH_8M.bin`** | `8,388,608` | 魔改 8MB 纯 BIOS 区（`0x800000–0xFFFFFF`，Windows `-bios` 首选） | `316dc2bff45313ad6204d96827989204` | `9e0190769b2b73dee9bb2bb682a095a7453630c97a2d88a4bbc31c6cd1d8ac08` |
+| **`D3M4ZH_DEF_8M.bin`** | `8,388,608` | 原版默认版 8MB 纯 BIOS 区（保持原厂默认设置，老显卡/无 GOP 兼容） | `cd7a7626cc3da151d12f39dc9254458c` | `0a80c22ef107e50356cc9ced2be0abe510ded502559d598d4aef6e52a94e0aff` |
+| **`D3M4ZH.ROM`** | `16,777,216` | 魔改 16MB 完整镜像（前 8MB IFD/ME 与原厂逐字节一致） | `c33f8188f6737e1858c67131d27084ba` | `6114f6c87e4673b21a81b9c314486e63422182eabd6e1dc2ce187bdc2d59b3b0` |
+| **`D3M4ZH_DEF.ROM`** | `16,777,216` | 原版默认版 16MB 完整镜像（前 8MB 原厂 IFD/ME，保持原厂默认设置，老显卡兼容） | `583d5ebb6896f38f46353fdcdda63b4f` | `fb3eea363cd83b768532757221c9b8d133d5b5fc2c0a77f99e11672f1dac1da2` |
 | [`bak/X99D3M4_dump.bin`](bak/X99D3M4_dump.bin) | `16,777,216` | 原厂 16MB 底包 | `74ba47493916b43838b174c2ddf3d645` | `86346ab4ebef455070440ef825da928e86d43068c386c799ae9fe3e5e1edceff` |
 
 </details>

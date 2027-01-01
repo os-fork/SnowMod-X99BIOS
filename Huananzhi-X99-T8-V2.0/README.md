@@ -156,10 +156,10 @@ Huananzhi-X99-T8-V2.0/
 
 | 文件 | 大小 (Bytes) | 说明 | MD5 | SHA-256 |
 |---|---:|---|---|---|
-| **`T8V20ZH_8M.bin`** | `8,388,608` | 魔改 8MB 纯 BIOS 区（`0x800000–0xFFFFFF`，Windows `-bios` 首选） | `1fa61292fd837c39ba95d1a042fbe12e` | `17eb6f071672ae34b758ab4c762ea8981a2f7db128e324657973db43ddfa5614` |
-| **`T8V20ZH_DEF_8M.bin`** | `8,388,608` | 原版默认版 8MB 纯 BIOS 区（保持原厂默认设置，老显卡/无 GOP 兼容） | `fa1a6d7bd1f002adfd2c3df59f73443d` | `65119eafce43c9ee198449bb169ed71f2d51fcababea4fcce90fac6508368e94` |
-| **`T8V20ZH.ROM`** | `16,777,216` | 魔改 16MB 完整镜像（前 8MB IFD/ME 与原厂逐字节一致） | `1cfa77f8198cad6a106541a5f33093b5` | `f8f7dd1b49f0a7801df272f99c79acbbd2cac49082dc60bedaed3544ea01717a` |
-| **`T8V20ZH_DEF.ROM`** | `16,777,216` | 原版默认版 16MB 完整镜像（前 8MB 原厂 IFD/ME，保持原厂默认设置，老显卡兼容） | `7d0a824c738932a4930176153db9bfba` | `2b3db16718de700dc74e0cc25265e19820fd674aa8f1ebcfde42eee842a3d676` |
+| **`T8V20ZH_8M.bin`** | `8,388,608` | 魔改 8MB 纯 BIOS 区（`0x800000–0xFFFFFF`，Windows `-bios` 首选） | `ccb2e99312595c31c6dcff892ae185e3` | `724a30e916ca713a5a7121d768ebc1ad5a3dfe93985c92b01c3876f31d4c4260` |
+| **`T8V20ZH_DEF_8M.bin`** | `8,388,608` | 原版默认版 8MB 纯 BIOS 区（保持原厂默认设置，老显卡/无 GOP 兼容） | `ab27accef55ff730a8c154789ecb3656` | `90832406fa12f670a7e9ef90b7fd6a94e3a0a7264497f16b144b2421cdc081ba` |
+| **`T8V20ZH.ROM`** | `16,777,216` | 魔改 16MB 完整镜像（前 8MB IFD/ME 与原厂逐字节一致） | `830ab890f5e3d68770c8f6467cbaec36` | `9ec92517851e2f8c7d4cb060433e19242893a029c5631ae187542e10040ffaef` |
+| **`T8V20ZH_DEF.ROM`** | `16,777,216` | 原版默认版 16MB 完整镜像（前 8MB 原厂 IFD/ME，保持原厂默认设置，老显卡兼容） | `7c7889b3727d4afa93d4d9a276ccc4ef` | `103f875a45adc28cb20bdf58f562621743ee4a7e1d98c67996e030869c71ce95` |
 | [`bak/99T8V20.bin`](bak/99T8V20.bin) | `16,777,216` | 原厂 16MB 底包（`G3X99916`，2022-10-29） | `e7da87f3e6b5e0ec13e3a4ab79463ec8` | `e370d4da0ca59751286ae1ceb8af6076ad2d7ca171af326eed2c362ddb23aaa7` |
 
 </details>

@@ -22,21 +22,21 @@
       "name": "QD3ZH_8M.bin",
       "size": 8388608,
       "role": "bios_8m_primary",
-      "sha256": "1e4e16eedb97e11fc5ac1badd8dbfd2910f75112e0a8ba5f7296cf5f6d1ac034",
+      "sha256": "c801f9785f966eaf49377fc4fe7ec13e0982c6235403d90233ed13cfcd35a7e5",
       "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-QD3/QD3ZH_8M.bin"
     },
     {
       "name": "QD3ZH_DEF_8M.bin",
       "size": 8388608,
       "role": "bios_8m_default",
-      "sha256": "1af58da003efd3bd41d939224f2467a748a0dbfd547ea7c2cd6ae5e53e67ae2d",
+      "sha256": "f95a0fcc0a596dbc3472ca94fd4322d716346d2c21fb7235a7baf17e9cbe0102",
       "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-QD3/QD3ZH_DEF_8M.bin"
     },
     {
       "name": "QD3ZH.ROM",
       "size": 16777216,
       "role": "full_rom",
-      "sha256": "a324f123872e9ce6ced1f1f4425ff25a039ac8acb8fbd5708a656ac904ef606e",
+      "sha256": "11972111cb939eee7c5c054eb869219d60d536d023520d1ff147c9a446665e73",
       "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-QD3/QD3ZH.ROM",
       "biosOffset": 8388608,
       "biosSize": 8388608,
@@ -47,7 +47,7 @@
       "name": "QD3ZH_DEF.ROM",
       "size": 16777216,
       "role": "full_rom_default",
-      "sha256": "3e4993a6b9d62be2ca13676197c8eaf561b9d364f2b0ddaefd9dc4ac8df90b9a",
+      "sha256": "e6e911d13e4b0fb936614f6ae1a381898dd3ee91fa7d651d4961f1553ada1c9b",
       "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-QD3/QD3ZH_DEF.ROM",
       "biosOffset": 8388608,
       "biosSize": 8388608,

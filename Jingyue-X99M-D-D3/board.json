@@ -19,21 +19,21 @@
       "name": "X99MDZH_8M.bin",
       "size": 8388608,
       "role": "bios_8m_primary",
-      "sha256": "ab20014fa3f3b5c2a38e8609c5c01b78df1d675b646b1afbbdf143565d2c3a82",
+      "sha256": "b511e735b5187c87376430d1e35ed32cc48cf567bd3dd947c8fb897db538ba11",
       "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/Jingyue-X99M-D-D3/X99MDZH_8M.bin"
     },
     {
       "name": "X99MDZH_DEF_8M.bin",
       "size": 8388608,
       "role": "bios_8m_default",
-      "sha256": "1cf0d90d36d1f229ed2bb6671562176b8cb9a311e77d6fd6c002947514bf8567",
+      "sha256": "09ff30413159b3c803684cedf63889a8ecae2d4874b1c3a241f9973e01335776",
       "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/Jingyue-X99M-D-D3/X99MDZH_DEF_8M.bin"
     },
     {
       "name": "X99MDZH.ROM",
       "size": 16777216,
       "role": "full_rom",
-      "sha256": "ed50c921ac35567f19e460806e30283064d68637080268426d76cd07cbf234b5",
+      "sha256": "8142a80c4b883fce1f9217f58524a45bf532637aec6b3b319ebb82906c8b6cdd",
       "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/Jingyue-X99M-D-D3/X99MDZH.ROM",
       "biosOffset": 8388608,
       "biosSize": 8388608,
@@ -44,7 +44,7 @@
       "name": "X99MDZH_DEF.ROM",
       "size": 16777216,
       "role": "full_rom_default",
-      "sha256": "a1b3514541951134e9b6d5ea6f984b222dc568121530c15028ea3bcc64be9fec",
+      "sha256": "7ae41b6839f9c448aea3faed9484c9e6b44a0e2f8e166af3126ccfbe0f77e58f",
       "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/Jingyue-X99M-D-D3/X99MDZH_DEF.ROM",
       "biosOffset": 8388608,
       "biosSize": 8388608,

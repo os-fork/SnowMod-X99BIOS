@@ -22,21 +22,21 @@
       "name": "F8ZH_V50_8M.bin",
       "size": 8388608,
       "role": "bios_8m_primary",
-      "sha256": "5ec942836ce2c07fa9009dbf6278576f5bc09dab0e2ebb2324f2bb09422d1e7b",
+      "sha256": "a74acae3ab88d68638951c740585655c4034ac8d2a5dfb3e398aa6653c0162fa",
       "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-F8-V5.0/F8ZH_V50_8M.bin"
     },
     {
       "name": "F8ZH_V50_DEF_8M.bin",
       "size": 8388608,
       "role": "bios_8m_default",
-      "sha256": "3ae9b6c6010176316d1578ae8a646eed8b864a4ce7dda8106bf35de3bbf4e9b2",
+      "sha256": "cf0f51ba27b0196398b2baa57f8bd5b345402907cc817f34b1ce77236dc37dcc",
       "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-F8-V5.0/F8ZH_V50_DEF_8M.bin"
     },
     {
       "name": "F8ZH_V50.ROM",
       "size": 16777216,
       "role": "full_rom",
-      "sha256": "71ee9c7b7355f5e36c3d186fc592899066cccca8a3f8dcb3034521cd9a5f9a43",
+      "sha256": "9e7ddf7f81472776461815265851d496bd5b3a78c8f2fb7479115f5abd87cca3",
       "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-F8-V5.0/F8ZH_V50.ROM",
       "biosOffset": 8388608,
       "biosSize": 8388608,
@@ -47,7 +47,7 @@
       "name": "F8ZH_V50_DEF.ROM",
       "size": 16777216,
       "role": "full_rom_default",
-      "sha256": "a20994e890275e5fc3e3a2d1529d619c4a21fff3b379a2035fc532c667d5e10b",
+      "sha256": "6b2d4ceeab3e32efdacc78d60168fc590fd461f855146a05a39d8849fcde105d",
       "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-F8-V5.0/F8ZH_V50_DEF.ROM",
       "biosOffset": 8388608,
       "biosSize": 8388608,

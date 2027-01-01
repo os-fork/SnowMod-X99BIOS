@@ -166,10 +166,10 @@ EVGA-X99-FTW-K/
 
 | 文件 | 大小 (Bytes) | 说明 | MD5 | SHA-256 |
 |---|---:|---|---|---|
-| **`E097ZH_8M.bin`** | `8,388,608` | 魔改 8MB 纯 BIOS 区（`0x800000–0xFFFFFF`，Windows `-bios` 首选） | `555ac13dd6f2829b7d2dab9138b7fe65` | `f8decca83c161fde1df88d5ea30973f7d97d6ff5bbffd290ee97cfa48b704509` |
-| **`E097ZH_DEF_8M.bin`** | `8,388,608` | 原版默认版 8MB 纯 BIOS 区（保持原厂默认设置，老显卡/无 GOP 兼容） | `52a7485ce8d822a307d7f14f9760eb7a` | `5f7b9303d020e0fd53131a9ff3539fe97a33c1e232455dbbdd7a581802a13958` |
-| **`E097ZH.ROM`** | `16,777,216` | 魔改 16MB 完整镜像（前 8MB IFD/ME 与原厂逐字节一致） | `90e61ece3b709d39198159db8ac65211` | `c8361a93b1270da0f6b1fa7b91ead8c14271af291b4b18e4d26b01baa852de20` |
-| **`E097ZH_DEF.ROM`** | `16,777,216` | 原版默认版 16MB 完整镜像（前 8MB 原厂 IFD/ME，保持原厂默认设置，老显卡兼容） | `255515bbfee61e11ea33524dec370222` | `e0e1badf0532eebffeb1ad3a7a2a5ca4faafe725c747daeb449600e76e9e83ad` |
+| **`E097ZH_8M.bin`** | `8,388,608` | 魔改 8MB 纯 BIOS 区（`0x800000–0xFFFFFF`，Windows `-bios` 首选） | `8e15ebfe811a7b03201123fef3365afb` | `951b5a2cb229a3c7e7a925c8f42426a09edaff83be0c6753a697f898daf01b1e` |
+| **`E097ZH_DEF_8M.bin`** | `8,388,608` | 原版默认版 8MB 纯 BIOS 区（保持原厂默认设置，老显卡/无 GOP 兼容） | `1136fefcdbac830abb3b1fa0e509d7cc` | `643aabc12cfe51c95f74671d03d88702182894cde08e041437b4f7872fa70d99` |
+| **`E097ZH.ROM`** | `16,777,216` | 魔改 16MB 完整镜像（前 8MB IFD/ME 与原厂逐字节一致） | `b603d539225474b9e2acb9133f5e6341` | `2cba08e4d791c6b464cbfb284f19eb6d27dcb767b8f7e4eac602ff0265cbe647` |
+| **`E097ZH_DEF.ROM`** | `16,777,216` | 原版默认版 16MB 完整镜像（前 8MB 原厂 IFD/ME，保持原厂默认设置，老显卡兼容） | `613fed67154b52e8cfd793e78035dcca` | `58d718f9f3cf88226563cf54203908cdb0209c5e2e8002ca3304b3c94eab2dd8` |
 | [`bak/1E097208.bin`](bak/1E097208.bin) | `16,777,216` | 原厂 16MB 底包（`1ASUX208`，BIOS 2.08，`2019-06-28`，官方 `E097_flashtool_208.zip`） | `b22f05a632c9f37ccfb908cd83f44269` | `2a30c17b73b6b28b453a70e44d20a80503ef2f6064822028dc69796fe03ef52f` |
 
 </details>

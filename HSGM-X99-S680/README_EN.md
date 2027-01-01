@@ -168,10 +168,10 @@ HSGM-X99-S680/
 
 | File | Size (Bytes) | Description | MD5 | SHA-256 |
 |---|---:|---|---|---|
-| **`HSS680ZH_8M.bin`** | `8,388,608` | Modded 8MB BIOS-only region (`0x800000–0xFFFFFF`, preferred for Windows `-bios`) | `a5eeb02147a9388c89423a268633afc2` | `f08fcb7b8c9ce679f45403301151dccd63bce4e9e58d2ca6c74b134d4472972f` |
-| **`HSS680ZH_DEF_8M.bin`** | `8,388,608` | Stock-defaults 8MB BIOS-only region (retains stock defaults for legacy/non-GOP GPUs) | `ac7f5f5b683837cdc5418dc3f1bdf04b` | `cd5c6ebbf6039818db15e59c578c80134667006147d964d0f6b3367a6c9d3f40` |
-| **`HSS680ZH.ROM`** | `16,777,216` | Modded 16MB full image (first 8MB IFD/ME byte-identical to stock) | `45a436744bd07ddd25556e88f8f3eaf4` | `666231325ca1b3bc82a424097f27211fa8d99b2266ff297349c8c6aa0e012823` |
-| **`HSS680ZH_DEF.ROM`** | `16,777,216` | Stock-defaults 16MB full image (first 8MB stock IFD/ME, stock defaults for legacy GPUs) | `19bac361bda9685c63b6ccd199fb2205` | `7e3f15041f41a378c81d99bed1797e2bb11254dbca225fcbf6a8f76cbcf62ac7` |
+| **`HSS680ZH_8M.bin`** | `8,388,608` | Modded 8MB BIOS-only region (`0x800000–0xFFFFFF`, preferred for Windows `-bios`) | `e4f9324d9d7ddc51153aba7076e9ceca` | `ceb70c9b2b943a53d975b1996b2f2d36fb5b536a7586b6f641bdebae5aa55258` |
+| **`HSS680ZH_DEF_8M.bin`** | `8,388,608` | Stock-defaults 8MB BIOS-only region (retains stock defaults for legacy/non-GOP GPUs) | `841a4fa77daefcce9126a31cf0a239d6` | `4dddb1d5f60141abdd1d23d49d38dad617ed0f039c5cbf62f553436d7578b0e8` |
+| **`HSS680ZH.ROM`** | `16,777,216` | Modded 16MB full image (first 8MB IFD/ME byte-identical to stock) | `18cb7cbdc577929cc0cb1f2fe0a2a843` | `695dc0fd7a5992ad01c897c910c448ec6171ce22a3be8fc48f894f4160ead4bc` |
+| **`HSS680ZH_DEF.ROM`** | `16,777,216` | Stock-defaults 16MB full image (first 8MB stock IFD/ME, stock defaults for legacy GPUs) | `f7f8ab84594d26f8cb10285dd4f617be` | `0f548f7e4c5ee01db2d808b7c60e3e3ba9a25c0d4fc296a2ecca7df9b77f4152` |
 | [`bak/x99s680.rom`](bak/x99s680.rom) | `16,777,216` | Stock 16MB base image (`$FID = FLX99011`, 2022-05-07) | `DB1AE0B3E316265C76AC2903E3D34F93` | `A0340F882E8BC75F23E74AE8DCBF0424C5399153CA19B1B40B147D23B3FC8CF4` |
 
 </details>

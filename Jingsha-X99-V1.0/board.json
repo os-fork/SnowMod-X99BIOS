@@ -19,21 +19,21 @@
       "name": "JSV10ZH_8M.bin",
       "size": 8388608,
       "role": "bios_8m_primary",
-      "sha256": "b2b570604735ad60465ffacec151375687400c13f58413a63a35a5d67763b6ec",
+      "sha256": "d0e1a75adbd7c1924e1f7b09717ed44ee7cabdb0fc404b2bcbb739befdb0ad88",
       "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/Jingsha-X99-V1.0/JSV10ZH_8M.bin"
     },
     {
       "name": "JSV10ZH_DEF_8M.bin",
       "size": 8388608,
       "role": "bios_8m_default",
-      "sha256": "b515af76dddd129c08c51aa51c1b76ba203b4801cfbe81fbbadd128235ea4494",
+      "sha256": "f566b19ec41cb80b775e408e71c9a4406af60aa88290a6c478f22ff5b8b0599a",
       "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/Jingsha-X99-V1.0/JSV10ZH_DEF_8M.bin"
     },
     {
       "name": "JSV10ZH.ROM",
       "size": 16777216,
       "role": "full_rom",
-      "sha256": "59fd3a94a1ef6b60aa2b68885325136f47a7715c6f37030a8955ce3d7982a97b",
+      "sha256": "cee6a31ad30bbba793fffe47f9d49369de7377267e24f9396e28f1b4fb6727fe",
       "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/Jingsha-X99-V1.0/JSV10ZH.ROM",
       "biosOffset": 8388608,
       "biosSize": 8388608,
@@ -44,7 +44,7 @@
       "name": "JSV10ZH_DEF.ROM",
       "size": 16777216,
       "role": "full_rom_default",
-      "sha256": "16c2630078414a6c03e0d8eef69a3b4b7bc696ad866b021008ab02015b532772",
+      "sha256": "d2acbda33ee3653dfb40cd41de6f597ad71bf4d12050e54a4e76cbfb04bba415",
       "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/Jingsha-X99-V1.0/JSV10ZH_DEF.ROM",
       "biosOffset": 8388608,
       "biosSize": 8388608,

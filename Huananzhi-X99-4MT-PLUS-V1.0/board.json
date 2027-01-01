@@ -19,21 +19,21 @@
       "name": "X94TPZH_8M.bin",
       "size": 8388608,
       "role": "bios_8m_primary",
-      "sha256": "3ac7b269f33601c604d56628fd35cf408a150fc5f7e69dfb7d786c312d634bbc",
+      "sha256": "b2de7340f5afc9cebd36a8655787812afb6ea32e768746410db7115f2dea8e3d",
       "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/X94TP/X94TPZH_8M.bin"
     },
     {
       "name": "X94TPZH_DEF_8M.bin",
       "size": 8388608,
       "role": "bios_8m_default",
-      "sha256": "9eb398fdbbb3c275060476d94f965f67e5137edc577d60f5fc83653c5508e590",
+      "sha256": "ff5254de89a75d2a6b106eb459ce9d66bc5648079e5a9f92fa3d5fd7d2e8cdbd",
       "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/X94TP/X94TPZH_DEF_8M.bin"
     },
     {
       "name": "X94TPZH.ROM",
       "size": 16777216,
       "role": "full_rom",
-      "sha256": "33600558c0074ea40f62b177162f683469bb24decef63e449cee853f973d5b4f",
+      "sha256": "9914eb7b2848aa2492ed95c1c2ab14e98a236f35bb1cb574994b48154a4f65dc",
       "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/X94TP/X94TPZH.ROM",
       "biosOffset": 8388608,
       "biosSize": 8388608,
@@ -44,7 +44,7 @@
       "name": "X94TPZH_DEF.ROM",
       "size": 16777216,
       "role": "full_rom_default",
-      "sha256": "4429e81f24c990454bb24c119fdcefe8693933c956b726a101e0f3acb3ae2acc",
+      "sha256": "d847911267b29dbb8dc05aa94d12f907469409cbbea8ed46b4b3259cc4832540",
       "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/X94TP/X94TPZH_DEF.ROM",
       "biosOffset": 8388608,
       "biosSize": 8388608,

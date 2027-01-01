@@ -19,21 +19,21 @@
       "name": "AXP3ZH_8M.bin",
       "size": 8388608,
       "role": "bios_8m_primary",
-      "sha256": "5fac10041937c1fc6f8dba9cf847c9e11939e8b1d4e656066a8445940cf1f594",
+      "sha256": "42ff936b8b5eff2e5a91a4977d0a94b42334256c9bb14e8b51b522f976a26dfe",
       "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-P3-V5.23/AXP3ZH_8M.bin"
     },
     {
       "name": "AXP3ZH_DEF_8M.bin",
       "size": 8388608,
       "role": "bios_8m_default",
-      "sha256": "d9d51f697842dabfbc51c5bbf811a76f2e30ceaeb466bc091931566b8fe2330d",
+      "sha256": "69e389003af2c3555317fc58e0a8ffa81ee6409bea1a4ca535d8291c33c36824",
       "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-P3-V5.23/AXP3ZH_DEF_8M.bin"
     },
     {
       "name": "AXP3ZH.ROM",
       "size": 16777216,
       "role": "full_rom",
-      "sha256": "823bb950e515f9473f786d186661df88c5db59b1f8b23918df31750130979c28",
+      "sha256": "e2bbb7e7a0022d6e554c0caaa1c7aa84ea5c94c8b8d788fadc741a2408fc196b",
       "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-P3-V5.23/AXP3ZH.ROM",
       "biosOffset": 8388608,
       "biosSize": 8388608,
@@ -44,7 +44,7 @@
       "name": "AXP3ZH_DEF.ROM",
       "size": 16777216,
       "role": "full_rom_default",
-      "sha256": "e53cf41838ac9f639f08e184cba551b8f40336aee11f77380a58f7e25d3a2b13",
+      "sha256": "6b7db8dcbef6e536b9b253ff1d4ec502aacb98c0e087ee69c4baa86b4c89f90e",
       "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-P3-V5.23/AXP3ZH_DEF.ROM",
       "biosOffset": 8388608,
       "biosSize": 8388608,

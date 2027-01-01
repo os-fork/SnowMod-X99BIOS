@@ -147,10 +147,10 @@ Huananzhi-X99-QD4-V1.0/
 
 | File | Size (Bytes) | Description | MD5 | SHA-256 |
 |---|---:|---|---|---|
-| **`QD4ZH_8M.bin`** | `8,388,608` | Modded 8MB BIOS-only region (`0x800000–0xFFFFFF`, preferred for Windows `-bios`) | `3596172db277fac358d7afe3d114f0cd` | `64340abfa7dcb43032a9816593ba786e98bc8f5eb272368bcce51040a9257b3d` |
-| **`QD4ZH_DEF_8M.bin`** | `8,388,608` | Stock-defaults 8MB BIOS-only region (retains stock defaults for legacy/non-GOP GPUs) | `f737256d0d7586c1d2c2339919d3c70c` | `e9208d80620b6ba4ade5a8f3b4aa04da0143cafa5cdbd475f6aedb0974a665d1` |
-| **`QD4ZH.ROM`** | `16,777,216` | Modded 16MB full image (first 8MB IFD/ME byte-identical to stock) | `c8e200d2aef6ebe3746bd3a4a5e644fb` | `266976c7c45100b9d51da02082c9891fceab43544687192489de3a920f8d3c04` |
-| **`QD4ZH_DEF.ROM`** | `16,777,216` | Stock-defaults 16MB full image (first 8MB stock IFD/ME, stock defaults for legacy GPUs) | `6fb1e9dd6d5ac259f29131d126f92d9b` | `a3386e32bb8abe58a7081143f4ee966603ccdc9fc9996eaf562c7a94dd3a2683` |
+| **`QD4ZH_8M.bin`** | `8,388,608` | Modded 8MB BIOS-only region (`0x800000–0xFFFFFF`, preferred for Windows `-bios`) | `d161b01dd197231b0284aaa81c1d3ebe` | `facc5105ee89da11e24236e93f7a500eb92f4d959ad7f9f79fb937c4e2398f3a` |
+| **`QD4ZH_DEF_8M.bin`** | `8,388,608` | Stock-defaults 8MB BIOS-only region (retains stock defaults for legacy/non-GOP GPUs) | `7778ce085c3642346d62be537ebd7243` | `f325f86dd75eb617b01b6cf93fdcb216321d8843933f21626fd3e68cfa25d64e` |
+| **`QD4ZH.ROM`** | `16,777,216` | Modded 16MB full image (first 8MB IFD/ME byte-identical to stock) | `118a36629f301eb5b6bef5a75ceca11a` | `b44af9c3b1745174f32880a2c06165e47697db515f7e813c4c282d990225ade9` |
+| **`QD4ZH_DEF.ROM`** | `16,777,216` | Stock-defaults 16MB full image (first 8MB stock IFD/ME, stock defaults for legacy GPUs) | `8b4bd030e291e85bf0a5ee53ef806a15` | `090758e6a58265e031c701f01c264c475f6b64b1e2643a0bb68d37774e73de6a` |
 | [`bak/QD4V10.bin`](bak/QD4V10.bin) | `16,777,216` | Stock 16MB base image (`H81X9903`, 2022-10-10) | `1b8da14b7968af4f76f35c1204ccd7e5` | `67fb351308197c5a4fa4dd9343b0470ed99a682e7e6e4f18ee060337ea2447c0` |
 
 </details>

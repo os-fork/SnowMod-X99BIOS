@@ -19,21 +19,21 @@
       "name": "XD4ZH_8M.bin",
       "size": 8388608,
       "role": "bios_8m_primary",
-      "sha256": "35eb20c413ff8e93422fbb056884bbc0aea07de10803459557751ddbfb58d373",
+      "sha256": "7773aa2917ec63391491c1c3eef8362a0daa45d6622ca1e9b77c61f66146205f",
       "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-XD4-V2.0/XD4ZH_8M.bin"
     },
     {
       "name": "XD4ZH_DEF_8M.bin",
       "size": 8388608,
       "role": "bios_8m_default",
-      "sha256": "9e675a838abd138ab74713b7ec401fb9b6675e7669966fbd17fc234b25734351",
+      "sha256": "a93c38476752e35ef4440df91f0aba7c2cce3b035c8b1feb9fedfc49bbc9b9dd",
       "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-XD4-V2.0/XD4ZH_DEF_8M.bin"
     },
     {
       "name": "XD4ZH.ROM",
       "size": 16777216,
       "role": "full_rom",
-      "sha256": "84425288f694906d58c957e7454334d752a8e23dea9d6edd7ac2170818b03632",
+      "sha256": "8066709dce58d816d4b0d3aeb43e739a1386618e7a2b5d2bbc14569784048e9e",
       "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-XD4-V2.0/XD4ZH.ROM",
       "biosOffset": 8388608,
       "biosSize": 8388608,
@@ -44,7 +44,7 @@
       "name": "XD4ZH_DEF.ROM",
       "size": 16777216,
       "role": "full_rom_default",
-      "sha256": "bcad8f53c34ceb1484053b3d6742a35b39f010f6ff90c055f173c39462a8d28e",
+      "sha256": "99d3bad9fa99da1e967849919b3dce8fae068a033d1c1f184350ab4923ca2061",
       "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-XD4-V2.0/XD4ZH_DEF.ROM",
       "biosOffset": 8388608,
       "biosSize": 8388608,

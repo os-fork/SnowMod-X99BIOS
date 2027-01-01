@@ -19,21 +19,21 @@
       "name": "2D3ZH_8M.bin",
       "size": 8388608,
       "role": "bios_8m_primary",
-      "sha256": "f1d2ab1bc7033a7c55da17df5dbe52f2c2da6b3a08ffed77bc3ba1dc21bd0580",
+      "sha256": "818f515f990a79cbcd5c443c228336c51a06c03120271df9a001634fda697780",
       "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-2D3-V1.02/2D3ZH_8M.bin"
     },
     {
       "name": "2D3ZH_DEF_8M.bin",
       "size": 8388608,
       "role": "bios_8m_default",
-      "sha256": "28c762193b80b7a5d4420db87e28cdf65e304332c5a8507017cacb75e6310599",
+      "sha256": "0b5e90cb0d9dfdc488c55b2dfc3d78faaf732866ef65f78903365275676f2937",
       "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-2D3-V1.02/2D3ZH_DEF_8M.bin"
     },
     {
       "name": "2D3ZH.ROM",
       "size": 16777216,
       "role": "full_rom",
-      "sha256": "f6b7370fa0caddbb400e2887b581e7a365789b840245a265abafdfffe4861b87",
+      "sha256": "cbb0178803cf3ef9d8be544595ffc595663e8a3f3d77b6bdf56225e173fd65ef",
       "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-2D3-V1.02/2D3ZH.ROM",
       "biosOffset": 8388608,
       "biosSize": 8388608,
@@ -44,7 +44,7 @@
       "name": "2D3ZH_DEF.ROM",
       "size": 16777216,
       "role": "full_rom_default",
-      "sha256": "6d6cb0af9e7765606e492cf965f5805cc2d10e71e3341fc23407a75deca707fe",
+      "sha256": "ae968fa0304945c32dd4dffcffc29b8458eb9d254ae8e06f903c703173d805a8",
       "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-2D3-V1.02/2D3ZH_DEF.ROM",
       "biosOffset": 8388608,
       "biosSize": 8388608,
