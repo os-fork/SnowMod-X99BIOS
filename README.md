@@ -1337,7 +1337,7 @@
 - 亮点：中英对照与批注菜单 + SimSun 16px 点阵字库 + 主镜像保留已实测经典 `A134C001`（`IntelSetup=0x17CB`，IA/CLR 双路负压）+ 解锁 `OverClocking Feature`/`Page Policy`/`Memory Training`/`XE Ratio Limit` 及 `Memory Timings & Voltage Override` + 四重默认值同步调优；另附可选 `AD3ZH_V5.ROM` / `AD3ZH_V5_8M.bin`（v5 IA/CLR/SA 三路负压 + PCU CSR `0x0A0040E8/EC`，⚠️ 暂未实机测试）
 
 **Angxun-X99-XD3** — [`Angxun-X99-XD3/`](Angxun-X99-XD3/README.md)，镜像 `XD3ZH.ROM` / `XD3ZH_8M.bin`（另附 `_DEF` 原厂保守默认伴随版 `XD3ZH_DEF.ROM` / `XD3ZH_DEF_8M.bin`）
-- 主板：昂迅 X99-XD3 V2.11 主板（单路 DDR3，C612 SPS）
+- 主板：昂迅 X99-XD3 V2.11 / V2.2 主板（单路 DDR3，C612 SPS，兼容 `$FID = X9XD3003 / X9XD3004`）
 - 下载：[8MB 镜像][XD3-8M] · [16MB 镜像][XD3-16M] · [完整刷写套件（一键刷写）][XD3-KIT]
 - 基底：汉化底包 `X9XD3003_ZH_16M.bin`（V2.11，`2026-05-07`）；精准移除 `0x306F2 rev 0x3D` 微码并保留 `FIT`/`MPDT` 与 E5 v4 微码 `0x0B000038`
 - ReBAR：官方原生 `PciBus`（免工具）

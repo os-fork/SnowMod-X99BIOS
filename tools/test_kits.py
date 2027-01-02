@@ -35,6 +35,9 @@ def verify(gui=None, source=None):
             assert cfg["dangerProductRegex"] == pc["danger_product_regex"]
             assert cfg["dangerVersionRegex"] == pc["danger_version_regex"]
             assert cfg["dangerBiosDate"] == pc["danger_bios_date"]
+            expected_compat = pc.get("compatible_fids") or []
+            assert cfg.get("compatibleFids", []) == expected_compat
+            assert ("compatibleFids" in cfg) == bool(expected_compat)
             with TemporaryDirectory(dir=tmp) as stage:
                 target = Path(stage)
                 kit.stage(cfg, target)

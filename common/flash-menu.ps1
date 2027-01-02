@@ -26,7 +26,11 @@ try {
     if ($Cfg.flash.programmerOnly -ne $false -or $Cfg.flash.biosOnly -ne $true -or !$Cfg.id) { throw '禁止 Windows 刷写' }
     Write-Host '================================================================' -ForegroundColor Cyan
     Write-Host '  SnowMod X99 BIOS 刷写套件 v6.5' -ForegroundColor White
-    Write-Host "  目标主板 : $($Cfg.id)    FID : $($Cfg.fid)" -ForegroundColor Cyan
+    $fidBanner = [string]$Cfg.fid
+    if ($Cfg.PSObject.Properties['compatibleFids'] -and @($Cfg.compatibleFids).Count -gt 0) {
+        $fidBanner += ' (兼容: ' + (@($Cfg.compatibleFids) -join ', ') + ')'
+    }
+    Write-Host "  目标主板 : $($Cfg.id)    FID : $fidBanner" -ForegroundColor Cyan
     Write-Host '================================================================' -ForegroundColor Cyan
     Write-Host '  [风险与免责声明] 刷写 BIOS 存在变砖风险（刷错固件或中途断电需编程器救砖）。' -ForegroundColor Red
     Write-Host '  本工具按“现状”免费提供，请务必核对 PCB 丝印一致，继续操作即视为自行承担风险。' -ForegroundColor Red

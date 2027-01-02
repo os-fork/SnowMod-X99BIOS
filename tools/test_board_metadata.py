@@ -95,6 +95,13 @@ class BoardMetadataTest(unittest.TestCase):
         self.assertEqual(ms["danger_bios_date"], "2025-01-02")
         self.assertIsNone(revs)
 
+        # Optional compatible_fids preserved when present and copied
+        old_cf = make_entry("Board-CF", "CF1")
+        old_cf["flash_precheck"]["compatible_fids"] = ["CF2"]
+        mcf, _ = bm.merge_board_precheck(old_cf, fid="CF1", static_smbios=["S"])
+        self.assertEqual(mcf["compatible_fids"], ["CF2"])
+        self.assertIsNot(mcf["compatible_fids"], old_cf["flash_precheck"]["compatible_fids"])
+
         # Unknown key rejected
         bad_old = make_entry("Board-U", "U1")
         bad_old["flash_precheck"]["extra_typo"] = "oops"
@@ -174,6 +181,41 @@ class BoardMetadataTest(unittest.TestCase):
         self.assertIn("duplicates", msg)
         self.assertIn("itself", msg)
         self.assertIn("mismatch", msg)
+
+    def test_compatible_fids_validation_and_collisions(self):
+        good = make_entry("Good-A", "FA1")
+        good["flash_precheck"]["compatible_fids"] = ["FA2"]
+        self.assertEqual(bm.validate_entry(good), [])
+        bm.validate_manifest({"board_count": 1, "shared_fid_groups": {}, "boards": [good]})
+
+        for bad_val, expected_sub in (
+            ("FA2", "list[str]"),
+            ([""], "invalid entries"),
+            (["-"], "invalid entries"),
+            ([" FA2 "], "invalid entries"),
+            (["FA2", "FA2"], "duplicates"),
+            (["FA1"], "primary fid"),
+        ):
+            with self.subTest(bad_val=bad_val):
+                e = make_entry("Bad", "FA1")
+                e["flash_precheck"]["compatible_fids"] = bad_val
+                errs = bm.validate_entry(e)
+                self.assertTrue(any(expected_sub in x for x in errs), f"Expected {expected_sub!r} in {errs!r}")
+
+        # Cross-board collision with another board's primary fid
+        b1 = make_entry("B1", "F1")
+        b1["flash_precheck"]["compatible_fids"] = ["F2"]
+        b2 = make_entry("B2", "F2")
+        with self.assertRaisesRegex(ValueError, "collides with primary fid"):
+            bm.validate_manifest({"board_count": 2, "shared_fid_groups": {}, "boards": [b1, b2]})
+
+        # Cross-board collision with another board's compatible_fids
+        c1 = make_entry("C1", "FC1")
+        c1["flash_precheck"]["compatible_fids"] = ["FC_SHARED"]
+        c2 = make_entry("C2", "FC2")
+        c2["flash_precheck"]["compatible_fids"] = ["FC_SHARED"]
+        with self.assertRaisesRegex(ValueError, "also registered on"):
+            bm.validate_manifest({"board_count": 2, "shared_fid_groups": {}, "boards": [c1, c2]})
 
     def test_live_boards_json_passes(self):
         data = json.loads(bm.BOARDS_JSON.read_bytes())

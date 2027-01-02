@@ -2606,14 +2606,17 @@
       },
       "flash_precheck": {
         "fid": "X9XD3003",
+        "compatible_fids": [
+          "X9XD3004"
+        ],
         "shared_fid_siblings": [],
         "expected_memory": "DDR3",
         "expected_sockets": 1,
-        "expected_product_regex": "X99-XD3|X9XD3003",
+        "expected_product_regex": "X99-XD3|X9XD3003|X9XD3004",
         "danger_product_regex": "X99-XD4|X99\\s*DS3|X99-DS3|X99\\s*DS4|X99-DS4|X99-QD3|X99-2D3|X99-DD31|X99-DD41|X99-P3|X99-P8D3|X99M-DM3|X99-?DM3",
         "danger_version_regex": "X9XD4|X9DS3|X9DS4|X9QD3|X92D3|X9D31|X9D41|X99P3|XP8D3|X9DM3",
         "danger_bios_date": "",
-        "pcb_check_note": "请核对主板 PCB 丝印与底包为 昂迅 X99-XD3 V2.11（单路 DDR3，C612 南桥 SPS，PCHSTRP0=0x41209783，$FID=X9XD3003，2026-05-07，NCT5532D，16MB SPI）；严禁与 DDR4 版 X99-XD4 (X9XD4001/X9XD4006)、桌面桥 X99-DS3 (X9DS3009)、X99-QD3、双路 DD31/DD41/2D3 或其他非 X9XD3003 批次混刷！",
+        "pcb_check_note": "请核对主板 PCB 丝印与底包为 昂迅 X99-XD3 V2.11 / V2.2（单路 DDR3，C612 南桥 SPS，PCHSTRP0=0x41209783，$FID=X9XD3003 / X9XD3004，NCT5532D，16MB SPI）；严禁与 DDR4 版 X99-XD4 (X9XD4001/X9XD4006)、桌面桥 X99-DS3 (X9DS3009)、X99-QD3、双路 DD31/DD41/2D3 或其他非 X9XD3003/X9XD3004 批次混刷！",
         "static_smbios_sample": [
           "American Megatrends Inc.",
           "5.11",

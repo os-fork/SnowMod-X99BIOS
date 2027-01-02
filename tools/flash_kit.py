@@ -116,6 +116,9 @@ def config(entry, tag, *, image_root=None, hardware_by_id=None):
                   sockets=pc["expected_sockets"], expectedMemory=pc["expected_memory"],
                   expectedProductRegex=pc["expected_product_regex"], sharedFidSiblings=pc["shared_fid_siblings"],
                   pcbCheckNote=pc["pcb_check_note"], flash=policy, variants=variants)
+    compat_fids = list(pc.get("compatible_fids") or [])
+    if compat_fids:
+        result["compatibleFids"] = compat_fids
     for k in ("product_regex", "version_regex", "bios_date"):
         result["danger" + k.title().replace("_","")] = pc["danger_"+k]
     if bios:

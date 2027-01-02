@@ -386,6 +386,44 @@ try {
         $found = @(Get-RunningKernelBlockers)
         Assert-Result ($found.Count -eq 4 -and $found.Contains('ACE-BOOT (开机常驻反作弊)') -and $found.Contains('vgk (反作弊)') -and $found.Contains('HAWK (底层内核驱动)') -and $found.Contains('PawnIO (底层内核驱动)')) 'Get-RunningKernelBlockers match'
     }
+    # 回归测试：Angxun-X99-XD3 兼容 FID (X9XD3004) 备份/恢复放行、目标镜像严格校验与 V2.2 预检。
+    & {
+        $Cfg = Get-Content "$repo\Angxun-X99-XD3\board.json" -Raw -Encoding UTF8 | ConvertFrom-Json
+        Assert-Result ($Cfg.PSObject.Properties['compatibleFids'] -and @($Cfg.compatibleFids) -contains 'X9XD3004') 'XD3 compatibleFids contains X9XD3004'
+        $f3003 = Join-Path $root.FullName 'xd3_3003.bin'
+        $f3004 = Join-Path $root.FullName 'xd3_3004.bin'
+        $fUnk  = Join-Path $root.FullName 'xd3_unk.bin'
+        [IO.File]::WriteAllBytes($f3003, [Text.Encoding]::ASCII.GetBytes('...X9XD3003...'))
+        [IO.File]::WriteAllBytes($f3004, [Text.Encoding]::ASCII.GetBytes('...X9XD3004...'))
+        [IO.File]::WriteAllBytes($fUnk,  [Text.Encoding]::ASCII.GetBytes('...UNKNOWN9...'))
+        $yellowMsgs = New-Object 'System.Collections.Generic.List[string]'
+        $redMsgs = New-Object 'System.Collections.Generic.List[string]'
+        function Write-Host($Object, $ForegroundColor) {
+            if ($ForegroundColor -eq 'Yellow') { [void]$yellowMsgs.Add([string]$Object) }
+            elseif ($ForegroundColor -eq 'Red') { [void]$redMsgs.Add([string]$Object) }
+        }
+        $yellowMsgs.Clear(); $redMsgs.Clear()
+        Confirm-BoardId $f3004 '当前 BIOS 备份' -AllowCompatible
+        Assert-Result ($yellowMsgs.Count -eq 0 -and $redMsgs.Count -eq 0) 'XD3 V2.2 backup with -AllowCompatible emits no warnings'
+
+        $yellowMsgs.Clear(); $redMsgs.Clear()
+        Confirm-BoardId $f3004 '待恢复的本机备份' -AllowCompatible
+        Assert-Result ($yellowMsgs.Count -eq 0 -and $redMsgs.Count -eq 0) 'XD3 V2.2 restore backup with -AllowCompatible emits no warnings'
+
+        $yellowMsgs.Clear(); $redMsgs.Clear()
+        Confirm-BoardId $f3004 '待刷 BIOS 镜像' -HighRisk
+        Assert-Result ($redMsgs.Count -eq 1 -and $yellowMsgs.Count -eq 0) 'XD3 V2.2 target image without -AllowCompatible must still warn red'
+
+        $yellowMsgs.Clear(); $redMsgs.Clear()
+        Confirm-BoardId $fUnk '当前 BIOS 备份' -AllowCompatible
+        Assert-Result ($yellowMsgs.Count -ge 1 -and ($yellowMsgs -join "`n").Contains('X9XD3003 / X9XD3004') -and $redMsgs.Count -eq 0) 'XD3 unknown backup warns yellow with compatible FID list'
+
+        $BoardPrecheck = $Cfg
+        $BoardPrecheck | Add-Member -NotePropertyName ExpectedSockets -NotePropertyValue $BoardPrecheck.sockets
+        $BbProd = 'X99-XD3'; $BbVer = 'V2.2'; $BiosVer = '5.11'; $BiosDate = '2026-12-14'; $MemType = 'DDR3'; $SocketCount = 1
+        . $riskBlock
+        Assert-Result ($HwRiskLevel -eq 'OK') "Angxun-X99-XD3 V2.2 precheck expected OK, got $HwRiskLevel"
+    }
     'PASS flash simulation'
 } finally {
     Pop-Location

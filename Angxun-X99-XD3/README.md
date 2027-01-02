@@ -11,8 +11,8 @@
 | **原版默认版（`_DEF`）** | `XD3ZH_DEF_8M.bin` | 保留全部魔改功能；开 CSM、关 4G/ReBAR、`0 mV` | **MBR 系统盘（传统 Legacy 引导）必选！** 老显卡（如 `R9 390` 等不支持 ReBAR 的老卡）/ 矿卡 / 无 UEFI GOP 亮机卡 / 不确定分区表或兼容性 |
 | **甜点默认版** | `XD3ZH_8M.bin` | 关 CSM、开 4G/ReBAR、鸡血甜点预设 | **仅限**：已确认 **GPT 分区系统盘（UEFI 引导）** + 支持纯 UEFI/GOP 且兼容 Above 4G/ReBAR 的主流显卡 |
 
-> **适用主板**：昂迅 X99-XD3 V2.11（单路 DDR3，C612 南桥 SPS，`PCHSTRP0 = 0x41209783`，`$FID = X9XD3003`，`2026-05-07`，`NCT5532D`，16 MB SPI Flash） ｜ **验证状态**：✅ 社区已实测（B 站网友 [诗歌诗歌剧](https://www.bilibili.com/video/BV1mQCqz5ExC#reply327815908016) 12-22 21:35 反馈「昂讯xd3已成功」；23:59 后续追问了电压偏高与 AVX2 掉频问题）
-> **严禁跨刷**：DDR4 版 `X99-XD4`（`X9XD4001` / `X9XD4006`）、桌面桥 `X99-DS3`（`X9DS3009`）、`X99-DS4`、`X99-QD3`、双路 `DD31` / `DD41` / `2D3`、`P3` / `P8D3` / `DM3` 或其他非 `X9XD3003` 批次！
+> **适用主板**：昂迅 X99-XD3 V2.11 / V2.2（单路 DDR3，C612 南桥 SPS，`PCHSTRP0 = 0x41209783`，`$FID = X9XD3003`（V2.11，2026-05-07）/ `X9XD3004`（V2.2，2026-12-14，整片逐模块比对确认 IFD/ME/FIT/微码/硬件驱动完全一致），`NCT5532D`，16 MB SPI Flash） ｜ **验证状态**：✅ 社区已实测（B 站网友 [诗歌诗歌剧](https://www.bilibili.com/video/BV1mQCqz5ExC#reply327815908016) 12-22 21:35 反馈「昂讯xd3已成功」；23:59 后续追问了电压偏高与 AVX2 掉频问题）
+> **严禁跨刷**：DDR4 版 `X99-XD4`（`X9XD4001` / `X9XD4006`）、桌面桥 `X99-DS3`（`X9DS3009`）、`X99-DS4`、`X99-QD3`、双路 `DD31` / `DD41` / `2D3`、`P3` / `P8D3` / `DM3` 或其他非 `X9XD3003` / `X9XD3004` 批次！
 >
 > [Discussion #63](https://github.com/snow930/SnowMod-X99BIOS/discussions/63) — jcss01 使用 E5-2673 v3、2×8 GB DDR3-1600 和 RX 580 2048SP，甜点版正常点亮，全核 3.1 GHz，ReBAR 已开启。
 > **快速入口**：[📥 下载一键刷写套件](https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-XD3-V2.11/X99-XD3-flash-kit.zip)
@@ -34,7 +34,7 @@
 ## ⚠️ 刷前必看
 
 > [!CAUTION]
-> 1. **核对主板型号与硬件规格**：请务必确认主板为 **昂迅 X99-XD3 V2.11**（单路 DDR3，C612 南桥 SPS，`PCHSTRP0 = 0x41209783`，`$FID = X9XD3003`，`2026-05-07`，`NCT5532D`，16 MB SPI Flash）后再刷写；**严禁**与 DDR4 版 `X99-XD4`（`X9XD4001` / `X9XD4006`）、桌面桥 `X99-DS3`（`X9DS3009`）、`X99-DS4`、`X99-QD3`、双路 `DD31` / `DD41` / `2D3`、`P3` / `P8D3` / `DM3` 或其他非 `X9XD3003` 批次混刷！
+> 1. **核对主板型号与硬件规格**：请务必确认主板为 **昂迅 X99-XD3 V2.11 / V2.2**（单路 DDR3，C612 南桥 SPS，`PCHSTRP0 = 0x41209783`，`$FID = X9XD3003` / `X9XD3004`，`NCT5532D`，16 MB SPI Flash）后再刷写；**严禁**与 DDR4 版 `X99-XD4`（`X9XD4001` / `X9XD4006`）、桌面桥 `X99-DS3`（`X9DS3009`）、`X99-DS4`、`X99-QD3`、双路 `DD31` / `DD41` / `2D3`、`P3` / `P8D3` / `DM3` 或其他非 `X9XD3003` / `X9XD3004` 批次混刷！
 > 2. **刷机时按显卡选择 `[1]` 或 `[2]`**：运行刷写脚本时会提示选择版本——主流支持 UEFI GOP 的显卡 + GPT 系统盘请选 **`[1]` 甜点默认版**（`XD3ZH_8M.bin`，默认关 CSM、开原生 ReBAR，现已统一升级至 **`SnowMod v5.6 RC9`** 并采用 **`FV_MAIN` 零挪动原地 `PAD (0xF0)` 重建**，含 `A134C001 v5.6 RC9` + `A134S3Pei v5.6` + `SnowModGopLogoDxe` v2，支持 IA/CLR/SA 三路 `5–1000 mV` 负压、`PL1/PL2 = Auto` 按出厂熔丝 TDP `1.2x/1.4x` 运行）；若使用老显卡、矿卡、无 GOP 显卡、MBR 系统盘或不确定兼容性，请先选 **`[2]` 原版默认版**（`XD3ZH_DEF_8M.bin`，保留全部魔改功能但保持原厂默认开启 CSM、关闭 4G/ReBAR、`0 mV`）。
 > 3. **优先仅刷 8 MB BIOS 区**：推荐优先运行 **`一键刷写BIOS.bat`**（自动备份原片至 `本机备份/<run>-BIOS备份.bin`），不动主板原厂 IFD/ME 与网卡 MAC，风险更低、也方便随时回退。
 > 4. **避免中文 BIOS 乱码**：使用 `_DEF` 原版默认版或开启 CSM 时，**切勿在 `视频 (Video) = 传统模式 (Legacy)` 状态下直接开启 `大于 4G 地址解码`（Above 4G Decoding）**（会导致传统 VBE 初始化失败、回退 80×25 纯文本模式而满屏乱码）。现代 UEFI 显卡如需开启 4G/ReBAR，请直接刷甜点版并断电清 CMOS，或在 BIOS 内按顺序操作：**先将 `CSM → 视频` 改为 `UEFI` 保存重启 → 再禁用 `CSM` → 最后开启 `Above 4G` / `ReBAR`**；无 GOP 老卡/矿卡保持 `_DEF` 默认关闭 4G 即可。若已出现乱码，断电清 CMOS 即可恢复。
@@ -120,6 +120,7 @@
 
 1. **原厂基底 + 完整保留汉化与 DMI/IFD/ME**：
    - `XD3ZH.ROM` 前 8 MB（Flash Descriptor / IFD + Intel ME，`PCHSTRP0 = 0x41209783`，C612 SPS）与底包 `X9XD3003_ZH_16M.bin` 逐字节一致；
+   - `V2.2`（`$FID = X9XD3004`，`2026-12-14`）已与 `X9XD3003_ZH_16M.bin` 完成整片逐模块核验：前 8 MB IFD/ME（`b5c3cc2c...2e5e46fe`）、FIT/微码表、`NCT5532D` Super-I/O 及全部硬件驱动逐字节一致（仅 `$FID`/SMBIOS/时间戳、英文 HII 资源及 2023 Secure Boot 证书差异）；`X9XD3004` 已登记至 `compatibleFids`，V2.2 主板刷写时不再弹出 FID 不匹配提醒；
    - 后 8 MB BIOS 区保留底包 `DAF4BF89` SMBIOS 静态数据（`INTEL / X99-XD3 / V2.11 / MB-202605072026`）、原厂原生 ReBAR `PciBus`、全部原厂 UEFI 驱动与汉化点阵字库（**全固件 0 缺字**）；
    - **`FV_MAIN` 零挪动原地 `PAD (0xF0)` 重建（`2027-01-02`）**：修复历史构建中 209 个未改动原厂模块移位隐患（另移除 1 个原厂 Logo 槽位）；7 个被改/移除的原厂槽位（`PpmInitialize`、`Setup`、`Platform`、`9221315B`、`AMITSE`、原厂 `Logo`、`$SPF`）原地填入精确等长 `PAD (0xF0)`，新模块与 `SnowModBrandDxe` / `SnowModGopLogoDxe` / `A134C001` 依次追加至原厂 `FV[1]` 末尾空闲区（16 MB ROM 偏移 `0xBD44F8`，8 MB 镜像内 `0x3D44F8` 起），全部 236 个未改动原厂模块实现 **`0` 移位、`0` 间隙**，重建后末尾仍余 `1.34 MB` 空闲空间。
 2. **`A134C001 v5.6 (RC9)` + `A134S3Pei v5.6` 全动态鸡血与三路负压引擎**：

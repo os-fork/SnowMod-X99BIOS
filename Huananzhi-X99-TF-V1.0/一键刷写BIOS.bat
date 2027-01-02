@@ -252,20 +252,29 @@ function Invoke-FlashTool([string[]]$Options, [switch]$Allow26, [switch]$Quiet, 
     }
 }
 
-function Confirm-BoardId($Path, [string]$Label, [switch]$HighRisk) {
+function Confirm-BoardId($Path, [string]$Label, [switch]$HighRisk, [switch]$AllowCompatible) {
     if ([string]::IsNullOrWhiteSpace($Cfg.fid)) { throw '套件缺少 FID，停止刷写' }
     $bytes = [IO.File]::ReadAllBytes((Resolve-Path -LiteralPath $Path).Path)
     $data = [Text.Encoding]::GetEncoding(28591).GetString($bytes)
-    if ($data.Contains([string]$Cfg.fid)) { return }
+    $expectedFids = @([string]$Cfg.fid)
+    if ($AllowCompatible -and $Cfg.PSObject.Properties['compatibleFids'] -and $Cfg.compatibleFids) {
+        foreach ($cf in @($Cfg.compatibleFids)) {
+            if (![string]::IsNullOrWhiteSpace([string]$cf)) { $expectedFids += [string]$cf }
+        }
+    }
+    foreach ($fid in $expectedFids) {
+        if ($data.Contains($fid)) { return }
+    }
     # 避免把全 00 或全 FF 的无效回读当作旧版固件。
     if ($data.Trim([char[]]@(0,255)).Length -eq 0) {
         throw "${Label}内容为空，停止刷写"
     }
+    $fidDesc = $expectedFids -join ' / '
     if ($HighRisk) {
-        Write-Host "  [高风险] ${Label}中未找到登记 FID $($Cfg.fid)。请核对主板型号、PCB 版本和固件来源，误刷可能导致无法启动。无法确认请按回车取消。" -ForegroundColor Red
+        Write-Host "  [高风险] ${Label}中未找到登记 FID ${fidDesc}。请核对主板型号、PCB 版本和固件来源，误刷可能导致无法启动。无法确认请按回车取消。" -ForegroundColor Red
         return
     }
-    Write-Host "  [提醒] ${Label}中未找到套件 FID $($Cfg.fid)。同一硬件版本的新旧 BIOS 可能使用不同 FID。" -ForegroundColor Yellow
+    Write-Host "  [提醒] ${Label}中未找到套件 FID ${fidDesc}。同一硬件版本的新旧 BIOS 可能使用不同 FID。" -ForegroundColor Yellow
     Write-Host '  请核对主板型号、PCB 版本和批次，无法确认时请取消。' -ForegroundColor Yellow
 }
 
@@ -329,11 +338,11 @@ function Invoke-VerifiedWrite($Image, [bool]$Full) {
     Write-Host "  本机备份已保存: $(Join-Path $pwd $saved)" -ForegroundColor Gray
     Write-Host '  提示：请妥善保存“本机备份”目录（本机专属救砖备份，切勿与仓库“原厂底包”混淆）。' -ForegroundColor DarkGray
     if ($Full) {
-        Confirm-BoardId $saved '本机整片备份' -HighRisk
+        Confirm-BoardId $saved '本机整片备份' -HighRisk -AllowCompatible
         Confirm-BoardId $Image.name '待刷整片镜像' -HighRisk
     } else {
-        Confirm-BoardId $saved '当前 BIOS 备份'
-        if ($Image.role -eq 'restore') { Confirm-BoardId $Image.name '待恢复的本机备份' }
+        Confirm-BoardId $saved '当前 BIOS 备份' -AllowCompatible
+        if ($Image.role -eq 'restore') { Confirm-BoardId $Image.name '待恢复的本机备份' -AllowCompatible }
         else { Confirm-BoardId $Image.name '待刷 BIOS 镜像' -HighRisk }
     }
     if ($Image.role -eq 'restore' -and $Image.unverified) {
@@ -464,7 +473,11 @@ try {
     if ($Cfg.flash.programmerOnly -ne $false -or $Cfg.flash.biosOnly -ne $true -or !$Cfg.id) { throw '禁止 Windows 刷写' }
     Write-Host '================================================================' -ForegroundColor Cyan
     Write-Host '  SnowMod X99 BIOS 刷写套件 v6.5' -ForegroundColor White
-    Write-Host "  目标主板 : $($Cfg.id)    FID : $($Cfg.fid)" -ForegroundColor Cyan
+    $fidBanner = [string]$Cfg.fid
+    if ($Cfg.PSObject.Properties['compatibleFids'] -and @($Cfg.compatibleFids).Count -gt 0) {
+        $fidBanner += ' (兼容: ' + (@($Cfg.compatibleFids) -join ', ') + ')'
+    }
+    Write-Host "  目标主板 : $($Cfg.id)    FID : $fidBanner" -ForegroundColor Cyan
     Write-Host '================================================================' -ForegroundColor Cyan
     Write-Host '  [风险与免责声明] 刷写 BIOS 存在变砖风险（刷错固件或中途断电需编程器救砖）。' -ForegroundColor Red
     Write-Host '  本工具按“现状”免费提供，请务必核对 PCB 丝印一致，继续操作即视为自行承担风险。' -ForegroundColor Red

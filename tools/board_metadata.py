@@ -23,12 +23,17 @@ CURATED_PRECHECK_KEYS: tuple[str, ...] = (
     "danger_bios_date",
     "pcb_check_note",
 )
+OPTIONAL_CURATED_PRECHECK_KEYS: tuple[str, ...] = ("compatible_fids",)
 DERIVED_PRECHECK_KEYS: tuple[str, ...] = (
     "fid",
     "shared_fid_siblings",
     "static_smbios_sample",
 )
-ALLOWED_PRECHECK_KEYS: frozenset[str] = frozenset(CURATED_PRECHECK_KEYS) | frozenset(DERIVED_PRECHECK_KEYS)
+ALLOWED_PRECHECK_KEYS: frozenset[str] = (
+    frozenset(CURATED_PRECHECK_KEYS)
+    | frozenset(OPTIONAL_CURATED_PRECHECK_KEYS)
+    | frozenset(DERIVED_PRECHECK_KEYS)
+)
 PRESERVED_BOARD_KEYS: tuple[str, ...] = (
     "images",
     "flash_script_prefix",
@@ -153,6 +158,10 @@ def merge_board_precheck(
     for k in CURATED_PRECHECK_KEYS:
         val = old_pc[k]
         merged[k] = list(val) if isinstance(val, list) else val
+    for k in OPTIONAL_CURATED_PRECHECK_KEYS:
+        if k in old_pc:
+            val = old_pc[k]
+            merged[k] = list(val) if isinstance(val, list) else val
     merged["static_smbios_sample"] = list(static_smbios)
 
     reviewed = old_entry.get("precheck_reviewed")
@@ -253,6 +262,19 @@ def validate_entry(
     if "pcb_check_note" in pc and not isinstance(pc["pcb_check_note"], str):
         fail(f"pcb_check_note must be str, got {type(pc['pcb_check_note']).__name__}")
 
+    if "compatible_fids" in pc:
+        cf = pc["compatible_fids"]
+        if not isinstance(cf, list):
+            fail(f"compatible_fids must be list[str], got {type(cf).__name__}")
+        else:
+            invalid_cf = [x for x in cf if not is_valid_fid(x) or x != x.strip()]
+            if invalid_cf:
+                fail(f"compatible_fids contains invalid entries: {invalid_cf!r}")
+            if len(cf) != len(set(cf)):
+                fail(f"compatible_fids contains duplicates: {cf!r}")
+            if is_valid_fid(fid) and fid in cf:
+                fail(f"compatible_fids must not contain primary fid {fid!r}")
+
     sibs = pc.get("shared_fid_siblings")
     if not isinstance(sibs, list) or not all(isinstance(s, str) and s.strip() for s in sibs):
         fail(f"shared_fid_siblings must be list[str], got {sibs!r}")
@@ -329,6 +351,21 @@ def validate_manifest(
                 elif strict_order and act != exp:
                     errs.append(f"shared_fid_groups[{fid}] order mismatch: got {act!r}, expected {exp!r}")
 
+    primary_by_fid: dict[str, list[str]] = {}
+    compat_by_fid: dict[str, list[str]] = {}
+    for entry in boards:
+        b = entry.get("board")
+        if not isinstance(b, str) or not b.strip():
+            continue
+        efid = entry.get("fid")
+        if is_valid_fid(efid):
+            primary_by_fid.setdefault(efid, []).append(b)
+        pc = entry.get("flash_precheck")
+        if isinstance(pc, dict) and isinstance(pc.get("compatible_fids"), list):
+            for cfid in pc["compatible_fids"]:
+                if is_valid_fid(cfid) and cfid == cfid.strip():
+                    compat_by_fid.setdefault(cfid, []).append(b)
+
     for entry in boards:
         board = entry["board"]
         errs.extend(
@@ -339,6 +376,19 @@ def validate_manifest(
                 strict_order=strict_order,
             )
         )
+        pc = entry.get("flash_precheck")
+        if isinstance(pc, dict) and isinstance(pc.get("compatible_fids"), list):
+            seen_cf: set[str] = set()
+            for cfid in pc["compatible_fids"]:
+                if not is_valid_fid(cfid) or cfid != cfid.strip() or cfid in seen_cf:
+                    continue
+                seen_cf.add(cfid)
+                primary_others = sorted(x for x in primary_by_fid.get(cfid, []) if x != board)
+                if primary_others:
+                    errs.append(f"{board}: compatible_fid {cfid!r} collides with primary fid of {primary_others}")
+                compat_others = sorted(x for x in compat_by_fid.get(cfid, []) if x != board)
+                if compat_others:
+                    errs.append(f"{board}: compatible_fid {cfid!r} also registered on {compat_others}")
 
     if errs:
         raise ValueError("board_metadata validation failed:\n  - " + "\n  - ".join(errs))

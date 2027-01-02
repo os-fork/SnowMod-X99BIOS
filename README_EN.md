@@ -1337,7 +1337,7 @@ All 117 boards in this repository include 116 boards on **SnowMod v5.6** and 1 G
 - Highlights: full Chinese–English reference & annotation UI + SimSun 16px bitmap font + primary image keeps community-tested classic `A134C001` (`IntelSetup=0x17CB`, IA/CLR undervolt) + unlocked `OverClocking Feature`/`Page Policy`/`Memory Training`/`XE Ratio Limit` & `Memory Timings & Voltage Override` + 4-store defaults synced; optional `AD3ZH_V5.ROM` / `AD3ZH_V5_8M.bin` (v5 3-rail IA/CLR/SA undervolt + PCU CSR `0x0A0040E8/EC`, ⚠️ untested on real hardware) included
 
 **Angxun-X99-XD3** — [`Angxun-X99-XD3/`](Angxun-X99-XD3/README_EN.md), images `XD3ZH.ROM` / `XD3ZH_8M.bin` (plus stock-defaults companion `XD3ZH_DEF.ROM` / `XD3ZH_DEF_8M.bin`)
-- Board: ANGXUN X99-XD3 V2.11 Motherboard (single-socket DDR3, C612 SPS)
+- Board: ANGXUN X99-XD3 V2.11 / V2.2 Motherboard (single-socket DDR3, C612 SPS; compatible with `$FID = X9XD3003 / X9XD3004`)
 - Download: [8MB image][XD3-8M] · [16MB image][XD3-16M] · [Flash Kit][XD3-KIT]
 - Base: localized `X9XD3003_ZH_16M.bin` (V2.11, `2026-05-07`); `0x306F2 rev 0x3D` removed with `FIT`/`MPDT` preserved, E5 v4 microcode kept at `0x0B000038`
 - ReBAR: stock native `PciBus` (no tool)
