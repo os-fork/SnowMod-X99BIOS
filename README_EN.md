@@ -208,7 +208,7 @@ All 117 boards in this repository include 116 boards on **SnowMod v5.6** and 1 G
 
 <a id="supported-boards"></a>
 
-### 📋 Supported Motherboards (17 Brands / 114 Models)
+### 📋 Supported Motherboards (17 Brands / 117 Models)
 
 #### HUANANZHI (27)
 
@@ -1628,7 +1628,7 @@ All 117 boards in this repository include 116 boards on **SnowMod v5.6** and 1 G
 - Download: [8MB image][JSSED3-8M] · [16MB image][JSSED3-16M] · [Flash Kit][JSSED3-KIT] (⚠️ untested on real hardware)
 - Base: [Discussion #89](https://github.com/snow930/SnowMod-X99BIOS/discussions/89) stock `YBIOS.rom` (SMBIOS `JIKE / X99SE_D3 / V1.0`, `10/08/2026`); `0x306F2` removed with `FIT`/`MPDT` preserved, E5 v4 `0x0B000038` preserved, clean single-`StdDefaults` NVRAM rebuilt
 - ReBAR: stock native `PciBus` (`Setup[0x48]` / `Setup[0x49]`) enabled out-of-the-box (no `ReBarState.exe`)
-- Highlights: full Chinese–English reference & annotation UI + SimSun 16px bitmap font (919 glyphs) + `A134C001 v5.6` (`Jssed3A134D` + 3 `PpmInitialize` patches + `A134S3Pei v5.6`) + unlocked `0x03F0`/`0x007D`/`0x007E`/`0x0381`/`0x03A3` + all 23 controls 4-store synced (incl. `_DEF` variant) + 3-layer SnowMod branding & adaptive `SnowModGopLogoDxe`
+- Highlights: full Chinese–English reference & annotation UI + SimSun 16px bitmap font (924 glyphs) + `A134C001 v5.6` (`Jssed3A134D` + 3 `PpmInitialize` patches + `A134S3Pei v5.6`) + unlocked `0x03F0`/`0x007D`/`0x007E`/`0x0381`/`0x03A3` + all 23 controls 4-store synced (incl. `_DEF` variant) + 3-layer SnowMod branding & adaptive `SnowModGopLogoDxe`
 
 **Angxun-X99-A3-V1.2** — [`Angxun-X99-A3-V1.2/`](Angxun-X99-A3-V1.2/README_EN.md), images `A3V12ZH.ROM` / `A3V12ZH_8M.bin`
 - Board: ANGXUN X99-A3 V1.2 (`$FID = X99A3004`, 2024-03-14, SIO `NCT5532D`)

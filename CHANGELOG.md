@@ -41,7 +41,7 @@
 
 * 响应 [Discussion #89](https://github.com/snow930/SnowMod-X99BIOS/discussions/89)（`@Meeguru`）适配 [劲鲨 `X99SE_D3 V1.0`](Jingsha-X99SE-D3/README.md)（单路双通道 4 槽 DDR3，`$FID = X94TP001`，SMBIOS `JIKE / X99SE_D3 / V1.0`，`10/08/2026`，非 C612 `ME 9.1.40.1000`，`PCHSTRP0 = 0x0020D483`，`NCT5532D`，16 MB SPI）。
 * 登记 `SHARED_FID_GROUPS["X94TP001"]` 跨刷防护提示：**严禁与同 `$FID` 但为正统 C612（`SPS 3.1.3.72`）的华南 `X99-4MT PLUS V1.0` 混刷**。
-* 采用 `SnowMod v5.6` 全套工艺（精准清除 `0x306F2` + 维护 `FIT`/`MPDT`、纯净 `FV[0]` 单条 `StdDefaults`、`A134C001 v5.6` + `PpmInitialize` 3 补丁 + `A134S3Pei v5.6`、保留原厂原生 ReBAR `PciBus`、解锁 `0x03F0`/`0x007D`/`0x007E`/`0x0381`/`0x03A3`、全 23 项四重默认同步 + `_DEF` 伴随版、`SimSun 16px` 919 字形 0 缺字、三层品牌印记 + `SnowModGopLogoDxe`）。
+* 采用 `SnowMod v5.6` 全套工艺（精准清除 `0x306F2` + 维护 `FIT`/`MPDT`、纯净 `FV[0]` 单条 `StdDefaults`、`A134C001 v5.6` + `PpmInitialize` 3 补丁 + `A134S3Pei v5.6`、保留原厂原生 ReBAR `PciBus`、解锁 `0x03F0`/`0x007D`/`0x007E`/`0x0381`/`0x03A3`、全 23 项四重默认同步 + `_DEF` 伴随版、`SimSun 16px` 924 字形 0 缺字、三层品牌印记 + `SnowModGopLogoDxe`）。
 
 ---
 

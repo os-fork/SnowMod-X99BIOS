@@ -208,7 +208,7 @@
 
 <a id="supported-boards"></a>
 
-### 📋 支持主板一览（共 17 品牌 / 114 款主板）
+### 📋 支持主板一览（共 17 品牌 / 117 款主板）
 
 #### 华南金牌 (Huananzhi)（27）
 
@@ -1628,7 +1628,7 @@
 - 下载：[8MB 镜像][JSSED3-8M] · [16MB 镜像][JSSED3-16M] · [完整刷写套件（一键刷写）][JSSED3-KIT]（⚠️ 暂未实机测试）
 - 基底：[Discussion #89](https://github.com/snow930/SnowMod-X99BIOS/discussions/89) 原厂底包 `YBIOS.rom`（SMBIOS `JIKE / X99SE_D3 / V1.0`，`10/08/2026`）；移除 `0x306F2` 并维护 `FIT`/`MPDT`，E5 v4 微码保留 `0x0B000038`，重建纯净单条 `StdDefaults` NVRAM
 - ReBAR：原厂原生 `PciBus`（`Setup[0x48]` / `Setup[0x49]`）开箱默认启用（免 `ReBarState.exe`）
-- 亮点：中英对照与批注菜单 + SimSun 16px 点阵字库（919 字形）+ `A134C001 v5.6`（`Jssed3A134D` + `PpmInitialize` 3 补丁 + `A134S3Pei v5.6`）+ 解锁 `0x03F0`/`0x007D`/`0x007E`/`0x0381`/`0x03A3` + 全 23 项四重默认同步（含 `_DEF` 伴随版）+ SnowMod 三层品牌印记与自适应 `SnowModGopLogoDxe`
+- 亮点：中英对照与批注菜单 + SimSun 16px 点阵字库（924 字形）+ `A134C001 v5.6`（`Jssed3A134D` + `PpmInitialize` 3 补丁 + `A134S3Pei v5.6`）+ 解锁 `0x03F0`/`0x007D`/`0x007E`/`0x0381`/`0x03A3` + 全 23 项四重默认同步（含 `_DEF` 伴随版）+ SnowMod 三层品牌印记与自适应 `SnowModGopLogoDxe`
 
 **Angxun-X99-A3-V1.2** — [`Angxun-X99-A3-V1.2/`](Angxun-X99-A3-V1.2/README.md)，镜像 `A3V12ZH.ROM` / `A3V12ZH_8M.bin`
 - 主板：昂迅 ANGXUN X99-A3 V1.2（`$FID = X99A3004`，2024-03-14，SIO `NCT5532D`）

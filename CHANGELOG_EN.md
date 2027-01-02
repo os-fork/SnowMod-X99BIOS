@@ -41,7 +41,7 @@ Because each motherboard's one-click flash kit (`*-flash-kit.zip`) is updated in
 
 * Added [JINGSHA `X99SE_D3 V1.0`](Jingsha-X99SE-D3/README_EN.md) from [Discussion #89](https://github.com/snow930/SnowMod-X99BIOS/discussions/89) (`@Meeguru`): single-socket dual-channel 4-DIMM DDR3, `$FID = X94TP001`, SMBIOS `JIKE / X99SE_D3 / V1.0` (`10/08/2026`), non-C612 `ME 9.1.40.1000`, `PCHSTRP0 = 0x0020D483`, `NCT5532D`, 16 MB SPI.
 * Registered `SHARED_FID_GROUPS["X94TP001"]` cross-flash guard: **never cross-flash with genuine-C612 (`SPS 3.1.3.72`) `Huananzhi-X99-4MT-PLUS-V1.0`**.
-* Built with the full `SnowMod v5.6` pipeline (`0x306F2` removed with `FIT`/`MPDT` preserved, clean single-`StdDefaults` `FV[0]`, `A134C001 v5.6` + 3-site `PpmInitialize` + `A134S3Pei v5.6`, stock native ReBAR `PciBus`, unlocked `0x03F0`/`0x007D`/`0x007E`/`0x0381`/`0x03A3`, all 23 controls 4-store synced + `_DEF` variant, `SimSun 16px` 919 glyphs / 0 missing, 3-layer branding + `SnowModGopLogoDxe`).
+* Built with the full `SnowMod v5.6` pipeline (`0x306F2` removed with `FIT`/`MPDT` preserved, clean single-`StdDefaults` `FV[0]`, `A134C001 v5.6` + 3-site `PpmInitialize` + `A134S3Pei v5.6`, stock native ReBAR `PciBus`, unlocked `0x03F0`/`0x007D`/`0x007E`/`0x0381`/`0x03A3`, all 23 controls 4-store synced + `_DEF` variant, `SimSun 16px` 924 glyphs / 0 missing, 3-layer branding + `SnowModGopLogoDxe`).
 
 ---
 
