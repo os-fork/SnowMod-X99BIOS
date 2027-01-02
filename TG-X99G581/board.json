@@ -5,14 +5,14 @@
   "status": "untested",
   "sockets": 1,
   "expectedMemory": "ANY",
-  "expectedProductRegex": "X99|G581|X99H8816",
+  "expectedProductRegex": "X99|G581|X99H671|H671|X99H8816",
   "sharedFidSiblings": [
     "Jingyue-X99M-H-D3",
     "Jingyue-X99-TITANIUM-D4-V1.21",
     "Jingyue-X99-TITANIUM-D3-V1.21",
     "Koenao-X99-Turbo-V1.31"
   ],
-  "pcbCheckNote": "TG-X99G581（Discussion #71 实机备份底包，$FID=X99H8816，H6.1，2022-11-02，ME 9.1.30.1008，16MB SPI）；与 Jingyue X99M-H D3 / TITANIUM D3/D4 V1.21 共享 FID=X99H8816，切勿盲目混刷！",
+  "pcbCheckNote": "TG-X99G581（Discussion #71 实机备份底包，$FID=X99H8816，H6.1，2022-11-02，ME 9.1.30.1008，16MB SPI）；经逐字节比对，与 X99H671 DDR3（H81 芯片组双通道 4 插槽）除运行态 NVRAM 外全片 0 字节差异（StdDefaults 完全一致），可直接通用；与 Jingyue X99M-H D3 / TITANIUM D3/D4 V1.21 共享 FID=X99H8816，切勿盲目混刷！",
   "flash": {
     "programmerOnly": false,
     "biosOnly": true,

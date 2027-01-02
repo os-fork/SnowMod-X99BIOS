@@ -7,7 +7,7 @@
   "expectedMemory": "DDR3",
   "expectedProductRegex": "X99E|X99E3|X99P3003",
   "sharedFidSiblings": [],
-  "pcbCheckNote": "科脑 X99E3 V1.4（$FID=X99P3003，2024-02-22，8系桥 ME 6.0.30.1199，PCHSTRP0=0x0020D7A2，NCT5532D，MX25L12833F 16MB SPI，原厂 SMBIOS 为 INTEL/X99E/V1.0）；严禁与 Soyo X99E-D3 (X9P31003) / Angxun X99-P3 (X99P3005) / KLX99115 等混刷！",
+  "pcbCheckNote": "科脑 X99E3 V1.4（$FID=X99P3003，2024-02-22，8系桥 ME 6.0.30.1199，PCHSTRP0=0x0020D7A2，NCT5532D，MX25L12833F 16MB SPI，原厂 SMBIOS 为 INTEL/X99E/V1.0）；经逐字节比对，与科脑 X99E V1.3 DDR3 原厂底包除运行态 NVRAM 外全片 0 字节差异（StdDefaults 完全一致），可直接通用；严禁与 Soyo X99E-D3 (X9P31003) / Angxun X99-P3 (X99P3005) / KLX99115 / KLX99114 等混刷！",
   "flash": {
     "programmerOnly": false,
     "biosOnly": true,
@@ -53,7 +53,7 @@
     }
   ],
   "dangerProductRegex": "X99-TF|X99-F8|X99-T8|X99-QD4|X99M-PLUS|X99-9D3|X99-8D3",
-  "dangerVersionRegex": "X9P31003|X99P3005|KLX99115|KLX99109|KLX99117|99EV3408|X99M4005|JX9D3205|X99D3201|G3X99|HN368",
+  "dangerVersionRegex": "X9P31003|X99P3005|KLX99115|KLX99114|KLX99109|KLX99117|99EV3408|X99M4005|JX9D3205|X99D3201|G3X99|HN368",
   "dangerBiosDate": "",
   "tools": [
     {
