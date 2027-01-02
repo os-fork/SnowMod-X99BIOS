@@ -160,10 +160,10 @@ Jingyue-X99M-GAMING-D3-ARGB/
 
 | 文件 | 大小 (Bytes) | 说明 | MD5 | SHA-256 |
 |---|---:|---|---|---|
-| **`MGD3ZH_8M.bin`** | `8,388,608` | 魔改 8MB 纯 BIOS 区（`0x800000–0xFFFFFF`，Windows 下 `-bios` 首选） | `ea182ba16f79ef52e4620bbafd339682` | `086dcf83635d62ec2ae5521fb718be5ac0516e7a1143b019da0a9165d3c7166c` |
-| **`MGD3ZH_DEF_8M.bin`** | `8,388,608` | 原版默认版 8MB 纯 BIOS 区（保持原厂默认设置，老显卡/无 GOP 兼容） | `eba96369e70d9013143c4e0d28b5f49f` | `523a9c3edb458e99f1b5555880ca78cbf633f4bee5fa2e9e7e4ee70cf0c27120` |
-| **`MGD3ZH.ROM`** | `16,777,216` | 魔改 16MB 完整镜像（前 8MB IFD/ME 与原厂逐字节一致） | `04bed15ae6c0b2f7edacc8ccf4eb4abb` | `92f3c3e28beba191cd337cb3996bb53c5a6d7d31447e05acdc403506b9f412d9` |
-| **`MGD3ZH_DEF.ROM`** | `16,777,216` | 原版默认版 16MB 完整镜像（前 8MB 原厂 IFD/ME，保持原厂默认设置，老显卡兼容） | `fada73bd6c302eec8a716b86ebd5b6ca` | `829f2b3cc52c7b47f09428b43bc8599f8597d6a9ae2ed8254e3f3ede143d59f2` |
+| **`MGD3ZH_8M.bin`** | `8,388,608` | 魔改 8MB 纯 BIOS 区（`0x800000–0xFFFFFF`，Windows 下 `-bios` 首选） | `16295f40755114b38cb8803d008ce7cb` | `16f7df73900099dd899d32f425db8d926ef1092affa0a54567d6d89ba5794603` |
+| **`MGD3ZH_DEF_8M.bin`** | `8,388,608` | 原版默认版 8MB 纯 BIOS 区（保持原厂默认设置，老显卡/无 GOP 兼容） | `08e0aadc3e35dedd306619d0c6144ad6` | `be00046fac69236e3b694d2f61be6739828c2f6f4e647302f7d3c406631a8f06` |
+| **`MGD3ZH.ROM`** | `16,777,216` | 魔改 16MB 完整镜像（前 8MB IFD/ME 与原厂逐字节一致） | `9dc4e2fbc3598d65032334a807ca9003` | `b271a9d09822c0f5250b1d49da9ee6d7710b905d4a5d6605f2e69078efe62be7` |
+| **`MGD3ZH_DEF.ROM`** | `16,777,216` | 原版默认版 16MB 完整镜像（前 8MB 原厂 IFD/ME，保持原厂默认设置，老显卡兼容） | `ccea352b21a4362f0c398e96a0f8df0d` | `4af35c0b5a3abc93ae1246cc02470d542575d27b32f59c0bd8349e144b7f8fd8` |
 | [`原厂底包/X9MPS007.bin`](原厂底包/X9MPS007.bin) | `16,777,216` | 官方原厂 16MB 底包（`X9MPS007`，2026-03-18） | `b62f01a279a195a18cd700e56e66a5ba` | `9d52305975bcf093741eb7f0c39bfa95cabd12c3d3ab3f82f8ae7ab9b68713fd` |
 
 </details>

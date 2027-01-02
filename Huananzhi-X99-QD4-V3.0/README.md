@@ -64,7 +64,7 @@
 | 文件 | 大小 (Bytes) | MD5 | SHA-256 |
 | :--- | ---: | :--- | :--- |
 | `原厂底包/QD4V01.bin`（官方原厂 16MB 底包） | `16,777,216` | `b40a9908c496d1e36c77761d6a44a490` | `7c7abaf8c33041e4272da4bb65020b31692279ef81b9ad01faead5fd7258711d` |
-| `QD4V30ZH.ROM`（16MB 甜点默认版） | `16,777,216` | `4b5d95fe2dc3e04f66dfaa2137938ccc` | `2ffaecf3715ad7cb0f8975e2498d1d6829af2ba488bb6985a8a052cbf31c3ce7` |
-| `QD4V30ZH_8M.bin`（8MB 甜点默认版 · 推荐） | `8,388,608` | `aedf6da0b8721ffe1b18f167d6f1dfcf` | `653693cde01a29a99e17f58f2e4f10c761545d9064969e9296c14c649afd3840` |
-| `QD4V30ZH_DEF.ROM`（16MB 原版默认版） | `16,777,216` | `192f1bb9c16f7734b1d0dea3312b0520` | `a2ea51bebb9424a8ed1c467c42a1f249cafa6ea245c006a3aca7c4db1ca81118` |
-| `QD4V30ZH_DEF_8M.bin`（8MB 原版默认版） | `8,388,608` | `16498054b9286a240abeefb1c1ddcde0` | `647cc222a4f59860565bcaf5a669d6bc88b4381cbc8cd0bf083e7a8bb2d5366e` |
+| `QD4V30ZH.ROM`（16MB 甜点默认版） | `16,777,216` | `bbb790bc65e6a3441a4de6970b476baa` | `b73ee38bbeac4e85085cf61bf194bf23e58b24da5dd59da50e1dada49a7e248e` |
+| `QD4V30ZH_8M.bin`（8MB 甜点默认版 · 推荐） | `8,388,608` | `7424e0597fc8e0b66ad81f956b98c69e` | `83cc43180425d963cb3b85cabc14b3b4504cbce8842fe04c8c7efd584b26930e` |
+| `QD4V30ZH_DEF.ROM`（16MB 原版默认版） | `16,777,216` | `667cfd8c780459293dfd0c0c1ae445f0` | `a75e240fe465aa2431f59cbd6e6c06291d46e1ca37339ce597818b9e34b5e247` |
+| `QD4V30ZH_DEF_8M.bin`（8MB 原版默认版） | `8,388,608` | `32a3e957a06c0107edf59682f32cec94` | `dfbb2dc55e3ee780f0a42bdd5b71d9e8cb6b4e3a432570b088ac1ac4a17a2845` |

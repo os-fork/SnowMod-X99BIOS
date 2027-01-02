@@ -150,10 +150,10 @@ HSGM-X99-YF3/
 
 | File | Size (Bytes) | Description | MD5 | SHA-256 |
 |---|---:|---|---|---|
-| **`YF3ZH_8M.bin`** | `8,388,608` | Modded 8MB BIOS-only region (`0x800000–0xFFFFFF`, preferred for Windows `-bios`) | `b8ce8b1942fec2d1bf97c87635244a77` | `3e47a9cdc38951edc38212c0f3597447c58cf9eb59b8a346da881d8c6df0fbb2` |
-| **`YF3ZH_DEF_8M.bin`** | `8,388,608` | Stock-defaults 8MB BIOS-only region (retains stock defaults for legacy/non-GOP GPUs) | `de807a3709c49d0c53b6757f7b8636b4` | `0ae64b7cab81217c2b3f71c80fc2ed5af7870e19cf4b4650de06e88bdbd785aa` |
-| **`YF3ZH.ROM`** | `16,777,216` | Modded 16MB full image (first 8MB IFD/ME byte-identical to stock) | `eed6d053374c101d7329f2b8b27d0656` | `73143112dfb1e2622189a6df6bbc2fa6db20f9e601d03cc34e70b825e741abce` |
-| **`YF3ZH_DEF.ROM`** | `16,777,216` | Stock-defaults 16MB full image (first 8MB stock IFD/ME, stock defaults for legacy GPUs) | `044b85187adf74e9b37e7ddebf5d011e` | `6627bfdeb1f772d2dbb7ca239f4c51a06341bcfea4a08dc3b619f5a15df9ab65` |
+| **`YF3ZH_8M.bin`** | `8,388,608` | Modded 8MB BIOS-only region (`0x800000–0xFFFFFF`, preferred for Windows `-bios`) | `95c0d326cc393b864ede3fee808006d2` | `d23c3ea0904c467775407712932dbe0b8302d1e6b0c41c12e92042785ac99979` |
+| **`YF3ZH_DEF_8M.bin`** | `8,388,608` | Stock-defaults 8MB BIOS-only region (retains stock defaults for legacy/non-GOP GPUs) | `80570c199e9409d7ce3d216ddb77b0b4` | `2f74bc0a3ec1e3d2c59671de9449b4a2325634c2e783ac7f8ba4ee3cdc1222c3` |
+| **`YF3ZH.ROM`** | `16,777,216` | Modded 16MB full image (first 8MB IFD/ME byte-identical to stock) | `7e88b0ab0bcc5919b8a5dae580a000b0` | `cd38001d3e600866f4f31b6cfcb847a3cdbdccb28aa143fa51f79f37dea60078` |
+| **`YF3ZH_DEF.ROM`** | `16,777,216` | Stock-defaults 16MB full image (first 8MB stock IFD/ME, stock defaults for legacy GPUs) | `97024c64285679a64525d3495d7b6809` | `d8979ce396aa275bd4dd402b02f5fd07f9eb2deee2f848f415a4bcbc29a00e04` |
 | [`原厂底包/X99YF3.bin`](原厂底包/X99YF3.bin) | `16,777,216` | Stock 16MB base image (`G3X99911`, `2021-06-28`) | `dfe48c0ae50056f9c78f54b1bc80eced` | `21f3e9ffcf88e8701661c49f6b756dd5264760427e79c8cf86c3bd5870da8a57` |
 
 </details>

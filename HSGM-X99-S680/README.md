@@ -166,10 +166,10 @@ HSGM-X99-S680/
 
 | 文件 | 大小 (Bytes) | 说明 | MD5 | SHA-256 |
 |---|---:|---|---|---|
-| **`HSS680ZH_8M.bin`** | `8,388,608` | 魔改 8MB 纯 BIOS 区（`0x800000–0xFFFFFF`，Windows `-bios` 首选） | `6613ecaa2c06083bae8124dde5c55c83` | `b5d0a2c6bfae07c83e3e66e0e4ea47e042711a3895efc3255e3ee20471ae5f68` |
-| **`HSS680ZH_DEF_8M.bin`** | `8,388,608` | 原版默认版 8MB 纯 BIOS 区（保持原厂默认设置，老显卡/无 GOP 兼容） | `f38654cdc4ac91bc6fc45fe00e7a0edf` | `68f8b207f97aa60dd28f9e28a980fa30e7c6dda308d071368d2d0d1ada6689d1` |
-| **`HSS680ZH.ROM`** | `16,777,216` | 魔改 16MB 完整镜像（前 8MB IFD/ME 与原厂逐字节一致） | `bcc2d7675999a4d47c17ad684c5203bb` | `4e3d7b5bb931c420b3ebc1b4b137b38a02060960811cdd4859d9f3a85132bcf8` |
-| **`HSS680ZH_DEF.ROM`** | `16,777,216` | 原版默认版 16MB 完整镜像（前 8MB 原厂 IFD/ME，保持原厂默认设置，老显卡兼容） | `73d146205f7e6238d66b2faa2c18d2aa` | `8a500e5dff640992598c6f655e52746287aeb6ca73adbf0260a35c754bd62055` |
+| **`HSS680ZH_8M.bin`** | `8,388,608` | 魔改 8MB 纯 BIOS 区（`0x800000–0xFFFFFF`，Windows `-bios` 首选） | `5d3c2b0c9e92518c81a7e6e18b8212a0` | `95034d3edc00ed1dc5854b1f93e19da6e89d2009cc1bc5cc5dd7b640178aa1ad` |
+| **`HSS680ZH_DEF_8M.bin`** | `8,388,608` | 原版默认版 8MB 纯 BIOS 区（保持原厂默认设置，老显卡/无 GOP 兼容） | `b954be173b5944f00f81512badbc2ab1` | `5ed60fdfa325d2abcdd91ad895ad91f720d4ea4f4a8527ce6aa2b77b0cc2b59d` |
+| **`HSS680ZH.ROM`** | `16,777,216` | 魔改 16MB 完整镜像（前 8MB IFD/ME 与原厂逐字节一致） | `2cf438e5298f974b11dea94b3147bb49` | `c5cecbe8d60f14b0c15d3e56b243f0db3836dc8180c1c0fb8c75ff0b4816674e` |
+| **`HSS680ZH_DEF.ROM`** | `16,777,216` | 原版默认版 16MB 完整镜像（前 8MB 原厂 IFD/ME，保持原厂默认设置，老显卡兼容） | `7a5b6f99cb47c491eb11076a8faff1f0` | `23db66c8401fcdb685a6593d17a2f7b7f268bc8b033eaee43c9cc3dc6b443601` |
 | [`原厂底包/x99s680.rom`](原厂底包/x99s680.rom) | `16,777,216` | 原厂 16MB 底包（`$FID = FLX99011`，2022-05-07） | `DB1AE0B3E316265C76AC2903E3D34F93` | `A0340F882E8BC75F23E74AE8DCBF0424C5399153CA19B1B40B147D23B3FC8CF4` |
 
 </details>

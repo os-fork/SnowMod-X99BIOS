@@ -379,7 +379,7 @@ int mainCRTStartup(void) {
     /* SVID CC=0x07 auto warm-reset & single-shot anti-loop guard tests */
     {
         u32 sc, j;
-        for (sc = 0; sc < 8U; sc++) {
+        for (sc = 0; sc < 9U; sc++) {
             for (j = 0; j < sizeof(gPerf); j++) ((volatile u8*)&gPerf)[j] = 0;
             for (j = 0; j < 0x800; j++) ((volatile u64*)bank)[j] = 0;
             bank[0x194] = 0; bank[0x1AD] = 0x2626; bank[0x1AF] = 0;
@@ -419,6 +419,10 @@ int mainCRTStartup(void) {
                 /* SVID enabled with stale guard==1 -> clears guard, never resets */
                 mockSvidSup = 1; mockSvidMv = 0;
                 svidRstVal = 1; svidRstPresent = 1;
+            } else if (sc == 8) {
+                /* Deferred reset still registers EndOfDxe even when ReadyToBoot registration fails */
+                resetArchReady = 0;
+                failReady = 1;
             }
             EfiDriverEntry(0, &st);
             if (sc == 0) {
@@ -439,6 +443,7 @@ int mainCRTStartup(void) {
                 CHECK((gDiag & DIAG_SVID_DIS) == 0U);
             } else if (sc == 5) {
                 CHECK(svidCmd13Count == 1U && resetCalls == 0U && gPendingSvidReset == 1);
+                CHECK((bank[0x194] & SM_OC_LOCK) == 0ULL && (gDiag & DIAG_OCLOCK) == 0U);
                 resetArchReady = 1;
                 endCb(0, endCtx);
                 CHECK(resetCalls == 1U && lastResetType == EFI_RESET_WARM && svidRstVal == 1U);
@@ -448,6 +453,13 @@ int mainCRTStartup(void) {
                 CHECK(svidCmd13Count == 0U && resetCalls == 0U);
                 CHECK(svidRstSetCount == 1U && svidRstLastVal == 0U && svidRstVal == 0U);
                 CHECK((gDiag & DIAG_SVID_RST) != 0U);
+            } else if (sc == 8) {
+                CHECK(svidCmd13Count == 1U && resetCalls == 0U && gPendingSvidReset == 1);
+                CHECK((bank[0x194] & SM_OC_LOCK) == 0ULL && (gDiag & DIAG_OCLOCK) == 0U);
+                CHECK(endCb != 0 && (gPerf.flags & 64U) != 0U);
+                resetArchReady = 1;
+                endCb(0, endCtx);
+                CHECK(resetCalls == 1U && lastResetType == EFI_RESET_WARM && svidRstVal == 1U);
             }
         }
         /* Restore default SVID enabled, and verify E5 v4 / ucode!=0 never reset */

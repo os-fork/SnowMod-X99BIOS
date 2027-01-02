@@ -179,10 +179,10 @@ TG-X99G581/
 
 | 文件 | 大小 (Bytes) | 说明 | MD5 | SHA-256 |
 |---|---:|---|---|---|
-| **`G581ZH_8M.bin`** | `8,388,608` | 魔改 8MB 纯 BIOS 区（`0x800000–0xFFFFFF`，Windows `-bios` 首选） | `86584904118ebb30d07b717553fcc92e` | `5d208f4c1e49c370706540ed8d7e006b571dfe0a11872885ea7dec618eccd228` |
-| **`G581ZH_DEF_8M.bin`** | `8,388,608` | 原版默认版 8MB 纯 BIOS 区（保持原厂默认设置，老显卡/无 GOP 兼容） | `4f33d239705b6b4461102a74e7d27e32` | `732e2042f9735887213aa1ba1ddf21a1e2f9b2930c7cfeba0a0501ca4bda7047` |
-| **`G581ZH.ROM`** | `16,777,216` | 魔改 16MB 完整镜像（前 8MB IFD/ME 与原厂逐字节一致） | `fe81e37ff19e306fc0c1334fa9eb5a6d` | `22823353c51038c598ab30c4efc17194f6e5be19d4f4b6ce2fd4ca26a88e7abc` |
-| **`G581ZH_DEF.ROM`** | `16,777,216` | 原版默认版 16MB 完整镜像（前 8MB 原厂 IFD/ME，保持原厂默认设置，老显卡兼容） | `41e06cbe5b541a5aeb0e0f544ab7c73b` | `a214a4249bf52d4dc630a170a4d79c80a32a44530705bcb3816701f6567a7ea9` |
+| **`G581ZH_8M.bin`** | `8,388,608` | 魔改 8MB 纯 BIOS 区（`0x800000–0xFFFFFF`，Windows `-bios` 首选） | `baadb3c5e5e028fd1b3e5c2b843b2f56` | `94d7d9b52d736a1dc21fa786e029802f876e565bd74687314c0dcaafc63c4b56` |
+| **`G581ZH_DEF_8M.bin`** | `8,388,608` | 原版默认版 8MB 纯 BIOS 区（保持原厂默认设置，老显卡/无 GOP 兼容） | `c99a954d59816049cf9f58b8a5c4c724` | `5aece2ac69a778400d4a68a9e3e6a1c4da3dd8fbf27d4477d1d56f6e77b77f0b` |
+| **`G581ZH.ROM`** | `16,777,216` | 魔改 16MB 完整镜像（前 8MB IFD/ME 与原厂逐字节一致） | `6e6f1687a18f67c9b5210a6ce17f51de` | `5dae6fbf9fc1f0efd38e03b69226351b35faf72bbb42f6224b8878519a979a75` |
+| **`G581ZH_DEF.ROM`** | `16,777,216` | 原版默认版 16MB 完整镜像（前 8MB 原厂 IFD/ME，保持原厂默认设置，老显卡兼容） | `7eef09eae510835a26e8f48c2b846f4c` | `c93a1f86688d734e9b3a350de08892a31dc4107e4ce7a86366107917e0139909` |
 | [`原厂底包/G581H6.1_full.bin`](原厂底包/G581H6.1_full.bin) | `16,777,216` | 原厂 16MB 底包（`X99H8816`，`H6.1`，`2022-11-02`，ME `9.1.30.1008`） | `6d66012702817ec7ed176996bc370beb` | `77d254337ca046dbc20513954d9cdc1944baa74c61b48188e09634704d655b8b` |
 
 </details>

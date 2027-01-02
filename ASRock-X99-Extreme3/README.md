@@ -24,7 +24,7 @@
   - 对华擎 `PpmInitialize`（`16,096 B`）应用专属 **3 点防覆写补丁**（`0x2330` / `0x336B` / `0x363A`）并重算 PE `CheckSum`。
 - **Resizable BAR 支持（`ReBarDxe` + `ReBarState.exe`）**：
   - 保留华擎原厂 `PciBus`（`68,032 B`）逐字节原样，注入 `ReBarDxe`（`a8ee1777`）并附带 `ReBarState.exe`；甜点版默认已开启 `Above 4G Decoding`、禁用 `CSM` 且 OpROM 全设 `UEFI`，进系统后运行一次 `ReBarState.exe` 输入 `32` 重启即可生效。
-- **保留华擎原厂 UI 与 Logo**：原厂已自带完整中文/英文/日文界面与华擎调校菜单，本版不做汉化、不替换开机 Logo，仅注入 `SnowModBrandDxe v5.5`（`5A90D301`，品牌标签 `SnowMod-ASRX99E3-v5.5`）。
+- **保留华擎原厂 UI 与 Logo**：原厂已自带完整中文/英文/日文界面与华擎调校菜单，本版不做汉化、不替换开机 Logo，仅注入 `SnowModBrandDxe v5.6`（`5A90D301`，品牌标签 `SnowMod-ASRX99E3-v5.6`）。
 - **双版本提供**：
   - **`ASRX99E3.ROM`（甜点默认版）**：默认开启 `Above 4G`、关闭 `CSM`、OpROM `UEFI`、`OverClocking Feature = Enabled`、`Overclocking Lock = Disable`、`Package C State = C0/C1`、`C3/C6/DMI ASPM/L1 Substates/MemTest = Disabled`、`PL1/PL2 = Auto (1.2x/1.4x TDP)`、`PL1 Tau = 56s`、`Core -30 / CLR -20 / SA 0 mV`、偏移符号 `[-]`。
   - **`ASRX99E3_DEF.ROM`（原版默认伴随版）**：保留全部魔改功能（鸡血/调压/`ReBarDxe`/品牌），但默认设置全量保持华擎原厂（`CSM` 开启、`Above 4G` 关闭、`0 mV`、`Tau = 1s`），老显卡/无 GOP 显卡或排查亮机时优先选此版。
@@ -47,5 +47,5 @@
 | 文件 | 大小 | MD5 | SHA-256 |
 |---|---|---|---|
 | `原厂底包/X99EX33.70` | `16,777,216` B | `0f3b89327a2aa257dc4149e8cde5284a` | `c6c786aeddd83b7008211c89fec270d365aeb63bdc94081e79f6409dcd0bdc96` |
-| `ASRX99E3.ROM` | `16,777,216` B | `0555dd0e95286fde2b4f38f33f3f4596` | `caa8c465cd317c072af574a1e2356c65b3affcf30a3a254520010869ecb59da1` |
-| `ASRX99E3_DEF.ROM` | `16,777,216` B | `a05b4fdf98defded2573ea6308a530cd` | `74a858e9d76f23f13b02abfadcc9d83503b31a8a40258a318d2afd9d769b29e6` |
+| `ASRX99E3.ROM` | `16,777,216` B | `5dd27a35f94e3bc8bafcb7f7f0fbe18e` | `c57b1019b545710ecea0c8c2ca4a8cdacfe409b6f3cbe3c4669a76b37af1d6b7` |
+| `ASRX99E3_DEF.ROM` | `16,777,216` B | `09b11f2d8fa543f25b3d692551fab699` | `816c750b021f1de57ded13991c98d60dd79e3bda290224ed325942800c6b3bb8` |

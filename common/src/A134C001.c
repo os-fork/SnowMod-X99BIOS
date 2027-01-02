@@ -2,12 +2,15 @@
  * A134C001.c -- SnowMod A134C001 v5.6 dynamic all-core turbo / undervolt driver
  *               Centralized parameterized source (common/src/A134C001.c)
  *
- * v5.5 highlights:
+ * v5.6 (RC9) highlights:
  *   - ocBins == 7 (unlocked E5-16xx v3 / XE): ApplyTurbo(s, 0) writes
  *     0x1AD..0x1AF without setting 0x1AF[63] or 0x194[20] OC_LOCK
+ *   - SmPerfSnap (224B) + SmPwrSnap v2 (168B) with unconditional EndOfDxe sampling
  *   - SmOcSnap: 56-byte non-NV BS|RT runtime snapshot for SNOWMOD_OC_CHECK.bat
- *   - MSR 0x601 PP0 current limit, <= 1000 mV OC Mailbox guard, PL1 Tau window
+ *   - MSR 0x601 PP0 current limit, <= 1000 mV OC Mailbox guard, 16-bit PL1 Tau
  *   - Auto TDP scaling: OFF_PL1_EN=1 & Auto -> 1.2x/1.4x TDP; OFF_PL1_EN=0 -> 1.0x/1.2x TDP
+ *   - Haswell-EP (0x306F2) SVID CC=0x07 single-shot anti-loop auto warm reset
+ *     (SmSvidRst NV guard with write+readback verify, DIAG_SVID_RST = 0x00040000)
  *
  * GUID : A134C001-0001-4C34-9A00-000000000001
  * DEPEX: EFI_VARIABLE_WRITE_ARCH_PROTOCOL  (665E3FF6-46CC-11D4-9A38-0090273FC14D)
@@ -793,15 +796,18 @@ static void FinishPerf(system_table_t *st, u32 diag)
     void *event = 0;
     gPerf.stage = 1U;
     gPerf.diag = diag;
-    if (!bs || bs->Hdr.HeaderSize < sizeof(*bs) || !bs->CreateEventEx ||
-        bs->CreateEventEx(0x200U,8U,OnPerfReady,st,&gReadyGuid,&event) != EFI_SUCCESS)
+    if (!bs || bs->Hdr.HeaderSize < sizeof(*bs) || !bs->CreateEventEx) {
         gPerf.flags |= 64U;
-    else {
-        int wantAfEnd = ((gPerf.flags & 1U) && (gPerf.target.af >> 63)) ? 1 : 0;
-        if (wantAfEnd) gPerf.flags |= 0x200U;
-        if (bs->CreateEventEx(0x200U,8U,OnPerfEndDxe,st,&gEndDxeGuid,&event) != EFI_SUCCESS) {
-            gPower.csrStageValid |= PWR_STAGE_END_REG_FAIL;
-            if (wantAfEnd) gPerf.flags |= 0x400U;
+    } else {
+        int readyOk = (bs->CreateEventEx(0x200U,8U,OnPerfReady,st,&gReadyGuid,&event) == EFI_SUCCESS);
+        int wantAfEnd = (readyOk && (gPerf.flags & 1U) && (gPerf.target.af >> 63)) ? 1 : 0;
+        if (!readyOk) gPerf.flags |= 64U;
+        if (readyOk || gPendingSvidReset) {
+            if (wantAfEnd) gPerf.flags |= 0x200U;
+            if (bs->CreateEventEx(0x200U,8U,OnPerfEndDxe,st,&gEndDxeGuid,&event) != EFI_SUCCESS) {
+                gPower.csrStageValid |= PWR_STAGE_END_REG_FAIL;
+                if (wantAfEnd) gPerf.flags |= 0x400U;
+            }
         }
     }
     PublishPerf(st->RuntimeServices);
@@ -1255,7 +1261,7 @@ efi_status_t EFIAPI EfiDriverEntry(void *ImageHandle, system_table_t *SystemTabl
         ApplyCsrRapl(SystemTable->BootServices, pl1Raw, pl2Raw, tauRaw, &diag);
     }
 
-    if (ocBins != 7U) {
+    if (ocBins != 7U && !gPendingSvidReset) {
         msr194 = __readmsr(0x194UL);
         if (!(msr194 & SM_OC_LOCK)) __writemsr(0x194UL, msr194 | SM_OC_LOCK);
         if (__readmsr(0x194UL) & SM_OC_LOCK) diag |= DIAG_OCLOCK;

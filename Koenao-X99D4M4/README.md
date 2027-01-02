@@ -153,9 +153,9 @@ Koenao-X99D4M4/
 | 文件 | 大小 | 说明 | MD5 | SHA-256 |
 | :--- | :--- | :--- | :--- | :--- |
 | [`原厂底包/X99D4M4.ROM`](原厂底包/X99D4M4.ROM) | `16,777,216` 字节 (`16MB`) | 官方/原厂 16MB 完整底包备份（`X99M4004`） | `be54a67067be40407e3c471a7e393621` | `383d618828c9de9202b06f4d3247f1a583b6cc3a45ce16514092ddd2ba40d522` |
-| `D4M4ZH.ROM` | `16,777,216` 字节 (`16MB`) | 魔改 16MB 完整镜像（前 8MB IFD/ME 与原厂逐字节一致） | `21c6e29edf9ef53658b7fddb6c743452` | `68e6880df8d5ee1aed62007286fa7a3e7d4169ab9b6a5e4855b40c1712e8efe2` |
-| `D4M4ZH_DEF.ROM` | `16,777,216` 字节 (`16MB`) | 原版默认版 16MB 完整镜像（前 8MB 原厂 IFD/ME，保持原厂默认设置，老显卡兼容） | `54ba7ea30cd7c7edd3bf636d89a6022d` | `58c0a82fb8fe4e194519879ff1508804a0ab27b6ec8788b671cabc502f229c7c` |
-| `D4M4ZH_8M.bin` | `8,388,608` 字节 (`8MB`) | 魔改 8MB 纯 BIOS 区（`0x800000..0xFFFFFF`，Windows 下 FPT `-bios` 推荐） | `ef62f4fd3ea15e3e6efcc821d0bedf17` | `a761463cd9981cc9e8911b9d2b4e2fe5352b9498facbdcc0470facc224ec80a3` |
-| `D4M4ZH_DEF_8M.bin` | `8,388,608` 字节 (`8MB`) | 原版默认版 8MB 纯 BIOS 区（保持原厂默认设置，老显卡/无 GOP 兼容） | `f4f88fed420df58adb2c10feb85a943e` | `8c48a1c72d688c15978b01e30764461e7496cec7759bdadf968522d4baa939b2` |
+| `D4M4ZH.ROM` | `16,777,216` 字节 (`16MB`) | 魔改 16MB 完整镜像（前 8MB IFD/ME 与原厂逐字节一致） | `4a571359f40b10dc0a6fb93d4000f6e5` | `39513f44a554d4f29c499d1aae80779c736b2ca75768c44dd8f3f74f38ab2646` |
+| `D4M4ZH_DEF.ROM` | `16,777,216` 字节 (`16MB`) | 原版默认版 16MB 完整镜像（前 8MB 原厂 IFD/ME，保持原厂默认设置，老显卡兼容） | `fdd61418b53926d66c89549894b079f5` | `4187d9398199f6fdc58d4e01900a557214c66ebc73b3391fd90c4d0d4839a586` |
+| `D4M4ZH_8M.bin` | `8,388,608` 字节 (`8MB`) | 魔改 8MB 纯 BIOS 区（`0x800000..0xFFFFFF`，Windows 下 FPT `-bios` 推荐） | `3b081a836f2b6404d067a4bea9a0233f` | `e2cec695e4a8afd9065d5b47b66255163e5461bb3702edc10a8abf1b11a8b9da` |
+| `D4M4ZH_DEF_8M.bin` | `8,388,608` 字节 (`8MB`) | 原版默认版 8MB 纯 BIOS 区（保持原厂默认设置，老显卡/无 GOP 兼容） | `360d5f103215004b3a6a6cc627fafdb9` | `cca9d5f82a10d9f9f12643a1c9584b8ff941f246e18c84595cca094274821cc6` |
 
 </details>

@@ -158,10 +158,10 @@ Jingyue-X99M-H-D3/
 
 | File | Size (Bytes) | Description | MD5 | SHA-256 |
 |---|---:|---|---|---|
-| **`MHD3ZH_8M.bin`** | `8,388,608` | Modded 8MB pure BIOS region (`0x800000–0xFFFFFF`, primary for Windows `-bios`) | `abd4e4144a9b97c64582348dd8e80069` | `825a6f44eb9f6f1d4971935363bb771ffcfcc9c3bcde5f73a9dbf64de2b39dd0` |
-| **`MHD3ZH_DEF_8M.bin`** | `8,388,608` | Stock-default 8MB pure BIOS region (stock defaults kept, legacy/non-GOP GPU compatible) | `13592e47d8ee3ca71548af5129d1f9f3` | `d96ac7939265f8504eee9064b7ea0d66cab6c7db8efb6f907cc24084218cccb4` |
-| **`MHD3ZH.ROM`** | `16,777,216` | Modded 16MB full image (lower 8MB IFD/ME byte-for-byte identical to stock) | `cc07d73ce42eb5477a811c8b4df9d296` | `0d6f41255f380bb92cc1ca81bb45372e0f30b2d9d208c9f0455ea866b85ba01d` |
-| **`MHD3ZH_DEF.ROM`** | `16,777,216` | Stock-default 16MB full image (lower 8MB stock IFD/ME, stock defaults kept, legacy GPU compatible) | `e84fa6f2e79b5697f7d8c26aef10dbef` | `c6b74d7bdabf7b7532fff1e15eb92e10cafa326b10e279f4a80e7d944c39b6fd` |
+| **`MHD3ZH_8M.bin`** | `8,388,608` | Modded 8MB pure BIOS region (`0x800000–0xFFFFFF`, primary for Windows `-bios`) | `6ebf52d9eede4e7eb99c5d31489f2f8e` | `7a9d33655bd9886a3eed8f2215d858aaa1fb29ca041d6fef67576f0cba6819af` |
+| **`MHD3ZH_DEF_8M.bin`** | `8,388,608` | Stock-default 8MB pure BIOS region (stock defaults kept, legacy/non-GOP GPU compatible) | `43a37d268c297b3417ffa005fc744f82` | `e6a6653adbced3e66d3ae084bb643722feb21fbec032e2f0c046c290393cf2c4` |
+| **`MHD3ZH.ROM`** | `16,777,216` | Modded 16MB full image (lower 8MB IFD/ME byte-for-byte identical to stock) | `e74391c1be45bc813b9f5488b00adeac` | `81dda8139237e8c1c8a8b1326955e263747dc5d1b1bd219f706c0223fc56e984` |
+| **`MHD3ZH_DEF.ROM`** | `16,777,216` | Stock-default 16MB full image (lower 8MB stock IFD/ME, stock defaults kept, legacy GPU compatible) | `6b4bcfcce0daffb775bdc04c03c40df1` | `489e15457831f47b8690673fb134be985d946715e1c2deedbf6bbc5f07e432f8` |
 | [`原厂底包/X99MHD3HY.rom`](原厂底包/X99MHD3HY.rom) | `16,777,216` | Stock 16MB base image (`X99H8816`, 2023-07-21) | `5f3bfb7187d40b02d8e5f153ff6031e2` | `e3cab48b1fdff2f75e9dedca973032c8064abbbf1b89a5b0bd150dd7dd2c4a29` |
 
 </details>

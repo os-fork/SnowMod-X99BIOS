@@ -155,10 +155,10 @@ Juxieshi-X99-K9-D3/
 
 | 文件 | 大小 (Bytes) | 说明 | MD5 | SHA-256 |
 |---|---:|---|---|---|
-| **`JXK9D3ZH_8M.bin`** | `8,388,608` | 魔改 8MB 纯 BIOS 区（`0x800000–0xFFFFFF`，Windows `-bios` 首选） | `e567468a184ce387ff0ce9f5cad66a06` | `e1e662bc64a57b8b16d670e92931c1e006d68424ee4e371067ccab952f0be174` |
-| **`JXK9D3ZH_DEF_8M.bin`** | `8,388,608` | 原版默认版 8MB 纯 BIOS 区（保持原厂默认设置，老显卡/无 GOP 兼容） | `28af5d3912631aa58ed501f8f7be61cb` | `489014b365ed5059b82734bb3cb1ea6fea287c239e6c77abe5e401e14cb56982` |
-| **`JXK9D3ZH.ROM`** | `16,777,216` | 魔改 16MB 完整镜像（前 8MB IFD/SPS 与原厂逐字节一致） | `5c6355034ac25ddfa2eef0c14fbbeb97` | `bdbb0a08b4bf40afe3e4e329c3bf78658eaefd3e036bbaeadda7f783dd8412af` |
-| **`JXK9D3ZH_DEF.ROM`** | `16,777,216` | 原版默认版 16MB 完整镜像（前 8MB 原厂 IFD/SPS，保持原厂默认设置，老显卡兼容） | `00734e6f9739ada8ac707992c0d00261` | `d0de762271fd92b65e526854d4a0fd8735077eb01558b64e0617fe1473b3bdb4` |
+| **`JXK9D3ZH_8M.bin`** | `8,388,608` | 魔改 8MB 纯 BIOS 区（`0x800000–0xFFFFFF`，Windows `-bios` 首选） | `8af354d528363e07012cfb56b4b2aa23` | `01dc6c19d980ac7dc1aa7c3219e7c10f15e33c263cad36d287640594c6d252fa` |
+| **`JXK9D3ZH_DEF_8M.bin`** | `8,388,608` | 原版默认版 8MB 纯 BIOS 区（保持原厂默认设置，老显卡/无 GOP 兼容） | `6b34fa556cbe04e4dd0d4afc9d74e6f2` | `0048d6d507cf6a34db9c172419ae2e140b8ebe311215f9134b85bf715c26b007` |
+| **`JXK9D3ZH.ROM`** | `16,777,216` | 魔改 16MB 完整镜像（前 8MB IFD/SPS 与原厂逐字节一致） | `cc44e766b9f0434f9b52e78bdc8e9ab6` | `18d03929bb99049ce07e175708f261d932d7cd4f968605b64d66c1208970785f` |
+| **`JXK9D3ZH_DEF.ROM`** | `16,777,216` | 原版默认版 16MB 完整镜像（前 8MB 原厂 IFD/SPS，保持原厂默认设置，老显卡兼容） | `100d244d0e5785f69a09db6790f399e4` | `c30d133644216bc88b473e73484dfb0e89f934c47850c7aa6f77a103757bbe6d` |
 | [`原厂底包/X9XK9007.bin`](原厂底包/X9XK9007.bin) | `16,777,216` | 原厂 16MB 底包（`X9XK9007`，2023-12-25） | `464977114D51A69828AAEF06E69D480D` | `98C88144BB185F1B347258127014D0C983AB1F7C289EEA7C679E6A9EFD9F39E5` |
 
 </details>

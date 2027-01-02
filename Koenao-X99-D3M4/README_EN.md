@@ -147,10 +147,10 @@ Koenao-X99-D3M4/
 
 | File | Size (Bytes) | Description | MD5 | SHA-256 |
 |---|---:|---|---|---|
-| **`D3M4ZH_8M.bin`** | `8,388,608` | Modded 8MB BIOS-only region (`0x800000–0xFFFFFF`, preferred for Windows `-bios`) | `fe3212b7b099dc89f543e46bb739d134` | `a2cdba20472c255d6873e16378c2ac384e5685fe9b9b450a17dab1852a9af9ff` |
-| **`D3M4ZH_DEF_8M.bin`** | `8,388,608` | Stock-defaults 8MB BIOS-only region (keeps stock defaults, legacy/non-GOP GPU compatible) | `a6e5c045506f85730b5a613d734ab524` | `692a008ccc4381cdb79b2c31376e8ca08af672ce22a240599a67ed437aebb2d8` |
-| **`D3M4ZH.ROM`** | `16,777,216` | Modded 16MB full image (first 8MB IFD/ME byte-identical to stock) | `26aa9521dbf77f10e29d034be6c4cdf6` | `df0f0fd4d2ea82a843a1287a560790d1962260681dce984abd440fd15b10d7ed` |
-| **`D3M4ZH_DEF.ROM`** | `16,777,216` | Stock-defaults 16MB full image (first 8MB stock IFD/ME, keeps stock defaults, legacy GPU compatible) | `ea1469c7d72c68888e5cd05ea564321a` | `5c1aff27fd5fa24bffce0fa0e7c3c9b39ab228762e337c1de114549036082f69` |
+| **`D3M4ZH_8M.bin`** | `8,388,608` | Modded 8MB BIOS-only region (`0x800000–0xFFFFFF`, preferred for Windows `-bios`) | `8ed6e5810284c64e263cd45df522e895` | `cedbe63b5228f6121e2be81cde4e2bf7dc1e5cc4d1bb1d3851f7e5771e20db79` |
+| **`D3M4ZH_DEF_8M.bin`** | `8,388,608` | Stock-defaults 8MB BIOS-only region (keeps stock defaults, legacy/non-GOP GPU compatible) | `0f3712bbfa6263f1f37b292bd32be2b7` | `7238b5ead788b6428c34280336398394eea3372be1e70a0913670d2183f4f3ad` |
+| **`D3M4ZH.ROM`** | `16,777,216` | Modded 16MB full image (first 8MB IFD/ME byte-identical to stock) | `18dee0b2c1a6cbe393a91977412d38ab` | `9fe039a7e9c6071359450fc3afa2727dd548bb00f69421173934f107be8b27d3` |
+| **`D3M4ZH_DEF.ROM`** | `16,777,216` | Stock-defaults 16MB full image (first 8MB stock IFD/ME, keeps stock defaults, legacy GPU compatible) | `2a8bcb5d74eff11157dadbafba6aa9a3` | `cefee106020cb0b760961934ab4af169a6a900174863762717446f3bfcd93207` |
 | [`原厂底包/X99D3M4_dump.bin`](原厂底包/X99D3M4_dump.bin) | `16,777,216` | Stock 16MB base image | `74ba47493916b43838b174c2ddf3d645` | `86346ab4ebef455070440ef825da928e86d43068c386c799ae9fe3e5e1edceff` |
 
 </details>

@@ -163,10 +163,10 @@ Angxun-X99-QD3-V2.0/
 
 | File | Size (Bytes) | Description | MD5 | SHA-256 |
 |---|---:|---|---|---|
-| **`QD3V20ZH_8M.bin`** | `8,388,608` | Modded 8MB BIOS-only region (`0x800000–0xFFFFFF`, preferred for Windows `-bios`) | `2df4960a68e7339516bf33dcc5d686b8` | `80dfe569b6f5f09c413f22a2c06e6dac976214b5d3695d4b7c6fc190d87f736f` |
-| **`QD3V20ZH_DEF_8M.bin`** | `8,388,608` | Stock-defaults 8MB BIOS-only region (retains stock defaults for legacy/non-GOP GPUs) | `5772014a5d4d281c4608bdb982ac40da` | `a63694b58340b40de27186eccc6de5357756d9cab74e176f5592ef0e56c595c1` |
-| **`QD3V20ZH.ROM`** | `16,777,216` | Modded 16MB full image (first 8MB IFD/ME byte-identical to stock) | `12ba0a1478db8a9eba75edcf46c1bbd7` | `ca9f6bb01d72d6132cd66f1ec2464869f78e7381739a8d9467e505540704d304` |
-| **`QD3V20ZH_DEF.ROM`** | `16,777,216` | Stock-defaults 16MB full image (first 8MB stock IFD/ME, stock defaults for legacy GPUs) | `08accb575b3f5b4fd6a81ee7337493d9` | `b525d8ee8d8acba55f0f2c16d154732779e36739891c6c0b0b62b064bbfe5376` |
+| **`QD3V20ZH_8M.bin`** | `8,388,608` | Modded 8MB BIOS-only region (`0x800000–0xFFFFFF`, preferred for Windows `-bios`) | `fce598d8a53c73ebd7eb1d443b2291c1` | `067d38e282e043dd7c7f1abf5339d86803258e970fe26193e43ef67ae78ce0aa` |
+| **`QD3V20ZH_DEF_8M.bin`** | `8,388,608` | Stock-defaults 8MB BIOS-only region (retains stock defaults for legacy/non-GOP GPUs) | `8df4397b0a9d2c3dbe0bc13d00159d88` | `e157b7d72067f8aae5b1b82cfb5ba612019b39eacb2f01e91426d085d20cfa62` |
+| **`QD3V20ZH.ROM`** | `16,777,216` | Modded 16MB full image (first 8MB IFD/ME byte-identical to stock) | `f5944c9c135730324b2bfb9ae9be9f36` | `5f53b869c3a80889fce32e2612ad347649804c8b2952863dfaf6c5bd66314a2b` |
+| **`QD3V20ZH_DEF.ROM`** | `16,777,216` | Stock-defaults 16MB full image (first 8MB stock IFD/ME, stock defaults for legacy GPUs) | `c4c586de31f5a8f28a1afcc2605f8962` | `339eceb9c3e4a1423f44371d393b18fc0ed1ab49ab9b5b773c6a997b1bcdc2d1` |
 | [`原厂底包/X9QD3003.bin`](原厂底包/X9QD3003.bin) | `16,777,216` | Stock 16MB base image (`X9QD3003`, V2.0 / 2026-10-13 official) | `f23f48dfafa09da20e373264b37079f9` | `286a7b580b64c60cb785d77a7f9c0f922cdb2a59d41d27c0fe3ad867fb7a28f5` |
 
 </details>

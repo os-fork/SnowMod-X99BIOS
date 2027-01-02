@@ -110,10 +110,10 @@ Aigo-X99L-D3/
 
 | File | Size (Bytes) | Description | MD5 | SHA-256 |
 |---|---:|---|---|---|
-| **`X99LD3ZH.ROM`** | `16,777,216` | Sweet-Spot 16MB full image | `88f02e36c567e463a3da43f895fcbb12` | `d866a2cc1463d64a204ee3edc06aa10239f6b95b813290d096bc0d931e10ed42` |
-| **`X99LD3ZH_8M.bin`** | `8,388,608` | Sweet-Spot 8MB BIOS-only Region | `8aa585e0395a9734f56873026c5cd8c9` | `e429c7c3e07fc2c17ceb5e38f9cdf7d2a7a00617e3e4ec6a88971677c5a39dff` |
-| **`X99LD3ZH_DEF.ROM`** | `16,777,216` | Stock-defaults 16MB full image (legacy GPU compatible) | `e72ad584703c85451e8f42bf6c24f944` | `5a6e795da0fe3d465f038f5952bb61d8a8fd793e7da5c309996195612b9b8a22` |
-| **`X99LD3ZH_DEF_8M.bin`** | `8,388,608` | Stock-defaults 8MB BIOS-only region (legacy GPU compatible) | `423e7ac6df81e08b3d03c4e27e2f547b` | `1a93d83533fb3de4be5a79e8714180f5c1bc7934fee9fdb732df5747b7f8e200` |
+| **`X99LD3ZH.ROM`** | `16,777,216` | Sweet-Spot 16MB full image | `004461f5ae58e6005f3ddf06419bc62f` | `af2a1fde97ffab2474d328263ddfb5a7a6609bfc15b010ec5b6ffd7e5013c1a1` |
+| **`X99LD3ZH_8M.bin`** | `8,388,608` | Sweet-Spot 8MB BIOS-only Region | `09b7b0015b9cb971e0a7d0f12c3dcc09` | `e42c6b6357a248af0e61586153d79a1fe8e491f24ab03e972c187255dec0634e` |
+| **`X99LD3ZH_DEF.ROM`** | `16,777,216` | Stock-defaults 16MB full image (legacy GPU compatible) | `6c357b8057b88b4f2e1798ec3ce365c5` | `9579c99f1f7d1c3c6ca5699d950c563f66665a4ecac0416e5e4e94f2dbbb0f57` |
+| **`X99LD3ZH_DEF_8M.bin`** | `8,388,608` | Stock-defaults 8MB BIOS-only region (legacy GPU compatible) | `2105491efa8236dce69a3d10409d6afe` | `a5c8c2430f13d66c788caf8d20db6eaa6ccd16b9d3ec16815a41e8f3aa71cfa8` |
 | [`原厂底包/AGX99111_stock.rom`](原厂底包/AGX99111_stock.rom) | `16,777,216` | Stock 16MB base image (`AGX99111`) | `4ca4f1b07465205d4a3995df8163a455` | `ded865af9a3101edcd41a19272427435ce2e1db9a2a6ff50599f966176b94ba0` |
 
 </details>

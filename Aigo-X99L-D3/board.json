@@ -19,21 +19,21 @@
       "name": "X99LD3ZH_8M.bin",
       "size": 8388608,
       "role": "bios_8m_primary",
-      "sha256": "e429c7c3e07fc2c17ceb5e38f9cdf7d2a7a00617e3e4ec6a88971677c5a39dff",
+      "sha256": "e42c6b6357a248af0e61586153d79a1fe8e491f24ab03e972c187255dec0634e",
       "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/Aigo-X99L-D3/X99LD3ZH_8M.bin"
     },
     {
       "name": "X99LD3ZH_DEF_8M.bin",
       "size": 8388608,
       "role": "bios_8m_default",
-      "sha256": "1a93d83533fb3de4be5a79e8714180f5c1bc7934fee9fdb732df5747b7f8e200",
+      "sha256": "a5c8c2430f13d66c788caf8d20db6eaa6ccd16b9d3ec16815a41e8f3aa71cfa8",
       "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/Aigo-X99L-D3/X99LD3ZH_DEF_8M.bin"
     },
     {
       "name": "X99LD3ZH.ROM",
       "size": 16777216,
       "role": "full_rom",
-      "sha256": "d866a2cc1463d64a204ee3edc06aa10239f6b95b813290d096bc0d931e10ed42",
+      "sha256": "af2a1fde97ffab2474d328263ddfb5a7a6609bfc15b010ec5b6ffd7e5013c1a1",
       "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/Aigo-X99L-D3/X99LD3ZH.ROM",
       "biosOffset": 8388608,
       "biosSize": 8388608,
@@ -44,7 +44,7 @@
       "name": "X99LD3ZH_DEF.ROM",
       "size": 16777216,
       "role": "full_rom_default",
-      "sha256": "5a6e795da0fe3d465f038f5952bb61d8a8fd793e7da5c309996195612b9b8a22",
+      "sha256": "9579c99f1f7d1c3c6ca5699d950c563f66665a4ecac0416e5e4e94f2dbbb0f57",
       "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/Aigo-X99L-D3/X99LD3ZH_DEF.ROM",
       "biosOffset": 8388608,
       "biosSize": 8388608,

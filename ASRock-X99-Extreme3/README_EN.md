@@ -26,5 +26,5 @@ Built on official [`原厂底包/X99EX33.70`](原厂底包/X99EX33.70) (MD5 `0f3
 | File | Size | MD5 | SHA-256 |
 |---|---|---|---|
 | `原厂底包/X99EX33.70` | `16,777,216` B | `0f3b89327a2aa257dc4149e8cde5284a` | `c6c786aeddd83b7008211c89fec270d365aeb63bdc94081e79f6409dcd0bdc96` |
-| `ASRX99E3.ROM` | `16,777,216` B | `0555dd0e95286fde2b4f38f33f3f4596` | `caa8c465cd317c072af574a1e2356c65b3affcf30a3a254520010869ecb59da1` |
-| `ASRX99E3_DEF.ROM` | `16,777,216` B | `a05b4fdf98defded2573ea6308a530cd` | `74a858e9d76f23f13b02abfadcc9d83503b31a8a40258a318d2afd9d769b29e6` |
+| `ASRX99E3.ROM` | `16,777,216` B | `5dd27a35f94e3bc8bafcb7f7f0fbe18e` | `c57b1019b545710ecea0c8c2ca4a8cdacfe409b6f3cbe3c4669a76b37af1d6b7` |
+| `ASRX99E3_DEF.ROM` | `16,777,216` B | `09b11f2d8fa543f25b3d692551fab699` | `816c750b021f1de57ded13991c98d60dd79e3bda290224ed325942800c6b3bb8` |

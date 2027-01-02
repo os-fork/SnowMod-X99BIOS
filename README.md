@@ -37,7 +37,7 @@
 
 | 板块 | 说明 | 板块 | 说明 |
 | :--- | :--- | :--- | :--- |
-| [✨ 核心特性](#key-features) | 相对原厂的 5 大改进 | [📋 支持主板一览](#supported-boards) | **113 款主板固件下载** |
+| [✨ 核心特性](#key-features) | 相对原厂的 5 大改进 | [📋 支持主板一览](#supported-boards) | **117 款主板固件下载** |
 | [🚀 新手刷写指南](#quick-start) | 刷前必看 + 抄作业 + 排错 | [🏷️ 文件命名与版本说明](#naming-conventions) | `.ROM` / `_8M` / 甜点 / `_DEF` |
 | [📢 最近更新](#recent-updates) | 最新版本与社区实测 | [📖 详细刷写与调优](#step-1-flash) | 进阶参数与微码说明 |
 | [🖥️ ReBAR 与老卡兼容](#rebar-compat) | 纯 UEFI 与无 GOP 说明 | [⚡ 功耗墙与鸡血原理](#power-limit-deep-dive) | 熔丝墙对比 · [⚠️ 风险提示](#warnings) |
@@ -48,7 +48,7 @@
 
 ### ✨ Snow X99 核心特性
 
-| 改进方向 | 原厂 BIOS | Snow X99 定制版（全仓 113 款；112 款已统一升级至 v5.6） |
+| 改进方向 | 原厂 BIOS | Snow X99 定制版（全仓 117 款；116 款已统一升级至 v5.6） |
 | :--- | :--- | :--- |
 | 🌐 **中英对照菜单** | 纯英文菜单，新手难上手 | 规范中文菜单 + 右侧英文原名与实用批注，内置完整中文字库不缺字 |
 | ⚡ **鸡血 / 降压 / 超倍频** | 锁多核睿频，需外挂 EFI；不支持直接调压或超倍频 | 刷入即解锁 E5 v3 全核睿频，BIOS 内直接降压降温（睡眠唤醒不失效）；支持不锁倍频 U 拉倍频与正负调压/定压；双路同步生效；提供**甜点版**与 **`_DEF` 原厂默认版**（[收敛基线](docs/CONVERGENCE_MATRIX.md) · [深度原理](#power-limit-deep-dive)） |
@@ -138,7 +138,11 @@
 
 ### 📢 最近更新
 
-> 以下仅保留最近更新（2026-12-21 ~ 2027-01-01），完整历史见 [CHANGELOG.md](CHANGELOG.md)。
+> 以下仅保留最近更新（2026-12-21 ~ 2027-01-02），完整历史见 [CHANGELOG.md](CHANGELOG.md)。
+
+* **2027-01-02（新增 3 款主板并替换为定制静态 `brand_logo.bmp` + 精粤 `D3/D4 V4.1` 去重兼容补注，全仓扩至 117 款）**：新增 [爱国者 `aigo X99M D3`](Aigo-X99M-D3/README.md)（`$FID = A99M4301`，DDR3，`ME 9.1.37.1002`，原厂原生 ReBAR，`Form 0x0081` + `$SPF` 同步，`902` 字形）、[华南金牌 `X99-AD4 V2.0 / V2.2`](Huananzhi-X99-AD4-V2.0/README.md)（`$FID = X9AD4008`，DDR4，C612 `SPS 3.1.3.72`，同源移植 `AD4 V2.3` 原生 ReBAR 并反汇编重定位 `Setup 0x7E→0x7D` / `IntelSetup 0x17EC→0x17CB` / 33 处偏移，`Form 0x0081` + `$SPF` 同步，`917` 字形）、[科脑 / 巨械师 `X99Z V102 (C612RD25)`](Koenao-X99Z-V102-C612RD25/README.md)（`$FID = C612RD25`，实测为非 C612 `ME 9.1.37.1002`，与旧版 `C612RD24R` 前 8MB 差异 `45,440 B` 禁混刷，已移除 `ReBarDxe` `A8EE1777` 并同源移植原生 ReBAR，`899` 字形）；3 款新板均嵌入定制静态 `brand_logo.bmp`（`1200×900` 8bpp，MD5 `59507b568517b6e677728fc02dfcd5db`）并标记 `⚠️ 未实机测试`。同时核验夸克备份 `X99M PLUS D3(V4.1)主板BIOS文件(1).rar`（`2022-06-15` / MD5 `1F7E630B4FFB5C9D8C18561857261495`）与 [精粤 `X99M-PLUS D4 V4.1`](Jingyue-X99M-PLUS-D4-V4.1/README.md) **100% 逐字节相同**，不重复建板并将 `expectedMemory` 放宽为 `ANY`。（`Supermicro X10DAi` 官方下载需登录账号，待提供原厂底包后补齐。）
+
+* **2027-01-02（全仓推广 SnowMod `v5.6` RC9 + 统一新版极简 `SnowMod` 开机 Logo，覆盖 113 款主板；全仓 114 款）**：全仓 **111 款标准主板**（226 份 `*_8M.bin`、214 份配对 16 MB `*.ROM`、12 款双路 `*MpAll` 及 5 个 `src/*.efi` 目录，含新增 `Jingsha-X99SE-D3`）以及 2 款仅编程器板（[超微 `X10DRi`](Supermicro-X10DRi/README.md)、[华擎 `X99 Extreme3`](ASRock-X99-Extreme3/README.md)）统一升级至 **`v5.6` RC9**：针对 Haswell-EP（`0x306F2`）断电冷启禁用 SVID 返回 `CC=0x07`（`OC_MB_REBOOT_REQUIRED`）的问题，新增带 `SmSvidRst` 1 字节 NV 写后回读校验防死循环保护的单次自动 Warm Reset（第 2 启立即清零并置位 `DIAG_SVID_RST = 0x00040000`，延迟复位分支亦跳过 boot 1 `OC_LOCK` 并独立注册 `EndOfDxe`，`A134S3Pei.c` 保持零复位），全仓同步更新 `[SVID Support]` / `[SVID Control Enable]` BIOS 右上角帮助文本；110 款标准板（77 款 `SnowModGopLogoDxe` + 33 款静态 `492×400` BMP）同步统一为新版极简 `SnowMod` 开机 Logo（`brand_logo.bmp` 无损居中裁切，保留 `PASN-X99-I9T-V1.3-GUI`、超微、华擎、技嘉 4 款原厂 Logo）；`Huananzhi-X99-TF-V7.0` 定点回收 `[208]`/`[211]` 内部空闲 PAD（零原厂模块搬移），`ASRock-X99-Extreme3` 保持裸 `_FIT_` 表逐字节不变，[技嘉 `GA-X99-UD4 (rev. 1.0)`](Gigabyte-GA-X99-UD4-V1.0/README.md) 保持专用 M.I.T. `v5.5` 不动。已在华南 `X99-TF V3.0 + E5-2696 v3` 实机冷启验证通过（`TFV30A134Dg = 0x00041BAE`，详情见 [docs/v5.6.md](docs/v5.6.md) 与 [收敛矩阵](docs/CONVERGENCE_MATRIX.md)）。日常不禁用 SVID 的玩家**无需急于重刷**；需要使用 SVID PowerCut 或新版开机 Logo 的用户可按需更新。
 
 * **2027-01-01（全仓统一升级至 SnowMod `v5.6` RC7：110 款标准板 + 2 款仅编程器板）**：全仓 **110 款标准主板**（224 份 `*_8M.bin` 与配套 16 MB `*.ROM`、12 款双路 `*MpAll` 及 5 个 `src/*.efi` 目录）以及 2 款仅编程器板（[超微 `X10DRi`](Supermicro-X10DRi/README.md)、[华擎 `X99 Extreme3`](ASRock-X99-Extreme3/README.md)）统一重编译升级至 **`v5.6`（RC7）**，新增 `SmPwrSnap v2`（168B）与 `EndOfDxe` 无条件只读采样、16-bit `PL1 Tau` 读宽/越界修复、`OC_LOCK` 安全退出与 `SmPerfMode` 性能模式支持（详情见 [docs/v5.6.md](docs/v5.6.md) 与 [收敛矩阵](docs/CONVERGENCE_MATRIX.md)）；[技嘉 `GA-X99-UD4 (rev. 1.0)`](Gigabyte-GA-X99-UD4-V1.0/README.md) 因采用无标准 Intel OC 偏移的 M.I.T. 专用构建，保留现有 `v5.5` 镜像不动。刷写套件同步纳入 `性能模式切换.bat` 与 `分线程测试.bat`。当前已在 `v5.5` 稳定运行的玩家**无需急于重刷**；需要 `SmPwrSnap v2` / `SmPerfMode` 遥测调优或不锁倍频 `OC_LOCK` 修复的用户可按需更新。
 
@@ -189,7 +193,7 @@
 
 ### 🏷️ 文件命名与版本说明
 
-全仓共 113 款主板（既有 102 款标准板为 **SnowMod v5.5** 核心，2026-12-28 起新增/重建的 8 款标准板采用当前 `HEAD` **SnowMod v5.6** 核心，另 3 款 `programmer_only` 专用板不在标准矩阵内），文件名中的数字仅用于区分固件批次或主板硬件版本，**并非主板厂商原厂版本号**：
+全仓共 117 款主板（其中 116 款采用 **SnowMod v5.6** 核心，1 款技嘉 M.I.T. 专板保持 `v5.5`），文件名中的数字仅用于区分固件批次或主板硬件版本，**并非主板厂商原厂版本号**：
 
 | 类别 | 说明 |
 | :--- | :--- |
@@ -204,9 +208,9 @@
 
 <a id="supported-boards"></a>
 
-### 📋 支持主板一览（共 17 品牌 / 113 款主板）
+### 📋 支持主板一览（共 17 品牌 / 114 款主板）
 
-#### 华南金牌 (Huananzhi)（26）
+#### 华南金牌 (Huananzhi)（27）
 
 <table>
   <thead>
@@ -267,6 +271,13 @@
       <td>✅ 社区已实测</td>
       <td><a href="https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-AD3-V3.0/X99-AD3-V3.0-flash-kit.zip">刷写套件</a></td>
       <td><a href="https://snow930.github.io/boards/huananzhi-x99-ad3-v3-0/#checkin">打卡反馈</a></td>
+    </tr>
+    <tr>
+      <td><a href="Huananzhi-X99-AD4-V2.0/README.md"><strong>X99-AD4 V2.0 / V2.2</strong>（DDR4 · C612 <code>SPS 3.1.3.72</code> · <code>X9AD4008</code> · 移植原生 ReBAR）</a></td>
+      <td>原生（免工具）</td>
+      <td>⚠️ 未实机测试</td>
+      <td><a href="https://github.com/snow930/SnowMod-X99BIOS/releases/download/Huananzhi-X99-AD4-V2.0/Huananzhi-X99-AD4-V2.0-flash-kit.zip">刷写套件</a></td>
+      <td><a href="https://snow930.github.io/boards/huananzhi-x99-ad4-v2-0/#checkin">打卡反馈</a></td>
     </tr>
     <tr>
       <td><a href="Huananzhi-X99-AD4-V2.3/README.md"><strong>X99-AD4 V2.3</strong>（DDR4 · C612 <code>SPS 3.1.3.72</code> · <code>X9AD4010</code>）</a></td>
@@ -418,7 +429,7 @@
   </thead>
   <tbody>
     <tr>
-      <td><a href="Jingyue-X99M-PLUS-D4-V4.1/README.md"><strong>X99M-PLUS D4 V4.1</strong>（<code>X9MP2009</code> · 同源移植 ReBAR · 兼容 <code>X99M PRO D3</code>）</a></td>
+      <td><a href="Jingyue-X99M-PLUS-D4-V4.1/README.md"><strong>X99M-PLUS D4 V4.1</strong>（<code>X9MP2009</code> · 同源移植 ReBAR · 兼容 <code>X99M PRO D3</code> / <code>2022-06-15</code> 批次 D3 V4.1/V4.2）</a></td>
       <td>原生（免工具）</td>
       <td>⚠️ 未实机测试</td>
       <td><a href="https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99M-PLUS-D4-V4.1/X99M-PLUS-D4-V4.1-flash-kit.zip">刷写套件</a></td>
@@ -716,7 +727,7 @@
   </tbody>
 </table>
 
-#### 科脑 (KOENAO)（19）
+#### 科脑 (KOENAO)（20）
 
 <table>
   <thead>
@@ -849,6 +860,13 @@
       <td><a href="https://github.com/snow930/SnowMod-X99BIOS/discussions/58">打卡反馈</a></td>
     </tr>
     <tr>
+      <td><a href="Koenao-X99Z-V102-C612RD25/README.md"><strong>X99Z V102 (C612RD25)</strong>（<code>2023-07-14</code> · <code>ME 9.1.37</code> · 移植原生 ReBAR · 禁混刷 <code>RD24R</code>）</a></td>
+      <td>原生（免工具）</td>
+      <td>⚠️ 未实机测试</td>
+      <td><a href="https://github.com/snow930/SnowMod-X99BIOS/releases/download/Koenao-X99Z-V102-C612RD25/Koenao-X99Z-V102-C612RD25-flash-kit.zip">刷写套件</a></td>
+      <td><a href="https://snow930.github.io/boards/koenao-x99z-v102-c612rd25/#checkin">打卡反馈</a></td>
+    </tr>
+    <tr>
       <td><a href="Koenao-ZX-D3M-V1.2/README.md"><strong>ZX-D3M V1.2</strong>（<code>99D3M005</code> · DDR3 · 8系桥 · 实测与 <code>V1.21</code> 8M 通刷）</a></td>
       <td>原生（免工具）</td>
       <td>✅ 社区已实测</td>
@@ -865,7 +883,7 @@
   </tbody>
 </table>
 
-#### 劲鲨 (JINGSHA)（3）
+#### 劲鲨 (JINGSHA)（4）
 
 <table>
   <thead>
@@ -898,6 +916,13 @@
       <td>✅ 社区已实测</td>
       <td><a href="https://github.com/snow930/SnowMod-X99BIOS/releases/download/Jingsha-X99-V1.0/Jingsha-X99-V1.0-flash-kit.zip">刷写套件</a></td>
       <td><a href="https://snow930.github.io/boards/jingsha-x99-v1-0/#checkin">打卡反馈</a></td>
+    </tr>
+    <tr>
+      <td><a href="Jingsha-X99SE-D3/README.md"><strong>X99SE_D3 V1.0</strong>（DDR3 / <code>ME 9.1.40</code> / <code>X94TP001</code> · 禁跨刷 4MT PLUS）</a></td>
+      <td>原生（免工具）</td>
+      <td>⚠️ 未实机测试</td>
+      <td><a href="https://github.com/snow930/SnowMod-X99BIOS/releases/download/Jingsha-X99SE-D3/Jingsha-X99SE-D3-flash-kit.zip">刷写套件</a></td>
+      <td><a href="https://snow930.github.io/boards/jingsha-x99se-d3/#checkin">打卡反馈</a></td>
     </tr>
   </tbody>
 </table>
@@ -1064,7 +1089,7 @@
   </tbody>
 </table>
 
-#### 爱国者 (aigo)（3）
+#### 爱国者 (aigo)（4）
 
 <table>
   <thead>
@@ -1097,6 +1122,13 @@
       <td>⚠️ 未实机测试</td>
       <td><a href="https://github.com/snow930/SnowMod-X99BIOS/releases/download/Aigo-X99M-D4-MAX-V1.0/Aigo-X99M-D4-MAX-V1.0-flash-kit.zip">刷写套件</a></td>
       <td><a href="https://snow930.github.io/boards/aigo-x99m-d4-max-v1-0/#checkin">打卡反馈</a></td>
+    </tr>
+    <tr>
+      <td><a href="Aigo-X99M-D3/README.md"><strong>X99M D3</strong>（<code>A99M4301</code> · DDR3 · <code>ME 9.1.37</code>）</a></td>
+      <td>原生（免工具）</td>
+      <td>⚠️ 未实机测试</td>
+      <td><a href="https://github.com/snow930/SnowMod-X99BIOS/releases/download/Aigo-X99M-D3/Aigo-X99M-D3-flash-kit.zip">刷写套件</a></td>
+      <td><a href="https://snow930.github.io/boards/aigo-x99m-d3/#checkin">打卡反馈</a></td>
     </tr>
   </tbody>
 </table>
@@ -1591,6 +1623,13 @@
 - ReBAR：移植同源 `KLX99017`（`Jingsha-X99-8D3`）原生 `PciBus` 并绑定 `Above 4G Decoding`（开箱默认启用，免 `ReBarState.exe`）
 - 亮点：中英对照与批注菜单 + SimSun 16px 点阵字库（914 字形）+ `A134C001` v5 + `Js8d3MpAll`（兼容单/双路识别，IA/CLR/SA 三路 `[-]` 负压 + PCU CSR `0x0A0040E8/EC`，保留原厂 `PpmInitialize`）+ 四重默认同步（含 `_DEF` 伴随版）+ SnowMod 三层品牌印记
 
+**Jingsha-X99SE-D3** — [`Jingsha-X99SE-D3/`](Jingsha-X99SE-D3/README.md)，镜像 `JSSED3ZH.ROM` / `JSSED3ZH_8M.bin`（`SnowMod-JSSED3-v5.6`）
+- 主板：劲鲨 JINGSHA X99SE_D3 V1.0（单路双通道 4 槽 DDR3，`$FID = X94TP001`，非 C612 `ME 9.1.40.1000`，`PCHSTRP0 = 0x0020D483`，`NCT5532D`，16 MB SPI；**严禁与同 `$FID` C612 的华南 `X99-4MT PLUS V1.0` 混刷**）
+- 下载：[8MB 镜像][JSSED3-8M] · [16MB 镜像][JSSED3-16M] · [完整刷写套件（一键刷写）][JSSED3-KIT]（⚠️ 暂未实机测试）
+- 基底：[Discussion #89](https://github.com/snow930/SnowMod-X99BIOS/discussions/89) 原厂底包 `YBIOS.rom`（SMBIOS `JIKE / X99SE_D3 / V1.0`，`10/08/2026`）；移除 `0x306F2` 并维护 `FIT`/`MPDT`，E5 v4 微码保留 `0x0B000038`，重建纯净单条 `StdDefaults` NVRAM
+- ReBAR：原厂原生 `PciBus`（`Setup[0x48]` / `Setup[0x49]`）开箱默认启用（免 `ReBarState.exe`）
+- 亮点：中英对照与批注菜单 + SimSun 16px 点阵字库（919 字形）+ `A134C001 v5.6`（`Jssed3A134D` + `PpmInitialize` 3 补丁 + `A134S3Pei v5.6`）+ 解锁 `0x03F0`/`0x007D`/`0x007E`/`0x0381`/`0x03A3` + 全 23 项四重默认同步（含 `_DEF` 伴随版）+ SnowMod 三层品牌印记与自适应 `SnowModGopLogoDxe`
+
 **Angxun-X99-A3-V1.2** — [`Angxun-X99-A3-V1.2/`](Angxun-X99-A3-V1.2/README.md)，镜像 `A3V12ZH.ROM` / `A3V12ZH_8M.bin`
 - 主板：昂迅 ANGXUN X99-A3 V1.2（`$FID = X99A3004`，2024-03-14，SIO `NCT5532D`）
 - 下载：[8MB 镜像][A3V12-8M] · [16MB 镜像][A3V12-16M] · [完整刷写套件（一键刷写）][A3V12-KIT]（⚠️ 暂未实机测试）
@@ -1769,6 +1808,9 @@
 [JSV10-8M]: https://github.com/snow930/SnowMod-X99BIOS/releases/download/Jingsha-X99-V1.0/JSV10ZH_8M.bin
 [JSV10-16M]: https://github.com/snow930/SnowMod-X99BIOS/releases/download/Jingsha-X99-V1.0/JSV10ZH.ROM
 [JSV10-KIT]: https://github.com/snow930/SnowMod-X99BIOS/releases/download/Jingsha-X99-V1.0/Jingsha-X99-V1.0-flash-kit.zip
+[JSSED3-8M]: https://github.com/snow930/SnowMod-X99BIOS/releases/download/Jingsha-X99SE-D3/JSSED3ZH_8M.bin
+[JSSED3-16M]: https://github.com/snow930/SnowMod-X99BIOS/releases/download/Jingsha-X99SE-D3/JSSED3ZH.ROM
+[JSSED3-KIT]: https://github.com/snow930/SnowMod-X99BIOS/releases/download/Jingsha-X99SE-D3/Jingsha-X99SE-D3-flash-kit.zip
 [A3V12-8M]: https://github.com/snow930/SnowMod-X99BIOS/releases/download/Angxun-X99-A3-V1.2/A3V12ZH_8M.bin
 [A3V12-16M]: https://github.com/snow930/SnowMod-X99BIOS/releases/download/Angxun-X99-A3-V1.2/A3V12ZH.ROM
 [A3V12-KIT]: https://github.com/snow930/SnowMod-X99BIOS/releases/download/Angxun-X99-A3-V1.2/Angxun-X99-A3-V1.2-flash-kit.zip

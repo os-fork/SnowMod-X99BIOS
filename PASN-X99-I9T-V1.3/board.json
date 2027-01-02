@@ -19,21 +19,21 @@
       "name": "I9TV13ZH_8M.bin",
       "size": 8388608,
       "role": "bios_8m_primary",
-      "sha256": "54304abfd536ca9953a4f8772063e83a818b6f886306997bed087057f72cfe46",
+      "sha256": "000818ff8b1b0304f2429f291f0f5d3dbb570314722e7e10ba0a9af75ae40498",
       "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/PASN-I9T-V1.3/I9TV13ZH_8M.bin"
     },
     {
       "name": "I9TV13ZH_DEF_8M.bin",
       "size": 8388608,
       "role": "bios_8m_default",
-      "sha256": "9f983ae17fc45e9c8c9a671045a4f57a65faf3d7b5f3a4cf87e74e2b186d8819",
+      "sha256": "1164f29549f1d951c0df704639cb93fdd510fb6d3111a3deeba7c349a2486406",
       "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/PASN-I9T-V1.3/I9TV13ZH_DEF_8M.bin"
     },
     {
       "name": "I9TV13ZH.ROM",
       "size": 16777216,
       "role": "full_rom",
-      "sha256": "728ba114d65ad63a4454913c44394bd150ae6afd8d03145f40e286d511310af6",
+      "sha256": "ccd8113535acd73411d56aa76f732bbd8fabf8410732f9b3558f462ccdbee822",
       "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/PASN-I9T-V1.3/I9TV13ZH.ROM",
       "biosOffset": 8388608,
       "biosSize": 8388608,
@@ -44,7 +44,7 @@
       "name": "I9TV13ZH_DEF.ROM",
       "size": 16777216,
       "role": "full_rom_default",
-      "sha256": "ddeb6d80e2c7f7e972771df84c64adb064690453fa9994b25a7704002c0143d1",
+      "sha256": "a1f7656fc75f6a27727048b6778cd1a367a182e0698656dbdfc5c9786b3c33f2",
       "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/PASN-I9T-V1.3/I9TV13ZH_DEF.ROM",
       "biosOffset": 8388608,
       "biosSize": 8388608,

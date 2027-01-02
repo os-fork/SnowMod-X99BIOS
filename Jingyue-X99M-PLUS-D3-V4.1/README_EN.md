@@ -11,7 +11,7 @@
 | **Stock Defaults (`_DEF`)** | `X99MD3ZH_DEF_8M.bin` | All modded features kept; CSM on, 4G/ReBAR off, `0 mV` | **Required for MBR OS drives (Legacy boot)!** Also legacy/non-ReBAR GPUs (e.g. `R9 390`), mining/non-GOP cards, or when unsure |
 | **Sweet-Spot Default** | `X99MD3ZH_8M.bin` | CSM off, 4G/ReBAR on, tuned turbo preset | **Only if** OS drive is confirmed **GPT (UEFI boot)** + UEFI/GOP GPU compatible with Above 4G/ReBAR |
 
-> **Supported Motherboard**: JGINYUE X99M-PLUS D3 V4.1 / V4.2 (`$FID = X9MP2009`, 2024-07-03 package, Single-Socket LGA2011-3 DDR3, 16 MB SPI Flash)
+> **Supported Motherboard**: JGINYUE X99M-PLUS D3 V4.1 / V4.2 (`$FID = X9MP2009`, 2024-07-03 package / SMBIOS `04/25/2023` batch, Single-Socket LGA2011-3 DDR3, 16 MB SPI Flash; note: if your stock `JGINYUE_X99M.bin` is the **`2022-06-15` batch / MD5 `1F7E630B4FFB5C9D8C18561857261495`**, it is **100% byte-identical** to [`Jingyue-X99M-PLUS-D4-V4.1/`](../Jingyue-X99M-PLUS-D4-V4.1/README_EN.md) — use that folder instead)
 >
 > **Verification Status**: `✅ Community-tested` (community V4.2 hardware feedback confirmed one-click native ReBAR works normally; all FV/FFS checksums, LZMA round-trips, zero-missing-glyph SimSun 16px bitmap font, `$SPF` offset relocation, 4-store defaults sync, native `PciBus` relocation, and byte-for-byte stock IFD/ME checks also passed)
 >
@@ -155,10 +155,10 @@ Jingyue-X99M-PLUS-D3-V4.1/
 
 | File | Size (Bytes) | Description | MD5 | SHA-256 |
 |---|---:|---|---|---|
-| **`X99MD3ZH_8M.bin`** | `8,388,608` | Modded 8MB pure BIOS region (`0x800000–0xFFFFFF`, primary for Windows `-bios`) | `d493b505f08811e28751c66720d1ce82` | `5e3e0efeb9e8c14e62ce8ab0620f6083dd223d2aa0720d9c5bb2ebce3299657e` |
-| **`X99MD3ZH_DEF_8M.bin`** | `8,388,608` | Stock-default 8MB pure BIOS region (stock defaults kept, legacy/non-GOP GPU compatible) | `eaf2a5e071a076fd4a185c54b00ecab2` | `aeffdaae5479092c852dae86ad4b4fea709221e6f0f749f445db8cf0563b2509` |
-| **`X99MD3ZH.ROM`** | `16,777,216` | Modded 16MB full image (lower 8MB IFD/ME byte-for-byte identical to stock) | `17a6b4702bafe79a8e03b0c983f3827e` | `67d1c8cc763fa5f0cf4f9dae260c3079cf3f9200895f0f5a20afe181713f68c5` |
-| **`X99MD3ZH_DEF.ROM`** | `16,777,216` | Stock-default 16MB full image (lower 8MB stock IFD/ME, stock defaults kept, legacy GPU compatible) | `b7744f9023bae59cf7377c9ffed0f7a5` | `8a05a5821366833539db2c65d5df262903b52de5d0974ebe526c5029623f7991` |
+| **`X99MD3ZH_8M.bin`** | `8,388,608` | Modded 8MB pure BIOS region (`0x800000–0xFFFFFF`, primary for Windows `-bios`) | `2bec0c8b88b71b9717d74690c92d3fa1` | `c2cf39371bfb7671e49acc677ccf7ed9a39920e2d3cf699ec1a0a09e4096df36` |
+| **`X99MD3ZH_DEF_8M.bin`** | `8,388,608` | Stock-default 8MB pure BIOS region (stock defaults kept, legacy/non-GOP GPU compatible) | `ad504079bd6a8ef1fcdb34495160d972` | `bea894a4a13ff6dcf7cc2158f37d52e9b55bb2dd6e7bf7eff7880c16c15c0273` |
+| **`X99MD3ZH.ROM`** | `16,777,216` | Modded 16MB full image (lower 8MB IFD/ME byte-for-byte identical to stock) | `9ad958ee7e73184f23f965ddd012748b` | `46f799975f416472069ae2792f39f1c8849897973c724493e1a94bd4c5514a97` |
+| **`X99MD3ZH_DEF.ROM`** | `16,777,216` | Stock-default 16MB full image (lower 8MB stock IFD/ME, stock defaults kept, legacy GPU compatible) | `408b1d97ecc29465e0de596ad9d29f1f` | `4bca403bfdaa1a110bb796afe4c2bc8d8437eafb0a7e8b9a6c9e5192e6d70392` |
 | [`原厂底包/JGINYUE_X99M.bin`](原厂底包/JGINYUE_X99M.bin) | `16,777,216` | Official stock 16MB base image (`X9MP2009`, 2024-07-03 package) | `a3be99fb46aaf7d32822b8fc7b7e89c8` | `f2608a749e1efbf34f296f34278513f3a8044e56f12b453eaa4bef34915d66d4` |
 
 </details>

@@ -113,10 +113,10 @@ Koenao-ZX-X99D3-V2.0/
 
 | 文件 | 大小 (Bytes) | 说明 | MD5 | SHA-256 |
 |---|---:|---|---|---|
-| **`ZXD3V2ZH.ROM`** | `16,777,216` | 甜点版 16MB 完整镜像 | `86c6267da4d008eade2f7888e790e6a0` | `e57f613f6311330adf133d38e5c895d253a8c0612f3d6b87cce19758c7bc121a` |
-| **`ZXD3V2ZH_8M.bin`** | `8,388,608` | 甜点版 8MB 纯 BIOS Region | `fd82564fb23213ce63415f646b73275b` | `30b7d1d706b653d052b974f4a779cdf167bf293bc4987187c0066e2abb970b48` |
-| **`ZXD3V2ZH_DEF.ROM`** | `16,777,216` | 原版默认版 16MB 完整镜像（老显卡兼容） | `ca654a2fd32440d34f0ef4def1e3ee30` | `63a2417f944acc265aa7f3c7cb2883d61590969cf72e6fca85ebb05e6eb5ec6a` |
-| **`ZXD3V2ZH_DEF_8M.bin`** | `8,388,608` | 原版默认版 8MB 纯 BIOS 区（老显卡兼容） | `3dfee26b7cf1986db958e22062939c9e` | `55fe3a41053e06022a483c3aff05c59a83fb489b7baad49c3a09d59b54db2157` |
+| **`ZXD3V2ZH.ROM`** | `16,777,216` | 甜点版 16MB 完整镜像 | `44fd6a3f4d956a5d8da042bff8ef1e6f` | `bb33c52c69edfc0a9d2cd49abbc6980689f99bece7269f3357ff2935343ed82e` |
+| **`ZXD3V2ZH_8M.bin`** | `8,388,608` | 甜点版 8MB 纯 BIOS Region | `911a93da1e4562230cffaafc7c034ac5` | `6a9915ba85ce80a493890f1bbb10e1f34326fd78066153e62b371a1808219e77` |
+| **`ZXD3V2ZH_DEF.ROM`** | `16,777,216` | 原版默认版 16MB 完整镜像（老显卡兼容） | `538fc86289f25a9a4cd2fa8128b0e128` | `f09e56c7d18438451d458295d86d6d0462ce3b41b139ceed0a9ea937dcd08a8a` |
+| **`ZXD3V2ZH_DEF_8M.bin`** | `8,388,608` | 原版默认版 8MB 纯 BIOS 区（老显卡兼容） | `365cdbf2eb3f7ce77b78374f36e13b4e` | `747e4d8da73e2c93daf41e5c0baed744b33b1960e7ffb1c82766e30ee5a09b46` |
 | [`原厂底包/JX9D3205.bin`](原厂底包/JX9D3205.bin) | `16,777,216` | 原厂 16MB 公包底包（`JX9D3205`） | `efbd3cdd51324baf3659ffd4da4c3d91` | `7978d1d778d4dc53a414bab68598b0c024d394ce933f3edaf6e1b81355bcaab5` |
 
 </details>

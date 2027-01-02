@@ -19,7 +19,7 @@
       "name": "ASRX99E3.ROM",
       "size": 16777216,
       "role": "full_rom",
-      "sha256": "caa8c465cd317c072af574a1e2356c65b3affcf30a3a254520010869ecb59da1",
+      "sha256": "c57b1019b545710ecea0c8c2ca4a8cdacfe409b6f3cbe3c4669a76b37af1d6b7",
       "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/ASRock-X99-Extreme3/ASRX99E3.ROM",
       "biosOffset": 2097152,
       "biosSize": 14680064
@@ -28,7 +28,7 @@
       "name": "ASRX99E3_DEF.ROM",
       "size": 16777216,
       "role": "full_rom_default",
-      "sha256": "74a858e9d76f23f13b02abfadcc9d83503b31a8a40258a318d2afd9d769b29e6",
+      "sha256": "816c750b021f1de57ded13991c98d60dd79e3bda290224ed325942800c6b3bb8",
       "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/ASRock-X99-Extreme3/ASRX99E3_DEF.ROM",
       "biosOffset": 2097152,
       "biosSize": 14680064

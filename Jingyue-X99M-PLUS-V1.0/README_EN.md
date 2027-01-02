@@ -157,10 +157,10 @@ Jingyue-X99M-PLUS-V1.0/
 
 | File | Size (Bytes) | Description | MD5 | SHA-256 |
 |---|---:|---|---|---|
-| **`JYMPV10ZH_8M.bin`** | `8,388,608` | Modded 8MB BIOS-only region (`0x800000–0xFFFFFF`, preferred for Windows `-bios`) | `acd299390a0dd0cd9441f3a83dbfb2c1` | `4ae7e0e017f7eebbbaec4905f593d6df4856da364264d5f43219790824818d27` |
-| **`JYMPV10ZH_DEF_8M.bin`** | `8,388,608` | Stock-defaults 8MB BIOS-only region (retains stock defaults for legacy/non-GOP GPUs) | `d9f0e056c352301aaf40c3cb8fbec187` | `079b5a3181b470812d67519394f305e592dcdb3d4aa0615e5ae9f70ebba01031` |
-| **`JYMPV10ZH.ROM`** | `16,777,216` | Modded 16MB full image (first 8MB IFD/SPS byte-identical to stock) | `3e19631c7b67f835c21a39537a3dd164` | `2964434a4aca848096da2acc2076cac1a4bcb1a8e73c80a1b91e9d918fd6784a` |
-| **`JYMPV10ZH_DEF.ROM`** | `16,777,216` | Stock-defaults 16MB full image (first 8MB stock IFD/SPS, stock defaults for legacy GPUs) | `a87d2f4e01383dd93a430a7d5cf3dd99` | `cadac0f15d4ed311b1c78ad442e75f83ff047256bb39b739a86cbc4c16f77183` |
+| **`JYMPV10ZH_8M.bin`** | `8,388,608` | Modded 8MB BIOS-only region (`0x800000–0xFFFFFF`, preferred for Windows `-bios`) | `1a02be831aec509cfdee071947e6dbaf` | `4a9a0abbbb9f43a69f4c468ac155eba4818b874b625ea9fb29f9c7180bc46048` |
+| **`JYMPV10ZH_DEF_8M.bin`** | `8,388,608` | Stock-defaults 8MB BIOS-only region (retains stock defaults for legacy/non-GOP GPUs) | `3e9ce266f21e19e6b7c5619554a22086` | `d635d9b61a27493b25160c6039733a9cf9de8ce72d91c36064ec6bcfe9a85d33` |
+| **`JYMPV10ZH.ROM`** | `16,777,216` | Modded 16MB full image (first 8MB IFD/SPS byte-identical to stock) | `ae866fb52a2482c0544bafd0b3963569` | `f37bb8b689b09812499df24ccfd268bd94c1458aa0e6666480e2aaf2bce1e525` |
+| **`JYMPV10ZH_DEF.ROM`** | `16,777,216` | Stock-defaults 16MB full image (first 8MB stock IFD/SPS, stock defaults for legacy GPUs) | `d863b44909c5ea69857638bf1319547c` | `db598cb4e38d86463c0f7f3fba5420f9acb2997bb7b554ed3c57b4b34e1721a4` |
 | [`原厂底包/X99MPLUSV10.rom`](原厂底包/X99MPLUSV10.rom) | `16,777,216` | Stock 16MB base image (`X9MPS002`, 2023-11-27) | `1616B9943DE6E49109069823C2F94B15` | `B745A5BF335913B787CCF55482D9CE57436A9D29F367DFB72DE3F42F564F8BF3` |
 
 </details>

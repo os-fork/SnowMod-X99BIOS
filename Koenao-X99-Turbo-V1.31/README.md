@@ -108,10 +108,10 @@ Koenao-X99-Turbo-V1.31/
 
 | 文件 | 大小 (Bytes) | 说明 | MD5 | SHA-256 |
 |---|---:|---|---|---|
-| **`TB131ZH_8M.bin`** | `8,388,608` | 魔改 8MB 纯 BIOS 区（甜点版，Windows `-bios` 首选） | `d7b58f4e33dd7c9430839dbd6b0538bc` | `19fc622458d40bd3d7a098bc0b67751b0697a874b965b8996217a14e7db3d093` |
-| **`TB131ZH_DEF_8M.bin`** | `8,388,608` | 原版默认版 8MB 纯 BIOS 区（MBR / 老显卡兼容） | `04daf61aa0009ecd8bc9030c524db983` | `630e4ebbbd7c3ee98e950a626d127ed1c31a5932e762c259d0359822c622cfaa` |
-| **`TB131ZH.ROM`** | `16,777,216` | 魔改 16MB 完整镜像（前 8MB 与原厂逐字节一致） | `ba0c291957d96254f4a6a936397ef3e5` | `b1baf1bfa49f0d174f128016917898e39512f2d0d216967db71370b3057a2dc1` |
-| **`TB131ZH_DEF.ROM`** | `16,777,216` | 原版默认版 16MB 完整镜像（干净原厂默认设置） | `f80220da474753a540624f45b3bb40d7` | `873383bedbca5bda68018eb7352d7bfb5846da8a03c37af3a8579f8b2486669a` |
+| **`TB131ZH_8M.bin`** | `8,388,608` | 魔改 8MB 纯 BIOS 区（甜点版，Windows `-bios` 首选） | `dd74d01d3fbd38e5e789250b0d46fe1a` | `3eb5a328630ab96eacc1d27b28afd1d6421d7b67cf38691a7f1776b33cf2461b` |
+| **`TB131ZH_DEF_8M.bin`** | `8,388,608` | 原版默认版 8MB 纯 BIOS 区（MBR / 老显卡兼容） | `2ef42f359d78c051a53d2eb2d8b6729d` | `1915444a1c639c91832645f90c7e6e5f8eda0a045a4109ea30c31d8e863e1aa3` |
+| **`TB131ZH.ROM`** | `16,777,216` | 魔改 16MB 完整镜像（前 8MB 与原厂逐字节一致） | `db8c4b43dd57d77356831b2a29099bcc` | `43eb9c204e82ef6e88c2852a7d70d6a11baaad565da4ab61c49fd7e44ef2dc3c` |
+| **`TB131ZH_DEF.ROM`** | `16,777,216` | 原版默认版 16MB 完整镜像（干净原厂默认设置） | `89b11f195a80aaf30ddcf8aaaf3f3e3a` | `e4b9f58790ad1e5cded83344ab9db30e7ccb127522e1e11b507583446d3d8c83` |
 | [`原厂底包/REC_16M_X9H8A00X_20230224.bin`](原厂底包/REC_16M_X9H8A00X_20230224.bin) | `16,777,216` | 社区备份 16MB 底包（`X99H8816`，`2023-02-24`） | `3706d71a15686b4ed11af948d8def5da` | `49f76396bee11ed44dd217aeab808ea1b43b5c7f0440267e93a398600a8d3a93` |
 
 </details>

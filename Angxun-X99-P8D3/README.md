@@ -154,10 +154,10 @@ Angxun-X99-P8D3/
 
 | 文件 | 大小 (Bytes) | 说明 | MD5 | SHA-256 |
 |---|---:|---|---|---|
-| **`P8D3ZH_8M.bin`** | `8,388,608` | 魔改 8MB 纯 BIOS 区（`0x800000–0xFFFFFF`，Windows `-bios` 首选） | `0a378fd1e121d03bae5fdf7a9b5b47fd` | `ec611bdae04f3c7e7bb0e6017232ef2b60dde99d67621968061d9da9453e2197` |
-| **`P8D3ZH_DEF_8M.bin`** | `8,388,608` | 原版默认版 8MB 纯 BIOS 区（保持原厂默认设置，老显卡/无 GOP 兼容） | `6f502423c85df31751dd88d399fa0f21` | `622ea7974c46f5778239d8d87a9c99f678973545438f88fd697e9bc2e70f1a0a` |
-| **`P8D3ZH.ROM`** | `16,777,216` | 魔改 16MB 完整镜像（前 8MB IFD/ME 与原厂逐字节一致） | `f60e43d537055ac53bee3ab2d8a7552b` | `9ebad2fd64633dec429307c4244af46b6905b178642380c739c769cc5259ccfa` |
-| **`P8D3ZH_DEF.ROM`** | `16,777,216` | 原版默认版 16MB 完整镜像（前 8MB 原厂 IFD/ME，保持原厂默认设置，老显卡兼容） | `e6b9a07337873e934ff4755a6fe63a07` | `d309e50ad0ec192e7d0b58a688b85790db6647a60d23f8a34d6d79096029f0ac` |
+| **`P8D3ZH_8M.bin`** | `8,388,608` | 魔改 8MB 纯 BIOS 区（`0x800000–0xFFFFFF`，Windows `-bios` 首选） | `66c6275014b49ef5ec58f61c919e8ee5` | `1c320e9fae3f87b0e8452c557b592294332fd83a696204eeaef8f688548ec190` |
+| **`P8D3ZH_DEF_8M.bin`** | `8,388,608` | 原版默认版 8MB 纯 BIOS 区（保持原厂默认设置，老显卡/无 GOP 兼容） | `23b12b13f0904fb18572713109f66dc8` | `1043f45541f701f2ce3637e2c136718d6e3c2ad294f07ee94041ca1a57061f19` |
+| **`P8D3ZH.ROM`** | `16,777,216` | 魔改 16MB 完整镜像（前 8MB IFD/ME 与原厂逐字节一致） | `afcf512aa1c9f5dd524b4ee4df658ee6` | `235bfc3abee63441a58349140063f2413bbe14e7e083b77586cd6b7cd1e626f3` |
+| **`P8D3ZH_DEF.ROM`** | `16,777,216` | 原版默认版 16MB 完整镜像（前 8MB 原厂 IFD/ME，保持原厂默认设置，老显卡兼容） | `5a226a467415b80b05e1f31d213e0831` | `1ee0d635d07452008d2a519a750e3246ba4bec571980afd7c76de7d9072e313d` |
 | [`原厂底包/XP8D3005.bin`](原厂底包/XP8D3005.bin) | `16,777,216` | 原厂 16MB 底包 | `f666507631f119714137c350bc4424aa` | `7c9a455b1d6bfa08dc1916165cc41c512c2bf8dc9ad144f584f3bdf751fe978f` |
 
 </details>

@@ -19,21 +19,21 @@
       "name": "EV3V2ZH_8M.bin",
       "size": 8388608,
       "role": "bios_8m_primary",
-      "sha256": "8420a9a46be27de270f5d7fe6bb1647697564f69377c15fa19010d25706d3275",
+      "sha256": "03da5e50333b7c9ed066604d56de878d614e27ae03fed72b9a1754ef8463543c",
       "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/Koenao-X99-EV3-V2.0/EV3V2ZH_8M.bin"
     },
     {
       "name": "EV3V2ZH_DEF_8M.bin",
       "size": 8388608,
       "role": "bios_8m_default",
-      "sha256": "38f98be1e878749d9b29c47cc590bc81232ffe5c989971d4bdd293d22d3bc38e",
+      "sha256": "639ac364bd51a819dd742f21dc3cb52bcde2ddb717b0b50d980b292638619606",
       "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/Koenao-X99-EV3-V2.0/EV3V2ZH_DEF_8M.bin"
     },
     {
       "name": "EV3V2ZH.ROM",
       "size": 16777216,
       "role": "full_rom",
-      "sha256": "e937f38b6b4a20c56c6f3c59b5059b20f24ebedda8adcecb2d7a70f3163422d2",
+      "sha256": "d70c21d1e1b7fd93c0c794871a9dbaafb70ccdb8cc8e56b770da3f465f94ff0c",
       "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/Koenao-X99-EV3-V2.0/EV3V2ZH.ROM",
       "biosOffset": 8388608,
       "biosSize": 8388608,
@@ -44,7 +44,7 @@
       "name": "EV3V2ZH_DEF.ROM",
       "size": 16777216,
       "role": "full_rom_default",
-      "sha256": "4f00d59bc79cf4508f4e052cd86804caabc6c9ed15437b0448315ed1e05a00d8",
+      "sha256": "16c7fcd86dd88da1257a46b7a7f3bf731df793b54c7c674cf473e0310124d006",
       "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/Koenao-X99-EV3-V2.0/EV3V2ZH_DEF.ROM",
       "biosOffset": 8388608,
       "biosSize": 8388608,

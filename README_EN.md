@@ -37,7 +37,7 @@
 
 | Section | Summary | Section | Summary |
 | :--- | :--- | :--- | :--- |
-| [✨ Key Features](#key-features) | 5 improvements over stock | [📋 Supported Boards](#supported-boards) | **113 boards &amp; downloads** |
+| [✨ Key Features](#key-features) | 5 improvements over stock | [📋 Supported Boards](#supported-boards) | **117 boards &amp; downloads** |
 | [🚀 Beginner Guide](#quick-start) | Flash, tune & troubleshoot | [🏷️ File Naming & Versions](#naming-conventions) | `.ROM` / `_8M` / Sweet-Spot / `_DEF` |
 | [📢 Recent Updates](#recent-updates) | Latest releases & check-ins | [📖 Detailed Flashing & Tuning](#step-1-flash) | Advanced options & microcode |
 | [🖥️ ReBAR & Legacy GPU](#rebar-compat) | Pure UEFI & non-GOP notes | [⚠️ Warnings & Notes](#warnings) | Safety & recovery tips |
@@ -48,7 +48,7 @@
 
 ### ✨ Key Features
 
-| Area | Stock BIOS | Snow X99 (113 Boards; 112 Upgraded to v5.6) |
+| Area | Stock BIOS | Snow X99 (117 Boards; 116 Upgraded to v5.6) |
 | :--- | :--- | :--- |
 | 🌐 **Bilingual Menu** | English-only, hard for beginners | Clean Chinese menu with original English labels and notes on the right; complete built-in font with zero missing glyphs |
 | ⚡ **Turbo / Undervolt / OC** | Multi-core turbo capped; requires manual EFI mod; no direct undervolt or OC | Unlocks E5 v3 all-core turbo out of the box with in-BIOS undervolting (persists after sleep/wake); supports unlocked CPU multiplier & +/- offset or fixed voltage; dual-socket synced; ships **Sweet-Spot** & **`_DEF`** variants ([Convergence Matrix](docs/CONVERGENCE_MATRIX.md)) |
@@ -138,7 +138,11 @@
 
 ### 📢 Recent Updates
 
-> Only the most recent updates (2026-12-21 ~ 2027-01-01) are shown below; see [CHANGELOG_EN.md](CHANGELOG_EN.md) for the full history.
+> Only the most recent updates (2026-12-21 ~ 2027-01-02) are shown below; see [CHANGELOG_EN.md](CHANGELOG_EN.md) for the full history.
+
+* **2027-01-02 (Added 3 Boards w/ Custom Static `brand_logo.bmp` + JGINYUE `D3/D4 V4.1` Dedup Note; 117 Boards Total)**: Added [aigo `X99M D3`](Aigo-X99M-D3/README_EN.md) (`$FID = A99M4301`, DDR3, `ME 9.1.37.1002`, stock native ReBAR, `Form 0x0081` + `$SPF` sync, `902` glyphs), [HUANANZHI `X99-AD4 V2.0 / V2.2`](Huananzhi-X99-AD4-V2.0/README_EN.md) (`$FID = X9AD4008`, DDR4, C612 `SPS 3.1.3.72`, transplanted &amp; relocated `AD4 V2.3` native ReBAR `PciBus` (`Setup 0x7E→0x7D`, `IntelSetup 0x17EC→0x17CB`, 33 disps), `Form 0x0081` + `$SPF` sync, `917` glyphs), and [Koenao / MACHINIST `X99Z V102 (C612RD25)`](Koenao-X99Z-V102-C612RD25/README_EN.md) (`$FID = C612RD25`, actual non-C612 `ME 9.1.37.1002`, lower 8 MB differs by `45,440 B` from `C612RD24R` — never cross-flash, legacy `ReBarDxe` `A8EE1777` removed &amp; native ReBAR `PciBus` transplanted, `899` glyphs). All 3 embed custom static `brand_logo.bmp` (`1200×900` 8bpp, MD5 `59507b568517b6e677728fc02dfcd5db`) and are marked `⚠️ Untested`. Verified Quark backup `X99M PLUS D3(V4.1)主板BIOS文件(1).rar` (`2022-06-15` / MD5 `1F7E630B4FFB5C9D8C18561857261495`) is **100% byte-identical** to [JGINYUE `X99M-PLUS D4 V4.1`](Jingyue-X99M-PLUS-D4-V4.1/README_EN.md) (no duplicate folder; `expectedMemory` relaxed to `ANY`). (`Supermicro X10DAi` download requires Supermicro.com login; pending stock file.)
+
+* **2027-01-02 (Full-Repo Rollout of SnowMod `v5.6` RC9 + Unified Minimal `SnowMod` Boot Logo Across 113 Boards; 114 Total)**: Upgraded all **111 standard boards** (226 `*_8M.bin` images, 214 paired 16 MB `*.ROM` files, 12 dual-socket `*MpAll` drivers, and 5 `src/*.efi` folders, incl. new `Jingsha-X99SE-D3`) plus 2 programmer-only boards ([Supermicro `X10DRi`](Supermicro-X10DRi/README_EN.md) and [ASRock `X99 Extreme3`](ASRock-X99-Extreme3/README_EN.md)) to **`v5.6` RC9**: adds a single-shot anti-loop auto warm reset (`SmSvidRst` 1-byte NV guard with write+readback verification; cleared on boot 2 with `DIAG_SVID_RST = 0x00040000`; deferred branch also skips boot 1 `OC_LOCK` and registers `EndOfDxe` independently; zero reset logic in `A134S3Pei.c`) for Haswell-EP (`0x306F2`) cold-boot SVID disable `CC=0x07` (`OC_MB_REBOOT_REQUIRED`), updates `[SVID Support]` / `[SVID Control Enable]` BIOS top-right help text, and unifies boot logo to the new minimal `SnowMod` logo (`brand_logo.bmp`) across 110 standard boards (77 `SnowModGopLogoDxe` + 33 static `492×400` BMP; preserving stock logos on `PASN-X99-I9T-V1.3-GUI`, Supermicro, ASRock, and Gigabyte). `Huananzhi-X99-TF-V7.0` reclaimed interior dead PADs `[208]`/`[211]` with zero stock-module moves, `ASRock-X99-Extreme3` keeps its bare `_FIT_` table byte-identical, and [Gigabyte `GA-X99-UD4 (rev. 1.0)`](Gigabyte-GA-X99-UD4-V1.0/README_EN.md) stays untouched on M.I.T. `v5.5`. Hardware-verified on `HUANANZHI X99-TF V3.0 + E5-2696 v3` cold boot (`TFV30A134Dg = 0x00041BAE`; see [docs/v5.6.md](docs/v5.6.md) and [Convergence Matrix](docs/CONVERGENCE_MATRIX.md)). Optional upgrade for users who do not need SVID PowerCut or the new logo.
 
 * **2027-01-01 (Full-Repo Upgrade to SnowMod `v5.6` RC7: 110 Standard + 2 Programmer-Only Boards)**: Upgraded all **110 standard boards** (224 `*_8M.bin` images, paired 16 MB `*.ROM` files, 12 dual-socket `*MpAll` drivers, and 5 `src/*.efi` folders) plus 2 programmer-only boards ([Supermicro `X10DRi`](Supermicro-X10DRi/README_EN.md) and [ASRock `X99 Extreme3`](ASRock-X99-Extreme3/README_EN.md)) to **`v5.6` (RC7)**, adding `SmPwrSnap v2` (168B) with unconditional read-only `EndOfDxe` telemetry, 16-bit `PL1 Tau` bounds fixes, safe `OC_LOCK` skipping, and `SmPerfMode` support (see [docs/v5.6.md](docs/v5.6.md) and [Convergence Matrix](docs/CONVERGENCE_MATRIX.md)). [Gigabyte `GA-X99-UD4 (rev. 1.0)`](Gigabyte-GA-X99-UD4-V1.0/README_EN.md) remains on its dedicated M.I.T.-safe `v5.5` build. Flash kits now also bundle `性能模式切换.bat` and `分线程测试.bat`. Users running stably on `v5.5` **do not need to re-flash**; upgrade if you need `SmPwrSnap v2`, `SmPerfMode`, or the unlocked-CPU `OC_LOCK` fix.
 
@@ -189,7 +193,7 @@
 
 ### 🏷️ File Naming & Versions
 
-All 113 boards in this repository include 102 standard boards on **SnowMod v5.5**, 8 standard boards added/rebuilt since 2026-12-28 on **SnowMod v5.6** (`HEAD`), and 3 `programmer_only` boards outside the standard matrix. Numbers in filenames only identify firmware revisions or PCB variants—they are **not factory vendor versions**:
+All 117 boards in this repository include 116 boards on **SnowMod v5.6** and 1 Gigabyte M.I.T.-safe board on **v5.5**. Numbers in filenames only identify firmware revisions or PCB variants—they are **not factory vendor versions**:
 
 | Category | Description |
 | :--- | :--- |
@@ -204,9 +208,9 @@ All 113 boards in this repository include 102 standard boards on **SnowMod v5.5*
 
 <a id="supported-boards"></a>
 
-### 📋 Supported Motherboards (17 Brands / 113 Models)
+### 📋 Supported Motherboards (17 Brands / 114 Models)
 
-#### HUANANZHI (26)
+#### HUANANZHI (27)
 
 <table>
   <thead>
@@ -267,6 +271,13 @@ All 113 boards in this repository include 102 standard boards on **SnowMod v5.5*
       <td>✅ Community-tested</td>
       <td><a href="https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-AD3-V3.0/X99-AD3-V3.0-flash-kit.zip">Flash Kit</a></td>
       <td><a href="https://snow930.github.io/boards/huananzhi-x99-ad3-v3-0/#checkin">Check-in</a></td>
+    </tr>
+    <tr>
+      <td><a href="Huananzhi-X99-AD4-V2.0/README_EN.md"><strong>X99-AD4 V2.0 / V2.2</strong> (DDR4 · C612 <code>SPS 3.1.3.72</code> · <code>X9AD4008</code> · ported native ReBAR)</a></td>
+      <td>Native (no tool)</td>
+      <td>⚠️ Untested</td>
+      <td><a href="https://github.com/snow930/SnowMod-X99BIOS/releases/download/Huananzhi-X99-AD4-V2.0/Huananzhi-X99-AD4-V2.0-flash-kit.zip">Flash Kit</a></td>
+      <td><a href="https://snow930.github.io/boards/huananzhi-x99-ad4-v2-0/#checkin">Check-in</a></td>
     </tr>
     <tr>
       <td><a href="Huananzhi-X99-AD4-V2.3/README_EN.md"><strong>X99-AD4 V2.3</strong> (DDR4 · C612 <code>SPS 3.1.3.72</code> · <code>X9AD4010</code>)</a></td>
@@ -418,7 +429,7 @@ All 113 boards in this repository include 102 standard boards on **SnowMod v5.5*
   </thead>
   <tbody>
     <tr>
-      <td><a href="Jingyue-X99M-PLUS-D4-V4.1/README_EN.md"><strong>X99M-PLUS D4 V4.1</strong> (<code>X9MP2009</code> · same-source ReBAR · compatible w/ <code>X99M PRO D3</code>)</a></td>
+      <td><a href="Jingyue-X99M-PLUS-D4-V4.1/README_EN.md"><strong>X99M-PLUS D4 V4.1</strong> (<code>X9MP2009</code> · same-source ReBAR · compatible w/ <code>X99M PRO D3</code> &amp; <code>2022-06-15</code> D3 V4.1/V4.2)</a></td>
       <td>Native (no tool)</td>
       <td>⚠️ Untested</td>
       <td><a href="https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99M-PLUS-D4-V4.1/X99M-PLUS-D4-V4.1-flash-kit.zip">Flash Kit</a></td>
@@ -716,7 +727,7 @@ All 113 boards in this repository include 102 standard boards on **SnowMod v5.5*
   </tbody>
 </table>
 
-#### KOENAO (19)
+#### KOENAO (20)
 
 <table>
   <thead>
@@ -849,6 +860,13 @@ All 113 boards in this repository include 102 standard boards on **SnowMod v5.5*
       <td><a href="https://github.com/snow930/SnowMod-X99BIOS/discussions/58">Check-in</a></td>
     </tr>
     <tr>
+      <td><a href="Koenao-X99Z-V102-C612RD25/README_EN.md"><strong>X99Z V102 (C612RD25)</strong> (<code>2023-07-14</code> · <code>ME 9.1.37</code> · ported native ReBAR · no <code>RD24R</code> cross-flash)</a></td>
+      <td>Native (no tool)</td>
+      <td>⚠️ Untested</td>
+      <td><a href="https://github.com/snow930/SnowMod-X99BIOS/releases/download/Koenao-X99Z-V102-C612RD25/Koenao-X99Z-V102-C612RD25-flash-kit.zip">Flash Kit</a></td>
+      <td><a href="https://snow930.github.io/boards/koenao-x99z-v102-c612rd25/#checkin">Check-in</a></td>
+    </tr>
+    <tr>
       <td><a href="Koenao-ZX-D3M-V1.2/README_EN.md"><strong>ZX-D3M V1.2</strong> (<code>99D3M005</code> · DDR3 · 8-series · 8M cross-flash w/ <code>V1.21</code>)</a></td>
       <td>Native (no tool)</td>
       <td>✅ Community-tested</td>
@@ -865,7 +883,7 @@ All 113 boards in this repository include 102 standard boards on **SnowMod v5.5*
   </tbody>
 </table>
 
-#### JINGSHA (3)
+#### JINGSHA (4)
 
 <table>
   <thead>
@@ -898,6 +916,13 @@ All 113 boards in this repository include 102 standard boards on **SnowMod v5.5*
       <td>✅ Community-tested</td>
       <td><a href="https://github.com/snow930/SnowMod-X99BIOS/releases/download/Jingsha-X99-V1.0/Jingsha-X99-V1.0-flash-kit.zip">Flash Kit</a></td>
       <td><a href="https://snow930.github.io/boards/jingsha-x99-v1-0/#checkin">Check-in</a></td>
+    </tr>
+    <tr>
+      <td><a href="Jingsha-X99SE-D3/README_EN.md"><strong>X99SE_D3 V1.0</strong> (DDR3 / <code>ME 9.1.40</code> / <code>X94TP001</code> · no 4MT PLUS cross-flash)</a></td>
+      <td>Native (no tool)</td>
+      <td>⚠️ Untested</td>
+      <td><a href="https://github.com/snow930/SnowMod-X99BIOS/releases/download/Jingsha-X99SE-D3/Jingsha-X99SE-D3-flash-kit.zip">Flash Kit</a></td>
+      <td><a href="https://snow930.github.io/boards/jingsha-x99se-d3/#checkin">Check-in</a></td>
     </tr>
   </tbody>
 </table>
@@ -1064,7 +1089,7 @@ All 113 boards in this repository include 102 standard boards on **SnowMod v5.5*
   </tbody>
 </table>
 
-#### aigo (3)
+#### aigo (4)
 
 <table>
   <thead>
@@ -1097,6 +1122,13 @@ All 113 boards in this repository include 102 standard boards on **SnowMod v5.5*
       <td>⚠️ Untested</td>
       <td><a href="https://github.com/snow930/SnowMod-X99BIOS/releases/download/Aigo-X99M-D4-MAX-V1.0/Aigo-X99M-D4-MAX-V1.0-flash-kit.zip">Flash Kit</a></td>
       <td><a href="https://snow930.github.io/boards/aigo-x99m-d4-max-v1-0/#checkin">Check-in</a></td>
+    </tr>
+    <tr>
+      <td><a href="Aigo-X99M-D3/README_EN.md"><strong>X99M D3</strong> (<code>A99M4301</code> · DDR3 · <code>ME 9.1.37</code>)</a></td>
+      <td>Native (no tool)</td>
+      <td>⚠️ Untested</td>
+      <td><a href="https://github.com/snow930/SnowMod-X99BIOS/releases/download/Aigo-X99M-D3/Aigo-X99M-D3-flash-kit.zip">Flash Kit</a></td>
+      <td><a href="https://snow930.github.io/boards/aigo-x99m-d3/#checkin">Check-in</a></td>
     </tr>
   </tbody>
 </table>
@@ -1591,6 +1623,13 @@ All 113 boards in this repository include 102 standard boards on **SnowMod v5.5*
 - ReBAR: same-source `KLX99017` (`Jingsha-X99-8D3`) native `PciBus` ported and bound to `Above 4G Decoding` (enabled out-of-the-box, no `ReBarState.exe`)
 - Highlights: full Chinese–English reference & annotation UI + SimSun 16px bitmap font (914 glyphs) + `A134C001` v5 + `Js8d3MpAll` (1S/2S safe, 3-rail IA/CLR/SA `[-]` undervolt + PCU CSR `0x0A0040E8/EC`, stock `PpmInitialize` untouched) + 4-store defaults synced (incl. `_DEF` variant) + 3-layer SnowMod branding
 
+**Jingsha-X99SE-D3** — [`Jingsha-X99SE-D3/`](Jingsha-X99SE-D3/README_EN.md), images `JSSED3ZH.ROM` / `JSSED3ZH_8M.bin` (`SnowMod-JSSED3-v5.6`)
+- Board: JINGSHA X99SE_D3 V1.0 (single-socket 4-DIMM dual-channel DDR3, `$FID = X94TP001`, non-C612 `ME 9.1.40.1000`, `PCHSTRP0 = 0x0020D483`, `NCT5532D`, 16 MB SPI; **do NOT cross-flash with C612 `Huananzhi-X99-4MT-PLUS-V1.0`**)
+- Download: [8MB image][JSSED3-8M] · [16MB image][JSSED3-16M] · [Flash Kit][JSSED3-KIT] (⚠️ untested on real hardware)
+- Base: [Discussion #89](https://github.com/snow930/SnowMod-X99BIOS/discussions/89) stock `YBIOS.rom` (SMBIOS `JIKE / X99SE_D3 / V1.0`, `10/08/2026`); `0x306F2` removed with `FIT`/`MPDT` preserved, E5 v4 `0x0B000038` preserved, clean single-`StdDefaults` NVRAM rebuilt
+- ReBAR: stock native `PciBus` (`Setup[0x48]` / `Setup[0x49]`) enabled out-of-the-box (no `ReBarState.exe`)
+- Highlights: full Chinese–English reference & annotation UI + SimSun 16px bitmap font (919 glyphs) + `A134C001 v5.6` (`Jssed3A134D` + 3 `PpmInitialize` patches + `A134S3Pei v5.6`) + unlocked `0x03F0`/`0x007D`/`0x007E`/`0x0381`/`0x03A3` + all 23 controls 4-store synced (incl. `_DEF` variant) + 3-layer SnowMod branding & adaptive `SnowModGopLogoDxe`
+
 **Angxun-X99-A3-V1.2** — [`Angxun-X99-A3-V1.2/`](Angxun-X99-A3-V1.2/README_EN.md), images `A3V12ZH.ROM` / `A3V12ZH_8M.bin`
 - Board: ANGXUN X99-A3 V1.2 (`$FID = X99A3004`, 2024-03-14, SIO `NCT5532D`)
 - Download: [8MB image][A3V12-8M] · [16MB image][A3V12-16M] · [Flash Kit][A3V12-KIT] (⚠️ untested on real hardware)
@@ -1769,6 +1808,9 @@ All 113 boards in this repository include 102 standard boards on **SnowMod v5.5*
 [JSV10-8M]: https://github.com/snow930/SnowMod-X99BIOS/releases/download/Jingsha-X99-V1.0/JSV10ZH_8M.bin
 [JSV10-16M]: https://github.com/snow930/SnowMod-X99BIOS/releases/download/Jingsha-X99-V1.0/JSV10ZH.ROM
 [JSV10-KIT]: https://github.com/snow930/SnowMod-X99BIOS/releases/download/Jingsha-X99-V1.0/Jingsha-X99-V1.0-flash-kit.zip
+[JSSED3-8M]: https://github.com/snow930/SnowMod-X99BIOS/releases/download/Jingsha-X99SE-D3/JSSED3ZH_8M.bin
+[JSSED3-16M]: https://github.com/snow930/SnowMod-X99BIOS/releases/download/Jingsha-X99SE-D3/JSSED3ZH.ROM
+[JSSED3-KIT]: https://github.com/snow930/SnowMod-X99BIOS/releases/download/Jingsha-X99SE-D3/Jingsha-X99SE-D3-flash-kit.zip
 [A3V12-8M]: https://github.com/snow930/SnowMod-X99BIOS/releases/download/Angxun-X99-A3-V1.2/A3V12ZH_8M.bin
 [A3V12-16M]: https://github.com/snow930/SnowMod-X99BIOS/releases/download/Angxun-X99-A3-V1.2/A3V12ZH.ROM
 [A3V12-KIT]: https://github.com/snow930/SnowMod-X99BIOS/releases/download/Angxun-X99-A3-V1.2/Angxun-X99-A3-V1.2-flash-kit.zip

@@ -161,10 +161,10 @@ Angxun-X99-QD3-V2.0/
 
 | 文件 | 大小 (Bytes) | 说明 | MD5 | SHA-256 |
 |---|---:|---|---|---|
-| **`QD3V20ZH_8M.bin`** | `8,388,608` | 魔改 8MB 纯 BIOS 区（`0x800000–0xFFFFFF`，Windows `-bios` 首选） | `2df4960a68e7339516bf33dcc5d686b8` | `80dfe569b6f5f09c413f22a2c06e6dac976214b5d3695d4b7c6fc190d87f736f` |
-| **`QD3V20ZH_DEF_8M.bin`** | `8,388,608` | 原版默认版 8MB 纯 BIOS 区（保持原厂默认设置，老显卡/无 GOP 兼容） | `5772014a5d4d281c4608bdb982ac40da` | `a63694b58340b40de27186eccc6de5357756d9cab74e176f5592ef0e56c595c1` |
-| **`QD3V20ZH.ROM`** | `16,777,216` | 魔改 16MB 完整镜像（前 8MB IFD/ME 与原厂逐字节一致） | `12ba0a1478db8a9eba75edcf46c1bbd7` | `ca9f6bb01d72d6132cd66f1ec2464869f78e7381739a8d9467e505540704d304` |
-| **`QD3V20ZH_DEF.ROM`** | `16,777,216` | 原版默认版 16MB 完整镜像（前 8MB 原厂 IFD/ME，保持原厂默认设置，老显卡兼容） | `08accb575b3f5b4fd6a81ee7337493d9` | `b525d8ee8d8acba55f0f2c16d154732779e36739891c6c0b0b62b064bbfe5376` |
+| **`QD3V20ZH_8M.bin`** | `8,388,608` | 魔改 8MB 纯 BIOS 区（`0x800000–0xFFFFFF`，Windows `-bios` 首选） | `fce598d8a53c73ebd7eb1d443b2291c1` | `067d38e282e043dd7c7f1abf5339d86803258e970fe26193e43ef67ae78ce0aa` |
+| **`QD3V20ZH_DEF_8M.bin`** | `8,388,608` | 原版默认版 8MB 纯 BIOS 区（保持原厂默认设置，老显卡/无 GOP 兼容） | `8df4397b0a9d2c3dbe0bc13d00159d88` | `e157b7d72067f8aae5b1b82cfb5ba612019b39eacb2f01e91426d085d20cfa62` |
+| **`QD3V20ZH.ROM`** | `16,777,216` | 魔改 16MB 完整镜像（前 8MB IFD/ME 与原厂逐字节一致） | `f5944c9c135730324b2bfb9ae9be9f36` | `5f53b869c3a80889fce32e2612ad347649804c8b2952863dfaf6c5bd66314a2b` |
+| **`QD3V20ZH_DEF.ROM`** | `16,777,216` | 原版默认版 16MB 完整镜像（前 8MB 原厂 IFD/ME，保持原厂默认设置，老显卡兼容） | `c4c586de31f5a8f28a1afcc2605f8962` | `339eceb9c3e4a1423f44371d393b18fc0ed1ab49ab9b5b773c6a997b1bcdc2d1` |
 | [`原厂底包/X9QD3003.bin`](原厂底包/X9QD3003.bin) | `16,777,216` | 原厂 16MB 底包（`X9QD3003`，V2.0 / 2026-10-13 官方版） | `f23f48dfafa09da20e373264b37079f9` | `286a7b580b64c60cb785d77a7f9c0f922cdb2a59d41d27c0fe3ad867fb7a28f5` |
 
 </details>

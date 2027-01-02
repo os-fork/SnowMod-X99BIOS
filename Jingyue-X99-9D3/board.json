@@ -19,21 +19,21 @@
       "name": "J9D3ZH_8M.bin",
       "size": 8388608,
       "role": "bios_8m_primary",
-      "sha256": "824420e40aa1dc0a974f9c74ccc217e7ef28dba1aaa9f298fdea51589dd66517",
+      "sha256": "dc4f44d7790995c93c97d4b62c310a7778400efbd95742b6f25516b2f905c770",
       "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-9D3/J9D3ZH_8M.bin"
     },
     {
       "name": "J9D3ZH_DEF_8M.bin",
       "size": 8388608,
       "role": "bios_8m_default",
-      "sha256": "185bcf3d0fdcb820e978792c881b2710385dbe41200c70d627b183c5f15a6433",
+      "sha256": "2708a47cb93d7d3b9762f0bb157499c2294ce7ab232e35f6d2060c1b79171888",
       "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-9D3/J9D3ZH_DEF_8M.bin"
     },
     {
       "name": "J9D3ZH.ROM",
       "size": 16777216,
       "role": "full_rom",
-      "sha256": "d14c7c22394871e1cf8979fd79af160a0fc0f610478cf17413ed986742d068ff",
+      "sha256": "6ae1d46488aac7d39a3b4a7a69ba78bb86319bbaea32ac92262e813245ad8a36",
       "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-9D3/J9D3ZH.ROM",
       "biosOffset": 8388608,
       "biosSize": 8388608,
@@ -44,7 +44,7 @@
       "name": "J9D3ZH_DEF.ROM",
       "size": 16777216,
       "role": "full_rom_default",
-      "sha256": "438e9eb883cbd9720cc006946f7039f67bb90f6f017347b47dbfb6c991b09a20",
+      "sha256": "0861fe0455396f5fa10ec8bdad8156a3ccbbac313c9dffe7bbcf1bbcae4004a7",
       "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-9D3/J9D3ZH_DEF.ROM",
       "biosOffset": 8388608,
       "biosSize": 8388608,

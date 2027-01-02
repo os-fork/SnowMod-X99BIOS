@@ -19,21 +19,21 @@
       "name": "CF4ZH_8M.bin",
       "size": 8388608,
       "role": "bios_8m_primary",
-      "sha256": "70565ac2ceda8fdaa78e731391d3056f0efe6a50a6cabb151ef88535c7c66674",
+      "sha256": "08248bd3079a3d15333d5dd99bf73aa80c48c3863cad3924981532c007b1603b",
       "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/HSGM-X99-CF4/CF4ZH_8M.bin"
     },
     {
       "name": "CF4ZH_DEF_8M.bin",
       "size": 8388608,
       "role": "bios_8m_default",
-      "sha256": "b588f0fcd88c3e5a635d534e7dde00f2140803a5111207cbd1edf1b84eed52e7",
+      "sha256": "4e7b4207b19b4518f6d57b94b66bb40e8553f185f65720d9150923979b94cb02",
       "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/HSGM-X99-CF4/CF4ZH_DEF_8M.bin"
     },
     {
       "name": "CF4ZH.ROM",
       "size": 16777216,
       "role": "full_rom",
-      "sha256": "bb0281dbb9d583de6be9d7b153faf031f9dc2bc267b490e0937005ea39894967",
+      "sha256": "0c4bd6ce1432137862a92b19b4e7abe94ddf242db787d2551d7e38a3391f0f4b",
       "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/HSGM-X99-CF4/CF4ZH.ROM",
       "biosOffset": 8388608,
       "biosSize": 8388608,
@@ -44,7 +44,7 @@
       "name": "CF4ZH_DEF.ROM",
       "size": 16777216,
       "role": "full_rom_default",
-      "sha256": "5a079128b863e4796daa9576e6abdc1862377eb41f5afbfcb0a50eec27df44c5",
+      "sha256": "5150bf899ae16885dd7e454a9e6fa280388df818dc19da8175bc6eaa43abe451",
       "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/HSGM-X99-CF4/CF4ZH_DEF.ROM",
       "biosOffset": 8388608,
       "biosSize": 8388608,

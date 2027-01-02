@@ -78,10 +78,10 @@
 
 | 文件 | 大小 (Bytes) | MD5 | SHA-256 |
 |---|---:|---|---|
-| **`TID4ZH_8M.bin`** | 8,388,608 | `a94c65a315ee00b6bd7ae9979caf4001` | `c80eec77e318da2dc94c49479c14f4b35bcd7926c0decf2046e6cfe1ff75b40a` |
-| **`TID4ZH_DEF_8M.bin`** | 8,388,608 | `a14270f06feb08920c8f0037ff484cb6` | `57d2d851c872f41de4e6c0d600b9fcc75bc06b55e33814ec2da5e6df79d13418` |
-| **`TID4ZH.ROM`** | 16,777,216 | `dfb4acdaeb1bb0a1ae06737afb7baaf2` | `40230752befdf0af00aab67c05048b2844be0739366af6944bdb4f6d5eae0fac` |
-| **`TID4ZH_DEF.ROM`** | 16,777,216 | `b775f3b5ecfcc600f06f1b97a4833506` | `a13adf8706886c070fe5fecc6feb5c62b5aafd99fd8ff6c0213935ae8cc0b5a9` |
+| **`TID4ZH_8M.bin`** | 8,388,608 | `5cb04e2fc25a32b0cecc80dd5372b040` | `1258edccc27dcc6d66a0d1f3fdeabefa2f66b69d01b2816573b40ba7b33d30d6` |
+| **`TID4ZH_DEF_8M.bin`** | 8,388,608 | `4c3201035960c2655a99b41d9e3654d2` | `32a97aa32e9644041b76536dd0b8c4170f12cdfc13d62288153db5a03b3d0ad5` |
+| **`TID4ZH.ROM`** | 16,777,216 | `7a1d03886716c48c514cadedcabd3f8f` | `9f33529e5f2e4b0755caeacaf6e9ee1a7416b12b45d0359280093b4b66f31420` |
+| **`TID4ZH_DEF.ROM`** | 16,777,216 | `9274fedd0b74ccae37e898511cd1ab9c` | `0c8699f7c9f3362c99f8742c0b2262d6e3770ce7f88a5f82141886c0f1f175b0` |
 | [`原厂底包/JGINYUE_X99M.bin`](原厂底包/JGINYUE_X99M.bin) | 16,777,216 | `769c5792ff5e319c2c0bbe93803d9842` | `3baa38e3d705a8bbcf7ec036f269aea40fc894ea42d95e2ba1ff9b36fd15d9f5` |
 | `fparts.txt` | 9,857 | `98e6115a9af61d0e3ccbd4d92bad7177` | `85692f7cfe2488c15329660461bc79991288ca917df36703d08e972ac11cf9f` |
 | `fpt.exe` | 688,816 | `ba1f937958ddf06165b5323332b86414` | `96f4785b1488b9b2dbe7a33aa32fcadceb79ef7f28d0296bb183355fc002598b` |

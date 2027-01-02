@@ -12,6 +12,39 @@ Because each motherboard's one-click flash kit (`*-flash-kit.zip`) is updated in
 
 ---
 
+## 2027-01-02
+
+### ✨ Added 3 Boards (Custom Static `brand_logo.bmp`) + 1 Dedup Note (117 Boards Total)
+
+> **Should you re-flash?**: These are new boards plus dedup metadata for `Jingyue-X99M-PLUS-D3/D4-V4.1`; existing board users **do not need to re-flash**.
+
+* **Added [`Aigo-X99M-D3`](Aigo-X99M-D3/README_EN.md)** (`$FID = A99M4301`, `2023-11-21`, DDR3, non-C612 `ME 9.1.37.1002`, `PCHSTRP0 = 0x0020D783`, stock native ReBAR, `SnowMod v5.6` + `Form 0x0081` + `$SPF` + custom `brand_logo.bmp` + `902` glyphs).
+* **Added [`Huananzhi-X99-AD4-V2.0`](Huananzhi-X99-AD4-V2.0/README_EN.md)** (`X99-AD4 V2.0/V2.2`, `$FID = X9AD4008`, `2022-12-08`, DDR4, genuine C612 `SPS 3.1.3.72`, `ALC897`, transplanted & relocated `AD4 V2.3` native ReBAR `PciBus` (`Setup 0x7E→0x7D`, `IntelSetup 0x17EC→0x17CB`, 33 displacements), `SnowMod v5.6` + `Form 0x0081` + `$SPF` + custom `brand_logo.bmp` + `917` glyphs).
+* **Added [`Koenao-X99Z-V102-C612RD25`](Koenao-X99Z-V102-C612RD25/README_EN.md)** (`$FID = C612RD25`, `2023-07-14`, actual non-C612 `ME 9.1.37.1002`, `PCHSTRP0 = 0x8020D783`, differs by `45,440 B` from `C612RD24R` lower 8 MB — never cross-flash; removed `ReBarDxe` `A8EE1777` & transplanted native ReBAR `PciBus`, `SnowMod v5.6` + custom `brand_logo.bmp` + `899` glyphs).
+* **Dedup update [`Jingyue-X99M-PLUS-D4-V4.1`](Jingyue-X99M-PLUS-D4-V4.1/README_EN.md)**: Quark backup `X99M PLUS D3(V4.1)主板BIOS文件(1).rar` (`JGINYUE_X99M.bin`, MD5 `1F7E630B4FFB5C9D8C18561857261495`, `2022-06-15`) is **100% byte-identical** to `D4-V4.1` stock; no duplicate directory created, relaxed `expectedMemory` to `ANY`, and cross-referenced batches.
+* **Pending**: `Supermicro X10DAi` (`X10DAi1.A04.zip` requires Supermicro.com login; ready to add once provided).
+
+### 🚀 Full-Repo SnowMod `v5.6` (RC9) Rollout & Unified Minimal `SnowMod` Boot Logo (113 Boards; 114 Total)
+
+> **Should you re-flash?**: Users who do not disable SVID and don't care about the refreshed boot logo **do not need to re-flash**. Upgrade if you want single-boot cold-boot SVID PowerCut, the P1 deferred-reset hardening, or the new minimal `SnowMod` splash logo (always pick `_DEF` for legacy GPUs / MBR drives).
+
+* **RC9 driver & help-text rollout (111 standard + 2 programmer-only boards; `Gigabyte-GA-X99-UD4-V1.0` stays on `v5.5`)**:
+  * Adds the `SmSvidRst` 1-byte NV anti-loop guard (write+readback verified) and single-shot auto warm reset for Haswell-EP (`0x306F2`) cold-boot SVID disable `CC=0x07` (`OC_MB_REBOOT_REQUIRED`), cleared on boot 2 with `DIAG_SVID_RST = 0x00040000`; `A134S3Pei.c` remains zero-reset.
+  * Fixed the P1 review edge case: the deferred `gPendingSvidReset = 1` branch now skips boot 1 `OC_LOCK` writes and registers `OnPerfEndDxe` independently in `FinishPerf` (even when `OnPerfReady` registration fails), covered by new `tools/test_v56.py` assertions.
+  * Updated `[SVID Support]` / `[SVID Control Enable]` BIOS top-right help text and diagnostic script `0x00040000` decoding; reclaimed interior dead PADs `[208]`/`[211]` on `Huananzhi-X99-TF-V7.0` with zero stock-module moves; updated `ASRock-X99-Extreme3` (`0x17C7`, `OFF_CLR_MIN_RATIO=0x17B5`) in-place at the FV tail keeping bare `_FIT_` byte-identical.
+  * Hardware-verified on `HUANANZHI X99-TF V3.0 + E5-2696 v3` cold boot (`TFV30A134Dg = 0x00041BAE`; see [docs/v5.6.md](docs/v5.6.md) and [Convergence Matrix](docs/CONVERGENCE_MATRIX.md)).
+* **Unified minimal `SnowMod` boot logo (110 standard boards)**:
+  * Losslessly center-cropped `brand_logo.bmp` (`1200×900` 8bpp grayscale) to `492×400` in `common/src/snowmod_logo_492x400.h`, rebuilding and injecting **77 `SnowModGopLogoDxe`** (`LZMA-FFS = 26,319 B`) and **33 static `492×400` BMP** boards while preserving stock logos on `PASN-X99-I9T-V1.3-GUI`, `Supermicro-X10DRi`, `ASRock-X99-Extreme3`, and `Gigabyte-GA-X99-UD4-V1.0`.
+* **Metadata cleanup**: Synced stale `v5.5` brand metadata on `ASRock-X99-Extreme3/README.md` and `common/boards.json`, and synced `manifest.json` (incl. `SnowMod-X99-Safe-Flasher`).
+
+### ✨ New Board: JINGSHA `Jingsha-X99SE-D3` (`X94TP001` / non-C612 `ME 9.1.40.1000`, 114 Boards Total)
+
+* Added [JINGSHA `X99SE_D3 V1.0`](Jingsha-X99SE-D3/README_EN.md) from [Discussion #89](https://github.com/snow930/SnowMod-X99BIOS/discussions/89) (`@Meeguru`): single-socket dual-channel 4-DIMM DDR3, `$FID = X94TP001`, SMBIOS `JIKE / X99SE_D3 / V1.0` (`10/08/2026`), non-C612 `ME 9.1.40.1000`, `PCHSTRP0 = 0x0020D483`, `NCT5532D`, 16 MB SPI.
+* Registered `SHARED_FID_GROUPS["X94TP001"]` cross-flash guard: **never cross-flash with genuine-C612 (`SPS 3.1.3.72`) `Huananzhi-X99-4MT-PLUS-V1.0`**.
+* Built with the full `SnowMod v5.6` pipeline (`0x306F2` removed with `FIT`/`MPDT` preserved, clean single-`StdDefaults` `FV[0]`, `A134C001 v5.6` + 3-site `PpmInitialize` + `A134S3Pei v5.6`, stock native ReBAR `PciBus`, unlocked `0x03F0`/`0x007D`/`0x007E`/`0x0381`/`0x03A3`, all 23 controls 4-store synced + `_DEF` variant, `SimSun 16px` 919 glyphs / 0 missing, 3-layer branding + `SnowModGopLogoDxe`).
+
+---
+
 ## 2027-01-01
 
 ### 🚀 Full-Repo Upgrade to SnowMod `v5.6` (RC7): 110 Standard + 2 Programmer-Only Boards

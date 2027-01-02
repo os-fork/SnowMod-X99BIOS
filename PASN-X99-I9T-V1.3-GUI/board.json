@@ -19,21 +19,21 @@
       "name": "I9TGUIZH_8M.bin",
       "size": 8388608,
       "role": "bios_8m_primary",
-      "sha256": "04a1919056a9ec3c327292445abd39bde426fba96c5837d0edc415f4a1129a0c",
+      "sha256": "1d17dd059b7dd5ceba62a166832942180a7ae9df640f921fb506a06b36380d03",
       "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/PASN-I9T-V1.3-GUI/I9TGUIZH_8M.bin"
     },
     {
       "name": "I9TGUIZH_DEF_8M.bin",
       "size": 8388608,
       "role": "bios_8m_default",
-      "sha256": "ea1339086ef5cbfd56b3e1432d7b74dbab625c31a5b2c7084b200f5871eb07dd",
+      "sha256": "3c400699caf6c8b676bc2740b80c5fbd7d2be55f164b39f5d88d227110e55593",
       "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/PASN-I9T-V1.3-GUI/I9TGUIZH_DEF_8M.bin"
     },
     {
       "name": "I9TGUIZH.ROM",
       "size": 16777216,
       "role": "full_rom",
-      "sha256": "8b7bdad1eca2b162983bec65b30239c8989a56dc8fa930d0b1931618094f8746",
+      "sha256": "7f7b2151fec76421286ca1e260ef7789ec85e7a23c04c5c019df48f12c0ef829",
       "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/PASN-I9T-V1.3-GUI/I9TGUIZH.ROM",
       "biosOffset": 8388608,
       "biosSize": 8388608,
@@ -44,7 +44,7 @@
       "name": "I9TGUIZH_DEF.ROM",
       "size": 16777216,
       "role": "full_rom_default",
-      "sha256": "47c34de86c64bd7d2c9e71921df7c8b469e828544677f5dd5a8c3f8eae51e0d2",
+      "sha256": "f6bf70f928266798b15f923c57ad115bec588df29fa49c5501e3085377c2cfae",
       "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/PASN-I9T-V1.3-GUI/I9TGUIZH_DEF.ROM",
       "biosOffset": 8388608,
       "biosSize": 8388608,

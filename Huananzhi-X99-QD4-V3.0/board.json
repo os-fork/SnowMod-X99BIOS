@@ -22,21 +22,21 @@
       "name": "QD4V30ZH_8M.bin",
       "size": 8388608,
       "role": "bios_8m_primary",
-      "sha256": "653693cde01a29a99e17f58f2e4f10c761545d9064969e9296c14c649afd3840",
+      "sha256": "83cc43180425d963cb3b85cabc14b3b4504cbce8842fe04c8c7efd584b26930e",
       "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-QD4-V3.0/QD4V30ZH_8M.bin"
     },
     {
       "name": "QD4V30ZH_DEF_8M.bin",
       "size": 8388608,
       "role": "bios_8m_default",
-      "sha256": "647cc222a4f59860565bcaf5a669d6bc88b4381cbc8cd0bf083e7a8bb2d5366e",
+      "sha256": "dfbb2dc55e3ee780f0a42bdd5b71d9e8cb6b4e3a432570b088ac1ac4a17a2845",
       "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-QD4-V3.0/QD4V30ZH_DEF_8M.bin"
     },
     {
       "name": "QD4V30ZH.ROM",
       "size": 16777216,
       "role": "full_rom",
-      "sha256": "2ffaecf3715ad7cb0f8975e2498d1d6829af2ba488bb6985a8a052cbf31c3ce7",
+      "sha256": "b73ee38bbeac4e85085cf61bf194bf23e58b24da5dd59da50e1dada49a7e248e",
       "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-QD4-V3.0/QD4V30ZH.ROM",
       "biosOffset": 8388608,
       "biosSize": 8388608,
@@ -47,7 +47,7 @@
       "name": "QD4V30ZH_DEF.ROM",
       "size": 16777216,
       "role": "full_rom_default",
-      "sha256": "a2ea51bebb9424a8ed1c467c42a1f249cafa6ea245c006a3aca7c4db1ca81118",
+      "sha256": "a75e240fe465aa2431f59cbd6e6c06291d46e1ca37339ce597818b9e34b5e247",
       "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-QD4-V3.0/QD4V30ZH_DEF.ROM",
       "biosOffset": 8388608,
       "biosSize": 8388608,

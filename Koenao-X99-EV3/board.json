@@ -19,21 +19,21 @@
       "name": "EV3ZH_8M.bin",
       "size": 8388608,
       "role": "bios_8m_primary",
-      "sha256": "0a44750e2482c64319ddb010cceec1d7f4ff1704653f38c07f80a973c9f86a73",
+      "sha256": "4a5bfc462868c7330590212afe68287a526428042132d23cb2303dbb6fb36ca4",
       "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-EV3-V1.51/EV3ZH_8M.bin"
     },
     {
       "name": "EV3ZH_DEF_8M.bin",
       "size": 8388608,
       "role": "bios_8m_default",
-      "sha256": "056b59cce5a5f2a76eab069836ae77442d056e15c43e5f1b4b355cb57786d201",
+      "sha256": "676a58cc97684ef8d335f0c87ed8527b4ab7e7088fa4db250ec4aa784300a5ba",
       "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-EV3-V1.51/EV3ZH_DEF_8M.bin"
     },
     {
       "name": "EV3ZH.ROM",
       "size": 16777216,
       "role": "full_rom",
-      "sha256": "2320931b885e0848b4dbe806cd9c21245db0c9be6a7988dbafd4e1efffefc819",
+      "sha256": "6e5279eb2fa35e074dea21d3170b7f1280adae8578d28e28185b6bfee05264b2",
       "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-EV3-V1.51/EV3ZH.ROM",
       "biosOffset": 8388608,
       "biosSize": 8388608,
@@ -44,7 +44,7 @@
       "name": "EV3ZH_DEF.ROM",
       "size": 16777216,
       "role": "full_rom_default",
-      "sha256": "8cadd4b35ee9075939149813aaceb44719053f55dade75934bac9da34adb5bd6",
+      "sha256": "d16083bb66b8513917ff7d832217d2de390459ff9d8ea3f05fd15cc9508440e4",
       "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-EV3-V1.51/EV3ZH_DEF.ROM",
       "biosOffset": 8388608,
       "biosSize": 8388608,

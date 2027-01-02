@@ -12,6 +12,39 @@
 
 ---
 
+## 2027-01-02
+
+### ✨ 新增 3 款主板（定制静态 `brand_logo.bmp`）+ 1 款去重兼容补注（全仓扩至 117 款）
+
+> **是否需要重刷**：本次为新增主板与精粤 `X99M-PLUS D3/D4 V4.1` 去重兼容元数据更新；老主板用户**无需重刷**。
+
+* **新增 [`Aigo-X99M-D3`](Aigo-X99M-D3/README.md)**（`$FID = A99M4301`，`2023-11-21`，DDR3，非 C612 8 系桥 `ME 9.1.37.1002`，`PCHSTRP0 = 0x0020D783`，原厂原生 ReBAR，全套 `SnowMod v5.6` + `Form 0x0081` + `$SPF` + 定制 `brand_logo.bmp` + `902` 字形）。
+* **新增 [`Huananzhi-X99-AD4-V2.0`](Huananzhi-X99-AD4-V2.0/README.md)**（`X99-AD4 V2.0/V2.2`，`$FID = X9AD4008`，`2022-12-08`，DDR4，正统 C612 `SPS 3.1.3.72`，`ALC897`，同源移植 `AD4 V2.3` 原生 ReBAR 并反汇编重定位 `Setup 0x7E→0x7D` / `IntelSetup 0x17EC→0x17CB` / 33 处偏移，全套 `SnowMod v5.6` + `Form 0x0081` + `$SPF` + 定制 `brand_logo.bmp` + `917` 字形）。
+* **新增 [`Koenao-X99Z-V102-C612RD25`](Koenao-X99Z-V102-C612RD25/README.md)**（`$FID = C612RD25`，`2023-07-14`，实测为非 C612 8 系桥 `ME 9.1.37.1002`，`PCHSTRP0 = 0x8020D783`，与旧版 `C612RD24R` 前 8MB 差异 `45,440 B` 严禁混刷；已移除外挂 `ReBarDxe` `A8EE1777` 并同源移植原生 ReBAR `PciBus`，全套 `SnowMod v5.6` + 定制 `brand_logo.bmp` + `899` 字形）。
+* **去重补注 [`Jingyue-X99M-PLUS-D4-V4.1`](Jingyue-X99M-PLUS-D4-V4.1/README.md)**：夸克备份 `X99M PLUS D3(V4.1)主板BIOS文件(1).rar`（`JGINYUE_X99M.bin`，MD5 `1F7E630B4FFB5C9D8C18561857261495`，`2022-06-15`）与 `D4-V4.1` 原厂底包 **100% 逐字节相同**；不重复建板，已将 `expectedMemory` 放宽为 `ANY` 并补齐 `D3-V4.1` / `D4-V4.1` 批次对照说明。
+* **待补齐**：超微 `Supermicro X10DAi`（官方 `X10DAi1.A04.zip` 需登录 Supermicro.com 账号下载，待提供原厂底包后立即补齐）。
+
+### 🚀 全仓推广 SnowMod `v5.6`（RC9）与统一新版极简 `SnowMod` 开机 Logo（113 款主板；全仓 114 款）
+
+> **是否需要重刷**：日常不禁用 SVID 且对旧 Logo 无偏好的玩家**无需急于重刷**；需要 SVID PowerCut 冷启一次生效、P1 延迟复位加固或新版开机 Logo 的用户可按需更新（老显卡 / MBR 盘务必选 `_DEF`）。
+
+* **RC9 驱动与帮助文本推广（111 款标准板 + 2 款仅编程器板；`Gigabyte-GA-X99-UD4-V1.0` 保持 `v5.5` 不动）**：
+  * 针对 Haswell-EP（`0x306F2`）断电冷启禁用 SVID 返回 `CC=0x07`（`OC_MB_REBOOT_REQUIRED`）的硬件行为，新增 `SmSvidRst` 1 字节 NV 防死循环守卫（写后回读核验）与单次自动 Warm Reset，第 2 启立即清零并置位 `DIAG_SVID_RST = 0x00040000`；`A134S3Pei.c` 保持零复位。
+  * 修复复核发现的 P1 边界：`gPendingSvidReset = 1` 延迟复位分支同步跳过 boot 1 `OC_LOCK` 写入，并在 `FinishPerf` 中独立注册 `OnPerfEndDxe`（即使 `OnPerfReady` 注册失败仍可触发复位），补齐 `tools/test_v56.py` 回归断言。
+  * 同步更新 `[SVID Support]` / `[SVID Control Enable]` BIOS 右上角帮助文本与诊断脚本 `0x00040000` 解码；`Huananzhi-X99-TF-V7.0` 定点回收内部空闲 PAD `[208]`/`[211]`（零原厂模块搬移）；`ASRock-X99-Extreme3`（`0x17C7`、`OFF_CLR_MIN_RATIO=0x17B5`）尾部原地更新 `A134C001`，裸 `_FIT_` 表逐字节不变。
+  * 实机验证：华南 `X99-TF V3.0 + E5-2696 v3` 断电冷启一次进系统 `TFV30A134Dg = 0x00041BAE`（详见 [docs/v5.6.md](docs/v5.6.md) 与 [收敛矩阵](docs/CONVERGENCE_MATRIX.md)）。
+* **统一新版极简 `SnowMod` 开机 Logo（110 款标准板）**：
+  * 基于 `brand_logo.bmp`（`1200×900` 8bpp 灰度）无损居中裁切为 `492×400` 更新 `common/src/snowmod_logo_492x400.h`，全量重编替换 **77 款 `SnowModGopLogoDxe`**（`LZMA-FFS = 26,319 B`）与 **33 款静态 `492×400` BMP** 主板；保留 `PASN-X99-I9T-V1.3-GUI`、`Supermicro-X10DRi`、`ASRock-X99-Extreme3`、`Gigabyte-GA-X99-UD4-V1.0` 原厂 Logo。
+* **元数据修正**：同步更新 `ASRock-X99-Extreme3/README.md` 与 `common/boards.json` 中残留的 `v5.5` 品牌版本标注，并同步 `manifest.json`（含 `SnowMod-X99-Safe-Flasher` 索引）。
+
+### ✨ 新增主板：劲鲨 `Jingsha-X99SE-D3`（`X94TP001` / 非 C612 `ME 9.1.40.1000`，全仓扩至 114 款）
+
+* 响应 [Discussion #89](https://github.com/snow930/SnowMod-X99BIOS/discussions/89)（`@Meeguru`）适配 [劲鲨 `X99SE_D3 V1.0`](Jingsha-X99SE-D3/README.md)（单路双通道 4 槽 DDR3，`$FID = X94TP001`，SMBIOS `JIKE / X99SE_D3 / V1.0`，`10/08/2026`，非 C612 `ME 9.1.40.1000`，`PCHSTRP0 = 0x0020D483`，`NCT5532D`，16 MB SPI）。
+* 登记 `SHARED_FID_GROUPS["X94TP001"]` 跨刷防护提示：**严禁与同 `$FID` 但为正统 C612（`SPS 3.1.3.72`）的华南 `X99-4MT PLUS V1.0` 混刷**。
+* 采用 `SnowMod v5.6` 全套工艺（精准清除 `0x306F2` + 维护 `FIT`/`MPDT`、纯净 `FV[0]` 单条 `StdDefaults`、`A134C001 v5.6` + `PpmInitialize` 3 补丁 + `A134S3Pei v5.6`、保留原厂原生 ReBAR `PciBus`、解锁 `0x03F0`/`0x007D`/`0x007E`/`0x0381`/`0x03A3`、全 23 项四重默认同步 + `_DEF` 伴随版、`SimSun 16px` 919 字形 0 缺字、三层品牌印记 + `SnowModGopLogoDxe`）。
+
+---
+
 ## 2027-01-01
 
 ### 🚀 全仓统一升级至 SnowMod `v5.6`（RC7）：110 款标准板 + 2 款仅编程器板

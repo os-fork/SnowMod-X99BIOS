@@ -153,12 +153,12 @@ Jingyue-X99-8D3-2.5G/
 
 | File | Size (Bytes) | MD5 | SHA-256 | Description |
 | :--- | ---: | :--- | :--- | :--- |
-| [`8D3ZH.ROM`](8D3ZH.ROM) | `16,777,216` | `b3dccabdf70ab6b0517ceb7dcd5089db` | `4b42ca1233cc47c3b82009a21b07c930e27da519bc1368bbdd5e7b85c62129ce` | Full 16 MB modded image (programmer / DOS full-chip flash) |
-| [`8D3ZH_DEF.ROM`](8D3ZH_DEF.ROM) | `16,777,216` | `ecc06df2aa5aff0526fcb88d03e217a3` | `9853999cf7b4d0a2552dd26ceefded1f95cb6522b63861bd4e301a1c9ccf1f33` | Stock-default 16MB full image (lower 8MB stock IFD/ME, stock defaults kept, legacy GPU compatible) |
-| [`8D3ZH_8M.bin`](8D3ZH_8M.bin) | `8,388,608` | `6522dbe23e2f49686904362da654642f` | `65ff230ce773ab157c67512604b48d1ed4c5fdb51ed0869d22717c8b75830c66` | Upper 8 MB pure BIOS region image (recommended for Windows `-bios`) |
-| [`8D3ZH_DEF_8M.bin`](8D3ZH_DEF_8M.bin) | `8,388,608` | `c8e382414fff7b863f9f930b9e36648f` | `7a40375894946000f5805f2253590cac4173c7b03d56a6bcab7854aafe9c4100` | Stock-default 8MB pure BIOS region (stock defaults kept, legacy/non-GOP GPU compatible) |
+| [`8D3ZH.ROM`](8D3ZH.ROM) | `16,777,216` | `987ced41ea338b544d13d3e0236bd155` | `88b74db10bf258ecb4fd58a8707bf6f90845b05bda7fa0f87fe837a1e1682c62` | Full 16 MB modded image (programmer / DOS full-chip flash) |
+| [`8D3ZH_DEF.ROM`](8D3ZH_DEF.ROM) | `16,777,216` | `d2b4540434a5574ac01ea9a628499d7e` | `15e958f4041cc03eb9628acd88a0ed21185d435e66b57c19cf53b34ac4224c41` | Stock-default 16MB full image (lower 8MB stock IFD/ME, stock defaults kept, legacy GPU compatible) |
+| [`8D3ZH_8M.bin`](8D3ZH_8M.bin) | `8,388,608` | `b2729351e6bbeca3657feae231126320` | `14870db63448c46bdaa44b715dc7fba587939cea52c04402916767a25ffd3a0f` | Upper 8 MB pure BIOS region image (recommended for Windows `-bios`) |
+| [`8D3ZH_DEF_8M.bin`](8D3ZH_DEF_8M.bin) | `8,388,608` | `d375fc4be4101a143c7e8de45d566044` | `c51c474100ad1ad32cc1e514618f1859f1bd0e621c414e6a95698bff51c2461b` | Stock-default 8MB pure BIOS region (stock defaults kept, legacy/non-GOP GPU compatible) |
 | [`原厂底包/J9984301.bin`](原厂底包/J9984301.bin) | `16,777,216` | `e824f4e33f5718364b96df0311179707` | `8ec1eb8f3868b6058e61ad06cf05fde2f40a7adde92aa0b84d4a8757d8f5a07e` | JGINYUE stock `J9984301` (2024-09-20) backup image |
-| [`src/J8d3MpAll.efi`](src/J8d3MpAll.efi) | `9,728` | `98b16b8ac7d913ffc6f17a4f3c4fcf7a` | `e3edc90085ab184e352378ea46f11aab8d2a92b30e04f78adbbcaf93f24abc8d` | Dual-socket Socket 1 sync driver (PE CheckSum `0x0000708D`) |
+| [`src/J8d3MpAll.efi`](src/J8d3MpAll.efi) | `9,728` | `e9c74aef7fa05b33d2afa529a4f6fab1` | `742be8df8a9c25deb3ba338dc1f043918cec69a88a17a85718929552a8229cf9` | Dual-socket Socket 1 sync driver (PE CheckSum `0x0000708D`) |
 
 **Bundled Scripts & Tools**:
 - [`一键刷写BIOS.bat`](一键刷写BIOS.bat): **Windows Admin recommended** (backs up stock BIOS to `本机备份/<run>-BIOS备份.bin`, then flashes `8D3ZH_8M.bin` or `8D3ZH_DEF_8M.bin` only via `fptw64.exe -bios`, without touching ME/IFD).

@@ -170,10 +170,10 @@ Huananzhi-X99-AD3/
 
 | File | Size (Bytes) | Description | MD5 | SHA-256 |
 |---|---:|---|---|---|
-| **`AD3ZH_8M.bin`** | `8,388,608` | Modded 8MB BIOS-only region (`0x800000–0xFFFFFF`, preferred for `-bios` in Windows) | `062732689e45a45360eb501236a1138e` | `da7bf2bb20ce5a7f8cfc1f1eee32d573163a632bc8d66f6588ac3fea8d907ebb` |
-| **`AD3ZH_DEF_8M.bin`** | `8,388,608` | Stock-defaults 8MB BIOS-only region (factory defaults, legacy/non-GOP GPU compatible) | `ce604670f5d55a90c8f16cf1b6cc5a73` | `058f4b99b5d7de5bd4797c7961ae667a908b1b65b562f1874a5e6d081d380d43` |
-| **`AD3ZH.ROM`** | `16,777,216` | Modded 16MB full image (first 8MB IFD/ME byte-identical to factory) | `06791ecab7962d6a3c14db81b619c51d` | `cb5134e88dcf96e31aac0c212b25807b5cc15b13162d8bde66e91b31745418bf` |
-| **`AD3ZH_DEF.ROM`** | `16,777,216` | Stock-defaults 16MB full image (first 8MB factory IFD/ME, stock defaults, legacy GPU compatible) | `50411f1d395515a62a6f70bf847d4b49` | `6fe14ed256d12efa0f63e5625558720118ad6da80717365344c3e17dae8273b6` |
+| **`AD3ZH_8M.bin`** | `8,388,608` | Modded 8MB BIOS-only region (`0x800000–0xFFFFFF`, preferred for `-bios` in Windows) | `cdc095fd14c38388f9b37590ad31775f` | `e8926dcb23d1a32e54728ef0f91abcbd835eb6b5cd06f59f2b9209236bbfca03` |
+| **`AD3ZH_DEF_8M.bin`** | `8,388,608` | Stock-defaults 8MB BIOS-only region (factory defaults, legacy/non-GOP GPU compatible) | `cc59ff9ee9f0db2b4e00ac731b55ca11` | `f73fa11ea09b2e292e1f2a7bb5931d3186ca42ceb54bde10b2afc448e88e9be0` |
+| **`AD3ZH.ROM`** | `16,777,216` | Modded 16MB full image (first 8MB IFD/ME byte-identical to factory) | `8999c1da24b127371fb477eb3af811ab` | `6b962f5e4cf46a916025050aede215e77ed077f06142b1beacebae1dca841d17` |
+| **`AD3ZH_DEF.ROM`** | `16,777,216` | Stock-defaults 16MB full image (first 8MB factory IFD/ME, stock defaults, legacy GPU compatible) | `80359e65755c932a17868339da9a5ad5` | `b691bb8babdf5d8484bd62f5284a572370e5773d676ff287962ca2f26b7fdb7f` |
 | [`原厂底包/AD3V44.bin`](原厂底包/AD3V44.bin) | `16,777,216` | Official factory 16MB base dump (`X9AD3008`, 2023-03-01) | `be755fc9775ca79f8f4ce800417c08f2` | `7df684454181f8fa439e59be0a57c95dc10f0fa78922988997c772cbab395fe6` |
 
 </details>

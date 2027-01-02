@@ -19,21 +19,21 @@
       "name": "CH8ZH_8M.bin",
       "size": 8388608,
       "role": "bios_8m_primary",
-      "sha256": "736ec5517128c998f2c2d1a26e24efa942e2a1e4f0f7f76a69a8c6c9a4e9a47b",
+      "sha256": "36c8b4a70517d1aee27e6ea89ecf1b1860899b1b2d176b3a90b0a7b59227bf4d",
       "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-CH8-V3.0/CH8ZH_8M.bin"
     },
     {
       "name": "CH8ZH_DEF_8M.bin",
       "size": 8388608,
       "role": "bios_8m_default",
-      "sha256": "0ef93050780362620b48ce0dd641314f4a7c7122035c9b061be26cca63866ded",
+      "sha256": "1e1cab89ac77e867d3c4d688e33f27df93ccbdc4bb0bf72d09ef5fd541d38184",
       "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-CH8-V3.0/CH8ZH_DEF_8M.bin"
     },
     {
       "name": "CH8ZH.ROM",
       "size": 16777216,
       "role": "full_rom",
-      "sha256": "6111bae8e7858d5dc8dccb7d84a40ba662ab0e990e691f04e5219c971e585bbd",
+      "sha256": "f703a8c7fa516c63ed4646a693cbb9d04148c5917d17a7efcd4dba3ab0dda013",
       "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-CH8-V3.0/CH8ZH.ROM",
       "biosOffset": 8388608,
       "biosSize": 8388608,
@@ -44,7 +44,7 @@
       "name": "CH8ZH_DEF.ROM",
       "size": 16777216,
       "role": "full_rom_default",
-      "sha256": "2fba492abeff2cd6530bd7a3ce508b3a800c8ae0121ee60ce7a7bbc08ba713e6",
+      "sha256": "d35d58d81fbd0384f859a515842454f9c064d6a0aa8970beebdc982cb15f8872",
       "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-CH8-V3.0/CH8ZH_DEF.ROM",
       "biosOffset": 8388608,
       "biosSize": 8388608,

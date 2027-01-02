@@ -19,21 +19,21 @@
       "name": "DD41ZH_8M.bin",
       "size": 8388608,
       "role": "bios_8m_primary",
-      "sha256": "3346c9f4d1daf4984735eb527abb2323d7ab1305f786d51c4e2109458ed6deaf",
+      "sha256": "1d103115fd15e11a68d1b60256eb9bd73a07a198e4e39cd4f86355dc957fe70d",
       "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-DD41-V1.0/DD41ZH_8M.bin"
     },
     {
       "name": "DD41ZH_DEF_8M.bin",
       "size": 8388608,
       "role": "bios_8m_default",
-      "sha256": "ef38717f6e5eb8c86d3c38040e88ba294b208955d97e9fe62e35266905656e51",
+      "sha256": "a6ceae10b595d9e586c4e6bfcae2cb7faee872aa34670bdc189b0426738739da",
       "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-DD41-V1.0/DD41ZH_DEF_8M.bin"
     },
     {
       "name": "DD41ZH.ROM",
       "size": 16777216,
       "role": "full_rom",
-      "sha256": "8cc8e1032ec8850fa3ca55e7b9b8d61a843a3df6fa8e79f6e642e1daffe2983d",
+      "sha256": "e61ffe77c659b3876d63f02b7f1ad5486b928993202ad587b40e2d151b8f05e7",
       "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-DD41-V1.0/DD41ZH.ROM",
       "biosOffset": 8388608,
       "biosSize": 8388608,
@@ -44,7 +44,7 @@
       "name": "DD41ZH_DEF.ROM",
       "size": 16777216,
       "role": "full_rom_default",
-      "sha256": "3f0c3db8ab829dbcbbb9e25a7218368ed85e5a3d13a7a598593da882abaeb3e7",
+      "sha256": "9420e8b570038121a8fff882756cae72795748b83d0ef1a6542f1c4531923aa1",
       "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-DD41-V1.0/DD41ZH_DEF.ROM",
       "biosOffset": 8388608,
       "biosSize": 8388608,

@@ -19,14 +19,14 @@
       "name": "ZXD3V15ZH_8M.bin",
       "size": 8388608,
       "role": "bios_8m_primary",
-      "sha256": "e0b9ab1e642c738a9189d74b5dfa98ee44cc4041eb65d93ab086d910421ac841",
+      "sha256": "ad6b60d0da627c0ce91c7e2537989ed0805551cf31d51c1c13f931f22f367f67",
       "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/Koenao-ZX-X99D3-V1.5/ZXD3V15ZH_8M.bin"
     },
     {
       "name": "ZXD3V15ZH_DEF_8M.bin",
       "size": 8388608,
       "role": "bios_8m_default",
-      "sha256": "5cc6bb2ee032b18294b5b868096883c7234ab4485517d33b3a5b3e9acb156c8b",
+      "sha256": "62aae8c4d833497ba28dbceebd153a1dfe89f9d465131893714caf07f650e091",
       "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/Koenao-ZX-X99D3-V1.5/ZXD3V15ZH_DEF_8M.bin"
     }
   ],

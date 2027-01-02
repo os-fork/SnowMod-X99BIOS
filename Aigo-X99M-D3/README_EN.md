@@ -1,0 +1,53 @@
+# aigo X99M D3 — SnowMod-X99BIOS Modded Bilingual Chinese BIOS (`SnowMod-AGMD3-v5.6`)
+
+> `兼容性体检.bat` creates a local hardware report without running FPT. Review it and press C to copy. Share only the JSON, never logs or backups.
+
+> **Windows kit v6.5**　Run `一键刷写BIOS.bat`. Match the filename in `board.json` as menu numbers can change. `B` backs up, `R` restores a matching local backup, `I` shows details. Keep `本机备份/` and `日志/` (legacy `备份/` auto-detected on restore). Use `A → B` for a full backup or `A → E` to flash only the BIOS region from a registered ROM.
+
+### Variant Selection (MBR OS Drives MUST Use `_DEF`)
+
+| Edition | File | Defaults | Best For |
+| :--- | :--- | :--- | :--- |
+| **Stock Defaults (`_DEF`)** | `AGMD3ZH_DEF_8M.bin` | All modded features kept; CSM on, 4G/ReBAR off, `0 mV` | **Required for MBR OS drives (Legacy boot)!** Also legacy/non-ReBAR GPUs (e.g. `R9 390`), mining/non-GOP cards, or when unsure |
+| **Sweet-Spot Default** | `AGMD3ZH_8M.bin` | CSM off, 4G/ReBAR on, tuned turbo preset | **Only if** OS drive is confirmed **GPT (UEFI boot)** + UEFI/GOP GPU compatible with Above 4G/ReBAR |
+
+> **Related Docs**: [中文说明](README.md)
+
+> [!WARNING]
+> **⚠️ Untested on real hardware**: Static build, `UEFIExtract`, LZMA round-trip, 4-store defaults, and checksum verification have passed. Always back up your stock BIOS and keep an SPI programmer ready before flashing.
+>
+> **Compatibility red line**: Strictly for **aigo X99M D3** (DDR3, `$FID = A99M4301`, SMBIOS `aigo / X99M D3 / V1.0 / 11/21/2023`, non-C612 8-series PCH `ME 9.1.37.1002`, `PCHSTRP0 = 0x0020D783`, `NCT5532D`, 16MB SPI). Never cross-flash with C612 `X99-D3MAX (X9MD3001)`, `X99M D4 MAX (X9MDM001)`, or `X99L D3 (AGX99111)`!
+
+## Stock Baseline
+- **Motherboard**: aigo X99M D3 (V1.0)
+- **Memory**: `DDR3`
+- **`$FID` / BIOS Date**: `A99M4301` / `2023-11-21`
+- **PCH / `PCHSTRP0`**: Non-C612 8-series PCH (`ME 9.1.37.1002`, `PCHSTRP0 = 0x0020D783`)
+- **Super-I/O**: `NCT5532D`
+- **`IntelSetup` / `Setup`**: `0x17CA` / `0x56`
+- **ReBAR**: Stock native `PciBus` Resizable BAR (`Setup[0x1D]` / `Setup[0x1E]`)
+- **S3 Sleep**: Enabled in Sweet-Spot (`ACPI Sleep State = S3`) with `A134S3Pei v5.6`
+- **Splash Logo**: Custom static `brand_logo.bmp` (`1200×900` 8bpp, `7BB28B99`, MD5 `59507b568517b6e677728fc02dfcd5db`)
+- **Archived Stock**: [`原厂底包/aigox99md3.rom`](原厂底包/aigox99md3.rom) (16 MB)
+
+## Key Features
+- Removed `0x306F2 (rev 0x43)` microcode while keeping `0x306F0`, `0x306F1`, `0x406F0`, and E5 v4 `0x406F1 (0xB000036)`; pinned `MPDT` at `ffs_end - 0x10` and updated `FIT`; rebuilt clean single-`StdDefaults` `FV[0]` and erased dirty `FV[1]`
+- Injected `A134C001 v5.6` dynamic all-core turbo & 3-rail undervolt (Sweet-Spot defaults: `Core -30 mV` / `CLR -20 mV` / `SA 0 mV`, `PL1 Ovrd = Enabled / Auto`, `PL1 Tau = 56s`, `C0/C1`), 3-site `PpmInitialize` patch, and `A134S3Pei v5.6`
+- Unlocked `Platform` hidden menus (`OverClocking Feature 0x03F0`, `Page Policy 0x007D`, `Memory Training 0x007E`, `XE Ratio Limit 0x0381`, `PP0_CURT_CFG_CTRL_MSR 0x03A3`), inserted `Form 0x0081` Memory Timings & Voltage Override entry with full `$SPF` sync
+- Full 4-store default sync (`FV0 StdDefaults`, `9221315B`, `$SPF`, `Setup/Platform IFR`) plus stock-default `*_DEF` companion edition
+- Bilingual localization with `SimSun 16px` font (`902` glyphs, `0` missing, `0` blacklist hits), `AMITSE` banners, `SnowModBrandDxe v5.6`, and custom `brand_logo.bmp`
+
+> [!CAUTION]
+> **⚡ v5.6 Power & Thermal Warning**: Sweet-Spot enables `PL1 Ovrd` (`1.2x/1.4x` fused TDP Auto), `PL1 Tau = 56s`, and `Core -30 mV / CLR -20 mV / SA 0 mV`. Use `_DEF` or revert `PL1 Tau = 1s` on boards with weak VRM cooling.
+
+## Checksums
+
+| Filename | Description | Size (Bytes) | MD5 | SHA-256 |
+|---|---|---:|---|---|
+| `原厂底包/aigox99md3.rom` | Stock reference 16MB | `16,777,216` | `3FFE9512B6C8879A4BF4AC3B7A1B4375` | `3CC973CDF9DAC815E350CB205C795227943ECB8F881CC762E574509896E75B65` |
+| `AGMD3ZH.ROM` | Sweet-Spot 16MB full ROM (programmer) | `16,777,216` | `172C7F37AC3E44C7374DA7EF2FC98187` | `426B2E14EF05D18D9C2852DBB98893ACC6FDBD4D75D2D165BD90D78E1EB94140` |
+| `AGMD3ZH_8M.bin` | Sweet-Spot 8MB BIOS region (Windows/DOS) | `8,388,608` | `BCFA540E9E0795A9D9CC614643FF92A0` | `518EBC211CD49BBB7F1B771D5BB8D8497528FC453F37ADBD664F24A28DA0C8DE` |
+| `AGMD3ZH_DEF.ROM` | Stock-default companion 16MB | `16,777,216` | `02DE73C78194F1E7D5D9BC4BC4FB4501` | `72A70AC79930E5F3993C55155BC13FCE67CF22762F0300F430001CC35C2FF7D2` |
+| `AGMD3ZH_DEF_8M.bin` | Stock-default companion 8MB | `8,388,608` | `18D98F4EFDDFB9444ADEF4DE1713E7B7` | `304D5DFC9ABFBD796A1D969565382BE2D269213C99EE9F97404C56EBF709ED7C` |
+
+> **Garbled-text notice**: When using `*_DEF` or with CSM enabled, set `Video OpROM = UEFI`, reboot, and disable `CSM Support` before enabling `Above 4G Decoding`.

@@ -11,7 +11,7 @@
 | **原版默认版（`_DEF`）** | `MD4V41ZH_DEF_8M.bin` | 保留全部魔改功能；开 CSM、关 4G/ReBAR、`0 mV` | **MBR 系统盘（传统 Legacy 引导）必选！** 老显卡（如 `R9 390` 等不支持 ReBAR 的老卡）/ 矿卡 / 无 UEFI GOP 亮机卡 / 不确定分区表或兼容性 |
 | **甜点默认版** | `MD4V41ZH_8M.bin` | 关 CSM、开 4G/ReBAR、鸡血甜点预设 | **仅限**：已确认 **GPT 分区系统盘（UEFI 引导）** + 支持纯 UEFI/GOP 且兼容 Above 4G/ReBAR 的主流显卡 |
 
-> **适用主板**：精粤 JGINYUE X99M-PLUS D4 V4.1（单路 LGA2011-3 DDR4，16MB SPI 芯片，`$FID = X9MP2009`；**同时兼容精粤 `X99M PRO D3`**：经 [Discussion #59](https://github.com/snow930/SnowMod-X99BIOS/discussions/59) 核验，两者官网原厂底包 `JGINYUE_X99M.bin` MD5 `1F7E630B4FFB5C9D8C18561857261495` **100% 逐字节相同**）｜**验证状态**：⚠️ 暂未实机测试  
+> **适用主板**：精粤 JGINYUE X99M-PLUS D4 V4.1（单路 LGA2011-3 DDR4，16MB SPI 芯片，`$FID = X9MP2009`；**同时兼容精粤 `X99M PRO D3` 与夸克备份的 `X99M-PLUS D3 V4.1/V4.2`（`2022-06-15` 批次）**：经 [Discussion #59](https://github.com/snow930/SnowMod-X99BIOS/discussions/59) 与包内文件去重核验，原厂底包 `JGINYUE_X99M.bin` MD5 `1F7E630B4FFB5C9D8C18561857261495` 与 `X99M PLUS D3(V4.1)主板BIOS文件(1).rar` **100% 逐字节相同**；若原厂为 `2023-04-25` 批次 D3 V4.1/V4.2 请使用 [`Jingyue-X99M-PLUS-D3-V4.1/`](../Jingyue-X99M-PLUS-D3-V4.1/README.md)）｜**验证状态**：⚠️ 暂未实机测试  
 > **快速入口**：[📦 下载一键刷写套件](https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99M-PLUS-D4-V4.1/X99M-PLUS-D4-V4.1-flash-kit.zip)
 
 基于精粤官网 `X99M PLUS D4 (V4.1)` 官方套件 [`7d8c4a8dedd8d77737d4b052ae1eef.rar`](https://www.jginyue.com.cn/index/Article/show/cat_id/48/id/70) 内原厂未鸡血底包 `JGINYUE_X99M.bin`（`$FID = X9MP2009`，SMBIOS `JGINYUE / X99M / 06/15/2022`）深度定制，完整保留原厂 IFD/ME、硬件驱动与原厂板卡型号。追求**免外挂工具、开箱即用**：刷入后即可在 BIOS 的中英对照与批注菜单中直接调节 IA/CLR/SA 三路独立负压与全核鸡血，并原生支持 Resizable BAR。
@@ -157,10 +157,10 @@ Jingyue-X99M-PLUS-D4-V4.1/
 
 | 文件 | 大小 (Bytes) | 说明 | MD5 | SHA-256 |
 |---|---:|---|---|---|
-| **`MD4V41ZH_8M.bin`** | `8,388,608` | 魔改 8MB 纯 BIOS 区（`0x800000–0xFFFFFF`，Windows `-bios` 首选） | `5e4fcee8cd6149ce73d5d45e703d98a1` | `0a05e9ff3848529f430214e44e4cdea8ceba208ca529e04f366af778f38bb918` |
-| **`MD4V41ZH_DEF_8M.bin`** | `8,388,608` | 原版默认版 8MB 纯 BIOS 区（保持原厂默认设置，老显卡/无 GOP 兼容） | `690f86fd912146f6ef298108db8893f6` | `c2e96f3ccdeea3d695435b7f2eeca2787e93513bfeb2eb1cf6e2f093a8f684ff` |
-| **`MD4V41ZH.ROM`** | `16,777,216` | 魔改 16MB 完整镜像（前 8MB IFD/ME 与原厂逐字节一致） | `700b091076aca69731d87401d00ace5a` | `12de4022607084b3c63bab19e8445a30afbc711385ccf9bb07b01960abd68fc5` |
-| **`MD4V41ZH_DEF.ROM`** | `16,777,216` | 原版默认版 16MB 完整镜像（前 8MB 原厂 IFD/ME，保持原厂默认设置，老显卡兼容） | `4fbb6f3ee16509acd3408b428dfa0d09` | `fc1855c9f39c6c2a87ea425e69937443462d5f6be2602cd93b0b7ba590f0a3b5` |
+| **`MD4V41ZH_8M.bin`** | `8,388,608` | 魔改 8MB 纯 BIOS 区（`0x800000–0xFFFFFF`，Windows `-bios` 首选） | `96b74bc80a374e36a4b5d73ed093a5f6` | `79019fa234c4e3820655422872f4d942039558e50d5b7c84a3c95c972677bd7f` |
+| **`MD4V41ZH_DEF_8M.bin`** | `8,388,608` | 原版默认版 8MB 纯 BIOS 区（保持原厂默认设置，老显卡/无 GOP 兼容） | `00e59734a1ad9399f02e5d77c960e3bf` | `559e4923e07a380b28b0d6f1d3ed6b0f78aedbd04569b288746aaa8ddf0f481e` |
+| **`MD4V41ZH.ROM`** | `16,777,216` | 魔改 16MB 完整镜像（前 8MB IFD/ME 与原厂逐字节一致） | `1f0841fef0ac2ee14ec84ac6ef3c26d7` | `38454beef621453c03e4c4edbdd19b1995b33f8c02205c47f8a2ffec985fb6ae` |
+| **`MD4V41ZH_DEF.ROM`** | `16,777,216` | 原版默认版 16MB 完整镜像（前 8MB 原厂 IFD/ME，保持原厂默认设置，老显卡兼容） | `8eac6047e8bed9284dc7377c349b3976` | `859b1b2d25e26aaef13ae6340da5daa9208a53d9cf2abb85bcda9f5f6f4f859d` |
 | [`原厂底包/JGINYUE_X99M.bin`](原厂底包/JGINYUE_X99M.bin) | `16,777,216` | 原厂 16MB 底包（`X9MP2009`，2022-06-15） | `1f7e630b4ffb5c9d8c18561857261495` | `30c2072cd3be9c2aa9fd2fad1d81d6f3c8c6f6620e157731a52d4d5ce08950f9` |
 
 </details>

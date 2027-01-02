@@ -22,21 +22,21 @@
       "name": "YF3ZH_8M.bin",
       "size": 8388608,
       "role": "bios_8m_primary",
-      "sha256": "3e47a9cdc38951edc38212c0f3597447c58cf9eb59b8a346da881d8c6df0fbb2",
+      "sha256": "d23c3ea0904c467775407712932dbe0b8302d1e6b0c41c12e92042785ac99979",
       "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/HSGM-X99-YF3/YF3ZH_8M.bin"
     },
     {
       "name": "YF3ZH_DEF_8M.bin",
       "size": 8388608,
       "role": "bios_8m_default",
-      "sha256": "0ae64b7cab81217c2b3f71c80fc2ed5af7870e19cf4b4650de06e88bdbd785aa",
+      "sha256": "2f74bc0a3ec1e3d2c59671de9449b4a2325634c2e783ac7f8ba4ee3cdc1222c3",
       "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/HSGM-X99-YF3/YF3ZH_DEF_8M.bin"
     },
     {
       "name": "YF3ZH.ROM",
       "size": 16777216,
       "role": "full_rom",
-      "sha256": "73143112dfb1e2622189a6df6bbc2fa6db20f9e601d03cc34e70b825e741abce",
+      "sha256": "cd38001d3e600866f4f31b6cfcb847a3cdbdccb28aa143fa51f79f37dea60078",
       "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/HSGM-X99-YF3/YF3ZH.ROM",
       "biosOffset": 8388608,
       "biosSize": 8388608,
@@ -47,7 +47,7 @@
       "name": "YF3ZH_DEF.ROM",
       "size": 16777216,
       "role": "full_rom_default",
-      "sha256": "6627bfdeb1f772d2dbb7ca239f4c51a06341bcfea4a08dc3b619f5a15df9ab65",
+      "sha256": "d8979ce396aa275bd4dd402b02f5fd07f9eb2deee2f848f415a4bcbc29a00e04",
       "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/HSGM-X99-YF3/YF3ZH_DEF.ROM",
       "biosOffset": 8388608,
       "biosSize": 8388608,

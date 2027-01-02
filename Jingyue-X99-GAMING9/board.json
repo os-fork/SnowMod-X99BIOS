@@ -19,21 +19,21 @@
       "name": "GM9ZH_8M.bin",
       "size": 8388608,
       "role": "bios_8m_primary",
-      "sha256": "3488d6246001c86bc276e8bdbee8de4a784abe9072f9811a616f3ba7b4d583f9",
+      "sha256": "17362c52039cae225ed3b8c1e08c9877bad2ae0a303c8c74177f8aaca36b279c",
       "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-GAMING9/GM9ZH_8M.bin"
     },
     {
       "name": "GM9ZH_DEF_8M.bin",
       "size": 8388608,
       "role": "bios_8m_default",
-      "sha256": "81834a7d038cd7e96436da6d4f739fc205a1fb81ff21d903c5eb6bdc24ade277",
+      "sha256": "f0da0c7b7c4fe298f780d455ea4f7e499b73f3a4dbfa4c2d6aaf946abae2538e",
       "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-GAMING9/GM9ZH_DEF_8M.bin"
     },
     {
       "name": "GM9ZH.ROM",
       "size": 16777216,
       "role": "full_rom",
-      "sha256": "024e12a6de35b751c616d0080aed91a592fb37b0cf51ecb60155ffa1f97edd0c",
+      "sha256": "6e351ba084287a1bf046f55176030254e1daf5b96e26442b0ca08a8e38dc00bf",
       "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-GAMING9/GM9ZH.ROM",
       "biosOffset": 8388608,
       "biosSize": 8388608,
@@ -44,7 +44,7 @@
       "name": "GM9ZH_DEF.ROM",
       "size": 16777216,
       "role": "full_rom_default",
-      "sha256": "36a527fabe033301006a51420a7160dad21faa8bbf26fa7680df7e379d9c7e62",
+      "sha256": "e4c3722fdcafaac384d17844fb4e288fd6cc0389c26aba4077f0fcd52ea6236b",
       "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-GAMING9/GM9ZH_DEF.ROM",
       "biosOffset": 8388608,
       "biosSize": 8388608,

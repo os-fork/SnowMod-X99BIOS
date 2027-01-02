@@ -19,21 +19,21 @@
       "name": "K9D4ZH_8M.bin",
       "size": 8388608,
       "role": "bios_8m_primary",
-      "sha256": "fb61b6c330e268d560d8f393de42b749ccbe8962c7924fc1abdb84dd8f5b26f8",
+      "sha256": "23e25d267bff78e57d7cf962348ab4f83c8dfcea04993cd408d87c3b50f9540b",
       "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/Juxieshi-X99-K9/K9D4ZH_8M.bin"
     },
     {
       "name": "K9D4ZH_DEF_8M.bin",
       "size": 8388608,
       "role": "bios_8m_default",
-      "sha256": "597ece12f8793d91599c88b426b49afab686c4bfe01ae1d7213ea320fa3e3e95",
+      "sha256": "e8075ee22054bc50da53a287fbf488da17d16a7ab2d824d9deca3e353636b711",
       "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/Juxieshi-X99-K9/K9D4ZH_DEF_8M.bin"
     },
     {
       "name": "K9D4ZH.ROM",
       "size": 16777216,
       "role": "full_rom",
-      "sha256": "e426c0a9fc7be63072344a68ec9fd9c6526266256c2ea9d83f28e244f4d1bf6b",
+      "sha256": "a135328a1a92aad53dfbf5c0b1ef5820f0bbc21e5f93cfae6498626e56ae97e3",
       "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/Juxieshi-X99-K9/K9D4ZH.ROM",
       "biosOffset": 8388608,
       "biosSize": 8388608,
@@ -44,7 +44,7 @@
       "name": "K9D4ZH_DEF.ROM",
       "size": 16777216,
       "role": "full_rom_default",
-      "sha256": "e1d08cb19f6a36f5e5b508ed51cd1c53c2f5f1dfda5dcbee853bd3fab7a8f710",
+      "sha256": "925032573334f9df1ebd02bc0de8b2894151bfa8765db158eab901ac7526b98d",
       "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/Juxieshi-X99-K9/K9D4ZH_DEF.ROM",
       "biosOffset": 8388608,
       "biosSize": 8388608,

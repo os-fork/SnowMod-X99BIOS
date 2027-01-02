@@ -57,10 +57,10 @@ Use R in 一键刷写BIOS.bat to restore a verified local BIOS backup.
 
 | File | Size (Bytes) | Description | MD5 | SHA-256 |
 |---|---:|---|---|---|
-| **`AXP3V16ZH_8M.bin`** | `8,388,608` | Modded 8MB BIOS region (`-bios` preferred) | `b3583277d2fa3cc3061bae6348855db7` | `c3e6e13e8aa5bab0aede6823c8afc68780bbda01da306a77ea737ebe102d4b22` |
-| **`AXP3V16ZH_DEF_8M.bin`** | `8,388,608` | Stock-defaults 8MB BIOS region (legacy GPU safe) | `af756ad36d0a4a2e353deef702ecea4c` | `d09d87ae37d2f41357e91b5afbf57a55b0c1e443615e02a351d7b70bfc686e50` |
-| **`AXP3V16ZH.ROM`** | `16,777,216` | Modded 16MB full image (stock IFD/ME) | `843d692f1b95e4c3f2f456cd95866b2c` | `f971d0c2950b73a1f3dfef94773ea1552616d98ecc8f5534cb5872cac146ddc4` |
-| **`AXP3V16ZH_DEF.ROM`** | `16,777,216` | Stock-defaults 16MB full image (stock IFD/ME) | `48b2e75e311d67c1bee8be71db1836d3` | `1aedb1db605c79e0fc3936f7d2f72570d27f0087122316d090fec8ad5f8a7de2` |
+| **`AXP3V16ZH_8M.bin`** | `8,388,608` | Modded 8MB BIOS region (`-bios` preferred) | `db01303524d8a37f4924e4ae1f7e724a` | `6a1cbc48d7e4c167e9f1cb69133118913365f4f0c365b313edd1098c11e848a1` |
+| **`AXP3V16ZH_DEF_8M.bin`** | `8,388,608` | Stock-defaults 8MB BIOS region (legacy GPU safe) | `88479c18a96a6d5854dae5028fbde7cc` | `dda38082d247958ee496a4e11a9f686973b85908f0f0a9d82e64371e72a3d2d9` |
+| **`AXP3V16ZH.ROM`** | `16,777,216` | Modded 16MB full image (stock IFD/ME) | `7b3dc38495ec4ef357525a570b776276` | `f23f27f7fd7bff343d966a2f2154e21f0e5cb9b794a0f19a6111beb54a478351` |
+| **`AXP3V16ZH_DEF.ROM`** | `16,777,216` | Stock-defaults 16MB full image (stock IFD/ME) | `70155c7b76188ef2453d8350c2d25cbd` | `c71459df3a805ecf2ad7d6d2b60998d6f82bd6e0b79704cb29d89ff1ad8fd6f0` |
 | [`原厂底包/X99P3010.bin`](原厂底包/X99P3010.bin) | `16,777,216` | Stock 16MB dump (`X99P3010`, 2026-03-11) | `69aa48296498739fc3e3a8ad5ac3e79b` | `cce5d169c9d3f17a3f3782ae04e0f3ff2f69639abf14d922cc04e7dbfba2dbf1` |
 
 <details>

@@ -142,8 +142,8 @@ Kingbox-X99-Ultra-D3/
 
 | File | Size (Bytes) | Description | MD5 | SHA-256 |
 |---|---:|---|---|---|
-| **`KBD3ZH_8M.bin`** | `8,388,608` | Modded 8MB BIOS-only Region (`fptw64 -bios` flash) | `59aa7b5d756591ba78d4e7ae34bb9364` | `dc21c0ff3e523bd7cb976c3c4ea96626f4df486556eecdef6d6d5b082f95b454` |
-| **`KBD3ZH_DEF_8M.bin`** | `8,388,608` | Stock-defaults 8MB BIOS-only region (keeps stock defaults, legacy/non-GOP GPU compatible) | `f69714e4eaad06d2f6e5cfeaace831ca` | `25bc211a68ca331f85c212c935793002aaa341cfe4146a9e4172736f89767132` |
+| **`KBD3ZH_8M.bin`** | `8,388,608` | Modded 8MB BIOS-only Region (`fptw64 -bios` flash) | `08591027dea4804e05c950dd29157fa9` | `52e02fe1d6d69bd5957ddc04471e8434c7ef3f1b3981dd7ad96eadc4d0e93ca4` |
+| **`KBD3ZH_DEF_8M.bin`** | `8,388,608` | Stock-defaults 8MB BIOS-only region (keeps stock defaults, legacy/non-GOP GPU compatible) | `3dd5a80d5f8e42b3aafded86d4e2d1bc` | `9695b8a2835562cb024ed4ede35553f552e88c31c5053cb987afc7b47727b5f5` |
 | [`原厂底包/X9UD3001_8M.rom`](原厂底包/X9UD3001_8M.rom) | `8,388,608` | Stock 8MB BIOS Region base image (`X9UD3001`) | `16b067c34990fb37c9f388746562ebfe` | `f50cbd2f949932242b8eda6783fc5c119efd8d1482b2a0f6521558a1203cd9f0` |
 
 </details>

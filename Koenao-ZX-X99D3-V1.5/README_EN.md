@@ -110,8 +110,8 @@ Koenao-ZX-X99D3-V1.5/
 
 | File | Size (Bytes) | Description | MD5 | SHA-256 |
 |---|---:|---|---|---|
-| **`ZXD3V15ZH_8M.bin`** | `8,388,608` | Sweet-Spot 8MB BIOS-only Region | `0d01954bd250fab92cf6aa45fa6369ec` | `e0b9ab1e642c738a9189d74b5dfa98ee44cc4041eb65d93ab086d910421ac841` |
-| **`ZXD3V15ZH_DEF_8M.bin`** | `8,388,608` | Stock-defaults 8MB BIOS-only region (legacy GPU compatible) | `7acd14cd503de4a4e904e6aff2a07564` | `5cc6bb2ee032b18294b5b868096883c7234ab4485517d33b3a5b3e9acb156c8b` |
+| **`ZXD3V15ZH_8M.bin`** | `8,388,608` | Sweet-Spot 8MB BIOS-only Region | `4d127165fbd779197ee39b4e009530fc` | `ad6b60d0da627c0ce91c7e2537989ed0805551cf31d51c1c13f931f22f367f67` |
+| **`ZXD3V15ZH_DEF_8M.bin`** | `8,388,608` | Stock-defaults 8MB BIOS-only region (legacy GPU compatible) | `c047521afe386ab128f4cf8857bc2cc8` | `62aae8c4d833497ba28dbceebd153a1dfe89f9d465131893714caf07f650e091` |
 | [`原厂底包/afuwin.rom`](原厂底包/afuwin.rom) | `8,388,608` | Stock 8MB BIOS-only base image (`KLX99117`) | `e6755117c0bbc53cd78b2bf4d0d39e29` | `0a2648b508b18e7052a57a997ddcec4d330323fabe4895081a4b79037b12f11c` |
 
 </details>

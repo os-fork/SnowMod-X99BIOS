@@ -19,21 +19,21 @@
       "name": "ZXD3T101ZH_8M.bin",
       "size": 8388608,
       "role": "bios_8m_primary",
-      "sha256": "179e67341f788198fe3777f111151ec9a349ddb96d665f846b4b52fc30e0cad8",
+      "sha256": "180cb9a57e60a11eee115db99d1fb1522ce6052f3266f7ba703955a3530fc219",
       "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/ZXD3T101/ZXD3T101ZH_8M.bin"
     },
     {
       "name": "ZXD3T101ZH_DEF_8M.bin",
       "size": 8388608,
       "role": "bios_8m_default",
-      "sha256": "b3368f813764c3208da153956537d5953298240acaf9913db1d9692ffccafb04",
+      "sha256": "7dc97b2bb46f4f39aace85906cd4e6a71ad46cd1d0bcdd78d78e18cc5e1fc91c",
       "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/ZXD3T101/ZXD3T101ZH_DEF_8M.bin"
     },
     {
       "name": "ZXD3T101ZH.ROM",
       "size": 16777216,
       "role": "full_rom",
-      "sha256": "6737d3b46f59c7455033a0d1c485c2c2743e671ba6d8b7759e78d5a1df06f9c0",
+      "sha256": "94e8abc8093f76d7ce78602108a4f203ce662ac892662eca56c381768c7e22fb",
       "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/ZXD3T101/ZXD3T101ZH.ROM",
       "biosOffset": 8388608,
       "biosSize": 8388608,
@@ -44,7 +44,7 @@
       "name": "ZXD3T101ZH_DEF.ROM",
       "size": 16777216,
       "role": "full_rom_default",
-      "sha256": "c55932f6bc9e4e43903e0b56c5d766086a874f18ddf76d315a59db581ad41738",
+      "sha256": "0f61ca1b0297d40129a870ae8ae2ced4bf55841bb5145180f3ab3bb5925ac5d6",
       "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/ZXD3T101/ZXD3T101ZH_DEF.ROM",
       "biosOffset": 8388608,
       "biosSize": 8388608,

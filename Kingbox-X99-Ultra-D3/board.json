@@ -19,14 +19,14 @@
       "name": "KBD3ZH_8M.bin",
       "size": 8388608,
       "role": "bios_8m_primary",
-      "sha256": "dc21c0ff3e523bd7cb976c3c4ea96626f4df486556eecdef6d6d5b082f95b454",
+      "sha256": "52e02fe1d6d69bd5957ddc04471e8434c7ef3f1b3981dd7ad96eadc4d0e93ca4",
       "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/Kingbox-X99-Ultra-D3/KBD3ZH_8M.bin"
     },
     {
       "name": "KBD3ZH_DEF_8M.bin",
       "size": 8388608,
       "role": "bios_8m_default",
-      "sha256": "25bc211a68ca331f85c212c935793002aaa341cfe4146a9e4172736f89767132",
+      "sha256": "9695b8a2835562cb024ed4ede35553f552e88c31c5053cb987afc7b47727b5f5",
       "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/Kingbox-X99-Ultra-D3/KBD3ZH_DEF_8M.bin"
     }
   ],

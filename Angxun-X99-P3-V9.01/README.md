@@ -63,10 +63,10 @@
 
 | 文件 | 大小 (Bytes) | 说明 | MD5 | SHA-256 |
 |---|---:|---|---|---|
-| **`AXP3V901ZH_8M.bin`** | `8,388,608` | 魔改 8MB 纯 BIOS 区（Windows `-bios` 首选） | `793c617d2d2734c4e8d8addd6aaaa946` | `b3bf40afb35faec98a4b461044517fa23a73ae01ce19a11d673c7abdb6156a80` |
-| **`AXP3V901ZH_DEF_8M.bin`** | `8,388,608` | 原版默认版 8MB 纯 BIOS 区（老显卡/无 GOP 兼容） | `ef89a686c696dc5577719e9d4d434353` | `bc5ff8ce6ea3b1ea34f593fa9acfd3e7c9f2619743005b98d31da8b6bc996680` |
-| **`AXP3V901ZH.ROM`** | `16,777,216` | 魔改 16MB 完整镜像（前 8MB 原厂 IFD/ME） | `55a7ab7fdc26ef8ff86077621b8ccecb` | `13d6914ec2241f30a9b14e6e2d504d7e47c23bacdfcf4ef88195863deae07c0d` |
-| **`AXP3V901ZH_DEF.ROM`** | `16,777,216` | 原版默认版 16MB 完整镜像（前 8MB 原厂 IFD/ME） | `a49025b107ed41498fecfb04190c357a` | `ea255172feb857528121179f5244c4980fbb871ae039dcdd582a79d82c5778d5` |
+| **`AXP3V901ZH_8M.bin`** | `8,388,608` | 魔改 8MB 纯 BIOS 区（Windows `-bios` 首选） | `0f44d8381d7d6426ada75bdeb93051dc` | `bd6165cec4500c4b5b12e523c3094d2ce4554f200dd391873c888d649a9db665` |
+| **`AXP3V901ZH_DEF_8M.bin`** | `8,388,608` | 原版默认版 8MB 纯 BIOS 区（老显卡/无 GOP 兼容） | `cfa27dfc65f2c5808e3728a58809a495` | `cc797d55c3429a899c5ed683766116a99c288b67d4dcdd1a4b11479fdcbb5ccd` |
+| **`AXP3V901ZH.ROM`** | `16,777,216` | 魔改 16MB 完整镜像（前 8MB 原厂 IFD/ME） | `9df6ff4715965eb53bf1eb5cf7b66ebc` | `56313a4a7f1bb1fc9029281c8ecc0d355854d5874829b520156c5928cb0062e4` |
+| **`AXP3V901ZH_DEF.ROM`** | `16,777,216` | 原版默认版 16MB 完整镜像（前 8MB 原厂 IFD/ME） | `efcec9aa3d693cae496d07e0cb2e4f83` | `a3b1ab90cca81b6179a000327cde1406b5971d2305a7885fe3f9f2368b3c991a` |
 | [`原厂底包/X99P3002.bin`](原厂底包/X99P3002.bin) | `16,777,216` | 原厂 16MB 底包（`X99P3002`，2025-11-19） | `689760454b8bddf851d7c9690c1a4657` | `a3399bdac8f7e51119a25b7c662464a204228c30f94fefdf1f5fc5ee5a487d33` |
 
 <details>

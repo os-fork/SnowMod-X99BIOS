@@ -4,7 +4,7 @@
 
 > **Windows kit v6.5**　Run `一键刷写BIOS.bat`. Match the filename in `board.json` as menu numbers can change. `B` backs up, `R` restores a matching local backup, `I` shows details. Keep `本机备份/` and `日志/` (legacy `备份/` auto-detected on restore). Use `A → B` for a full backup or `A → E` to flash only the BIOS region from a registered ROM.
 
-> **Supported Motherboard**: JGINYUE X99M-PLUS D4 V4.1 (Single-Socket LGA2011-3 DDR4, 16MB SPI chip, `$FID = X9MP2009`; **also compatible with JGINYUE `X99M PRO D3`**: per [Discussion #59](https://github.com/snow930/SnowMod-X99BIOS/discussions/59), official stock `JGINYUE_X99M.bin` MD5 `1F7E630B4FFB5C9D8C18561857261495` is **100% byte-identical**) ｜ **Verification Status**: ⚠️ Untested on real hardware  
+> **Supported Motherboard**: JGINYUE X99M-PLUS D4 V4.1 (Single-Socket LGA2011-3 DDR4, 16MB SPI chip, `$FID = X9MP2009`; **also compatible with JGINYUE `X99M PRO D3` and the `2022-06-15` batch `X99M-PLUS D3 V4.1/V4.2`**: per [Discussion #59](https://github.com/snow930/SnowMod-X99BIOS/discussions/59) and byte-level deduplication of `X99M PLUS D3(V4.1)主板BIOS文件(1).rar`, official stock `JGINYUE_X99M.bin` MD5 `1F7E630B4FFB5C9D8C18561857261495` is **100% byte-identical**; if your board ships with the `2023-04-25` D3 batch, use [`Jingyue-X99M-PLUS-D3-V4.1/`](../Jingyue-X99M-PLUS-D3-V4.1/README_EN.md)) ｜ **Verification Status**: ⚠️ Untested on real hardware  
 > **Quick Entry**: [📦 Download One-Click Flash Kit](https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99M-PLUS-D4-V4.1/X99M-PLUS-D4-V4.1-flash-kit.zip) ｜ [中文说明](README.md)
 
 ### Variant Selection (MBR OS Drives MUST Use `_DEF`)
@@ -159,10 +159,10 @@ Jingyue-X99M-PLUS-D4-V4.1/
 
 | File | Size (Bytes) | Description | MD5 | SHA-256 |
 |---|---:|---|---|---|
-| **`MD4V41ZH_8M.bin`** | `8,388,608` | Modded 8MB pure BIOS region (`0x800000–0xFFFFFF`, primary for Windows `-bios`) | `5e4fcee8cd6149ce73d5d45e703d98a1` | `0a05e9ff3848529f430214e44e4cdea8ceba208ca529e04f366af778f38bb918` |
-| **`MD4V41ZH_DEF_8M.bin`** | `8,388,608` | Stock-default 8MB pure BIOS region (stock defaults kept, legacy/non-GOP GPU compatible) | `690f86fd912146f6ef298108db8893f6` | `c2e96f3ccdeea3d695435b7f2eeca2787e93513bfeb2eb1cf6e2f093a8f684ff` |
-| **`MD4V41ZH.ROM`** | `16,777,216` | Modded 16MB full image (lower 8MB IFD/ME byte-for-byte identical to stock) | `700b091076aca69731d87401d00ace5a` | `12de4022607084b3c63bab19e8445a30afbc711385ccf9bb07b01960abd68fc5` |
-| **`MD4V41ZH_DEF.ROM`** | `16,777,216` | Stock-default 16MB full image (lower 8MB stock IFD/ME, stock defaults kept, legacy GPU compatible) | `4fbb6f3ee16509acd3408b428dfa0d09` | `fc1855c9f39c6c2a87ea425e69937443462d5f6be2602cd93b0b7ba590f0a3b5` |
+| **`MD4V41ZH_8M.bin`** | `8,388,608` | Modded 8MB pure BIOS region (`0x800000–0xFFFFFF`, primary for Windows `-bios`) | `96b74bc80a374e36a4b5d73ed093a5f6` | `79019fa234c4e3820655422872f4d942039558e50d5b7c84a3c95c972677bd7f` |
+| **`MD4V41ZH_DEF_8M.bin`** | `8,388,608` | Stock-default 8MB pure BIOS region (stock defaults kept, legacy/non-GOP GPU compatible) | `00e59734a1ad9399f02e5d77c960e3bf` | `559e4923e07a380b28b0d6f1d3ed6b0f78aedbd04569b288746aaa8ddf0f481e` |
+| **`MD4V41ZH.ROM`** | `16,777,216` | Modded 16MB full image (lower 8MB IFD/ME byte-for-byte identical to stock) | `1f0841fef0ac2ee14ec84ac6ef3c26d7` | `38454beef621453c03e4c4edbdd19b1995b33f8c02205c47f8a2ffec985fb6ae` |
+| **`MD4V41ZH_DEF.ROM`** | `16,777,216` | Stock-default 16MB full image (lower 8MB stock IFD/ME, stock defaults kept, legacy GPU compatible) | `8eac6047e8bed9284dc7377c349b3976` | `859b1b2d25e26aaef13ae6340da5daa9208a53d9cf2abb85bcda9f5f6f4f859d` |
 | [`原厂底包/JGINYUE_X99M.bin`](原厂底包/JGINYUE_X99M.bin) | `16,777,216` | Stock 16MB base image (`X9MP2009`, 2022-06-15) | `1f7e630b4ffb5c9d8c18561857261495` | `30c2072cd3be9c2aa9fd2fad1d81d6f3c8c6f6620e157731a52d4d5ce08950f9` |
 
 </details>

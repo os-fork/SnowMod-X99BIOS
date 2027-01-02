@@ -82,10 +82,10 @@ Huananzhi-X99-4MF/
 
 | 文件 | 大小 (Bytes) | 说明 | MD5 | SHA-256 |
 |---|---:|---|---|---|
-| **`X94MFZH_8M.bin`** | `8,388,608` | 魔改 8MB 纯 BIOS 区（`0x800000–0xFFFFFF`，Windows `-bios` 首选） | `203c439b4dea11b215a38857299b5717` | `a022eaa4ef06f57ef8ae285e0c1186c6a7cdcd5d38b1af6d5e2815e0f0136f1e` |
-| **`X94MFZH_DEF_8M.bin`** | `8,388,608` | 原版默认版 8MB 纯 BIOS 区（保持原厂默认，MBR / 老显卡兼容） | `854b43e40bf879a14f810e9df5fddcb0` | `77499138f394ecb52b73be2c00e101de868978a23fa890d484ed6767b0fecd8a` |
-| **`X94MFZH.ROM`** | `16,777,216` | 魔改 16MB 完整镜像（前 8MB IFD/ME 与原厂逐字节一致） | `0db44d8005b0bcb0a1c238db1099e1b4` | `544cce2a7417b20e243a3244b285232cd03993562582b0e41a85b57ffc96bdb0` |
-| **`X94MFZH_DEF.ROM`** | `16,777,216` | 原版默认版 16MB 完整镜像（前 8MB 原厂 IFD/ME，保持原厂默认） | `915a6d480055fb1853dad5442fa8008d` | `7f731426c545b2b8e0ed3d4770327d04e39225352b44a6836b91fa6c166ac980` |
+| **`X94MFZH_8M.bin`** | `8,388,608` | 魔改 8MB 纯 BIOS 区（`0x800000–0xFFFFFF`，Windows `-bios` 首选） | `26c88ab5617cb0f8c6d6e3d600ba6c0a` | `0054f9d24678583def287d9c9c1e2f3ec8acf035d8a7d4500bf9174498c9339c` |
+| **`X94MFZH_DEF_8M.bin`** | `8,388,608` | 原版默认版 8MB 纯 BIOS 区（保持原厂默认，MBR / 老显卡兼容） | `7136611165d4cf34ccf4e65dcf035eac` | `3b2177f8b01c58053060d2675604e2967c1c24f089e5b282880759ea78334e9e` |
+| **`X94MFZH.ROM`** | `16,777,216` | 魔改 16MB 完整镜像（前 8MB IFD/ME 与原厂逐字节一致） | `bb84ca01624a60567da56d9a407cc2cf` | `3b722b3bbe8dd8732634d658fff31fe4625e92a67eaee7b84d4f9e4ba29a29f3` |
+| **`X94MFZH_DEF.ROM`** | `16,777,216` | 原版默认版 16MB 完整镜像（前 8MB 原厂 IFD/ME，保持原厂默认） | `6842cb245c5773c1f76eb46d1411f8b5` | `85447366acb78c4db6c6a418ec889e8022ddad768a4098c6ab3defaf34da1c9b` |
 | [`原厂底包/X94MF005.bin`](原厂底包/X94MF005.bin) | `16,777,216` | 原厂 16MB 底包（`X94MF005`，2023-11-20） | `3288856e228388f4e9d511df74da115a` | `c7b5c61340770cde6a07d38064607c51005a08c6298a6a4713a47037f1870702` |
 
 </details>

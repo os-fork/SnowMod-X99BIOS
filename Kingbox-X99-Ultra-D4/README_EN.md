@@ -138,8 +138,8 @@ Kingbox-X99-Ultra-D4/
 
 | File | Size (Bytes) | Description | MD5 | SHA-256 |
 |---|---:|---|---|---|
-| **`KBUD4ZH_8M.bin`** | `8,388,608` | Modded 8MB BIOS-only Region (`fptw64 -bios` flash) | `1ba8528c21801bb4d934ccecfb25fdf8` | `f880cf4bed9371fd004793f9c78ed91d11ccaf841e8feb8a5330643c2cc84167` |
-| **`KBUD4ZH_DEF_8M.bin`** | `8,388,608` | Stock-defaults 8MB BIOS-only region (keeps stock defaults, legacy/non-GOP GPU compatible) | `9d41449a10f768b99a9d65db11a1f8cb` | `a19248e331d14ddd2d4b07a1c59a6ec804d90a04d3a1c8e09e4331f430ff1ac0` |
+| **`KBUD4ZH_8M.bin`** | `8,388,608` | Modded 8MB BIOS-only Region (`fptw64 -bios` flash) | `21acc89185f6f23365533bd61a539e20` | `62e0f75736b13c192070f7e7585c4c78d10247a87dd6d791d4f8a9dd466692b7` |
+| **`KBUD4ZH_DEF_8M.bin`** | `8,388,608` | Stock-defaults 8MB BIOS-only region (keeps stock defaults, legacy/non-GOP GPU compatible) | `01c4a78dfdefbb89b724456d1e5d5813` | `090dc7c614675a58030d0ccd7ed492e91b0ea4b5d7e851a59c539ec59d03245d` |
 | [`原厂底包/X9UD4001_8M.rom`](原厂底包/X9UD4001_8M.rom) | `8,388,608` | Stock 8MB BIOS Region base image (`X9UD4001`) | `0cd41b5083bc3debed910be681eaaa1b` | `b062c5dd550a6f5440ca9e70a1a8e8d4e89aecaa321c128543b6856b548c3b62` |
 
 </details>
