@@ -14,6 +14,28 @@ Because each motherboard's one-click flash kit (`*-flash-kit.zip`) is updated in
 
 ## 2027-01-02
 
+### 🛠️ Flash-Kit `compatible_fids` Support & `Angxun-X99-XD3` V2.2 (`X9XD3004`) Registration
+
+> **Should you re-flash?**: Flash-kit compatibility and metadata update only; **no BIOS image changes or re-flash required**.
+
+* **Added optional `compatible_fids` / `compatibleFids` support** (`common/boards.json` → `tools/board_metadata.py` → `tools/flash_kit.py` → `common/flash-core.ps1` / `common/flash-menu.ps1`):
+  * `tools/board_metadata.py` validates entry format, disallows duplicates and the board's primary `fid`, and blocks collisions with any other board's primary `fid` or `compatible_fids`;
+  * `Confirm-BoardId` in `common/flash-core.ps1` adds `-AllowCompatible`: **only local backups and restore backups** accept compatible FIDs (8 MiB BIOS-only backup/restore and full-SPI backup), while **target images still strictly check only the primary `fid`** with red high-risk warnings on mismatch;
+  * `common/flash-menu.ps1` displays `(兼容: ...)` in the banner, regenerated applicable `一键刷写BIOS.bat` scripts repo-wide, and added regression tests in `tools/test_board_metadata.py`, `tools/test_kits.py`, and `tools/test_flash.ps1`.
+* **Registered [`Angxun-X99-XD3`](Angxun-X99-XD3/README_EN.md) `V2.2` (`$FID = X9XD3004`, `2026-12-14`)**: full-ROM module diff confirmed byte-identical lower 8 MB IFD/ME (`b5c3cc2c...2e5e46fe`), FIT/microcode table, `NCT5532D` Super-I/O, and all hardware drivers vs `V2.11` (`X9XD3003`); added `X9XD3004` to `compatible_fids` and updated `expected_product_regex`, `pcb_check_note`, and bilingual docs.
+
+### 🧱 Metadata SSOT Consolidation, `board_metadata` Gate & Precheck Alignment
+
+> **Should you re-flash?**: Tooling, CI validation, and precheck metadata changes only; **no BIOS image changes or re-flash required**.
+
+* **Made `common/boards.json` the SSOT for `flash_precheck`**: removed duplicated hardcoded board precheck tables from `tools/board_pipeline.py` (900+ lines removed) and auto-derived top-level `sockets`, `shared_fid_groups`, and `shared_fid_siblings` in `sync-manifest` (normalizing `sharedFidSiblings` ordering for `Huananzhi-X99-QD4-V1.0/V3.0`, `Jingyue-X99-TITANIUM-D3/D4-V1.21`, `Jingyue-X99M-H-D3`, `Koenao-X99-Turbo-V1.31`, and `TG-X99G581`).
+* **Added `tools/board_metadata.py` validator & `precheck_reviewed` review gate**: enforced across `sync-manifest`, `verify-all`, `flash_kit.py`, `--register`, and `.github/workflows/check-hardware.yml`; new board skeletons default to `precheck_reviewed: false`. Added `tools/test_board_metadata.py`, updated regression tests, and normalized the ACL fixture in `tools/test_flash.ps1`.
+* **Aligned precheck entries**: synced `Koenao-X99E3-V1.4` (`KLX99114` guard & `X99E V1.3` same-base note) and `TG-X99G581` (`X99H671|H671` regex & same-base note) across `common/boards.json`, `board.json`, and `manifest.json`.
+
+### 📝 Docs: `Koenao-X99-D3M4` MSEOI Rebadged Variant & 4-DIMM Note (PR #90)
+
+* **[KOENAO X99-D3M4](Koenao-X99-D3M4/README_EN.md)**: added the MSEOI `X99M-V5-PLUS-D3` rebadged variant warning and 4-DIMM POST troubleshooting guidance from [PR #90](https://github.com/snow930/SnowMod-X99BIOS/pull/90) (retaining the verified `4×4GB` authentic `X99-D3M4` check-in note and DDR4 cross-flash warning). Docs only; no re-flash required.
+
 ### 🔧 Zero-Move Rebuild & Hardening for `Angxun-X99-XD3` (In-Place `PAD (0xF0)` `FV_MAIN` + Cross-Flash Guards + Docs)
 
 > **Should you re-flash?**: `X99-XD3` (`$FID = X9XD3003`) users running any build prior to this zero-move rebuild (including older `v5.5` and early `2027-01-02` `v5.6 RC9`) who experienced "cannot enter BIOS / must clear CMOS every reboot" **should re-flash this build** (always pick `_DEF` for legacy GPUs / MBR drives). Users already running stably can upgrade as needed.

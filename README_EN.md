@@ -613,7 +613,7 @@ All 117 boards in this repository include 116 boards on **SnowMod v5.6** and 1 G
   </thead>
   <tbody>
     <tr>
-      <td><a href="Angxun-X99-XD3/README_EN.md"><strong>X99-XD3</strong></a></td>
+      <td><a href="Angxun-X99-XD3/README_EN.md"><strong>X99-XD3 V2.11 / V2.2</strong> (<code>X9XD3003</code> / <code>X9XD3004</code>)</a></td>
       <td>Native (no tool)</td>
       <td>✅ Community-tested</td>
       <td><a href="https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-XD3-V2.11/X99-XD3-flash-kit.zip">Flash Kit</a></td>

@@ -14,6 +14,28 @@
 
 ## 2027-01-02
 
+### 🛠️ 刷写套件支持 `compatible_fids` 并登记昂迅 `Angxun-X99-XD3` V2.2（`X9XD3004`）
+
+> **是否需要重刷**：本次为刷写套件兼容性与元数据更新，**不涉及 BIOS 镜像改动，无需重刷**。
+
+* **刷写套件新增可选字段 `compatible_fids` / `compatibleFids`**（`common/boards.json` → `tools/board_metadata.py` → `tools/flash_kit.py` → `common/flash-core.ps1` / `common/flash-menu.ps1`）：
+  * `tools/board_metadata.py` 强制校验格式合法、无重复、不含主板自身主 `fid`，且不得与其他主板的主 `fid` 或 `compatible_fids` 冲突；
+  * `common/flash-core.ps1` 的 `Confirm-BoardId` 新增 `-AllowCompatible`：**仅放行本机备份与恢复备份**（8 MiB BIOS 区备份/恢复及整片备份），**待刷目标镜像仍严格校验主 `fid`**（不匹配继续红色高风险告警）；
+  * `common/flash-menu.ps1` 顶栏显示 `(兼容: ...)`，全仓适用的 `一键刷写BIOS.bat` 已同步重生成，并补齐 `tools/test_board_metadata.py`、`tools/test_kits.py`、`tools/test_flash.ps1` 回归测试。
+* **[昂迅 X99-XD3](Angxun-X99-XD3/README.md) 登记兼容批次 `V2.2`（`$FID = X9XD3004`，`2026-12-14`）**：经整片逐模块核验，其前 8 MB IFD/ME（`b5c3cc2c...2e5e46fe`）、FIT/微码表、`NCT5532D` Super-I/O 及全部硬件驱动与 `V2.11`（`X9XD3003`）逐字节一致；已登记至 `compatible_fids` 并同步更新 `expected_product_regex`、`pcb_check_note` 与双语说明。
+
+### 🧱 元数据 SSOT 收敛、`board_metadata` 校验门禁与预检对齐
+
+> **是否需要重刷**：本次为构建/校验工具链与预检元数据重构，**不涉及 BIOS 镜像改动，无需重刷**。
+
+* **`common/boards.json` 收敛为 `flash_precheck` 唯一事实来源（SSOT）**：移除 `tools/board_pipeline.py` 中硬编码的板卡预检副本表（净删 900+ 行），顶层 `sockets`、`shared_fid_groups` 与 `shared_fid_siblings` 改为由 `sync-manifest` 自动派生（同步规范化 `Huananzhi-X99-QD4-V1.0/V3.0`、`Jingyue-X99-TITANIUM-D3/D4-V1.21`、`Jingyue-X99M-H-D3`、`Koenao-X99-Turbo-V1.31`、`TG-X99G581` 的 `sharedFidSiblings` 排序）。
+* **新增 `tools/board_metadata.py` 全入口强制校验与 `precheck_reviewed` 门禁**：在 `sync-manifest`、`verify-all`、`flash_kit.py`、`--register` 及 `.github/workflows/check-hardware.yml` CI 强制执行，新板骨架默认 `precheck_reviewed: false`；补齐 `tools/test_board_metadata.py` 与相关回归测试，并归一化 `tools/test_flash.ps1` 的 ACL 测试夹具。
+* **预检规则对齐**：同步 `Koenao-X99E3-V1.4`（补充 `KLX99114` 跨刷拦截与科脑 `X99E V1.3` 同源说明）和 `TG-X99G581`（补充 `X99H671|H671` 匹配正则与同源说明）至 `common/boards.json`、`board.json` 与 `manifest.json`。
+
+### 📝 社区文档补充：科脑 `Koenao-X99-D3M4` 套牌机型与 4 槽内存提示（PR #90）
+
+* **[科脑 X99-D3M4](Koenao-X99-D3M4/README.md)**：根据 [PR #90](https://github.com/snow930/SnowMod-X99BIOS/pull/90) 补充铭穗 `MSEOI X99M-V5-PLUS-D3` 套牌/换牌提示与跨固件 4 槽内存兼容性排查建议（保留原版 `X99-D3M4` `4×4GB` 正常实测记录，并强调严禁跨刷 DDR4 板型）。仅文档更新，无需重刷。
+
 ### 🔧 零挪动重建加固昂迅 `Angxun-X99-XD3`（`FV_MAIN` 原地 `PAD (0xF0)` + 防混刷规则 + 文档同步）
 
 > **是否需要重刷**：此前刷入本次零挪动重建之前任意历史构建（包括旧版 `v5.5` 与 `2027-01-02` 早期 `v5.6 RC9`）并遇到「进不去 BIOS / 每次重启需清 CMOS」的 `X99-XD3`（`$FID = X9XD3003`）用户**建议重刷本版**（老显卡 / MBR 盘务必选 `_DEF`）；当前稳定运行的用户按需更新。
