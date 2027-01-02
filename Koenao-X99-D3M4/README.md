@@ -15,6 +15,7 @@
 > **验证状态**：✅ 社区已实测（B 站玩家 [米咻丶](https://www.bilibili.com/video/BV1mQCqz5ExC#reply322710423329)、[新时代的废弃物](https://www.bilibili.com/video/BV1mQCqz5ExC)（ReBAR 已启用）与 [起笔就很愁](https://www.bilibili.com/video/BV1mQCqz5ExC) 均反馈刷入运行正常；同时已补齐 `fparts.txt` 中的 `FM25W128` 16MB 芯片定义，已完成全部 FV/FFS 校验和、LZMA 回环、SimSun 16px 零缺字点阵、四重默认存储同步、原厂 IFD/ME 逐字节一致性校验与 `capstone` 反汇编审计）
 >
 > [Discussion #51](https://github.com/snow930/SnowMod-X99BIOS/discussions/51) — Yuexiq 使用 E5-2698B v3、P104-100 和 R5 340X，刷入 `D3M4ZH_DEF_8M.bin` 后一次点亮，全核 3.4 GHz，ReBAR 未开启。
+> [PR #90](https://github.com/snow930/SnowMod-X99BIOS/pull/90) — tianhuoliuhun 在套牌版 **铭穗（MSEOI）X99M-V5-PLUS-D3**（DDR3，E5-2666 v3 + 3×16GB DDR3-1866 + Arc A580）上刷入甜点版 `D3M4ZH_8M.bin` 回读校验一致，全核睿频与 UEFI + GPT 引导正常。
 > **快速入口**：[📦 下载整合刷写包（Release Zip）](https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-D3M4/X99-D3M4-flash-kit.zip) · [📄 官方原厂底包备份](原厂底包/X99D3M4_dump.bin)
 
 本定制版 BIOS 基于科脑 **X99-D3M4** 原厂 16 MB 固件 [`原厂底包/X99D3M4_dump.bin`](原厂底包/X99D3M4_dump.bin)（`$FID = X99M4005`，BIOS 版本 `5.11` / 日期 `03/06/2024`）深度打造，提供**中英对照与批注菜单、E5 v3 全核鸡血与三路独立降压、原生 Resizable BAR 开箱启用以及完整隐藏内存时序解锁**，同时完整保留原厂 IFD/ME 与硬件驱动。
@@ -38,7 +39,7 @@
 > 2. **按显卡新旧选择 `[1]` 甜点默认版或 `[2]` 原版默认版（`_DEF`）**：运行刷写脚本时需交互选择版本——**现代支持 UEFI GOP 的显卡请选 `[1]` 甜点默认版**（默认关闭 CSM、开启 Above 4G / Re-Size BAR 与调优参数）；**老显卡 / 无 GOP 亮机卡请选 `[2]` 原版默认版（`D3M4ZH_DEF_8M.bin` / `D3M4ZH_DEF.ROM`）**，它会恢复默认开启 CSM、关闭 Above 4G/ReBAR 以防黑屏，同时完整保留中英对照与批注界面、鸡血调压、微码精简、原生 ReBAR 与菜单解锁等全部魔改功能。
 > 3. **优先使用仅刷 8 MB BIOS 区脚本**：Windows 下强烈推荐优先运行 **`一键刷写BIOS.bat`**，只更新 8 MB BIOS 区域，完全不动原厂 IFD 与 Intel ME 分区，安全性最高。
 > 4. **避免中文 BIOS 乱码**：使用 `_DEF` 原版默认版或开启 CSM 时，**切勿在 `视频 (Video) = 传统模式 (Legacy)` 状态下直接开启 `大于 4G 地址解码`（Above 4G Decoding）**（会导致传统 VBE 初始化失败、回退 80×25 纯文本模式而满屏乱码）。现代 UEFI 显卡如需开启 4G/ReBAR，请直接刷甜点版并断电清 CMOS，或在 BIOS 内按顺序操作：**先将 `CSM → 视频` 改为 `UEFI` 保存重启 → 再禁用 `CSM` → 最后开启 `Above 4G` / `ReBAR`**；无 GOP 老卡/矿卡保持 `_DEF` 默认关闭 4G 即可。若已出现乱码，断电清 CMOS 即可恢复。
-> 5. **套牌机型与内存兼容提示（铭穗 X99M-V5-PLUS-D3）**：本板存在套牌/换牌版本 **铭穗（MSEOI）X99M-V5-PLUS-D3**（BIOS 同源）。**实测确认（2027-01，该套牌机型实机）**：1 / 2 / 3 条内存均可正常点亮并稳定运行（`DIMM_A1 + DIMM_B1` 双通道组合已验证），**插满 4 条必定卡死在开机自检（POST）**；该问题在原厂/鸡血固件（`X99M4004`）与本套件甜点版（`X99M4005`）上均复现，**与 BIOS 版本无关，属于主板硬件层面的内存兼容限制**——**日常使用请最多插 3 条，切勿插满 4 条**。首次点亮、刷写 BIOS 或清 CMOS 后，建议先只插 1 条内存完成自检与刷写，确认稳定后再逐条加回。
+> 5. **套牌机型与 4 条内存兼容提示（铭穗 X99M-V5-PLUS-D3）**：已知存在同源套牌/换牌版本 **铭穗（MSEOI）X99M-V5-PLUS-D3**（社区实测甜点版 `D3M4ZH_8M.bin` 可正常运行，见 [PR #90](https://github.com/snow930/SnowMod-X99BIOS/pull/90)）。刷前仍须核对主板为 **DDR3 + 16 MB SPI + 8 系桥（`PCHSTRP0 = 0x0020D783`）** 并先备份原厂固件，**严禁将 DDR4 机型（如 `ZX-X99D4M4 / X99M4004`）混刷本包**（若套牌板原机 `$FID` 非 `X99M4005`，`一键刷写BIOS.bat` 会触发防呆拦截，切勿盲目强刷）。内存方面，上述铭穗套牌板在 `16GB DDR3-1866` 组合下实测 1 / 2 / 3 条运行稳定（`DIMM_A1 + DIMM_B1` 双通道正常），插满 4 条会跨固件复现卡死在开机自检（POST）；而原版科脑 `X99-D3M4` 在 [Discussion #51](https://github.com/snow930/SnowMod-X99BIOS/discussions/51) 中已有 `4×4GB DDR3-1600` 四通道插满正常案例。若首次点亮、刷写 BIOS、清 CMOS 或插满 4 条高容量内存时卡自检，建议先只插 1 条内存完成自检与刷写，再逐槽逐条加回排查（套牌板或特定 4 条组合若仍卡 POST，建议以 2/3 条日常使用）。
 
 ---
 
