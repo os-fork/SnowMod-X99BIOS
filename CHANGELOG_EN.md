@@ -14,6 +14,15 @@ Because each motherboard's one-click flash kit (`*-flash-kit.zip`) is updated in
 
 ## 2027-01-02
 
+### 🔧 Zero-Move Rebuild & Hardening for `Angxun-X99-XD3` (In-Place `PAD (0xF0)` `FV_MAIN` + Cross-Flash Guards + Docs)
+
+> **Should you re-flash?**: `X99-XD3` (`$FID = X9XD3003`) users running any build prior to this zero-move rebuild (including older `v5.5` and early `2027-01-02` `v5.6 RC9`) who experienced "cannot enter BIOS / must clear CMOS every reboot" **should re-flash this build** (always pick `_DEF` for legacy GPUs / MBR drives). Users already running stably can upgrade as needed.
+
+* **[Angxun X99-XD3](Angxun-X99-XD3/README_EN.md)** (`V2.11`, single-socket DDR3, C612 SPS `PCHSTRP0 = 0x41209783`, `$FID = X9XD3003`, `2026-05-07`, `NCT5532D`, 16 MB SPI):
+  * Rebuilt both sweet-spot (`XD3ZH_8M.bin` / `XD3ZH.ROM`) and `_DEF` (`XD3ZH_DEF_8M.bin` / `XD3ZH_DEF.ROM`) variants from `原厂底包/X9XD3003_ZH_16M.bin` using **`FV_MAIN` zero-move in-place `PAD (0xF0)`** packing (7 replaced/removed stock slots padded in-place, updated/added modules appended at stock tail `0xBD44F8` in 16 MB ROM / `0x3D44F8` in 8 MB image), fixing 209 shifted untouched stock modules (plus 1 removed stock Logo slot; now `moved_unchanged = 0`, `gaps = 0`, `1.34 MB` free); keeps all `v5.6 RC9` drivers (`A134C001 v5.6 RC9`, `A134S3Pei v5.6`, `SnowModGopLogoDxe` v2, `SnowModBrandDxe`) and 4-store defaults intact;
+  * Added `Angxun-X99-XD3` batch info and cross-flash guard regexes in `tools/board_pipeline.py`, `common/boards.json`, and `Angxun-X99-XD3/board.json` (blocking `X99-XD4`, `X99-DS3`/`DS4`, `X99-QD3`, dual-socket `DD31`/`DD41`/`2D3`, `P3`/`P8D3`/`DM3`, and non-`X9XD3003` variants);
+  * Cleaned up typos, stale `v5.5`/`v5.1` notes, and outdated `20–110 mV` ranges in both Chinese/English READMEs and synced MD5/SHA-256 checksums across all manifests.
+
 ### ✅ Community Check-in: KOENAO ZX-X99D4M4 V1.11 (X99M4003)
 
 * [Board documentation](Koenao-ZX-X99D4M4-V1.11/README_EN.md): [Website Waline #64](https://snow930.github.io/boards/koenao-zx-x99d4m4-v1-11/#checkin) (2027-01-02): E5-2680 v4 / 32 GB DDR4 / RX580; sweet-spot defaults booted normally, benchmarks ran normally, and GPU-Z reported ReBAR enabled. Exact image, flashing method, v3 all-core turbo and three-domain undervolting remain unverified.

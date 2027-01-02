@@ -429,6 +429,15 @@ CURATED_BOARD_META: dict[str, dict] = {
         "danger_bios_date": "",
         "pcb_check_note": "本固件仅限双路 12 层板 HUANANZHI X99-F8D PLUS V1.3 (X9F8P009，双 2.5G 网卡)！严禁刷入老款 X99-F8D V2.0 (X9F8D006) 或 F8D V3.x！",
     },
+    "Angxun-X99-XD3": {
+        "expected_memory": "DDR3",
+        "expected_sockets": 1,
+        "expected_product_regex": r"X99-XD3|X9XD3003",
+        "danger_product_regex": r"X99-XD4|X99\s*DS3|X99-DS3|X99\s*DS4|X99-DS4|X99-QD3|X99-2D3|X99-DD31|X99-DD41|X99-P3|X99-P8D3|X99M-DM3|X99-?DM3",
+        "danger_version_regex": r"X9XD4|X9DS3|X9DS4|X9QD3|X92D3|X9D31|X9D41|X99P3|XP8D3|X9DM3",
+        "danger_bios_date": "",
+        "pcb_check_note": "请核对主板 PCB 丝印与底包为 昂迅 X99-XD3 V2.11（单路 DDR3，C612 南桥 SPS，PCHSTRP0=0x41209783，$FID=X9XD3003，2026-05-07，NCT5532D，16MB SPI）；严禁与 DDR4 版 X99-XD4 (X9XD4001/X9XD4006)、桌面桥 X99-DS3 (X9DS3009)、X99-QD3、双路 DD31/DD41/2D3 或其他非 X9XD3003 批次混刷！",
+    },
     "Angxun-X99-XD4": {
         "expected_memory": "DDR4",
         "expected_sockets": 1,
@@ -788,7 +797,6 @@ OEM_GENERIC_PRODUCT_OK = {
     "Angxun-X99-DD41-V1.0",
     "Angxun-X99-P3-V5.23",
     "Angxun-X99-P8D3",
-    "Angxun-X99-XD3",
     "Angxun-X99M-DM3-V3.2",
     "Jingsha-X99-8D3",
     "Jingsha-X99SE-D3",

@@ -1336,12 +1336,12 @@ All 117 boards in this repository include 116 boards on **SnowMod v5.6** and 1 G
 - ReBAR: native `PciBus` transplanted and bound directly to `Above 4G Decoding` (there is intentionally no separate `Re-Size BAR` menu item below `Above 4G Decoding` because stock `AD3V44.bin` has no menu slot for it; `Above 4G` is Enabled and `CSM` is Disabled by default, so ReBAR works out-of-the-box and can be verified in GPU-Z without `ReBarState.exe`)
 - Highlights: full Chinese–English reference & annotation UI + SimSun 16px bitmap font + primary image keeps community-tested classic `A134C001` (`IntelSetup=0x17CB`, IA/CLR undervolt) + unlocked `OverClocking Feature`/`Page Policy`/`Memory Training`/`XE Ratio Limit` & `Memory Timings & Voltage Override` + 4-store defaults synced; optional `AD3ZH_V5.ROM` / `AD3ZH_V5_8M.bin` (v5 3-rail IA/CLR/SA undervolt + PCU CSR `0x0A0040E8/EC`, ⚠️ untested on real hardware) included
 
-**Angxun-X99-XD3** — [`Angxun-X99-XD3/`](Angxun-X99-XD3/README_EN.md), images `XD3ZH.ROM` / `XD3ZH_8M.bin`
-- Board: ANGXUN X99-XD3 Motherboard
+**Angxun-X99-XD3** — [`Angxun-X99-XD3/`](Angxun-X99-XD3/README_EN.md), images `XD3ZH.ROM` / `XD3ZH_8M.bin` (plus stock-defaults companion `XD3ZH_DEF.ROM` / `XD3ZH_DEF_8M.bin`)
+- Board: ANGXUN X99-XD3 V2.11 Motherboard (single-socket DDR3, C612 SPS)
 - Download: [8MB image][XD3-8M] · [16MB image][XD3-16M] · [Flash Kit][XD3-KIT]
-- Base: localized `X9XD3003_ZH_16M.bin` (V2.11); E5 v4 microcode kept at `0x0B000038`
+- Base: localized `X9XD3003_ZH_16M.bin` (V2.11, `2026-05-07`); `0x306F2 rev 0x3D` removed with `FIT`/`MPDT` preserved, E5 v4 microcode kept at `0x0B000038`
 - ReBAR: stock native `PciBus` (no tool)
-- Highlights: primary image keeps community-tested classic `A134C001` (`IntelSetup=0x17EC`, IA/CLR undervolt) + native ReBAR + hidden OC/Memory menus unhidden; optional `XD3ZH_V5.ROM` / `XD3ZH_V5_8M.bin` (v5 3-rail IA/CLR/SA undervolt + PCU CSR `0x0A0040E8/EC`, stock `PpmInitialize` untouched, ⚠️ untested on real hardware) included
+- Highlights: `FV_MAIN` zero-move in-place `PAD (0xF0)` rebuild (`moved_unchanged = 0`) + `SnowMod v5.6 RC9` (`A134C001 v5.6 RC9` + `A134S3Pei v5.6`, `IntelSetup=0x17EC`, 3-rail IA/CLR/SA `[-]` undervolt, `OC_LOCK` safety & SVID `CC=0x07` single-shot auto warm reset guard) + 3-site `PpmInitialize` patch + adaptive `SnowModGopLogoDxe` v2 minimal logo + native ReBAR + hidden OC/Memory/PP0 current-limit menus unlocked
 
 **Angxun-X99-2D3** — [`Angxun-X99-2D3/`](Angxun-X99-2D3/README_EN.md), images `2D3ZH.ROM` / `2D3ZH_8M.bin`
 - Board: ANGXUN X99-2D3 V1.02 Dual-Socket Motherboard (latest clean factory base)

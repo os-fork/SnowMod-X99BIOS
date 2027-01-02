@@ -1336,12 +1336,12 @@
 - ReBAR：移植同源原生 `PciBus`（直接绑定至 `大于 4G 地址解码 / Above 4G Decoding` 单开关联动：BIOS 菜单中“大于 4G 地址解码”下方无独立 ReBAR 选项属正常设计，默认已开启且禁用 CSM，进系统看 GPU-Z 即可验证，免 `ReBarState.exe`）
 - 亮点：中英对照与批注菜单 + SimSun 16px 点阵字库 + 主镜像保留已实测经典 `A134C001`（`IntelSetup=0x17CB`，IA/CLR 双路负压）+ 解锁 `OverClocking Feature`/`Page Policy`/`Memory Training`/`XE Ratio Limit` 及 `Memory Timings & Voltage Override` + 四重默认值同步调优；另附可选 `AD3ZH_V5.ROM` / `AD3ZH_V5_8M.bin`（v5 IA/CLR/SA 三路负压 + PCU CSR `0x0A0040E8/EC`，⚠️ 暂未实机测试）
 
-**Angxun-X99-XD3** — [`Angxun-X99-XD3/`](Angxun-X99-XD3/README.md)，镜像 `XD3ZH.ROM` / `XD3ZH_8M.bin`
-- 主板：昂迅 X99-XD3 主板
+**Angxun-X99-XD3** — [`Angxun-X99-XD3/`](Angxun-X99-XD3/README.md)，镜像 `XD3ZH.ROM` / `XD3ZH_8M.bin`（另附 `_DEF` 原厂保守默认伴随版 `XD3ZH_DEF.ROM` / `XD3ZH_DEF_8M.bin`）
+- 主板：昂迅 X99-XD3 V2.11 主板（单路 DDR3，C612 SPS）
 - 下载：[8MB 镜像][XD3-8M] · [16MB 镜像][XD3-16M] · [完整刷写套件（一键刷写）][XD3-KIT]
-- 基底：汉化底包 `X9XD3003_ZH_16M.bin`（V2.11）；E5 v4 微码保留 `0x0B000038`
+- 基底：汉化底包 `X9XD3003_ZH_16M.bin`（V2.11，`2026-05-07`）；精准移除 `0x306F2 rev 0x3D` 微码并保留 `FIT`/`MPDT` 与 E5 v4 微码 `0x0B000038`
 - ReBAR：官方原生 `PciBus`（免工具）
-- 亮点：主镜像保留已实测全动态经典 `A134C001`（`IntelSetup=0x17EC`）+ IA/CLR 独立调压 + 原生 ReBAR + 解锁隐藏超频/降压与内存菜单；另附可选 `XD3ZH_V5.ROM` / `XD3ZH_V5_8M.bin`（v5 IA/CLR/SA 三路负压 + PCU CSR `0x0A0040E8/EC`，保留原厂 `PpmInitialize`，⚠️ 暂未实机测试）
+- 亮点：`FV_MAIN` 零挪动原地 `PAD (0xF0)` 重建（`moved_unchanged = 0`）+ `SnowMod v5.6 RC9`（`A134C001 v5.6 RC9` + `A134S3Pei v5.6`，`IntelSetup=0x17EC`，IA/CLR/SA 三路独立 `[-]` 负压，含 `OC_LOCK` 安全保护与 SVID `CC=0x07` 单次自动热复位守卫）+ `PpmInitialize` 3 点防覆写补丁 + `SnowModGopLogoDxe` v2 自适应极简 Logo + 原生 ReBAR + 解锁隐藏超频/内存/PP0 电流墙菜单
 
 **Angxun-X99-2D3** — [`Angxun-X99-2D3/`](Angxun-X99-2D3/README.md)，镜像 `2D3ZH.ROM` / `2D3ZH_8M.bin`
 - 主板：昂迅 X99-2D3 V1.02 双路主板（新版干净官网底包）

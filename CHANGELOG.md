@@ -14,6 +14,15 @@
 
 ## 2027-01-02
 
+### 🔧 零挪动重建加固昂迅 `Angxun-X99-XD3`（`FV_MAIN` 原地 `PAD (0xF0)` + 防混刷规则 + 文档同步）
+
+> **是否需要重刷**：此前刷入本次零挪动重建之前任意历史构建（包括旧版 `v5.5` 与 `2027-01-02` 早期 `v5.6 RC9`）并遇到「进不去 BIOS / 每次重启需清 CMOS」的 `X99-XD3`（`$FID = X9XD3003`）用户**建议重刷本版**（老显卡 / MBR 盘务必选 `_DEF`）；当前稳定运行的用户按需更新。
+
+* **[昂迅 X99-XD3](Angxun-X99-XD3/README.md)**（`V2.11`，单路 DDR3，C612 SPS `PCHSTRP0 = 0x41209783`，`$FID = X9XD3003`，`2026-05-07`，`NCT5532D`，16 MB SPI）：
+  * 基于 `原厂底包/X9XD3003_ZH_16M.bin` 采用 **`FV_MAIN` 零挪动原地 `PAD (0xF0)`** 重建甜点版（`XD3ZH_8M.bin` / `XD3ZH.ROM`）与 `_DEF` 版（`XD3ZH_DEF_8M.bin` / `XD3ZH_DEF.ROM`），7 个替换/移除槽位原位填等长 `PAD (0xF0)`、更新模块追加至原厂末尾（16 MB ROM 偏移 `0xBD44F8`，8 MB 镜像内 `0x3D44F8`），修复历史构建 209 个未改动原厂模块移位问题（另移除 1 个原厂 Logo 槽位；现 `moved_unchanged = 0`、`gaps = 0`、剩余空闲 `1.34 MB`）；保留全部 `v5.6 RC9` 驱动（`A134C001 v5.6 RC9`、`A134S3Pei v5.6`、`SnowModGopLogoDxe` v2、`SnowModBrandDxe`）与四重默认配置；
+  * 在 `tools/board_pipeline.py`、`common/boards.json`、`Angxun-X99-XD3/board.json` 补齐 `Angxun-X99-XD3` 批次说明与防混刷正则（拦截 `X99-XD4`、`X99-DS3`/`DS4`、`X99-QD3`、双路 `DD31`/`DD41`/`2D3`、`P3`/`P8D3`/`DM3` 等非 `X9XD3003` 变体）；
+  * 清理中英文 `README` 错字（`本机本机备份`、`按需开启 按需开启`、列表缩进）、过时 `v5.5`/`v5.1` 及 `20–110 mV` 旧描述并同步四端 MD5/SHA-256。
+
 ### ✅ 社区实测同步：科脑 ZX-X99D4M4 V1.11（X99M4003）
 
 * [主板说明](Koenao-ZX-X99D4M4-V1.11/README.md)：[官网 Waline #64](https://snow930.github.io/boards/koenao-zx-x99d4m4-v1-11/#checkin)（2027-01-02）：E5-2680 v4 / 32 GB DDR4 / RX580，甜点默认版正常点亮、跑分正常、GPU-Z ReBAR 已开启；具体镜像及刷写方式、v3 全核鸡血和三路负压尚未验证。
