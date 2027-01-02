@@ -2,7 +2,7 @@
   "id": "Jingyue-X99M-PLUS-D3-ARGB",
   "name": "Jingyue-X99M-PLUS-D3-ARGB",
   "fid": "X9MP2016",
-  "status": "untested",
+  "status": "community",
   "sockets": 1,
   "expectedMemory": "DDR3",
   "expectedProductRegex": "X99M-PLUS D3|X99M",
