@@ -82,10 +82,11 @@ class HardwareTest(unittest.TestCase):
         workflow.parent.mkdir(parents=True)
         workflow.write_text('package_and_upload "A" "Demo-A"\npackage_and_upload "B" "Demo-B"\n')
         for entry in self.entries:
-            entry.update(status="untested", images={"all_8m": ["DEMO_8M.bin"], "all_rom": []})
-            entry["flash_precheck"].update(expected_sockets=1, expected_product_regex="Demo",
+            entry.update(status="untested", sockets=1, images={"all_8m": ["DEMO_8M.bin"], "all_rom": []})
+            entry["flash_precheck"].update(fid=entry["fid"], expected_sockets=1, expected_product_regex="Demo",
                 shared_fid_siblings=["Demo-B" if entry["board"] == "Demo-A" else "Demo-A"],
-                pcb_check_note="", danger_product_regex="", danger_version_regex="", danger_bios_date="")
+                pcb_check_note="", danger_product_regex="", danger_version_regex="", danger_bios_date="",
+                static_smbios_sample=[])
             folder = self.root / entry["board"]
             folder.mkdir()
             (folder / "DEMO_8M.bin").write_bytes(entry["fid"].encode().ljust(8*kit.M, b"_"))

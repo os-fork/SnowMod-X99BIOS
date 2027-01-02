@@ -328,6 +328,29 @@ try {
     $BiosDate = '2026-04-17'
     . $riskBlock
     Assert-Result ($HwRiskLevel -eq 'HIGH') 'single danger BIOS date'
+    # 回归测试：全仓 common/boards.json 正则可被 .NET 编译，两层 sockets 一致，且两款迁移板规则生效。
+    $boardsAll = (Get-Content "$repo\common\boards.json" -Raw -Encoding UTF8 | ConvertFrom-Json).boards
+    foreach ($entry in $boardsAll) {
+        $pc = $entry.flash_precheck
+        Assert-Result ($entry.sockets -eq $pc.expected_sockets) "sockets mismatch in $($entry.board)"
+        foreach ($rk in 'expected_product_regex','danger_product_regex','danger_version_regex') {
+            $rv = [string]$pc.$rk
+            if ($rv) { $null = [regex]::new($rv) }
+        }
+    }
+    $BoardPrecheck = Get-Content "$repo\Koenao-X99E3-V1.4\board.json" -Raw -Encoding UTF8 | ConvertFrom-Json
+    $BoardPrecheck | Add-Member -NotePropertyName ExpectedSockets -NotePropertyValue $BoardPrecheck.sockets
+    $BbProd = 'X99E'; $BbVer = 'V1.0'; $BiosVer = 'KLX99114'; $BiosDate = ''; $SocketCount = 1; $MemType = 'DDR3'
+    . $riskBlock
+    Assert-Result ($HwRiskLevel -eq 'HIGH') "Koenao-X99E3-V1.4 must reject KLX99114, got $HwRiskLevel"
+    $BoardPrecheck = Get-Content "$repo\TG-X99G581\board.json" -Raw -Encoding UTF8 | ConvertFrom-Json
+    $BoardPrecheck | Add-Member -NotePropertyName ExpectedSockets -NotePropertyValue $BoardPrecheck.sockets
+    $BbVer = 'H6.1'; $BiosVer = 'X99H8816'; $BiosDate = '2022-11-02'; $SocketCount = 1; $MemType = 'ANY'
+    foreach ($prod in 'X99H671','H671') {
+        $BbProd = $prod
+        . $riskBlock
+        Assert-Result ($HwRiskLevel -eq 'OK') "TG-X99G581 should accept $prod, got $HwRiskLevel"
+    }
     # 回归测试：Error 284 识别与只读诊断提示格式。
     Assert-Result ((Get-FptCode 'Error 284: Fail to load driver (PCI access for Windows).' 1) -eq '284') 'Get-FptCode 284'
     $hOn = (Format-Error284Hint $true 1 $true) -join "`n"

@@ -20,9 +20,14 @@ def verify():
         tool = root/"tools/flash_kit.py"
         shutil.copyfile(ROOT/"tools/flash_kit.py", tool)
         shutil.copyfile(ROOT/"tools/hardware.py", tool.with_name("hardware.py"))
+        shutil.copyfile(ROOT/"tools/board_metadata.py", tool.with_name("board_metadata.py"))
         data = json.loads((COMMON/"boards.json").read_bytes())
         board = next(b for b in data["boards"] if b["board"] == "Aigo-X99-D3MAX")
         board["board"] = "Demo-X99"
+        board["sockets"] = 1
+        board["flash_precheck"]["expected_sockets"] = 1
+        board["flash_precheck"]["shared_fid_siblings"] = []
+        board["flash_precheck"]["fid"] = board["fid"]
         board["images"].update(all_8m=["DEMO_8M.bin"], primary_8m="DEMO_8M.bin", def_8m=None, all_rom=[])
         folder = root/board["board"]
         folder.mkdir()
@@ -36,6 +41,13 @@ def verify():
         wf.parent.mkdir(parents=True)
         wf.write_text('package_and_upload "Demo" "Demo-X99" "demo.zip"')
         command = [sys.executable,tool,"--board","Demo-X99"]
+        # 未审核新板（precheck_reviewed=false）必须被构建和登记入口拦截。
+        board["precheck_reviewed"] = False
+        (common/"boards.json").write_bytes(encode(dict(boards=[board])))
+        assert subprocess.run(command,capture_output=True).returncode != 0
+        assert subprocess.run(command+["--register","DEMO_DEF_8M.bin"],capture_output=True).returncode != 0
+        board["precheck_reviewed"] = True
+        (common/"boards.json").write_bytes(encode(dict(boards=[board])))
         subprocess.run(command,check=True)
         bat = folder/"一键刷写BIOS.bat"
         before = bat.read_bytes()

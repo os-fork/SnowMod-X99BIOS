@@ -22,6 +22,7 @@ import uuid
 
 import audit_convergence as ac
 import audit_dxe_driver as ad
+import board_metadata as bm
 import converge_roms as cr
 import x99_bios_localize as xbl
 import x99_rom_inspect as xri
@@ -1222,6 +1223,7 @@ def cmd_pack_and_sync(args: argparse.Namespace) -> int:
 
 def cmd_verify_all(_args: argparse.Namespace) -> int:
     manifest = load_manifest()
+    bm.validate_manifest(manifest, require_reviewed=True, check_top_level=True)
     failures = 0
     for entry in manifest["boards"]:
         if entry.get("programmer_only") or not entry.get("images", {}).get("primary_8m"):

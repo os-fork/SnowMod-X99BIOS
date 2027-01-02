@@ -10,8 +10,10 @@ from datetime import datetime, timezone
 
 if __package__:
     from .hardware import load_catalog
+    from . import board_metadata as bm
 else:
     from hardware import load_catalog
+    import board_metadata as bm
 
 if hasattr(sys.stdout, "reconfigure"):
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
@@ -62,6 +64,9 @@ def bios_region(data, allow_zero_start=False):
 
 def config(entry, tag, *, image_root=None, hardware_by_id=None):
     board = entry["board"]
+    meta_errs = bm.validate_entry(entry, require_reviewed=True)
+    if meta_errs:
+        raise ValueError("Invalid board metadata: " + "; ".join(meta_errs))
     if hardware_by_id is None:
         hardware_by_id = load_catalog(COMMON, json.loads((COMMON/"boards.json").read_bytes())["boards"])
     folder = (image_root or ROOT) / board
@@ -172,7 +177,9 @@ def windows_template():
 
 
 def build(board=None, check=False, output=None, dry=False, rom_only=False):
-    entries = json.loads((COMMON/"boards.json").read_bytes())["boards"]
+    boards_data = json.loads((COMMON/"boards.json").read_bytes())
+    bm.validate_manifest(boards_data, require_reviewed=True, check_top_level=False)
+    entries = boards_data["boards"]
     hardware_by_id = load_catalog(COMMON, entries)
     workflow = (ROOT/".github/workflows/build-flash-kits.yml").read_text(encoding="utf8")
     tags = {b:t for t,b in re.findall(r'package_and_upload "([^"]+)" "([^"]+)"', workflow)}
@@ -259,6 +266,7 @@ if __name__ == "__main__":
             group = "all_rom" if name.endswith(".ROM") else "all_8m"
             if name not in entry["images"][group]:
                 entry["images"][group].append(name)
+        bm.validate_manifest(data, require_reviewed=True, check_top_level=False)
         config(entry, "validate")
         path.write_bytes(encode(data))
     if a.gui and (a.board or a.dry_run or not (a.gui/"src-tauri/src/manifest.rs").is_file()):

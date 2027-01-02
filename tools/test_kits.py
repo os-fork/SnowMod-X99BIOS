@@ -6,19 +6,35 @@ import sys
 import argparse
 import subprocess
 import flash_kit as kit
+import board_metadata as bm
 import efi_kit
 
 
 def verify(gui=None, source=None):
     kit.build(check=True)
+    boards_data = json.loads((kit.COMMON/"boards.json").read_bytes())
+    bm.validate_manifest(boards_data, require_reviewed=True, check_top_level=True)
+    by_board = {e["board"]: e for e in boards_data["boards"]}
     manifest = json.loads((kit.ROOT/"manifest.json").read_bytes())
     boards = manifest["boards"]
     releases = {}
     with TemporaryDirectory() as tmp:
         for board in boards:
+            entry = by_board[board["id"]]
+            pc = entry["flash_precheck"]
             folder = kit.ROOT/board["id"]
             cfg = json.loads((folder/"board.json").read_bytes())
             assert board == {k:v for k,v in cfg.items() if k != "tools"}
+            assert cfg["fid"] == entry["fid"]
+            assert cfg["status"] == entry["status"]
+            assert cfg["sockets"] == entry["sockets"] == pc["expected_sockets"]
+            assert cfg["expectedMemory"] == pc["expected_memory"]
+            assert cfg["expectedProductRegex"] == pc["expected_product_regex"]
+            assert cfg["sharedFidSiblings"] == pc["shared_fid_siblings"]
+            assert cfg["pcbCheckNote"] == pc["pcb_check_note"]
+            assert cfg["dangerProductRegex"] == pc["danger_product_regex"]
+            assert cfg["dangerVersionRegex"] == pc["danger_version_regex"]
+            assert cfg["dangerBiosDate"] == pc["danger_bios_date"]
             with TemporaryDirectory(dir=tmp) as stage:
                 target = Path(stage)
                 kit.stage(cfg, target)
