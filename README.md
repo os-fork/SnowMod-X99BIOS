@@ -536,7 +536,7 @@
     <tr>
       <td><a href="Jingyue-X99M-PLUS-D3-ARGB/README.md"><strong>X99M-PLUS D3 ARGB</strong>（<code>X9MP2016</code> · DDR3 · <code>V5.31</code> · 无 S3）</a></td>
       <td>原生（免工具）</td>
-      <td>⚠️ 未实机测试</td>
+      <td>✅ 社区已实测</td>
       <td><a href="https://github.com/snow930/SnowMod-X99BIOS/releases/download/JYMPD3A/Jingyue-X99M-PLUS-D3-ARGB-flash-kit.zip">刷写套件</a></td>
       <td><a href="https://snow930.github.io/boards/jingyue-x99m-plus-d3-argb/#checkin">打卡反馈</a></td>
     </tr>
@@ -720,7 +720,7 @@
     <tr>
       <td><a href="Angxun-X99-QD3-V2.0/README.md"><strong>X99-QD3 V2.0</strong>（<code>X9QD3003</code> · 2026-10-13 · DDR3 · C612）</a></td>
       <td>原生（免工具）</td>
-      <td>⚠️ 未实机测试</td>
+      <td>✅ 社区已实测</td>
       <td><a href="https://github.com/snow930/SnowMod-X99BIOS/releases/download/Angxun-X99-QD3-V2.0/Angxun-X99-QD3-V2.0-flash-kit.zip">刷写套件</a></td>
       <td><a href="https://snow930.github.io/boards/angxun-x99-qd3-v2-0/#checkin">打卡反馈</a></td>
     </tr>
@@ -750,7 +750,7 @@
     <tr>
       <td><a href="Koenao-ZX-X99D4M4-V1.11/README.md"><strong>ZX-X99D4M4 V1.11</strong>（<code>X99M4003</code> · <code>ME 9.1.37</code> · <code>NCT5532D</code> · <code>v5.6</code>）</a></td>
       <td>原生（免工具）</td>
-      <td>⚠️ 未实机测试</td>
+      <td>✅ 社区已实测</td>
       <td><a href="https://github.com/snow930/SnowMod-X99BIOS/releases/download/Koenao-ZX-X99D4M4-V1.11/Koenao-ZX-X99D4M4-V1.11-flash-kit.zip">刷写套件</a></td>
       <td><a href="https://snow930.github.io/boards/koenao-zx-x99d4m4-v1-11/#checkin">打卡反馈</a></td>
     </tr>
@@ -1264,7 +1264,7 @@
     <tr>
       <td><a href="Supermicro-X10DRi/README.md"><strong>X10DRi</strong>（<code>00728007</code> · 双路 · BIOS 3.4a · 编程器专用 · v5.6）</a></td>
       <td>ReBarDxe（工具）</td>
-      <td>⚠️ 未实机测试</td>
+      <td>✅ 社区已实测</td>
       <td><a href="Supermicro-X10DRi/README.md">说明与下载</a></td>
       <td><a href="https://github.com/snow930/SnowMod-X99BIOS/discussions">打卡反馈</a></td>
     </tr>
