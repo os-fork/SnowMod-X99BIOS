@@ -51,7 +51,7 @@
 | 改进方向 | 原厂 BIOS | Snow X99 定制版（全仓 117 款；116 款已统一升级至 v5.6） |
 | :--- | :--- | :--- |
 | 🌐 **中英对照菜单** | 纯英文菜单，新手难上手 | 规范中文菜单 + 右侧英文原名与实用批注，内置完整中文字库不缺字 |
-| ⚡ **鸡血 / 降压 / 超倍频** | 锁多核睿频，需外挂 EFI；不支持直接调压或超倍频 | 刷入即解锁 E5 v3 全核睿频，BIOS 内直接降压降温（睡眠唤醒不失效）；支持不锁倍频 U 拉倍频与正负调压/定压；双路同步生效；提供**甜点版**与 **`_DEF` 原厂默认版**（[收敛基线](docs/CONVERGENCE_MATRIX.md) · [深度原理](#power-limit-deep-dive)） |
+| ⚡ **鸡血 / 降压 / 超倍频** | 锁多核睿频，需外挂 EFI；不支持直接调压或超倍频 | 刷入即解锁 E5 v3 全核睿频，BIOS 内直接降压降温（睡眠唤醒不失效）；支持不锁倍频 U 拉倍频与正负调压/定压；双路同步生效；提供**甜点版**与 **`_DEF` 兼容默认版**（[收敛基线](docs/CONVERGENCE_MATRIX.md) · [深度原理](#power-limit-deep-dive)） |
 | 🔓 **隐藏菜单解锁** | 隐藏超频总开关与内存时序/电压项 | 放开超频总开关、内存频率/小参时序、内存电压、倍频限制、**PP0 电流墙 (`MSR 0x601`)** 等隐藏选项 |
 | 🚀 **现代显卡 ReBAR** | 普遍不支持 Resizable BAR | 绝大多数型号原生集成，搭配现代显卡刷甜点版自动开启、清 CMOS 不失效（极少数早期老底板需附带小工具） |
 | 🛠️ **微码与一键套件** | 残留微码阻碍鸡血，刷写门槛高 | 清理妨碍 E5 v3 鸡血的冗余微码（保留 E5 v4 支持）；附 Windows 优先只刷 BIOS 区一键脚本、微码开关与原厂参考底包 |
@@ -72,18 +72,18 @@
 
 | 脚本选项 | 默认预设 | 适用人群 |
 | :--- | :--- | :--- |
-| **甜点默认版** | 鸡血开启、轻度降压（`-30/-20 mV`）、`56s` 功耗墙、关 CSM、原生 ReBAR、`C0/C1` | **仅限**：已确认系统盘为 **GPT 分区（UEFI 引导）** + 支持纯 UEFI/GOP 且兼容 Above 4G/ReBAR 的主流显卡 |
-| **原版默认版（`_DEF`）** | 保留全部魔改功能，默认关闭 `超频功能总开关`（114/116），保留原厂默认（开 CSM、关 4G/ReBAR、`0 mV`、`Tau = 1s`） | **MBR 系统盘（传统引导）必选！** 老显卡（如 R9 390 等不支持 ReBAR 的卡）/ 矿卡 / 无 GOP 亮机卡 / **不确定分区表或兼容性时必选** |
+| **甜点调优版** | 鸡血开启、轻度降压（`-30/-20 mV`）、`56s` 功耗墙、关 CSM、原生 ReBAR、`C0/C1` | **仅限**：已确认系统盘为 **GPT 分区（UEFI 引导）** + 支持纯 UEFI/GOP 且兼容 Above 4G/ReBAR 的主流显卡 |
+| **兼容默认版（`_DEF`）** | 保留全部魔改功能，默认关闭 `超频功能总开关`（114/116），保留原厂默认（开 CSM、关 4G/ReBAR、`0 mV`、`Tau = 1s`） | **MBR 系统盘（传统引导）必选！** 老显卡（如 R9 390 等不支持 ReBAR 的卡）/ 矿卡 / 无 GOP 亮机卡 / **不确定分区表或兼容性时必选** |
 
 #### 二、刷完 BIOS 怎么设（懒人 1 步，进阶 3 步）
 
 * **第 1 步（必做）：恢复默认** — 刷完断电清一次 CMOS，或进 BIOS 按 `F9` 加载优化默认 → `F10` 保存重启。
-  > 💡 **懒人直用**：如果你刷的是 **甜点默认版**，做到这一步就已经自动开好鸡血、轻度降压和 ReBAR，不想折腾可直接跳到 **第 3 步**！
+  > 💡 **懒人直用**：如果你刷的是 **甜点调优版**，做到这一步就已经自动开好鸡血、轻度降压和 ReBAR，不想折腾可直接跳到 **第 3 步**！
 * **第 2 步（可选进阶）：基线差异 + 6 行调优分叉**（按完后按 `F10` 保存重启；降压填**正整数 mV**，符号选 `[-]`；菜单均在 `Intel 平台设置` 下）：
 
 **① 固件开箱基线差异（先确认你刷的是哪一版；全仓实扫 116 对镜像）**
 
-| 项目 | 甜点默认版（GPT + GOP 显卡） | 原版默认版 `_DEF`（MBR / 老卡保底） |
+| 项目 | 甜点调优版（GPT + GOP 显卡） | 兼容默认版 `_DEF`（MBR / 老卡保底） |
 | :--- | :--- | :--- |
 | CSM / 大于 4G 地址解码 / ReBAR | 禁用 / 启用 / 启用 | 启用 / 禁用 / 禁用（**MBR / 无 GOP 老卡勿改**） |
 | 超频功能总开关 | `启用`（116/116） | **`禁用`**（114/116，仅 `E097ZH` / `I9TGUIZH` 为 `启用`） |
@@ -198,7 +198,7 @@
 * **2026-12-22（新增 `Koenao-X99E3-V1.4` 与 `Koenao-X99-KLX99115`，全仓扩至 91 款）**：新增 [科脑 X99E3 V1.4](Koenao-X99E3-V1.4/README.md)（`$FID = X99P3003`，`v5.4`）与 [科脑 X99-KLX99115](Koenao-X99-KLX99115/README.md)（`$FID = KLX99115`，FIT 修复），全仓主板达 91 款。
 * **2026-12-22（火神革命 `CF4 / PF4 / PF7 / YF3` 统一升级 `v5.4` 并修复原厂 `3N` 命令时序硬编码）**：通过 `UncoreInitPeim` 方案 B 补丁解除 4 块主板原厂硬编码 `3N` 命令时序（`Auto` 回退 `3N`，手动 `1N / 2N / 3N` 真正生效），并统一升级至 `SnowMod-X99BIOS v5.4`。
 * **2026-12-21（社区实测同步：科脑/巨械师 X99Z V102、昂迅 X99-DS3 V4.0、精粤 X99M-G D4/ARGB V2.3）**：[科脑 / 巨械师 X99Z V102](Koenao-X99Z-V102/README.md)、[昂迅 X99-DS3 V4.0](Angxun-X99-DS3-V4.0/README.md)、[精粤 X99M-G D4/ARGB V2.3](Jingyue-X99M-G-D4-ARGB-V2.3/README.md) 晋级 `✅ 社区已实测`（B 站视频 [BV1mQCqz5ExC](https://www.bilibili.com/video/BV1mQCqz5ExC) 评论区：[EalenH](https://www.bilibili.com/video/BV1mQCqz5ExC#reply323853507809) 已经刷上了，目前没问题（前一天曾反馈 `_DEF` 缺 ReBAR 选项，更新后已通过）；[DPP8425](https://www.bilibili.com/video/BV1mQCqz5ExC#reply323820049297) 成功了，负压 100 稳稳的；[三三三工鸟](https://www.bilibili.com/video/BV1mQCqz5ExC#reply323859640257) 成功吃上（仅功耗读数偏低），22:38 更正实际主板为精粤 X99M-G D4/ARGB（官网 id/302））；本次仅更新验证状态，不涉及 BIOS 镜像改动，已刷机用户无需重刷。
-* **2026-12-21（社区实测同步：精粤 X99M GAMING D4/ARGB V3.1）**：[精粤 X99M GAMING D4/ARGB V3.1](Jingyue-X99M-GAMING-D4-ARGB/README.md) 晋级 `✅ 社区已实测`（GitHub 玩家 [abbahhawwass](https://github.com/snow930/SnowMod-X99BIOS/discussions/69) 实测打卡：`E5-2690 v3` + 2×8GB DDR4-2400（DIMM_B1 / D1）+ Intel Arc A770，Windows 11 26200 UEFI，甜点默认版点亮，满载全核 3.5GHz（% Processor Performance 134.6%），GPU-Z Resizable BAR 已启用；另反馈刷后 RAPL 功耗读数异常、PawnIO 读 MSR 报 `0xC0000096`）；本次仅更新验证状态，不涉及 BIOS 镜像改动，已刷机用户无需重刷。
+* **2026-12-21（社区实测同步：精粤 X99M GAMING D4/ARGB V3.1）**：[精粤 X99M GAMING D4/ARGB V3.1](Jingyue-X99M-GAMING-D4-ARGB/README.md) 晋级 `✅ 社区已实测`（GitHub 玩家 [abbahhawwass](https://github.com/snow930/SnowMod-X99BIOS/discussions/69) 实测打卡：`E5-2690 v3` + 2×8GB DDR4-2400（DIMM_B1 / D1）+ Intel Arc A770，Windows 11 26200 UEFI，甜点调优版点亮，满载全核 3.5GHz（% Processor Performance 134.6%），GPU-Z Resizable BAR 已启用；另反馈刷后 RAPL 功耗读数异常、PawnIO 读 MSR 报 `0xC0000096`）；本次仅更新验证状态，不涉及 BIOS 镜像改动，已刷机用户无需重刷。
 * **2026-12-21（新增 `HSGM-X99-CF4`、`Jingyue-X99M-G-D4-ARGB-V2.3`、`HSGM-X99-PF4`、`Jingyue-X99-GAMING9`，同步升级 `Yingjie-ZX-X99D3M-V2.1`）**：新增 [火神革命 X99-CF4](HSGM-X99-CF4/README.md)、[精粤 X99M-G D4/ARGB V2.3](Jingyue-X99M-G-D4-ARGB-V2.3/README.md)、[火神革命 X99-PF4](HSGM-X99-PF4/README.md) 与 [精粤 X99 GAMING9 大板 V2.0](Jingyue-X99-GAMING9/README.md)，并同步将 [英杰 ZX-X99D3M V2.1](Yingjie-ZX-X99D3M-V2.1/README.md) 升级至干净原厂 `9D3MR202` ME 底包。
 
 > 👉 [查看完整更新记录（CHANGELOG.md）](CHANGELOG.md) ｜ [官网更新公告 ↗](https://snow930.github.io/changelog/) ｜ [全仓收敛审计基线](docs/CONVERGENCE_MATRIX.md)
@@ -214,8 +214,8 @@
 | 类别 | 说明 |
 | :--- | :--- |
 | **双固件文件** | `*.ROM`（16MB 完整镜像，适合编程器整片写入）与 `*_8M.bin`（8MB 纯 BIOS 区，**日常 Windows 刷写首选**，不动原厂 ME/MAC；6 款纯 8MB 板仅提供 8MB 镜像） |
-| **甜点默认版** | 常规文件名（如 `TFZH_V30_8M.bin`），开箱默认开启鸡血、轻度降压（`-30/-20 mV`）、`56s` 功耗墙、关 CSM、原生 ReBAR 与 `C0/C1`，**仅限已确认 GPT 系统盘 + 支持 UEFI/GOP 且兼容 Above 4G/ReBAR 的显卡** |
-| **原版默认版（`_DEF`）** | 带 `_DEF` 后缀（如 `TFZH_V30_DEF_8M.bin`），**保留全部魔改功能**，仅恢复原厂默认设置（开 CSM、关 4G/ReBAR、`0 mV`）；**MBR 系统盘必选！** 老显卡（如 R9 390 等）/ 矿卡 / 无 GOP 亮机卡 / 不确定分区表或兼容性时必选 |
+| **甜点调优版** | 常规文件名（如 `TFZH_V30_8M.bin`），开箱默认开启鸡血、轻度降压（`-30/-20 mV`）、`56s` 功耗墙、关 CSM、原生 ReBAR 与 `C0/C1`，**仅限已确认 GPT 系统盘 + 支持 UEFI/GOP 且兼容 Above 4G/ReBAR 的显卡** |
+| **兼容默认版（`_DEF`）** | 带 `_DEF` 后缀（如 `TFZH_V30_DEF_8M.bin`），**保留全部魔改功能**，仅恢复原厂默认设置（开 CSM、关 4G/ReBAR、`0 mV`）；**MBR 系统盘必选！** 老显卡（如 R9 390 等）/ 矿卡 / 无 GOP 亮机卡 / 不确定分区表或兼容性时必选 |
 | **刷写工具与套件** | 每款对应 `*-flash-kit.zip`，优先用内附 `一键刷写BIOS.bat` 或图形化 **[SnowMod 助手（Beta）](https://github.com/snow930/SnowMod-X99-Safe-Flasher/releases)**；另附 `兼容性体检.bat`、`运行态诊断.bat`、`鸡血超频检测.bat`、`微码开关工具.bat`、`性能模式切换.bat` 与 `分线程测试.bat` |
 | **ReBAR 方案** | **原生（免工具）** 开箱自动生效且清 CMOS 不失效；极少数早期老底板为 **ReBarDxe + 工具**，清 CMOS 后需重跑 `ReBarState.exe` |
 | **原厂参考底包（`原厂底包/`）** | 各主板目录内 `原厂底包/` 保存了魔改所基于的原厂/参考底包，仅供校验比对或编程器参考，**不等于本机备份**（刷写脚本生成在本机的备份位于 `本机备份/`） |
@@ -223,6 +223,8 @@
 ---
 
 <a id="supported-boards"></a>
+
+> **版本命名说明：** ⚡ **甜点调优版**（文件名不带 `_DEF`，采用调优预设）；🛡️ **兼容默认版（DEF）**（带 `_DEF`，恢复兼容性默认设置，仍是 SnowMod 魔改 BIOS，而非原厂未修改 BIOS）。不确定 GOP、引导方式或供电散热时优先选兼容默认版。原固件文件名、下载地址及 SHA-256 不变；按各板固件容量与刷写说明操作。
 
 ### 📋 支持主板一览（共 17 品牌 / 117 款主板）
 
@@ -1856,8 +1858,8 @@
 
 1. **核对硬件与版本**：上表点击主板详情确认 **PCB 丝印型号/版本号、内存规格（DDR3/DDR4）、单/双路与 `$FID`**，切勿仅凭商品名跨批次混刷。
 2. **选对默认变体**：
-   - **甜点默认版**（主镜像）：默认开启纯 UEFI（关 `CSM`）、原生 ReBAR 与 **v5.6 甜点预设**（`C0/C1`、`PL1/PL2 Auto 1.2x/1.4x TDP`、`Tau = 56s`、`Core -30 mV` / `CLR -20 mV` / `SA 0 mV`；技嘉 M.I.T. 专板保持 `v5.5`），**仅限已确认系统盘为 GPT 分区（UEFI 引导）且显卡支持纯 UEFI/GOP（兼容 Above 4G/ReBAR）**。
-   - **原版默认版（`*_DEF`）**：完整保留全动态鸡血、三路负压与原生 ReBAR 引擎，默认关闭 `超频功能总开关`（114/116）并保留原厂默认配置（开启 `CSM`、关闭 `Above 4G`/ReBAR、`0 mV`、`Tau = 1s`），**MBR 系统盘（传统引导）必选！** 无 UEFI GOP 老卡（如 R9 390 等不支持 ReBAR 的老卡）、矿卡，或不确定分区表/显卡兼容性时必须先选 `_DEF`。
+   - **甜点调优版**（主镜像）：默认开启纯 UEFI（关 `CSM`）、原生 ReBAR 与 **v5.6 甜点预设**（`C0/C1`、`PL1/PL2 Auto 1.2x/1.4x TDP`、`Tau = 56s`、`Core -30 mV` / `CLR -20 mV` / `SA 0 mV`；技嘉 M.I.T. 专板保持 `v5.5`），**仅限已确认系统盘为 GPT 分区（UEFI 引导）且显卡支持纯 UEFI/GOP（兼容 Above 4G/ReBAR）**。
+   - **兼容默认版（`*_DEF`）**：完整保留全动态鸡血、三路负压与原生 ReBAR 引擎，默认关闭 `超频功能总开关`（114/116）并保留原厂默认配置（开启 `CSM`、关闭 `Above 4G`/ReBAR、`0 mV`、`Tau = 1s`），**MBR 系统盘（传统引导）必选！** 无 UEFI GOP 老卡（如 R9 390 等不支持 ReBAR 的老卡）、矿卡，或不确定分区表/显卡兼容性时必须先选 `_DEF`。
 3. **选择刷写方式（二选一）**：
    - **方式 A｜[SnowMod 助手（GUI 安全刷写，Beta 推荐尝试）](https://github.com/snow930/SnowMod-X99-Safe-Flasher)**：独立维护的 Windows 桌面工具（[前往 Releases 下载](https://github.com/snow930/SnowMod-X99-Safe-Flasher/releases)），内置「只读体检 → 自动匹配固件与 SHA-256 校验 → 强制双读备份 → 7 项安全护栏 → 回读校验」流水线，并支持可视化菜单预设与开机 Logo 修改（目前处于 `Beta` 测试期，如遇软件 Bug 请在工具仓反馈）。
    - **方式 B｜离线套件** 解压对应的 `*-flash-kit.zip`，运行 `一键刷写BIOS.bat`。仅支持登记的 BIOS 区固件，编程器专用板型除外。

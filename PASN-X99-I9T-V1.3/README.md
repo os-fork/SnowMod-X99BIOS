@@ -1,5 +1,15 @@
 # PASN X99-I9T V1.3 单路（SnowMod-X99BIOS v5.6 定制版）
 
+> **固件选版 · 下载前必看**：不带 `_DEF` 的正式固件是**甜点调优版**；带 `_DEF` 的是**兼容默认版**。兼容默认版仍保留本板 SnowMod 魔改功能，仅采用兼容性默认设置，并非未修改的原厂 BIOS。不确定显卡 GOP、引导方式或供电散热时，优先选兼容默认版（须先核对 PCB/$FID 与本板刷写说明）。8MB BIOS 区与 16MB 整片不能混用。
+
+| 中文版本与容量 | 实际固件文件名（保持不变） |
+| --- | --- |
+| 🛡️ 兼容默认版（DEF） · 8MB BIOS 区 | `I9TV13ZH_DEF_8M.bin` |
+| ⚡ 甜点调优版 · 8MB BIOS 区 | `I9TV13ZH_8M.bin` |
+| 🛡️ 兼容默认版（DEF） · 16MB 整片 | `I9TV13ZH_DEF.ROM` |
+| ⚡ 甜点调优版 · 16MB 整片 | `I9TV13ZH.ROM` |
+
+
 > `兼容性体检.bat` 只读检测硬件，不运行 FPT。检查内容后按 C 复制。反馈时仅分享兼容性 JSON，切勿公开原始日志或备份。
 
 > **Windows 套件 v6.5**　运行 `一键刷写BIOS.bat`，以 `board.json` 和实际文件名为准，菜单编号随文件变化。`B` 仅备份，`R` 恢复本机备份，`I` 查看信息。请保存 `本机备份/` 和 `日志/`（兼容读取旧版 `本机备份/`）。`A → B` 单独备份整片，`A → E` 从已登记 ROM 提取并仅写 BIOS 区。
@@ -8,8 +18,8 @@
 
 | 版本 | 镜像文件 | 默认预设 | 适用场景 |
 | :--- | :--- | :--- | :--- |
-| **原版默认版（`_DEF`）** | `I9TV13ZH_DEF_8M.bin` | 保留全部魔改功能；开 CSM、关 4G、`0 mV` | **MBR 系统盘（传统 Legacy 引导）必选！** 老显卡 / 矿卡 / 无 UEFI GOP 亮机卡 / 不确定分区表或兼容性 |
-| **甜点默认版** | `I9TV13ZH_8M.bin` | 关 CSM、开 4G、OpROM 纯 UEFI、鸡血与功耗墙甜点预设（`-30/-20 mV`、`56s`、`C0/C1`、`OC Lock=Disable`） | **仅限**：已确认 **GPT 分区系统盘（UEFI 引导）** + 支持纯 UEFI/GOP 且兼容 Above 4G/ReBAR 的主流显卡 |
+| **兼容默认版（`_DEF`）** | `I9TV13ZH_DEF_8M.bin` | 保留全部魔改功能；开 CSM、关 4G、`0 mV` | **MBR 系统盘（传统 Legacy 引导）必选！** 老显卡 / 矿卡 / 无 UEFI GOP 亮机卡 / 不确定分区表或兼容性 |
+| **甜点调优版** | `I9TV13ZH_8M.bin` | 关 CSM、开 4G、OpROM 纯 UEFI、鸡血与功耗墙甜点预设（`-30/-20 mV`、`56s`、`C0/C1`、`OC Lock=Disable`） | **仅限**：已确认 **GPT 分区系统盘（UEFI 引导）** + 支持纯 UEFI/GOP 且兼容 Above 4G/ReBAR 的主流显卡 |
 
 > **适用主板**：PASN I9T V1.3 单路（LGA2011-3，桌面 8 系南桥 `ME 9.1.40.1000` / `PCHSTRP0=0x0020D783`，PEI 驱动 `NCT6792D` / 原厂监控页标签 `NCT5532D`，`$FID = X9I9T006`，`2018-01-26`，16 MB SPI Flash） ｜ **验证状态**：⚠️ 暂未实机测试（欢迎刷入实测打卡反馈！）
 > **快速入口**：[📥 下载一键刷写套件](https://github.com/snow930/SnowMod-X99BIOS/releases/download/PASN-I9T-V1.3/PASN-X99-I9T-V1.3-flash-kit.zip) ｜ [English](README_EN.md)
@@ -62,7 +72,7 @@
 | 文件 | 大小 (Bytes) | 说明 | MD5 | SHA-256 |
 |---|---:|---|---|---|
 | **`I9TV13ZH_8M.bin`** | `8,388,608` | 甜点版 8 MB 纯 BIOS 区（Windows `-bios` 首选） | `CED14090D2A712C562AFC11DC7B10BED` | `000818FF8B1B0304F2429F291F0F5D3DBB570314722E7E10BA0A9AF75AE40498` |
-| **`I9TV13ZH_DEF_8M.bin`** | `8,388,608` | 原版默认版 8 MB 纯 BIOS 区（老显卡 / MBR 兼容） | `E57F8554571F4B4C0EA096DFB4DE73E8` | `1164F29549F1D951C0DF704639CB93FDD510FB6D3111A3DEEBA7C349A2486406` |
+| **`I9TV13ZH_DEF_8M.bin`** | `8,388,608` | 兼容默认版 8 MB 纯 BIOS 区（老显卡 / MBR 兼容） | `E57F8554571F4B4C0EA096DFB4DE73E8` | `1164F29549F1D951C0DF704639CB93FDD510FB6D3111A3DEEBA7C349A2486406` |
 | **`I9TV13ZH.ROM`** | `16,777,216` | 甜点版 16 MB 完整镜像（含原厂前 8 MB IFD/ME） | `86E19AFFDA3EBA2E50880F32E904DF28` | `CCD8113535ACD73411D56AA76F732BBD8FABF8410732F9B3558F462CCDBEE822` |
-| **`I9TV13ZH_DEF.ROM`** | `16,777,216` | 原版默认版 16 MB 完整镜像（含原厂前 8 MB IFD/ME） | `F91A3DA80A4AAA922B1B4A0A1AD2A5D7` | `A1F7656FC75F6A27727048B6778CD1A367A182E0698656DBDFC5C9786B3C33F2` |
+| **`I9TV13ZH_DEF.ROM`** | `16,777,216` | 兼容默认版 16 MB 完整镜像（含原厂前 8 MB IFD/ME） | `F91A3DA80A4AAA922B1B4A0A1AD2A5D7` | `A1F7656FC75F6A27727048B6778CD1A367A182E0698656DBDFC5C9786B3C33F2` |
 | [`原厂底包/PASN_I9T_V1.3.rom`](原厂底包/PASN_I9T_V1.3.rom) | `16,777,216` | 原厂 16 MB 底包（`$FID = X9I9T006`，`2018-01-26`） | `3E169BAAD76C48BC0B0D9E2DC83A6035` | `A44875A2503A48A926C2FA9C3BE4C7D84169BDCB5647841A2A226DE44A0B8C50` |

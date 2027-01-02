@@ -1,5 +1,15 @@
 # 昂迅 ANGXUN X99M-DM3 V3.2（定制版 BIOS）
 
+> **固件选版 · 下载前必看**：不带 `_DEF` 的正式固件是**甜点调优版**；带 `_DEF` 的是**兼容默认版**。兼容默认版仍保留本板 SnowMod 魔改功能，仅采用兼容性默认设置，并非未修改的原厂 BIOS。不确定显卡 GOP、引导方式或供电散热时，优先选兼容默认版（须先核对 PCB/$FID 与本板刷写说明）。8MB BIOS 区与 16MB 整片不能混用。
+
+| 中文版本与容量 | 实际固件文件名（保持不变） |
+| --- | --- |
+| 🛡️ 兼容默认版（DEF） · 8MB BIOS 区 | `AXDM3ZH_DEF_8M.bin` |
+| ⚡ 甜点调优版 · 8MB BIOS 区 | `AXDM3ZH_8M.bin` |
+| 🛡️ 兼容默认版（DEF） · 16MB 整片 | `AXDM3ZH_DEF.ROM` |
+| ⚡ 甜点调优版 · 16MB 整片 | `AXDM3ZH.ROM` |
+
+
 > `兼容性体检.bat` 只读检测硬件，不运行 FPT。检查内容后按 C 复制。反馈时仅分享兼容性 JSON，切勿公开原始日志或备份。
 
 > **Windows 套件 v6.5**　运行 `一键刷写BIOS.bat`，以 `board.json` 和实际文件名为准，菜单编号随文件变化。`B` 仅备份，`R` 恢复本机备份，`I` 查看信息。请保存 `本机备份/` 和 `日志/`（兼容读取旧版 `本机备份/`）。`A → B` 单独备份整片，`A → E` 从已登记 ROM 提取并仅写 BIOS 区。
@@ -8,8 +18,8 @@
 
 | 版本 | 镜像文件 | 默认预设 | 适用场景 |
 | :--- | :--- | :--- | :--- |
-| **原版默认版（`_DEF`）** | `AXDM3ZH_DEF_8M.bin` | 保留全部魔改功能；开 CSM、关 4G/ReBAR、`0 mV` | **MBR 系统盘（传统 Legacy 引导）必选！** 老显卡（如 `R9 390` 等不支持 ReBAR 的老卡）/ 矿卡 / 无 UEFI GOP 亮机卡 / 不确定分区表或兼容性 |
-| **甜点默认版** | `AXDM3ZH_8M.bin` | 关 CSM、开 4G/ReBAR、鸡血甜点预设 | **仅限**：已确认 **GPT 分区系统盘（UEFI 引导）** + 支持纯 UEFI/GOP 且兼容 Above 4G/ReBAR 的主流显卡 |
+| **兼容默认版（`_DEF`）** | `AXDM3ZH_DEF_8M.bin` | 保留全部魔改功能；开 CSM、关 4G/ReBAR、`0 mV` | **MBR 系统盘（传统 Legacy 引导）必选！** 老显卡（如 `R9 390` 等不支持 ReBAR 的老卡）/ 矿卡 / 无 UEFI GOP 亮机卡 / 不确定分区表或兼容性 |
+| **甜点调优版** | `AXDM3ZH_8M.bin` | 关 CSM、开 4G/ReBAR、鸡血甜点预设 | **仅限**：已确认 **GPT 分区系统盘（UEFI 引导）** + 支持纯 UEFI/GOP 且兼容 Above 4G/ReBAR 的主流显卡 |
 
 > **适用主板**：昂迅 ANGXUN X99M-DM3 V3.2（LGA2011-3 DDR3，16MB SPI 芯片，`$FID = X9DM3008`）｜**验证状态**：⚠️ 暂未实机测试  
 > **快速入口**：[📦 下载一键刷写套件](https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99M-DM3-V3.2/X99M-DM3-V3.2-flash-kit.zip)
@@ -34,7 +44,7 @@
 > 1. **核对主板型号与未实测提示**：本固件 **⚠️ 暂未实机测试**（已完成全部 FV/FFS 校验和、LZMA 流回环、点阵字库、四重默认存储、原厂 IFD/ME 逐字节一致校验及 `audit-ffs` DXE 审计，尚待实机反馈），首次刷写请务必保留备份并建议备好编程器。
 > 2. **选对版本**：请严格按上方「选版必看」对照表选择；**MBR 系统盘与不支持 ReBAR 的老卡必选 `AXDM3ZH_DEF_8M.bin`**。
 > 3. **优先只刷 8MB BIOS 区**：解压到**纯英文短路径**（例如 `C:\AXDM3\`），优先运行 **`一键刷写BIOS.bat`** 仅刷后 8MB，不动原厂 IFD/ME，风险最低且自带回读校验。
-> 4. **避免中文 BIOS 乱码**：使用 `_DEF` 原版默认版或开启 CSM 时，**切勿在 `视频 (Video) = 传统模式 (Legacy)` 状态下直接开启 `大于 4G 地址解码`（Above 4G Decoding）**（会导致传统 VBE 初始化失败、回退 80×25 纯文本模式而满屏乱码）。现代 UEFI 显卡如需开启 4G/ReBAR，请直接刷甜点版并断电清 CMOS，或在 BIOS 内按顺序操作：**先将 `CSM → 视频` 改为 `UEFI` 保存重启 → 再禁用 `CSM` → 最后开启 `Above 4G` / `ReBAR`**；无 GOP 老卡/矿卡保持 `_DEF` 默认关闭 4G 即可。若已出现乱码，断电清 CMOS 即可恢复。
+> 4. **避免中文 BIOS 乱码**：使用 `_DEF` 兼容默认版或开启 CSM 时，**切勿在 `视频 (Video) = 传统模式 (Legacy)` 状态下直接开启 `大于 4G 地址解码`（Above 4G Decoding）**（会导致传统 VBE 初始化失败、回退 80×25 纯文本模式而满屏乱码）。现代 UEFI 显卡如需开启 4G/ReBAR，请直接刷甜点版并断电清 CMOS，或在 BIOS 内按顺序操作：**先将 `CSM → 视频` 改为 `UEFI` 保存重启 → 再禁用 `CSM` → 最后开启 `Above 4G` / `ReBAR`**；无 GOP 老卡/矿卡保持 `_DEF` 默认关闭 4G 即可。若已出现乱码，断电清 CMOS 即可恢复。
 
 ---
 
@@ -86,7 +96,7 @@
 
 **Q：刷完开机黑屏、无法进 BIOS 或老显卡无画面显示怎么办？**  
 A：若机器已黑屏/卡自检无法进系统，**切勿**再尝试在 Windows 下刷写，请直接按下面两步用**编程器**排查恢复：
-1. 若使用的是无 UEFI GOP 老显卡/矿卡，先用编程器整片写入 16 MB 的 **[`AXDM3ZH_DEF.ROM`](AXDM3ZH_DEF.ROM)**（原版默认版，开启 CSM 且已恢复原厂未改动 `PpmInitialize` 对齐 H81 `X99-QD4`），写完后务必**拔掉电源线并扣电池清一次 CMOS** 再通电；或先用编程器写回您刷机前的原机备份确认硬件正常；
+1. 若使用的是无 UEFI GOP 老显卡/矿卡，先用编程器整片写入 16 MB 的 **[`AXDM3ZH_DEF.ROM`](AXDM3ZH_DEF.ROM)**（兼容默认版，开启 CSM 且已恢复原厂未改动 `PpmInitialize` 对齐 H81 `X99-QD4`），写完后务必**拔掉电源线并扣电池清一次 CMOS** 再通电；或先用编程器写回您刷机前的原机备份确认硬件正常；
 2. 若刷入最新版 `AXDM3ZH_DEF.ROM` 并清 CMOS 后依然黑屏无法开机，请继续使用编程器整片写入单变量诊断包 **[`diag/AXDM3ZH_DIAG_NOS3PEI_DEF.ROM`](diag/AXDM3ZH_DIAG_NOS3PEI_DEF.ROM)**（与 `AXDM3ZH_DEF.ROM` 相比**仅移除了 `FV[2]` 内的 `A134S3Pei`**，其余区域 100% 一致），并反馈刷机前自动生成的 `本机本机备份/<run>-BIOS备份.bin` 以便定位是否为不同批次主板（`$FID` / SIO 芯片差异）或 `A134S3Pei` 兼容问题。
 
 **Q：进系统后 GPU-Z 显示 `Resizable BAR` 仍是 `Disabled` 怎么排查？**  
@@ -141,9 +151,9 @@ A：
 ```text
 Angxun-X99M-DM3-V3.2/
 ├─ AXDM3ZH_8M.bin                       # 8MB BIOS 区镜像（推荐首选，不动原厂 IFD/ME）
-├─ AXDM3ZH_DEF_8M.bin                   # 原版默认版 8MB BIOS 区（保持原厂默认，老显卡兼容）
+├─ AXDM3ZH_DEF_8M.bin                   # 兼容默认版 8MB BIOS 区（保持原厂默认，老显卡兼容）
 ├─ AXDM3ZH.ROM                          # 16MB 完整镜像（原厂 IFD/ME + 魔改 BIOS 区）
-├─ AXDM3ZH_DEF.ROM                      # 原版默认版 16MB 完整镜像（保持原厂默认，老显卡兼容）
+├─ AXDM3ZH_DEF.ROM                      # 兼容默认版 16MB 完整镜像（保持原厂默认，老显卡兼容）
 ├─ 一键刷写BIOS.bat     # SnowMod v6.5
 ├─ board.json     # 主板策略、镜像与 SHA256
 ├─ X_DOS.bat / X_DOS_NOBACKUP.bat   # DOS：16MB 整片刷写脚本
@@ -160,9 +170,9 @@ Angxun-X99M-DM3-V3.2/
 | 文件 | 大小 (Bytes) | 说明 | MD5 | SHA-256 |
 |---|---:|---|---|---|
 | **`AXDM3ZH_8M.bin`** | `8,388,608` | 魔改 8MB 纯 BIOS 区（`0x800000–0xFFFFFF`，Windows `-bios` 首选） | `d23fdbda29922db9369f86104bc58aea` | `17c8af1106b4de7cbf7fffe56d0c9370ca32d1f290dd3dfc7b3d2df7cde8755d` |
-| **`AXDM3ZH_DEF_8M.bin`** | `8,388,608` | 原版默认版 8MB 纯 BIOS 区（保持原厂默认设置，老显卡/无 GOP 兼容） | `949951369913da08cb06f8146172baa9` | `2849e2cbc97513bf339cf27037a1595f96412706a460868fc51841cfc53a942a` |
+| **`AXDM3ZH_DEF_8M.bin`** | `8,388,608` | 兼容默认版 8MB 纯 BIOS 区（保持原厂默认设置，老显卡/无 GOP 兼容） | `949951369913da08cb06f8146172baa9` | `2849e2cbc97513bf339cf27037a1595f96412706a460868fc51841cfc53a942a` |
 | **`AXDM3ZH.ROM`** | `16,777,216` | 魔改 16MB 完整镜像（前 8MB IFD/ME 与原厂逐字节一致） | `ae05d4bb0927ab285aaf6dfd14dd4747` | `796eb375089d1b31e43903281d534e800432d56c61a6b8333fcfc7f84dd84cd4` |
-| **`AXDM3ZH_DEF.ROM`** | `16,777,216` | 原版默认版 16MB 完整镜像（前 8MB 原厂 IFD/ME，保持原厂默认设置，老显卡兼容） | `b7754b70805b3b7086376121ca1bea66` | `47503a7066d21932b1f87d79619e95edc0719108cbbd1bc6755d191576b3ea47` |
+| **`AXDM3ZH_DEF.ROM`** | `16,777,216` | 兼容默认版 16MB 完整镜像（前 8MB 原厂 IFD/ME，保持原厂默认设置，老显卡兼容） | `b7754b70805b3b7086376121ca1bea66` | `47503a7066d21932b1f87d79619e95edc0719108cbbd1bc6755d191576b3ea47` |
 | [`diag/AXDM3ZH_DIAG_NOS3PEI_DEF_8M.bin`](diag/AXDM3ZH_DIAG_NOS3PEI_DEF_8M.bin) | `8,388,608` | 单变量排查 8MB 镜像（基于 `_DEF` 仅移除 `A134S3Pei`） | `b4704bb14fd1068d84546e1eb90a4f0e` | `97e160096df2e048da9270157e4e5cf827d1119edfc8d427e59fa7b3db8f5580` |
 | [`diag/AXDM3ZH_DIAG_NOS3PEI_DEF.ROM`](diag/AXDM3ZH_DIAG_NOS3PEI_DEF.ROM) | `16,777,216` | 单变量排查 16MB 镜像（基于 `_DEF` 仅移除 `A134S3Pei`，编程器排查用） | `5e5559607255e8b352d2e6eaa0027c80` | `1cb90c2009c3a8050c15d4a30dcbfb8bf1b99106b21e1762703779f37af4540a` |
 | [`原厂底包/X9DM3008.bin`](原厂底包/X9DM3008.bin) | `16,777,216` | 原厂 16MB 底包（`X9DM3008`，2024-07-19） | `88ead35f85ee9054fc23866c6522b6f4` | `75debd9bf304d2df75f48cf555c2c0c365a444ecad11d8bba2f8f504109204e8` |

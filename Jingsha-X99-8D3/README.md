@@ -1,5 +1,15 @@
 # 劲鲨 JINGSHA X99-8D3 烈焰战神（PCB `X99 V1.0Y`，单路 8 槽 DDR3）（定制版 BIOS）
 
+> **固件选版 · 下载前必看**：不带 `_DEF` 的正式固件是**甜点调优版**；带 `_DEF` 的是**兼容默认版**。兼容默认版仍保留本板 SnowMod 魔改功能，仅采用兼容性默认设置，并非未修改的原厂 BIOS。不确定显卡 GOP、引导方式或供电散热时，优先选兼容默认版（须先核对 PCB/$FID 与本板刷写说明）。8MB BIOS 区与 16MB 整片不能混用。
+
+| 中文版本与容量 | 实际固件文件名（保持不变） |
+| --- | --- |
+| 🛡️ 兼容默认版（DEF） · 8MB BIOS 区 | `JS8D3ZH_DEF_8M.bin` |
+| ⚡ 甜点调优版 · 8MB BIOS 区 | `JS8D3ZH_8M.bin` |
+| 🛡️ 兼容默认版（DEF） · 16MB 整片 | `JS8D3ZH_DEF.ROM` |
+| ⚡ 甜点调优版 · 16MB 整片 | `JS8D3ZH.ROM` |
+
+
 > `兼容性体检.bat` 只读检测硬件，不运行 FPT。检查内容后按 C 复制。反馈时仅分享兼容性 JSON，切勿公开原始日志或备份。
 
 > **Windows 套件 v6.5**　运行 `一键刷写BIOS.bat`，以 `board.json` 和实际文件名为准，菜单编号随文件变化。`B` 仅备份，`R` 恢复本机备份，`I` 查看信息。请保存 `本机备份/` 和 `日志/`（兼容读取旧版 `本机备份/`）。`A → B` 单独备份整片，`A → E` 从已登记 ROM 提取并仅写 BIOS 区。
@@ -8,8 +18,8 @@
 
 | 版本 | 镜像文件 | 默认预设 | 适用场景 |
 | :--- | :--- | :--- | :--- |
-| **原版默认版（`_DEF`）** | `JS8D3ZH_DEF_8M.bin` | 保留全部魔改功能；开 CSM、关 4G/ReBAR、`0 mV` | **MBR 系统盘（传统 Legacy 引导）必选！** 老显卡（如 `R9 390` 等不支持 ReBAR 的老卡）/ 矿卡 / 无 UEFI GOP 亮机卡 / 不确定分区表或兼容性 |
-| **甜点默认版** | `JS8D3ZH_8M.bin` | 关 CSM、开 4G/ReBAR、鸡血甜点预设（`v5.6`） | **仅限**：已确认 **GPT 分区系统盘（UEFI 引导）** + 支持纯 UEFI/GOP 且兼容 Above 4G/ReBAR 的主流显卡 |
+| **兼容默认版（`_DEF`）** | `JS8D3ZH_DEF_8M.bin` | 保留全部魔改功能；开 CSM、关 4G/ReBAR、`0 mV` | **MBR 系统盘（传统 Legacy 引导）必选！** 老显卡（如 `R9 390` 等不支持 ReBAR 的老卡）/ 矿卡 / 无 UEFI GOP 亮机卡 / 不确定分区表或兼容性 |
+| **甜点调优版** | `JS8D3ZH_8M.bin` | 关 CSM、开 4G/ReBAR、鸡血甜点预设（`v5.6`） | **仅限**：已确认 **GPT 分区系统盘（UEFI 引导）** + 支持纯 UEFI/GOP 且兼容 Above 4G/ReBAR 的主流显卡 |
 
 > **适用主板**：劲鲨 JINGSHA X99-8D3 烈焰战神 / 至尊大板（**单路 8 槽 DDR3**，PCB 底部丝印 **`X99 V1.0Y`**，老版 `$FID = KLX99017`，`2019-09-10`，16 MB SPI Flash）
 > **验证状态**：⚠️ 暂未实机测试（已完成全部 FV/FFS 校验和、LZMA 回环、SimSun 16px 零缺字点阵、四重默认存储同步、原厂 IFD/ME 逐字节一致性校验与 `UEFIExtract` 0 告警审计，尚待实机上电反馈）
@@ -40,9 +50,9 @@
 >    - **严禁与 2023 新版 `X99 V1.0`（[`Jingsha-X99-V1.0`](../Jingsha-X99-V1.0/README.md)，`$FID = KLX99018`，`2023-04-21`）混刷**（Discussion #70 已证实误刷必卡 `B7`！）；
 >    - **严禁与 `X99-D8I-PLUS`（[`Jingsha-X99-D8I-PLUS`](../Jingsha-X99-D8I-PLUS/README.md)，单路，`$FID = X99-D007`）或其他 `X99-D8` 系列混刷**。
 >    - 本固件目前 **⚠️ 暂未实机测试**，刷写前请确保供电稳定，建议留存编程器备用或先完成自动备份。
-> 2. **按显卡与系统盘类型选择版本**：**现代支持 UEFI GOP 的显卡 + GPT 系统盘请选甜点默认版（`JS8D3ZH_8M.bin`）**；**MBR 系统盘 / 老显卡 / 无 GOP 亮机卡请选原版默认版（`JS8D3ZH_DEF_8M.bin` / `JS8D3ZH_DEF.ROM`）**，它会恢复默认开启 CSM、关闭 Above 4G/ReBAR 与 `0 mV`，同时完整保留全部魔改功能。
+> 2. **按显卡与系统盘类型选择版本**：**现代支持 UEFI GOP 的显卡 + GPT 系统盘请选甜点调优版（`JS8D3ZH_8M.bin`）**；**MBR 系统盘 / 老显卡 / 无 GOP 亮机卡请选兼容默认版（`JS8D3ZH_DEF_8M.bin` / `JS8D3ZH_DEF.ROM`）**，它会恢复默认开启 CSM、关闭 Above 4G/ReBAR 与 `0 mV`，同时完整保留全部魔改功能。
 > 3. **优先使用仅刷 8 MB BIOS 区脚本**：Windows 下强烈推荐优先运行 **`一键刷写BIOS.bat`**，只刷写 8 MB BIOS 区域，完全不动原厂 IFD 与 Intel ME 分区，安全性最高。
-> 4. **避免中文 BIOS 乱码**：使用 `_DEF` 原版默认版或开启 CSM 时，**切勿在 `视频 (Video) = 传统模式 (Legacy)` 状态下直接开启 `大于 4G 地址解码`（Above 4G Decoding）**（会导致传统 VBE 初始化失败、回退 80×25 纯文本模式而满屏乱码）。现代 UEFI 显卡如需开启 4G/ReBAR，请直接刷甜点版并断电清 CMOS，或在 BIOS 内按顺序操作：**先将 `CSM → 视频` 改为 `UEFI` 保存重启 → 再禁用 `CSM` → 最后开启 `Above 4G` / `ReBAR`**；无 GOP 老卡/矿卡保持 `_DEF` 默认关闭 4G 即可。若已出现乱码，断电清 CMOS 即可恢复。
+> 4. **避免中文 BIOS 乱码**：使用 `_DEF` 兼容默认版或开启 CSM 时，**切勿在 `视频 (Video) = 传统模式 (Legacy)` 状态下直接开启 `大于 4G 地址解码`（Above 4G Decoding）**（会导致传统 VBE 初始化失败、回退 80×25 纯文本模式而满屏乱码）。现代 UEFI 显卡如需开启 4G/ReBAR，请直接刷甜点版并断电清 CMOS，或在 BIOS 内按顺序操作：**先将 `CSM → 视频` 改为 `UEFI` 保存重启 → 再禁用 `CSM` → 最后开启 `Above 4G` / `ReBAR`**；无 GOP 老卡/矿卡保持 `_DEF` 默认关闭 4G 即可。若已出现乱码，断电清 CMOS 即可恢复。
 
 ---
 
@@ -90,7 +100,7 @@
 | 刷完卡代码 `B7` | 主板实为 2023 新版 `X99 V1.0`（`KLX99018`），误刷了本板 `KLX99017` | 使用编程器写回原机备份或改用 [`Jingsha-X99-V1.0`](../Jingsha-X99-V1.0/README.md) 对应 16 MB 镜像（卡码时禁止再使用 Windows 刷写） |
 
 - **Q：进系统后 GPU-Z 显示 `Resizable BAR: Disabled` 怎么办？**
-  - 请确认使用甜点默认版（或已在 BIOS 中确保 **`大于 4G 地址解码 (Above 4G Decoding)` = `启用`** 且 **`CSM 兼容支持` = `禁用`**）。
+  - 请确认使用甜点调优版（或已在 BIOS 中确保 **`大于 4G 地址解码 (Above 4G Decoding)` = `启用`** 且 **`CSM 兼容支持` = `禁用`**）。
   - 注意：本板已将原生 ReBAR 直接与 **`大于 4G 地址解码`（`Setup[0x39]`）单开关联动**，无需寻找额外的 `Re-Size BAR` 独立开关或运行 `ReBarState.exe`；同时请确保显卡本身与驱动支持 Resizable BAR，且系统盘为 GPT 分区纯 UEFI 启动。
 - **Q：怎么回退到刷机前或官方原厂底包？**
   - 使用 `一键刷写BIOS.bat` 的 `R` 恢复已校验的本机 BIOS 备份。
@@ -119,8 +129,8 @@
 6. **精准微码清理（保留 `0x406F1` 与 `MPDT`）**
    - 移除 2 份 `0x000306F2` 微码并紧凑前移，保留 `0x000306F0/1`、`0x000406F0` 与 **E5 v4 `0x000406F1 rev 0x0B000021`**（2017-03-01）及 `MPDT`，同步维护 `FIT`。
 7. **四重默认存储全同步（`v5.6` 甜点基准）**
-   - 甜点默认版配置：`OverClocking Feature = Enabled`、`OverClocking Lock = Disabled`、`Above 4G = Enabled`、`CSM = Disabled`、`CPU C State = Enabled`、`Package C State limit = C0/C1 (0)`、`CPU C3/C6 = Disabled`、`PL1 Ovrd = Enabled`、`PL1 = Auto (1.2x/1.4x TDP)`、`PL1 Tau = 56s`、`Core -30 mV` / `CLR -20 mV` / `SA 0 mV`、`MemTest = Disabled`。
-   - 原版默认版（`JS8D3ZH_DEF_*`）：四重默认存储全量恢复为原厂默认设置（`OverClocking Feature = Disabled`、`A134C001` 默认跳过不覆写、开启 CSM、关闭 Above 4G/ReBAR、`0 mV`、`Tau = 1s` 等；注意原厂 `OFF_PL1_EN = 1`，若手动开启超频总开关且保持 `PL1 Ovrd = Enabled / Auto`，引擎会按 `1.2x / 1.4x TDP` 处理），完整保留上述全部魔改功能。
+   - 甜点调优版配置：`OverClocking Feature = Enabled`、`OverClocking Lock = Disabled`、`Above 4G = Enabled`、`CSM = Disabled`、`CPU C State = Enabled`、`Package C State limit = C0/C1 (0)`、`CPU C3/C6 = Disabled`、`PL1 Ovrd = Enabled`、`PL1 = Auto (1.2x/1.4x TDP)`、`PL1 Tau = 56s`、`Core -30 mV` / `CLR -20 mV` / `SA 0 mV`、`MemTest = Disabled`。
+   - 兼容默认版（`JS8D3ZH_DEF_*`）：四重默认存储全量恢复为原厂默认设置（`OverClocking Feature = Disabled`、`A134C001` 默认跳过不覆写、开启 CSM、关闭 Above 4G/ReBAR、`0 mV`、`Tau = 1s` 等；注意原厂 `OFF_PL1_EN = 1`，若手动开启超频总开关且保持 `PL1 Ovrd = Enabled / Auto`，引擎会按 `1.2x / 1.4x TDP` 处理），完整保留上述全部魔改功能。
 
 </details>
 
@@ -132,9 +142,9 @@
 ```text
 Jingsha-X99-8D3/
 ├─ JS8D3ZH_8M.bin                        # 8MB BIOS 区镜像（推荐首选，不动原厂 IFD/ME）
-├─ JS8D3ZH_DEF_8M.bin                    # 原版默认版 8MB BIOS 区（保持原厂默认，老显卡/MBR 兼容）
+├─ JS8D3ZH_DEF_8M.bin                    # 兼容默认版 8MB BIOS 区（保持原厂默认，老显卡/MBR 兼容）
 ├─ JS8D3ZH.ROM                           # 16MB 完整镜像（原厂 IFD/ME + 魔改 BIOS 区）
-├─ JS8D3ZH_DEF.ROM                       # 原版默认版 16MB 完整镜像（保持原厂默认，老显卡/MBR 兼容）
+├─ JS8D3ZH_DEF.ROM                       # 兼容默认版 16MB 完整镜像（保持原厂默认，老显卡/MBR 兼容）
 ├─ 一键刷写BIOS.bat                      # SnowMod v6.5
 ├─ board.json                            # 主板策略、镜像与 SHA256
 ├─ X_DOS.bat / X_DOS_NOBACKUP.bat        # DOS：16MB 整片刷写脚本
@@ -148,9 +158,9 @@ Jingsha-X99-8D3/
 | 文件 | 大小 (Bytes) | 说明 | MD5 | SHA-256 |
 |---|---:|---|---|---|
 | **`JS8D3ZH_8M.bin`** | `8,388,608` | 魔改 8MB 纯 BIOS 区（`v5.6` 甜点默认，Windows `-bios` 首选） | `37b131eb821fec4f310f8789e4b9df2b` | `41309e305fdd555132815bc5d21e3273fc00ad5e677264966e55ff5c48210f03` |
-| **`JS8D3ZH_DEF_8M.bin`** | `8,388,608` | 原版默认版 8MB 纯 BIOS 区（`v5.6` 原厂默认，老显卡/MBR 兼容） | `cdf3b78bbe87deb5c3e0d26f3c603c40` | `30343ad9832de1817677d451b3d9283ac81722e79320f5a706bff7604286bf66` |
+| **`JS8D3ZH_DEF_8M.bin`** | `8,388,608` | 兼容默认版 8MB 纯 BIOS 区（`v5.6` 原厂默认，老显卡/MBR 兼容） | `cdf3b78bbe87deb5c3e0d26f3c603c40` | `30343ad9832de1817677d451b3d9283ac81722e79320f5a706bff7604286bf66` |
 | **`JS8D3ZH.ROM`** | `16,777,216` | 魔改 16MB 完整镜像（`v5.6` 甜点默认，前 8MB 与原厂逐字节一致） | `3a0508189f8febc1f83850876d032866` | `9dde24a3d8373c035cd796a3c0da9b23949886b1c3b6bf39807ae2f6574899f8` |
-| **`JS8D3ZH_DEF.ROM`** | `16,777,216` | 原版默认版 16MB 完整镜像（`v5.6` 原厂默认，老显卡/MBR 兼容） | `0126799bdbe68abe8da014460fd1a20b` | `e282762e8dfea4f5734b602bc0a1c462ecb7ecd3573d3a567f0ddfdc522b8a25` |
+| **`JS8D3ZH_DEF.ROM`** | `16,777,216` | 兼容默认版 16MB 完整镜像（`v5.6` 原厂默认，老显卡/MBR 兼容） | `0126799bdbe68abe8da014460fd1a20b` | `e282762e8dfea4f5734b602bc0a1c462ecb7ecd3573d3a567f0ddfdc522b8a25` |
 | [`原厂底包/X99-8D3.rom`](原厂底包/X99-8D3.rom) | `16,777,216` | 原厂 16MB 底包 | `dd29d32cffb7727fe6d673cacd638e4b` | `21458135c0be8a4b323fde563d9dfc6cb477dbb05c77fe9447883e2d8a943dee` |
 
 </details>

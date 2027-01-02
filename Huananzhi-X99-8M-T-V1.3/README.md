@@ -1,5 +1,15 @@
 # 华南金牌 HUANANZHI X99-8M-T V1.3（`X98MT005` 定制版 BIOS）
 
+> **固件选版 · 下载前必看**：不带 `_DEF` 的正式固件是**甜点调优版**；带 `_DEF` 的是**兼容默认版**。兼容默认版仍保留本板 SnowMod 魔改功能，仅采用兼容性默认设置，并非未修改的原厂 BIOS。不确定显卡 GOP、引导方式或供电散热时，优先选兼容默认版（须先核对 PCB/$FID 与本板刷写说明）。8MB BIOS 区与 16MB 整片不能混用。
+
+| 中文版本与容量 | 实际固件文件名（保持不变） |
+| --- | --- |
+| 🛡️ 兼容默认版（DEF） · 8MB BIOS 区 | `8MTZH_DEF_8M.bin` |
+| ⚡ 甜点调优版 · 8MB BIOS 区 | `8MTZH_8M.bin` |
+| 🛡️ 兼容默认版（DEF） · 16MB 整片 | `8MTZH_DEF.ROM` |
+| ⚡ 甜点调优版 · 16MB 整片 | `8MTZH.ROM` |
+
+
 > `兼容性体检.bat` 只读检测硬件，不运行 FPT。检查内容后按 C 复制。反馈时仅分享兼容性 JSON，切勿公开原始日志或备份。
 
 > **Windows 套件 v6.5**　运行 `一键刷写BIOS.bat`，以 `board.json` 和实际文件名为准，菜单编号随文件变化。`B` 仅备份，`R` 恢复本机备份，`I` 查看信息。请保存 `本机备份/` 和 `日志/`（兼容读取旧版 `本机备份/`）。`A → B` 单独备份整片，`A → E` 从已登记 ROM 提取并仅写 BIOS 区。
@@ -8,11 +18,11 @@
 
 | 版本 | 镜像文件 | 默认预设 | 适用场景 |
 | :--- | :--- | :--- | :--- |
-| **原版默认版（`_DEF`）** | `8MTZH_DEF_8M.bin` | 保留全部魔改功能；开 CSM、关 4G/ReBAR、`0 mV` | **MBR 系统盘（传统 Legacy 引导）必选！** 老显卡（如 `R9 390` 等不支持 ReBAR 的老卡）/ 矿卡 / 无 UEFI GOP 亮机卡 / 不确定分区表或兼容性 |
-| **甜点默认版** | `8MTZH_8M.bin` | 关 CSM、开 4G/ReBAR、鸡血甜点预设 | **仅限**：已确认 **GPT 分区系统盘（UEFI 引导）** + 支持纯 UEFI/GOP 且兼容 Above 4G/ReBAR 的主流显卡 |
+| **兼容默认版（`_DEF`）** | `8MTZH_DEF_8M.bin` | 保留全部魔改功能；开 CSM、关 4G/ReBAR、`0 mV` | **MBR 系统盘（传统 Legacy 引导）必选！** 老显卡（如 `R9 390` 等不支持 ReBAR 的老卡）/ 矿卡 / 无 UEFI GOP 亮机卡 / 不确定分区表或兼容性 |
+| **甜点调优版** | `8MTZH_8M.bin` | 关 CSM、开 4G/ReBAR、鸡血甜点预设 | **仅限**：已确认 **GPT 分区系统盘（UEFI 引导）** + 支持纯 UEFI/GOP 且兼容 Above 4G/ReBAR 的主流显卡 |
 
 > **适用主板**：华南金牌 HUANANZHI `X99-8M-T V1.3`（`$FID = X98MT005`，`12/01/2022` 原厂底包，ME `9.1.30.1008` / `PCHSTRP0 = 0x0020D7A2` / DDR3 / `NCT5532D` + `ALC897`，16 MB SPI Flash）
-> **验证状态**：✅ 社区已实测（GitHub 玩家 [qianyexiuci](https://github.com/snow930/SnowMod-X99BIOS/discussions/65) 实测打卡：E5 2666 V3 + 威刚 DDR3 2133MHz 8G×2（运行 1866MHz）+ AMD RX570 4G，Win10 22H2 UEFI，甜点默认版点亮，全核睿频，GPU-Z Resizable BAR 已启用）  
+> **验证状态**：✅ 社区已实测（GitHub 玩家 [qianyexiuci](https://github.com/snow930/SnowMod-X99BIOS/discussions/65) 实测打卡：E5 2666 V3 + 威刚 DDR3 2133MHz 8G×2（运行 1866MHz）+ AMD RX570 4G，Win10 22H2 UEFI，甜点调优版点亮，全核睿频，GPU-Z Resizable BAR 已启用）  
 > **快速入口**：[📦 下载一键刷写套件 (Huananzhi-X99-8M-T-V1.3-flash-kit.zip)](https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-8M-T-V1.3/Huananzhi-X99-8M-T-V1.3-flash-kit.zip) · [📄 原厂底包备份](原厂底包/8MTV13.bin) ｜ [English](README_EN.md)
 
 基于华南官方 `X99-8M-T V1.3 22-12-1 图形LOGO ALC897` 原厂 16 MB 底包 [`原厂底包/8MTV13.bin`](原厂底包/8MTV13.bin)（`$FID = X98MT005`）深度定制。完整保留原厂图形开机 Logo、`NCT5532D` 温控与 `ALC897` 声卡初始化，无需外挂 `ReBarDxe` 即可享受原生 ReBAR、中文对照菜单与 v5.1 三路负压鸡血。
@@ -34,9 +44,9 @@
 > [!CAUTION]
 > 1. **核对主板型号与社区实测提醒**：本固件仅限 **华南金牌 X99-8M-T V1.3**（DDR3 内存，`$FID = X98MT005`，`12/01/2022`，ME `9.1.30.1008`）使用。当前已获 **✅ 社区已实测**，虽已完成全部校验和、LZMA 流、点阵字库、四重默认存储与 `UEFIExtract` / `audit-ffs` 静态审计，仍请核对主板型号并做好原片备份！**严禁刷入 DDR4 版 `X99-8M-F` 或其他华南 X99 主板**！
 > 2. **刷写时选 `[1]` 还是 `[2]`？**：
->    - **`[1]` 甜点默认版（`8MTZH_8M.bin` / `8MTZH.ROM`，现代 UEFI 显卡推荐）**：默认关闭 CSM、开启 Above 4G 与原生 ReBAR，并启用鸡血/C-State/ASPM 调优。
->    - **`[2]` 原版默认版（`8MTZH_DEF_8M.bin` / `8MTZH_DEF.ROM`，老显卡 / 矿卡兼容）**：保留全部魔改功能及中英对照菜单，仅将四重默认存储恢复为原厂默认（开启 CSM、关闭 Above 4G/ReBAR），**专为关闭 CSM 黑屏的老显卡 / 无 GOP 显卡准备**。
-> 3. **避免中文 BIOS 乱码**：使用 `_DEF` 原版默认版或开启 CSM 时，**切勿在 `视频 (Video) = 传统模式 (Legacy)` 状态下直接开启 `大于 4G 地址解码`（Above 4G Decoding）**（会导致传统 VBE 初始化失败、回退 80×25 纯文本模式而满屏乱码）。现代 UEFI 显卡如需开启 4G/ReBAR，请直接刷甜点版并断电清 CMOS，或在 BIOS 内按顺序操作：**先将 `CSM → 视频` 改为 `UEFI` 保存重启 → 再禁用 `CSM` → 最后开启 `Above 4G` / `ReBAR`**；无 GOP 老卡/矿卡保持 `_DEF` 默认关闭 4G 即可。若已出现乱码，断电清 CMOS 即可恢复。
+>    - **`[1]` 甜点调优版（`8MTZH_8M.bin` / `8MTZH.ROM`，现代 UEFI 显卡推荐）**：默认关闭 CSM、开启 Above 4G 与原生 ReBAR，并启用鸡血/C-State/ASPM 调优。
+>    - **`[2]` 兼容默认版（`8MTZH_DEF_8M.bin` / `8MTZH_DEF.ROM`，老显卡 / 矿卡兼容）**：保留全部魔改功能及中英对照菜单，仅将四重默认存储恢复为原厂默认（开启 CSM、关闭 Above 4G/ReBAR），**专为关闭 CSM 黑屏的老显卡 / 无 GOP 显卡准备**。
+> 3. **避免中文 BIOS 乱码**：使用 `_DEF` 兼容默认版或开启 CSM 时，**切勿在 `视频 (Video) = 传统模式 (Legacy)` 状态下直接开启 `大于 4G 地址解码`（Above 4G Decoding）**（会导致传统 VBE 初始化失败、回退 80×25 纯文本模式而满屏乱码）。现代 UEFI 显卡如需开启 4G/ReBAR，请直接刷甜点版并断电清 CMOS，或在 BIOS 内按顺序操作：**先将 `CSM → 视频` 改为 `UEFI` 保存重启 → 再禁用 `CSM` → 最后开启 `Above 4G` / `ReBAR`**；无 GOP 老卡/矿卡保持 `_DEF` 默认关闭 4G 即可。若已出现乱码，断电清 CMOS 即可恢复。
 
 ---
 
@@ -94,9 +104,9 @@
 ```text
 Huananzhi-X99-8M-T-V1.3/
 ├─ 8MTZH_8M.bin                      # 甜点版 8MB 纯 BIOS 区（Windows -bios 首选）
-├─ 8MTZH_DEF_8M.bin                  # 原版默认版 8MB 纯 BIOS 区（老显卡/矿卡兼容）
+├─ 8MTZH_DEF_8M.bin                  # 兼容默认版 8MB 纯 BIOS 区（老显卡/矿卡兼容）
 ├─ 8MTZH.ROM                         # 甜点版 16MB 完整镜像
-├─ 8MTZH_DEF.ROM                     # 原版默认版 16MB 完整镜像
+├─ 8MTZH_DEF.ROM                     # 兼容默认版 16MB 完整镜像
 ├─ 一键刷写BIOS.bat     # SnowMod v6.5
 ├─ board.json     # 主板策略、镜像与 SHA256
 ├─ X_DOS.bat / X_DOS_NOBACKUP.bat  # DOS 刷写脚本
@@ -111,8 +121,8 @@ Huananzhi-X99-8M-T-V1.3/
 |---|---:|---|---|---|
 | **`8MTZH.ROM`** | `16,777,216` | 甜点版 16MB 完整镜像 | `4c965f9d5b690e78abac7483afbdee43` | `3f8a68443393be2f308c0c21c3447eab06001656154080cf89f4ca3f11c38615` |
 | **`8MTZH_8M.bin`** | `8,388,608` | 甜点版 8MB 纯 BIOS Region | `09089f749be093974a0b436b1b21d558` | `801d50f0d98bd45f611523be9c03e83f0ee1440b495a92630fdc6dd330ba9deb` |
-| **`8MTZH_DEF.ROM`** | `16,777,216` | 原版默认版 16MB 完整镜像（老显卡兼容） | `2d4623c607e3ab61f3db4fe15fcc50a7` | `c7732c70cdf4ce013946dc4f64e138096f1b9e775b2e119d887ae58f87339199` |
-| **`8MTZH_DEF_8M.bin`** | `8,388,608` | 原版默认版 8MB 纯 BIOS 区（老显卡兼容） | `ce87a5737cf965b3b10c3426dbb0429b` | `740c6a5dd8d2005325173d93f3d22cb5a5def3dc68925a18f0120bfee7934e75` |
+| **`8MTZH_DEF.ROM`** | `16,777,216` | 兼容默认版 16MB 完整镜像（老显卡兼容） | `2d4623c607e3ab61f3db4fe15fcc50a7` | `c7732c70cdf4ce013946dc4f64e138096f1b9e775b2e119d887ae58f87339199` |
+| **`8MTZH_DEF_8M.bin`** | `8,388,608` | 兼容默认版 8MB 纯 BIOS 区（老显卡兼容） | `ce87a5737cf965b3b10c3426dbb0429b` | `740c6a5dd8d2005325173d93f3d22cb5a5def3dc68925a18f0120bfee7934e75` |
 | [`原厂底包/8MTV13.bin`](原厂底包/8MTV13.bin) | `16,777,216` | 原厂 16MB 备份底包（`X98MT005`） | `d6891fa9de5b152aa62641e237bbeddb` | `4d227726d2fd216845742d536b49d8cc7c664e16ef792310f028758879c645f8` |
 
 </details>

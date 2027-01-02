@@ -1,5 +1,15 @@
 # PASN GAMER I9T V1.3 GUI（`$FID = X99104`，SnowMod-X99BIOS v5.6 定制版）
 
+> **固件选版 · 下载前必看**：不带 `_DEF` 的正式固件是**甜点调优版**；带 `_DEF` 的是**兼容默认版**。兼容默认版仍保留本板 SnowMod 魔改功能，仅采用兼容性默认设置，并非未修改的原厂 BIOS。不确定显卡 GOP、引导方式或供电散热时，优先选兼容默认版（须先核对 PCB/$FID 与本板刷写说明）。8MB BIOS 区与 16MB 整片不能混用。
+
+| 中文版本与容量 | 实际固件文件名（保持不变） |
+| --- | --- |
+| 🛡️ 兼容默认版（DEF） · 8MB BIOS 区 | `I9TGUIZH_DEF_8M.bin` |
+| ⚡ 甜点调优版 · 8MB BIOS 区 | `I9TGUIZH_8M.bin` |
+| 🛡️ 兼容默认版（DEF） · 16MB 整片 | `I9TGUIZH_DEF.ROM` |
+| ⚡ 甜点调优版 · 16MB 整片 | `I9TGUIZH.ROM` |
+
+
 > `兼容性体检.bat` 只读检测硬件，不运行 FPT。检查内容后按 C 复制。反馈时仅分享兼容性 JSON，切勿公开原始日志或备份。
 
 > **Windows 套件 v6.5**　运行 `一键刷写BIOS.bat`，以 `board.json` 和实际文件名为准，菜单编号随文件变化。`B` 仅备份，`R` 恢复本机备份，`I` 查看信息。请保存 `本机备份/` 和 `日志/`（兼容读取旧版 `本机备份/`）。`A → B` 单独备份整片，`A → E` 从已登记 ROM 提取并仅写 BIOS 区。
@@ -8,8 +18,8 @@
 
 | 版本 | 镜像文件 | 默认预设 | 适用场景 |
 | :--- | :--- | :--- | :--- |
-| **原版默认版（`_DEF`）** | `I9TGUIZH_DEF_8M.bin` | 保留全部魔改功能；开 CSM、关 4G、`0 mV` | **MBR 系统盘（传统 Legacy 引导）必选！** 老显卡 / 矿卡 / 无 UEFI GOP 亮机卡 / 不确定分区表或兼容性 |
-| **甜点默认版** | `I9TGUIZH_8M.bin` | 关 CSM、开 4G、OpROM 纯 UEFI、鸡血与功耗墙甜点预设（`-30/-20 mV`、`56s`、`C0/C1`、`OC Lock=Disable`） | **仅限**：已确认 **GPT 分区系统盘（UEFI 引导）** + 支持纯 UEFI/GOP 且兼容 Above 4G/ReBAR 的主流显卡 |
+| **兼容默认版（`_DEF`）** | `I9TGUIZH_DEF_8M.bin` | 保留全部魔改功能；开 CSM、关 4G、`0 mV` | **MBR 系统盘（传统 Legacy 引导）必选！** 老显卡 / 矿卡 / 无 UEFI GOP 亮机卡 / 不确定分区表或兼容性 |
+| **甜点调优版** | `I9TGUIZH_8M.bin` | 关 CSM、开 4G、OpROM 纯 UEFI、鸡血与功耗墙甜点预设（`-30/-20 mV`、`56s`、`C0/C1`、`OC Lock=Disable`） | **仅限**：已确认 **GPT 分区系统盘（UEFI 引导）** + 支持纯 UEFI/GOP 且兼容 Above 4G/ReBAR 的主流显卡 |
 
 > **适用主板**：PASN GAMER I9T V1.3 GUI 单路（LGA2011-3 DDR4，MSI Click BIOS II GUI 基底，非 C612 8 系南桥 `ME 9.1.40.1000` / `PCHSTRP0=0x0020D783`，`NCT6792D`，`$FID = X99104`，`2018-10-11`，16 MB SPI Flash） ｜ **验证状态**：⚠️ 暂未实机测试（欢迎刷入实测打卡反馈！）
 > **快速入口**：[📥 下载一键刷写套件](https://github.com/snow930/SnowMod-X99BIOS/releases/download/PASN-I9T-V1.3-GUI/PASN-X99-I9T-V1.3-GUI-flash-kit.zip) ｜ [English](README_EN.md)
@@ -73,7 +83,7 @@
 | 文件 | 大小 (Bytes) | 说明 | MD5 | SHA-256 |
 |---|---:|---|---|---|
 | **`I9TGUIZH_8M.bin`** | `8,388,608` | 甜点版 8 MB 纯 BIOS 区（Windows `-bios` 首选） | `8B8F6D98C9E85710E921BF3B07CBD33A` | `1D17DD059B7DD5CEBA62A166832942180A7AE9DF640F921FB506A06B36380D03` |
-| **`I9TGUIZH_DEF_8M.bin`** | `8,388,608` | 原版默认版 8 MB 纯 BIOS 区（老显卡 / MBR 兼容） | `0BE99B28770AAB7F58A743A3DD649143` | `3C400699CAF6C8B676BC2740B80C5FBD7D2BE55F164B39F5D88D227110E55593` |
+| **`I9TGUIZH_DEF_8M.bin`** | `8,388,608` | 兼容默认版 8 MB 纯 BIOS 区（老显卡 / MBR 兼容） | `0BE99B28770AAB7F58A743A3DD649143` | `3C400699CAF6C8B676BC2740B80C5FBD7D2BE55F164B39F5D88D227110E55593` |
 | **`I9TGUIZH.ROM`** | `16,777,216` | 甜点版 16 MB 完整镜像（含原厂前 8 MB IFD/ME） | `2847FF6CCFE8542FE6F90B631FC781EC` | `7F7B2151FEC76421286CA1E260EF7789EC85E7A23C04C5C019DF48F12C0EF829` |
-| **`I9TGUIZH_DEF.ROM`** | `16,777,216` | 原版默认版 16 MB 完整镜像（含原厂前 8 MB IFD/ME） | `E1EF5B4FBEDF2BE9819445674801D346` | `F6BF70F928266798B15F923C57AD115BEC588DF29FA49C5501E3085377C2CFAE` |
+| **`I9TGUIZH_DEF.ROM`** | `16,777,216` | 兼容默认版 16 MB 完整镜像（含原厂前 8 MB IFD/ME） | `E1EF5B4FBEDF2BE9819445674801D346` | `F6BF70F928266798B15F923C57AD115BEC588DF29FA49C5501E3085377C2CFAE` |
 | [`原厂底包/PASNX99I9T_V1.3_GUI.rom`](原厂底包/PASNX99I9T_V1.3_GUI.rom) | `16,777,216` | 原厂 16 MB 底包（`$FID = X99104`，`2018-10-11`） | `FE8A8CB1790D37C477C2A2D9D9793E37` | `383AE89F931AD1125353223B74C9671F4E240F88703C42210B49B1E2B3BAFE49` |

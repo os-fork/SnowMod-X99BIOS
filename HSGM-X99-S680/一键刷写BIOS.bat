@@ -668,15 +668,23 @@ Write-Host ''
     $Full = $false
     Write-Host '── [3/3] 请选择操作 ──────────────────────────────────────────' -ForegroundColor Cyan
     $choices = @(Get-Choices $Cfg $false)
+    Write-Host '  兼容默认版保留 SnowMod 魔改功能；不确定显卡/引导兼容性时优先选它。' -ForegroundColor Yellow
     function Show-Menu {
         for ($i=0; $i -lt $choices.Count; $i++) {
             $v = $choices[$i]
             $isDef = ($v.role -match '_default$')
-            $label = if ($isDef) { '原版默认版' } else { '调优版    ' }
+            $label = if ($isDef) { '兼容默认版 (DEF)' } else { '甜点调优版' }
+            if ($Cfg.id -eq 'Huananzhi-X99-T8-V7.0') {
+                if ($v.name -like 'T8V70EN*') { $label += ' · 纯英文界面' }
+                elseif ($v.name -like 'T8V70ZH*') { $label += ' · 中英对照' }
+            } elseif ($Cfg.id -eq 'HSGM-X99-PF7') {
+                if ($v.name -like 'PF7ZH_NATIVE*') { $label += ' · 原生 ReBAR' }
+                elseif ($v.name -like 'PF7ZH*') { $label += ' · ReBarDxe' }
+            }
             if ($v.biosName -and !$Full) { $label += ' (提取 8 MB BIOS)' }
             $rec = ''
             if (!$Full -and $isDef -and $IsLegacyOrMbr) { $rec = ' [推荐]' }
-            elseif (!$Full -and !$isDef -and $IsUefiGpt) { $rec = ' [推荐]' }
+            elseif (!$Full -and !$isDef -and $IsUefiGpt) { $rec = ' [确认显卡 GOP/ReBAR 兼容后可选]' }
             Write-Host ("  [{0}] {1}  {2,-24}  {3,2} MB" -f ($i+1), $label, $v.name, ($v.size / 1MB)) -NoNewline -ForegroundColor White
             if ($rec) { Write-Host $rec -ForegroundColor Green } else { Write-Host '' }
         }

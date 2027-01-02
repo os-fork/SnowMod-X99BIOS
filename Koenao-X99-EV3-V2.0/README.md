@@ -1,5 +1,15 @@
 # 科脑 KOENAO ZX-99EV3 V2.0（定制版 BIOS）
 
+> **固件选版 · 下载前必看**：不带 `_DEF` 的正式固件是**甜点调优版**；带 `_DEF` 的是**兼容默认版**。兼容默认版仍保留本板 SnowMod 魔改功能，仅采用兼容性默认设置，并非未修改的原厂 BIOS。不确定显卡 GOP、引导方式或供电散热时，优先选兼容默认版（须先核对 PCB/$FID 与本板刷写说明）。8MB BIOS 区与 16MB 整片不能混用。
+
+| 中文版本与容量 | 实际固件文件名（保持不变） |
+| --- | --- |
+| 🛡️ 兼容默认版（DEF） · 8MB BIOS 区 | `EV3V2ZH_DEF_8M.bin` |
+| ⚡ 甜点调优版 · 8MB BIOS 区 | `EV3V2ZH_8M.bin` |
+| 🛡️ 兼容默认版（DEF） · 16MB 整片 | `EV3V2ZH_DEF.ROM` |
+| ⚡ 甜点调优版 · 16MB 整片 | `EV3V2ZH.ROM` |
+
+
 > `兼容性体检.bat` 只读检测硬件，不运行 FPT。检查内容后按 C 复制。反馈时仅分享兼容性 JSON，切勿公开原始日志或备份。
 
 > **Windows 套件 v6.5**　运行 `一键刷写BIOS.bat`，以 `board.json` 和实际文件名为准，菜单编号随文件变化。`B` 仅备份，`R` 恢复本机备份，`I` 查看信息。请保存 `本机备份/` 和 `日志/`（兼容读取旧版 `本机备份/`）。`A → B` 单独备份整片，`A → E` 从已登记 ROM 提取并仅写 BIOS 区。
@@ -8,8 +18,8 @@
 
 | 版本 | 镜像文件 | 默认预设 | 适用场景 |
 | :--- | :--- | :--- | :--- |
-| **原版默认版（`_DEF`）** | `EV3V2ZH_DEF_8M.bin` | 保留全部魔改功能；开 CSM、关 4G/ReBAR、`0 mV` | **MBR 系统盘（传统 Legacy 引导）必选！** 老显卡（如 `R9 390` 等不支持 ReBAR 的老卡）/ 矿卡 / 无 UEFI GOP 亮机卡 / 不确定分区表或兼容性 |
-| **甜点默认版** | `EV3V2ZH_8M.bin` | 关 CSM、开 4G/ReBAR、鸡血甜点预设 | **仅限**：已确认 **GPT 分区系统盘（UEFI 引导）** + 支持纯 UEFI/GOP 且兼容 Above 4G/ReBAR 的主流显卡 |
+| **兼容默认版（`_DEF`）** | `EV3V2ZH_DEF_8M.bin` | 保留全部魔改功能；开 CSM、关 4G/ReBAR、`0 mV` | **MBR 系统盘（传统 Legacy 引导）必选！** 老显卡（如 `R9 390` 等不支持 ReBAR 的老卡）/ 矿卡 / 无 UEFI GOP 亮机卡 / 不确定分区表或兼容性 |
+| **甜点调优版** | `EV3V2ZH_8M.bin` | 关 CSM、开 4G/ReBAR、鸡血甜点预设 | **仅限**：已确认 **GPT 分区系统盘（UEFI 引导）** + 支持纯 UEFI/GOP 且兼容 Above 4G/ReBAR 的主流显卡 |
 
 > **适用主板**：科脑 KOENAO `ZX-99EV3 V2.0`（C612，4×DDR4 2+2 布局，`$FID = 99EV3408`，AMI 5.11 `2024-08-29`，SIO `NCT5532D`，16 MB SPI Flash）
 > **验证状态**：⚠️ 暂未实机测试（已完成完整固件结构、校验和、字库、`$SPF`/NVAR 四重默认值与指令级静态审计，尚待实机上电反馈）
@@ -34,11 +44,11 @@
 > [!CAUTION]
 > 1. **未实机测试提醒 & 核对型号**：本固件 **⚠️ 暂未实机测试**（已完成全部校验和、LZMA 流、点阵字库、`UEFIExtract` 与 `ifrextractor` 静态审计，尚待实机反馈）。刷前请核对主板型号为 **科脑 `ZX-99EV3 V2.0`（`$FID = 99EV3408` / `NCT5532D`）**，切勿与 `V1.51` / `V1.23` 混刷。
 > 2. **刷写时选 `[1]` 还是 `[2]`？（双卡 / 老卡用户必看）**：
->    - **`[1]` 甜点默认版（`EV3V2ZH_8M.bin` / `EV3V2ZH.ROM`，现代支持 UEFI GOP 显卡推荐）**：默认关闭 CSM、开启 Above 4G 与原生 ReBAR，并启用鸡血/C-State/ASPM 调优。
->    - **`[2]` 原版默认版（`EV3V2ZH_DEF_8M.bin` / `EV3V2ZH_DEF.ROM`，老显卡 / 双卡兼容）**：保留全部魔改功能及中英对照菜单，仅将四重默认存储恢复为原厂默认（开启 CSM、关闭 Above 4G/ReBAR），**专为关闭 CSM 黑屏的老显卡 / 无 GOP 亮机卡（如老款 R5 240 / R9 等）准备**。
->    - **双卡（如 `CMP 40HX + R5 240`）插槽提示**：刷完清 CMOS 后请**将带视频输出口的亮机卡（`R5 240`）插在 1 号主 PCIe 插槽、`CMP 40HX` 无输出矿卡插在副槽**；若 `R5 240` 不支持纯 UEFI GOP 导致甜点版黑屏，请改刷 **`[2]` 原版默认版**（或借支持 GOP 的显卡进 BIOS 开启 CSM）。
+>    - **`[1]` 甜点调优版（`EV3V2ZH_8M.bin` / `EV3V2ZH.ROM`，现代支持 UEFI GOP 显卡推荐）**：默认关闭 CSM、开启 Above 4G 与原生 ReBAR，并启用鸡血/C-State/ASPM 调优。
+>    - **`[2]` 兼容默认版（`EV3V2ZH_DEF_8M.bin` / `EV3V2ZH_DEF.ROM`，老显卡 / 双卡兼容）**：保留全部魔改功能及中英对照菜单，仅将四重默认存储恢复为原厂默认（开启 CSM、关闭 Above 4G/ReBAR），**专为关闭 CSM 黑屏的老显卡 / 无 GOP 亮机卡（如老款 R5 240 / R9 等）准备**。
+>    - **双卡（如 `CMP 40HX + R5 240`）插槽提示**：刷完清 CMOS 后请**将带视频输出口的亮机卡（`R5 240`）插在 1 号主 PCIe 插槽、`CMP 40HX` 无输出矿卡插在副槽**；若 `R5 240` 不支持纯 UEFI GOP 导致甜点版黑屏，请改刷 **`[2]` 兼容默认版**（或借支持 GOP 的显卡进 BIOS 开启 CSM）。
 > 3. **优先仅刷 8 MB BIOS 区**：解压到纯英文短路径后，右键以管理员身份运行 **`一键刷写BIOS.bat`**（自动校验 `8388608` 字节、备份原片并在刷后回读校验，完全不动 IFD/ME）。
-> 4. **避免中文 BIOS 乱码**：使用 `_DEF` 原版默认版或开启 CSM 时，**切勿在 `视频 (Video) = 传统模式 (Legacy)` 状态下直接开启 `大于 4G 地址解码`（Above 4G Decoding）**（会导致传统 VBE 初始化失败、回退 80×25 纯文本模式而满屏乱码）。现代 UEFI 显卡如需开启 4G/ReBAR，请直接刷甜点版并断电清 CMOS，或在 BIOS 内按顺序操作：**先将 `CSM → 视频` 改为 `UEFI` 保存重启 → 再禁用 `CSM` → 最后开启 `Above 4G` / `ReBAR`**；无 GOP 老卡/矿卡保持 `_DEF` 默认关闭 4G 即可。若已出现乱码，断电清 CMOS 即可恢复。
+> 4. **避免中文 BIOS 乱码**：使用 `_DEF` 兼容默认版或开启 CSM 时，**切勿在 `视频 (Video) = 传统模式 (Legacy)` 状态下直接开启 `大于 4G 地址解码`（Above 4G Decoding）**（会导致传统 VBE 初始化失败、回退 80×25 纯文本模式而满屏乱码）。现代 UEFI 显卡如需开启 4G/ReBAR，请直接刷甜点版并断电清 CMOS，或在 BIOS 内按顺序操作：**先将 `CSM → 视频` 改为 `UEFI` 保存重启 → 再禁用 `CSM` → 最后开启 `Above 4G` / `ReBAR`**；无 GOP 老卡/矿卡保持 `_DEF` 默认关闭 4G 即可。若已出现乱码，断电清 CMOS 即可恢复。
 
 ---
 
@@ -98,9 +108,9 @@
 ```text
 Koenao-X99-EV3-V2.0/
 ├─ EV3V2ZH_8M.bin                      # 甜点版 8MB 纯 BIOS 区（Windows -bios 首选）
-├─ EV3V2ZH_DEF_8M.bin                  # 原版默认版 8MB 纯 BIOS 区（老显卡/双卡兼容）
+├─ EV3V2ZH_DEF_8M.bin                  # 兼容默认版 8MB 纯 BIOS 区（老显卡/双卡兼容）
 ├─ EV3V2ZH.ROM                         # 甜点版 16MB 完整镜像
-├─ EV3V2ZH_DEF.ROM                     # 原版默认版 16MB 完整镜像
+├─ EV3V2ZH_DEF.ROM                     # 兼容默认版 16MB 完整镜像
 ├─ 一键刷写BIOS.bat     # SnowMod v6.5
 ├─ board.json     # 主板策略、镜像与 SHA256
 ├─ X_DOS.bat / X_DOS_NOBACKUP.bat # DOS 刷写脚本
@@ -116,8 +126,8 @@ Koenao-X99-EV3-V2.0/
 |---|---:|---|---|---|
 | **`EV3V2ZH.ROM`** | `16,777,216` | 甜点版 16MB 完整镜像 | `6b01bedb3e1ebba0d8af855d15bb4947` | `d70c21d1e1b7fd93c0c794871a9dbaafb70ccdb8cc8e56b770da3f465f94ff0c` |
 | **`EV3V2ZH_8M.bin`** | `8,388,608` | 甜点版 8MB 纯 BIOS Region | `6cfc80b7ecb024cce633402e5b87f496` | `03da5e50333b7c9ed066604d56de878d614e27ae03fed72b9a1754ef8463543c` |
-| **`EV3V2ZH_DEF.ROM`** | `16,777,216` | 原版默认版 16MB 完整镜像（老显卡兼容） | `cf56c945e3af1b3c933b709e8efbe2c0` | `16c7fcd86dd88da1257a46b7a7f3bf731df793b54c7c674cf473e0310124d006` |
-| **`EV3V2ZH_DEF_8M.bin`** | `8,388,608` | 原版默认版 8MB 纯 BIOS 区（老显卡兼容） | `938c483bc53c0e0e3b08bf0b1de721fe` | `639ac364bd51a819dd742f21dc3cb52bcde2ddb717b0b50d980b292638619606` |
+| **`EV3V2ZH_DEF.ROM`** | `16,777,216` | 兼容默认版 16MB 完整镜像（老显卡兼容） | `cf56c945e3af1b3c933b709e8efbe2c0` | `16c7fcd86dd88da1257a46b7a7f3bf731df793b54c7c674cf473e0310124d006` |
+| **`EV3V2ZH_DEF_8M.bin`** | `8,388,608` | 兼容默认版 8MB 纯 BIOS 区（老显卡兼容） | `938c483bc53c0e0e3b08bf0b1de721fe` | `639ac364bd51a819dd742f21dc3cb52bcde2ddb717b0b50d980b292638619606` |
 | [`原厂底包/ZX-99EV3_V2.0.rom`](原厂底包/ZX-99EV3_V2.0.rom) | `16,777,216` | 原厂 16MB 底包（`99EV3408`） | `57df71ed31e82dfde4d856b25106b397` | `1dbdc07afb687ae321a6a3710f63772370552630f679a4070b0d4e82dd5fb33c` |
 
 </details>

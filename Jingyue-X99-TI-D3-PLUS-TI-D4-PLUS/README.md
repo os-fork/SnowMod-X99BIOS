@@ -1,5 +1,15 @@
 # 精粤 JGINYUE X99-TI D3 PLUS（定制版 BIOS）
 
+> **固件选版 · 下载前必看**：不带 `_DEF` 的正式固件是**甜点调优版**；带 `_DEF` 的是**兼容默认版**。兼容默认版仍保留本板 SnowMod 魔改功能，仅采用兼容性默认设置，并非未修改的原厂 BIOS。不确定显卡 GOP、引导方式或供电散热时，优先选兼容默认版（须先核对 PCB/$FID 与本板刷写说明）。8MB BIOS 区与 16MB 整片不能混用。
+
+| 中文版本与容量 | 实际固件文件名（保持不变） |
+| --- | --- |
+| 🛡️ 兼容默认版（DEF） · 8MB BIOS 区 | `TID3ZH_DEF_8M.bin` |
+| ⚡ 甜点调优版 · 8MB BIOS 区 | `TID3ZH_8M.bin` |
+| 🛡️ 兼容默认版（DEF） · 16MB 整片 | `TID3ZH_DEF.ROM` |
+| ⚡ 甜点调优版 · 16MB 整片 | `TID3ZH.ROM` |
+
+
 > `兼容性体检.bat` 只读检测硬件，不运行 FPT。检查内容后按 C 复制。反馈时仅分享兼容性 JSON，切勿公开原始日志或备份。
 
 > **Windows 套件 v6.5**　运行 `一键刷写BIOS.bat`，以 `board.json` 和实际文件名为准，菜单编号随文件变化。`B` 仅备份，`R` 恢复本机备份，`I` 查看信息。请保存 `本机备份/` 和 `日志/`（兼容读取旧版 `本机备份/`）。`A → B` 单独备份整片，`A → E` 从已登记 ROM 提取并仅写 BIOS 区。
@@ -8,8 +18,8 @@
 
 | 版本 | 镜像文件 | 默认预设 | 适用场景 |
 | :--- | :--- | :--- | :--- |
-| **原版默认版（`_DEF`）** | `TID3ZH_DEF_8M.bin` | 保留全部魔改功能；开 CSM、关 4G/ReBAR、`0 mV` | **MBR 系统盘（传统 Legacy 引导）必选！** 老显卡（如 `R9 390` 等不支持 ReBAR 的老卡）/ 矿卡 / 无 UEFI GOP 亮机卡 / 不确定分区表或兼容性 |
-| **甜点默认版** | `TID3ZH_8M.bin` | 关 CSM、开 4G/ReBAR、鸡血甜点预设 | **仅限**：已确认 **GPT 分区系统盘（UEFI 引导）** + 支持纯 UEFI/GOP 且兼容 Above 4G/ReBAR 的主流显卡 |
+| **兼容默认版（`_DEF`）** | `TID3ZH_DEF_8M.bin` | 保留全部魔改功能；开 CSM、关 4G/ReBAR、`0 mV` | **MBR 系统盘（传统 Legacy 引导）必选！** 老显卡（如 `R9 390` 等不支持 ReBAR 的老卡）/ 矿卡 / 无 UEFI GOP 亮机卡 / 不确定分区表或兼容性 |
+| **甜点调优版** | `TID3ZH_8M.bin` | 关 CSM、开 4G/ReBAR、鸡血甜点预设 | **仅限**：已确认 **GPT 分区系统盘（UEFI 引导）** + 支持纯 UEFI/GOP 且兼容 Above 4G/ReBAR 的主流显卡 |
 
 > **适用主板**：精粤 X99-TI D3 PLUS（`$FID = J99TI302`，2025-08-14 原BIOS版，单路 LGA2011-3 DDR3，16 MB SPI Flash）
 >
@@ -39,16 +49,16 @@
 
 > [!CAUTION]
 > 1. **核对主板型号与硬件规格**：本套件适用 **精粤 X99-TI D3 PLUS**（单路 LGA2011-3 DDR3，16 MB SPI Flash，底包 `J99TI302`），并兼容 **精粤 X99-TI D4 PLUS**（可直接刷入本固件正常使用，社区已实测）；切勿刷入其他型号，跨型号刷写前请务必留存原厂备份。
->    - **现代支持 UEFI 的显卡请选 `[1]`（甜点默认版）**，默认关闭 CSM 并开启 Above 4G/ReBAR 与鸡血能效优化；如果您使用的是**关闭 CSM 后无法显示的老显卡 / 无 GOP 亮机卡**，请选择 **`[2]`（原版默认版 `TID3ZH_DEF_8M.bin` / `TID3ZH_DEF.ROM`）**，它会完整保留 SimSun 16px 点阵字库、鸡血调压、菜单解锁等全部魔改功能，但恢复原厂默认开关（默认开启 CSM、关闭 Above 4G/ReBAR）。
+>    - **现代支持 UEFI 的显卡请选 `[1]`（甜点调优版）**，默认关闭 CSM 并开启 Above 4G/ReBAR 与鸡血能效优化；如果您使用的是**关闭 CSM 后无法显示的老显卡 / 无 GOP 亮机卡**，请选择 **`[2]`（兼容默认版 `TID3ZH_DEF_8M.bin` / `TID3ZH_DEF.ROM`）**，它会完整保留 SimSun 16px 点阵字库、鸡血调压、菜单解锁等全部魔改功能，但恢复原厂默认开关（默认开启 CSM、关闭 Above 4G/ReBAR）。
 > 3. **优先使用 8 MB 纯 BIOS 区刷写脚本（[`一键刷写BIOS.bat`](一键刷写BIOS.bat)）**：仅覆写后 8 MB BIOS 区，不动主板原厂前 8 MB IFD/ME 区域，风险最低，且自带硬件预检、自动备份与回读校验；请将目录解压到**纯英文短路径**（如 `D:\TID3\`）以管理员身份运行，刷写期间切勿断电。
-> 4. **避免中文 BIOS 乱码**：使用 `_DEF` 原版默认版或开启 CSM 时，**切勿在 `视频 (Video) = 传统模式 (Legacy)` 状态下直接开启 `大于 4G 地址解码`（Above 4G Decoding）**（会导致传统 VBE 初始化失败、回退 80×25 纯文本模式而满屏乱码）。现代 UEFI 显卡如需开启 4G/ReBAR，请直接刷甜点版并断电清 CMOS，或在 BIOS 内按顺序操作：**先将 `CSM → 视频` 改为 `UEFI` 保存重启 → 再禁用 `CSM` → 最后开启 `Above 4G` / `ReBAR`**；无 GOP 老卡/矿卡保持 `_DEF` 默认关闭 4G 即可。若已出现乱码，断电清 CMOS 即可恢复。
+> 4. **避免中文 BIOS 乱码**：使用 `_DEF` 兼容默认版或开启 CSM 时，**切勿在 `视频 (Video) = 传统模式 (Legacy)` 状态下直接开启 `大于 4G 地址解码`（Above 4G Decoding）**（会导致传统 VBE 初始化失败、回退 80×25 纯文本模式而满屏乱码）。现代 UEFI 显卡如需开启 4G/ReBAR，请直接刷甜点版并断电清 CMOS，或在 BIOS 内按顺序操作：**先将 `CSM → 视频` 改为 `UEFI` 保存重启 → 再禁用 `CSM` → 最后开启 `Above 4G` / `ReBAR`**；无 GOP 老卡/矿卡保持 `_DEF` 默认关闭 4G 即可。若已出现乱码，断电清 CMOS 即可恢复。
 
 ---
 
 ## 🚀 三步刷写与上手
 
 ### 第一步：刷入固件
-- **Windows 首选（仅刷 8 MB BIOS 区）**：将目录放到纯英文短路径下（如 `D:\TID3\`），右键 [`一键刷写BIOS.bat`](一键刷写BIOS.bat) → **以管理员身份运行**。按提示选 `[1]` 甜点默认版（或老显卡选 `[2]` 原版默认版），脚本会自动硬件预检、备份 `本机本机备份/<run>-BIOS备份.bin`、刷入 `TID3ZH_8M.bin` 并执行回读校验，FPT 提示时按 `Y`。
+- **Windows 首选（仅刷 8 MB BIOS 区）**：将目录放到纯英文短路径下（如 `D:\TID3\`），右键 [`一键刷写BIOS.bat`](一键刷写BIOS.bat) → **以管理员身份运行**。按提示选 `[1]` 甜点调优版（或老显卡选 `[2]` 兼容默认版），脚本会自动硬件预检、备份 `本机本机备份/<run>-BIOS备份.bin`、刷入 `TID3ZH_8M.bin` 并执行回读校验，FPT 提示时按 `Y`。
 > Windows 默认关闭整片写入。完整 ROM 仅供核对板型后使用编程器恢复。
 - **DOS 方式**：复制到 FreeDOS 启动 U 盘，引导进入 DOS 后运行 [`X_DOS.bat`](X_DOS.bat) 并按 `Y`。
 
@@ -88,7 +98,7 @@
 | 进 BIOS 全屏乱码 | `CSM 视频 = 传统 (Legacy)` 下开了 `Above 4G` | 断电清 CMOS 恢复；切勿两者同开 |
 
 - **Q：刷完开机黑屏进不去系统，或老显卡无画面显示怎么办？**
-  - 若使用无 GOP 支持的老显卡且刷入了 `[1]` 甜点默认版，默认关闭 CSM 可能导致无法点亮。可先尝试清 CMOS 后用现代亮机卡进 BIOS 开启 `CSM Support`，或重新运行刷写脚本选择 **`[2]` 原版默认版（`TID3ZH_DEF_8M.bin`）**。
+  - 若使用无 GOP 支持的老显卡且刷入了 `[1]` 甜点调优版，默认关闭 CSM 可能导致无法点亮。可先尝试清 CMOS 后用现代亮机卡进 BIOS 开启 `CSM Support`，或重新运行刷写脚本选择 **`[2]` 兼容默认版（`TID3ZH_DEF_8M.bin`）**。
   - 若因降压过深无法自检开机，只需**清 CMOS** 即可恢复默认 `0 mV` 零偏移状态。
 
 - **Q：进系统后 GPU-Z 显示 `Resizable BAR: Disabled` 怎么办？**
@@ -140,9 +150,9 @@
 ```text
 Jingyue-X99-TI-D3-PLUS/
 ├─ TID3ZH_8M.bin                       # 8MB BIOS 区镜像（推荐首选，不动原厂 IFD/ME）
-├─ TID3ZH_DEF_8M.bin                   # 原版默认版 8MB BIOS 区（保持原厂默认，老显卡兼容）
+├─ TID3ZH_DEF_8M.bin                   # 兼容默认版 8MB BIOS 区（保持原厂默认，老显卡兼容）
 ├─ TID3ZH.ROM                          # 16MB 完整镜像（原厂 IFD/ME + 魔改 BIOS 区）
-├─ TID3ZH_DEF.ROM                      # 原版默认版 16MB 完整镜像（保持原厂默认，老显卡兼容）
+├─ TID3ZH_DEF.ROM                      # 兼容默认版 16MB 完整镜像（保持原厂默认，老显卡兼容）
 ├─ 一键刷写BIOS.bat     # SnowMod v6.5
 ├─ board.json     # 主板策略、镜像与 SHA256
 ├─ X_DOS.bat / X_DOS_NOBACKUP.bat    # DOS：16MB 整片刷写脚本
@@ -156,9 +166,9 @@ Jingyue-X99-TI-D3-PLUS/
 | 文件 | 大小 (Bytes) | 说明 | MD5 | SHA-256 |
 |---|---:|---|---|---|
 | **`TID3ZH_8M.bin`** | `8,388,608` | 魔改 8MB 纯 BIOS 区（`0x800000–0xFFFFFF`，Windows 下 `-bios` 首选） | `006f1460a379c911a904ac9634f5f7d7` | `26cdecd642c5748728d27b2a0a612eb90c36f7bfa717214b5d04d7ebca95317c` |
-| **`TID3ZH_DEF_8M.bin`** | `8,388,608` | 原版默认版 8MB 纯 BIOS 区（保持原厂默认设置，老显卡/无 GOP 兼容） | `bb489e4de0387399c0382543258703bd` | `b71ef3ee09cf893ba60696feb785a98251e8700eb90c7c716498ef9a659c90f1` |
+| **`TID3ZH_DEF_8M.bin`** | `8,388,608` | 兼容默认版 8MB 纯 BIOS 区（保持原厂默认设置，老显卡/无 GOP 兼容） | `bb489e4de0387399c0382543258703bd` | `b71ef3ee09cf893ba60696feb785a98251e8700eb90c7c716498ef9a659c90f1` |
 | **`TID3ZH.ROM`** | `16,777,216` | 魔改 16MB 完整镜像（前 8MB IFD/ME 与原厂逐字节一致） | `459c654ad8be548794ea9bc3d65efec4` | `c6cb93ed4ac1c9a2e271941b9361139ae8d19a128d9197a690932470da8068dd` |
-| **`TID3ZH_DEF.ROM`** | `16,777,216` | 原版默认版 16MB 完整镜像（前 8MB 原厂 IFD/ME，保持原厂默认设置，老显卡兼容） | `31d5ea9de70ce75aed514b2ac8d20867` | `7ade54ade4c02e554de2e629990b7963ff06d91f9fb7e8a0bb882a0da47893a1` |
+| **`TID3ZH_DEF.ROM`** | `16,777,216` | 兼容默认版 16MB 完整镜像（前 8MB 原厂 IFD/ME，保持原厂默认设置，老显卡兼容） | `31d5ea9de70ce75aed514b2ac8d20867` | `7ade54ade4c02e554de2e629990b7963ff06d91f9fb7e8a0bb882a0da47893a1` |
 | [`原厂底包/J99TI302.bin`](原厂底包/J99TI302.bin) | `16,777,216` | 官方原厂 16MB 底包（`J99TI302`，2025-08-14） | `f6fe5d276a0d533bc4494b1c265683aa` | `ca3b97a78a903281a332311357864b1a2facd35bdb4649c156fcb9ea3e526a20` |
 
 </details>

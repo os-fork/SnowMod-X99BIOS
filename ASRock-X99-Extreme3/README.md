@@ -1,13 +1,21 @@
 # 华擎 ASRock X99 Extreme3（BIOS 3.70，SnowMod-X99BIOS v5.6 编程器专用定制版）
 
+> **固件选版 · 下载前必看**：不带 `_DEF` 的正式固件是**甜点调优版**；带 `_DEF` 的是**兼容默认版**。兼容默认版仍保留本板 SnowMod 魔改功能，仅采用兼容性默认设置，并非未修改的原厂 BIOS。不确定显卡 GOP、引导方式或供电散热时，优先选兼容默认版（须先核对 PCB/$FID 与本板刷写说明）。8MB BIOS 区与 16MB 整片不能混用。
+
+| 中文版本与容量 | 实际固件文件名（保持不变） |
+| --- | --- |
+| 🛡️ 兼容默认版（DEF） · 16MB 整片 | `ASRX99E3_DEF.ROM` |
+| ⚡ 甜点调优版 · 16MB 整片 | `ASRX99E3.ROM` |
+
+
 > `兼容性体检.bat` 只读检测硬件，不运行 FPT。检查内容后按 C 复制。反馈时仅分享兼容性 JSON，切勿公开原始日志或备份。
 
 ### 选版必看（MBR 系统盘必选 `_DEF`）
 
 | 版本 | 镜像文件 | 默认预设 | 适用场景 |
 | :--- | :--- | :--- | :--- |
-| **原版默认版（`_DEF`）** | `ASRX99E3_DEF.ROM` | 保留全部魔改功能；开 CSM、关 4G/ReBAR、`0 mV` | **MBR 系统盘（传统 Legacy 引导）必选！** 老显卡（如 `R9 390` 等不支持 ReBAR 的老卡）/ 矿卡 / 无 UEFI GOP 亮机卡 / 不确定分区表或兼容性 |
-| **甜点默认版** | `ASRX99E3.ROM` | 关 CSM、开 4G/ReBAR、鸡血甜点预设 | **仅限**：已确认 **GPT 分区系统盘（UEFI 引导）** + 支持纯 UEFI/GOP 且兼容 Above 4G/ReBAR 的主流显卡 |
+| **兼容默认版（`_DEF`）** | `ASRX99E3_DEF.ROM` | 保留全部魔改功能；开 CSM、关 4G/ReBAR、`0 mV` | **MBR 系统盘（传统 Legacy 引导）必选！** 老显卡（如 `R9 390` 等不支持 ReBAR 的老卡）/ 矿卡 / 无 UEFI GOP 亮机卡 / 不确定分区表或兼容性 |
+| **甜点调优版** | `ASRX99E3.ROM` | 关 CSM、开 4G/ReBAR、鸡血甜点预设 | **仅限**：已确认 **GPT 分区系统盘（UEFI 引导）** + 支持纯 UEFI/GOP 且兼容 Above 4G/ReBAR 的主流显卡 |
 
 > **适用主板**：华擎 ASRock X99 Extreme3（单路 LGA2011-3，DDR4，`$FID = A1219`，官方 BIOS `3.70`，16 MB SPI Flash，**非标准 14 MB BIOS 布局**）｜ **验证状态**：⚠️ **未实机测试（Untested on real hardware）** —— **仅限 SPI 编程器整片 16 MB 刷写！**
 > **快速入口**：[Discussion #72](https://github.com/snow930/SnowMod-X99BIOS/discussions/72) ｜ [English](README_EN.md)
@@ -26,7 +34,7 @@
   - 保留华擎原厂 `PciBus`（`68,032 B`）逐字节原样，注入 `ReBarDxe`（`a8ee1777`）并附带 `ReBarState.exe`；甜点版默认已开启 `Above 4G Decoding`、禁用 `CSM` 且 OpROM 全设 `UEFI`，进系统后运行一次 `ReBarState.exe` 输入 `32` 重启即可生效。
 - **保留华擎原厂 UI 与 Logo**：原厂已自带完整中文/英文/日文界面与华擎调校菜单，本版不做汉化、不替换开机 Logo，仅注入 `SnowModBrandDxe v5.6`（`5A90D301`，品牌标签 `SnowMod-ASRX99E3-v5.6`）。
 - **双版本提供**：
-  - **`ASRX99E3.ROM`（甜点默认版）**：默认开启 `Above 4G`、关闭 `CSM`、OpROM `UEFI`、`OverClocking Feature = Enabled`、`Overclocking Lock = Disable`、`Package C State = C0/C1`、`C3/C6/DMI ASPM/L1 Substates/MemTest = Disabled`、`PL1/PL2 = Auto (1.2x/1.4x TDP)`、`PL1 Tau = 56s`、`Core -30 / CLR -20 / SA 0 mV`、偏移符号 `[-]`。
+  - **`ASRX99E3.ROM`（甜点调优版）**：默认开启 `Above 4G`、关闭 `CSM`、OpROM `UEFI`、`OverClocking Feature = Enabled`、`Overclocking Lock = Disable`、`Package C State = C0/C1`、`C3/C6/DMI ASPM/L1 Substates/MemTest = Disabled`、`PL1/PL2 = Auto (1.2x/1.4x TDP)`、`PL1 Tau = 56s`、`Core -30 / CLR -20 / SA 0 mV`、偏移符号 `[-]`。
   - **`ASRX99E3_DEF.ROM`（原版默认伴随版）**：保留全部魔改功能（鸡血/调压/`ReBarDxe`/品牌），但默认设置全量保持华擎原厂（`CSM` 开启、`Above 4G` 关闭、`0 mV`、`Tau = 1s`），老显卡/无 GOP 显卡或排查亮机时优先选此版。
 
 ---

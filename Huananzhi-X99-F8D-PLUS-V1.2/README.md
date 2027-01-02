@@ -1,5 +1,15 @@
 # 华南金牌 HUANANZHI X99-F8D PLUS V1.2 双路（定制版 BIOS）
 
+> **固件选版 · 下载前必看**：不带 `_DEF` 的正式固件是**甜点调优版**；带 `_DEF` 的是**兼容默认版**。兼容默认版仍保留本板 SnowMod 魔改功能，仅采用兼容性默认设置，并非未修改的原厂 BIOS。不确定显卡 GOP、引导方式或供电散热时，优先选兼容默认版（须先核对 PCB/$FID 与本板刷写说明）。8MB BIOS 区与 16MB 整片不能混用。
+
+| 中文版本与容量 | 实际固件文件名（保持不变） |
+| --- | --- |
+| 🛡️ 兼容默认版（DEF） · 8MB BIOS 区 | `F8DPV12ZH_DEF_8M.bin` |
+| ⚡ 甜点调优版 · 8MB BIOS 区 | `F8DPV12ZH_8M.bin` |
+| 🛡️ 兼容默认版（DEF） · 16MB 整片 | `F8DPV12ZH_DEF.ROM` |
+| ⚡ 甜点调优版 · 16MB 整片 | `F8DPV12ZH.ROM` |
+
+
 > `兼容性体检.bat` 只读检测硬件，不运行 FPT。检查内容后按 C 复制。反馈时仅分享兼容性 JSON，切勿公开原始日志或备份。
 
 > **Windows 套件 v6.5**　运行 `一键刷写BIOS.bat`，以 `board.json` 和实际文件名为准，菜单编号随文件变化。`B` 仅备份，`R` 恢复本机备份，`I` 查看信息。请保存 `本机备份/` 和 `日志/`（兼容读取旧版 `本机备份/`）。`A → B` 单独备份整片，`A → E` 从已登记 ROM 提取并仅写 BIOS 区。
@@ -8,8 +18,8 @@
 
 | 版本 | 镜像文件 | 默认预设 | 适用场景 |
 | :--- | :--- | :--- | :--- |
-| **原版默认版（`_DEF`）** | `F8DPV12ZH_DEF_8M.bin` | 保留全部魔改功能；开 CSM、关 4G/ReBAR、`0 mV` | **MBR 系统盘（传统 Legacy 引导）必选！** 老显卡（如 `R9 390` 等不支持 ReBAR 的老卡）/ 矿卡 / 无 UEFI GOP 亮机卡 / 不确定分区表或兼容性 |
-| **甜点默认版** | `F8DPV12ZH_8M.bin` | 关 CSM、开 4G/ReBAR、鸡血甜点预设 | **仅限**：已确认 **GPT 分区系统盘（UEFI 引导）** + 支持纯 UEFI/GOP 且兼容 Above 4G/ReBAR 的主流显卡 |
+| **兼容默认版（`_DEF`）** | `F8DPV12ZH_DEF_8M.bin` | 保留全部魔改功能；开 CSM、关 4G/ReBAR、`0 mV` | **MBR 系统盘（传统 Legacy 引导）必选！** 老显卡（如 `R9 390` 等不支持 ReBAR 的老卡）/ 矿卡 / 无 UEFI GOP 亮机卡 / 不确定分区表或兼容性 |
+| **甜点调优版** | `F8DPV12ZH_8M.bin` | 关 CSM、开 4G/ReBAR、鸡血甜点预设 | **仅限**：已确认 **GPT 分区系统盘（UEFI 引导）** + 支持纯 UEFI/GOP 且兼容 Above 4G/ReBAR 的主流显卡 |
 
 > **适用主板**：华南金牌 HUANANZHI X99-F8D PLUS V1.2 双路（LGA2011-3 DDR4，正统 Intel C612 服务器南桥 `SPS 3.1.3.72`，`NCT5532D`，双 Realtek 千兆网卡 (`RtkUndiDxe`)，`$FID = X9F8P003`，`2022-12-10`，16 MB SPI Flash） ｜ **验证状态**：⚠️ 暂未实机测试（欢迎刷入实测打卡反馈！）
 > **快速入口**：[📥 下载一键刷写套件](https://github.com/snow930/SnowMod-X99BIOS/releases/download/F8DPV12/Huananzhi-X99-F8D-PLUS-V1.2-flash-kit.zip) ｜ [English](README_EN.md)
@@ -34,7 +44,7 @@
 > 1. **核对主板版本与内存类型（DDR4 双路，严禁跨刷）**：本固件**仅限华南金牌 HUANANZHI X99-F8D PLUS V1.2 双路（DDR4，正统 Intel C612 服务器南桥 `SPS 3.1.3.72`，`$FID = X9F8P003`，`2022-12-10`，16MB SPI Flash，`NCT5532D`）**；**严禁与 `X99-F8D PLUS V1.3 (X9F8P009)`、`X99-F8D V2.0/V3.x` 或 `X99-T8D (DDR3)` 跨刷，跨刷必砖！** 本版本容器、PE 校验和、ReBAR 重定位、IFR 表单与字库覆盖检查均已通过，但**暂未实机测试**，首次刷写务必保留原厂备份；如刷后卡码/黑屏，请直接使用编程器整片写回 16MB 完整 `.ROM` 或原机备份（严禁把 `_8M.bin` 夹写进 16MB 芯片）。
 > 2. **选对版本**：请严格按上方「选版必看」对照表选择；**MBR 系统盘与不支持 ReBAR 的老卡必选 `F8DPV12ZH_DEF_8M.bin`**。
 > 3. **优先只刷 8MB BIOS 区**：解压到**纯英文短路径**（例如 `C:\F8DPV12\`），优先运行 **`一键刷写BIOS.bat`** 仅刷后 8MB，不动原厂 IFD/SPS，风险最低且自带回读校验。
-> 4. **避免中文 BIOS 乱码**：使用 `_DEF` 原版默认版或开启 CSM 时，**切勿在 `视频 (Video) = 传统模式 (Legacy)` 状态下直接开启 `大于 4G 地址解码`（Above 4G Decoding）**（会导致传统 VBE 初始化失败、回退 80×25 纯文本模式而满屏乱码）。现代 UEFI 显卡如需开启 4G/ReBAR，请直接刷甜点版并断电清 CMOS，或在 BIOS 内按顺序操作：**先将 `CSM → 视频` 改为 `UEFI` 保存重启 → 再禁用 `CSM` → 最后开启 `Above 4G` / `ReBAR`**；无 GOP 老卡/矿卡保持 `_DEF` 默认关闭 4G 即可。若已出现乱码，断电清 CMOS 即可恢复。
+> 4. **避免中文 BIOS 乱码**：使用 `_DEF` 兼容默认版或开启 CSM 时，**切勿在 `视频 (Video) = 传统模式 (Legacy)` 状态下直接开启 `大于 4G 地址解码`（Above 4G Decoding）**（会导致传统 VBE 初始化失败、回退 80×25 纯文本模式而满屏乱码）。现代 UEFI 显卡如需开启 4G/ReBAR，请直接刷甜点版并断电清 CMOS，或在 BIOS 内按顺序操作：**先将 `CSM → 视频` 改为 `UEFI` 保存重启 → 再禁用 `CSM` → 最后开启 `Above 4G` / `ReBAR`**；无 GOP 老卡/矿卡保持 `_DEF` 默认关闭 4G 即可。若已出现乱码，断电清 CMOS 即可恢复。
 
 ---
 
@@ -87,7 +97,7 @@
 | 进 BIOS 全屏乱码 | `CSM 视频 = 传统 (Legacy)` 下开了 `Above 4G` | 断电清 CMOS 恢复；切勿两者同开 |
 
 **Q：刷完开机黑屏或老显卡无画面显示怎么办？**  
-A：甜点版默认关闭了 CSM（纯 UEFI）。如果您使用的是不支持 UEFI GOP 的老旧显卡/矿卡，请改刷 **`[2]` 原版默认版（`F8DPV12ZH_DEF_8M.bin`）**，或临时用带 GOP 的显卡进入 BIOS 开启 `CSM 兼容支持`。
+A：甜点版默认关闭了 CSM（纯 UEFI）。如果您使用的是不支持 UEFI GOP 的老旧显卡/矿卡，请改刷 **`[2]` 兼容默认版（`F8DPV12ZH_DEF_8M.bin`）**，或临时用带 GOP 的显卡进入 BIOS 开启 `CSM 兼容支持`。
 
 **Q：进系统后 GPU-Z 显示 `Resizable BAR` 仍是 `Disabled` 怎么排查？**  
 A：请依次检查：
@@ -148,9 +158,9 @@ A：
 ```text
 Huananzhi-X99-F8D-PLUS-V1.2/
 ├─ F8DPV12ZH_8M.bin                       # 8MB BIOS 区镜像（推荐首选，不动原厂 IFD/SPS）
-├─ F8DPV12ZH_DEF_8M.bin                   # 原版默认版 8MB BIOS 区（保持原厂默认，老显卡兼容）
+├─ F8DPV12ZH_DEF_8M.bin                   # 兼容默认版 8MB BIOS 区（保持原厂默认，老显卡兼容）
 ├─ F8DPV12ZH.ROM                          # 16MB 完整镜像（原厂 IFD/SPS + 魔改 BIOS 区）
-├─ F8DPV12ZH_DEF.ROM                      # 原版默认版 16MB 完整镜像（保持原厂默认，老显卡兼容）
+├─ F8DPV12ZH_DEF.ROM                      # 兼容默认版 16MB 完整镜像（保持原厂默认，老显卡兼容）
 ├─ 一键刷写BIOS.bat     # SnowMod v6.5
 ├─ board.json     # 主板策略、镜像与 SHA256
 ├─ X_DOS.bat / X_DOS_NOBACKUP.bat # DOS：16MB 整片刷写脚本
@@ -164,9 +174,9 @@ Huananzhi-X99-F8D-PLUS-V1.2/
 | 文件 | 大小 (Bytes) | 说明 | MD5 | SHA-256 |
 |---|---:|---|---|---|
 | **`F8DPV12ZH_8M.bin`** | `8,388,608` | 魔改 8MB 纯 BIOS 区（`0x800000–0xFFFFFF`，Windows `-bios` 首选） | `605138e6e05e2334013288c28e3eebad` | `3b902d40f0fea01b5837fca75b12e8704142c7c11a3d2b1c9a9c02d469d484dd` |
-| **`F8DPV12ZH_DEF_8M.bin`** | `8,388,608` | 原版默认版 8MB 纯 BIOS 区（保持原厂默认设置，老显卡/无 GOP 兼容） | `a6d7d5e7a2de60fed702a20193a8a420` | `122a1889ac3cdfd63a65d7eb2375a6a38fdea6e22c5f408408404a3a20631ee8` |
+| **`F8DPV12ZH_DEF_8M.bin`** | `8,388,608` | 兼容默认版 8MB 纯 BIOS 区（保持原厂默认设置，老显卡/无 GOP 兼容） | `a6d7d5e7a2de60fed702a20193a8a420` | `122a1889ac3cdfd63a65d7eb2375a6a38fdea6e22c5f408408404a3a20631ee8` |
 | **`F8DPV12ZH.ROM`** | `16,777,216` | 魔改 16MB 完整镜像（前 8MB IFD/SPS 与原厂逐字节一致） | `c64a544ee8fb3bbed6879730fe648349` | `278ffd85b3579775074d35844efd1cbd86308bfcb93d9f3541ad31971478d19a` |
-| **`F8DPV12ZH_DEF.ROM`** | `16,777,216` | 原版默认版 16MB 完整镜像（前 8MB 原厂 IFD/SPS，保持原厂默认设置，老显卡兼容） | `7b6b8a6fb083666a209f08223a3f17fa` | `b1236c0f1433124a0ec86d2e732413d7865da599458c8b98e1bb5dcf99afcd71` |
+| **`F8DPV12ZH_DEF.ROM`** | `16,777,216` | 兼容默认版 16MB 完整镜像（前 8MB 原厂 IFD/SPS，保持原厂默认设置，老显卡兼容） | `7b6b8a6fb083666a209f08223a3f17fa` | `b1236c0f1433124a0ec86d2e732413d7865da599458c8b98e1bb5dcf99afcd71` |
 | [`原厂底包/F8DPV12.bin`](原厂底包/F8DPV12.bin) | `16,777,216` | 原厂 16MB 底包（`$FID = X9F8P003`，`2022-12-10`） | `79BE30D903C458F411AF32CC06C9486A` | `657368742AA47515BA4BBC45F5E30E6793C1B212058BFD6FBC217D13C3DC69DA` |
 
 </details>

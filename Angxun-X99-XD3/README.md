@@ -1,5 +1,15 @@
 # 昂迅 X99-XD3（定制版 BIOS）
 
+> **固件选版 · 下载前必看**：不带 `_DEF` 的正式固件是**甜点调优版**；带 `_DEF` 的是**兼容默认版**。兼容默认版仍保留本板 SnowMod 魔改功能，仅采用兼容性默认设置，并非未修改的原厂 BIOS。不确定显卡 GOP、引导方式或供电散热时，优先选兼容默认版（须先核对 PCB/$FID 与本板刷写说明）。8MB BIOS 区与 16MB 整片不能混用。
+
+| 中文版本与容量 | 实际固件文件名（保持不变） |
+| --- | --- |
+| 🛡️ 兼容默认版（DEF） · 8MB BIOS 区 | `XD3ZH_DEF_8M.bin` |
+| ⚡ 甜点调优版 · 8MB BIOS 区 | `XD3ZH_8M.bin` |
+| 🛡️ 兼容默认版（DEF） · 16MB 整片 | `XD3ZH_DEF.ROM` |
+| ⚡ 甜点调优版 · 16MB 整片 | `XD3ZH.ROM` |
+
+
 > `兼容性体检.bat` 只读检测硬件，不运行 FPT。检查内容后按 C 复制。反馈时仅分享兼容性 JSON，切勿公开原始日志或备份。
 
 > **Windows 套件 v6.5**　运行 `一键刷写BIOS.bat`，以 `board.json` 和实际文件名为准，菜单编号随文件变化。`B` 仅备份，`R` 恢复本机备份，`I` 查看信息。请保存 `本机备份/` 和 `日志/`（兼容读取旧版 `本机备份/`）。`A → B` 单独备份整片，`A → E` 从已登记 ROM 提取并仅写 BIOS 区。
@@ -8,8 +18,8 @@
 
 | 版本 | 镜像文件 | 默认预设 | 适用场景 |
 | :--- | :--- | :--- | :--- |
-| **原版默认版（`_DEF`）** | `XD3ZH_DEF_8M.bin` | 保留全部魔改功能；开 CSM、关 4G/ReBAR、`0 mV` | **MBR 系统盘（传统 Legacy 引导）必选！** 老显卡（如 `R9 390` 等不支持 ReBAR 的老卡）/ 矿卡 / 无 UEFI GOP 亮机卡 / 不确定分区表或兼容性 |
-| **甜点默认版** | `XD3ZH_8M.bin` | 关 CSM、开 4G/ReBAR、鸡血甜点预设 | **仅限**：已确认 **GPT 分区系统盘（UEFI 引导）** + 支持纯 UEFI/GOP 且兼容 Above 4G/ReBAR 的主流显卡 |
+| **兼容默认版（`_DEF`）** | `XD3ZH_DEF_8M.bin` | 保留全部魔改功能；开 CSM、关 4G/ReBAR、`0 mV` | **MBR 系统盘（传统 Legacy 引导）必选！** 老显卡（如 `R9 390` 等不支持 ReBAR 的老卡）/ 矿卡 / 无 UEFI GOP 亮机卡 / 不确定分区表或兼容性 |
+| **甜点调优版** | `XD3ZH_8M.bin` | 关 CSM、开 4G/ReBAR、鸡血甜点预设 | **仅限**：已确认 **GPT 分区系统盘（UEFI 引导）** + 支持纯 UEFI/GOP 且兼容 Above 4G/ReBAR 的主流显卡 |
 
 > **适用主板**：昂迅 X99-XD3 V2.11 / V2.2（单路 DDR3，C612 南桥 SPS，`PCHSTRP0 = 0x41209783`，`$FID = X9XD3003`（V2.11，2026-05-07）/ `X9XD3004`（V2.2，2026-12-14，整片逐模块比对确认 IFD/ME/FIT/微码/硬件驱动完全一致），`NCT5532D`，16 MB SPI Flash） ｜ **验证状态**：✅ 社区已实测（B 站网友 [诗歌诗歌剧](https://www.bilibili.com/video/BV1mQCqz5ExC#reply327815908016) 12-22 21:35 反馈「昂讯xd3已成功」；23:59 后续追问了电压偏高与 AVX2 掉频问题）
 > **严禁跨刷**：DDR4 版 `X99-XD4`（`X9XD4001` / `X9XD4006`）、桌面桥 `X99-DS3`（`X9DS3009`）、`X99-DS4`、`X99-QD3`、双路 `DD31` / `DD41` / `2D3`、`P3` / `P8D3` / `DM3` 或其他非 `X9XD3003` / `X9XD3004` 批次！
@@ -26,7 +36,7 @@
 - **专为玩家重构的中英对照与批注菜单**：左栏精简专业中文，右栏首行置顶 `[Original English Name]` 英文原名对照，关键项补充 `[本固件]` 实效批注；保留底包中文界面与内置 16px 点阵字库，全固件 0 缺字。
 - **E5 v3 全核鸡血 + 三路独立负压 + S3 唤醒保活**：内置 **`A134C001 v5.6 (RC9)`** 全动态引擎与 **`A134S3Pei v5.6`**，核心（IA）、环形总线（CLR）与非核心（SA）支持独立负压（`5–1000 mV`，`1 mV` 步进），含不锁倍频 E5-16xx v3 / XE `OC_LOCK` 安全保护与 Haswell-EP SVID `CC=0x07` 单次自动热复位防死循环守卫；插 E5 v4 自动跳过倍频解锁与 SVID PowerCut 并保留动态调压。
 - **官方原生 Resizable BAR**：底包 `PciBus` 已原生支持 ReBAR，固件内默认启用 `Above 4G` 与 `Resizable BAR` 并关闭 `CSM`，无需运行 `ReBarState.exe`，清 CMOS 后依然有效。
-- **开箱即用稳定性调优**：甜点版默认 `Core -30 mV` / `CLR -20 mV` / `SA 0 mV`、`PL1 Tau = 56s`、`1.2x/1.4x TDP`、`C0/C1` 并关闭 `C3/C6` 防止低负载掉压冻屏（`_DEF` 保持 `0 mV`、`1.0x/1.2x TDP`、`Tau = 1s` 原厂保守默认）；解锁隐藏超频、内存时序与 `PP0` 电流墙菜单。另附原版默认版镜像兼容无 GOP 老显卡与 MBR 系统盘。
+- **开箱即用稳定性调优**：甜点版默认 `Core -30 mV` / `CLR -20 mV` / `SA 0 mV`、`PL1 Tau = 56s`、`1.2x/1.4x TDP`、`C0/C1` 并关闭 `C3/C6` 防止低负载掉压冻屏（`_DEF` 保持 `0 mV`、`1.0x/1.2x TDP`、`Tau = 1s` 原厂保守默认）；解锁隐藏超频、内存时序与 `PP0` 电流墙菜单。另附兼容默认版镜像兼容无 GOP 老显卡与 MBR 系统盘。
 - **Win10/11 微码安全旁路**：配套 `微码开关工具.bat`，采用微软原厂 WHQL 签名文件占位替代，避免直接删文件引发的开机修复循环。
 
 ---
@@ -35,9 +45,9 @@
 
 > [!CAUTION]
 > 1. **核对主板型号与硬件规格**：请务必确认主板为 **昂迅 X99-XD3 V2.11 / V2.2**（单路 DDR3，C612 南桥 SPS，`PCHSTRP0 = 0x41209783`，`$FID = X9XD3003` / `X9XD3004`，`NCT5532D`，16 MB SPI Flash）后再刷写；**严禁**与 DDR4 版 `X99-XD4`（`X9XD4001` / `X9XD4006`）、桌面桥 `X99-DS3`（`X9DS3009`）、`X99-DS4`、`X99-QD3`、双路 `DD31` / `DD41` / `2D3`、`P3` / `P8D3` / `DM3` 或其他非 `X9XD3003` / `X9XD3004` 批次混刷！
-> 2. **刷机时按显卡选择 `[1]` 或 `[2]`**：运行刷写脚本时会提示选择版本——主流支持 UEFI GOP 的显卡 + GPT 系统盘请选 **`[1]` 甜点默认版**（`XD3ZH_8M.bin`，默认关 CSM、开原生 ReBAR，现已统一升级至 **`SnowMod v5.6 RC9`** 并采用 **`FV_MAIN` 零挪动原地 `PAD (0xF0)` 重建**，含 `A134C001 v5.6 RC9` + `A134S3Pei v5.6` + `SnowModGopLogoDxe` v2，支持 IA/CLR/SA 三路 `5–1000 mV` 负压、`PL1/PL2 = Auto` 按出厂熔丝 TDP `1.2x/1.4x` 运行）；若使用老显卡、矿卡、无 GOP 显卡、MBR 系统盘或不确定兼容性，请先选 **`[2]` 原版默认版**（`XD3ZH_DEF_8M.bin`，保留全部魔改功能但保持原厂默认开启 CSM、关闭 4G/ReBAR、`0 mV`）。
+> 2. **刷机时按显卡选择 `[1]` 或 `[2]`**：运行刷写脚本时会提示选择版本——主流支持 UEFI GOP 的显卡 + GPT 系统盘请选 **`[1]` 甜点调优版**（`XD3ZH_8M.bin`，默认关 CSM、开原生 ReBAR，现已统一升级至 **`SnowMod v5.6 RC9`** 并采用 **`FV_MAIN` 零挪动原地 `PAD (0xF0)` 重建**，含 `A134C001 v5.6 RC9` + `A134S3Pei v5.6` + `SnowModGopLogoDxe` v2，支持 IA/CLR/SA 三路 `5–1000 mV` 负压、`PL1/PL2 = Auto` 按出厂熔丝 TDP `1.2x/1.4x` 运行）；若使用老显卡、矿卡、无 GOP 显卡、MBR 系统盘或不确定兼容性，请先选 **`[2]` 兼容默认版**（`XD3ZH_DEF_8M.bin`，保留全部魔改功能但保持原厂默认开启 CSM、关闭 4G/ReBAR、`0 mV`）。
 > 3. **优先仅刷 8 MB BIOS 区**：推荐优先运行 **`一键刷写BIOS.bat`**（自动备份原片至 `本机备份/<run>-BIOS备份.bin`），不动主板原厂 IFD/ME 与网卡 MAC，风险更低、也方便随时回退。
-> 4. **避免中文 BIOS 乱码**：使用 `_DEF` 原版默认版或开启 CSM 时，**切勿在 `视频 (Video) = 传统模式 (Legacy)` 状态下直接开启 `大于 4G 地址解码`（Above 4G Decoding）**（会导致传统 VBE 初始化失败、回退 80×25 纯文本模式而满屏乱码）。现代 UEFI 显卡如需开启 4G/ReBAR，请直接刷甜点版并断电清 CMOS，或在 BIOS 内按顺序操作：**先将 `CSM → 视频` 改为 `UEFI` 保存重启 → 再禁用 `CSM` → 最后开启 `Above 4G` / `ReBAR`**；无 GOP 老卡/矿卡保持 `_DEF` 默认关闭 4G 即可。若已出现乱码，断电清 CMOS 即可恢复。
+> 4. **避免中文 BIOS 乱码**：使用 `_DEF` 兼容默认版或开启 CSM 时，**切勿在 `视频 (Video) = 传统模式 (Legacy)` 状态下直接开启 `大于 4G 地址解码`（Above 4G Decoding）**（会导致传统 VBE 初始化失败、回退 80×25 纯文本模式而满屏乱码）。现代 UEFI 显卡如需开启 4G/ReBAR，请直接刷甜点版并断电清 CMOS，或在 BIOS 内按顺序操作：**先将 `CSM → 视频` 改为 `UEFI` 保存重启 → 再禁用 `CSM` → 最后开启 `Above 4G` / `ReBAR`**；无 GOP 老卡/矿卡保持 `_DEF` 默认关闭 4G 即可。若已出现乱码，断电清 CMOS 即可恢复。
 
 ---
 
@@ -54,7 +64,7 @@
 ### 第 2 步：清 CMOS & 按需调降压
 
 1. 刷写完成后关机断电清一次 CMOS，或重启进 BIOS 加载 **优化默认值（Load Optimized Defaults）** 并保存重启。
-2. 此时甜点版已默认启用 `超频功能总开关`、`大于 4G 地址解码`、`Resizable BAR 支持`，关闭 `CSM`，设定 `Core -30 mV` / `CLR -20 mV` / `SA 0 mV`、`PL1 Tau = 56s`、`1.2x/1.4x TDP` 与 `封装 C0/C1 限制 / C3 关闭 / C6 关闭`（`_DEF` 原版默认版保持 `0 mV`、`1.0x/1.2x TDP`、`Tau = 1s`、开 CSM 与关 4G/ReBAR 的原厂保守默认）。
+2. 此时甜点版已默认启用 `超频功能总开关`、`大于 4G 地址解码`、`Resizable BAR 支持`，关闭 `CSM`，设定 `Core -30 mV` / `CLR -20 mV` / `SA 0 mV`、`PL1 Tau = 56s`、`1.2x/1.4x TDP` 与 `封装 C0/C1 限制 / C3 关闭 / C6 关闭`（`_DEF` 兼容默认版保持 `0 mV`、`1.0x/1.2x TDP`、`Tau = 1s`、开 CSM 与关 4G/ReBAR 的原厂保守默认）。
 3. 按需进入 **`Intel 平台设置 → 超频设置`** 调整降压与倍频：
 
 | BIOS 菜单路径（`Intel 平台设置 → 超频设置`） | 推荐值 | 说明 |
@@ -93,7 +103,7 @@
 
 - **Q：刷完后黑屏、进不去系统或一直进 BIOS 怎么办？**
   - 请先关机断电清一次 CMOS。
-  - 若使用老显卡 / 矿卡 / 无 GOP 显卡导致关 CSM 后黑屏，请重刷并选择 **`[2]` 原版默认版**（`XD3ZH_DEF_8M.bin`），它默认保持 CSM 开启以便安全亮机。
+  - 若使用老显卡 / 矿卡 / 无 GOP 显卡导致关 CSM 后黑屏，请重刷并选择 **`[2]` 兼容默认版**（`XD3ZH_DEF_8M.bin`），它默认保持 CSM 开启以便安全亮机。
   - 若进不了 Windows 而是回到 BIOS，通常是因为原系统盘为 **MBR 分区**而甜点版默认关闭了 CSM：可在 BIOS 中临时重新开启 CSM，或将系统盘无损转为 GPT 分区。
 - **Q：进系统后 GPU-Z 里 Resizable BAR 仍然显示 `Disabled` 怎么办？**
   - 请确认显卡与驱动支持 ReBAR（如 RTX 30/40、RX 6000/7000、Intel Arc 等），且系统为纯 UEFI 引导（`CSM` 已关闭、系统盘为 GPT 分区）。
@@ -136,7 +146,7 @@
    - 底包 `PciBus`（`3C1DE39F`）原生内置 PCIe Extended Capability `0x15` ReBAR 引擎（联动 `Setup[0x0048] Above 4G Decoding` 与 `Setup[0x0049] Re-Size BAR Support`）；甜点版默认开启 `Above 4G` / `ReBAR` 并关闭 `CSM`（`_DEF` 保持原厂默认）。
 5. **四重默认存储全同步**（`FV_NVRAM (StdDefaults)`、`9221315B`、`FE612B72 ($SPF)` 及 `Setup`/`Platform` IFR）：
    - 甜点版：`OverClocking Feature = Enabled`（`0x163F = 1`）、`Overclocking Lock = Disable`（`0x13FD = 1`）、`Core = -30 mV` / `CLR = -20 mV` / `SA = 0 mV`（三路符号 `[-]`）、`PL1 Ovrd = Enabled` / `PL1 = PL2 = 0 (Auto)` / `PL1 Tau = 56s`（`0x0038`）、`Package C State limit = C0/C1 (0)` / `C3 = C6 = Disabled`、`Above 4G = ReBAR = Enabled` / `CSM = Disabled` / `Storage & Video OpROM = UEFI`、`PCH DMI ASPM = Disabled`；
-   - 原版默认版（`XD3ZH_DEF_8M.bin` / `XD3ZH_DEF.ROM`）：保留全部魔改功能与已解锁菜单，四重默认存储全量恢复为原厂保守默认（并将 `OverClocking Feature` 设为 `Disabled (0x163F = 0)` 使 `A134C001` 提前退出；保持开 `CSM`、关 `4G/ReBAR`、`0 mV`、`1.0x/1.2x TDP`、`Tau = 1s`）。
+   - 兼容默认版（`XD3ZH_DEF_8M.bin` / `XD3ZH_DEF.ROM`）：保留全部魔改功能与已解锁菜单，四重默认存储全量恢复为原厂保守默认（并将 `OverClocking Feature` 设为 `Disabled (0x163F = 0)` 使 `A134C001` 提前退出；保持开 `CSM`、关 `4G/ReBAR`、`0 mV`、`1.0x/1.2x TDP`、`Tau = 1s`）。
 6. **解锁隐藏菜单（`Platform` IFR）**：
    - 解除 `OverClocking Feature`（`0x03F0`）、`Page Policy / Memory Training`（`0x007D`）、`XE Ratio Limit`（`0x0381`）以及 `PP0_CURT_CFG_CTRL_MSR`（`Form 0x03A3` 电流墙菜单）的隐藏限制。
 7. **三层品牌印记与自适应开机 Logo（`SnowMod-XD3-v5.6`）**：
@@ -152,9 +162,9 @@
 ```text
 Angxun-X99-XD3/
 ├─ XD3ZH_8M.bin                      # 8MB BIOS 区镜像（推荐首选，不动原厂 IFD/ME）
-├─ XD3ZH_DEF_8M.bin                  # 原版默认版 8MB BIOS 区（保持原厂默认，老显卡兼容）
+├─ XD3ZH_DEF_8M.bin                  # 兼容默认版 8MB BIOS 区（保持原厂默认，老显卡兼容）
 ├─ XD3ZH.ROM                         # 16MB 完整镜像（原厂 IFD/ME + 魔改 BIOS 区）
-├─ XD3ZH_DEF.ROM                     # 原版默认版 16MB 完整镜像（保持原厂默认，老显卡兼容）
+├─ XD3ZH_DEF.ROM                     # 兼容默认版 16MB 完整镜像（保持原厂默认，老显卡兼容）
 ├─ 一键刷写BIOS.bat     # SnowMod v6.5
 ├─ board.json     # 主板策略、镜像与 SHA256
 ├─ X_DOS.bat / X_DOS_NOBACKUP.bat    # DOS：16MB 整片刷写脚本

@@ -1,5 +1,15 @@
 # 华南金牌 X99-4MF（V1.0，定制版 BIOS）
 
+> **固件选版 · 下载前必看**：不带 `_DEF` 的正式固件是**甜点调优版**；带 `_DEF` 的是**兼容默认版**。兼容默认版仍保留本板 SnowMod 魔改功能，仅采用兼容性默认设置，并非未修改的原厂 BIOS。不确定显卡 GOP、引导方式或供电散热时，优先选兼容默认版（须先核对 PCB/$FID 与本板刷写说明）。8MB BIOS 区与 16MB 整片不能混用。
+
+| 中文版本与容量 | 实际固件文件名（保持不变） |
+| --- | --- |
+| 🛡️ 兼容默认版（DEF） · 8MB BIOS 区 | `X94MFZH_DEF_8M.bin` |
+| ⚡ 甜点调优版 · 8MB BIOS 区 | `X94MFZH_8M.bin` |
+| 🛡️ 兼容默认版（DEF） · 16MB 整片 | `X94MFZH_DEF.ROM` |
+| ⚡ 甜点调优版 · 16MB 整片 | `X94MFZH.ROM` |
+
+
 > `兼容性体检.bat` 只读检测硬件，不运行 FPT。检查内容后按 C 复制。反馈时仅分享兼容性 JSON，切勿公开原始日志或备份。
 
 > **Windows 套件 v6.5**　运行 `一键刷写BIOS.bat`，以 `board.json` 和实际文件名为准，菜单编号随文件变化。`B` 仅备份，`R` 恢复本机备份，`I` 查看信息。请保存 `本机备份/` 和 `日志/`（兼容读取旧版 `本机备份/`）。`A → B` 单独备份整片，`A → E` 从已登记 ROM 提取并仅写 BIOS 区。
@@ -8,8 +18,8 @@
 
 | 版本 | 镜像文件 | 默认预设 | 适用场景 |
 | :--- | :--- | :--- | :--- |
-| **原版默认版（`_DEF`）** | `X94MFZH_DEF_8M.bin` | 保留全部魔改功能；开 CSM、关 4G/ReBAR、`0 mV` | **MBR 系统盘（传统 Legacy 引导）必选！** 老显卡（如 `R9 390` 等不支持 ReBAR 的老卡）/ 矿卡 / 无 UEFI GOP 亮机卡 / 不确定分区表或兼容性 |
-| **甜点默认版** | `X94MFZH_8M.bin` | 关 CSM、开 4G/ReBAR、鸡血甜点预设 | **仅限**：已确认 **GPT 分区系统盘（UEFI 引导）** + 支持纯 UEFI/GOP 且兼容 Above 4G/ReBAR 的主流显卡 |
+| **兼容默认版（`_DEF`）** | `X94MFZH_DEF_8M.bin` | 保留全部魔改功能；开 CSM、关 4G/ReBAR、`0 mV` | **MBR 系统盘（传统 Legacy 引导）必选！** 老显卡（如 `R9 390` 等不支持 ReBAR 的老卡）/ 矿卡 / 无 UEFI GOP 亮机卡 / 不确定分区表或兼容性 |
+| **甜点调优版** | `X94MFZH_8M.bin` | 关 CSM、开 4G/ReBAR、鸡血甜点预设 | **仅限**：已确认 **GPT 分区系统盘（UEFI 引导）** + 支持纯 UEFI/GOP 且兼容 Above 4G/ReBAR 的主流显卡 |
 
 > **适用主板**：华南金牌 X99-4MF V1.0（单路 LGA2011-3 DDR4，桌面 8 系南桥 / ME `9.1.30.1008`，NCT5532D，16MB SPI 芯片，`$FID = X94MF005`）｜**验证状态**：🧪 静态全检通过，待实机回传  
 > **快速入口**：[📦 下载一键刷写套件](https://github.com/snow930/SnowMod-X99BIOS/releases/download/X94MF/Huananzhi-X99-4MF-flash-kit.zip) ｜ [English README](README_EN.md)
@@ -68,9 +78,9 @@
 ```text
 Huananzhi-X99-4MF/
 ├─ X94MFZH_8M.bin                       # 8MB BIOS 区镜像（推荐首选，不动原厂 IFD/ME）
-├─ X94MFZH_DEF_8M.bin                   # 原版默认版 8MB BIOS 区（保持原厂默认，老显卡/MBR 必选）
+├─ X94MFZH_DEF_8M.bin                   # 兼容默认版 8MB BIOS 区（保持原厂默认，老显卡/MBR 必选）
 ├─ X94MFZH.ROM                          # 16MB 完整镜像（原厂 IFD/ME + 魔改 BIOS 区）
-├─ X94MFZH_DEF.ROM                      # 原版默认版 16MB 完整镜像（保持原厂默认，编程器恢复用）
+├─ X94MFZH_DEF.ROM                      # 兼容默认版 16MB 完整镜像（保持原厂默认，编程器恢复用）
 ├─ 一键刷写BIOS.bat                      # SnowMod v6.5
 ├─ board.json                           # 主板策略、镜像与 SHA256
 ├─ X_DOS.bat / X_DOS_NOBACKUP.bat       # DOS：16MB 整片刷写脚本
@@ -83,9 +93,9 @@ Huananzhi-X99-4MF/
 | 文件 | 大小 (Bytes) | 说明 | MD5 | SHA-256 |
 |---|---:|---|---|---|
 | **`X94MFZH_8M.bin`** | `8,388,608` | 魔改 8MB 纯 BIOS 区（`0x800000–0xFFFFFF`，Windows `-bios` 首选） | `26c88ab5617cb0f8c6d6e3d600ba6c0a` | `0054f9d24678583def287d9c9c1e2f3ec8acf035d8a7d4500bf9174498c9339c` |
-| **`X94MFZH_DEF_8M.bin`** | `8,388,608` | 原版默认版 8MB 纯 BIOS 区（保持原厂默认，MBR / 老显卡兼容） | `7136611165d4cf34ccf4e65dcf035eac` | `3b2177f8b01c58053060d2675604e2967c1c24f089e5b282880759ea78334e9e` |
+| **`X94MFZH_DEF_8M.bin`** | `8,388,608` | 兼容默认版 8MB 纯 BIOS 区（保持原厂默认，MBR / 老显卡兼容） | `7136611165d4cf34ccf4e65dcf035eac` | `3b2177f8b01c58053060d2675604e2967c1c24f089e5b282880759ea78334e9e` |
 | **`X94MFZH.ROM`** | `16,777,216` | 魔改 16MB 完整镜像（前 8MB IFD/ME 与原厂逐字节一致） | `bb84ca01624a60567da56d9a407cc2cf` | `3b722b3bbe8dd8732634d658fff31fe4625e92a67eaee7b84d4f9e4ba29a29f3` |
-| **`X94MFZH_DEF.ROM`** | `16,777,216` | 原版默认版 16MB 完整镜像（前 8MB 原厂 IFD/ME，保持原厂默认） | `6842cb245c5773c1f76eb46d1411f8b5` | `85447366acb78c4db6c6a418ec889e8022ddad768a4098c6ab3defaf34da1c9b` |
+| **`X94MFZH_DEF.ROM`** | `16,777,216` | 兼容默认版 16MB 完整镜像（前 8MB 原厂 IFD/ME，保持原厂默认） | `6842cb245c5773c1f76eb46d1411f8b5` | `85447366acb78c4db6c6a418ec889e8022ddad768a4098c6ab3defaf34da1c9b` |
 | [`原厂底包/X94MF005.bin`](原厂底包/X94MF005.bin) | `16,777,216` | 原厂 16MB 底包（`X94MF005`，2023-11-20） | `3288856e228388f4e9d511df74da115a` | `c7b5c61340770cde6a07d38064607c51005a08c6298a6a4713a47037f1870702` |
 
 </details>

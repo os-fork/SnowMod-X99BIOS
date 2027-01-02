@@ -1,5 +1,15 @@
 # 华南金牌 HUANANZHI X99-TF V1.0（`G3X99016` 定制版 BIOS）
 
+> **固件选版 · 下载前必看**：不带 `_DEF` 的正式固件是**甜点调优版**；带 `_DEF` 的是**兼容默认版**。兼容默认版仍保留本板 SnowMod 魔改功能，仅采用兼容性默认设置，并非未修改的原厂 BIOS。不确定显卡 GOP、引导方式或供电散热时，优先选兼容默认版（须先核对 PCB/$FID 与本板刷写说明）。8MB BIOS 区与 16MB 整片不能混用。
+
+| 中文版本与容量 | 实际固件文件名（保持不变） |
+| --- | --- |
+| 🛡️ 兼容默认版（DEF） · 8MB BIOS 区 | `TFV10ZH_DEF_8M.bin` |
+| ⚡ 甜点调优版 · 8MB BIOS 区 | `TFV10ZH_8M.bin` |
+| 🛡️ 兼容默认版（DEF） · 16MB 整片 | `TFV10ZH_DEF.ROM` |
+| ⚡ 甜点调优版 · 16MB 整片 | `TFV10ZH.ROM` |
+
+
 > `兼容性体检.bat` 只读检测硬件，不运行 FPT。检查内容后按 C 复制。反馈时仅分享兼容性 JSON，切勿公开原始日志或备份。
 
 > **Windows 套件 v6.5**　运行 `一键刷写BIOS.bat`，以 `board.json` 和实际文件名为准，菜单编号随文件变化。`B` 仅备份，`R` 恢复本机备份，`I` 查看信息。请保存 `本机备份/` 和 `日志/`（兼容读取旧版 `本机备份/`）。`A → B` 单独备份整片，`A → E` 从已登记 ROM 提取并仅写 BIOS 区。
@@ -8,10 +18,10 @@
 
 | 版本 | 镜像文件 | 默认预设 | 适用场景 |
 | :--- | :--- | :--- | :--- |
-| **原版默认版（`_DEF`）** | `TFV10ZH_DEF_8M.bin` | 保留全部魔改功能；开 CSM、关 4G/ReBAR、`0 mV` | **MBR 系统盘（传统 Legacy 引导）必选！** 老显卡（如 `R9 390` 等不支持 ReBAR 的老卡）/ 矿卡 / 无 UEFI GOP 亮机卡 / 不确定分区表或兼容性 |
-| **甜点默认版** | `TFV10ZH_8M.bin` | 关 CSM、开 4G/ReBAR、鸡血甜点预设 | **仅限**：已确认 **GPT 分区系统盘（UEFI 引导）** + 支持纯 UEFI/GOP 且兼容 Above 4G/ReBAR 的主流显卡 |
+| **兼容默认版（`_DEF`）** | `TFV10ZH_DEF_8M.bin` | 保留全部魔改功能；开 CSM、关 4G/ReBAR、`0 mV` | **MBR 系统盘（传统 Legacy 引导）必选！** 老显卡（如 `R9 390` 等不支持 ReBAR 的老卡）/ 矿卡 / 无 UEFI GOP 亮机卡 / 不确定分区表或兼容性 |
+| **甜点调优版** | `TFV10ZH_8M.bin` | 关 CSM、开 4G/ReBAR、鸡血甜点预设 | **仅限**：已确认 **GPT 分区系统盘（UEFI 引导）** + 支持纯 UEFI/GOP 且兼容 Above 4G/ReBAR 的主流显卡 |
 
-> **适用主板**：华南金牌 HUANANZHI `X99-TF V1.0`（`$FID = G3X99016`，DDR4/DDR3（以实机插槽为准），非 C612 8 系桌面拆机桥 `ME 9.1.40.1000`，`2021-10-01`，`NCT5532D`）｜**验证状态**：✅ 社区已实测（官网玩家实测 E5-2696 v3 + 64GB 三星 DDR3 + RX 570 刷 `_DEF` 原版默认版正常点亮）  
+> **适用主板**：华南金牌 HUANANZHI `X99-TF V1.0`（`$FID = G3X99016`，DDR4/DDR3（以实机插槽为准），非 C612 8 系桌面拆机桥 `ME 9.1.40.1000`，`2021-10-01`，`NCT5532D`）｜**验证状态**：✅ 社区已实测（官网玩家实测 E5-2696 v3 + 64GB 三星 DDR3 + RX 570 刷 `_DEF` 兼容默认版正常点亮）  
 > **快速入口**：[📦 下载一键刷写套件](https://github.com/snow930/SnowMod-X99BIOS/releases/download/TFV10/Huananzhi-X99-TF-V1.0-flash-kit.zip) ｜ [English Version](README_EN.md)
 
 基于 QQ 群华南 `X99-TF V1.0` 实机提取包 [`原厂底包/tfjix30.bin`](原厂底包/tfjix30.bin)（`$FID = G3X99016`，`2021-10-01`，DDR4/DDR3（以实机插槽为准），非 C612 8 系桌面拆机桥 `ME 9.1.40.1000`，`NCT5532D`）深度定制。彻底清除原机第三方 `XFMod`（`98171327`）并干净回填 `PAD`，修复 2021 年残缺的 `FIT[3]` / `FIT[4]`（`0xFFE8ADB0`，`FIT[4]` 清零为 `0xFF`），补齐 `Form 0x0081` 内存时序菜单与 `$SPF` 同步，并移植原生 ReBAR `PciBus`、启用 S3 唤醒恢复与 v5.1 三路独立负压鸡血。
@@ -33,12 +43,12 @@
 ## ⚠️ 刷前必看（4 条红线）
 
 > [!CAUTION]
-> 1. **严格核对主板批次（严禁跨刷）**：本固件已获 **✅ 社区已实测**（官网玩家实测 E5-2696 v3 + 64GB 三星 DDR3 + RX 570 刷 `_DEF` 原版默认版正常点亮；已完成 FV/FFS 校验和、LZMA 流、字库、`$SPF`/NVRAM 默认值、`UEFIExtract` 与 `audit-ffs` 静态审计）。**仅限华南金牌 HUANANZHI `X99-TF V1.0`（`$FID = G3X99016`，非 C612 8 系桌面拆机桥 `ME 9.1.40.1000`，DDR4/DDR3（以实机插槽为准））**；**严禁与华南 `X99-TF V2.0` / `X99-TF V3.0`（`C612` 南桥或不同板卡版本）混刷！** 首次刷写务必保留原厂备份；如刷后卡码/黑屏，请直接使用编程器整片写回 16MB 完整 `.ROM` 或原机备份（**严禁把 `_8M.bin` 夹写进 16MB 芯片**）。
+> 1. **严格核对主板批次（严禁跨刷）**：本固件已获 **✅ 社区已实测**（官网玩家实测 E5-2696 v3 + 64GB 三星 DDR3 + RX 570 刷 `_DEF` 兼容默认版正常点亮；已完成 FV/FFS 校验和、LZMA 流、字库、`$SPF`/NVRAM 默认值、`UEFIExtract` 与 `audit-ffs` 静态审计）。**仅限华南金牌 HUANANZHI `X99-TF V1.0`（`$FID = G3X99016`，非 C612 8 系桌面拆机桥 `ME 9.1.40.1000`，DDR4/DDR3（以实机插槽为准））**；**严禁与华南 `X99-TF V2.0` / `X99-TF V3.0`（`C612` 南桥或不同板卡版本）混刷！** 首次刷写务必保留原厂备份；如刷后卡码/黑屏，请直接使用编程器整片写回 16MB 完整 `.ROM` 或原机备份（**严禁把 `_8M.bin` 夹写进 16MB 芯片**）。
 > 2. **刷写前先选对版本（脚本会让你二选一）**：
->    - 选 **`[1]` 甜点默认版**（`TFV10ZH_8M.bin` / `TFV10ZH.ROM`）：显卡支持纯 UEFI/GOP 且系统盘为 GPT 分区，选这个**开箱即开原生 ReBAR 并启用 S3 唤醒恢复**。
->    - 选 **`[2]` 原版默认版**（`TFV10ZH_DEF_8M.bin` / `TFV10ZH_DEF.ROM`）：**老显卡、矿卡、无 GOP 显卡，或不确定自己显卡/系统支不支持纯 UEFI**，强烈选这个！全部魔改功能都在，仅将默认值恢复为原厂默认（保留原厂 CSM 开启与默认睡眠设置），**保证先安全亮机不黑屏**，进 BIOS 后再按需调整。
+>    - 选 **`[1]` 甜点调优版**（`TFV10ZH_8M.bin` / `TFV10ZH.ROM`）：显卡支持纯 UEFI/GOP 且系统盘为 GPT 分区，选这个**开箱即开原生 ReBAR 并启用 S3 唤醒恢复**。
+>    - 选 **`[2]` 兼容默认版**（`TFV10ZH_DEF_8M.bin` / `TFV10ZH_DEF.ROM`）：**老显卡、矿卡、无 GOP 显卡，或不确定自己显卡/系统支不支持纯 UEFI**，强烈选这个！全部魔改功能都在，仅将默认值恢复为原厂默认（保留原厂 CSM 开启与默认睡眠设置），**保证先安全亮机不黑屏**，进 BIOS 后再按需调整。
 > Windows 默认关闭整片写入。完整 ROM 仅供核对板型后使用编程器恢复。
-> 4. **避免中文 BIOS 乱码**：使用 `_DEF` 原版默认版或开启 CSM 时，**切勿在 `视频 (Video) = 传统模式 (Legacy)` 状态下直接开启 `大于 4G 地址解码`（Above 4G Decoding）**（会导致传统 VBE 初始化失败、回退 80×25 纯文本模式而满屏乱码）。现代 UEFI 显卡如需开启 4G/ReBAR，请直接刷甜点版并断电清 CMOS，或在 BIOS 内严格按顺序操作：**先将 `CSM → 视频` 改为 `UEFI` 保存重启 → 再禁用 `CSM` → 最后开启 `Above 4G` / `ReBAR`**；无 GOP 老卡/矿卡保持 `_DEF` 默认关闭 4G 即可。若已出现乱码，断电清 CMOS 即可恢复。
+> 4. **避免中文 BIOS 乱码**：使用 `_DEF` 兼容默认版或开启 CSM 时，**切勿在 `视频 (Video) = 传统模式 (Legacy)` 状态下直接开启 `大于 4G 地址解码`（Above 4G Decoding）**（会导致传统 VBE 初始化失败、回退 80×25 纯文本模式而满屏乱码）。现代 UEFI 显卡如需开启 4G/ReBAR，请直接刷甜点版并断电清 CMOS，或在 BIOS 内严格按顺序操作：**先将 `CSM → 视频` 改为 `UEFI` 保存重启 → 再禁用 `CSM` → 最后开启 `Above 4G` / `ReBAR`**；无 GOP 老卡/矿卡保持 `_DEF` 默认关闭 4G 即可。若已出现乱码，断电清 CMOS 即可恢复。
 
 ---
 
@@ -89,7 +99,7 @@
 | 进 BIOS 全屏乱码 | `CSM 视频 = 传统 (Legacy)` 下开了 `Above 4G` | 断电清 CMOS 恢复；切勿两者同开 |
 
 **Q：刷完开机黑屏或老显卡无画面显示怎么办？**  
-A：甜点版默认关闭了 CSM（纯 UEFI）。如果您使用的是不支持 UEFI GOP 的老旧显卡/矿卡，请改刷 **`[2]` 原版默认版（`TFV10ZH_DEF_8M.bin` / `TFV10ZH_DEF.ROM`）**，或临时用带 GOP 的显卡进入 BIOS 开启 `CSM 兼容支持`。
+A：甜点版默认关闭了 CSM（纯 UEFI）。如果您使用的是不支持 UEFI GOP 的老旧显卡/矿卡，请改刷 **`[2]` 兼容默认版（`TFV10ZH_DEF_8M.bin` / `TFV10ZH_DEF.ROM`）**，或临时用带 GOP 的显卡进入 BIOS 开启 `CSM 兼容支持`。
 
 **Q：进系统后 GPU-Z 显示 `Resizable BAR` 仍是 `Disabled` 怎么排查？**  
 A：请依次检查：
@@ -138,8 +148,8 @@ A：
 Huananzhi-X99-TF-V1.0/
 ├─ TFV10ZH.ROM                            # 16MB 完整镜像（原厂 IFD/ME + 魔改 BIOS 区）
 ├─ TFV10ZH_8M.bin                         # 甜点版 8MB 纯 BIOS 区（不动前 8MB IFD/ME）
-├─ TFV10ZH_DEF.ROM                        # 原版默认版 16MB 完整镜像（保留原厂默认，老显卡兼容）
-├─ TFV10ZH_DEF_8M.bin                     # 原版默认版 8MB 纯 BIOS 区（保留原厂默认，老显卡兼容）
+├─ TFV10ZH_DEF.ROM                        # 兼容默认版 16MB 完整镜像（保留原厂默认，老显卡兼容）
+├─ TFV10ZH_DEF_8M.bin                     # 兼容默认版 8MB 纯 BIOS 区（保留原厂默认，老显卡兼容）
 ├─ 一键刷写BIOS.bat     # SnowMod v6.5
 ├─ board.json     # 主板策略、镜像与 SHA256
 ├─ X_DOS.bat / X_DOS_NOBACKUP.bat     # DOS：16MB 整片刷写脚本
@@ -153,9 +163,9 @@ Huananzhi-X99-TF-V1.0/
 | 文件 | 大小 (Bytes) | 说明 | MD5 | SHA-256 |
 |---|---:|---|---|---|
 | **`TFV10ZH_8M.bin`** | `8,388,608` | 甜点版 8MB 纯 BIOS 区（Windows `-bios` 首选） | `df9a9b5bad940ea451eff22ef26128c6` | `9a303be9f6d86041f3d7a433ed601c4d321a9b1502a370e553876911c0154e77` |
-| **`TFV10ZH_DEF_8M.bin`** | `8,388,608` | 原版默认版 8MB 纯 BIOS 区（保留原厂默认设置，老显卡/无 GOP 兼容） | `3afa8623e2498efc991d4dafb4435f40` | `d48604f004af380bb6545547044c50a55dcc47e45ba319a81b508ee95dff8fb8` |
+| **`TFV10ZH_DEF_8M.bin`** | `8,388,608` | 兼容默认版 8MB 纯 BIOS 区（保留原厂默认设置，老显卡/无 GOP 兼容） | `3afa8623e2498efc991d4dafb4435f40` | `d48604f004af380bb6545547044c50a55dcc47e45ba319a81b508ee95dff8fb8` |
 | **`TFV10ZH.ROM`** | `16,777,216` | 魔改 16MB 完整镜像（原厂 IFD/ME + 魔改 BIOS 区） | `ff3804f489198f5d4fa48a932ae212f2` | `2176e06057187a92e79502c6ca9c2253f0b04174c62571d577ac016b1dd21bdb` |
-| **`TFV10ZH_DEF.ROM`** | `16,777,216` | 原版默认版 16MB 完整镜像（保留原厂默认设置，老显卡兼容） | `76bda6fbadbf014dd4762ea15965c671` | `b12b79d1a339119a5b64d774d7e73d2c304cb88275cbf7ff55d0e4a0d21240a8` |
+| **`TFV10ZH_DEF.ROM`** | `16,777,216` | 兼容默认版 16MB 完整镜像（保留原厂默认设置，老显卡兼容） | `76bda6fbadbf014dd4762ea15965c671` | `b12b79d1a339119a5b64d774d7e73d2c304cb88275cbf7ff55d0e4a0d21240a8` |
 | [`原厂底包/tfjix30.bin`](原厂底包/tfjix30.bin) | `16,777,216` | 原厂 16MB 底包（`$FID = G3X99016`，`2021-10-01`） | `9ABE039FA76410561C410122F502F2E4` | `BCBD7594CA66F4D18D26A1D2980F238ACAFEDB8E2ED646DCBAA0E5D2297EE7AC` |
 
 </details>

@@ -107,6 +107,40 @@ jobs:
                   return "sha256:" + hashlib.file_digest(stream, "sha256").hexdigest()
           expected = {p.name: (local_digest(p), p.stat().st_size) for p in files}
           delays = (2, 5, 10)
+          # Display metadata only: derive labels from the registered role, never rename assets.
+          manifest = json.loads(pathlib.Path("manifest.json").read_text(encoding="utf-8"))
+          boards = [b for b in manifest["boards"] if b["id"] == directory]
+          if len(boards) != 1:
+              raise SystemExit("Missing or duplicate manifest board")
+          role_labels = {
+              "bios_8m_primary": "甜点调优版 · 8MB BIOS 区",
+              "bios_8m_default": "兼容默认版 (DEF) · 8MB BIOS 区",
+              "full_rom": "甜点调优版 · 16MB 整片",
+              "full_rom_default": "兼容默认版 (DEF) · 16MB 整片",
+          }
+          labels = {}
+          for variant in boards[0]["variants"]:
+              name = variant["name"]
+              if variant["role"] not in role_labels or name not in expected:
+                  raise SystemExit("Unexpected registered firmware variant: " + name)
+              if expected[name] != ("sha256:" + variant["sha256"], variant["size"]):
+                  raise SystemExit("Staged firmware does not match manifest: " + name)
+              edition = ""
+              if directory == "Huananzhi-X99-T8-V7.0":
+                  if name.startswith("T8V70EN"):
+                      edition = " · 纯英文界面"
+                  elif name.startswith("T8V70ZH"):
+                      edition = " · 中英对照"
+              elif directory == "HSGM-X99-PF7":
+                  if name.startswith("PF7ZH_NATIVE"):
+                      edition = " · 原生 ReBAR"
+                  elif name.startswith("PF7ZH"):
+                      edition = " · ReBarDxe"
+              labels[name] = role_labels[variant["role"]] + edition + " · " + name
+          zips = [p.name for p in files if p.suffix.lower() == ".zip"]
+          if len(zips) != 1 or set(expected) != set(labels) | set(zips):
+              raise SystemExit("Unexpected staged asset set")
+          labels[zips[0]] = "完整刷写套件 · " + zips[0]
           
           def gh(*args):
               try:
@@ -166,6 +200,35 @@ jobs:
                   with dest.open("rb") as stream:
                       return "sha256:" + hashlib.file_digest(stream, "sha256").hexdigest() == digest
           
+          def ensure_asset_label(asset, name):
+              # PATCH only label; do not send a name or replace an asset for a label change.
+              if asset.get("label") == labels[name]:
+                  return False
+              asset_id = asset.get("id")
+              if not isinstance(asset_id, int):
+                  raise RuntimeError("Missing asset ID: " + name)
+              for attempt in range(len(delays) + 1):
+                  result = gh("api", "--method", "PATCH", f"repos/{repo}/releases/assets/{asset_id}",
+                              "-f", "label=" + labels[name])
+                  if result.returncode == 0:
+                      changed = json.loads(result.stdout)
+                      if (changed.get("id") != asset_id or changed.get("name") != name
+                              or changed.get("size") != asset.get("size")
+                              or changed.get("digest") != asset.get("digest")
+                              or changed.get("label") != labels[name]):
+                          raise RuntimeError("Asset label readback or identity mismatch: " + name)
+                      return True
+                  print(f"{tag}: label {name}, attempt {attempt + 1}: {result.stderr.strip()}", flush=True)
+                  latest = fetch_release()
+                  current = latest.get(name) if latest is not None else None
+                  if not current or current.get("id") != asset_id or not matches(current, name):
+                      raise RuntimeError("Asset changed while labeling: " + name)
+                  if current.get("label") == labels[name]:
+                      return True
+                  if not transient(result) or attempt == len(delays):
+                      raise RuntimeError("Asset label update failed: " + name)
+                  time.sleep(delays[attempt])
+
           def publish():
               assets = ensure_release()
               for path in files:
@@ -211,6 +274,25 @@ jobs:
               if bad:
                   raise RuntimeError("Missing or mismatching assets: " + ", ".join(bad))
               print(f"{tag}: all {len(expected)} assets SHA-256/size verified", flush=True)
+              # A label-only update must never lead to clobber/re-upload of matching firmware.
+              label_errors = []
+              changed_labels = False
+              for name in expected:
+                  try:
+                      changed_labels = ensure_asset_label(assets[name], name) or changed_labels
+                  except (RuntimeError, ValueError, KeyError) as exc:
+                      print(f"{tag}: {exc}", flush=True)
+                      label_errors.append(name)
+              if changed_labels:
+                  assets = fetch_release()
+                  if assets is None:
+                      raise RuntimeError("Release disappeared before label verification")
+              for name in expected:
+                  if not matches(assets.get(name), name) or assets[name].get("label") != labels[name]:
+                      label_errors.append(name)
+              if label_errors:
+                  raise RuntimeError("Unverified asset labels: " + ", ".join(sorted(set(label_errors))))
+              print(f"{tag}: all {len(expected)} asset labels verified", flush=True)
           
           try:
               publish()

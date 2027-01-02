@@ -1,13 +1,21 @@
 # 技嘉 Gigabyte GA-X99-UD4 (rev. 1.0)（BIOS F22，SnowMod-X99BIOS v5.5 编程器专用定制版）
 
+> **固件选版 · 下载前必看**：不带 `_DEF` 的正式固件是**甜点调优版**；带 `_DEF` 的是**兼容默认版**。兼容默认版仍保留本板 SnowMod 魔改功能，仅采用兼容性默认设置，并非未修改的原厂 BIOS。不确定显卡 GOP、引导方式或供电散热时，优先选兼容默认版（须先核对 PCB/$FID 与本板刷写说明）。8MB BIOS 区与 16MB 整片不能混用。
+
+| 中文版本与容量 | 实际固件文件名（保持不变） |
+| --- | --- |
+| 🛡️ 兼容默认版（DEF） · 16MB 整片 | `GAX99UD4_DEF.ROM` |
+| ⚡ 甜点调优版 · 16MB 整片 | `GAX99UD4.ROM` |
+
+
 > `兼容性体检.bat` 只读检测硬件，不运行 FPT。检查内容后按 C 复制。反馈时仅分享兼容性 JSON，切勿公开原始日志或备份。
 
 ### 选版必看（MBR 系统盘必选 `_DEF`）
 
 | 版本 | 镜像文件 | 默认预设 | 适用场景 |
 | :--- | :--- | :--- | :--- |
-| **原版默认版（`_DEF`）** | `GAX99UD4_DEF.ROM` | 保留全部魔改功能；开 CSM、关 4G/ReBAR、原厂默认值 | **MBR 系统盘（传统 Legacy 引导）必选！** 老显卡 / 矿卡 / 无 UEFI GOP 亮机卡 / 不确定分区表或兼容性 |
-| **甜点默认版** | `GAX99UD4.ROM` | 关 CSM、开 4G/ReBAR、OpROM 纯 UEFI、鸡血与功耗墙甜点预设 | **仅限**：已确认 **GPT 分区系统盘（UEFI 引导）** + 支持纯 UEFI/GOP 且兼容 Above 4G/ReBAR 的主流显卡 |
+| **兼容默认版（`_DEF`）** | `GAX99UD4_DEF.ROM` | 保留全部魔改功能；开 CSM、关 4G/ReBAR、原厂默认值 | **MBR 系统盘（传统 Legacy 引导）必选！** 老显卡 / 矿卡 / 无 UEFI GOP 亮机卡 / 不确定分区表或兼容性 |
+| **甜点调优版** | `GAX99UD4.ROM` | 关 CSM、开 4G/ReBAR、OpROM 纯 UEFI、鸡血与功耗墙甜点预设 | **仅限**：已确认 **GPT 分区系统盘（UEFI 引导）** + 支持纯 UEFI/GOP 且兼容 Above 4G/ReBAR 的主流显卡 |
 
 > **适用主板**：技嘉 Gigabyte GA-X99-UD4 (rev. 1.0)（单路 LGA2011-3，DDR4，`$FID = 8A07AG07`，官方 BIOS `F22`，16 MB SPI Flash，**非标准 14 MB BIOS 布局 + DualBIOS**）｜ **验证状态**：⚠️ **未实机测试（Untested on real hardware）** —— **仅限 SPI 编程器整片 16 MB 刷写！**
 > **快速入口**：[English](README_EN.md)
@@ -27,7 +35,7 @@
 - **保留技嘉原厂 UI、Logo 与 M.I.T. 调压超频**：
   - 原厂自带中英文界面与技嘉 M.I.T. 电压/倍频调校菜单，本版不做汉化、不替换开机 Logo；解锁 `Platform` 隐藏的 `Page Policy (0x7D)` 与 `Memory Training (0x7E)` 菜单；仅注入 `SnowModBrandDxe v5.5`（`5A90D301`，品牌标签 `SnowMod-GAX99UD4-v5.5`）。
 - **双版本提供**：
-  - **`GAX99UD4.ROM`（甜点默认版）**：默认开启 `Above 4G`、关闭 `CSM`、Storage/Display/Other PCI OpROM `UEFI Only`、`Overclocking Lock = Disabled (raw=1)`、`Package C State = C0/C1`、`C3/C6/PCH DMI ASPM/L1 Substates/MemTest = Disabled`、`PL1/PL2 = Auto (1.2x/1.4x TDP)`、`PL1 Tau = 56s`（三处默认存储 `FV[0] StdDefaults` / `9221315B` / IFR 全部同步）。
+  - **`GAX99UD4.ROM`（甜点调优版）**：默认开启 `Above 4G`、关闭 `CSM`、Storage/Display/Other PCI OpROM `UEFI Only`、`Overclocking Lock = Disabled (raw=1)`、`Package C State = C0/C1`、`C3/C6/PCH DMI ASPM/L1 Substates/MemTest = Disabled`、`PL1/PL2 = Auto (1.2x/1.4x TDP)`、`PL1 Tau = 56s`（三处默认存储 `FV[0] StdDefaults` / `9221315B` / IFR 全部同步）。
   - **`GAX99UD4_DEF.ROM`（原版默认伴随版）**：保留全部魔改功能（鸡血/`ReBarDxe`/菜单解锁/品牌），默认设置全量保持技嘉 `F22` 原厂（`CSM` 开启、`Above 4G` 关闭、`Tau = 1s`），老显卡/无 GOP 显卡或 MBR 系统盘必选。
 
 ---

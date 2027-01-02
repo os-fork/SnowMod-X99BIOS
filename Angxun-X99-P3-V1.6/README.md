@@ -1,5 +1,15 @@
 # 昂迅 ANGXUN X99-P3 V1.6（定制版 BIOS）
 
+> **固件选版 · 下载前必看**：不带 `_DEF` 的正式固件是**甜点调优版**；带 `_DEF` 的是**兼容默认版**。兼容默认版仍保留本板 SnowMod 魔改功能，仅采用兼容性默认设置，并非未修改的原厂 BIOS。不确定显卡 GOP、引导方式或供电散热时，优先选兼容默认版（须先核对 PCB/$FID 与本板刷写说明）。8MB BIOS 区与 16MB 整片不能混用。
+
+| 中文版本与容量 | 实际固件文件名（保持不变） |
+| --- | --- |
+| 🛡️ 兼容默认版（DEF） · 8MB BIOS 区 | `AXP3V16ZH_DEF_8M.bin` |
+| ⚡ 甜点调优版 · 8MB BIOS 区 | `AXP3V16ZH_8M.bin` |
+| 🛡️ 兼容默认版（DEF） · 16MB 整片 | `AXP3V16ZH_DEF.ROM` |
+| ⚡ 甜点调优版 · 16MB 整片 | `AXP3V16ZH.ROM` |
+
+
 > `兼容性体检.bat` 只读检测硬件，不运行 FPT。检查内容后按 C 复制。反馈时仅分享兼容性 JSON，切勿公开原始日志或备份。
 
 > **Windows 套件 v6.5**　运行 `一键刷写BIOS.bat`，以 `board.json` 和实际文件名为准，菜单编号随文件变化。`B` 仅备份，`R` 恢复本机备份，`I` 查看信息。请保存 `本机备份/` 和 `日志/`（兼容读取旧版 `本机备份/`）。`A → B` 单独备份整片，`A → E` 从已登记 ROM 提取并仅写 BIOS 区。
@@ -8,8 +18,8 @@
 
 | 版本 | 镜像文件 | 默认预设 | 适用场景 |
 | :--- | :--- | :--- | :--- |
-| **原版默认版（`_DEF`）** | `AXP3V16ZH_DEF_8M.bin` | 保留全部魔改功能；开 CSM、关 4G/ReBAR、`0 mV` | **MBR 系统盘（传统 Legacy 引导）必选！** 老显卡（如 `R9 390` 等不支持 ReBAR 的老卡）/ 矿卡 / 无 UEFI GOP 亮机卡 / 不确定分区表或兼容性 |
-| **甜点默认版** | `AXP3V16ZH_8M.bin` | 关 CSM、开 4G/ReBAR、鸡血甜点预设 | **仅限**：已确认 **GPT 分区系统盘（UEFI 引导）** + 支持纯 UEFI/GOP 且兼容 Above 4G/ReBAR 的主流显卡 |
+| **兼容默认版（`_DEF`）** | `AXP3V16ZH_DEF_8M.bin` | 保留全部魔改功能；开 CSM、关 4G/ReBAR、`0 mV` | **MBR 系统盘（传统 Legacy 引导）必选！** 老显卡（如 `R9 390` 等不支持 ReBAR 的老卡）/ 矿卡 / 无 UEFI GOP 亮机卡 / 不确定分区表或兼容性 |
+| **甜点调优版** | `AXP3V16ZH_8M.bin` | 关 CSM、开 4G/ReBAR、鸡血甜点预设 | **仅限**：已确认 **GPT 分区系统盘（UEFI 引导）** + 支持纯 UEFI/GOP 且兼容 Above 4G/ReBAR 的主流显卡 |
 
 > [!CAUTION]
 > **昂迅 `X99-P3` 版本众多，官网存在 10+ 个跨南桥批次（横跨 C612 服务器南桥 SPS 与桌面 8 系南桥 ME 9.1，混刷必黑屏），刷写前务必核对主板 PCB 丝印准确版本号！**
@@ -42,7 +52,7 @@
 >    * `V9.01`（桌面 8 系南桥 / ME 9.1）请改用 [`Angxun-X99-P3-V9.01`](../Angxun-X99-P3-V9.01/README.md)；
 >    * 严禁与 `V1.2/V1.4/V1.5/V1.61/V1.62`、`V9.02` 或 `P32/P33/P3X` 盲目混刷（**混刷必黑屏**）。
 > 2. **未实机测试提示**：本固件 **⚠️ 暂未实机测试**（已通过 `x99_rom_inspect.py verify`、`x99_bios_localize.py verify`、`audit-ffs` 与 `UEFIExtract` BIOS 区 0 告警审计），首次刷写请保留备份并建议备好编程器。
-> 3. **选对变体**：现代 UEFI/GOP 显卡 + GPT 系统选 **`[1]` 甜点默认版**（`AXP3V16ZH_8M.bin`）；老显卡、矿卡、无 GOP 显卡或 MBR/Legacy 系统选 **`[2]` 原版默认版**（`AXP3V16ZH_DEF_8M.bin`，保持 CSM 开启保底亮机）。
+> 3. **选对变体**：现代 UEFI/GOP 显卡 + GPT 系统选 **`[1]` 甜点调优版**（`AXP3V16ZH_8M.bin`）；老显卡、矿卡、无 GOP 显卡或 MBR/Legacy 系统选 **`[2]` 兼容默认版**（`AXP3V16ZH_DEF_8M.bin`，保持 CSM 开启保底亮机）。
 > 4. **避免中文 BIOS 乱码**：在 `_DEF` 版或 CSM 开启时，切勿在 `视频 = 传统模式 (Legacy)` 下直接开启 `大于 4G 地址解码`。
 > 5. **优先只刷 8MB BIOS 区**：解压到纯英文短路径（如 `C:\AXP3V16\`），右键以管理员身份运行 `一键刷写BIOS.bat`（仅刷后 8MB，自动备份并回读校验）。
 
@@ -64,9 +74,9 @@
 | 文件 | 大小 (Bytes) | 说明 | MD5 | SHA-256 |
 |---|---:|---|---|---|
 | **`AXP3V16ZH_8M.bin`** | `8,388,608` | 魔改 8MB 纯 BIOS 区（Windows `-bios` 首选） | `db01303524d8a37f4924e4ae1f7e724a` | `6a1cbc48d7e4c167e9f1cb69133118913365f4f0c365b313edd1098c11e848a1` |
-| **`AXP3V16ZH_DEF_8M.bin`** | `8,388,608` | 原版默认版 8MB 纯 BIOS 区（老显卡/无 GOP 兼容） | `88479c18a96a6d5854dae5028fbde7cc` | `dda38082d247958ee496a4e11a9f686973b85908f0f0a9d82e64371e72a3d2d9` |
+| **`AXP3V16ZH_DEF_8M.bin`** | `8,388,608` | 兼容默认版 8MB 纯 BIOS 区（老显卡/无 GOP 兼容） | `88479c18a96a6d5854dae5028fbde7cc` | `dda38082d247958ee496a4e11a9f686973b85908f0f0a9d82e64371e72a3d2d9` |
 | **`AXP3V16ZH.ROM`** | `16,777,216` | 魔改 16MB 完整镜像（前 8MB 原厂 IFD/ME） | `7b3dc38495ec4ef357525a570b776276` | `f23f27f7fd7bff343d966a2f2154e21f0e5cb9b794a0f19a6111beb54a478351` |
-| **`AXP3V16ZH_DEF.ROM`** | `16,777,216` | 原版默认版 16MB 完整镜像（前 8MB 原厂 IFD/ME） | `70155c7b76188ef2453d8350c2d25cbd` | `c71459df3a805ecf2ad7d6d2b60998d6f82bd6e0b79704cb29d89ff1ad8fd6f0` |
+| **`AXP3V16ZH_DEF.ROM`** | `16,777,216` | 兼容默认版 16MB 完整镜像（前 8MB 原厂 IFD/ME） | `70155c7b76188ef2453d8350c2d25cbd` | `c71459df3a805ecf2ad7d6d2b60998d6f82bd6e0b79704cb29d89ff1ad8fd6f0` |
 | [`原厂底包/X99P3010.bin`](原厂底包/X99P3010.bin) | `16,777,216` | 原厂 16MB 底包（`X99P3010`，2026-03-11） | `69aa48296498739fc3e3a8ad5ac3e79b` | `cce5d169c9d3f17a3f3782ae04e0f3ff2f69639abf14d922cc04e7dbfba2dbf1` |
 
 <details>

@@ -1,5 +1,15 @@
 # 精粤 JGINYUE X99M-PLUS D3 ARGB（定制版 BIOS）
 
+> **固件选版 · 下载前必看**：不带 `_DEF` 的正式固件是**甜点调优版**；带 `_DEF` 的是**兼容默认版**。兼容默认版仍保留本板 SnowMod 魔改功能，仅采用兼容性默认设置，并非未修改的原厂 BIOS。不确定显卡 GOP、引导方式或供电散热时，优先选兼容默认版（须先核对 PCB/$FID 与本板刷写说明）。8MB BIOS 区与 16MB 整片不能混用。
+
+| 中文版本与容量 | 实际固件文件名（保持不变） |
+| --- | --- |
+| 🛡️ 兼容默认版（DEF） · 8MB BIOS 区 | `JYMPD3AZH_DEF_8M.bin` |
+| ⚡ 甜点调优版 · 8MB BIOS 区 | `JYMPD3AZH_8M.bin` |
+| 🛡️ 兼容默认版（DEF） · 16MB 整片 | `JYMPD3AZH_DEF.ROM` |
+| ⚡ 甜点调优版 · 16MB 整片 | `JYMPD3AZH.ROM` |
+
+
 > `兼容性体检.bat` 只读检测硬件，不运行 FPT。检查内容后按 C 复制。反馈时仅分享兼容性 JSON，切勿公开原始日志或备份。
 
 > **Windows 套件 v6.5**　运行 `一键刷写BIOS.bat`，以 `board.json` 和实际文件名为准，菜单编号随文件变化。`B` 仅备份，`R` 恢复本机备份，`I` 查看信息。请保存 `本机备份/` 和 `日志/`（兼容读取旧版 `本机备份/`）。`A → B` 单独备份整片，`A → E` 从已登记 ROM 提取并仅写 BIOS 区。
@@ -8,10 +18,10 @@
 
 | 版本 | 镜像文件 | 默认预设 | 适用场景 |
 | :--- | :--- | :--- | :--- |
-| **原版默认版（`_DEF`）** | `JYMPD3AZH_DEF_8M.bin` | 保留全部魔改功能；开 CSM、关 4G/ReBAR、`0 mV` | **MBR 系统盘（传统 Legacy 引导）必选！** 老显卡（如 `R9 390` 等不支持 ReBAR 的老卡）/ 矿卡 / 无 UEFI GOP 亮机卡 / 不确定分区表或兼容性 |
-| **甜点默认版** | `JYMPD3AZH_8M.bin` | 关 CSM、开 4G/ReBAR、鸡血甜点预设 | **仅限**：已确认 **GPT 分区系统盘（UEFI 引导）** + 支持纯 UEFI/GOP 且兼容 Above 4G/ReBAR 的主流显卡 |
+| **兼容默认版（`_DEF`）** | `JYMPD3AZH_DEF_8M.bin` | 保留全部魔改功能；开 CSM、关 4G/ReBAR、`0 mV` | **MBR 系统盘（传统 Legacy 引导）必选！** 老显卡（如 `R9 390` 等不支持 ReBAR 的老卡）/ 矿卡 / 无 UEFI GOP 亮机卡 / 不确定分区表或兼容性 |
+| **甜点调优版** | `JYMPD3AZH_8M.bin` | 关 CSM、开 4G/ReBAR、鸡血甜点预设 | **仅限**：已确认 **GPT 分区系统盘（UEFI 引导）** + 支持纯 UEFI/GOP 且兼容 Above 4G/ReBAR 的主流显卡 |
 
-> **适用主板**：精粤 JGINYUE X99M-PLUS D3 ARGB（单路 LGA2011-3 四通道 DDR3，非 C612 8 系桌面拆机桥 Intel ME `9.1.30.1008`，16MB SPI 芯片，`$FID = X9MP2016`，`2024-03-22` / 官网发布 `2024-04-13`，`NCT5532D`，6×5V 3 针 ARGB；本板原厂无 S3 睡眠模块，不开启 S3 休眠）｜**验证状态**：✅ 社区已实测（[Discussion #84](https://github.com/snow930/SnowMod-X99BIOS/discussions/84)：E5-2696 v3 / DDR3×4 / BC160，甜点默认版正常点亮，ReBAR enabled；具体镜像哈希、刷写方式及稳定性细节未核实。)  
+> **适用主板**：精粤 JGINYUE X99M-PLUS D3 ARGB（单路 LGA2011-3 四通道 DDR3，非 C612 8 系桌面拆机桥 Intel ME `9.1.30.1008`，16MB SPI 芯片，`$FID = X9MP2016`，`2024-03-22` / 官网发布 `2024-04-13`，`NCT5532D`，6×5V 3 针 ARGB；本板原厂无 S3 睡眠模块，不开启 S3 休眠）｜**验证状态**：✅ 社区已实测（[Discussion #84](https://github.com/snow930/SnowMod-X99BIOS/discussions/84)：E5-2696 v3 / DDR3×4 / BC160，甜点调优版正常点亮，ReBAR enabled；具体镜像哈希、刷写方式及稳定性细节未核实。)  
 > **快速入口**：[English Version](README_EN.md)
 
 基于精粤官网 [X99M-PLUS D3 ARGB 官方支持页](https://jginyue.com.cn/index/Article/show/cat_id/48/id/87) 下载包（原厂文件 `JGINYUE_X99M.bin`，已归档为 [`原厂底包/X9MP2016_D3A.bin`](原厂底包/X9MP2016_D3A.bin)，`$FID = X9MP2016`，SMBIOS `JGINYUE / X99M PLUS D3/ARGB / V5.31 / MB-202403222024`）深度定制，完整保留原厂前 8MB IFD/ME（Intel ME `9.1.30.1008`）、硬件驱动与原厂板卡型号，并采用 `FV_MAIN` 零挪动原地 `PAD (0xF0)` 封装与高清 `SnowModGopLogoDxe` (`5A90D302`) 开机 Logo。追求**免外挂工具、开箱即用**：刷入后即可在 BIOS 的中英对照与批注菜单中直接调节 IA/CLR/SA 三路独立负压与全核鸡血，并原生支持 Resizable BAR；本板原厂无 S3 睡眠模块，`ACPI Sleep State` 保持原厂禁用、不开启 S3 休眠。
@@ -34,7 +44,7 @@
 > 1. **核对主板批次与南桥（严禁跨刷）**：本固件**仅限精粤 JGINYUE X99M-PLUS D3 ARGB（DDR3，非 C612 8 系桌面拆机桥 Intel ME `9.1.30.1008`，`$FID = X9MP2016`，`V5.31`，`2024-03-22`，16MB SPI Flash，`NCT5532D`）**；**严禁刷入 `X99M-PLUS D3 V5.1`（`X9MP2014`）、DDR4 版 `X99M-PLUS D4`、早期 `X99M-PLUS D3 V4.x`（`X9MP2004` / `X9MP2009`）或 C612 版 `X99M-PLUS V1.0`（`X9MPS002`）！** 首次刷写务必保留原厂备份；如刷后卡码/黑屏，请直接使用编程器整片写回 16MB 完整 `.ROM` 或原机备份（严禁把 `_8M.bin` 夹写进 16MB 芯片）。
 > 2. **选对版本**：请严格按上方「选版必看」对照表选择；**MBR 系统盘与不支持 ReBAR 的老卡必选 `JYMPD3AZH_DEF_8M.bin`**。
 > 3. **优先只刷 8MB BIOS 区**：解压到**纯英文短路径**（例如 `C:\JYMPD3A\`），优先运行 **`一键刷写BIOS.bat`** 仅刷后 8MB，不动原厂 IFD/ME，风险最低且自带回读校验。
-> 4. **避免中文 BIOS 乱码**：使用 `_DEF` 原版默认版或开启 CSM 时，**切勿在 `视频 (Video) = 传统模式 (Legacy)` 状态下直接开启 `大于 4G 地址解码`（Above 4G Decoding）**（会导致传统 VBE 初始化失败、回退 80×25 纯文本模式而满屏乱码）。现代 UEFI 显卡如需开启 4G/ReBAR，请直接刷甜点版并断电清 CMOS，或在 BIOS 内按顺序操作：**先将 `CSM → 视频` 改为 `UEFI` 保存重启 → 再禁用 `CSM` → 最后开启 `Above 4G` / `ReBAR`**；无 GOP 老卡/矿卡保持 `_DEF` 默认关闭 4G 即可。若已出现乱码，断电清 CMOS 即可恢复。
+> 4. **避免中文 BIOS 乱码**：使用 `_DEF` 兼容默认版或开启 CSM 时，**切勿在 `视频 (Video) = 传统模式 (Legacy)` 状态下直接开启 `大于 4G 地址解码`（Above 4G Decoding）**（会导致传统 VBE 初始化失败、回退 80×25 纯文本模式而满屏乱码）。现代 UEFI 显卡如需开启 4G/ReBAR，请直接刷甜点版并断电清 CMOS，或在 BIOS 内按顺序操作：**先将 `CSM → 视频` 改为 `UEFI` 保存重启 → 再禁用 `CSM` → 最后开启 `Above 4G` / `ReBAR`**；无 GOP 老卡/矿卡保持 `_DEF` 默认关闭 4G 即可。若已出现乱码，断电清 CMOS 即可恢复。
 
 ---
 
@@ -85,7 +95,7 @@
 | 进 BIOS 全屏乱码 | `CSM 视频 = 传统 (Legacy)` 下开了 `Above 4G` | 断电清 CMOS 恢复；切勿两者同开 |
 
 **Q：刷完开机黑屏或老显卡无画面显示怎么办？**  
-A：甜点版默认关闭了 CSM（纯 UEFI）。如果您使用的是不支持 UEFI GOP 的老旧显卡/矿卡，请改刷 **`[2]` 原版默认版（`JYMPD3AZH_DEF_8M.bin`）**，或临时用带 GOP 的显卡进入 BIOS 开启 `CSM 兼容支持`。
+A：甜点版默认关闭了 CSM（纯 UEFI）。如果您使用的是不支持 UEFI GOP 的老旧显卡/矿卡，请改刷 **`[2]` 兼容默认版（`JYMPD3AZH_DEF_8M.bin`）**，或临时用带 GOP 的显卡进入 BIOS 开启 `CSM 兼容支持`。
 
 **Q：进系统后 GPU-Z 显示 `Resizable BAR` 仍是 `Disabled` 怎么排查？**  
 A：请依次检查：
@@ -138,9 +148,9 @@ A：
 ```text
 Jingyue-X99M-PLUS-D3-ARGB/
 ├─ JYMPD3AZH_8M.bin                         # 8MB BIOS 区镜像（推荐首选，不动原厂 IFD/ME）
-├─ JYMPD3AZH_DEF_8M.bin                     # 原版默认版 8MB BIOS 区（保持原厂默认，老显卡兼容）
+├─ JYMPD3AZH_DEF_8M.bin                     # 兼容默认版 8MB BIOS 区（保持原厂默认，老显卡兼容）
 ├─ JYMPD3AZH.ROM                            # 16MB 完整镜像（原厂 IFD/ME + 魔改 BIOS 区）
-├─ JYMPD3AZH_DEF.ROM                        # 原版默认版 16MB 完整镜像（保持原厂默认，老显卡兼容）
+├─ JYMPD3AZH_DEF.ROM                        # 兼容默认版 16MB 完整镜像（保持原厂默认，老显卡兼容）
 ├─ 一键刷写BIOS.bat     # SnowMod v6.5
 ├─ board.json     # 主板策略、镜像与 SHA256
 ├─ X_DOS.bat / X_DOS_NOBACKUP.bat   # DOS：16MB 整片刷写脚本
@@ -154,9 +164,9 @@ Jingyue-X99M-PLUS-D3-ARGB/
 | 文件 | 大小 (Bytes) | 说明 | MD5 | SHA-256 |
 |---|---:|---|---|---|
 | **`JYMPD3AZH_8M.bin`** | `8,388,608` | 魔改 8MB 纯 BIOS 区（`0x800000–0xFFFFFF`，Windows `-bios` 首选） | `de49df21aa2a89c1c0df676a035d4a34` | `d93b9332f404c017e1902b3855e1b3b189be49975450a40bf51127946c329f65` |
-| **`JYMPD3AZH_DEF_8M.bin`** | `8,388,608` | 原版默认版 8MB 纯 BIOS 区（保持原厂默认设置，老显卡/无 GOP 兼容） | `310aaf7ce6cf1248a3be92365953ee1c` | `8583d19abc5f5f9b56c43c235e5c6e10ecf205c86b9cb1b487b435efa4172657` |
+| **`JYMPD3AZH_DEF_8M.bin`** | `8,388,608` | 兼容默认版 8MB 纯 BIOS 区（保持原厂默认设置，老显卡/无 GOP 兼容） | `310aaf7ce6cf1248a3be92365953ee1c` | `8583d19abc5f5f9b56c43c235e5c6e10ecf205c86b9cb1b487b435efa4172657` |
 | **`JYMPD3AZH.ROM`** | `16,777,216` | 魔改 16MB 完整镜像（前 8MB IFD/ME 与原厂逐字节一致） | `fd8ccb4b8ee68cc6b2de1af9e7cb5892` | `5f1216c297fab7f6a8ca6c5377c36fcf0d2cc6966e01b09691f24e2cd62d6c30` |
-| **`JYMPD3AZH_DEF.ROM`** | `16,777,216` | 原版默认版 16MB 完整镜像（前 8MB 原厂 IFD/ME，保持原厂默认设置，老显卡兼容） | `21fe8b65e0cb34ce649b284cc8e392bf` | `5b76d60d9d86c5a546d2ada3f9007c4e9c9d28a232477d9c033ea2a10511d5a1` |
+| **`JYMPD3AZH_DEF.ROM`** | `16,777,216` | 兼容默认版 16MB 完整镜像（前 8MB 原厂 IFD/ME，保持原厂默认设置，老显卡兼容） | `21fe8b65e0cb34ce649b284cc8e392bf` | `5b76d60d9d86c5a546d2ada3f9007c4e9c9d28a232477d9c033ea2a10511d5a1` |
 | [`原厂底包/X9MP2016_D3A.bin`](原厂底包/X9MP2016_D3A.bin) | `16,777,216` | 原厂 16MB 底包（`X9MP2016`，2024-03-22） | `e1b9d40030427cedcaf7728ea2b321b6` | `e4e5b051bcad6ca6a7427c161795be1ee8383395a71e45618271ce8b4c964f21` |
 
 </details>

@@ -1,5 +1,19 @@
 # 火神革命 X99-PF7（定制版 BIOS）
 
+> **固件选版 · 下载前必看**：不带 `_DEF` 的正式固件是**甜点调优版**；带 `_DEF` 的是**兼容默认版**。兼容默认版仍保留本板 SnowMod 魔改功能，仅采用兼容性默认设置，并非未修改的原厂 BIOS。不确定显卡 GOP、引导方式或供电散热时，优先选兼容默认版（须先核对 PCB/$FID 与本板刷写说明）。8MB BIOS 区与 16MB 整片不能混用。
+
+| 中文版本与容量 | 实际固件文件名（保持不变） |
+| --- | --- |
+| 🛡️ 兼容默认版（DEF） · 8MB BIOS 区 · ReBarDxe | `PF7ZH_DEF_8M.bin` |
+| 🛡️ 兼容默认版（DEF） · 8MB BIOS 区 · 原生 ReBAR | `PF7ZH_NATIVE_DEF_8M.bin` |
+| ⚡ 甜点调优版 · 8MB BIOS 区 · ReBarDxe | `PF7ZH_8M.bin` |
+| ⚡ 甜点调优版 · 8MB BIOS 区 · 原生 ReBAR | `PF7ZH_NATIVE_8M.bin` |
+| 🛡️ 兼容默认版（DEF） · 16MB 整片 · ReBarDxe | `PF7ZH_DEF.ROM` |
+| 🛡️ 兼容默认版（DEF） · 16MB 整片 · 原生 ReBAR | `PF7ZH_NATIVE_DEF.ROM` |
+| ⚡ 甜点调优版 · 16MB 整片 · ReBarDxe | `PF7ZH.ROM` |
+| ⚡ 甜点调优版 · 16MB 整片 · 原生 ReBAR | `PF7ZH_NATIVE.ROM` |
+
+
 > `兼容性体检.bat` 只读检测硬件，不运行 FPT。检查内容后按 C 复制。反馈时仅分享兼容性 JSON，切勿公开原始日志或备份。
 
 > **Windows 套件 v6.5**　运行 `一键刷写BIOS.bat`，以 `board.json` 和实际文件名为准，菜单编号随文件变化。`B` 仅备份，`R` 恢复本机备份，`I` 查看信息。请保存 `本机备份/` 和 `日志/`（兼容读取旧版 `本机备份/`）。`A → B` 单独备份整片，`A → E` 从已登记 ROM 提取并仅写 BIOS 区。
@@ -8,8 +22,8 @@
 
 | 版本 | 镜像文件 | 默认预设 | 适用场景 |
 | :--- | :--- | :--- | :--- |
-| **原版默认版（`_DEF`）** | `PF7ZH_DEF_8M.bin` | 保留全部魔改功能；开 CSM、关 4G/ReBAR、`0 mV` | **MBR 系统盘（传统 Legacy 引导）必选！** 老显卡（如 `R9 390` 等不支持 ReBAR 的老卡）/ 矿卡 / 无 UEFI GOP 亮机卡 / 不确定分区表或兼容性 |
-| **甜点默认版** | `PF7ZH_8M.bin` | 关 CSM、开 4G/ReBAR、鸡血甜点预设 | **仅限**：已确认 **GPT 分区系统盘（UEFI 引导）** + 支持纯 UEFI/GOP 且兼容 Above 4G/ReBAR 的主流显卡 |
+| **兼容默认版（`_DEF`）** | `PF7ZH_DEF_8M.bin` | 保留全部魔改功能；开 CSM、关 4G/ReBAR、`0 mV` | **MBR 系统盘（传统 Legacy 引导）必选！** 老显卡（如 `R9 390` 等不支持 ReBAR 的老卡）/ 矿卡 / 无 UEFI GOP 亮机卡 / 不确定分区表或兼容性 |
+| **甜点调优版** | `PF7ZH_8M.bin` | 关 CSM、开 4G/ReBAR、鸡血甜点预设 | **仅限**：已确认 **GPT 分区系统盘（UEFI 引导）** + 支持纯 UEFI/GOP 且兼容 Above 4G/ReBAR 的主流显卡 |
 
 > **适用主板**：火神革命（HSGM）X99-PF7（单路 LGA2011-3，16 MB SPI Flash，`$FID = G3X99911`）
 > **验证状态**：✅ 社区已实测
@@ -30,11 +44,11 @@
 > [!CAUTION]
 > 1. **核对主板型号**：刷写有风险！请确认你的主板确认为 **火神革命（HSGM）X99-PF7（16 MB SPI Flash）**，不要跨型号盲刷；本版已通过社区实机反馈验证，但仍建议刷前备好稳定电源（UPS）并留意备份文件。
 > 2. **认准 4 个固件版本怎么选**：运行刷写脚本时会出现 `[1]-[4]` 四个选项：
->    - **`[3]` 原生 ReBAR 甜点默认版（`PF7ZH_NATIVE_8M.bin`，现代显卡首选推荐）**：默认关闭 CSM、开启 Above 4G 与原生 ReBAR，清 CMOS 后**免运行 `ReBarState.exe`** 直接生效。
->    - **`[1]` ReBarDxe 甜点默认版（`PF7ZH_8M.bin`）**：沿用 `ReBarDxe` 方案，默认关闭 CSM，进系统后需运行一次 `ReBarState.exe` 输入 `32` 开启 ReBAR。
->    - **`[2]` / `[4]` 原版默认版（`*_DEF_*`，老显卡兼容）**：保留全部魔改功能与汉字菜单，仅把默认设置恢复为原厂默认（默认开启 CSM、关闭 Above 4G/ReBAR），**专为关闭 CSM 后黑屏的老显卡 / 无 GOP 显卡准备**。
+>    - **`[3]` 原生 ReBAR 甜点调优版（`PF7ZH_NATIVE_8M.bin`，现代显卡首选推荐）**：默认关闭 CSM、开启 Above 4G 与原生 ReBAR，清 CMOS 后**免运行 `ReBarState.exe`** 直接生效。
+>    - **`[1]` ReBarDxe 甜点调优版（`PF7ZH_8M.bin`）**：沿用 `ReBarDxe` 方案，默认关闭 CSM，进系统后需运行一次 `ReBarState.exe` 输入 `32` 开启 ReBAR。
+>    - **`[2]` / `[4]` 兼容默认版（`*_DEF_*`，老显卡兼容）**：保留全部魔改功能与汉字菜单，仅把默认设置恢复为原厂默认（默认开启 CSM、关闭 Above 4G/ReBAR），**专为关闭 CSM 后黑屏的老显卡 / 无 GOP 显卡准备**。
 > 3. **优先只刷 8 MB BIOS 区**：解压后请把文件夹放到**纯英文短路径**（例如 `C:\PF7\`），优先运行 **`一键刷写BIOS.bat`** 仅刷写 8 MB BIOS 区域——这样能完整保留你主板原机的 IFD/ME 与网卡 MAC 地址，风险最低。
-> 4. **避免中文 BIOS 乱码**：使用 `_DEF` 原版默认版或开启 CSM 时，**切勿在 `视频 (Video) = 传统模式 (Legacy)` 状态下直接开启 `大于 4G 地址解码`（Above 4G Decoding）**（会导致传统 VBE 初始化失败、回退 80×25 纯文本模式而满屏乱码）。现代 UEFI 显卡如需开启 4G/ReBAR，请直接刷甜点版并断电清 CMOS，或在 BIOS 内按顺序操作：**先将 `CSM → 视频` 改为 `UEFI` 保存重启 → 再禁用 `CSM` → 最后开启 `Above 4G` / `ReBAR`**；无 GOP 老卡/矿卡保持 `_DEF` 默认关闭 4G 即可。若已出现乱码，断电清 CMOS 即可恢复。
+> 4. **避免中文 BIOS 乱码**：使用 `_DEF` 兼容默认版或开启 CSM 时，**切勿在 `视频 (Video) = 传统模式 (Legacy)` 状态下直接开启 `大于 4G 地址解码`（Above 4G Decoding）**（会导致传统 VBE 初始化失败、回退 80×25 纯文本模式而满屏乱码）。现代 UEFI 显卡如需开启 4G/ReBAR，请直接刷甜点版并断电清 CMOS，或在 BIOS 内按顺序操作：**先将 `CSM → 视频` 改为 `UEFI` 保存重启 → 再禁用 `CSM` → 最后开启 `Above 4G` / `ReBAR`**；无 GOP 老卡/矿卡保持 `_DEF` 默认关闭 4G 即可。若已出现乱码，断电清 CMOS 即可恢复。
 
 ## 🚀 三步刷写与上手
 
@@ -84,7 +98,7 @@
 | 进 BIOS 全屏乱码 | `CSM 视频 = 传统 (Legacy)` 下开了 `Above 4G` | 断电清 CMOS 恢复；切勿两者同开 |
 
 **Q：刷完开不了机、卡自检或黑屏进不去 BIOS 怎么办？**
-- 绝大多数黑屏是因为老显卡不支持纯 UEFI（关闭 CSM 后无输出）。请先尝试断电扣电池清 CMOS；若仍黑屏，用带 GOP 的新显卡或外接编程器改刷 **`[2]` / `[4]` 原版默认版（`PF7ZH_DEF_8M.bin` / `PF7ZH_NATIVE_DEF_8M.bin`）**，它会默认保持 CSM 开启，开箱即可点亮老显卡。
+- 绝大多数黑屏是因为老显卡不支持纯 UEFI（关闭 CSM 后无输出）。请先尝试断电扣电池清 CMOS；若仍黑屏，用带 GOP 的新显卡或外接编程器改刷 **`[2]` / `[4]` 兼容默认版（`PF7ZH_DEF_8M.bin` / `PF7ZH_NATIVE_DEF_8M.bin`）**，它会默认保持 CSM 开启，开箱即可点亮老显卡。
 
 **Q：进系统后 GPU-Z 显示 Resizable BAR 还是 Disabled？**
 - 先确认 BIOS 中 `大于 4G 地址解码` 已启用且 `CSM 兼容支持` 已禁用；如果刷的是 `PF7ZH_8M.bin`（选项 `[1]` ReBarDxe 版），清 CMOS 后状态变量会被重置，需要重新以管理员身份运行一次 **`ReBarState.exe`** 并输入 **`32`** 后重启（而 `PF7ZH_NATIVE_8M.bin` 原生版则无需此步）。
@@ -135,7 +149,7 @@
    - `大于 4G 地址解码 (Above 4G Decoding) = 启用`（`Setup+0x001E = 1`）
    - `CSM 兼容支持 (CSM Support) = 禁用`（`Setup+0x004A = 0`）
    - `ACPI 睡眠状态 (ACPI Sleep State / S3) = 禁用挂起`（`Setup+0x000A = 0`，防止 S3 唤醒丢失 MSR 状态）
-   - **原版默认版（`*_DEF_*`）**：完整保留全部魔改功能，同时将四重默认存储全量恢复为原厂默认设置（默认开启 CSM、关闭 Above 4G/ReBAR 等）。
+   - **兼容默认版（`*_DEF_*`）**：完整保留全部魔改功能，同时将四重默认存储全量恢复为原厂默认设置（默认开启 CSM、关闭 Above 4G/ReBAR 等）。
 7. **Windows 10/11 微软签名级微码安全旁路 (`微码开关工具.bat`)**：
    - 原位使用微软原生 WHQL 签名的 `mcupdate_AuthenticAMD.dll` 占位替代 `mcupdate_GenuineIntel.dll`（双备份并恢复 `TrustedInstaller` 权限），避免直接删/改名微码 DLL 导致的开机修复循环。
 
@@ -147,13 +161,13 @@
 ```text
 HSGM-X99-PF7/
 ├─ PF7ZH_8M.bin                    # 8MB BIOS 区镜像（ReBarDxe 版，需配合 ReBarState.exe）
-├─ PF7ZH_DEF_8M.bin                # 原版默认版 8MB BIOS 区（保持原厂默认，老显卡兼容）
+├─ PF7ZH_DEF_8M.bin                # 兼容默认版 8MB BIOS 区（保持原厂默认，老显卡兼容）
 ├─ PF7ZH.ROM                       # 16MB 完整镜像（ReBarDxe 版，原厂 IFD/ME + 魔改 BIOS 区）
-├─ PF7ZH_DEF.ROM                   # 原版默认版 16MB 完整镜像（保持原厂默认，老显卡兼容）
+├─ PF7ZH_DEF.ROM                   # 兼容默认版 16MB 完整镜像（保持原厂默认，老显卡兼容）
 ├─ PF7ZH_NATIVE_8M.bin             # 8MB BIOS 区镜像（新增：移植原生 PciBus ReBAR，绑定 Above 4G，免 ReBarState.exe）
-├─ PF7ZH_NATIVE_DEF_8M.bin         # 原版默认版 8MB BIOS 区（保持原厂默认，老显卡兼容）
+├─ PF7ZH_NATIVE_DEF_8M.bin         # 兼容默认版 8MB BIOS 区（保持原厂默认，老显卡兼容）
 ├─ PF7ZH_NATIVE.ROM                # 16MB 完整镜像（新增：移植原生 PciBus ReBAR，原厂 IFD/ME + 魔改 BIOS 区）
-├─ PF7ZH_NATIVE_DEF.ROM            # 原版默认版 16MB 完整镜像（保持原厂默认，老显卡兼容）
+├─ PF7ZH_NATIVE_DEF.ROM            # 兼容默认版 16MB 完整镜像（保持原厂默认，老显卡兼容）
 ├─ 一键刷写BIOS.bat     # SnowMod v6.5
 ├─ board.json     # 主板策略、镜像与 SHA256
 ├─ X_DOS.bat / X_DOS_NOBACKUP.bat  # DOS：16MB 整片刷写脚本

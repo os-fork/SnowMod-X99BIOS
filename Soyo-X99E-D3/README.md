@@ -1,5 +1,15 @@
 # 梅捷 SY-X99E-D3（定制版 BIOS）
 
+> **固件选版 · 下载前必看**：不带 `_DEF` 的正式固件是**甜点调优版**；带 `_DEF` 的是**兼容默认版**。兼容默认版仍保留本板 SnowMod 魔改功能，仅采用兼容性默认设置，并非未修改的原厂 BIOS。不确定显卡 GOP、引导方式或供电散热时，优先选兼容默认版（须先核对 PCB/$FID 与本板刷写说明）。8MB BIOS 区与 16MB 整片不能混用。
+
+| 中文版本与容量 | 实际固件文件名（保持不变） |
+| --- | --- |
+| 🛡️ 兼容默认版（DEF） · 8MB BIOS 区 | `X99ED3ZH_DEF_8M.bin` |
+| ⚡ 甜点调优版 · 8MB BIOS 区 | `X99ED3ZH_8M.bin` |
+| 🛡️ 兼容默认版（DEF） · 16MB 整片 | `X99ED3ZH_DEF.ROM` |
+| ⚡ 甜点调优版 · 16MB 整片 | `X99ED3ZH.ROM` |
+
+
 > `兼容性体检.bat` 只读检测硬件，不运行 FPT。检查内容后按 C 复制。反馈时仅分享兼容性 JSON，切勿公开原始日志或备份。
 
 > **Windows 套件 v6.5**　运行 `一键刷写BIOS.bat`，以 `board.json` 和实际文件名为准，菜单编号随文件变化。`B` 仅备份，`R` 恢复本机备份，`I` 查看信息。请保存 `本机备份/` 和 `日志/`（兼容读取旧版 `本机备份/`）。`A → B` 单独备份整片，`A → E` 从已登记 ROM 提取并仅写 BIOS 区。
@@ -8,8 +18,8 @@
 
 | 版本 | 镜像文件 | 默认预设 | 适用场景 |
 | :--- | :--- | :--- | :--- |
-| **原版默认版（`_DEF`）** | `X99ED3ZH_DEF_8M.bin` | 保留全部魔改功能；开 CSM、关 4G/ReBAR、`0 mV` | **MBR 系统盘（传统 Legacy 引导）必选！** 老显卡（如 `R9 390` 等不支持 ReBAR 的老卡）/ 矿卡 / 无 UEFI GOP 亮机卡 / 不确定分区表或兼容性 |
-| **甜点默认版** | `X99ED3ZH_8M.bin` | 关 CSM、开 4G/ReBAR、鸡血甜点预设 | **仅限**：已确认 **GPT 分区系统盘（UEFI 引导）** + 支持纯 UEFI/GOP 且兼容 Above 4G/ReBAR 的主流显卡 |
+| **兼容默认版（`_DEF`）** | `X99ED3ZH_DEF_8M.bin` | 保留全部魔改功能；开 CSM、关 4G/ReBAR、`0 mV` | **MBR 系统盘（传统 Legacy 引导）必选！** 老显卡（如 `R9 390` 等不支持 ReBAR 的老卡）/ 矿卡 / 无 UEFI GOP 亮机卡 / 不确定分区表或兼容性 |
+| **甜点调优版** | `X99ED3ZH_8M.bin` | 关 CSM、开 4G/ReBAR、鸡血甜点预设 | **仅限**：已确认 **GPT 分区系统盘（UEFI 引导）** + 支持纯 UEFI/GOP 且兼容 Above 4G/ReBAR 的主流显卡 |
 
 > **适用主板**：梅捷 SOYO SY-X99E-D3（单路 LGA2011-3，16 MB SPI Flash，`$FID = X9P31003`）
 > **验证状态**：⚠️ 暂未实机测试
@@ -30,10 +40,10 @@
 > [!CAUTION]
 > 1. **未实机测试提醒 & 核对型号**：本固件 **⚠️ 暂未实机测试**（已完成全部 FV/FFS 校验和、224 路 LZMA 流、点阵字库、原厂 IFD/ME 逐字节一致校验、`audit-ffs` 与 `capstone` 反汇编审计，尚待实机反馈）。刷写有风险，请确认主板为 **梅捷 SOYO SY-X99E-D3（单路 LGA2011-3，16 MB SPI Flash）**，刷前保证供电稳定。
 > 2. **刷写时选 `[1]` 还是 `[2]`？**：运行脚本时会提示选择版本：
->    - **`[1]` 甜点默认版（`X99ED3ZH_8M.bin` / `X99ED3ZH.ROM`，现代显卡推荐）**：默认关闭 CSM、开启 Above 4G 与原生 ReBAR，并启用鸡血/C-State/ASPM 调优。
->    - **`[2]` 原版默认版（`X99ED3ZH_DEF_8M.bin` / `X99ED3ZH_DEF.ROM`，老显卡兼容）**：保留全部魔改功能及中英对照与批注菜单，同时把默认设置恢复为原厂默认（默认开启 CSM、关闭 Above 4G/ReBAR），**专为关闭 CSM 后黑屏的老显卡 / 无 GOP 显卡准备**。
+>    - **`[1]` 甜点调优版（`X99ED3ZH_8M.bin` / `X99ED3ZH.ROM`，现代显卡推荐）**：默认关闭 CSM、开启 Above 4G 与原生 ReBAR，并启用鸡血/C-State/ASPM 调优。
+>    - **`[2]` 兼容默认版（`X99ED3ZH_DEF_8M.bin` / `X99ED3ZH_DEF.ROM`，老显卡兼容）**：保留全部魔改功能及中英对照与批注菜单，同时把默认设置恢复为原厂默认（默认开启 CSM、关闭 Above 4G/ReBAR），**专为关闭 CSM 后黑屏的老显卡 / 无 GOP 显卡准备**。
 > 3. **优先只刷 8 MB BIOS 区**：解压后请把目录放到**纯英文短路径**（例如 `C:\X99ED3\`），优先右键以管理员身份运行 **`一键刷写BIOS.bat`** 仅刷写 8 MB BIOS 区——不动原厂 IFD 与 ME，风险最低且自带字节校验与回读核对。
-> 4. **避免中文 BIOS 乱码**：使用 `_DEF` 原版默认版或开启 CSM 时，**切勿在 `视频 (Video) = 传统模式 (Legacy)` 状态下直接开启 `大于 4G 地址解码`（Above 4G Decoding）**（会导致传统 VBE 初始化失败、回退 80×25 纯文本模式而满屏乱码）。现代 UEFI 显卡如需开启 4G/ReBAR，请直接刷甜点版并断电清 CMOS，或在 BIOS 内按顺序操作：**先将 `CSM → 视频` 改为 `UEFI` 保存重启 → 再禁用 `CSM` → 最后开启 `Above 4G` / `ReBAR`**；无 GOP 老卡/矿卡保持 `_DEF` 默认关闭 4G 即可。若已出现乱码，断电清 CMOS 即可恢复。
+> 4. **避免中文 BIOS 乱码**：使用 `_DEF` 兼容默认版或开启 CSM 时，**切勿在 `视频 (Video) = 传统模式 (Legacy)` 状态下直接开启 `大于 4G 地址解码`（Above 4G Decoding）**（会导致传统 VBE 初始化失败、回退 80×25 纯文本模式而满屏乱码）。现代 UEFI 显卡如需开启 4G/ReBAR，请直接刷甜点版并断电清 CMOS，或在 BIOS 内按顺序操作：**先将 `CSM → 视频` 改为 `UEFI` 保存重启 → 再禁用 `CSM` → 最后开启 `Above 4G` / `ReBAR`**；无 GOP 老卡/矿卡保持 `_DEF` 默认关闭 4G 即可。若已出现乱码，断电清 CMOS 即可恢复。
 
 ## 🚀 三步刷写与上手
 
@@ -81,10 +91,10 @@
 | 进 BIOS 全屏乱码 | `CSM 视频 = 传统 (Legacy)` 下开了 `Above 4G` | 断电清 CMOS 恢复；切勿两者同开 |
 
 **Q：刷完开机黑屏、卡自检或显示器无信号怎么办？**
-- 常见于不支持纯 UEFI 的老显卡或无 GOP 显卡在关闭 CSM 后无画面输出。请先尝试断电扣电池清 CMOS；若仍黑屏，可临时更换带 GOP 的显卡或使用编程器刷入 **`[2]` 原版默认版（`X99ED3ZH_DEF_8M.bin` / `X99ED3ZH_DEF.ROM`）**，它会默认开启 CSM。
+- 常见于不支持纯 UEFI 的老显卡或无 GOP 显卡在关闭 CSM 后无画面输出。请先尝试断电扣电池清 CMOS；若仍黑屏，可临时更换带 GOP 的显卡或使用编程器刷入 **`[2]` 兼容默认版（`X99ED3ZH_DEF_8M.bin` / `X99ED3ZH_DEF.ROM`）**，它会默认开启 CSM。
 
 **Q：进系统后 GPU-Z 显示 ReBAR 是 Disabled 怎么办？**
-- 本版为原生 ReBAR，无需 `ReBarState.exe`。如果你刷的是 `[2]` 原版默认版（`_DEF`），进 BIOS 开启 `Above 4G Decoding` 和 `Re-Size BAR Support` 并关闭 `CSM` 即可；如果刷的是 `[1]` 甜点版仍显示禁用，请清一次 CMOS 或进 BIOS 按 `F3` 载入优化默认再按 `F4` 保存。
+- 本版为原生 ReBAR，无需 `ReBarState.exe`。如果你刷的是 `[2]` 兼容默认版（`_DEF`），进 BIOS 开启 `Above 4G Decoding` 和 `Re-Size BAR Support` 并关闭 `CSM` 即可；如果刷的是 `[1]` 甜点版仍显示禁用，请清一次 CMOS 或进 BIOS 按 `F3` 载入优化默认再按 `F4` 保存。
 
 **Q：怎么回退到刷机前或官方原厂底包？**
 1. **方式一（最推荐，还原刷机前备份）**：在纯英文目录中用管理员终端执行（还原刷写脚本自动生成的 8 MB 备份）：
@@ -121,7 +131,7 @@
    - 原厂 `PciBus (3C1DE39F)` 已原生支持 PCIe ExtCap `0x15`，分别读取 `Setup[0x47]`（`Above 4G Decoding`）与 `Setup[0x48]`（`Re-Size BAR Support`）；默认已双双开启并关闭 `CSM`，清 CMOS 后无需 `ReBarState.exe`。
 7. **四重默认存储全同步**
    - `FV[0] StdDefaults` + `9221315B` + `$SPF (FE612B72，含 ndef>0 尾部 DefaultId=0/1)` + `Setup/Platform IFR`（含 `CSM/Storage/Video` 显式 `EFI_IFR_DEFAULT 0x5B`）同步甜点配置：`Above 4G = Enabled`、`Re-Size BAR = Enabled`、`CSM = Disabled`、`Storage/Video/Other PCI OpROM = UEFI`、`ACPI Sleep State = Suspend Disabled`、`OverClocking Feature = Enabled`、`Overclocking Lock = Disabled`（反向 `raw=1`）、`Package C State limit = C2`、`CPU C3/C6 = Disabled`、`PCH DMI ASPM = Disabled`、`PCIe L1 Substates (RP1..8) = Disabled`、`MemTest = Disabled`、`Command Timing = Auto`、`Bi-directional PROCHOT# = Enabled`、`IA/CLR/SA Offset Prefix = [-]`；
-   - **原版默认版（`X99ED3ZH_DEF_8M.bin` / `X99ED3ZH_DEF.ROM`）**：完整保留全部魔改功能，同时将四重默认存储全量恢复为原厂默认设置（默认开启 CSM、关闭 Above 4G/ReBAR 等）。
+   - **兼容默认版（`X99ED3ZH_DEF_8M.bin` / `X99ED3ZH_DEF.ROM`）**：完整保留全部魔改功能，同时将四重默认存储全量恢复为原厂默认设置（默认开启 CSM、关闭 Above 4G/ReBAR 等）。
 
 </details>
 
@@ -131,9 +141,9 @@
 ```text
 Soyo-X99E-D3/
 ├─ X99ED3ZH_8M.bin                       # 8MB BIOS 区镜像（推荐首选，不动原厂 IFD/ME）
-├─ X99ED3ZH_DEF_8M.bin                   # 原版默认版 8MB BIOS 区（保持原厂默认，老显卡兼容）
+├─ X99ED3ZH_DEF_8M.bin                   # 兼容默认版 8MB BIOS 区（保持原厂默认，老显卡兼容）
 ├─ X99ED3ZH.ROM                          # 16MB 完整镜像（原厂 IFD/ME + 魔改 BIOS 区）
-├─ X99ED3ZH_DEF.ROM                      # 原版默认版 16MB 完整镜像（保持原厂默认，老显卡兼容）
+├─ X99ED3ZH_DEF.ROM                      # 兼容默认版 16MB 完整镜像（保持原厂默认，老显卡兼容）
 ├─ 一键刷写BIOS.bat     # SnowMod v6.5
 ├─ board.json     # 主板策略、镜像与 SHA256
 ├─ X_DOS.bat / X_DOS_NOBACKUP.bat  # DOS：16MB 整片刷写脚本
@@ -147,9 +157,9 @@ Soyo-X99E-D3/
 | 文件 | 大小 (Bytes) | 说明 | MD5 | SHA-256 |
 |---|---:|---|---|---|
 | **`X99ED3ZH_8M.bin`** | `8,388,608` | 魔改 8MB 纯 BIOS 区（`0x800000–0xFFFFFF`，Windows `-bios` 首选） | `e41959d535d155c6400f369d54484003` | `5d54eb629871662dffa2317dc717280d1f6db25bd990be2b2643844e9f9dc962` |
-| **`X99ED3ZH_DEF_8M.bin`** | `8,388,608` | 原版默认版 8MB 纯 BIOS 区（保持原厂默认设置，老显卡/无 GOP 兼容） | `98a290e0b45550f0b34ce24e45887adb` | `119b0258871618d416cefd83ad85a2d15cfc1cfde7f303810ad49ecdc2a6e704` |
+| **`X99ED3ZH_DEF_8M.bin`** | `8,388,608` | 兼容默认版 8MB 纯 BIOS 区（保持原厂默认设置，老显卡/无 GOP 兼容） | `98a290e0b45550f0b34ce24e45887adb` | `119b0258871618d416cefd83ad85a2d15cfc1cfde7f303810ad49ecdc2a6e704` |
 | **`X99ED3ZH.ROM`** | `16,777,216` | 魔改 16MB 完整镜像（前 8MB IFD/ME 与原厂逐字节一致） | `d08cfa616b18e55bfe5115483c855c85` | `44fd4b340318a982f9465d83c680359fdff40416359a5e1bd882151e81f4bf2c` |
-| **`X99ED3ZH_DEF.ROM`** | `16,777,216` | 原版默认版 16MB 完整镜像（前 8MB 原厂 IFD/ME，保持原厂默认设置，老显卡兼容） | `d2f0de8271479c89c8c99a37322853df` | `e850798fb5f8a36f6a5fcd372dac285c3fc2415dd7ce2e380e2a3498b547a29d` |
+| **`X99ED3ZH_DEF.ROM`** | `16,777,216` | 兼容默认版 16MB 完整镜像（前 8MB 原厂 IFD/ME，保持原厂默认设置，老显卡兼容） | `d2f0de8271479c89c8c99a37322853df` | `e850798fb5f8a36f6a5fcd372dac285c3fc2415dd7ce2e380e2a3498b547a29d` |
 | [`原厂底包/x9p31003-soyo.bin`](原厂底包/x9p31003-soyo.bin) | `16,777,216` | 原厂 16MB 底包（`X9P31003`） | `4a66901b28c128bcf01f101aa4f6b512` | `0c761eecdaf4fa87e0d4ab1466806aed67810b07bc911cc0f922e2d8804a8aac` |
 
 </details>

@@ -1,5 +1,15 @@
 # 华南金牌 X99-T8 GAMING V6.0（定制版 BIOS）
 
+> **固件选版 · 下载前必看**：不带 `_DEF` 的正式固件是**甜点调优版**；带 `_DEF` 的是**兼容默认版**。兼容默认版仍保留本板 SnowMod 魔改功能，仅采用兼容性默认设置，并非未修改的原厂 BIOS。不确定显卡 GOP、引导方式或供电散热时，优先选兼容默认版（须先核对 PCB/$FID 与本板刷写说明）。8MB BIOS 区与 16MB 整片不能混用。
+
+| 中文版本与容量 | 实际固件文件名（保持不变） |
+| --- | --- |
+| 🛡️ 兼容默认版（DEF） · 8MB BIOS 区 | `T8ZH_V60_DEF_8M.bin` |
+| ⚡ 甜点调优版 · 8MB BIOS 区 | `T8ZH_V60_8M.bin` |
+| 🛡️ 兼容默认版（DEF） · 16MB 整片 | `T8ZH_V60_DEF.ROM` |
+| ⚡ 甜点调优版 · 16MB 整片 | `T8ZH_V60.ROM` |
+
+
 > `兼容性体检.bat` 只读检测硬件，不运行 FPT。检查内容后按 C 复制。反馈时仅分享兼容性 JSON，切勿公开原始日志或备份。
 
 > **Windows 套件 v6.5**　运行 `一键刷写BIOS.bat`，以 `board.json` 和实际文件名为准，菜单编号随文件变化。`B` 仅备份，`R` 恢复本机备份，`I` 查看信息。请保存 `本机备份/` 和 `日志/`（兼容读取旧版 `本机备份/`）。`A → B` 单独备份整片，`A → E` 从已登记 ROM 提取并仅写 BIOS 区。
@@ -8,8 +18,8 @@
 
 | 版本 | 镜像文件 | 默认预设 | 适用场景 |
 | :--- | :--- | :--- | :--- |
-| **原版默认版（`_DEF`）** | `T8ZH_V60_DEF_8M.bin` | 保留全部魔改功能；开 CSM、关 4G/ReBAR、`0 mV` | **MBR 系统盘（传统 Legacy 引导）必选！** 老显卡（如 `R9 390` 等不支持 ReBAR 的老卡）/ 矿卡 / 无 UEFI GOP 亮机卡 / 不确定分区表或兼容性 |
-| **甜点默认版** | `T8ZH_V60_8M.bin` | 关 CSM、开 4G/ReBAR、鸡血甜点预设 | **仅限**：已确认 **GPT 分区系统盘（UEFI 引导）** + 支持纯 UEFI/GOP 且兼容 Above 4G/ReBAR 的主流显卡 |
+| **兼容默认版（`_DEF`）** | `T8ZH_V60_DEF_8M.bin` | 保留全部魔改功能；开 CSM、关 4G/ReBAR、`0 mV` | **MBR 系统盘（传统 Legacy 引导）必选！** 老显卡（如 `R9 390` 等不支持 ReBAR 的老卡）/ 矿卡 / 无 UEFI GOP 亮机卡 / 不确定分区表或兼容性 |
+| **甜点调优版** | `T8ZH_V60_8M.bin` | 关 CSM、开 4G/ReBAR、鸡血甜点预设 | **仅限**：已确认 **GPT 分区系统盘（UEFI 引导）** + 支持纯 UEFI/GOP 且兼容 Above 4G/ReBAR 的主流显卡 |
 
 > **适用主板**：HUANANZHI X99-T8 GAMING V6.0（8 条 DDR3 插槽，Intel C612，16 MB SPI Flash）  
 > **验证状态**：✅ 社区已实测（B 站玩家 [z栎樗z](https://www.bilibili.com/video/BV1mQCqz5ExC) 使用套件实机刷入成功，除主板故障灯/数码管不亮外其余功能全部正常）  
@@ -33,11 +43,11 @@
 
 > [!CAUTION]
 > 1. **核对主板型号与实测说明**：本固件仅限 **HUANANZHI X99-T8 GAMING V6.0**（8 条 DDR3 插槽，Intel C612，16 MB SPI Flash）使用。现已获 **✅ 社区已实测**（B 站玩家 [z栎樗z](https://www.bilibili.com/video/BV1mQCqz5ExC) 实机反馈除主板故障灯/数码管不亮外其余功能全部正常），刷前仍请务必确认主板版本与芯片一致，并做好备份后再动手。
-> 2. **刷写时请在 `[1]` 甜点默认版 与 `[2]` 原版默认版（`_DEF`）之间选对版本**：
->    - **`[1]` 甜点默认版**（`T8ZH_V60_8M.bin` / `T8ZH_V60.ROM`，绝大多数用户首选）：默认开启鸡血总开关、C0/C1 封装限制（关 C3/C6）、纯 UEFI（关 CSM）与原生 ReBAR，适合近十年支持 UEFI GOP 的主流显卡。
->    - **`[2]` 原版默认版**（`T8ZH_V60_DEF_8M.bin` / `T8ZH_V60_DEF.ROM`，老显卡/无 GOP 亮机卡专用）：完整保留全部魔改功能，但恢复原厂默认设置（**默认开启 CSM、关闭 Above 4G/ReBAR**），避免老显卡刷完黑屏。
+> 2. **刷写时请在 `[1]` 甜点调优版 与 `[2]` 兼容默认版（`_DEF`）之间选对版本**：
+>    - **`[1]` 甜点调优版**（`T8ZH_V60_8M.bin` / `T8ZH_V60.ROM`，绝大多数用户首选）：默认开启鸡血总开关、C0/C1 封装限制（关 C3/C6）、纯 UEFI（关 CSM）与原生 ReBAR，适合近十年支持 UEFI GOP 的主流显卡。
+>    - **`[2]` 兼容默认版**（`T8ZH_V60_DEF_8M.bin` / `T8ZH_V60_DEF.ROM`，老显卡/无 GOP 亮机卡专用）：完整保留全部魔改功能，但恢复原厂默认设置（**默认开启 CSM、关闭 Above 4G/ReBAR**），避免老显卡刷完黑屏。
 > Windows 默认关闭整片写入。完整 ROM 仅供核对板型后使用编程器恢复。
-> 4. **避免中文 BIOS 乱码**：使用 `_DEF` 原版默认版或开启 CSM 时，**切勿在 `视频 (Video) = 传统模式 (Legacy)` 状态下直接开启 `大于 4G 地址解码`（Above 4G Decoding）**（会导致传统 VBE 初始化失败、回退 80×25 纯文本模式而满屏乱码）。现代 UEFI 显卡如需开启 4G/ReBAR，请直接刷甜点版并断电清 CMOS，或在 BIOS 内按顺序操作：**先将 `CSM → 视频` 改为 `UEFI` 保存重启 → 再禁用 `CSM` → 最后开启 `Above 4G` / `ReBAR`**；无 GOP 老卡/矿卡保持 `_DEF` 默认关闭 4G 即可。若已出现乱码，断电清 CMOS 即可恢复。
+> 4. **避免中文 BIOS 乱码**：使用 `_DEF` 兼容默认版或开启 CSM 时，**切勿在 `视频 (Video) = 传统模式 (Legacy)` 状态下直接开启 `大于 4G 地址解码`（Above 4G Decoding）**（会导致传统 VBE 初始化失败、回退 80×25 纯文本模式而满屏乱码）。现代 UEFI 显卡如需开启 4G/ReBAR，请直接刷甜点版并断电清 CMOS，或在 BIOS 内按顺序操作：**先将 `CSM → 视频` 改为 `UEFI` 保存重启 → 再禁用 `CSM` → 最后开启 `Above 4G` / `ReBAR`**；无 GOP 老卡/矿卡保持 `_DEF` 默认关闭 4G 即可。若已出现乱码，断电清 CMOS 即可恢复。
 
 ---
 
@@ -45,7 +55,7 @@
 
 ### 第一步：备份并刷入固件
 
-1. **Windows 方式（推荐仅刷 8MB）**：将 `Huananzhi-X99-T8-V6.0` 放到**纯英文短路径**（例如 `D:\T8_V60\`），右键 [`一键刷写BIOS.bat`](一键刷写BIOS.bat) → **以管理员身份运行**，按提示选择 `[1]`（甜点默认版）或 `[2]`（原版默认版），FPT 工具提示确认时按 `Y`。
+1. **Windows 方式（推荐仅刷 8MB）**：将 `Huananzhi-X99-T8-V6.0` 放到**纯英文短路径**（例如 `D:\T8_V60\`），右键 [`一键刷写BIOS.bat`](一键刷写BIOS.bat) → **以管理员身份运行**，按提示选择 `[1]`（甜点调优版）或 `[2]`（兼容默认版），FPT 工具提示确认时按 `Y`。
    - 脚本会自动备份当前 8MB BIOS 为 `本机本机备份/<run>-BIOS备份.bin` 后刷入 `T8ZH_V60_8M.bin`（或 `_DEF_8M.bin`）。
 > Windows 默认关闭整片写入。完整 ROM 仅供核对板型后使用编程器恢复。
 
@@ -88,7 +98,7 @@
 | 进 BIOS 全屏乱码 | `CSM 视频 = 传统 (Legacy)` 下开了 `Above 4G` | 断电清 CMOS 恢复；切勿两者同开 |
 
 **Q：刷完后黑屏、进不了 BIOS 或老显卡无显示怎么办？**  
-A：甜点版默认关闭了 CSM（纯 UEFI）。如果你使用的是不支持 UEFI GOP 的老旧亮机卡，请在刷写脚本中选择 `[2]` 原版默认版（`T8ZH_V60_DEF_8M.bin`），或更换支持 UEFI 的显卡进入 BIOS 开启 CSM。
+A：甜点版默认关闭了 CSM（纯 UEFI）。如果你使用的是不支持 UEFI GOP 的老旧亮机卡，请在刷写脚本中选择 `[2]` 兼容默认版（`T8ZH_V60_DEF_8M.bin`），或更换支持 UEFI 的显卡进入 BIOS 开启 CSM。
 
 **Q：系统里 GPU-Z 显示 `Resizable BAR` 仍是 `Disabled` 怎么排查？**  
 A：请依次检查：
@@ -153,9 +163,9 @@ A：
 ```text
 Huananzhi-X99-T8-V6.0/
 ├─ T8ZH_V60_8M.bin                 # 8MB BIOS 区镜像（推荐首选，不动原厂 IFD/ME）
-├─ T8ZH_V60_DEF_8M.bin             # 原版默认版 8MB BIOS 区（保持原厂默认，老显卡兼容）
+├─ T8ZH_V60_DEF_8M.bin             # 兼容默认版 8MB BIOS 区（保持原厂默认，老显卡兼容）
 ├─ T8ZH_V60.ROM                    # 16MB 完整镜像（官方 T8V60 IFD/ME + 魔改 BIOS 区）
-├─ T8ZH_V60_DEF.ROM                # 原版默认版 16MB 完整镜像（保持原厂默认，老显卡兼容）
+├─ T8ZH_V60_DEF.ROM                # 兼容默认版 16MB 完整镜像（保持原厂默认，老显卡兼容）
 ├─ 一键刷写BIOS.bat     # SnowMod v6.5
 ├─ board.json     # 主板策略、镜像与 SHA256
 ├─ X_DOS.bat / X_DOS_NOBACKUP.bat    # DOS：16MB 整片刷写脚本

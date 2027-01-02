@@ -1,5 +1,15 @@
 # 科脑 X99-Turbo V1.31（定制版 BIOS）
 
+> **固件选版 · 下载前必看**：不带 `_DEF` 的正式固件是**甜点调优版**；带 `_DEF` 的是**兼容默认版**。兼容默认版仍保留本板 SnowMod 魔改功能，仅采用兼容性默认设置，并非未修改的原厂 BIOS。不确定显卡 GOP、引导方式或供电散热时，优先选兼容默认版（须先核对 PCB/$FID 与本板刷写说明）。8MB BIOS 区与 16MB 整片不能混用。
+
+| 中文版本与容量 | 实际固件文件名（保持不变） |
+| --- | --- |
+| 🛡️ 兼容默认版（DEF） · 8MB BIOS 区 | `TB131ZH_DEF_8M.bin` |
+| ⚡ 甜点调优版 · 8MB BIOS 区 | `TB131ZH_8M.bin` |
+| 🛡️ 兼容默认版（DEF） · 16MB 整片 | `TB131ZH_DEF.ROM` |
+| ⚡ 甜点调优版 · 16MB 整片 | `TB131ZH.ROM` |
+
+
 > `兼容性体检.bat` 只读检测硬件，不运行 FPT。检查内容后按 C 复制。反馈时仅分享兼容性 JSON，切勿公开原始日志或备份。
 
 > **Windows 套件 v6.5**　运行 `一键刷写BIOS.bat`，以 `board.json` 和实际文件名为准，菜单编号随文件变化。`B` 仅备份，`R` 恢复本机备份，`I` 查看信息。请保存 `本机备份/` 和 `日志/`（兼容读取旧版 `本机备份/`）。`A → B` 单独备份整片，`A → E` 从已登记 ROM 提取并仅写 BIOS 区。
@@ -8,8 +18,8 @@
 
 | 版本 | 镜像文件 | 默认预设 | 适用场景 |
 | :--- | :--- | :--- | :--- |
-| **原版默认版（`_DEF`）** | `TB131ZH_DEF_8M.bin` | 保留全部魔改功能；开 CSM、关 4G/ReBAR、`0 mV` | **MBR 系统盘（传统 Legacy 引导）必选！** 老显卡（如 `R9 390` 等不支持 ReBAR 的老卡）/ 矿卡 / 无 UEFI GOP 亮机卡 / 不确定分区表或兼容性 |
-| **甜点默认版** | `TB131ZH_8M.bin` | 关 CSM、开 4G/ReBAR、鸡血甜点预设 | **仅限**：已确认 **GPT 分区系统盘（UEFI 引导）** + 支持纯 UEFI/GOP 且兼容 Above 4G/ReBAR 的主流显卡 |
+| **兼容默认版（`_DEF`）** | `TB131ZH_DEF_8M.bin` | 保留全部魔改功能；开 CSM、关 4G/ReBAR、`0 mV` | **MBR 系统盘（传统 Legacy 引导）必选！** 老显卡（如 `R9 390` 等不支持 ReBAR 的老卡）/ 矿卡 / 无 UEFI GOP 亮机卡 / 不确定分区表或兼容性 |
+| **甜点调优版** | `TB131ZH_8M.bin` | 关 CSM、开 4G/ReBAR、鸡血甜点预设 | **仅限**：已确认 **GPT 分区系统盘（UEFI 引导）** + 支持纯 UEFI/GOP 且兼容 Above 4G/ReBAR 的主流显卡 |
 
 > **适用主板**：科脑 X99-Turbo V1.31（单路 LGA2011-3，桌面 8 系拆机桥 `ME 9.1.30.1008` / `PCHSTRP0 = 0x0020D7A2`，16MB SPI 芯片，`$FID = X99H8816`，`2023-02-24`，`IT8772E`）｜**验证状态**：⚠️ 未实机测试（基于 [Discussion #74](https://github.com/snow930/SnowMod-X99BIOS/discussions/74) 社区实机备份底包定制）  
 > **快速入口**：[📦 下载一键刷写套件](https://github.com/snow930/SnowMod-X99BIOS/releases/download/TB131/Koenao-X99-Turbo-V1.31-flash-kit.zip) ｜ [English Version](README_EN.md)
@@ -94,9 +104,9 @@
 ```text
 Koenao-X99-Turbo-V1.31/
 ├─ TB131ZH_8M.bin                        # 8MB BIOS 区镜像（甜点版，Windows -bios 首选）
-├─ TB131ZH_DEF_8M.bin                    # 原版默认版 8MB BIOS 区（MBR / 老显卡兼容）
+├─ TB131ZH_DEF_8M.bin                    # 兼容默认版 8MB BIOS 区（MBR / 老显卡兼容）
 ├─ TB131ZH.ROM                           # 16MB 完整镜像（原厂 IFD/ME + 魔改 BIOS 区）
-├─ TB131ZH_DEF.ROM                       # 原版默认版 16MB 完整镜像（编程器救砖/整片写）
+├─ TB131ZH_DEF.ROM                       # 兼容默认版 16MB 完整镜像（编程器救砖/整片写）
 ├─ 一键刷写BIOS.bat                      # SnowMod v6.5
 ├─ board.json                            # 主板策略、镜像与 SHA256
 ├─ X_DOS.bat / X_DOS_NOBACKUP.bat        # DOS：16MB 整片刷写脚本
@@ -109,9 +119,9 @@ Koenao-X99-Turbo-V1.31/
 | 文件 | 大小 (Bytes) | 说明 | MD5 | SHA-256 |
 |---|---:|---|---|---|
 | **`TB131ZH_8M.bin`** | `8,388,608` | 魔改 8MB 纯 BIOS 区（甜点版，Windows `-bios` 首选） | `dd74d01d3fbd38e5e789250b0d46fe1a` | `3eb5a328630ab96eacc1d27b28afd1d6421d7b67cf38691a7f1776b33cf2461b` |
-| **`TB131ZH_DEF_8M.bin`** | `8,388,608` | 原版默认版 8MB 纯 BIOS 区（MBR / 老显卡兼容） | `2ef42f359d78c051a53d2eb2d8b6729d` | `1915444a1c639c91832645f90c7e6e5f8eda0a045a4109ea30c31d8e863e1aa3` |
+| **`TB131ZH_DEF_8M.bin`** | `8,388,608` | 兼容默认版 8MB 纯 BIOS 区（MBR / 老显卡兼容） | `2ef42f359d78c051a53d2eb2d8b6729d` | `1915444a1c639c91832645f90c7e6e5f8eda0a045a4109ea30c31d8e863e1aa3` |
 | **`TB131ZH.ROM`** | `16,777,216` | 魔改 16MB 完整镜像（前 8MB 与原厂逐字节一致） | `db8c4b43dd57d77356831b2a29099bcc` | `43eb9c204e82ef6e88c2852a7d70d6a11baaad565da4ab61c49fd7e44ef2dc3c` |
-| **`TB131ZH_DEF.ROM`** | `16,777,216` | 原版默认版 16MB 完整镜像（干净原厂默认设置） | `89b11f195a80aaf30ddcf8aaaf3f3e3a` | `e4b9f58790ad1e5cded83344ab9db30e7ccb127522e1e11b507583446d3d8c83` |
+| **`TB131ZH_DEF.ROM`** | `16,777,216` | 兼容默认版 16MB 完整镜像（干净原厂默认设置） | `89b11f195a80aaf30ddcf8aaaf3f3e3a` | `e4b9f58790ad1e5cded83344ab9db30e7ccb127522e1e11b507583446d3d8c83` |
 | [`原厂底包/REC_16M_X9H8A00X_20230224.bin`](原厂底包/REC_16M_X9H8A00X_20230224.bin) | `16,777,216` | 社区备份 16MB 底包（`X99H8816`，`2023-02-24`） | `3706d71a15686b4ed11af948d8def5da` | `49f76396bee11ed44dd217aeab808ea1b43b5c7f0440267e93a398600a8d3a93` |
 
 </details>

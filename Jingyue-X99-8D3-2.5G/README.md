@@ -1,5 +1,15 @@
 # 精粤 JGINYUE X99-8D3/2.5G 双路（定制版 BIOS）
 
+> **固件选版 · 下载前必看**：不带 `_DEF` 的正式固件是**甜点调优版**；带 `_DEF` 的是**兼容默认版**。兼容默认版仍保留本板 SnowMod 魔改功能，仅采用兼容性默认设置，并非未修改的原厂 BIOS。不确定显卡 GOP、引导方式或供电散热时，优先选兼容默认版（须先核对 PCB/$FID 与本板刷写说明）。8MB BIOS 区与 16MB 整片不能混用。
+
+| 中文版本与容量 | 实际固件文件名（保持不变） |
+| --- | --- |
+| 🛡️ 兼容默认版（DEF） · 8MB BIOS 区 | `8D3ZH_DEF_8M.bin` |
+| ⚡ 甜点调优版 · 8MB BIOS 区 | `8D3ZH_8M.bin` |
+| 🛡️ 兼容默认版（DEF） · 16MB 整片 | `8D3ZH_DEF.ROM` |
+| ⚡ 甜点调优版 · 16MB 整片 | `8D3ZH.ROM` |
+
+
 > `兼容性体检.bat` 只读检测硬件，不运行 FPT。检查内容后按 C 复制。反馈时仅分享兼容性 JSON，切勿公开原始日志或备份。
 
 > **Windows 套件 v6.5**　运行 `一键刷写BIOS.bat`，以 `board.json` 和实际文件名为准，菜单编号随文件变化。`B` 仅备份，`R` 恢复本机备份，`I` 查看信息。请保存 `本机备份/` 和 `日志/`（兼容读取旧版 `本机备份/`）。`A → B` 单独备份整片，`A → E` 从已登记 ROM 提取并仅写 BIOS 区。
@@ -8,14 +18,14 @@
 
 | 版本 | 镜像文件 | 默认预设 | 适用场景 |
 | :--- | :--- | :--- | :--- |
-| **原版默认版（`_DEF`）** | `8D3ZH_DEF_8M.bin` | 保留全部魔改功能；开 CSM、关 4G/ReBAR、`0 mV` | **MBR 系统盘（传统 Legacy 引导）必选！** 老显卡（如 `R9 390` 等不支持 ReBAR 的老卡）/ 矿卡 / 无 UEFI GOP 亮机卡 / 不确定分区表或兼容性 |
-| **甜点默认版** | `8D3ZH_8M.bin` | 关 CSM、开 4G/ReBAR、鸡血甜点预设 | **仅限**：已确认 **GPT 分区系统盘（UEFI 引导）** + 支持纯 UEFI/GOP 且兼容 Above 4G/ReBAR 的主流显卡 |
+| **兼容默认版（`_DEF`）** | `8D3ZH_DEF_8M.bin` | 保留全部魔改功能；开 CSM、关 4G/ReBAR、`0 mV` | **MBR 系统盘（传统 Legacy 引导）必选！** 老显卡（如 `R9 390` 等不支持 ReBAR 的老卡）/ 矿卡 / 无 UEFI GOP 亮机卡 / 不确定分区表或兼容性 |
+| **甜点调优版** | `8D3ZH_8M.bin` | 关 CSM、开 4G/ReBAR、鸡血甜点预设 | **仅限**：已确认 **GPT 分区系统盘（UEFI 引导）** + 支持纯 UEFI/GOP 且兼容 Above 4G/ReBAR 的主流显卡 |
 
 > **适用主板**：精粤 X99-8D3/2.5G 双路主板（`$FID = J9984301`，2024-09-20，双路 Dual-Socket LGA2011-3 DDR3，16 MB SPI Flash）
 >
 > **验证状态**：`✅ 社区已实测`（B 站玩家 [拖延派再快点](https://www.bilibili.com/video/BV1bi1RzKEr2#reply323058766369) 反馈精粤 8D3 已刷入；3060m 无法开启 ReBAR，580 正常（原版亦可））
 >
-> [Discussion #26](https://github.com/snow930/SnowMod-X99BIOS/discussions/26) — UFGHY 报告使用双路 E5-2696 v3、64 GB 内存、DG1 + P100 和甜点默认版。Windows 下的 HWiNFO 截图显示主板为 JGINYUE X99-8D3/2.5G，BIOS 为 `SnowMod-8D3`，CPU #0 平均活动频率约 3.79 GHz。GPU-Z 的 DG1 页面显示 ReBAR 为 `Enabled`，但部分支持项同时显示 `Unsupported GPU`。
+> [Discussion #26](https://github.com/snow930/SnowMod-X99BIOS/discussions/26) — UFGHY 报告使用双路 E5-2696 v3、64 GB 内存、DG1 + P100 和甜点调优版。Windows 下的 HWiNFO 截图显示主板为 JGINYUE X99-8D3/2.5G，BIOS 为 `SnowMod-8D3`，CPU #0 平均活动频率约 3.79 GHz。GPU-Z 的 DG1 页面显示 ReBAR 为 `Enabled`，但部分支持项同时显示 `Unsupported GPU`。
 >
 > **快速入口**：[📦 下载一键刷写套件 (`X99-8D3-2.5G-flash-kit.zip`)](https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-8D3-2.5G/X99-8D3-2.5G-flash-kit.zip)
 
@@ -37,16 +47,16 @@
 
 > [!CAUTION]
 > 1. **本版本当前为 `⚠️ 暂未实机测试`**：请务必先核对主板确认为 **精粤 X99-8D3/2.5G 双路主板**（16 MB SPI Flash），切勿跨型号混刷；建议提前留存原厂备份或准备编程器以防万一。
-> 2. **刷写脚本交互选择 `[1]` 甜点默认版 vs `[2]` 原版默认版（`_DEF`）**：运行刷写脚本时会提示选择版本——**现代支持 UEFI 的显卡请选 `[1]`（甜点默认版）**，默认关闭 CSM 并开启 Above 4G/ReBAR 与稳定性调优；如果您使用的是**关闭 CSM 后无法显示的老显卡 / 无 GOP 亮机卡**，请选择 **`[2]`（原版默认版 `8D3ZH_DEF_8M.bin` / `8D3ZH_DEF.ROM`）**，它会完整保留全部魔改功能与菜单解锁，但保留原厂默认开关（默认开启 CSM、关闭 Above 4G/ReBAR）。
+> 2. **刷写脚本交互选择 `[1]` 甜点调优版 vs `[2]` 兼容默认版（`_DEF`）**：运行刷写脚本时会提示选择版本——**现代支持 UEFI 的显卡请选 `[1]`（甜点调优版）**，默认关闭 CSM 并开启 Above 4G/ReBAR 与稳定性调优；如果您使用的是**关闭 CSM 后无法显示的老显卡 / 无 GOP 亮机卡**，请选择 **`[2]`（兼容默认版 `8D3ZH_DEF_8M.bin` / `8D3ZH_DEF.ROM`）**，它会完整保留全部魔改功能与菜单解锁，但保留原厂默认开关（默认开启 CSM、关闭 Above 4G/ReBAR）。
 > 3. **优先使用 8 MB 纯 BIOS 区刷写脚本（[`一键刷写BIOS.bat`](一键刷写BIOS.bat)）**：仅刷写后 8 MB BIOS 区，不动主板原厂前 8 MB IFD/ME 区域，风险最低且会自动备份当前固件；请将整个套件解压到**纯英文短路径**（如 `D:\8D3\`）再运行，刷写期间切勿断电。
-> 4. **避免中文 BIOS 乱码**：使用 `_DEF` 原版默认版或开启 CSM 时，**切勿在 `视频 (Video) = 传统模式 (Legacy)` 状态下直接开启 `大于 4G 地址解码`（Above 4G Decoding）**（会导致传统 VBE 初始化失败、回退 80×25 纯文本模式而满屏乱码）。现代 UEFI 显卡如需开启 4G/ReBAR，请直接刷甜点版并断电清 CMOS，或在 BIOS 内按顺序操作：**先将 `CSM → 视频` 改为 `UEFI` 保存重启 → 再禁用 `CSM` → 最后开启 `Above 4G` / `ReBAR`**；无 GOP 老卡/矿卡保持 `_DEF` 默认关闭 4G 即可。若已出现乱码，断电清 CMOS 即可恢复。
+> 4. **避免中文 BIOS 乱码**：使用 `_DEF` 兼容默认版或开启 CSM 时，**切勿在 `视频 (Video) = 传统模式 (Legacy)` 状态下直接开启 `大于 4G 地址解码`（Above 4G Decoding）**（会导致传统 VBE 初始化失败、回退 80×25 纯文本模式而满屏乱码）。现代 UEFI 显卡如需开启 4G/ReBAR，请直接刷甜点版并断电清 CMOS，或在 BIOS 内按顺序操作：**先将 `CSM → 视频` 改为 `UEFI` 保存重启 → 再禁用 `CSM` → 最后开启 `Above 4G` / `ReBAR`**；无 GOP 老卡/矿卡保持 `_DEF` 默认关闭 4G 即可。若已出现乱码，断电清 CMOS 即可恢复。
 
 ---
 
 ## 🚀 三步刷写与上手
 
 ### 第一步：刷入固件
-- **Windows 首选（仅刷 8 MB BIOS 区）**：将目录放到纯英文短路径（如 `D:\8D3\`），右键 [`一键刷写BIOS.bat`](一键刷写BIOS.bat) → **以管理员身份运行**。按提示选 `[1]` 甜点默认版（或老显卡选 `[2]` 原版默认版），脚本会自动备份当前 BIOS 到 `本机本机备份/<run>-BIOS备份.bin` 并写入 `8D3ZH_8M.bin`，当 FPT 询问是否继续时按 `Y`。
+- **Windows 首选（仅刷 8 MB BIOS 区）**：将目录放到纯英文短路径（如 `D:\8D3\`），右键 [`一键刷写BIOS.bat`](一键刷写BIOS.bat) → **以管理员身份运行**。按提示选 `[1]` 甜点调优版（或老显卡选 `[2]` 兼容默认版），脚本会自动备份当前 BIOS 到 `本机本机备份/<run>-BIOS备份.bin` 并写入 `8D3ZH_8M.bin`，当 FPT 询问是否继续时按 `Y`。
 > Windows 默认关闭整片写入。完整 ROM 仅供核对板型后使用编程器恢复。
 - **DOS 方式**：将文件复制到 FreeDOS 启动 U 盘，引导进入 DOS 后运行 [`X_DOS.bat`](X_DOS.bat) 并按 `Y`。
 
@@ -88,7 +98,7 @@
 | 进 BIOS 全屏乱码 | `CSM 视频 = 传统 (Legacy)` 下开了 `Above 4G` | 断电清 CMOS 恢复；切勿两者同开 |
 
 - **Q：刷完开机黑屏、无显示（尤其是老显卡）怎么办？**
-  - 若使用无 GOP 支持的老显卡且刷入了 `[1]` 甜点默认版，默认关闭 CSM 可能导致无法点亮。可先尝试清 CMOS 后接现代亮机卡进 BIOS 开启 `CSM Support`，或使用编程器/在可显示环境下重新运行刷写脚本并选择 **`[2]` 原版默认版（`8D3ZH_DEF_8M.bin`）**。
+  - 若使用无 GOP 支持的老显卡且刷入了 `[1]` 甜点调优版，默认关闭 CSM 可能导致无法点亮。可先尝试清 CMOS 后接现代亮机卡进 BIOS 开启 `CSM Support`，或使用编程器/在可显示环境下重新运行刷写脚本并选择 **`[2]` 兼容默认版（`8D3ZH_DEF_8M.bin`）**。
   - 若是降压幅度过大（如 `-90 mV` 以上）导致无法自检，直接**清 CMOS** 即可恢复默认 `0 mV` 零偏移。
 
 - **Q：进系统后 GPU-Z 显示 `Resizable BAR: Disabled` 怎么办？**
@@ -135,9 +145,9 @@
 ```text
 Jingyue-X99-8D3-2.5G/
 ├─ 8D3ZH_8M.bin                       # 后 8 MB 纯 BIOS 区域镜像（Windows 下推荐 -bios）
-├─ 8D3ZH_DEF_8M.bin                   # 原版默认版 8MB 纯 BIOS 区（保持原厂默认，老显卡/无 GOP 兼容）
+├─ 8D3ZH_DEF_8M.bin                   # 兼容默认版 8MB 纯 BIOS 区（保持原厂默认，老显卡/无 GOP 兼容）
 ├─ 8D3ZH.ROM                          # 完整 16 MB 魔改镜像（编程器 / DOS 全片刷写）
-├─ 8D3ZH_DEF.ROM                      # 原版默认版 16MB 完整镜像（保持原厂默认，老显卡兼容）
+├─ 8D3ZH_DEF.ROM                      # 兼容默认版 16MB 完整镜像（保持原厂默认，老显卡兼容）
 ├─ 一键刷写BIOS.bat     # SnowMod v6.5
 ├─ board.json     # 主板策略、镜像与 SHA256
 ├─ X_DOS.bat / X_DOS_NOBACKUP.bat     # DOS / FreeDOS 整片 16MB 刷写脚本
@@ -154,9 +164,9 @@ Jingyue-X99-8D3-2.5G/
 | 文件 | 大小（字节） | MD5 | SHA-256 | 说明 |
 | :--- | ---: | :--- | :--- | :--- |
 | [`8D3ZH.ROM`](8D3ZH.ROM) | `16,777,216` | `987ced41ea338b544d13d3e0236bd155` | `88b74db10bf258ecb4fd58a8707bf6f90845b05bda7fa0f87fe837a1e1682c62` | 完整 16 MB 魔改镜像（编程器 / DOS 全片刷写） |
-| [`8D3ZH_DEF.ROM`](8D3ZH_DEF.ROM) | `16,777,216` | `d2b4540434a5574ac01ea9a628499d7e` | `15e958f4041cc03eb9628acd88a0ed21185d435e66b57c19cf53b34ac4224c41` | 原版默认版 16MB 完整镜像（前 8MB 原厂 IFD/ME，保持原厂默认设置，老显卡兼容） |
+| [`8D3ZH_DEF.ROM`](8D3ZH_DEF.ROM) | `16,777,216` | `d2b4540434a5574ac01ea9a628499d7e` | `15e958f4041cc03eb9628acd88a0ed21185d435e66b57c19cf53b34ac4224c41` | 兼容默认版 16MB 完整镜像（前 8MB 原厂 IFD/ME，保持原厂默认设置，老显卡兼容） |
 | [`8D3ZH_8M.bin`](8D3ZH_8M.bin) | `8,388,608` | `b2729351e6bbeca3657feae231126320` | `14870db63448c46bdaa44b715dc7fba587939cea52c04402916767a25ffd3a0f` | 后 8 MB 纯 BIOS 区域镜像（Windows 下推荐 `-bios`） |
-| [`8D3ZH_DEF_8M.bin`](8D3ZH_DEF_8M.bin) | `8,388,608` | `d375fc4be4101a143c7e8de45d566044` | `c51c474100ad1ad32cc1e514618f1859f1bd0e621c414e6a95698bff51c2461b` | 原版默认版 8MB 纯 BIOS 区（保持原厂默认设置，老显卡/无 GOP 兼容） |
+| [`8D3ZH_DEF_8M.bin`](8D3ZH_DEF_8M.bin) | `8,388,608` | `d375fc4be4101a143c7e8de45d566044` | `c51c474100ad1ad32cc1e514618f1859f1bd0e621c414e6a95698bff51c2461b` | 兼容默认版 8MB 纯 BIOS 区（保持原厂默认设置，老显卡/无 GOP 兼容） |
 | [`原厂底包/J9984301.bin`](原厂底包/J9984301.bin) | `16,777,216` | `e824f4e33f5718364b96df0311179707` | `8ec1eb8f3868b6058e61ad06cf05fde2f40a7adde92aa0b84d4a8757d8f5a07e` | 精粤原厂 `J9984301`（2024-09-20）备份镜像 |
 | [`src/J8d3MpAll.efi`](src/J8d3MpAll.efi) | `9,728` | `e9c74aef7fa05b33d2afa529a4f6fab1` | `742be8df8a9c25deb3ba338dc1f043918cec69a88a17a85718929552a8229cf9` | 双路 Socket 1 同步驱动（PE 校验和 `0x0000708D`） |
 

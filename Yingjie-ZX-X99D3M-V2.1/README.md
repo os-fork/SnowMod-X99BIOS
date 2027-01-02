@@ -1,5 +1,15 @@
 # 鹰捷 YINGJIE ZX-X99D3M V2.1（`9D3MR202` 定制版 BIOS）
 
+> **固件选版 · 下载前必看**：不带 `_DEF` 的正式固件是**甜点调优版**；带 `_DEF` 的是**兼容默认版**。兼容默认版仍保留本板 SnowMod 魔改功能，仅采用兼容性默认设置，并非未修改的原厂 BIOS。不确定显卡 GOP、引导方式或供电散热时，优先选兼容默认版（须先核对 PCB/$FID 与本板刷写说明）。8MB BIOS 区与 16MB 整片不能混用。
+
+| 中文版本与容量 | 实际固件文件名（保持不变） |
+| --- | --- |
+| 🛡️ 兼容默认版（DEF） · 8MB BIOS 区 | `YJD3MZH_DEF_8M.bin` |
+| ⚡ 甜点调优版 · 8MB BIOS 区 | `YJD3MZH_8M.bin` |
+| 🛡️ 兼容默认版（DEF） · 16MB 整片 | `YJD3MZH_DEF.ROM` |
+| ⚡ 甜点调优版 · 16MB 整片 | `YJD3MZH.ROM` |
+
+
 > `兼容性体检.bat` 只读检测硬件，不运行 FPT。检查内容后按 C 复制。反馈时仅分享兼容性 JSON，切勿公开原始日志或备份。
 
 > **Windows 套件 v6.5**　运行 `一键刷写BIOS.bat`，以 `board.json` 和实际文件名为准，菜单编号随文件变化。`B` 仅备份，`R` 恢复本机备份，`I` 查看信息。请保存 `本机备份/` 和 `日志/`（兼容读取旧版 `本机备份/`）。`A → B` 单独备份整片，`A → E` 从已登记 ROM 提取并仅写 BIOS 区。
@@ -8,11 +18,11 @@
 
 | 版本 | 镜像文件 | 默认预设 | 适用场景 |
 | :--- | :--- | :--- | :--- |
-| **原版默认版（`_DEF`）** | `YJD3MZH_DEF_8M.bin` | 保留全部魔改功能；开 CSM、关 4G/ReBAR、`0 mV` | **MBR 系统盘（传统 Legacy 引导）必选！** 老显卡（如 `R9 390` 等不支持 ReBAR 的老卡）/ 矿卡 / 无 UEFI GOP 亮机卡 / 不确定分区表或兼容性 |
-| **甜点默认版** | `YJD3MZH_8M.bin` | 关 CSM、开 4G/ReBAR、鸡血甜点预设 | **仅限**：已确认 **GPT 分区系统盘（UEFI 引导）** + 支持纯 UEFI/GOP 且兼容 Above 4G/ReBAR 的主流显卡 |
+| **兼容默认版（`_DEF`）** | `YJD3MZH_DEF_8M.bin` | 保留全部魔改功能；开 CSM、关 4G/ReBAR、`0 mV` | **MBR 系统盘（传统 Legacy 引导）必选！** 老显卡（如 `R9 390` 等不支持 ReBAR 的老卡）/ 矿卡 / 无 UEFI GOP 亮机卡 / 不确定分区表或兼容性 |
+| **甜点调优版** | `YJD3MZH_8M.bin` | 关 CSM、开 4G/ReBAR、鸡血甜点预设 | **仅限**：已确认 **GPT 分区系统盘（UEFI 引导）** + 支持纯 UEFI/GOP 且兼容 Above 4G/ReBAR 的主流显卡 |
 
 > **适用主板**：鹰捷 YINGJIE `ZX-X99D3M V2.1`（`$FID = 9D3MR202`，2026-01-29 原厂底包，8 系拆机桥 ME `9.1.37.1002` / `PCHSTRP0 = 0x0020D783` / DDR3 四通道，16 MB SPI Flash）
-> **验证状态**：✅ 社区已实测（官网玩家实测 E5-2673 v3 + 4×16GB 内存 + RX 9070 XT 甜点默认版，IA `-60mV` / CLR `-20mV`，正常点亮并开启 ReBAR）
+> **验证状态**：✅ 社区已实测（官网玩家实测 E5-2673 v3 + 4×16GB 内存 + RX 9070 XT 甜点调优版，IA `-60mV` / CLR `-20mV`，正常点亮并开启 ReBAR）
 > **快速入口**：[📦 下载一键刷写套件 (Yingjie-ZX-X99D3M-V2.1-flash-kit.zip)](https://github.com/snow930/SnowMod-X99BIOS/releases/download/Yingjie-ZX-X99D3M-V2.1/Yingjie-ZX-X99D3M-V2.1-flash-kit.zip) · [📄 原厂 16MB 公包底包](原厂底包/9D3MR202.bin) · [🔗 需求来源 Issue #24](https://github.com/snow930/SnowMod-X99BIOS/issues/24)
 
 基于 [Issue #24](https://github.com/snow930/SnowMod-X99BIOS/issues/24) 机型并升级采用官方纯净无 IO 公包 `ZX-X99D3M V2.1` [`原厂底包/9D3MR202.bin`](原厂底包/9D3MR202.bin)（`$FID = 9D3MR202`，2026-01-29，未初始化出厂 ME `9.1.37.1002`，与原备份 `IFD`/`FV_MAIN`/`FV_BB` 逐字节一致）深度定制。**保留原机四通道 DDR3 内存布线与 PCIe/显示通道初始化，免去跨刷科脑导致的通道丢失与 DP 无输出问题**，刷完即可在全中文界面里直接调核心/缓存/SA 三路降压与全核鸡血，并原生支持 ReBAR 开箱即用。
@@ -32,12 +42,12 @@
 ## ⚠️ 刷前必看
 
 > [!CAUTION]
-> 1. **严格核对硬件批次**：本固件已获 **✅ 社区已实测**（官网玩家实测 E5-2673 v3 + 4×16GB 内存 + RX 9070 XT 甜点默认版，IA `-60mV` / CLR `-20mV`，正常点亮并开启 ReBAR；已完成全部校验和、LZMA 流、点阵字库、四重默认存储与 `audit-ffs` / `UEFIExtract` 静态审计）。刷前请肉眼核对主板 PCB 丝印为 **鹰捷 `ZX-X99D3M V2.1`（`$FID = 9D3MR202`、2026-01-29、8 系芯片组 ME `9.1.37.1002`、DDR3 四通道、16 MB SPI Flash）**，**严禁与科脑 `ZX-X99D3 V2.0 (X99D3201 / JX9D3205)` 等其他 `X99D3` 主板混刷**！
+> 1. **严格核对硬件批次**：本固件已获 **✅ 社区已实测**（官网玩家实测 E5-2673 v3 + 4×16GB 内存 + RX 9070 XT 甜点调优版，IA `-60mV` / CLR `-20mV`，正常点亮并开启 ReBAR；已完成全部校验和、LZMA 流、点阵字库、四重默认存储与 `audit-ffs` / `UEFIExtract` 静态审计）。刷前请肉眼核对主板 PCB 丝印为 **鹰捷 `ZX-X99D3M V2.1`（`$FID = 9D3MR202`、2026-01-29、8 系芯片组 ME `9.1.37.1002`、DDR3 四通道、16 MB SPI Flash）**，**严禁与科脑 `ZX-X99D3 V2.0 (X99D3201 / JX9D3205)` 等其他 `X99D3` 主板混刷**！
 > 2. **已跨刷过其他板卡固件的回退说明**：如果您此前已跨刷了科脑 `XD3201` 等异厂固件，请确认使用本目录的 **`YJD3MZH_8M.bin`**（或直接用编程器整片写入 16 MB **`YJD3MZH.ROM`**），并在刷完后**断电清 CMOS**；若曾刷坏前 8 MB IFD/ME 或卡死无法进系统，禁止再运行 Windows 脚本，请直接使用编程器整片写入 16 MB **`YJD3MZH.ROM`**（无 GOP 老卡用 **`YJD3MZH_DEF.ROM`**）。
 > 3. **刷写时选 `[1]` 还是 `[2]`？**：
->    - **`[1]` 甜点默认版（`YJD3MZH_8M.bin` / `YJD3MZH.ROM`，现代 UEFI 显卡推荐）**：默认关闭 CSM、开启 Above 4G 与原生 ReBAR，并启用鸡血/C-State/ASPM 调优。
->    - **`[2]` 原版默认版（`YJD3MZH_DEF_8M.bin` / `YJD3MZH_DEF.ROM`，老显卡 / 矿卡兼容）**：保留全部魔改功能及中英对照菜单，仅将四重默认存储恢复为原厂默认（开启 CSM、关闭 Above 4G/ReBAR），**专为关闭 CSM 黑屏的老显卡 / 无 GOP 显卡准备**。
-> 4. **避免中文 BIOS 乱码**：使用 `_DEF` 原版默认版或开启 CSM 时，**切勿在 `视频 (Video) = 传统模式 (Legacy)` 状态下直接开启 `大于 4G 地址解码`（Above 4G Decoding）**（会导致传统 VBE 初始化失败、回退 80×25 纯文本模式而满屏乱码）。现代 UEFI 显卡如需开启 4G/ReBAR，请直接刷甜点版并断电清 CMOS，或在 BIOS 内按顺序操作：**先将 `CSM → 视频` 改为 `UEFI` 保存重启 → 再禁用 `CSM` → 最后开启 `Above 4G` / `ReBAR`**；无 GOP 老卡/矿卡保持 `_DEF` 默认关闭 4G 即可。若已出现乱码，断电清 CMOS 即可恢复。
+>    - **`[1]` 甜点调优版（`YJD3MZH_8M.bin` / `YJD3MZH.ROM`，现代 UEFI 显卡推荐）**：默认关闭 CSM、开启 Above 4G 与原生 ReBAR，并启用鸡血/C-State/ASPM 调优。
+>    - **`[2]` 兼容默认版（`YJD3MZH_DEF_8M.bin` / `YJD3MZH_DEF.ROM`，老显卡 / 矿卡兼容）**：保留全部魔改功能及中英对照菜单，仅将四重默认存储恢复为原厂默认（开启 CSM、关闭 Above 4G/ReBAR），**专为关闭 CSM 黑屏的老显卡 / 无 GOP 显卡准备**。
+> 4. **避免中文 BIOS 乱码**：使用 `_DEF` 兼容默认版或开启 CSM 时，**切勿在 `视频 (Video) = 传统模式 (Legacy)` 状态下直接开启 `大于 4G 地址解码`（Above 4G Decoding）**（会导致传统 VBE 初始化失败、回退 80×25 纯文本模式而满屏乱码）。现代 UEFI 显卡如需开启 4G/ReBAR，请直接刷甜点版并断电清 CMOS，或在 BIOS 内按顺序操作：**先将 `CSM → 视频` 改为 `UEFI` 保存重启 → 再禁用 `CSM` → 最后开启 `Above 4G` / `ReBAR`**；无 GOP 老卡/矿卡保持 `_DEF` 默认关闭 4G 即可。若已出现乱码，断电清 CMOS 即可恢复。
 
 ---
 
@@ -98,9 +108,9 @@
 ```text
 Yingjie-ZX-X99D3M-V2.1/
 ├─ YJD3MZH_8M.bin                      # 甜点版 8MB 纯 BIOS 区（Windows -bios 首选）
-├─ YJD3MZH_DEF_8M.bin                  # 原版默认版 8MB 纯 BIOS 区（老显卡/矿卡兼容）
+├─ YJD3MZH_DEF_8M.bin                  # 兼容默认版 8MB 纯 BIOS 区（老显卡/矿卡兼容）
 ├─ YJD3MZH.ROM                         # 甜点版 16MB 完整镜像
-├─ YJD3MZH_DEF.ROM                     # 原版默认版 16MB 完整镜像
+├─ YJD3MZH_DEF.ROM                     # 兼容默认版 16MB 完整镜像
 ├─ 一键刷写BIOS.bat     # SnowMod v6.5
 ├─ board.json     # 主板策略、镜像与 SHA256
 ├─ X_DOS.bat / X_DOS_NOBACKUP.bat  # DOS 刷写脚本
@@ -115,8 +125,8 @@ Yingjie-ZX-X99D3M-V2.1/
 |---|---:|---|---|---|
 | **`YJD3MZH.ROM`** | `16,777,216` | 甜点版 16MB 完整镜像 | `336522bec4e20e5a157eb7272990f8b1` | `a7a885030d848244d50952031d4bc7e993a732c829ad987186102a4b81adff34` |
 | **`YJD3MZH_8M.bin`** | `8,388,608` | 甜点版 8MB 纯 BIOS Region | `e9fdb78f525f0968a245bb7085da7703` | `eed4c6e8b124d69cd9c377b80564529183af01fe91b28aea9cd159729c56a8cf` |
-| **`YJD3MZH_DEF.ROM`** | `16,777,216` | 原版默认版 16MB 完整镜像（老显卡兼容） | `0d553ff32b7171255ab679f5828515db` | `d64a900debc8e93c09fabda7f1d952b3c88198aa182ada0e53120662a03845aa` |
-| **`YJD3MZH_DEF_8M.bin`** | `8,388,608` | 原版默认版 8MB 纯 BIOS 区（老显卡兼容） | `0836521747269ea261c42dd005d40298` | `5dce99d92cfa0b0cea1f259a839298243ab4e99260a8ca5e3da6bfab40904aff` |
+| **`YJD3MZH_DEF.ROM`** | `16,777,216` | 兼容默认版 16MB 完整镜像（老显卡兼容） | `0d553ff32b7171255ab679f5828515db` | `d64a900debc8e93c09fabda7f1d952b3c88198aa182ada0e53120662a03845aa` |
+| **`YJD3MZH_DEF_8M.bin`** | `8,388,608` | 兼容默认版 8MB 纯 BIOS 区（老显卡兼容） | `0836521747269ea261c42dd005d40298` | `5dce99d92cfa0b0cea1f259a839298243ab4e99260a8ca5e3da6bfab40904aff` |
 | [`原厂底包/9D3MR202.bin`](原厂底包/9D3MR202.bin) | `16,777,216` | 原厂 16MB 纯净无IO公包底包（`9D3MR202`） | `65530bb730ebb4acb9df340b949dff05` | `dd079da8b5b3b8b20784dad6221ce198c507af88147ebb774b565d722365d76b` |
 
 </details>

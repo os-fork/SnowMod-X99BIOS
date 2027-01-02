@@ -1,5 +1,15 @@
 # 科脑 Koenao ZX-DU99D4 双路大板 V1.41（SnowMod-X99BIOS v5.6 定制版 BIOS）
 
+> **固件选版 · 下载前必看**：不带 `_DEF` 的正式固件是**甜点调优版**；带 `_DEF` 的是**兼容默认版**。兼容默认版仍保留本板 SnowMod 魔改功能，仅采用兼容性默认设置，并非未修改的原厂 BIOS。不确定显卡 GOP、引导方式或供电散热时，优先选兼容默认版（须先核对 PCB/$FID 与本板刷写说明）。8MB BIOS 区与 16MB 整片不能混用。
+
+| 中文版本与容量 | 实际固件文件名（保持不变） |
+| --- | --- |
+| 🛡️ 兼容默认版（DEF） · 8MB BIOS 区 | `DU99D4ZH_DEF_8M.bin` |
+| ⚡ 甜点调优版 · 8MB BIOS 区 | `DU99D4ZH_8M.bin` |
+| 🛡️ 兼容默认版（DEF） · 16MB 整片 | `DU99D4ZH_DEF.ROM` |
+| ⚡ 甜点调优版 · 16MB 整片 | `DU99D4ZH.ROM` |
+
+
 > `兼容性体检.bat` 只读检测硬件，不运行 FPT。检查内容后按 C 复制。反馈时仅分享兼容性 JSON，切勿公开原始日志或备份。
 
 > **Windows 套件 v6.5**　运行 `一键刷写BIOS.bat`，以 `board.json` 和实际文件名为准，菜单编号随文件变化。`B` 仅备份，`R` 恢复本机备份，`I` 查看信息。请保存 `本机备份/` 和 `日志/`（兼容读取旧版 `本机备份/`）。`A → B` 单独备份整片，`A → E` 从已登记 ROM 提取并仅写 BIOS 区。
@@ -8,8 +18,8 @@
 
 | 版本 | 镜像文件 | 默认预设 | 适用场景 |
 | :--- | :--- | :--- | :--- |
-| **原版默认版（`_DEF`）** | `DU99D4ZH_DEF_8M.bin` | 保留全部魔改功能；开 CSM、关 4G/ReBAR、`0 mV` | **MBR 系统盘（传统 Legacy 引导）必选！** 老显卡（如 `R9 390` 等不支持 ReBAR 的老卡）/ 矿卡 / 无 UEFI GOP 亮机卡 / 不确定分区表或兼容性 |
-| **甜点默认版** | `DU99D4ZH_8M.bin` | 关 CSM、开 4G/ReBAR、鸡血甜点预设 | **仅限**：已确认 **GPT 分区系统盘（UEFI 引导）** + 支持纯 UEFI/GOP 且兼容 Above 4G/ReBAR 的主流显卡 |
+| **兼容默认版（`_DEF`）** | `DU99D4ZH_DEF_8M.bin` | 保留全部魔改功能；开 CSM、关 4G/ReBAR、`0 mV` | **MBR 系统盘（传统 Legacy 引导）必选！** 老显卡（如 `R9 390` 等不支持 ReBAR 的老卡）/ 矿卡 / 无 UEFI GOP 亮机卡 / 不确定分区表或兼容性 |
+| **甜点调优版** | `DU99D4ZH_8M.bin` | 关 CSM、开 4G/ReBAR、鸡血甜点预设 | **仅限**：已确认 **GPT 分区系统盘（UEFI 引导）** + 支持纯 UEFI/GOP 且兼容 Above 4G/ReBAR 的主流显卡 |
 
 > **适用主板**：科脑 Koenao ZX-DU99D4 双路大板 V1.41（双路 LGA2011-3，**DDR4**，正统 Intel C612 服务器南桥 `SPS 3.1.3.38`，`PCHSTRP0=0x4120D783`，`$FID = DU994400`，BIOS 日期 `2024-09-11`，16 MB SPI Flash）｜ **验证状态**：⚠️ **未实机测试（Untested on real hardware）** —— 首次刷写前请务必做好整片 16 MB SPI 备份
 > **快速入口**：[📥 下载一键刷写套件](https://github.com/snow930/SnowMod-X99BIOS/releases/download/Koenao-ZX-DU99D4-V1.41/Koenao-ZX-DU99D4-V1.41-flash-kit.zip) ｜ [English](README_EN.md)
@@ -32,8 +42,8 @@
 > [!CAUTION]
 > 1. **核对主板型号与批次（严禁跨刷）**：本固件**仅限科脑 ZX-DU99D4 V1.41 双路大板（DDR4，C612 / `SPS 3.1.3.38`，`$FID = DU994400`，`2024-09-11`，16 MB SPI）**；严禁与单路科脑 `ZX-X99D3` 系列、`X99D4M4` 或其他任何主板跨刷！本版**尚未实机测试**，刷写前务必做好原机 16 MB 完整备份；若刷后黑屏或卡 POST 代码，请直接用编程器整片写回 `原厂底包/zxdu99d4-1.41-ch341-ftp-fullbackup.rom` 或完整 16 MB `.ROM`（严禁把 `_8M.bin` 夹写进 16 MB 芯片）。
 > 2. **刷写前先选对版本**：
->    * **`[1]` 甜点默认版**（`DU99D4ZH_8M.bin`）：现代 UEFI/GOP 显卡 + GPT 系统首选，默认关闭 CSM、开启 Above 4G 与原生 ReBAR、默认 `-30/-20/0 mV` 与 `PL1 Tau = 56s`。
->    * **`[2]` 原版默认版**（`DU99D4ZH_DEF_8M.bin`）：老显卡/矿卡/无 GOP 显卡或保守起见首选，保留全部魔改功能与汉化，默认保持原厂 CSM 开启、`0 mV`、`Tau = 1s`。
+>    * **`[1]` 甜点调优版**（`DU99D4ZH_8M.bin`）：现代 UEFI/GOP 显卡 + GPT 系统首选，默认关闭 CSM、开启 Above 4G 与原生 ReBAR、默认 `-30/-20/0 mV` 与 `PL1 Tau = 56s`。
+>    * **`[2]` 兼容默认版**（`DU99D4ZH_DEF_8M.bin`）：老显卡/矿卡/无 GOP 显卡或保守起见首选，保留全部魔改功能与汉化，默认保持原厂 CSM 开启、`0 mV`、`Tau = 1s`。
 > 3. **优先只刷 8 MB BIOS 区**：解压到纯英文短路径（如 `C:\DU99D4\`），以管理员身份运行 **`一键刷写BIOS.bat`**，不动前 8 MB IFD/SPS。
 > 4. **避免中文 BIOS 乱码**：使用 `_DEF` 或开启 CSM 时，切勿在 `视频 (Video) = Legacy` 状态下直接开启 `Above 4G Decoding` / `Re-Size BAR Support`；需按顺序操作：**视频改 UEFI 保存重启 → 禁用 CSM → 再开启 4G/ReBAR**。若已乱码，断电清 CMOS 即可恢复。
 
