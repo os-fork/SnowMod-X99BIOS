@@ -2,7 +2,7 @@
   "id": "Angxun-X99-QD3-V2.0",
   "name": "Angxun-X99-QD3-V2.0",
   "fid": "X9QD3003",
-  "status": "untested",
+  "status": "community",
   "sockets": 1,
   "expectedMemory": "DDR3",
   "expectedProductRegex": "X99-QD3|X9QD3003",
