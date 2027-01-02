@@ -229,7 +229,7 @@
     {
       "board": "Supermicro-X10DRi",
       "fid": "00728007",
-      "status": "untested",
+      "status": "community",
       "sockets": 2,
       "flash_size_mb": 16,
       "bios_layout": "standard_8mb_bios_region_supermicro_locked",
@@ -2351,7 +2351,7 @@
     },
     {
       "board": "Angxun-X99-QD3-V2.0",
-      "status": "untested",
+      "status": "community",
       "fid": "X9QD3003",
       "bak_file": "原厂底包/X9QD3003.bin",
       "bak_size": 16777216,
@@ -10559,7 +10559,7 @@
     },
     {
       "board": "Jingyue-X99M-PLUS-D3-ARGB",
-      "status": "untested",
+      "status": "community",
       "fid": "X9MP2016",
       "bak_file": "原厂底包/X9MP2016_D3A.bin",
       "bak_size": 16777216,
