@@ -19,7 +19,7 @@
       "name": "AD4V20ZH_8M.bin",
       "size": 8388608,
       "role": "bios_8m_primary",
-      "sha256": "38b2c46c9413aa20342a404d247a8b7c4cc1643576d1fd2591d416a7e6728c22",
+      "sha256": "c5da27f58d5bfd6d2a600a4b601d33785721c0be164b712bc64deb04c768e7ca",
       "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/Huananzhi-X99-AD4-V2.0/AD4V20ZH_8M.bin"
     },
     {
@@ -33,7 +33,7 @@
       "name": "AD4V20ZH.ROM",
       "size": 16777216,
       "role": "full_rom",
-      "sha256": "a3162aea470e5f20f538c22c96fe44c50efae43d53693ca7746ccbad5387fc63",
+      "sha256": "9c545b699cb43d513b6cc3dfa1f3eaf597d06d3a5616b75b7f4369e72a2b040b",
       "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/Huananzhi-X99-AD4-V2.0/AD4V20ZH.ROM",
       "biosOffset": 8388608,
       "biosSize": 8388608,

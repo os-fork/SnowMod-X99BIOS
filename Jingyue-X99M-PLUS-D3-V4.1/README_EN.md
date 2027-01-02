@@ -49,7 +49,7 @@ A dynamic all-core turbo unlock BIOS deeply customized from the official JGINYUE
 
 ### Step 2: Clear CMOS & Tune Undervolting / Ratios as Needed
 1. After flashing, reboot and clear CMOS, or enter BIOS, press **`F3`** to Load Optimized Defaults, and press **`F4`** to Save & Exit;
-2. By default, OverClocking Feature, native Resizable BAR (enabled with `大于 4G 地址解码`), pure UEFI, Package C2 limit, and ASPM optimizations are all active, **starting safely at `0 mV` undervolt**;
+2. By default, OverClocking Feature, native Resizable BAR (enabled with `大于 4G 地址解码`), pure UEFI, Package C0/C1 limit, and ASPM optimizations are all active, **starting safely at `0 mV` undervolt**;
 3. Enter **`Intel 平台设置 → 超频设置`** (`IntelRCSetup → OverClocking Feature`) to adjust undervolting and ratios as needed:
 
 | BIOS Menu Path (`Intel 平台设置 → 超频设置`) | Recommended Value | Description |
@@ -59,7 +59,7 @@ A dynamic all-core turbo unlock BIOS deeply customized from the official JGINYUE
 | `处理器核心 (Core) → 核心电压偏移 / 偏移符号` (`Core Voltage Offset / Prefix`) | `50` ~ `65` / `[-]` | Start stress testing from `-50 mV` (`5 mV` steps, range `20–110 mV`) |
 | `环形总线 (CLR/Ring) → 环形总线最大倍频` (`CLR Max OC Ratio`) | `28` / `29` (default `0` = Auto) | Stepping down 1–2 bins improves cache & IMC stability under heavy large-RAM loads |
 | `环形总线 (CLR/Ring) → 环形总线电压偏移 / 偏移符号` (`CLR Voltage Offset / Prefix`) | `35` ~ `45` / `[-]` | Avoid undervolting cache too deeply to prevent WHEA errors (`5 mV` steps, range `20–110 mV`) |
-| `CPU C 状态控制 → 封装 C 状态限制 / C3 / C6 报告` (`Package C State limit / C3 / C6 report`) | `C0/C1 状态` / `禁用` / `禁用` (`C2 state / Disabled / Disabled`, default) | Prevents voltage-droop freezes during load transitions under deep negative offsets |
+| `CPU C 状态控制 → 封装 C 状态限制 / C3 / C6 报告` (`Package C State limit / C3 / C6 report`) | `C0/C1 状态` / `禁用` / `禁用` (`C0/C1 state / Disabled / Disabled`, default) | Prevents voltage-droop freezes during load transitions under deep negative offsets |
 
 > [!WARNING]
 > **Must-Read Before Undervolting: `偏移符号` (Prefix) MUST be set to `[-]` (negative undervolt)!** Entering `[+]` is ineffective—always verify the prefix is `[-]` when tuning Core or CLR voltage offsets.
@@ -111,7 +111,7 @@ Use R in 一键刷写BIOS.bat to restore a verified local BIOS backup.
    - The upper 8 MB BIOS region preserves stock `DAF4BF89` SMBIOS static data (`JGINYUE / X99M-PLUS D3 / V4.2 / MB-2023042532023`), boot Logo, NCT5532D SmartFan control, NVMe protocol stack, TPM 1.2/2.0, and stock onboard LAN / Wi-Fi / audio drivers, bundled with official `fptw64.exe` and `fparts.txt` from JGINYUE's 2024-07-03 package.
 2. **Chinese–English Reference & Annotation Menu + Same-Origin SimSun 16px Bitmap Font**
    - Fully localized all three interactive modules: `AMITSE` (`B1DA0ADF`, 167 strings), `Setup` (`899407D7`, 991 strings), and `Platform` (`abbce13d`, 5,722 strings), keeping the `x-UEFI-AMI` language pack byte-for-byte intact, pinning `[Original English Name]` on the first line of the right-pane help and adding `[本固件]` practical notes on OC, undervolting, C-State, Above 4G/ReBAR, CSM, and ASPM options;
-   - Embedded the `SimSun 16px` 1bpp `SimpleFont` bitmap font (`103` narrow + `821` wide, `924` glyphs total covering `916` deduplicated code points) while keeping stock `AMITSE` executable code untouched, verified with **0 missing glyphs, 0 blank glyphs, and 0 glossary blacklist hits**.
+   - Embedded the `SimSun 16px` 1bpp `SimpleFont` bitmap font (`103` narrow + `841` wide, `944` glyphs total) while keeping stock `AMITSE` executable code untouched, verified with **0 missing glyphs, 0 blank glyphs, and 0 glossary blacklist hits**.
 3. **`A134C001` Dynamic Menu-Linked Turbo Unlock + Independent IA / CLR Undervolt Engine (Replacing Official Fixed Static `Ser8989_DXETurboHack`)**
    - Injected the `A134C001-0001-4C34-9A00-000000000001` dynamic DXE driver matched to this board's `Platform` `IntelSetup` struct (total length **`0x17CB`** bytes: `OverClocking Feature = 0x161E`, `Core Max OC Ratio = 0x1640`, `Core Voltage Offset = 0x1644 / Prefix = 0x1646`, `CLR Max OC Ratio = 0x167B`, `CLR Voltage Offset = 0x167F / Prefix = 0x1681`, `CLR Min Ratio = 0x17A7`);
    - **Master Switch & Independent Voltage Tuning**: `超频功能总开关` (`0x161E`) is enabled by default (set to Disabled to skip in one click); writes independent negative voltage offsets for IA Core and CLR Ring via `MSR 0x150` Plane 0 / Plane 2 (`20–110 mV`, `5 mV` steps, starting safely at `0 mV`);

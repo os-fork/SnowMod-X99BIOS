@@ -19,7 +19,7 @@
       "name": "X99Z25ZH_8M.bin",
       "size": 8388608,
       "role": "bios_8m_primary",
-      "sha256": "a73afc6b1b8fb58ceb138a86ea0bdc8dc6346e3e19ad44da20dd58d74cdc2051",
+      "sha256": "ecba718882b6a12774ae86f61d27b73674f3d67753f5a4c6c4db62152169e691",
       "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/Koenao-X99Z-V102-C612RD25/X99Z25ZH_8M.bin"
     },
     {
@@ -33,7 +33,7 @@
       "name": "X99Z25ZH.ROM",
       "size": 16777216,
       "role": "full_rom",
-      "sha256": "bd527fbc76c97ba0b6a5e48b7481dede0d917a4d6952647eee0c7a5c129d1b60",
+      "sha256": "489210ff685234fb3041b027c5cc81d8e27337574d5dcd82facbcbf72c2f4d47",
       "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/Koenao-X99Z-V102-C612RD25/X99Z25ZH.ROM",
       "biosOffset": 8388608,
       "biosSize": 8388608,

@@ -26,7 +26,7 @@
 - **Super-I/O**: `NCT5532D`
 - **`IntelSetup` / `Setup`**: `0x17CA` / `0x56`
 - **ReBAR**: Stock native `PciBus` Resizable BAR (`Setup[0x1D]` / `Setup[0x1E]`)
-- **S3 Sleep**: Enabled in Sweet-Spot (`ACPI Sleep State = S3`) with `A134S3Pei v5.6`
+- **S3 Sleep**: Stock `Setup` menu exposes only `Suspend Disabled (0x00)`, preserved as stock `0x00`; bundled with `A134S3Pei v5.6`
 - **Splash Logo**: Custom static `brand_logo.bmp` (`1200×900` 8bpp, `7BB28B99`, MD5 `59507b568517b6e677728fc02dfcd5db`)
 - **Archived Stock**: [`原厂底包/aigox99md3.rom`](原厂底包/aigox99md3.rom) (16 MB)
 
@@ -35,7 +35,7 @@
 - Injected `A134C001 v5.6` dynamic all-core turbo & 3-rail undervolt (Sweet-Spot defaults: `Core -30 mV` / `CLR -20 mV` / `SA 0 mV`, `PL1 Ovrd = Enabled / Auto`, `PL1 Tau = 56s`, `C0/C1`), 3-site `PpmInitialize` patch, and `A134S3Pei v5.6`
 - Unlocked `Platform` hidden menus (`OverClocking Feature 0x03F0`, `Page Policy 0x007D`, `Memory Training 0x007E`, `XE Ratio Limit 0x0381`, `PP0_CURT_CFG_CTRL_MSR 0x03A3`), inserted `Form 0x0081` Memory Timings & Voltage Override entry with full `$SPF` sync
 - Full 4-store default sync (`FV0 StdDefaults`, `9221315B`, `$SPF`, `Setup/Platform IFR`) plus stock-default `*_DEF` companion edition
-- Bilingual localization with `SimSun 16px` font (`902` glyphs, `0` missing, `0` blacklist hits), `AMITSE` banners, `SnowModBrandDxe v5.6`, and custom `brand_logo.bmp`
+- Bilingual localization with `SimSun 16px` font (`907` glyphs, `0` missing, `0` blacklist hits), `AMITSE` banners, `SnowModBrandDxe v5.6`, and custom `brand_logo.bmp`
 
 > [!CAUTION]
 > **⚡ v5.6 Power & Thermal Warning**: Sweet-Spot enables `PL1 Ovrd` (`1.2x/1.4x` fused TDP Auto), `PL1 Tau = 56s`, and `Core -30 mV / CLR -20 mV / SA 0 mV`. Use `_DEF` or revert `PL1 Tau = 1s` on boards with weak VRM cooling.
@@ -45,8 +45,8 @@
 | Filename | Description | Size (Bytes) | MD5 | SHA-256 |
 |---|---|---:|---|---|
 | `原厂底包/aigox99md3.rom` | Stock reference 16MB | `16,777,216` | `3FFE9512B6C8879A4BF4AC3B7A1B4375` | `3CC973CDF9DAC815E350CB205C795227943ECB8F881CC762E574509896E75B65` |
-| `AGMD3ZH.ROM` | Sweet-Spot 16MB full ROM (programmer) | `16,777,216` | `172C7F37AC3E44C7374DA7EF2FC98187` | `426B2E14EF05D18D9C2852DBB98893ACC6FDBD4D75D2D165BD90D78E1EB94140` |
-| `AGMD3ZH_8M.bin` | Sweet-Spot 8MB BIOS region (Windows/DOS) | `8,388,608` | `BCFA540E9E0795A9D9CC614643FF92A0` | `518EBC211CD49BBB7F1B771D5BB8D8497528FC453F37ADBD664F24A28DA0C8DE` |
+| `AGMD3ZH.ROM` | Sweet-Spot 16MB full ROM (programmer) | `16,777,216` | `035B0F819520925FCB167785F9078A64` | `C7FACF3E055B8BF33B7DFFBC85399D6953585C79623A4A8F1356F0EC0D3A7925` |
+| `AGMD3ZH_8M.bin` | Sweet-Spot 8MB BIOS region (Windows/DOS) | `8,388,608` | `4E992915734C03049D98600693082E7D` | `25D4F4A5BBE9D03D908AAAC6CE67FA12D3AD297F1D08FEDE88CB4BFEB6FAF2AE` |
 | `AGMD3ZH_DEF.ROM` | Stock-default companion 16MB | `16,777,216` | `02DE73C78194F1E7D5D9BC4BC4FB4501` | `72A70AC79930E5F3993C55155BC13FCE67CF22762F0300F430001CC35C2FF7D2` |
 | `AGMD3ZH_DEF_8M.bin` | Stock-default companion 8MB | `8,388,608` | `18D98F4EFDDFB9444ADEF4DE1713E7B7` | `304D5DFC9ABFBD796A1D969565382BE2D269213C99EE9F97404C56EBF709ED7C` |
 

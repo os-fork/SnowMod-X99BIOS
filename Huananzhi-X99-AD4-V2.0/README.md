@@ -35,7 +35,7 @@
 - 注入 `A134C001 v5.6` 动态全核睿频 + 三路负压（甜点版默认 `Core -30 mV` / `CLR -20 mV` / `SA 0 mV`、`PL1 Ovrd = Enabled / Auto`、`PL1 Tau = 56s`、`C0/C1`）+ `PpmInitialize` 三点防覆写 + `A134S3Pei v5.6`
 - 解锁 `Platform` 隐藏菜单（`OverClocking Feature 0x03F0`、`Page Policy 0x007D`、`Memory Training 0x007E`、`XE Ratio Limit 0x0381`、`PP0_CURT_CFG_CTRL_MSR 0x03A3`），补入 `Form 0x0081` `内存时序与电压手动调节` 入口并同步 `$SPF`（含 `CONTROL_INFO` / `PageParentID` / `IfrInfo` / 指针平移）
 - 甜点版四重默认存储全量同步（`FV0 StdDefaults` + `9221315B` + `$SPF` + `Setup/Platform IFR`），同步产出原版默认 `*_DEF` 伴随版
-- 双语专业汉化 & `SimSun 16px` 点阵字库（`917` 字形、`0` 缺字、`0` 黑名单命中）+ `AMITSE` 顶底栏与 `SnowModBrandDxe v5.6` 品牌标识 + 定制 `brand_logo.bmp`
+- 双语专业汉化 & `SimSun 16px` 点阵字库（`922` 字形、`0` 缺字、`0` 黑名单命中）+ `AMITSE` 顶底栏与 `SnowModBrandDxe v5.6` 品牌标识 + 定制 `brand_logo.bmp`
 
 > [!CAUTION]
 > **⚡ v5.6 供电与散热安全警告**：甜点版默认已开启 `PL1 Ovrd = 启用`（`PL1/PL2 = Auto`，按 CPU 出厂熔丝 TDP `1.2x/1.4x` 运行）、`PL1 Tau = 56s` 与 `Core -30 mV / CLR -20 mV / SA 0 mV`。若主板供电散热较弱或无风道直吹，请改刷 `_DEF` 或手动调回 `PL1 Tau = 1s`。
@@ -45,8 +45,8 @@
 | 文件名 | 说明 | 大小 (Bytes) | MD5 | SHA-256 |
 |---|---|---:|---|---|
 | `原厂底包/AD4V22.bin` | 原厂参考底包 16MB | `16,777,216` | `F5D6FD173882CA8C9E21EEF328D218A8` | `6B1DAC0A3B1879977E692FE2ABF55583266774FF5F99C73BE88EA273E8001EE8` |
-| `AD4V20ZH.ROM` | 甜点版 16MB 完整镜像（编程器） | `16,777,216` | `24AA310AC16AAA121AFC5009F8F68CBC` | `A3162AEA470E5F20F538C22C96FE44C50EFAE43D53693CA7746CCBAD5387FC63` |
-| `AD4V20ZH_8M.bin` | 甜点版 8MB BIOS 区（Windows/DOS 刷写） | `8,388,608` | `65BE81099DD0F0DEDAE64EF2E751DF89` | `38B2C46C9413AA20342A404D247A8B7C4CC1643576D1FD2591D416A7E6728C22` |
+| `AD4V20ZH.ROM` | 甜点版 16MB 完整镜像（编程器） | `16,777,216` | `35511A106F8295DE6D799479E20E18B5` | `9C545B699CB43D513B6CC3DFA1F3EAF597D06D3A5616B75B7F4369E72A2B040B` |
+| `AD4V20ZH_8M.bin` | 甜点版 8MB BIOS 区（Windows/DOS 刷写） | `8,388,608` | `ECAC5F469D3402F9A6E60867E5904669` | `C5DA27F58D5BFD6D2A600A4B601D33785721C0BE164B712BC64DEB04C768E7CA` |
 | `AD4V20ZH_DEF.ROM` | 原版默认伴随版 16MB（防黑屏/老卡） | `16,777,216` | `D5CAC0CF1535FB7BBF349CA650BDB9EC` | `707CAC45483EC4386C4DC4464FB37343C69EE2032223F4A5F96AA0A4D5E54722` |
 | `AD4V20ZH_DEF_8M.bin` | 原版默认伴随版 8MB（防黑屏/老卡） | `8,388,608` | `666432A88BED937B343F513669E4655B` | `78AA3B9F2B71AD0AB723C763FAEA6FBADEBE9F798CFBCD5580526F8E276FB675` |
 

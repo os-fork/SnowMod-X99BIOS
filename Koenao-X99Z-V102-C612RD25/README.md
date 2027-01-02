@@ -24,7 +24,7 @@
 - **南桥 / `PCHSTRP0`**：**非 C612 8 系桥**（`ME 9.1.37.1002`，`PCHSTRP0 = 0x8020D783`；并非正统 C612 SPS）
 - **Super-I/O**：`NCT5532D`
 - **`IntelSetup` / `Setup`**：`0x17CB` / `FV0=0x72`（`9221315B` 嵌套 `0x80`，已按偏移分别同步）
-- **ReBAR 方案**：已移除原包残留外挂 `ReBarDxe`（`A8EE1777-A4F5-4345-9DA4-13742084D31E`，原地填等长 `PAD 2802B`），同源移植 [`Koenao-X99Z-V102`](../Koenao-X99Z-V102/README.md) 原生 `PciBus`（`69,440 B`，原厂 `68,704 B` `d5d6c8a7` 100% 同源），绑定 **`大于 4G 地址解码`（`Setup[0x3A]`）**
+- **ReBAR 方案**：已移除原包残留外挂 `ReBarDxe`（`A8EE1777-A4F5-4345-9DA4-13742084D31E`，已彻底移除并并入重打包后的 `PAD`），同源移植 [`Koenao-X99Z-V102`](../Koenao-X99Z-V102/README.md) 原生 `PciBus`（`69,440 B`，原厂 `68,704 B` `d5d6c8a7` 100% 同源），绑定 **`大于 4G 地址解码`（`Setup[0x3A]`）**
 - **S3 睡眠**：甜点版默认启用 S3（`ACPI Sleep State = S3`），配套 `A134S3Pei v5.6`
 - **开机 Logo**：已替换为定制静态 `brand_logo.bmp`（`1200×900` 8bpp，`7BB28B99`，MD5 `59507b568517b6e677728fc02dfcd5db`）
 - **归档底包**：[`原厂底包/C612RD25.ROM`](原厂底包/C612RD25.ROM)（16 MB）
@@ -34,7 +34,7 @@
 - 注入 `A134C001 v5.6` 动态全核睿频 + 三路负压（甜点版默认 `Core -30 mV` / `CLR -20 mV` / `SA 0 mV`、`PL1 Ovrd = Enabled / Auto`、`PL1 Tau = 56s`、`C0/C1`）+ `PpmInitialize` 三点防覆写 + `A134S3Pei v5.6`
 - 解锁 `Platform` 隐藏菜单（`OverClocking Feature 0x03F0`、`Page Policy 0x007D`、`Memory Training 0x007E`、`XE Ratio Limit 0x0381`、`PP0_CURT_CFG_CTRL_MSR 0x03A3`；`Form 0x0081` 原厂已开放）
 - 甜点版四重默认存储全量同步（`FV0 StdDefaults` + `9221315B` + `$SPF` + `Setup/Platform IFR`），同步产出原版默认 `*_DEF` 伴随版
-- 双语专业汉化 & `SimSun 16px` 点阵字库（`899` 字形、`0` 缺字、`0` 黑名单命中）+ `AMITSE` 顶底栏与 `SnowModBrandDxe v5.6` 品牌标识 + 定制 `brand_logo.bmp`
+- 双语专业汉化 & `SimSun 16px` 点阵字库（`904` 字形、`0` 缺字、`0` 黑名单命中）+ `AMITSE` 顶底栏与 `SnowModBrandDxe v5.6` 品牌标识 + 定制 `brand_logo.bmp`
 
 > [!CAUTION]
 > **⚡ v5.6 供电与散热安全警告**：甜点版默认已开启 `PL1 Ovrd = 启用`（`PL1/PL2 = Auto`，按 CPU 出厂熔丝 TDP `1.2x/1.4x` 运行）、`PL1 Tau = 56s` 与 `Core -30 mV / CLR -20 mV / SA 0 mV`。若主板供电散热较弱或无风道直吹，请改刷 `_DEF` 或手动调回 `PL1 Tau = 1s`。
@@ -44,8 +44,8 @@
 | 文件名 | 说明 | 大小 (Bytes) | MD5 | SHA-256 |
 |---|---|---:|---|---|
 | `原厂底包/C612RD25.ROM` | 参考底包 16MB（奶昔版 `C612RD25`） | `16,777,216` | `796BEADDA4430C5F8FC50405F3426A2B` | `01FED5CB74FADFA5C20A184833DDA41B1CCDEA77D03155E75FE11035BA188177` |
-| `X99Z25ZH.ROM` | 甜点版 16MB 完整镜像（编程器） | `16,777,216` | `C332E206D4D675D25D6E9AE547F33F27` | `BD527FBC76C97BA0B6A5E48B7481DEDE0D917A4D6952647EEE0C7A5C129D1B60` |
-| `X99Z25ZH_8M.bin` | 甜点版 8MB BIOS 区（Windows/DOS 刷写） | `8,388,608` | `E397AA48AA9C88F5486477BA95AE24F7` | `A73AFC6B1B8FB58CEB138A86EA0BDC8DC6346E3E19AD44DA20DD58D74CDC2051` |
+| `X99Z25ZH.ROM` | 甜点版 16MB 完整镜像（编程器） | `16,777,216` | `01A4DFBE6C76C1BD6C1E4B7C77E04288` | `489210FF685234FB3041B027C5CC81D8E27337574D5DCD82FACBCBF72C2F4D47` |
+| `X99Z25ZH_8M.bin` | 甜点版 8MB BIOS 区（Windows/DOS 刷写） | `8,388,608` | `216B7A91C7CB79274C7DC2CED10FCC99` | `ECBA718882B6A12774AE86F61D27B73674F3D67753F5A4C6C4DB62152169E691` |
 | `X99Z25ZH_DEF.ROM` | 原版默认伴随版 16MB（防黑屏/老卡） | `16,777,216` | `AB0014329C753A53EF4F8325ACBE8BC1` | `9515776421352B7CEAA76E9D15DD8BF08BF272719CC113DB03D08F8786F07188` |
 | `X99Z25ZH_DEF_8M.bin` | 原版默认伴随版 8MB（防黑屏/老卡） | `8,388,608` | `909B651745DBB38139AA70243CD1BA1E` | `C079E755ED7EFBD13069CE24CAD53684BBB2331ACEE3F9EE5B0EBA1F0B3550AD` |
 

@@ -26,7 +26,7 @@
 - **Super-I/O**：`NCT5532D`
 - **`IntelSetup` / `Setup`**：`0x17CA` / `0x56`
 - **ReBAR 方案**：原厂原生 `PciBus` Resizable BAR（`Setup[0x1D]` / `Setup[0x1E]`）
-- **S3 睡眠**：甜点版默认启用 S3（`ACPI Sleep State = S3`），配套 `A134S3Pei v5.6`
+- **S3 睡眠**：原厂 `Setup` 菜单仅暴露 `禁用挂起 (0x00)`，保留原厂 `0x00` 默认值；已配套 `A134S3Pei v5.6`
 - **开机 Logo**：已替换为定制静态 `brand_logo.bmp`（`1200×900` 8bpp，`7BB28B99`，MD5 `59507b568517b6e677728fc02dfcd5db`）
 - **归档底包**：[`原厂底包/aigox99md3.rom`](原厂底包/aigox99md3.rom)（16 MB）
 
@@ -35,7 +35,7 @@
 - 注入 `A134C001 v5.6` 动态全核睿频 + 三路负压（甜点版默认 `Core -30 mV` / `CLR -20 mV` / `SA 0 mV`、`PL1 Ovrd = Enabled / Auto`、`PL1 Tau = 56s`、`C0/C1`）+ `PpmInitialize` 三点防覆写 + `A134S3Pei v5.6`
 - 解锁 `Platform` 隐藏菜单（`OverClocking Feature 0x03F0`、`Page Policy 0x007D`、`Memory Training 0x007E`、`XE Ratio Limit 0x0381`、`PP0_CURT_CFG_CTRL_MSR 0x03A3`），补入 `Form 0x0081` `内存时序与电压手动调节` 入口并同步 `$SPF`（含 `CONTROL_INFO` / `PageParentID` / `IfrInfo` / 指针平移）
 - 甜点版四重默认存储全量同步（`FV0 StdDefaults` + `9221315B` + `$SPF` + `Setup/Platform IFR`），同步产出原版默认 `*_DEF` 伴随版
-- 双语专业汉化 & `SimSun 16px` 点阵字库（`902` 字形、`0` 缺字、`0` 黑名单命中）+ `AMITSE` 顶底栏与 `SnowModBrandDxe v5.6` 品牌标识 + 定制 `brand_logo.bmp`
+- 双语专业汉化 & `SimSun 16px` 点阵字库（`907` 字形、`0` 缺字、`0` 黑名单命中）+ `AMITSE` 顶底栏与 `SnowModBrandDxe v5.6` 品牌标识 + 定制 `brand_logo.bmp`
 
 > [!CAUTION]
 > **⚡ v5.6 供电与散热安全警告**：甜点版默认已开启 `PL1 Ovrd = 启用`（`PL1/PL2 = Auto`，按 CPU 出厂熔丝 TDP `1.2x/1.4x` 运行）、`PL1 Tau = 56s` 与 `Core -30 mV / CLR -20 mV / SA 0 mV`。若主板供电散热较弱或无风道直吹，请改刷 `_DEF` 或手动调回 `PL1 Tau = 1s`。
@@ -45,8 +45,8 @@
 | 文件名 | 说明 | 大小 (Bytes) | MD5 | SHA-256 |
 |---|---|---:|---|---|
 | `原厂底包/aigox99md3.rom` | 原厂参考底包 16MB | `16,777,216` | `3FFE9512B6C8879A4BF4AC3B7A1B4375` | `3CC973CDF9DAC815E350CB205C795227943ECB8F881CC762E574509896E75B65` |
-| `AGMD3ZH.ROM` | 甜点版 16MB 完整镜像（编程器） | `16,777,216` | `172C7F37AC3E44C7374DA7EF2FC98187` | `426B2E14EF05D18D9C2852DBB98893ACC6FDBD4D75D2D165BD90D78E1EB94140` |
-| `AGMD3ZH_8M.bin` | 甜点版 8MB BIOS 区（Windows/DOS 刷写） | `8,388,608` | `BCFA540E9E0795A9D9CC614643FF92A0` | `518EBC211CD49BBB7F1B771D5BB8D8497528FC453F37ADBD664F24A28DA0C8DE` |
+| `AGMD3ZH.ROM` | 甜点版 16MB 完整镜像（编程器） | `16,777,216` | `035B0F819520925FCB167785F9078A64` | `C7FACF3E055B8BF33B7DFFBC85399D6953585C79623A4A8F1356F0EC0D3A7925` |
+| `AGMD3ZH_8M.bin` | 甜点版 8MB BIOS 区（Windows/DOS 刷写） | `8,388,608` | `4E992915734C03049D98600693082E7D` | `25D4F4A5BBE9D03D908AAAC6CE67FA12D3AD297F1D08FEDE88CB4BFEB6FAF2AE` |
 | `AGMD3ZH_DEF.ROM` | 原版默认伴随版 16MB（防黑屏/老卡） | `16,777,216` | `02DE73C78194F1E7D5D9BC4BC4FB4501` | `72A70AC79930E5F3993C55155BC13FCE67CF22762F0300F430001CC35C2FF7D2` |
 | `AGMD3ZH_DEF_8M.bin` | 原版默认伴随版 8MB（防黑屏/老卡） | `8,388,608` | `18D98F4EFDDFB9444ADEF4DE1713E7B7` | `304D5DFC9ABFBD796A1D969565382BE2D269213C99EE9F97404C56EBF709ED7C` |
 

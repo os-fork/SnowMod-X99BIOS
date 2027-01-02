@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2027-01-02T06:08:19.895821+00:00",
+  "generatedAt": "2027-01-02T07:27:20.335636+00:00",
   "source": "snow930/SnowMod-X99BIOS common/boards.json + local build artifacts",
   "boardCount": 117,
   "boards": [
@@ -261,7 +261,7 @@
           "name": "AGMD3ZH_8M.bin",
           "size": 8388608,
           "role": "bios_8m_primary",
-          "sha256": "518ebc211cd49bbb7f1b771d5bb8d8497528fc453f37adbd664f24a28da0c8de",
+          "sha256": "25d4f4a5bbe9d03d908aaac6ce67fa12d3ad297f1d08fede88cb4bfeb6faf2ae",
           "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/Aigo-X99M-D3/AGMD3ZH_8M.bin"
         },
         {
@@ -275,7 +275,7 @@
           "name": "AGMD3ZH.ROM",
           "size": 16777216,
           "role": "full_rom",
-          "sha256": "426b2e14ef05d18d9c2852dbb98893acc6fdbd4d75d2d165bd90d78e1eb94140",
+          "sha256": "c7facf3e055b8bf33b7dffbc85399d6953585c79623a4a8f1356f0ec0d3a7925",
           "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/Aigo-X99M-D3/AGMD3ZH.ROM",
           "biosOffset": 8388608,
           "biosSize": 8388608,
@@ -1990,7 +1990,7 @@
           "name": "AD4V20ZH_8M.bin",
           "size": 8388608,
           "role": "bios_8m_primary",
-          "sha256": "38b2c46c9413aa20342a404d247a8b7c4cc1643576d1fd2591d416a7e6728c22",
+          "sha256": "c5da27f58d5bfd6d2a600a4b601d33785721c0be164b712bc64deb04c768e7ca",
           "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/Huananzhi-X99-AD4-V2.0/AD4V20ZH_8M.bin"
         },
         {
@@ -2004,7 +2004,7 @@
           "name": "AD4V20ZH.ROM",
           "size": 16777216,
           "role": "full_rom",
-          "sha256": "a3162aea470e5f20f538c22c96fe44c50efae43d53693ca7746ccbad5387fc63",
+          "sha256": "9c545b699cb43d513b6cc3dfa1f3eaf597d06d3a5616b75b7f4369e72a2b040b",
           "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/Huananzhi-X99-AD4-V2.0/AD4V20ZH.ROM",
           "biosOffset": 8388608,
           "biosSize": 8388608,
@@ -4790,12 +4790,12 @@
       "fid": "X9MP2009",
       "status": "untested",
       "sockets": 1,
-      "expectedMemory": "DDR4",
+      "expectedMemory": "ANY",
       "expectedProductRegex": "X99M|MD4V41",
       "sharedFidSiblings": [
         "Jingyue-X99M-PLUS-D3-V4.1"
       ],
-      "pcbCheckNote": "X9MP2009 为精粤 X99M-PLUS D4 V4.1 与 D3 V4.1 共用 $FID！本固件仅限 DDR4 内存插槽的 D4 V4.1，切勿刷入 D3 版！",
+      "pcbCheckNote": "X9MP2009（2022-06-15 通用底包，MD5 1F7E630B4FFB5C9D8C18561857261495）同时兼容精粤 X99M-PLUS D4 V4.1、X99M PRO D3 以及夸克备份的 X99M-PLUS D3 V4.1/V4.2（2022-06-15 批次，100% 逐字节相同）；若原厂为 2023-04-25 批次 D3 V4.1/V4.2 请使用 Jingyue-X99M-PLUS-D3-V4.1，严禁与 V5.X (X9MP2014) 或 V4.0 (X9MP2004) 混刷！",
       "flash": {
         "programmerOnly": false,
         "biosOnly": true,
@@ -4840,8 +4840,8 @@
           "prefixSha256": "c8bed5c9adfa40dd5539ffc5f012593030b99a2d9443f7c3e8a7a9a0be66a068"
         }
       ],
-      "dangerProductRegex": "X99M-PLUS D3|X99MD3",
-      "dangerVersionRegex": "D3|V5\\.",
+      "dangerProductRegex": "X99M-PLUS D4 V5|X99M-PLUS D3 V5",
+      "dangerVersionRegex": "V5\\.|X9MP2014|X9MP2004",
       "dangerBiosDate": ""
     },
     {
@@ -5966,7 +5966,7 @@
           "name": "X99Z25ZH_8M.bin",
           "size": 8388608,
           "role": "bios_8m_primary",
-          "sha256": "a73afc6b1b8fb58ceb138a86ea0bdc8dc6346e3e19ad44da20dd58d74cdc2051",
+          "sha256": "ecba718882b6a12774ae86f61d27b73674f3d67753f5a4c6c4db62152169e691",
           "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/Koenao-X99Z-V102-C612RD25/X99Z25ZH_8M.bin"
         },
         {
@@ -5980,7 +5980,7 @@
           "name": "X99Z25ZH.ROM",
           "size": 16777216,
           "role": "full_rom",
-          "sha256": "bd527fbc76c97ba0b6a5e48b7481dede0d917a4d6952647eee0c7a5c129d1b60",
+          "sha256": "489210ff685234fb3041b027c5cc81d8e27337574d5dcd82facbcbf72c2f4d47",
           "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/Koenao-X99Z-V102-C612RD25/X99Z25ZH.ROM",
           "biosOffset": 8388608,
           "biosSize": 8388608,

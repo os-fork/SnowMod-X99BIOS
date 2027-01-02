@@ -35,7 +35,7 @@
 - Injected `A134C001 v5.6` dynamic all-core turbo & 3-rail undervolt (Sweet-Spot defaults: `Core -30 mV` / `CLR -20 mV` / `SA 0 mV`, `PL1 Ovrd = Enabled / Auto`, `PL1 Tau = 56s`, `C0/C1`), 3-site `PpmInitialize` patch, and `A134S3Pei v5.6`
 - Unlocked `Platform` hidden menus (`OverClocking Feature 0x03F0`, `Page Policy 0x007D`, `Memory Training 0x007E`, `XE Ratio Limit 0x0381`, `PP0_CURT_CFG_CTRL_MSR 0x03A3`), inserted `Form 0x0081` Memory Timings & Voltage Override entry with full `$SPF` sync
 - Full 4-store default sync (`FV0 StdDefaults`, `9221315B`, `$SPF`, `Setup/Platform IFR`) plus stock-default `*_DEF` companion edition
-- Bilingual localization with `SimSun 16px` font (`917` glyphs, `0` missing, `0` blacklist hits), `AMITSE` banners, `SnowModBrandDxe v5.6`, and custom `brand_logo.bmp`
+- Bilingual localization with `SimSun 16px` font (`922` glyphs, `0` missing, `0` blacklist hits), `AMITSE` banners, `SnowModBrandDxe v5.6`, and custom `brand_logo.bmp`
 
 > [!CAUTION]
 > **⚡ v5.6 Power & Thermal Warning**: Sweet-Spot enables `PL1 Ovrd` (`1.2x/1.4x` fused TDP Auto), `PL1 Tau = 56s`, and `Core -30 mV / CLR -20 mV / SA 0 mV`. Use `_DEF` or revert `PL1 Tau = 1s` on boards with weak VRM cooling.
@@ -45,8 +45,8 @@
 | Filename | Description | Size (Bytes) | MD5 | SHA-256 |
 |---|---|---:|---|---|
 | `原厂底包/AD4V22.bin` | Stock reference 16MB | `16,777,216` | `F5D6FD173882CA8C9E21EEF328D218A8` | `6B1DAC0A3B1879977E692FE2ABF55583266774FF5F99C73BE88EA273E8001EE8` |
-| `AD4V20ZH.ROM` | Sweet-Spot 16MB full ROM (programmer) | `16,777,216` | `24AA310AC16AAA121AFC5009F8F68CBC` | `A3162AEA470E5F20F538C22C96FE44C50EFAE43D53693CA7746CCBAD5387FC63` |
-| `AD4V20ZH_8M.bin` | Sweet-Spot 8MB BIOS region (Windows/DOS) | `8,388,608` | `65BE81099DD0F0DEDAE64EF2E751DF89` | `38B2C46C9413AA20342A404D247A8B7C4CC1643576D1FD2591D416A7E6728C22` |
+| `AD4V20ZH.ROM` | Sweet-Spot 16MB full ROM (programmer) | `16,777,216` | `35511A106F8295DE6D799479E20E18B5` | `9C545B699CB43D513B6CC3DFA1F3EAF597D06D3A5616B75B7F4369E72A2B040B` |
+| `AD4V20ZH_8M.bin` | Sweet-Spot 8MB BIOS region (Windows/DOS) | `8,388,608` | `ECAC5F469D3402F9A6E60867E5904669` | `C5DA27F58D5BFD6D2A600A4B601D33785721C0BE164B712BC64DEB04C768E7CA` |
 | `AD4V20ZH_DEF.ROM` | Stock-default companion 16MB | `16,777,216` | `D5CAC0CF1535FB7BBF349CA650BDB9EC` | `707CAC45483EC4386C4DC4464FB37343C69EE2032223F4A5F96AA0A4D5E54722` |
 | `AD4V20ZH_DEF_8M.bin` | Stock-default companion 8MB | `8,388,608` | `666432A88BED937B343F513669E4655B` | `78AA3B9F2B71AD0AB723C763FAEA6FBADEBE9F798CFBCD5580526F8E276FB675` |
 

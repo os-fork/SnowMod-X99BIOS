@@ -24,7 +24,7 @@
 - **PCH / `PCHSTRP0`**: **Non-C612 8-series PCH** (`ME 9.1.37.1002`, `PCHSTRP0 = 0x8020D783`; not genuine C612 SPS)
 - **Super-I/O**: `NCT5532D`
 - **`IntelSetup` / `Setup`**: `0x17CB` / `FV0=0x72` (nested `9221315B = 0x80`, synced independently)
-- **ReBAR**: Removed legacy `ReBarDxe` (`A8EE1777-A4F5-4345-9DA4-13742084D31E`, exact `PAD 2802B`) and transplanted native `PciBus` (`69,440 B`) from [`Koenao-X99Z-V102`](../Koenao-X99Z-V102/README_EN.md) (100% same-source stock `68,704 B` `d5d6c8a7`), linked to **`Above 4G Decoding` (`Setup[0x3A]`)**
+- **ReBAR**: Removed legacy `ReBarDxe` (`A8EE1777-A4F5-4345-9DA4-13742084D31E`, cleanly removed and absorbed into the repacked `PAD`) and transplanted native `PciBus` (`69,440 B`) from [`Koenao-X99Z-V102`](../Koenao-X99Z-V102/README_EN.md) (100% same-source stock `68,704 B` `d5d6c8a7`), linked to **`Above 4G Decoding` (`Setup[0x3A]`)**
 - **S3 Sleep**: Enabled in Sweet-Spot (`ACPI Sleep State = S3`) with `A134S3Pei v5.6`
 - **Splash Logo**: Custom static `brand_logo.bmp` (`1200×900` 8bpp, `7BB28B99`, MD5 `59507b568517b6e677728fc02dfcd5db`)
 - **Archived Stock**: [`原厂底包/C612RD25.ROM`](原厂底包/C612RD25.ROM) (16 MB)
@@ -34,7 +34,7 @@
 - Injected `A134C001 v5.6` dynamic all-core turbo & 3-rail undervolt (Sweet-Spot defaults: `Core -30 mV` / `CLR -20 mV` / `SA 0 mV`, `PL1 Ovrd = Enabled / Auto`, `PL1 Tau = 56s`, `C0/C1`), 3-site `PpmInitialize` patch, and `A134S3Pei v5.6`
 - Unlocked `Platform` hidden menus (`OverClocking Feature 0x03F0`, `Page Policy 0x007D`, `Memory Training 0x007E`, `XE Ratio Limit 0x0381`, `PP0_CURT_CFG_CTRL_MSR 0x03A3`; `Form 0x0081` already open in stock)
 - Full 4-store default sync (`FV0 StdDefaults`, `9221315B`, `$SPF`, `Setup/Platform IFR`) plus stock-default `*_DEF` companion edition
-- Bilingual localization with `SimSun 16px` font (`899` glyphs, `0` missing, `0` blacklist hits), `AMITSE` banners, `SnowModBrandDxe v5.6`, and custom `brand_logo.bmp`
+- Bilingual localization with `SimSun 16px` font (`904` glyphs, `0` missing, `0` blacklist hits), `AMITSE` banners, `SnowModBrandDxe v5.6`, and custom `brand_logo.bmp`
 
 > [!CAUTION]
 > **⚡ v5.6 Power & Thermal Warning**: Sweet-Spot enables `PL1 Ovrd` (`1.2x/1.4x` fused TDP Auto), `PL1 Tau = 56s`, and `Core -30 mV / CLR -20 mV / SA 0 mV`. Use `_DEF` or revert `PL1 Tau = 1s` on boards with weak VRM cooling.
@@ -44,8 +44,8 @@
 | Filename | Description | Size (Bytes) | MD5 | SHA-256 |
 |---|---|---:|---|---|
 | `原厂底包/C612RD25.ROM` | Reference base 16MB (`C612RD25`) | `16,777,216` | `796BEADDA4430C5F8FC50405F3426A2B` | `01FED5CB74FADFA5C20A184833DDA41B1CCDEA77D03155E75FE11035BA188177` |
-| `X99Z25ZH.ROM` | Sweet-Spot 16MB full ROM (programmer) | `16,777,216` | `C332E206D4D675D25D6E9AE547F33F27` | `BD527FBC76C97BA0B6A5E48B7481DEDE0D917A4D6952647EEE0C7A5C129D1B60` |
-| `X99Z25ZH_8M.bin` | Sweet-Spot 8MB BIOS region (Windows/DOS) | `8,388,608` | `E397AA48AA9C88F5486477BA95AE24F7` | `A73AFC6B1B8FB58CEB138A86EA0BDC8DC6346E3E19AD44DA20DD58D74CDC2051` |
+| `X99Z25ZH.ROM` | Sweet-Spot 16MB full ROM (programmer) | `16,777,216` | `01A4DFBE6C76C1BD6C1E4B7C77E04288` | `489210FF685234FB3041B027C5CC81D8E27337574D5DCD82FACBCBF72C2F4D47` |
+| `X99Z25ZH_8M.bin` | Sweet-Spot 8MB BIOS region (Windows/DOS) | `8,388,608` | `216B7A91C7CB79274C7DC2CED10FCC99` | `ECBA718882B6A12774AE86F61D27B73674F3D67753F5A4C6C4DB62152169E691` |
 | `X99Z25ZH_DEF.ROM` | Stock-default companion 16MB | `16,777,216` | `AB0014329C753A53EF4F8325ACBE8BC1` | `9515776421352B7CEAA76E9D15DD8BF08BF272719CC113DB03D08F8786F07188` |
 | `X99Z25ZH_DEF_8M.bin` | Stock-default companion 8MB | `8,388,608` | `909B651745DBB38139AA70243CD1BA1E` | `C079E755ED7EFBD13069CE24CAD53684BBB2331ACEE3F9EE5B0EBA1F0B3550AD` |
 

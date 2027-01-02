@@ -18,9 +18,9 @@
 
 > **是否需要重刷**：本次为新增主板与精粤 `X99M-PLUS D3/D4 V4.1` 去重兼容元数据更新；老主板用户**无需重刷**。
 
-* **新增 [`Aigo-X99M-D3`](Aigo-X99M-D3/README.md)**（`$FID = A99M4301`，`2023-11-21`，DDR3，非 C612 8 系桥 `ME 9.1.37.1002`，`PCHSTRP0 = 0x0020D783`，原厂原生 ReBAR，全套 `SnowMod v5.6` + `Form 0x0081` + `$SPF` + 定制 `brand_logo.bmp` + `902` 字形）。
-* **新增 [`Huananzhi-X99-AD4-V2.0`](Huananzhi-X99-AD4-V2.0/README.md)**（`X99-AD4 V2.0/V2.2`，`$FID = X9AD4008`，`2022-12-08`，DDR4，正统 C612 `SPS 3.1.3.72`，`ALC897`，同源移植 `AD4 V2.3` 原生 ReBAR 并反汇编重定位 `Setup 0x7E→0x7D` / `IntelSetup 0x17EC→0x17CB` / 33 处偏移，全套 `SnowMod v5.6` + `Form 0x0081` + `$SPF` + 定制 `brand_logo.bmp` + `917` 字形）。
-* **新增 [`Koenao-X99Z-V102-C612RD25`](Koenao-X99Z-V102-C612RD25/README.md)**（`$FID = C612RD25`，`2023-07-14`，实测为非 C612 8 系桥 `ME 9.1.37.1002`，`PCHSTRP0 = 0x8020D783`，与旧版 `C612RD24R` 前 8MB 差异 `45,440 B` 严禁混刷；已移除外挂 `ReBarDxe` `A8EE1777` 并同源移植原生 ReBAR `PciBus`，全套 `SnowMod v5.6` + 定制 `brand_logo.bmp` + `899` 字形）。
+* **新增 [`Aigo-X99M-D3`](Aigo-X99M-D3/README.md)**（`$FID = A99M4301`，`2023-11-21`，DDR3，非 C612 8 系桥 `ME 9.1.37.1002`，`PCHSTRP0 = 0x0020D783`，原厂原生 ReBAR，全套 `SnowMod v5.6` + `Form 0x0081` + `$SPF` + 定制 `brand_logo.bmp` + `907` 字形）。
+* **新增 [`Huananzhi-X99-AD4-V2.0`](Huananzhi-X99-AD4-V2.0/README.md)**（`X99-AD4 V2.0/V2.2`，`$FID = X9AD4008`，`2022-12-08`，DDR4，正统 C612 `SPS 3.1.3.72`，`ALC897`，同源移植 `AD4 V2.3` 原生 ReBAR 并反汇编重定位 `Setup 0x7E→0x7D` / `IntelSetup 0x17EC→0x17CB` / 33 处偏移，全套 `SnowMod v5.6` + `Form 0x0081` + `$SPF` + 定制 `brand_logo.bmp` + `922` 字形）。
+* **新增 [`Koenao-X99Z-V102-C612RD25`](Koenao-X99Z-V102-C612RD25/README.md)**（`$FID = C612RD25`，`2023-07-14`，实测为非 C612 8 系桥 `ME 9.1.37.1002`，`PCHSTRP0 = 0x8020D783`，与旧版 `C612RD24R` 前 8MB 差异 `45,440 B` 严禁混刷；已移除外挂 `ReBarDxe` `A8EE1777` 并同源移植原生 ReBAR `PciBus`，全套 `SnowMod v5.6` + 定制 `brand_logo.bmp` + `904` 字形）。
 * **去重补注 [`Jingyue-X99M-PLUS-D4-V4.1`](Jingyue-X99M-PLUS-D4-V4.1/README.md)**：夸克备份 `X99M PLUS D3(V4.1)主板BIOS文件(1).rar`（`JGINYUE_X99M.bin`，MD5 `1F7E630B4FFB5C9D8C18561857261495`，`2022-06-15`）与 `D4-V4.1` 原厂底包 **100% 逐字节相同**；不重复建板，已将 `expectedMemory` 放宽为 `ANY` 并补齐 `D3-V4.1` / `D4-V4.1` 批次对照说明。
 * **待补齐**：超微 `Supermicro X10DAi`（官方 `X10DAi1.A04.zip` 需登录 Supermicro.com 账号下载，待提供原厂底包后立即补齐）。
 
