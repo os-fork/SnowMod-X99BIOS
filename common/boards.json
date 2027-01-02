@@ -15261,7 +15261,7 @@
     },
     {
       "board": "Koenao-ZX-X99D4M4-V1.11",
-      "status": "untested",
+      "status": "community",
       "fid": "X99M4003",
       "bak_file": "原厂底包/ZX-X99D4M4-V1.11-X99M4003.bin",
       "bak_size": 16777216,

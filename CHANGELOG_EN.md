@@ -14,6 +14,11 @@ Because each motherboard's one-click flash kit (`*-flash-kit.zip`) is updated in
 
 ## 2027-01-02
 
+### ✅ Community Check-in: KOENAO ZX-X99D4M4 V1.11 (X99M4003)
+
+* [Board documentation](Koenao-ZX-X99D4M4-V1.11/README_EN.md): [Website Waline #64](https://snow930.github.io/boards/koenao-zx-x99d4m4-v1-11/#checkin) (2027-01-02): E5-2680 v4 / 32 GB DDR4 / RX580; sweet-spot defaults booted normally, benchmarks ran normally, and GPU-Z reported ReBAR enabled. Exact image, flashing method, v3 all-core turbo and three-domain undervolting remain unverified.
+* Verification status and records only; no BIOS image changes or re-flash required.
+
 ### ✨ Added 3 Boards (Custom Static `brand_logo.bmp`) + 1 Dedup Note (117 Boards Total)
 
 > **Should you re-flash?**: These are new boards plus dedup metadata for `Jingyue-X99M-PLUS-D3/D4-V4.1`; existing board users **do not need to re-flash**.

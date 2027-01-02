@@ -6405,7 +6405,7 @@
       "id": "Koenao-ZX-X99D4M4-V1.11",
       "name": "Koenao-ZX-X99D4M4-V1.11",
       "fid": "X99M4003",
-      "status": "untested",
+      "status": "community",
       "sockets": 1,
       "expectedMemory": "DDR4",
       "expectedProductRegex": "X99D4M4|X99M4003|X99",
