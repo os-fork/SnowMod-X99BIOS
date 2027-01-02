@@ -2,7 +2,7 @@
   "id": "Supermicro-X10DRi",
   "name": "Supermicro-X10DRi",
   "fid": "00728007",
-  "status": "untested",
+  "status": "community",
   "sockets": 2,
   "expectedMemory": "DDR4",
   "expectedProductRegex": "X10DRi|X10DRI",
