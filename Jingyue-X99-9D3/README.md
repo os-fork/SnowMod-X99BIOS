@@ -1,4 +1,4 @@
-# 精粤 JGINYUE X99-9D3 V1.0 — SnowMod-X99BIOS 魔改双语中文 BIOS（`SnowMod-J9D3-v5.5`）
+# 精粤 JGINYUE X99-9D3 V1.0 — SnowMod-X99BIOS 魔改双语中文 BIOS（`SnowMod-J9D3-v5.6`）
 
 > `兼容性体检.bat` 只读检测硬件，不运行 FPT。检查内容后按 C 复制。反馈时仅分享兼容性 JSON，切勿公开原始日志或备份。
 
@@ -29,7 +29,7 @@
 
 ## 主要特性
 - 精准移除 Haswell-EP `0x306F2` 微码（保留 `0x306F1` / `0x406F0` / E5 v4 `0x406F1` 与 `MPDT` 末尾锁定，同步更新 `FIT`）
-- 注入 `A134C001` v5.5 动态全核睿频 + 三路负压（甜点版默认 `Core -30 mV` / `CLR -20 mV` / `SA 0 mV`、`PL1 Tau = 56s`、`1.2x/1.4x TDP`、`C0/C1`）+ `PpmInitialize` 三点防覆写 + `A134S3Pei` S3 唤醒恢复
+- 注入 `A134C001` v5.6 动态全核睿频 + 三路负压（甜点版默认 `Core -30 mV` / `CLR -20 mV` / `SA 0 mV`、`PL1 Tau = 56s`、`1.2x/1.4x TDP`、`C0/C1`）+ `PpmInitialize` 三点防覆写 + `A134S3Pei` S3 唤醒恢复
 - 解锁 `Platform` 隐藏菜单（`OverClocking Feature` / `Memory Timings` 等）
 - 甜点版四重默认存储同步（`Above 4G` / `ReBAR` 开启、`CSM` 关闭、`S3` 开启、`C2` 节能、`MemTest` 关闭、`Core/CLR/SA Offset Prefix = [-]`）；同步提供 `*_DEF` 原版默认伴随版（兼容无 GOP 老显卡）
 - `SnowModBrandDxe`（`5A90D301`）+ `SnowModGopLogoDxe`（`5A90D302`）自适应开机 Logo + 双语专业汉化 & `SimSun 16px` 点阵字库（`0` 缺字）
@@ -38,9 +38,9 @@
 
 | 文件名 | 说明 | 大小 (Bytes) | MD5 | SHA-256 |
 |---|---|---:|---|---|
-| `J9D3ZH.ROM` | 甜点版 16MB 完整镜像（编程器） | `16,777,216` | `53070D98E5AB403819A5F55D706BDE67` | `DAC1BEB7F3AC15846E335CA6E00FD98BC4638BFAAB34D35D9361A6D29C5B6650` |
-| `J9D3ZH_8M.bin` | 甜点版 8MB BIOS 区（Windows/DOS 刷写） | `8,388,608` | `AFA2B286756A6AABD62DB5223C8732B3` | `A5656EEAC40630750BBAF3B8F4C0E5050638AA848663309C836D6F5DE4EC9B81` |
-| `J9D3ZH_DEF.ROM` | 原版默认伴随版 16MB（防黑屏/老卡） | `16,777,216` | `FE30AB0C4FEA491D57148BCB1E245838` | `221F844D2763C82BA36CE3B1BB69578933E7E8B0649E9C06992A0BA9EC00E60C` |
-| `J9D3ZH_DEF_8M.bin` | 原版默认伴随版 8MB（防黑屏/老卡） | `8,388,608` | `275606F0AEADAD0F79B9638DF1E92DBE` | `DDA4BDA9E880E8320B7109F1532824D55256CE7580B6743D1D0765F9102A331B` |
+| `J9D3ZH.ROM` | 甜点版 16MB 完整镜像（编程器） | `16,777,216` | `B9E7A5E6616064D0DB2A49FDC0B45918` | `D14C7C22394871E1CF8979FD79AF160A0FC0F610478CF17413ED986742D068FF` |
+| `J9D3ZH_8M.bin` | 甜点版 8MB BIOS 区（Windows/DOS 刷写） | `8,388,608` | `E1D12AFF76F7F0A8BE3E5CB8CEEF7E0D` | `824420E40AA1DC0A974F9C74CCC217E7EF28DBA1AAA9F298FDEA51589DD66517` |
+| `J9D3ZH_DEF.ROM` | 原版默认伴随版 16MB（防黑屏/老卡） | `16,777,216` | `BD78DF922E34DCD6A65DE75904C6E21E` | `438E9EB883CBD9720CC006946F7039F67BB90F6F017347B47DBFB6C991B09A20` |
+| `J9D3ZH_DEF_8M.bin` | 原版默认伴随版 8MB（防黑屏/老卡） | `8,388,608` | `A4E0F5104831556852E874687940B0B4` | `185BCF3D0FDCB820E978792C881B2710385DBE41200C70D627B183C5F15A6433` |
 
 > **防乱码提示**：如使用 `*_DEF` 或在 CSM 开启状态下进 BIOS，开启 `Above 4G Decoding` 前必须先将 `Video OpROM` 设为 `UEFI` 并重启、禁用 `CSM Support`，否则中文界面会出现乱码。

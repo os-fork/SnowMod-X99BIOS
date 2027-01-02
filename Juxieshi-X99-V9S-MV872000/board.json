@@ -19,21 +19,21 @@
       "name": "V9SMVZH_8M.bin",
       "size": 8388608,
       "role": "bios_8m_primary",
-      "sha256": "95ad4b461475bdc18ff0ed8383b962bd8b82d3bfa0465d92afb5e7b19fd4024d",
+      "sha256": "227fb3ba284613128a5d26857017a20f22551021bb569e1926ffe45e74f4a33a",
       "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/Juxieshi-X99-V9S-MV872000/V9SMVZH_8M.bin"
     },
     {
       "name": "V9SMVZH_DEF_8M.bin",
       "size": 8388608,
       "role": "bios_8m_default",
-      "sha256": "7a771327e0eef5eba29e155e573d5777965db01849e3dd031d3e384cf02404ed",
+      "sha256": "66c56a4bdd00816fa76faa8f69254b47c8bfde2c599ac6b50da9298702f3cc0a",
       "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/Juxieshi-X99-V9S-MV872000/V9SMVZH_DEF_8M.bin"
     },
     {
       "name": "V9SMVZH.ROM",
       "size": 16777216,
       "role": "full_rom",
-      "sha256": "339c79551e25d7f41a942be9c689c63a454df0d48550550edfb68debc77d2cdc",
+      "sha256": "92ecea817d044c72760a55e896fe8926236349b34e751b69d50b195eb12bd879",
       "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/Juxieshi-X99-V9S-MV872000/V9SMVZH.ROM",
       "biosOffset": 8388608,
       "biosSize": 8388608,
@@ -44,7 +44,7 @@
       "name": "V9SMVZH_DEF.ROM",
       "size": 16777216,
       "role": "full_rom_default",
-      "sha256": "d3eb479b73469e595225ea924e0b38b848683d1ff7f1df77291b5fc0d7f14ae8",
+      "sha256": "8715871cf0c9944ae1cd7b24ee65919d8ad0f5a9bf71484ca4a2391f3ed24130",
       "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/Juxieshi-X99-V9S-MV872000/V9SMVZH_DEF.ROM",
       "biosOffset": 8388608,
       "biosSize": 8388608,

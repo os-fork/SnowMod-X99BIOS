@@ -1,4 +1,4 @@
-# 火神革命 HSGM X99-PF4 — SnowMod-X99BIOS v5.5
+# 火神革命 HSGM X99-PF4 — SnowMod-X99BIOS v5.6
 
 > `兼容性体检.bat` 只读检测硬件，不运行 FPT。检查内容后按 C 复制。反馈时仅分享兼容性 JSON，切勿公开原始日志或备份。
 
@@ -28,16 +28,16 @@
 - **解锁“内存时序 CR 锁定 3T”与完整时序/电压调节（含 2026-12-22 底层 `UncoreInitPeim` 修复）**：除补插 `Form 0x0004 → Form 0x0081`（内存时序与电压手动调节）入口并同步 `$SPF`（2,112 处偏移指针 + `CONTROL_INFO` + `PageParentID`）外，进一步反汇编定位到**原厂 `UncoreInitPeim`（`0x8E261`）硬编码 `mov byte ptr [esi+0x3d5], 3`**（无视菜单设定强制 3N）。现已通过 `.text` 尾部 `0x926C0` Trampoline 补丁（**方案 B**）动态读取 `IntelSetup+0x1245`：**`自动 (0)`（或非法值 `>3`）仍安全回退 `3N` 保底兼容；手动选择 `1N / 2N / 3N` 真正按设定生效**。
 - **ECC 校验支持说明**：原厂 `Platform` IFR 中已包含 `ECC Support` (`VarOffset: 0x11FF`，默认 `2=Auto`)、`IIO IRP0/IRP1 wrcache uncecc/correcc error` 及 `CECC WA Control`，未被 `SuppressIf` 锁死。若需强制启用，可在 **内存配置 → ECC 校验支持 (ECC Support)** 中由 `Auto` 切换为 `Enable`（须 CPU 与内存条本身同时支持 ECC 才会实际生效）。
 - **移植同源原生 Resizable BAR**：`PF4` 原厂 `Setup`（`0x53`）、`Platform`（`637,600 B`）、`PciBus`（`68,800 B`）与 `HSGM-X99-YF3` 逐字节完全一致。本固件已移植经过验证的同源原生 ReBAR `PciBus`（`69,440 B`，反汇编确认缓冲 `0x53`、`Above 4G` 与 `ReBAR` 策略均精确绑定至偏移 `0x1E`），甜点版默认开启。
-- **微码、鸡血调压与品牌汉化**：移除 `0x000306F2` 微码（保留 `0x306F1`/`0x406F0`/`0x406F1`、`MPDT` 与 `FIT`）；注入 `A134C001` v5.5 + `PpmInitialize` 三点防覆写 + `A134S3Pei`（甜点版默认开启 S3）；四重默认同步（含 `FV0`/`FV1` 双区同步）并附全量原厂默认 `_DEF` 版；`AMITSE` 顶底栏 + `SnowModBrandDxe` (`5A90D301`) + `SnowModGopLogoDxe` (`5A90D302`)；`SimSun 16px` 双语汉化（900 字形，0 缺字）。
+- **微码、鸡血调压与品牌汉化**：移除 `0x000306F2` 微码（保留 `0x306F1`/`0x406F0`/`0x406F1`、`MPDT` 与 `FIT`）；注入 `A134C001` v5.6 + `PpmInitialize` 三点防覆写 + `A134S3Pei`（甜点版默认开启 S3）；四重默认同步（含 `FV0`/`FV1` 双区同步）并附全量原厂默认 `_DEF` 版；`AMITSE` 顶底栏 + `SnowModBrandDxe` (`5A90D301`) + `SnowModGopLogoDxe` (`5A90D302`)；`SimSun 16px` 双语汉化（900 字形，0 缺字）。
 
 ## 3. 镜像校验值
 
 | 文件 | 大小 | MD5 | SHA-256 |
 | :--- | :--- | :--- | :--- |
-| `PF4ZH.ROM` | 16,777,216 B | `178820fb8cc00a054b81c7b10bdb7952` | `641a17b84187d2c9ea4abc48873c229d0005100bd4d796cac2c6b620918ded09` |
-| `PF4ZH_8M.bin` | 8,388,608 B | `2d0be6e46082ab09b7f35721d240038a` | `a23aea8b2ef18030cbaf189611c4387f46a0993994339fd91c5b1d71ee7cdd7e` |
-| `PF4ZH_DEF.ROM` | 16,777,216 B | `f45ea1ea79068ec63fb581cc506d4e19` | `fc960c1c5ac833c77d208ad5243be7a4590fb22e53d998c676f64729d09843d1` |
-| `PF4ZH_DEF_8M.bin` | 8,388,608 B | `76547025ffde0b3fd000d270b761d29d` | `b42381b4ed4f4f4288423dab96018bfa1a05c707fcc40919778b49affbc04cea` |
+| `PF4ZH.ROM` | 16,777,216 B | `7258616a046ea2ee82f49cb7cc8f8c93` | `aa107f96741c4831ab32a86d67793065e79b32c13bbf09143ed3f65ad1ebc87d` |
+| `PF4ZH_8M.bin` | 8,388,608 B | `cfaeb315b0216528be3b7c9d737b5d99` | `bd3788361c4c5ad2fc253eccb0792e45d68d9dc30d17054458814d8fdc7cdc71` |
+| `PF4ZH_DEF.ROM` | 16,777,216 B | `58dd21f6f12b1b45e0985408c38866dd` | `5bdeb4c4ca3dd67f856a90db7acd89cac0727195cff9bd0fed37b052ccee79d3` |
+| `PF4ZH_DEF_8M.bin` | 8,388,608 B | `b3c3c70166bb80ff197f27b8e275cc34` | `88d0c1608c2aaa5726d0320fd9b1ad08c8249a27e5fd522f41d1b4bc4e9657bd` |
 
 ## 4. 刷写说明
 

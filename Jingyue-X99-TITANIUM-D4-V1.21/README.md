@@ -21,7 +21,7 @@
 ## ✨ 刷完能带来什么？
 
 - **专为玩家重构的中英对照与批注菜单**：基于原厂英文 `AMITSE`、`Setup` 与 `Platform` 汉化，右栏帮助置顶 `[Original English Name]` 英文原名对照与 **`[本固件]`** 实效批注；嵌入同源 `SimSun 16px` 点阵字库（`103` 窄 + `786` 宽，共 `889` 字形），**0 缺字**、无空白点阵。
-- **全动态 E5 v3 鸡血 + IA/CLR/SA 三路负压 & 功耗墙解耦**：内置 `A134C001` v5.5 主引擎（适配本板 `0x17A4` `IntelSetup` 结构）与 `A134S3Pei` S3 唤醒恢复驱动，支持核心（IA）、环形总线（CLR）与系统代理（SA）三路 `5–110 mV` 独立负压，并解耦 `PpmInitialize` 覆写使 PL1/PL2（默认 `Auto` 按出厂熔丝 TDP 运行，手动上限 `300W/350W`）可按菜单生效；插 E5 v4 自动跳过倍频解锁并保留调压。
+- **全动态 E5 v3 鸡血 + IA/CLR/SA 三路负压 & 功耗墙解耦**：内置 `A134C001` v5.6 主引擎（适配本板 `0x17A4` `IntelSetup` 结构）与 `A134S3Pei` S3 唤醒恢复驱动，支持核心（IA）、环形总线（CLR）与系统代理（SA）三路 `5–110 mV` 独立负压，并解耦 `PpmInitialize` 覆写使 PL1/PL2（默认 `Auto` 按出厂熔丝 TDP 运行，手动上限 `300W/350W`）可按菜单生效；插 E5 v4 自动跳过倍频解锁并保留调压。
 - **原厂原生 Resizable BAR 开箱即用（免工具）**：启用大板官方原厂 `PciBus`（`69,440 B`）原生 PCIe ExtCap `0x15` ReBAR 支持（`Setup[0x34] Above 4G` + `Setup[0x35] Re-Size BAR`）；甜点版默认开启 `Above 4G Decoding`、`Re-Size BAR Support` 与 `UEFI OpROM` 并关闭 `CSM`，无需运行 `ReBarState.exe`。
 - **微码精简 + 隐藏菜单解锁与稳定调优**：仅移除 `17088572` 实微码区内的 `0x306F2`（保留 E5 v4 `0x0406F1` rev `0xB00002E` 与 `MPDT`，同步更新 `FIT`）；解锁 `OverClocking Feature`、`Page Policy`、`Memory Training`、`XE Ratio Limit` 与 `Memory Timings & Voltage Override`；甜点版默认开启超频、封装 `C2`、禁用 `C3`/`C6`/`DMI ASPM`/`PCIe RP L1 Substates`/`MemTest`。
 - **Win10/11 微码安全旁路**：配套 `微码开关工具.bat`，采用微软原厂 WHQL 签名文件占位替代。
@@ -58,7 +58,7 @@
    - `CPU C 状态控制` 已默认设为 `C2 状态` / `C3 禁用` / `C6 禁用`。
 
 > [!CAUTION]
-> **⚡ v5.5 供电与散热安全警告（必读）**：`v5.5` **甜点版**默认已开启 `PL1 Ovrd = 启用`、`PL1 / PL2 = Auto`（按 CPU 出厂熔丝 TDP **`1.2x / 1.4x`** 运行）、`长期功耗时间窗口 (PL1 Tau) = 56s`、`Core -30 mV` / `CLR -20 mV` / `SA 0 mV` 与 `C0/C1`；**`_DEF` 伴随版保持原厂保守默认**（`0 mV`、`1.0x / 1.2x TDP`、`Tau = 1s`）。**供电散热较弱、无风道直吹或 MOS 管已老化的 X99 主板，建议将 `PL1 Tau` 调回 `1s` / 关闭 `PL1 Ovrd`（或改刷 `_DEF` 版），严禁盲目拉高瓦数或关闭 SVID 通信长时间烤机，以免烧毁供电！**
+> **⚡ v5.6 供电与散热安全警告（必读）**：`v5.6` **甜点版**默认已开启 `PL1 Ovrd = 启用`、`PL1 / PL2 = Auto`（按 CPU 出厂熔丝 TDP **`1.2x / 1.4x`** 运行）、`长期功耗时间窗口 (PL1 Tau) = 56s`、`Core -30 mV` / `CLR -20 mV` / `SA 0 mV` 与 `C0/C1`；**`_DEF` 伴随版保持原厂保守默认**（`0 mV`、`1.0x / 1.2x TDP`、`Tau = 1s`）。**供电散热较弱、无风道直吹或 MOS 管已老化的 X99 主板，建议将 `PL1 Tau` 调回 `1s` / 关闭 `PL1 Ovrd`（或改刷 `_DEF` 版），严禁盲目拉高瓦数或关闭 SVID 通信长时间烤机，以免烧毁供电！**
 
 ### 第 3 步：按需开启 Win10/11 微码开关（仅 E5 v3 鸡血需要）
 
@@ -71,17 +71,17 @@
 <details>
 <summary>⚙️ 点击展开：底层架构与校验值</summary>
 
-1. **驱动与偏移适配（`A134C001` v5.5 + `A134S3Pei`）**：
+1. **驱动与偏移适配（`A134C001` v5.6 + `A134S3Pei`）**：
    - `IntelSetup` `0x17A4` 字节（`OC_FEATURE=0x15F8`、`CORE_MV=0x161E`、`CLR_MV=0x1659`、`SA_MV=0x165E`），诊断变量 `Tid4A134Dig`；`FV[2]` 注入 32 位 XIP `A134S3Pei`；`PpmInitialize` (`3FFCAE95`, `15,008 B` `sigB`) 应用 3 点补丁并保留外层 `0x13 DXE_DEPEX`。
 2. **微码清理与品牌印记**：
    - 从 `FV[2]` 实微码 `17088572` 移除 `0x306F2` rev `0x3D`（`0x8400` B），保留 E5 v4 `0x0406F1`（rev `0xB00002E`）与 `MPDT`，更新 `FIT`；`AMITSE` 顶底栏与开机热键（`<DEL> / <ESC>`）原位更新；注入 `SnowModBrandDxe`（`SnowMod-TID4-v5.5`，保留原厂 Type 2 `Intel / JGINYUE X99 TITANIUM D4`）。
 
 | 文件 | 大小 (Bytes) | MD5 | SHA-256 |
 |---|---:|---|---|
-| **`TID4ZH_8M.bin`** | 8,388,608 | `430af50d5121e1a6a0ea5e1c0436fc81` | `a0b4ddd4a5323fd6947cf2378d272ce18378e2893f54b45fd203dac8057f761a` |
-| **`TID4ZH_DEF_8M.bin`** | 8,388,608 | `1bc006107329073ded796563fe9ed9ef` | `03c247f7790ac889a247e08cf74d7a0ab959e5a518b46269e8bacbe24b258f8d` |
-| **`TID4ZH.ROM`** | 16,777,216 | `d6840d1c7adf9a011359c2352507b048` | `8b818dc10ec3e8e580f5dcb344eb4044b69450957be90d9d449686a3c8afe93b` |
-| **`TID4ZH_DEF.ROM`** | 16,777,216 | `93a0aefbdbb115ecbabfc6a2aa879584` | `e0c13d86d947e05eb8585cee516e3f8e4604bd9128be9522dbff636a1527b3bf` |
+| **`TID4ZH_8M.bin`** | 8,388,608 | `a94c65a315ee00b6bd7ae9979caf4001` | `c80eec77e318da2dc94c49479c14f4b35bcd7926c0decf2046e6cfe1ff75b40a` |
+| **`TID4ZH_DEF_8M.bin`** | 8,388,608 | `a14270f06feb08920c8f0037ff484cb6` | `57d2d851c872f41de4e6c0d600b9fcc75bc06b55e33814ec2da5e6df79d13418` |
+| **`TID4ZH.ROM`** | 16,777,216 | `dfb4acdaeb1bb0a1ae06737afb7baaf2` | `40230752befdf0af00aab67c05048b2844be0739366af6944bdb4f6d5eae0fac` |
+| **`TID4ZH_DEF.ROM`** | 16,777,216 | `b775f3b5ecfcc600f06f1b97a4833506` | `a13adf8706886c070fe5fecc6feb5c62b5aafd99fd8ff6c0213935ae8cc0b5a9` |
 | [`bak/JGINYUE_X99M.bin`](bak/JGINYUE_X99M.bin) | 16,777,216 | `769c5792ff5e319c2c0bbe93803d9842` | `3baa38e3d705a8bbcf7ec036f269aea40fc894ea42d95e2ba1ff9b36fd15d9f5` |
 | `fparts.txt` | 9,857 | `98e6115a9af61d0e3ccbd4d92bad7177` | `85692f7cfe2488c15329660461bc79991288ca917df36703d08e972ac11cf9f` |
 | `fpt.exe` | 688,816 | `ba1f937958ddf06165b5323332b86414` | `96f4785b1488b9b2dbe7a33aa32fcadceb79ef7f28d0296bb183355fc002598b` |

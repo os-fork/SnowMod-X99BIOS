@@ -21,7 +21,7 @@ Deeply customized based on the official HUANANZHI `X99CD4 GAMING` production sto
 ## ✨ What You Get After Flashing
 
 * **Player-Focused Chinese–English Reference & Annotation Menus**: Concise professional Chinese in the left pane, `[Original English Name]` pinned on the first line of the right-pane help, and practical `[本固件]` notes on key items; includes a built-in `SimSun 16px` bitmap font with 0 missing glyphs across the entire firmware.
-* **E5 v3 All-Core Turbo Unlock + Independent IA/CLR/SA Undervolting**: No external EFI driver required — built-in `A134C001` v5.5 engine (paired with the 3-site `PpmInitialize` safety patch to prevent power-limit and multiplier locking) lets you directly tune Core (IA), Ring/Cache (CLR), and Uncore/System Agent (SA) negative voltage offsets (`5–110 mV`) and power limits/multipliers in BIOS, starting safely at `0 mV` by default; E5 v4 CPUs also work drop-in.
+* **E5 v3 All-Core Turbo Unlock + Independent IA/CLR/SA Undervolting**: No external EFI driver required — built-in `A134C001` v5.6 engine (paired with the 3-site `PpmInitialize` safety patch to prevent power-limit and multiplier locking) lets you directly tune Core (IA), Ring/Cache (CLR), and Uncore/System Agent (SA) negative voltage offsets (`5–110 mV`) and power limits/multipliers in BIOS, starting safely at `0 mV` by default; E5 v4 CPUs also work drop-in.
 * **Stock Native ReBAR Out of the Box (No Tool Needed)**: Retains the stock native `PciBus` ReBAR engine with `大于 4G 地址解码` (`Above 4G Decoding`) and `Resizable BAR 支持` (`Re-Size BAR Support`) enabled and `CSM` disabled by default — works immediately after clearing CMOS, with **no need to run `ReBarState.exe`**.
 * **Hidden Menus Unlocked + Out-of-the-Box Stability Tuning**: Unlocks `超频设置` (`OverClocking Feature`), `页面策略` (`Page Policy`), `内存训练` (`Memory Training`), and `XE 倍频限制` (`XE Ratio Limit`) (plus `内存时序与电压手动调节` / `Memory Timings & Voltage Override`), with tuned defaults for C-State (C2 Package limit, C3/C6 disabled), PCIe ASPM/L1 power-saving disabled, and fast boot with MemTest disabled to reduce idle freezes and GPU drop-out risks when undervolting.
 * **Win10/11 Anti-BSOD Microcode Toggle Included**: Includes a Microsoft-signed microcode bypass script, fully compatible with Win10/11.
@@ -65,10 +65,10 @@ Deeply customized based on the official HUANANZHI `X99CD4 GAMING` production sto
 | `CPU C 状态控制 → 封装 C 状态限制 / C3 / C6 报告` (`CPU C State Control → Package C State limit / C3 / C6 report`) | `C0/C1 状态` / `禁用` / `禁用` (`C2` / `Disabled` / `Disabled`, already default) | Prevents voltage-droop freezes during sudden light/heavy load transitions under heavy undervolt |
 
 > [!WARNING]
-> **Must-Check Before Tuning Voltage: `偏移符号` (`Offset Prefix`) MUST be set to `[-]` (minus sign, pre-configured by default)!** Never change it to `[+]` (the engine safely ignores positive offsets); the valid `A134C001` v5.5 undervolt range is `5–110 mV` (`5 mV` steps).
+> **Must-Check Before Tuning Voltage: `偏移符号` (`Offset Prefix`) MUST be set to `[-]` (minus sign, pre-configured by default)!** Never change it to `[+]` (the engine safely ignores positive offsets); the valid `A134C001` v5.6 undervolt range is `5–110 mV` (`5 mV` steps).
 
 > [!CAUTION]
-> **⚡ v5.5 VRM & Power Delivery Safety Warning (Mandatory Read)**: `v5.5` **sweet-spot builds** default to `PL1 Ovrd = Enabled`, `PL1 / PL2 = Auto` (**`1.2x / 1.4x`** factory fused TDP), `PL1 Time Window (Tau) = 56 s`, `Core -30 mV` / `CLR -20 mV` / `SA 0 mV`, and `C0/C1`; **`*_DEF` companion builds stay at stock conservative defaults** (`0 mV`, `1.0x / 1.2x TDP`, `Tau = 1 s`). **On X99 motherboards with weak VRM cooling, no direct airflow, or aging MOSFETs, lower `PL1 Tau` to `1 s` / disable `PL1 Ovrd` (or flash `_DEF`), and NEVER blindly raise wattage or disable SVID for prolonged stress tests!**
+> **⚡ v5.6 VRM & Power Delivery Safety Warning (Mandatory Read)**: `v5.6` **sweet-spot builds** default to `PL1 Ovrd = Enabled`, `PL1 / PL2 = Auto` (**`1.2x / 1.4x`** factory fused TDP), `PL1 Time Window (Tau) = 56 s`, `Core -30 mV` / `CLR -20 mV` / `SA 0 mV`, and `C0/C1`; **`*_DEF` companion builds stay at stock conservative defaults** (`0 mV`, `1.0x / 1.2x TDP`, `Tau = 1 s`). **On X99 motherboards with weak VRM cooling, no direct airflow, or aging MOSFETs, lower `PL1 Tau` to `1 s` / disable `PL1 Ovrd` (or flash `_DEF`), and NEVER blindly raise wattage or disable SVID for prolonged stress tests!**
 
 ### Step 3: Optional Win10/11 Microcode Safe Bypass & Verify
 
@@ -117,8 +117,8 @@ Deeply customized based on the official HUANANZHI `X99CD4 GAMING` production sto
 2. **Chinese–English Reference & Annotation Menus + SimSun 16px Bitmap Font**
    * Fully localized `AMITSE`, `Setup`, and `Platform` modules while keeping the `x-UEFI-AMI` language pack byte-for-byte intact; the first line of the right-pane help retains `[Original English Name]` followed by `[本固件]` effective behavior notes;
    * Built a **906-glyph** (103 narrow + 803 wide) `SimSun 16px` 1bpp `SimpleFont` bitmap font from scratch, verified via `x99_bios_localize.py verify` with **0 missing glyphs, 0 blank glyphs, 0 glossary blacklist hits, and 100% format-specifier parity**.
-3. **`A134C001` v5.5 Fully Dynamic Turbo Unlock + IA/CLR/SA Independent Undervolt + 3-Site `PpmInitialize` Patch**
-   * Injected the `A134C001` v5.5 driver (`11,264 B` PE) tailored to this board's `IntelSetup` (total size **`0x17EC`** bytes: `OverClocking Feature = 0x163F`, `PL1/PL2 = 0x13D6/0x13DD`, `Core Max OC Ratio = 0x1661`, `Core Voltage Offset/Prefix = 0x1665/0x1667`, `CLR Max OC Ratio = 0x169C`, `CLR Voltage Offset/Prefix = 0x16A0/0x16A2`, `Uncore (SA) = 0x16A5/0x16A7`, `CLR Min Ratio = 0x17C8`), supporting dynamic turbo unlock, IFR PL1/PL2 read + PCU CSR `0x0A0040E8/EC` sync, and independent IA / CLR / SA `[-]` undervolting (`5–110 mV`, `5 mV` steps);
+3. **`A134C001` v5.6 Fully Dynamic Turbo Unlock + IA/CLR/SA Independent Undervolt + 3-Site `PpmInitialize` Patch**
+   * Injected the `A134C001` v5.6 driver (`11,264 B` PE) tailored to this board's `IntelSetup` (total size **`0x17EC`** bytes: `OverClocking Feature = 0x163F`, `PL1/PL2 = 0x13D6/0x13DD`, `Core Max OC Ratio = 0x1661`, `Core Voltage Offset/Prefix = 0x1665/0x1667`, `CLR Max OC Ratio = 0x169C`, `CLR Voltage Offset/Prefix = 0x16A0/0x16A2`, `Uncore (SA) = 0x16A5/0x16A7`, `CLR Min Ratio = 0x17C8`), supporting dynamic turbo unlock, IFR PL1/PL2 read + PCU CSR `0x0A0040E8/EC` sync, and independent IA / CLR / SA `[-]` undervolting (`5–110 mV`, `5 mV` steps);
    * Applied the 3-site safety patch to **`PpmInitialize (3FFCAE95)`** and recalculated PE OptionalHeader `CheckSum` to prevent `ExitPmAuth` from locking power limits and PCU CSRs.
 4. **Hidden OC Menu Unlock (Memory Timings Already Stock-Exposed)**
    * Removed `SUPPRESS_IF` hiding restrictions under Xeon E5 for `OverClocking Feature (0x03F0)`, `Page Policy (0x007D)`, `Memory Training (0x007E)`, and `XE Ratio Limit (0x0381)`;
@@ -155,10 +155,10 @@ Huananzhi-X99-CD4-GAMING/
 
 | File | Size (Bytes) | Description | MD5 | SHA-256 |
 |---|---:|---|---|---|
-| **`CD4ZH_8M.bin`** | `8,388,608` | Modded 8MB BIOS-only region (`0x800000–0xFFFFFF`, preferred for Windows `-bios`) | `cb5aff7d988dce26738b3297d829100a` | `fbc8abeb39bdbeeb42118b0393ff685d99127e12887f0c5b5390128e1a1ca127` |
-| **`CD4ZH_DEF_8M.bin`** | `8,388,608` | Stock-defaults 8MB BIOS-only region (retains stock defaults for legacy/non-GOP GPUs) | `e33e901a89e847accdf4c80583f17fec` | `a2647c7a62af1a7331c810a62832553f55e87e5c7018e6acb1e96850b018fb52` |
-| **`CD4ZH.ROM`** | `16,777,216` | Modded 16MB full image (first 8MB IFD/ME byte-identical to stock) | `0c11049f338f214209eed04653109f7d` | `9a4bf4ce988d5e1c6ffc44bb5f5e82aa5b2e9613fac4a102c66b271ea6eefa70` |
-| **`CD4ZH_DEF.ROM`** | `16,777,216` | Stock-defaults 16MB full image (first 8MB stock IFD/ME, stock defaults for legacy GPUs) | `7f35a37395103212ef0045d95b11e950` | `bb61f6b7006fe745b63cc9f2a9c559ba1c84b40142c74561bb0b83d48ea48962` |
+| **`CD4ZH_8M.bin`** | `8,388,608` | Modded 8MB BIOS-only region (`0x800000–0xFFFFFF`, preferred for Windows `-bios`) | `548b046ae399b181382af7a204c4cb4f` | `14413710c7267ce6a1d2a7e28314b61a1ccf345f4e6334e156cdc92e8e05df71` |
+| **`CD4ZH_DEF_8M.bin`** | `8,388,608` | Stock-defaults 8MB BIOS-only region (retains stock defaults for legacy/non-GOP GPUs) | `fdc800d9d2412461bde2851812248418` | `6d9afbbc384480479aba3dc79447fc72a9df6734565f366c550a2a396ae4262e` |
+| **`CD4ZH.ROM`** | `16,777,216` | Modded 16MB full image (first 8MB IFD/ME byte-identical to stock) | `6845f17aeb27cb0d56f77a56123fd527` | `2e57706d8afd5f2ccb72e20f942df663e223ccb7efb6b24f6d0b747eb6083a04` |
+| **`CD4ZH_DEF.ROM`** | `16,777,216` | Stock-defaults 16MB full image (first 8MB stock IFD/ME, stock defaults for legacy GPUs) | `831eb6b1978f40b3d39a01fb530ee1a3` | `104ae6aa74d767066a7b59d1773b11f9cc92e42b07c544aabfff6b63c0a4d7d5` |
 | [`bak/X9CD4002.bin`](bak/X9CD4002.bin) | `16,777,216` | Stock 16MB base image (`X9CD4002`, 2025-02-12) | `c43835925809543ee5ad0c710faf2d18` | `cc3787f7e7c5dd216dd4240abf20f42bb9e4e6860da5e4b7d6a8a14e3c8723eb` |
 
 </details>

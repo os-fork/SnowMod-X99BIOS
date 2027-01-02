@@ -19,21 +19,21 @@
       "name": "F8DPV12ZH_8M.bin",
       "size": 8388608,
       "role": "bios_8m_primary",
-      "sha256": "6369e9d5972bb1a557631cbfb97a138fd50b5868f629b48af19c7967a2a69af3",
+      "sha256": "1f511b3cd405a4e5630c9e0209e47b503bb9ada18addd4082e064bd4e4d1e1d3",
       "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/F8DPV12/F8DPV12ZH_8M.bin"
     },
     {
       "name": "F8DPV12ZH_DEF_8M.bin",
       "size": 8388608,
       "role": "bios_8m_default",
-      "sha256": "b50b7621649f17f14d22e106f6447113960c0a7b3a0f7151409d334b0926f34f",
+      "sha256": "ba38e40ea72f5301edf6a0a275b38f6f00adecc8f8179d5447937f93aa905994",
       "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/F8DPV12/F8DPV12ZH_DEF_8M.bin"
     },
     {
       "name": "F8DPV12ZH.ROM",
       "size": 16777216,
       "role": "full_rom",
-      "sha256": "95a891e16035f6781f9853b58f5f0c4891f60104ce9ec34078778e27b4f0d59b",
+      "sha256": "78376c396a07f2640861e7133abb569929e0f80894890fb20e780e52de682dfb",
       "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/F8DPV12/F8DPV12ZH.ROM",
       "biosOffset": 8388608,
       "biosSize": 8388608,
@@ -44,7 +44,7 @@
       "name": "F8DPV12ZH_DEF.ROM",
       "size": 16777216,
       "role": "full_rom_default",
-      "sha256": "a3082ee007e4c956f3dff994f600f9d8a891652f6e1e05fb9bfeaa3de6d31d95",
+      "sha256": "74c14a1b7ddd16ee101c1b6bff33b04f4ffc2d47e125b2c1f7aad88d41f9ad6f",
       "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/F8DPV12/F8DPV12ZH_DEF.ROM",
       "biosOffset": 8388608,
       "biosSize": 8388608,

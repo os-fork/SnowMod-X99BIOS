@@ -19,21 +19,21 @@
       "name": "CD3GZH_8M.bin",
       "size": 8388608,
       "role": "bios_8m_primary",
-      "sha256": "8d23d468e926bb9e9a67bdd53ae73f7fbe58d1c0b0b74f41a9370fe8c120a988",
+      "sha256": "6d1b9e72e05e62e125c3db91a9d0a873615b4ad1f90080715a1a87bff3953e36",
       "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/Huananzhi-X99-CD3-GAMING/CD3GZH_8M.bin"
     },
     {
       "name": "CD3GZH_DEF_8M.bin",
       "size": 8388608,
       "role": "bios_8m_default",
-      "sha256": "4d8773bab7f0425cea56eb67d452861946b3caccf031a5e00d4638dfbbd4cc9d",
+      "sha256": "ac518df124a8fd7ed18d4f7cad3f178909979d1a079690417175b6e2838393be",
       "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/Huananzhi-X99-CD3-GAMING/CD3GZH_DEF_8M.bin"
     },
     {
       "name": "CD3GZH.ROM",
       "size": 16777216,
       "role": "full_rom",
-      "sha256": "82aef96cb33510a8afd214fc9ada1885a4fb82d26257e7c989eb39f37bc03107",
+      "sha256": "7a0206992ce1e1452d7c99c9b0af0f0fc0a538805d1fd861a9bf450dba0ff7ba",
       "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/Huananzhi-X99-CD3-GAMING/CD3GZH.ROM",
       "biosOffset": 8388608,
       "biosSize": 8388608,
@@ -44,7 +44,7 @@
       "name": "CD3GZH_DEF.ROM",
       "size": 16777216,
       "role": "full_rom_default",
-      "sha256": "940bcbdebbc86bb5da22d454d105e00024b734db24382059af64d5e3c6499cbf",
+      "sha256": "cfe7cb260ec4b9552042934c010e351dcb773875cd2ca9506e70ea9a4d40e2eb",
       "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/Huananzhi-X99-CD3-GAMING/CD3GZH_DEF.ROM",
       "biosOffset": 8388608,
       "biosSize": 8388608,

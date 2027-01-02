@@ -36,14 +36,14 @@
 - **原厂原生 ReBAR 双开关**：逐字节保留原厂 `PciBus`（`69,376 B`，与 `X99M GAMING D3/ARGB` 逐字节一致），甜点版默认启用 `Above 4G Decoding @ Setup[0x48]` 与 `Re-Size BAR Support @ Setup[0x49]`、禁用 `CSM @ Setup[0x75]`，**无需 `ReBarState.exe`**。
 - **菜单解锁与字库**：解锁 `0x03F0`（`GRAYOUT_IF`）、`0x007D`/`0x007E`、`0x0381`、`0x03A3 (PP0_CURT_CFG_CTRL_MSR)`；原厂 `Form 0x0081` 已开放无需插入或平移 `$SPF`；`SimSun 16px` **`916` 字形**（`103` 窄 + `813` 宽），**0 缺字**、术语黑名单 **0** 命中、含 `[Above 4G Decoding]` 防乱码警示。
 - **四重默认存储同步**：甜点版全量同步 `FV[0] StdDefaults`、`9221315B`、`FE612B72 ($SPF)`（`21/21`）与 `Setup`/`Platform` IFR（`Core -30 mV` / `CLR -20 mV` / `SA 0 mV`、`[-]`、`PL1 Ovrd=启用` / `Auto` / `Tau=56s`、`C0/C1`、关 `C3/C6` / `ASPM` / `L1 Substates` / `MemTest`、关 `CSM`、开 `Above 4G` / `ReBAR`、`OpROM = UEFI`）；`_DEF` 保留原厂 V1.0 默认值。
-- **品牌印记**：`AMITSE` 顶底栏 `SnowMod-X99BIOS` + `SnowModBrandDxe`（`SnowMod-MGD304-v5.6`，`12/30/2026`，保留 Type 2 原厂 `JGINYUE / X99M GAMING D3`）+ `SnowModGopLogoDxe`（`5A90D302`，已将原厂 `7BB28B99` 替换为等长 `PAD`）。
+- **品牌印记**：`AMITSE` 顶底栏 `SnowMod-X99BIOS` + `SnowModBrandDxe`（`SnowMod-MGD304-v5.6`，`01/01/2027`，保留 Type 2 原厂 `JGINYUE / X99M GAMING D3`）+ `SnowModGopLogoDxe`（`5A90D302`，已将原厂 `7BB28B99` 替换为等长 `PAD`）。
 
 | 文件 | 大小 (Bytes) | MD5 | SHA-256 |
 | :--- | ---: | :--- | :--- |
-| **`MGD304ZH.ROM`** | `16,777,216` | `24f30fc6774c05519fce6095d4270391` | `2705565c98c8a41bb2a0c8bde4d359be4bbc4590218d8eb88e9e8d7923736050` |
-| **`MGD304ZH_8M.bin`** | `8,388,608` | `b63064ce47503c3cb5de4a9964731833` | `8cd240976d5c18a3c417ff0d4ecc4afb0e2319a529853d75da60d3e287b2925a` |
-| **`MGD304ZH_DEF.ROM`** | `16,777,216` | `f7426a34f2d025d5a1baa250cb6d01ec` | `3a72da491c00c0735662df86baf59c67f230c40eafdd8618056554c4f50f8676` |
-| **`MGD304ZH_DEF_8M.bin`** | `8,388,608` | `d2b060662b424825aea764f8e99d7f9b` | `9df586d814b46d1f455a688e6c6f8afc880fbe06de2e6a1d8f5b13e415d6ef55` |
+| **`MGD304ZH.ROM`** | `16,777,216` | `239fe288dc345f9275bddb0db6efe409` | `4e038f3dec780ca2d22660f6d5f8a6ddc30014da3a83bd43398bc1d11bd17f71` |
+| **`MGD304ZH_8M.bin`** | `8,388,608` | `db82dcb9fcfed01457e56e65d31728a9` | `5fa152148f91c06908247154535b63470f45656f2a8f0bb27c9ad0a8d9a7cb0b` |
+| **`MGD304ZH_DEF.ROM`** | `16,777,216` | `eadd2c4b7665602c484126e369fce9b4` | `7a00b10ead18e615667a4d544cc70a2dafbee91073f760dcc3df0c9183451a45` |
+| **`MGD304ZH_DEF_8M.bin`** | `8,388,608` | `66b15aa799db1f9b78caf1ed18e31b9c` | `6bd583099abbada4fa10c9b9a23c58ebcfca782aaa44960bf3e3e979f8b157d4` |
 | [`bak/X9MPS004.bin`](bak/X9MPS004.bin) | `16,777,216` | `f7ff8f5b393460c50931c1202a40b831` | `d14d655761d0b968c1a1d4233f8f3ccb9f8c31dff7e5dbec641346f23239c153` |
 
 ## 刷写说明

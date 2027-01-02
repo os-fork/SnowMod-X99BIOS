@@ -67,7 +67,15 @@ typedef struct {
     efi_status_t (EFIAPI *GetVariable)(u16 *, const efi_guid_t *, u32 *, uptr *, void *);
     void *GetNextVariableName;
     efi_status_t (EFIAPI *SetVariable)(u16 *, const efi_guid_t *, u32, uptr, const void *);
+    void *GetNextHighMonotonicCount;
+    void (EFIAPI *ResetSystem)(u32 ResetType, efi_status_t ResetStatus, uptr DataSize, void *ResetData);
 } runtime_services_t;
+typedef char rt_layout_check[(sizeof(runtime_services_t) == 0x70) ? 1 : -1];
+
+enum { EFI_RESET_COLD = 0U, EFI_RESET_WARM = 1U };
+
+static const efi_guid_t gResetArchGuid =
+    { 0x27CFAC88U, 0x46CCU, 0x11D4U, { 0x9A,0x38,0x00,0x90,0x27,0x3F,0xC1,0x4D } };
 
 typedef struct {
     table_header_t Hdr;
@@ -291,7 +299,74 @@ static u8  gSetup[INTEL_SETUP_SIZE] = { 0xA5 };
 #endif
 #define DIAG_OC_SKIPPED 0x10000U
 #define DIAG_VERIFY_FAIL 0x20000U
+#define DIAG_SVID_RST   0x00040000U
 static u32 gDiag = 0;
+static int gPendingSvidReset = 0;
+
+static int ReadSvidRstGuard(runtime_services_t *rt)
+{
+    static const char tag[] = "SmSvidRst";
+    u16 name[sizeof(tag)];
+    u32 attr = 0U;
+    uptr n = 1U;
+    u8 val = 0U;
+    uptr i;
+    if (rt == 0 || rt->GetVariable == 0) return 0;
+    for (i = 0; i < sizeof(tag); i++) name[i] = (u16)(u8)tag[i];
+    if (rt->GetVariable(name, &gDiagGuid, &attr, &n, &val) == EFI_SUCCESS &&
+        n == 1U && val != 0U) {
+        return 1;
+    }
+    return 0;
+}
+
+static void ClearSvidRstGuard(runtime_services_t *rt)
+{
+    static const char tag[] = "SmSvidRst";
+    u16 name[sizeof(tag)];
+    u8 zero = 0U;
+    uptr i;
+    if (rt == 0 || rt->SetVariable == 0) return;
+    for (i = 0; i < sizeof(tag); i++) name[i] = (u16)(u8)tag[i];
+    rt->SetVariable(name, &gDiagGuid, 7U /* NV|BS|RT */, 1U, &zero);
+}
+
+static int TrySvidWarmReset(system_table_t *st, int *deferred)
+{
+    static const char tag[] = "SmSvidRst";
+    u16 name[sizeof(tag)];
+    runtime_services_t *rt;
+    boot_services_t *bs;
+    void *proto = 0;
+    u32 attr = 0U;
+    uptr n = 1U;
+    u8 one = 1U, check = 0U;
+    uptr i;
+
+    if (deferred) *deferred = 0;
+    if (st == 0 || st->RuntimeServices == 0) return 0;
+    rt = st->RuntimeServices;
+    if (rt->Hdr.HeaderSize < sizeof(runtime_services_t) ||
+        rt->SetVariable == 0 || rt->GetVariable == 0 || rt->ResetSystem == 0) {
+        return 0;
+    }
+    bs = st->BootServices;
+    if (bs == 0 || bs->LocateProtocol == 0 ||
+        bs->LocateProtocol(&gResetArchGuid, 0, &proto) != EFI_SUCCESS) {
+        if (deferred) *deferred = 1;
+        return 0;
+    }
+    for (i = 0; i < sizeof(tag); i++) name[i] = (u16)(u8)tag[i];
+    if (rt->SetVariable(name, &gDiagGuid, 7U /* NV|BS|RT */, 1U, &one) != EFI_SUCCESS) {
+        return 0;
+    }
+    if (rt->GetVariable(name, &gDiagGuid, &attr, &n, &check) != EFI_SUCCESS ||
+        n != 1U || check != 1U) {
+        return 0;
+    }
+    rt->ResetSystem(EFI_RESET_WARM, EFI_SUCCESS, 0U, 0);
+    return 1;
+}
 
 static u16 Rd16(const u8 *p) { return (u16)(p[0] | ((u16)p[1] << 8)); }
 
@@ -483,9 +558,10 @@ static u32 EncodeVccinU2_10(u32 mv)
     return (mv << 10) / 1000U;
 }
 
-static void ApplySvidConfig(const u8 *s, u32 *diag)
+static void ApplySvidConfig(const u8 *s, u32 *diag, int *needWarmReset)
 {
     uptr cfgSize = INTEL_SETUP_SIZE;
+    if (needWarmReset) *needWarmReset = 0;
     if (OFF_SVID_SUPPORT >= cfgSize || OFF_SVID_VOLT_MV + 2U > cfgSize) return;
     u8 svidSup = s[OFF_SVID_SUPPORT];
     u16 svidMv = Rd16(s + OFF_SVID_VOLT_MV);
@@ -511,12 +587,19 @@ static void ApplySvidConfig(const u8 *s, u32 *diag)
 
     cmd = (0x80000013ULL << 32) | (u64)data;
     for (i = 0U; i < 3U; i++) {
+        u32 cc;
         if (!WaitRunBusy()) return;
         __writemsr(0x150UL, cmd);
         if (!WaitRunBusy()) return;
         resp = __readmsr(0x150UL);
-        if (((resp >> 32) & 0xFFULL) == 0ULL) {
+        cc = (u32)((resp >> 32) & 0xFFULL);
+        if (cc == 0ULL) {
             *diag |= bit;
+            return;
+        }
+        if (cc == 0x07U) {
+            /* OC_MB_REBOOT_REQUIRED: Haswell-EP latches PowerCut after a warm reset. */
+            if (needWarmReset) *needWarmReset = 1;
             return;
         }
     }
@@ -661,6 +744,11 @@ static void EFIAPI OnPerfEndDxe(void *event, void *context)
 {
     system_table_t *st = (system_table_t *)context;
     (void)event;
+    if (gPendingSvidReset) {
+        int deferred = 0;
+        gPendingSvidReset = 0;
+        if (TrySvidWarmReset(st, &deferred)) return;
+    }
     if (gPerf.stage != 1U || (gPower.csrStageValid & PWR_STAGE_END_SEEN)) return;
     gPower.csrStageValid |= PWR_STAGE_END_SEEN;
     gPower.end601 = __readmsr(0x601UL);
@@ -991,6 +1079,8 @@ efi_status_t EFIAPI EfiDriverEntry(void *ImageHandle, system_table_t *SystemTabl
     int regs[4];
     u64 ucode;
     u64 msr194;
+    int hadSvidRst = 0;
+    int needSvidWarmReset = 0;
     u16 varName[11];
     static const char tag[] = "IntelSetup";
     int i;
@@ -1024,6 +1114,10 @@ efi_status_t EFIAPI EfiDriverEntry(void *ImageHandle, system_table_t *SystemTabl
         SetDiag(rt, gDiag);
         return EFI_SUCCESS;
     }
+
+    hadSvidRst = ReadSvidRstGuard(rt);
+    if (hadSvidRst) ClearSvidRstGuard(rt);
+    gPendingSvidReset = 0;
 
     msr194 = __readmsr(0x194UL);
     ocBins = (u32)((msr194 >> 17) & 7ULL);
@@ -1143,7 +1237,16 @@ efi_status_t EFIAPI EfiDriverEntry(void *ImageHandle, system_table_t *SystemTabl
     if (ocBins == 7U || gate || (cpuidEax == 0x306F2U &&
         SmRingRequested(SafeU8(gSetup,size,OFF_CLR_MIN_RATIO),
                         SafeU8(gSetup,size,OFF_CLR_MAX_RATIO), (u8)gPerf.mode))) ApplyRingRatio(gSetup);
-    ApplySvidConfig(gSetup, &diag);
+    ApplySvidConfig(gSetup, &diag, &needSvidWarmReset);
+    if (needSvidWarmReset && !hadSvidRst && cpuidEax == 0x000306F2U && (gate || ocBins == 7U)) {
+        int deferred = 0;
+        if (TrySvidWarmReset(SystemTable, &deferred)) {
+            return EFI_SUCCESS;
+        }
+        if (deferred) {
+            gPendingSvidReset = 1;
+        }
+    }
     ApplyCurrentLimit(gSetup, &diag);
 
     {
@@ -1160,6 +1263,7 @@ efi_status_t EFIAPI EfiDriverEntry(void *ImageHandle, system_table_t *SystemTabl
     if (gate == 0) diag |= 0x40000000U;
 
 done:
+    if (hadSvidRst) diag |= DIAG_SVID_RST;
     if (gPerf.magic) {
         if (!gPower.csrValid && gPower.csr == PWR_NONE) {
             if (ReadCsrRapl(SystemTable->BootServices, &gPower.beforeE8, &gPower.beforeEc)) {

@@ -1,4 +1,4 @@
-# 科脑 X99E3 V1.4（`X99P3003`）— SnowMod-X99BIOS v5.5
+# 科脑 X99E3 V1.4（`X99P3003`）— SnowMod-X99BIOS v5.6
 
 > `兼容性体检.bat` 只读检测硬件，不运行 FPT。检查内容后按 C 复制。反馈时仅分享兼容性 JSON，切勿公开原始日志或备份。
 
@@ -30,7 +30,7 @@
 - **彻底清洗运行期脏 NVRAM**：原备份 `FV[0]`（`0x800000..0x840000`）含 1,505 条运行期 NVAR（占用约 250 KB）。本固件已完全擦除并基于原厂 `9221315B` 重建纯净 `StdDefaults` 单记录激活卷，`0x840000..0x880000` 保持全 `0xFF`。
 - **精准移除 `0x000306F2` 微码并同步 `FIT` / `MPDT`**：从 `FV[2]` 微码 FFS（`17088572`）仅移除 `0x000306F2 (rev 0x3D)`，保留 `0x000306F1 (0x80000013)`、`0x000406F0 (0x14)` 与 E5 v4 `0x000406F1 (0x0B000038)`，`MPDT` 尾标原位锁定，同步更新 `FIT` 指针（4→3 活跃槽位）与校验和。
 - **保留原厂原生 Resizable BAR (`PciBus`)**：原厂 `PciBus`（`69,152 B`，与 `Soyo-X99E-D3` 逐字节一致）已原生支持 ReBAR（`Setup[0x47]` Above 4G / `Setup[0x48]` Re-Size BAR），保持零改动并在甜点版四重默认中同时启用，无需 `ReBarState.exe`。
-- **`A134C001` v5.5 + `PpmInitialize` 三点防覆写 + `A134S3Pei`**：注入 `A134C001` v5.5（`IntelSetup = 0x17CB`，支持三路独立 `[-]` 负压），应用 `PpmInitialize` (`3FFCAE95`) 三点防覆写补丁并在 `FV[2]` 注入 `A134S3Pei`（原厂 `Setup` IFR `ACPI Sleep State` 仅开放 `Suspend Disabled`，保持 `0`）。
+- **`A134C001` v5.6 + `PpmInitialize` 三点防覆写 + `A134S3Pei`**：注入 `A134C001` v5.6（`IntelSetup = 0x17CB`，支持三路独立 `[-]` 负压），应用 `PpmInitialize` (`3FFCAE95`) 三点防覆写补丁并在 `FV[2]` 注入 `A134S3Pei`（原厂 `Setup` IFR `ACPI Sleep State` 仅开放 `Suspend Disabled`，保持 `0`）。
 - **插入 `Form 0x0081` 与 `$SPF` 偏移同步**：在 `Form 0x0004` 插入指向 **`Form 0x0081`（内存时序与电压手动调节）** 的 `EFI_IFR_REF`（`QID=0x2852`），同步平移 `$SPF` 2,110 处指针并补齐 `CONTROL_INFO` 与 `PageParentID`（`0x25→0x92`）。
 - **四重默认同步 + `_DEF` 伴随版 + 品牌双语汉化**：甜点版默认关闭 CSM、启动项过滤设为 `UEFI only`、Storage/Video/Other OpROM 设为 UEFI（原厂 Network OpROM 无 UEFI 项，保持 `0 = Do not launch`）、开启 Above 4G/ReBAR/C0/C1 封装 C 状态、`Core -30 mV` / `CLR -20 mV` / `SA 0 mV`（符号默认 `[-]`、`PL1 Tau = 56s`、`1.2x/1.4x TDP`）、反向 `Overclocking Lock = 1`（Disable）；`X99E3ZH_DEF` 全量恢复原厂默认兼容无 GOP 老显卡。内置 `AMITSE` 顶底栏、`SnowModBrandDxe` (`5A90D301`)、`SnowModGopLogoDxe` (`5A90D302`) 与 `SimSun 16px` 双语汉化（899 字形，0 缺字）。
 
@@ -41,10 +41,10 @@
 
 | 文件 | 大小 | MD5 | SHA-256 |
 | :--- | :--- | :--- | :--- |
-| **`X99E3ZH.ROM`** | `16,777,216 B` | `49178aa8f46201fcc2dedb4a935add7b` | `4f6acbdc1a1995a2a6886f2a700f405bf5b653461d2963cb80c38b27af620a56` |
-| **`X99E3ZH_8M.bin`** | `8,388,608 B` | `4942043e4fdd1bd3ad59d676d7ef442c` | `f540848e7ef116eda69739bc960300b8cefb806d55ebac57d177f17b22dcd75f` |
-| **`X99E3ZH_DEF.ROM`** | `16,777,216 B` | `60d4ec1f8cb6d043eb5988c8df899567` | `f383a4d1ea20f5a9433b5254708e55c9cf7b083aa3a8cdd803f4706241c64ccc` |
-| **`X99E3ZH_DEF_8M.bin`** | `8,388,608 B` | `cd474010638b31f49965c59c8fc0a602` | `4a0e1f704683425bf7817f7fab6bdd6f549a5921ac82ebc23421cd52eb8fd464` |
+| **`X99E3ZH.ROM`** | `16,777,216 B` | `3703319579f3d6f0e6dfb51f05c2564a` | `ea0d3ac237e6825b1947edc9cfcfb985b901a9b1fe1e0251fa69b37439add2ad` |
+| **`X99E3ZH_8M.bin`** | `8,388,608 B` | `14c5e2f9d82c0c4c4de117e85a700db1` | `2771a9a7cd77df428198245b7dae9c1d5387c6ae0e759c3074ec5e98b36aa0e1` |
+| **`X99E3ZH_DEF.ROM`** | `16,777,216 B` | `4739b6798bad6b5daa45d3629828b098` | `a73e8da4a5f097280b317110e65b376b2bf579dad4f5e3af725c16a0164a2aaa` |
+| **`X99E3ZH_DEF_8M.bin`** | `8,388,608 B` | `b8857f14158fbc902d32365a439771f6` | `8b92a64a88ddf28f680229fe7a1fec27e91513957ab8849ac5972ea9db0a82b8` |
 | [`bak/Koenao_X99E3_V1_4_MX25L12833F.BIN`](bak/Koenao_X99E3_V1_4_MX25L12833F.BIN) | `16,777,216 B` | `9819999b95dea97babdd32b1b6e68a8f` | `54bf9c50777f4f78644236cb0c834b67a5c750f6333a338df7445aa76ea54de8` |
 
 ## 4. 刷写说明

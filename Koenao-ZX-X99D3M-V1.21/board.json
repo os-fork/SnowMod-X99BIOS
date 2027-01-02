@@ -19,14 +19,14 @@
       "name": "D3M121ZH_8M.bin",
       "size": 8388608,
       "role": "bios_8m_primary",
-      "sha256": "0b366066d105473c3e08840883f6433e2473679bab9c384a1d1b71172cba607d",
+      "sha256": "12d5022e9a083ebfb95947ce08661614c226d6765335ca8ad26ba35cab995a0f",
       "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/Koenao-ZX-X99D3M-V1.21/D3M121ZH_8M.bin"
     },
     {
       "name": "D3M121ZH_DEF_8M.bin",
       "size": 8388608,
       "role": "bios_8m_default",
-      "sha256": "e63e07c9d95f07248345c3c40c703752f00e7bc26089eea512ceaefbe268d11c",
+      "sha256": "6fb58a0b2f1d953adcb99086f0667c2b8bd7ffcdb3f09b528dbcf3d474f8c467",
       "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/Koenao-ZX-X99D3M-V1.21/D3M121ZH_DEF_8M.bin"
     }
   ],

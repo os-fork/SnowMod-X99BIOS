@@ -21,7 +21,7 @@
 ## ✨ 刷完能带来什么？
 
 * **专为玩家重构的中英对照与批注菜单**：左栏精简专业中文，右栏首行置顶 `[Original English Name]` 英文原名对照，关键项补充 `[本固件]` 实效批注（完整补齐 NCT5532D 智能风扇、串口重定向、TPM、硬盘安全与 AMITSE 快捷键说明）；内置 `SimSun 16px` 点阵字库（`922` 字形），全固件 0 缺字。
-* **E5 v3 全核鸡血 + IA/CLR/SA 独立降压 + S3 休眠恢复 (`SnowMod v5.5`)**：免外挂 EFI 驱动，内置 `A134C001` v5.5 引擎（搭配 `PpmInitialize` 3 点防覆写补丁确保功耗墙与频段不被覆写锁定）以及 32 位 XIP `A134S3Pei` S3 唤醒恢复驱动，直接在 BIOS 中调节核心（IA）、缓存（CLR）、非核心/系统代理（SA）负压（`5–110 mV`）与功耗墙/倍频，甜点版默认 `Core -30 mV` / `CLR -20 mV` / `SA 0 mV`、`PL1 Tau = 56s`、`1.2x/1.4x TDP`（`_DEF` 保持 `0 mV` 原厂默认）；插 E5 v4 也可直插使用。
+* **E5 v3 全核鸡血 + IA/CLR/SA 独立降压 + S3 休眠恢复 (`SnowMod v5.6`)**：免外挂 EFI 驱动，内置 `A134C001` v5.6 引擎（搭配 `PpmInitialize` 3 点防覆写补丁确保功耗墙与频段不被覆写锁定）以及 32 位 XIP `A134S3Pei` S3 唤醒恢复驱动，直接在 BIOS 中调节核心（IA）、缓存（CLR）、非核心/系统代理（SA）负压（`5–110 mV`）与功耗墙/倍频，甜点版默认 `Core -30 mV` / `CLR -20 mV` / `SA 0 mV`、`PL1 Tau = 56s`、`1.2x/1.4x TDP`（`_DEF` 保持 `0 mV` 原厂默认）；插 E5 v4 也可直插使用。
 * **原厂原生 ReBAR 开箱即用（免工具）**：保留原厂原生 `PciBus` ReBAR 引擎（已反汇编实证读取 `Setup[0x48]` / `Setup[0x49]`），甜点版默认开启 `大于 4G 地址解码` 与 `Resizable BAR 支持` 并关闭 `CSM`，清 CMOS 后直接生效，**不需要再运行 `ReBarState.exe`**。
 * **解锁隐藏菜单 + 开箱稳定性优化**：解锁 `超频设置`、`页面策略`、`内存训练`、`XE 倍频限制`（原厂已原生开放 `内存时序与电压手动调节`），默认调优 C-State（C0/C1 封装限制、关闭 C3/C6）、关闭 PCIe ASPM/L1 节能与 MemTest 快速开机，降低降压待机冻屏及掉卡风险。
 * **配套 Win10/11 防蓝屏微码开关**：附带微软签名级微码旁路脚本，完美适配 Win10/11。
@@ -63,10 +63,10 @@
 | `CPU C 状态控制 → 封装 C 状态限制 / C3 / C6 报告` | `C0/C1 状态` / `禁用` / `禁用`（已默认） | 防止大幅降压下轻重负载切换瞬间掉压冻屏 |
 
 > [!WARNING]
-> **调压前必看：`偏移符号` 必须选 `[-]`（负号，本固件已预设）！** 切勿改成 `[+]`（引擎会安全跳过正压）；`A134C001` v5.5 保留 OC Mailbox 防溢出保护 `<= 1000 mV`（锁倍频 E5-26xx v3 仅支持 `[-]`；不锁倍频 XE / 16xx v3 已支持 `[+]` 与固定电压 Override）。
+> **调压前必看：`偏移符号` 必须选 `[-]`（负号，本固件已预设）！** 切勿改成 `[+]`（引擎会安全跳过正压）；`A134C001` v5.6 保留 OC Mailbox 防溢出保护 `<= 1000 mV`（锁倍频 E5-26xx v3 仅支持 `[-]`；不锁倍频 XE / 16xx v3 已支持 `[+]` 与固定电压 Override）。
 
 > [!CAUTION]
-> **⚡ v5.5 供电与散热安全警告（必读）**：`v5.5` **甜点版**默认已开启 `PL1 Ovrd = 启用`、`PL1 / PL2 = Auto`（按 CPU 出厂熔丝 TDP **`1.2x / 1.4x`** 运行）、`长期功耗时间窗口 (PL1 Tau) = 56s`、`Core -30 mV` / `CLR -20 mV` / `SA 0 mV` 与 `C0/C1`；**`_DEF` 伴随版保持原厂保守默认**（`0 mV`、`1.0x / 1.2x TDP`、`Tau = 1s`）。**供电散热较弱、无风道直吹或 MOS 管已老化的 X99 主板，建议将 `PL1 Tau` 调回 `1s` / 关闭 `PL1 Ovrd`（或改刷 `_DEF` 版），严禁盲目拉高瓦数或关闭 SVID 通信长时间烤机，以免烧毁供电！**
+> **⚡ v5.6 供电与散热安全警告（必读）**：`v5.6` **甜点版**默认已开启 `PL1 Ovrd = 启用`、`PL1 / PL2 = Auto`（按 CPU 出厂熔丝 TDP **`1.2x / 1.4x`** 运行）、`长期功耗时间窗口 (PL1 Tau) = 56s`、`Core -30 mV` / `CLR -20 mV` / `SA 0 mV` 与 `C0/C1`；**`_DEF` 伴随版保持原厂保守默认**（`0 mV`、`1.0x / 1.2x TDP`、`Tau = 1s`）。**供电散热较弱、无风道直吹或 MOS 管已老化的 X99 主板，建议将 `PL1 Tau` 调回 `1s` / 关闭 `PL1 Ovrd`（或改刷 `_DEF` 版），严禁盲目拉高瓦数或关闭 SVID 通信长时间烤机，以免烧毁供电！**
 
 ### 第三步：按需开启 Win10/11 微码安全旁路与验证
 
@@ -116,8 +116,8 @@ A：
 2. **中英对照与批注菜单 + SimSun 16px 点阵字库**
    * 完整汉化 `AMITSE`、`Setup` 与 `Platform` 三大模块，保留 `x-UEFI-AMI` 语言包逐字节原样，右栏帮助首行保留 `[Original English Name]` 对照并补充 `[本固件]` 实效说明与 `[Above 4G Decoding]` 防乱码警示；
    * 从零构建 **922 字形**（103 半角 + 819 宽字形）`SimSun 16px` 1bpp `SimpleFont` 点阵字库，经 `x99_bios_localize.py verify` 验证 **0 缺字、0 空白点阵、0 术语黑名单命中、格式符 100% 一致**。
-3. **`A134C001` v5.5 + `A134S3Pei` S3 唤醒恢复 + `PpmInitialize` 3 点补丁**
-   * 针对本板 `IntelSetup`（总长 **`0x17EC`** 字节：`OverClocking Feature = 0x163F`、`PL1/PL2 = 0x13D6/0x13DD`、`PL1 Tau = 0x13D9`、`Core Max OC Ratio = 0x1661`、`Core Voltage Offset/Prefix = 0x1665/0x1667`、`CLR Max OC Ratio = 0x169C`、`CLR Voltage Offset/Prefix = 0x16A0/0x16A2`、`Uncore (SA) = 0x16A5/0x16A7`、`SVID = 0x16AE/0x16AF`、`CLR Min Ratio = 0x17C8`）注入 `A134C001` v5.5 驱动（诊断变量 `Sm17ECA134D`），支持全动态睿频解锁、Auto 熔丝 TDP + PCU CSR `0x0A0040E8/EC` 同步与 IA / CLR / SA 三路 `[-]` 独立负压（`5–110 mV`）；
+3. **`A134C001` v5.6 + `A134S3Pei` S3 唤醒恢复 + `PpmInitialize` 3 点补丁**
+   * 针对本板 `IntelSetup`（总长 **`0x17EC`** 字节：`OverClocking Feature = 0x163F`、`PL1/PL2 = 0x13D6/0x13DD`、`PL1 Tau = 0x13D9`、`Core Max OC Ratio = 0x1661`、`Core Voltage Offset/Prefix = 0x1665/0x1667`、`CLR Max OC Ratio = 0x169C`、`CLR Voltage Offset/Prefix = 0x16A0/0x16A2`、`Uncore (SA) = 0x16A5/0x16A7`、`SVID = 0x16AE/0x16AF`、`CLR Min Ratio = 0x17C8`）注入 `A134C001` v5.6 驱动（诊断变量 `Sm17ECA134D`），支持全动态睿频解锁、Auto 熔丝 TDP + PCU CSR `0x0A0040E8/EC` 同步与 IA / CLR / SA 三路 `[-]` 独立负压（`5–110 mV`）；
    * 在 `FV[2]` 拆分 `VTF` 前空闲 `PAD`（`@0xEB38C0`）注入 32 位 XIP PEI 驱动 `A134S3Pei`（`2,656 B`），实现 S3 休眠唤醒后全状态无感恢复；
    * 对 `PpmInitialize (3FFCAE95)`（`sigA`，`15,040 B`）应用 3 点防覆写补丁并重算 PE OptionalHeader `CheckSum`，保留外层 `DXE_DEPEX`。
 4. **隐藏超频菜单解锁（原厂已开放内存时序）**
@@ -155,10 +155,10 @@ Jingyue-X99M-PLUS-V1.0/
 
 | 文件 | 大小 (Bytes) | 说明 | MD5 | SHA-256 |
 |---|---:|---|---|---|
-| **`JYMPV10ZH_8M.bin`** | `8,388,608` | 魔改 8MB 纯 BIOS 区（`0x800000–0xFFFFFF`，Windows `-bios` 首选） | `29b40b44d7db71ec8a7cb7522ad364f2` | `f8aa093002daaf84cb3dc02a714f240322aa80da001257eec2e3bfdd23a773ed` |
-| **`JYMPV10ZH_DEF_8M.bin`** | `8,388,608` | 原版默认版 8MB 纯 BIOS 区（保持原厂默认设置，老显卡/无 GOP 兼容） | `d412056248b24bf5b571a3d94dccd073` | `3dc2114e991d47014732819a6becb43f104a6c262d348dd9e9bfbda6ac1e8fbd` |
-| **`JYMPV10ZH.ROM`** | `16,777,216` | 魔改 16MB 完整镜像（前 8MB IFD/SPS 与原厂逐字节一致） | `ae053633e3e5786cb2210faa2324c793` | `0e5fb925a4b593997e9b396ab62d4d0cc425471203db05c047ebdf45c8cd3fef` |
-| **`JYMPV10ZH_DEF.ROM`** | `16,777,216` | 原版默认版 16MB 完整镜像（前 8MB 原厂 IFD/SPS，保持原厂默认设置，老显卡兼容） | `eb239b63d0ba4b0566a2effe2a4d127c` | `66070fc20bb33ce55fdc41df48f2980c3ea2fba2dd74ed9379f03803865c1e55` |
+| **`JYMPV10ZH_8M.bin`** | `8,388,608` | 魔改 8MB 纯 BIOS 区（`0x800000–0xFFFFFF`，Windows `-bios` 首选） | `acd299390a0dd0cd9441f3a83dbfb2c1` | `4ae7e0e017f7eebbbaec4905f593d6df4856da364264d5f43219790824818d27` |
+| **`JYMPV10ZH_DEF_8M.bin`** | `8,388,608` | 原版默认版 8MB 纯 BIOS 区（保持原厂默认设置，老显卡/无 GOP 兼容） | `d9f0e056c352301aaf40c3cb8fbec187` | `079b5a3181b470812d67519394f305e592dcdb3d4aa0615e5ae9f70ebba01031` |
+| **`JYMPV10ZH.ROM`** | `16,777,216` | 魔改 16MB 完整镜像（前 8MB IFD/SPS 与原厂逐字节一致） | `3e19631c7b67f835c21a39537a3dd164` | `2964434a4aca848096da2acc2076cac1a4bcb1a8e73c80a1b91e9d918fd6784a` |
+| **`JYMPV10ZH_DEF.ROM`** | `16,777,216` | 原版默认版 16MB 完整镜像（前 8MB 原厂 IFD/SPS，保持原厂默认设置，老显卡兼容） | `a87d2f4e01383dd93a430a7d5cf3dd99` | `cadac0f15d4ed311b1c78ad442e75f83ff047256bb39b739a86cbc4c16f77183` |
 | [`bak/X99MPLUSV10.rom`](bak/X99MPLUSV10.rom) | `16,777,216` | 原厂 16MB 底包（`X9MPS002`，2023-11-27） | `1616B9943DE6E49109069823C2F94B15` | `B745A5BF335913B787CCF55482D9CE57436A9D29F367DFB72DE3F42F564F8BF3` |
 
 </details>

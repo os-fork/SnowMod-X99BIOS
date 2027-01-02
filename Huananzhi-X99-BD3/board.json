@@ -19,21 +19,21 @@
       "name": "BD3ZH_8M.bin",
       "size": 8388608,
       "role": "bios_8m_primary",
-      "sha256": "899150127b603dbd06c5124981d803acb69af4b42e3b16ede8ee3fa6c36be4b0",
+      "sha256": "f098683cbe0e0089b1305f151233151105890852ec6cc5c2180ad75b6744202c",
       "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-BD3/BD3ZH_8M.bin"
     },
     {
       "name": "BD3ZH_DEF_8M.bin",
       "size": 8388608,
       "role": "bios_8m_default",
-      "sha256": "a8d4e000fd5bebf181048144ab6c89ede4398812b5da41da4fb0ad433a99d002",
+      "sha256": "6632a31b04f1ab0ae704bf8b845f34009d36c90c8e7b34f526a51a52614a2290",
       "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-BD3/BD3ZH_DEF_8M.bin"
     },
     {
       "name": "BD3ZH.ROM",
       "size": 16777216,
       "role": "full_rom",
-      "sha256": "16031e7b76df7ad93b2cf191805bcaade07413e363b8ac2267b3721b5d252a13",
+      "sha256": "8f2da2281067c2cb14b9572720d23a88db7b6d80a60cfceab29441866602ddaf",
       "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-BD3/BD3ZH.ROM",
       "biosOffset": 8388608,
       "biosSize": 8388608,
@@ -44,7 +44,7 @@
       "name": "BD3ZH_DEF.ROM",
       "size": 16777216,
       "role": "full_rom_default",
-      "sha256": "2ee07dbb6f84506b6e31192b5acc243c89e34a70719b01d56d6e2a1b3615db7a",
+      "sha256": "16099bcd91522c2b3f24b491be057cf44bda86c75878c52bbba7cc401da037cb",
       "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-BD3/BD3ZH_DEF.ROM",
       "biosOffset": 8388608,
       "biosSize": 8388608,

@@ -66,7 +66,7 @@ Deeply customized based on the stock HUANANZHI **X99-QD4 V1.0** 16MB firmware [`
 > **The offset prefix MUST be `[-]` (negative undervolt)!** Setting `[+]` positive values has no effect (the engine only processes negative offsets; positive values are ignored).
 
 > [!CAUTION]
-> **⚡ v5.5 VRM & Power Delivery Safety Warning (Mandatory Read)**: `v5.5` **sweet-spot builds** default to `PL1 Ovrd = Enabled`, `PL1 / PL2 = Auto` (**`1.2x / 1.4x`** factory fused TDP), `PL1 Time Window (Tau) = 56 s`, `Core -30 mV` / `CLR -20 mV` / `SA 0 mV`, and `C0/C1`; **`*_DEF` companion builds stay at stock conservative defaults** (`0 mV`, `1.0x / 1.2x TDP`, `Tau = 1 s`). **On X99 motherboards with weak VRM cooling, no direct airflow, or aging MOSFETs, lower `PL1 Tau` to `1 s` / disable `PL1 Ovrd` (or flash `_DEF`), and NEVER blindly raise wattage or disable SVID for prolonged stress tests!**
+> **⚡ v5.6 VRM & Power Delivery Safety Warning (Mandatory Read)**: `v5.6` **sweet-spot builds** default to `PL1 Ovrd = Enabled`, `PL1 / PL2 = Auto` (**`1.2x / 1.4x`** factory fused TDP), `PL1 Time Window (Tau) = 56 s`, `Core -30 mV` / `CLR -20 mV` / `SA 0 mV`, and `C0/C1`; **`*_DEF` companion builds stay at stock conservative defaults** (`0 mV`, `1.0x / 1.2x TDP`, `Tau = 1 s`). **On X99 motherboards with weak VRM cooling, no direct airflow, or aging MOSFETs, lower `PL1 Tau` to `1 s` / disable `PL1 Ovrd` (or flash `_DEF`), and NEVER blindly raise wattage or disable SVID for prolonged stress tests!**
 
 ### Step 3: Optional Optional Win10/11 Microcode Toggle (Required Only for E5 v3 Turbo Unlock)
 1. Check **CPU-Z / HWiNFO** first to see if all-core turbo is already active: **if it is already active, do NOT run this toggle** (enabling the bypass can add ~`11–12 ns` RAM latency). Only if turbo fails to activate, right-click [`微码开关工具.bat`](微码开关工具.bat) → **Run as administrator**, press **`Y`**, and reboot (run again and press **`R`** anytime to restore losslessly; **NEVER delete `System32\mcupdate_GenuineIntel.dll` manually**, or Win10/11 will enter an automatic repair BSOD loop). E5 v4 or Linux / ESXi users can skip this step.
@@ -100,12 +100,12 @@ Use R in 一键刷写BIOS.bat to restore a verified local BIOS backup.
 ## 🔧 Technical Details, File List & Checksums (Advanced Reference)
 
 <details>
-<summary>⚙️ Click to expand: Low-level architecture & mod technical details (SnowMod-QD4-v5.5 / Native PciBus / Defaults Sync)</summary>
+<summary>⚙️ Click to expand: Low-level architecture & mod technical details (SnowMod-QD4-v5.6 / Native PciBus / Defaults Sync)</summary>
 
 1. **Stock Base Fully Preserved (IFD / ME / SMBIOS / Hardware Drivers)**
    * Source: Official `X99-QD4V1.022-10-10.rar` → <https://www.huananzhi.com/attach/Drive/X99-QDDrive/X99-QD4V1.022-10-10.rar> (`$FID = H81X9903`, BIOS version `5.11` / date `2022-10-10`).
    * The first 8 MB (`0x00000000–0x007FFFFF`, IFD + Intel ME) of `QD4ZH.ROM` is byte-for-byte identical to [`bak/QD4V10.bin`](bak/QD4V10.bin);
-   * Fully preserves stock `DAF4BF89` SMBIOS static table Type 0 (`American Megatrends Inc.` / `5.11` / `10/10/2022`) and Type 2 vendor/model (`HUANANZHI / X99-QD4`); `SnowModBrandDxe` only updates BIOS Brand/Version (`SnowMod-X99BIOS (AMI)` / `SnowMod-QD4-v5.5` / `12/23/2026`), Type 1 Product Name (`X99-QD4 (SnowMod-X99BIOS)`), Type 2 Version (`V1.0 / SnowMod-v5.5`), and the first Type 11 OEM string at `ReadyToBoot`.
+   * Fully preserves stock `DAF4BF89` SMBIOS static table Type 0 (`American Megatrends Inc.` / `5.11` / `10/10/2022`) and Type 2 vendor/model (`HUANANZHI / X99-QD4`); `SnowModBrandDxe` only updates BIOS Brand/Version (`SnowMod-X99BIOS (AMI)` / `SnowMod-QD4-v5.6` / `01/01/2027`), Type 1 Product Name (`X99-QD4 (SnowMod-X99BIOS)`), Type 2 Version (`V1.0 / SnowMod-v5.5`), and the first Type 11 OEM string at `ReadyToBoot`.
 2. **Chinese–English Reference & Annotation Menus + SimSun 16px Bitmap Font**
    * Concise Chinese in the left pane, `[Original English]` pinned on the first line of the right-pane help; localized `Setup` (547 labels / 127 help), `Platform` (4310 labels / 862 help), and `AMITSE` (152 strings);
    * Injected a **918-glyph** (103 narrow + 815 wide) `SimSun 16px` 1bpp `SimpleFont` bitmap font, verified via `x99_bios_localize.py verify` with **0 missing glyphs, 0 blank glyphs, 0 glossary blacklist hits, and 100% format-specifier parity**.
@@ -147,10 +147,10 @@ Huananzhi-X99-QD4-V1.0/
 
 | File | Size (Bytes) | Description | MD5 | SHA-256 |
 |---|---:|---|---|---|
-| **`QD4ZH_8M.bin`** | `8,388,608` | Modded 8MB BIOS-only region (`0x800000–0xFFFFFF`, preferred for Windows `-bios`) | `d161b01dd197231b0284aaa81c1d3ebe` | `facc5105ee89da11e24236e93f7a500eb92f4d959ad7f9f79fb937c4e2398f3a` |
-| **`QD4ZH_DEF_8M.bin`** | `8,388,608` | Stock-defaults 8MB BIOS-only region (retains stock defaults for legacy/non-GOP GPUs) | `7778ce085c3642346d62be537ebd7243` | `f325f86dd75eb617b01b6cf93fdcb216321d8843933f21626fd3e68cfa25d64e` |
-| **`QD4ZH.ROM`** | `16,777,216` | Modded 16MB full image (first 8MB IFD/ME byte-identical to stock) | `118a36629f301eb5b6bef5a75ceca11a` | `b44af9c3b1745174f32880a2c06165e47697db515f7e813c4c282d990225ade9` |
-| **`QD4ZH_DEF.ROM`** | `16,777,216` | Stock-defaults 16MB full image (first 8MB stock IFD/ME, stock defaults for legacy GPUs) | `8b4bd030e291e85bf0a5ee53ef806a15` | `090758e6a58265e031c701f01c264c475f6b64b1e2643a0bb68d37774e73de6a` |
+| **`QD4ZH_8M.bin`** | `8,388,608` | Modded 8MB BIOS-only region (`0x800000–0xFFFFFF`, preferred for Windows `-bios`) | `3b60728250c3b49e86ef6504aef8a9e4` | `21a23c4f63c838e197205591215b3281fe730a461d565f10af37f2b29f299d41` |
+| **`QD4ZH_DEF_8M.bin`** | `8,388,608` | Stock-defaults 8MB BIOS-only region (retains stock defaults for legacy/non-GOP GPUs) | `b91921ccf83c96f3343eb0e1a1f9c8e1` | `3c0c5f9bddb03936027ab2132fdfc2ecb0a26e40765ed32005f99c23b18facf5` |
+| **`QD4ZH.ROM`** | `16,777,216` | Modded 16MB full image (first 8MB IFD/ME byte-identical to stock) | `23097031defcbb48fb4d95fbd4a4af9f` | `a767c1277470589ec07eab503fd78cc7fae8fc3e01d853e045fedbca04ffb54d` |
+| **`QD4ZH_DEF.ROM`** | `16,777,216` | Stock-defaults 16MB full image (first 8MB stock IFD/ME, stock defaults for legacy GPUs) | `f040bcafcaa8ff1db65bedca42ebde2f` | `6262a3fe4be8c01737c186a94954bc996ed6f66f56526b181c1e1cfbb148a3b9` |
 | [`bak/QD4V10.bin`](bak/QD4V10.bin) | `16,777,216` | Stock 16MB base image (`H81X9903`, 2022-10-10) | `1b8da14b7968af4f76f35c1204ccd7e5` | `67fb351308197c5a4fa4dd9343b0470ed99a682e7e6e4f18ee060337ea2447c0` |
 
 </details>

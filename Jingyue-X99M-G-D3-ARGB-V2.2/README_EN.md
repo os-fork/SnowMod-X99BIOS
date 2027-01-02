@@ -1,4 +1,4 @@
-# JGINYUE X99M-G D3/ARGB V2.2 — SnowMod-X99BIOS v5.5
+# JGINYUE X99M-G D3/ARGB V2.2 — SnowMod-X99BIOS v5.6
 
 > `兼容性体检.bat` creates a local hardware report without running FPT. Review it and press C to copy. Share only the JSON, never logs or backups.
 
@@ -24,9 +24,9 @@
 | Stock Image | `bak/X9MG3006.bin` (16 MB, `MD5=15f611cb6f1275bbacfe3360c303d45d`) |
 | Lower 8 MB (`IFD+ME`) | Byte-identical to stock (shared with `Jingyue-X99M-G-D4-ARGB-V2.3` / `Jingyue-X99M-D-D3`) |
 
-## 2. Mod Features (SnowMod-X99BIOS v5.5)
+## 2. Mod Features (SnowMod-X99BIOS v5.6)
 
-- **Microcode & Dynamic Turbo/Undervolt**: Removes `0x000306F2` (keeps `0x306F1`/`0x406F0`/`0x406F1`, `MPDT` locked in place, `FIT` updated); injects `A134C001` v5.5 + `PpmInitialize` 3-site patch (`sigB`) + `A134S3Pei` v5.5 S3 resume (`FV[2]`).
+- **Microcode & Dynamic Turbo/Undervolt**: Removes `0x000306F2` (keeps `0x306F1`/`0x406F0`/`0x406F1`, `MPDT` locked in place, `FIT` updated); injects `A134C001` v5.6 + `PpmInitialize` 3-site patch (`sigB`) + `A134S3Pei` v5.6 S3 resume (`FV[2]`).
 - **Native Resizable BAR**: Preserves stock native `PciBus` Resizable BAR (`Above 4G` @ `0x47`, `Re-Size BAR` @ `0x48`), enabled by default in the sweet-spot image.
 - **Hidden Menu Unlock & 4-Store Sync**: Unlocks `OverClocking Feature` (`Form 0x03F0`) and `XE Ratio Limit` (`Form 0x0381`); `Form 0x0081` is already open. Sweet-spot defaults synced across all 4 stores: `Above 4G = Enabled`, `Re-Size BAR = Enabled`, `CSM = Disabled`, `OpROM = UEFI`, `Package C State = C0/C1`, `CPU C6 report = Disabled`, `PCH DMI ASPM = Disabled`, `PL1 Ovrd = Enabled`, `PL1 = Auto (1.2x/1.4x TDP)`, `PL1 Tau = 56s`, negative offset prefix `[-]` (`Core = 30 mV`, `CLR = 20 mV`, `SA = 0 mV`). Companion `_DEF` image keeps stock defaults.
 - **Branding & Localization**: `AMITSE` banner + `SnowModBrandDxe` (`5A90D301`) + adaptive `SnowModGopLogoDxe` (`5A90D302`); bilingual `SimSun 16px` UI (895 glyphs, 0 missing, incl. `Above 4G` warning).
@@ -35,10 +35,10 @@
 
 | File | Size | MD5 | SHA-256 |
 | :--- | :--- | :--- | :--- |
-| `MG3V2ZH.ROM` | 16,777,216 B | `49abeb89d951e7fe617a1d9d713227d9` | `7ecd7298aaa6688e48b7316a70ff419909a76619210983e41c2fb5abffd1d252` |
-| `MG3V2ZH_8M.bin` | 8,388,608 B | `0f9bf0938d88feb3d3fd9734ddabb97b` | `895079c266bd7d54c88cd1427c37a91382c05485e532f3b4a71ea4ddbe0578fa` |
-| `MG3V2ZH_DEF.ROM` | 16,777,216 B | `48e4a4a4bc6b7bd0d0e3072807dab2b5` | `740c570501faf52db04ef3c71dcb396f919a84c4a139c39e1eced3240a5b745b` |
-| `MG3V2ZH_DEF_8M.bin` | 8,388,608 B | `c40547164fe480409c4675a81f7d25f8` | `8310e4e34959be8172d8bcbdc5d53ba9fc792088501b7cf9232bae3478c34980` |
+| `MG3V2ZH.ROM` | 16,777,216 B | `20611132b6b00d315bca90270bb54ea7` | `5c9e4eeca2ece857beda78e99e05021ca0de2f295598a002602a21435515d808` |
+| `MG3V2ZH_8M.bin` | 8,388,608 B | `3a3116f40f8dbb162339a06e3ee6793a` | `8af3554978ec3822730f55525ad41d7f77e1dc9dfbc4e5c970cc02c0fee457c6` |
+| `MG3V2ZH_DEF.ROM` | 16,777,216 B | `3ee43566374d5ba37f60f519a840ea3e` | `097045788ad9b65e48bc9bbdb3d24266dd47ae949edb4fe7fad96e8c83c57dd3` |
+| `MG3V2ZH_DEF_8M.bin` | 8,388,608 B | `34fefdf2b4a87480d904cf5df572b897` | `f8950ea3d4c32397d24ed70d3169ff9054c45ca2a8e5e957e464fb787ddb513b` |
 
 ## 4. Flashing Notes
 

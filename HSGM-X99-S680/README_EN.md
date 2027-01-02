@@ -21,7 +21,7 @@ Deeply customized based on the stock base image [`bak/x99s680.rom`](bak/x99s680.
 ## ✨ What You Get After Flashing
 
 * **Player-Focused Chinese–English Reference & Annotation Menus**: Concise professional Chinese in the left pane, `[Original English Name]` pinned on the first line of the right-pane help, and practical `[本固件]` notes on key items; includes a built-in `SimSun 16px` bitmap font (`891` glyphs: `103` narrow + `788` wide) with `missing_glyphs=0` across the entire firmware, 100% preserved format specifiers, and 0 dirty-mistranslation blacklist hits.
-* **E5 v3 All-Core Turbo Unlock + Independent IA/CLR/SA Undervolting + S3 Resume (`SnowMod v5.5`)**: No external EFI driver required — built-in `A134C001` v5.5 engine (diagnostic variable `Sm17CBA134D`, tailored to this board's `IntelSetup` total length `0x17CB`) plus the 32-bit XIP `A134S3Pei` S3 resume driver lets you directly tune Core (IA), Ring/Cache (CLR), and Uncore/System Agent (SA) negative voltage offsets (`5–110 mV`) and power limits/multipliers in BIOS, starting safely at `0 mV` by default; E5 v4 CPUs also work drop-in.
+* **E5 v3 All-Core Turbo Unlock + Independent IA/CLR/SA Undervolting + S3 Resume (`SnowMod v5.6`)**: No external EFI driver required — built-in `A134C001` v5.6 engine (diagnostic variable `Sm17CBA134D`, tailored to this board's `IntelSetup` total length `0x17CB`) plus the 32-bit XIP `A134S3Pei` S3 resume driver lets you directly tune Core (IA), Ring/Cache (CLR), and Uncore/System Agent (SA) negative voltage offsets (`5–110 mV`) and power limits/multipliers in BIOS, starting safely at `0 mV` by default; E5 v4 CPUs also work drop-in.
 * **Ported Native ReBAR Out of the Box (No Tool Needed)**: Ports the native ReBAR `PciBus` engine from `Huananzhi-X99-TF-V3.0` (relocated `Setup=0x72`, bound to `Above 4G Decoding @ Setup[0x3A]`), with `Above 4G Decoding` and `Resizable BAR Support` enabled and `CSM` disabled by default on the Sweet-Spot build — works immediately after clearing CMOS, with **no need to run `ReBarState.exe`**.
 * **Hidden Menus Unlocked + NVRAM Cleanup + Out-of-the-Box Stability**: Unlocks hidden overclocking/memory menus; this board's `0x0081` memory timings & voltage manual override is already natively exposed, so no 15-byte `EFI_IFR_REF` insertion is needed; the Sweet-Spot build enables `ACPI Sleep State = S3` by default; dirty NVRAM from live dumps has been cleaned to a single active `StdDefaults` (`FV[0]` rebuilt, `FV[1]` wiped to `0xFF`).
 * **Win10/11 Anti-BSOD Microcode Toggle Included**: Includes the Microsoft-signed microcode bypass script `微码开关工具.bat`, fully compatible with Win10/11.
@@ -65,10 +65,10 @@ Deeply customized based on the stock base image [`bak/x99s680.rom`](bak/x99s680.
 | `CPU C 状态控制 → 封装 C 状态限制 / C3 / C6 报告` (`CPU C State Control → Package C State limit / C3 / C6 report`) | `C0/C1 状态` / `禁用` / `禁用` (`C2` / `Disabled` / `Disabled`) | Prevents voltage-droop freezes during sudden light/heavy load transitions under heavy undervolt |
 
 > [!WARNING]
-> **Must-Check Before Tuning Voltage: `偏移符号` (`Offset Prefix`) MUST be set to `[-]` (minus sign)!** Never change it to `[+]` (the engine safely ignores positive offsets); the valid `A134C001` v5.5 undervolt range is `5–110 mV` (`5 mV` steps).
+> **Must-Check Before Tuning Voltage: `偏移符号` (`Offset Prefix`) MUST be set to `[-]` (minus sign)!** Never change it to `[+]` (the engine safely ignores positive offsets); the valid `A134C001` v5.6 undervolt range is `5–110 mV` (`5 mV` steps).
 
 > [!CAUTION]
-> **⚡ v5.5 VRM & Power Delivery Safety Warning (Mandatory Read)**: `v5.5` **sweet-spot builds** default to `PL1 Ovrd = Enabled`, `PL1 / PL2 = Auto` (**`1.2x / 1.4x`** factory fused TDP), `PL1 Time Window (Tau) = 56 s`, `Core -30 mV` / `CLR -20 mV` / `SA 0 mV`, and `C0/C1`; **`*_DEF` companion builds stay at stock conservative defaults** (`0 mV`, `1.0x / 1.2x TDP`, `Tau = 1 s`). **On X99 motherboards with weak VRM cooling, no direct airflow, or aging MOSFETs, lower `PL1 Tau` to `1 s` / disable `PL1 Ovrd` (or flash `_DEF`), and NEVER blindly raise wattage or disable SVID for prolonged stress tests!**
+> **⚡ v5.6 VRM & Power Delivery Safety Warning (Mandatory Read)**: `v5.6` **sweet-spot builds** default to `PL1 Ovrd = Enabled`, `PL1 / PL2 = Auto` (**`1.2x / 1.4x`** factory fused TDP), `PL1 Time Window (Tau) = 56 s`, `Core -30 mV` / `CLR -20 mV` / `SA 0 mV`, and `C0/C1`; **`*_DEF` companion builds stay at stock conservative defaults** (`0 mV`, `1.0x / 1.2x TDP`, `Tau = 1 s`). **On X99 motherboards with weak VRM cooling, no direct airflow, or aging MOSFETs, lower `PL1 Tau` to `1 s` / disable `PL1 Ovrd` (or flash `_DEF`), and NEVER blindly raise wattage or disable SVID for prolonged stress tests!**
 
 ### Step 3: Optional Win10/11 Microcode Safe Bypass & Verify
 
@@ -118,8 +118,8 @@ Deeply customized based on the stock base image `x99s680.rom` inside the GitHub 
 2. **Chinese–English Reference & Annotation UI + SimSun 16px Bitmap Font**
    * Fully localized menus while keeping `x-UEFI-AMI` byte-for-byte intact; right-pane help retains `[Original English Name]` plus `[本固件]` effective behavior notes and `[Above 4G Decoding]` anti-garble warning;
    * Built an **891-glyph** (`103` narrow + `788` wide) `SimSun 16px` 1bpp `SimpleFont` bitmap font from scratch, verified with `missing_glyphs=0`, 100% format-specifier parity, and 0 dirty-mistranslation blacklist hits.
-3. **`A134C001` v5.5 + `A134S3Pei` S3 Resume**
-   * Injected `A134C001` v5.5 (`Sm17CBA134D`) tailored to this board's `IntelSetup` (total length **`0x17CB`** bytes), supporting dynamic turbo unlock, Auto fused TDP + PCU CSR sync, and independent IA / CLR / SA `[-]` undervolting (`5–110 mV`);
+3. **`A134C001` v5.6 + `A134S3Pei` S3 Resume**
+   * Injected `A134C001` v5.6 (`Sm17CBA134D`) tailored to this board's `IntelSetup` (total length **`0x17CB`** bytes), supporting dynamic turbo unlock, Auto fused TDP + PCU CSR sync, and independent IA / CLR / SA `[-]` undervolting (`5–110 mV`);
    * Injected the 32-bit XIP PEI driver `A134S3Pei` for seamless full-state restoration after S3 resume;
    * This board's `ACPI Sleep State` natively offers S3: the Sweet-Spot build enables `S3 (Suspend to RAM)` by default, while `_DEF` keeps the stock disabled setting.
 4. **Hidden OC Menu Unlock (Memory Timings Already Stock-Exposed)**
@@ -168,10 +168,10 @@ HSGM-X99-S680/
 
 | File | Size (Bytes) | Description | MD5 | SHA-256 |
 |---|---:|---|---|---|
-| **`HSS680ZH_8M.bin`** | `8,388,608` | Modded 8MB BIOS-only region (`0x800000–0xFFFFFF`, preferred for Windows `-bios`) | `e4f9324d9d7ddc51153aba7076e9ceca` | `ceb70c9b2b943a53d975b1996b2f2d36fb5b536a7586b6f641bdebae5aa55258` |
-| **`HSS680ZH_DEF_8M.bin`** | `8,388,608` | Stock-defaults 8MB BIOS-only region (retains stock defaults for legacy/non-GOP GPUs) | `841a4fa77daefcce9126a31cf0a239d6` | `4dddb1d5f60141abdd1d23d49d38dad617ed0f039c5cbf62f553436d7578b0e8` |
-| **`HSS680ZH.ROM`** | `16,777,216` | Modded 16MB full image (first 8MB IFD/ME byte-identical to stock) | `18cb7cbdc577929cc0cb1f2fe0a2a843` | `695dc0fd7a5992ad01c897c910c448ec6171ce22a3be8fc48f894f4160ead4bc` |
-| **`HSS680ZH_DEF.ROM`** | `16,777,216` | Stock-defaults 16MB full image (first 8MB stock IFD/ME, stock defaults for legacy GPUs) | `f7f8ab84594d26f8cb10285dd4f617be` | `0f548f7e4c5ee01db2d808b7c60e3e3ba9a25c0d4fc296a2ecca7df9b77f4152` |
+| **`HSS680ZH_8M.bin`** | `8,388,608` | Modded 8MB BIOS-only region (`0x800000–0xFFFFFF`, preferred for Windows `-bios`) | `6613ecaa2c06083bae8124dde5c55c83` | `b5d0a2c6bfae07c83e3e66e0e4ea47e042711a3895efc3255e3ee20471ae5f68` |
+| **`HSS680ZH_DEF_8M.bin`** | `8,388,608` | Stock-defaults 8MB BIOS-only region (retains stock defaults for legacy/non-GOP GPUs) | `f38654cdc4ac91bc6fc45fe00e7a0edf` | `68f8b207f97aa60dd28f9e28a980fa30e7c6dda308d071368d2d0d1ada6689d1` |
+| **`HSS680ZH.ROM`** | `16,777,216` | Modded 16MB full image (first 8MB IFD/ME byte-identical to stock) | `bcc2d7675999a4d47c17ad684c5203bb` | `4e3d7b5bb931c420b3ebc1b4b137b38a02060960811cdd4859d9f3a85132bcf8` |
+| **`HSS680ZH_DEF.ROM`** | `16,777,216` | Stock-defaults 16MB full image (first 8MB stock IFD/ME, stock defaults for legacy GPUs) | `73d146205f7e6238d66b2faa2c18d2aa` | `8a500e5dff640992598c6f655e52746287aeb6ca73adbf0260a35c754bd62055` |
 | [`bak/x99s680.rom`](bak/x99s680.rom) | `16,777,216` | Stock 16MB base image (`$FID = FLX99011`, 2022-05-07) | `DB1AE0B3E316265C76AC2903E3D34F93` | `A0340F882E8BC75F23E74AE8DCBF0424C5399153CA19B1B40B147D23B3FC8CF4` |
 
 </details>

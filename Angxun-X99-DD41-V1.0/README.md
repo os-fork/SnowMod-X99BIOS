@@ -21,7 +21,7 @@
 ## ✨ 刷完能带来什么？
 
 - **专为玩家重构的中英对照与批注菜单**：左栏精简专业中文，右栏首行置顶 `[Original English Name]` 英文原名对照，关键项补充 `[本固件]` 实效批注；嵌入同源 `SimSun 16px` 点阵字库（`917` 字形），全固件 0 缺字、无空白点阵。
-- **双路全动态 E5 v3 鸡血 + IA/CLR/SA 三路负压 & 功耗墙解耦**：内置 `A134C001` v5.5 主引擎与 `Dd41MpAll` 双路同步驱动，支持核心（IA）、环形总线（CLR）与系统代理（SA）三路 `5–110 mV` 独立负压，并解耦 `PpmInitialize` 覆写使 PL1/PL2（默认兜底 `205W/230W`，上限 `300W/350W`）可按菜单生效；插 E5 v4 自动跳过倍频解锁并保留调压。
+- **双路全动态 E5 v3 鸡血 + IA/CLR/SA 三路负压 & 功耗墙解耦**：内置 `A134C001` v5.6 主引擎与 `Dd41MpAll` 双路同步驱动，支持核心（IA）、环形总线（CLR）与系统代理（SA）三路 `5–110 mV` 独立负压，并解耦 `PpmInitialize` 覆写使 PL1/PL2（默认兜底 `205W/230W`，上限 `300W/350W`）可按菜单生效；插 E5 v4 自动跳过倍频解锁并保留调压。
 - **单开关原生 Resizable BAR**：移植同源 `X99-DD31` 原生 `PciBus` ReBAR 引擎并绑定至 `Above 4G Decoding`（菜单内无单独 ReBAR 项属正常设计），开箱默认开启并关闭 `CSM`，无需运行 `ReBarState.exe`。
 - **开箱即用稳定性调优**：甜点版默认 `Core -30 mV` / `CLR -20 mV` / `SA 0 mV`、`PL1 Tau = 56s`、`1.2x/1.4x TDP`、`C0/C1`（`_DEF` 保持 `0 mV` 原厂默认）。，封装 C 状态默认设为 `C2` 并关闭 `C3/C6`、关闭 ASPM/L1/MemTest 并解锁隐藏超频与内存菜单；另附原版默认版镜像兼容无 GOP 老显卡。
 - **Win10/11 微码安全旁路**：配套 `微码开关工具.bat`，采用微软原厂 WHQL 签名文件占位替代，避免直接删文件引发的开机修复循环。
@@ -70,7 +70,7 @@
 > 三路电压偏移的 **`偏移符号` 必须选 `[-]`**！驱动只处理负压，`[+]` 正压会被直接忽略（不会加压，也不会生效）。
 
 > [!CAUTION]
-> **⚡ v5.5 供电与散热安全警告（必读）**：`v5.5` **甜点版**默认已开启 `PL1 Ovrd = 启用`、`PL1 / PL2 = Auto`（按 CPU 出厂熔丝 TDP **`1.2x / 1.4x`** 运行）、`长期功耗时间窗口 (PL1 Tau) = 56s`、`Core -30 mV` / `CLR -20 mV` / `SA 0 mV` 与 `C0/C1`；**`_DEF` 伴随版保持原厂保守默认**（`0 mV`、`1.0x / 1.2x TDP`、`Tau = 1s`）。**供电散热较弱、无风道直吹或 MOS 管已老化的 X99 主板，建议将 `PL1 Tau` 调回 `1s` / 关闭 `PL1 Ovrd`（或改刷 `_DEF` 版），严禁盲目拉高瓦数或关闭 SVID 通信长时间烤机，以免烧毁供电！**
+> **⚡ v5.6 供电与散热安全警告（必读）**：`v5.6` **甜点版**默认已开启 `PL1 Ovrd = 启用`、`PL1 / PL2 = Auto`（按 CPU 出厂熔丝 TDP **`1.2x / 1.4x`** 运行）、`长期功耗时间窗口 (PL1 Tau) = 56s`、`Core -30 mV` / `CLR -20 mV` / `SA 0 mV` 与 `C0/C1`；**`_DEF` 伴随版保持原厂保守默认**（`0 mV`、`1.0x / 1.2x TDP`、`Tau = 1s`）。**供电散热较弱、无风道直吹或 MOS 管已老化的 X99 主板，建议将 `PL1 Tau` 调回 `1s` / 关闭 `PL1 Ovrd`（或改刷 `_DEF` 版），严禁盲目拉高瓦数或关闭 SVID 通信长时间烤机，以免烧毁供电！**
 
 ### 第 3 步：按需开启 按需开启 Win10/11 微码开关（仅 E5 v3 鸡血需要）
 
@@ -119,7 +119,7 @@
 2. **中英对照与批注菜单 + 同源 16px 点阵字库**：
    - 基于原厂英文 `AMITSE`（169 条）、`Setup`（975 条）与 `Platform`（5,721 条）完整汉化，右栏帮助首行置顶 `[Original English Name]` 英文原名对照，并在超频、调压、C-State、Above 4G、ReBAR、CSM、ASPM 等关键选项补充 **`[本固件]`** 实际生效说明；
    - 在保留原厂 `AMITSE` 执行代码的前提下嵌入同源 `SimSun 16px` 1bpp 点阵字库（`103` 窄 + `814` 宽，共 `917` 字形），经校验覆盖全部 3 个模块全部词条，**全固件 0 缺字**、0 空白点阵、0 机翻黑名单命中。
-3. **`A134C001` v5.5 + `Dd41MpAll` 双路全动态菜单联动鸡血与三路负压引擎**：
+3. **`A134C001` v5.6 + `Dd41MpAll` 双路全动态菜单联动鸡血与三路负压引擎**：
    - 精准匹配 X99-DD41 专属 `IntelSetup` 结构体（**`DataSize = 0x17EC`**，实测偏移见下表），主引擎注入至 `FV_MAIN`（GUID `A134C001-0001-4C34-9A00-000000000001`，8M 镜像偏移 `0x3C5E10`，即 `FV_MAIN` 内相对 `0x334E10`），并内置双路同步伴随驱动 `Dd41MpAll`（GUID `425CA10D-E3B7-0A4F-9C3D-5E7A1B2C4D6E`，8M `0x3C8A70`，紧随其后），两者均含 `0x13 DXE_DEPEX`、无尾填充精确 `FFS.Size` 及低基址可重定位 `PE32`；
    - 两个驱动共用 **`VariableWriteArch AND CpuCsrAccess`** 依赖（`02 f63f5e66cc46d4119a380090273fc14d 02 5f836700509a3a438cbb852078197814 03 08`），保证 `Dd41MpAll` 严格排在 `A134C001` 之后、`ExitPmAuth` 锁死之前派发；
    - **IA / CLR / SA 三路 `[-]` 负压**：动态读取 `Core / CLR / Uncore Voltage Offset` 与 `偏移符号`，独立写入 `MSR 0x150` Plane 0 / Plane 2 / Plane 3（Domain 3 先以 `0x80000310` 探测、仅 `DL == 0` 时写 `0x80000311`）；仅处理负压，有效范围 `5–110 mV`，每次访问前后轮询 `bit 63 RUN_BUSY`；
@@ -234,14 +234,14 @@ Angxun-X99-DD41-V1.0/
 
 | 文件 | 大小 (Bytes) | MD5 | SHA-256 |
 |---|---:|---|---|
-| **`DD41ZH_8M.bin`** | 8,388,608 | `03f94da5738827a3cdd0908bd3c7c7a9` | `b658e03261e8192908c82c4cb1fabfacb139bbb31e6100fbdcf5d85bdcfdc43f` |
-| **`DD41ZH_DEF_8M.bin`** | 8,388,608 | `4e7f6988b93d3a77c17bf5dd9d2b2c1c` | `f17c0b7a4cf9b439a9deff29608d36829f5d7552e6576237e951657f4cc23ec3` |
-| **`DD41ZH.ROM`** | 16,777,216 | `951148d2f7211b5d5ad07d1908064360` | `bd52672711cf9f3dfbfd1dd46ea6332f7cf3b75fcd33998573b5a204f7e0b302` |
-| **`DD41ZH_DEF.ROM`** | 16,777,216 | `af23faf9e3d777e06dc08e21a5b068dc` | `9c9e7ceef064825f34ae5653592178fe3727ff2b2dd92490ac529deb6aa685ff` |
+| **`DD41ZH_8M.bin`** | 8,388,608 | `10255b44c954a6aa130beef5b6a57c3b` | `3346c9f4d1daf4984735eb527abb2323d7ab1305f786d51c4e2109458ed6deaf` |
+| **`DD41ZH_DEF_8M.bin`** | 8,388,608 | `122bacc69c3cd89730d8098bece3d1bb` | `ef38717f6e5eb8c86d3c38040e88ba294b208955d97e9fe62e35266905656e51` |
+| **`DD41ZH.ROM`** | 16,777,216 | `b1f32ded70306e58c253e702273444be` | `8cc8e1032ec8850fa3ca55e7b9b8d61a843a3df6fa8e79f6e642e1daffe2983d` |
+| **`DD41ZH_DEF.ROM`** | 16,777,216 | `c9ba82a31eef7d29ef409675501e8652` | `3f0c3db8ab829dbcbbb9e25a7218368ed85e5a3d13a7a598593da882abaeb3e7` |
 | [`bak/X9D41005.bin`](bak/X9D41005.bin) | 16,777,216 | `cb34f9dc34092d180e87054992324e1a` | `2d85edcbde64d7b8e9b0371b725b41ca1b87895052b6fcc14a459ba289b281d9` |
-| `src/A134C001.efi` | 11,776 | `a0e2b2105d375847a718f508d7282594` | `ab243fb10986bdc512910098fe03968fad5e5d7065ebd299fa308f536d24d7d9` |
-| `src/Dd41MpAll.efi` | 7,680 | `80dc7cca3f56d166ecc4e1d70d98c5f0` | `c3494911dbce8175c30747a22987feb18efefc7d7ea2c386e0f98f23fb856e6d` |
-| `src/SnowModBrandDxe.efi` | 4,096 | `d90d39a3efdb3f7613e94333b0b6d86c` | `d72320d23c9298d2467d4c0181c6688a6e4e31fac3a7ef952a3cdaa8db82f1e2` |
+| `src/A134C001.efi` | 18,944 | `4c16793f971338f6e5f4bed375aa9ba4` | `4a9ed80040310ff3623871a45e32bd67b686b9b14cbe7715bb4b1c8fc105afd0` |
+| `src/Dd41MpAll.efi` | 9,728 | `b9946ee1cd2674b8b044d05bd5ecbc4a` | `1b67eec13416d8d6709f6cd941e8176bc4fb19d363ca92f4027a2745afa2868a` |
+| `src/SnowModBrandDxe.efi` | 4,096 | `76453608289b68839dbc397c48743cac` | `4cf2f001dd64174008e37d0a0165743c379a2ceb9c415c38b329f0474c4ad724` |
 | `fparts.txt` | 10,025 | `b316ac839117feb6f46c9573f73f1f24` | `27182b76b42a296d9f927c4c7361f55de43d9401911cc8b6c648a50b7033c99d` |
 | `fpt.exe` | 688,816 | `ba1f937958ddf06165b5323332b86414` | `96f4785b1488b9b2dbe7a33aa32fcadceb79ef7f28d0296bb183355fc002598b` |
 | `fptw64.exe` | 1,325,016 | `7ca20261da7995b382c11a15b2171553` | `b7e942e903f5f6bba84c3e9294edc8cc097c1173ca249a41a4cca1ab9e15a697` |

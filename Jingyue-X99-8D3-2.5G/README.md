@@ -25,7 +25,7 @@
 
 ## ✨ 刷完能带来什么？
 
-- **双路全核鸡血 + IA / CLR / SA 三路独立降压**：内置 `A134C001` v5.5 主驱动与专属双路伴随驱动 [`src/J8d3MpAll.efi`](src/J8d3MpAll.efi)（保留原厂未改动的 `PpmInitialize`），自动把两颗 CPU（Socket 0 与 Socket 1）的倍频墙、功耗墙（含双路 PCU CSR `0x0A0040E8/EC`）以及 **IA（核心）/ CLR（环形总线/缓存）/ SA（非核心/系统代理）** 独立负压（`5` 至 `110 mV`）同步一致，告别外挂 EFI。
+- **双路全核鸡血 + IA / CLR / SA 三路独立降压**：内置 `A134C001` v5.6 主驱动与专属双路伴随驱动 [`src/J8d3MpAll.efi`](src/J8d3MpAll.efi)（保留原厂未改动的 `PpmInitialize`），自动把两颗 CPU（Socket 0 与 Socket 1）的倍频墙、功耗墙（含双路 PCU CSR `0x0A0040E8/EC`）以及 **IA（核心）/ CLR（环形总线/缓存）/ SA（非核心/系统代理）** 独立负压（`5` 至 `110 mV`）同步一致，告别外挂 EFI。
 - **专为玩家重构的中英对照与批注菜单**：左栏精简专业中文，右栏首行置顶 `[Original English Name]` 英文原名对照，关键项补充 `[本固件]` 实效批注；嵌入 `SimSun 16px` 点阵字库，保留精粤双路专有风扇、双 2.5G 网卡与电源唤醒控制，所有提示文字 0 缺字显示。
 - **原生 Resizable BAR 开箱即用（免工具）**：主板原厂 `PciBus` 已原生支持 Resizable BAR，本版默认启用 `Above 4G` 与 `Re-Size BAR Support` 并关闭 `CSM`，清 CMOS 后自动生效，**不需要再运行 `ReBarState.exe`**。
 - **解锁隐藏菜单 + 降压防冻屏调优**：解锁被原厂隐藏的超频设置、内存页面策略/训练和 XE 倍频限制；默认设为封装 `C2` 状态并关闭 `C3/C6`，降低大幅降压后轻载待机掉压重启或冻屏的概率。
@@ -70,7 +70,7 @@
 > **调压必看：`偏移符号`（Prefix）必须选择 `[-]`（负压）！** 保持默认或错选 `[+]` 不会产生降压效果，调节 `Core` 或 `CLR` 电压偏移时请务必确认符号为 `[-]`。
 
 > [!CAUTION]
-> **⚡ v5.5 供电与散热安全警告（必读）**：`v5.5` **甜点版**默认已开启 `PL1 Ovrd = 启用`、`PL1 / PL2 = Auto`（按 CPU 出厂熔丝 TDP **`1.2x / 1.4x`** 运行）、`长期功耗时间窗口 (PL1 Tau) = 56s`、`Core -30 mV` / `CLR -20 mV` / `SA 0 mV` 与 `C0/C1`；**`_DEF` 伴随版保持原厂保守默认**（`0 mV`、`1.0x / 1.2x TDP`、`Tau = 1s`）。**供电散热较弱、无风道直吹或 MOS 管已老化的 X99 主板，建议将 `PL1 Tau` 调回 `1s` / 关闭 `PL1 Ovrd`（或改刷 `_DEF` 版），严禁盲目拉高瓦数或关闭 SVID 通信长时间烤机，以免烧毁供电！**
+> **⚡ v5.6 供电与散热安全警告（必读）**：`v5.6` **甜点版**默认已开启 `PL1 Ovrd = 启用`、`PL1 / PL2 = Auto`（按 CPU 出厂熔丝 TDP **`1.2x / 1.4x`** 运行）、`长期功耗时间窗口 (PL1 Tau) = 56s`、`Core -30 mV` / `CLR -20 mV` / `SA 0 mV` 与 `C0/C1`；**`_DEF` 伴随版保持原厂保守默认**（`0 mV`、`1.0x / 1.2x TDP`、`Tau = 1s`）。**供电散热较弱、无风道直吹或 MOS 管已老化的 X99 主板，建议将 `PL1 Tau` 调回 `1s` / 关闭 `PL1 Ovrd`（或改刷 `_DEF` 版），严禁盲目拉高瓦数或关闭 SVID 通信长时间烤机，以免烧毁供电！**
 
 ### 第三步：按需开启 Windows 10/11 微码安全旁路与核验
 - 先用 **CPU-Z / HWiNFO** 检查全核睿频（鸡血）是否已生效：**已生效则无需运行**（实测开启微码旁路可能导致内存延迟增加约 `11–12 ns`）；仅当鸡血未生效时，再右键以管理员身份运行 [`微码开关工具.bat`](微码开关工具.bat) 按 **`Y`** 启用微软签名微码旁路并重启（随时可再次运行按 **`R`** 无损还原；**切勿手动直接删除 `System32\mcupdate_GenuineIntel.dll`**，否则 Win10/11 会进开机修复蓝屏循环）。若使用 E5 v4 或 Linux / ESXi 宿主机可跳过本步。
@@ -110,8 +110,8 @@
 <details>
 <summary>⚙️ 点击展开：底层架构与魔改技术详情</summary>
 
-1. **双路全核睿频解锁 + 三路独立负压降压（`A134C001` v5.5 + `J8d3MpAll` v5）**
-   - 移植并重编译偏移适配 `J9984301`（`IntelSetup` 长度 `0x17C5`，`OverClocking Feature` 偏移 `0x1619`，`PL1/PL2` 偏移 `0x13B0/0x13B7`，Core 偏移 `0x163F`/`0x1641`，CLR 偏移 `0x167A`/`0x167C`，SA 偏移 `0x167F`/`0x1681`）的超频解锁驱动 `A134C001` v5.5 与双路 Socket 1 同步伴随驱动 [`src/J8d3MpAll.efi`](src/J8d3MpAll.efi)（详见 [`src/README.md`](src/README.md)，完整保留原厂未改动的 `PpmInitialize`）。
+1. **双路全核睿频解锁 + 三路独立负压降压（`A134C001` v5.6 + `J8d3MpAll` v5）**
+   - 移植并重编译偏移适配 `J9984301`（`IntelSetup` 长度 `0x17C5`，`OverClocking Feature` 偏移 `0x1619`，`PL1/PL2` 偏移 `0x13B0/0x13B7`，Core 偏移 `0x163F`/`0x1641`，CLR 偏移 `0x167A`/`0x167C`，SA 偏移 `0x167F`/`0x1681`）的超频解锁驱动 `A134C001` v5.6 与双路 Socket 1 同步伴随驱动 [`src/J8d3MpAll.efi`](src/J8d3MpAll.efi)（详见 [`src/README.md`](src/README.md)，完整保留原厂未改动的 `PpmInitialize`）。
    - 在主板固件使用的 `EFI_MP_SERVICES_PROTOCOL` GUID `{3FDDA605-A76E-4F46-AD29-12F4531B3D08}`（兼容回退 `…3C08`）上同步双路 Socket 0 / Socket 1 的 MSR `0x610`（PL1/PL2）、双路 PCU CSR `0x0A0040E8/EC`、`0x1AD..0x1AF`（倍频墙）、`0x620`（Ring 倍频）、`0x194` 与 Core/CLR/SA OC Mailbox 负压设置（`5` 至 `110 mV`，Domain 3 先以 `0x80000310` 探测）。
    - **已移除 `0x000306F2`（Haswell-EP）微码并同步更新 FIT 表**（保留 `0x406F1 rev 0x0B00002E`、`0x406F0`、`0x306F1`、`0x306F0`）；Windows 10/11 用户若需屏蔽系统热加载微码可配合 [`微码开关工具.bat`](微码开关工具.bat)。
    - 诊断 EFI 变量：`J8d3Dig` / `J8d3Log`（GUID `{425CA10D-E3B7-0A4F-9C3D-5E7A1B2C4D6E}`）。
@@ -153,12 +153,12 @@ Jingyue-X99-8D3-2.5G/
 
 | 文件 | 大小（字节） | MD5 | SHA-256 | 说明 |
 | :--- | ---: | :--- | :--- | :--- |
-| [`8D3ZH.ROM`](8D3ZH.ROM) | `16,777,216` | `d0671afa938ed0233277a8a242af83e8` | `14b30c65c3bd557fc1db520253e5a49eb786d999c4eb7bd3e346a50cb99fb369` | 完整 16 MB 魔改镜像（编程器 / DOS 全片刷写） |
-| [`8D3ZH_DEF.ROM`](8D3ZH_DEF.ROM) | `16,777,216` | `11e4403f83c4ae7ebae9ee830872161e` | `7506ab5adacf97dc11563779e4936a0d04ee955418cf0719f622abb535b7b746` | 原版默认版 16MB 完整镜像（前 8MB 原厂 IFD/ME，保持原厂默认设置，老显卡兼容） |
-| [`8D3ZH_8M.bin`](8D3ZH_8M.bin) | `8,388,608` | `9517946b589651ffcf6a848f3b7c8fc1` | `e7d1e74bb991a4e847319ac8161a7d124537cb995093f20b60aede80cf7a4aa9` | 后 8 MB 纯 BIOS 区域镜像（Windows 下推荐 `-bios`） |
-| [`8D3ZH_DEF_8M.bin`](8D3ZH_DEF_8M.bin) | `8,388,608` | `d6659d2b3fa95bfa1e40894e9e8b99bf` | `eeaade852af431692832748b9020e4d024e07dc0c07e5edf3129cb7a22d3a25c` | 原版默认版 8MB 纯 BIOS 区（保持原厂默认设置，老显卡/无 GOP 兼容） |
+| [`8D3ZH.ROM`](8D3ZH.ROM) | `16,777,216` | `b3dccabdf70ab6b0517ceb7dcd5089db` | `4b42ca1233cc47c3b82009a21b07c930e27da519bc1368bbdd5e7b85c62129ce` | 完整 16 MB 魔改镜像（编程器 / DOS 全片刷写） |
+| [`8D3ZH_DEF.ROM`](8D3ZH_DEF.ROM) | `16,777,216` | `ecc06df2aa5aff0526fcb88d03e217a3` | `9853999cf7b4d0a2552dd26ceefded1f95cb6522b63861bd4e301a1c9ccf1f33` | 原版默认版 16MB 完整镜像（前 8MB 原厂 IFD/ME，保持原厂默认设置，老显卡兼容） |
+| [`8D3ZH_8M.bin`](8D3ZH_8M.bin) | `8,388,608` | `6522dbe23e2f49686904362da654642f` | `65ff230ce773ab157c67512604b48d1ed4c5fdb51ed0869d22717c8b75830c66` | 后 8 MB 纯 BIOS 区域镜像（Windows 下推荐 `-bios`） |
+| [`8D3ZH_DEF_8M.bin`](8D3ZH_DEF_8M.bin) | `8,388,608` | `c8e382414fff7b863f9f930b9e36648f` | `7a40375894946000f5805f2253590cac4173c7b03d56a6bcab7854aafe9c4100` | 原版默认版 8MB 纯 BIOS 区（保持原厂默认设置，老显卡/无 GOP 兼容） |
 | [`bak/J9984301.bin`](bak/J9984301.bin) | `16,777,216` | `e824f4e33f5718364b96df0311179707` | `8ec1eb8f3868b6058e61ad06cf05fde2f40a7adde92aa0b84d4a8757d8f5a07e` | 精粤原厂 `J9984301`（2024-09-20）备份镜像 |
-| [`src/J8d3MpAll.efi`](src/J8d3MpAll.efi) | `7,680` | `4db194ba165200d679225c51da476f2a` | `7711455a6376ab7e4e3bfcfa613d212500a2d9b68632198c58bdefa1fb30eaed` | 双路 Socket 1 同步驱动（PE 校验和 `0x0000708D`） |
+| [`src/J8d3MpAll.efi`](src/J8d3MpAll.efi) | `9,728` | `98b16b8ac7d913ffc6f17a4f3c4fcf7a` | `e3edc90085ab184e352378ea46f11aab8d2a92b30e04f78adbbcaf93f24abc8d` | 双路 Socket 1 同步驱动（PE 校验和 `0x0000708D`） |
 
 **配套脚本与工具说明**：
 - [`一键刷写BIOS.bat`](一键刷写BIOS.bat)：**Windows 管理员推荐**（先备份原厂 BIOS 到 `backups/<run>-bios.bin`，再通过 `fptw64.exe -bios` 仅刷入 `8D3ZH_8M.bin` 或 `8D3ZH_DEF_8M.bin`，不触碰 ME/IFD）。

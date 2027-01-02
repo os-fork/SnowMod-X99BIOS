@@ -68,7 +68,7 @@
 > 若 `偏移符号` 选为 `[+]`（正压），引擎将不生效；调节范围支持 `20–110 mV`（`5 mV` 步进）。
 
 > [!CAUTION]
-> **⚡ v5.5 供电与散热安全警告（必读）**：`v5.5` **甜点版**默认已开启 `PL1 Ovrd = 启用`、`PL1 / PL2 = Auto`（按 CPU 出厂熔丝 TDP **`1.2x / 1.4x`** 运行）、`长期功耗时间窗口 (PL1 Tau) = 56s`、`Core -30 mV` / `CLR -20 mV` / `SA 0 mV` 与 `C0/C1`；**`_DEF` 伴随版保持原厂保守默认**（`0 mV`、`1.0x / 1.2x TDP`、`Tau = 1s`）。**供电散热较弱、无风道直吹或 MOS 管已老化的 X99 主板，建议将 `PL1 Tau` 调回 `1s` / 关闭 `PL1 Ovrd`（或改刷 `_DEF` 版），严禁盲目拉高瓦数或关闭 SVID 通信长时间烤机，以免烧毁供电！**
+> **⚡ v5.6 供电与散热安全警告（必读）**：`v5.6` **甜点版**默认已开启 `PL1 Ovrd = 启用`、`PL1 / PL2 = Auto`（按 CPU 出厂熔丝 TDP **`1.2x / 1.4x`** 运行）、`长期功耗时间窗口 (PL1 Tau) = 56s`、`Core -30 mV` / `CLR -20 mV` / `SA 0 mV` 与 `C0/C1`；**`_DEF` 伴随版保持原厂保守默认**（`0 mV`、`1.0x / 1.2x TDP`、`Tau = 1s`）。**供电散热较弱、无风道直吹或 MOS 管已老化的 X99 主板，建议将 `PL1 Tau` 调回 `1s` / 关闭 `PL1 Ovrd`（或改刷 `_DEF` 版），严禁盲目拉高瓦数或关闭 SVID 通信长时间烤机，以免烧毁供电！**
 
 ### 第三步：按需开启 Win10/11 微码安全旁路并验证 ReBAR
 
@@ -170,10 +170,10 @@ Huananzhi-X99-AD3/
 
 | 文件 | 大小 (Bytes) | 说明 | MD5 | SHA-256 |
 |---|---:|---|---|---|
-| **`AD3ZH_8M.bin`** | `8,388,608` | 魔改 8MB 纯 BIOS 区（`0x800000–0xFFFFFF`，Windows 下 `-bios` 首选） | `2d9f575e2e606e1eb9b57c79f91bd093` | `2b307304476f4c403c6dc04c907daee303b58ec0227e4cd7abad2bbb50f6f9ef` |
-| **`AD3ZH_DEF_8M.bin`** | `8,388,608` | 原版默认版 8MB 纯 BIOS 区（保持原厂默认设置，老显卡/无 GOP 兼容） | `6d01ec0d5c7ea5f965a45f1c25b97241` | `e1aea86a1542353beb776e86179d9d33f07377aecbf89f3c491cc9da27b7b4dd` |
-| **`AD3ZH.ROM`** | `16,777,216` | 魔改 16MB 完整镜像（前 8MB IFD/ME 与原厂逐字节一致） | `6420806312864474ecea307a34bff0fc` | `90642390ad210f961356d5d627dddec68130f6f5933b1f8073d77abc6792f748` |
-| **`AD3ZH_DEF.ROM`** | `16,777,216` | 原版默认版 16MB 完整镜像（前 8MB 原厂 IFD/ME，保持原厂默认设置，老显卡兼容） | `abce1da36c6aaaeb16ff85a5ad27370e` | `f8509b501f39dd335d994afabbe9f9c7c5ef4d125ef5b88052614ca1bfa1214f` |
+| **`AD3ZH_8M.bin`** | `8,388,608` | 魔改 8MB 纯 BIOS 区（`0x800000–0xFFFFFF`，Windows 下 `-bios` 首选） | `062732689e45a45360eb501236a1138e` | `da7bf2bb20ce5a7f8cfc1f1eee32d573163a632bc8d66f6588ac3fea8d907ebb` |
+| **`AD3ZH_DEF_8M.bin`** | `8,388,608` | 原版默认版 8MB 纯 BIOS 区（保持原厂默认设置，老显卡/无 GOP 兼容） | `ce604670f5d55a90c8f16cf1b6cc5a73` | `058f4b99b5d7de5bd4797c7961ae667a908b1b65b562f1874a5e6d081d380d43` |
+| **`AD3ZH.ROM`** | `16,777,216` | 魔改 16MB 完整镜像（前 8MB IFD/ME 与原厂逐字节一致） | `06791ecab7962d6a3c14db81b619c51d` | `cb5134e88dcf96e31aac0c212b25807b5cc15b13162d8bde66e91b31745418bf` |
+| **`AD3ZH_DEF.ROM`** | `16,777,216` | 原版默认版 16MB 完整镜像（前 8MB 原厂 IFD/ME，保持原厂默认设置，老显卡兼容） | `50411f1d395515a62a6f70bf847d4b49` | `6fe14ed256d12efa0f63e5625558720118ad6da80717365344c3e17dae8273b6` |
 | [`bak/AD3V44.bin`](bak/AD3V44.bin) | `16,777,216` | 官方原厂 16MB 底包（`X9AD3008`，2023-03-01） | `be755fc9775ca79f8f4ce800417c08f2` | `7df684454181f8fa439e59be0a57c95dc10f0fa78922988997c772cbab395fe6` |
 
 </details>

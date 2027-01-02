@@ -17,13 +17,24 @@ static u32 revision, skipRing, locked, off, mode, fakeCpu=0x306F2;
 static u32 ocDom[4], ocWrote[4], mockCoreMax, mockXeSup, mockXe[8];
 static u32 mockPl1En, mockPl1Val, mockPl2En, mockPl2Val, mockPl1Tau;
 static u32 writes[0x800], dropAf, drop601, pwrCount, ocCount, ppEn, ppRaw, csrReg[2], csrDrop, csrWrites;
+static u32 mockSvidSup=1, mockSvidMv=0, svidCmd13Count=0, svidCmd13Resp[4], svidCmd12Resp=0;
+static u32 svidRstVal=0, svidRstPresent=0, svidRstSetFail=0, svidRstVerifyBad=0, svidRstSetCount=0, svidRstLastVal=0;
+static u32 resetArchReady=1, resetCalls=0, lastResetType=99;
 static u32 csrRead(u8 soc,u8 box,u32 off) { return csrReg[(off>>2)&1]; }
 static void csrWrite(u8 soc,u8 box,u32 off,u32 data) {
     csrWrites++; if (!csrDrop) csrReg[(off>>2)&1]=data;
 }
 static EFI_CPU_CSR_ACCESS_PROTOCOL csr={0,csrRead,csrWrite};
+static u32 dummyResetArch=0;
 static u64 locate(const efi_guid_t *id,void *reg,void **out) {
+    if (id->a == 0x27CFAC88U) {
+        if (!resetArchReady) return 14;
+        *out=&dummyResetArch; return 0;
+    }
     *out=&csr; return 0;
+}
+static void EFIAPI mockReset(u32 type, efi_status_t stCode, uptr sz, void *data) {
+    resetCalls++; lastResetType=type;
 }
 static int callbacks, publications, bad, failEnd, failReady;
 static void (*endCb)(void*,void*);
@@ -45,6 +56,13 @@ void mockWrite(unsigned long i,u64 v) {
         u32 dom = (cmd >> 8) & 3U;
         if ((cmd & 0xFFU) == 0x10U) { bank[0x150] = (u64)ocDom[dom]; return; }
         if ((cmd & 0xFFU) == 0x11U) { ocDom[dom] = (u32)v; ocWrote[dom] = 1U; bank[0x150] = (u64)(u32)v; return; }
+        if ((cmd & 0xFFU) == 0x12U) { bank[0x150] = (u64)svidCmd12Resp; return; }
+        if ((cmd & 0xFFU) == 0x13U) {
+            u32 idx = (svidCmd13Count < 4U) ? svidCmd13Count : 3U;
+            svidCmd13Count++;
+            bank[0x150] = ((u64)svidCmd13Resp[idx]) << 32;
+            return;
+        }
         bank[0x150] = 0ULL; return;
     }
     bank[i]=v;
@@ -53,6 +71,10 @@ void mockCpu(int r[4],int leaf) { r[0]=(int)fakeCpu; }
 static u64 get(u16 *name,const efi_guid_t *guid,u32 *attrs,uptr *n,void *dst) {
     u8 *s=dst;
     uptr j;
+    if(name[0]=='S' && name[1]=='m' && name[2]=='S' && name[6]=='R') {
+        if(!svidRstPresent) return 14;
+        *attrs=7; *n=1; s[0]=(u8)(svidRstVerifyBad ? 0U : svidRstVal); return 0;
+    }
     if(name[0]=='S') {
         *attrs=7; *n=1; s[0]=(u8)mode; return 0;
     }
@@ -76,7 +98,9 @@ static u64 get(u16 *name,const efi_guid_t *guid,u32 *attrs,uptr *n,void *dst) {
         s[OFF_PL1_TIME_WIN]=(u8)(mockPl1Tau & 0xFFU);
         s[OFF_PL1_TIME_WIN+1U]=(u8)((mockPl1Tau >> 8) & 0xFFU);
     }
-    s[OFF_SVID_SUPPORT]=1;
+    s[OFF_SVID_SUPPORT]=(u8)mockSvidSup;
+    s[OFF_SVID_VOLT_MV]=(u8)(mockSvidMv & 0xFFU);
+    s[OFF_SVID_VOLT_MV+1U]=(u8)((mockSvidMv >> 8) & 0xFFU);
     s[OFF_CORE_MAX_RATIO]=(u8)mockCoreMax;
     s[OFF_PL2_VAL + 0x1FU]=(u8)mockXeSup;
     for(j=0;j<8U;j++) {
@@ -87,6 +111,14 @@ static u64 get(u16 *name,const efi_guid_t *guid,u32 *attrs,uptr *n,void *dst) {
     return 0;
 }
 static u64 set(u16 *name,const efi_guid_t *guid,u32 attr,uptr n,const void *src) {
+    if(n==1 && attr==7 && name[0]=='S' && name[1]=='m' && name[2]=='S' && name[6]=='R') {
+        svidRstSetCount++;
+        if (svidRstSetFail) return 1;
+        svidRstLastVal = *(const u8*)src;
+        svidRstVal = svidRstLastVal;
+        svidRstPresent = 1;
+        return 0;
+    }
     if(n==224 && attr==6) publications++;
     if(n==56 && attr==6) ocCount++;
     if(n==sizeof(sm_power_t) && attr==6 && name[2]=='P' && name[3]=='w' &&
@@ -123,7 +155,8 @@ int mainCRTStartup(void) {
     CHECK(SmRingRequested(11,0,0) && SmRingRequested(0,27,0));
     CHECK(SmRing(0x0C1B,27,27,1)==0x1B1B && SmRing(0x0C1B,27,27,2)==0x1B1B);
     CHECK(!SmMode(0,2) && !SmMode(1,255) && !SmMode(1,3));
-    rt.GetVariable=get; rt.SetVariable=set;
+    rt.Hdr.HeaderSize=sizeof(rt);
+    rt.GetVariable=get; rt.SetVariable=set; rt.ResetSystem=mockReset;
     st.RuntimeServices=&rt; st.BootServices=&bs;
     bs.Hdr.HeaderSize=sizeof(bs); bs.CreateEventEx=event;
     for(i=0;i<12;i++){
@@ -343,6 +376,95 @@ int mainCRTStartup(void) {
     ocWrote[0] = 0U;
     CHECK(ApplyXeDomain(DOMAIN_IA, 45U, 0U, 0U, 0U, 0U) == 1);
     CHECK(ocWrote[0] == 1U && (ocDom[0] & 0x1FFF00U) == 0U);
+    /* SVID CC=0x07 auto warm-reset & single-shot anti-loop guard tests */
+    {
+        u32 sc, j;
+        for (sc = 0; sc < 8U; sc++) {
+            for (j = 0; j < sizeof(gPerf); j++) ((volatile u8*)&gPerf)[j] = 0;
+            for (j = 0; j < 0x800; j++) ((volatile u64*)bank)[j] = 0;
+            bank[0x194] = 0; bank[0x1AD] = 0x2626; bank[0x1AF] = 0;
+            bank[0x606] = 0xA0E03ULL; bank[0x614] = 0x002F091002280488ULL;
+            bank[0x610] = 0x004385AA00148488ULL;
+            csrReg[0] = csrReg[1] = 0; csrDrop = 0; csrWrites = 0;
+            gDiag = 0; gPendingSvidReset = 0;
+            failReady = 0; failEnd = 0; locked = 0; off = 0; mode = 0;
+            fakeCpu = 0x306F2; revision = 0; endCb = cb = 0;
+            bs.LocateProtocol = locate; bs.CreateEventEx = event;
+            mockSvidSup = 0; mockSvidMv = 0;
+            svidCmd12Resp = 0; svidCmd13Count = 0;
+            svidCmd13Resp[0] = svidCmd13Resp[1] = svidCmd13Resp[2] = svidCmd13Resp[3] = 0x07U;
+            svidRstVal = 0; svidRstPresent = 0; svidRstSetFail = 0; svidRstVerifyBad = 0;
+            svidRstSetCount = 0; svidRstLastVal = 0;
+            resetArchReady = 1; resetCalls = 0; lastResetType = 99;
+            if (sc == 1) {
+                /* 2nd boot after warm reset: guard==1, CC=0x00 succeeds */
+                svidRstVal = 1; svidRstPresent = 1;
+                svidCmd13Resp[0] = 0x00U;
+            } else if (sc == 2) {
+                /* Worst-case anti-loop: guard==1 and CC=0x07 still returned */
+                svidRstVal = 1; svidRstPresent = 1;
+            } else if (sc == 3) {
+                /* NVRAM write fails -> refuse to reset */
+                svidRstSetFail = 1;
+            } else if (sc == 4) {
+                /* NVRAM readback mismatch -> refuse to reset */
+                svidRstVerifyBad = 1;
+            } else if (sc == 5) {
+                /* ResetArch not ready at entry -> defer to EndOfDxe */
+                resetArchReady = 0;
+            } else if (sc == 6) {
+                /* Non-0x07 error (0x05) retries 3x, never resets */
+                svidCmd13Resp[0] = svidCmd13Resp[1] = svidCmd13Resp[2] = 0x05U;
+            } else if (sc == 7) {
+                /* SVID enabled with stale guard==1 -> clears guard, never resets */
+                mockSvidSup = 1; mockSvidMv = 0;
+                svidRstVal = 1; svidRstPresent = 1;
+            }
+            EfiDriverEntry(0, &st);
+            if (sc == 0) {
+                CHECK(svidCmd13Count == 1U && resetCalls == 1U && lastResetType == EFI_RESET_WARM);
+                CHECK(svidRstSetCount == 1U && svidRstLastVal == 1U && svidRstVal == 1U);
+                CHECK((bank[0x194] & SM_OC_LOCK) == 0ULL);
+            } else if (sc == 1) {
+                CHECK(svidCmd13Count == 1U && resetCalls == 0U);
+                CHECK(svidRstSetCount == 1U && svidRstLastVal == 0U && svidRstVal == 0U);
+                CHECK((gDiag & (DIAG_SVID_DIS | DIAG_SVID_RST)) == (DIAG_SVID_DIS | DIAG_SVID_RST));
+                CHECK((bank[0x194] & SM_OC_LOCK) != 0ULL);
+            } else if (sc == 2) {
+                CHECK(svidCmd13Count == 1U && resetCalls == 0U);
+                CHECK(svidRstSetCount == 1U && svidRstLastVal == 0U && svidRstVal == 0U);
+                CHECK((gDiag & DIAG_SVID_RST) != 0U && (gDiag & DIAG_SVID_DIS) == 0U);
+            } else if (sc == 3 || sc == 4) {
+                CHECK(svidCmd13Count == 1U && resetCalls == 0U && svidRstSetCount == 1U);
+                CHECK((gDiag & DIAG_SVID_DIS) == 0U);
+            } else if (sc == 5) {
+                CHECK(svidCmd13Count == 1U && resetCalls == 0U && gPendingSvidReset == 1);
+                resetArchReady = 1;
+                endCb(0, endCtx);
+                CHECK(resetCalls == 1U && lastResetType == EFI_RESET_WARM && svidRstVal == 1U);
+            } else if (sc == 6) {
+                CHECK(svidCmd13Count == 3U && resetCalls == 0U && svidRstSetCount == 0U);
+            } else if (sc == 7) {
+                CHECK(svidCmd13Count == 0U && resetCalls == 0U);
+                CHECK(svidRstSetCount == 1U && svidRstLastVal == 0U && svidRstVal == 0U);
+                CHECK((gDiag & DIAG_SVID_RST) != 0U);
+            }
+        }
+        /* Restore default SVID enabled, and verify E5 v4 / ucode!=0 never reset */
+        mockSvidSup = 1; mockSvidMv = 0; resetArchReady = 1;
+        for (sc = 0; sc < 2U; sc++) {
+            for (j = 0; j < sizeof(gPerf); j++) ((volatile u8*)&gPerf)[j] = 0;
+            for (j = 0; j < 0x800; j++) ((volatile u64*)bank)[j] = 0;
+            mockSvidSup = 0; svidCmd13Count = 0; resetCalls = 0; svidRstSetCount = 0;
+            svidRstVal = 0; svidRstPresent = 0; svidRstSetFail = 0; svidRstVerifyBad = 0;
+            svidCmd13Resp[0] = 0x07U;
+            fakeCpu = (sc == 0) ? 0x406F1U : 0x306F2U;
+            revision = (sc == 0) ? 0U : 0x44U;
+            EfiDriverEntry(0, &st);
+            CHECK(resetCalls == 0U && svidRstSetCount == 0U);
+        }
+        mockSvidSup = 1; fakeCpu = 0x306F2U; revision = 0U;
+    }
     return 0;
 }
 """

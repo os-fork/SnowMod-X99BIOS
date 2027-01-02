@@ -1,4 +1,4 @@
-# Koenao-Family X99 (`KLX99115`) — SnowMod-X99BIOS v5.5
+# Koenao-Family X99 (`KLX99115`) — SnowMod-X99BIOS v5.6
 
 > `兼容性体检.bat` creates a local hardware report without running FPT. Review it and press C to copy. Share only the JSON, never logs or backups.
 
@@ -28,7 +28,7 @@
 - **Live NVRAM Wipe**: Erased all 904 (`FV[0]`) + 856 (`FV[1]`) runtime variables; rebuilt `FV[0]` as a clean single `StdDefaults` volume from `9221315B` and erased `FV[1]` to `0xFF`.
 - **Stock `FIT` Microcode Pointer Repair (`+0x210`)**: Stock `YBIOS.rom` already lacked `0x000306F2` (keeping `0x406F0`, `0x406F1 rev 0x0B000036`, `0x306F0`, `0x306F1`, and `MPDT`), but `FIT[1..4]` were shifted `-0x210` bytes early; all 4 `Type=0x01` entries were repaired and the `FIT` checksum recomputed.
 - **Native Resizable BAR (`PciBus`) Preserved**: Disassembly confirmed stock `PciBus` (`69,216 B`) natively reads `Setup[0x1D]` (Above 4G) and `Setup[0x1E]` (Re-Size BAR); enabled by default in the sweetspot build with no `ReBarState.exe` required.
-- **`A134C001` v5.5 + `PpmInitialize` 3-Site Patch + `A134S3Pei`**: Injected `A134C001` v5.5 (`IntelSetup = 0x17CA`), patched `PpmInitialize` (`3FFCAE95`), and injected `A134S3Pei` in `FV[3]` (`ACPI Sleep State` kept at `0` per stock IFR options).
+- **`A134C001` v5.6 + `PpmInitialize` 3-Site Patch + `A134S3Pei`**: Injected `A134C001` v5.6 (`IntelSetup = 0x17CA`), patched `PpmInitialize` (`3FFCAE95`), and injected `A134S3Pei` in `FV[3]` (`ACPI Sleep State` kept at `0` per stock IFR options).
 - **Hidden Menus, `Form 0x0081` + `.rsrc` Expansion & `$SPF` Sync**: Unlocked `0x03F0`, `0x007D`, `0x007E`, `0x0381`; expanded `Platform` `.rsrc` by `+0x20` (shifting `.reloc`), inserted `Form 0x0081` `EFI_IFR_REF` (`QID=0x2852`) in `Form 0x0004`, and shifted 2,111 `$SPF` offsets plus `CONTROL_INFO` and `PageParentID`.
 - **Display Alignment, 4-Store Sync, `_DEF` Variant & Bilingual Localization**: `GraphicsConsole` / `CsmVideo` Mode 0 aligned to `800×600`; sweetspot disables CSM, sets UEFI OpROM, enables Above 4G/ReBAR/C2 Package C-State, defaults `Core/CLR/SA` offset sign to `[-]` (`0 mV`), and sets inverted `Overclocking Lock = 1` (Disable). `KL115ZH_DEF` restores factory defaults for legacy non-GOP GPUs. Includes `AMITSE` banners, `SnowModBrandDxe` (`5A90D301`), `SnowModGopLogoDxe` (`5A90D302`), and `SimSun 16px` bilingual Chinese localization (890 glyphs, 0 missing).
 
@@ -39,10 +39,10 @@
 
 | File | Size | MD5 | SHA-256 |
 | :--- | :--- | :--- | :--- |
-| **`KL115ZH.ROM`** | `16,777,216 B` | `72b487e7ba4e4cb479a653c6ce53c795` | `2f7a93c1ecad555620759e2f9cf5d2b93be8cd94092d8d48e07d73bec8ffb017` |
-| **`KL115ZH_8M.bin`** | `8,388,608 B` | `0a6d781bc7621a6187952e4fe63b20ae` | `bb671add6103411f1eb5169370f5e0427b6ed48b502940688b727fc537118c92` |
-| **`KL115ZH_DEF.ROM`** | `16,777,216 B` | `1ff42e9f45445ca944671ba3ee5ddac2` | `1c1c02f35d6a5df0b942980857e8f059f366ad4462e76a4160c5635dd7eca935` |
-| **`KL115ZH_DEF_8M.bin`** | `8,388,608 B` | `95d60b73023aefa780b91067b5201c56` | `d5a70a634436c95b0bf9be43f576771723dc23f40e14a8e3c0d9334494b6ef9d` |
+| **`KL115ZH.ROM`** | `16,777,216 B` | `00b95e8e6db34a9ec61372daeff5f1f2` | `d586e288418d325faf8c0ae96932570427f2e34ea1657072f18c75eba6831a32` |
+| **`KL115ZH_8M.bin`** | `8,388,608 B` | `2a58d1cc675faaa4c278b1f4042efe6b` | `dbf1082fce6293082505ba612fdd172fbde47ff15f6aab5d20f666f7aed127b3` |
+| **`KL115ZH_DEF.ROM`** | `16,777,216 B` | `a8f94c2fe2b4b4e3573ebda7f960c1d6` | `3b9d2a67e200b614e1e46b10d74e35817916930065740a32220a7d9e19061a55` |
+| **`KL115ZH_DEF_8M.bin`** | `8,388,608 B` | `197e3203a31c2b3525b1180e11d3640f` | `2d52b6342fee1be6ad677ee39c962ddb7b5022f730fca7b655d54fe01b1bfe1d` |
 | [`bak/YBIOS.rom`](bak/YBIOS.rom) | `16,777,216 B` | `2818862936a6b2146e517bb0e3387fcd` | `4415c9d866c51d49f17517bf50217358dc1512f74daec78ced698d47a0573867` |
 
 ## 4. Flashing Instructions

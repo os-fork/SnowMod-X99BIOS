@@ -21,7 +21,7 @@ Deeply customized based on the official HUANANZHI `X99-4MF` package [`X99-4MF202
 ## ✨ What You Get After Flashing
 
 * **Bilingual Reference & Annotation Menus + `SimSun 16px` Bitmap Font**: Concise Chinese in the left pane, `[Original English Name]` pinned on the first line of the right-pane help, and practical `[本固件]` behavior notes on key items; built-in **925 glyphs** (103 narrow + 822 wide), 0 missing glyphs.
-* **E5 v3 All-Core Turbo Unlock + IA/CLR/SA Undervolting (`A134C001` v5.5)**: Built-in `A134C001` v5.5 (with 3-site `PpmInitialize` anti-overwrite patch + `A134S3Pei` v5.5). Sweet-spot defaults: `Core -30 mV` / `CLR -20 mV` / `SA 0 mV`, `PL1 Ovrd = Enabled` / `Auto (1.2x/1.4x TDP)`, `PL1 Tau = 56s`, `Package C State = C0/C1` (`_DEF` retains conservative `0 mV` stock defaults). Supports driverless `SmOcSnap` telemetry and unlocked E5-16xx v3 tuning; E5 v4 works drop-in.
+* **E5 v3 All-Core Turbo Unlock + IA/CLR/SA Undervolting (`A134C001` v5.6)**: Built-in `A134C001` v5.6 (with 3-site `PpmInitialize` anti-overwrite patch + `A134S3Pei` v5.6). Sweet-spot defaults: `Core -30 mV` / `CLR -20 mV` / `SA 0 mV`, `PL1 Ovrd = Enabled` / `Auto (1.2x/1.4x TDP)`, `PL1 Tau = 56s`, `Package C State = C0/C1` (`_DEF` retains conservative `0 mV` stock defaults). Supports driverless `SmOcSnap` telemetry and unlocked E5-16xx v3 tuning; E5 v4 works drop-in.
 * **Stock Native ReBAR Out of the Box (No Tool Needed)**: Retains stock native `PciBus` ReBAR (`Setup[0x47]` Above 4G / `Setup[0x48]` Re-Size BAR). Sweet-spot enables both and disables `CSM` across all 4 default stores — clear CMOS after flashing and **no `ReBarState.exe` needed**.
 * **Hidden Menus Unlocked + Stability Tuning**: Unlocks `OverClocking Feature (0x03F0)`, `Page Policy (0x007D)`, and `XE Ratio Limit (0x0381)` (`Memory Training (0x007E)` and `Memory Timings & Voltage Override (0x0081)` are already open in stock). Disables C3/C6, PCH DMI ASPM, PCIe L1 Substates, and MemTest by default to reduce idle freezes and GPU drop-outs.
 * **3-Layer Branding**: Updates `AMITSE` top/bottom banners and `SnowModBrandDxe` (`5A90D301`) SMBIOS (preserving stock Type 2 vendor/model `HUANANZHI / X99-4MF`), plus adaptive `SnowModGopLogoDxe` (`5A90D302`) splash logo.
@@ -54,8 +54,8 @@ Deeply customized based on the official HUANANZHI `X99-4MF` package [`X99-4MF202
 <details>
 <summary>⚙️ Click to expand: Low-level architecture & mod details</summary>
 
-1. **Stock Base & `SnowMod-X99BIOS` Branding**: First 8MB (IFD + ME `9.1.30.1008`) is byte-for-byte identical to [`bak/X94MF005.bin`](bak/X94MF005.bin); `AMITSE` top/bottom banners updated to `SnowMod-X94MF-v5.5`; `SnowModBrandDxe` (`5A90D301`, `4,184 B`) updates Type 0/1, Type 2 Version (`V1.0 / SnowMod-v5.5`), and first Type 11 at `ReadyToBoot` (preserving stock Type 2 vendor/model); injected adaptive `SnowModGopLogoDxe` (`5A90D302`) with equal-length `PAD` replacing `7BB28B99`.
-2. **`A134C001` v5.5 + `A134S3Pei` v5.5 + `PpmInitialize` 3-Site Patch**: Built for `IntelSetup (0x17CB)` (`14,848 B` PE, diag var `X94MFA134Dg`) with `A134S3Pei` v5.5 (splitting `PAD` before `VTF` in `FV[2]`); standard 3-site anti-overwrite patch applied to `PpmInitialize (3FFCAE95)` with recalculated PE CheckSum.
+1. **Stock Base & `SnowMod-X99BIOS` Branding**: First 8MB (IFD + ME `9.1.30.1008`) is byte-for-byte identical to [`bak/X94MF005.bin`](bak/X94MF005.bin); `AMITSE` top/bottom banners updated to `SnowMod-X94MF-v5.6`; `SnowModBrandDxe` (`5A90D301`, `4,184 B`) updates Type 0/1, Type 2 Version (`V1.0 / SnowMod-v5.5`), and first Type 11 at `ReadyToBoot` (preserving stock Type 2 vendor/model); injected adaptive `SnowModGopLogoDxe` (`5A90D302`) with equal-length `PAD` replacing `7BB28B99`.
+2. **`A134C001` v5.6 + `A134S3Pei` v5.6 + `PpmInitialize` 3-Site Patch**: Built for `IntelSetup (0x17CB)` (`14,848 B` PE, diag var `X94MFA134Dg`) with `A134S3Pei` v5.6 (splitting `PAD` before `VTF` in `FV[2]`); standard 3-site anti-overwrite patch applied to `PpmInitialize (3FFCAE95)` with recalculated PE CheckSum.
 3. **Surgical Microcode Removal**: Removed only `0x000306F2 rev 0x3D` from `FV[2]` `17088572`, retaining `0x0306F1`, `0x0406F0`, `0x0406F1 rev 0x0B000038`, pinned `MPDT` (`0x6AEC30`), and updated `FIT Type 0x01`.
 4. **Native `PciBus` ReBAR + 4-Store Sync**: Disassembly verified `Setup` read size `0x7E`, `Setup[0x47]` = Above 4G Decoding, `Setup[0x48]` = Re-Size BAR Support; synced across `FV[0] StdDefaults`, LZMA-wrapped `9221315B`, `FE612B72 ($SPF)` (Setup 7 + IntelSetup 13 base + v5.5 10 controls), and `Setup/Platform IFR` (incl. explicit `0x5B` defaults for `CSM Support` and `Re-Size BAR`). `X94MFZH_DEF*` keeps all mods/localization with stock defaults restored.
 5. **Bilingual UI & Font**: `Setup` (left `696` / help `156`), `Platform` (left `4319` / help `860`), `AMITSE` (`164` strings); `SimSun 16px` `925` glyphs (103 narrow + 822 wide), 0 missing, 0 blacklist hits, 100% format-specifier parity.
@@ -82,10 +82,10 @@ Huananzhi-X99-4MF/
 
 | File | Size (Bytes) | Description | MD5 | SHA-256 |
 |---|---:|---|---|---|
-| **`X94MFZH_8M.bin`** | `8,388,608` | Sweet-spot 8MB BIOS region (Windows `-bios` primary) | `4c5aabda8f683910e69c72655ac5d94e` | `3871d31db183afb5279cafc6432bd2b5b6394feac30a7135197d1432ca00c692` |
-| **`X94MFZH_DEF_8M.bin`** | `8,388,608` | Stock-defaults 8MB BIOS region (MBR / legacy GPU safe) | `f6604ad139058c8ced10af4028ab7834` | `e526b4de99e7e1aacb225206dce0ef5b1fe6a6e26a1a41058690dbfc420e9299` |
-| **`X94MFZH.ROM`** | `16,777,216` | Sweet-spot 16MB full image (stock IFD/ME + modded BIOS) | `4b6828f9fa93663703806365bdaec38f` | `7552bdd75fb16dff7e2dcff810a996a53e4b4000b1fd573422350ca155e530dc` |
-| **`X94MFZH_DEF.ROM`** | `16,777,216` | Stock-defaults 16MB full image (programmer recovery) | `54a187034dfd90e8c296005ca228d7ee` | `b43e51801b3b89965b886c3d7307057eab343648b2fd55a8d7b023285abb005e` |
+| **`X94MFZH_8M.bin`** | `8,388,608` | Sweet-spot 8MB BIOS region (Windows `-bios` primary) | `203c439b4dea11b215a38857299b5717` | `a022eaa4ef06f57ef8ae285e0c1186c6a7cdcd5d38b1af6d5e2815e0f0136f1e` |
+| **`X94MFZH_DEF_8M.bin`** | `8,388,608` | Stock-defaults 8MB BIOS region (MBR / legacy GPU safe) | `854b43e40bf879a14f810e9df5fddcb0` | `77499138f394ecb52b73be2c00e101de868978a23fa890d484ed6767b0fecd8a` |
+| **`X94MFZH.ROM`** | `16,777,216` | Sweet-spot 16MB full image (stock IFD/ME + modded BIOS) | `0db44d8005b0bcb0a1c238db1099e1b4` | `544cce2a7417b20e243a3244b285232cd03993562582b0e41a85b57ffc96bdb0` |
+| **`X94MFZH_DEF.ROM`** | `16,777,216` | Stock-defaults 16MB full image (programmer recovery) | `915a6d480055fb1853dad5442fa8008d` | `7f731426c545b2b8e0ed3d4770327d04e39225352b44a6836b91fa6c166ac980` |
 | [`bak/X94MF005.bin`](bak/X94MF005.bin) | `16,777,216` | Stock 16MB factory ROM (`X94MF005`, 2023-11-20) | `3288856e228388f4e9d511df74da115a` | `c7b5c61340770cde6a07d38064607c51005a08c6298a6a4713a47037f1870702` |
 
 </details>

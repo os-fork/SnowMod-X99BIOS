@@ -21,7 +21,7 @@
 ## ✨ 刷完能带来什么？
 
 - **专为玩家重构的中英对照与批注菜单**：基于原厂英文 `AMITSE`、`Setup` 与 `Platform` 汉化，右栏帮助置顶 `[Original English Name]` 英文原名对照与 **`[本固件]`** 实效批注（含 `Above 4G Decoding`、`CSM Support`、`ACPI Sleep State`、`OverClocking Feature` 等防乱码与调压说明）；嵌入 `SimSun 16px` 点阵字库 **`918` 字形**，**0 缺字**、术语黑名单 **0** 命中。
-- **E5 v3 全核鸡血 + IA/CLR/SA 三路独立负压 & 功耗墙解耦**：内置 `A134C001` v5.5 主引擎（`IntelSetup = 0x17CA`，诊断变量 `JxV9sA134Dig`）与 `PpmInitialize` 3 点防覆写补丁，支持核心（IA）、环形总线（CLR）与系统代理（SA）三路 `5–110 mV` 独立负压，并解耦 `PpmInitialize` 使 PL1/PL2（默认 `Auto` 按出厂熔丝 TDP 运行，手动上限 `300W/350W`）可按菜单生效；插 E5 v4 自动跳过倍频解锁并保留调压。本板为**单路主板**，不含 `*MpAll` 双路同步驱动。
+- **E5 v3 全核鸡血 + IA/CLR/SA 三路独立负压 & 功耗墙解耦**：内置 `A134C001` v5.6 主引擎（`IntelSetup = 0x17CA`，诊断变量 `JxV9sA134Dig`）与 `PpmInitialize` 3 点防覆写补丁，支持核心（IA）、环形总线（CLR）与系统代理（SA）三路 `5–110 mV` 独立负压，并解耦 `PpmInitialize` 使 PL1/PL2（默认 `Auto` 按出厂熔丝 TDP 运行，手动上限 `300W/350W`）可按菜单生效；插 E5 v4 自动跳过倍频解锁并保留调压。本板为**单路主板**，不含 `*MpAll` 双路同步驱动。
 - **原厂原生 `PciBus` Resizable BAR 双开关（免工具）**：**未改动原厂 `PciBus` 二进制**，完整保留原厂原生 ReBAR 引擎，并提供 **`Above 4G Decoding @ Setup[0x0041]`** 与 **`Re-Size BAR Support @ Setup[0x0042]`** 双开关；甜点版默认同时启用两项并禁用 `CSM`，**不需要运行 `ReBarState.exe`**。
 - **隐藏菜单解锁 + 原厂 `Form 0x0081` + 洁净 NVRAM**：解锁 `0x03F0`（`OverClocking Feature`）、`0x007D`/`0x007E`（`Page Policy` / `Memory Training`）与 `0x0381`（`XE Ratio Limit`）；原厂已开放 **`Form 0x0081`**（`Memory Timings & Voltage Override`）并全量同步 `$SPF` 偏移；清理底包遗留脏 NVAR，将双 NVRAM 卷收敛至干净单份 `StdDefaults` + 四重默认存储。甜点版保留原厂 `ACPI Sleep State = S3`、`CSM = Disabled`、`Storage/Video = UEFI`、Package `C2`、禁用 `C3`/`C6`/`DMI ASPM`、`OverClocking Feature = Enabled`、`Offset Prefix = [-]`；`_DEF` 版保留原厂 CSM 开启与 Legacy 默认。
 - **Win10/11 微码安全旁路**：配套 `微码开关工具.bat`，以微软原厂签名文件原位占位替代，避免直接删除 `System32\mcupdate_GenuineIntel.dll` 引发的开机修复循环。
@@ -68,7 +68,7 @@
 > **调压前必看：`偏移符号` 必须选 `[-]`（负号）！** 甜点版已预设为 `[-]`；`_DEF` 版原厂默认是 `[+]`，请务必先改为 `[-]`，切勿使用 `[+]`（引擎会安全跳过正压）；`A134C001` v5.5 保留 OC Mailbox 防溢出保护 `<= 1000 mV`（锁倍频 E5-26xx v3 仅支持 `[-]`；不锁倍频 XE / 16xx v3 已支持 `[+]` 与固定电压 Override）。
 
 > [!CAUTION]
-> **⚡ v5.5 供电与散热安全警告（必读）**：`v5.5` **甜点版**默认已开启 `PL1 Ovrd = 启用`、`PL1 / PL2 = Auto`（按 CPU 出厂熔丝 TDP **`1.2x / 1.4x`** 运行）、`长期功耗时间窗口 (PL1 Tau) = 56s`、`Core -30 mV` / `CLR -20 mV` / `SA 0 mV` 与 `C0/C1`；**`_DEF` 伴随版保持原厂保守默认**（`0 mV`、`1.0x / 1.2x TDP`、`Tau = 1s`）。**供电散热较弱、无风道直吹或 MOS 管已老化的 X99 主板，建议将 `PL1 Tau` 调回 `1s` / 关闭 `PL1 Ovrd`（或改刷 `_DEF` 版），严禁盲目拉高瓦数或关闭 SVID 通信长时间烤机，以免烧毁供电！**
+> **⚡ v5.6 供电与散热安全警告（必读）**：`v5.6` **甜点版**默认已开启 `PL1 Ovrd = 启用`、`PL1 / PL2 = Auto`（按 CPU 出厂熔丝 TDP **`1.2x / 1.4x`** 运行）、`长期功耗时间窗口 (PL1 Tau) = 56s`、`Core -30 mV` / `CLR -20 mV` / `SA 0 mV` 与 `C0/C1`；**`_DEF` 伴随版保持原厂保守默认**（`0 mV`、`1.0x / 1.2x TDP`、`Tau = 1s`）。**供电散热较弱、无风道直吹或 MOS 管已老化的 X99 主板，建议将 `PL1 Tau` 调回 `1s` / 关闭 `PL1 Ovrd`（或改刷 `_DEF` 版），严禁盲目拉高瓦数或关闭 SVID 通信长时间烤机，以免烧毁供电！**
 
 ### 第 3 步：按需开启 Win10/11 微码开关与验证（仅 E5 v3 鸡血需要）
 
@@ -113,12 +113,12 @@ A：
 1. **原厂基底与 `SnowMod-X99BIOS` 品牌印记（IFD / ME / SMBIOS）**
    * 完整保留原厂前 8MB IFD 与 `ME 9.1.40.1000` 家族（`PCHSTRP0 = 0x0020D483`）及原厂 SMBIOS/DMI 硬件标识；
    * `AMITSE.efi` 顶底栏更新为 `SnowMod-X99BIOS`（2 处 PE 字符串命中，已重算 PE CheckSum）；
-   * 注入 `SnowModBrandDxe`（GUID `5A90D301-99B1-4C53-A100-536E6F774D6F`，`4,184 B`），品牌标识 `SnowMod-JXV9S-v5.5`，**完整保留原厂 Type 2 主板厂商与型号**。
+   * 注入 `SnowModBrandDxe`（GUID `5A90D301-99B1-4C53-A100-536E6F774D6F`，`4,184 B`），品牌标识 `SnowMod-JXV9S-v5.6`，**完整保留原厂 Type 2 主板厂商与型号**。
 2. **中英对照与批注菜单 + SimSun 16px 点阵字库**
    * 汉化 `AMITSE`、`Setup` 与 `Platform` 三大模块，右栏帮助首行保留 `[Original English Name]` 对照并补充 `[本固件]` 实效说明与防乱码警示；
    * 嵌入 **`918` 字形** `SimSun 16px` 1bpp `SimpleFont` 点阵字库，验证结果：**0 缺字**、术语黑名单 **0** 命中。
 3. **单路 v5.1 驱动栈（`A134C001` v5.5 + `PpmInitialize` 3 点补丁 + `A134S3Pei`）**
-   * 内置 `A134C001` v5.5（GUID `A134C001-0001-4C34-9A00-000000000001`，`11,866 B`，`0x13 DXE_DEPEX`，适配本板 `IntelSetup = 0x17CA`，诊断变量 `JxV9sA134Dig`），支持全动态睿频解锁、Auto 熔丝 TDP + PCU CSR 同步与 IA / CLR / SA 三路 `[-]` 独立负压（`5–110 mV`，`5 mV` 步进）；本板为单路主板，**不含 `*MpAll` 双路同步内容**；
+   * 内置 `A134C001` v5.6（GUID `A134C001-0001-4C34-9A00-000000000001`，`11,866 B`，`0x13 DXE_DEPEX`，适配本板 `IntelSetup = 0x17CA`，诊断变量 `JxV9sA134Dig`），支持全动态睿频解锁、Auto 熔丝 TDP + PCU CSR 同步与 IA / CLR / SA 三路 `[-]` 独立负压（`5–110 mV`，`5 mV` 步进）；本板为单路主板，**不含 `*MpAll` 双路同步内容**；
    * 对 `PpmInitialize`（`sigB`）应用 3 点防覆写补丁并更新 PE OptionalHeader `CheckSum`；
    * 在 `FV[3]` 注入 32 位 XIP PEI 驱动 `A134S3Pei`（`@0x6DE590`，XIP base `0xFFEDE5E8`），实现 S3 唤醒全状态恢复。
 4. **原厂原生 `PciBus` Resizable BAR（零二进制改动）**
@@ -156,10 +156,10 @@ Juxieshi-X99-V9S/
 
 | 文件 | 大小 (Bytes) | 说明 | MD5 | SHA-256 |
 |---|---:|---|---|---|
-| **`JXV9SZH_8M.bin`** | `8,388,608` | 魔改 8MB 纯 BIOS 区（`0x800000–0xFFFFFF`，Windows `-bios` 首选） | `B2FC20D8189AB27A964C6AE70B309078` | `4D533694FC77347B651951D18BB60CA0652922BB8203D16B2DA89F5D8E89DA26` |
-| **`JXV9SZH_DEF_8M.bin`** | `8,388,608` | 原版默认版 8MB 纯 BIOS 区（保持原厂默认设置，老显卡/无 GOP 兼容） | `C41BB2CDFE7E2734C0336EBA4476E8EE` | `A508473B174732CE558E5CB3F9C5A2661E1F81221889082D29BF1A6E332FC84A` |
-| **`JXV9SZH.ROM`** | `16,777,216` | 魔改 16MB 完整镜像（前 8MB IFD/ME 与原厂逐字节一致） | `153335A1DD417820D242D6579CA9FE16` | `4622C1759DFB4F32B9FB349C5A53CC2A6AD793D8E44A61E6C4E5A6957A4B9551` |
-| **`JXV9SZH_DEF.ROM`** | `16,777,216` | 原版默认版 16MB 完整镜像（前 8MB 原厂 IFD/ME，保持原厂默认设置，老显卡兼容） | `9A60E27250F6FBBECF6361E941288F6E` | `52DE036AE620CFA027C44E5755C10B0A316101B080086E4BBD6104EB5E7360AB` |
+| **`JXV9SZH_8M.bin`** | `8,388,608` | 魔改 8MB 纯 BIOS 区（`0x800000–0xFFFFFF`，Windows `-bios` 首选） | `8ECCB8ED1257E11E54EE0A8AF5C92F4B` | `7B11059EFD76D191D1FD3274082723113CFE348D9F691035760C7A15E0B2BC4D` |
+| **`JXV9SZH_DEF_8M.bin`** | `8,388,608` | 原版默认版 8MB 纯 BIOS 区（保持原厂默认设置，老显卡/无 GOP 兼容） | `A6F7805B3BAD45C45BA32332748C8971` | `F9EB21BB36C46FF549C07BAD4D480A0683842684726572036C05ABAD8C50B0F2` |
+| **`JXV9SZH.ROM`** | `16,777,216` | 魔改 16MB 完整镜像（前 8MB IFD/ME 与原厂逐字节一致） | `8619C2FA65DCD69D39A305AA021CD8F5` | `41675E1457ECB6FB2DE5E07B70B91E5397DD0FC188B7D7BF1CB25EBE4D456EAF` |
+| **`JXV9SZH_DEF.ROM`** | `16,777,216` | 原版默认版 16MB 完整镜像（前 8MB 原厂 IFD/ME，保持原厂默认设置，老显卡兼容） | `4737383BC87CDC6DADB5DFC7ED28C3AE` | `C61F20FA96342347EE6DEEF4954173ED2C64BFAED96BE2EE750CA7EF76F7905D` |
 | [`bak/machinist-x99-v9s.rom`](bak/machinist-x99-v9s.rom) | `16,777,216` | 原厂 16MB 底包（`$FID = G796K010`，`2025-09-05`） | `E2C7F94F6E5C88958CD08CD8638D05B1` | `977740164B55FA5A748A3734EF44D45C975206126668CBE2FC6186021BB2A103` |
 
 </details>

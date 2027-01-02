@@ -15,14 +15,14 @@
 > **Verification Status**: ✅ Community-tested (confirmed flashed successfully via kit by Bilibili user [z栎樗z](https://www.bilibili.com/video/BV1mQCqz5ExC); all features working except onboard POST code/debug LED stays off)  
 > **Quick Entry**: [📦 Download Release Flash Kit (X99-T8-V60-flash-kit.zip)](https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-T8-V6.0/X99-T8-V60-flash-kit.zip) ｜ [中文说明](README.md)
 
-Deeply customized based on the latest official HUANANZHI **X99-T8 GAMING V6.0** BIOS `T8V60.bin` (2026-04-17, `$FID = HN368001`). Retains all V6.0 stock hardware features and native ReBAR while adding Chinese–English reference & annotation menus, dynamic E5 v3 all-core turbo unlock, 3-rail IA/CLR/SA undervolting (`A134C001` v5.5), and hidden overclocking/memory menu unlocks.
+Deeply customized based on the latest official HUANANZHI **X99-T8 GAMING V6.0** BIOS `T8V60.bin` (2026-04-17, `$FID = HN368001`). Retains all V6.0 stock hardware features and native ReBAR while adding Chinese–English reference & annotation menus, dynamic E5 v3 all-core turbo unlock, 3-rail IA/CLR/SA undervolting (`A134C001` v5.6), and hidden overclocking/memory menu unlocks.
 
 ---
 
 ## ✨ What You Get After Flashing
 
 - **E5 v3 Dynamic All-Core Turbo Unlock + E5 v4 Drop-In Support**: Precisely cleans `0x306F2` microcode while retaining E5 v4 microcode, automatically unlocks all-core turbo at boot (`0` = auto full turbo by default, or manually cap in the menu) and relaxes power limits, while automatically skipping turbo-multiplier unlocking on E5 v4 CPUs.
-- **3-Rail Independent Undervolting + Hidden Menu Unlocks**: Built-in `A134C001` v5.5 engine (paired with the 3-site `PpmInitialize` safety patch) supports independent Core (IA), Ring/Cache (CLR), and Uncore/System Agent (SA) undervolting (`-5 ~ -110 mV`, `5 mV` steps, starting at `0 mV`), and unlocks the hidden Xeon E5 `超频功能总开关` (`OverClocking Feature`), `页面策略/内存训练` (`Page Policy / Memory Training`), and `XE 倍频限制` (`XE Ratio Limit`) menus.
+- **3-Rail Independent Undervolting + Hidden Menu Unlocks**: Built-in `A134C001` v5.6 engine (paired with the 3-site `PpmInitialize` safety patch) supports independent Core (IA), Ring/Cache (CLR), and Uncore/System Agent (SA) undervolting (`-5 ~ -110 mV`, `5 mV` steps, starting at `0 mV`), and unlocks the hidden Xeon E5 `超频功能总开关` (`OverClocking Feature`), `页面策略/内存训练` (`Page Policy / Memory Training`), and `XE 倍频限制` (`XE Ratio Limit`) menus.
 - **V6.0 Official Native Resizable BAR (No Tool Needed)**: Enables V6.0's official `PciBus` native ReBAR engine with `Above 4G` and `Re-Size BAR 显存智取` (`Re-Size BAR Support`) enabled and CSM disabled by default — works out of the box after clearing CMOS, with **no need to run `ReBarState.exe`**.
 - **Player-Focused Chinese–English Reference & Annotation Menus**: Concise professional Chinese in the left pane, `[Original English Name]` pinned on the first line of the right-pane help, and practical `[本固件]` notes on key items; fully covers V6.0's updated shortcut hints (`F3 / F4 / <K> / <M>`) and help text with a built-in `SimSun 16px` bitmap font (0 missing glyphs).
 - **Retains V6.0 Stock Features + Win10/11 Bypass Script**: Preserves TPM 1.2/2.0/TCM, SmartFan IV fan control, S5 RTC scheduled power-on, and the NVMe info page, plus includes the Microsoft-signed Win10/11 microcode bypass script `微码开关工具.bat`.
@@ -66,10 +66,10 @@ Deeply customized based on the latest official HUANANZHI **X99-T8 GAMING V6.0** 
 
 > [!WARNING]
 > **Check the offset sign carefully: `偏移符号` (`Offset Prefix`) MUST be `[-]` (negative undervolt)!**  
-> This `A134C001` v5.5 engine supports `-5 ~ -110 mV` (`5 mV` steps); if `偏移符号` is left at `[+]`, that voltage offset has no effect.
+> This `A134C001` v5.6 engine supports `-5 ~ -110 mV` (`5 mV` steps); if `偏移符号` is left at `[+]`, that voltage offset has no effect.
 
 > [!CAUTION]
-> **⚡ v5.5 VRM & Power Delivery Safety Warning (Mandatory Read)**: `v5.5` **sweet-spot builds** default to `PL1 Ovrd = Enabled`, `PL1 / PL2 = Auto` (**`1.2x / 1.4x`** factory fused TDP), `PL1 Time Window (Tau) = 56 s`, `Core -30 mV` / `CLR -20 mV` / `SA 0 mV`, and `C0/C1`; **`*_DEF` companion builds stay at stock conservative defaults** (`0 mV`, `1.0x / 1.2x TDP`, `Tau = 1 s`). **On X99 motherboards with weak VRM cooling, no direct airflow, or aging MOSFETs, lower `PL1 Tau` to `1 s` / disable `PL1 Ovrd` (or flash `_DEF`), and NEVER blindly raise wattage or disable SVID for prolonged stress tests!**
+> **⚡ v5.6 VRM & Power Delivery Safety Warning (Mandatory Read)**: `v5.6` **sweet-spot builds** default to `PL1 Ovrd = Enabled`, `PL1 / PL2 = Auto` (**`1.2x / 1.4x`** factory fused TDP), `PL1 Time Window (Tau) = 56 s`, `Core -30 mV` / `CLR -20 mV` / `SA 0 mV`, and `C0/C1`; **`*_DEF` companion builds stay at stock conservative defaults** (`0 mV`, `1.0x / 1.2x TDP`, `Tau = 1 s`). **On X99 motherboards with weak VRM cooling, no direct airflow, or aging MOSFETs, lower `PL1 Tau` to `1 s` / disable `PL1 Ovrd` (or flash `_DEF`), and NEVER blindly raise wattage or disable SVID for prolonged stress tests!**
 
 ### Step 3: Optional Win10/11 Microcode Safe Bypass
 
@@ -120,7 +120,7 @@ Deeply customized following the [X99-TF V3.0 Mod](../Huananzhi-X99-TF-V3.0/READM
 1. **Stock Base + Full Preservation of `X99-T8` Hardware & DMI Identifiers**:
    - The first 8 MB (Flash Descriptor / IFD + Intel ME) of `T8ZH_V60.ROM` is byte-for-byte identical to official stock `T8V60.bin` (fully preserving V6.0 PCH Straps and Winbond `EF 40 18` / EON `1C 71 18` SPI VSCC tables);
    - The latter 8 MB BIOS region preserves stock `DAF4BF89` SMBIOS static data (`HUANANZHI / X99-T8 / V6.0 / HNZ-202604172026`), and the kit bundles the official T8 V6.0 updated `fparts.txt` (supporting `W25Q128`, `EN25QX128A`, `FM25W128`, `XM25QH128D`, `GD25Q128E`, and other 16 MB SPI chips).
-2. **`A134C001` v5.5 Fully Dynamic Menu-Linked Turbo Unlock & 3-Rail Independent Undervolt Engine**:
+2. **`A134C001` v5.6 Fully Dynamic Menu-Linked Turbo Unlock & 3-Rail Independent Undervolt Engine**:
    - Fully relocated for V6.0's `IntelSetup` struct (`DataSize = 0x17A4`, `OverClocking Feature = 0x15F8`, `PL1/PL2 = 0x138F/0x1396`, `Core Max OC Ratio = 0x161A`, `Core Voltage Offset = 0x161E/0x1620`, `CLR Max OC Ratio = 0x1655`, `CLR Voltage Offset = 0x1659/0x165B`, `SA Voltage Offset = 0x165E/0x1660`, `CLR Min Ratio = 0x1780`; 3-site unlock patch applied to `PpmInitialize` with PE CheckSum recalculated);
    - **Master Gate**: Bound to `超频功能总开关` (`OverClocking Feature`, default `启用`/`Enabled`); set to `禁用` (`Disabled`) to skip all voltage and turbo modifications in one click;
    - **3-Rail Independent Undervolt (IA / CLR / SA)**: Dynamically reads Core / Ring / SA offset settings and writes independently to `MSR 0x150` Plane 0 / Plane 2 / Plane 3 (Domain 3 probes `0x80000310` before writing `0x80000311`, supporting `-5 ~ -110 mV`, `5 mV` steps, safe `0 mV` default);
@@ -168,10 +168,10 @@ Huananzhi-X99-T8-V6.0/
 
 | File | Size (Bytes) | MD5 | SHA-256 |
 |---|---:|---|---|
-| **`T8ZH_V60_8M.bin`** | 8,388,608 | `2f8c0880bd9e16afe0dab680fe38b810` | `c7b0feb0631fc243d28c95f94a765fea785381b05ff0dab833b5c64c64e83d7c` |
-| **`T8ZH_V60_DEF_8M.bin`** | 8,388,608 | `a49b728146fd69b2dea4d8cdd28697d4` | `fc0d9ed7dce27e730fee0ec348d16e6f3380d5e2d0b9ad7ee493dfc836cf2df6` |
-| **`T8ZH_V60.ROM`** | 16,777,216 | `9a9c4d90e0e6e9dd7c10299576197ed6` | `aac428a9c1ffa087725ab800ccc4dd3f6120037b75520468bab1529afc10cea3` |
-| **`T8ZH_V60_DEF.ROM`** | 16,777,216 | `47a3e1023507516c1ea1177c708c6ddd` | `d8a4746fa21adc2803fdf9e11c4b86d33d23a96ef416bed72ebb2cf5b5985292` |
+| **`T8ZH_V60_8M.bin`** | 8,388,608 | `5b4030c62adccf9eda789c6d63a65235` | `9460cfdc1d8044737b7620801a1cfc26c01a5ab7cdca06b27d20417de7f886d1` |
+| **`T8ZH_V60_DEF_8M.bin`** | 8,388,608 | `0c46958c53ca99806b39c1b4f1874d40` | `5333f3aa0518ae0b240fbe0e6cb59e18a21c5f66d3dfb30d36e74dc4e4b221dd` |
+| **`T8ZH_V60.ROM`** | 16,777,216 | `ac5cf154858a35527c61b2a9dedd94e5` | `965e656f8a12643d3e5500e60008bf2e1fe8d00a8a721536687ac14dbe3848d6` |
+| **`T8ZH_V60_DEF.ROM`** | 16,777,216 | `8f0c207d6efb4af2daa83b9c120fcc43` | `39a7e6e9429bcbbe9ba6117fd0113520cb5b3e82326a4e85fa4239db653c4d54` |
 | `bak/T8V60.bin` | 16,777,216 | `dc530df83a95d1a9346904db04e81ebe` | `756653ac9fecd13ac7c627966faaf79f7d618e14bad381532f0a5070deabad79` |
 
 </details>

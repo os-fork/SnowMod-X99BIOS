@@ -21,7 +21,7 @@ Deeply customized from the official clean no-IO `ZX-X99D3M V2.1` factory package
 
 ## ✨ What Do You Get After Flashing?
 
-- ⚡ **E5 v3 All-Core Turbo Unlock + 3-Rail Independent Undervolting (`v5.5`)**: Built-in `A134C001` v5.5 turbo engine with the 3-site `PpmInitialize` anti-overwrite patch (plus `A134S3Pei`), supporting independent **Core (IA) / Ring-Cache (CLR) / System Agent (SA)** `[-]` negative offsets (`5–110 mV`), and syncing IFR PL1/PL2 and PCU CSR power limits; also preserves E5 v4 `0x0406F1 rev 0x0B000036` microcode.
+- ⚡ **E5 v3 All-Core Turbo Unlock + 3-Rail Independent Undervolting (`v5.6`)**: Built-in `A134C001` v5.6 turbo engine with the 3-site `PpmInitialize` anti-overwrite patch (plus `A134S3Pei`), supporting independent **Core (IA) / Ring-Cache (CLR) / System Agent (SA)** `[-]` negative offsets (`5–110 mV`), and syncing IFR PL1/PL2 and PCU CSR power limits; also preserves E5 v4 `0x0406F1 rev 0x0B000036` microcode.
 - 🌐 **Enthusiast-Focused Chinese–English Reference & Annotation Menus**: Concise professional Chinese in the left pane, `[Original English Name]` pinned at the top of the right-hand help pane, and `[本固件]` practical firmware notes on key items; built-in `901`-glyph `SimSun 16px` bitmap font from scratch with 0 missing glyphs and 0 blacklisted terminology hits, plus custom `SnowMod-X99BIOS` header/footer bars and SMBIOS branding.
 - 🚀 **Stock Native ReBAR Out of the Box**: Retains the stock native `PciBus` ReBAR engine (`Setup[0x36]` / `Setup[0x37]`) and enables it by default, taking effect automatically after clearing CMOS—**no need to run `ReBarState.exe`**.
 - 🔓 **Hidden Overclocking & Memory Menus Unlocked**: Removes hide restrictions on `超频设置` (`0x03F0`), `页面策略` (`0x007D`), `内存训练` (`0x007E`), and `XE 倍频限制` (`0x0381`), and inserts the **`内存时序与电压手动调节` (`0x0081` / `Memory Timings & Voltage Override`)** entry inside `内存设置` (`0x0004` / `Memory Configuration`) with all 2,111 `$SPF` pointers synchronized.
@@ -63,7 +63,7 @@ Deeply customized from the official clean no-IO `ZX-X99D3M V2.1` factory package
 > **When adjusting voltage offsets, `偏移符号` (`Offset Prefix`) MUST be `[-]` (negative)!** Entering `[+]` will not take effect.
 
 > [!CAUTION]
-> **⚡ v5.5 VRM & Power Delivery Safety Warning (Mandatory Read)**: `v5.5` **sweet-spot builds** default to `PL1 Ovrd = Enabled`, `PL1 / PL2 = Auto` (**`1.2x / 1.4x`** factory fused TDP), `PL1 Time Window (Tau) = 56 s`, `Core -30 mV` / `CLR -20 mV` / `SA 0 mV`, and `C0/C1`; **`*_DEF` companion builds stay at stock conservative defaults** (`0 mV`, `1.0x / 1.2x TDP`, `Tau = 1 s`). **On X99 motherboards with weak VRM cooling, no direct airflow, or aging MOSFETs, lower `PL1 Tau` to `1 s` / disable `PL1 Ovrd` (or flash `_DEF`), and NEVER blindly raise wattage or disable SVID for prolonged stress tests!**
+> **⚡ v5.6 VRM & Power Delivery Safety Warning (Mandatory Read)**: `v5.6` **sweet-spot builds** default to `PL1 Ovrd = Enabled`, `PL1 / PL2 = Auto` (**`1.2x / 1.4x`** factory fused TDP), `PL1 Time Window (Tau) = 56 s`, `Core -30 mV` / `CLR -20 mV` / `SA 0 mV`, and `C0/C1`; **`*_DEF` companion builds stay at stock conservative defaults** (`0 mV`, `1.0x / 1.2x TDP`, `Tau = 1 s`). **On X99 motherboards with weak VRM cooling, no direct airflow, or aging MOSFETs, lower `PL1 Tau` to `1 s` / disable `PL1 Ovrd` (or flash `_DEF`), and NEVER blindly raise wattage or disable SVID for prolonged stress tests!**
 
 ### Step 3: Optional Win10/11 Microcode Safe Bypass
 - Check **CPU-Z / HWiNFO** first to see if all-core turbo is already active: **if it is already active, do NOT run this toggle** (enabling the bypass can add ~`11–12 ns` RAM latency). Only if turbo fails to activate, right-click [`微码开关工具.bat`](微码开关工具.bat) → **Run as administrator**, press **`Y`**, and reboot (run again and press **`R`** anytime to restore losslessly; **NEVER delete `System32\mcupdate_GenuineIntel.dll` manually**, or Win10/11 will enter an automatic repair BSOD loop). E5 v4 or Linux / ESXi users can skip this step.
@@ -77,10 +77,10 @@ Deeply customized from the official clean no-IO `ZX-X99D3M V2.1` factory package
 
 1. **Stock Hardware Base & SnowMod Branding**
    - The first 8 MB IFD/ME (`0x000000..0x7FFFFF`) is byte-for-byte identical to the clean official factory package [`bak/9D3MR202.bin`](bak/9D3MR202.bin) (uninitialized factory ME `9.1.37.1002`; differs from the old user dump only in 74 KB ME runtime region and NVRAM, 8 MB BIOS region hashes unchanged); completely preserves `SioDxeInit`, `GenericSio`, onboard LAN/audio drivers, and static SMBIOS (`DAF4BF89`).
-   - `AMITSE.efi` (`B1DA0ADF`) header/footer bars in PE and `.rsrc` updated to `SnowMod-X99BIOS` (PE CheckSum recalculated); injected `SnowModBrandDxe` (`5A90D301`, `SnowMod-YJD3M-v5.5`) to update SMBIOS Type 0/1/2 Str 3/11 (preserving Type 2 Str 1/2).
+   - `AMITSE.efi` (`B1DA0ADF`) header/footer bars in PE and `.rsrc` updated to `SnowMod-X99BIOS` (PE CheckSum recalculated); injected `SnowModBrandDxe` (`5A90D301`, `SnowMod-YJD3M-v5.6`) to update SMBIOS Type 0/1/2 Str 3/11 (preserving Type 2 Str 1/2).
    - `GraphicsConsole` (`43E7ABDD`) and `CsmVideo` (`29CF55F8`) Mode 0 patched from `640×480` to `800×600`.
-2. **`A134C001` v5.5 + 3-Site `PpmInitialize` Anti-Overwrite + `A134S3Pei`**
-   - Injected `A134C001` v5.5 (`VariableWrite AND CpuCsrAccess` little-endian DEPEX) targeting this board's `IntelSetup` (total length `0x17CA`: `OverClocking Feature=0x161E`, `Core Max OC=0x1640`, `Core Offset/Prefix=0x1644/0x1646`, `CLR Max OC=0x167B`, `CLR Offset/Prefix=0x167F/0x1681`, `CLR Min=0x17A6`, `SA Offset/Prefix=0x1684/0x1686`, `PL1=0x13B5/0x13B7`, `PL2=0x13BB/0x13BC`).
+2. **`A134C001` v5.6 + 3-Site `PpmInitialize` Anti-Overwrite + `A134S3Pei`**
+   - Injected `A134C001` v5.6 (`VariableWrite AND CpuCsrAccess` little-endian DEPEX) targeting this board's `IntelSetup` (total length `0x17CA`: `OverClocking Feature=0x161E`, `Core Max OC=0x1640`, `Core Offset/Prefix=0x1644/0x1646`, `CLR Max OC=0x167B`, `CLR Offset/Prefix=0x167F/0x1681`, `CLR Min=0x17A6`, `SA Offset/Prefix=0x1684/0x1686`, `PL1=0x13B5/0x13B7`, `PL2=0x13BB/0x13BC`).
    - `PpmInitialize` (`3FFCAE95`, `sigB` 15,008 B) precisely matched and patched at 3 sites against `1.0x/1.2x` power-limit overwrites and `ExitPmAuth` `0x0A0040EC[31]` locking (PE CheckSum recalculated).
    - Injected 32-bit XIP `A134S3Pei` (`ImageBase=0xFFEDE7F8`) into `FV[3]` PAD before VTF without moving microcode or VTF (`Setup[0x2A]` kept at `0` because stock IFR only exposes `Suspend Disabled`).
 3. **Native ReBAR + IFR Unlocks & `$SPF` Offset Shifting + 4-Store Defaults**
@@ -113,10 +113,10 @@ Yingjie-ZX-X99D3M-V2.1/
 
 | File | Size (Bytes) | Description | MD5 | SHA-256 |
 |---|---:|---|---|---|
-| **`YJD3MZH.ROM`** | `16,777,216` | Sweet-Spot 16MB full image | `c8ce05632f5c5cf65f2138a20b9183fd` | `d56b6ff9288ac0856165981664197008eb52ac5a0234cf54fb3dd949e347ec9c` |
-| **`YJD3MZH_8M.bin`** | `8,388,608` | Sweet-Spot 8MB BIOS-only Region | `04f4d0a2c1acfeed9e42201754c5cb8b` | `364aea607ca1a5fab7be7bc8dde385c86f84c42b5601367c48a24d41cdd42d32` |
-| **`YJD3MZH_DEF.ROM`** | `16,777,216` | Stock-defaults 16MB full image (legacy GPU compatible) | `4f0587c4cde3880f53f9a8aef0c4a2b6` | `ba80225056ae40ec24253c33553fa2dd97a9e820176e10e49457f002fc08c838` |
-| **`YJD3MZH_DEF_8M.bin`** | `8,388,608` | Stock-defaults 8MB BIOS-only region (legacy GPU compatible) | `e3fe7b9479d26f4b5691c16aec5bdded` | `17babfc40a07dbc9d56224c7d6a283c9f37a3ca1b3613a73914a1155ac746e6a` |
+| **`YJD3MZH.ROM`** | `16,777,216` | Sweet-Spot 16MB full image | `659e15db10627bd85d1a29d8668b5090` | `e70ef377f17025fc4e865df6a8ececfe4aa2a45a24d8f525dea97e1941e5b61c` |
+| **`YJD3MZH_8M.bin`** | `8,388,608` | Sweet-Spot 8MB BIOS-only Region | `b63443e3df0779533bf25655558b3907` | `b85a2c457ca00fba203f1fcacd3dda2f4c6469719774d3b132ba204cf7fe57b6` |
+| **`YJD3MZH_DEF.ROM`** | `16,777,216` | Stock-defaults 16MB full image (legacy GPU compatible) | `5287d21fb08aeffed0a7bea30e0e9b9e` | `fcb1399a0f2ccbc07d871327fc69d95694d39cae59ee689e22dcc776de841cea` |
+| **`YJD3MZH_DEF_8M.bin`** | `8,388,608` | Stock-defaults 8MB BIOS-only region (legacy GPU compatible) | `584bade27a79c4d32d147e0d3282e124` | `9574056fa6eb4695c76c912fb3adf6a0d7ef971d4565c5c9098e1c65733df747` |
 | [`bak/9D3MR202.bin`](bak/9D3MR202.bin) | `16,777,216` | Clean factory 16MB no-IO base image (`9D3MR202`) | `65530bb730ebb4acb9df340b949dff05` | `dd079da8b5b3b8b20784dad6221ce198c507af88147ebb774b565d722365d76b` |
 
 </details>

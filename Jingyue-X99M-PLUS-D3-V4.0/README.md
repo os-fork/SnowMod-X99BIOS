@@ -67,7 +67,7 @@
 > **调压必看：`偏移符号` 必须选择 `[-]`（负压降压）！** 填 `[+]` 无效且禁止正压写入，调节 IA / CLR / SA 电压偏移时请务必确认符号设为 `[-]`。
 
 > [!CAUTION]
-> **⚡ v5.5 供电与散热安全警告（必读）**：`v5.5` **甜点版**默认已开启 `PL1 Ovrd = 启用`、`PL1 / PL2 = Auto`（按 CPU 出厂熔丝 TDP **`1.2x / 1.4x`** 运行）、`长期功耗时间窗口 (PL1 Tau) = 56s`、`Core -30 mV` / `CLR -20 mV` / `SA 0 mV` 与 `C0/C1`；**`_DEF` 伴随版保持原厂保守默认**（`0 mV`、`1.0x / 1.2x TDP`、`Tau = 1s`）。**供电散热较弱、无风道直吹或 MOS 管已老化的 X99 主板，建议将 `PL1 Tau` 调回 `1s` / 关闭 `PL1 Ovrd`（或改刷 `_DEF` 版），严禁盲目拉高瓦数或关闭 SVID 通信长时间烤机，以免烧毁供电！**
+> **⚡ v5.6 供电与散热安全警告（必读）**：`v5.6` **甜点版**默认已开启 `PL1 Ovrd = 启用`、`PL1 / PL2 = Auto`（按 CPU 出厂熔丝 TDP **`1.2x / 1.4x`** 运行）、`长期功耗时间窗口 (PL1 Tau) = 56s`、`Core -30 mV` / `CLR -20 mV` / `SA 0 mV` 与 `C0/C1`；**`_DEF` 伴随版保持原厂保守默认**（`0 mV`、`1.0x / 1.2x TDP`、`Tau = 1s`）。**供电散热较弱、无风道直吹或 MOS 管已老化的 X99 主板，建议将 `PL1 Tau` 调回 `1s` / 关闭 `PL1 Ovrd`（或改刷 `_DEF` 版），严禁盲目拉高瓦数或关闭 SVID 通信长时间烤机，以免烧毁供电！**
 
 ### 第三步：按需开启 Windows 10/11 微码安全旁路与验证 ReBAR
 - 先用 **CPU-Z / HWiNFO** 检查全核睿频（鸡血）是否已生效：**已生效则无需运行**（实测开启微码旁路可能导致内存延迟增加约 `11–12 ns`）；仅当鸡血未生效时，再右键以管理员身份运行 [`微码开关工具.bat`](微码开关工具.bat) 按 **`Y`** 启用微软签名微码旁路并重启（随时可再次运行按 **`R`** 无损还原；**切勿手动直接删除 `System32\mcupdate_GenuineIntel.dll`**，否则 Win10/11 会进开机修复蓝屏循环）。若使用 E5 v4 或 Linux / ESXi 宿主机可跳过本步。
@@ -115,7 +115,7 @@
 2. **中英对照与批注菜单 + 同源 SimSun 16px 点阵字库**
    - 完整汉化 `AMITSE`（`158` 条）、`Setup`（`693` 左侧 + `155` 帮助）与 `Platform`（`4,094` 左侧 + `860` 帮助），保留 `x-UEFI-AMI` 语言包逐字节原样，右栏帮助首行置顶 `[Original English Name]` 对照并在超频、调压、功耗墙、C-State、Above 4G/ReBAR、CSM 与 ASPM 选项附 `[本固件]` 实效说明；
    - 在保留原厂 `AMITSE` 执行代码的前提下嵌入 `SimSun 16px` 1bpp `SimpleFont` 点阵字库（`103` 窄 + `815` 宽，共 `918` 字形），经 `x99_bios_localize.py verify` 验证 **0 缺字、0 空白点阵、0 术语黑名单命中**。
-3. **`A134C001` v5.5 全动态鸡血 + IA/CLR/SA 三路负压 + PCU CSR RAPL 同步（取代旧版 `XFModE5-30Dxe`）**
+3. **`A134C001` v5.6 全动态鸡血 + IA/CLR/SA 三路负压 + PCU CSR RAPL 同步（取代旧版 `XFModE5-30Dxe`）**
    - 移除原包内静态固定负压驱动 `XFModE5-30Dxe`（`98171327`），针对本板 `Platform` `IntelSetup` 结构体（总长 **`0x17CB`** 字节：`OverClocking Feature = 0x161E`、`Core Max OC Ratio = 0x1640`、`Core Voltage Offset = 0x1644 / Prefix = 0x1646`、`CLR Max OC Ratio = 0x167B`、`CLR Voltage Offset = 0x167F / Prefix = 0x1681`、`Uncore Voltage Offset = 0x1684 / Prefix = 0x1686`、`CLR Min Ratio = 0x17A7`、`Long Pwr Limit Ovrd / Val = 0x13B7 / 0x13B5`、`Short Dur Pwr Limit En / Val = 0x13BB / 0x13BC`）注入精准编译的 `A134C001` v5.5 驱动（8M 偏移 `0x3CE588`，`DEPEX = VariableWriteArch AND CpuCsrAccess`）；
    - **三路独立负压**：支持 IA（`0x80000011`）、CLR（`0x80000211`）、SA（`0x80000310` 探测 `DL == 0` 后写 `0x80000311`）三路独立 `[-]` 负压（`5–110 mV`，`5 mV` 步进，禁止 `[+]` 正压）；
    - **SDM 硬件微码门控 + PL1/PL2 IFR 优先 + `PpmInitialize` 3 补丁解耦**：仅当 `CPUID == 0x306F2` 且 `MSR 0x8B == 0` 时解锁全核睿频（插 E5 v4 自动跳过倍频解锁，仅保留动态调压）；`MSR 0x610` 与 PCU CSR `0x0A0040E8/EC` 采用「IFR 用户优先 + 205W/230W 兜底 + 300W/350W 钳位」同步 RMW（禁设 Lock），并对 `PpmInitialize (3FFCAE95)` 在 `0x1F98 / 0x2FFB / 0x32CA` 打 3 处补丁防止 BDS 阶段覆写或锁定 PCU功耗墙（零售 `E5-2696 v3` 等 `MSR 0xCE[29] == 0` 的 CPU 长时功耗仍受芯片 145W 熔丝上限约束）。
@@ -157,10 +157,10 @@ Jingyue-X99M-PLUS-D3-V4.0/
 
 | 文件 | 大小 (Bytes) | 说明 | MD5 | SHA-256 |
 |---|---:|---|---|---|
-| **`X99MD3ZH_V40_8M.bin`** | `8,388,608` | 魔改 8MB 纯 BIOS 区（`0x800000–0xFFFFFF`，Windows `-bios` 首选） | `8bc281963286336d240f2445acbdabad` | `0cb2764fef6cd217c6a4b84efa6aacf40ea17ea2102b0b19821d788150295ac0` |
-| **`X99MD3ZH_V40_DEF_8M.bin`** | `8,388,608` | 原版默认版 8MB 纯 BIOS 区（保持原厂默认设置，老显卡/无 GOP 兼容） | `878d740b42e9534809918d32beba986d` | `626c7366015713800abe95e7d01190207a4b1073ae20983d1da028942b02e616` |
-| **`X99MD3ZH_V40.ROM`** | `16,777,216` | 魔改 16MB 完整镜像（前 8MB IFD/ME 与原厂逐字节一致） | `192197afeaca284a3ac9cd8003d21266` | `728a3a5f296f58e960d3dce0c864130222dd10d4fc11bd112fb26f7eceb9f2ff` |
-| **`X99MD3ZH_V40_DEF.ROM`** | `16,777,216` | 原版默认版 16MB 完整镜像（前 8MB 原厂 IFD/ME，保持原厂默认设置，老显卡兼容） | `c352747040cc52c577f812756ced4ce3` | `e1f44d0c6639e5b91443dfe2a242be6655dbd0587d82e7cd1a38ac6b2fdf7b13` |
+| **`X99MD3ZH_V40_8M.bin`** | `8,388,608` | 魔改 8MB 纯 BIOS 区（`0x800000–0xFFFFFF`，Windows `-bios` 首选） | `c0078c6276f87e10fc8c43dd2cdc7ae1` | `be7bc14e55a495bb4e0c5881c50e7cdad3e4a2622bfc937c4ab39fd15358342d` |
+| **`X99MD3ZH_V40_DEF_8M.bin`** | `8,388,608` | 原版默认版 8MB 纯 BIOS 区（保持原厂默认设置，老显卡/无 GOP 兼容） | `95d81f8a8ff272503498042ed03c9cad` | `2170b6659f9c1486d1d0cdb61a0c9a4b6bf09ed626bd454bdf9af73f2bf2ef26` |
+| **`X99MD3ZH_V40.ROM`** | `16,777,216` | 魔改 16MB 完整镜像（前 8MB IFD/ME 与原厂逐字节一致） | `ef07b4a23ff2e0f9f488ee1fcef86998` | `514f8fc9d72a5735df69ee9f46e7402235c82c5ce9531daf29a18cf774c3e73c` |
+| **`X99MD3ZH_V40_DEF.ROM`** | `16,777,216` | 原版默认版 16MB 完整镜像（前 8MB 原厂 IFD/ME，保持原厂默认设置，老显卡兼容） | `f23455235068ed5aecdea75f4be12ed7` | `34b5a01672116f1404a68167dc5a9f9ba6243e85e684f17f4ec4d2340752a2dd` |
 | [`bak/X9D33104.bin`](bak/X9D33104.bin) | `16,777,216` | 原厂 16MB 底包（`X9MP2004`，2022-02-23） | `ed8090667dff16c98bef003e1b4f59c8` | `d1f50deb2fe6ab199e957fcfaa001e2945b165de3738f2ea6d050806f330b308` |
 
 </details>

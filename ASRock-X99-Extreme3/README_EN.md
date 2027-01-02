@@ -1,4 +1,4 @@
-# ASRock X99 Extreme3 (BIOS 3.70, SnowMod-X99BIOS v5.5 Programmer-Only Custom BIOS)
+# ASRock X99 Extreme3 (BIOS 3.70, SnowMod-X99BIOS v5.6 Programmer-Only Custom BIOS)
 
 > `兼容性体检.bat` creates a local hardware report without running FPT. Review it and press C to copy. Share only the JSON, never logs or backups.
 
@@ -16,9 +16,9 @@ Built on official [`bak/X99EX33.70`](bak/X99EX33.70) (MD5 `0f3b89327a2aa257dc414
 
 ## Features
 
-- **E5 v3 All-Core Turbo + IA/CLR/SA Undervolt (`SnowMod v5.5`)**: Removed only `0x000306F2` (rev `0x3C`) from `FV[2]` (`0xEED748`), keeping E5 v4 `0x0406F1` (`0xB00002A`) and pinned `MPDT` + synced `FIT`. Injected `A134C001 v5.5` (`IntelSetup = 0x17C7`, diag `Asr3A134Dig`) and custom 3-site ASRock `PpmInitialize` patch (`0x2330` / `0x336B` / `0x363A`). (`FV[2]` has 0 B free space, so `A134S3Pei` is omitted.)
+- **E5 v3 All-Core Turbo + IA/CLR/SA Undervolt (`SnowMod v5.6`)**: Removed only `0x000306F2` (rev `0x3C`) from `FV[2]` (`0xEED748`), keeping E5 v4 `0x0406F1` (`0xB00002A`) and pinned `MPDT` + synced `FIT`. Injected `A134C001 v5.6` (`IntelSetup = 0x17C7`, diag `Asr3A134Dig`) and custom 3-site ASRock `PpmInitialize` patch (`0x2330` / `0x336B` / `0x363A`). (`FV[2]` has 0 B free space, so `A134S3Pei` is omitted.)
 - **Resizable BAR (`ReBarDxe` + `ReBarState.exe`)**: Stock `PciBus` (`68,032 B`) preserved byte-identically; injected `ReBarDxe` (`a8ee1777`). After booting a UEFI/GPT OS, run `ReBarState.exe` as admin, enter `32`, and reboot.
-- **Stock ASRock UI & Logo Preserved** with `SnowModBrandDxe v5.5` (`5A90D301`, tag `SnowMod-ASRX99E3-v5.5`).
+- **Stock ASRock UI & Logo Preserved** with `SnowModBrandDxe v5.6` (`5A90D301`, tag `SnowMod-ASRX99E3-v5.6`).
 - **Two Variants**: `ASRX99E3.ROM` (sweet-spot: Above 4G On, CSM Off, UEFI OpROM, `C0/C1`, `PL1/PL2 Auto 1.2x/1.4x`, `Tau 56s`, `Core -30 / CLR -20 / SA 0 mV`, prefix `[-]`) and `ASRX99E3_DEF.ROM` (stock defaults / safe fallback).
 
 ## Checksums
@@ -26,5 +26,5 @@ Built on official [`bak/X99EX33.70`](bak/X99EX33.70) (MD5 `0f3b89327a2aa257dc414
 | File | Size | MD5 | SHA-256 |
 |---|---|---|---|
 | `bak/X99EX33.70` | `16,777,216` B | `0f3b89327a2aa257dc4149e8cde5284a` | `c6c786aeddd83b7008211c89fec270d365aeb63bdc94081e79f6409dcd0bdc96` |
-| `ASRX99E3.ROM` | `16,777,216` B | `61d1e36f251d8af8c6f31b187e289d9c` | `20bccad58cf4e67a27e72ca10412b8151893d8e661d9ec9dc0a95b20fc9e242f` |
-| `ASRX99E3_DEF.ROM` | `16,777,216` B | `a9dbfb49d037f243d8e5f3e4ca64f42d` | `2533f9c8599eca9de3061db14604258efadfe6b65939870c7494fbe24d6795bb` |
+| `ASRX99E3.ROM` | `16,777,216` B | `0555dd0e95286fde2b4f38f33f3f4596` | `caa8c465cd317c072af574a1e2356c65b3affcf30a3a254520010869ecb59da1` |
+| `ASRX99E3_DEF.ROM` | `16,777,216` B | `a05b4fdf98defded2573ea6308a530cd` | `74a858e9d76f23f13b02abfadcc9d83503b31a8a40258a318d2afd9d769b29e6` |

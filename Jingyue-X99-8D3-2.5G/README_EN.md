@@ -25,7 +25,7 @@ A dynamic all-core turbo unlock BIOS deeply customized from the official JGINYUE
 
 ## ✨ What This Mod Brings
 
-- **Dual-Socket All-Core Turbo Unlock + Independent 3-Rail IA / CLR / SA Undervolt**: Built-in `A134C001` v5.5 main driver and dedicated dual-socket companion driver [`src/J8d3MpAll.efi`](src/J8d3MpAll.efi) (keeping stock `PpmInitialize` untouched), automatically synchronizing ratio limits, power limits (including dual-socket PCU CSR `0x0A0040E8/EC`), and independent **IA (Core) / CLR (Ring/Cache) / SA (Uncore/System Agent)** negative voltage offsets (`5` to `110 mV`) across both CPUs (Socket 0 and Socket 1), eliminating external EFI drivers.
+- **Dual-Socket All-Core Turbo Unlock + Independent 3-Rail IA / CLR / SA Undervolt**: Built-in `A134C001` v5.6 main driver and dedicated dual-socket companion driver [`src/J8d3MpAll.efi`](src/J8d3MpAll.efi) (keeping stock `PpmInitialize` untouched), automatically synchronizing ratio limits, power limits (including dual-socket PCU CSR `0x0A0040E8/EC`), and independent **IA (Core) / CLR (Ring/Cache) / SA (Uncore/System Agent)** negative voltage offsets (`5` to `110 mV`) across both CPUs (Socket 0 and Socket 1), eliminating external EFI drivers.
 - **Player-Focused Chinese–English Reference & Annotation Menu**: Concise professional Chinese in the left pane, `[Original English Name]` pinned on the first line of the right pane, and `[本固件]` practical effect notes on key items; embeds a `SimSun 16px` bitmap font while preserving JGINYUE dual-socket fan control, dual 2.5G NICs, and wake-on-power options with 0 missing glyphs.
 - **Native Resizable BAR Out of the Box (Tool-Free)**: The stock `PciBus` natively supports Resizable BAR. This build enables `Above 4G` and `Re-Size BAR Support` and disables `CSM` by default, taking effect automatically after clearing CMOS—**no need to run `ReBarState.exe`**.
 - **Hidden Menus Unlocked + Undervolt Freeze-Prevention Tuning**: Unlocks hidden OverClocking Feature, Memory Page Policy/Training, and XE Ratio Limit menus; defaults Package C-State to `C2` and disables `C3/C6` to reduce the risk of light-load idle voltage-droop reboots or freezes under deep undervolting.
@@ -70,7 +70,7 @@ A dynamic all-core turbo unlock BIOS deeply customized from the official JGINYUE
 > **Must-Read Before Undervolting: `偏移符号` (Prefix) MUST be set to `[-]` (negative)!** Leaving it at default or selecting `[+]` will not apply an undervolt; always verify the prefix is `[-]` when tuning `Core` or `CLR` voltage offsets.
 
 > [!CAUTION]
-> **⚡ v5.5 VRM & Power Delivery Safety Warning (Mandatory Read)**: `v5.5` **sweet-spot builds** default to `PL1 Ovrd = Enabled`, `PL1 / PL2 = Auto` (**`1.2x / 1.4x`** factory fused TDP), `PL1 Time Window (Tau) = 56 s`, `Core -30 mV` / `CLR -20 mV` / `SA 0 mV`, and `C0/C1`; **`*_DEF` companion builds stay at stock conservative defaults** (`0 mV`, `1.0x / 1.2x TDP`, `Tau = 1 s`). **On X99 motherboards with weak VRM cooling, no direct airflow, or aging MOSFETs, lower `PL1 Tau` to `1 s` / disable `PL1 Ovrd` (or flash `_DEF`), and NEVER blindly raise wattage or disable SVID for prolonged stress tests!**
+> **⚡ v5.6 VRM & Power Delivery Safety Warning (Mandatory Read)**: `v5.6` **sweet-spot builds** default to `PL1 Ovrd = Enabled`, `PL1 / PL2 = Auto` (**`1.2x / 1.4x`** factory fused TDP), `PL1 Time Window (Tau) = 56 s`, `Core -30 mV` / `CLR -20 mV` / `SA 0 mV`, and `C0/C1`; **`*_DEF` companion builds stay at stock conservative defaults** (`0 mV`, `1.0x / 1.2x TDP`, `Tau = 1 s`). **On X99 motherboards with weak VRM cooling, no direct airflow, or aging MOSFETs, lower `PL1 Tau` to `1 s` / disable `PL1 Ovrd` (or flash `_DEF`), and NEVER blindly raise wattage or disable SVID for prolonged stress tests!**
 
 ### Step 3: Optional Windows 10/11 Microcode Bypass & Verify
 - Check **CPU-Z / HWiNFO** first to see if all-core turbo is already active: **if it is already active, do NOT run this toggle** (enabling the bypass can add ~`11–12 ns` RAM latency). Only if turbo fails to activate, right-click [`微码开关工具.bat`](微码开关工具.bat) → **Run as administrator**, press **`Y`**, and reboot (run again and press **`R`** anytime to restore losslessly; **NEVER delete `System32\mcupdate_GenuineIntel.dll` manually**, or Win10/11 will enter an automatic repair BSOD loop). E5 v4 or Linux / ESXi users can skip this step.
@@ -110,8 +110,8 @@ Use R in 一键刷写BIOS.bat to restore a verified local BIOS backup.
 <details>
 <summary>⚙️ Click to expand: Low-Level Architecture & Mod Technical Details</summary>
 
-1. **Dual-Socket All-Core Turbo Unlock + Independent 3-Rail Undervolt (`A134C001` v5.5 + `J8d3MpAll` v5)**
-   - Ported and recompiled `A134C001` v5.5 and dual-socket Socket 1 sync companion driver [`src/J8d3MpAll.efi`](src/J8d3MpAll.efi) with offsets matched to `J9984301` (`IntelSetup` length `0x17C5`, `OverClocking Feature` offset `0x1619`, `PL1/PL2` offsets `0x13B0/0x13B7`, Core offsets `0x163F`/`0x1641`, CLR offsets `0x167A`/`0x167C`, SA offsets `0x167F`/`0x1681`; see [`src/README.md`](src/README.md), keeping stock `PpmInitialize` untouched).
+1. **Dual-Socket All-Core Turbo Unlock + Independent 3-Rail Undervolt (`A134C001` v5.6 + `J8d3MpAll` v5)**
+   - Ported and recompiled `A134C001` v5.6 and dual-socket Socket 1 sync companion driver [`src/J8d3MpAll.efi`](src/J8d3MpAll.efi) with offsets matched to `J9984301` (`IntelSetup` length `0x17C5`, `OverClocking Feature` offset `0x1619`, `PL1/PL2` offsets `0x13B0/0x13B7`, Core offsets `0x163F`/`0x1641`, CLR offsets `0x167A`/`0x167C`, SA offsets `0x167F`/`0x1681`; see [`src/README.md`](src/README.md), keeping stock `PpmInitialize` untouched).
    - Synchronizes Socket 0 / Socket 1 MSR `0x610` (PL1/PL2), dual-socket PCU CSR `0x0A0040E8/EC`, `0x1AD..0x1AF` (ratio limits), `0x620` (Ring ratio), `0x194`, and Core/CLR/SA OC Mailbox negative offsets (`5` to `110 mV`, Domain 3 probed via `0x80000310` first) over the firmware's `EFI_MP_SERVICES_PROTOCOL` GUID `{3FDDA605-A76E-4F46-AD29-12F4531B3D08}` (with fallback to `…3C08`).
    - **Removed `0x000306F2` (Haswell-EP) microcode and updated the FIT table** (preserving `0x406F1 rev 0x0B00002E`, `0x406F0`, `0x306F1`, `0x306F0`); Windows 10/11 users can pair with [`微码开关工具.bat`](微码开关工具.bat) to block OS runtime microcode loading.
    - Diagnostic EFI variables: `J8d3Dig` / `J8d3Log` (GUID `{425CA10D-E3B7-0A4F-9C3D-5E7A1B2C4D6E}`).
@@ -153,12 +153,12 @@ Jingyue-X99-8D3-2.5G/
 
 | File | Size (Bytes) | MD5 | SHA-256 | Description |
 | :--- | ---: | :--- | :--- | :--- |
-| [`8D3ZH.ROM`](8D3ZH.ROM) | `16,777,216` | `d0671afa938ed0233277a8a242af83e8` | `14b30c65c3bd557fc1db520253e5a49eb786d999c4eb7bd3e346a50cb99fb369` | Full 16 MB modded image (programmer / DOS full-chip flash) |
-| [`8D3ZH_DEF.ROM`](8D3ZH_DEF.ROM) | `16,777,216` | `11e4403f83c4ae7ebae9ee830872161e` | `7506ab5adacf97dc11563779e4936a0d04ee955418cf0719f622abb535b7b746` | Stock-default 16MB full image (lower 8MB stock IFD/ME, stock defaults kept, legacy GPU compatible) |
-| [`8D3ZH_8M.bin`](8D3ZH_8M.bin) | `8,388,608` | `9517946b589651ffcf6a848f3b7c8fc1` | `e7d1e74bb991a4e847319ac8161a7d124537cb995093f20b60aede80cf7a4aa9` | Upper 8 MB pure BIOS region image (recommended for Windows `-bios`) |
-| [`8D3ZH_DEF_8M.bin`](8D3ZH_DEF_8M.bin) | `8,388,608` | `d6659d2b3fa95bfa1e40894e9e8b99bf` | `eeaade852af431692832748b9020e4d024e07dc0c07e5edf3129cb7a22d3a25c` | Stock-default 8MB pure BIOS region (stock defaults kept, legacy/non-GOP GPU compatible) |
+| [`8D3ZH.ROM`](8D3ZH.ROM) | `16,777,216` | `b3dccabdf70ab6b0517ceb7dcd5089db` | `4b42ca1233cc47c3b82009a21b07c930e27da519bc1368bbdd5e7b85c62129ce` | Full 16 MB modded image (programmer / DOS full-chip flash) |
+| [`8D3ZH_DEF.ROM`](8D3ZH_DEF.ROM) | `16,777,216` | `ecc06df2aa5aff0526fcb88d03e217a3` | `9853999cf7b4d0a2552dd26ceefded1f95cb6522b63861bd4e301a1c9ccf1f33` | Stock-default 16MB full image (lower 8MB stock IFD/ME, stock defaults kept, legacy GPU compatible) |
+| [`8D3ZH_8M.bin`](8D3ZH_8M.bin) | `8,388,608` | `6522dbe23e2f49686904362da654642f` | `65ff230ce773ab157c67512604b48d1ed4c5fdb51ed0869d22717c8b75830c66` | Upper 8 MB pure BIOS region image (recommended for Windows `-bios`) |
+| [`8D3ZH_DEF_8M.bin`](8D3ZH_DEF_8M.bin) | `8,388,608` | `c8e382414fff7b863f9f930b9e36648f` | `7a40375894946000f5805f2253590cac4173c7b03d56a6bcab7854aafe9c4100` | Stock-default 8MB pure BIOS region (stock defaults kept, legacy/non-GOP GPU compatible) |
 | [`bak/J9984301.bin`](bak/J9984301.bin) | `16,777,216` | `e824f4e33f5718364b96df0311179707` | `8ec1eb8f3868b6058e61ad06cf05fde2f40a7adde92aa0b84d4a8757d8f5a07e` | JGINYUE stock `J9984301` (2024-09-20) backup image |
-| [`src/J8d3MpAll.efi`](src/J8d3MpAll.efi) | `7,680` | `4db194ba165200d679225c51da476f2a` | `7711455a6376ab7e4e3bfcfa613d212500a2d9b68632198c58bdefa1fb30eaed` | Dual-socket Socket 1 sync driver (PE CheckSum `0x0000708D`) |
+| [`src/J8d3MpAll.efi`](src/J8d3MpAll.efi) | `9,728` | `98b16b8ac7d913ffc6f17a4f3c4fcf7a` | `e3edc90085ab184e352378ea46f11aab8d2a92b30e04f78adbbcaf93f24abc8d` | Dual-socket Socket 1 sync driver (PE CheckSum `0x0000708D`) |
 
 **Bundled Scripts & Tools**:
 - [`一键刷写BIOS.bat`](一键刷写BIOS.bat): **Windows Admin recommended** (backs up stock BIOS to `backups/<run>-bios.bin`, then flashes `8D3ZH_8M.bin` or `8D3ZH_DEF_8M.bin` only via `fptw64.exe -bios`, without touching ME/IFD).

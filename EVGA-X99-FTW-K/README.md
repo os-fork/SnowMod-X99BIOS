@@ -1,4 +1,4 @@
-# EVGA X99 FTW K（151-BE-E097，SnowMod-X99BIOS v5.5 定制版 BIOS）
+# EVGA X99 FTW K（151-BE-E097，SnowMod-X99BIOS v5.6 定制版 BIOS）
 
 > `兼容性体检.bat` 只读检测硬件，不运行 FPT。检查内容后按 C 复制。反馈时仅分享兼容性 JSON，切勿公开原始日志或备份。
 
@@ -21,9 +21,9 @@
 ## ✨ 刷完能带来什么？
 
 * **专为玩家重构的中英对照与批注菜单**：完整汉化 `AMITSE`、`Setup` 与 `Platform` 三大模块（含 `63` 条 AMITSE 字符串、`745` 条左栏标签与 `333` 条帮助说明），右栏首行置顶 `[Original English Name]` 英文原名对照，关键项补充 `[本固件]` 实效批注（含 `Above 4G Decoding` 防乱码警示、CSM/OpROM 说明、`A134C001` 调压与功耗墙说明、`[-]` 偏移符号提醒）；内置 `SimSun 16px` 点阵字库（**`935` 字形，全固件 0 缺字**）。
-* **E5 v3 全核鸡血 + IA/CLR/SA 独立降压 + S3 休眠恢复（`SnowMod v5.5`）**：免外挂 EFI 驱动，内置 `A134C001` v5.5 引擎（诊断变量 `E097A134Dig`，按本板 `IntelSetup = 0x17CB` 适配）与 **EVGA 专属 3 点 `PpmInitialize` 防覆写补丁（`0x20DC` / `0x337F` / `0x364E`）**，并注入 32 位 XIP `A134S3Pei` v5.5 S3 唤醒恢复驱动；甜点版默认 **`Core -30 mV` / `CLR -20 mV` / `SA 0 mV`**、偏移符号 `[-]`、**`PL1 = Auto`（`1.2x / 1.4x` 出厂熔丝 TDP）**、**`PL1 Tau = 56s`**、封装 C 状态上限 **`C0/C1`**（`_DEF` 保持原厂 `0 mV`、`1.0x / 1.2x`、`Tau = 1s`）；插 E5 v4 也可直插使用。
+* **E5 v3 全核鸡血 + IA/CLR/SA 独立降压 + S3 休眠恢复（`SnowMod v5.6`）**：免外挂 EFI 驱动，内置 `A134C001` v5.6 引擎（诊断变量 `E097A134Dig`，按本板 `IntelSetup = 0x17CB` 适配）与 **EVGA 专属 3 点 `PpmInitialize` 防覆写补丁（`0x20DC` / `0x337F` / `0x364E`）**，并注入 32 位 XIP `A134S3Pei` v5.6 S3 唤醒恢复驱动；甜点版默认 **`Core -30 mV` / `CLR -20 mV` / `SA 0 mV`**、偏移符号 `[-]`、**`PL1 = Auto`（`1.2x / 1.4x` 出厂熔丝 TDP）**、**`PL1 Tau = 56s`**、封装 C 状态上限 **`C0/C1`**（`_DEF` 保持原厂 `0 mV`、`1.0x / 1.2x`、`Tau = 1s`）；插 E5 v4 也可直插使用。
 * **原厂原生 ReBAR 开箱即用（免工具、无需移植 `PciBus`）**：原厂 `PciBus`（`70,560 B`）**逐字节原样保留**，其原生 ReBAR 引擎通过 `disp32 [rsi+0x1E0]` 直接读取本板 `Setup[0x1E0]`（`Above 4G Decoding`），与 EVGA 的 Setup 布局完全吻合，故不做跨板移植；甜点版默认启用 `Above 4G Decoding`、禁用 `Launch CSM` 并将 OpROM 全部设为 `UEFI`，清 CMOS 后即可生效，**不需要运行 `ReBarState.exe`**。
-* **品牌印记 + 自适应高分开机 Logo**：注入 `SnowModBrandDxe` v5.5（`5A90D301`，品牌标签 `SnowMod-E097-v5.5`，日期 `12/23/2026`）与 `SnowModGopLogoDxe`（`5A90D302`，自适应高分辨率 GOP 开机 Logo）；`AMITSE` 顶/底栏横幅位于 `.rsrc` 资源段内，**保持原样未硬改**，避免破坏 PE 资源目录与显示布局。
+* **品牌印记 + 自适应高分开机 Logo**：注入 `SnowModBrandDxe` v5.6（`5A90D301`，品牌标签 `SnowMod-E097-v5.6`，日期 `01/01/2027`）与 `SnowModGopLogoDxe`（`5A90D302`，自适应高分辨率 GOP 开机 Logo）；`AMITSE` 顶/底栏横幅位于 `.rsrc` 资源段内，**保持原样未硬改**，避免破坏 PE 资源目录与显示布局。
 * **开箱稳定性优化 + 精准微码清理**：甜点版默认关闭 `CPU C3/C6` 报告、`PCH DMI ASPM` 与 PCIe L1 Substates、关闭 `MemTest` 快速开机、解除 `Overclocking Lock`，并保留原厂 S3 睡眠默认值（`ACPI Sleep State = S3`）；从 `FV[2]` 微码区移除 `0x000306F2`（Haswell-EP，rev `0x43`），保留 E5 v4 `0x0406F1`（rev `0x0B000036`）、`0x0406F0`、`0x0306F1` 与末尾 `MPDT`，并同步更新 `FIT`。
 * **配套 Win10/11 防蓝屏微码开关**：附带微软签名级微码旁路脚本 `微码开关工具.bat`，完美适配 Win10/11。
 
@@ -67,10 +67,10 @@
 | `高级电源管理配置 → CPU C 状态控制 → Package C State limit / CPU C3 report / CPU C6 report`（`Form 0x0390`） | `C0/C1 state` / `Disable` / `Disable`（甜点版已默认） | 防止大幅降压下轻重负载切换瞬间掉压冻屏 |
 
 > [!WARNING]
-> **调压前必看：`Offset Prefix`（偏移符号）必须选 `[-]`（负号，本固件已预设）！** 切勿改成 `[+]`（引擎会安全跳过正压）；`A134C001` v5.5 保留 OC Mailbox 防溢出保护 `<= 1000 mV`（锁倍频 E5-26xx v3 仅支持 `[-]`；不锁倍频 XE / 16xx v3 已支持 `[+]` 与固定电压 Override）。
+> **调压前必看：`Offset Prefix`（偏移符号）必须选 `[-]`（负号，本固件已预设）！** 切勿改成 `[+]`（引擎会安全跳过正压）；`A134C001` v5.6 保留 OC Mailbox 防溢出保护 `<= 1000 mV`（锁倍频 E5-26xx v3 仅支持 `[-]`；不锁倍频 XE / 16xx v3 已支持 `[+]` 与固定电压 Override）。
 
 > [!CAUTION]
-> **⚡ v5.5 供电与散热安全警告（必读）**：`v5.5` **甜点版**默认已开启 `PL1/PL2 = Auto`（按 CPU 出厂熔丝 TDP **`1.2x / 1.4x`** 运行）、`PL1 Tau = 56s`、`Core -30 mV` / `CLR -20 mV` / `SA 0 mV`、封装 `C0/C1`；**`_DEF` 伴随版保持原厂保守默认**（`0 mV`、`1.0x / 1.2x TDP`、`Tau = 1s`、`C6` 启用）。**若主板供电散热较弱、无风道直吹或 MOS 管已老化，建议将 `PL1 Tau` 调回 `1s` / 关闭功耗墙覆写（或改刷 `_DEF` 版），严禁盲目拉高瓦数或关闭 SVID 通信长时间烤机，以免烧毁供电！** 本固件 ⚠️ 尚未实机验证，建议首次上机保守测试。
+> **⚡ v5.6 供电与散热安全警告（必读）**：`v5.6` **甜点版**默认已开启 `PL1/PL2 = Auto`（按 CPU 出厂熔丝 TDP **`1.2x / 1.4x`** 运行）、`PL1 Tau = 56s`、`Core -30 mV` / `CLR -20 mV` / `SA 0 mV`、封装 `C0/C1`；**`_DEF` 伴随版保持原厂保守默认**（`0 mV`、`1.0x / 1.2x TDP`、`Tau = 1s`、`C6` 启用）。**若主板供电散热较弱、无风道直吹或 MOS 管已老化，建议将 `PL1 Tau` 调回 `1s` / 关闭功耗墙覆写（或改刷 `_DEF` 版），严禁盲目拉高瓦数或关闭 SVID 通信长时间烤机，以免烧毁供电！** 本固件 ⚠️ 尚未实机验证，建议首次上机保守测试。
 
 ### 第三步：按需开启 Win10/11 微码安全旁路与验证
 
@@ -116,13 +116,13 @@ A：
    * `E097ZH.ROM` 与 `E097ZH_DEF.ROM` 前 8MB（`0x00000000–0x007FFFFF`，IFD + GbE + Intel ME `9.1.35.1006`）与 [`bak/1E097208.bin`](bak/1E097208.bin) 逐字节一致；`E097ZH_8M.bin` / `E097ZH_DEF_8M.bin` 即对应 16MB `.ROM` 的后 8MB BIOS 区镜像。
    * 顶层共 `3` 个 FV：`FV[0] @ 0x800000`（`0x40000`，NVRAM/StdDefaults）、`FV[1] @ 0x890000`（`0x500000`，`389` 个文件，主固件区）、`FV[2] @ 0xDA0000`（`0x260000`，`61` 个文件，含启动/PAD/PEI 区）。
    * `AMITSE.efi` 顶/底栏横幅位于 `.rsrc` 资源段内，本版**保持原厂横幅原样未硬改**（规避 `.rsrc` 资源目录与显示布局风险）；菜单 UI 字符串已完成中英对照汉化。
-   * `SnowModBrandDxe`（`5A90D301`，`4,696 B` FFS）在 `ReadyToBoot` 更新 Type 0（`SnowMod-X99BIOS (AMI)` / `SnowMod-E097-v5.5` / `12/23/2026`）、Type 1（`EVGA X99 FTW K 151-BE-E097 (SnowMod-X99BIOS)`）、Type 2 Version（`2.08 / SnowMod-v5.5`）与首条 Type 11 OEM 串（`SnowMod-X99BIOS | Build: SnowMod-E097-v5.5 | https://github.com/snow930/SnowMod-X99BIOS`），**完整保留原厂 Type 2 主板厂商与型号**。
+   * `SnowModBrandDxe`（`5A90D301`，`4,696 B` FFS）在 `ReadyToBoot` 更新 Type 0（`SnowMod-X99BIOS (AMI)` / `SnowMod-E097-v5.6` / `01/01/2027`）、Type 1（`EVGA X99 FTW K 151-BE-E097 (SnowMod-X99BIOS)`）、Type 2 Version（`2.08 / SnowMod-v5.5`）与首条 Type 11 OEM 串（`SnowMod-X99BIOS | Build: SnowMod-E097-v5.6 | https://github.com/snow930/SnowMod-X99BIOS`），**完整保留原厂 Type 2 主板厂商与型号**。
 2. **中英对照与批注菜单 + `SimSun 16px` 点阵字库**
    * 完整汉化 `AMITSE`、`Setup` 与 `Platform` 三大模块，保留 `x-UEFI-AMI` 语言包逐字节原样，右栏帮助首行保留 `[Original English Name]` 对照并补充 `[本固件]` 实效说明与 `[Above 4G Decoding]` 防乱码警示；
    * 构建 **`935` 字形** `SimSun 16px` 1bpp `SimpleFont` 点阵字库，经 `x99_bios_localize.py verify` 验证 **0 缺字**。
-3. **`A134C001` v5.5 + `A134S3Pei` v5.5 + EVGA 专属 3 点 `PpmInitialize` 补丁**
-   * 本板 `Setup` 变量长度 **`0x27A`** 字节、`IntelSetup` 总长 **`0x17CB`** 字节；针对 `IntelSetup`（`OverClocking Feature = 0x161E`、`PL1/PL2 = 0x13B5/0x13BC`、`PL1/PL2 Enable = 0x13B7/0x13BB`、`PL1 Tau = 0x13B8`、`Core Max OC Ratio = 0x1640`、`Core Voltage Offset/Prefix = 0x1644/0x1646`、`CLR Max OC Ratio = 0x167B`、`CLR Min Ratio = 0x17A7`、`CLR Voltage Offset/Prefix = 0x167F/0x1681`、`Uncore (SA) Offset/Prefix = 0x1684/0x1686`、`SVID = 0x168D/0x168E`）注入 `A134C001` v5.5 驱动（诊断变量 `E097A134Dig`，`FV[1]` 内新增 FFS 位于约 `0xC31E60`），支持全动态睿频解锁、Auto 熔丝 TDP + PCU CSR `0x0A0040E8/EC` 同步与 IA / CLR / SA 三路 `[-]` 独立负压（`5–110 mV`）；
-   * 在 `FV[2]` 空闲 `PAD` 注入 32 位 XIP PEI 驱动 `A134S3Pei` v5.5（`0xE90` B，约 `0xEA8700`），实现 S3 休眠唤醒后全状态无感恢复；
+3. **`A134C001` v5.6 + `A134S3Pei` v5.6 + EVGA 专属 3 点 `PpmInitialize` 补丁**
+   * 本板 `Setup` 变量长度 **`0x27A`** 字节、`IntelSetup` 总长 **`0x17CB`** 字节；针对 `IntelSetup`（`OverClocking Feature = 0x161E`、`PL1/PL2 = 0x13B5/0x13BC`、`PL1/PL2 Enable = 0x13B7/0x13BB`、`PL1 Tau = 0x13B8`、`Core Max OC Ratio = 0x1640`、`Core Voltage Offset/Prefix = 0x1644/0x1646`、`CLR Max OC Ratio = 0x167B`、`CLR Min Ratio = 0x17A7`、`CLR Voltage Offset/Prefix = 0x167F/0x1681`、`Uncore (SA) Offset/Prefix = 0x1684/0x1686`、`SVID = 0x168D/0x168E`）注入 `A134C001` v5.6 驱动（诊断变量 `E097A134Dig`，`FV[1]` 内新增 FFS 位于约 `0xC31E60`），支持全动态睿频解锁、Auto 熔丝 TDP + PCU CSR `0x0A0040E8/EC` 同步与 IA / CLR / SA 三路 `[-]` 独立负压（`5–110 mV`）；
+   * 在 `FV[2]` 空闲 `PAD` 注入 32 位 XIP PEI 驱动 `A134S3Pei` v5.6（`0xE90` B，约 `0xEA8700`），实现 S3 休眠唤醒后全状态无感恢复；
    * 对 `PpmInitialize (3FFCAE95)`（`16,032 B`）应用 **EVGA 专属 3 点防覆写补丁**：`0x20DC`（`72` → `EB`）、`0x337F`（`0F 83` → `90 E9`）、`0x364E`（`0F 83` → `90 E9`），并重算 PE OptionalHeader `CheckSum`。
 4. **精准微码清理（兼容 E5 v3 鸡血与 E5 v4 直插，严格锁定末尾 `MPDT`）**
    * 从 `FV[2]` 微码区 `17088572` 中仅移除 Haswell-EP `0x000306F2`（原 rev `0x43`，`0x8800 B`），紧凑前移保留 E5 v4 `0x0406F1`（rev `0x0B000036`）、`0x0406F0`（rev `0x14` / `0x10`）与 `0x0306F1`（rev `0x80000013`），将 `MPDT` 严格固定在原厂末尾 `ffs_end - 0x10`，同步更新 `FIT`（原微码槽位清零为 `0xFF`，保留非微码 `Type 0x02/0x07/0x08/0x0A` 条目）。
@@ -132,7 +132,7 @@ A：
 6. **多重默认存储全同步 + `_DEF` 原版默认伴随版**
    * 同步 `Setup` 与 `Platform/IntelSetup` 默认：`OverClocking Feature = Enabled`（`0x161E=1`）、`Overclocking Lock = Disable`（反向逻辑 `RAW=1`，`0x13DC=1`）、`Package C State limit = C0/C1`（`0x006C=0`）、`CPU C3/C6 report = Disable`（`0x006D/0x006E=0`）、`PCH DMI ASPM = Disabled`（`0x01B5=0`）、`PCIe L1 Substates = Disabled`（`0x0281=0`）、`MemTest = Disable`（`0x11EF=0`）、`Command Timing = Auto`（`0x1245=0`）；
    * v5.5 甜点默认：`Core Voltage Offset = 30`（`-30 mV`）、`CLR Voltage Offset = 20`（`-20 mV`）、`SA Voltage Offset = 0`（`0 mV`），`IA/CLR/SA Offset Prefix = [-]`（`0x1646/0x1681/0x1686=1`）、`PL1/PL2 = Auto`（`0x13B5=0` / `0x13BC=0`，引擎按 `1.2x / 1.4x` 熔丝 TDP 下发）、`PL1 Tau = 56s`（`0x13B8=56`）；
-   * **`E097ZH_DEF_8M.bin` / `E097ZH_DEF.ROM`**：完整保留全部魔改功能（`A134C001` v5.5、`PpmInitialize` 3 点补丁、`A134S3Pei`、字库汉化、`SnowModBrandDxe`、`SnowModGopLogoDxe`），仅将上述默认存储全量恢复为原厂默认设置（`0 mV`、`Tau = 1s`、CSM 开启、`Above 4G` 关闭、`C6` 启用）。
+   * **`E097ZH_DEF_8M.bin` / `E097ZH_DEF.ROM`**：完整保留全部魔改功能（`A134C001` v5.6、`PpmInitialize` 3 点补丁、`A134S3Pei`、字库汉化、`SnowModBrandDxe`、`SnowModGopLogoDxe`），仅将上述默认存储全量恢复为原厂默认设置（`0 mV`、`Tau = 1s`、CSM 开启、`Above 4G` 关闭、`C6` 启用）。
 7. **品牌与开机画面三层呈现**
    * 原厂 `AMITSE` `.rsrc` 横幅保持原样；`SnowModBrandDxe` v5.5 负责 SMBIOS 品牌印记；`SnowModGopLogoDxe (5A90D302)` 注入 `FV[1]`（约 `0xC53120`）替换原厂 `7BB28B99` 静态 Logo（原位 `PAD` 占位）并自适应高分显示。
 8. **超频菜单三层解锁（2026-12-31 修复）**
@@ -166,10 +166,10 @@ EVGA-X99-FTW-K/
 
 | 文件 | 大小 (Bytes) | 说明 | MD5 | SHA-256 |
 |---|---:|---|---|---|
-| **`E097ZH_8M.bin`** | `8,388,608` | 魔改 8MB 纯 BIOS 区（`0x800000–0xFFFFFF`，Windows `-bios` 首选） | `8e15ebfe811a7b03201123fef3365afb` | `951b5a2cb229a3c7e7a925c8f42426a09edaff83be0c6753a697f898daf01b1e` |
-| **`E097ZH_DEF_8M.bin`** | `8,388,608` | 原版默认版 8MB 纯 BIOS 区（保持原厂默认设置，老显卡/无 GOP 兼容） | `1136fefcdbac830abb3b1fa0e509d7cc` | `643aabc12cfe51c95f74671d03d88702182894cde08e041437b4f7872fa70d99` |
-| **`E097ZH.ROM`** | `16,777,216` | 魔改 16MB 完整镜像（前 8MB IFD/ME 与原厂逐字节一致） | `b603d539225474b9e2acb9133f5e6341` | `2cba08e4d791c6b464cbfb284f19eb6d27dcb767b8f7e4eac602ff0265cbe647` |
-| **`E097ZH_DEF.ROM`** | `16,777,216` | 原版默认版 16MB 完整镜像（前 8MB 原厂 IFD/ME，保持原厂默认设置，老显卡兼容） | `613fed67154b52e8cfd793e78035dcca` | `58d718f9f3cf88226563cf54203908cdb0209c5e2e8002ca3304b3c94eab2dd8` |
+| **`E097ZH_8M.bin`** | `8,388,608` | 魔改 8MB 纯 BIOS 区（`0x800000–0xFFFFFF`，Windows `-bios` 首选） | `bd967077e630f3f9918dfbb14660c30c` | `05f15dd21a736a9dc1a75d7e70299c3a7f59e8323d4bca333dfd4eee723af4c9` |
+| **`E097ZH_DEF_8M.bin`** | `8,388,608` | 原版默认版 8MB 纯 BIOS 区（保持原厂默认设置，老显卡/无 GOP 兼容） | `e9347c9edf6d39099a3d2bd350799329` | `d99414acba870704889d8ce6ef0c084cc3ea9a057108420fb08d45bc73c340f8` |
+| **`E097ZH.ROM`** | `16,777,216` | 魔改 16MB 完整镜像（前 8MB IFD/ME 与原厂逐字节一致） | `e831b773682c125cb24168cd4d209fee` | `2d2f8d7cd6c08c7f0f7fd48b9679e7692518c047f73d1fbe10d5e9b37e31ce59` |
+| **`E097ZH_DEF.ROM`** | `16,777,216` | 原版默认版 16MB 完整镜像（前 8MB 原厂 IFD/ME，保持原厂默认设置，老显卡兼容） | `a00705c4a1da5bc09c3e1e553323c4a3` | `160ac51f6d483dc8776ac955fa4e657988529ec5ca94172c95526f1d62c1e34e` |
 | [`bak/1E097208.bin`](bak/1E097208.bin) | `16,777,216` | 原厂 16MB 底包（`1ASUX208`，BIOS 2.08，`2019-06-28`，官方 `E097_flashtool_208.zip`） | `b22f05a632c9f37ccfb908cd83f44269` | `2a30c17b73b6b28b453a70e44d20a80503ef2f6064822028dc69796fe03ef52f` |
 
 </details>

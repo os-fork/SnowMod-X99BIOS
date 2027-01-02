@@ -22,7 +22,7 @@ This custom BIOS is deeply built on the stock JINGSHA **X99-D8I+** 16 MB firmwar
 ## ✨ What You Get After Flashing
 
 - **Player-Focused Chinese–English Reference & Annotation Menus**: Concise professional Chinese in the left pane, `[Original English Name]` pinned on the first line of the right-pane help, and practical `[本固件]` notes on key items; includes a built-in `SimSun 16px` bitmap font with 0 missing glyphs and no garbled text.
-- **E5 v3 All-Core Turbo Unlock + 3-Rail Independent Undervolting**: Injects the `A134C001` v5.5 driver to automatically unlock max all-core turbo at boot and lets you directly tune Core / Ring / SA negative voltage offsets and multiplier caps in BIOS (no repeated re-flashing needed).
+- **E5 v3 All-Core Turbo Unlock + 3-Rail Independent Undervolting**: Injects the `A134C001` v5.6 driver to automatically unlock max all-core turbo at boot and lets you directly tune Core / Ring / SA negative voltage offsets and multiplier caps in BIOS (no repeated re-flashing needed).
 - **Native Resizable BAR Out of the Box (No `ReBarState.exe`)**: Transplanted homologous native `PciBus` ReBAR driver linked via a single switch to `Above 4G Decoding` (`大于 4G 地址解码`), with pure UEFI and ReBAR enabled by default on the Sweet-Spot build to unlock modern discrete GPU performance.
 - **Hidden OC & `0x0081` Memory Timings Fully Unlocked**: Exposes stock-hidden OC menus and the `Memory Timings & Voltage Override` entry so you can fine-tune memory timings and voltages directly in BIOS.
 - **Precision Microcode Cleanup & Stability Defaults**: Cleans `0x306F2` microcode while retaining E5 v4 `0x406F1` support and `MPDT`, and enables C0/C1 Package limit and stability power defaults out of the box to balance temperature and undervolt stability.
@@ -64,7 +64,7 @@ This custom BIOS is deeply built on the stock JINGSHA **X99-D8I+** 16 MB firmwar
 > **When adjusting voltage offsets, `偏移符号` (`Offset Prefix`) below MUST be set to `[-]` (negative undervolt)! Setting `[+]` has no effect.**
 
 > [!CAUTION]
-> **⚡ v5.5 VRM & Power Delivery Safety Warning (Mandatory Read)**: `v5.5` **sweet-spot builds** default to `PL1 Ovrd = Enabled`, `PL1 / PL2 = Auto` (**`1.2x / 1.4x`** factory fused TDP), `PL1 Time Window (Tau) = 56 s`, `Core -30 mV` / `CLR -20 mV` / `SA 0 mV`, and `C0/C1`; **`*_DEF` companion builds stay at stock conservative defaults** (`0 mV`, `1.0x / 1.2x TDP`, `Tau = 1 s`). **On X99 motherboards with weak VRM cooling, no direct airflow, or aging MOSFETs, lower `PL1 Tau` to `1 s` / disable `PL1 Ovrd` (or flash `_DEF`), and NEVER blindly raise wattage or disable SVID for prolonged stress tests!**
+> **⚡ v5.6 VRM & Power Delivery Safety Warning (Mandatory Read)**: `v5.6` **sweet-spot builds** default to `PL1 Ovrd = Enabled`, `PL1 / PL2 = Auto` (**`1.2x / 1.4x`** factory fused TDP), `PL1 Time Window (Tau) = 56 s`, `Core -30 mV` / `CLR -20 mV` / `SA 0 mV`, and `C0/C1`; **`*_DEF` companion builds stay at stock conservative defaults** (`0 mV`, `1.0x / 1.2x TDP`, `Tau = 1 s`). **On X99 motherboards with weak VRM cooling, no direct airflow, or aging MOSFETs, lower `PL1 Tau` to `1 s` / disable `PL1 Ovrd` (or flash `_DEF`), and NEVER blindly raise wattage or disable SVID for prolonged stress tests!**
 
 ### Step 3: Optional Windows 10/11 Microcode Safe Bypass
 - Check **CPU-Z / HWiNFO** first to see if all-core turbo is already active: **if it is already active, do NOT run this toggle** (enabling the bypass can add ~`11–12 ns` RAM latency). Only if turbo fails to activate, right-click [`微码开关工具.bat`](微码开关工具.bat) → **Run as administrator**, press **`Y`**, and reboot (run again and press **`R`** anytime to restore losslessly; **NEVER delete `System32\mcupdate_GenuineIntel.dll` manually**, or Win10/11 will enter an automatic repair BSOD loop). E5 v4 or Linux / ESXi users can skip this step.
@@ -101,11 +101,11 @@ Use R in 一键刷写BIOS.bat to restore a verified local BIOS backup.
 
 1. **Stock Base Fully Preserved (IFD / ME / SMBIOS / Hardware Drivers)**
    - The first 8 MB (`0x00000000–0x007FFFFF`, IFD + Intel ME) of `D8IZH.ROM` is byte-for-byte identical to [`bak/Jingsha_X99-D8I-PLUS_orig.rom`](bak/Jingsha_X99-D8I-PLUS_orig.rom) (original filename `劲鲨 X99-d8i+2020原bios.rom`, `$FID = X99-D007`, platform string `Ver: X99-D8I 007` / date `10/17/2020`);
-   - Fully preserves stock `DAF4BF89` SMBIOS Type 2 manufacturer/model (`JINGSHA / X99-D8I`); `SnowModBrandDxe` only updates BIOS Brand/Version (`SnowMod-JSD8I-v5.5`) and Type 2 Version at `ReadyToBoot`.
+   - Fully preserves stock `DAF4BF89` SMBIOS Type 2 manufacturer/model (`JINGSHA / X99-D8I`); `SnowModBrandDxe` only updates BIOS Brand/Version (`SnowMod-JSD8I-v5.6`) and Type 2 Version at `ReadyToBoot`.
 2. **Chinese–English Reference & Annotation Menus + SimSun 16px Bitmap Font**
    - Fully localized core interactive menus in `AMITSE`, `Setup`, and `Platform`, injecting a **906-glyph** (103 narrow + 803 wide) `SimSun 16px` 1bpp `SimpleFont` bitmap font, verified via `x99_bios_localize.py verify` with **0 missing glyphs, 0 blank glyphs, and 0 glossary blacklist hits**.
-3. **`A134C001` v5.5 Fully Dynamic Turbo Unlock + 3-Rail Undervolt + PCU CSR RAPL Sync + `PpmInitialize` Decoupling**
-   - Injected single-socket `A134C001` v5.5 (`DEPEX = VariableWriteArch AND CpuCsrAccess`) for this board's `IntelSetup` (total size **`0x17A4`**, `OverClocking Feature = 0x15F8`, `Core Max OC Ratio = 0x161A`, `Core Voltage Offset = 0x161E`, `CLR Max OC Ratio = 0x1655`, `CLR Voltage Offset = 0x1659`);
+3. **`A134C001` v5.6 Fully Dynamic Turbo Unlock + 3-Rail Undervolt + PCU CSR RAPL Sync + `PpmInitialize` Decoupling**
+   - Injected single-socket `A134C001` v5.6 (`DEPEX = VariableWriteArch AND CpuCsrAccess`) for this board's `IntelSetup` (total size **`0x17A4`**, `OverClocking Feature = 0x15F8`, `Core Max OC Ratio = 0x161A`, `Core Voltage Offset = 0x161E`, `CLR Max OC Ratio = 0x1655`, `CLR Voltage Offset = 0x1659`);
    - Supports independent `[-]` undervolting across IA / CLR / SA (`5–110 mV`, `5 mV` steps), synchronized RMW writes to `MSR 0x610` and PCU CSR **`0x0A0040E8 / 0x0A0040EC`** (without setting Lock), and 3-site anti-overwrite/anti-lock patches on `PpmInitialize (3FFCAE95)` (retail CPUs with `MSR 0xCE[29] == 0` such as `E5-2696 v3` remain bound by their 145W fused long-term TDP ceiling).
 4. **Homologous Native `PciBus` Resizable BAR Port (Linked via Single Switch to `大于 4G 地址解码 / Above 4G Decoding`)**
    - Stock `PciBus` lacked the ExtCap `0x15` ReBAR branch, so native `PciBus (3C1DE39F)` was transplanted from homologous `Koenao-X99D4M4` and instruction-level relocated to this board's `Setup(0x55)` / `IntelSetup(0x17A4)` / `Above 4G (0x1E)`; `Above 4G Decoding` defaults to `Enabled` and `CSM` to `Disabled`, enabling native ReBAR out of the box (no `ReBarDxe` or `ReBarState.exe`).
@@ -144,10 +144,10 @@ Jingsha-X99-D8I-PLUS/
 
 | File | Size (Bytes) | Description | MD5 | SHA-256 |
 |---|---:|---|---|---|
-| **`D8IZH_8M.bin`** | `8,388,608` | Modded 8MB BIOS-only region (`0x800000–0xFFFFFF`, preferred for Windows `-bios`) | `8b83024c2bfdc3377cc4880182836b87` | `466673ba39e9bd6695ed645422b9257ff06d31b8ec15aa76d5c0f13ec0b1e25a` |
-| **`D8IZH_DEF_8M.bin`** | `8,388,608` | Stock-defaults 8MB BIOS-only region (retains stock defaults for legacy/non-GOP GPUs) | `7191df552ed179e8e6c1cd2e41e265c7` | `bdc35117047abebe76e39ae3aa45bb1628b84a5f9d6c1575d789c2e9839232ad` |
-| **`D8IZH.ROM`** | `16,777,216` | Modded 16MB full image (first 8MB IFD/ME byte-identical to stock) | `9c9efff0e66dbabb1337a4479511b021` | `6f20ff635a60eef00e95bb392e77092244fa45f00a6960f4b606b62bf7f3577c` |
-| **`D8IZH_DEF.ROM`** | `16,777,216` | Stock-defaults 16MB full image (first 8MB stock IFD/ME, stock defaults for legacy GPUs) | `30f98eae20234e2b8d8c51d1c4c62779` | `a30b027b1cd4ba66daaaca8475c24cf6d747ae3a7da134c3523587ea0e7e0653` |
+| **`D8IZH_8M.bin`** | `8,388,608` | Modded 8MB BIOS-only region (`0x800000–0xFFFFFF`, preferred for Windows `-bios`) | `5feddc2157a6761463290a57b8450f51` | `0a4162a9b14a3c2ae72545d0fa2ee4b3dc419d1f54d3730ec235259e00046b31` |
+| **`D8IZH_DEF_8M.bin`** | `8,388,608` | Stock-defaults 8MB BIOS-only region (retains stock defaults for legacy/non-GOP GPUs) | `c66d068a608500a17b2d7d927290b06e` | `4543bb5b79fe2356854c75122dad42cb90e10b275276e35ee0b05a0ea6994a77` |
+| **`D8IZH.ROM`** | `16,777,216` | Modded 16MB full image (first 8MB IFD/ME byte-identical to stock) | `ca048f1f91c3c794069fce5b7541fdcb` | `8e6fa7604bfe68a5db7f36fa440ece62f11d8356eae2c5b84b2ea9bbd9d01a48` |
+| **`D8IZH_DEF.ROM`** | `16,777,216` | Stock-defaults 16MB full image (first 8MB stock IFD/ME, stock defaults for legacy GPUs) | `f70dd51046b82dd05375edd8159226f0` | `dadfc0dc9d292b5a760dce5e84185964b3b232242736cd0f3c050e93bc167618` |
 | [`bak/Jingsha_X99-D8I-PLUS_orig.rom`](bak/Jingsha_X99-D8I-PLUS_orig.rom) | `16,777,216` | Stock 16MB base image | `8fbd40849bc15feeccd3418a71c4ccd9` | `a2cefde0e7007df9dd4f9400b68fcb1d023e629aa3af6221e00c1ecf27fb4fa2` |
 
 </details>

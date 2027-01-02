@@ -384,6 +384,11 @@ def analyze_a134(pe: bytes) -> dict:
         "gen": f"v5.6({sz}B)" if b"SmPerfSnap" in pe else gen,
         # 静态能力标识，不能据此推断事件已触发。
         "end_of_dxe": b"SmPerfSnap" in pe and uuid.UUID("02ce967a-dd7e-4ffc-9ee7-810cf0470880").bytes_le in pe,
+        "pwr_snap_v2": (
+            struct.pack("<I", 0x31575053) in pe
+            and (b"\x41\xb9\xa8\x00\x00\x00" in pe or b"\xb9\xa8\x00\x00\x00" in pe)
+            and uuid.UUID("02ce967a-dd7e-4ffc-9ee7-810cf0470880").bytes_le in pe
+        ),
         "csr": has_csr,
         "sa": has_sa,
         "diag": ",".join(diag_tags) if diag_tags else "-",
@@ -801,7 +806,11 @@ def format_markdown(results: list[BoardAudit]) -> str:
         "## 三、收敛状态与实机验证闭环",
         "",
         "1. **`A134C001` `MSR 0x620` 修复与 `v5.5`/`v5.6` 基线**",
-        f"   - 既有 **{v55_cnt}** 款标准主板使用 `A134C001 v5.5` / `A134S3Pei v5.5`，新适配 **{v56_cnt}** 款标准主板（`Huananzhi-X99-QD3`、`Juxieshi-X99-V9S-MV872000`）基于当前 `HEAD` 编译并使用 `A134C001 v5.6` / `A134S3Pei v5.6`（默认甜点参数均保持一致）。",
+        (
+            f"   - 全部 **{total}** 款标准主板已统一升级至 `A134C001 v5.6` / `A134S3Pei v5.6`（含 `SmPwrSnap v2` 遥测、`EndOfDxe` 采样、16-bit `Tau` 修复与 `SmPerfMode` 支持）；双路主板同步升级 `X99MpAll v5.6`（默认甜点参数保持一致）。"
+            if v55_cnt == 0 and v56_cnt == total
+            else f"   - 既有 **{v55_cnt}** 款标准主板使用 `A134C001 v5.5` / `A134S3Pei v5.5`，其余 **{v56_cnt}** 款标准主板基于当前 `HEAD` 编译并使用 `A134C001 v5.6` / `A134S3Pei v5.6`（默认甜点参数均保持一致）。"
+        ),
         "2. **活跃 NVRAM（`FV0/FV1` 与链表尾节点）全同步与归零恢复**",
         f"   - 全部 {total} 款主板活跃 `FV0/FV1` 的 `StdDefaults` 与 `Setup`/`IntelSetup` 活跃尾节点均已全量恢复并对齐 `StdDefaults`（清除实机备份尾节点残留的旧机历史设置，0 字节差异），首刷即可按干净默认生效无需依赖清 CMOS。",
         "3. **`PpmInitialize` 与 PE CheckSum 统一收口**",

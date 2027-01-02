@@ -19,14 +19,14 @@
       "name": "ZXD3V12ZH_8M.bin",
       "size": 8388608,
       "role": "bios_8m_primary",
-      "sha256": "aa1b3f207797df7dc6264466c2b7f582e10fbf2345e8abe46f2aa6731c295600",
+      "sha256": "c70238f2758f2d3b5e95e4b7897b6b43ff363c4177260545f0e7a65f049a0b85",
       "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/ZXD3V12/ZXD3V12ZH_8M.bin"
     },
     {
       "name": "ZXD3V12ZH_DEF_8M.bin",
       "size": 8388608,
       "role": "bios_8m_default",
-      "sha256": "f9a3f22809f6dc53f8d59f8705cc9f8ba2fb7b7e0d52f71b5b620055263e1c77",
+      "sha256": "8cafff2cde2d57c5183ef3f2e71f78d80045526857903645db3a12345301c01e",
       "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/ZXD3V12/ZXD3V12ZH_DEF_8M.bin"
     }
   ],

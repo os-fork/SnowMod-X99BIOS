@@ -21,21 +21,21 @@
       "name": "MD4V41ZH_8M.bin",
       "size": 8388608,
       "role": "bios_8m_primary",
-      "sha256": "2cc22d9e82a92ce3bb5cfdbe7b911ef7272c7aaaf35668cbab1bb749e679c827",
+      "sha256": "0a05e9ff3848529f430214e44e4cdea8ceba208ca529e04f366af778f38bb918",
       "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99M-PLUS-D4-V4.1/MD4V41ZH_8M.bin"
     },
     {
       "name": "MD4V41ZH_DEF_8M.bin",
       "size": 8388608,
       "role": "bios_8m_default",
-      "sha256": "a5945b6dca900d4abb30797d6d53cefa2b5d63aea5a8a8d70059455a70ec938d",
+      "sha256": "c2e96f3ccdeea3d695435b7f2eeca2787e93513bfeb2eb1cf6e2f093a8f684ff",
       "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99M-PLUS-D4-V4.1/MD4V41ZH_DEF_8M.bin"
     },
     {
       "name": "MD4V41ZH.ROM",
       "size": 16777216,
       "role": "full_rom",
-      "sha256": "4cee7865bad0fbb317f7d87894f1005f11b1e62ada6530961679f2d307468500",
+      "sha256": "12de4022607084b3c63bab19e8445a30afbc711385ccf9bb07b01960abd68fc5",
       "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99M-PLUS-D4-V4.1/MD4V41ZH.ROM",
       "biosOffset": 8388608,
       "biosSize": 8388608,
@@ -46,7 +46,7 @@
       "name": "MD4V41ZH_DEF.ROM",
       "size": 16777216,
       "role": "full_rom_default",
-      "sha256": "5bd277257b4382fa2f703eeb44016a6835f5b09afe62e7239d76052b1f951293",
+      "sha256": "fc1855c9f39c6c2a87ea425e69937443462d5f6be2602cd93b0b7ba590f0a3b5",
       "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99M-PLUS-D4-V4.1/MD4V41ZH_DEF.ROM",
       "biosOffset": 8388608,
       "biosSize": 8388608,

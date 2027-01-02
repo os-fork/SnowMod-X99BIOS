@@ -23,7 +23,7 @@ Deeply customized from the KOENAO `ZX-X99D3 V1.2` stock 8 MB pure BIOS Region im
 
 ## ✨ What Do You Get After Flashing?
 
-- ⚡ **E5 v3 All-Core Turbo Unlock + 3-Rail Independent Undervolting (`v5.5`)**: Built-in `A134C001` v5.5 turbo/voltage engine (diagnostic variable `Sm17CAA134D`) supporting independent **Core (IA) / Ring-Cache (CLR) / Uncore System Agent (SA)** `[-]` negative offsets (`5–110 mV`), with power-limit and multiplier sync; preserves `0x0406F1` and other E5 v4 microcodes for E5 v4 drop-in use.
+- ⚡ **E5 v3 All-Core Turbo Unlock + 3-Rail Independent Undervolting (`v5.6`)**: Built-in `A134C001` v5.6 turbo/voltage engine (diagnostic variable `Sm17CAA134D`) supporting independent **Core (IA) / Ring-Cache (CLR) / Uncore System Agent (SA)** `[-]` negative offsets (`5–110 mV`), with power-limit and multiplier sync; preserves `0x0406F1` and other E5 v4 microcodes for E5 v4 drop-in use.
 - 🌐 **Enthusiast-Focused Chinese–English Reference & Annotation Menus**: Concise professional Chinese in the left pane, `[Original English Name]` pinned at the top of the right-hand help pane, and `[本固件]` practical firmware notes on key items; builds a **`898`-glyph** (`103` narrow + `795` wide) `SimSun 16px` bitmap font from scratch with 0 missing glyphs and 0 blacklisted terminology hits, plus custom `SnowMod-X99BIOS` header/footer bars and SMBIOS branding.
 - 🚀 **Native ReBAR Out of the Box (No External Tool)**: Ported native ReBAR `PciBus` from `Huananzhi-X99-TF-V3.0`, relocated to `Setup=0x4F` and bound to `Above 4G Decoding = Setup[0x17]`; the Sweet-Spot edition enables `Above 4G` and `ReBAR` and disables `CSM` by default — works after clearing CMOS, with **no need to run `ReBarState.exe`**.
 - 🔓 **Hidden Overclocking & Memory Menus Unlocked**: Unlocks hidden overclocking, Page Policy, Memory Training, and XE Ratio Limit menus; expands `Platform` `.rsrc` slack and shifts `.reloc` to add `Form 0x0081` (Memory Timings & Voltage Override) with full `$SPF` `IfrInfo` / `CONTROL_INFO` sync.
@@ -69,10 +69,10 @@ Deeply customized from the KOENAO `ZX-X99D3 V1.2` stock 8 MB pure BIOS Region im
 | `CPU C 状态控制 → 封装 C 状态限制 / C3 / C6 报告` (`CPU C State Control → Package C State limit / C3 / C6 report`) | `C0/C1 状态` / `禁用` / `禁用` (`C2` / `Disabled` / `Disabled`, already default) | Prevents voltage-droop freezes during sudden light/heavy load transitions under heavy undervolt |
 
 > [!WARNING]
-> **Must-Check Before Tuning Voltage: `偏移符号` (`Offset Prefix`) MUST be set to `[-]` (minus sign, pre-configured by default)!** Never change it to `[+]` (the engine safely ignores positive offsets); the valid `A134C001` v5.5 undervolt range is `5–110 mV` (`5 mV` steps).
+> **Must-Check Before Tuning Voltage: `偏移符号` (`Offset Prefix`) MUST be set to `[-]` (minus sign, pre-configured by default)!** Never change it to `[+]` (the engine safely ignores positive offsets); the valid `A134C001` v5.6 undervolt range is `5–110 mV` (`5 mV` steps).
 
 > [!CAUTION]
-> **⚡ v5.5 VRM & Power Delivery Safety Warning (Mandatory Read)**: `v5.5` **sweet-spot builds** default to `PL1 Ovrd = Enabled`, `PL1 / PL2 = Auto` (**`1.2x / 1.4x`** factory fused TDP), `PL1 Time Window (Tau) = 56 s`, `Core -30 mV` / `CLR -20 mV` / `SA 0 mV`, and `C0/C1`; **`*_DEF` companion builds stay at stock conservative defaults** (`0 mV`, `1.0x / 1.2x TDP`, `Tau = 1 s`). **On X99 motherboards with weak VRM cooling, no direct airflow, or aging MOSFETs, lower `PL1 Tau` to `1 s` / disable `PL1 Ovrd` (or flash `_DEF`), and NEVER blindly raise wattage or disable SVID for prolonged stress tests!**
+> **⚡ v5.6 VRM & Power Delivery Safety Warning (Mandatory Read)**: `v5.6` **sweet-spot builds** default to `PL1 Ovrd = Enabled`, `PL1 / PL2 = Auto` (**`1.2x / 1.4x`** factory fused TDP), `PL1 Time Window (Tau) = 56 s`, `Core -30 mV` / `CLR -20 mV` / `SA 0 mV`, and `C0/C1`; **`*_DEF` companion builds stay at stock conservative defaults** (`0 mV`, `1.0x / 1.2x TDP`, `Tau = 1 s`). **On X99 motherboards with weak VRM cooling, no direct airflow, or aging MOSFETs, lower `PL1 Tau` to `1 s` / disable `PL1 Ovrd` (or flash `_DEF`), and NEVER blindly raise wattage or disable SVID for prolonged stress tests!**
 
 ### Step 3: Optional Win10/11 Microcode Safe Bypass & Verify
 
@@ -118,8 +118,8 @@ Deeply customized from the KOENAO `ZX-X99D3 V1.2` stock 8 MB pure BIOS Region im
    * Stock base is an 8 MB pure BIOS Region (`bak/ZX_X99D3V1.2.rom`, `$FID = KLX99109`), preserving stock static SMBIOS and SIO (`NCT5532D`) drivers;
    * Fixed `GraphicsConsole` and `CsmVideo` Mode 0 from non-standard `640×480` to `800×600`;
    * Updated `AMITSE` top/bottom bars to `SnowMod-X99BIOS` (recalculated PE CheckSum) and injected `SnowModBrandDxe` (`SnowMod-ZXD3V12-v5.5`) for branding and SMBIOS info (product `ZX-X99D3 V1.2 (SnowMod-X99BIOS)`, version `V1.2 / SnowMod-v5.1`).
-2. **`A134C001` v5.5 Turbo/Undervolt Engine + `IntelSetup` Adaptation**
-   * Injected `A134C001` v5.5 targeting this board's `IntelSetup` (total length **`0x17CA`**, diagnostic variable `Sm17CAA134D`), supporting all-core turbo unlock and independent IA / CLR / SA `[-]` negative offsets (`5–110 mV`), with PL1/PL2 and PCU CSR power-limit synchronization;
+2. **`A134C001` v5.6 Turbo/Undervolt Engine + `IntelSetup` Adaptation**
+   * Injected `A134C001` v5.6 targeting this board's `IntelSetup` (total length **`0x17CA`**, diagnostic variable `Sm17CAA134D`), supporting all-core turbo unlock and independent IA / CLR / SA `[-]` negative offsets (`5–110 mV`), with PL1/PL2 and PCU CSR power-limit synchronization;
    * Fixed `Overclocking Lock` with inverted logic to `RAW=1` (unlocked); `has_s3_option=false`, stock IFR `ACPI Sleep State` only offers `Suspend Disabled`, kept at stock default on the Sweet-Spot edition.
 3. **Ported Native ReBAR `PciBus` + `Form 0x0081` Unlock & `$SPF` Sync + Dirty NVRAM Cleanup**
    * Ported native ReBAR `PciBus` from `Huananzhi-X99-TF-V3.0`, relocated `Setup=0x4F` and bound `Above 4G Decoding @ Setup[0x17]`; all 4 default stores enabled `Above 4G` / `ReBAR`, disabled `CSM`, and unified OpROMs to UEFI — no `ReBarState.exe` needed after clearing CMOS;
@@ -151,8 +151,8 @@ Koenao-ZX-X99D3-V1.2/
 
 | File | Size (Bytes) | Description | MD5 | SHA-256 |
 |---|---:|---|---|---|
-| **`ZXD3V12ZH_8M.bin`** | `8,388,608` | Sweet-Spot 8MB pure BIOS Region (preferred for `-bios`) | `7640690ec7fb1b63446d6370de6c909e` | `aa1b3f207797df7dc6264466c2b7f582e10fbf2345e8abe46f2aa6731c295600` |
-| **`ZXD3V12ZH_DEF_8M.bin`** | `8,388,608` | Stock-Defaults 8MB pure BIOS Region (stock defaults, legacy/non-GOP GPU compatible) | `ad8fdc6c44f3e4ad63b7e0d3a184ee45` | `f9a3f22809f6dc53f8d59f8705cc9f8ba2fb7b7e0d52f71b5b620055263e1c77` |
+| **`ZXD3V12ZH_8M.bin`** | `8,388,608` | Sweet-Spot 8MB pure BIOS Region (preferred for `-bios`) | `3d828821f1f6bfa03dd852b01083df36` | `c70238f2758f2d3b5e95e4b7897b6b43ff363c4177260545f0e7a65f049a0b85` |
+| **`ZXD3V12ZH_DEF_8M.bin`** | `8,388,608` | Stock-Defaults 8MB pure BIOS Region (stock defaults, legacy/non-GOP GPU compatible) | `7b6055766d9b51ce5c0d9202bc467e26` | `8cafff2cde2d57c5183ef3f2e71f78d80045526857903645db3a12345301c01e` |
 | [`bak/ZX_X99D3V1.2.rom`](bak/ZX_X99D3V1.2.rom) | `8,388,608` | Stock 8MB pure BIOS Region base (`$FID = KLX99109`, `2020-12-23`) | `7D173807FE95B23319352CA9DDE11971` | `4389AB526AA31FEE7708C9A3414A92854E19F65208FFF2BBBE533F5FD7A02E6F` |
 
 </details>

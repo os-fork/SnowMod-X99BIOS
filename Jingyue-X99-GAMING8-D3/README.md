@@ -1,4 +1,4 @@
-# 精粤 JGINYUE X99 GAMING8 D3 — SnowMod-X99BIOS 魔改双语中文 BIOS（`SnowMod-GM8D3-v5.5`）
+# 精粤 JGINYUE X99 GAMING8 D3 — SnowMod-X99BIOS 魔改双语中文 BIOS（`SnowMod-GM8D3-v5.6`）
 
 > `兼容性体检.bat` 只读检测硬件，不运行 FPT。检查内容后按 C 复制。反馈时仅分享兼容性 JSON，切勿公开原始日志或备份。
 
@@ -31,22 +31,22 @@
 
 ## 主要特性
 - 精准移除 `0x306F2:0x43` 微码（`FV[3]` `17088572`），保留 `0x306F0:0xFFFF0017`、`0x306F1:0x14`、`0x406F0:0x14`、`0x406F1:0xB000036`（完整保留 E5 v4 Broadwell-EP 支持，同步固定 `MPDT` 尾标于 `ffs_end - 0x10` 并清空 `FIT[5]`）
-- 注入 `A134C001` v5.5（`Gm8d3A134Dg`，`IntelSetup=0x17CA`）动态全核睿频与调压，支持 `ocBins==7` 不锁倍频、`SmOcSnap` 56B 快照、`MSR 0x601` PP0 电流限制与 `<=1000 mV` 防溢出保护；配合 `PpmInitialize` 三点防覆写（`7` 字节修改）
+- 注入 `A134C001` v5.6（`Gm8d3A134Dg`，`IntelSetup=0x17CA`）动态全核睿频与调压，支持 `ocBins==7` 不锁倍频、`SmOcSnap` 56B 快照、`MSR 0x601` PP0 电流限制与 `<=1000 mV` 防溢出保护；配合 `PpmInitialize` 三点防覆写（`7` 字节修改）
 - 同源移植 `KLX99109` 原生 `PciBus` ReBAR 并重定位至 `Setup=0x4E` / `Above 4G=0x17`，清 CMOS 后直接生效，**无需运行 `ReBarState.exe`**
 - 解锁 `Platform` IFR 隐藏菜单（`Page Policy`、`Memory Training`、`XE Ratio Limit`、`OverClocking Feature`），扩容 `.rsrc` 并平移 `.reloc` 插入 `Form 0x0081`（内存时序与电压手动调节）及同步 `$SPF`（2,111 条 `ControlPtr`、`IfrInfo` `206992→207007`、`CONTROL_INFO`、`PageParentID`）；`GraphicsConsole` 与 `CsmVideo` Mode 0 对齐为 `800×600`
 - 甜点版四重默认同步（`FV[0]/FV[1]` `StdDefaults` + `9221315B` + `$SPF` + `IFR`）：`Above 4G = Enabled (0x17=1)`、`CSM = Disabled (0x41=0)`、`Storage/Video/Other PCI OpROM = UEFI (0x47/0x48/0x49=1)`、`OverClocking Feature = Enabled (0x161E=1)`、`Overclocking Lock = Disabled (0x13DC=1，反向逻辑)`、`Package C State limit = C0/C1 (0x6C=0)`、`CPU C3/C6 report = Disabled`、`PL1 Ovrd = Enabled (0x13B7=1)`、`PL1 Tau = 56s (0x13B8=0x0038)`、`Core = 30 mV / [-]`、`CLR = 20 mV / [-]`、`SA = 0 mV / [-]`、`PCH DMI ASPM = Disabled`、`L1 Substates = Disabled`、`MemTest = Disabled`；同步提供 `*_DEF` 原版默认伴随版（兼容无 GOP 老显卡）
-- 三层品牌印记（`AMITSE` 顶底栏 `SnowMod-GM8D3-v5.5`、`SnowModBrandDxe` `5A90D301`、`SnowModGopLogoDxe` `5A90D302`）；双语专业汉化（`Setup` 534+119、`Platform` 3959+859、`AMITSE` 140）+ `SimSun 16px` 点阵字库（903 字模，`0` 缺字，`0` 机翻黑名单）
+- 三层品牌印记（`AMITSE` 顶底栏 `SnowMod-GM8D3-v5.6`、`SnowModBrandDxe` `5A90D301`、`SnowModGopLogoDxe` `5A90D302`）；双语专业汉化（`Setup` 534+119、`Platform` 3959+859、`AMITSE` 140）+ `SimSun 16px` 点阵字库（903 字模，`0` 缺字，`0` 机翻黑名单）
 
 > [!CAUTION]
-> **⚡ v5.5 供电与散热安全警告**：`v5.5` 甜点版默认开启 `PL1 Ovrd = 启用`（`1.2x/1.4x` 出厂 TDP）、`PL1 Tau = 56s`、`Core -30 mV / CLR -20 mV / SA 0 mV` 与 `C0/C1`；`*_DEF` 伴随版保持原厂保守默认（`0 mV`、`1.0x/1.2x TDP`、`Tau = 1s`）。供电散热较弱或无直吹风道的板卡建议将 `PL1 Tau` 调回 `1s` 或改刷 `_DEF` 版。
+> **⚡ v5.6 供电与散热安全警告**：`v5.6` 甜点版默认开启 `PL1 Ovrd = 启用`（`1.2x/1.4x` 出厂 TDP）、`PL1 Tau = 56s`、`Core -30 mV / CLR -20 mV / SA 0 mV` 与 `C0/C1`；`*_DEF` 伴随版保持原厂保守默认（`0 mV`、`1.0x/1.2x TDP`、`Tau = 1s`）。供电散热较弱或无直吹风道的板卡建议将 `PL1 Tau` 调回 `1s` 或改刷 `_DEF` 版。
 
 ## 镜像清单与哈希校验
 
 | 文件名 | 说明 | 大小 (Bytes) | MD5 | SHA-256 |
 |---|---|---:|---|---|
-| `GM8D3ZH.ROM` | 甜点版 16MB 完整镜像（编程器） | `16,777,216` | `E252B0C9E609406FAA3A04284F9C4C89` | `E6B811CF515A0CDF773D838F1D9EB735239A4CD53EE686D78273D4AE3AEBC7E7` |
-| `GM8D3ZH_8M.bin` | 甜点版 8MB BIOS 区（Windows/DOS 刷写） | `8,388,608` | `CFB9817070CF0E2B20FD202510CA2D26` | `6D8BB29BAE3B290018B998F2CDFAFB83858A55F4F61E8CC3093AB53BB3E59614` |
-| `GM8D3ZH_DEF.ROM` | 原版默认伴随版 16MB（防黑屏/老卡） | `16,777,216` | `09F99DDBF44C1051E71400F9812E223F` | `EB18A0FD98CEAFE51D475EE85CDEC24193EE6123E159177CCD871D9BD188D0D2` |
-| `GM8D3ZH_DEF_8M.bin` | 原版默认伴随版 8MB（防黑屏/老卡） | `8,388,608` | `F1183EAD7FF9F76D453431406F761A57` | `8F1C70B360DFDEFC6CD0C80AA898D2A21878A6851B0966F1BF972476CA1DAD6B` |
+| `GM8D3ZH.ROM` | 甜点版 16MB 完整镜像（编程器） | `16,777,216` | `F7DAEF88EE2E295ABC451371C2E29EE2` | `5F112F81AE5EDBA2252FD3ACA30A5A12F33DB3A7B190C7A9A0312F7F77E6BE51` |
+| `GM8D3ZH_8M.bin` | 甜点版 8MB BIOS 区（Windows/DOS 刷写） | `8,388,608` | `526788A6B6A07D98F110490A72C66E23` | `9DC34CCBECCD54535068DA715C48B973D6A9F552EE1ECECAA36120C1FEA390D3` |
+| `GM8D3ZH_DEF.ROM` | 原版默认伴随版 16MB（防黑屏/老卡） | `16,777,216` | `08A9C9C7E78045274313D13427E6745A` | `E008ECF90063497CFDD0D16ADC76D0F5E3E68C32F88FFC27527F8FEC39E287E0` |
+| `GM8D3ZH_DEF_8M.bin` | 原版默认伴随版 8MB（防黑屏/老卡） | `8,388,608` | `632A29F00A3ABA4A4AB4E0A1C159D84B` | `1F7CEFD6C5FA6D6E90555AFE009FA6FCDF1038E17FD9C4152115B71841CD1801` |
 
 > **防乱码提示**：如使用 `*_DEF` 或在 CSM 开启状态下进 BIOS，开启 `Above 4G Decoding` 前必须先将 `CSM → 视频` 设为 `UEFI` 并保存重启、禁用 `CSM Support`，否则中文界面会出现乱码。

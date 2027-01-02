@@ -62,7 +62,7 @@
 > **调压时 `偏移符号` 必须选 `[-]`（负号）！** 填 `[+]` 不会生效。
 
 > [!CAUTION]
-> **⚡ v5.5 供电与散热安全警告（必读）**：`v5.5` **甜点版**默认已开启 `PL1 Ovrd = 启用`、`PL1 / PL2 = Auto`（按 CPU 出厂熔丝 TDP **`1.2x / 1.4x`** 运行）、`长期功耗时间窗口 (PL1 Tau) = 56s`、`Core -30 mV` / `CLR -20 mV` / `SA 0 mV` 与 `C0/C1`；**`_DEF` 伴随版保持原厂保守默认**（`0 mV`、`1.0x / 1.2x TDP`、`Tau = 1s`）。**供电散热较弱、无风道直吹或 MOS 管已老化的 X99 主板，建议将 `PL1 Tau` 调回 `1s` / 关闭 `PL1 Ovrd`（或改刷 `_DEF` 版），严禁盲目拉高瓦数或关闭 SVID 通信长时间烤机，以免烧毁供电！**
+> **⚡ v5.6 供电与散热安全警告（必读）**：`v5.6` **甜点版**默认已开启 `PL1 Ovrd = 启用`、`PL1 / PL2 = Auto`（按 CPU 出厂熔丝 TDP **`1.2x / 1.4x`** 运行）、`长期功耗时间窗口 (PL1 Tau) = 56s`、`Core -30 mV` / `CLR -20 mV` / `SA 0 mV` 与 `C0/C1`；**`_DEF` 伴随版保持原厂保守默认**（`0 mV`、`1.0x / 1.2x TDP`、`Tau = 1s`）。**供电散热较弱、无风道直吹或 MOS 管已老化的 X99 主板，建议将 `PL1 Tau` 调回 `1s` / 关闭 `PL1 Ovrd`（或改刷 `_DEF` 版），严禁盲目拉高瓦数或关闭 SVID 通信长时间烤机，以免烧毁供电！**
 
 ### 第三步：按需开启 Win10/11 微码安全旁路
 - 先用 **CPU-Z / HWiNFO** 检查全核睿频（鸡血）是否已生效：**已生效则无需运行**（实测开启微码旁路可能导致内存延迟增加约 `11–12 ns`）；仅当鸡血未生效时，再右键以管理员身份运行 [`微码开关工具.bat`](微码开关工具.bat) 按 **`Y`** 启用微软签名微码旁路并重启（随时可再次运行按 **`R`** 无损还原；**切勿手动直接删除 `System32\mcupdate_GenuineIntel.dll`**，否则 Win10/11 会进开机修复蓝屏循环）。若使用 E5 v4 或 Linux / ESXi 宿主机可跳过本步。
@@ -76,9 +76,9 @@
 
 1. **原厂硬件基座 & SnowMod 品牌印记**
    - 前 8 MB IFD/ME（`0x000000..0x7FFFFF`）与原厂 [`bak/8MTV13.bin`](bak/8MTV13.bin) 逐字节一致；完整保留原厂图形开机 Logo (`7BB28B99`)、`NCT5532D`、`ALC897` 及静态 SMBIOS (`DAF4BF89`)。
-   - `AMITSE.efi` (`B1DA0ADF`) 顶/底栏更新为 `SnowMod-X99BIOS`（重算 PE CheckSum）；注入 `SnowModBrandDxe` (`5A90D301`, `SnowMod-8MT-V13-v5.5`) 更新 SMBIOS Type 0/1/2 Str 3/11（保留 Type 2 Str 1/2）。
-2. **`A134C001` v5.5 + `PpmInitialize` 三点防覆写 + `A134S3Pei`**
-   - 针对本板 `IntelSetup`（总长 `0x17CB`）注入 `A134C001` v5.5（`VariableWrite AND CpuCsrAccess` 小端序 DEPEX）。
+   - `AMITSE.efi` (`B1DA0ADF`) 顶/底栏更新为 `SnowMod-X99BIOS`（重算 PE CheckSum）；注入 `SnowModBrandDxe` (`5A90D301`, `SnowMod-8MT-V13-v5.6`) 更新 SMBIOS Type 0/1/2 Str 3/11（保留 Type 2 Str 1/2）。
+2. **`A134C001` v5.6 + `PpmInitialize` 三点防覆写 + `A134S3Pei`**
+   - 针对本板 `IntelSetup`（总长 `0x17CB`）注入 `A134C001` v5.6（`VariableWrite AND CpuCsrAccess` 小端序 DEPEX）。
    - `PpmInitialize` (`3FFCAE95`, `sigB` 15,008 B) 精确命中并修补 3 处防覆写与锁死点（重算 PE CheckSum）；在 `FV[2]` VTF 前注入 `A134S3Pei`（`ImageBase=0xFFEADD48`；因原厂 `Setup` IFR `ACPI Sleep State` 仅开放 `Suspend Disabled`，`Setup[0x2A]` 保持 `0`）。
 3. **同源移植原生 ReBAR + IFR 解锁与 `$SPF` 同步 + 四重默认值**
    - 移植 `TF V3.0` 原生 `PciBus`（`3C1DE39F`），重定位 `Setup` 缓冲长度 `0x53 -> 0x7D`、完整映射全部 33 个 `Setup` 偏移并把 `Above 4G` 与 `ReBAR` 双策略同时绑定至 `Setup[0x47]`。
@@ -109,10 +109,10 @@ Huananzhi-X99-8M-T-V1.3/
 
 | 文件 | 大小 (Bytes) | 说明 | MD5 | SHA-256 |
 |---|---:|---|---|---|
-| **`8MTZH.ROM`** | `16,777,216` | 甜点版 16MB 完整镜像 | `8afdc27b814b3a5567ea2161740d6912` | `4ca2273ecccadcb075d940f4dbc91aaddd56e9bd68dc84f1a9019ba871553b75` |
-| **`8MTZH_8M.bin`** | `8,388,608` | 甜点版 8MB 纯 BIOS Region | `098c8c689a7efc66c53aece719a0de0a` | `af19f23641dcb66ae85e1e02320ca64dcd87298a9caca5c9ee40e648edcf16b7` |
-| **`8MTZH_DEF.ROM`** | `16,777,216` | 原版默认版 16MB 完整镜像（老显卡兼容） | `597afc45dec88fa8ae1815b00ef68af6` | `46647fcc90d779cf089a286e97308efa459ed72e1de58dbfff9ef4c0c91bc68d` |
-| **`8MTZH_DEF_8M.bin`** | `8,388,608` | 原版默认版 8MB 纯 BIOS 区（老显卡兼容） | `333a1c5115cd50714cb3471728d96c16` | `8f146721f94e04bec0b13a24732f9fdb8c82c5bca42ac3780d7dfbd53ee0742b` |
+| **`8MTZH.ROM`** | `16,777,216` | 甜点版 16MB 完整镜像 | `aafbc15dc9af5cc3d2e21e259dbf56bf` | `90aebeafeb622fa938e55a27c6549e8ba7b22a4d4161e1ac1e7e4ae2a5c180a3` |
+| **`8MTZH_8M.bin`** | `8,388,608` | 甜点版 8MB 纯 BIOS Region | `0d1348837e3e62c6d7d6ede4deaf0211` | `85676e080cac34b69d25fabd68da3715064f4acfbe6fc566d302c06b613b363b` |
+| **`8MTZH_DEF.ROM`** | `16,777,216` | 原版默认版 16MB 完整镜像（老显卡兼容） | `f73b4d5da9f0ba4cd879c71e0247c743` | `740a2bc1b1332781371e4766ce6bf07bb1001dd5294a16795bdf7607ecaba427` |
+| **`8MTZH_DEF_8M.bin`** | `8,388,608` | 原版默认版 8MB 纯 BIOS 区（老显卡兼容） | `fe1a00df478e367eaae8b34b167f8bcf` | `fcc164fc49faba4224a1163f5484e43c07a36650a856585e491f188fc6b04138` |
 | [`bak/8MTV13.bin`](bak/8MTV13.bin) | `16,777,216` | 原厂 16MB 备份底包（`X98MT005`） | `d6891fa9de5b152aa62641e237bbeddb` | `4d227726d2fd216845742d536b49d8cc7c664e16ef792310f028758879c645f8` |
 
 </details>

@@ -550,6 +550,7 @@ if ($FirmwareType -ne 'UEFI') {
                 if ($val -band 0x00000100) { $flags += 'TURBO_APPLIED(启动阶段标志)' }
                 if ($val -band 0x00010000) { $flags += 'OC_LOCK_SKIPPED' }
                 if ($val -band 0x00020000) { $flags += 'DIAG_VERIFY_FAIL(旧版含控制位差，见快照)' }
+                if ($val -band 0x00040000) { $flags += 'SVID_WARM_RESET_DONE(已自动热复位)' }
                 if ($val -band 0x00000200) { $flags += 'CSR0_MIRRORED' }
                 if ($val -band 0x00000400) { $flags += 'CSR0_LOCKED_SKIP' }
                 if ($val -band 0x00000800) { $flags += 'TAU610_WRITTEN' }

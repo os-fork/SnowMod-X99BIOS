@@ -1,4 +1,4 @@
-# JGINYUE X99M-G D4/ARGB V2.3 — SnowMod-X99BIOS v5.5
+# JGINYUE X99M-G D4/ARGB V2.3 — SnowMod-X99BIOS v5.6
 
 > `兼容性体检.bat` creates a local hardware report without running FPT. Review it and press C to copy. Share only the JSON, never logs or backups.
 
@@ -24,9 +24,9 @@
 | Stock Image | `bak/X99MG007.bin` (16 MB, `MD5=2d41e98a4fb20a5222c47e644456509a`) |
 | Lower 8 MB (`IFD+ME`) | Preserved byte-for-byte from stock |
 
-## 2. Highlights (SnowMod-X99BIOS v5.5)
+## 2. Highlights (SnowMod-X99BIOS v5.6)
 
-- **Microcode & Dynamic Turbo/UV**: Removed `0x000306F2` (kept `0x306F1`/`0x406F0`/`0x406F1`, `MPDT`, and `FIT`); injected `A134C001` v5.5 dynamic all-core turbo & IA/CLR/SA undervolt driver + 3-site `PpmInitialize` patch + `A134S3Pei`.
+- **Microcode & Dynamic Turbo/UV**: Removed `0x000306F2` (kept `0x306F1`/`0x406F0`/`0x406F1`, `MPDT`, and `FIT`); injected `A134C001` v5.6 dynamic all-core turbo & IA/CLR/SA undervolt driver + 3-site `PpmInitialize` patch + `A134S3Pei`.
 - **Native Resizable BAR**: Keeps stock native ReBAR `PciBus` (`Above 4G` at `0x47`, `Re-Size BAR` at `0x48`), enabled by default in the sweetspot build.
 - **Four-Way Defaults & Branding**: Unlocked hidden menus, sweetspot defaults (`Above 4G`/`Re-Size BAR`/`OC Feature` enabled, `CSM` disabled, `UEFI` OpROM, `[-]` offset prefix at `0 mV`), plus stock-default `_DEF` build; `AMITSE` banners, `SnowModBrandDxe` (`5A90D301`), `SnowModGopLogoDxe` (`5A90D302`), and SimSun 16px Chinese localization (916 glyphs, 0 missing).
 
@@ -34,10 +34,10 @@
 
 | File | Size | MD5 | SHA-256 |
 | :--- | :--- | :--- | :--- |
-| `MGV23ZH.ROM` | 16,777,216 B | `ceb9c205f8de9ba7c3d717fe239213ac` | `ce7ecc9fa0b83c3ba0c4391f0aaeee8dfbe146b25c8eb43d078bef09eb766b58` |
-| `MGV23ZH_8M.bin` | 8,388,608 B | `d6e2f570a9498a78827f1f2d0de58812` | `23d0b8ff731c27ecf4f263118d21eb446d13edac80d3fa0be1189e58f4f22117` |
-| `MGV23ZH_DEF.ROM` | 16,777,216 B | `2f453862ed5147f65cf9ea8b17d63b00` | `198b75246b4bafc75c7812fec38a926c9b1e6b07170191ed2911b12bbe57ce86` |
-| `MGV23ZH_DEF_8M.bin` | 8,388,608 B | `72e0dd7a61a797d5e91258634c333fac` | `52fddc6a129c1b6767d30cb678de7e68230f22e282c84eec5637974cabc7c952` |
+| `MGV23ZH.ROM` | 16,777,216 B | `6a905f9b321385d6d537362a53ca6754` | `222586f7381d901f45cfb35f85211abacc037de011a0f7745bb0864dc526f842` |
+| `MGV23ZH_8M.bin` | 8,388,608 B | `00002fd11b1c0f3222a0310627885fb7` | `75886706ee8f637ea341111c4f98e52520027999bc2bafd2ab09e01ae46d29cf` |
+| `MGV23ZH_DEF.ROM` | 16,777,216 B | `437cda896855cf97a46b02b1732cac91` | `0931cab7d4d8297712b7cd62a961d21aa17364b675eaba934d4a9f890aea17b4` |
+| `MGV23ZH_DEF_8M.bin` | 8,388,608 B | `e69c2b103d588bfc40266e07eaa74267` | `2c5a8bf1bee5d9ca1339010d32b38abcfcead1f3848637d808b29548b1982497` |
 
 ## 4. Flashing Notes
 

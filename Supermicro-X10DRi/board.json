@@ -19,7 +19,7 @@
       "name": "X10DRIZH.ROM",
       "size": 16777216,
       "role": "full_rom",
-      "sha256": "96b7a918715f53b17ab2b00c7d57a542b0eaa9cfd7a03010335303bb7048bcca",
+      "sha256": "31f550f34e2e0a11da8e3d46e56b0c6617a8aecba5c450c6b432628776ad384e",
       "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/Supermicro-X10DRi/X10DRIZH.ROM",
       "biosOffset": 8388608,
       "biosSize": 8388608
@@ -28,7 +28,7 @@
       "name": "X10DRIZH_DEF.ROM",
       "size": 16777216,
       "role": "full_rom_default",
-      "sha256": "12a1011b4efe8dcd1f1d9442b315929eed724f5103fc6ceba9268eb71df5d3a7",
+      "sha256": "b29c17aa37e424da9230ad16ad35cb375f77d387a089bfc24e9df00017a2d28b",
       "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/Supermicro-X10DRi/X10DRIZH_DEF.ROM",
       "biosOffset": 8388608,
       "biosSize": 8388608

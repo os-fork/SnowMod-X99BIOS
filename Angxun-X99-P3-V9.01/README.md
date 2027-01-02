@@ -27,7 +27,7 @@
 ## ✨ 刷完能带来什么？
 
 * **中英对照与批注菜单 + SimSun 16px 点阵字库**：左栏精简专业中文，右栏首行保留 `[Original English Name]` 英文原名对照与 `[本固件]` 实效批注，内置 **896 字形** `SimSun 16px` 点阵字库，0 缺字。
-* **E5 v3 全核鸡血 + IA/CLR/SA 独立降压**：内置 `A134C001` v5.5 引擎 + `A134S3Pei` v5.5 + `PpmInitialize` 3 点防覆写补丁（`SmOcSnap` 只读快照可用 `鸡血超频检测.bat` 查看），支持 `5–1000 mV` 负压保护钳位与 `MSR 0x601` 电流上限控制；甜点版默认 `Core -30 mV` / `CLR -20 mV` / `SA 0 mV`、`PL1 Tau = 56s`、`1.2x/1.4x TDP`、`C0/C1`（`_DEF` 版保持原厂默认）。插 E5 v4 也可直插使用。
+* **E5 v3 全核鸡血 + IA/CLR/SA 独立降压**：内置 `A134C001` v5.6 引擎 + `A134S3Pei` v5.6 + `PpmInitialize` 3 点防覆写补丁（`SmOcSnap` 只读快照可用 `鸡血超频检测.bat` 查看），支持 `5–1000 mV` 负压保护钳位与 `MSR 0x601` 电流上限控制；甜点版默认 `Core -30 mV` / `CLR -20 mV` / `SA 0 mV`、`PL1 Tau = 56s`、`1.2x/1.4x TDP`、`C0/C1`（`_DEF` 版保持原厂默认）。插 E5 v4 也可直插使用。
 * **原厂原生 ReBAR 开箱即用（免工具）**：保留原厂原生 `PciBus` ReBAR 引擎，默认开启 `大于 4G 地址解码`（`Setup[0x47]`）与 `Resizable BAR 支持`（`Setup[0x48]`）并禁用 `CSM`（`Setup[0x74]`），清 CMOS 后无需运行 `ReBarState.exe`。
 * **解锁隐藏菜单 + 稳定性调优**：解除 `超频设置 (0x03F0)`、`页面策略 (0x007D)`、`内存训练 (0x007E)`、`XE 倍频限制 (0x0381)` 隐藏限制（原厂已开放 `内存时序与电压手动调节 0x0081`），默认关闭 C3/C6、PCIe ASPM/L1 节能与 MemTest。
 
@@ -63,19 +63,19 @@
 
 | 文件 | 大小 (Bytes) | 说明 | MD5 | SHA-256 |
 |---|---:|---|---|---|
-| **`AXP3V901ZH_8M.bin`** | `8,388,608` | 魔改 8MB 纯 BIOS 区（Windows `-bios` 首选） | `cab60d3f80ba25c97e6e9ee3530abf6a` | `0090b5905986fa4f1e5c4eb3593f450043767595838fbd5fe19259036b55acea` |
-| **`AXP3V901ZH_DEF_8M.bin`** | `8,388,608` | 原版默认版 8MB 纯 BIOS 区（老显卡/无 GOP 兼容） | `1aeb1907494dc2f27b4f92f5e49ea944` | `0be3107383bcbce7c44ca2a8b94426a4215bb4e0eac772117c8957fadef99cd4` |
-| **`AXP3V901ZH.ROM`** | `16,777,216` | 魔改 16MB 完整镜像（前 8MB 原厂 IFD/ME） | `a70a1bbc8414bf74b3aeeb574f9aff4a` | `e0d98c1ac8639a28da75bb041b7ffc76fc8e147891baaa299a2ed4a273e5ac91` |
-| **`AXP3V901ZH_DEF.ROM`** | `16,777,216` | 原版默认版 16MB 完整镜像（前 8MB 原厂 IFD/ME） | `1cc2bdd84c235ed3fbd18aa9cb380b66` | `0e2ba142f5eb5efe7290790a972831293b3fc8a9b2584207b8d3557ca0e209d9` |
+| **`AXP3V901ZH_8M.bin`** | `8,388,608` | 魔改 8MB 纯 BIOS 区（Windows `-bios` 首选） | `793c617d2d2734c4e8d8addd6aaaa946` | `b3bf40afb35faec98a4b461044517fa23a73ae01ce19a11d673c7abdb6156a80` |
+| **`AXP3V901ZH_DEF_8M.bin`** | `8,388,608` | 原版默认版 8MB 纯 BIOS 区（老显卡/无 GOP 兼容） | `ef89a686c696dc5577719e9d4d434353` | `bc5ff8ce6ea3b1ea34f593fa9acfd3e7c9f2619743005b98d31da8b6bc996680` |
+| **`AXP3V901ZH.ROM`** | `16,777,216` | 魔改 16MB 完整镜像（前 8MB 原厂 IFD/ME） | `55a7ab7fdc26ef8ff86077621b8ccecb` | `13d6914ec2241f30a9b14e6e2d504d7e47c23bacdfcf4ef88195863deae07c0d` |
+| **`AXP3V901ZH_DEF.ROM`** | `16,777,216` | 原版默认版 16MB 完整镜像（前 8MB 原厂 IFD/ME） | `a49025b107ed41498fecfb04190c357a` | `ea255172feb857528121179f5244c4980fbb871ae039dcdd582a79d82c5778d5` |
 | [`bak/X99P3002.bin`](bak/X99P3002.bin) | `16,777,216` | 原厂 16MB 底包（`X99P3002`，2025-11-19） | `689760454b8bddf851d7c9690c1a4657` | `a3399bdac8f7e51119a25b7c662464a204228c30f94fefdf1f5fc5ee5a487d33` |
 
 <details>
 <summary>⚙️ 点击展开：底层技术摘要</summary>
 
 * **微码与 FIT/MPDT**：仅移除 `0x000306F2 rev 0x3D`，保留 `0x0306F1 (0x80000013)`、`0x0406F0 (0x00000014)` 与 E5 v4 `0x0406F1 (0x0B000038)`，固定 `MPDT` 尾标并更新 `FIT Type 0x01`。
-* **`A134C001` v5.5 + `A134S3Pei` v5.5 + `PpmInitialize` 3 点补丁**：适配 `IntelSetup = 0x17CB`（`OC Feature=0x161E`、`OC Lock=0x13DC` 反向逻辑、`PL1=0x13B5/0x13B7/0x13B8`、`Core=0x1644/0x1646`、`CLR=0x167F/0x1681`、`SA=0x1684/0x1686`）；诊断标签 `P390A134Dig`。
+* **`A134C001` v5.6 + `A134S3Pei` v5.6 + `PpmInitialize` 3 点补丁**：适配 `IntelSetup = 0x17CB`（`OC Feature=0x161E`、`OC Lock=0x13DC` 反向逻辑、`PL1=0x13B5/0x13B7/0x13B8`、`Core=0x1644/0x1646`、`CLR=0x167F/0x1681`、`SA=0x1684/0x1686`）；诊断标签 `P390A134Dig`。
 * **菜单解锁与四重默认同步**：原位解锁 `0x03F0`（`0x1620C`）、`0x007D/0x007E`（`0x37A0C`）、`0x0381`（`0x3A7FA`）；`Setup = 0x7D`（`Above 4G=0x47`、`ReBAR=0x48`、`CSM=0x74`、`Storage/Video/Other=0x7A/0x7B/0x7C`），四重默认存储（`NVRAM`/`9221315B`/`$SPF`/`IFR`）全同步。
-* **品牌与字库**：`AMITSE` 顶底栏 `SnowMod-X99BIOS`、`SnowModBrandDxe`（`SnowMod-AXP3V901-v5.5` / `12/23/2026`）、静态 Logo `492×400`、`SimSun 16px` `896` 字形（0 缺字、0 黑名单）。
+* **品牌与字库**：`AMITSE` 顶底栏 `SnowMod-X99BIOS`、`SnowModBrandDxe`（`SnowMod-AXP3V901-v5.6` / `01/01/2027`）、静态 Logo `492×400`、`SimSun 16px` `896` 字形（0 缺字、0 黑名单）。
 * **校验提示**：`UEFIExtract_win64.exe report` 全镜像 **0 告警**。
 
 </details>

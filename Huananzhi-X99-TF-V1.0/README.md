@@ -67,10 +67,10 @@
 | `CPU C 状态控制 → 封装 C 状态限制 / C3 / C6 报告` | `C0/C1 状态` / `禁用` / `禁用`（已默认） | 防止大幅降压下轻重负载切换瞬间掉压冻屏 |
 
 > [!WARNING]
-> **调压前必看：`偏移符号` 必须选 `[-]`（负号，本固件已预设）！** 切勿改成 `[+]`（引擎会安全跳过正压）；`A134C001` v5.5 保留 OC Mailbox 防溢出保护 `<= 1000 mV`（锁倍频 E5-26xx v3 仅支持 `[-]`；不锁倍频 XE / 16xx v3 已支持 `[+]` 与固定电压 Override）。
+> **调压前必看：`偏移符号` 必须选 `[-]`（负号，本固件已预设）！** 切勿改成 `[+]`（引擎会安全跳过正压）；`A134C001` v5.6 保留 OC Mailbox 防溢出保护 `<= 1000 mV`（锁倍频 E5-26xx v3 仅支持 `[-]`；不锁倍频 XE / 16xx v3 已支持 `[+]` 与固定电压 Override）。
 
 > [!CAUTION]
-> **⚡ v5.5 供电与散热安全警告（必读）**：`v5.5` **甜点版**默认已开启 `PL1 Ovrd = 启用`、`PL1 / PL2 = Auto`（按 CPU 出厂熔丝 TDP **`1.2x / 1.4x`** 运行）、`长期功耗时间窗口 (PL1 Tau) = 56s`、`Core -30 mV` / `CLR -20 mV` / `SA 0 mV` 与 `C0/C1`；**`_DEF` 伴随版保持原厂保守默认**（`0 mV`、`1.0x / 1.2x TDP`、`Tau = 1s`）。**供电散热较弱、无风道直吹或 MOS 管已老化的 X99 主板，建议将 `PL1 Tau` 调回 `1s` / 关闭 `PL1 Ovrd`（或改刷 `_DEF` 版），严禁盲目拉高瓦数或关闭 SVID 通信长时间烤机，以免烧毁供电！**
+> **⚡ v5.6 供电与散热安全警告（必读）**：`v5.6` **甜点版**默认已开启 `PL1 Ovrd = 启用`、`PL1 / PL2 = Auto`（按 CPU 出厂熔丝 TDP **`1.2x / 1.4x`** 运行）、`长期功耗时间窗口 (PL1 Tau) = 56s`、`Core -30 mV` / `CLR -20 mV` / `SA 0 mV` 与 `C0/C1`；**`_DEF` 伴随版保持原厂保守默认**（`0 mV`、`1.0x / 1.2x TDP`、`Tau = 1s`）。**供电散热较弱、无风道直吹或 MOS 管已老化的 X99 主板，建议将 `PL1 Tau` 调回 `1s` / 关闭 `PL1 Ovrd`（或改刷 `_DEF` 版），严禁盲目拉高瓦数或关闭 SVID 通信长时间烤机，以免烧毁供电！**
 
 ### 第三步：按需开启 Win10/11 微码安全旁路与验证
 
@@ -116,8 +116,8 @@ A：
    * 原厂基底为 16MB 完整镜像 `bak/tfjix30.bin`（`$FID = G3X99016`，`2021-10-01`，`ME 9.1.40.1000`）；
    * 将原机第三方 `XFMod`（`98171327`）干净剥离并回填为 `PAD`；修复 2021 年残缺的 `FIT[3]` / `FIT[4]`（`0xFFE8ADB0`，`FIT[4]` 清零为 `0xFF`）；
    * `AMITSE` 顶/底栏更新为 `SnowMod-X99BIOS`（重算 PE CheckSum），注入 `SnowModBrandDxe`（`SnowMod-TFV10-v5.5`）更新品牌与 SMBIOS 信息（产品名 `X99-TF V1.0 (SnowMod-X99BIOS)`，版本 `V1.0 / SnowMod-v5.1`）。
-2. **`A134C001` v5.5 + `A134S3Pei` S3 唤醒恢复 + `IntelSetup` 适配**
-   * 针对本板 `IntelSetup`（总长 **`0x17CB`**，诊断变量 `Sm17CBA134D`）注入 `A134C001` v5.5，支持全核睿频解锁与 IA / CLR / SA 三路独立 `[-]` 负压（`5–110 mV`），并同步 PL1/PL2 与 PCU CSR 功耗墙；
+2. **`A134C001` v5.6 + `A134S3Pei` S3 唤醒恢复 + `IntelSetup` 适配**
+   * 针对本板 `IntelSetup`（总长 **`0x17CB`**，诊断变量 `Sm17CBA134D`）注入 `A134C001` v5.6，支持全核睿频解锁与 IA / CLR / SA 三路独立 `[-]` 负压（`5–110 mV`），并同步 PL1/PL2 与 PCU CSR 功耗墙；
    * 注入 32 位 XIP `A134S3Pei` 驱动，甜点版启用 S3 休眠唤醒恢复（`Setup[0x0A]=2`），`_DEF` 恢复原厂默认设置；`has_s3_option=true`。
 3. **移植原生 ReBAR `PciBus` + `Form 0x0081` 解锁与 `$SPF` 同步**
    * 移植 `Huananzhi-X99-TF-V3.0` 的原生 ReBAR `PciBus`（`Setup=0x53`，绑定 `Above 4G Decoding @ Setup[0x1E]`）；四重默认存储同步启用 `Above 4G` / `ReBAR`、禁用 `CSM`、OpROM 统一为 UEFI，清 CMOS 后无需 `ReBarState.exe`；
@@ -152,10 +152,10 @@ Huananzhi-X99-TF-V1.0/
 
 | 文件 | 大小 (Bytes) | 说明 | MD5 | SHA-256 |
 |---|---:|---|---|---|
-| **`TFV10ZH_8M.bin`** | `8,388,608` | 甜点版 8MB 纯 BIOS 区（Windows `-bios` 首选） | `1bb7b03f96fb39d60e4e4c485ed5b272` | `4878919103fecc89653ac96d66eb6780ce7d866f8de10e3853d70ef49bf01d3a` |
-| **`TFV10ZH_DEF_8M.bin`** | `8,388,608` | 原版默认版 8MB 纯 BIOS 区（保留原厂默认设置，老显卡/无 GOP 兼容） | `32d68cec406a51c6dba504f14e975cdc` | `6b3ecb1387262bf15574d569a7f5d57c48ddb81b36a4e36dd13be07a0759a597` |
-| **`TFV10ZH.ROM`** | `16,777,216` | 魔改 16MB 完整镜像（原厂 IFD/ME + 魔改 BIOS 区） | `f8acf2e265326816eac1209aa8aa53e4` | `d341644a24932bcaf2320027dba8c1414820c118f10e2d86e5c6e28161393449` |
-| **`TFV10ZH_DEF.ROM`** | `16,777,216` | 原版默认版 16MB 完整镜像（保留原厂默认设置，老显卡兼容） | `1c56246ce4364de4efa9734bdace1c8c` | `8da87d3c934c6af9925f04ba16e52e2c622760178dfd4ade6b6967cc6401fa67` |
+| **`TFV10ZH_8M.bin`** | `8,388,608` | 甜点版 8MB 纯 BIOS 区（Windows `-bios` 首选） | `bcb8603e03676d8ad4d0d75bffc6923e` | `599c28327080bd4699e3637921676d4c7d25c9aeea9ff0f3bf7c4160f9bf952b` |
+| **`TFV10ZH_DEF_8M.bin`** | `8,388,608` | 原版默认版 8MB 纯 BIOS 区（保留原厂默认设置，老显卡/无 GOP 兼容） | `2514d0363681098fdc8f5f47febdfade` | `4296e26a011dff7e6b7108d616a920a08567c548dda8845ceec2af55782b55bd` |
+| **`TFV10ZH.ROM`** | `16,777,216` | 魔改 16MB 完整镜像（原厂 IFD/ME + 魔改 BIOS 区） | `fd758a757d214d0d3d39fcef39924c6a` | `256b01b1ef3d5c28c5d76e687e641b29f3cb351337310a3cf6c95cded6531135` |
+| **`TFV10ZH_DEF.ROM`** | `16,777,216` | 原版默认版 16MB 完整镜像（保留原厂默认设置，老显卡兼容） | `c851dfd5e0728da733b25deb841b3afd` | `9a52ea2978cc72d1ab4e38a1cfd9682c6b695bb3d52b54a7ddf33030bb72bb07` |
 | [`bak/tfjix30.bin`](bak/tfjix30.bin) | `16,777,216` | 原厂 16MB 底包（`$FID = G3X99016`，`2021-10-01`） | `9ABE039FA76410561C410122F502F2E4` | `BCBD7594CA66F4D18D26A1D2980F238ACAFEDB8E2ED646DCBAA0E5D2297EE7AC` |
 
 </details>

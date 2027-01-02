@@ -41,14 +41,14 @@
 
 - **原厂基底**：`bak/QD3V10.bin`（`16,777,216 B`，`$FID = H81X9903`，`ME 9.1.30.1008`，`PCHSTRP0 = 0x0020D7A2`）
 - **微码 / FIT / MPDT**：精准移除 `0x000306F2 (rev 0x3D)`，保留 `0x0306F1 (0x80000013)`、`0x0406F0 (0x14)`、`0x0406F1 (0xB000038)`；`MPDT` 固定于 `ffs_end - 0x10`，`FIT @ 0xFFD90000` 同步完成。
-- **品牌印记**：`AMITSE` 顶底栏 `SnowMod-X99BIOS` + `SnowModBrandDxe`（`SnowMod-QD3-v5.6`，`12/28/2026`，保留 Type 2 原厂 `HUANANZHI / X99-QD3`）+ `SnowModGopLogoDxe`（`5A90D302`）。
+- **品牌印记**：`AMITSE` 顶底栏 `SnowMod-X99BIOS` + `SnowModBrandDxe`（`SnowMod-QD3-v5.6`，`01/01/2027`，保留 Type 2 原厂 `HUANANZHI / X99-QD3`）+ `SnowModGopLogoDxe`（`5A90D302`）。
 - **默认预设对比**：甜点版 `Above 4G = 1`、`CSM = 0`、`Storage/Video/Other PCI = UEFI`、`ACPI Sleep = S3 (2)`、`OC Feature = 1`、`OC Lock = 1 (Disable)`、`Pkg C-State = C0/C1 (0)`、`C3/C6/DMI ASPM/L1 Substates/MemTest = 0`、`PL1 Ovrd = 1 / Auto (1.2x/1.4x TDP) / Tau = 56s`、`Core = -30 mV`、`CLR = -20 mV`、`SA = 0 mV`；`_DEF` 版四重默认全量还原原厂。
 - **驱动栈说明**：本板编译自仓库当前 `common/src`（`SnowMod v5.6`，默认模式 0 等同全动态鸡血，暂未实机测试）。
 
 | 文件 | 大小 | MD5 | SHA-256 |
 |---|---|---|---|
 | `bak/QD3V10.bin` | `16,777,216` B | `38962b73081be4abe22bd7d3601abc1e` | `4f288b5d79b101c055c6dc0315d88c0906784a16349798f5053f830ffbed7219` |
-| `QD3ZH.ROM` | `16,777,216` B | `4c27757d3ad7a6bb1981bb01c74b1698` | `11972111cb939eee7c5c054eb869219d60d536d023520d1ff147c9a446665e73` |
-| `QD3ZH_8M.bin` | `8,388,608` B | `713b3b7d1424fb05175616c37ac60ef2` | `c801f9785f966eaf49377fc4fe7ec13e0982c6235403d90233ed13cfcd35a7e5` |
-| `QD3ZH_DEF.ROM` | `16,777,216` B | `6fe2017d28d9849d6162963897675975` | `e6e911d13e4b0fb936614f6ae1a381898dd3ee91fa7d651d4961f1553ada1c9b` |
-| `QD3ZH_DEF_8M.bin` | `8,388,608` B | `31f7d8e481ed5f3551f18d1adc30d7ed` | `f95a0fcc0a596dbc3472ca94fd4322d716346d2c21fb7235a7baf17e9cbe0102` |
+| `QD3ZH.ROM` | `16,777,216` B | `e3035cfe68d73559ca9b5a567e0a8428` | `381e97ba1393c12184bccf005d632b978e253a89b188646b4d836738f93b9497` |
+| `QD3ZH_8M.bin` | `8,388,608` B | `7c55ed0cb111cd4b53a504886f615247` | `9b0a031c94cc23e8dde009e8d9bfe870e83e75e6461568b0ae2fb2a152b869d7` |
+| `QD3ZH_DEF.ROM` | `16,777,216` B | `700008cbaa762162dc2f896f637e562a` | `2401306b3be51b8e3b8c73c37142dd098f5767038cf438a2f8756cf74217bf70` |
+| `QD3ZH_DEF_8M.bin` | `8,388,608` B | `b30736303b7319b063ff0c1d8b014096` | `db20afcf99b2096e8bf108077cec1619a7d11eab5e08049de51e6bd2f4a2d944` |

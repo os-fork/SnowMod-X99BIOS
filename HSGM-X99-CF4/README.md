@@ -1,4 +1,4 @@
-# 火神革命 HSGM X99-CF4 — SnowMod-X99BIOS v5.5
+# 火神革命 HSGM X99-CF4 — SnowMod-X99BIOS v5.6
 
 > `兼容性体检.bat` 只读检测硬件，不运行 FPT。检查内容后按 C 复制。反馈时仅分享兼容性 JSON，切勿公开原始日志或备份。
 
@@ -27,7 +27,7 @@
 
 - **彻底清洗玩家备份脏 NVRAM**：原机备份 `FV[0]` 含 273 条、`FV[1]` 含 195 条玩家运行变量（含个人 `BootOrder`/`Boot0000`/`Setup`/`IntelSetup`）。本固件已完全擦除玩家变量，基于原厂 `9221315B` 重建纯净单 `StdDefaults` 激活卷并擦除 `FV[1]` 为全 `0xFF`。
 - **移植同源原生 Resizable BAR (`PciBus`)**：`CF4` 原厂 `PciBus`（`68,800 B`）与 `HSGM-X99-PF4` 原厂仅相差 1 字节（`Setup` 长度 `@0xE3A7: 0x57 vs 0x53`）。本固件移植 `PF4` 原生 ReBAR `PciBus`（`69,440 B`），将 `GetVariable("Setup")` 缓冲精确修补为 `0x57`（`@0xE5D4`），反汇编确认 `Above 4G` 与 `ReBAR` 均绑定 `Setup[0x1E]`，甜点版默认开启，无需 `ReBarState.exe`。
-- **微码清理、`A134C001` v5.5 与 `A134S3Pei`**：仅移除 `0x000306F2 rev 0x3D`（保留 `0x306F1`/`0x406F0`/`0x406F1 rev 0x0B00002E`、`MPDT` 与 `FIT`）；注入 `A134C001` v5.5（`IntelSetup = 0x17CB`）并应用 `PpmInitialize`（`sigA`）三点防覆写补丁；在 `FV[3]` 空闲槽位注入 32 位 XIP `A134S3Pei`。
+- **微码清理、`A134C001` v5.6 与 `A134S3Pei`**：仅移除 `0x000306F2 rev 0x3D`（保留 `0x306F1`/`0x406F0`/`0x406F1 rev 0x0B00002E`、`MPDT` 与 `FIT`）；注入 `A134C001` v5.6（`IntelSetup = 0x17CB`）并应用 `PpmInitialize`（`sigA`）三点防覆写补丁；在 `FV[3]` 空闲槽位注入 32 位 XIP `A134S3Pei`。
 - **解锁隐藏菜单与 `Form 0x0081` + `$SPF` 同步**：解锁 `0x03F0`、`0x007D`、`0x007E`、`0x0381`，在 `Form 0x0004` 插入指向 **`Form 0x0081`（内存时序与电压手动调节）** 的 `EFI_IFR_REF`（`QID=0x2852`），同步平移 `$SPF` 2,112 处偏移指针并补齐 `CONTROL_INFO` 与 `PageParentID`。
 - **解除原厂 `UncoreInitPeim` 命令时序（Command Timing）`3N` 硬编码锁（2026-12-22 修复，方案 B）**：排查发现原厂 `UncoreInitPeim`（`0x8E261`）直接硬编码 `mov byte ptr [esi+0x3d5], 3`，无视 BIOS 菜单设置。本版通过 `.text` 尾部 `0x926C0` Trampoline 补丁动态读取 `IntelSetup+0x1245`：**选 `自动 (0)`（或非法值 `>3`）仍安全回退原厂 `3N` 保底兼容；手动选 `1N / 2N / 3N` 按玩家设定真实生效**。
 - **四重默认同步 + `_DEF` 伴随版 + 品牌双语汉化**：甜点版默认关闭 CSM、OpROM 统一 UEFI、开启 Above 4G/ReBAR/S3/C0/C1 封装 C 状态、`Core -30 mV` / `CLR -20 mV` / `SA 0 mV`（符号默认 `[-]`、`PL1 Tau = 56s`、`1.2x/1.4x TDP`）、禁用 C3/C6 与 `PCH DMI ASPM`；`CF4ZH_DEF` 全量恢复原厂默认以兼容无 GOP 老显卡。内置 `AMITSE` 顶底栏、`SnowModBrandDxe` (`5A90D301`)、`SnowModGopLogoDxe` (`5A90D302`) 与 `SimSun 16px` 双语汉化（901 字形，0 缺字）。
@@ -39,10 +39,10 @@
 
 | 文件 | 大小 | MD5 | SHA-256 |
 | :--- | :--- | :--- | :--- |
-| **`CF4ZH.ROM`** | `16,777,216 B` | `54ba6b9d081e898c83c5e5c1d2611c67` | `c5dc1e3130f5adc26d56afdc85e5de1b98f72e80c23e6c9e77d196b8e077eb5a` |
-| **`CF4ZH_8M.bin`** | `8,388,608 B` | `ff567af54a785f5ebff9aeff373bc508` | `0f4e5374e670cf741757824f83e6c7ad42907bac16a6eb5bf446d3dc0e6b9c37` |
-| **`CF4ZH_DEF.ROM`** | `16,777,216 B` | `4a0158d405991b71ae1512cfc0b0bc31` | `570a10c4293b031069563319195956a232623392b9dd714ac8a7ea89f71cfe58` |
-| **`CF4ZH_DEF_8M.bin`** | `8,388,608 B` | `d74b0b7c97bdbd9d383d6017e912ee6f` | `478ab19f16591dc3a35a77baee6a001bce2279592e63c91b9389b9330c1f96c7` |
+| **`CF4ZH.ROM`** | `16,777,216 B` | `612a45d828309b740c5807cb226c83a8` | `bb0281dbb9d583de6be9d7b153faf031f9dc2bc267b490e0937005ea39894967` |
+| **`CF4ZH_8M.bin`** | `8,388,608 B` | `b6998afaa9a4323079269e797af5b5ba` | `70565ac2ceda8fdaa78e731391d3056f0efe6a50a6cabb151ef88535c7c66674` |
+| **`CF4ZH_DEF.ROM`** | `16,777,216 B` | `6ae632d5beb0cef098acdd5bef926243` | `5a079128b863e4796daa9576e6abdc1862377eb41f5afbfcb0a50eec27df44c5` |
+| **`CF4ZH_DEF_8M.bin`** | `8,388,608 B` | `d103a6d1c86f87cd9a9009b8b845fcad` | `b588f0fcd88c3e5a635d534e7dde00f2140803a5111207cbd1edf1b84eed52e7` |
 | [`bak/HSGM_CF4_stock.rom`](bak/HSGM_CF4_stock.rom) | `16,777,216 B` | `cb601aca69132866bf3b073594877a8b` | `ee4ee05ec822b4029aafcfdfc660bba7e6f37f153bae81a10d30a3da641abe00` |
 
 ## 4. 刷写说明

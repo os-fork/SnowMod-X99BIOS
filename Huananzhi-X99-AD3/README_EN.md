@@ -68,7 +68,7 @@ Deeply customized from HUANANZHI's official **X99-AD3 V4.4 (2023-03-01)** stock 
 > If `偏移符号` (`Offset Prefix`) is set to `[+]` (positive), the engine does not take effect; supported range is `20–110 mV` (`5 mV` steps).
 
 > [!CAUTION]
-> **⚡ v5.5 VRM & Power Delivery Safety Warning (Mandatory Read)**: `v5.5` **sweet-spot builds** default to `PL1 Ovrd = Enabled`, `PL1 / PL2 = Auto` (**`1.2x / 1.4x`** factory fused TDP), `PL1 Time Window (Tau) = 56 s`, `Core -30 mV` / `CLR -20 mV` / `SA 0 mV`, and `C0/C1`; **`*_DEF` companion builds stay at stock conservative defaults** (`0 mV`, `1.0x / 1.2x TDP`, `Tau = 1 s`). **On X99 motherboards with weak VRM cooling, no direct airflow, or aging MOSFETs, lower `PL1 Tau` to `1 s` / disable `PL1 Ovrd` (or flash `_DEF`), and NEVER blindly raise wattage or disable SVID for prolonged stress tests!**
+> **⚡ v5.6 VRM & Power Delivery Safety Warning (Mandatory Read)**: `v5.6` **sweet-spot builds** default to `PL1 Ovrd = Enabled`, `PL1 / PL2 = Auto` (**`1.2x / 1.4x`** factory fused TDP), `PL1 Time Window (Tau) = 56 s`, `Core -30 mV` / `CLR -20 mV` / `SA 0 mV`, and `C0/C1`; **`*_DEF` companion builds stay at stock conservative defaults** (`0 mV`, `1.0x / 1.2x TDP`, `Tau = 1 s`). **On X99 motherboards with weak VRM cooling, no direct airflow, or aging MOSFETs, lower `PL1 Tau` to `1 s` / disable `PL1 Ovrd` (or flash `_DEF`), and NEVER blindly raise wattage or disable SVID for prolonged stress tests!**
 
 ### Step 3: Optional Win10/11 Microcode Safe Bypass & Verify ReBAR
 
@@ -170,10 +170,10 @@ Huananzhi-X99-AD3/
 
 | File | Size (Bytes) | Description | MD5 | SHA-256 |
 |---|---:|---|---|---|
-| **`AD3ZH_8M.bin`** | `8,388,608` | Modded 8MB BIOS-only region (`0x800000–0xFFFFFF`, preferred for `-bios` in Windows) | `2d9f575e2e606e1eb9b57c79f91bd093` | `2b307304476f4c403c6dc04c907daee303b58ec0227e4cd7abad2bbb50f6f9ef` |
-| **`AD3ZH_DEF_8M.bin`** | `8,388,608` | Stock-defaults 8MB BIOS-only region (factory defaults, legacy/non-GOP GPU compatible) | `6d01ec0d5c7ea5f965a45f1c25b97241` | `e1aea86a1542353beb776e86179d9d33f07377aecbf89f3c491cc9da27b7b4dd` |
-| **`AD3ZH.ROM`** | `16,777,216` | Modded 16MB full image (first 8MB IFD/ME byte-identical to factory) | `6420806312864474ecea307a34bff0fc` | `90642390ad210f961356d5d627dddec68130f6f5933b1f8073d77abc6792f748` |
-| **`AD3ZH_DEF.ROM`** | `16,777,216` | Stock-defaults 16MB full image (first 8MB factory IFD/ME, stock defaults, legacy GPU compatible) | `abce1da36c6aaaeb16ff85a5ad27370e` | `f8509b501f39dd335d994afabbe9f9c7c5ef4d125ef5b88052614ca1bfa1214f` |
+| **`AD3ZH_8M.bin`** | `8,388,608` | Modded 8MB BIOS-only region (`0x800000–0xFFFFFF`, preferred for `-bios` in Windows) | `062732689e45a45360eb501236a1138e` | `da7bf2bb20ce5a7f8cfc1f1eee32d573163a632bc8d66f6588ac3fea8d907ebb` |
+| **`AD3ZH_DEF_8M.bin`** | `8,388,608` | Stock-defaults 8MB BIOS-only region (factory defaults, legacy/non-GOP GPU compatible) | `ce604670f5d55a90c8f16cf1b6cc5a73` | `058f4b99b5d7de5bd4797c7961ae667a908b1b65b562f1874a5e6d081d380d43` |
+| **`AD3ZH.ROM`** | `16,777,216` | Modded 16MB full image (first 8MB IFD/ME byte-identical to factory) | `06791ecab7962d6a3c14db81b619c51d` | `cb5134e88dcf96e31aac0c212b25807b5cc15b13162d8bde66e91b31745418bf` |
+| **`AD3ZH_DEF.ROM`** | `16,777,216` | Stock-defaults 16MB full image (first 8MB factory IFD/ME, stock defaults, legacy GPU compatible) | `50411f1d395515a62a6f70bf847d4b49` | `6fe14ed256d12efa0f63e5625558720118ad6da80717365344c3e17dae8273b6` |
 | [`bak/AD3V44.bin`](bak/AD3V44.bin) | `16,777,216` | Official factory 16MB base dump (`X9AD3008`, 2023-03-01) | `be755fc9775ca79f8f4ce800417c08f2` | `7df684454181f8fa439e59be0a57c95dc10f0fa78922988997c772cbab395fe6` |
 
 </details>

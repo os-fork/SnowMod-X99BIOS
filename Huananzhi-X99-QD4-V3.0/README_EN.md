@@ -22,7 +22,7 @@ Custom modded BIOS built directly on the official HUANANZHI **X99-QD4 V3.0** 16M
 ## Key Features
 
 * **Bilingual Chinese/English Menu + SimSun 16px Font**: Concise Chinese labels with `[Original English Name]` and `[本固件]` hints; 0 missing glyphs.
-* **E5 v3 All-Core Turbo + IA/CLR Undervolt (`v5.5`)**: Built-in `A134C001` v5.5 DXE + `A134S3Pei` S3 resume. Sweet-spot defaults: `Core -30 mV` / `CLR -20 mV` / `SA 0 mV`, `PL1 Tau = 56s`, `1.2x/1.4x TDP`, `C0/C1`. `_DEF` variant keeps stock `0 mV` / `1.0x/1.2x TDP` / CSM enabled. E5 v4 Broadwell-EP microcode (`0x0B000038`) preserved.
+* **E5 v3 All-Core Turbo + IA/CLR Undervolt (`v5.6`)**: Built-in `A134C001` v5.6 DXE + `A134S3Pei` S3 resume. Sweet-spot defaults: `Core -30 mV` / `CLR -20 mV` / `SA 0 mV`, `PL1 Tau = 56s`, `1.2x/1.4x TDP`, `C0/C1`. `_DEF` variant keeps stock `0 mV` / `1.0x/1.2x TDP` / CSM enabled. E5 v4 Broadwell-EP microcode (`0x0B000038`) preserved.
 * **Native Resizable BAR (Tool-Free)**: Same-source native `PciBus` bound directly to `Above 4G Decoding`; no `ReBarState.exe` required after clearing CMOS.
 * **Stability Tuning**: `C0/C1` package limit, `C3/C6` report disabled, `ASPM/L1 Substates/MemTest` disabled.
 * **Win10/11 Microcode Bypass Script**: Includes `微码开关工具.bat` (reversible; never delete `mcupdate_GenuineIntel.dll` manually).
@@ -56,7 +56,7 @@ Custom modded BIOS built directly on the official HUANANZHI **X99-QD4 V3.0** 16M
 | File | Size (Bytes) | MD5 | SHA-256 |
 | :--- | ---: | :--- | :--- |
 | `bak/QD4V01.bin` (Stock 16MB) | `16,777,216` | `b40a9908c496d1e36c77761d6a44a490` | `7c7abaf8c33041e4272da4bb65020b31692279ef81b9ad01faead5fd7258711d` |
-| `QD4V30ZH.ROM` (16MB Sweet-spot) | `16,777,216` | `2d99b6e13f4860fa204f4dcd52938a32` | `0df2dd7099a98ea22ee57288a2cb41a61d48938f76b09a2346dcffbcac393a34` |
-| `QD4V30ZH_8M.bin` (8MB Sweet-spot · Recommended) | `8,388,608` | `47e6dc02cc7bd4d4879f58cc6a587d2d` | `21698f8e0be9b484c56e0bbf49ba75c5e2b1cf38fdc8fa3bd1dab279d1c5d3fc` |
-| `QD4V30ZH_DEF.ROM` (16MB Stock Defaults) | `16,777,216` | `0e34a1506d62d2b7f11aca4c185f6f5e` | `e6d31b449de851757463d259cc7147d01e2da51f6f13f8c7f1d2abdb0a8ba37a` |
-| `QD4V30ZH_DEF_8M.bin` (8MB Stock Defaults) | `8,388,608` | `b675a4b77b5309211fd867434107b9d8` | `733e56cef4e983ca82c7bc235f245130e01cc1b1a7c786a54c616561d4b25c76` |
+| `QD4V30ZH.ROM` (16MB Sweet-spot) | `16,777,216` | `4b5d95fe2dc3e04f66dfaa2137938ccc` | `2ffaecf3715ad7cb0f8975e2498d1d6829af2ba488bb6985a8a052cbf31c3ce7` |
+| `QD4V30ZH_8M.bin` (8MB Sweet-spot · Recommended) | `8,388,608` | `aedf6da0b8721ffe1b18f167d6f1dfcf` | `653693cde01a29a99e17f58f2e4f10c761545d9064969e9296c14c649afd3840` |
+| `QD4V30ZH_DEF.ROM` (16MB Stock Defaults) | `16,777,216` | `192f1bb9c16f7734b1d0dea3312b0520` | `a2ea51bebb9424a8ed1c467c42a1f249cafa6ea245c006a3aca7c4db1ca81118` |
+| `QD4V30ZH_DEF_8M.bin` (8MB Stock Defaults) | `8,388,608` | `16498054b9286a240abeefb1c1ddcde0` | `647cc222a4f59860565bcaf5a669d6bc88b4381cbc8cd0bf083e7a8bb2d5366e` |

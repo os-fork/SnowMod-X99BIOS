@@ -19,21 +19,21 @@
       "name": "AXDS4ZH_8M.bin",
       "size": 8388608,
       "role": "bios_8m_primary",
-      "sha256": "02a07570ec07d0f435e4a5e0693a059f1191ee1cfec8ac91cf2eee1ada1fc3ee",
+      "sha256": "1e55ef9d7e29ab9ed955fd5b05914490516b9dd78b9a5aa55305a2c1e508d208",
       "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/AXDS4/AXDS4ZH_8M.bin"
     },
     {
       "name": "AXDS4ZH_DEF_8M.bin",
       "size": 8388608,
       "role": "bios_8m_default",
-      "sha256": "0dc830a46f1f89b1d0423a75dec57e21f5a50937b2ac8a9facaf108ad55383e3",
+      "sha256": "3e8f3c14e5b8ddcef6d12a5ee17b0fd6357de19acea4e2d59bf8164bb057a086",
       "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/AXDS4/AXDS4ZH_DEF_8M.bin"
     },
     {
       "name": "AXDS4ZH.ROM",
       "size": 16777216,
       "role": "full_rom",
-      "sha256": "28295309358eb75bd56446bc641250003958ceda3be824a5da24cc343c6c9b4b",
+      "sha256": "92b31eb5314d3db206ce240989f0bebc972969ebd40b2655d438201c5d50b0c6",
       "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/AXDS4/AXDS4ZH.ROM",
       "biosOffset": 8388608,
       "biosSize": 8388608,
@@ -44,7 +44,7 @@
       "name": "AXDS4ZH_DEF.ROM",
       "size": 16777216,
       "role": "full_rom_default",
-      "sha256": "e77392a8c925e3d84f8a5bc086f47cdecdb6e70425cc33357a41c93b7f83ab5e",
+      "sha256": "08fd4457c5738a76463d36460e1d50bff45b1674e704822cf1f305e7282ad6a5",
       "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/AXDS4/AXDS4ZH_DEF.ROM",
       "biosOffset": 8388608,
       "biosSize": 8388608,

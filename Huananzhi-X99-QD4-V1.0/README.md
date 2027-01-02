@@ -64,7 +64,7 @@
 > **调压符号必须是 `[-]`（负压）**！填 `[+]` 正数无效（引擎只处理负压，正值会被直接忽略）。
 
 > [!CAUTION]
-> **⚡ v5.5 供电与散热安全警告（必读）**：`v5.5` **甜点版**默认已开启 `PL1 Ovrd = 启用`、`PL1 / PL2 = Auto`（按 CPU 出厂熔丝 TDP **`1.2x / 1.4x`** 运行）、`长期功耗时间窗口 (PL1 Tau) = 56s`、`Core -30 mV` / `CLR -20 mV` / `SA 0 mV` 与 `C0/C1`；**`_DEF` 伴随版保持原厂保守默认**（`0 mV`、`1.0x / 1.2x TDP`、`Tau = 1s`）。**供电散热较弱、无风道直吹或 MOS 管已老化的 X99 主板，建议将 `PL1 Tau` 调回 `1s` / 关闭 `PL1 Ovrd`（或改刷 `_DEF` 版），严禁盲目拉高瓦数或关闭 SVID 通信长时间烤机，以免烧毁供电！**
+> **⚡ v5.6 供电与散热安全警告（必读）**：`v5.6` **甜点版**默认已开启 `PL1 Ovrd = 启用`、`PL1 / PL2 = Auto`（按 CPU 出厂熔丝 TDP **`1.2x / 1.4x`** 运行）、`长期功耗时间窗口 (PL1 Tau) = 56s`、`Core -30 mV` / `CLR -20 mV` / `SA 0 mV` 与 `C0/C1`；**`_DEF` 伴随版保持原厂保守默认**（`0 mV`、`1.0x / 1.2x TDP`、`Tau = 1s`）。**供电散热较弱、无风道直吹或 MOS 管已老化的 X99 主板，建议将 `PL1 Tau` 调回 `1s` / 关闭 `PL1 Ovrd`（或改刷 `_DEF` 版），严禁盲目拉高瓦数或关闭 SVID 通信长时间烤机，以免烧毁供电！**
 
 ### 第 3 步：按需开启 按需开启 Win10/11 微码开关（仅 E5 v3 鸡血需要）
 1. 先用 **CPU-Z / HWiNFO** 检查全核睿频（鸡血）是否已生效：**已生效则无需运行**（实测开启微码旁路可能导致内存延迟增加约 `11–12 ns`）；仅当鸡血未生效时，再右键以管理员身份运行 [`微码开关工具.bat`](微码开关工具.bat) 按 **`Y`** 启用微软签名微码旁路并重启（随时可再次运行按 **`R`** 无损还原；**切勿手动直接删除 `System32\mcupdate_GenuineIntel.dll`**，否则 Win10/11 会进开机修复蓝屏循环）。若使用 E5 v4 或 Linux / ESXi 宿主机可跳过本步。
@@ -98,7 +98,7 @@
 ## 🔧 技术细节、文件清单与校验值（进阶参考）
 
 <details>
-<summary>⚙️ 点击展开：底层架构与魔改技术详情（SnowMod-QD4-v5.5 / 原生 PciBus / 默认值同步）</summary>
+<summary>⚙️ 点击展开：底层架构与魔改技术详情（SnowMod-QD4-v5.6 / 原生 PciBus / 默认值同步）</summary>
 
 1. **原厂基底完整保留（IFD / ME / SMBIOS / 硬件驱动）**
    * 来源：官网 `X99-QD4V1.022-10-10.rar` → <https://www.huananzhi.com/attach/Drive/X99-QDDrive/X99-QD4V1.022-10-10.rar>（`$FID = H81X9903`，BIOS 版本 `5.11` / 日期 `2022-10-10`）。
@@ -145,10 +145,10 @@ Huananzhi-X99-QD4-V1.0/
 
 | 文件 | 大小 (Bytes) | 说明 | MD5 | SHA-256 |
 |---|---:|---|---|---|
-| **`QD4ZH_8M.bin`** | `8,388,608` | 魔改 8MB 纯 BIOS 区（`0x800000–0xFFFFFF`，Windows `-bios` 首选） | `d161b01dd197231b0284aaa81c1d3ebe` | `facc5105ee89da11e24236e93f7a500eb92f4d959ad7f9f79fb937c4e2398f3a` |
-| **`QD4ZH_DEF_8M.bin`** | `8,388,608` | 原版默认版 8MB 纯 BIOS 区（保持原厂默认设置，老显卡/无 GOP 兼容） | `7778ce085c3642346d62be537ebd7243` | `f325f86dd75eb617b01b6cf93fdcb216321d8843933f21626fd3e68cfa25d64e` |
-| **`QD4ZH.ROM`** | `16,777,216` | 魔改 16MB 完整镜像（前 8MB IFD/ME 与原厂逐字节一致） | `118a36629f301eb5b6bef5a75ceca11a` | `b44af9c3b1745174f32880a2c06165e47697db515f7e813c4c282d990225ade9` |
-| **`QD4ZH_DEF.ROM`** | `16,777,216` | 原版默认版 16MB 完整镜像（前 8MB 原厂 IFD/ME，保持原厂默认设置，老显卡兼容） | `8b4bd030e291e85bf0a5ee53ef806a15` | `090758e6a58265e031c701f01c264c475f6b64b1e2643a0bb68d37774e73de6a` |
+| **`QD4ZH_8M.bin`** | `8,388,608` | 魔改 8MB 纯 BIOS 区（`0x800000–0xFFFFFF`，Windows `-bios` 首选） | `3b60728250c3b49e86ef6504aef8a9e4` | `21a23c4f63c838e197205591215b3281fe730a461d565f10af37f2b29f299d41` |
+| **`QD4ZH_DEF_8M.bin`** | `8,388,608` | 原版默认版 8MB 纯 BIOS 区（保持原厂默认设置，老显卡/无 GOP 兼容） | `b91921ccf83c96f3343eb0e1a1f9c8e1` | `3c0c5f9bddb03936027ab2132fdfc2ecb0a26e40765ed32005f99c23b18facf5` |
+| **`QD4ZH.ROM`** | `16,777,216` | 魔改 16MB 完整镜像（前 8MB IFD/ME 与原厂逐字节一致） | `23097031defcbb48fb4d95fbd4a4af9f` | `a767c1277470589ec07eab503fd78cc7fae8fc3e01d853e045fedbca04ffb54d` |
+| **`QD4ZH_DEF.ROM`** | `16,777,216` | 原版默认版 16MB 完整镜像（前 8MB 原厂 IFD/ME，保持原厂默认设置，老显卡兼容） | `f040bcafcaa8ff1db65bedca42ebde2f` | `6262a3fe4be8c01737c186a94954bc996ed6f66f56526b181c1e1cfbb148a3b9` |
 | [`bak/QD4V10.bin`](bak/QD4V10.bin) | `16,777,216` | 原厂 16MB 底包（`H81X9903`，2022-10-10） | `1b8da14b7968af4f76f35c1204ccd7e5` | `67fb351308197c5a4fa4dd9343b0470ed99a682e7e6e4f18ee060337ea2447c0` |
 
 </details>

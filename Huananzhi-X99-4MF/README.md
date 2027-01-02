@@ -21,7 +21,7 @@
 ## ✨ 刷完能带来什么？
 
 * **中英对照与批注菜单 + `SimSun 16px` 点阵字库**：左栏精简专业中文，右栏首行置顶 `[Original English Name]` 英文原名对照，关键项补充 `[本固件]` 实效批注；全固件 **925 字形**（103 半角 + 822 宽字形），0 缺字。
-* **E5 v3 全核鸡血 + IA/CLR/SA 独立降压（`A134C001` v5.5）**：内置 `A134C001` v5.5（搭配 `PpmInitialize` 3 点防覆写补丁 + `A134S3Pei` v5.5），甜点版默认 `Core -30 mV` / `CLR -20 mV` / `SA 0 mV`、`PL1 Ovrd = 启用` / `Auto (1.2x/1.4x TDP)`、`PL1 Tau = 56s`、`Package C State = C0/C1`（`_DEF` 保持原厂保守默认 `0 mV`）；支持 `SmOcSnap` 免驱动快照与 E5-16xx v3 不锁倍频调节，E5 v4 可直插使用。
+* **E5 v3 全核鸡血 + IA/CLR/SA 独立降压（`A134C001` v5.6）**：内置 `A134C001` v5.6（搭配 `PpmInitialize` 3 点防覆写补丁 + `A134S3Pei` v5.6），甜点版默认 `Core -30 mV` / `CLR -20 mV` / `SA 0 mV`、`PL1 Ovrd = 启用` / `Auto (1.2x/1.4x TDP)`、`PL1 Tau = 56s`、`Package C State = C0/C1`（`_DEF` 保持原厂保守默认 `0 mV`）；支持 `SmOcSnap` 免驱动快照与 E5-16xx v3 不锁倍频调节，E5 v4 可直插使用。
 * **原厂原生 ReBAR 开箱即用（免工具）**：保留原厂原生 `PciBus` ReBAR 引擎（`Setup[0x47]` Above 4G / `Setup[0x48]` Re-Size BAR），甜点版四重默认开启 `大于 4G 地址解码` 与 `Resizable BAR 支持` 并关闭 `CSM`，清 CMOS 后直接生效，**无需运行 `ReBarState.exe`**。
 * **解锁隐藏菜单 + 稳定性调优**：解锁 `超频设置 (0x03F0)`、`页面策略 (0x007D)`、`XE 倍频限制 (0x0381)`（`内存训练 (0x007E)` 与 `内存时序与电压手动调节 (0x0081)` 原厂已开放），默认关闭 C3/C6、PCH DMI ASPM、PCIe L1 Substates 与 MemTest，降低降压待机冻屏及掉卡风险。
 * **三层品牌印记**：更新 `AMITSE` 顶底栏与 `SnowModBrandDxe` (`5A90D301`) SMBIOS（保留 Type 2 原厂厂商与型号 `HUANANZHI / X99-4MF`），并注入自适应 `SnowModGopLogoDxe` (`5A90D302`) 开机 Logo。
@@ -45,7 +45,7 @@
 3. 先用 CPU-Z / HWiNFO 检查全核睿频是否生效；仅当 Win10/11 下鸡血未生效时，再以管理员运行 `微码开关工具.bat` 按 `Y` 启用微软签名级微码旁路（随时按 `R` 无损还原）。
 
 > [!CAUTION]
-> **⚡ v5.5 供电与散热安全警告**：甜点版默认 `PL1 Ovrd = 启用`、`PL1 / PL2 = Auto (1.2x / 1.4x TDP)`、`PL1 Tau = 56s`、`Core -30 mV` / `CLR -20 mV` / `SA 0 mV`、`C0/C1`；`_DEF` 伴随版保持原厂保守默认（`0 mV`、`1.0x / 1.2x TDP`、`Tau = 1s`）。供电散热偏弱、无风道直吹或 MOS 管老化的主板，建议将 `PL1 Tau` 调回 `1s` / 关闭 `PL1 Ovrd` 或改刷 `_DEF`。
+> **⚡ v5.6 供电与散热安全警告**：甜点版默认 `PL1 Ovrd = 启用`、`PL1 / PL2 = Auto (1.2x / 1.4x TDP)`、`PL1 Tau = 56s`、`Core -30 mV` / `CLR -20 mV` / `SA 0 mV`、`C0/C1`；`_DEF` 伴随版保持原厂保守默认（`0 mV`、`1.0x / 1.2x TDP`、`Tau = 1s`）。供电散热偏弱、无风道直吹或 MOS 管老化的主板，建议将 `PL1 Tau` 调回 `1s` / 关闭 `PL1 Ovrd` 或改刷 `_DEF`。
 
 ---
 
@@ -55,7 +55,7 @@
 <summary>⚙️ 点击展开：底层架构与魔改技术详情</summary>
 
 1. **原厂基底与 `SnowMod-X99BIOS` 品牌印记**：前 8MB（IFD + ME `9.1.30.1008`）与 [`bak/X94MF005.bin`](bak/X94MF005.bin) 逐字节一致；`AMITSE` 顶底栏更新为 `SnowMod-X94MF-v5.5`；`SnowModBrandDxe` (`5A90D301`, `4,184 B`) 在 `ReadyToBoot` 更新 Type 0/1、Type 2 Version (`V1.0 / SnowMod-v5.5`) 与首条 Type 11（保留 Type 2 原厂厂商/型号）；注入自适应 `SnowModGopLogoDxe` (`5A90D302`) 并原地等长 `PAD` 替换 `7BB28B99`。
-2. **`A134C001` v5.5 + `A134S3Pei` v5.5 + `PpmInitialize` 3 点补丁**：针对 `IntelSetup (0x17CB)` 注入 `A134C001` v5.5（`14,848 B` PE，诊断变量 `X94MFA134Dg`）与 `A134S3Pei` v5.5（`FV[2]` `VTF` 前原地切分 `PAD`）；`PpmInitialize (3FFCAE95)` 应用标准 3 点防覆写补丁并重算 CheckSum。
+2. **`A134C001` v5.6 + `A134S3Pei` v5.6 + `PpmInitialize` 3 点补丁**：针对 `IntelSetup (0x17CB)` 注入 `A134C001` v5.6（`14,848 B` PE，诊断变量 `X94MFA134Dg`）与 `A134S3Pei` v5.6（`FV[2]` `VTF` 前原地切分 `PAD`）；`PpmInitialize (3FFCAE95)` 应用标准 3 点防覆写补丁并重算 CheckSum。
 3. **精准微码清理**：从 `FV[2]` `17088572` 仅移除 `0x000306F2 rev 0x3D`，保留 `0x0306F1`、`0x0406F0`、`0x0406F1 rev 0x0B000038` 与 `MPDT`（固定于 `0x6AEC30`），同步更新 `FIT Type 0x01`。
 4. **原生 `PciBus` ReBAR + 四重默认全同步**：反汇编确认 `Setup` 读取长度 `0x7E`，`Setup[0x47]` = Above 4G Decoding、`Setup[0x48]` = Re-Size BAR Support；已完整同步 `FV[0] StdDefaults`、LZMA 封装 `9221315B`、`FE612B72 ($SPF)`（Setup 7 项 + IntelSetup 13 项基础 + v5.5 10 项）、`Setup/Platform IFR`（含 `CSM Support` 与 `Re-Size BAR` 显式 `0x5B` 默认值）；`X94MFZH_DEF*` 保留全部魔改与汉化，四重默认恢复原厂。
 5. **双语汉化与字库**：`Setup`（left `696` / help `156`）、`Platform`（left `4319` / help `860`）、`AMITSE`（`164` 词条），`SimSun 16px` 共 `925` 字形（103 半角 + 822 宽字形），0 缺字、0 黑名单、格式符 100% 保留。
@@ -82,10 +82,10 @@ Huananzhi-X99-4MF/
 
 | 文件 | 大小 (Bytes) | 说明 | MD5 | SHA-256 |
 |---|---:|---|---|---|
-| **`X94MFZH_8M.bin`** | `8,388,608` | 魔改 8MB 纯 BIOS 区（`0x800000–0xFFFFFF`，Windows `-bios` 首选） | `4c5aabda8f683910e69c72655ac5d94e` | `3871d31db183afb5279cafc6432bd2b5b6394feac30a7135197d1432ca00c692` |
-| **`X94MFZH_DEF_8M.bin`** | `8,388,608` | 原版默认版 8MB 纯 BIOS 区（保持原厂默认，MBR / 老显卡兼容） | `f6604ad139058c8ced10af4028ab7834` | `e526b4de99e7e1aacb225206dce0ef5b1fe6a6e26a1a41058690dbfc420e9299` |
-| **`X94MFZH.ROM`** | `16,777,216` | 魔改 16MB 完整镜像（前 8MB IFD/ME 与原厂逐字节一致） | `4b6828f9fa93663703806365bdaec38f` | `7552bdd75fb16dff7e2dcff810a996a53e4b4000b1fd573422350ca155e530dc` |
-| **`X94MFZH_DEF.ROM`** | `16,777,216` | 原版默认版 16MB 完整镜像（前 8MB 原厂 IFD/ME，保持原厂默认） | `54a187034dfd90e8c296005ca228d7ee` | `b43e51801b3b89965b886c3d7307057eab343648b2fd55a8d7b023285abb005e` |
+| **`X94MFZH_8M.bin`** | `8,388,608` | 魔改 8MB 纯 BIOS 区（`0x800000–0xFFFFFF`，Windows `-bios` 首选） | `203c439b4dea11b215a38857299b5717` | `a022eaa4ef06f57ef8ae285e0c1186c6a7cdcd5d38b1af6d5e2815e0f0136f1e` |
+| **`X94MFZH_DEF_8M.bin`** | `8,388,608` | 原版默认版 8MB 纯 BIOS 区（保持原厂默认，MBR / 老显卡兼容） | `854b43e40bf879a14f810e9df5fddcb0` | `77499138f394ecb52b73be2c00e101de868978a23fa890d484ed6767b0fecd8a` |
+| **`X94MFZH.ROM`** | `16,777,216` | 魔改 16MB 完整镜像（前 8MB IFD/ME 与原厂逐字节一致） | `0db44d8005b0bcb0a1c238db1099e1b4` | `544cce2a7417b20e243a3244b285232cd03993562582b0e41a85b57ffc96bdb0` |
+| **`X94MFZH_DEF.ROM`** | `16,777,216` | 原版默认版 16MB 完整镜像（前 8MB 原厂 IFD/ME，保持原厂默认） | `915a6d480055fb1853dad5442fa8008d` | `7f731426c545b2b8e0ed3d4770327d04e39225352b44a6836b91fa6c166ac980` |
 | [`bak/X94MF005.bin`](bak/X94MF005.bin) | `16,777,216` | 原厂 16MB 底包（`X94MF005`，2023-11-20） | `3288856e228388f4e9d511df74da115a` | `c7b5c61340770cde6a07d38064607c51005a08c6298a6a4713a47037f1870702` |
 
 </details>

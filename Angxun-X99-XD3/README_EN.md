@@ -68,7 +68,7 @@ Deeply customized from the already-localized **X99-XD3** BIOS base [`bak/X9XD300
 > **When adjusting voltages, `偏移符号` (`Offset Prefix`) MUST be set to `[-]`!** This firmware only applies negative offsets; selecting `[+]` is ignored (no overvoltage is applied).
 
 > [!CAUTION]
-> **⚡ v5.5 VRM & Power Delivery Safety Warning (Mandatory Read)**: `v5.5` **sweet-spot builds** default to `PL1 Ovrd = Enabled`, `PL1 / PL2 = Auto` (**`1.2x / 1.4x`** factory fused TDP), `PL1 Time Window (Tau) = 56 s`, `Core -30 mV` / `CLR -20 mV` / `SA 0 mV`, and `C0/C1`; **`*_DEF` companion builds stay at stock conservative defaults** (`0 mV`, `1.0x / 1.2x TDP`, `Tau = 1 s`). **On X99 motherboards with weak VRM cooling, no direct airflow, or aging MOSFETs, lower `PL1 Tau` to `1 s` / disable `PL1 Ovrd` (or flash `_DEF`), and NEVER blindly raise wattage or disable SVID for prolonged stress tests!**
+> **⚡ v5.6 VRM & Power Delivery Safety Warning (Mandatory Read)**: `v5.6` **sweet-spot builds** default to `PL1 Ovrd = Enabled`, `PL1 / PL2 = Auto` (**`1.2x / 1.4x`** factory fused TDP), `PL1 Time Window (Tau) = 56 s`, `Core -30 mV` / `CLR -20 mV` / `SA 0 mV`, and `C0/C1`; **`*_DEF` companion builds stay at stock conservative defaults** (`0 mV`, `1.0x / 1.2x TDP`, `Tau = 1 s`). **On X99 motherboards with weak VRM cooling, no direct airflow, or aging MOSFETs, lower `PL1 Tau` to `1 s` / disable `PL1 Ovrd` (or flash `_DEF`), and NEVER blindly raise wattage or disable SVID for prolonged stress tests!**
 
 ### Step 3: Optional Optional Win10/11 Microcode Toggle (E5 v3 Turbo Unlock Only)
 
@@ -171,10 +171,10 @@ Angxun-X99-XD3/
 
 | File | Size (Bytes) | MD5 | SHA-256 |
 |---|---:|---|---|
-| **`XD3ZH_8M.bin`** | 8,388,608 | `1726d6e47e342ddc7b432fe09cbabf51` | `4be81507fb30953584112847a218ec8ebc00f029d34f01e0ac4f988ddb008a91` |
-| **`XD3ZH_DEF_8M.bin`** | 8,388,608 | `3467a43d5aa97f1cda54a9687a4fa5f3` | `6eaacdd6767ef36a500c6281b6b9b3c04194fbfcbe445bf3a3a8f89c114f08a0` |
-| **`XD3ZH.ROM`** | 16,777,216 | `f3f460951a2eed9d2244ef719d28ebfc` | `3974afa34479fa3aefce1aeb778eab8f07d5058d893f83655f641b6236a1eea5` |
-| **`XD3ZH_DEF.ROM`** | 16,777,216 | `091b572ede043152210a89d20e506191` | `7e086cc4cc7e7fe65423774fe550e42a0619b016ebc31e0cd0cd30733447579f` |
+| **`XD3ZH_8M.bin`** | 8,388,608 | `1f258a386206e06442211d303ae8e0af` | `720efa3ed99b0e21022d1f56493f79131a86d3e06a00fa18c9669beb9792c37c` |
+| **`XD3ZH_DEF_8M.bin`** | 8,388,608 | `6f0e637dbe37e992827e9e9058705431` | `b9b38e81674b0367af315e6c1ed5f6c8adc6e7b9242269ea6d5559604cc06858` |
+| **`XD3ZH.ROM`** | 16,777,216 | `4c04e641b6a7965d8535208d798a2490` | `1fca1099c3e47da516b88120aa0743000667e5c1e57eb4c2091afbd08184297e` |
+| **`XD3ZH_DEF.ROM`** | 16,777,216 | `32d4628ad8629ba5826f44cd888a86e5` | `61e0388ba0e90cdadd0400f1a16c3f28046dc1fdfb1da299b5d040871a1340be` |
 | [`bak/X9XD3003_ZH_16M.bin`](bak/X9XD3003_ZH_16M.bin) | 16,777,216 | `3eae0638019b24f40311fcc36a4629c3` | `db1ed70886abff3ef781e964ddb2d4af69406cedefc78393a744fccbfbf3a0d5` |
 
 </details>

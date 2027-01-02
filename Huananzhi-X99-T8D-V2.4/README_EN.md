@@ -21,7 +21,7 @@ Deeply customized based on the stock base image [`bak/T8DV24.bin`](bak/T8DV24.bi
 ## ✨ What You Get After Flashing
 
 - **Player-Focused Chinese–English Reference & Annotation Menus**: Localized from stock English `AMITSE`, `Setup`, and `Platform`, with `[Original English Name]` and **`[本固件]`** practical notes pinned at the top of the right-pane help; embeds a homologous `SimSun 16px` bitmap font (`103` narrow + `818` wide, `921` glyphs total) with **0 missing glyphs**, no blank glyphs, and 0 glossary blacklist hits.
-- **Dual-Socket Dynamic E5 v3 Turbo Unlock + 3-Rail IA/CLR/SA Undervolt & Power-Limit Decoupling**: Integrates the `A134C001` v5.5 main engine (`IntelSetup = 0x17CB`, diagnostic variable `Sm17CBA134D`) and the synchronous dual-socket companion `T8d24MpAll`, supporting independent `5–110 mV` undervolting for Core (IA), Ring/Cache (CLR), and System Agent (SA), and decoupling `PpmInitialize` so PL1/PL2 (default `Auto` fused TDP, manual cap `300W/350W`) work from the BIOS menu; **configure once in BIOS and it applies synchronously to both CPUs**; automatically skips multiplier unlock on E5 v4 while retaining voltage tuning.
+- **Dual-Socket Dynamic E5 v3 Turbo Unlock + 3-Rail IA/CLR/SA Undervolt & Power-Limit Decoupling**: Integrates the `A134C001` v5.6 main engine (`IntelSetup = 0x17CB`, diagnostic variable `Sm17CBA134D`) and the synchronous dual-socket companion `T8d24MpAll`, supporting independent `5–110 mV` undervolting for Core (IA), Ring/Cache (CLR), and System Agent (SA), and decoupling `PpmInitialize` so PL1/PL2 (default `Auto` fused TDP, manual cap `300W/350W`) work from the BIOS menu; **configure once in BIOS and it applies synchronously to both CPUs**; automatically skips multiplier unlock on E5 v4 while retaining voltage tuning.
 - **Ported Homologue Native Resizable BAR Out of the Box (No Tool Required)**: Ports the native `PciBus` (`69,376 B`) from `Huananzhi-X99-F8D-V2.0` (`F8DV2ZH_8M.bin`) — same `Setup = 0x7D`, exact zero-relocation match — bound directly to **`Above 4G Decoding @ Setup[0x48]`** (no standalone `Re-Size BAR Support` option needed); the Sweet-Spot variant enables `Above 4G Decoding` with `CSM` disabled by default, and **no `ReBarState.exe` is needed**.
 - **Hidden Menus Unlocked + S3 / WOL Preserved**: Unlocks `0x03F0` (`OverClocking Feature`), `0x007D` (`Page Policy`), `0x007E` (`Memory Training`), and `0x0381` (`XE Ratio Limit`), inserts **`Form 0x0081`** (15B `EFI_IFR_REF`, `Memory Timings & Voltage Override`) and fully syncs `$SPF` (cleanly expanding `Platform` `.rsrc` slack `+0x20` first); preserves stock **`Lan Wake up Control = Enabled`** (`Setup[0x73]=0`) and `Other PCI OpROM = UEFI` (`Setup[0x7C]=1`); the Sweet-Spot variant enables `ACPI Sleep State = S3` from the stock disabled default (`Setup[0x2A]: 0 → 2`, while `_DEF` keeps stock `0`) and tunes Package `C2` while disabling `C3`/`C6`/`DMI ASPM`/`PCIe RP L1 Substates`/`MemTest`.
 - **Win10/11 Microcode Safe Bypass**: Bundles `微码开关工具.bat` using a Microsoft WHQL-signed placeholder, avoiding the boot-repair loop caused by directly deleting files.
@@ -67,10 +67,10 @@ Deeply customized based on the stock base image [`bak/T8DV24.bin`](bak/T8DV24.bi
 | `功耗限制 → 长时/短时功耗限制` (`Power Limit → Long/Short Duration Power Limit`) | `0` (Auto) or manual value | `0` runs at CPU factory fused TDP; manual cap `300W / 350W` with `PL2 ≥ PL1` |
 
 > [!WARNING]
-> **Must-Check Before Tuning Voltage: `偏移符号` (`Offset Prefix`) MUST be set to `[-]` (minus sign, pre-configured by default)!** Never change it to `[+]` (the engine safely ignores positive offsets); the valid `A134C001` v5.5 undervolt range is `5–110 mV` (`5 mV` steps).
+> **Must-Check Before Tuning Voltage: `偏移符号` (`Offset Prefix`) MUST be set to `[-]` (minus sign, pre-configured by default)!** Never change it to `[+]` (the engine safely ignores positive offsets); the valid `A134C001` v5.6 undervolt range is `5–110 mV` (`5 mV` steps).
 
 > [!CAUTION]
-> **⚡ v5.5 VRM & Power Delivery Safety Warning (Mandatory Read)**: `v5.5` **sweet-spot builds** default to `PL1 Ovrd = Enabled`, `PL1 / PL2 = Auto` (**`1.2x / 1.4x`** factory fused TDP), `PL1 Time Window (Tau) = 56 s`, `Core -30 mV` / `CLR -20 mV` / `SA 0 mV`, and `C0/C1`; **`*_DEF` companion builds stay at stock conservative defaults** (`0 mV`, `1.0x / 1.2x TDP`, `Tau = 1 s`). **On X99 motherboards with weak VRM cooling, no direct airflow, or aging MOSFETs, lower `PL1 Tau` to `1 s` / disable `PL1 Ovrd` (or flash `_DEF`), and NEVER blindly raise wattage or disable SVID for prolonged stress tests!**
+> **⚡ v5.6 VRM & Power Delivery Safety Warning (Mandatory Read)**: `v5.6` **sweet-spot builds** default to `PL1 Ovrd = Enabled`, `PL1 / PL2 = Auto` (**`1.2x / 1.4x`** factory fused TDP), `PL1 Time Window (Tau) = 56 s`, `Core -30 mV` / `CLR -20 mV` / `SA 0 mV`, and `C0/C1`; **`*_DEF` companion builds stay at stock conservative defaults** (`0 mV`, `1.0x / 1.2x TDP`, `Tau = 1 s`). **On X99 motherboards with weak VRM cooling, no direct airflow, or aging MOSFETs, lower `PL1 Tau` to `1 s` / disable `PL1 Ovrd` (or flash `_DEF`), and NEVER blindly raise wattage or disable SVID for prolonged stress tests!**
 
 ### Step 3: Optional Win10/11 Microcode Toggle & Verification (E5 v3 Turbo Unlock Only)
 
@@ -120,12 +120,12 @@ Deeply customized based on the stock base image `T8DV24.bin` inside the official
 1. **Stock Base & `SnowMod-X99BIOS` Branding (IFD / SPS / SMBIOS)**
    * Preserves the stock first 8MB IFD and Intel C612 `SPS 3.1.3.72`, stock SMBIOS/DMI hardware identifiers, Super I/O `NCT5532D`, and onboard Intel NIC support;
    * `AMITSE.efi` top/bottom banners and boot hotkeys updated to `SnowMod-X99BIOS`;
-   * Injected `SnowModBrandDxe` (GUID `5A90D301-99B1-4C53-A100-536E6F774D6F`) with brand tag `SnowMod-T8DV24-v5.5`, **fully preserving stock Type 2 motherboard manufacturer and model**.
+   * Injected `SnowModBrandDxe` (GUID `5A90D301-99B1-4C53-A100-536E6F774D6F`) with brand tag `SnowMod-T8DV24-v5.6`, **fully preserving stock Type 2 motherboard manufacturer and model**.
 2. **Chinese–English Reference & Annotation UI + SimSun 16px Bitmap Font**
    * Localized `AMITSE`, `Setup`, and `Platform`, keeping `[Original English Name]` on the first line of right-pane help plus `[本固件]` practical notes and anti-garble warnings;
    * Embeds a **921-glyph** (`103` narrow + `818` wide) `SimSun 16px` 1bpp `SimpleFont` bitmap font; verification results: `SimpleFont coverage: 921 glyphs (103 narrow + 818 wide), missing_glyphs=0`, `Dirty mistranslation blacklist hits: 0`, `ALL VERIFICATION CHECKS PASSED!`.
 3. **Dual-Socket v5.1 Driver Stack (`A134C001` v5.5 + `T8d24MpAll` + `A134S3Pei`)**
-   * Built-in `A134C001` v5.5 (GUID `A134C001-0001-4C34-9A00-000000000001`, tailored to `IntelSetup = 0x17CB`, diagnostic variable `Sm17CBA134D`), supporting dynamic turbo unlock, Auto fused TDP + PCU CSR sync, and independent IA / CLR / SA `[-]` undervolting (`5–110 mV`);
+   * Built-in `A134C001` v5.6 (GUID `A134C001-0001-4C34-9A00-000000000001`, tailored to `IntelSetup = 0x17CB`, diagnostic variable `Sm17CBA134D`), supporting dynamic turbo unlock, Auto fused TDP + PCU CSR sync, and independent IA / CLR / SA `[-]` undervolting (`5–110 mV`);
    * Synchronous dual-socket companion `T8d24MpAll` (GUID `425CA10D-E3B7-0A4F-9C3D-5E7A1B2C4D6E`) mirrors Socket 0 MSRs and PCU CSR `Tau` to Socket 1 during DXE, so **a single BIOS configuration applies synchronously to both CPUs**;
    * Applies the 3-site anti-overwrite patch to `PpmInitialize` (`sigB`, `15,008 B`);
    * Injects the 32-bit XIP PEI driver `A134S3Pei` into `FV[2]` for full S3 resume state restoration;
@@ -165,10 +165,10 @@ Huananzhi-X99-T8D-V2.4/
 
 | File | Size (Bytes) | Description | MD5 | SHA-256 |
 |---|---:|---|---|---|
-| **`T8DV24ZH_8M.bin`** | `8,388,608` | Modded 8MB BIOS-only region (`0x800000–0xFFFFFF`, preferred for Windows `-bios`) | `0a4b86dd028594170789156f522ff7cf` | `248e39a809097b63bbf3741401e2c225e6e38ede781f6011f6725ff3a9867c7b` |
-| **`T8DV24ZH_DEF_8M.bin`** | `8,388,608` | Stock-defaults 8MB BIOS-only region (retains stock defaults for legacy/non-GOP GPUs) | `c589b3bda03daf8d6d1bb52d2273e92b` | `5e5655c06809bdacdb2610c76bc2dcec7981a381754c0aff80e6205928695225` |
-| **`T8DV24ZH.ROM`** | `16,777,216` | Modded 16MB full image (first 8MB IFD/SPS byte-identical to stock) | `f2e33fde088137d9622035e86657c7a5` | `f0ca792a41cf6804c148525eec7ddfe500a2dee983683e7e5c55359cad18a1b5` |
-| **`T8DV24ZH_DEF.ROM`** | `16,777,216` | Stock-defaults 16MB full image (first 8MB stock IFD/SPS, stock defaults for legacy GPUs) | `8c02a86e0c57b8c37e3d0475529ae158` | `12eed32f81be22c21dbf3fd8833928dd6ecfb4c6fcdcb43c8ce329527ee567aa` |
+| **`T8DV24ZH_8M.bin`** | `8,388,608` | Modded 8MB BIOS-only region (`0x800000–0xFFFFFF`, preferred for Windows `-bios`) | `23b3caf3b2b79fd23fb4dc130a3be951` | `4319041cca8917dca6e07fc868297bebc2db77edc78c5027aabd428df3aebdb1` |
+| **`T8DV24ZH_DEF_8M.bin`** | `8,388,608` | Stock-defaults 8MB BIOS-only region (retains stock defaults for legacy/non-GOP GPUs) | `f51624296deeb4e4a2e53b0306357477` | `ca5ea40189c0ae703a796d56c396737bd3512e0d58239a20f3bc97f28871f2fb` |
+| **`T8DV24ZH.ROM`** | `16,777,216` | Modded 16MB full image (first 8MB IFD/SPS byte-identical to stock) | `01b95e8d99db1b25699c8aaedf265a12` | `0b61dca1058037da5a8c036367a96482e68cc9bb9268d732ecd8fb1dc6eb3ede` |
+| **`T8DV24ZH_DEF.ROM`** | `16,777,216` | Stock-defaults 16MB full image (first 8MB stock IFD/SPS, stock defaults for legacy GPUs) | `32fc1fc1c34fa52e658d372a5a8a6ca1` | `23393385a4f24e087284282a337cc1fb6978905cdf65a674c6c1fa0b8cd48dd2` |
 | [`bak/T8DV24.bin`](bak/T8DV24.bin) | `16,777,216` | Stock 16MB base image (`$FID = X9T8D003`, `2022-07-12`) | `DF6F97DF91C89FA2664C46AB7C754E0C` | `E6E06AD7175F820E037591E5A7F166474E778748A8472DCF008644CC60817962` |
 
 </details>

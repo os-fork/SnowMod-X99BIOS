@@ -1,4 +1,4 @@
-# Koenao ZX-DU99D4 Dual-Socket V1.41 (SnowMod-X99BIOS v5.5 Custom BIOS)
+# Koenao ZX-DU99D4 Dual-Socket V1.41 (SnowMod-X99BIOS v5.6 Custom BIOS)
 
 > `兼容性体检.bat` creates a local hardware report without running FPT. Review it and press C to copy. Share only the JSON, never logs or backups.
 
@@ -19,16 +19,16 @@ Built on the CH341 full backup [`bak/zxdu99d4-1.41-ch341-ftp-fullbackup.rom`](ba
 ## Key Features
 
 - **Bilingual Chinese/English UI + `SimSun 16px` SimpleFont (`900` glyphs, 0 missing)** across `Setup`, `Platform`, and `AMITSE` (`AMITSE` `.rsrc` banner preserved untouched to protect resource directory integrity).
-- **Dual-Socket Dynamic E5 v3 Turbo + IA/CLR/SA Undervolt (`SnowMod v5.5`)**: `A134C001` v5.5 (`IntelSetup = 0x17C5`, diag `Du99A134Dig`) + `Du99MpAll` v5 (`425CA10D`, `MP_ENABLE_SA_CSR=1`) + `PpmInitialize` 3-site `sigB` patch + `A134S3Pei` v5.5. Sweet-spot defaults: `Core -30 mV / CLR -20 mV / SA 0 mV`, `Offset Prefix = [-]`, `PL1/PL2 = Auto (1.2x/1.4x TDP)`, `PL1 Tau = 56s`, `Package C State = C0/C1`. (`_DEF` restores stock defaults.)
+- **Dual-Socket Dynamic E5 v3 Turbo + IA/CLR/SA Undervolt (`SnowMod v5.6`)**: `A134C001` v5.6 (`IntelSetup = 0x17C5`, diag `Du99A134Dig`) + `Du99MpAll` v5 (`425CA10D`, `MP_ENABLE_SA_CSR=1`) + `PpmInitialize` 3-site `sigB` patch + `A134S3Pei` v5.6. Sweet-spot defaults: `Core -30 mV / CLR -20 mV / SA 0 mV`, `Offset Prefix = [-]`, `PL1/PL2 = Auto (1.2x/1.4x TDP)`, `PL1 Tau = 56s`, `Package C State = C0/C1`. (`_DEF` restores stock defaults.)
 - **Stock Native Resizable BAR**: Stock `PciBus` (`68,736 B`) kept byte-identical (`Setup[0x15]` Above 4G, `Setup[0x16]` Re-Size BAR). Sweet-spot enables both and disables CSM out of the box — no `ReBarState.exe` needed.
-- **Microcode Cleanup & Branding**: Removes only `0x000306F2` (rev `0x3D`) from `FV[3]` while keeping E5 v4 `0x0406F1` (`0xB00002E`) and pinned `MPDT` + synced `FIT`. Includes `SnowModBrandDxe` v5.5 (`5A90D301`) and `SnowModGopLogoDxe` (`5A90D302`, `7BB28B99` replaced with equal-length `PAD`).
+- **Microcode Cleanup & Branding**: Removes only `0x000306F2` (rev `0x3D`) from `FV[3]` while keeping E5 v4 `0x0406F1` (`0xB00002E`) and pinned `MPDT` + synced `FIT`. Includes `SnowModBrandDxe` v5.6 (`5A90D301`) and `SnowModGopLogoDxe` (`5A90D302`, `7BB28B99` replaced with equal-length `PAD`).
 
 ## Checksums
 
 | File | Size | MD5 | SHA-256 |
 |---|---|---|---|
 | `bak/zxdu99d4-1.41-ch341-ftp-fullbackup.rom` | `16,777,216` B | `f6ee82c0b0103d819a47ac4cfc9d0e49` | `0c464a94ccc9077b5a30f9d9d08a67299d5564138234042f814877ebc9dbbec6` |
-| `DU99D4ZH.ROM` | `16,777,216` B | `fd4a3ae4dc5bf5796b27408f315bd80a` | `0187123cc75401dd0719d7b3b23a2b570d26f694451050882c5a12a43cae1e11` |
-| `DU99D4ZH_8M.bin` | `8,388,608` B | `4e8053edcc11fee1f0bf5d114cefb18a` | `68394015ca6d393afb3204b0e9b29d900eeabcbb5da16460de2c5b381a505183` |
-| `DU99D4ZH_DEF.ROM` | `16,777,216` B | `935650df67e9431251e2fd36a0a4b4da` | `5bcb6b1a045753162f7f367fdfe8fcc30ef09e10675cc2fada81889729d1147b` |
-| `DU99D4ZH_DEF_8M.bin` | `8,388,608` B | `007e8d68c4f92f0fde9db411293aeba5` | `b65676c11969aee624c1d4cdf6142eb953b320cd446fd2e86d6c8f08d6f4ad89` |
+| `DU99D4ZH.ROM` | `16,777,216` B | `ada15360b16c10f55b6fb54a4bbdbb3e` | `7c1b2bf0b221b62885cc28dfb2d76deb70e39cf507ab83f72109149f89236684` |
+| `DU99D4ZH_8M.bin` | `8,388,608` B | `729562d7199c059e229234eeab037057` | `58575632817d71b507b1f1f2c2bbe66d6c7f2bffe3894a3b4a80f13f0d035618` |
+| `DU99D4ZH_DEF.ROM` | `16,777,216` B | `49e30e76eed8bd5bbb2b83b8be872c4a` | `098cb4fea7c84ddb0ecfc432947901d8159165748a108bf492a6b506a46faad4` |
+| `DU99D4ZH_DEF_8M.bin` | `8,388,608` B | `b487a9bf0d69dcacb4c3cfc66f6be6ba` | `9458c0393b6422ef47b3c36ad860ae3e6f90736b2563cf239ca90ddb72f6bfb8` |

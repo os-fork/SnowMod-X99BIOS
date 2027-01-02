@@ -22,7 +22,7 @@ Deeply customized based on the MACHINIST `X99-K9 D4` stock image `X99K9D450.bin`
 ## ✨ What Do You Get After Flashing?
 
 * **Enthusiast-Focused Chinese–English Reference & Annotation Menus**: Concise professional Chinese in the left pane, `[Original English Name]` pinned at the top of the right-hand help pane, and `[本固件]` practical firmware notes added to key items; built-in `SimSun 16px` bitmap font with 0 missing glyphs across the entire firmware.
-* **E5 v3 All-Core Turbo Unlock + Independent IA/CLR/SA Undervolting**: No external EFI drivers required—built-in `A134C001` v5.5 engine (paired with the 3-site `PpmInitialize` safety patch to prevent locking power limits and multipliers) lets you directly adjust Core (IA), Ring/Cache (CLR), and Uncore (SA) negative voltage offsets (`5–110 mV`, `5 mV` steps) plus power limits and multipliers in BIOS, starting safely at `0 mV` by default; E5 v4 CPUs are also plug-and-play.
+* **E5 v3 All-Core Turbo Unlock + Independent IA/CLR/SA Undervolting**: No external EFI drivers required—built-in `A134C001` v5.6 engine (paired with the 3-site `PpmInitialize` safety patch to prevent locking power limits and multipliers) lets you directly adjust Core (IA), Ring/Cache (CLR), and Uncore (SA) negative voltage offsets (`5–110 mV`, `5 mV` steps) plus power limits and multipliers in BIOS, starting safely at `0 mV` by default; E5 v4 CPUs are also plug-and-play.
 * **Stock Native ReBAR Out of the Box (No External Tool Needed)**: Keeps the stock native `PciBus` ReBAR engine, enables `大于 4G 地址解码` (`Above 4G Decoding`) and `Resizable BAR 支持` (`Re-Size BAR Support`) and disables `CSM` by default, taking effect immediately after clearing CMOS—**no need to run `ReBarState.exe`**.
 * **Hidden Menu Unlocks + Out-of-the-Box Stability Tuning**: Unlocks `超频设置` (`OverClocking Feature`), `页面策略` (`Page Policy`), `内存训练` (`Memory Training`), and `XE 倍频限制` (`XE Ratio Limit`) (as well as `内存时序与电压手动调节` / `Memory Timings & Voltage Override`), with default C-State tuning (Package C2 limit, C3/C6 disabled), PCIe ASPM/L1 power saving disabled, and MemTest disabled for faster boot—reducing idle freeze and GPU-drop risks under undervolting.
 * **Companion Win10/11 Anti-BSOD Microcode Toggle**: Includes a Microsoft-signed microcode bypass script, fully compatible with Win10/11.
@@ -66,10 +66,10 @@ Deeply customized based on the MACHINIST `X99-K9 D4` stock image `X99K9D450.bin`
 | `CPU C 状态控制 → 封装 C 状态限制 / C3 / C6 报告` (`Package C State limit / C3 / C6 report`) | `C2 状态` (`C2 state`) / `禁用` / `禁用` (default) | Prevents Vdroop freezes during sudden light-to-heavy load transitions under heavy undervolting |
 
 > [!WARNING]
-> **Read Before Undervolting: `偏移符号` (`Offset Prefix`) MUST be set to `[-]` (negative, preset by default in this firmware)!** Never change it to `[+]` (the engine safely skips positive offsets); `A134C001` v5.5 valid undervolt range is `5–110 mV` (`5 mV` steps).
+> **Read Before Undervolting: `偏移符号` (`Offset Prefix`) MUST be set to `[-]` (negative, preset by default in this firmware)!** Never change it to `[+]` (the engine safely skips positive offsets); `A134C001` v5.6 valid undervolt range is `5–110 mV` (`5 mV` steps).
 
 > [!CAUTION]
-> **⚡ v5.5 VRM & Power Delivery Safety Warning (Mandatory Read)**: `v5.5` **sweet-spot builds** default to `PL1 Ovrd = Enabled`, `PL1 / PL2 = Auto` (**`1.2x / 1.4x`** factory fused TDP), `PL1 Time Window (Tau) = 56 s`, `Core -30 mV` / `CLR -20 mV` / `SA 0 mV`, and `C0/C1`; **`*_DEF` companion builds stay at stock conservative defaults** (`0 mV`, `1.0x / 1.2x TDP`, `Tau = 1 s`). **On X99 motherboards with weak VRM cooling, no direct airflow, or aging MOSFETs, lower `PL1 Tau` to `1 s` / disable `PL1 Ovrd` (or flash `_DEF`), and NEVER blindly raise wattage or disable SVID for prolonged stress tests!**
+> **⚡ v5.6 VRM & Power Delivery Safety Warning (Mandatory Read)**: `v5.6` **sweet-spot builds** default to `PL1 Ovrd = Enabled`, `PL1 / PL2 = Auto` (**`1.2x / 1.4x`** factory fused TDP), `PL1 Time Window (Tau) = 56 s`, `Core -30 mV` / `CLR -20 mV` / `SA 0 mV`, and `C0/C1`; **`*_DEF` companion builds stay at stock conservative defaults** (`0 mV`, `1.0x / 1.2x TDP`, `Tau = 1 s`). **On X99 motherboards with weak VRM cooling, no direct airflow, or aging MOSFETs, lower `PL1 Tau` to `1 s` / disable `PL1 Ovrd` (or flash `_DEF`), and NEVER blindly raise wattage or disable SVID for prolonged stress tests!**
 
 ### Step 3: Optional Win10/11 Microcode Safe Bypass & Verify
 
@@ -118,8 +118,8 @@ Deeply customized from the MACHINIST `X99-K9 D4` stock image `X99K9D450.bin` (`$
 2. **Chinese–English Reference & Annotation Menus + SimSun 16px Bitmap Font**
    * Fully localized `AMITSE`, `Setup`, and `Platform` modules, keeping the `x-UEFI-AMI` language package byte-identical; the right-hand help pane keeps `[Original English Name]` on the first line and appends `[本固件]` practical notes;
    * Built from scratch a **911-glyph** (103 half-width + 808 wide glyphs) `SimSun 16px` 1bpp `SimpleFont` bitmap font, verified by `x99_bios_localize.py verify` with **0 missing glyphs, 0 blank bitmaps, 0 terminology blacklist hits, and 100% format specifier match**.
-3. **`A134C001` v5.5 Full Dynamic Turbo + IA/CLR/SA Independent Undervolting + 3-Site `PpmInitialize` Patch**
-   * Injected `A134C001` v5.5 driver targeting this board's `IntelSetup` (total length **`0x17EC`** bytes: `OverClocking Feature = 0x163F`, `PL1/PL2 = 0x13D6/0x13DD`, `Core Max OC Ratio = 0x1661`, `Core Voltage Offset/Prefix = 0x1665/0x1667`, `CLR Max OC Ratio = 0x169C`, `CLR Voltage Offset/Prefix = 0x16A0/0x16A2`, `Uncore (SA) = 0x16A5/0x16A7`, `CLR Min Ratio = 0x17C8`), supporting full dynamic turbo unlock, IFR PL1/PL2 readback, and independent `[-]` undervolting for IA / CLR / SA (`5–110 mV`, `5 mV` steps)—all audited via `audit_dxe_driver.py audit-ffs`;
+3. **`A134C001` v5.6 Full Dynamic Turbo + IA/CLR/SA Independent Undervolting + 3-Site `PpmInitialize` Patch**
+   * Injected `A134C001` v5.6 driver targeting this board's `IntelSetup` (total length **`0x17EC`** bytes: `OverClocking Feature = 0x163F`, `PL1/PL2 = 0x13D6/0x13DD`, `Core Max OC Ratio = 0x1661`, `Core Voltage Offset/Prefix = 0x1665/0x1667`, `CLR Max OC Ratio = 0x169C`, `CLR Voltage Offset/Prefix = 0x16A0/0x16A2`, `Uncore (SA) = 0x16A5/0x16A7`, `CLR Min Ratio = 0x17C8`), supporting full dynamic turbo unlock, IFR PL1/PL2 readback, and independent `[-]` undervolting for IA / CLR / SA (`5–110 mV`, `5 mV` steps)—all audited via `audit_dxe_driver.py audit-ffs`;
    * Applied the 3-site safety patch to **`PpmInitialize (3FFCAE95)`** and recalculated PE OptionalHeader `CheckSum`, preventing `ExitPmAuth` from locking power limits and PCU CSRs.
 4. **Hidden Overclocking Menu Unlocks (Stock Already Exposed Memory Timings)**
    * Removed `SUPPRESS_IF` hiding conditions under Xeon E5 for `OverClocking Feature (0x03F0)`, `Page Policy (0x007D)`, `Memory Training (0x007E)`, and `XE Ratio Limit (0x0381)`;
@@ -156,10 +156,10 @@ Juxieshi-X99-K9/
 
 | File | Size (Bytes) | Description | MD5 | SHA-256 |
 |---|---:|---|---|---|
-| **`K9D4ZH_8M.bin`** | `8,388,608` | Modded 8MB BIOS-only region (`0x800000–0xFFFFFF`, preferred for Windows `-bios`) | `38ebdfc04719044f64617fda5d1986f8` | `236d7c1c58bca0ff17a495ecb7043af660cdc85c4e6b889c88237807556871a5` |
-| **`K9D4ZH_DEF_8M.bin`** | `8,388,608` | Stock-defaults 8MB BIOS-only region (keeps stock defaults, legacy/non-GOP GPU compatible) | `970bba1037423a0afc5f729066b787e1` | `8bfb8ded89ba55621b0a4a3455c4c3fef968e84d98488d5a5f6fac4f55e24701` |
-| **`K9D4ZH.ROM`** | `16,777,216` | Modded 16MB full image (first 8MB IFD/ME byte-identical to stock) | `ee1677cab06d36df98bb8e108554c1a9` | `e912e36d16c0c7f06a66ad7fd96e305c4f56251dc744d15ea2d2d7dfc317abe3` |
-| **`K9D4ZH_DEF.ROM`** | `16,777,216` | Stock-defaults 16MB full image (first 8MB stock IFD/ME, keeps stock defaults, legacy GPU compatible) | `c6795c5d78d72dfa8ea0fc604fb2a067` | `7879fbbe20e28af181c18887fb8851e4061746b25f7bda1efc2a88e8bc077246` |
+| **`K9D4ZH_8M.bin`** | `8,388,608` | Modded 8MB BIOS-only region (`0x800000–0xFFFFFF`, preferred for Windows `-bios`) | `9b882f31b3e5c97387cdab0f26666a62` | `fb61b6c330e268d560d8f393de42b749ccbe8962c7924fc1abdb84dd8f5b26f8` |
+| **`K9D4ZH_DEF_8M.bin`** | `8,388,608` | Stock-defaults 8MB BIOS-only region (keeps stock defaults, legacy/non-GOP GPU compatible) | `0c5abe63b099301d048bb7fa6fd5a8d4` | `597ece12f8793d91599c88b426b49afab686c4bfe01ae1d7213ea320fa3e3e95` |
+| **`K9D4ZH.ROM`** | `16,777,216` | Modded 16MB full image (first 8MB IFD/ME byte-identical to stock) | `9553b41e588d3c55606a762878a22a74` | `e426c0a9fc7be63072344a68ec9fd9c6526266256c2ea9d83f28e244f4d1bf6b` |
+| **`K9D4ZH_DEF.ROM`** | `16,777,216` | Stock-defaults 16MB full image (first 8MB stock IFD/ME, keeps stock defaults, legacy GPU compatible) | `935d78db90bf6e0cf5a7a3a7714c2ce9` | `e1d08cb19f6a36f5e5b508ed51cd1c53c2f5f1dfda5dcbee853bd3fab7a8f710` |
 | [`bak/X99K9D450.bin`](bak/X99K9D450.bin) | `16,777,216` | Stock 16MB base image (`X9XK9008`, 2025-05-05) | `d0002b68b7d0823fc06983bdde20fbb8` | `743e3b15a83282961127db3ad8aba03579d335095144e2f553e7221eace717d8` |
 
 </details>

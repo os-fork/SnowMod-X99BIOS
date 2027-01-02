@@ -12,6 +12,24 @@ Because each motherboard's one-click flash kit (`*-flash-kit.zip`) is updated in
 
 ---
 
+## 2027-01-01
+
+### 🚀 Full-Repo Upgrade to SnowMod `v5.6` (RC7): 110 Standard + 2 Programmer-Only Boards
+
+> **Should you re-flash?**: Users running stably on `v5.5` **do not need to re-flash**. Upgrade if you want `SmPwrSnap v2` telemetry, `SmPerfMode` switching, 16-bit `Tau` fixes, or the unlocked-CPU `OC_LOCK` fix (always pick `_DEF` for legacy GPUs / MBR drives).
+
+* **Unified `v5.6` (RC7, build date `01/01/2027`) driver stack across the repository**:
+  * **110 standard boards** (224 `*_8M.bin` images, paired 16 MB `*.ROM` files, 12 dual-socket `*MpAll` companion drivers, and multi-variant boards `HSGM-X99-PF7` / `Huananzhi-X99-T8-V7.0`) rebuilt from `common/src/` with `A134C001 v5.6`, `A134S3Pei v5.6`, `X99MpAll v5.6` (dual-socket), and `SnowModBrandDxe v5.6`; synced all 5 `src/*.efi` directories.
+  * **2 programmer-only boards upgraded**: [Supermicro `X10DRi`](Supermicro-X10DRi/README_EN.md) (`0x17CA` dual-socket, `A134C001` + `SmX10MpAll` + `A134S3Pei` + `Brand`) and [ASRock `X99 Extreme3`](ASRock-X99-Extreme3/README_EN.md) (`0x17C7` verified IFR offsets, zero-move `PAD (0xF0)` + tail append keeping the bare `_FIT_` table at `0xDF0000` byte-identical).
+  * **1 board intentionally retained**: [Gigabyte `GA-X99-UD4 (rev. 1.0)`](Gigabyte-GA-X99-UD4-V1.0/README_EN.md) (non-standard 14 MB `0x17CD` layout without standard Intel OC fields) remains on its dedicated M.I.T.-safe `v5.5` build.
+* **Key improvements (see [docs/v5.6.md](docs/v5.6.md))**:
+  * `SmPwrSnap` upgraded to **v2 (168 bytes, first 88 bytes v1-compatible)** with unconditional read-only `EndOfDxe` callback sampling `MSR 0x601/0x610` and PCU CSR (`0x0A0040E8`/`EC`) across four boot stages;
+  * Fixed 16-bit read width and bounds checking for `OFF_PL1_TIME_WIN` (`Tau`) in both `A134C001` and `A134S3Pei`, and relaxed the S3 PCU CSR write guard to `e8 != 0xFFFFFFFFU`;
+  * Preserved all 4-store defaults (`C0/C1`, `PL1 Auto / Tau 56s`, `Core -30 mV / CLR -20 mV / SA 0 mV`), `PpmInitialize` policies (7 stock-PPM boards unchanged), `IFD/ME` bytes, and `_DEF` parity;
+  * Added `性能模式切换.bat` and `分线程测试.bat` to `STAGE_TOOLS` in `tools/flash_kit.py`.
+
+---
+
 ## 2026-12-31
 
 ### ✅ Community Check-in: JINGSHA `Jingsha-X99-D8I-PLUS` (`X99-D8I` Verified Working on `v5.5` 8MB)

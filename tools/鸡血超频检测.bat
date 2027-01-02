@@ -317,17 +317,6 @@ try {
 } catch {
     Add-Line "  (CPU 信息读取失败: $_)" 'Yellow'
 }
-try {
-    $cpReg = Get-ItemProperty 'HKLM:\HARDWARE\DESCRIPTION\System\CentralProcessor\0' -ErrorAction Stop
-    $curMc  = Parse-MicrocodeRev $cpReg.'Update Revision'
-    $prevMc = Parse-MicrocodeRev $cpReg.'Previous Update Revision'
-    $curTxt  = if ($null -ne $curMc)  { '0x{0:X8}' -f $curMc }  else { 'N/A' }
-    $prevTxt = if ($null -ne $prevMc) { '0x{0:X8}' -f $prevMc } else { 'N/A' }
-    Add-Line ("  微码     : 当前=$curTxt | BIOS移交(Pre-OS)=$prevTxt")
-} catch {
-    Add-Line "  微码     : (读取失败)" 'Yellow'
-}
-
 $NativeOk = $false
 try {
     Add-Type -TypeDefinition $CSharp -ErrorAction Stop
@@ -344,6 +333,44 @@ if ($NativeOk) {
         elseif ($ft -eq 1) { $FwType = 'Legacy/CSM' }
     }
 }
+
+$GuidA134 = '{A134C001-0001-4C34-9A00-000000000001}'
+$privOk = $false
+$perfErr = 0
+$perfPre = $null
+if ($NativeOk -and $FwType -eq 'UEFI') {
+    $privOk = [UefiNvram]::EnableEnvPrivilege()
+    $perfPre = [UefiNvram]::ReadVar('SmPerfSnap', $GuidA134, [ref]$perfErr)
+}
+
+$bootMc = $null
+if ($null -ne $perfPre -and $perfPre.Length -eq 224 -and (Get-U32 $perfPre 0) -eq 0x31504653 -and (Get-U32 $perfPre 4) -eq 1) {
+    $bootMc = Get-U32 $perfPre 12
+}
+
+try {
+    $cpReg = Get-ItemProperty 'HKLM:\HARDWARE\DESCRIPTION\System\CentralProcessor\0' -ErrorAction Stop
+    $curMc  = Parse-MicrocodeRev $cpReg.'Update Revision'
+    $prevMc = Parse-MicrocodeRev $cpReg.'Previous Update Revision'
+    $curTxt  = if ($null -ne $curMc)  { '0x{0:X8}' -f $curMc }  else { 'N/A' }
+    $prevTxt = if ($null -ne $prevMc) { '0x{0:X8}' -f $prevMc } else { 'N/A' }
+    if ($null -ne $bootMc) {
+        $bootTxt = '0x{0:X8}' -f $bootMc
+        if ($null -ne $prevMc -and $prevMc -ne $bootMc) {
+            Add-Line ("  微码     : 当前=$curTxt | BIOS启动(SmPerfSnap)=$bootTxt (注册表Previous=$prevTxt)")
+        } else {
+            Add-Line ("  微码     : 当前=$curTxt | BIOS启动(SmPerfSnap)=$bootTxt")
+        }
+    } else {
+        Add-Line ("  微码     : 当前=$curTxt | BIOS移交(注册表Previous)=$prevTxt")
+    }
+} catch {
+    if ($null -ne $bootMc) {
+        Add-Line ("  微码     : 当前=(读取失败) | BIOS启动(SmPerfSnap)=0x{0:X8}" -f $bootMc) 'Yellow'
+    } else {
+        Add-Line "  微码     : (读取失败)" 'Yellow'
+    }
+}
 Add-Line ("  引导模式 : $FwType")
 
 if (-not $NativeOk -or $FwType -ne 'UEFI') {
@@ -355,7 +382,6 @@ if (-not $NativeOk -or $FwType -ne 'UEFI') {
     Wait-KeyExit 1
 }
 
-$privOk = [UefiNvram]::EnableEnvPrivilege()
 if (-not $privOk) {
     Add-Line '  [警告] SeSystemEnvironmentPrivilege 提权失败，请确认已右键“以管理员身份运行”。' 'Yellow'
 }
@@ -363,7 +389,6 @@ if (-not $privOk) {
 # 2. A134C001 Live Diag Variable
 Add-Line ''
 Add-Line '[2/4] SnowMod A134 驱动运行态诊断变量' 'Cyan'
-$GuidA134 = '{A134C001-0001-4C34-9A00-000000000001}'
 $A134Tags = @(
     'A3v1A134Dig','AgldA134Dig','AngxuA134Dig','Bd3A134Dig','Bd4A134Dig','Cd3A134Dig','Cf4A134Dig','Ch8A134Dig',
     'D3m4A134Dig','D3mA134Dig','D4mA134Dig','D8iA134Dig','Dd41A134Dig','Ev3vA134Dig','F8V50A134Dg','F8dpA134Dig',
@@ -401,6 +426,7 @@ if ($null -ne $A134Val) {
     if ($A134Val -band 0x00000100) { $fl += 'TURBO_APPLIED(启动阶段标志)' }
     if ($A134Val -band 0x00010000) { $fl += 'OC_LOCK_SKIPPED' }
     if ($A134Val -band 0x00020000) { $fl += 'DIAG_VERIFY_FAIL(旧版含控制位差，见快照)' }
+    if ($A134Val -band 0x00040000) { $fl += 'SVID_WARM_RESET_DONE(已自动热复位)' }
     if ($A134Val -band 0x00000200) { $fl += 'CSR0_MIRRORED' }
     if ($A134Val -band 0x00000400) { $fl += 'CSR0_LOCKED_SKIP' }
     if ($A134Val -band 0x00000800) { $fl += 'TAU610_WRITTEN' }
@@ -550,8 +576,7 @@ foreach ($prefix in 'SmX10','Dd41','Dd31','F8dv2','J8d3','Js8d3') {
     }
 }
 # v5.6 PERF
-$perfErr = 0
-$perf = [UefiNvram]::ReadVar('SmPerfSnap',$GuidA134,[ref]$perfErr)
+$perf = $perfPre
 if ($null -ne $perf) {
     if ($perf.Length -ne 224 -or (Get-U32 $perf 0) -ne 0x31504653 -or (Get-U32 $perf 4) -ne 1) {
         $Issues.Add('SmPerfSnap 大小、签名或版本异常。')

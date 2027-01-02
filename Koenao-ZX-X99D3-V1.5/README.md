@@ -64,7 +64,7 @@
 > **调压时 `偏移符号` 必须选 `[-]`（负号）！** 填 `[+]` 不会生效。
 
 > [!CAUTION]
-> **⚡ v5.5 供电与散热安全警告（必读）**：`v5.5` **甜点版**默认已开启 `PL1 Ovrd = 启用`、`PL1 / PL2 = Auto`（按 CPU 出厂熔丝 TDP **`1.2x / 1.4x`** 运行）、`长期功耗时间窗口 (PL1 Tau) = 56s`、`Core -30 mV` / `CLR -20 mV` / `SA 0 mV` 与 `C0/C1`；**`_DEF` 伴随版保持原厂保守默认**（`0 mV`、`1.0x / 1.2x TDP`、`Tau = 1s`）。**供电散热较弱、无风道直吹或 MOS 管已老化的 X99 主板，建议将 `PL1 Tau` 调回 `1s` / 关闭 `PL1 Ovrd`（或改刷 `_DEF` 版），严禁盲目拉高瓦数或关闭 SVID 通信长时间烤机，以免烧毁供电！**
+> **⚡ v5.6 供电与散热安全警告（必读）**：`v5.6` **甜点版**默认已开启 `PL1 Ovrd = 启用`、`PL1 / PL2 = Auto`（按 CPU 出厂熔丝 TDP **`1.2x / 1.4x`** 运行）、`长期功耗时间窗口 (PL1 Tau) = 56s`、`Core -30 mV` / `CLR -20 mV` / `SA 0 mV` 与 `C0/C1`；**`_DEF` 伴随版保持原厂保守默认**（`0 mV`、`1.0x / 1.2x TDP`、`Tau = 1s`）。**供电散热较弱、无风道直吹或 MOS 管已老化的 X99 主板，建议将 `PL1 Tau` 调回 `1s` / 关闭 `PL1 Ovrd`（或改刷 `_DEF` 版），严禁盲目拉高瓦数或关闭 SVID 通信长时间烤机，以免烧毁供电！**
 
 ### 第三步：按需开启 Win10/11 微码安全旁路
 - 先用 **CPU-Z / HWiNFO** 检查全核睿频（鸡血）是否已生效：**已生效则无需运行**（实测开启微码旁路可能导致内存延迟增加约 `11–12 ns`）；仅当鸡血未生效时，再右键以管理员身份运行 [`微码开关工具.bat`](微码开关工具.bat) 按 **`Y`** 启用微软签名微码旁路并重启（随时可再次运行按 **`R`** 无损还原；**切勿手动直接删除 `System32\mcupdate_GenuineIntel.dll`**，否则 Win10/11 会进开机修复蓝屏循环）。若使用 E5 v4 或 Linux / ESXi 宿主机可跳过本步。
@@ -79,9 +79,9 @@
 1. **8 MB 纯 BIOS 基座、显示模式对齐与 SnowMod 品牌印记**
    - 原厂底包为 8 MB 纯 BIOS Region（[`bak/afuwin.rom`](bak/afuwin.rom)，`$FID = KLX99117`）；完整保留原机静态 SMBIOS (`DAF4BF89`)、SIO 驱动与原厂原生 `PciBus` (`3C1DE39F`)。
    - `GraphicsConsole` (`43E7ABDD` @ `0x1FCC`) 与 `CsmVideo` (`29CF55F8` @ `0xADC`) Mode 0 从非标准 `640×480` 补丁对齐为 `800×600`。
-   - `AMITSE.efi` (`B1DA0ADF`) 顶/底栏更新为 `SnowMod-X99BIOS`（重算 PE CheckSum）；注入 `SnowModBrandDxe` (`5A90D301`, `SnowMod-ZXD3V15-v5.5`) 更新 SMBIOS Type 0/1/2 Str 3/11（保留 Type 2 Str 1/2）。
-2. **`A134C001` v5.5 + `PpmInitialize` 三点防覆写 + `A134S3Pei`**
-   - 针对本板 `IntelSetup`（总长 `0x17CA`）注入 `A134C001` v5.5（`VariableWrite AND CpuCsrAccess` 小端序 DEPEX）。
+   - `AMITSE.efi` (`B1DA0ADF`) 顶/底栏更新为 `SnowMod-X99BIOS`（重算 PE CheckSum）；注入 `SnowModBrandDxe` (`5A90D301`, `SnowMod-ZXD3V15-v5.6`) 更新 SMBIOS Type 0/1/2 Str 3/11（保留 Type 2 Str 1/2）。
+2. **`A134C001` v5.6 + `PpmInitialize` 三点防覆写 + `A134S3Pei`**
+   - 针对本板 `IntelSetup`（总长 `0x17CA`）注入 `A134C001` v5.6（`VariableWrite AND CpuCsrAccess` 小端序 DEPEX）。
    - `PpmInitialize` (`3FFCAE95`, `sigB` 15,008 B) 精确命中并修补 3 处防覆写与锁死点（重算 PE CheckSum）；在 `FV[2]` VTF 前注入 `A134S3Pei`（`ImageBase=0xFFEC9398`；因原厂 `Setup` IFR `ACPI Sleep State` 仅开放 `Suspend Disabled`，`Setup[0x0A]` 保持 `0`）。
 3. **原厂原生 ReBAR + IFR 解锁与 `$SPF` 同步 + 脏 NVRAM 清理**
    - 保留原厂原生 ReBAR `PciBus`（`Setup[0x1D]` / `Setup[0x1E]`）并默认开启。
@@ -110,8 +110,8 @@ Koenao-ZX-X99D3-V1.5/
 
 | 文件 | 大小 (Bytes) | 说明 | MD5 | SHA-256 |
 |---|---:|---|---|---|
-| **`ZXD3V15ZH_8M.bin`** | `8,388,608` | 甜点版 8MB 纯 BIOS Region | `a444cedd66bb1c6fb84d6a29cc06e5df` | `16c4f2f9ea90fb91e9e7ea56b79366d26580f2fbc3d61fd83ff3cca048db601b` |
-| **`ZXD3V15ZH_DEF_8M.bin`** | `8,388,608` | 原版默认版 8MB 纯 BIOS 区（老显卡兼容） | `67598a8f9140350aadc7a3b2bab3bf98` | `223322ce47503ce36ad4814078acc916021f116f8e3c13dd3b7df16db2d5ac7e` |
+| **`ZXD3V15ZH_8M.bin`** | `8,388,608` | 甜点版 8MB 纯 BIOS Region | `0d01954bd250fab92cf6aa45fa6369ec` | `e0b9ab1e642c738a9189d74b5dfa98ee44cc4041eb65d93ab086d910421ac841` |
+| **`ZXD3V15ZH_DEF_8M.bin`** | `8,388,608` | 原版默认版 8MB 纯 BIOS 区（老显卡兼容） | `7acd14cd503de4a4e904e6aff2a07564` | `5cc6bb2ee032b18294b5b868096883c7234ab4485517d33b3a5b3e9acb156c8b` |
 | [`bak/afuwin.rom`](bak/afuwin.rom) | `8,388,608` | 原厂 8MB 纯 BIOS 底包（`KLX99117`） | `e6755117c0bbc53cd78b2bf4d0d39e29` | `0a2648b508b18e7052a57a997ddcec4d330323fabe4895081a4b79037b12f11c` |
 
 </details>

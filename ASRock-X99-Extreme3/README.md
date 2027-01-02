@@ -1,4 +1,4 @@
-# 华擎 ASRock X99 Extreme3（BIOS 3.70，SnowMod-X99BIOS v5.5 编程器专用定制版）
+# 华擎 ASRock X99 Extreme3（BIOS 3.70，SnowMod-X99BIOS v5.6 编程器专用定制版）
 
 > `兼容性体检.bat` 只读检测硬件，不运行 FPT。检查内容后按 C 复制。反馈时仅分享兼容性 JSON，切勿公开原始日志或备份。
 
@@ -18,9 +18,9 @@
 
 ## ✨ 本定制版包含什么？
 
-- **E5 v3 全核鸡血 + IA/CLR/SA 三路负压（`SnowMod v5.5`）**：
+- **E5 v3 全核鸡血 + IA/CLR/SA 三路负压（`SnowMod v5.6`）**：
   - 从 `FV[2]` 微码区（`0xEED748`）精准移除 `0x000306F2`（rev `0x3C`），保留 E5 v4 `0x0406F1`（`0xB00002A`）、`0x0406F0`、`0x0306F1`，`MPDT` 严格固定原位并同步 `FIT @ 0xDF0000`；
-  - 注入 **`A134C001 v5.5`**（`IntelSetup = 0x17C7`，诊断变量 `Asr3A134Dig`），支持全核睿频解锁、三路 `[-]` 负压、熔丝 TDP `1.2x/1.4x` Auto 与 `PL1 Tau = 56s`（因 `FV[2]` 0 字节空闲，未注入 `A134S3Pei`）；
+  - 注入 **`A134C001 v5.6`**（`IntelSetup = 0x17C7`，诊断变量 `Asr3A134Dig`），支持全核睿频解锁、三路 `[-]` 负压、熔丝 TDP `1.2x/1.4x` Auto 与 `PL1 Tau = 56s`（因 `FV[2]` 0 字节空闲，未注入 `A134S3Pei`）；
   - 对华擎 `PpmInitialize`（`16,096 B`）应用专属 **3 点防覆写补丁**（`0x2330` / `0x336B` / `0x363A`）并重算 PE `CheckSum`。
 - **Resizable BAR 支持（`ReBarDxe` + `ReBarState.exe`）**：
   - 保留华擎原厂 `PciBus`（`68,032 B`）逐字节原样，注入 `ReBarDxe`（`a8ee1777`）并附带 `ReBarState.exe`；甜点版默认已开启 `Above 4G Decoding`、禁用 `CSM` 且 OpROM 全设 `UEFI`，进系统后运行一次 `ReBarState.exe` 输入 `32` 重启即可生效。
@@ -47,5 +47,5 @@
 | 文件 | 大小 | MD5 | SHA-256 |
 |---|---|---|---|
 | `bak/X99EX33.70` | `16,777,216` B | `0f3b89327a2aa257dc4149e8cde5284a` | `c6c786aeddd83b7008211c89fec270d365aeb63bdc94081e79f6409dcd0bdc96` |
-| `ASRX99E3.ROM` | `16,777,216` B | `61d1e36f251d8af8c6f31b187e289d9c` | `20bccad58cf4e67a27e72ca10412b8151893d8e661d9ec9dc0a95b20fc9e242f` |
-| `ASRX99E3_DEF.ROM` | `16,777,216` B | `a9dbfb49d037f243d8e5f3e4ca64f42d` | `2533f9c8599eca9de3061db14604258efadfe6b65939870c7494fbe24d6795bb` |
+| `ASRX99E3.ROM` | `16,777,216` B | `0555dd0e95286fde2b4f38f33f3f4596` | `caa8c465cd317c072af574a1e2356c65b3affcf30a3a254520010869ecb59da1` |
+| `ASRX99E3_DEF.ROM` | `16,777,216` B | `a05b4fdf98defded2573ea6308a530cd` | `74a858e9d76f23f13b02abfadcc9d83503b31a8a40258a318d2afd9d769b29e6` |

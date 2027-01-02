@@ -15,14 +15,14 @@
 > **Verification Status**: ✅ Community-tested (Bilibili user [義束红杏涩过墙](https://www.bilibili.com/video/BV1hhyUzHERz#reply321733918721) reports the V6 board works fine)  
 > **Quick Entry**: [📦 Download Release Flash Kit (X99-TF-V60-flash-kit.zip)](https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-TF-V6.0/X99-TF-V60-flash-kit.zip) ｜ [Board Portal Page](https://snow930.github.io/boards/huananzhi-x99-tf-v6-0/) ｜ [中文说明](README.md)
 
-Deeply customized based on the official HUANANZHI **X99-TF V6.0** BIOS `TFV60.bin` (2026-04-17, `$FID = HN368001`). Retains all V6.0 stock hardware features and native ReBAR while adding Chinese–English reference & annotation menus, dynamic E5 v3 all-core turbo unlock, 3-rail IA/CLR/SA undervolting (`A134C001` v5.5), and hidden overclocking/memory menu unlocks.
+Deeply customized based on the official HUANANZHI **X99-TF V6.0** BIOS `TFV60.bin` (2026-04-17, `$FID = HN368001`). Retains all V6.0 stock hardware features and native ReBAR while adding Chinese–English reference & annotation menus, dynamic E5 v3 all-core turbo unlock, 3-rail IA/CLR/SA undervolting (`A134C001` v5.6), and hidden overclocking/memory menu unlocks.
 
 ---
 
 ## ✨ What You Get After Flashing
 
 - **E5 v3 Dynamic All-Core Turbo Unlock + E5 v4 Drop-In Support**: Precisely cleans `0x306F2` microcode while retaining `0x406F1` (rev `0x0B00002E`, Broadwell-EP E5 v4 production), automatically unlocks all-core turbo at boot (`0` = auto full turbo by default, or manually cap in the menu) and relaxes power limits, while automatically skipping turbo-multiplier unlocking on E5 v4 CPUs.
-- **3-Rail Independent Undervolting + Hidden Menu Unlocks**: Built-in `A134C001` v5.5 engine (paired with the 3-site `PpmInitialize` patch to remove power-limit locks, identical to `X99-T8 V6.0`), supports independent Core (IA), Ring/Cache (CLR), and Uncore/System Agent (SA) undervolting (`-5 ~ -110 mV`, `5 mV` steps, starting at `0 mV`), and unlocks the hidden Xeon E5 `超频功能总开关` (`OverClocking Feature`), `页面策略 / 内存训练` (`Page Policy / Memory Training`), and `XE 倍频限制` (`XE Ratio Limit`) menus.
+- **3-Rail Independent Undervolting + Hidden Menu Unlocks**: Built-in `A134C001` v5.6 engine (paired with the 3-site `PpmInitialize` patch to remove power-limit locks, identical to `X99-T8 V6.0`), supports independent Core (IA), Ring/Cache (CLR), and Uncore/System Agent (SA) undervolting (`-5 ~ -110 mV`, `5 mV` steps, starting at `0 mV`), and unlocks the hidden Xeon E5 `超频功能总开关` (`OverClocking Feature`), `页面策略 / 内存训练` (`Page Policy / Memory Training`), and `XE 倍频限制` (`XE Ratio Limit`) menus.
 - **V6.0 Official Native Resizable BAR (No Tool Needed)**: Enables V6.0 `PciBus`'s native ReBAR engine (`Setup[0x42] Above 4G` / `Setup[0x43] Re-Size BAR`); the Sweet-Spot build (`TFZH_V60`) enables `Above 4G` and `Re-Size BAR 显存智取` (`Re-Size BAR Support`), disables CSM, and sets **`Storage / Video / Other PCI OpROM` all to `UEFI`** by default — working out of the box after clearing CMOS, with **no need to run `ReBarState.exe`**.
 - **Player-Focused Chinese–English Reference & Annotation Menus**: Concise professional Chinese in the left pane, `[Original English Name]` pinned on the first line of the right-pane help, and practical `[本固件]` notes on key items; includes a built-in homologous `SimSun 16px` bitmap font with **0 missing glyphs** across the entire firmware.
 - **Retains V6.0 Stock Features + Win10/11 Bypass Script**: Preserves stock `DAF4BF89` SMBIOS static data (`HUANANZHI / X99-TF / V6.0 / HNZ-202604172026`) and motherboard DMI identifiers, keeps all V6.0 stock feature modules (TPM / SmartFan / RTC scheduled power-on / NVMe info page), and includes the Microsoft-signed Win10/11 microcode bypass script `微码开关工具.bat`.
@@ -68,10 +68,10 @@ Deeply customized based on the official HUANANZHI **X99-TF V6.0** BIOS `TFV60.bi
 
 > [!WARNING]
 > **Check the offset sign carefully: `偏移符号` (`Offset Prefix`) MUST be `[-]` (negative undervolt)!**  
-> This `A134C001` v5.5 engine supports `-5 ~ -110 mV` (`5 mV` steps); if `偏移符号` is left at `[+]`, that voltage offset has no effect.
+> This `A134C001` v5.6 engine supports `-5 ~ -110 mV` (`5 mV` steps); if `偏移符号` is left at `[+]`, that voltage offset has no effect.
 
 > [!CAUTION]
-> **⚡ v5.5 VRM & Power Delivery Safety Warning (Mandatory Read)**: `v5.5` **sweet-spot builds** default to `PL1 Ovrd = Enabled`, `PL1 / PL2 = Auto` (**`1.2x / 1.4x`** factory fused TDP), `PL1 Time Window (Tau) = 56 s`, `Core -30 mV` / `CLR -20 mV` / `SA 0 mV`, and `C0/C1`; **`*_DEF` companion builds stay at stock conservative defaults** (`0 mV`, `1.0x / 1.2x TDP`, `Tau = 1 s`). **On X99 motherboards with weak VRM cooling, no direct airflow, or aging MOSFETs, lower `PL1 Tau` to `1 s` / disable `PL1 Ovrd` (or flash `_DEF`), and NEVER blindly raise wattage or disable SVID for prolonged stress tests!**
+> **⚡ v5.6 VRM & Power Delivery Safety Warning (Mandatory Read)**: `v5.6` **sweet-spot builds** default to `PL1 Ovrd = Enabled`, `PL1 / PL2 = Auto` (**`1.2x / 1.4x`** factory fused TDP), `PL1 Time Window (Tau) = 56 s`, `Core -30 mV` / `CLR -20 mV` / `SA 0 mV`, and `C0/C1`; **`*_DEF` companion builds stay at stock conservative defaults** (`0 mV`, `1.0x / 1.2x TDP`, `Tau = 1 s`). **On X99 motherboards with weak VRM cooling, no direct airflow, or aging MOSFETs, lower `PL1 Tau` to `1 s` / disable `PL1 Ovrd` (or flash `_DEF`), and NEVER blindly raise wattage or disable SVID for prolonged stress tests!**
 
 ### Step 3: Optional Win10/11 Microcode Safe Bypass
 
@@ -123,9 +123,9 @@ Deeply customized following the [X99-TF V3.0 Mod](../Huananzhi-X99-TF-V3.0/READM
    - The first 8 MB (Flash Descriptor / IFD + Intel ME) of `TFZH_V60.ROM` is **byte-for-byte identical** to official stock `TFV60.bin` (verified), and `TFZH_V60_8M.bin` strictly equals `TFZH_V60.ROM[0x800000:]`;
    - The latter 8 MB BIOS region preserves official `DAF4BF89` SMBIOS static data (`HUANANZHI / X99-TF / V6.0 / HNZ-202604172026`, verified byte-for-byte identical to stock); low-level hardware identification per firmware inspection: **HUANANZHI / X99-TF / V6.0 / HN368001**, Intel **C612** chipset, **16 MB SPI Flash**;
    - Bundles the official X99-TF V6.0 `fparts.txt` (covering `W25Q128`, `EN25QX128A`, `FM25W128`, `XM25QH128D`, `GD25Q128E`, and other 16 MB SPI chips).
-2. **`A134C001` v5.5 Fully Dynamic Menu-Linked Turbo Unlock & 3-Rail Independent Undervolt Engine**:
+2. **`A134C001` v5.6 Fully Dynamic Menu-Linked Turbo Unlock & 3-Rail Independent Undervolt Engine**:
    - Fully relocated for V6.0's `IntelSetup` struct (`DataSize = 0x17A4`, `OverClocking Feature = 0x15F8`, `Core Max OC Ratio = 0x161A`, `Core Voltage Offset = 0x161E/0x1620`, `CLR Max OC Ratio = 0x1655`, `CLR Voltage Offset = 0x1659/0x165B`, `CLR Min Ratio = 0x1780`, `Overclocking Lock = 0x13B6`);
-   - Applied the 3-site safety patch to `PpmInitialize` (`sigB`) with PE `CheckSum` recalculated, preventing `ExitPmAuth` power-limit lockouts and CSR overwrites so `A134C001` v5.5's `MSR 0x610` RMW + PCU CSR `0x0A0040E8/EC` settings take effect reliably (⚠️ untested on real hardware);
+   - Applied the 3-site safety patch to `PpmInitialize` (`sigB`) with PE `CheckSum` recalculated, preventing `ExitPmAuth` power-limit lockouts and CSR overwrites so `A134C001` v5.6's `MSR 0x610` RMW + PCU CSR `0x0A0040E8/EC` settings take effect reliably (⚠️ untested on real hardware);
    - **Master Gate**: Bound to `超频功能总开关` (`OverClocking Feature`, default `启用`/`Enabled`); set to `禁用` (`Disabled`) to skip all voltage and turbo modifications in one click;
    - **3-Rail Independent Undervolt (IA / CLR / SA)**: Dynamically reads Core / Ring / SA offset settings and writes independently to `MSR 0x150` Plane 0 / Plane 2 / Plane 3 (Domain 3 probes `0x80000310` before writing `0x80000311`, supporting `-5 ~ -110 mV`, `5 mV` steps, safe `0 mV` default);
    - **SDM-Standard Hardware Check**: Strictly follows `wrmsr(0x8B, 0) → cpuid(1) → rdmsr(0x8B)`, executing Haswell-EP all-core turbo unlock only when `CPUID == 0x306F2` and `MSR 0x8B == 0`; automatically skips multiplier unlock on E5 v4 or microcode-loaded CPUs;
@@ -179,10 +179,10 @@ Huananzhi-X99-TF-V6.0/
 
 | File | Size (Bytes) | MD5 | SHA-256 |
 |---|---:|---|---|
-| **`TFZH_V60.ROM`** | 16,777,216 | `e2810aa52dad8365258da5203e9d2908` | `5cb82081e0c502b7bd0c35227dd17f590e4c4db74f955149131fb9ca7735d66c` |
-| **`TFZH_V60_8M.bin`** | 8,388,608 | `0a53a6055f6c70be944d136d08feb5ba` | `4159bf813d33b6d74bfbea441c1138279360e9143ef8d20e6b192dea3142ca1d` |
-| **`TFZH_V60_DEF.ROM`** | 16,777,216 | `0501f494e5a893b92db71611ac89e3d8` | `500949e5fe70861d8f4530d3a243928214e9081c7402f82e215f52b3591a9daf` |
-| **`TFZH_V60_DEF_8M.bin`** | 8,388,608 | `13272cfd361c39e9fa959557c7e1852a` | `501f31392adc230394b24e100cb77e6c4eecbbc3c8b38788e317e8acd03fc52d` |
+| **`TFZH_V60.ROM`** | 16,777,216 | `30cd7f2a0f6f2b048fe70f7cc1f81019` | `51eba4c4e14f331eb7054ec7e8c601bd37f63f6e8941a457a45368ddf06f8e4d` |
+| **`TFZH_V60_8M.bin`** | 8,388,608 | `f9d3e8970f642f05f0ad962666fc8030` | `8a9f1e787bf0d3fea6e659c5d904e7b3442a61f2b5a6bac1781a38c96e6bf23e` |
+| **`TFZH_V60_DEF.ROM`** | 16,777,216 | `8d25c573ec64620a13a546be762cd37a` | `3375d3e44daa5fefa799cfcec3bf9fd561e639bee8fa24c8d8e7c8c901b1b13e` |
+| **`TFZH_V60_DEF_8M.bin`** | 8,388,608 | `cfa622c9394011e614b6b611649ffc8c` | `ca299c9cb8725bd6417f1c5d7945efa7bc0d417de155daad8e218ab47862b60c` |
 | `bak/TFV60.bin` | 16,777,216 | `e2548f8e26887df3bce619cd26a44cf2` | `ed70ab6b5318c7c030ef6600974a3f5768cff0d344ee4f3b102f14126d36a6c2` |
 
 > Verification command (Windows PowerShell): `Get-FileHash .\TFZH_V60_8M.bin -Algorithm SHA256`. Verify that the MD5 / SHA-256 of `*_8M.bin` matches the table above before flashing.

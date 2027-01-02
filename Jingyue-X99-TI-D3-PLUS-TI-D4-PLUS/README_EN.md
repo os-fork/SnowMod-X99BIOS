@@ -70,7 +70,7 @@ A dynamic all-core turbo unlock BIOS deeply customized from the official JGINYUE
 > **Must-Read Before Undervolting: `偏移符号` (Prefix) MUST be set to `[-]` (negative undervolt)!** Entering `[+]` is ineffective and may cause anomalies—always verify the prefix is `[-]`.
 
 > [!CAUTION]
-> **⚡ v5.5 VRM & Power Delivery Safety Warning (Mandatory Read)**: `v5.5` **sweet-spot builds** default to `PL1 Ovrd = Enabled`, `PL1 / PL2 = Auto` (**`1.2x / 1.4x`** factory fused TDP), `PL1 Time Window (Tau) = 56 s`, `Core -30 mV` / `CLR -20 mV` / `SA 0 mV`, and `C0/C1`; **`*_DEF` companion builds stay at stock conservative defaults** (`0 mV`, `1.0x / 1.2x TDP`, `Tau = 1 s`). **On X99 motherboards with weak VRM cooling, no direct airflow, or aging MOSFETs, lower `PL1 Tau` to `1 s` / disable `PL1 Ovrd` (or flash `_DEF`), and NEVER blindly raise wattage or disable SVID for prolonged stress tests!**
+> **⚡ v5.6 VRM & Power Delivery Safety Warning (Mandatory Read)**: `v5.6` **sweet-spot builds** default to `PL1 Ovrd = Enabled`, `PL1 / PL2 = Auto` (**`1.2x / 1.4x`** factory fused TDP), `PL1 Time Window (Tau) = 56 s`, `Core -30 mV` / `CLR -20 mV` / `SA 0 mV`, and `C0/C1`; **`*_DEF` companion builds stay at stock conservative defaults** (`0 mV`, `1.0x / 1.2x TDP`, `Tau = 1 s`). **On X99 motherboards with weak VRM cooling, no direct airflow, or aging MOSFETs, lower `PL1 Tau` to `1 s` / disable `PL1 Ovrd` (or flash `_DEF`), and NEVER blindly raise wattage or disable SVID for prolonged stress tests!**
 
 ### Step 3: Optional Windows 10/11 Microcode Bypass & Verify ReBAR
 - Check **CPU-Z / HWiNFO** first to see if all-core turbo is already active: **if it is already active, do NOT run this toggle** (enabling the bypass can add ~`11–12 ns` RAM latency). Only if turbo fails to activate, right-click [`微码开关工具.bat`](微码开关工具.bat) → **Run as administrator**, press **`Y`**, and reboot (run again and press **`R`** anytime to restore losslessly; **NEVER delete `System32\mcupdate_GenuineIntel.dll` manually**, or Win10/11 will enter an automatic repair BSOD loop). E5 v4 or Linux / ESXi users can skip this step.
@@ -155,10 +155,10 @@ Jingyue-X99-TI-D3-PLUS/
 
 | File | Size (Bytes) | Description | MD5 | SHA-256 |
 |---|---:|---|---|---|
-| **`TID3ZH_8M.bin`** | `8,388,608` | Modded 8MB pure BIOS region (`0x800000–0xFFFFFF`, primary for Windows `-bios`) | `dac4143a6eb96d2e60396b15866baebe` | `7bb75fc052b46381f6a26d88610800827f3d3f3411ab9dfb44227c7bc8eecb94` |
-| **`TID3ZH_DEF_8M.bin`** | `8,388,608` | Stock-default 8MB pure BIOS region (stock defaults kept, legacy/non-GOP GPU compatible) | `e9e055da1a2a845aca5dc1dcf6e9c646` | `99792aef3ae9923ab019d9edfbd16be42269a1bddbaae37d8a097802de4a28fd` |
-| **`TID3ZH.ROM`** | `16,777,216` | Modded 16MB full image (lower 8MB IFD/ME byte-for-byte identical to stock) | `3211a3a68d0cca21a22daaf1fe90588e` | `00767af43afc9e45dc447ddaf10ec314606599f28650f6c046a4b2810f1db0c2` |
-| **`TID3ZH_DEF.ROM`** | `16,777,216` | Stock-default 16MB full image (lower 8MB stock IFD/ME, stock defaults kept, legacy GPU compatible) | `d4c7cb8502ccd672cbe5a2609e1230db` | `1b7084f3c6296ad0f646806497d07385dc914dc2ea4f9d08a000f1dd50ac7260` |
+| **`TID3ZH_8M.bin`** | `8,388,608` | Modded 8MB pure BIOS region (`0x800000–0xFFFFFF`, primary for Windows `-bios`) | `3fea0d11cf137fe9d2f3978bc50b93f6` | `9f5bb84629c7e8c59ec5e14d5b6f1abdd5b219da68f3dabcab10a831203956c8` |
+| **`TID3ZH_DEF_8M.bin`** | `8,388,608` | Stock-default 8MB pure BIOS region (stock defaults kept, legacy/non-GOP GPU compatible) | `a8d420bdb13b1f0d830a30b71960324b` | `af2836e0bd957803ccac7465e9223502d3e841389c62da45dae05f434c87039a` |
+| **`TID3ZH.ROM`** | `16,777,216` | Modded 16MB full image (lower 8MB IFD/ME byte-for-byte identical to stock) | `78cb29c5f15d30f72bc6e296b82d8a27` | `ecb5aa6f1fbb51ec5086368da4e1ff97c6603925027456e5980c7b4cc210c9b7` |
+| **`TID3ZH_DEF.ROM`** | `16,777,216` | Stock-default 16MB full image (lower 8MB stock IFD/ME, stock defaults kept, legacy GPU compatible) | `ad1d9dfd0f3c8d448a30dade42c23f2a` | `5ed25f57d473057a8762c6822633bcf7e7288a61d622986ad1322ea3fbb7ea82` |
 | [`bak/J99TI302.bin`](bak/J99TI302.bin) | `16,777,216` | Official stock 16MB base image (`J99TI302`, 2025-08-14) | `f6fe5d276a0d533bc4494b1c265683aa` | `ca3b97a78a903281a332311357864b1a2facd35bdb4649c156fcb9ea3e526a20` |
 
 </details>

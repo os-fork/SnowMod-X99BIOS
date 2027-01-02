@@ -1,4 +1,4 @@
-# 华南金牌 HUANANZHI X99-BD4 V1.35 — SnowMod-X99BIOS 魔改双语中文 BIOS（`SnowMod-X99BD4-v5.5`）
+# 华南金牌 HUANANZHI X99-BD4 V1.35 — SnowMod-X99BIOS 魔改双语中文 BIOS（`SnowMod-X99BD4-v5.6`）
 
 > `兼容性体检.bat` 只读检测硬件，不运行 FPT。检查内容后按 C 复制。反馈时仅分享兼容性 JSON，切勿公开原始日志或备份。
 
@@ -29,7 +29,7 @@
 
 ## 主要特性
 - 精准移除 Haswell-EP `0x306F2` 微码（保留 `0x306F1` / `0x406F0` / E5 v4 `0x406F1` 与 `MPDT` 末尾锁定，同步更新 `FIT`）
-- 注入 `A134C001` v5.5 动态全核睿频 + 三路负压（甜点版默认 `Core -30 mV` / `CLR -20 mV` / `SA 0 mV`、`PL1 Tau = 56s`、`1.2x/1.4x TDP`、`C0/C1`）+ `PpmInitialize` 三点防覆写 + `A134S3Pei` S3 唤醒恢复
+- 注入 `A134C001` v5.6 动态全核睿频 + 三路负压（甜点版默认 `Core -30 mV` / `CLR -20 mV` / `SA 0 mV`、`PL1 Tau = 56s`、`1.2x/1.4x TDP`、`C0/C1`）+ `PpmInitialize` 三点防覆写 + `A134S3Pei` S3 唤醒恢复
 - 解锁 `Platform` 隐藏菜单（`OverClocking Feature` / `Memory Timings` 等）
 - 甜点版四重默认存储同步（`Above 4G` / `ReBAR` 开启、`CSM` 关闭、`S3` 开启、`C2` 节能、`MemTest` 关闭、`Core/CLR/SA Offset Prefix = [-]`）；同步提供 `*_DEF` 原版默认伴随版（兼容无 GOP 老显卡）
 - `SnowModBrandDxe`（`5A90D301`）+ `SnowModGopLogoDxe`（`5A90D302`）自适应开机 Logo + 双语专业汉化 & `SimSun 16px` 点阵字库（`0` 缺字）
@@ -38,9 +38,9 @@
 
 | 文件名 | 说明 | 大小 (Bytes) | MD5 | SHA-256 |
 |---|---|---:|---|---|
-| `BD4ZH.ROM` | 甜点版 16MB 完整镜像（编程器） | `16,777,216` | `35A55E2809066EED9CDA14366340F83A` | `294C564F621CD0F5BFC9142BE57F4CA000E20127253DBA6935378B49784024D3` |
-| `BD4ZH_8M.bin` | 甜点版 8MB BIOS 区（Windows/DOS 刷写） | `8,388,608` | `E193F4618FBCF55E04DC30CF8F713E42` | `A343D8CB11A03270F182BAD8292C11CC0A92E59A212803E2A242A1FA7603B4C5` |
-| `BD4ZH_DEF.ROM` | 原版默认伴随版 16MB（防黑屏/老卡） | `16,777,216` | `D3E46AE4F356E418E15CAA9E2B09A8C2` | `560FD99D70F451867E689F0D00C49A580BB4D2FCDF69748D64CCE714E488AA39` |
-| `BD4ZH_DEF_8M.bin` | 原版默认伴随版 8MB（防黑屏/老卡） | `8,388,608` | `F627C075E5FCBAE1AB3327C2555CFCA3` | `14EFC71A2561E225F76133E5F158973BC069173DAB1E75C2509CB25D2C1552FF` |
+| `BD4ZH.ROM` | 甜点版 16MB 完整镜像（编程器） | `16,777,216` | `EE5A74EB6EE2D1783F8B3B7C16A24A33` | `65A94D5CFD15C85F61EE0AC03FFE6DBA96ABB16D6690751E3948F538E55D6ED0` |
+| `BD4ZH_8M.bin` | 甜点版 8MB BIOS 区（Windows/DOS 刷写） | `8,388,608` | `7939DACB8F33B1B62934BEBD277F3373` | `248C07100FF56277A404D0E4BDFC939A6F1EFA16161240208E64C967DA49AB8E` |
+| `BD4ZH_DEF.ROM` | 原版默认伴随版 16MB（防黑屏/老卡） | `16,777,216` | `89E105B00491728D624D5B9B7D99553F` | `A524A7C29BAF0BCBC39C638BAD38955F17A1D6A8F12AAFF3D1A38DC98A8F9259` |
+| `BD4ZH_DEF_8M.bin` | 原版默认伴随版 8MB（防黑屏/老卡） | `8,388,608` | `06B1AF5E4F82352D82CDB10546225A2F` | `258EB277D563BB145E36039ABEBF35C19374CB07A3491DBCA7C4DEEE93081947` |
 
 > **防乱码提示**：如使用 `*_DEF` 或在 CSM 开启状态下进 BIOS，开启 `Above 4G Decoding` 前必须先将 `Video OpROM` 设为 `UEFI` 并重启、禁用 `CSM Support`，否则中文界面会出现乱码。

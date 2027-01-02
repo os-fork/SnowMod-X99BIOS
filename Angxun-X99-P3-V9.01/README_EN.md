@@ -27,7 +27,7 @@ Deeply customized from `X99P3002.bin` inside Angxun's official `X99-P3 (V9.01)` 
 ## ✨ Key Features
 
 * **Bilingual Reference UI + SimSun 16px Font**: Concise Chinese left pane with `[Original English Name]` and `[本固件]` notes in help pane; **896 glyphs**, 0 missing.
-* **E5 v3 All-Core Turbo + IA/CLR/SA Undervolt (`SnowMod-X99BIOS v5.5`)**: Built-in `A134C001 v5.5` + `A134S3Pei v5.5` + 3-site `PpmInitialize` patch (`SmOcSnap` snapshot readable via `鸡血超频检测.bat`). Sweet-spot defaults: `Core -30 mV` / `CLR -20 mV` / `SA 0 mV`, `PL1 Tau = 56s`, `1.2x/1.4x TDP`, `C0/C1` (`_DEF` keeps stock defaults). E5 v4 drop-in compatible.
+* **E5 v3 All-Core Turbo + IA/CLR/SA Undervolt (`SnowMod-X99BIOS v5.6`)**: Built-in `A134C001 v5.6` + `A134S3Pei v5.6` + 3-site `PpmInitialize` patch (`SmOcSnap` snapshot readable via `鸡血超频检测.bat`). Sweet-spot defaults: `Core -30 mV` / `CLR -20 mV` / `SA 0 mV`, `PL1 Tau = 56s`, `1.2x/1.4x TDP`, `C0/C1` (`_DEF` keeps stock defaults). E5 v4 drop-in compatible.
 * **Factory Native ReBAR Out-of-the-Box**: Keeps stock native `PciBus` ReBAR engine with `Above 4G` (`Setup[0x47]`) and `Re-Size BAR` (`Setup[0x48]`) enabled and `CSM` (`Setup[0x74]`) disabled — no `ReBarState.exe` needed.
 * **Hidden Menus Unlocked & Stability Tuning**: Unlocks `OverClocking Feature (0x03F0)`, `Page Policy (0x007D)`, `Memory Training (0x007E)`, `XE Ratio Limit (0x0381)` (`Memory Timings 0x0081` is natively open); disables C3/C6, PCIe ASPM/L1, and MemTest by default.
 
@@ -57,19 +57,19 @@ Use R in 一键刷写BIOS.bat to restore a verified local BIOS backup.
 
 | File | Size (Bytes) | Description | MD5 | SHA-256 |
 |---|---:|---|---|---|
-| **`AXP3V901ZH_8M.bin`** | `8,388,608` | Modded 8MB BIOS region (`-bios` preferred) | `cab60d3f80ba25c97e6e9ee3530abf6a` | `0090b5905986fa4f1e5c4eb3593f450043767595838fbd5fe19259036b55acea` |
-| **`AXP3V901ZH_DEF_8M.bin`** | `8,388,608` | Stock-defaults 8MB BIOS region (legacy GPU safe) | `1aeb1907494dc2f27b4f92f5e49ea944` | `0be3107383bcbce7c44ca2a8b94426a4215bb4e0eac772117c8957fadef99cd4` |
-| **`AXP3V901ZH.ROM`** | `16,777,216` | Modded 16MB full image (stock IFD/ME) | `a70a1bbc8414bf74b3aeeb574f9aff4a` | `e0d98c1ac8639a28da75bb041b7ffc76fc8e147891baaa299a2ed4a273e5ac91` |
-| **`AXP3V901ZH_DEF.ROM`** | `16,777,216` | Stock-defaults 16MB full image (stock IFD/ME) | `1cc2bdd84c235ed3fbd18aa9cb380b66` | `0e2ba142f5eb5efe7290790a972831293b3fc8a9b2584207b8d3557ca0e209d9` |
+| **`AXP3V901ZH_8M.bin`** | `8,388,608` | Modded 8MB BIOS region (`-bios` preferred) | `793c617d2d2734c4e8d8addd6aaaa946` | `b3bf40afb35faec98a4b461044517fa23a73ae01ce19a11d673c7abdb6156a80` |
+| **`AXP3V901ZH_DEF_8M.bin`** | `8,388,608` | Stock-defaults 8MB BIOS region (legacy GPU safe) | `ef89a686c696dc5577719e9d4d434353` | `bc5ff8ce6ea3b1ea34f593fa9acfd3e7c9f2619743005b98d31da8b6bc996680` |
+| **`AXP3V901ZH.ROM`** | `16,777,216` | Modded 16MB full image (stock IFD/ME) | `55a7ab7fdc26ef8ff86077621b8ccecb` | `13d6914ec2241f30a9b14e6e2d504d7e47c23bacdfcf4ef88195863deae07c0d` |
+| **`AXP3V901ZH_DEF.ROM`** | `16,777,216` | Stock-defaults 16MB full image (stock IFD/ME) | `a49025b107ed41498fecfb04190c357a` | `ea255172feb857528121179f5244c4980fbb871ae039dcdd582a79d82c5778d5` |
 | [`bak/X99P3002.bin`](bak/X99P3002.bin) | `16,777,216` | Stock 16MB dump (`X99P3002`, 2025-11-19) | `689760454b8bddf851d7c9690c1a4657` | `a3399bdac8f7e51119a25b7c662464a204228c30f94fefdf1f5fc5ee5a487d33` |
 
 <details>
 <summary>⚙️ Technical Summary</summary>
 
 * Microcode `0x306F2:0x3D` removed; `0x0306F1 (0x80000013)`, `0x0406F0 (0x14)`, E5 v4 `0x0406F1 (0x0B000038)`, `MPDT`, and `FIT Type 0x01` preserved.
-* `A134C001 v5.5` (`IntelSetup = 0x17CB`, diag `P390A134Dig`) + `A134S3Pei v5.5` + 3-site `PpmInitialize` patch (`sigA`).
+* `A134C001 v5.6` (`IntelSetup = 0x17CB`, diag `P390A134Dig`) + `A134S3Pei v5.6` + 3-site `PpmInitialize` patch (`sigA`).
 * In-place IFR unlocks (`0x1620C`, `0x37A0C`, `0x3A7FA`); full 4-store sync (`NVRAM`/`9221315B`/`$SPF`/`IFR`) on `Setup = 0x7D` & `IntelSetup = 0x17CB`.
-* Branding: `AMITSE` `SnowMod-X99BIOS` banner, `SnowModBrandDxe` (`SnowMod-AXP3V901-v5.5` / `12/23/2026`), static `492×400` Logo, `SimSun 16px` `896` glyphs (0 missing).
+* Branding: `AMITSE` `SnowMod-X99BIOS` banner, `SnowModBrandDxe` (`SnowMod-AXP3V901-v5.6` / `01/01/2027`), static `492×400` Logo, `SimSun 16px` `896` glyphs (0 missing).
 * `UEFIExtract_win64.exe report`: **0 warnings** across the full 16MB image.
 
 </details>

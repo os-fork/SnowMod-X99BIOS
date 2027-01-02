@@ -26,7 +26,7 @@
 ## ✨ 刷完能带来什么？
 
 * **专为玩家重构的中英对照与批注菜单**：左栏精简专业中文，右栏首行置顶 `[Original English Name]` 英文原名对照，关键项补充 `[本固件]` 实效批注（完整补齐 NCT5532D 智能风扇、串口重定向、TPM、硬盘安全与 AMITSE 快捷键说明）；内置 `SimSun 16px` 点阵字库（`924` 字形），全固件 0 缺字。
-* **E5 v3 全核鸡血 + IA/CLR/SA 独立降压 + S3 休眠恢复 (`SnowMod v5.5`)**：免外挂 EFI 驱动，内置 `A134C001` v5.5 引擎（搭配 `PpmInitialize` 3 点防覆写补丁确保功耗墙与频段不被覆写锁定）以及 32 位 XIP `A134S3Pei` v5.5 S3 唤醒恢复驱动，直接在 BIOS 中调节核心（IA）、缓存（CLR）、非核心/系统代理（SA）负压（`5–110 mV`）与功耗墙/倍频，甜点版默认 `Core -30 mV` / `CLR -20 mV` / `SA 0 mV`、`PL1/PL2 Auto (1.2x/1.4x TDP)`、`PL1 Tau = 56s`、`Pkg C0/C1`（`_DEF` 保持原厂保守默认）；插 E5 v4 也可直插使用。
+* **E5 v3 全核鸡血 + IA/CLR/SA 独立降压 + S3 休眠恢复 (`SnowMod v5.6`)**：免外挂 EFI 驱动，内置 `A134C001` v5.6 引擎（搭配 `PpmInitialize` 3 点防覆写补丁确保功耗墙与频段不被覆写锁定）以及 32 位 XIP `A134S3Pei` v5.6 S3 唤醒恢复驱动，直接在 BIOS 中调节核心（IA）、缓存（CLR）、非核心/系统代理（SA）负压（`5–110 mV`）与功耗墙/倍频，甜点版默认 `Core -30 mV` / `CLR -20 mV` / `SA 0 mV`、`PL1/PL2 Auto (1.2x/1.4x TDP)`、`PL1 Tau = 56s`、`Pkg C0/C1`（`_DEF` 保持原厂保守默认）；插 E5 v4 也可直插使用。
 * **原厂原生 ReBAR 开箱即用（免工具）**：保留原厂原生 `PciBus` ReBAR 引擎（已核验读取 `Setup[0x48]` `Above 4G Decoding` 与 `Setup[0x49]` `Re-Size BAR Support`），甜点版默认开启 `大于 4G 地址解码` 与 `Resizable BAR 支持` 并关闭 `CSM`，清 CMOS 后直接生效，**不需要再运行 `ReBarState.exe`**。
 * **解锁隐藏菜单 + 开箱稳定性优化**：解除 `超频设置`（`OverClocking Feature`）、`页面策略`（`Page Policy`）、`内存训练`（`Memory Training`）、`XE 倍频限制`（`XE Ratio Limit`）的 `SUPPRESS_IF` 隐藏限制；默认调优 C-State（封装 `C0/C1` 限制、关闭 C3/C6 报告）、关闭 PCH DMI ASPM / PCIe L1 Substates 与 MemTest 快速开机，降低降压待机冻屏及掉卡风险。
 * **配套 Win10/11 防蓝屏微码开关**：附带微软签名级微码旁路脚本，完美适配 Win10/11。
@@ -68,10 +68,10 @@
 | `CPU C 状态控制 → 封装 C 状态限制 / C3 / C6 报告` | `C0/C1 状态` / `禁用` / `禁用`（已默认） | 防止大幅降压下轻重负载切换瞬间掉压冻屏 |
 
 > [!WARNING]
-> **调压前必看：`偏移符号` 必须选 `[-]`（负号，本固件已预设）！** 切勿改成 `[+]`（引擎会安全跳过正压）；`A134C001` v5.5 保留 OC Mailbox 防溢出保护 `<= 1000 mV`（锁倍频 E5-26xx v3 仅支持 `[-]`；不锁倍频 XE / 16xx v3 已支持 `[+]` 与固定电压 Override）。
+> **调压前必看：`偏移符号` 必须选 `[-]`（负号，本固件已预设）！** 切勿改成 `[+]`（引擎会安全跳过正压）；`A134C001` v5.6 保留 OC Mailbox 防溢出保护 `<= 1000 mV`（锁倍频 E5-26xx v3 仅支持 `[-]`；不锁倍频 XE / 16xx v3 已支持 `[+]` 与固定电压 Override）。
 
 > [!CAUTION]
-> **⚡ v5.5 供电与散热安全警告（必读）**：`v5.5` **甜点版**默认已开启 `PL1 Ovrd = 启用`、`PL1 / PL2 = Auto`（按 CPU 出厂熔丝 TDP **`1.2x / 1.4x`** 运行）、`长期功耗时间窗口 (PL1 Tau) = 56s`、`Core -30 mV` / `CLR -20 mV` / `SA 0 mV` 与 `Pkg C0/C1`；**`_DEF` 伴随版保持原厂保守默认**（`0 mV`、`1.0x / 1.2x TDP`、`Tau = 1s`）。**供电散热较弱、无风道直吹或 MOS 管已老化的 X99 主板，建议将 `PL1 Tau` 调回 `1s` / 关闭 `PL1 Ovrd`（或改刷 `_DEF` 版），严禁盲目拉高瓦数或关闭 SVID 通信长时间烤机，以免烧毁供电！**
+> **⚡ v5.6 供电与散热安全警告（必读）**：`v5.6` **甜点版**默认已开启 `PL1 Ovrd = 启用`、`PL1 / PL2 = Auto`（按 CPU 出厂熔丝 TDP **`1.2x / 1.4x`** 运行）、`长期功耗时间窗口 (PL1 Tau) = 56s`、`Core -30 mV` / `CLR -20 mV` / `SA 0 mV` 与 `Pkg C0/C1`；**`_DEF` 伴随版保持原厂保守默认**（`0 mV`、`1.0x / 1.2x TDP`、`Tau = 1s`）。**供电散热较弱、无风道直吹或 MOS 管已老化的 X99 主板，建议将 `PL1 Tau` 调回 `1s` / 关闭 `PL1 Ovrd`（或改刷 `_DEF` 版），严禁盲目拉高瓦数或关闭 SVID 通信长时间烤机，以免烧毁供电！**
 
 ### 第三步：按需开启 Win10/11 微码安全旁路与验证
 
@@ -116,15 +116,15 @@ A：
 1. **原厂基底与 `SnowMod-X99BIOS` 品牌印记（IFD / ME / SMBIOS / 零挪动封装）**
    * `QD3V20ZH.ROM` 与 `QD3V20ZH_DEF.ROM` 前 8MB（`0x00000000–0x007FFFFF`，IFD + Intel SPS `3.1.3.72`）与 [`bak/X9QD3003.bin`](bak/X9QD3003.bin) 逐字节一致；
    * `FV[1]` (`FV_MAIN`) 采用**零挪动原地 `PAD (0xF0)` 封装**（全部未改动原厂 FFS 0 字节位移），完整保留所有外层 `0x13 DXE_DEPEX` 与显示模式配置；
-   * `AMITSE.efi` 硬编码顶/底栏更新为 `SnowMod-X99BIOS`（`SnowMod-QD3V20-v5.5`，保留 `%04x` / `%x.%02x.%04x` 格式符、同步 `DataDirectory[2].Size` 并重算 PE CheckSum）；
-   * `SnowModBrandDxe` (`5A90D301`, v5.5) 在 `ReadyToBoot` 更新 Type 0（`SnowMod-X99BIOS (AMI)` / `SnowMod-QD3V20-v5.5` / `12/23/2026`）、Type 1（`X99-QD3 V2.0 (SnowMod-X99BIOS)` / `SnowMod-QD3V20-v5.5`）、Type 2 Version（`V2.0 / SnowMod-v5.5`）与首条 Type 11 OEM 串（`SnowMod-X99BIOS | Build: SnowMod-QD3V20-v5.5 | https://github.com/snow930/SnowMod-X99BIOS`），**完整保留 Type 2 原厂主板厂商与型号**；
+   * `AMITSE.efi` 硬编码顶/底栏更新为 `SnowMod-X99BIOS`（`SnowMod-QD3V20-v5.6`，保留 `%04x` / `%x.%02x.%04x` 格式符、同步 `DataDirectory[2].Size` 并重算 PE CheckSum）；
+   * `SnowModBrandDxe` (`5A90D301`, v5.6) 在 `ReadyToBoot` 更新 Type 0（`SnowMod-X99BIOS (AMI)` / `SnowMod-QD3V20-v5.6` / `01/01/2027`）、Type 1（`X99-QD3 V2.0 (SnowMod-X99BIOS)` / `SnowMod-QD3V20-v5.6`）、Type 2 Version（`V2.0 / SnowMod-v5.5`）与首条 Type 11 OEM 串（`SnowMod-X99BIOS | Build: SnowMod-QD3V20-v5.6 | https://github.com/snow930/SnowMod-X99BIOS`），**完整保留 Type 2 原厂主板厂商与型号**；
    * `SnowModGopLogoDxe` (`5A90D302`) 自适应 GOP 开机 Logo：原厂 `7BB28B99` Legacy Logo 原位替换为等长 `FFS_PAD (0xF0)`，新驱动追加至 `FV[1]` 尾部空闲区，零修改 `AMITSE` 即按物理 GOP 最高可用模式渲染 8-bit BMP。
 2. **中英对照与批注菜单 + SimSun 16px 点阵字库**
    * 完整汉化 `AMITSE`、`Setup` 与 `Platform` 三大模块，保留 `x-UEFI-AMI` 语言包逐字节原样，右栏帮助首行保留 `[Original English Name]` 对照并补充 `[本固件]` 实效说明与 `[Above 4G Decoding]` 防乱码警示；
    * 构建 **924 字形** `SimSun 16px` 1bpp `SimpleFont` 点阵字库，经 `x99_bios_localize.py verify` 验证 **0 缺字、0 空白点阵、0 术语黑名单命中、格式符 100% 一致**。
-3. **`A134C001` v5.5 + `A134S3Pei` v5.5 S3 唤醒恢复 + `PpmInitialize` 3 点补丁**
-   * 针对本板 `IntelSetup`（总长 **`0x17EC`** 字节：`OverClocking Feature = 0x163F`、`PL1 Val/En/Tau = 0x13D6/0x13D8/0x13D9`、`PL2 Val/En = 0x13DD/0x13DC`、`Core Max OC Ratio = 0x1661`、`Core Voltage Offset/Prefix = 0x1665/0x1667`、`CLR Max OC Ratio = 0x169C`、`CLR Voltage Offset/Prefix = 0x16A0/0x16A2`、`Uncore (SA) Voltage Offset/Prefix = 0x16A5/0x16A7`、`CLR Min Ratio = 0x17C8`、`SVID Support/Voltage = 0x16AE/0x16AF`）注入 `A134C001` v5.5 驱动（诊断变量 `Qd32A134Dig`），支持全动态睿频解锁、Auto 熔丝 TDP + PCU CSR `0x0A0040E8/EC` 同步与 IA / CLR / SA 三路 `[-]` 独立负压（`5–110 mV`）；
-   * 在 `FV[2]` 空闲 `PAD` 注入 32 位 XIP PEI 驱动 `A134S3Pei` v5.5，实现 S3 休眠唤醒后全状态无感恢复；
+3. **`A134C001` v5.6 + `A134S3Pei` v5.6 S3 唤醒恢复 + `PpmInitialize` 3 点补丁**
+   * 针对本板 `IntelSetup`（总长 **`0x17EC`** 字节：`OverClocking Feature = 0x163F`、`PL1 Val/En/Tau = 0x13D6/0x13D8/0x13D9`、`PL2 Val/En = 0x13DD/0x13DC`、`Core Max OC Ratio = 0x1661`、`Core Voltage Offset/Prefix = 0x1665/0x1667`、`CLR Max OC Ratio = 0x169C`、`CLR Voltage Offset/Prefix = 0x16A0/0x16A2`、`Uncore (SA) Voltage Offset/Prefix = 0x16A5/0x16A7`、`CLR Min Ratio = 0x17C8`、`SVID Support/Voltage = 0x16AE/0x16AF`）注入 `A134C001` v5.6 驱动（诊断变量 `Qd32A134Dig`），支持全动态睿频解锁、Auto 熔丝 TDP + PCU CSR `0x0A0040E8/EC` 同步与 IA / CLR / SA 三路 `[-]` 独立负压（`5–110 mV`）；
+   * 在 `FV[2]` 空闲 `PAD` 注入 32 位 XIP PEI 驱动 `A134S3Pei` v5.6，实现 S3 休眠唤醒后全状态无感恢复；
    * 对 `PpmInitialize (3FFCAE95)` 应用 3 点防覆写补丁并重算 PE OptionalHeader `CheckSum`（完整保留外层 `DXE_DEPEX`）。
 4. **隐藏超频菜单解锁**
    * 解除 Xeon E5 下 `OverClocking Feature (0x03F0)`、`Page Policy (0x007D)`、`Memory Training (0x007E)` 与 `XE Ratio Limit (0x0381)` 的 `SUPPRESS_IF` 隐藏限制；原厂 `Memory Timings & Voltage Override (0x0081)` 保持开放。
@@ -161,10 +161,10 @@ Angxun-X99-QD3-V2.0/
 
 | 文件 | 大小 (Bytes) | 说明 | MD5 | SHA-256 |
 |---|---:|---|---|---|
-| **`QD3V20ZH_8M.bin`** | `8,388,608` | 魔改 8MB 纯 BIOS 区（`0x800000–0xFFFFFF`，Windows `-bios` 首选） | `92ed406c1cfd90d38300fb50058cedc7` | `f5147e4b773a0393cea7476a8cab40d3cc39510476fe07e2cf6e9d482918fda7` |
-| **`QD3V20ZH_DEF_8M.bin`** | `8,388,608` | 原版默认版 8MB 纯 BIOS 区（保持原厂默认设置，老显卡/无 GOP 兼容） | `164846615cf4afc7dff00284d6a56bff` | `70a730a715d67018a68a74adfa2545008477e98ea4b9871ef15e365f537b17ba` |
-| **`QD3V20ZH.ROM`** | `16,777,216` | 魔改 16MB 完整镜像（前 8MB IFD/ME 与原厂逐字节一致） | `cddc8b2ab24eb9bacd2cd8b5b2350f5a` | `81cc147d80dc97f8bc9b1b385e55cfaf50bce8ee27b8cc343c23e7abbc9e1dcb` |
-| **`QD3V20ZH_DEF.ROM`** | `16,777,216` | 原版默认版 16MB 完整镜像（前 8MB 原厂 IFD/ME，保持原厂默认设置，老显卡兼容） | `20b8729026082664b0219f6b892077d6` | `0367993d4440bb5905511ef8c23ecba1e8c31df2f0bcd88802fe98cb3e8c0a13` |
+| **`QD3V20ZH_8M.bin`** | `8,388,608` | 魔改 8MB 纯 BIOS 区（`0x800000–0xFFFFFF`，Windows `-bios` 首选） | `2df4960a68e7339516bf33dcc5d686b8` | `80dfe569b6f5f09c413f22a2c06e6dac976214b5d3695d4b7c6fc190d87f736f` |
+| **`QD3V20ZH_DEF_8M.bin`** | `8,388,608` | 原版默认版 8MB 纯 BIOS 区（保持原厂默认设置，老显卡/无 GOP 兼容） | `5772014a5d4d281c4608bdb982ac40da` | `a63694b58340b40de27186eccc6de5357756d9cab74e176f5592ef0e56c595c1` |
+| **`QD3V20ZH.ROM`** | `16,777,216` | 魔改 16MB 完整镜像（前 8MB IFD/ME 与原厂逐字节一致） | `12ba0a1478db8a9eba75edcf46c1bbd7` | `ca9f6bb01d72d6132cd66f1ec2464869f78e7381739a8d9467e505540704d304` |
+| **`QD3V20ZH_DEF.ROM`** | `16,777,216` | 原版默认版 16MB 完整镜像（前 8MB 原厂 IFD/ME，保持原厂默认设置，老显卡兼容） | `08accb575b3f5b4fd6a81ee7337493d9` | `b525d8ee8d8acba55f0f2c16d154732779e36739891c6c0b0b62b064bbfe5376` |
 | [`bak/X9QD3003.bin`](bak/X9QD3003.bin) | `16,777,216` | 原厂 16MB 底包（`X9QD3003`，V2.0 / 2026-10-13 官方版） | `f23f48dfafa09da20e373264b37079f9` | `286a7b580b64c60cb785d77a7f9c0f922cdb2a59d41d27c0fe3ad867fb7a28f5` |
 
 </details>

@@ -35,12 +35,12 @@
 - **驱动栈与功耗墙**：`A134C001 v5.6`（`V9sMvA134Dig`，默认模式 0 等同全动态鸡血）+ `PpmInitialize` 3 点防覆写补丁（`sigB` `15,008 B`）+ `A134S3Pei v5.6`（`FV[2] @ 0x6DE510`，`base=0xFFEDE568`）。
 - **原厂原生 ReBAR 双开关**：逐字节保留原厂 `PciBus`（`69,216 B`），甜点版默认启用 `Above 4G Decoding @ Setup[0x36]` 与 `Re-Size BAR Support @ Setup[0x37]`、禁用 `CSM @ Setup[0x61]`，**无需 `ReBarState.exe`**。
 - **菜单解锁与字库**：解锁 `0x03F0`、`0x007D`/`0x007E`、`0x0381`、`0x03A3 (PP0)`；`$SPF` 原生含 `Form 0x0081` 唯一 `QID` 入口指针；`SimSun 16px` **`910` 字形**（`103` 窄 + `807` 宽），**0 缺字**、术语黑名单 **0** 命中；四重默认存储完全同步。
-- **品牌印记**：`AMITSE` 顶底栏 `SnowMod-X99BIOS` + `SnowModBrandDxe`（`SnowMod-V9SMV-v5.6`，`12/28/2026`，保留 Type 2 原厂 `MACHINIST / X99-V9S`）+ `SnowModGopLogoDxe`（`5A90D302`）。
+- **品牌印记**：`AMITSE` 顶底栏 `SnowMod-X99BIOS` + `SnowModBrandDxe`（`SnowMod-V9SMV-v5.6`，`01/01/2027`，保留 Type 2 原厂 `MACHINIST / X99-V9S`）+ `SnowModGopLogoDxe`（`5A90D302`）。
 
 | 文件 | 大小 | MD5 | SHA-256 |
 |---|---|---|---|
 | `bak/X99V9S.bin` | `16,777,216` B | `95a00ea71e02ad12892b7385f7998015` | `8d59be9f4d38a2ec605901d48b0e26df67cb49fed0adbdea65a84cb8cd13d3bb` |
-| `V9SMVZH.ROM` | `16,777,216` B | `a0a28e66e250f0ce4fce809fc89bf1ca` | `339c79551e25d7f41a942be9c689c63a454df0d48550550edfb68debc77d2cdc` |
-| `V9SMVZH_8M.bin` | `8,388,608` B | `d8dfcee84c95831102b46812b13fd850` | `95ad4b461475bdc18ff0ed8383b962bd8b82d3bfa0465d92afb5e7b19fd4024d` |
-| `V9SMVZH_DEF.ROM` | `16,777,216` B | `987db4a0a4037675153645255fa53e3e` | `d3eb479b73469e595225ea924e0b38b848683d1ff7f1df77291b5fc0d7f14ae8` |
-| `V9SMVZH_DEF_8M.bin` | `8,388,608` B | `b522bf7e1247ac83125e0744f0c4910d` | `7a771327e0eef5eba29e155e573d5777965db01849e3dd031d3e384cf02404ed` |
+| `V9SMVZH.ROM` | `16,777,216` B | `a8d42b0cd3f827307a3df31ddd9ff187` | `92ecea817d044c72760a55e896fe8926236349b34e751b69d50b195eb12bd879` |
+| `V9SMVZH_8M.bin` | `8,388,608` B | `6a4e4a5706dc3fad136beceace7b7df3` | `227fb3ba284613128a5d26857017a20f22551021bb569e1926ffe45e74f4a33a` |
+| `V9SMVZH_DEF.ROM` | `16,777,216` B | `691075d3f70a592c563fdd6fa03b2161` | `8715871cf0c9944ae1cd7b24ee65919d8ad0f5a9bf71484ca4a2391f3ed24130` |
+| `V9SMVZH_DEF_8M.bin` | `8,388,608` B | `569dc9ede30482f593da07922fb2402a` | `66c56a4bdd00816fa76faa8f69254b47c8bfde2c599ac6b50da9298702f3cc0a` |

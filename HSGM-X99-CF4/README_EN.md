@@ -1,4 +1,4 @@
-# HSGM X99-CF4 — SnowMod-X99BIOS v5.5
+# HSGM X99-CF4 — SnowMod-X99BIOS v5.6
 
 > `兼容性体检.bat` creates a local hardware report without running FPT. Review it and press C to copy. Share only the JSON, never logs or backups.
 
@@ -27,7 +27,7 @@
 
 - **Clean NVRAM Wipe**: Rebuilt `FV[0]` solely from clean factory `9221315B` `StdDefaults` and erased `FV[1]` to `0xFF`, eliminating all 273+195 personal boot entries and custom settings from the player dump.
 - **Ported Native Resizable BAR (`PciBus`)**: Stock `CF4` `PciBus` (68,800 B) differs from `HSGM-X99-PF4` stock by 1 single byte (`@0xE3A7`: `0x57` vs `0x53`). Ported `PF4` native ReBAR `PciBus` (69,440 B), patched `GetVariable("Setup")` buffer size `@0xE5D4` to `0x57`, and verified via disassembly that `Above 4G` and `ReBAR` both bind to `Setup[0x1E]` (enabled by default in Sweet-Spot edition, no `ReBarState.exe` needed).
-- **Microcode, `A134C001` v5.5 & `A134S3Pei`**: Removed `0x000306F2 rev 0x3D` (preserving `0x306F1`/`0x406F0`/`0x406F1 rev 0x0B00002E`, `MPDT`, and `FIT`); injected `A134C001` v5.5 (`IntelSetup = 0x17CB`) with 3-site `PpmInitialize` (`sigA`) anti-overwrite patch and 32-bit XIP `A134S3Pei` in `FV[3]`.
+- **Microcode, `A134C001` v5.6 & `A134S3Pei`**: Removed `0x000306F2 rev 0x3D` (preserving `0x306F1`/`0x406F0`/`0x406F1 rev 0x0B00002E`, `MPDT`, and `FIT`); injected `A134C001` v5.6 (`IntelSetup = 0x17CB`) with 3-site `PpmInitialize` (`sigA`) anti-overwrite patch and 32-bit XIP `A134S3Pei` in `FV[3]`.
 - **Hidden Menus & `Form 0x0081` + `$SPF` Sync**: Unlocked `0x03F0`, `0x007D`, `0x007E`, `0x0381`; inserted `EFI_IFR_REF` (`QID=0x2852`) to `Form 0x0081` (*Memory Timings & Voltage Override*) inside `Form 0x0004`, shifting 2,112 `$SPF` pointers and syncing `CONTROL_INFO` / `PageParentID`.
 - **Factory `UncoreInitPeim` Command Timing `3N` Lock Fix (2026-12-22, Plan B)**: Stock `UncoreInitPeim` (`0x8E261`) hardcoded `mov byte ptr [esi+0x3d5], 3`, ignoring BIOS Command Timing settings. Patched via a `.text` trampoline at `0x926C0` to read `IntelSetup+0x1245`: **`Auto (0)` (or invalid `>3`) safely falls back to `3N` for compatibility, while manual `1N / 2N / 3N` genuinely takes effect**.
 - **4-Store Defaults, `_DEF` Edition, Branding & Localization**: Sweet-Spot disables CSM, unifies OpROMs to UEFI, enables Above 4G/ReBAR/S3/C2, sets `Core/CLR/SA` prefix to `[-]` (`0 mV`), and disables C3/C6 & `PCH DMI ASPM`. Includes `CF4ZH_DEF` (stock defaults for non-GOP legacy GPUs), `AMITSE` banners, `SnowModBrandDxe` (`5A90D301`), `SnowModGopLogoDxe` (`5A90D302`), and `SimSun 16px` bilingual Chinese UI (901 glyphs, 0 missing).
@@ -39,10 +39,10 @@
 
 | File | Size | MD5 | SHA-256 |
 | :--- | :--- | :--- | :--- |
-| **`CF4ZH.ROM`** | `16,777,216 B` | `54ba6b9d081e898c83c5e5c1d2611c67` | `c5dc1e3130f5adc26d56afdc85e5de1b98f72e80c23e6c9e77d196b8e077eb5a` |
-| **`CF4ZH_8M.bin`** | `8,388,608 B` | `ff567af54a785f5ebff9aeff373bc508` | `0f4e5374e670cf741757824f83e6c7ad42907bac16a6eb5bf446d3dc0e6b9c37` |
-| **`CF4ZH_DEF.ROM`** | `16,777,216 B` | `4a0158d405991b71ae1512cfc0b0bc31` | `570a10c4293b031069563319195956a232623392b9dd714ac8a7ea89f71cfe58` |
-| **`CF4ZH_DEF_8M.bin`** | `8,388,608 B` | `d74b0b7c97bdbd9d383d6017e912ee6f` | `478ab19f16591dc3a35a77baee6a001bce2279592e63c91b9389b9330c1f96c7` |
+| **`CF4ZH.ROM`** | `16,777,216 B` | `612a45d828309b740c5807cb226c83a8` | `bb0281dbb9d583de6be9d7b153faf031f9dc2bc267b490e0937005ea39894967` |
+| **`CF4ZH_8M.bin`** | `8,388,608 B` | `b6998afaa9a4323079269e797af5b5ba` | `70565ac2ceda8fdaa78e731391d3056f0efe6a50a6cabb151ef88535c7c66674` |
+| **`CF4ZH_DEF.ROM`** | `16,777,216 B` | `6ae632d5beb0cef098acdd5bef926243` | `5a079128b863e4796daa9576e6abdc1862377eb41f5afbfcb0a50eec27df44c5` |
+| **`CF4ZH_DEF_8M.bin`** | `8,388,608 B` | `d103a6d1c86f87cd9a9009b8b845fcad` | `b588f0fcd88c3e5a635d534e7dde00f2140803a5111207cbd1edf1b84eed52e7` |
 | [`bak/HSGM_CF4_stock.rom`](bak/HSGM_CF4_stock.rom) | `16,777,216 B` | `cb601aca69132866bf3b073594877a8b` | `ee4ee05ec822b4029aafcfdfc660bba7e6f37f153bae81a10d30a3da641abe00` |
 
 ## 4. Flashing Instructions

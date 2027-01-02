@@ -19,21 +19,21 @@
       "name": "MGD304ZH_8M.bin",
       "size": 8388608,
       "role": "bios_8m_primary",
-      "sha256": "8cd240976d5c18a3c417ff0d4ecc4afb0e2319a529853d75da60d3e287b2925a",
+      "sha256": "5fa152148f91c06908247154535b63470f45656f2a8f0bb27c9ad0a8d9a7cb0b",
       "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/Jingyue-X99M-GAMING-D3/MGD304ZH_8M.bin"
     },
     {
       "name": "MGD304ZH_DEF_8M.bin",
       "size": 8388608,
       "role": "bios_8m_default",
-      "sha256": "9df586d814b46d1f455a688e6c6f8afc880fbe06de2e6a1d8f5b13e415d6ef55",
+      "sha256": "6bd583099abbada4fa10c9b9a23c58ebcfca782aaa44960bf3e3e979f8b157d4",
       "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/Jingyue-X99M-GAMING-D3/MGD304ZH_DEF_8M.bin"
     },
     {
       "name": "MGD304ZH.ROM",
       "size": 16777216,
       "role": "full_rom",
-      "sha256": "2705565c98c8a41bb2a0c8bde4d359be4bbc4590218d8eb88e9e8d7923736050",
+      "sha256": "4e038f3dec780ca2d22660f6d5f8a6ddc30014da3a83bd43398bc1d11bd17f71",
       "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/Jingyue-X99M-GAMING-D3/MGD304ZH.ROM",
       "biosOffset": 8388608,
       "biosSize": 8388608,
@@ -44,7 +44,7 @@
       "name": "MGD304ZH_DEF.ROM",
       "size": 16777216,
       "role": "full_rom_default",
-      "sha256": "3a72da491c00c0735662df86baf59c67f230c40eafdd8618056554c4f50f8676",
+      "sha256": "7a00b10ead18e615667a4d544cc70a2dafbee91073f760dcc3df0c9183451a45",
       "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/Jingyue-X99M-GAMING-D3/MGD304ZH_DEF.ROM",
       "biosOffset": 8388608,
       "biosSize": 8388608,

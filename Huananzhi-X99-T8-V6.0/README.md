@@ -22,7 +22,7 @@
 ## ✨ 刷完能带来什么？
 
 - **E5 v3 全核动态鸡血 + E5 v4 直插兼容**：精准清理 `0x306F2` 微码并保留 E5 v4 微码，开机自动解锁全核睿频（默认 `0` 自动满血，也可在菜单手动限频）并放宽功耗墙，插 E5 v4 自动跳过倍频解锁。
-- **三路独立负压调节 + 隐藏菜单解锁**：内置 `A134C001` v5.5 引擎（搭配 `PpmInitialize` 3 点安全补丁），支持核心（IA）、环形总线（CLR）与非核心/系统代理（SA）独立负压调节（`-5 ~ -110 mV`，`5 mV` 步进，默认 `0 mV` 起步），并解锁 Xeon E5 被隐藏的`超频功能总开关`、`页面策略/内存训练`与`XE 倍频限制`菜单。
+- **三路独立负压调节 + 隐藏菜单解锁**：内置 `A134C001` v5.6 引擎（搭配 `PpmInitialize` 3 点安全补丁），支持核心（IA）、环形总线（CLR）与非核心/系统代理（SA）独立负压调节（`-5 ~ -110 mV`，`5 mV` 步进，默认 `0 mV` 起步），并解锁 Xeon E5 被隐藏的`超频功能总开关`、`页面策略/内存训练`与`XE 倍频限制`菜单。
 - **V6.0 官方原生 Resizable BAR（免工具）**：启用官方 V6.0 `PciBus` 原生 ReBAR 引擎，默认开启 `Above 4G` 与 `Re-Size BAR 显存智取`、关闭 CSM，清 CMOS 后开箱生效，**无需运行 `ReBarState.exe`**。
 - **专为玩家重构的中英对照与批注菜单**：左栏精简专业中文，右栏首行置顶 `[Original English Name]` 英文原名对照，关键项补充 `[本固件]` 实效批注；完整覆盖含 V6.0 新版快捷键提示（`F3 / F4 / <K> / <M>`）在内的菜单与帮助；内置 `SimSun 16px` 字库，全固件 0 缺字。
 - **完整保留 V6.0 原厂新特性 + Win10/11 旁路脚本**：保留 TPM 1.2/2.0/TCM、SmartFan IV 温控、S5 RTC 定时开机与 NVMe 信息页，并附带微软签名级 Win10/11 微码安全旁路脚本 `微码开关工具.bat`。
@@ -66,10 +66,10 @@
 
 > [!WARNING]
 > **调压务必注意符号：`偏移符号` 必须选 `[-]`（负压降压）！**  
-> 本版 `A134C001` v5.5 引擎支持 `-5 ~ -110 mV`（`5 mV` 步进），若 `偏移符号` 留在 `[+]`，对应的电压偏移将无效。
+> 本版 `A134C001` v5.6 引擎支持 `-5 ~ -110 mV`（`5 mV` 步进），若 `偏移符号` 留在 `[+]`，对应的电压偏移将无效。
 
 > [!CAUTION]
-> **⚡ v5.5 供电与散热安全警告（必读）**：`v5.5` **甜点版**默认已开启 `PL1 Ovrd = 启用`、`PL1 / PL2 = Auto`（按 CPU 出厂熔丝 TDP **`1.2x / 1.4x`** 运行）、`长期功耗时间窗口 (PL1 Tau) = 56s`、`Core -30 mV` / `CLR -20 mV` / `SA 0 mV` 与 `C0/C1`；**`_DEF` 伴随版保持原厂保守默认**（`0 mV`、`1.0x / 1.2x TDP`、`Tau = 1s`）。**供电散热较弱、无风道直吹或 MOS 管已老化的 X99 主板，建议将 `PL1 Tau` 调回 `1s` / 关闭 `PL1 Ovrd`（或改刷 `_DEF` 版），严禁盲目拉高瓦数或关闭 SVID 通信长时间烤机，以免烧毁供电！**
+> **⚡ v5.6 供电与散热安全警告（必读）**：`v5.6` **甜点版**默认已开启 `PL1 Ovrd = 启用`、`PL1 / PL2 = Auto`（按 CPU 出厂熔丝 TDP **`1.2x / 1.4x`** 运行）、`长期功耗时间窗口 (PL1 Tau) = 56s`、`Core -30 mV` / `CLR -20 mV` / `SA 0 mV` 与 `C0/C1`；**`_DEF` 伴随版保持原厂保守默认**（`0 mV`、`1.0x / 1.2x TDP`、`Tau = 1s`）。**供电散热较弱、无风道直吹或 MOS 管已老化的 X99 主板，建议将 `PL1 Tau` 调回 `1s` / 关闭 `PL1 Ovrd`（或改刷 `_DEF` 版），严禁盲目拉高瓦数或关闭 SVID 通信长时间烤机，以免烧毁供电！**
 
 ### 第三步：按需开启 Win10/11 微码安全旁路
 
@@ -120,7 +120,7 @@ A：
 1. **原厂基底 + 完整保留 `X99-T8` 硬件与 DMI 标识**：
    - `T8ZH_V60.ROM` 前 8 MB（Flash Descriptor / IFD + Intel ME）与官网原版 `T8V60.bin` 逐字节一致（完整保留 V6.0 PCH Straps 及 Winbond `EF 40 18` / EON `1C 71 18` SPI VSCC 表）；
    - 后 8 MB BIOS 区完整保留官方 `DAF4BF89` SMBIOS 静态数据（`HUANANZHI / X99-T8 / V6.0 / HNZ-202604172026`），并在套件内随附官网 T8 V6.0 新版 `fparts.txt`（支持 `W25Q128`、`EN25QX128A`、`FM25W128`、`XM25QH128D`、`GD25Q128E` 等 16 MB SPI 芯片）。
-2. **`A134C001` v5.5 全动态菜单联动鸡血与 IA/CLR/SA 三路独立负压引擎**：
+2. **`A134C001` v5.6 全动态菜单联动鸡血与 IA/CLR/SA 三路独立负压引擎**：
    - 完整重定位适配 V6.0 `IntelSetup` 结构体（`DataSize = 0x17A4`、`OverClocking Feature = 0x15F8`、`PL1/PL2 = 0x138F/0x1396`、`Core Max OC Ratio = 0x161A`、`Core Voltage Offset = 0x161E/0x1620`、`CLR Max OC Ratio = 0x1655`、`CLR Voltage Offset = 0x1659/0x165B`、`SA Voltage Offset = 0x165E/0x1660`、`CLR Min Ratio = 0x1780`，`PpmInitialize` 已应用 3 点解锁补丁并重算 PE CheckSum）；
    - **总闸门**：绑定 `超频功能总开关`（默认 `启用`），设为 `禁用` 即可一键跳过全部调压与鸡血修改；
    - **IA / CLR / SA 三路独立负压**：动态读取核心/环形总线/SA 偏移设置，独立写入 `MSR 0x150` Plane 0 / Plane 2 / Plane 3（Domain 3 先以 `0x80000310` 探测再写 `0x80000311`，支持 `-5 ~ -110 mV`，`5 mV` 步进，默认 `0 mV` 零风险）；
@@ -168,10 +168,10 @@ Huananzhi-X99-T8-V6.0/
 
 | 文件 | 大小 (Bytes) | MD5 | SHA-256 |
 |---|---:|---|---|
-| **`T8ZH_V60_8M.bin`** | 8,388,608 | `2f8c0880bd9e16afe0dab680fe38b810` | `c7b0feb0631fc243d28c95f94a765fea785381b05ff0dab833b5c64c64e83d7c` |
-| **`T8ZH_V60_DEF_8M.bin`** | 8,388,608 | `a49b728146fd69b2dea4d8cdd28697d4` | `fc0d9ed7dce27e730fee0ec348d16e6f3380d5e2d0b9ad7ee493dfc836cf2df6` |
-| **`T8ZH_V60.ROM`** | 16,777,216 | `9a9c4d90e0e6e9dd7c10299576197ed6` | `aac428a9c1ffa087725ab800ccc4dd3f6120037b75520468bab1529afc10cea3` |
-| **`T8ZH_V60_DEF.ROM`** | 16,777,216 | `47a3e1023507516c1ea1177c708c6ddd` | `d8a4746fa21adc2803fdf9e11c4b86d33d23a96ef416bed72ebb2cf5b5985292` |
+| **`T8ZH_V60_8M.bin`** | 8,388,608 | `5b4030c62adccf9eda789c6d63a65235` | `9460cfdc1d8044737b7620801a1cfc26c01a5ab7cdca06b27d20417de7f886d1` |
+| **`T8ZH_V60_DEF_8M.bin`** | 8,388,608 | `0c46958c53ca99806b39c1b4f1874d40` | `5333f3aa0518ae0b240fbe0e6cb59e18a21c5f66d3dfb30d36e74dc4e4b221dd` |
+| **`T8ZH_V60.ROM`** | 16,777,216 | `ac5cf154858a35527c61b2a9dedd94e5` | `965e656f8a12643d3e5500e60008bf2e1fe8d00a8a721536687ac14dbe3848d6` |
+| **`T8ZH_V60_DEF.ROM`** | 16,777,216 | `8f0c207d6efb4af2daa83b9c120fcc43` | `39a7e6e9429bcbbe9ba6117fd0113520cb5b3e82326a4e85fa4239db653c4d54` |
 | `bak/T8V60.bin` | 16,777,216 | `dc530df83a95d1a9346904db04e81ebe` | `756653ac9fecd13ac7c627966faaf79f7d618e14bad381532f0a5070deabad79` |
 
 </details>

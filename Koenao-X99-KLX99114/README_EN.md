@@ -35,8 +35,8 @@
 
 | File | Description | Size (Bytes) | MD5 | SHA-256 |
 | :--- | :--- | ---: | :--- | :--- |
-| **`KL114ZH_8M.bin`** | Sweet-Spot 8MB BIOS-only (`-bios`) | `8,388,608` | `863524b4776fdaeedc6baf2dd167f17d` | `6f4972a5b8e047700c98907d9b13f67c3bd701e46ec5dac6a4c95346ec34d38d` |
-| **`KL114ZH_DEF_8M.bin`** | Stock-Defaults 8MB BIOS-only (legacy GPUs / MBR) | `8,388,608` | `5061f15d8a23b68d638a322a4eb9dd62` | `d2356aaa36301d55958a2d48501aaa8c7d64e9f5e24e0eb5e1ceb45e0f711d10` |
+| **`KL114ZH_8M.bin`** | Sweet-Spot 8MB BIOS-only (`-bios`) | `8,388,608` | `d3c3f40afa04cf7b963b4d732f823e06` | `a443e7052eb60d9df3370343c3923b541eb9cda26c94b53a753655d968487c57` |
+| **`KL114ZH_DEF_8M.bin`** | Stock-Defaults 8MB BIOS-only (legacy GPUs / MBR) | `8,388,608` | `8d29dc1b4e62e8a7419cfeadc0981700` | `e23134b14a74f886dcf8e0bb0f07874090a7494e5b9ae797425de60d42f3ea3f` |
 | [`bak/KLX99114_orig_20261230_161925.bin`](bak/KLX99114_orig_20261230_161925.bin) | Koenao ZX99_V1.31 stock 8MB BIOS-only archive | `8,388,608` | `f1b703998933decef1fea3cf9c42fe92` | `79ed19c48bcde09cdfee16a0728380e30782254987b58f0a692b5e8b1ac25757` |
 
 ## Flashing

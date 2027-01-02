@@ -19,14 +19,14 @@
       "name": "KL114ZH_8M.bin",
       "size": 8388608,
       "role": "bios_8m_primary",
-      "sha256": "6f4972a5b8e047700c98907d9b13f67c3bd701e46ec5dac6a4c95346ec34d38d",
+      "sha256": "a443e7052eb60d9df3370343c3923b541eb9cda26c94b53a753655d968487c57",
       "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/Koenao-X99-KLX99114/KL114ZH_8M.bin"
     },
     {
       "name": "KL114ZH_DEF_8M.bin",
       "size": 8388608,
       "role": "bios_8m_default",
-      "sha256": "d2356aaa36301d55958a2d48501aaa8c7d64e9f5e24e0eb5e1ceb45e0f711d10",
+      "sha256": "e23134b14a74f886dcf8e0bb0f07874090a7494e5b9ae797425de60d42f3ea3f",
       "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/Koenao-X99-KLX99114/KL114ZH_DEF_8M.bin"
     }
   ],

@@ -21,7 +21,7 @@
 ## ✨ 刷完能带来什么？
 
 - **专为玩家重构的中英对照与批注菜单**：基于原厂英文 `AMITSE`、`Setup` 与 `Platform` 汉化，右栏帮助置顶 `[Original English Name]` 英文原名对照与 **`[本固件]`** 实效批注；嵌入同源 `SimSun 16px` 点阵字库（`103` 窄 + `810` 宽，共 `913` 字形），**0 缺字**、无空白点阵。
-- **双路全动态 E5 v3 鸡血 + IA/CLR/SA 三路负压 & 功耗墙解耦**：内置 `A134C001` v5.5 主引擎、`F8dpMpAll` 双路同步驱动与 `A134S3Pei` S3 唤醒恢复驱动，支持核心（IA）、环形总线（CLR）与系统代理（SA）三路 `5–110 mV` 独立负压，并解耦 `PpmInitialize` 覆写使 PL1/PL2（默认 `Auto` 按出厂熔丝 TDP 运行，手动上限 `300W/350W`）可按菜单生效；插 E5 v4 自动跳过倍频解锁并保留调压。
+- **双路全动态 E5 v3 鸡血 + IA/CLR/SA 三路负压 & 功耗墙解耦**：内置 `A134C001` v5.6 主引擎、`F8dpMpAll` 双路同步驱动与 `A134S3Pei` S3 唤醒恢复驱动，支持核心（IA）、环形总线（CLR）与系统代理（SA）三路 `5–110 mV` 独立负压，并解耦 `PpmInitialize` 覆写使 PL1/PL2（默认 `Auto` 按出厂熔丝 TDP 运行，手动上限 `300W/350W`）可按菜单生效；插 E5 v4 自动跳过倍频解锁并保留调压。
 - **原厂原生 Resizable BAR 开箱即用（免工具）**：启用官方底包 `PciBus`（`69,312 B`）原生 ReBAR（含 PCIe ExtCap `0x15` 枚举），甜点版默认开启 `Above 4G Decoding`、`Re-Size BAR Support` 与 `UEFI OpROM` 并关闭 `CSM`，无需运行 `ReBarState.exe`。
 - **微码精简 + 隐藏菜单解锁与稳定调优**：仅移除 `17088572` 实微码区内的 `0x306F2`（保留 E5 v4 `0x0406F1` 与 `MPDT`，同步更新 `FIT`）；解锁 `OverClocking Feature`、`Page Policy`、`Memory Training`、`XE Ratio Limit` 与 `Memory Timings & Voltage Override`；甜点版默认开启超频、封装 `C2`、禁用 `C3`/`C6`/`DMI ASPM`/`PCIe RP L1 Substates`/`MemTest` 并默认开启 `S3` 挂起到内存。
 - **Win10/11 微码安全旁路**：配套 `微码开关工具.bat`，采用微软原厂 WHQL 签名文件占位替代，避免直接删文件引发的开机修复循环。
@@ -70,7 +70,7 @@
 > 三路电压偏移的 **`偏移符号` 必须选 `[-]`**！驱动只处理负压，`[+]` 正压会被忽略。
 
 > [!CAUTION]
-> **⚡ v5.5 供电与散热安全警告（必读）**：`v5.5` **甜点版**默认已开启 `PL1 Ovrd = 启用`、`PL1 / PL2 = Auto`（按 CPU 出厂熔丝 TDP **`1.2x / 1.4x`** 运行）、`长期功耗时间窗口 (PL1 Tau) = 56s`、`Core -30 mV` / `CLR -20 mV` / `SA 0 mV` 与 `C0/C1`；**`_DEF` 伴随版保持原厂保守默认**（`0 mV`、`1.0x / 1.2x TDP`、`Tau = 1s`）。**供电散热较弱、无风道直吹或 MOS 管已老化的 X99 主板，建议将 `PL1 Tau` 调回 `1s` / 关闭 `PL1 Ovrd`（或改刷 `_DEF` 版），严禁盲目拉高瓦数或关闭 SVID 通信长时间烤机，以免烧毁供电！**
+> **⚡ v5.6 供电与散热安全警告（必读）**：`v5.6` **甜点版**默认已开启 `PL1 Ovrd = 启用`、`PL1 / PL2 = Auto`（按 CPU 出厂熔丝 TDP **`1.2x / 1.4x`** 运行）、`长期功耗时间窗口 (PL1 Tau) = 56s`、`Core -30 mV` / `CLR -20 mV` / `SA 0 mV` 与 `C0/C1`；**`_DEF` 伴随版保持原厂保守默认**（`0 mV`、`1.0x / 1.2x TDP`、`Tau = 1s`）。**供电散热较弱、无风道直吹或 MOS 管已老化的 X99 主板，建议将 `PL1 Tau` 调回 `1s` / 关闭 `PL1 Ovrd`（或改刷 `_DEF` 版），严禁盲目拉高瓦数或关闭 SVID 通信长时间烤机，以免烧毁供电！**
 
 ### 第 3 步：按需开启 Win10/11 微码开关（仅 E5 v3 鸡血需要）
 
@@ -83,7 +83,7 @@
 <details>
 <summary>⚙️ 点击展开：底层架构与校验值</summary>
 
-1. **双路驱动架构（`A134C001` v5.5 + `F8dpMpAll` + `A134S3Pei`）**：
+1. **双路驱动架构（`A134C001` v5.6 + `F8dpMpAll` + `A134S3Pei`）**：
    - 适配本板 `IntelSetup` 结构体（`0x17EC` 字节：`OC_FEATURE=0x163F`、`CORE_MV=0x1665`、`CLR_MV=0x16A0`、`SA_MV=0x16A5`），诊断变量 `F8dpA134Dig` / `F8dpMpAll*`；`F8dpMpAll`（GUID `425CA10D-E3B7-0A4F-9C3D-5E7A1B2C4D6E`）在 DXE 期赶在 `ExitPmAuth` 之前同步双路两颗 CPU；`FV[2]` 注入 32 位 XIP `A134S3Pei` 实现 S3 唤醒全状态恢复。
 2. **`PpmInitialize` (`3FFCAE95`) 3 点补丁**：
    - `15,040 B` `sigA`：`+0x1FA0` (`72 08 → EB 08`)、`+0x3003` (`0F 83 → 90 E9`)、`+0x32D2` (`0F 83 → 90 E9`)，重算 PE `CheckSum` 并保留外层 `0x13 DXE_DEPEX`。
@@ -94,10 +94,10 @@
 
 | 文件 | 大小 (Bytes) | MD5 | SHA-256 |
 |---|---:|---|---|
-| **`F8DPZH_8M.bin`** | 8,388,608 | `83fd0d917d046f3f1a4792ce2abf7f39` | `f4c565ddc465c479c2357c00d52f7e833102ff8610c228cec453255dc0e8c423` |
-| **`F8DPZH_DEF_8M.bin`** | 8,388,608 | `98b60bfd1affe7acf73962ca58ddc547` | `1d6f3166aecffd39ef6abe39cdb658a7f2c438ae460890813d418aaf9df3ddc1` |
-| **`F8DPZH.ROM`** | 16,777,216 | `0873d89d442283cfa3af1679628ac413` | `7a68a02163976a9a3de2d6673d1e833e51c009f9ea1d9f18d46bf2f31515ae00` |
-| **`F8DPZH_DEF.ROM`** | 16,777,216 | `7f0e6bc6638f075d2fd13eac99429e54` | `2a9c8bbbcf997f6121008c741a4c59a904bc458f5891d294c85bf877e2a2e480` |
+| **`F8DPZH_8M.bin`** | 8,388,608 | `92561ed87e60cf8c9e440be8cfd647dc` | `a9946e68ffd5d25c2a85e39afefd0867ff8e510d8c5a0d99f50cb328f01432fa` |
+| **`F8DPZH_DEF_8M.bin`** | 8,388,608 | `638a8f7e4ec9da8006ca00602765ef0b` | `48ec8e4a8c9fdb1e62d4288ea974206c6ca4553737194c43285ec2945739d61a` |
+| **`F8DPZH.ROM`** | 16,777,216 | `b49bccd5421c806869db8410e22be2bd` | `99624d4c0242c73ce401bcfe7552f691dc244aceef96fe8de4d3abeb16ed46f2` |
+| **`F8DPZH_DEF.ROM`** | 16,777,216 | `d9b68877246fcd5e3d61f162e3834c45` | `18c70b33b3428f77a7ed710a0232dd41883247541bd06622fe52912d317a7d58` |
 | [`bak/F8DPV13.bin`](bak/F8DPV13.bin) | 16,777,216 | `ba159abdb3d82a5fcbf6c9d6a75a42e5` | `43a6d89eb7a58eef40c9df566d943865385908181d1d8d4ca90a99319abbf30c` |
 | `fparts.txt` | 9,857 | `98e6115a9af61d0e3ccbd4d92bad7177` | `85692f7cfe2488c15329660461bc79991288ca917df36703d08e972ac11cf9f` |
 | `fpt.exe` | 688,816 | `ba1f937958ddf06165b5323332b86414` | `96f4785b1488b9b2dbe7a33aa32fcadceb79ef7f28d0296bb183355fc002598b` |

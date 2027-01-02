@@ -19,21 +19,21 @@
       "name": "F8DPZH_8M.bin",
       "size": 8388608,
       "role": "bios_8m_primary",
-      "sha256": "f4c565ddc465c479c2357c00d52f7e833102ff8610c228cec453255dc0e8c423",
+      "sha256": "a9946e68ffd5d25c2a85e39afefd0867ff8e510d8c5a0d99f50cb328f01432fa",
       "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-F8D-PLUS-V1.3/F8DPZH_8M.bin"
     },
     {
       "name": "F8DPZH_DEF_8M.bin",
       "size": 8388608,
       "role": "bios_8m_default",
-      "sha256": "1d6f3166aecffd39ef6abe39cdb658a7f2c438ae460890813d418aaf9df3ddc1",
+      "sha256": "48ec8e4a8c9fdb1e62d4288ea974206c6ca4553737194c43285ec2945739d61a",
       "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-F8D-PLUS-V1.3/F8DPZH_DEF_8M.bin"
     },
     {
       "name": "F8DPZH.ROM",
       "size": 16777216,
       "role": "full_rom",
-      "sha256": "7a68a02163976a9a3de2d6673d1e833e51c009f9ea1d9f18d46bf2f31515ae00",
+      "sha256": "99624d4c0242c73ce401bcfe7552f691dc244aceef96fe8de4d3abeb16ed46f2",
       "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-F8D-PLUS-V1.3/F8DPZH.ROM",
       "biosOffset": 8388608,
       "biosSize": 8388608,
@@ -44,7 +44,7 @@
       "name": "F8DPZH_DEF.ROM",
       "size": 16777216,
       "role": "full_rom_default",
-      "sha256": "2a9c8bbbcf997f6121008c741a4c59a904bc458f5891d294c85bf877e2a2e480",
+      "sha256": "18c70b33b3428f77a7ed710a0232dd41883247541bd06622fe52912d317a7d58",
       "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-F8D-PLUS-V1.3/F8DPZH_DEF.ROM",
       "biosOffset": 8388608,
       "biosSize": 8388608,

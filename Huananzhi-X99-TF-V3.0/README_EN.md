@@ -21,10 +21,10 @@
 
 > [!WARNING]
 > **Mind the offset sign: `Offset Prefix` must be `-` (negative); positive values do nothing**  
-> Now upgraded to **SnowMod v5.5**: IA / CLR / SA `Offset Prefix` **defaults to `[-]`** (sweet-spot defaults: `Core -30 mV`, `CLR -20 mV`, `SA 0 mV`; `-110 mV` artificial cap removed while keeping the OC Mailbox 11-bit overflow guard `<= 1000 mV`; positive `+` values are ignored by the engine). Also adds `ocBins == 7` (unlocked XE / E5-16xx v3) `MSR 0x150` takeover with `Core Max OC Ratio = 0` XE ratio preservation, `MSR 0x601 <= 2040` (255 A) clamp, and the 56 B `SmOcSnap` `BS|RT` runtime snapshot (for `tools/鸡血超频检测.bat`).
+> Now upgraded to **SnowMod v5.6**: IA / CLR / SA `Offset Prefix` **defaults to `[-]`** (sweet-spot defaults: `Core -30 mV`, `CLR -20 mV`, `SA 0 mV`; `-110 mV` artificial cap removed while keeping the OC Mailbox 11-bit overflow guard `<= 1000 mV`; positive `+` values are ignored by the engine). Also adds `ocBins == 7` (unlocked XE / E5-16xx v3) `MSR 0x150` takeover with `Core Max OC Ratio = 0` XE ratio preservation, `MSR 0x601 <= 2040` (255 A) clamp, and the 56 B `SmOcSnap` `BS|RT` runtime snapshot (for `tools/鸡血超频检测.bat`).
 
 > [!CAUTION]
-> **⚡ v5.5 VRM & Power Delivery Safety Warning (Mandatory Read)**: `v5.5` sweet-spot enables **`PL1 Ovrd = Enabled` + `PL1 = Auto` (`1.2x / 1.4x` factory fused TDP)** with **`PL1 Time Window (Tau) = 56 s`** (`_DEF` / `PL1 Ovrd = Disabled` stays at **`1.0x / 1.2x` factory TDP** and stock `Tau`). **On X99 motherboards with weak VRM cooling, no direct airflow, or aging MOSFETs, lower `PL1 Tau` back to `1 s`, keep `SVID = Enabled`, cap PL1/PL2 manually, or use the `_DEF` variant — NEVER blindly run prolonged extreme stress tests, or you risk burning out the VRM!**
+> **⚡ v5.6 VRM & Power Delivery Safety Warning (Mandatory Read)**: `v5.6` sweet-spot enables **`PL1 Ovrd = Enabled` + `PL1 = Auto` (`1.2x / 1.4x` factory fused TDP)** with **`PL1 Time Window (Tau) = 56 s`** (`_DEF` / `PL1 Ovrd = Disabled` stays at **`1.0x / 1.2x` factory TDP** and stock `Tau`). **On X99 motherboards with weak VRM cooling, no direct airflow, or aging MOSFETs, lower `PL1 Tau` back to `1 s`, keep `SVID = Enabled`, cap PL1/PL2 manually, or use the `_DEF` variant — NEVER blindly run prolonged extreme stress tests, or you risk burning out the VRM!**
 
 **`V3.0`** builds directly on top of the hardware-proven classic V3.0 modded BIOS: it keeps V3.0's rock-solid LAN, NVMe, and NCT5532D Super I/O fan/temperature stack completely intact, while transplanting **V6.0's Native Resizable BAR `PciBus` engine** and **PCIe/memory stability defaults**, and removing the external `ReBarDxe` module so **`ReBarState.exe` is no longer needed even after clearing CMOS**.
 
@@ -70,7 +70,7 @@ All 8 shots below were taken on a real **HUANANZHI X99-TF V3.0** running the **`
    - Identical V3.0 IFD + ME (`0x000000..0x7FFFFF`) and `FV_BB` (`0xD90000..0x1000000`);
    - Keeps **2021/04/30 Realtek UEFI UNDI (`8D59EBC8`)** (boots cleanly with Ethernet cable plugged in + Above 4G + ReBAR + CSM Off);
    - Keeps **`NCT5532D` Super I/O telemetry** (`NCT5532DPeiInit` / `SioDxeInit` / `SBPEI`, full temperature & FanControl PWM support);
-   - Keeps full **NVMe stack** (`Nvme` + `NvmeSmm` + `NvmeDynamicSetup`), newer E5 v4 microcode (`0x406F1 rev 0x0B000038`), **SnowMod v5.5 `A134C001` + PEI S3 Restorer `A134S3Pei`** (sweet-spot defaults `Core -30 mV`, `CLR -20 mV`, `SA 0 mV` with `[-]` default prefix, `Package C State limit = C0/C1`, `PL1 Ovrd = Enabled` + `Auto` `1.2x/1.4x` factory TDP + `PL1 Tau = 56 s`, `_DEF` stays `0 mV` and `1.0x/1.2x` TDP; `-110 mV` cap removed while keeping the OC Mailbox 11-bit `<= 1000 mV` guard; `ocBins == 7` unlocked XE / E5-16xx v3 `MSR 0x150` takeover with `Core Max OC Ratio = 0` XE ratio preservation; `MSR 0x601 <= 2040` (255 A) clamp; `SmOcSnap` 56 B `BS|RT` runtime snapshot; `PpmInitialize` 3-site bypass + **XIP 32-bit `A134S3Pei` v5.5 in `FV[2]`**; `SnowModBrandDxe` updated to `SnowMod-TF-V30-v5.5`, date `12/23/2026`; `ACPI Sleep State` enabled as `S3` out-of-the-box on sweetspot), and the Chinese–English reference & annotation UI + `SimSun 16px` font (0 missing glyphs).
+   - Keeps full **NVMe stack** (`Nvme` + `NvmeSmm` + `NvmeDynamicSetup`), newer E5 v4 microcode (`0x406F1 rev 0x0B000038`), **SnowMod v5.6 `A134C001` + PEI S3 Restorer `A134S3Pei`** (sweet-spot defaults `Core -30 mV`, `CLR -20 mV`, `SA 0 mV` with `[-]` default prefix, `Package C State limit = C0/C1`, `PL1 Ovrd = Enabled` + `Auto` `1.2x/1.4x` factory TDP + `PL1 Tau = 56 s`, `_DEF` stays `0 mV` and `1.0x/1.2x` TDP; `-110 mV` cap removed while keeping the OC Mailbox 11-bit `<= 1000 mV` guard; `ocBins == 7` unlocked XE / E5-16xx v3 `MSR 0x150` takeover with `Core Max OC Ratio = 0` XE ratio preservation; `MSR 0x601 <= 2040` (255 A) clamp; `SmOcSnap` 56 B `BS|RT` runtime snapshot; `PpmInitialize` 3-site bypass + **XIP 32-bit `A134S3Pei` v5.6 in `FV[2]`**; `SnowModBrandDxe` updated to `SnowMod-TF-V30-v5.6`, date `01/01/2027`; `ACPI Sleep State` enabled as `S3` out-of-the-box on sweetspot), and the Chinese–English reference & annotation UI + `SimSun 16px` font (0 missing glyphs).
 2. **Transplanted V6.0 Native Resizable BAR (`PciBus` `3C1DE39F`) + Dedicated BIOS Switch**:
    - Extracted from stock `TFV60.bin` and relocated to V3.0's `IntelSetup` (`6091 B`) and `Setup` (`83 B`) layouts;
    - **New independent BIOS switch `显存智取支持 (ReBAR)` / `Re-Size BAR Support`** under `Advanced → PCI Subsystem Settings`, placed directly below `大于 4G 地址解码` (`Above 4G Decoding`), default `Enabled`, stored at `Setup+0x20`. ReBAR only takes effect when `Above 4G Decoding` is also enabled;
@@ -125,16 +125,16 @@ All 8 shots below were taken on a real **HUANANZHI X99-TF V3.0** running the **`
 
 | File | Size (Bytes) | MD5 |
 |---|---:|---|
-| **`TFZH_V30.ROM`** | 16,777,216 | `8d4965766ec6643e3d4788a856f97688` |
-| **`TFZH_V30_DEF.ROM`** | 16,777,216 | `0d22cf91de33f20a61f8ca3867e21b5f` |
-| **`TFZH_V30_8M.bin`** | 8,388,608 | `26f773feda6d6a74e97ebdaed77126a6` |
-| **`TFZH_V30_DEF_8M.bin`** | 8,388,608 | `e92693efbe0d423568677d7a95e5ef04` |
+| **`TFZH_V30.ROM`** | 16,777,216 | `7abbe9aebef5d1c7a668d2025386e74b` |
+| **`TFZH_V30_DEF.ROM`** | 16,777,216 | `7bb56bbcf8a7059e96f57ba9a73ebb7f` |
+| **`TFZH_V30_8M.bin`** | 8,388,608 | `a7f2f58b4626ebc628a1929023866748` |
+| **`TFZH_V30_DEF_8M.bin`** | 8,388,608 | `fe8fe63275a2e2395ce7d8519bf0d180` |
 | [`bak/TFV30JX.bin`](bak/TFV30JX.bin) | 16,777,216 | `e874c4531a47c5202b715ea670d763e2` |
 
-- `TFZH_V30.ROM` SHA-256: `b8c2d2fa015fdbaaa9cb4b5708fdf515bff81381e7b8dc85dcac1c780baac283`
-- `TFZH_V30_8M.bin` SHA-256: `3433b81eb67f5edb032fdf1e72c97fdeade725697f5d61c08781903c1c61e233`
-- `TFZH_V30_DEF_8M.bin` SHA-256: `a11fbb8707c4fce2552586dffed4ff4bc0e2b29c96c68c1a67a5eac2074479ad`
-- `TFZH_V30_DEF.ROM` SHA-256: `e68535cf9950df6b85b2f5d66e29f87ac905fc378f317427a0a5a3fe07463c8d`
+- `TFZH_V30.ROM` SHA-256: `a2ad4fc5a334a7e5f8ec8b90a0b8238a5decb69eff243fe936a5a02ee1950796`
+- `TFZH_V30_8M.bin` SHA-256: `180b510892e15bd78eea5237d8ff21bc8c26c5655adf975d467d9847d7f1a983`
+- `TFZH_V30_DEF_8M.bin` SHA-256: `1921c1606d1df6c18c5a4ed97f36b3d9ecd885b586ad8a94820d704caf19b8c4`
+- `TFZH_V30_DEF.ROM` SHA-256: `33fe063e769165f465376d134371350b9742bc9dce35bf6eefd20c838c1a3843`
 - [`bak/TFV30JX.bin`](bak/TFV30JX.bin) SHA-256: `8a83a33eb4ec383c0a5c2342b1851638e137b5935679630c7e03e18a9d96e4d5`
 
 ---

@@ -1,4 +1,4 @@
-# 精粤 X99M-G D3/ARGB V2.2 — SnowMod-X99BIOS v5.5
+# 精粤 X99M-G D3/ARGB V2.2 — SnowMod-X99BIOS v5.6
 
 > `兼容性体检.bat` 只读检测硬件，不运行 FPT。检查内容后按 C 复制。反馈时仅分享兼容性 JSON，切勿公开原始日志或备份。
 
@@ -24,7 +24,7 @@
 | 原厂镜像 | `bak/X9MG3006.bin`（16 MB，`MD5=15f611cb6f1275bbacfe3360c303d45d`） |
 | 前 8 MB (`IFD+ME`) | 逐字节保留原厂，与 `Jingyue-X99M-G-D4-ARGB-V2.3` / `Jingyue-X99M-D-D3` 同源 |
 
-## 2. 魔改特性（SnowMod-X99BIOS v5.5）
+## 2. 魔改特性（SnowMod-X99BIOS v5.6）
 
 - **微码与鸡血调压**：移除 `0x000306F2` 微码（保留 `0x306F1`/`0x406F0`/`0x406F1`、`MPDT` 锁定原位与 `FIT` 指针）；注入 `A134C001` v5.5 动态全核睿频与 IA/CLR/SA 负压驱动 + `PpmInitialize` 三点防覆写（`sigB`）+ `A134S3Pei` v5.5 S3 恢复（`FV[2]`）。
 - **原生 Resizable BAR**：保留原厂原生 `PciBus` Resizable BAR 支持（`Above 4G` 偏移 `0x47`，`Re-Size BAR` 偏移 `0x48`），甜点版默认开启。
@@ -35,10 +35,10 @@
 
 | 文件 | 大小 | MD5 | SHA-256 |
 | :--- | :--- | :--- | :--- |
-| `MG3V2ZH.ROM` | 16,777,216 B | `49abeb89d951e7fe617a1d9d713227d9` | `7ecd7298aaa6688e48b7316a70ff419909a76619210983e41c2fb5abffd1d252` |
-| `MG3V2ZH_8M.bin` | 8,388,608 B | `0f9bf0938d88feb3d3fd9734ddabb97b` | `895079c266bd7d54c88cd1427c37a91382c05485e532f3b4a71ea4ddbe0578fa` |
-| `MG3V2ZH_DEF.ROM` | 16,777,216 B | `48e4a4a4bc6b7bd0d0e3072807dab2b5` | `740c570501faf52db04ef3c71dcb396f919a84c4a139c39e1eced3240a5b745b` |
-| `MG3V2ZH_DEF_8M.bin` | 8,388,608 B | `c40547164fe480409c4675a81f7d25f8` | `8310e4e34959be8172d8bcbdc5d53ba9fc792088501b7cf9232bae3478c34980` |
+| `MG3V2ZH.ROM` | 16,777,216 B | `20611132b6b00d315bca90270bb54ea7` | `5c9e4eeca2ece857beda78e99e05021ca0de2f295598a002602a21435515d808` |
+| `MG3V2ZH_8M.bin` | 8,388,608 B | `3a3116f40f8dbb162339a06e3ee6793a` | `8af3554978ec3822730f55525ad41d7f77e1dc9dfbc4e5c970cc02c0fee457c6` |
+| `MG3V2ZH_DEF.ROM` | 16,777,216 B | `3ee43566374d5ba37f60f519a840ea3e` | `097045788ad9b65e48bc9bbdb3d24266dd47ae949edb4fe7fad96e8c83c57dd3` |
+| `MG3V2ZH_DEF_8M.bin` | 8,388,608 B | `34fefdf2b4a87480d904cf5df572b897` | `f8950ea3d4c32397d24ed70d3169ff9054c45ca2a8e5e957e464fb787ddb513b` |
 
 ## 4. 刷写说明
 

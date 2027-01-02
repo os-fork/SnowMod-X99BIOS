@@ -69,7 +69,7 @@ Deeply customized based on the stock HUANANZHI **X99-BD3 V1.35** 16 MB firmware 
 > This SnowMod v5 build supports `5–110 mV` (`5 mV` steps) and forbids `[+]` positive overvoltage; if `偏移符号` is set to `[+]`, it will be skipped and have no effect.
 
 > [!CAUTION]
-> **⚡ v5.5 VRM & Power Delivery Safety Warning (Mandatory Read)**: `v5.5` **sweet-spot builds** default to `PL1 Ovrd = Enabled`, `PL1 / PL2 = Auto` (**`1.2x / 1.4x`** factory fused TDP), `PL1 Time Window (Tau) = 56 s`, `Core -30 mV` / `CLR -20 mV` / `SA 0 mV`, and `C0/C1`; **`*_DEF` companion builds stay at stock conservative defaults** (`0 mV`, `1.0x / 1.2x TDP`, `Tau = 1 s`). **On X99 motherboards with weak VRM cooling, no direct airflow, or aging MOSFETs, lower `PL1 Tau` to `1 s` / disable `PL1 Ovrd` (or flash `_DEF`), and NEVER blindly raise wattage or disable SVID for prolonged stress tests!**
+> **⚡ v5.6 VRM & Power Delivery Safety Warning (Mandatory Read)**: `v5.6` **sweet-spot builds** default to `PL1 Ovrd = Enabled`, `PL1 / PL2 = Auto` (**`1.2x / 1.4x`** factory fused TDP), `PL1 Time Window (Tau) = 56 s`, `Core -30 mV` / `CLR -20 mV` / `SA 0 mV`, and `C0/C1`; **`*_DEF` companion builds stay at stock conservative defaults** (`0 mV`, `1.0x / 1.2x TDP`, `Tau = 1 s`). **On X99 motherboards with weak VRM cooling, no direct airflow, or aging MOSFETs, lower `PL1 Tau` to `1 s` / disable `PL1 Ovrd` (or flash `_DEF`), and NEVER blindly raise wattage or disable SVID for prolonged stress tests!**
 
 ### Step 3: Optional Win10/11 Microcode Safe Bypass
 
@@ -122,8 +122,8 @@ Deeply customized based on the stock HUANANZHI **X99-BD3 V1.35** 16 MB firmware 
    - Fully preserves stock `DAF4BF89` SMBIOS Type 2 manufacturer/model (`HUANANZHI / X99-BD3`); `SnowModBrandDxe` only updates BIOS Brand/Version (`SnowMod-X99BD3-135`) and Type 2 Version (`V1.35 / SnowMod-135`) at `ReadyToBoot`.
 2. **Chinese–English Reference & Annotation Menus + SimSun 16px Bitmap Font**
    - Fully localized core interactive menus in `AMITSE`, `Setup`, and `Platform`, injecting a **915-glyph** (103 narrow + 812 wide) `SimSun 16px` 1bpp `SimpleFont` bitmap font, verified via `x99_bios_localize.py verify` with **0 missing glyphs, 0 blank glyphs, and 0 glossary blacklist hits**.
-3. **`A134C001` v5.5 Fully Dynamic Turbo Unlock + 3-Rail Undervolt + PCU CSR RAPL Sync + `PpmInitialize` Decoupling**
-   - Injected `A134C001` v5.5 (`DEPEX = VariableWriteArch AND CpuCsrAccess`) for this board's `IntelSetup` (total size **`0x17CB`**, `OverClocking Feature = 0x161E`, `Core Max OC Ratio = 0x1640`, `Core Voltage Offset = 0x1644`, `CLR Max OC Ratio = 0x167B`, `CLR Voltage Offset = 0x167F`);
+3. **`A134C001` v5.6 Fully Dynamic Turbo Unlock + 3-Rail Undervolt + PCU CSR RAPL Sync + `PpmInitialize` Decoupling**
+   - Injected `A134C001` v5.6 (`DEPEX = VariableWriteArch AND CpuCsrAccess`) for this board's `IntelSetup` (total size **`0x17CB`**, `OverClocking Feature = 0x161E`, `Core Max OC Ratio = 0x1640`, `Core Voltage Offset = 0x1644`, `CLR Max OC Ratio = 0x167B`, `CLR Voltage Offset = 0x167F`);
    - Supports independent `[-]` undervolting across IA (`0x80000011`), CLR (`0x80000211`), and SA (`0x80000310` probe before writing `0x80000311`) (`5–110 mV`, `5 mV` steps, `+` positive voltage disallowed);
    - `MSR 0x610` uses `IFR user priority + 205W/230W fallback + 300W/350W clamp` (without setting `bit 63` Lock), synchronized via RMW to PCU CSR **`0x0A0040E8 / 0x0A0040EC`** (without setting `bit 31` Lock), while patching `PpmInitialize (3FFCAE95)` at 3 sites to stop `MSR 0xCE[29]` overwrites and `ExitPmAuth` lockouts (retail chips with `MSR 0xCE[29] == 0` such as `E5-2696 v3` remain constrained by their 145W fused long-term TDP ceiling).
 4. **Hidden OC Menu Unlock (Memory Timings Already Stock-Exposed)**
@@ -160,10 +160,10 @@ Huananzhi-X99-BD3/
 
 | File | Size (Bytes) | Description | MD5 | SHA-256 |
 |---|---:|---|---|---|
-| **`BD3ZH_8M.bin`** | `8,388,608` | Modded 8MB BIOS-only region (`0x800000–0xFFFFFF`, preferred for Windows `-bios`) | `41931cffc4fd5d464823bd4777a3f970` | `899150127b603dbd06c5124981d803acb69af4b42e3b16ede8ee3fa6c36be4b0` |
-| **`BD3ZH_DEF_8M.bin`** | `8,388,608` | Stock-defaults 8MB BIOS-only region (retains stock defaults for legacy/non-GOP GPUs) | `f4cabc8a4381f931371aeab2bdad5b25` | `a8d4e000fd5bebf181048144ab6c89ede4398812b5da41da4fb0ad433a99d002` |
-| **`BD3ZH.ROM`** | `16,777,216` | Modded 16MB full image (first 8MB IFD/ME byte-identical to stock) | `a524d77925ddcc87ebf488cba8392358` | `16031e7b76df7ad93b2cf191805bcaade07413e363b8ac2267b3721b5d252a13` |
-| **`BD3ZH_DEF.ROM`** | `16,777,216` | Stock-defaults 16MB full image (first 8MB stock IFD/ME, stock defaults for legacy GPUs) | `a139ab9d448805ecb7d1c9952e9f8547` | `2ee07dbb6f84506b6e31192b5acc243c89e34a70719b01d56d6e2a1b3615db7a` |
+| **`BD3ZH_8M.bin`** | `8,388,608` | Modded 8MB BIOS-only region (`0x800000–0xFFFFFF`, preferred for Windows `-bios`) | `f83855b5e21696aeb5fb27f469ecb898` | `f098683cbe0e0089b1305f151233151105890852ec6cc5c2180ad75b6744202c` |
+| **`BD3ZH_DEF_8M.bin`** | `8,388,608` | Stock-defaults 8MB BIOS-only region (retains stock defaults for legacy/non-GOP GPUs) | `6fd2b04d76df43d26f094b173ba3ab5f` | `6632a31b04f1ab0ae704bf8b845f34009d36c90c8e7b34f526a51a52614a2290` |
+| **`BD3ZH.ROM`** | `16,777,216` | Modded 16MB full image (first 8MB IFD/ME byte-identical to stock) | `ca0eacd4f431536655656e24f3240d6e` | `8f2da2281067c2cb14b9572720d23a88db7b6d80a60cfceab29441866602ddaf` |
+| **`BD3ZH_DEF.ROM`** | `16,777,216` | Stock-defaults 16MB full image (first 8MB stock IFD/ME, stock defaults for legacy GPUs) | `b3528257088c7d13c92ab7e3744c21da` | `16099bcd91522c2b3f24b491be057cf44bda86c75878c52bbba7cc401da037cb` |
 | [`bak/X9BD3011.bin`](bak/X9BD3011.bin) | `16,777,216` | Stock 16MB base image | `87167ba6dc10efe86b1a1849b73b8109` | `8b652b6a9a7bc23b8cfbd6473472b52a1a107554aea4216c45a30aba1f7731c9` |
 
 </details>

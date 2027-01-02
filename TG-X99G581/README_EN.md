@@ -1,4 +1,4 @@
-# TG-X99G581 (Custom BIOS — SnowMod-X99BIOS v5.5)
+# TG-X99G581 (Custom BIOS — SnowMod-X99BIOS v5.6)
 
 > `兼容性体检.bat` creates a local hardware report without running FPT. Review it and press C to copy. Share only the JSON, never logs or backups.
 
@@ -18,7 +18,7 @@
 
 Deeply customized based on the stock dump [`G581H6.1_full.bin`](bak/G581H6.1_full.bin) from GitHub Discussion #71 ([@cqwoo](https://github.com/snow930/SnowMod-X99BIOS/discussions/71), `G581H6.1.zip`) (`$FID = X99H8816`, version `H6.1`, `2022-11-02`, BIOS version string `X99KR002`, Intel ME `9.1.30.1008`, 16MB SPI), fully preserving the stock first 8MB IFD/ME (Intel ME `9.1.30.1008`), board model strings, and major stock hardware drivers. Built for **tool-free, out-of-the-box use**: once flashed, you can directly adjust independent IA/CLR/SA negative voltage offsets and all-core turbo unlock in the BIOS Chinese–English reference & annotation menus, with native Resizable BAR provided by a `PciBus` transplanted from JGINYUE X99M-H D3 and linked to `Above 4G Decoding`.
 
-**Version identifiers**: `SnowMod-X99BIOS v5.5` / brand tag `SnowMod-G581-v5.5` / release tag `TG-X99G581` / flash script prefix `G581` / diagnostic variable `G581A134Dig` / `IntelSetup = 0x17A4` / `Setup = 0x6C`.
+**Version identifiers**: `SnowMod-X99BIOS v5.6` / brand tag `SnowMod-G581-v5.6` / release tag `TG-X99G581` / flash script prefix `G581` / diagnostic variable `G581A134Dig` / `IntelSetup = 0x17A4` / `Setup = 0x6C`.
 
 > [!CAUTION]
 > **⚠️ Shared `$FID = X99H8816` — NEVER cross-flash!** This firmware is ONLY for **TG-X99G581** (`H6.1` / `2022-11-02`, 16MB SPI, ME `9.1.30.1008`). `$FID = X99H8816` is also shared by **JGINYUE X99M-H D3**, **X99 TITANIUM D3 V1.21**, and **X99 TITANIUM D4 V1.21**, which have different board layouts, memory/VRM designs, and BIOS configurations. **NEVER flash this firmware onto those JGINYUE boards, and NEVER flash their shared-FID firmware onto TG-X99G581!** Verify the PCB silkscreen and keep a stock `G581H6.1_full.bin` backup before flashing; never cross-flash based on `$FID` alone.
@@ -31,9 +31,9 @@ Deeply customized based on the stock dump [`G581H6.1_full.bin`](bak/G581H6.1_ful
 ## ✨ What You Get After Flashing
 
 * **Player-Focused Chinese–English Reference & Annotation Menus**: Concise professional Chinese in the left pane, `[Original English Name]` pinned on the first line of the right-pane help, and practical `[本固件]` notes on key items; built-in `SimSun 16px` bitmap font (`905` glyphs) with `0` missing glyphs across the entire firmware; `Quiet Boot` is enabled by default with the SnowMod adaptive boot logo.
-* **E5 v3 All-Core Turbo Unlock + Independent IA/CLR/SA Undervolting (`SnowMod v5.5`)**: No external EFI driver required — built-in `A134C001` v5.5 engine (paired with the 3-site `PpmInitialize` anti-overwrite patch) plus the 32-bit XIP `A134S3Pei` v5.5 driver (S3 resume restoration; note that this board's stock `ACPI Sleep State` is locked to `Suspend Disabled`, so S3 is not actually selectable and the driver is kept for compatibility). Sweet-Spot defaults: `Core -30 mV` / `CLR -20 mV` / `SA 0 mV`, `PL1 Tau = 56s`, `PL1/PL2 Auto = 1.2x/1.4x TDP`, `Package C State = C0/C1`; `_DEF` starts from stock `0 mV` / `[+]` / `Tau = 1s`; E5 v4 CPUs also work drop-in.
+* **E5 v3 All-Core Turbo Unlock + Independent IA/CLR/SA Undervolting (`SnowMod v5.6`)**: No external EFI driver required — built-in `A134C001` v5.6 engine (paired with the 3-site `PpmInitialize` anti-overwrite patch) plus the 32-bit XIP `A134S3Pei` v5.6 driver (S3 resume restoration; note that this board's stock `ACPI Sleep State` is locked to `Suspend Disabled`, so S3 is not actually selectable and the driver is kept for compatibility). Sweet-Spot defaults: `Core -30 mV` / `CLR -20 mV` / `SA 0 mV`, `PL1 Tau = 56s`, `PL1/PL2 Auto = 1.2x/1.4x TDP`, `Package C State = C0/C1`; `_DEF` starts from stock `0 mV` / `[+]` / `Tau = 1s`; E5 v4 CPUs also work drop-in.
 * **Transplanted Native ReBAR (Reuses `Above 4G Decoding`, Tool-Free)**: Integrates a native ReBAR `PciBus` from JGINYUE X99M-H D3, relocated via `capstone` disassembly (`+0x16` exact shift across all 33 `Setup[0x6C]` policy reads, bound to `Above 4G = Setup[0x34]`). This board has no standalone ReBAR menu item; the Sweet-Spot build enables `Above 4G Decoding` and disables `CSM` by default, so ReBAR works immediately after clearing CMOS — **no need to run `ReBarState.exe`**.
-* **`SnowMod-X99BIOS` Branding & Adaptive Logo**: `SnowModBrandDxe` v5.5 (`5A90D301`) updates SMBIOS Type 0/1/2 Version and the first Type 11 OEM string at `ReadyToBoot` (fully preserving stock Type 2 Manufacturer/Product); `SnowModGopLogoDxe` (`5A90D302`) provides a 4K/1080p-adaptive SnowMod boot logo and replaces the stock `7BB28B99` static logo; `AMITSE` top/bottom banners show `SnowMod-G581-v5.5`.
+* **`SnowMod-X99BIOS` Branding & Adaptive Logo**: `SnowModBrandDxe` v5.6 (`5A90D301`) updates SMBIOS Type 0/1/2 Version and the first Type 11 OEM string at `ReadyToBoot` (fully preserving stock Type 2 Manufacturer/Product); `SnowModGopLogoDxe` (`5A90D302`) provides a 4K/1080p-adaptive SnowMod boot logo and replaces the stock `7BB28B99` static logo; `AMITSE` top/bottom banners show `SnowMod-G581-v5.6`.
 * **Hidden Menus Unlocked + Out-of-the-Box Stability Tuning**: Unlocks `OverClocking Feature`, `Page Policy`, `Memory Training`, and `XE Ratio Limit`; tunes C-States (Package `C0/C1`, C3/C6 reports disabled), disables PCH DMI ASPM / PCIe L1 substates and MemTest for fast boot; stock already exposes `Memory Timings & Voltage Override (Form 0x0081)`.
 * **Win10/11 Anti-BSOD Microcode Toggle Included**: Microsoft-signed microcode bypass script, fully compatible with Windows 10/11.
 
@@ -78,10 +78,10 @@ Deeply customized based on the stock dump [`G581H6.1_full.bin`](bak/G581H6.1_ful
 | `CPU 封装 RAPL 配置 → 长期功耗限制手动指定 / 长期功耗限制 (PL1) / 长期功耗时间窗口 / 短期功耗限制 (PL2)` | `启用` / `0 (Auto)` / `56` / `0 (Auto)` (Sweet-Spot default) | With `0 = Auto`, `A134C001` writes PL1/PL2 at `1.2x / 1.4x` factory fused TDP; `Tau` extends sustained heavy-load window |
 
 > [!WARNING]
-> **Must-Check Before Tuning Voltage: `偏移符号` (`Offset Prefix`) MUST be set to `[-]` (minus sign)!** Sweet-Spot builds pre-set `[-]`; the `_DEF` Stock-Defaults build keeps the stock `[+]`, so change it to `[-]` manually if you want negative offsets. Never leave `[+]` when you intend to undervolt (the engine safely ignores positive offsets); `A134C001` v5.5 retains the OC Mailbox overflow guard `<= 1000 mV` (locked-multiplier E5-26xx v3 supports only `[-]`; unlocked XE / 16xx v3 also supports `[+]` and fixed-voltage Override).
+> **Must-Check Before Tuning Voltage: `偏移符号` (`Offset Prefix`) MUST be set to `[-]` (minus sign)!** Sweet-Spot builds pre-set `[-]`; the `_DEF` Stock-Defaults build keeps the stock `[+]`, so change it to `[-]` manually if you want negative offsets. Never leave `[+]` when you intend to undervolt (the engine safely ignores positive offsets); `A134C001` v5.6 retains the OC Mailbox overflow guard `<= 1000 mV` (locked-multiplier E5-26xx v3 supports only `[-]`; unlocked XE / 16xx v3 also supports `[+]` and fixed-voltage Override).
 
 > [!CAUTION]
-> **⚡ v5.5 VRM & Power Delivery Safety Warning (Mandatory Read)**: `v5.5` **Sweet-Spot** defaults to `Long Pwr Limit Ovrd (PL1 Ovrd) = Enabled`, `Long Dur Pwr Limit (PL1) / Short Dur Pwr Limit (PL2) = Auto` (**`1.2x / 1.4x`** factory fused TDP), `Long Dur Time Window (PL1 Tau) = 56s`, `Core -30 mV` / `CLR -20 mV` / `SA 0 mV`, and `C0/C1`; **`_DEF` does not preset any negative voltage and keeps stock `0 mV` / `[+]` / `Tau = 1s`**, but it still includes the v5.5 engine, and this board's stock NVRAM `StdDefaults` already has `Long Pwr Limit Ovrd = Enabled`, so PL1/PL2 still follow the current Auto policy. **On X99 motherboards with weak VRM cooling, no direct airflow, or aging MOSFETs, set `PL1 Tau` back to `1 s` / disable `Long Pwr Limit Ovrd`, and NEVER blindly raise wattage or disable SVID for prolonged stress tests!**
+> **⚡ v5.6 VRM & Power Delivery Safety Warning (Mandatory Read)**: `v5.6` **Sweet-Spot** defaults to `Long Pwr Limit Ovrd (PL1 Ovrd) = Enabled`, `Long Dur Pwr Limit (PL1) / Short Dur Pwr Limit (PL2) = Auto` (**`1.2x / 1.4x`** factory fused TDP), `Long Dur Time Window (PL1 Tau) = 56s`, `Core -30 mV` / `CLR -20 mV` / `SA 0 mV`, and `C0/C1`; **`_DEF` does not preset any negative voltage and keeps stock `0 mV` / `[+]` / `Tau = 1s`**, but it still includes the v5.5 engine, and this board's stock NVRAM `StdDefaults` already has `Long Pwr Limit Ovrd = Enabled`, so PL1/PL2 still follow the current Auto policy. **On X99 motherboards with weak VRM cooling, no direct airflow, or aging MOSFETs, set `PL1 Tau` back to `1 s` / disable `Long Pwr Limit Ovrd`, and NEVER blindly raise wattage or disable SVID for prolonged stress tests!**
 
 ### Step 3: Optional Win10/11 Microcode Safe Bypass & Verify
 
@@ -112,7 +112,7 @@ A: Check the following in order:
 3. Whether your OS drive uses GPT + UEFI boot mode, and whether your GPU hardware and driver support ReBAR.
 
 **Q: Why is there no S3 sleep option in BIOS?**  
-A: The stock `ACPI Sleep State` is locked to `Suspend Disabled` (gated `Setup[0x0A]` with range `0–0`). Although `A134S3Pei` v5.5 is included for compatibility, S3 is not selectable on this board; this is a stock limitation.
+A: The stock `ACPI Sleep State` is locked to `Suspend Disabled` (gated `Setup[0x0A]` with range `0–0`). Although `A134S3Pei` v5.6 is included for compatibility, S3 is not selectable on this board; this is a stock limitation.
 
 **Q: How do I roll back to my pre-flash backup or the stock factory image?**  
 A:
@@ -131,16 +131,16 @@ Deeply customized based on the stock dump [`G581H6.1_full.bin`](bak/G581H6.1_ful
 
 1. **Stock Base & `SnowMod-X99BIOS` Branding (IFD / ME / SMBIOS / Logo)**
    * The first 8MB (`0x00000000–0x007FFFFF`, IFD + Intel ME `9.1.30.1008`) of both `G581ZH.ROM` and `G581ZH_DEF.ROM` is byte-for-byte identical to [`bak/G581H6.1_full.bin`](bak/G581H6.1_full.bin);
-   * `AMITSE.efi` top/bottom banners updated to `SnowMod-X99BIOS` / `SnowMod-G581-v5.5` (preserving `%04x` / `%x.%02x.%04x`, syncing `DataDirectory[2].Size`, and recalculating PE CheckSum);
-   * `SnowModBrandDxe` (`5A90D301`, `4,184 B`) v5.5 updates Type 0 (`SnowMod-X99BIOS (AMI)` / `SnowMod-G581-v5.5` / `12/23/2026`), Type 1, Type 2 Version (`H6.1 / SnowMod-v5.5`), and the first Type 11 OEM string at `ReadyToBoot`, **fully preserving stock Type 2 motherboard manufacturer and model**;
+   * `AMITSE.efi` top/bottom banners updated to `SnowMod-X99BIOS` / `SnowMod-G581-v5.6` (preserving `%04x` / `%x.%02x.%04x`, syncing `DataDirectory[2].Size`, and recalculating PE CheckSum);
+   * `SnowModBrandDxe` (`5A90D301`, `4,184 B`) v5.5 updates Type 0 (`SnowMod-X99BIOS (AMI)` / `SnowMod-G581-v5.6` / `01/01/2027`), Type 1, Type 2 Version (`H6.1 / SnowMod-v5.5`), and the first Type 11 OEM string at `ReadyToBoot`, **fully preserving stock Type 2 motherboard manufacturer and model**;
    * `SnowModGopLogoDxe` (`5A90D302`) renders a 4K/1080p-adaptive SnowMod boot logo (`EFI_OEM_BADGING_PROTOCOL`, `Attribute = 8`, Windows BGRT compliant) and replaces the stock `7BB28B99` static `Logo.bmp` in-place with an `FFS_PAD`.
 2. **Chinese–English Reference & Annotation UI + SimSun 16px Bitmap Font**
    * Fully localized `AMITSE`, `Setup`, and `Platform` while keeping `x-UEFI-AMI` language packages byte-for-byte intact; right-pane help retains `[Original English Name]` plus `[本固件]` effective behavior notes and the `[Above 4G Decoding]` anti-garble warning;
    * Built a **905-glyph** `SimSun 16px` 1bpp `SimpleFont` bitmap font, verified via `x99_bios_localize.py verify` with **0 missing glyphs**;
    * `Quiet Boot` enabled by default: a Type-A patch sets the `Setup` IFR `Quiet Boot` explicit `DefaultId 0/1` to `1` and syncs `AMITSESetup[0x50]=1` in `FV[0]/FV[1]`.
-3. **`A134C001` v5.5 + `A134S3Pei` v5.5 + 3-Site `PpmInitialize` Patch**
-   * Injected `A134C001` v5.5 (diagnostic variable `G581A134Dig`) tailored to `IntelSetup` (`0x17A4` bytes: `OverClocking Feature = 0x15F8`, `Overclocking Lock = 0x13B6`, `PL1 Ovrd = 0x1391`, `PL1 = 0x138F`, `PL1 Tau = 0x1392`, `PL2 En/Val = 0x1395/0x1396`, `Core Max OC Ratio = 0x161A`, `Core Voltage Offset/Prefix = 0x161E/0x1620`, `CLR Max OC Ratio = 0x1655`, `CLR Min Ratio = 0x1780`, `CLR Voltage Offset/Prefix = 0x1659/0x165B`, `Uncore (SA) Voltage Offset/Prefix = 0x165E/0x1660`, `SVID Support/Voltage = 0x1667/0x1668`), supporting dynamic turbo unlock, Auto fused TDP + PCU CSR `0x0A0040E8/EC` sync, and independent IA / CLR / SA `[-]` undervolting (`5–110 mV`);
-   * Injected the 32-bit XIP PEI driver `A134S3Pei` v5.5 (`0xE994F0`) into `FV[3]` (`FV_BOOT`) free `PAD` for full S3 resume state restoration; note that the stock `ACPI Sleep State` is locked to `Suspend Disabled`, so S3 is not selectable;
+3. **`A134C001` v5.6 + `A134S3Pei` v5.6 + 3-Site `PpmInitialize` Patch**
+   * Injected `A134C001` v5.6 (diagnostic variable `G581A134Dig`) tailored to `IntelSetup` (`0x17A4` bytes: `OverClocking Feature = 0x15F8`, `Overclocking Lock = 0x13B6`, `PL1 Ovrd = 0x1391`, `PL1 = 0x138F`, `PL1 Tau = 0x1392`, `PL2 En/Val = 0x1395/0x1396`, `Core Max OC Ratio = 0x161A`, `Core Voltage Offset/Prefix = 0x161E/0x1620`, `CLR Max OC Ratio = 0x1655`, `CLR Min Ratio = 0x1780`, `CLR Voltage Offset/Prefix = 0x1659/0x165B`, `Uncore (SA) Voltage Offset/Prefix = 0x165E/0x1660`, `SVID Support/Voltage = 0x1667/0x1668`), supporting dynamic turbo unlock, Auto fused TDP + PCU CSR `0x0A0040E8/EC` sync, and independent IA / CLR / SA `[-]` undervolting (`5–110 mV`);
+   * Injected the 32-bit XIP PEI driver `A134S3Pei` v5.6 (`0xE994F0`) into `FV[3]` (`FV_BOOT`) free `PAD` for full S3 resume state restoration; note that the stock `ACPI Sleep State` is locked to `Suspend Disabled`, so S3 is not selectable;
    * Applied the 3-site anti-overwrite patch to `PpmInitialize (3FFCAE95)` (PE `15,008 B`) with recalculated PE OptionalHeader `CheckSum` and preserved outer DXE_DEPEX.
 4. **Hidden OC Menu Unlock**
    * Removed `SUPPRESS_IF` hiding conditions under Xeon E5 for `OverClocking Feature (0x03F0)`, `Page Policy (0x007D)`, `Memory Training (0x007E)`, and `XE Ratio Limit (0x0381)`; the stock `Memory Timings & Voltage Override (0x0081)` is already open, so no extra `EFI_IFR_REF` insertion is needed.
@@ -181,10 +181,10 @@ TG-X99G581/
 
 | File | Size (Bytes) | Description | MD5 | SHA-256 |
 |---|---:|---|---|---|
-| **`G581ZH_8M.bin`** | `8,388,608` | Modded 8MB BIOS-only region (`0x800000–0xFFFFFF`, preferred for Windows `-bios`) | `d8af5080079cf61aef84c28458f012a9` | `5112f0457ee0c1a3c0cb8720835ba2cc002069bee5af568fcab3cbb896ef74a7` |
-| **`G581ZH_DEF_8M.bin`** | `8,388,608` | Stock-defaults 8MB BIOS-only region (retains stock defaults for legacy/non-GOP GPUs) | `09fa87946ed20200390bd4d95196a1c3` | `f98a981b84022b3005125ccce6c2676b1f93f499e7a0a3c7db11f6c79c1819b5` |
-| **`G581ZH.ROM`** | `16,777,216` | Modded 16MB full image (first 8MB IFD/ME byte-identical to stock) | `addea7c614c23c52159a8b210d6c9ded` | `3b93ad2d35e90836c0f34c1bdc355ab4a15b7bee71d5218245a2ae6db29aebbb` |
-| **`G581ZH_DEF.ROM`** | `16,777,216` | Stock-defaults 16MB full image (first 8MB stock IFD/ME, stock defaults for legacy GPUs) | `8e3e78bcacb0833dd058cd267953db13` | `b3fbfea30b8a820b472c9458baac3a6271d3cdfe4b72d8598e6c91ff4d1b7197` |
+| **`G581ZH_8M.bin`** | `8,388,608` | Modded 8MB BIOS-only region (`0x800000–0xFFFFFF`, preferred for Windows `-bios`) | `86584904118ebb30d07b717553fcc92e` | `5d208f4c1e49c370706540ed8d7e006b571dfe0a11872885ea7dec618eccd228` |
+| **`G581ZH_DEF_8M.bin`** | `8,388,608` | Stock-defaults 8MB BIOS-only region (retains stock defaults for legacy/non-GOP GPUs) | `4f33d239705b6b4461102a74e7d27e32` | `732e2042f9735887213aa1ba1ddf21a1e2f9b2930c7cfeba0a0501ca4bda7047` |
+| **`G581ZH.ROM`** | `16,777,216` | Modded 16MB full image (first 8MB IFD/ME byte-identical to stock) | `fe81e37ff19e306fc0c1334fa9eb5a6d` | `22823353c51038c598ab30c4efc17194f6e5be19d4f4b6ce2fd4ca26a88e7abc` |
+| **`G581ZH_DEF.ROM`** | `16,777,216` | Stock-defaults 16MB full image (first 8MB stock IFD/ME, stock defaults for legacy GPUs) | `41e06cbe5b541a5aeb0e0f544ab7c73b` | `a214a4249bf52d4dc630a170a4d79c80a32a44530705bcb3816701f6567a7ea9` |
 | [`bak/G581H6.1_full.bin`](bak/G581H6.1_full.bin) | `16,777,216` | Stock 16MB base image (`X99H8816`, `H6.1`, `2022-11-02`, ME `9.1.30.1008`) | `6d66012702817ec7ed176996bc370beb` | `77d254337ca046dbc20513954d9cdc1944baa74c61b48188e09634704d655b8b` |
 
 </details>

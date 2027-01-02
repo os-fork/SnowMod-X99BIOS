@@ -42,11 +42,11 @@
 
 ## 主要特性
 
-- ⚡ **E5 v3 全核鸡血 + 三路独立降压（v5.5）**：精准移除 `0x000306F2 rev 0x43` 微码，保留 `0x0406F0:0x14`、`0x0406F1:0x0B000036`（E5 v4）、`0x0306F0:0xFFFF0017`、`0x0306F1:0x14`、`MPDT` 与 `FIT`；注入 `A134C001` v5.5（`DIAG_TAG=D3m121A134Dg`）、`A134S3Pei` v5.5 与 `PpmInitialize` 三点防覆写（`sigB`）。
+- ⚡ **E5 v3 全核鸡血 + 三路独立降压（v5.5）**：精准移除 `0x000306F2 rev 0x43` 微码，保留 `0x0406F0:0x14`、`0x0406F1:0x0B000036`（E5 v4）、`0x0306F0:0xFFFF0017`、`0x0306F1:0x14`、`MPDT` 与 `FIT`；注入 `A134C001` v5.6（`DIAG_TAG=D3m121A134Dg`）、`A134S3Pei` v5.6 与 `PpmInitialize` 三点防覆写（`sigB`）。
 - 🚀 **原厂原生 ReBAR**：保留原厂原生 `PciBus` Resizable BAR（读取 `Setup[0x1D]` / `Setup[0x1E]`），甜点版默认开启。
 - 🔓 **解锁隐藏超频、内存与电流墙菜单**：解锁 `OverClocking Feature` (`0x03F0`)、`Page Policy` (`0x007D`)、`Memory Training` (`0x007E`)、`XE Ratio Limit` (`0x0381`)、`PP0_CURT_CFG_CTRL_MSR` (`0x03A3` / `MSR 0x601` 电流墙)，并在 `Form 0x0004` 插入 **`内存时序与电压手动调节` (`0x0081`)** 入口与完整 `$SPF` 同步。
 - 🛡️ **四重默认存储同步 + 双版可选**：`GraphicsConsole` / `CsmVideo` Mode 0 对齐 `800×600`；清理 `FV[0]/FV[1]` 脏 NVRAM；甜点版默认 `Core -30 mV` / `CLR -20 mV` / `SA 0 mV`、`PL1 Ovrd=启用` / `Auto`（`1.2x/1.4x TDP`）/ `PL1 Tau = 56s`、`C0/C1`、关 `C3/C6` 与 `MemTest`、关 `CSM`、开 `Above 4G` / `ReBAR`、`OpROM = UEFI`；`*_DEF` 版完整保留原厂默认值（开 CSM、关 4G/ReBAR、`0 mV`）。
-- 🌐 **双语专业汉化 & 品牌印记**：`SimSun 16px` 点阵字库（894 字形，0 缺字、0 黑名单），定制 `AMITSE` 顶底栏、`SnowModBrandDxe` (`SnowMod-D3M121-v5.5`) 与 `SnowModGopLogoDxe` 自适应 Logo。
+- 🌐 **双语专业汉化 & 品牌印记**：`SimSun 16px` 点阵字库（894 字形，0 缺字、0 黑名单），定制 `AMITSE` 顶底栏、`SnowModBrandDxe` (`SnowMod-D3M121-v5.6`) 与 `SnowModGopLogoDxe` 自适应 Logo。
 
 > [!CAUTION]
 > **防乱码警示**：如使用 `*_DEF` 版或开启 CSM，**切勿在 `视频 (Video) = Legacy` 下直接开启 `Above 4G Decoding`**（会导致传统 VBE 初始化失败而满屏乱码）。请先将 `CSM → 视频` 改为 `UEFI` 并保存重启 → 禁用 `CSM` → 最后再开启 `Above 4G` / `ReBAR`。若已出现乱码，断电清 CMOS 即可恢复。
@@ -65,8 +65,8 @@
 
 | 文件名 | 说明 | 大小 (Bytes) | MD5 | SHA-256 |
 | :--- | :--- | ---: | :--- | :--- |
-| `D3M121ZH_8M.bin` | 甜点版 8MB 纯 BIOS 区（Windows/DOS `-bios`） | `8,388,608` | `0763D4FFF74009203493D8F7D5DDF20D` | `0B366066D105473C3E08840883F6433E2473679BAB9C384A1D1B71172CBA607D` |
-| `D3M121ZH_DEF_8M.bin` | 原版默认伴随版 8MB（老显卡 / MBR 系统盘） | `8,388,608` | `2CF18479271099981AD414849C7EF6FD` | `E63E07C9D95F07248345C3C40C703752F00E7BC26089EEA512CEAEFBE268D11C` |
+| `D3M121ZH_8M.bin` | 甜点版 8MB 纯 BIOS 区（Windows/DOS `-bios`） | `8,388,608` | `F4548602F9C6F183BDAF60E5C5F0B6CD` | `12D5022E9A083EBFB95947CE08661614C226D6765335CA8AD26BA35CAB995A0F` |
+| `D3M121ZH_DEF_8M.bin` | 原版默认伴随版 8MB（老显卡 / MBR 系统盘） | `8,388,608` | `4A03D7DBAEB9AD888681F24BF1421CD0` | `6FB58A0B2F1D953ADCB99086F0667C2B8BD7FFCDB3F09B528DBCF3D474F8C467` |
 | `bak/ZX-X99D3M_V1.21.rom` | 原厂 8MB 纯 BIOS 区底包备份 | `8,388,608` | `49938E149BEA409BEC7BC66718FC17F3` | `6FD101B367CF487F2FD5E3D7D09D4C0881BA6F6CA256F2EF0139DF70BB969EB2` |
 
 ## 刷写步骤

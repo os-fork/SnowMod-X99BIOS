@@ -21,7 +21,7 @@ Deeply customized based on the stock HUANANZHI **X99-F8D V2.0** base image [`bak
 ## ✨ What You Get After Flashing
 
 - **Player-Focused Chinese–English Reference & Annotation Menus**: Localized from stock English `AMITSE`, `Setup`, and `Platform`, with `[Original English Name]` and **`[本固件]`** practical notes pinned at the top of the right-pane help; embeds a homologous `SimSun 16px` bitmap font (`103` narrow + `813` wide, `916` glyphs total) with **0 missing glyphs** and no blank bitmaps.
-- **Dual-Socket Dynamic E5 v3 Turbo Unlock + 3-Rail IA/CLR/SA Undervolt & Power-Limit Decoupling**: Integrates the `A134C001` v5.5 main engine and `F8dv2MpAll` dual-socket sync driver, supporting independent `5–110 mV` undervolting for Core (IA), Ring/Cache (CLR), and System Agent (SA), and decouples `PpmInitialize` overwrites so PL1/PL2 (default fallback `205W/230W`, clamped at `300W/350W`) take effect from the BIOS menu; automatically skips turbo multiplier unlock on E5 v4 while preserving voltage tuning.
+- **Dual-Socket Dynamic E5 v3 Turbo Unlock + 3-Rail IA/CLR/SA Undervolt & Power-Limit Decoupling**: Integrates the `A134C001` v5.6 main engine and `F8dv2MpAll` dual-socket sync driver, supporting independent `5–110 mV` undervolting for Core (IA), Ring/Cache (CLR), and System Agent (SA), and decouples `PpmInitialize` overwrites so PL1/PL2 (default fallback `205W/230W`, clamped at `300W/350W`) take effect from the BIOS menu; automatically skips turbo multiplier unlock on E5 v4 while preserving voltage tuning.
 - **Native Resizable BAR from Homologous `F8DV311`**: Transplanted native ReBAR `PciBus` (with PCIe ExtCap `0x15` enumeration) from HUANANZHI's newer homologous `F8DV311` (`$FID = X9F8D012`) and instruction-level relocated `GetPolicy` to match `F8DV27`'s actual `Setup` (`0x7D` bytes), bound to **`大于 4G 地址解码` (`Above 4G Decoding`)** — enabled out of the box with `CSM` disabled, no need to run `ReBarState.exe`.
 - **Preserves Stock Super I/O / WOL / ACPI Stack & Unlocks Hidden Menus**: Retains `F8DV27`'s stock `GenericSio`, `SioDxeInit`, onboard Realtek dual-NIC (`RTLG`/`RTLA`) `_PRW`, and **`Lan Wake up Control = Enabled`** default; defaults OC On, Package `C2`, `C3`/`C6`/`DMI ASPM`/`PCIe RP L1 Substates`/`MemTest` Disabled, and unlocks `OverClocking Feature`, `Page Policy`, `Memory Training`, `XE Ratio Limit`, and the stock-omitted `Memory Timings & Voltage Override` (`Form 0x81`).
 - **Win10/11 Microcode Safe Bypass**: Bundles `微码开关工具.bat`, using a Microsoft WHQL-signed placeholder file to prevent the automatic repair boot loop caused by deleting the file directly.
@@ -71,7 +71,7 @@ Deeply customized based on the stock HUANANZHI **X99-F8D V2.0** base image [`bak
 > **`偏移符号` (`Offset Prefix`) MUST be set to `[-]` for all three voltage domains!** The driver only processes negative offsets; `[+]` positive offsets are ignored.
 
 > [!CAUTION]
-> **⚡ v5.5 VRM & Power Delivery Safety Warning (Mandatory Read)**: `v5.5` **sweet-spot builds** default to `PL1 Ovrd = Enabled`, `PL1 / PL2 = Auto` (**`1.2x / 1.4x`** factory fused TDP), `PL1 Time Window (Tau) = 56 s`, `Core -30 mV` / `CLR -20 mV` / `SA 0 mV`, and `C0/C1`; **`*_DEF` companion builds stay at stock conservative defaults** (`0 mV`, `1.0x / 1.2x TDP`, `Tau = 1 s`). **On X99 motherboards with weak VRM cooling, no direct airflow, or aging MOSFETs, lower `PL1 Tau` to `1 s` / disable `PL1 Ovrd` (or flash `_DEF`), and NEVER blindly raise wattage or disable SVID for prolonged stress tests!**
+> **⚡ v5.6 VRM & Power Delivery Safety Warning (Mandatory Read)**: `v5.6` **sweet-spot builds** default to `PL1 Ovrd = Enabled`, `PL1 / PL2 = Auto` (**`1.2x / 1.4x`** factory fused TDP), `PL1 Time Window (Tau) = 56 s`, `Core -30 mV` / `CLR -20 mV` / `SA 0 mV`, and `C0/C1`; **`*_DEF` companion builds stay at stock conservative defaults** (`0 mV`, `1.0x / 1.2x TDP`, `Tau = 1 s`). **On X99 motherboards with weak VRM cooling, no direct airflow, or aging MOSFETs, lower `PL1 Tau` to `1 s` / disable `PL1 Ovrd` (or flash `_DEF`), and NEVER blindly raise wattage or disable SVID for prolonged stress tests!**
 
 ### Step 3: Optional Win10/11 Microcode Toggle (Required Only for E5 v3 Turbo Unlock)
 
@@ -108,7 +108,7 @@ Use R in 一键刷写BIOS.bat to restore a verified local BIOS backup.
 <details>
 <summary>⚙️ Click to expand: Low-level architecture & checksums</summary>
 
-1. **Dual-Socket Driver Architecture (`A134C001` v5.5 + `F8dv2MpAll`)**:
+1. **Dual-Socket Driver Architecture (`A134C001` v5.6 + `F8dv2MpAll`)**:
    - `F8DV27` contains the AMI variant `EFI_MP_SERVICES_PROTOCOL` (`{3FDDA605-A76E-4F46-AD29-12F4531B3D08}`); `F8dv2MpAll` (GUID `425CA10D-E3B7-0A4F-9C3D-5E7A1B2C4D6E`) supports probing and `RegisterProtocolNotify` for both `…3D08` and `…3C08`, syncing Socket 0 `MSR 0x150` (IA/CLR/SA undervolt), `0x1AD..0x1AF`, `0x620`, `0x610`, Socket 1 PCU CSR `0x0A0040E8/EC`, and `0x194[20]` to Socket 1 before `ExitPmAuth` lock; see [`src/README.md`](src/README.md) for details.
 2. **3-Site `PpmInitialize` (`3FFCAE95`) Patch**:
    - `+0x1F98` (`72 08 → EB 08`): never set lock bit `0x0A0040EC[31]`;
@@ -124,14 +124,14 @@ Use R in 一键刷写BIOS.bat to restore a verified local BIOS backup.
 
 | File | Size (Bytes) | MD5 | SHA-256 |
 |---|---:|---|---|
-| **`F8DV2ZH_8M.bin`** | 8,388,608 | `fcf683b9e5ea7826ed47ca48ae61e2f0` | `d82241b34f04450e7b5de68d3cfbe321994dd1db5dac575c0598ad6972135cb9` |
-| **`F8DV2ZH_DEF_8M.bin`** | 8,388,608 | `f66e2c74fe3fda0d602cc19c9ae75817` | `bf2a41d4288fcffdfce267147d8fc5c14b528ab7b718965d25a4eb2c61d526ed` |
-| **`F8DV2ZH.ROM`** | 16,777,216 | `9ea133b15a8a39da71694a9db3b2fd41` | `48b48c7e1530733a635d28526125c7b4ce07fdda03ae895d7e3831f038a6fe5c` |
-| **`F8DV2ZH_DEF.ROM`** | 16,777,216 | `b2ad625ae9c711cd8785a8dfada398ad` | `29449964603b630cdc7c2fb8b9dd6293f65437104d9eb5775c64930ed6fef80c` |
+| **`F8DV2ZH_8M.bin`** | 8,388,608 | `b1a130158df7c1c00cd90b960cd00b9a` | `f5b23543113305cf7db40f23c195da77dc4e5f4ec49bd5285035f0cbe66ea106` |
+| **`F8DV2ZH_DEF_8M.bin`** | 8,388,608 | `4fb2ebe35ea73225d8b4a78a4377a1df` | `407fbe9860efcb5bf84c3b8419fc0e4bac338d3a7efbbd744ddcb5e5faff3a02` |
+| **`F8DV2ZH.ROM`** | 16,777,216 | `95176a8716722ffe991e17936ea4e32a` | `db175117433ddfc7fcdd5abfc770ac555ec564d65a20aa8a34be3eb622daa49e` |
+| **`F8DV2ZH_DEF.ROM`** | 16,777,216 | `e4de214769bc25ca738943bcf76cc494` | `2366093abd481f048191556cb833a8e8be185b495ff6226a9291e24acb2f8ba2` |
 | [`bak/F8DV27.bin`](bak/F8DV27.bin) | 16,777,216 | `ff1890bd5dd163b29a25ff2a17cff29b` | `b83be0b49c0bfc036a9fa4d5c4491375f190edb485be444ddc1f61bcd4395e30` |
-| `src/A134C001.efi` | 11,776 | `632e0f33c10ff98f946116b00eeac7a9` | `6889c1d8af8a48c5dadd2e6c309e962935993607ac7564f35812c509bb1a67e9` |
-| `src/F8dv2MpAll.efi` | 8,192 | `301af8a2e63945848b550edb09bde1fe` | `54811833e0f2e428451e35da2b03f3d81f96ad2606be50e86c850fa78682dfe1` |
-| `src/SnowModBrandDxe.efi` | 4,096 | `4fcb5703c48fc92ccd5a0ad52e76a49c` | `34bf7d6d76ab0a5e28433aa2f887cd5c17b74165b0e173a788668c4e2189082a` |
+| `src/A134C001.efi` | 18,944 | `cd8df9265b514b3746b451f066aee42d` | `cdfd28654130ecf1c0c690221927742aee3eabd8497e2338c5ad940b992efbd6` |
+| `src/F8dv2MpAll.efi` | 9,728 | `e2054e29f5dfd296832726a5b28a4793` | `2e0c805936b3bec25c26c4cdd1e2c0c371b3c99fe93318fc5c197c7c384ae5f0` |
+| `src/SnowModBrandDxe.efi` | 4,096 | `6fb764a6e24efdc9fc9b28926180cfb9` | `f77450701a276fed5d5fae6c46957a7e01f0dcd4c0410350dfcb77ff3200b7e9` |
 | `fparts.txt` | 10,025 | `b316ac839117feb6f46c9573f73f1f24` | `27182b76b42a296d9f927c4c7361f55de43d9401911cc8b6c648a50b7033c99d` |
 | `fpt.exe` | 688,816 | `ba1f937958ddf06165b5323332b86414` | `96f4785b1488b9b2dbe7a33aa32fcadceb79ef7f28d0296bb183355fc002598b` |
 | `fptw64.exe` | 1,325,016 | `7ca20261da7995b382c11a15b2171553` | `b7e942e903f5f6bba84c3e9294edc8cc097c1173ca249a41a4cca1ab9e15a697` |

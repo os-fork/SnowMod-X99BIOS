@@ -1,4 +1,4 @@
-# KOENAO ZX-D3M V1.2 — SnowMod-X99BIOS Modded Bilingual BIOS (`SnowMod-D3M12-v5.5`)
+# KOENAO ZX-D3M V1.2 — SnowMod-X99BIOS Modded Bilingual BIOS (`SnowMod-D3M12-v5.6`)
 
 > `兼容性体检.bat` creates a local hardware report without running FPT. Review it and press C to copy. Share only the JSON, never logs or backups.
 
@@ -36,7 +36,7 @@
 - **Archived Stock**: `bak/99D3M005.bin` (16 MB)
 
 ## Key Features
-- Precisely removes `0x306F2:0x43` microcode and keeps `0x406F0:0x14`, `0x406F1:0xB000036`, `0x306F0:0xFFFF0017`, `0x306F1:0x14`; injects `A134C001` v5.5 fully dynamic all-core turbo + three-way negative voltage offsets (sweet-spot defaults `Core -30 mV` / `CLR -20 mV` / `SA 0 mV`, `PL1 Tau = 56s`, `1.2x/1.4x TDP`, `C0/C1`) + 3-site `PpmInitialize` anti-override patch
+- Precisely removes `0x306F2:0x43` microcode and keeps `0x406F0:0x14`, `0x406F1:0xB000036`, `0x306F0:0xFFFF0017`, `0x306F1:0x14`; injects `A134C001` v5.6 fully dynamic all-core turbo + three-way negative voltage offsets (sweet-spot defaults `Core -30 mV` / `CLR -20 mV` / `SA 0 mV`, `PL1 Tau = 56s`, `1.2x/1.4x TDP`, `C0/C1`) + 3-site `PpmInitialize` anti-override patch
 - Unlocks hidden `Platform` menus (`OverClocking Feature` / `Memory Timings`, etc.)
 - Sweetspot 4-store default sync (`Above 4G` / `ReBAR` enabled, `CSM` disabled, S3 kept `Disabled (0)`, C0/C1 package limit, MemTest disabled, `Core/CLR/SA Offset Prefix = [-]`); stock-defaults `*_DEF` companion provided (legacy non-GOP GPU compatible)
 - Bilingual Chinese localization with `SimSun 16px` bitmap font (`0` missing glyphs) + `SnowModBrandDxe` branding + `微码开关工具.bat` microcode bypass script
@@ -45,9 +45,9 @@
 
 | File | Description | Size (Bytes) | MD5 | SHA-256 |
 |---|---|---:|---|---|
-| `D3M12ZH.ROM` | Sweetspot 16MB full image (programmer) | `16,777,216` | `3FB3B1F2F377F3C41E4847FEB1BAEF6A` | `571EA8DC5434D6F31614FDEDD6F76D937E932BB19728ED07DAB242F1DFBC76BC` |
-| `D3M12ZH_8M.bin` | Sweetspot 8MB BIOS region (Windows/DOS) | `8,388,608` | `E3268E6298610178F41F253F11DAD8F7` | `76D96D0CF514FC7299BCC7A6F580BC37D4759A3E91D00ABA0260837D74DAD99C` |
-| `D3M12ZH_DEF.ROM` | Stock-defaults companion 16MB (legacy GPU) | `16,777,216` | `849019038E9660B898D78A20EFCBDE9C` | `12AE3121F7C53648118B466114622DA6853BD6C2154995959298FFFB0F2796AD` |
-| `D3M12ZH_DEF_8M.bin` | Stock-defaults companion 8MB (legacy GPU) | `8,388,608` | `D4953025FDA678AA11465FD12F4099A9` | `08D447B7FF8244164BD24AA536C993AB1A2286BA29DFE73B84C9A7F21D35B391` |
+| `D3M12ZH.ROM` | Sweetspot 16MB full image (programmer) | `16,777,216` | `1C5287E5F78B549639BB52A0BAC63015` | `B69B5488833D59BA7628E7ACF425507D8295E57E725DA3D135318FD4FD6FFDD6` |
+| `D3M12ZH_8M.bin` | Sweetspot 8MB BIOS region (Windows/DOS) | `8,388,608` | `64B86763EB8DD9BEB4366647DEA32E90` | `75196A43C7725D06C6E3A15370132E11ABB7F41670094A0180F6BAAA37053632` |
+| `D3M12ZH_DEF.ROM` | Stock-defaults companion 16MB (legacy GPU) | `16,777,216` | `F256493C493DD31830513A6FCE279552` | `5F963F18C609E870ADC89AAB3788EC2358E959CBCFD2FA7E268F5DDFA95C9EC4` |
+| `D3M12ZH_DEF_8M.bin` | Stock-defaults companion 8MB (legacy GPU) | `8,388,608` | `9B1F7D8420AFBD8493A35A102E0D469A` | `33436F054E517A886EF293A23160124E85B59EB9A63DFC447D1FD75F5E23FB5B` |
 
 > **Garbled-text warning**: When using `*_DEF` or booting with `CSM` enabled, before enabling `Above 4G Decoding` you must first set `Video OpROM` to `UEFI`, reboot, and disable `CSM Support`; otherwise the Chinese BIOS UI will show garbled characters.

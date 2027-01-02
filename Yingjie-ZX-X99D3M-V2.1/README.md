@@ -63,7 +63,7 @@
 > **调压时 `偏移符号` 必须选 `[-]`（负号）！** 填 `[+]` 不会生效。
 
 > [!CAUTION]
-> **⚡ v5.5 供电与散热安全警告（必读）**：`v5.5` **甜点版**默认已开启 `PL1 Ovrd = 启用`、`PL1 / PL2 = Auto`（按 CPU 出厂熔丝 TDP **`1.2x / 1.4x`** 运行）、`长期功耗时间窗口 (PL1 Tau) = 56s`、`Core -30 mV` / `CLR -20 mV` / `SA 0 mV` 与 `C0/C1`；**`_DEF` 伴随版保持原厂保守默认**（`0 mV`、`1.0x / 1.2x TDP`、`Tau = 1s`）。**供电散热较弱、无风道直吹或 MOS 管已老化的 X99 主板，建议将 `PL1 Tau` 调回 `1s` / 关闭 `PL1 Ovrd`（或改刷 `_DEF` 版），严禁盲目拉高瓦数或关闭 SVID 通信长时间烤机，以免烧毁供电！**
+> **⚡ v5.6 供电与散热安全警告（必读）**：`v5.6` **甜点版**默认已开启 `PL1 Ovrd = 启用`、`PL1 / PL2 = Auto`（按 CPU 出厂熔丝 TDP **`1.2x / 1.4x`** 运行）、`长期功耗时间窗口 (PL1 Tau) = 56s`、`Core -30 mV` / `CLR -20 mV` / `SA 0 mV` 与 `C0/C1`；**`_DEF` 伴随版保持原厂保守默认**（`0 mV`、`1.0x / 1.2x TDP`、`Tau = 1s`）。**供电散热较弱、无风道直吹或 MOS 管已老化的 X99 主板，建议将 `PL1 Tau` 调回 `1s` / 关闭 `PL1 Ovrd`（或改刷 `_DEF` 版），严禁盲目拉高瓦数或关闭 SVID 通信长时间烤机，以免烧毁供电！**
 
 ### 第三步：按需开启 Win10/11 微码安全旁路
 - 先用 **CPU-Z / HWiNFO** 检查全核睿频（鸡血）是否已生效：**已生效则无需运行**（实测开启微码旁路可能导致内存延迟增加约 `11–12 ns`）；仅当鸡血未生效时，再右键以管理员身份运行 [`微码开关工具.bat`](微码开关工具.bat) 按 **`Y`** 启用微软签名微码旁路并重启（随时可再次运行按 **`R`** 无损还原；**切勿手动直接删除 `System32\mcupdate_GenuineIntel.dll`**，否则 Win10/11 会进开机修复蓝屏循环）。若使用 E5 v4 或 Linux / ESXi 宿主机可跳过本步。
@@ -77,10 +77,10 @@
 
 1. **原厂硬件基座 & SnowMod 品牌印记**
    - 前 8 MB IFD/ME（`0x000000..0x7FFFFF`）与原厂纯净公包 [`bak/9D3MR202.bin`](bak/9D3MR202.bin) 逐字节一致（未初始化出厂 ME `9.1.37.1002`，与原备份仅 ME 运行区 74 KB 初始 `0xFF` 及 NVRAM 差异，8 MB BIOS 区哈希不变）；完整保留原机 `SioDxeInit`、`GenericSio`、板载网卡/声卡驱动与静态 SMBIOS (`DAF4BF89`)。
-   - `AMITSE.efi` (`B1DA0ADF`) 顶/底栏 PE 与 `.rsrc` 更新为 `SnowMod-X99BIOS`（重算 PE CheckSum）；注入 `SnowModBrandDxe` (`5A90D301`, `SnowMod-YJD3M-v5.5`) 更新 SMBIOS Type 0/1/2 Str 3/11（保留 Type 2 Str 1/2）。
+   - `AMITSE.efi` (`B1DA0ADF`) 顶/底栏 PE 与 `.rsrc` 更新为 `SnowMod-X99BIOS`（重算 PE CheckSum）；注入 `SnowModBrandDxe` (`5A90D301`, `SnowMod-YJD3M-v5.6`) 更新 SMBIOS Type 0/1/2 Str 3/11（保留 Type 2 Str 1/2）。
    - `GraphicsConsole` (`43E7ABDD`) 与 `CsmVideo` (`29CF55F8`) Mode 0 统一从 `640×480` 补丁对齐为 `800×600`。
-2. **`A134C001` v5.5 + `PpmInitialize` 三点防覆写 + `A134S3Pei`**
-   - 针对本板 `IntelSetup`（总长 `0x17CA`：`OverClocking Feature=0x161E`、`Core Max OC=0x1640`、`Core Offset/Prefix=0x1644/0x1646`、`CLR Max OC=0x167B`、`CLR Offset/Prefix=0x167F/0x1681`、`CLR Min=0x17A6`、`SA Offset/Prefix=0x1684/0x1686`、`PL1=0x13B5/0x13B7`、`PL2=0x13BB/0x13BC`）注入 `A134C001` v5.5（`VariableWrite AND CpuCsrAccess` 小端序 DEPEX）。
+2. **`A134C001` v5.6 + `PpmInitialize` 三点防覆写 + `A134S3Pei`**
+   - 针对本板 `IntelSetup`（总长 `0x17CA`：`OverClocking Feature=0x161E`、`Core Max OC=0x1640`、`Core Offset/Prefix=0x1644/0x1646`、`CLR Max OC=0x167B`、`CLR Offset/Prefix=0x167F/0x1681`、`CLR Min=0x17A6`、`SA Offset/Prefix=0x1684/0x1686`、`PL1=0x13B5/0x13B7`、`PL2=0x13BB/0x13BC`）注入 `A134C001` v5.6（`VariableWrite AND CpuCsrAccess` 小端序 DEPEX）。
    - `PpmInitialize` (`3FFCAE95`, `sigB` 15,008 B) 精确命中并修补 3 处 `1.0x/1.2x` 功耗墙覆写与 `ExitPmAuth` `0x0A0040EC[31]` 锁死（重算 PE CheckSum）。
    - 在 `FV[3]` VTF 前 `PAD` 槽位注入 32 位 XIP `A134S3Pei`（`ImageBase=0xFFEDE7F8`，不移动微码与 VTF；因原厂 IFR `ACPI Sleep State` 仅开放 `Suspend Disabled`，`Setup[0x2A]` 保持 `0`）。
 3. **原生 ReBAR + IFR 解锁与 `$SPF` 偏移平移 + 四重默认值**
@@ -113,10 +113,10 @@ Yingjie-ZX-X99D3M-V2.1/
 
 | 文件 | 大小 (Bytes) | 说明 | MD5 | SHA-256 |
 |---|---:|---|---|---|
-| **`YJD3MZH.ROM`** | `16,777,216` | 甜点版 16MB 完整镜像 | `c8ce05632f5c5cf65f2138a20b9183fd` | `d56b6ff9288ac0856165981664197008eb52ac5a0234cf54fb3dd949e347ec9c` |
-| **`YJD3MZH_8M.bin`** | `8,388,608` | 甜点版 8MB 纯 BIOS Region | `04f4d0a2c1acfeed9e42201754c5cb8b` | `364aea607ca1a5fab7be7bc8dde385c86f84c42b5601367c48a24d41cdd42d32` |
-| **`YJD3MZH_DEF.ROM`** | `16,777,216` | 原版默认版 16MB 完整镜像（老显卡兼容） | `4f0587c4cde3880f53f9a8aef0c4a2b6` | `ba80225056ae40ec24253c33553fa2dd97a9e820176e10e49457f002fc08c838` |
-| **`YJD3MZH_DEF_8M.bin`** | `8,388,608` | 原版默认版 8MB 纯 BIOS 区（老显卡兼容） | `e3fe7b9479d26f4b5691c16aec5bdded` | `17babfc40a07dbc9d56224c7d6a283c9f37a3ca1b3613a73914a1155ac746e6a` |
+| **`YJD3MZH.ROM`** | `16,777,216` | 甜点版 16MB 完整镜像 | `659e15db10627bd85d1a29d8668b5090` | `e70ef377f17025fc4e865df6a8ececfe4aa2a45a24d8f525dea97e1941e5b61c` |
+| **`YJD3MZH_8M.bin`** | `8,388,608` | 甜点版 8MB 纯 BIOS Region | `b63443e3df0779533bf25655558b3907` | `b85a2c457ca00fba203f1fcacd3dda2f4c6469719774d3b132ba204cf7fe57b6` |
+| **`YJD3MZH_DEF.ROM`** | `16,777,216` | 原版默认版 16MB 完整镜像（老显卡兼容） | `5287d21fb08aeffed0a7bea30e0e9b9e` | `fcb1399a0f2ccbc07d871327fc69d95694d39cae59ee689e22dcc776de841cea` |
+| **`YJD3MZH_DEF_8M.bin`** | `8,388,608` | 原版默认版 8MB 纯 BIOS 区（老显卡兼容） | `584bade27a79c4d32d147e0d3282e124` | `9574056fa6eb4695c76c912fb3adf6a0d7ef971d4565c5c9098e1c65733df747` |
 | [`bak/9D3MR202.bin`](bak/9D3MR202.bin) | `16,777,216` | 原厂 16MB 纯净无IO公包底包（`9D3MR202`） | `65530bb730ebb4acb9df340b949dff05` | `dd079da8b5b3b8b20784dad6221ce198c507af88147ebb774b565d722365d76b` |
 
 </details>

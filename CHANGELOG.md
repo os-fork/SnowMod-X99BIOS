@@ -12,6 +12,24 @@
 
 ---
 
+## 2027-01-01
+
+### 🚀 全仓统一升级至 SnowMod `v5.6`（RC7）：110 款标准板 + 2 款仅编程器板
+
+> **是否需要重刷**：当前在 `v5.5` 上稳定运行且无问题的玩家**无需重刷**；需要 `SmPwrSnap v2` 遥测、`SmPerfMode` 性能模式切换、16-bit `Tau` 修复或遇到不锁倍频 CPU `OC_LOCK` 点不亮问题的用户建议更新（老显卡 / MBR 盘务必选 `_DEF`）。
+
+* **全仓驱动栈统一升级至 `v5.6`（RC7，构建日期 `01/01/2027`）**：
+  * **110 款标准主板**（224 份 `*_8M.bin` 与对应 16 MB `*.ROM`，含 12 款双路 `*MpAll` 与 `HSGM-X99-PF7` / `Huananzhi-X99-T8-V7.0` 多变体板）全部从 `common/src/` 重编译注入 `A134C001 v5.6`、`A134S3Pei v5.6`、`X99MpAll v5.6`（双路）与 `SnowModBrandDxe v5.6`；同步刷新 5 个含 `src/*.efi` 目录。
+  * **2 款仅编程器主板同步升级**：[超微 `Supermicro-X10DRi`](Supermicro-X10DRi/README.md)（`0x17CA` 双路，`A134C001` + `SmX10MpAll` + `A134S3Pei` + `Brand`）与 [华擎 `ASRock-X99-Extreme3`](ASRock-X99-Extreme3/README.md)（`0x17C7` 实证 IFR 偏移，零挪动 `PAD (0xF0)` + 尾空闲区追加，严格锁死 `0xDF0000` 裸 `_FIT_` 表原字节不变）。
+  * **1 款专项保留**：[技嘉 `Gigabyte-GA-X99-UD4-V1.0`](Gigabyte-GA-X99-UD4-V1.0/README.md)（`0x17CD` 非标 14 MB 布局，无标准 Intel OC 字段）继续保留现有 M.I.T. 专用 `v5.5` 镜像不动。
+* **核心改进（详见 [docs/v5.6.md](docs/v5.6.md)）**：
+  * `SmPwrSnap` 升级至 **v2（168 字节，前 88 字节兼容 v1）**，无条件注册 `EndOfDxe` 回调完成只读 `MSR 0x601/0x610` 与 PCU CSR（`0x0A0040E8`/`EC`）四阶段采样与漂移掩码记录；
+  * `A134C001` 与 `A134S3Pei` 统一修复 `OFF_PL1_TIME_WIN`（`Tau`）16-bit 读宽与越界校验，S3 唤醒 CSR 写入条件放宽为 `e8 != 0xFFFFFFFFU`；
+  * 全部保持原有四重默认（`C0/C1`、`PL1 Auto / Tau 56s`、`Core -30 mV / CLR -20 mV / SA 0 mV`）、`PpmInitialize` 策略（7 款兼容板继续保留原厂）、`IFD/ME` 字节一致及 `_DEF` 伴随版一致性；
+  * 刷写套件打包工具 `tools/flash_kit.py` 的 `STAGE_TOOLS` 新增纳入 `性能模式切换.bat` 与 `分线程测试.bat`。
+
+---
+
 ## 2026-12-31
 
 ### ✅ 社区实测同步：劲鲨 `Jingsha-X99-D8I-PLUS`（`X99-D8I` 实测 `v5.5` 8MB 完美使用）

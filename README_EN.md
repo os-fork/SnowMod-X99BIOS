@@ -48,7 +48,7 @@
 
 ### ✨ Key Features
 
-| Area | Stock BIOS | Snow X99 (113 Boards; New Boards Built on v5.6) |
+| Area | Stock BIOS | Snow X99 (113 Boards; 112 Upgraded to v5.6) |
 | :--- | :--- | :--- |
 | 🌐 **Bilingual Menu** | English-only, hard for beginners | Clean Chinese menu with original English labels and notes on the right; complete built-in font with zero missing glyphs |
 | ⚡ **Turbo / Undervolt / OC** | Multi-core turbo capped; requires manual EFI mod; no direct undervolt or OC | Unlocks E5 v3 all-core turbo out of the box with in-BIOS undervolting (persists after sleep/wake); supports unlocked CPU multiplier & +/- offset or fixed voltage; dual-socket synced; ships **Sweet-Spot** & **`_DEF`** variants ([Convergence Matrix](docs/CONVERGENCE_MATRIX.md)) |
@@ -88,7 +88,7 @@
 | **Adv. Power Mgmt** → CPU Package RAPL | PL1 Ovrd / PL2 Enable / PL1 / PL2 | `Enabled` / `Enabled` / **`160~200`** / **`200~240`** | Replace `0` (Auto) with target watts, keep `PL2 ≥ PL1` (cap `300/350W`) |
 | **Adv. Power Mgmt** → CPU Package RAPL | Long Duration Time Window (Tau) | **`56`** (56s) | **Essential!** Raising PL1/PL2 without Tau still throttles quickly |
 | **Adv. Power Mgmt** → CPU - Advanced PM Tuning → Program PP0_CURT_CFG_CTRL_MSR | Current Config / Current Limitation (TDC) | **`Enabled`** as needed (`0.125 A` step) | Default unchanged; unlocked CPUs can raise for heavy OC (driver-clamped `<= 2040` / `255 A` to prevent POST `92`). **Ensure VRM cooling; never disable `FIVR Faults`!** |
-| **OverClocking Feature** → SVID Support | SVID Support | Daily **`Enabled`** / Heavy OC **`Disabled`** | Disabled = PowerCut fused-wall bypass (low power readings are normal); **strong VRMs + direct VRM airflow only!** |
+| **OverClocking Feature** → SVID Support | SVID Support | Daily **`Enabled`** / Heavy OC **`Disabled`** | Disabled = PowerCut fused-wall bypass (low power readings are normal); automatically performs one extra warm reset on cold boot (with single-shot anti-loop guard). **Strong VRMs + direct VRM airflow only!** |
 | **Adv. Power Mgmt** → CPU C State Control | Package C State Limit (Gaming) | **`C0/C1`** | Already `C0/C1` on Sweet-Spot; change if on `_DEF` or `C2` |
 | **Adv. Power Mgmt** → CPU C State Control | CPU C6 Report (**E5 v4 Required**) | E5 v3 **`Disabled`** / E5 v4 **`Enabled`** | **Recommended Disabled on E5 v3** (on a single-board test, `E5-2696 v3` froze with C6 enabled even under Windows High Performance; results may vary by CPU/board); **E5 v4 needs C6 enabled so idle cores can park and single/dual-core turbo can boost above the all-core cap** (keep Package C State at `C0/C1`; disable again if unstable) |
 
@@ -97,7 +97,7 @@
 | Item | Recommended Setting | Notes |
 | :--- | :--- | :--- |
 | **Starting Ratio** | `1~2` bins above stock all-core turbo (e.g., `38~40`) | Start with `Core / CLR` offsets at `0`; step `+1` once stable, and raise per-core `XE Ratio Limit` if capped in Windows |
-| **Voltage (v5.5)** | `[-]` (`-15~-30 mV`) to cool / `[+]` (`+20~+50 mV`) or `Override` for higher OC | v5.5 supports both +/- offsets and fixed voltage; watch temps when adding voltage |
+| **Voltage (v5.6)** | `[-]` (`-15~-30 mV`) to cool / `[+]` (`+20~+50 mV`) or `Override` for higher OC | v5.6 supports both +/- offsets and fixed voltage; watch temps when adding voltage |
 | **Power & Check** | Raise `PL1/PL2` and `Tau = 56s` (keep `SVID = Enabled` daily) | Verify via `tools/鸡血超频检测.bat`. If tuning prevents startup, power off and clear CMOS first. |
 
 * **Step 3 (E5 v3 Only; Skip for v4): Verify All-Core Turbo in Windows** — Run `运行态诊断.bat` or check full-load clocks in CPU-Z / HWiNFO:
@@ -138,7 +138,9 @@
 
 ### 📢 Recent Updates
 
-> Only the most recent updates (2026-12-21 ~ 2026-12-31) are shown below; see [CHANGELOG_EN.md](CHANGELOG_EN.md) for the full history.
+> Only the most recent updates (2026-12-21 ~ 2027-01-01) are shown below; see [CHANGELOG_EN.md](CHANGELOG_EN.md) for the full history.
+
+* **2027-01-01 (Full-Repo Upgrade to SnowMod `v5.6` RC7: 110 Standard + 2 Programmer-Only Boards)**: Upgraded all **110 standard boards** (224 `*_8M.bin` images, paired 16 MB `*.ROM` files, 12 dual-socket `*MpAll` drivers, and 5 `src/*.efi` folders) plus 2 programmer-only boards ([Supermicro `X10DRi`](Supermicro-X10DRi/README_EN.md) and [ASRock `X99 Extreme3`](ASRock-X99-Extreme3/README_EN.md)) to **`v5.6` (RC7)**, adding `SmPwrSnap v2` (168B) with unconditional read-only `EndOfDxe` telemetry, 16-bit `PL1 Tau` bounds fixes, safe `OC_LOCK` skipping, and `SmPerfMode` support (see [docs/v5.6.md](docs/v5.6.md) and [Convergence Matrix](docs/CONVERGENCE_MATRIX.md)). [Gigabyte `GA-X99-UD4 (rev. 1.0)`](Gigabyte-GA-X99-UD4-V1.0/README_EN.md) remains on its dedicated M.I.T.-safe `v5.5` build. Flash kits now also bundle `性能模式切换.bat` and `分线程测试.bat`. Users running stably on `v5.5` **do not need to re-flash**; upgrade if you need `SmPwrSnap v2`, `SmPerfMode`, or the unlocked-CPU `OC_LOCK` fix.
 
 * **2026-12-31 (Community Check-in: JINGSHA `X99-D8I` Verified Working on `v5.5` 8MB)**: QQ group member **2698v3-劲鲨d8i** confirmed on real hardware that [JINGSHA X99-D8I+ / X99-D8I](Jingsha-X99-D8I-PLUS/README_EN.md) (`$FID = X99-D007`) works seamlessly on an **X99-D8I** board (`E5-2698 v3`) after flashing the stock BIOS via SPI programmer and then flashing the latest `v5.5` 8 MB image from the website. Removed stale "v5.4 pending feedback" notes and cleaned up legacy typos in the board READMEs. Docs-only update; **no BIOS image changes**, existing users do not need to re-flash.
 * **2026-12-30 (Added Koenao `ZX99_V1.31` (`KLX99114`, 8MB pure BIOS) & JGINYUE `X99M GAMING D3 V1.0` `X9MPS004`; 113 Boards / 17 Brands, `v5.6` Stack; 2 Dedup Verifications)**: Added [Koenao ZX99 V1.31 (`ZX99_V1.31` / `KLX99114`)](Koenao-X99-KLX99114/README_EN.md) (8MB `-bios` only, legacy `Ser8989_DXETurboHack` removed, native ReBAR, `Form 0x0081` + `$SPF` sync) and [JGINYUE X99M GAMING D3 V1.0](Jingyue-X99M-GAMING-D3/README_EN.md) (`$FID = X9MPS004`, `2024-10-09`, genuine C612 `SPS 3.1.3.72`, 3 top-level FVs, native ReBAR). Verified **`科脑X99E V1.3 DDR3`** is 0-byte identical outside runtime NVRAM to [Koenao-X99E3-V1.4](Koenao-X99E3-V1.4/README_EN.md), and **`X99H671 DDR3`** is 0-byte identical outside runtime NVRAM to [TG-X99G581](TG-X99G581/README_EN.md) (no duplicate folders needed).
@@ -1828,7 +1830,7 @@ All SnowMod firmware standardizes the top-level `IntelRCSetup` tab as **`Intel �
 | `超频设置 → 非核心/系统代理 (Uncore) → 非核心 (SA) 电压偏移`<br>`[Uncore Voltage Offset]` | **`0` / `[-]`** | `0` or **`20` – `30`** / **`[-]`** | Optional; safely skipped if retail stepping locks SA domain; reset to `0` first if high-speed/quad-channel RAM is unstable |
 | `高级电源管理配置 → CPU 封装 RAPL 配置 → 长期功耗限制 (PL1) / 短期功耗限制 (PL2)`<br>`[SOCKET RAPL Config]` | Sweet-spot **`0` (`1.2x / 1.4x` TDP)**<br>`_DEF`: stock `PL1 Ovrd` | Keep `0` or set target watts<br>(clamped at **`300W / 350W`**) | Sweet-spot enables **`长期功耗限制手动指定`** (`[Long Pwr Limit Ovrd]`) by default across all 111 boards (`1.2x / 1.4x TDP`); `_DEF` preserves stock `PL1 Ovrd` (if stock enables it, `v5.6` still runs `1.2x / 1.4x TDP`) |
 | `高级电源管理配置 → CPU 封装 RAPL 配置 → 长期功耗时间窗口`<br>`[Long Dur Time Window]` | Sweet-spot **`56`** (`56s`)<br>`_DEF`: `1` (`1s`) | **`1–56`** seconds<br>(weak VRMs: lower to `1`) | **Raising PL1/PL2 without raising Tau still throttles quickly**; `56s` boosts FPU/AVX2 clocks sharply and heats up fast |
-| `超频设置 → SVID / FIVR 供电 → SVID 调压通信支持`<br>`[SVID Support]` | **`启用` (Enabled)** | Daily **`启用`**<br>Bypass fused wall: **`禁用`** | Setting **`禁用`** makes `A134C001` issue PowerCut (`0x8000079A`), masking SVID IMON telemetry to bypass E5 v3 fused TDP (software power readings become inaccurate) |
+| `超频设置 → SVID / FIVR 供电 → SVID 调压通信支持`<br>`[SVID Support]` | **`启用` (Enabled)** | Daily **`启用`**<br>Bypass fused wall: **`禁用`** | Setting **`禁用`** makes `A134C001` issue PowerCut (`0x8000079A`), masking SVID IMON telemetry to bypass E5 v3 fused TDP (software power readings become inaccurate). When cold boot returns `CC=0x07` (`OC_MB_REBOOT_REQUIRED`), `A134C001` automatically performs **one extra warm reset** via a readback-verified `SmSvidRst` NV guard so PowerCut latches in a single power-on without risking a reboot loop |
 | `高级电源管理配置 → CPU C 状态控制 → 封装 C 状态限制 / C3 / C6 报告`<br>`[CPU C State Control]` | Sweet-spot **`C0/C1`** / `Disabled` / `Disabled` | E5 v3: keep defaults; **E5 v4: set `C6 Report` to `Enabled`** | **Recommended disabled on E5 v3** (on a single-board test, `E5-2696 v3` froze with C6 enabled even under Windows High Performance; results may vary by CPU/board); **E5 v4 needs `CPU C6 Report = Enabled` so idle cores can park and single/dual-core turbo isn't capped at all-core frequency** (keep Package C State at `C0/C1`; disable again if unstable) |
 
 > [!NOTE]

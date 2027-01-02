@@ -19,21 +19,21 @@
       "name": "F8DV2ZH_8M.bin",
       "size": 8388608,
       "role": "bios_8m_primary",
-      "sha256": "d82241b34f04450e7b5de68d3cfbe321994dd1db5dac575c0598ad6972135cb9",
+      "sha256": "f5b23543113305cf7db40f23c195da77dc4e5f4ec49bd5285035f0cbe66ea106",
       "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/Huananzhi-X99-F8D-V2.0/F8DV2ZH_8M.bin"
     },
     {
       "name": "F8DV2ZH_DEF_8M.bin",
       "size": 8388608,
       "role": "bios_8m_default",
-      "sha256": "bf2a41d4288fcffdfce267147d8fc5c14b528ab7b718965d25a4eb2c61d526ed",
+      "sha256": "407fbe9860efcb5bf84c3b8419fc0e4bac338d3a7efbbd744ddcb5e5faff3a02",
       "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/Huananzhi-X99-F8D-V2.0/F8DV2ZH_DEF_8M.bin"
     },
     {
       "name": "F8DV2ZH.ROM",
       "size": 16777216,
       "role": "full_rom",
-      "sha256": "48b48c7e1530733a635d28526125c7b4ce07fdda03ae895d7e3831f038a6fe5c",
+      "sha256": "db175117433ddfc7fcdd5abfc770ac555ec564d65a20aa8a34be3eb622daa49e",
       "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/Huananzhi-X99-F8D-V2.0/F8DV2ZH.ROM",
       "biosOffset": 8388608,
       "biosSize": 8388608,
@@ -44,7 +44,7 @@
       "name": "F8DV2ZH_DEF.ROM",
       "size": 16777216,
       "role": "full_rom_default",
-      "sha256": "29449964603b630cdc7c2fb8b9dd6293f65437104d9eb5775c64930ed6fef80c",
+      "sha256": "2366093abd481f048191556cb833a8e8be185b495ff6226a9291e24acb2f8ba2",
       "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/Huananzhi-X99-F8D-V2.0/F8DV2ZH_DEF.ROM",
       "biosOffset": 8388608,
       "biosSize": 8388608,

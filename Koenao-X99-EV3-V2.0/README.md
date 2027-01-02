@@ -21,7 +21,7 @@
 
 ## ✨ 刷完能带来什么？
 
-- ⚡ **E5 v3 全核鸡血 + 三路独立降压（v5）**：内置 `A134C001` v5.5 鸡血引擎并应用 `PpmInitialize` 三点防覆写补丁，支持 **核心（IA）/ 缓存（CLR）/ 系统代理（SA）** 三路独立 `[-]` 负压（`5–110 mV`），并同步 IFR PL1/PL2 与 PCU CSR 功耗墙；完整保留原厂 `FV_BB` 与 E5 v4 `0x0406F1 rev 0x0B000036` 微码。
+- ⚡ **E5 v3 全核鸡血 + 三路独立降压（v5）**：内置 `A134C001` v5.6 鸡血引擎并应用 `PpmInitialize` 三点防覆写补丁，支持 **核心（IA）/ 缓存（CLR）/ 系统代理（SA）** 三路独立 `[-]` 负压（`5–110 mV`），并同步 IFR PL1/PL2 与 PCU CSR 功耗墙；完整保留原厂 `FV_BB` 与 E5 v4 `0x0406F1 rev 0x0B000036` 微码。
 - 🌐 **专为玩家重构的中英对照与批注菜单**：左栏精简专业中文，右栏首行置顶 `[Original English Name]` 英文原名对照，关键项补充 `[本固件]` 实效批注；从零构建 `915` 字形（`103` 窄 + `812` 宽）`SimSun 16px` 点阵字库，全固件 **0 缺字**，并定制 SnowMod 品牌印记与 `568×151` 灰度开机 Logo。
 - 🚀 **原厂原生 ReBAR 开箱即用**：完整保留原厂原生 `PciBus` ReBAR 引擎（`Setup[0x1D]` / `Setup[0x1E]`）并默认开启，清 CMOS 后自动生效，**无需运行 `ReBarState.exe`**。
 - 🔓 **解锁隐藏超频与内存菜单**：解除 `超频设置`（`0x03F0`）、`页面策略`（`0x007D`）、`内存训练`（`0x007E`）与 `XE 倍频限制`（`0x0381`）隐藏限制，并在 `内存设置` 中补全 **`内存时序与电压手动调节`（`0x0081`）** 入口及 `$SPF` 偏移同步。
@@ -64,7 +64,7 @@
 > **调压时 `偏移符号` 必须选 `[-]`（负号）！** 填 `[+]` 不会生效。
 
 > [!CAUTION]
-> **⚡ v5.5 供电与散热安全警告（必读）**：`v5.5` **甜点版**默认已开启 `PL1 Ovrd = 启用`、`PL1 / PL2 = Auto`（按 CPU 出厂熔丝 TDP **`1.2x / 1.4x`** 运行）、`长期功耗时间窗口 (PL1 Tau) = 56s`、`Core -30 mV` / `CLR -20 mV` / `SA 0 mV` 与 `C0/C1`；**`_DEF` 伴随版保持原厂保守默认**（`0 mV`、`1.0x / 1.2x TDP`、`Tau = 1s`）。**供电散热较弱、无风道直吹或 MOS 管已老化的 X99 主板，建议将 `PL1 Tau` 调回 `1s` / 关闭 `PL1 Ovrd`（或改刷 `_DEF` 版），严禁盲目拉高瓦数或关闭 SVID 通信长时间烤机，以免烧毁供电！**
+> **⚡ v5.6 供电与散热安全警告（必读）**：`v5.6` **甜点版**默认已开启 `PL1 Ovrd = 启用`、`PL1 / PL2 = Auto`（按 CPU 出厂熔丝 TDP **`1.2x / 1.4x`** 运行）、`长期功耗时间窗口 (PL1 Tau) = 56s`、`Core -30 mV` / `CLR -20 mV` / `SA 0 mV` 与 `C0/C1`；**`_DEF` 伴随版保持原厂保守默认**（`0 mV`、`1.0x / 1.2x TDP`、`Tau = 1s`）。**供电散热较弱、无风道直吹或 MOS 管已老化的 X99 主板，建议将 `PL1 Tau` 调回 `1s` / 关闭 `PL1 Ovrd`（或改刷 `_DEF` 版），严禁盲目拉高瓦数或关闭 SVID 通信长时间烤机，以免烧毁供电！**
 
 ### 第三步：按需开启 Win10/11 微码安全旁路
 - 先用 **CPU-Z / HWiNFO** 检查全核睿频（鸡血）是否已生效：**已生效则无需运行**（实测开启微码旁路可能导致内存延迟增加约 `11–12 ns`）；仅当鸡血未生效时，再右键以管理员身份运行 [`微码开关工具.bat`](微码开关工具.bat) 按 **`Y`** 启用微软签名微码旁路并重启（随时可再次运行按 **`R`** 无损还原；**切勿手动直接删除 `System32\mcupdate_GenuineIntel.dll`**，否则 Win10/11 会进开机修复蓝屏循环）。若使用 E5 v4 或 Linux / ESXi 宿主机可跳过本步。
@@ -79,8 +79,8 @@
 1. **原厂硬件基座 & SnowMod 三层品牌印记**
    - 前 8 MB IFD/ME（`0x000000..0x7FFFFF`）与整个 `FV_BB`（`0xDA0000..0xFFFFFF`）与原厂 [`bak/ZX-99EV3_V2.0.rom`](bak/ZX-99EV3_V2.0.rom) 逐字节一致；完整保留 `NCT5532D` Super I/O、板载网卡/声卡驱动与静态 SMBIOS (`DAF4BF89`)。
    - `AMITSE.efi` (`B1DA0ADF`) 顶/底栏 PE 与 `.rsrc` 更新为 `SnowMod-X99BIOS`（重算 PE CheckSum）；开机 Logo (`7BB28B99`) 更新为匹配原厂 `568×151 1bpp` 灰度 BMP；注入 `SnowModBrandDxe` (`5A90D301`, `SnowMod-EV3-V2.1`) 更新 SMBIOS Type 0/1/2/11。
-2. **`A134C001` v5.5 + `PpmInitialize` 三点防覆写**
-   - 针对本板 `IntelSetup`（总长 `0x17CA`：`OverClocking Feature=0x161E`、`Core Max OC=0x1640`、`Core Offset/Prefix=0x1644/0x1646`、`CLR Max OC=0x167B`、`CLR Offset/Prefix=0x167F/0x1681`、`CLR Min=0x17A6`、`SA Offset/Prefix=0x1684/0x1686`、`PL1=0x13B5/0x13B7`、`PL2=0x13BB/0x13BC`）注入 `A134C001` v5.5（`VariableWrite AND CpuCsrAccess` DEPEX）。
+2. **`A134C001` v5.6 + `PpmInitialize` 三点防覆写**
+   - 针对本板 `IntelSetup`（总长 `0x17CA`：`OverClocking Feature=0x161E`、`Core Max OC=0x1640`、`Core Offset/Prefix=0x1644/0x1646`、`CLR Max OC=0x167B`、`CLR Offset/Prefix=0x167F/0x1681`、`CLR Min=0x17A6`、`SA Offset/Prefix=0x1684/0x1686`、`PL1=0x13B5/0x13B7`、`PL2=0x13BB/0x13BC`）注入 `A134C001` v5.6（`VariableWrite AND CpuCsrAccess` DEPEX）。
    - `PpmInitialize` (`3FFCAE95`) 精确匹配并修补 3 处 `1.0x/1.2x` 功耗墙覆写与 `ExitPmAuth` `0x0A0040EC[31]` 锁死。
 3. **原生 ReBAR + IFR 解锁与 `$SPF` 偏移平移 + 四重默认值**
    - 原厂 `PciBus` (`3C1DE39F`) 已内置原生 ReBAR（ExtCap `0x15 @ 0xD6C2`，读取 `Setup[0x1D]` / `Setup[0x1E]`），保持零改动。
@@ -114,10 +114,10 @@ Koenao-X99-EV3-V2.0/
 
 | 文件 | 大小 (Bytes) | 说明 | MD5 | SHA-256 |
 |---|---:|---|---|---|
-| **`EV3V2ZH.ROM`** | `16,777,216` | 甜点版 16MB 完整镜像 | `1896321add830fa40763e03a1dec9832` | `f3dd3c6f95148645a35f5c0fb10d10dbcf6ea07314c14893c7b9bbd6da65e3ac` |
-| **`EV3V2ZH_8M.bin`** | `8,388,608` | 甜点版 8MB 纯 BIOS Region | `cae8b8f4ba23af1953b677b23ba26e0f` | `474717203138aa36ff1b669b2437ef169db8edd882cb32324b2e0a595836b745` |
-| **`EV3V2ZH_DEF.ROM`** | `16,777,216` | 原版默认版 16MB 完整镜像（老显卡兼容） | `cc078eb0c0fb04bc1e3a4a760fa2ab74` | `a392715a06994762e9c7bfa50476e9dca5a035d780ed8cb0bdcedb3a4cf308ea` |
-| **`EV3V2ZH_DEF_8M.bin`** | `8,388,608` | 原版默认版 8MB 纯 BIOS 区（老显卡兼容） | `2eeb41a5dd55dceb79f65061ce8293b8` | `f64672416fa9ac358e404b3c0ad41f3231ec8dea7e85146c3f00b8126c996cd7` |
+| **`EV3V2ZH.ROM`** | `16,777,216` | 甜点版 16MB 完整镜像 | `f95f75318e323a21058c14bd57504a04` | `e937f38b6b4a20c56c6f3c59b5059b20f24ebedda8adcecb2d7a70f3163422d2` |
+| **`EV3V2ZH_8M.bin`** | `8,388,608` | 甜点版 8MB 纯 BIOS Region | `6ee4fde68aee9a1cdb5e49bbf06b74de` | `8420a9a46be27de270f5d7fe6bb1647697564f69377c15fa19010d25706d3275` |
+| **`EV3V2ZH_DEF.ROM`** | `16,777,216` | 原版默认版 16MB 完整镜像（老显卡兼容） | `f0beb35ab48bf364d68141c2c32df8c9` | `4f00d59bc79cf4508f4e052cd86804caabc6c9ed15437b0448315ed1e05a00d8` |
+| **`EV3V2ZH_DEF_8M.bin`** | `8,388,608` | 原版默认版 8MB 纯 BIOS 区（老显卡兼容） | `ba887b662b71b60137a8c29b650d6583` | `38f98be1e878749d9b29c47cc590bc81232ffe5c989971d4bdd293d22d3bc38e` |
 | [`bak/ZX-99EV3_V2.0.rom`](bak/ZX-99EV3_V2.0.rom) | `16,777,216` | 原厂 16MB 底包（`99EV3408`） | `57df71ed31e82dfde4d856b25106b397` | `1dbdc07afb687ae321a6a3710f63772370552630f679a4070b0d4e82dd5fb33c` |
 
 </details>

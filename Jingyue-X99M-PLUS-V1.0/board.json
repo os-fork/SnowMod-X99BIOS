@@ -19,21 +19,21 @@
       "name": "JYMPV10ZH_8M.bin",
       "size": 8388608,
       "role": "bios_8m_primary",
-      "sha256": "f8aa093002daaf84cb3dc02a714f240322aa80da001257eec2e3bfdd23a773ed",
+      "sha256": "4ae7e0e017f7eebbbaec4905f593d6df4856da364264d5f43219790824818d27",
       "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/JYMPV10/JYMPV10ZH_8M.bin"
     },
     {
       "name": "JYMPV10ZH_DEF_8M.bin",
       "size": 8388608,
       "role": "bios_8m_default",
-      "sha256": "3dc2114e991d47014732819a6becb43f104a6c262d348dd9e9bfbda6ac1e8fbd",
+      "sha256": "079b5a3181b470812d67519394f305e592dcdb3d4aa0615e5ae9f70ebba01031",
       "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/JYMPV10/JYMPV10ZH_DEF_8M.bin"
     },
     {
       "name": "JYMPV10ZH.ROM",
       "size": 16777216,
       "role": "full_rom",
-      "sha256": "0e5fb925a4b593997e9b396ab62d4d0cc425471203db05c047ebdf45c8cd3fef",
+      "sha256": "2964434a4aca848096da2acc2076cac1a4bcb1a8e73c80a1b91e9d918fd6784a",
       "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/JYMPV10/JYMPV10ZH.ROM",
       "biosOffset": 8388608,
       "biosSize": 8388608,
@@ -44,7 +44,7 @@
       "name": "JYMPV10ZH_DEF.ROM",
       "size": 16777216,
       "role": "full_rom_default",
-      "sha256": "66070fc20bb33ce55fdc41df48f2980c3ea2fba2dd74ed9379f03803865c1e55",
+      "sha256": "cadac0f15d4ed311b1c78ad442e75f83ff047256bb39b739a86cbc4c16f77183",
       "url": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/JYMPV10/JYMPV10ZH_DEF.ROM",
       "biosOffset": 8388608,
       "biosSize": 8388608,

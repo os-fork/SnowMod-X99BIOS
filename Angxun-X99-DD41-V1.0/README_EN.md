@@ -21,7 +21,7 @@ Deeply customized from Angxun's official **X99-DD41 V1.0** factory package [`bak
 ## ✨ What Does This Flash Bring?
 
 - **Player-Focused Chinese–English Reference & Annotation UI**: Concise professional Chinese in the left pane; the right pane pins `[Original English Name]` on the top line, with practical `[本固件]` ("This Firmware") notes on key items. Embeds the same-lineage `SimSun 16px` bitmap font (`917` glyphs) with 0 missing glyphs and 0 blank bitmaps.
-- **Dual-Socket Full-Dynamic E5 v3 Turbo Unlock + IA/CLR/SA 3-Rail Undervolt & Power-Limit Decoupling**: Built-in `A134C001` v5.5 main engine and `Dd41MpAll` dual-socket sync driver, supporting 3-rail `5–110 mV` independent negative offsets on Core (IA), Ring/Cache (CLR), and System Agent (SA), and decoupling `PpmInitialize` overwrites so menu PL1/PL2 (default fallback `205W/230W`, ceiling `300W/350W`) take effect; automatically skips multiplier unlock on E5 v4 CPUs while keeping dynamic voltage tuning.
+- **Dual-Socket Full-Dynamic E5 v3 Turbo Unlock + IA/CLR/SA 3-Rail Undervolt & Power-Limit Decoupling**: Built-in `A134C001` v5.6 main engine and `Dd41MpAll` dual-socket sync driver, supporting 3-rail `5–110 mV` independent negative offsets on Core (IA), Ring/Cache (CLR), and System Agent (SA), and decoupling `PpmInitialize` overwrites so menu PL1/PL2 (default fallback `205W/230W`, ceiling `300W/350W`) take effect; automatically skips multiplier unlock on E5 v4 CPUs while keeping dynamic voltage tuning.
 - **Single-Switch Native Resizable BAR**: Transplants the same-lineage `X99-DD31` native `PciBus` ReBAR engine bound to `Above 4G Decoding` (no standalone ReBAR item in the menu is expected by design), enabled out of the box with `CSM` disabled — no need to run `ReBarState.exe`.
 - **Out-of-the-Box Stability Tuning**: Master OC switch enabled and sweet-spot defaults `Core -30 mV` / `CLR -20 mV` / `SA 0 mV` (`*_DEF` keeps `0 mV`) for mild sweet-spot defaults (`Core -30 mV` / `CLR -20 mV` / `SA 0 mV`, `Tau=56s`, `1.2x/1.4x TDP`; `*_DEF` stays stock `0 mV`); Package C-State limited to `C2` with `C3/C6` disabled; ASPM/L1/MemTest disabled and hidden OC & memory menus unlocked. Includes a Stock-Defaults edition image for legacy GPUs without GOP.
 - **Win10/11 Microcode Safe Bypass**: Bundled with `微码开关工具.bat`, using a Microsoft WHQL-signed placeholder replacement to avoid Automatic Repair boot loops caused by deleting system files directly.
@@ -70,7 +70,7 @@ Deeply customized from Angxun's official **X99-DD41 V1.0** factory package [`bak
 > **For all three voltage offset rails, `偏移符号` (`Offset Prefix`) MUST be set to `[-]`!** The driver only handles negative offsets; `[+]` positive offsets are ignored (no overvoltage is applied).
 
 > [!CAUTION]
-> **⚡ v5.5 VRM & Power Delivery Safety Warning (Mandatory Read)**: `v5.5` **sweet-spot builds** default to `PL1 Ovrd = Enabled`, `PL1 / PL2 = Auto` (**`1.2x / 1.4x`** factory fused TDP), `PL1 Time Window (Tau) = 56 s`, `Core -30 mV` / `CLR -20 mV` / `SA 0 mV`, and `C0/C1`; **`*_DEF` companion builds stay at stock conservative defaults** (`0 mV`, `1.0x / 1.2x TDP`, `Tau = 1 s`). **On X99 motherboards with weak VRM cooling, no direct airflow, or aging MOSFETs, lower `PL1 Tau` to `1 s` / disable `PL1 Ovrd` (or flash `_DEF`), and NEVER blindly raise wattage or disable SVID for prolonged stress tests!**
+> **⚡ v5.6 VRM & Power Delivery Safety Warning (Mandatory Read)**: `v5.6` **sweet-spot builds** default to `PL1 Ovrd = Enabled`, `PL1 / PL2 = Auto` (**`1.2x / 1.4x`** factory fused TDP), `PL1 Time Window (Tau) = 56 s`, `Core -30 mV` / `CLR -20 mV` / `SA 0 mV`, and `C0/C1`; **`*_DEF` companion builds stay at stock conservative defaults** (`0 mV`, `1.0x / 1.2x TDP`, `Tau = 1 s`). **On X99 motherboards with weak VRM cooling, no direct airflow, or aging MOSFETs, lower `PL1 Tau` to `1 s` / disable `PL1 Ovrd` (or flash `_DEF`), and NEVER blindly raise wattage or disable SVID for prolonged stress tests!**
 
 ### Step 3: Optional Optional Win10/11 Microcode Toggle (E5 v3 Turbo Unlock Only)
 
@@ -119,7 +119,7 @@ Deeply customized from Angxun's official **X99-DD41 V1.0** package (`X99DD41V1.0
 2. **Chinese–English Reference & Annotation Menus + Same-Lineage 16px Bitmap Font**:
    - Fully localized from stock English `AMITSE` (169 entries), `Setup` (975 entries), and `Platform` (5,721 entries); right-pane help pins `[Original English Name]` on line 1 and appends **`[本固件]`** effective behavior notes on key OC, voltage, C-State, Above 4G, ReBAR, CSM, and ASPM items;
    - Preserves stock `AMITSE` executable code while embedding the same-lineage `SimSun 16px` 1bpp bitmap font (`103` narrow + `814` wide, `917` glyphs total), verified across all strings in all 3 modules with **0 missing glyphs**, 0 blank bitmaps, and 0 machine-translation blacklist hits.
-3. **`A134C001` v5.5 + `Dd41MpAll` Dual-Socket Full-Dynamic Menu-Linked Turbo Unlock & 3-Rail Undervolt Engine**:
+3. **`A134C001` v5.6 + `Dd41MpAll` Dual-Socket Full-Dynamic Menu-Linked Turbo Unlock & 3-Rail Undervolt Engine**:
    - Precisely matches the X99-DD41 `IntelSetup` struct (**`DataSize = 0x17EC`**, measured offsets in table below); main engine injected into `FV_MAIN` (GUID `A134C001-0001-4C34-9A00-000000000001`, 8M image offset `0x3C5E10`, i.e., relative `0x334E10` inside `FV_MAIN`), plus dual-socket sync companion driver `Dd41MpAll` (GUID `425CA10D-E3B7-0A4F-9C3D-5E7A1B2C4D6E`, 8M `0x3C8A70`, immediately following), both containing `0x13 DXE_DEPEX`, exact tail-pad-free `FFS.Size`, and low-base relocatable `PE32`;
    - Both drivers share the **`VariableWriteArch AND CpuCsrAccess`** dependency (`02 f63f5e66cc46d4119a380090273fc14d 02 5f836700509a3a438cbb852078197814 03 08`), guaranteeing `Dd41MpAll` dispatches strictly after `A134C001` and before `ExitPmAuth` lock;
    - **IA / CLR / SA 3-Rail `[-]` Undervolt**: Dynamically reads `Core / CLR / Uncore Voltage Offset` and `Offset Prefix`, writing `MSR 0x150` Plane 0 / Plane 2 / Plane 3 independently (Domain 3 probes `0x80000310` first and writes `0x80000311` only when `DL == 0`); accepts only negative offsets in `5–110 mV`, polling `bit 63 RUN_BUSY` before/after every access;
@@ -234,14 +234,14 @@ Angxun-X99-DD41-V1.0/
 
 | File | Size (Bytes) | MD5 | SHA-256 |
 |---|---:|---|---|
-| **`DD41ZH_8M.bin`** | 8,388,608 | `03f94da5738827a3cdd0908bd3c7c7a9` | `b658e03261e8192908c82c4cb1fabfacb139bbb31e6100fbdcf5d85bdcfdc43f` |
-| **`DD41ZH_DEF_8M.bin`** | 8,388,608 | `4e7f6988b93d3a77c17bf5dd9d2b2c1c` | `f17c0b7a4cf9b439a9deff29608d36829f5d7552e6576237e951657f4cc23ec3` |
-| **`DD41ZH.ROM`** | 16,777,216 | `951148d2f7211b5d5ad07d1908064360` | `bd52672711cf9f3dfbfd1dd46ea6332f7cf3b75fcd33998573b5a204f7e0b302` |
-| **`DD41ZH_DEF.ROM`** | 16,777,216 | `af23faf9e3d777e06dc08e21a5b068dc` | `9c9e7ceef064825f34ae5653592178fe3727ff2b2dd92490ac529deb6aa685ff` |
+| **`DD41ZH_8M.bin`** | 8,388,608 | `10255b44c954a6aa130beef5b6a57c3b` | `3346c9f4d1daf4984735eb527abb2323d7ab1305f786d51c4e2109458ed6deaf` |
+| **`DD41ZH_DEF_8M.bin`** | 8,388,608 | `122bacc69c3cd89730d8098bece3d1bb` | `ef38717f6e5eb8c86d3c38040e88ba294b208955d97e9fe62e35266905656e51` |
+| **`DD41ZH.ROM`** | 16,777,216 | `b1f32ded70306e58c253e702273444be` | `8cc8e1032ec8850fa3ca55e7b9b8d61a843a3df6fa8e79f6e642e1daffe2983d` |
+| **`DD41ZH_DEF.ROM`** | 16,777,216 | `c9ba82a31eef7d29ef409675501e8652` | `3f0c3db8ab829dbcbbb9e25a7218368ed85e5a3d13a7a598593da882abaeb3e7` |
 | [`bak/X9D41005.bin`](bak/X9D41005.bin) | 16,777,216 | `cb34f9dc34092d180e87054992324e1a` | `2d85edcbde64d7b8e9b0371b725b41ca1b87895052b6fcc14a459ba289b281d9` |
-| `src/A134C001.efi` | 11,776 | `a0e2b2105d375847a718f508d7282594` | `ab243fb10986bdc512910098fe03968fad5e5d7065ebd299fa308f536d24d7d9` |
-| `src/Dd41MpAll.efi` | 7,680 | `80dc7cca3f56d166ecc4e1d70d98c5f0` | `c3494911dbce8175c30747a22987feb18efefc7d7ea2c386e0f98f23fb856e6d` |
-| `src/SnowModBrandDxe.efi` | 4,096 | `d90d39a3efdb3f7613e94333b0b6d86c` | `d72320d23c9298d2467d4c0181c6688a6e4e31fac3a7ef952a3cdaa8db82f1e2` |
+| `src/A134C001.efi` | 18,944 | `4c16793f971338f6e5f4bed375aa9ba4` | `4a9ed80040310ff3623871a45e32bd67b686b9b14cbe7715bb4b1c8fc105afd0` |
+| `src/Dd41MpAll.efi` | 9,728 | `b9946ee1cd2674b8b044d05bd5ecbc4a` | `1b67eec13416d8d6709f6cd941e8176bc4fb19d363ca92f4027a2745afa2868a` |
+| `src/SnowModBrandDxe.efi` | 4,096 | `76453608289b68839dbc397c48743cac` | `4cf2f001dd64174008e37d0a0165743c379a2ceb9c415c38b329f0474c4ad724` |
 | `fparts.txt` | 10,025 | `b316ac839117feb6f46c9573f73f1f24` | `27182b76b42a296d9f927c4c7361f55de43d9401911cc8b6c648a50b7033c99d` |
 | `fpt.exe` | 688,816 | `ba1f937958ddf06165b5323332b86414` | `96f4785b1488b9b2dbe7a33aa32fcadceb79ef7f28d0296bb183355fc002598b` |
 | `fptw64.exe` | 1,325,016 | `7ca20261da7995b382c11a15b2171553` | `b7e942e903f5f6bba84c3e9294edc8cc097c1173ca249a41a4cca1ab9e15a697` |

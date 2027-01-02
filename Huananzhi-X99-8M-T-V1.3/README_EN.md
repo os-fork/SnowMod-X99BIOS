@@ -21,7 +21,7 @@ Deeply customized from the official HUANANZHI `X99-8M-T V1.3` (`12/01/2022`, ALC
 
 ## ✨ What Do You Get After Flashing?
 
-- ⚡ **E5 v3 All-Core Turbo Unlock + 3-Rail Independent Undervolting (`v5.5`)**: Built-in `A134C001` v5.5 turbo engine with the 3-site `PpmInitialize` anti-overwrite patch (plus `A134S3Pei`), supporting independent **Core (IA) / Ring-Cache (CLR) / System Agent (SA)** `[-]` negative offsets (`5–110 mV`), and syncing IFR PL1/PL2 and PCU CSR power limits; also preserves E5 v4 `0x0406F1` microcode.
+- ⚡ **E5 v3 All-Core Turbo Unlock + 3-Rail Independent Undervolting (`v5.6`)**: Built-in `A134C001` v5.6 turbo engine with the 3-site `PpmInitialize` anti-overwrite patch (plus `A134S3Pei`), supporting independent **Core (IA) / Ring-Cache (CLR) / System Agent (SA)** `[-]` negative offsets (`5–110 mV`), and syncing IFR PL1/PL2 and PCU CSR power limits; also preserves E5 v4 `0x0406F1` microcode.
 - 🌐 **Enthusiast-Focused Chinese–English Reference & Annotation Menus**: Concise professional Chinese in the left pane, `[Original English Name]` pinned at the top of the right-hand help pane, and `[本固件]` practical firmware notes on key items; built-in `907`-glyph `SimSun 16px` bitmap font from scratch with 0 missing glyphs and 0 blacklisted terminology hits, plus custom `SnowMod-X99BIOS` header/footer bars and SMBIOS branding.
 - 🚀 **Native ReBAR Out of the Box**: Transplanted native `PciBus` ReBAR engine from `X99-TF V3.0` with `Setup` buffer size (`0x7D`) and both `Above 4G` / `ReBAR` policy reads relocated to `Setup[0x47]` and enabled by default—**no need to run `ReBarState.exe`**.
 - 🔓 **Hidden Overclocking & Memory Menus Unlocked**: Unlocks both `SuppressIf` and `GrayOutIf` gates on `OverClocking Feature` (`0x03F0`), unlocks `Page Policy` (`0x007D`), `Memory Training` (`0x007E`), and `XE Ratio Limit` (`0x0381`), and inserts **`Memory Timings & Voltage Override` (`0x0081`)** into `Memory Configuration` (`0x0004`) with full `$SPF` synchronization.
@@ -62,7 +62,7 @@ Deeply customized from the official HUANANZHI `X99-8M-T V1.3` (`12/01/2022`, ALC
 > **When adjusting voltage offsets, `偏移符号` (`Offset Prefix`) MUST be `[-]` (negative)!** Entering `[+]` will not take effect.
 
 > [!CAUTION]
-> **⚡ v5.5 VRM & Power Delivery Safety Warning (Mandatory Read)**: `v5.5` **sweet-spot builds** default to `PL1 Ovrd = Enabled`, `PL1 / PL2 = Auto` (**`1.2x / 1.4x`** factory fused TDP), `PL1 Time Window (Tau) = 56 s`, `Core -30 mV` / `CLR -20 mV` / `SA 0 mV`, and `C0/C1`; **`*_DEF` companion builds stay at stock conservative defaults** (`0 mV`, `1.0x / 1.2x TDP`, `Tau = 1 s`). **On X99 motherboards with weak VRM cooling, no direct airflow, or aging MOSFETs, lower `PL1 Tau` to `1 s` / disable `PL1 Ovrd` (or flash `_DEF`), and NEVER blindly raise wattage or disable SVID for prolonged stress tests!**
+> **⚡ v5.6 VRM & Power Delivery Safety Warning (Mandatory Read)**: `v5.6` **sweet-spot builds** default to `PL1 Ovrd = Enabled`, `PL1 / PL2 = Auto` (**`1.2x / 1.4x`** factory fused TDP), `PL1 Time Window (Tau) = 56 s`, `Core -30 mV` / `CLR -20 mV` / `SA 0 mV`, and `C0/C1`; **`*_DEF` companion builds stay at stock conservative defaults** (`0 mV`, `1.0x / 1.2x TDP`, `Tau = 1 s`). **On X99 motherboards with weak VRM cooling, no direct airflow, or aging MOSFETs, lower `PL1 Tau` to `1 s` / disable `PL1 Ovrd` (or flash `_DEF`), and NEVER blindly raise wattage or disable SVID for prolonged stress tests!**
 
 ### Step 3: Optional Win10/11 Microcode Safe Bypass
 - Check **CPU-Z / HWiNFO** first to see if all-core turbo is already active: **if it is already active, do NOT run this toggle** (enabling the bypass can add ~`11–12 ns` RAM latency). Only if turbo fails to activate, right-click [`微码开关工具.bat`](微码开关工具.bat) → **Run as administrator**, press **`Y`**, and reboot (run again and press **`R`** anytime to restore losslessly; **NEVER delete `System32\mcupdate_GenuineIntel.dll` manually**, or Win10/11 will enter an automatic repair BSOD loop). E5 v4 or Linux / ESXi users can skip this step.
@@ -76,9 +76,9 @@ Deeply customized from the official HUANANZHI `X99-8M-T V1.3` (`12/01/2022`, ALC
 
 1. **Stock Hardware Base & SnowMod Branding**
    - First 8 MB IFD/ME (`0x000000..0x7FFFFF`) is byte-identical to [`bak/8MTV13.bin`](bak/8MTV13.bin); preserves stock graphic splash logo (`7BB28B99`), `NCT5532D`, `ALC897`, and static SMBIOS (`DAF4BF89`).
-   - `AMITSE.efi` (`B1DA0ADF`) header/footer updated to `SnowMod-X99BIOS` (PE CheckSum recalculated); injected `SnowModBrandDxe` (`5A90D301`, `SnowMod-8MT-V13-v5.5`).
-2. **`A134C001` v5.5 + 3-Site `PpmInitialize` + `A134S3Pei`**
-   - Injected `A134C001` v5.5 targeting `IntelSetup` (`0x17CB` layout) with little-endian DEPEX.
+   - `AMITSE.efi` (`B1DA0ADF`) header/footer updated to `SnowMod-X99BIOS` (PE CheckSum recalculated); injected `SnowModBrandDxe` (`5A90D301`, `SnowMod-8MT-V13-v5.6`).
+2. **`A134C001` v5.6 + 3-Site `PpmInitialize` + `A134S3Pei`**
+   - Injected `A134C001` v5.6 targeting `IntelSetup` (`0x17CB` layout) with little-endian DEPEX.
    - Patched `PpmInitialize` (`3FFCAE95`, `sigB` 15,008 B) at all 3 sites; injected 32-bit XIP `A134S3Pei` (`ImageBase=0xFFEADD48`; `Setup[0x2A]` kept at `0` because stock IFR only exposes `Suspend Disabled`).
 3. **Transplanted Native ReBAR + IFR Unlocks & `$SPF` Sync + 4-Store Defaults**
    - Transplanted `TF V3.0` native `PciBus` (`3C1DE39F`), relocated `Setup` buffer size (`0x53 -> 0x7D`), remapped all 33 `Setup` offsets, and bound both `Above 4G` and `ReBAR` reads to `Setup[0x47]`.
@@ -109,10 +109,10 @@ Huananzhi-X99-8M-T-V1.3/
 
 | File | Size (Bytes) | Description | MD5 | SHA-256 |
 |---|---:|---|---|---|
-| **`8MTZH.ROM`** | `16,777,216` | Sweet-Spot 16MB full image | `8afdc27b814b3a5567ea2161740d6912` | `4ca2273ecccadcb075d940f4dbc91aaddd56e9bd68dc84f1a9019ba871553b75` |
-| **`8MTZH_8M.bin`** | `8,388,608` | Sweet-Spot 8MB BIOS-only Region | `098c8c689a7efc66c53aece719a0de0a` | `af19f23641dcb66ae85e1e02320ca64dcd87298a9caca5c9ee40e648edcf16b7` |
-| **`8MTZH_DEF.ROM`** | `16,777,216` | Stock-defaults 16MB full image (legacy GPU compatible) | `597afc45dec88fa8ae1815b00ef68af6` | `46647fcc90d779cf089a286e97308efa459ed72e1de58dbfff9ef4c0c91bc68d` |
-| **`8MTZH_DEF_8M.bin`** | `8,388,608` | Stock-defaults 8MB BIOS-only region (legacy GPU compatible) | `333a1c5115cd50714cb3471728d96c16` | `8f146721f94e04bec0b13a24732f9fdb8c82c5bca42ac3780d7dfbd53ee0742b` |
+| **`8MTZH.ROM`** | `16,777,216` | Sweet-Spot 16MB full image | `aafbc15dc9af5cc3d2e21e259dbf56bf` | `90aebeafeb622fa938e55a27c6549e8ba7b22a4d4161e1ac1e7e4ae2a5c180a3` |
+| **`8MTZH_8M.bin`** | `8,388,608` | Sweet-Spot 8MB BIOS-only Region | `0d1348837e3e62c6d7d6ede4deaf0211` | `85676e080cac34b69d25fabd68da3715064f4acfbe6fc566d302c06b613b363b` |
+| **`8MTZH_DEF.ROM`** | `16,777,216` | Stock-defaults 16MB full image (legacy GPU compatible) | `f73b4d5da9f0ba4cd879c71e0247c743` | `740a2bc1b1332781371e4766ce6bf07bb1001dd5294a16795bdf7607ecaba427` |
+| **`8MTZH_DEF_8M.bin`** | `8,388,608` | Stock-defaults 8MB BIOS-only region (legacy GPU compatible) | `fe1a00df478e367eaae8b34b167f8bcf` | `fcc164fc49faba4224a1163f5484e43c07a36650a856585e491f188fc6b04138` |
 | [`bak/8MTV13.bin`](bak/8MTV13.bin) | `16,777,216` | Stock 16MB base image (`X98MT005`) | `d6891fa9de5b152aa62641e237bbeddb` | `4d227726d2fd216845742d536b49d8cc7c664e16ef792310f028758879c645f8` |
 
 </details>

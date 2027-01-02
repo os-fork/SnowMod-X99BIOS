@@ -1,4 +1,4 @@
-# JGINYUE X99 GAMING9 ATX (V2.0) — SnowMod-X99BIOS Modded Bilingual BIOS (`SnowMod-GM9-v5.5`)
+# JGINYUE X99 GAMING9 ATX (V2.0) — SnowMod-X99BIOS Modded Bilingual BIOS (`SnowMod-GM9-v5.6`)
 
 > `兼容性体检.bat` creates a local hardware report without running FPT. Review it and press C to copy. Share only the JSON, never logs or backups.
 
@@ -31,20 +31,20 @@
 - **Archived Stock**: `bak/JGINYUE_X99M.bin` (`16,777,216` B) — MD5 `60C349F284706A233C881C1EB0563DFB` / SHA-256 `1C356FFACBFCC7287B9B0FDF8804BEF8B4392B6F81AAE7D298FC8221761AB1A1`
 
 ## Key Features
-- Precisely removes `0x306F2:0x3D` microcode and retains `0x306F1:0x80000013`, `0x406F0:0x14`, `0x406F1:0xB000038` (full E5 v4 Broadwell-EP support retained, with `MPDT` tail marker and `FIT` pointer synchronized); the official note that "chicken-blood BIOS does not support E5 v4" applies only to the old official fixed-undervolt package — this mod keeps the complete E5 v4 microcode set and `A134C001` v5.5 auto-detects the CPU
-- Injects `A134C001` v5.5 (`Gm9A134Dig`) for dynamic all-core turbo and voltage control, paired with the 3-site `PpmInitialize` anti-override patch (`sigB`) and `A134S3Pei` (S3 resume restore); default offset `0 mV`, offset prefix `[-]`
+- Precisely removes `0x306F2:0x3D` microcode and retains `0x306F1:0x80000013`, `0x406F0:0x14`, `0x406F1:0xB000038` (full E5 v4 Broadwell-EP support retained, with `MPDT` tail marker and `FIT` pointer synchronized); the official note that "chicken-blood BIOS does not support E5 v4" applies only to the old official fixed-undervolt package — this mod keeps the complete E5 v4 microcode set and `A134C001` v5.6 auto-detects the CPU
+- Injects `A134C001` v5.6 (`Gm9A134Dig`) for dynamic all-core turbo and voltage control, paired with the 3-site `PpmInitialize` anti-override patch (`sigB`) and `A134S3Pei` (S3 resume restore); default offset `0 mV`, offset prefix `[-]`
 - Stock `PciBus` (`0x7F79`) has no native ReBAR (byte-identical to `Juxieshi-X99-MR9D-PLUS-V2.1` stock); the `F8D-V2.0` native `PciBus` ReBAR has been transplanted from the same source and bound to `Above 4G Decoding` offset `0x48`, taking effect directly after clearing CMOS with **no need to run `ReBarState.exe`**
 - Unlocks hidden `Platform` IFR menus (`OverClocking Feature` / `XE Ratio Limit`, etc.; 2 suppress/grayout sites)
 - Sweetspot 4-store default sync (`FV[0] StdDefaults` + `9221315B` + `$SPF` + `IFR`): `Above 4G Decoding = Enabled (0x48=1)` (ReBAR-linked), `CSM Support = Disabled (0x74=0)`, `Storage/Video/Other PCI OpROM = UEFI (0x7A/0x7B/0x7C=1)`, `ACPI Sleep State = S3 (0x2A=2)`, `OverClocking Feature = Enabled (0x161E=1)`, `Overclocking Lock = Disabled (0x13DC=1, inverted logic)`, `Core/CLR/SA Offset Prefix = [-] (0x1646/0x1681/0x1686=1)` (offset `0 mV`), `Package C State limit = C2`, `CPU C3/C6 report = Disabled`, `PCH DMI ASPM = Disabled`, `MemTest = Disabled`; a stock-defaults `*_DEF` companion is provided (legacy non-GOP GPU compatible)
-- Three-layer branding (`AMITSE` top/bottom bar `SnowMod-GM9-v5.5`, `SnowModBrandDxe` `5A90D301`, `SnowModGopLogoDxe` `5A90D302`); professional bilingual Chinese localization + `SimSun 16px` bitmap font (915 glyphs, `0` missing, `0` machine-translation blacklist)
+- Three-layer branding (`AMITSE` top/bottom bar `SnowMod-GM9-v5.6`, `SnowModBrandDxe` `5A90D301`, `SnowModGopLogoDxe` `5A90D302`); professional bilingual Chinese localization + `SimSun 16px` bitmap font (915 glyphs, `0` missing, `0` machine-translation blacklist)
 
 ## Image Checksums
 
 | File | Description | Size (Bytes) | MD5 | SHA-256 |
 |---|---|---:|---|---|
-| `GM9ZH.ROM` | Sweetspot 16MB full image (programmer) | `16,777,216` | `4622DD7DC17EA54240E3FE4E4172B1BA` | `6BCD75EAA1D72721E0CA599FDCAAFE5623EB59D491D9F9D0375B2E5FAD58DD28` |
-| `GM9ZH_8M.bin` | Sweetspot 8MB BIOS region (Windows/DOS) | `8,388,608` | `4029147090A02A4E6DD62EE41A9AC3BC` | `7A671BC1EC8EB72C181408D120F60BFDF8398BF4D43EBB2AB16812487884BEA3` |
-| `GM9ZH_DEF.ROM` | Stock-defaults companion 16MB (black-screen/legacy GPU protection) | `16,777,216` | `00CB3CCB83D413D0D1BB774559CF8A0F` | `ED5D3A7D7C044AAC805E0D541DE1CADC71D70EED8DCF3DAC1EEDD922CCFCD6F0` |
-| `GM9ZH_DEF_8M.bin` | Stock-defaults companion 8MB (black-screen/legacy GPU protection) | `8,388,608` | `01C4B3E979F99915DD5AABBB4E24782E` | `917DFECEE26605E6DA44377E7DB2156DFA7217C990B0A97864AF153E185AA9F2` |
+| `GM9ZH.ROM` | Sweetspot 16MB full image (programmer) | `16,777,216` | `920E6DCCDB015375CB1933B5A3E089A1` | `024E12A6DE35B751C616D0080AED91A592FB37B0CF51ECB60155FFA1F97EDD0C` |
+| `GM9ZH_8M.bin` | Sweetspot 8MB BIOS region (Windows/DOS) | `8,388,608` | `68AF41D3FF9ED82A61FE294C698B1BD1` | `3488D6246001C86BC276E8BDBEE8DE4A784ABE9072F9811A616F3BA7B4D583F9` |
+| `GM9ZH_DEF.ROM` | Stock-defaults companion 16MB (black-screen/legacy GPU protection) | `16,777,216` | `6B28BBC302E13E0E12FF94CCD8FC39DE` | `36A527FABE033301006A51420A7160DAD21FAA8BBF26FA7680DF7E379D9C7E62` |
+| `GM9ZH_DEF_8M.bin` | Stock-defaults companion 8MB (black-screen/legacy GPU protection) | `8,388,608` | `62DEF17FB5D6B65E7BFA31AAD7D3234D` | `81834A7D038CD7E96436DA6D4F739FC205A1FB81FF21D903C5EB6BDC24ADE277` |
 
 > **Garbled-text warning**: When using `*_DEF` or entering BIOS with `CSM` enabled, before enabling `Above 4G Decoding` you must first set `Video OpROM` to `UEFI`, reboot, and disable `CSM Support`; otherwise the Chinese UI will show garbled characters.

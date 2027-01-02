@@ -1,4 +1,4 @@
-# 科脑系 X99（`KLX99115`）— SnowMod-X99BIOS v5.5
+# 科脑系 X99（`KLX99115`）— SnowMod-X99BIOS v5.6
 
 > `兼容性体检.bat` 只读检测硬件，不运行 FPT。检查内容后按 C 复制。反馈时仅分享兼容性 JSON，切勿公开原始日志或备份。
 
@@ -28,7 +28,7 @@
 - **彻底清洗运行期脏 NVRAM**：原备份 `FV[0]` 含 904 条、`FV[1]` 含 856 条运行变量。本固件已完全擦除，基于原厂 `9221315B` 重建纯净单 `StdDefaults` 激活卷并擦除 `FV[1]` 为全 `0xFF`。
 - **修复原厂 `FIT` 微码指针偏差（`+0x210`）**：原厂 `YBIOS.rom` 已不含 `0x000306F2` 微码（保留 `0x406F0` / `0x406F1 rev 0x0B000036` / `0x306F0` / `0x306F1` 与 `MPDT`），但 `FIT[1..4]` 全部偏早 `-0x210` 字节；本固件已修复全部 4 个 `Type=0x01` 指针至真实微码地址并重算 `FIT` 校验和。
 - **保留原厂原生 Resizable BAR (`PciBus`)**：反汇编确认原厂 `PciBus`（`69,216 B`）已原生支持 ReBAR（`Setup[0x1D]` Above 4G / `Setup[0x1E]` Re-Size BAR），保持零改动并在甜点版四重默认中同时启用，无需 `ReBarState.exe`。
-- **`A134C001` v5.5 + `PpmInitialize` 三点防覆写 + `A134S3Pei`**：注入 `A134C001` v5.5（`IntelSetup = 0x17CA`，支持三路独立 `[-]` 负压），应用 `PpmInitialize` (`3FFCAE95`) 三点防覆写补丁并在 `FV[3]` 注入 `A134S3Pei`（原厂 `Setup` IFR `ACPI Sleep State` 仅开放 `Suspend Disabled`，保持 `0`）。
+- **`A134C001` v5.6 + `PpmInitialize` 三点防覆写 + `A134S3Pei`**：注入 `A134C001` v5.6（`IntelSetup = 0x17CA`，支持三路独立 `[-]` 负压），应用 `PpmInitialize` (`3FFCAE95`) 三点防覆写补丁并在 `FV[3]` 注入 `A134S3Pei`（原厂 `Setup` IFR `ACPI Sleep State` 仅开放 `Suspend Disabled`，保持 `0`）。
 - **解锁隐藏菜单、`Form 0x0081` + `.rsrc` 扩容与 `$SPF` 同步**：解锁 `0x03F0`、`0x007D`、`0x007E`、`0x0381`；扩容 `Platform` `.rsrc`（`+0x20` 并平移 `.reloc`）后在 `Form 0x0004` 插入指向 **`Form 0x0081`（内存时序与电压手动调节）** 的 `EFI_IFR_REF`（`QID=0x2852`），同步平移 `$SPF` 2,111 处指针并补齐 `CONTROL_INFO` 与 `PageParentID`。
 - **显示模式对齐 + 四重默认同步 + `_DEF` 伴随版 + 品牌双语汉化**：`GraphicsConsole` / `CsmVideo` Mode 0 对齐为 `800×600`；甜点版默认关闭 CSM、OpROM 统一 UEFI、开启 Above 4G/ReBAR/C0/C1 封装 C 状态、`Core -30 mV` / `CLR -20 mV` / `SA 0 mV`（符号默认 `[-]`、`PL1 Tau = 56s`、`1.2x/1.4x TDP`）、反向 `Overclocking Lock = 1`（Disable）；`KL115ZH_DEF` 全量恢复原厂默认兼容无 GOP 老显卡。内置 `AMITSE` 顶底栏、`SnowModBrandDxe` (`5A90D301`)、`SnowModGopLogoDxe` (`5A90D302`) 与 `SimSun 16px` 双语汉化（890 字形，0 缺字）。
 
@@ -39,10 +39,10 @@
 
 | 文件 | 大小 | MD5 | SHA-256 |
 | :--- | :--- | :--- | :--- |
-| **`KL115ZH.ROM`** | `16,777,216 B` | `72b487e7ba4e4cb479a653c6ce53c795` | `2f7a93c1ecad555620759e2f9cf5d2b93be8cd94092d8d48e07d73bec8ffb017` |
-| **`KL115ZH_8M.bin`** | `8,388,608 B` | `0a6d781bc7621a6187952e4fe63b20ae` | `bb671add6103411f1eb5169370f5e0427b6ed48b502940688b727fc537118c92` |
-| **`KL115ZH_DEF.ROM`** | `16,777,216 B` | `1ff42e9f45445ca944671ba3ee5ddac2` | `1c1c02f35d6a5df0b942980857e8f059f366ad4462e76a4160c5635dd7eca935` |
-| **`KL115ZH_DEF_8M.bin`** | `8,388,608 B` | `95d60b73023aefa780b91067b5201c56` | `d5a70a634436c95b0bf9be43f576771723dc23f40e14a8e3c0d9334494b6ef9d` |
+| **`KL115ZH.ROM`** | `16,777,216 B` | `00b95e8e6db34a9ec61372daeff5f1f2` | `d586e288418d325faf8c0ae96932570427f2e34ea1657072f18c75eba6831a32` |
+| **`KL115ZH_8M.bin`** | `8,388,608 B` | `2a58d1cc675faaa4c278b1f4042efe6b` | `dbf1082fce6293082505ba612fdd172fbde47ff15f6aab5d20f666f7aed127b3` |
+| **`KL115ZH_DEF.ROM`** | `16,777,216 B` | `a8f94c2fe2b4b4e3573ebda7f960c1d6` | `3b9d2a67e200b614e1e46b10d74e35817916930065740a32220a7d9e19061a55` |
+| **`KL115ZH_DEF_8M.bin`** | `8,388,608 B` | `197e3203a31c2b3525b1180e11d3640f` | `2d52b6342fee1be6ad677ee39c962ddb7b5022f730fca7b655d54fe01b1bfe1d` |
 | [`bak/YBIOS.rom`](bak/YBIOS.rom) | `16,777,216 B` | `2818862936a6b2146e517bb0e3387fcd` | `4415c9d866c51d49f17517bf50217358dc1512f74daec78ced698d47a0573867` |
 
 ## 4. 刷写说明

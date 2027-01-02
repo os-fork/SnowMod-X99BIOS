@@ -21,7 +21,7 @@
 ## ✨ 刷完能带来什么？
 
 * **专为玩家重构的中英对照与批注菜单**：左栏精简专业中文，右栏帮助首行置顶 `[Original English Name]` 英文原名对照，关键项补充 `[本固件]` 实效批注；内置 `SimSun 16px` 点阵字库（`891` 字形：`103` 窄字形 + `788` 宽字形），全固件 `missing_glyphs=0`、格式符 100% 保留、脏误译黑名单 0 命中。
-* **E5 v3 全核鸡血 + IA/CLR/SA 独立降压 + S3 休眠恢复 (`SnowMod v5.5`)**：免外挂 EFI 驱动，内置 `A134C001` v5.5 引擎（诊断变量 `Sm17CBA134D`，针对本板 `IntelSetup` 总长 `0x17CB` 适配）以及 32 位 XIP `A134S3Pei` S3 唤醒恢复驱动，直接在 BIOS 中调节核心（IA）、缓存（CLR）、非核心/系统代理（SA）负压（`5–110 mV`）与功耗墙/倍频，甜点版默认 `Core -30 mV` / `CLR -20 mV` / `SA 0 mV`、`PL1 Tau = 56s`、`1.2x/1.4x TDP`（`_DEF` 保持 `0 mV` 原厂默认）；插 E5 v4 也可直插使用。
+* **E5 v3 全核鸡血 + IA/CLR/SA 独立降压 + S3 休眠恢复 (`SnowMod v5.6`)**：免外挂 EFI 驱动，内置 `A134C001` v5.6 引擎（诊断变量 `Sm17CBA134D`，针对本板 `IntelSetup` 总长 `0x17CB` 适配）以及 32 位 XIP `A134S3Pei` S3 唤醒恢复驱动，直接在 BIOS 中调节核心（IA）、缓存（CLR）、非核心/系统代理（SA）负压（`5–110 mV`）与功耗墙/倍频，甜点版默认 `Core -30 mV` / `CLR -20 mV` / `SA 0 mV`、`PL1 Tau = 56s`、`1.2x/1.4x TDP`（`_DEF` 保持 `0 mV` 原厂默认）；插 E5 v4 也可直插使用。
 * **移植原生 ReBAR 开箱即用（免工具）**：移植 `Huananzhi-X99-TF-V3.0` 的原生 ReBAR `PciBus` 引擎（重定位 `Setup=0x72`，绑定至 `Above 4G Decoding @ Setup[0x3A]`），甜点版默认开启 `大于 4G 地址解码` 与 `Resizable BAR 支持` 并关闭 `CSM`，清 CMOS 后直接生效，**不需要再运行 `ReBarState.exe`**。
 * **隐藏菜单解锁 + NVRAM 清理 + 开箱稳定性优化**：解锁隐藏超频/内存菜单；本板 `0x0081` 内存时序与电压手动调节原厂已原生开放，无需额外插入 15 字节 `EFI_IFR_REF`；甜点版默认开启 `ACPI Sleep State = S3`；实机提取遗留的脏 NVRAM 已清理为单一有效 `StdDefaults`（`FV[0]` 重建，`FV[1]` 清空为 `0xFF`）。
 * **配套 Win10/11 防蓝屏微码开关**：附带微软签名级微码旁路脚本 `微码开关工具.bat`，完美适配 Win10/11。
@@ -63,10 +63,10 @@
 | `CPU C 状态控制 → 封装 C 状态限制 / C3 / C6 报告` | `C0/C1 状态` / `禁用` / `禁用` | 防止大幅降压下轻重负载切换瞬间掉压冻屏 |
 
 > [!WARNING]
-> **调压前必看：`偏移符号` 必须选 `[-]`（负号）！** 切勿改成 `[+]`（引擎会安全跳过正压）；`A134C001` v5.5 保留 OC Mailbox 防溢出保护 `<= 1000 mV`（锁倍频 E5-26xx v3 仅支持 `[-]`；不锁倍频 XE / 16xx v3 已支持 `[+]` 与固定电压 Override）。
+> **调压前必看：`偏移符号` 必须选 `[-]`（负号）！** 切勿改成 `[+]`（引擎会安全跳过正压）；`A134C001` v5.6 保留 OC Mailbox 防溢出保护 `<= 1000 mV`（锁倍频 E5-26xx v3 仅支持 `[-]`；不锁倍频 XE / 16xx v3 已支持 `[+]` 与固定电压 Override）。
 
 > [!CAUTION]
-> **⚡ v5.5 供电与散热安全警告（必读）**：`v5.5` **甜点版**默认已开启 `PL1 Ovrd = 启用`、`PL1 / PL2 = Auto`（按 CPU 出厂熔丝 TDP **`1.2x / 1.4x`** 运行）、`长期功耗时间窗口 (PL1 Tau) = 56s`、`Core -30 mV` / `CLR -20 mV` / `SA 0 mV` 与 `C0/C1`；**`_DEF` 伴随版保持原厂保守默认**（`0 mV`、`1.0x / 1.2x TDP`、`Tau = 1s`）。**供电散热较弱、无风道直吹或 MOS 管已老化的 X99 主板，建议将 `PL1 Tau` 调回 `1s` / 关闭 `PL1 Ovrd`（或改刷 `_DEF` 版），严禁盲目拉高瓦数或关闭 SVID 通信长时间烤机，以免烧毁供电！**
+> **⚡ v5.6 供电与散热安全警告（必读）**：`v5.6` **甜点版**默认已开启 `PL1 Ovrd = 启用`、`PL1 / PL2 = Auto`（按 CPU 出厂熔丝 TDP **`1.2x / 1.4x`** 运行）、`长期功耗时间窗口 (PL1 Tau) = 56s`、`Core -30 mV` / `CLR -20 mV` / `SA 0 mV` 与 `C0/C1`；**`_DEF` 伴随版保持原厂保守默认**（`0 mV`、`1.0x / 1.2x TDP`、`Tau = 1s`）。**供电散热较弱、无风道直吹或 MOS 管已老化的 X99 主板，建议将 `PL1 Tau` 调回 `1s` / 关闭 `PL1 Ovrd`（或改刷 `_DEF` 版），严禁盲目拉高瓦数或关闭 SVID 通信长时间烤机，以免烧毁供电！**
 
 ### 第三步：按需开启 Win10/11 微码安全旁路与验证
 
@@ -116,8 +116,8 @@ A：
 2. **中英对照与批注菜单 + SimSun 16px 点阵字库**
    * 完整汉化菜单并保留 `x-UEFI-AMI` 语言包原样，右栏帮助首行保留 `[Original English Name]` 对照并补充 `[本固件]` 实效说明与 `[Above 4G Decoding]` 防乱码警示；
    * 从零构建 **891 字形**（`103` 窄字形 + `788` 宽字形）`SimSun 16px` 1bpp `SimpleFont` 点阵字库，验证 `missing_glyphs=0`、格式符 100% 保留、脏误译黑名单 0 命中。
-3. **`A134C001` v5.5 + `A134S3Pei` S3 唤醒恢复**
-   * 针对本板 `IntelSetup`（总长 **`0x17CB`** 字节）注入 `A134C001` v5.5 驱动（诊断变量 `Sm17CBA134D`），支持全动态睿频解锁、Auto 熔丝 TDP + PCU CSR 同步与 IA / CLR / SA 三路 `[-]` 独立负压（`5–110 mV`）；
+3. **`A134C001` v5.6 + `A134S3Pei` S3 唤醒恢复**
+   * 针对本板 `IntelSetup`（总长 **`0x17CB`** 字节）注入 `A134C001` v5.6 驱动（诊断变量 `Sm17CBA134D`），支持全动态睿频解锁、Auto 熔丝 TDP + PCU CSR 同步与 IA / CLR / SA 三路 `[-]` 独立负压（`5–110 mV`）；
    * 注入 32 位 XIP PEI 驱动 `A134S3Pei`，实现 S3 休眠唤醒后全状态无感恢复；
    * 本板 `ACPI Sleep State` 原生具备 S3 选项：甜点版默认启用 `S3 (Suspend to RAM)`，`_DEF` 原版默认版保持原厂禁用档位。
 4. **隐藏超频菜单解锁（内存时序已原生开放）**
@@ -166,10 +166,10 @@ HSGM-X99-S680/
 
 | 文件 | 大小 (Bytes) | 说明 | MD5 | SHA-256 |
 |---|---:|---|---|---|
-| **`HSS680ZH_8M.bin`** | `8,388,608` | 魔改 8MB 纯 BIOS 区（`0x800000–0xFFFFFF`，Windows `-bios` 首选） | `e4f9324d9d7ddc51153aba7076e9ceca` | `ceb70c9b2b943a53d975b1996b2f2d36fb5b536a7586b6f641bdebae5aa55258` |
-| **`HSS680ZH_DEF_8M.bin`** | `8,388,608` | 原版默认版 8MB 纯 BIOS 区（保持原厂默认设置，老显卡/无 GOP 兼容） | `841a4fa77daefcce9126a31cf0a239d6` | `4dddb1d5f60141abdd1d23d49d38dad617ed0f039c5cbf62f553436d7578b0e8` |
-| **`HSS680ZH.ROM`** | `16,777,216` | 魔改 16MB 完整镜像（前 8MB IFD/ME 与原厂逐字节一致） | `18cb7cbdc577929cc0cb1f2fe0a2a843` | `695dc0fd7a5992ad01c897c910c448ec6171ce22a3be8fc48f894f4160ead4bc` |
-| **`HSS680ZH_DEF.ROM`** | `16,777,216` | 原版默认版 16MB 完整镜像（前 8MB 原厂 IFD/ME，保持原厂默认设置，老显卡兼容） | `f7f8ab84594d26f8cb10285dd4f617be` | `0f548f7e4c5ee01db2d808b7c60e3e3ba9a25c0d4fc296a2ecca7df9b77f4152` |
+| **`HSS680ZH_8M.bin`** | `8,388,608` | 魔改 8MB 纯 BIOS 区（`0x800000–0xFFFFFF`，Windows `-bios` 首选） | `6613ecaa2c06083bae8124dde5c55c83` | `b5d0a2c6bfae07c83e3e66e0e4ea47e042711a3895efc3255e3ee20471ae5f68` |
+| **`HSS680ZH_DEF_8M.bin`** | `8,388,608` | 原版默认版 8MB 纯 BIOS 区（保持原厂默认设置，老显卡/无 GOP 兼容） | `f38654cdc4ac91bc6fc45fe00e7a0edf` | `68f8b207f97aa60dd28f9e28a980fa30e7c6dda308d071368d2d0d1ada6689d1` |
+| **`HSS680ZH.ROM`** | `16,777,216` | 魔改 16MB 完整镜像（前 8MB IFD/ME 与原厂逐字节一致） | `bcc2d7675999a4d47c17ad684c5203bb` | `4e3d7b5bb931c420b3ebc1b4b137b38a02060960811cdd4859d9f3a85132bcf8` |
+| **`HSS680ZH_DEF.ROM`** | `16,777,216` | 原版默认版 16MB 完整镜像（前 8MB 原厂 IFD/ME，保持原厂默认设置，老显卡兼容） | `73d146205f7e6238d66b2faa2c18d2aa` | `8a500e5dff640992598c6f655e52746287aeb6ca73adbf0260a35c754bd62055` |
 | [`bak/x99s680.rom`](bak/x99s680.rom) | `16,777,216` | 原厂 16MB 底包（`$FID = FLX99011`，2022-05-07） | `DB1AE0B3E316265C76AC2903E3D34F93` | `A0340F882E8BC75F23E74AE8DCBF0424C5399153CA19B1B40B147D23B3FC8CF4` |
 
 </details>

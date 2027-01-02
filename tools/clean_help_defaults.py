@@ -513,14 +513,14 @@ def rewrite_string(
         return _ret(
             "[SVID Support]\r\n"
             "启用或禁用 CPU 与主板供电芯片间的 SVID 通信（MSR 0x150 命令 0x13）。\r\n"
-            "启用：正常上报功耗并允许下发输入电压目标（1200-2400 mV）；禁用：触发 PowerCut 功耗欺骗（高风险，仅供电与散热充足时使用）。"
+            "启用：正常上报功耗并允许下发输入电压目标（1200-2400 mV）；禁用：触发 PowerCut 功耗欺骗（高风险，仅供电与散热充足时使用），冷启首次生效前会自动热复位额外重启一次（含单次防死循环保护）。"
         )
 
     if hdr == "SVID Control Enable":
         return _ret(
             "[SVID Control Enable]\r\n"
             "SVID 控制开关，禁用后需 CPU 断电再上电才会恢复。\r\n"
-            "A134C001 会读取 SVID 开关与输入电压目标（1200-2400 mV），经 MSR 0x150 命令 0x13 下发。"
+            "A134C001 经 MSR 0x150 命令 0x13 下发；禁用时冷启首次生效前会自动热复位额外重启一次（含单次防死循环保护）。"
         )
 
     if hdr in ("SVID Voltage Override", "SVID Override Voltage Target(mV)"):

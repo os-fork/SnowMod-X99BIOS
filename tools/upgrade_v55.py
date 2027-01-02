@@ -864,8 +864,14 @@ def main() -> int:
                     if not loc_res["passed"]:
                         raise AssertionError(f"Localization failed on {path8}: {loc_res['issues']}")
                 if not args.defaults_only:
-                    if not all(k in p_mods[ac.GUID_A134]["pe"] for k in (b"SmOcSnap", b"SmPerfSnap")):
+                    a134_pe = p_mods[ac.GUID_A134]["pe"]
+                    a134_info = ac.analyze_a134(a134_pe)
+                    if not all(k in a134_pe for k in (b"SmOcSnap", b"SmPerfSnap")):
                         raise AssertionError(f"v5.6 snapshots missing in A134C001 on {path8}")
+                    if not a134_info["pwr_snap_v2"]:
+                        raise AssertionError(f"SmPwrSnap v2 signature (SPW1/168B/EndOfDxe) missing in A134C001 on {path8}")
+                    if not a134_info["end_of_dxe"]:
+                        raise AssertionError(f"EndOfDxe capability missing in A134C001 on {path8}")
                     if u51.GUID_A134S3 not in p_mods:
                         raise AssertionError(f"A134S3Pei missing on {path8}")
                     s3_chk, _, _ = ac.pe_checksum_valid(p_mods[u51.GUID_A134S3]["pe"])
@@ -887,6 +893,24 @@ def main() -> int:
                             rom_path.write_bytes(use_prefix + post_bytes)
                 else:
                     print(f"[CLEAN] {bdir.name}/{path8.name}: converged")
+
+            if args.apply and (bdir / "src").is_dir():
+                src_efis = sorted((bdir / "src").glob("*.efi"))
+                if src_efis:
+                    prim_mods, _ = ac.extract_modules(prim.read_bytes())
+                    for src_efi in src_efis:
+                        nm = src_efi.name
+                        if nm == "A134C001.efi" and ac.GUID_A134 in prim_mods:
+                            new_pe = prim_mods[ac.GUID_A134]["pe"]
+                        elif nm.endswith("MpAll.efi") and ac.GUID_MPALL in prim_mods:
+                            new_pe = prim_mods[ac.GUID_MPALL]["pe"]
+                        elif nm == "SnowModBrandDxe.efi" and ac.GUID_BRAND in prim_mods:
+                            new_pe = prim_mods[ac.GUID_BRAND]["pe"]
+                        else:
+                            continue
+                        if src_efi.read_bytes() != new_pe:
+                            src_efi.write_bytes(new_pe)
+                            print(f"[WRITE] {bdir.name}/src/{nm} synced ({len(new_pe)}B)")
 
         print(
             f"\nSummary: {total_images} images checked, "

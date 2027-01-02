@@ -21,7 +21,7 @@ Deeply customized based on the stock base image [`bak/machinist-x99-v9s.rom`](ba
 ## ✨ What You Get After Flashing
 
 - **Player-Focused Chinese–English Reference & Annotation Menus**: Localized from stock English `AMITSE`, `Setup`, and `Platform`, with `[Original English Name]` and **`[本固件]`** practical notes pinned at the top of the right-pane help (including anti-garble and voltage-tuning notes for `Above 4G Decoding`, `CSM Support`, `ACPI Sleep State`, `OverClocking Feature`, etc.); embeds a `SimSun 16px` bitmap font with **`918` glyphs**, **0 missing glyphs**, and **0** terminology blacklist hits.
-- **E5 v3 All-Core Turbo Unlock + 3-Rail IA/CLR/SA Independent Undervolting & Power-Limit Decoupling**: Integrates the `A134C001` v5.5 main engine (`IntelSetup = 0x17CA`, diagnostic variable `JxV9sA134Dig`) and the 3-site `PpmInitialize` anti-overwrite patch, supporting independent `5–110 mV` negative voltage offsets for Core (IA), Ring/Cache (CLR), and System Agent (SA), and decoupling `PpmInitialize` so PL1/PL2 (default `Auto` per factory fused TDP, manual cap `300W/350W`) work from the BIOS menu; E5 v4 CPUs automatically skip multiplier unlock while retaining voltage tuning. This is a **single-socket board**, with no `*MpAll` dual-socket sync driver.
+- **E5 v3 All-Core Turbo Unlock + 3-Rail IA/CLR/SA Independent Undervolting & Power-Limit Decoupling**: Integrates the `A134C001` v5.6 main engine (`IntelSetup = 0x17CA`, diagnostic variable `JxV9sA134Dig`) and the 3-site `PpmInitialize` anti-overwrite patch, supporting independent `5–110 mV` negative voltage offsets for Core (IA), Ring/Cache (CLR), and System Agent (SA), and decoupling `PpmInitialize` so PL1/PL2 (default `Auto` per factory fused TDP, manual cap `300W/350W`) work from the BIOS menu; E5 v4 CPUs automatically skip multiplier unlock while retaining voltage tuning. This is a **single-socket board**, with no `*MpAll` dual-socket sync driver.
 - **Stock Native `PciBus` Resizable BAR with Dual Switches (No Tool Required)**: The stock `PciBus` binary is **left untouched**, fully preserving the native ReBAR engine, with dual switches **`Above 4G Decoding @ Setup[0x0041]`** and **`Re-Size BAR Support @ Setup[0x0042]`**; the Sweet-Spot variant enables both by default and disables `CSM`, and **no `ReBarState.exe` is needed**.
 - **Hidden Menus Unlocked + Stock `Form 0x0081` + Clean NVRAM**: Unlocks `0x03F0` (`OverClocking Feature`), `0x007D`/`0x007E` (`Page Policy` / `Memory Training`), and `0x0381` (`XE Ratio Limit`); stock already exposes **`Form 0x0081`** (`Memory Timings & Voltage Override`) and all `$SPF` offsets are fully synced; stale legacy NVAR entries are cleaned and dual NVRAM volumes are converged into a clean single `StdDefaults` + four default storages. The Sweet-Spot variant preserves stock `ACPI Sleep State = S3`, `CSM = Disabled`, `Storage/Video = UEFI`, Package `C2`, disables `C3`/`C6`/`DMI ASPM`, and sets `OverClocking Feature = Enabled` and `Offset Prefix = [-]`; the `_DEF` variant preserves stock CSM enabled and Legacy defaults.
 - **Win10/11 Microcode Safe Bypass**: Bundles `微码开关工具.bat`, using an in-place Microsoft-signed placeholder replacement to avoid the boot-repair loop caused by directly deleting `System32\mcupdate_GenuineIntel.dll`.
@@ -67,10 +67,10 @@ Deeply customized based on the stock base image [`bak/machinist-x99-v9s.rom`](ba
 | `功耗限制 → 长时/短时功耗限制` (`Power Limit → Long/Short Duration Power Limit`) | `0` (Auto) or manual value | `0` runs at CPU factory fused TDP; manual cap `300W / 350W` with `PL2 ≥ PL1` |
 
 > [!WARNING]
-> **Must-Check Before Tuning Voltage: `Offset Prefix` (`偏移符号`) MUST be set to `[-]` (minus sign)!** The Sweet-Spot variant pre-configures `[-]`; the `_DEF` variant defaults to `[+]` under stock settings, so be sure to change it to `[-]` first. Never use `[+]` (the engine safely ignores positive offsets); the valid `A134C001` v5.5 undervolt range is `5–110 mV` (`5 mV` steps).
+> **Must-Check Before Tuning Voltage: `Offset Prefix` (`偏移符号`) MUST be set to `[-]` (minus sign)!** The Sweet-Spot variant pre-configures `[-]`; the `_DEF` variant defaults to `[+]` under stock settings, so be sure to change it to `[-]` first. Never use `[+]` (the engine safely ignores positive offsets); the valid `A134C001` v5.6 undervolt range is `5–110 mV` (`5 mV` steps).
 
 > [!CAUTION]
-> **⚡ v5.5 VRM & Power Delivery Safety Warning (Mandatory Read)**: `v5.5` **sweet-spot builds** default to `PL1 Ovrd = Enabled`, `PL1 / PL2 = Auto` (**`1.2x / 1.4x`** factory fused TDP), `PL1 Time Window (Tau) = 56 s`, `Core -30 mV` / `CLR -20 mV` / `SA 0 mV`, and `C0/C1`; **`*_DEF` companion builds stay at stock conservative defaults** (`0 mV`, `1.0x / 1.2x TDP`, `Tau = 1 s`). **On X99 motherboards with weak VRM cooling, no direct airflow, or aging MOSFETs, lower `PL1 Tau` to `1 s` / disable `PL1 Ovrd` (or flash `_DEF`), and NEVER blindly raise wattage or disable SVID for prolonged stress tests!**
+> **⚡ v5.6 VRM & Power Delivery Safety Warning (Mandatory Read)**: `v5.6` **sweet-spot builds** default to `PL1 Ovrd = Enabled`, `PL1 / PL2 = Auto` (**`1.2x / 1.4x`** factory fused TDP), `PL1 Time Window (Tau) = 56 s`, `Core -30 mV` / `CLR -20 mV` / `SA 0 mV`, and `C0/C1`; **`*_DEF` companion builds stay at stock conservative defaults** (`0 mV`, `1.0x / 1.2x TDP`, `Tau = 1 s`). **On X99 motherboards with weak VRM cooling, no direct airflow, or aging MOSFETs, lower `PL1 Tau` to `1 s` / disable `PL1 Ovrd` (or flash `_DEF`), and NEVER blindly raise wattage or disable SVID for prolonged stress tests!**
 
 ### Step 3: Optional Win10/11 Microcode Toggle & Verification (E5 v3 Turbo Unlock Only)
 
@@ -115,12 +115,12 @@ Deeply customized based on the stock base image `bak/machinist-x99-v9s.rom` from
 1. **Stock Base & `SnowMod-X99BIOS` Branding (IFD / ME / SMBIOS)**
    * Fully preserves the stock first 8MB IFD and `ME 9.1.40.1000` family (`PCHSTRP0 = 0x0020D483`) plus stock SMBIOS/DMI hardware identifiers;
    * `AMITSE.efi` top/bottom banners updated to `SnowMod-X99BIOS` (2 PE string hits, PE CheckSum recomputed);
-   * Injected `SnowModBrandDxe` (GUID `5A90D301-99B1-4C53-A100-536E6F774D6F`, `4,184 B`) with brand tag `SnowMod-JXV9S-v5.5`, **fully preserving stock Type 2 motherboard manufacturer and model**.
+   * Injected `SnowModBrandDxe` (GUID `5A90D301-99B1-4C53-A100-536E6F774D6F`, `4,184 B`) with brand tag `SnowMod-JXV9S-v5.6`, **fully preserving stock Type 2 motherboard manufacturer and model**.
 2. **Chinese–English Reference & Annotation Menus + SimSun 16px Bitmap Font**
    * Localized `AMITSE`, `Setup`, and `Platform`, keeping `[Original English Name]` on the first line of right-pane help plus `[本固件]` practical notes and anti-garble warnings;
    * Embeds a **`918`-glyph** `SimSun 16px` 1bpp `SimpleFont` bitmap font; verification results: **0 missing glyphs**, **0** terminology blacklist hits.
 3. **Single-Socket v5.1 Driver Stack (`A134C001` v5.5 + `PpmInitialize` 3-Site Patch + `A134S3Pei`)**
-   * Built-in `A134C001` v5.5 (GUID `A134C001-0001-4C34-9A00-000000000001`, `11,866 B`, `0x13 DXE_DEPEX`, tailored to `IntelSetup = 0x17CA`, diagnostic variable `JxV9sA134Dig`), supporting dynamic turbo unlock, Auto fused TDP + PCU CSR sync, and independent IA / CLR / SA `[-]` undervolting (`5–110 mV`, `5 mV` steps); this is a single-socket board, with **no `*MpAll` dual-socket sync component**;
+   * Built-in `A134C001` v5.6 (GUID `A134C001-0001-4C34-9A00-000000000001`, `11,866 B`, `0x13 DXE_DEPEX`, tailored to `IntelSetup = 0x17CA`, diagnostic variable `JxV9sA134Dig`), supporting dynamic turbo unlock, Auto fused TDP + PCU CSR sync, and independent IA / CLR / SA `[-]` undervolting (`5–110 mV`, `5 mV` steps); this is a single-socket board, with **no `*MpAll` dual-socket sync component**;
    * Applies the 3-site anti-overwrite patch to `PpmInitialize` (`sigB`) and updates the PE OptionalHeader `CheckSum`;
    * Injects the 32-bit XIP PEI driver `A134S3Pei` into `FV[3]` (`@0x6DE590`, XIP base `0xFFEDE5E8`) for full S3 resume state restoration.
 4. **Stock Native `PciBus` Resizable BAR (Zero Binary Modification)**
@@ -158,10 +158,10 @@ Juxieshi-X99-V9S/
 
 | File | Size (Bytes) | Description | MD5 | SHA-256 |
 |---|---:|---|---|---|
-| **`JXV9SZH_8M.bin`** | `8,388,608` | Modded 8MB BIOS-only region (`0x800000–0xFFFFFF`, preferred for Windows `-bios`) | `B2FC20D8189AB27A964C6AE70B309078` | `4D533694FC77347B651951D18BB60CA0652922BB8203D16B2DA89F5D8E89DA26` |
-| **`JXV9SZH_DEF_8M.bin`** | `8,388,608` | Stock-defaults 8MB BIOS-only region (retains stock defaults for legacy/non-GOP GPUs) | `C41BB2CDFE7E2734C0336EBA4476E8EE` | `A508473B174732CE558E5CB3F9C5A2661E1F81221889082D29BF1A6E332FC84A` |
-| **`JXV9SZH.ROM`** | `16,777,216` | Modded 16MB full image (first 8MB IFD/ME byte-identical to stock) | `153335A1DD417820D242D6579CA9FE16` | `4622C1759DFB4F32B9FB349C5A53CC2A6AD793D8E44A61E6C4E5A6957A4B9551` |
-| **`JXV9SZH_DEF.ROM`** | `16,777,216` | Stock-defaults 16MB full image (first 8MB stock IFD/ME, stock defaults for legacy GPUs) | `9A60E27250F6FBBECF6361E941288F6E` | `52DE036AE620CFA027C44E5755C10B0A316101B080086E4BBD6104EB5E7360AB` |
+| **`JXV9SZH_8M.bin`** | `8,388,608` | Modded 8MB BIOS-only region (`0x800000–0xFFFFFF`, preferred for Windows `-bios`) | `8ECCB8ED1257E11E54EE0A8AF5C92F4B` | `7B11059EFD76D191D1FD3274082723113CFE348D9F691035760C7A15E0B2BC4D` |
+| **`JXV9SZH_DEF_8M.bin`** | `8,388,608` | Stock-defaults 8MB BIOS-only region (retains stock defaults for legacy/non-GOP GPUs) | `A6F7805B3BAD45C45BA32332748C8971` | `F9EB21BB36C46FF549C07BAD4D480A0683842684726572036C05ABAD8C50B0F2` |
+| **`JXV9SZH.ROM`** | `16,777,216` | Modded 16MB full image (first 8MB IFD/ME byte-identical to stock) | `8619C2FA65DCD69D39A305AA021CD8F5` | `41675E1457ECB6FB2DE5E07B70B91E5397DD0FC188B7D7BF1CB25EBE4D456EAF` |
+| **`JXV9SZH_DEF.ROM`** | `16,777,216` | Stock-defaults 16MB full image (first 8MB stock IFD/ME, stock defaults for legacy GPUs) | `4737383BC87CDC6DADB5DFC7ED28C3AE` | `C61F20FA96342347EE6DEEF4954173ED2C64BFAED96BE2EE750CA7EF76F7905D` |
 | [`bak/machinist-x99-v9s.rom`](bak/machinist-x99-v9s.rom) | `16,777,216` | Stock 16MB base image (`$FID = G796K010`, `2025-09-05`) | `E2C7F94F6E5C88958CD08CD8638D05B1` | `977740164B55FA5A748A3734EF44D45C975206126668CBE2FC6186021BB2A103` |
 
 </details>

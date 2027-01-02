@@ -1,4 +1,4 @@
-# TG-X99G581（SnowMod-X99BIOS v5.5 定制版 BIOS）
+# TG-X99G581（SnowMod-X99BIOS v5.6 定制版 BIOS）
 
 > `兼容性体检.bat` 只读检测硬件，不运行 FPT。检查内容后按 C 复制。反馈时仅分享兼容性 JSON，切勿公开原始日志或备份。
 
@@ -18,7 +18,7 @@
 
 基于 GitHub Discussion #71（[@cqwoo](https://github.com/snow930/SnowMod-X99BIOS/discussions/71) 上传的实机备份包 `G581H6.1.zip`）内原厂底包 [`G581H6.1_full.bin`](bak/G581H6.1_full.bin)（`$FID = X99H8816`，版本 `H6.1`，`2022-11-02`，BIOS 版本串 `X99KR002`，Intel ME `9.1.30.1008`，16MB SPI）深度定制，完整保留原厂前 8MB IFD/ME（Intel ME `9.1.30.1008`）、原厂板卡型号与主要硬件驱动。追求**免外挂工具、开箱即用**：刷入后即可在 BIOS 的中英对照与批注菜单中直接调节 IA/CLR/SA 三路独立负压与全核鸡血，并通过从精粤 X99M-H D3 移植的原生 `PciBus` ReBAR 引擎复用 `大于 4G 地址解码` 开箱启用 Resizable BAR。
 
-**版本标识**：`SnowMod-X99BIOS v5.5` / 品牌标记 `SnowMod-G581-v5.5` / Release Tag `TG-X99G581` / 刷写脚本前缀 `G581` / 诊断变量 `G581A134Dig` / `IntelSetup = 0x17A4` / `Setup = 0x6C`。
+**版本标识**：`SnowMod-X99BIOS v5.6` / 品牌标记 `SnowMod-G581-v5.6` / Release Tag `TG-X99G581` / 刷写脚本前缀 `G581` / 诊断变量 `G581A134Dig` / `IntelSetup = 0x17A4` / `Setup = 0x6C`。
 
 > [!CAUTION]
 > **⚠️ 共享 `$FID = X99H8816`，严禁跨刷！** 本固件仅适用于 **TG-X99G581**（`H6.1` / `2022-11-02`，16MB SPI，ME `9.1.30.1008`）。`$FID = X99H8816` 同时被 **精粤 JGINYUE X99M-H D3**、**X99 TITANIUM D3 V1.21**、**X99 TITANIUM D4 V1.21** 使用，它们的主板布局、内存/供电与 BIOS 配置均不同；**严禁把本固件刷入上述精粤主板，也严禁把精粤同 FID 固件刷入 TG-X99G581！** 刷前请核对 PCB 丝印与 `G581H6.1_full.bin` 原厂备份，切勿仅凭 `$FID` 相同就跨刷。
@@ -31,7 +31,7 @@
 ## ✨ 刷完能带来什么？
 
 * **专为玩家重构的中英对照与批注菜单**：左栏精简专业中文，右栏首行置顶 `[Original English Name]` 英文原名对照，关键项补充 `[本固件]` 实效批注；内置 `SimSun 16px` 点阵字库（`905` 字形），全固件 `0` 缺字；默认开启 `静默启动 (Quiet Boot)`，开机直接显示 SnowMod 自适应 Logo。
-* **E5 v3 全核鸡血 + IA/CLR/SA 独立降压 (`SnowMod v5.5`)**：免外挂 EFI 驱动，内置 `A134C001` v5.5 引擎（搭配 `PpmInitialize` 3 点防覆写补丁确保功耗墙与频段不被覆写锁定）以及 32 位 XIP `A134S3Pei` v5.5 驱动（S3 唤醒恢复；本板原厂 `ACPI Sleep State` 锁定为 `Suspend Disabled`，实际 S3 不可选，驱动作兼容保留）；甜点版默认 `Core -30 mV` / `CLR -20 mV` / `SA 0 mV`、`PL1 Tau = 56s`、`PL1/PL2 Auto = 1.2x/1.4x TDP`、`Package C State = C0/C1`；`_DEF` 保持原厂 `0 mV` / `[+]` / `Tau = 1s` 起步；插 E5 v4 也可直插使用。
+* **E5 v3 全核鸡血 + IA/CLR/SA 独立降压 (`SnowMod v5.6`)**：免外挂 EFI 驱动，内置 `A134C001` v5.6 引擎（搭配 `PpmInitialize` 3 点防覆写补丁确保功耗墙与频段不被覆写锁定）以及 32 位 XIP `A134S3Pei` v5.6 驱动（S3 唤醒恢复；本板原厂 `ACPI Sleep State` 锁定为 `Suspend Disabled`，实际 S3 不可选，驱动作兼容保留）；甜点版默认 `Core -30 mV` / `CLR -20 mV` / `SA 0 mV`、`PL1 Tau = 56s`、`PL1/PL2 Auto = 1.2x/1.4x TDP`、`Package C State = C0/C1`；`_DEF` 保持原厂 `0 mV` / `[+]` / `Tau = 1s` 起步；插 E5 v4 也可直插使用。
 * **原生 ReBAR 移植（复用 `大于 4G 地址解码`，免工具）**：从精粤 X99M-H D3 移植经 `capstone` 反汇编重定位的原生 ReBAR `PciBus`（`+0x16` 精确平移全部 33 处 `Setup[0x6C]` 策略读取，绑定 `Above 4G = Setup[0x34]`）；本板菜单没有独立 ReBAR 选项，甜点版默认开启 `大于 4G 地址解码` 并禁用 `CSM`，清 CMOS 后直接生效，**不需要再运行 `ReBarState.exe`**。
 * **`SnowMod-X99BIOS` 品牌与自适应 Logo**：`SnowModBrandDxe` v5.5（`5A90D301`）在 `ReadyToBoot` 更新 SMBIOS Type 0/1/2 Version 与首条 Type 11 OEM 串（完整保留原厂 Type 2 主板厂商/型号）；`SnowModGopLogoDxe`（`5A90D302`）提供 4K/1080p 自适应 SnowMod 开机 Logo 并替换原厂 `7BB28B99` 静态 Logo；`AMITSE` 顶底栏同步更新为 `SnowMod-G581-v5.5`。
 * **解锁隐藏菜单 + 开箱稳定性优化**：解锁 `超频设置`、`页面策略`、`内存训练`、`XE 倍频限制`，默认调优 C-State（封装 `C0/C1`、关闭 C3/C6 报告）、关闭 PCH DMI ASPM / PCIe L1 节能与 MemTest 快速开机，降低降压待机冻屏及掉卡风险；本板原厂已开放 `内存时序与电压手动调节 (Form 0x0081)`。
@@ -79,7 +79,7 @@
 > **调压前必看：`偏移符号` 必须选 `[-]`（负号）！** 甜点版已预设 `[-]`；`_DEF` 原版默认版保持原厂 `[+]`，如需负压请手动改为 `[-]`。切勿在需要负压时保留 `[+]`（引擎会安全跳过正压）；`A134C001` v5.5 保留 OC Mailbox 防溢出保护 `<= 1000 mV`（锁倍频 E5-26xx v3 仅支持 `[-]`；不锁倍频 XE / 16xx v3 已支持 `[+]` 与固定电压 Override）。
 
 > [!CAUTION]
-> **⚡ v5.5 供电与散热安全警告（必读）**：`v5.5` **甜点版**默认已开启 `长期功耗限制手动指定 (PL1 Ovrd) = 启用`、`长期功耗限制 (PL1) / 短期功耗限制 (PL2) = Auto`（按 CPU 出厂熔丝 TDP **`1.2x / 1.4x`** 运行）、`长期功耗时间窗口 (PL1 Tau) = 56s`、`Core -30 mV` / `CLR -20 mV` / `SA 0 mV` 与 `C0/C1`；**`_DEF` 不预设任何负压，保持原厂 `0 mV` / `[+]` / `Tau = 1s`**，但仍包含 v5.5 引擎，且本板原厂 NVRAM `StdDefaults` 中 `长期功耗限制手动指定` 即为 `启用`，PL1/PL2 仍会按当前 Auto 策略处理。**供电散热较弱、无风道直吹或 MOS 管已老化的 X99 主板，建议将 `长期功耗时间窗口 (PL1 Tau)` 调回 `1s` / 关闭 `长期功耗限制手动指定`，严禁盲目拉高瓦数或关闭 SVID 通信长时间烤机，以免烧毁供电！**
+> **⚡ v5.6 供电与散热安全警告（必读）**：`v5.5` **甜点版**默认已开启 `长期功耗限制手动指定 (PL1 Ovrd) = 启用`、`长期功耗限制 (PL1) / 短期功耗限制 (PL2) = Auto`（按 CPU 出厂熔丝 TDP **`1.2x / 1.4x`** 运行）、`长期功耗时间窗口 (PL1 Tau) = 56s`、`Core -30 mV` / `CLR -20 mV` / `SA 0 mV` 与 `C0/C1`；**`_DEF` 不预设任何负压，保持原厂 `0 mV` / `[+]` / `Tau = 1s`**，但仍包含 v5.5 引擎，且本板原厂 NVRAM `StdDefaults` 中 `长期功耗限制手动指定` 即为 `启用`，PL1/PL2 仍会按当前 Auto 策略处理。**供电散热较弱、无风道直吹或 MOS 管已老化的 X99 主板，建议将 `长期功耗时间窗口 (PL1 Tau)` 调回 `1s` / 关闭 `长期功耗限制手动指定`，严禁盲目拉高瓦数或关闭 SVID 通信长时间烤机，以免烧毁供电！**
 
 ### 第三步：按需开启 Win10/11 微码安全旁路与验证
 
@@ -129,16 +129,16 @@ A：
 
 1. **原厂基底与 `SnowMod-X99BIOS` 品牌印记（IFD / ME / SMBIOS / Logo）**
    * `G581ZH.ROM` 与 `G581ZH_DEF.ROM` 前 8MB（`0x00000000–0x007FFFFF`，IFD + Intel ME `9.1.30.1008`）与 [`bak/G581H6.1_full.bin`](bak/G581H6.1_full.bin) 逐字节一致；
-   * `AMITSE.efi` 顶底栏更新为 `SnowMod-X99BIOS` / `SnowMod-G581-v5.5`（保留 `%04x` / `%x.%02x.%04x` 格式符、同步 `DataDirectory[2].Size` 并重算 PE CheckSum）；
-   * `SnowModBrandDxe`（`5A90D301`，`4,184 B`）v5.5 在 `ReadyToBoot` 更新 Type 0（`SnowMod-X99BIOS (AMI)` / `SnowMod-G581-v5.5` / `12/23/2026`）、Type 1、Type 2 Version（`H6.1 / SnowMod-v5.5`）与首条 Type 11 OEM 串，**完整保留 Type 2 原厂主板厂商与型号**；
+   * `AMITSE.efi` 顶底栏更新为 `SnowMod-X99BIOS` / `SnowMod-G581-v5.6`（保留 `%04x` / `%x.%02x.%04x` 格式符、同步 `DataDirectory[2].Size` 并重算 PE CheckSum）；
+   * `SnowModBrandDxe`（`5A90D301`，`4,184 B`）v5.5 在 `ReadyToBoot` 更新 Type 0（`SnowMod-X99BIOS (AMI)` / `SnowMod-G581-v5.6` / `01/01/2027`）、Type 1、Type 2 Version（`H6.1 / SnowMod-v5.5`）与首条 Type 11 OEM 串，**完整保留 Type 2 原厂主板厂商与型号**；
    * `SnowModGopLogoDxe`（`5A90D302`）提供 4K/1080p 自适应 SnowMod 开机 Logo（`EFI_OEM_BADGING_PROTOCOL`，`Attribute = 8`，Windows BGRT 合规），并将原厂 `7BB28B99` 静态 `Logo.bmp` 原地替换为 `FFS_PAD`。
 2. **中英对照与批注菜单 + SimSun 16px 点阵字库**
    * 完整汉化 `AMITSE`、`Setup` 与 `Platform` 三大模块，保留 `x-UEFI-AMI` 语言包逐字节原样，右栏帮助首行保留 `[Original English Name]` 对照并补充 `[本固件]` 实效说明与 `[Above 4G Decoding]` 防乱码警示；
    * 构建 **905 字形** `SimSun 16px` 1bpp `SimpleFont` 点阵字库，经 `x99_bios_localize.py verify` 验证 **0 缺字**；
    * 默认开启 `静默启动 (Quiet Boot)`：Type-A 补丁将 `Setup` IFR 的 `Quiet Boot` 显式 `DefaultId 0/1` 设为 `1`，并同步 `FV[0]/FV[1]` 的 `AMITSESetup[0x50]=1`。
-3. **`A134C001` v5.5 + `A134S3Pei` v5.5 + `PpmInitialize` 3 点补丁**
-   * 针对本板 `IntelSetup`（总长 **`0x17A4`** 字节：`OverClocking Feature = 0x15F8`、`Overclocking Lock = 0x13B6`、`PL1 Ovrd = 0x1391`、`PL1 = 0x138F`、`PL1 Tau = 0x1392`、`PL2 En/Val = 0x1395/0x1396`、`Core Max OC Ratio = 0x161A`、`Core Voltage Offset/Prefix = 0x161E/0x1620`、`CLR Max OC Ratio = 0x1655`、`CLR Min Ratio = 0x1780`、`CLR Voltage Offset/Prefix = 0x1659/0x165B`、`Uncore (SA) Voltage Offset/Prefix = 0x165E/0x1660`、`SVID Support/Voltage = 0x1667/0x1668`）注入 `A134C001` v5.5 驱动（诊断变量 `G581A134Dig`），支持全动态睿频解锁、Auto 熔丝 TDP + PCU CSR `0x0A0040E8/EC` 同步与 IA / CLR / SA 三路 `[-]` 独立负压（`5–110 mV`）；
-   * 在 `FV[3]`（`FV_BOOT`）空闲 `PAD` 注入 32 位 XIP PEI 驱动 `A134S3Pei` v5.5（`0xE994F0`），用于 S3 唤醒后全状态恢复；本板原厂 `ACPI Sleep State` 锁定为 `Suspend Disabled`，实际 S3 不可选；
+3. **`A134C001` v5.6 + `A134S3Pei` v5.6 + `PpmInitialize` 3 点补丁**
+   * 针对本板 `IntelSetup`（总长 **`0x17A4`** 字节：`OverClocking Feature = 0x15F8`、`Overclocking Lock = 0x13B6`、`PL1 Ovrd = 0x1391`、`PL1 = 0x138F`、`PL1 Tau = 0x1392`、`PL2 En/Val = 0x1395/0x1396`、`Core Max OC Ratio = 0x161A`、`Core Voltage Offset/Prefix = 0x161E/0x1620`、`CLR Max OC Ratio = 0x1655`、`CLR Min Ratio = 0x1780`、`CLR Voltage Offset/Prefix = 0x1659/0x165B`、`Uncore (SA) Voltage Offset/Prefix = 0x165E/0x1660`、`SVID Support/Voltage = 0x1667/0x1668`）注入 `A134C001` v5.6 驱动（诊断变量 `G581A134Dig`），支持全动态睿频解锁、Auto 熔丝 TDP + PCU CSR `0x0A0040E8/EC` 同步与 IA / CLR / SA 三路 `[-]` 独立负压（`5–110 mV`）；
+   * 在 `FV[3]`（`FV_BOOT`）空闲 `PAD` 注入 32 位 XIP PEI 驱动 `A134S3Pei` v5.6（`0xE994F0`），用于 S3 唤醒后全状态恢复；本板原厂 `ACPI Sleep State` 锁定为 `Suspend Disabled`，实际 S3 不可选；
    * 对 `PpmInitialize (3FFCAE95)`（PE `15,008 B`）应用 3 点防覆写补丁并重算 PE OptionalHeader `CheckSum`（保留外层 DXE_DEPEX）。
 4. **隐藏超频菜单解锁**
    * 解除 Xeon E5 下 `OverClocking Feature (0x03F0)`、`Page Policy (0x007D)`、`Memory Training (0x007E)` 与 `XE Ratio Limit (0x0381)` 的 `SUPPRESS_IF` 隐藏限制；本板原厂 `Memory Timings & Voltage Override (0x0081)` 已开放，无需额外插入 `EFI_IFR_REF`。
@@ -179,10 +179,10 @@ TG-X99G581/
 
 | 文件 | 大小 (Bytes) | 说明 | MD5 | SHA-256 |
 |---|---:|---|---|---|
-| **`G581ZH_8M.bin`** | `8,388,608` | 魔改 8MB 纯 BIOS 区（`0x800000–0xFFFFFF`，Windows `-bios` 首选） | `d8af5080079cf61aef84c28458f012a9` | `5112f0457ee0c1a3c0cb8720835ba2cc002069bee5af568fcab3cbb896ef74a7` |
-| **`G581ZH_DEF_8M.bin`** | `8,388,608` | 原版默认版 8MB 纯 BIOS 区（保持原厂默认设置，老显卡/无 GOP 兼容） | `09fa87946ed20200390bd4d95196a1c3` | `f98a981b84022b3005125ccce6c2676b1f93f499e7a0a3c7db11f6c79c1819b5` |
-| **`G581ZH.ROM`** | `16,777,216` | 魔改 16MB 完整镜像（前 8MB IFD/ME 与原厂逐字节一致） | `addea7c614c23c52159a8b210d6c9ded` | `3b93ad2d35e90836c0f34c1bdc355ab4a15b7bee71d5218245a2ae6db29aebbb` |
-| **`G581ZH_DEF.ROM`** | `16,777,216` | 原版默认版 16MB 完整镜像（前 8MB 原厂 IFD/ME，保持原厂默认设置，老显卡兼容） | `8e3e78bcacb0833dd058cd267953db13` | `b3fbfea30b8a820b472c9458baac3a6271d3cdfe4b72d8598e6c91ff4d1b7197` |
+| **`G581ZH_8M.bin`** | `8,388,608` | 魔改 8MB 纯 BIOS 区（`0x800000–0xFFFFFF`，Windows `-bios` 首选） | `86584904118ebb30d07b717553fcc92e` | `5d208f4c1e49c370706540ed8d7e006b571dfe0a11872885ea7dec618eccd228` |
+| **`G581ZH_DEF_8M.bin`** | `8,388,608` | 原版默认版 8MB 纯 BIOS 区（保持原厂默认设置，老显卡/无 GOP 兼容） | `4f33d239705b6b4461102a74e7d27e32` | `732e2042f9735887213aa1ba1ddf21a1e2f9b2930c7cfeba0a0501ca4bda7047` |
+| **`G581ZH.ROM`** | `16,777,216` | 魔改 16MB 完整镜像（前 8MB IFD/ME 与原厂逐字节一致） | `fe81e37ff19e306fc0c1334fa9eb5a6d` | `22823353c51038c598ab30c4efc17194f6e5be19d4f4b6ce2fd4ca26a88e7abc` |
+| **`G581ZH_DEF.ROM`** | `16,777,216` | 原版默认版 16MB 完整镜像（前 8MB 原厂 IFD/ME，保持原厂默认设置，老显卡兼容） | `41e06cbe5b541a5aeb0e0f544ab7c73b` | `a214a4249bf52d4dc630a170a4d79c80a32a44530705bcb3816701f6567a7ea9` |
 | [`bak/G581H6.1_full.bin`](bak/G581H6.1_full.bin) | `16,777,216` | 原厂 16MB 底包（`X99H8816`，`H6.1`，`2022-11-02`，ME `9.1.30.1008`） | `6d66012702817ec7ed176996bc370beb` | `77d254337ca046dbc20513954d9cdc1944baa74c61b48188e09634704d655b8b` |
 
 </details>

@@ -66,7 +66,7 @@ Deeply customized from Angxun's official **X99-DD31 V1.1** "High-Benchmark Cross
 > **When adjusting voltages, `偏移符号` (`Offset Prefix`) MUST be set to `[-]`!** This firmware only applies negative offsets; selecting `[+]` is ignored (no overvoltage is applied).
 
 > [!CAUTION]
-> **⚡ v5.5 VRM & Power Delivery Safety Warning (Mandatory Read)**: `v5.5` **sweet-spot builds** default to `PL1 Ovrd = Enabled`, `PL1 / PL2 = Auto` (**`1.2x / 1.4x`** factory fused TDP), `PL1 Time Window (Tau) = 56 s`, `Core -30 mV` / `CLR -20 mV` / `SA 0 mV`, and `C0/C1`; **`*_DEF` companion builds stay at stock conservative defaults** (`0 mV`, `1.0x / 1.2x TDP`, `Tau = 1 s`). **On X99 motherboards with weak VRM cooling, no direct airflow, or aging MOSFETs, lower `PL1 Tau` to `1 s` / disable `PL1 Ovrd` (or flash `_DEF`), and NEVER blindly raise wattage or disable SVID for prolonged stress tests!**
+> **⚡ v5.6 VRM & Power Delivery Safety Warning (Mandatory Read)**: `v5.6` **sweet-spot builds** default to `PL1 Ovrd = Enabled`, `PL1 / PL2 = Auto` (**`1.2x / 1.4x`** factory fused TDP), `PL1 Time Window (Tau) = 56 s`, `Core -30 mV` / `CLR -20 mV` / `SA 0 mV`, and `C0/C1`; **`*_DEF` companion builds stay at stock conservative defaults** (`0 mV`, `1.0x / 1.2x TDP`, `Tau = 1 s`). **On X99 motherboards with weak VRM cooling, no direct airflow, or aging MOSFETs, lower `PL1 Tau` to `1 s` / disable `PL1 Ovrd` (or flash `_DEF`), and NEVER blindly raise wattage or disable SVID for prolonged stress tests!**
 
 ### Step 3: Optional Optional Win10/11 Microcode Toggle (E5 v3 Turbo Unlock Only)
 
@@ -176,10 +176,10 @@ Angxun-X99-DD31-V1.1/
 
 | File | Size (Bytes) | MD5 | SHA-256 |
 |---|---:|---|---|
-| **`DD31ZH_8M.bin`** | 8,388,608 | `80e2841a24ae19a0771473d6787c76bd` | `aa28176006681b1bf52e3b9b871f6087fab3de24a4f36767caf0f77386a56223` |
-| **`DD31ZH_DEF_8M.bin`** | 8,388,608 | `4eb01704cd9797cd5680cb178a74ab1a` | `8f5919dff5ac5fb686c5a146925e33a8eab0fc19a8ff1f879278beaa3d010319` |
-| **`DD31ZH.ROM`** | 16,777,216 | `df730bc765d07f74dd18c115ef2ceefe` | `d6ffa588a740fbbbbc27262de9c0dd42f13aad3d7009a782d1fdd909ee2893d6` |
-| **`DD31ZH_DEF.ROM`** | 16,777,216 | `033708fe9ba860b468c2e65d987c0290` | `a9bb2d65a1d34c32b2696c171387ba48296e2177b014a6a37aa1ffd58053b474` |
+| **`DD31ZH_8M.bin`** | 8,388,608 | `8582d69798caa16203544818d291b9da` | `8e5bf9e1327456fcedb3e000c58cc6c8f1beb4dc66536e294af565474e37598b` |
+| **`DD31ZH_DEF_8M.bin`** | 8,388,608 | `f24f62a38f5072bd4c0f63fd56ae00fa` | `f3d37817cc7f524193da233d3372ce385e900f00e948e1cc5046023dc476ec2e` |
+| **`DD31ZH.ROM`** | 16,777,216 | `fe567687c0e0cea113e947d209405e88` | `760861772ca2a8301460185cbbaeba7eafa7ef9478da83b947c2c09b50d5ec39` |
+| **`DD31ZH_DEF.ROM`** | 16,777,216 | `7dabf19b96e3739165ad0f5c62793567` | `4efeed36509ed3db1c8c094e4b8b1e2581a1afe1904b4a4d18e1abd0750a3847` |
 | [`bak/X9D31005.bin`](bak/X9D31005.bin) | 16,777,216 | `5782d68006bc1cf2a19d79864dd55338` | `f1ce7916baea89fed55af963fe91571c1d1ab38e18a971051067e12c6498fa5b` |
 
 </details>

@@ -52,7 +52,7 @@
 2. 甜点版默认 `C0/C1`、`PL1 Tau = 56s`、Core `-30 mV` / CLR `-20 mV` / SA `0 mV`（`_DEF` 版保持 `0 mV`）。进入 **`Intel 平台设置 → 超频设置`** 可按需微调。
 
 > [!CAUTION]
-> **⚡ v5.5 供电与散热安全警告**：甜点版默认 `PL1 / PL2 = Auto`（`1.2x / 1.4x` 出厂熔丝 TDP）且 `PL1 Tau = 56s`（`_DEF` 保留 `1s`）。供电散热较弱或无直吹风道的主板，**严禁长时间单烤 FPU / AVX2 或关闭 SVID 通信**！调节电流限制 (TDC) 时切勿填 `2048`（上限 `2040` / 255A）。
+> **⚡ v5.6 供电与散热安全警告**：甜点版默认 `PL1 / PL2 = Auto`（`1.2x / 1.4x` 出厂熔丝 TDP）且 `PL1 Tau = 56s`（`_DEF` 保留 `1s`）。供电散热较弱或无直吹风道的主板，**严禁长时间单烤 FPU / AVX2 或关闭 SVID 通信**！调节电流限制 (TDC) 时切勿填 `2048`（上限 `2040` / 255A）。
 
 ### 第三步：按需开启 Win10/11 微码安全旁路与验证
 
@@ -82,7 +82,7 @@
 2. **移除 `Ser8989_DXETurboHack` + `A134C001 v5.5` + `A134S3Pei v5.5` + `PpmInitialize` 3 点补丁**：原地以等长 `PAD (0xF0)` 替换 `Ser8989_DXETurboHack` (`e7df4cfa` @ `0xB5F8A0`)；编译注入 `A134C001 v5.5`（`IntelSetup = 0x17A4`，`DIAG = Tb131A134Dg`，`OFF_PP0_CUR_EN = 0x15E6`，`OFF_PP0_CUR_LIM = 0x1385`）与 `FV[3]` 末尾 32 位 XIP `A134S3Pei v5.5`（`@0x699670`, `ImageBase = 0xFFE996C8`）；`PpmInitialize` (`3FFCAE95`, `sigB`, `15,008 B`) 应用 3 点防覆写补丁并保留外层 `112 B DXE_DEPEX`。
 3. **微码 / `FIT` / `MPDT`**：底包已无 `0x306F2`，保留 `0x0306F1 (0x80000013)`、`0x0406F0 (0x00000014)` 与 `0x0406F1 (0x0B00002E)`，`MPDT` 位于 `ffs_end - 0x10` (`0xE99664`)，`FIT @ 0xD90000` 指针合法。
 4. **同源移植原生 `PciBus` ReBAR**：基于 `TG-X99G581` `PciBus` (`3C1DE39F`) 重定位 `Setup` 缓冲长度 `0x6C → 0x5E` (`@0xE5D3`)，联动 `[rbx+3]` 与 `[rbx+4]` 至 `Setup[0x26]`（`Above 4G`），`[rbx+5]` → `0x27`，`[rbx+6]` → `0x28`，`[rdi]` 块 28 项偏移统一 `-0x0E`。
-5. **显示 Mode 0 修复与品牌印记**：`GraphicsConsole` (`0x1FCC`) 与 `CsmVideo` (`0xADC`) Mode 0 均由 `640×480` 修正为 `800×600`；更新 `AMITSE` 顶底栏并注入 `SnowModBrandDxe v5.5`（`SnowMod-TB131-v5.5` / `12/27/2026`，完整保留 Type 2 原厂厂商/型号）。
+5. **显示 Mode 0 修复与品牌印记**：`GraphicsConsole` (`0x1FCC`) 与 `CsmVideo` (`0xADC`) Mode 0 均由 `640×480` 修正为 `800×600`；更新 `AMITSE` 顶底栏并注入 `SnowModBrandDxe v5.6`（`SnowMod-TB131-v5.6` / `01/01/2027`，完整保留 Type 2 原厂厂商/型号）。
 6. **四重默认存储全同步与 `_DEF`**：同步 `FV[0] StdDefaults`、`9221315B`、`FE612B72 ($SPF)`（含 Layout B Setup 5/5 精确匹配及 `ndef DefaultId=0`）与 `Setup/Platform IFR`（注：`Setup[0x0A]` 本板 IFR 仅含 `0 = Suspend Disabled`，保持原厂 `0`）；`_DEF` 伴随版保留全部魔改功能与汉化字库，仅将默认设置恢复为干净原厂默认。
 7. **双语汉化与 `SimSun 16px` 字库**：`Setup` (`526` 左/`119` 帮)、`Platform` (`4306` 左/`824` 帮)、`AMITSE` (`161` 词条)，`895` 字形（103 半角 + 792 宽字形），0 缺字、0 黑名单、格式符 100% 保留。
 
@@ -108,10 +108,10 @@ Koenao-X99-Turbo-V1.31/
 
 | 文件 | 大小 (Bytes) | 说明 | MD5 | SHA-256 |
 |---|---:|---|---|---|
-| **`TB131ZH_8M.bin`** | `8,388,608` | 魔改 8MB 纯 BIOS 区（甜点版，Windows `-bios` 首选） | `d2192a595675dd82b57cd71a5a9596f4` | `34d08aa25e94c0ee4d13e03f0f34c3ba519ba92a50ce07d51c16b2e4dae9e4e3` |
-| **`TB131ZH_DEF_8M.bin`** | `8,388,608` | 原版默认版 8MB 纯 BIOS 区（MBR / 老显卡兼容） | `79ec6f76511907392369f7e7816a799b` | `0c494a0d419eaeaadf940b83ecf2782b7b8ab2cd3852ea16a2f35ef0873ca893` |
-| **`TB131ZH.ROM`** | `16,777,216` | 魔改 16MB 完整镜像（前 8MB 与原厂逐字节一致） | `90490fc34a5e00ec1c4e00951e370509` | `916463662e6a42f9e1515b76ada2cb4cbce441e081b95bea1f882756885700d3` |
-| **`TB131ZH_DEF.ROM`** | `16,777,216` | 原版默认版 16MB 完整镜像（干净原厂默认设置） | `12f6b0d6f39f8d0a6381033c7f053d8d` | `c44b28e37c346f9abbae78ea88dde32bfc01bba75e27aaeea35121a322da2015` |
+| **`TB131ZH_8M.bin`** | `8,388,608` | 魔改 8MB 纯 BIOS 区（甜点版，Windows `-bios` 首选） | `d7b58f4e33dd7c9430839dbd6b0538bc` | `19fc622458d40bd3d7a098bc0b67751b0697a874b965b8996217a14e7db3d093` |
+| **`TB131ZH_DEF_8M.bin`** | `8,388,608` | 原版默认版 8MB 纯 BIOS 区（MBR / 老显卡兼容） | `04daf61aa0009ecd8bc9030c524db983` | `630e4ebbbd7c3ee98e950a626d127ed1c31a5932e762c259d0359822c622cfaa` |
+| **`TB131ZH.ROM`** | `16,777,216` | 魔改 16MB 完整镜像（前 8MB 与原厂逐字节一致） | `ba0c291957d96254f4a6a936397ef3e5` | `b1baf1bfa49f0d174f128016917898e39512f2d0d216967db71370b3057a2dc1` |
+| **`TB131ZH_DEF.ROM`** | `16,777,216` | 原版默认版 16MB 完整镜像（干净原厂默认设置） | `f80220da474753a540624f45b3bb40d7` | `873383bedbca5bda68018eb7352d7bfb5846da8a03c37af3a8579f8b2486669a` |
 | [`bak/REC_16M_X9H8A00X_20230224.bin`](bak/REC_16M_X9H8A00X_20230224.bin) | `16,777,216` | 社区备份 16MB 底包（`X99H8816`，`2023-02-24`） | `3706d71a15686b4ed11af948d8def5da` | `49f76396bee11ed44dd217aeab808ea1b43b5c7f0440267e93a398600a8d3a93` |
 
 </details>

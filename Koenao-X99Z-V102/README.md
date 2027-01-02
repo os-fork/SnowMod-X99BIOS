@@ -21,7 +21,7 @@
 ## ✨ 刷完能带来什么？
 
 * **专为玩家重构的中英对照与批注菜单**：左栏精简专业中文，右栏帮助首行置顶 `[Original English Name]` 英文原名对照，关键项补充 `[本固件]` 实效批注；内置 `SimSun 16px` 点阵字库（`885` 字形：`103` 窄 + `782` 宽），全固件 **0 缺字**、格式符 100% 保留、脏误译黑名单 0 命中。
-* **E5 v3 全核鸡血 + IA/CLR/SA 独立降压 + S3 休眠恢复 (`SnowMod v5.5`)**：免外挂 EFI 驱动，内置 `A134C001` v5.5 引擎（`IntelSetup = 0x17CB`，诊断变量 `Sm17CBA134D`）、`PpmInitialize` 3 点防覆写补丁（`sigB`）以及 32 位 XIP `A134S3Pei` S3 唤醒恢复驱动，直接在 BIOS 中调节核心（IA）、缓存（CLR）、非核心/系统代理（SA）负压（`5–110 mV`）与功耗墙/倍频，甜点版默认 `Core -30 mV` / `CLR -20 mV` / `SA 0 mV`、`PL1 Tau = 56s`、`1.2x/1.4x TDP`（`_DEF` 保持 `0 mV` 原厂默认）；插 E5 v4 自动跳过倍频解锁并保留调压。
+* **E5 v3 全核鸡血 + IA/CLR/SA 独立降压 + S3 休眠恢复 (`SnowMod v5.6`)**：免外挂 EFI 驱动，内置 `A134C001` v5.6 引擎（`IntelSetup = 0x17CB`，诊断变量 `Sm17CBA134D`）、`PpmInitialize` 3 点防覆写补丁（`sigB`）以及 32 位 XIP `A134S3Pei` S3 唤醒恢复驱动，直接在 BIOS 中调节核心（IA）、缓存（CLR）、非核心/系统代理（SA）负压（`5–110 mV`）与功耗墙/倍频，甜点版默认 `Core -30 mV` / `CLR -20 mV` / `SA 0 mV`、`PL1 Tau = 56s`、`1.2x/1.4x TDP`（`_DEF` 保持 `0 mV` 原厂默认）；插 E5 v4 自动跳过倍频解锁并保留调压。
 * **同源移植原生 ReBAR 开箱即用（免工具）**：经逐字节确认本板原厂 `PciBus`（`68,704 B`，MD5 `d5d6c8a7`）与 `HSGM-X99-S680` 原厂 `PciBus` 100% 一致，同源移植 `HSGM-X99-S680` 原生 ReBAR `PciBus`（`69,440 B`，绑定 `Above 4G Decoding @ Setup[0x3A]`）；甜点版默认开启 `大于 4G 地址解码`、禁用 `CSM` 并同步 `Boot option filter = UEFI only`、`Storage/Video OpROM = UEFI`，清 CMOS 后直接生效，**不需要运行 `ReBarState.exe`**。
 * **隐藏菜单解锁 + 默认值按字段同步**：解锁 18 处 `Platform` 隐藏菜单限制（本板 `Form 0x0081` 内存时序菜单原厂已开放）；精确解压重压 LZMA 封装的 `9221315B` 嵌套 `StdDefaults`，按已确认的字段同步 `FV[0]` + `9221315B` + `Setup/Platform IFR` + `$SPF` 四重默认存储；同步提供 **`X99ZZH_DEF.ROM` / `X99ZZH_DEF_8M.bin`** 原版默认伴随版兼容无 GOP 老显卡。
 
@@ -50,7 +50,7 @@
 3. 按文件名选择固件，核对完整型号后输入 `Y`。脚本先备份到 `backups/`，写入后回读校验。
 
 > [!CAUTION]
-> **⚡ v5.5 供电与散热安全警告（必读）**：`v5.5` **甜点版**默认已开启 `PL1 Ovrd = 启用`、`PL1 / PL2 = Auto`（按 CPU 出厂熔丝 TDP **`1.2x / 1.4x`** 运行）、`长期功耗时间窗口 (PL1 Tau) = 56s`、`Core -30 mV` / `CLR -20 mV` / `SA 0 mV` 与 `C0/C1`；**`_DEF` 伴随版保持原厂保守默认**（`0 mV`、`1.0x / 1.2x TDP`、`Tau = 1s`）。**供电散热较弱、无风道直吹或 MOS 管已老化的 X99 主板，建议将 `PL1 Tau` 调回 `1s` / 关闭 `PL1 Ovrd`（或改刷 `_DEF` 版），严禁盲目拉高瓦数或关闭 SVID 通信长时间烤机，以免烧毁供电！**
+> **⚡ v5.6 供电与散热安全警告（必读）**：`v5.6` **甜点版**默认已开启 `PL1 Ovrd = 启用`、`PL1 / PL2 = Auto`（按 CPU 出厂熔丝 TDP **`1.2x / 1.4x`** 运行）、`长期功耗时间窗口 (PL1 Tau) = 56s`、`Core -30 mV` / `CLR -20 mV` / `SA 0 mV` 与 `C0/C1`；**`_DEF` 伴随版保持原厂保守默认**（`0 mV`、`1.0x / 1.2x TDP`、`Tau = 1s`）。**供电散热较弱、无风道直吹或 MOS 管已老化的 X99 主板，建议将 `PL1 Tau` 调回 `1s` / 关闭 `PL1 Ovrd`（或改刷 `_DEF` 版），严禁盲目拉高瓦数或关闭 SVID 通信长时间烤机，以免烧毁供电！**
 
 ---
 
@@ -59,11 +59,11 @@
 | 文件名 | 大小（字节） | MD5 | SHA-256 |
 |---|---:|---|---|
 | `bak/C612RD24R.BIN`（原厂 16MB） | `16,777,216` | `199EAC24E9CD278D366B7984DA67B4CF` | `F30150AE8CBE828FD9E3775BE659D9EADF96D98414E43C7D298776439A5ABA63` |
-| `X99ZZH.ROM`（甜点 16MB） | `16,777,216` | `395E4C7DD0F5FFC201BDD529DC6B0B07` | `0A05152C6CF8747DA0DC4973B3B75A4D1173C2F6A680CC30B9098564AF818ABD` |
-| `X99ZZH_8M.bin`（甜点 8MB，推荐） | `8,388,608` | `4D4E145A91BBC8132F30B5011262EDF7` | `16D9D941974956687A22887D610D7052572210908CFBA3E1375627E7C66EC3FC` |
-| `X99ZZH_DEF.ROM`（原版默认 16MB） | `16,777,216` | `29C2D27A433D352A559F0C936A8BE300` | `21BE0BC9FACB858FC2A4B34495470115D3A7B9D682CF4EE8D8D6052EE0B7C289` |
-| `X99ZZH_DEF_8M.bin`（原版默认 8MB） | `8,388,608` | `93B589AE64BEA0026FA632FBD4621F25` | `358D061535AB8A8B0CFADFEA00F2FA1E1114C858794DB532D1A0EC07C8B40D48` |
+| `X99ZZH.ROM`（甜点 16MB） | `16,777,216` | `5ACB8904E7D91CC75D3750C6A00E3374` | `1593CDD7B1B40A3D923BFF91741A83AE65727F23C201AEADB97679B4213124BB` |
+| `X99ZZH_8M.bin`（甜点 8MB，推荐） | `8,388,608` | `CD59388BC51F973B33FC3C0FB299EE3F` | `A649EE67A39523C384565FC0D54C7116FF1EFEB236A2182759213E44178B61E7` |
+| `X99ZZH_DEF.ROM`（原版默认 16MB） | `16,777,216` | `0E3F8F694A0A93AAEE829936C21816F0` | `3D7BE3DEBF19D05EDB17E4A5B639CA2EC61F58670482E67A16A3BCF3CB5628EA` |
+| `X99ZZH_DEF_8M.bin`（原版默认 8MB） | `8,388,608` | `8D780F069CF1A448668CEECD2DD3F394` | `DACE05139EA536191891553A0485E7084E8C090D6DEDEDFF4C6998F27F68B53E` |
 
 - **微码清理**：仅移除 `0x306F2`（`0x44`），保留 `0x406F1 (0xB000038)` / `0x406F0 (0x14)` / `0x306F1 (0x14)`，`MPDT` 严格锚定于 `0x698390`（`ffs_end - 0x10`），同步更新 `FIT Type 0x01`。
-- **驱动注入**：`A134C001 v5.5`（`Sm17CBA134D`）、`PpmInitialize` 3 点防覆写补丁（`sigB`）、`A134S3Pei`（`@0x6983A0`, `ImageBase=0xFFE983F8`）、`SnowModBrandDxe`（`SnowMod-X99Z-v5.5`）、`SnowModGopLogoDxe`（`5A90D302`）。
+- **驱动注入**：`A134C001 v5.6`（`Sm17CBA134D`）、`PpmInitialize` 3 点防覆写补丁（`sigB`）、`A134S3Pei`（`@0x6983A0`, `ImageBase=0xFFE983F8`）、`SnowModBrandDxe`（`SnowMod-X99Z-v5.6`）、`SnowModGopLogoDxe`（`5A90D302`）。
 - **静态校验**：`x99_rom_inspect.py verify` 全 7 项 `[PASS]`、`x99_bios_localize.py verify` 全 6 项 `[PASS]`（`885` 字形 `0` 缺字、`0` 黑名单）、`UEFIExtract_win64.exe` BIOS 区 `0` 告警。

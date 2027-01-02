@@ -64,7 +64,7 @@ Deeply customized from the already-localized HSGM X99-PF7 firmware [`bak/火神�
 > **When undervolting, `偏移符号` (`Offset Prefix`) MUST be set to `[-]` (negative)!** Choosing the wrong sign causes overvoltage or an ignored setting; test stability with stress tools (e.g., AIDA64 / Prime95 / R23) rather than dropping too low in one step.
 
 > [!CAUTION]
-> **⚡ v5.5 VRM & Power Delivery Safety Warning (Mandatory Read)**: `v5.5` **sweet-spot builds** default to `PL1 Ovrd = Enabled`, `PL1 / PL2 = Auto` (**`1.2x / 1.4x`** factory fused TDP), `PL1 Time Window (Tau) = 56 s`, `Core -30 mV` / `CLR -20 mV` / `SA 0 mV`, and `C0/C1`; **`*_DEF` companion builds stay at stock conservative defaults** (`0 mV`, `1.0x / 1.2x TDP`, `Tau = 1 s`). **On X99 motherboards with weak VRM cooling, no direct airflow, or aging MOSFETs, lower `PL1 Tau` to `1 s` / disable `PL1 Ovrd` (or flash `_DEF`), and NEVER blindly raise wattage or disable SVID for prolonged stress tests!**
+> **⚡ v5.6 VRM & Power Delivery Safety Warning (Mandatory Read)**: `v5.6` **sweet-spot builds** default to `PL1 Ovrd = Enabled`, `PL1 / PL2 = Auto` (**`1.2x / 1.4x`** factory fused TDP), `PL1 Time Window (Tau) = 56 s`, `Core -30 mV` / `CLR -20 mV` / `SA 0 mV`, and `C0/C1`; **`*_DEF` companion builds stay at stock conservative defaults** (`0 mV`, `1.0x / 1.2x TDP`, `Tau = 1 s`). **On X99 motherboards with weak VRM cooling, no direct airflow, or aging MOSFETs, lower `PL1 Tau` to `1 s` / disable `PL1 Ovrd` (or flash `_DEF`), and NEVER blindly raise wattage or disable SVID for prolonged stress tests!**
 
 ### Step 3: Optional Win10/11 Microcode Safe Bypass & Verify ReBAR
 
@@ -167,14 +167,14 @@ HSGM-X99-PF7/
 
 | File | Size (Bytes) | MD5 | SHA-256 |
 |---|---:|---|---|
-| **`PF7ZH_8M.bin`** | 8,388,608 | `8fb44ad521b1ad78723b941b3bb67603` | `cd6276c8dfa8196cc7856b2c2577ecf5eb5a728af4c08e35f1b15c83fa168997` |
-| **`PF7ZH_DEF_8M.bin`** | 8,388,608 | `874e70b8e9e5bf643fb65757f4f4cab4` | `c6b75ec91b54d2d72f5e2a17359bba44ac14ecbeb0a80dd6cf341d4c47c792fe` |
-| **`PF7ZH.ROM`** | 16,777,216 | `4509de88f56039b9817ecbfe1b5e3b91` | `4b6a165d3653226745feabddb2b44d0bb0ea06ae23a4adfadc0fa5f0f292f94b` |
-| **`PF7ZH_DEF.ROM`** | 16,777,216 | `0e254da45bf05516278a755fcae06d17` | `139f590299f0a13851d0058f07e65538f8b5003b407dbf52b0c13761e1dd4f07` |
-| **`PF7ZH_NATIVE_8M.bin`** | 8,388,608 | `80cff051913f81081e86753929af4e21` | `215590bc2cea4469e484eda79136af4cdf3b81699120e889b4a1647dffe2f068` |
-| **`PF7ZH_NATIVE_DEF_8M.bin`** | 8,388,608 | `54700584167075d6c9375cf0012f8c77` | `e57122b68d059161bd7d13d26672e3ac4d7dac497595bbe1080120166e3f5463` |
-| **`PF7ZH_NATIVE.ROM`** | 16,777,216 | `be1e4c9b0328ca1c11a5d8010b54edd5` | `e3ced7ea9845ff0a070fe4d609856440a27fa6b1fbcf90d21e56d6ff4b965609` |
-| **`PF7ZH_NATIVE_DEF.ROM`** | 16,777,216 | `4e4f5ae54f75eb25964c09da0ca23fb9` | `09789d66783c3dd0a1721693a0820ed310e06541ab1ee90e80fb7c621c1851f3` |
+| **`PF7ZH_8M.bin`** | 8,388,608 | `4f57aa84be822f44bcace965cf407e98` | `d89f229252de44d6d8ab67bed6da73c85bf6aac516862a35eb9b66a54cd864c0` |
+| **`PF7ZH_DEF_8M.bin`** | 8,388,608 | `d790d922cc0f6017aaaf271d047142b5` | `5065ec4cb89b28ccb74d025f6d55bcec919c9b5770172024606e724ce9c1d87c` |
+| **`PF7ZH.ROM`** | 16,777,216 | `f445130cef349b649b32ef387d439d95` | `e4b6fcaef32aaa6b4f6c3d55f00ec8fafc20d24d202798e50b4e9e67f0dfaccc` |
+| **`PF7ZH_DEF.ROM`** | 16,777,216 | `0d7ec1b00bed45c9d808cddb51358952` | `613353c25afe8c35e3f11cb41385da3a8f4a64c6b0491952bfdac1f3254d7619` |
+| **`PF7ZH_NATIVE_8M.bin`** | 8,388,608 | `2459e9fe93bd941505fadee0f3a118f2` | `5434c98537480a2aef5a582b32b94b287df261a0e7251a177f42f9235758fed1` |
+| **`PF7ZH_NATIVE_DEF_8M.bin`** | 8,388,608 | `8ff92278dc92b3f21ffc9efe78bf7f1a` | `db2432fb43a6fca095e2992a0a23d61c1002937f384819f558ebf626513ce02b` |
+| **`PF7ZH_NATIVE.ROM`** | 16,777,216 | `60f9fa024a5ae6b3e4fd0d8c166d1d83` | `b43081448094ecd0575c4c9ed9fbeecd088de6d54858b491ec4ae6bb9c0e55ac` |
+| **`PF7ZH_NATIVE_DEF.ROM`** | 16,777,216 | `77ad023a2a6518356473b504c3021124` | `33178d6a25590862a48fe1d167449fb33b5a8f8af65b8bdb49b719a19074e98f` |
 | [`bak/火神革命X99_PF7_ZH_16M.rom`](bak/火神革命X99_PF7_ZH_16M.rom) | 16,777,216 | `fbf57795d7b1e7a485ce62be4cd17007` | `632fbe04aaaee3c679e19e4b0da9de357d9815eabd9b415d9743d0c9853cf888` |
 
 </details>

@@ -1,4 +1,4 @@
-# 科脑 Koenao ZX-DU99D4 双路大板 V1.41（SnowMod-X99BIOS v5.5 定制版 BIOS）
+# 科脑 Koenao ZX-DU99D4 双路大板 V1.41（SnowMod-X99BIOS v5.6 定制版 BIOS）
 
 > `兼容性体检.bat` 只读检测硬件，不运行 FPT。检查内容后按 C 复制。反馈时仅分享兼容性 JSON，切勿公开原始日志或备份。
 
@@ -21,7 +21,7 @@
 ## ✨ 刷完能带来什么？
 
 - **专为玩家重构的中英对照与批注菜单**：完整汉化 `AMITSE`、`Setup` 与 `Platform` 三大模块（`Setup` `466` 左栏 / `112` 帮助，`Platform` `4338` 左栏 / `833` 帮助，`AMITSE` `145` 条），内置 **`SimSun 16px` 点阵字库（`900` 字形，0 缺字）**，并在 `Above 4G Decoding` 帮助文本中加入防乱码警示；`AMITSE` 顶/底栏横幅位于 `.rsrc` 资源段内，保持原厂未硬改以避免破坏资源目录。
-- **双路全动态 E5 v3 鸡血 + IA/CLR/SA 三路负压（`SnowMod v5.5`）**：内置 `A134C001` v5.5（`IntelSetup = 0x17C5`，诊断变量 `Du99A134Dig`）与双路伴生驱动 `Du99MpAll` v5（`425CA10D`，`MP_ENABLE_SA_CSR=1`），同步 Socket 0 / Socket 1 全核睿频、负压与功耗墙；对 `PpmInitialize`（`15,008 B`，`sigB`）应用 3 点防覆写补丁，并注入 32 位 XIP `A134S3Pei` v5.5；甜点版默认 **`Core -30 mV` / `CLR -20 mV` / `SA 0 mV`**、偏移符号 `[-]`、**`PL1/PL2 = Auto`（`1.2x / 1.4x` TDP）**、**`PL1 Tau = 56s`**、封装 **`C0/C1`**（`_DEF` 保持原厂保守默认）；插 E5 v4 自动跳过倍频解锁并保留调压。
+- **双路全动态 E5 v3 鸡血 + IA/CLR/SA 三路负压（`SnowMod v5.6`）**：内置 `A134C001` v5.6（`IntelSetup = 0x17C5`，诊断变量 `Du99A134Dig`）与双路伴生驱动 `Du99MpAll` v5（`425CA10D`，`MP_ENABLE_SA_CSR=1`），同步 Socket 0 / Socket 1 全核睿频、负压与功耗墙；对 `PpmInitialize`（`15,008 B`，`sigB`）应用 3 点防覆写补丁，并注入 32 位 XIP `A134S3Pei` v5.6；甜点版默认 **`Core -30 mV` / `CLR -20 mV` / `SA 0 mV`**、偏移符号 `[-]`、**`PL1/PL2 = Auto`（`1.2x / 1.4x` TDP）**、**`PL1 Tau = 56s`**、封装 **`C0/C1`**（`_DEF` 保持原厂保守默认）；插 E5 v4 自动跳过倍频解锁并保留调压。
 - **原厂原生 Resizable BAR 开箱即用（免工具）**：原厂 `PciBus`（`68,736 B`）逐字节原样保留，直接绑定 `Setup[0x15]`（`Above 4G Decoding`）与 `Setup[0x16]`（`Re-Size BAR Support`）；甜点版默认同时开启并禁用 `CSM`（`Setup[0x41]=0`），清 CMOS 后无需运行 `ReBarState.exe`。
 - **精准微码清理 + `SnowMod-X99BIOS` 品牌印记**：从 `FV[3]` 微码区仅移除 `0x000306F2`（rev `0x3D`），保留 E5 v4 `0x0406F1`（rev `0xB00002E`）等 4 条微码与固定末尾的 `MPDT` 并同步 `FIT`（`FV[2]` 空占位保持原样）；注入 `SnowModBrandDxe` v5.5（`5A90D301`）与自适应高分开机 Logo `SnowModGopLogoDxe`（`5A90D302`，原 `7BB28B99` 原位替换为等长 `PAD`）。
 
@@ -38,7 +38,7 @@
 > 4. **避免中文 BIOS 乱码**：使用 `_DEF` 或开启 CSM 时，切勿在 `视频 (Video) = Legacy` 状态下直接开启 `Above 4G Decoding` / `Re-Size BAR Support`；需按顺序操作：**视频改 UEFI 保存重启 → 禁用 CSM → 再开启 4G/ReBAR**。若已乱码，断电清 CMOS 即可恢复。
 
 > [!CAUTION]
-> **⚡ v5.5 供电与散热安全警告**：甜点版默认 `PL1/PL2 = Auto`（`1.2x / 1.4x` 出厂熔丝 TDP）、`PL1 Tau = 56s`、`Core -30 mV` / `CLR -20 mV` / `SA 0 mV`、封装 `C0/C1`。供电散热较弱或无风道直吹时，建议将 `PL1 Tau` 调回 `1s` 或改刷 `_DEF` 版，严禁盲目拉高功耗墙长时间烤机。
+> **⚡ v5.6 供电与散热安全警告**：甜点版默认 `PL1/PL2 = Auto`（`1.2x / 1.4x` 出厂熔丝 TDP）、`PL1 Tau = 56s`、`Core -30 mV` / `CLR -20 mV` / `SA 0 mV`、封装 `C0/C1`。供电散热较弱或无风道直吹时，建议将 `PL1 Tau` 调回 `1s` 或改刷 `_DEF` 版，严禁盲目拉高功耗墙长时间烤机。
 
 ---
 
@@ -53,7 +53,7 @@
 | 文件 | 大小 | MD5 | SHA-256 |
 |---|---|---|---|
 | `bak/zxdu99d4-1.41-ch341-ftp-fullbackup.rom` | `16,777,216` B | `f6ee82c0b0103d819a47ac4cfc9d0e49` | `0c464a94ccc9077b5a30f9d9d08a67299d5564138234042f814877ebc9dbbec6` |
-| `DU99D4ZH.ROM` | `16,777,216` B | `fd4a3ae4dc5bf5796b27408f315bd80a` | `0187123cc75401dd0719d7b3b23a2b570d26f694451050882c5a12a43cae1e11` |
-| `DU99D4ZH_8M.bin` | `8,388,608` B | `4e8053edcc11fee1f0bf5d114cefb18a` | `68394015ca6d393afb3204b0e9b29d900eeabcbb5da16460de2c5b381a505183` |
-| `DU99D4ZH_DEF.ROM` | `16,777,216` B | `935650df67e9431251e2fd36a0a4b4da` | `5bcb6b1a045753162f7f367fdfe8fcc30ef09e10675cc2fada81889729d1147b` |
-| `DU99D4ZH_DEF_8M.bin` | `8,388,608` B | `007e8d68c4f92f0fde9db411293aeba5` | `b65676c11969aee624c1d4cdf6142eb953b320cd446fd2e86d6c8f08d6f4ad89` |
+| `DU99D4ZH.ROM` | `16,777,216` B | `ada15360b16c10f55b6fb54a4bbdbb3e` | `7c1b2bf0b221b62885cc28dfb2d76deb70e39cf507ab83f72109149f89236684` |
+| `DU99D4ZH_8M.bin` | `8,388,608` B | `729562d7199c059e229234eeab037057` | `58575632817d71b507b1f1f2c2bbe66d6c7f2bffe3894a3b4a80f13f0d035618` |
+| `DU99D4ZH_DEF.ROM` | `16,777,216` B | `49e30e76eed8bd5bbb2b83b8be872c4a` | `098cb4fea7c84ddb0ecfc432947901d8159165748a108bf492a6b506a46faad4` |
+| `DU99D4ZH_DEF_8M.bin` | `8,388,608` B | `b487a9bf0d69dcacb4c3cfc66f6be6ba` | `9458c0393b6422ef47b3c36ad860ae3e6f90736b2563cf239ca90ddb72f6bfb8` |

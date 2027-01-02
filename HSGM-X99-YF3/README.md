@@ -21,7 +21,7 @@
 ## ✨ 刷完能带来什么？
 
 * **专为玩家重构的中英对照与批注菜单**：左栏精简专业中文，右栏首行置顶 `[Original English Name]` 英文原名对照，关键项补充 `[本固件]` 实效批注；内置 `SimSun 16px` 点阵字库（`900` 字形），全固件 0 缺字。
-* **E5 v3 全核鸡血 + 三路独立降压 + S3 唤醒恢复**：免外挂驱动，内置 `A134C001` v5.5 引擎 + `A134S3Pei`（S3 休眠恢复），直接在 BIOS 中调节核心（IA）、缓存（CLR）、非核心（SA）负压（`5–110 mV`）与倍频，默认 `0 mV` 稳妥起步；插 E5 v4 也可直插使用并支持动态调压。
+* **E5 v3 全核鸡血 + 三路独立降压 + S3 唤醒恢复**：免外挂驱动，内置 `A134C001` v5.6 引擎 + `A134S3Pei`（S3 休眠恢复），直接在 BIOS 中调节核心（IA）、缓存（CLR）、非核心（SA）负压（`5–110 mV`）与倍频，默认 `0 mV` 稳妥起步；插 E5 v4 也可直插使用并支持动态调压。
 * **自带原生 ReBAR（免工具）**：从同源 `G3X99911`（`HSGM-X99-PF7 NATIVE`）移植原生 `PciBus` 并绑定 `大于 4G 地址解码`，清 CMOS 后开箱生效，**不需要再运行 `ReBarState.exe`**。
 * **隐藏超频与内存菜单全解锁**：开放 `OverClocking Feature`、`Page Policy`、`Memory Training`、`XE Ratio Limit` 菜单，并补回 `内存配置 → 内存时序与电压手动调节`（Form `0x0081`）入口（同步维护 `$SPF` 静态缓存）；默认调优 C-State（C0/C1 封装限制、关闭 C3/C6）、关闭 PCIe DMI ASPM 与 MemTest 快速开机。
 * **配套 Win10/11 防蓝屏微码开关**：附带微软签名级微码旁路脚本，完美适配 Win10/11。
@@ -64,7 +64,7 @@
 > **调压符号必须是 `[-]`（负压）**！填 `[+]` 正数无效（引擎只处理负压，正值会被直接忽略）。
 
 > [!CAUTION]
-> **⚡ v5.5 供电与散热安全警告（必读）**：`v5.5` **甜点版**默认已开启 `PL1 Ovrd = 启用`、`PL1 / PL2 = Auto`（按 CPU 出厂熔丝 TDP **`1.2x / 1.4x`** 运行）、`长期功耗时间窗口 (PL1 Tau) = 56s`、`Core -30 mV` / `CLR -20 mV` / `SA 0 mV` 与 `C0/C1`；**`_DEF` 伴随版保持原厂保守默认**（`0 mV`、`1.0x / 1.2x TDP`、`Tau = 1s`）。**供电散热较弱、无风道直吹或 MOS 管已老化的 X99 主板，建议将 `PL1 Tau` 调回 `1s` / 关闭 `PL1 Ovrd`（或改刷 `_DEF` 版），严禁盲目拉高瓦数或关闭 SVID 通信长时间烤机，以免烧毁供电！**
+> **⚡ v5.6 供电与散热安全警告（必读）**：`v5.6` **甜点版**默认已开启 `PL1 Ovrd = 启用`、`PL1 / PL2 = Auto`（按 CPU 出厂熔丝 TDP **`1.2x / 1.4x`** 运行）、`长期功耗时间窗口 (PL1 Tau) = 56s`、`Core -30 mV` / `CLR -20 mV` / `SA 0 mV` 与 `C0/C1`；**`_DEF` 伴随版保持原厂保守默认**（`0 mV`、`1.0x / 1.2x TDP`、`Tau = 1s`）。**供电散热较弱、无风道直吹或 MOS 管已老化的 X99 主板，建议将 `PL1 Tau` 调回 `1s` / 关闭 `PL1 Ovrd`（或改刷 `_DEF` 版），严禁盲目拉高瓦数或关闭 SVID 通信长时间烤机，以免烧毁供电！**
 
 ### 第 3 步：按需开启 按需开启 Win10/11 微码开关（仅 E5 v3 鸡血需要）
 1. 先用 **CPU-Z / HWiNFO** 检查全核睿频（鸡血）是否已生效：**已生效则无需运行**（实测开启微码旁路可能导致内存延迟增加约 `11–12 ns`）；仅当鸡血未生效时，再右键以管理员身份运行 [`微码开关工具.bat`](微码开关工具.bat) 按 **`Y`** 启用微软签名微码旁路并重启（随时可再次运行按 **`R`** 无损还原；**切勿手动直接删除 `System32\mcupdate_GenuineIntel.dll`**，否则 Win10/11 会进开机修复蓝屏循环）。若使用 E5 v4 或 Linux / ESXi 宿主机可跳过本步。
@@ -98,19 +98,19 @@
 ## 🔧 技术细节、文件清单与校验值（进阶参考）
 
 <details>
-<summary>⚙️ 点击展开：底层架构与魔改技术详情（SnowMod v5.5 / 原生 PciBus / $SPF Form 0x0081 / 默认值同步）</summary>
+<summary>⚙️ 点击展开：底层架构与魔改技术详情（SnowMod v5.6 / 原生 PciBus / $SPF Form 0x0081 / 默认值同步）</summary>
 
 1. **原厂基底与品牌印记（IFD / ME / SMBIOS）**
    * `YF3ZH.ROM` 前 8 MB（`0x00000000–0x007FFFFF`，IFD + Intel ME）与 [`bak/X99YF3.bin`](bak/X99YF3.bin) 逐字节一致（`[:0x800000]` SHA-256 = `33616cfa071a9ab75c1903f45a21ee5fb8b4294f427129f858985599a5b360ea`）；
    * 清理原厂实时转储底包 `FV[0]/FV[1]` 中的 698/660 条脏 NVRAM 记录，重建为纯净 `StdDefaults`-only `FV[0]` 并清空 `FV[1]`；
    * `AMITSE.efi` 顶底栏更新为 `SnowMod-X99BIOS`（重算 PE CheckSum 并保留 `%04x` / `%x.%02x.%04x`）；保留原厂开机 Logo (`7BB28B99`)；
-   * `SnowModBrandDxe` (`5A90D301`) 在 `ReadyToBoot` 更新 Type 0（`SnowMod-X99BIOS (AMI)` / `SnowMod-YF3-v5.5` / `12/22/2026`）、Type 1（`X99-YF3 (SnowMod-X99BIOS)`）、Type 2 Version（`YF3 / SnowMod-YF3-v5.5`）与首条 Type 11 OEM 串，**完整保留 Type 2 原厂厂商与型号（`HSGM / X99`）**。
+   * `SnowModBrandDxe` (`5A90D301`) 在 `ReadyToBoot` 更新 Type 0（`SnowMod-X99BIOS (AMI)` / `SnowMod-YF3-v5.6` / `12/22/2026`）、Type 1（`X99-YF3 (SnowMod-X99BIOS)`）、Type 2 Version（`YF3 / SnowMod-YF3-v5.6`）与首条 Type 11 OEM 串，**完整保留 Type 2 原厂厂商与型号（`HSGM / X99`）**。
 2. **中英对照与批注菜单 + SimSun 16px 点阵字库**
    * 左栏精简中文，右栏帮助首行保留 `[Original English]`；`Setup`（左栏 `478` / 帮助 `118`）、`Platform`（左栏 `4310` / 帮助 `862`）、`AMITSE`（`155` 条）全部汉化；
    * 从零构建 **900 字形**（103 半角 + 797 宽字形）`SimSun 16px` 1bpp `SimpleFont` 点阵字库，经 `x99_bios_localize.py verify` 验证 **0 缺字、0 空白点阵、0 术语黑名单命中、格式符 100% 一致**。
 3. **`A134C001` v5.5 全动态鸡血 + 三路负压 + S3 恢复 + `PpmInitialize` 解耦（2026-12-22 统一升级）**
    * 新增 **`MSR 0x601`（PP0 ICC 电流限制）直控**、**解除 `-110 mV` 负压上限**与 **`XE OC bypass`**，`PL1/PL2` 仍默认 `Auto` 安全起步（手动可设上限 `300W / 350W`）。
-   * 针对本板 `IntelSetup`（总长 **`0x17CB`**，`OverClocking Feature = 0x161E`、`Core Max OC Ratio = 0x1640`、`Core Voltage Offset/Prefix = 0x1644/0x1646`、`CLR Max OC Ratio = 0x167B`、`CLR Voltage Offset/Prefix = 0x167F/0x1681`、`CLR Min Ratio = 0x17A7`、`Uncore(SA) Voltage Offset/Prefix = 0x1684/0x1686`、`PL1 = 0x13B5`、`PL2 = 0x13BC`）注入单路 `A134C001` v5.5 驱动（`DEPEX = 665E3FF6... AND 0067835F...`）；
+   * 针对本板 `IntelSetup`（总长 **`0x17CB`**，`OverClocking Feature = 0x161E`、`Core Max OC Ratio = 0x1640`、`Core Voltage Offset/Prefix = 0x1644/0x1646`、`CLR Max OC Ratio = 0x167B`、`CLR Voltage Offset/Prefix = 0x167F/0x1681`、`CLR Min Ratio = 0x17A7`、`Uncore(SA) Voltage Offset/Prefix = 0x1684/0x1686`、`PL1 = 0x13B5`、`PL2 = 0x13BC`）注入单路 `A134C001` v5.6 驱动（`DEPEX = 665E3FF6... AND 0067835F...`）；
    * 在 `FV[2]` 注入 32 位 XIP `A134S3Pei`（`A134C001-0002-...`，`ImageBase = 0xFFE9BB78`）实现 S3 睡眠唤醒全状态恢复；
    * `PpmInitialize (3FFCAE95)` 完成 `sigA` 三点补丁，解除 `MSR 0xCE[29]` 覆写与 `ExitPmAuth` 锁死（重算 PE CheckSum 并保留外层 `0x13 DXE_DEPEX`）。
 4. **隐藏超频菜单解锁 + Form `0x0081` 入口与 `$SPF` 同步**
@@ -148,10 +148,10 @@ HSGM-X99-YF3/
 
 | 文件 | 大小 (Bytes) | 说明 | MD5 | SHA-256 |
 |---|---:|---|---|---|
-| **`YF3ZH_8M.bin`** | `8,388,608` | 魔改 8MB 纯 BIOS 区（`0x800000–0xFFFFFF`，Windows `-bios` 首选） | `503e77b6bcd88ad1d447a8d054f97b05` | `19916202be20058c631ec33ea7cd69afd9515285e822c4670f4730c38885edde` |
-| **`YF3ZH_DEF_8M.bin`** | `8,388,608` | 原版默认版 8MB 纯 BIOS 区（保持原厂默认设置，老显卡/无 GOP 兼容） | `f9b9b030d08bd6cb97bc1b162c4216f9` | `b463e8e4f6ad719714a68e7d5ab743b85236f2b97eddcb2957a48982b1fc1937` |
-| **`YF3ZH.ROM`** | `16,777,216` | 魔改 16MB 完整镜像（前 8MB IFD/ME 与原厂逐字节一致） | `3808e71d7d5e51fb81b324bd58ff6bf1` | `1399be03de72441f5dec7c092dbb12808f115c8b460fc995bd88bf9239df2b39` |
-| **`YF3ZH_DEF.ROM`** | `16,777,216` | 原版默认版 16MB 完整镜像（前 8MB 原厂 IFD/ME，保持原厂默认设置，老显卡兼容） | `e0585751eb118e1667cb6c6b9817795b` | `8caa4170edd2096b5d79c4e574c79d45bf6a4c76239367fc15b51666585b743f` |
+| **`YF3ZH_8M.bin`** | `8,388,608` | 魔改 8MB 纯 BIOS 区（`0x800000–0xFFFFFF`，Windows `-bios` 首选） | `b8ce8b1942fec2d1bf97c87635244a77` | `3e47a9cdc38951edc38212c0f3597447c58cf9eb59b8a346da881d8c6df0fbb2` |
+| **`YF3ZH_DEF_8M.bin`** | `8,388,608` | 原版默认版 8MB 纯 BIOS 区（保持原厂默认设置，老显卡/无 GOP 兼容） | `de807a3709c49d0c53b6757f7b8636b4` | `0ae64b7cab81217c2b3f71c80fc2ed5af7870e19cf4b4650de06e88bdbd785aa` |
+| **`YF3ZH.ROM`** | `16,777,216` | 魔改 16MB 完整镜像（前 8MB IFD/ME 与原厂逐字节一致） | `eed6d053374c101d7329f2b8b27d0656` | `73143112dfb1e2622189a6df6bbc2fa6db20f9e601d03cc34e70b825e741abce` |
+| **`YF3ZH_DEF.ROM`** | `16,777,216` | 原版默认版 16MB 完整镜像（前 8MB 原厂 IFD/ME，保持原厂默认设置，老显卡兼容） | `044b85187adf74e9b37e7ddebf5d011e` | `6627bfdeb1f772d2dbb7ca239f4c51a06341bcfea4a08dc3b619f5a15df9ab65` |
 | [`bak/X99YF3.bin`](bak/X99YF3.bin) | `16,777,216` | 原厂 16MB 底包（`G3X99911`，`2021-06-28`） | `dfe48c0ae50056f9c78f54b1bc80eced` | `21f3e9ffcf88e8701661c49f6b756dd5264760427e79c8cf86c3bd5870da8a57` |
 
 </details>

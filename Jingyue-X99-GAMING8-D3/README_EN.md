@@ -1,4 +1,4 @@
-# JGINYUE X99 GAMING8 D3 — SnowMod-X99BIOS Bilingual Modded BIOS (`SnowMod-GM8D3-v5.5`)
+# JGINYUE X99 GAMING8 D3 — SnowMod-X99BIOS Bilingual Modded BIOS (`SnowMod-GM8D3-v5.6`)
 
 > `兼容性体检.bat` creates a local hardware report without running FPT. Review it and press C to copy. Share only the JSON, never logs or backups.
 
@@ -31,11 +31,11 @@
 
 ## Key Features
 - Removed `0x306F2:0x43` microcode from `FV[3]` `17088572` while keeping `0x306F0:0xFFFF0017`, `0x306F1:0x14`, `0x406F0:0x14`, and E5 v4 `0x406F1:0xB000036` (`MPDT` pinned at `ffs_end - 0x10`, `FIT[5]` cleared)
-- Injected `A134C001` v5.5 (`Gm8d3A134Dg`, `IntelSetup=0x17CA`) with `ocBins==7` unlocked ratio handling, `SmOcSnap` 56B snapshot, `MSR 0x601` PP0 current limit, `<=1000 mV` guard, and 3-site `PpmInitialize` patch
+- Injected `A134C001` v5.6 (`Gm8d3A134Dg`, `IntelSetup=0x17CA`) with `ocBins==7` unlocked ratio handling, `SmOcSnap` 56B snapshot, `MSR 0x601` PP0 current limit, `<=1000 mV` guard, and 3-site `PpmInitialize` patch
 - Native `PciBus` ReBAR ported from `KLX99109` (`Setup=0x4E`, `Above 4G=0x17`); active right after Clear CMOS (**no `ReBarState.exe` needed**)
 - Unlocked hidden `Platform` IFR menus (`Page Policy`, `Memory Training`, `XE Ratio Limit`, `OverClocking Feature`), expanded `.rsrc`/shifted `.reloc` to insert `Form 0x0081` (`Memory Timings & Voltage Override`) and synced `$SPF` (2,111 `ControlPtr`s, `IfrInfo` `206992->207007`, `CONTROL_INFO`, `PageParentID`); aligned `GraphicsConsole` & `CsmVideo` Mode 0 to `800×600`
 - Four-store sweet-spot defaults: `Above 4G = Enabled`, `CSM = Disabled`, `Storage/Video/Other PCI OpROM = UEFI`, `OverClocking Feature = Enabled`, `Overclocking Lock = Disabled` (inverted `RAW=1`), `Package C State = C0/C1`, `C3/C6 = Disabled`, `PL1 Ovrd = Enabled`, `PL1 Tau = 56s`, `Core -30 mV`, `CLR -20 mV`, `SA 0 mV`, `PCH DMI ASPM = Disabled`, `L1 Substates = Disabled`, `MemTest = Disabled`; companion `*_DEF` keeps stock defaults for legacy/non-GOP GPUs
-- Three-layer branding (`SnowMod-GM8D3-v5.5` in `AMITSE`, `SnowModBrandDxe` `5A90D301`, `SnowModGopLogoDxe` `5A90D302`) and bilingual Chinese localization (`SimSun 16px`, 903 glyphs, 0 missing glyphs, 0 blacklist hits)
+- Three-layer branding (`SnowMod-GM8D3-v5.6` in `AMITSE`, `SnowModBrandDxe` `5A90D301`, `SnowModGopLogoDxe` `5A90D302`) and bilingual Chinese localization (`SimSun 16px`, 903 glyphs, 0 missing glyphs, 0 blacklist hits)
 
 > [!CAUTION]
 > **⚡ v5.5 Power & Thermal Warning**: Sweet-spot defaults enable `PL1 Ovrd` (`1.2x/1.4x` factory TDP), `PL1 Tau = 56s`, `Core -30 mV / CLR -20 mV / SA 0 mV`, and `C0/C1`; `*_DEF` keeps stock conservative defaults (`0 mV`, `1.0x/1.2x TDP`, `Tau = 1s`). Use `Tau = 1s` or `_DEF` on boards with weak VRM cooling.
@@ -44,9 +44,9 @@
 
 | Filename | Description | Size (Bytes) | MD5 | SHA-256 |
 |---|---|---:|---|---|
-| `GM8D3ZH.ROM` | Sweet-spot 16MB full ROM (programmer) | `16,777,216` | `E252B0C9E609406FAA3A04284F9C4C89` | `E6B811CF515A0CDF773D838F1D9EB735239A4CD53EE686D78273D4AE3AEBC7E7` |
-| `GM8D3ZH_8M.bin` | Sweet-spot 8MB BIOS region (Windows/DOS) | `8,388,608` | `CFB9817070CF0E2B20FD202510CA2D26` | `6D8BB29BAE3B290018B998F2CDFAFB83858A55F4F61E8CC3093AB53BB3E59614` |
-| `GM8D3ZH_DEF.ROM` | Stock-defaults companion 16MB | `16,777,216` | `09F99DDBF44C1051E71400F9812E223F` | `EB18A0FD98CEAFE51D475EE85CDEC24193EE6123E159177CCD871D9BD188D0D2` |
-| `GM8D3ZH_DEF_8M.bin` | Stock-defaults companion 8MB | `8,388,608` | `F1183EAD7FF9F76D453431406F761A57` | `8F1C70B360DFDEFC6CD0C80AA898D2A21878A6851B0966F1BF972476CA1DAD6B` |
+| `GM8D3ZH.ROM` | Sweet-spot 16MB full ROM (programmer) | `16,777,216` | `F7DAEF88EE2E295ABC451371C2E29EE2` | `5F112F81AE5EDBA2252FD3ACA30A5A12F33DB3A7B190C7A9A0312F7F77E6BE51` |
+| `GM8D3ZH_8M.bin` | Sweet-spot 8MB BIOS region (Windows/DOS) | `8,388,608` | `526788A6B6A07D98F110490A72C66E23` | `9DC34CCBECCD54535068DA715C48B973D6A9F552EE1ECECAA36120C1FEA390D3` |
+| `GM8D3ZH_DEF.ROM` | Stock-defaults companion 16MB | `16,777,216` | `08A9C9C7E78045274313D13427E6745A` | `E008ECF90063497CFDD0D16ADC76D0F5E3E68C32F88FFC27527F8FEC39E287E0` |
+| `GM8D3ZH_DEF_8M.bin` | Stock-defaults companion 8MB | `8,388,608` | `632A29F00A3ABA4A4AB4E0A1C159D84B` | `1F7CEFD6C5FA6D6E90555AFE009FA6FCDF1038E17FD9C4152115B71841CD1801` |
 
 > **Anti-garble note**: When using `*_DEF` or with CSM enabled, set `CSM -> Video` to `UEFI`, save & reboot, and disable `CSM Support` before enabling `Above 4G Decoding` to avoid garbled Chinese UI.

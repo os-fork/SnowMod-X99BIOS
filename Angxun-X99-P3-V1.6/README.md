@@ -27,7 +27,7 @@
 ## ✨ 刷完能带来什么？
 
 * **中英对照与批注菜单 + SimSun 16px 点阵字库**：左栏精简专业中文，右栏首行保留 `[Original English Name]` 英文原名对照与 `[本固件]` 实效批注，内置 **899 字形** `SimSun 16px` 点阵字库，0 缺字。
-* **E5 v3 全核鸡血 + IA/CLR/SA 独立降压**：内置 `A134C001` v5.5 引擎 + `A134S3Pei` v5.5 + `PpmInitialize` 3 点防覆写补丁（`SmOcSnap` 只读快照可用 `鸡血超频检测.bat` 查看），支持 `5–1000 mV` 负压保护钳位与 `MSR 0x601` 电流上限控制；甜点版默认 `Core -30 mV` / `CLR -20 mV` / `SA 0 mV`、`PL1 Tau = 56s`、`1.2x/1.4x TDP`、`C0/C1`（`_DEF` 版保持原厂默认）。插 E5 v4 也可直插使用。
+* **E5 v3 全核鸡血 + IA/CLR/SA 独立降压**：内置 `A134C001` v5.6 引擎 + `A134S3Pei` v5.6 + `PpmInitialize` 3 点防覆写补丁（`SmOcSnap` 只读快照可用 `鸡血超频检测.bat` 查看），支持 `5–1000 mV` 负压保护钳位与 `MSR 0x601` 电流上限控制；甜点版默认 `Core -30 mV` / `CLR -20 mV` / `SA 0 mV`、`PL1 Tau = 56s`、`1.2x/1.4x TDP`、`C0/C1`（`_DEF` 版保持原厂默认）。插 E5 v4 也可直插使用。
 * **原厂原生 ReBAR 开箱即用（免工具）**：保留原厂原生 `PciBus` ReBAR 引擎，默认开启 `大于 4G 地址解码`（`Setup[0x47]`）与 `Resizable BAR 支持`（`Setup[0x48]`）并禁用 `CSM`（`Setup[0x74]`），清 CMOS 后无需运行 `ReBarState.exe`。
 * **解锁隐藏菜单 + 稳定性调优**：解除 `超频设置 (0x03F0)`、`页面策略 (0x007D)`、`内存训练 (0x007E)`、`XE 倍频限制 (0x0381)` 隐藏限制（原厂已开放 `内存时序与电压手动调节 0x0081`），默认关闭 C3/C6、PCIe ASPM/L1 节能与 MemTest。
 
@@ -63,19 +63,19 @@
 
 | 文件 | 大小 (Bytes) | 说明 | MD5 | SHA-256 |
 |---|---:|---|---|---|
-| **`AXP3V16ZH_8M.bin`** | `8,388,608` | 魔改 8MB 纯 BIOS 区（Windows `-bios` 首选） | `b130353bab936580188d018c74d611f2` | `850ea577603c88fb03335ed90e0e9676935d287b3b77190e1c1953a3c42020d5` |
-| **`AXP3V16ZH_DEF_8M.bin`** | `8,388,608` | 原版默认版 8MB 纯 BIOS 区（老显卡/无 GOP 兼容） | `2ea0d473f73f0b74cd36c2fffd46f1dd` | `4e1a09ef221d28eb667532a7600e1bafba37aea9bda1ec4b24a65e540fab377e` |
-| **`AXP3V16ZH.ROM`** | `16,777,216` | 魔改 16MB 完整镜像（前 8MB 原厂 IFD/ME） | `bbe12fe1ecab4fdb73515462b42af188` | `a0564fa21554b4cb23b09d2e5b74db8402ebf2f54818e421615994b076cb1d0a` |
-| **`AXP3V16ZH_DEF.ROM`** | `16,777,216` | 原版默认版 16MB 完整镜像（前 8MB 原厂 IFD/ME） | `f5cc3205ac4139413e03fcbab81f922c` | `970dde43070fff32e441176407203c97cd573fa629b3aad985c0d5e937aa090c` |
+| **`AXP3V16ZH_8M.bin`** | `8,388,608` | 魔改 8MB 纯 BIOS 区（Windows `-bios` 首选） | `b3583277d2fa3cc3061bae6348855db7` | `c3e6e13e8aa5bab0aede6823c8afc68780bbda01da306a77ea737ebe102d4b22` |
+| **`AXP3V16ZH_DEF_8M.bin`** | `8,388,608` | 原版默认版 8MB 纯 BIOS 区（老显卡/无 GOP 兼容） | `af756ad36d0a4a2e353deef702ecea4c` | `d09d87ae37d2f41357e91b5afbf57a55b0c1e443615e02a351d7b70bfc686e50` |
+| **`AXP3V16ZH.ROM`** | `16,777,216` | 魔改 16MB 完整镜像（前 8MB 原厂 IFD/ME） | `843d692f1b95e4c3f2f456cd95866b2c` | `f971d0c2950b73a1f3dfef94773ea1552616d98ecc8f5534cb5872cac146ddc4` |
+| **`AXP3V16ZH_DEF.ROM`** | `16,777,216` | 原版默认版 16MB 完整镜像（前 8MB 原厂 IFD/ME） | `48b2e75e311d67c1bee8be71db1836d3` | `1aedb1db605c79e0fc3936f7d2f72570d27f0087122316d090fec8ad5f8a7de2` |
 | [`bak/X99P3010.bin`](bak/X99P3010.bin) | `16,777,216` | 原厂 16MB 底包（`X99P3010`，2026-03-11） | `69aa48296498739fc3e3a8ad5ac3e79b` | `cce5d169c9d3f17a3f3782ae04e0f3ff2f69639abf14d922cc04e7dbfba2dbf1` |
 
 <details>
 <summary>⚙️ 点击展开：底层技术摘要</summary>
 
 * **微码与 FIT/MPDT**：仅移除 `0x000306F2 rev 0x3D`，保留 `0x0306F1 (0x80000013)`、`0x0406F0 (0x00000014)` 与 E5 v4 `0x0406F1 (0x0B000038)`，固定 `MPDT` 尾标并更新 `FIT Type 0x01`。
-* **`A134C001` v5.5 + `A134S3Pei` v5.5 + `PpmInitialize` 3 点补丁**：适配 `IntelSetup = 0x17CB`（`OC Feature=0x161E`、`OC Lock=0x13DC` 反向逻辑、`PL1=0x13B5/0x13B7/0x13B8`、`Core=0x1644/0x1646`、`CLR=0x167F/0x1681`、`SA=0x1684/0x1686`）；诊断标签 `P316A134Dig`。
+* **`A134C001` v5.6 + `A134S3Pei` v5.6 + `PpmInitialize` 3 点补丁**：适配 `IntelSetup = 0x17CB`（`OC Feature=0x161E`、`OC Lock=0x13DC` 反向逻辑、`PL1=0x13B5/0x13B7/0x13B8`、`Core=0x1644/0x1646`、`CLR=0x167F/0x1681`、`SA=0x1684/0x1686`）；诊断标签 `P316A134Dig`。
 * **菜单解锁与四重默认同步**：原位解锁 `0x03F0`（`0x168AC`）、`0x007D/0x007E`（`0x388FE`）、`0x0381`（`0x3B6EC`）；`Setup = 0x7E`（`Above 4G=0x47`、`ReBAR=0x48`、`CSM=0x74`、`Storage/Video/Other=0x7A/0x7B/0x7C`），四重默认存储（`NVRAM`/`9221315B`/`$SPF`/`IFR`）全同步。
-* **品牌与字库**：`AMITSE` 顶底栏 `SnowMod-X99BIOS`、`SnowModBrandDxe`（`SnowMod-AXP3V16-v5.5` / `12/23/2026`）、静态 Logo `492×400`、`SimSun 16px` `899` 字形（0 缺字、0 黑名单）。
+* **品牌与字库**：`AMITSE` 顶底栏 `SnowMod-X99BIOS`、`SnowModBrandDxe`（`SnowMod-AXP3V16-v5.6` / `01/01/2027`）、静态 Logo `492×400`、`SimSun 16px` `899` 字形（0 缺字、0 黑名单）。
 * **校验提示**：`UEFIExtract_win64.exe report` 在 BIOS 区（`>=0x800000`）0 告警；原厂只读 ME 区（`0x10D0–0x1210`）存在 11 条原厂 `FPT entry | Invalid` 占位项，未做任何修改。
 
 </details>

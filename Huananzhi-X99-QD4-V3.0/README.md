@@ -22,7 +22,7 @@
 ## ✨ 刷完能带来什么？
 
 * **专为玩家重构的中英对照与批注菜单**：左栏精简专业中文，右栏首行置顶 `[Original English Name]` 英文原名对照，关键项补充 `[本固件]` 实效批注；内置 `SimSun 16px` 点阵字库，全固件 0 缺字。
-* **E5 v3 全核鸡血 + IA/CLR 独立降压（`v5.5`）**：免外挂 EFI 驱动，内置 `A134C001` v5.5 引擎（搭配原厂未改动的 `PpmInitialize` 规避锁频风险）与 `A134S3Pei` S3 唤醒恢复，甜点版默认 `Core -30 mV` / `CLR -20 mV` / `SA 0 mV`、`PL1 Tau = 56s`、`1.2x/1.4x TDP`（`_DEF` 保持 `0 mV` 原厂默认）；插 E5 v4 也可直插使用。
+* **E5 v3 全核鸡血 + IA/CLR 独立降压（`v5.6`）**：免外挂 EFI 驱动，内置 `A134C001` v5.6 引擎（搭配原厂未改动的 `PpmInitialize` 规避锁频风险）与 `A134S3Pei` S3 唤醒恢复，甜点版默认 `Core -30 mV` / `CLR -20 mV` / `SA 0 mV`、`PL1 Tau = 56s`、`1.2x/1.4x TDP`（`_DEF` 保持 `0 mV` 原厂默认）；插 E5 v4 也可直插使用。
 * **自带原生 ReBAR（免工具）**：移植同源原生 `PciBus` 并绑定 `大于 4G 地址解码`，清 CMOS 后开箱生效，**不需要再运行 `ReBarState.exe`**。
 * **开箱稳定性优化**：默认调优 C-State（C0/C1 封装限制、关闭 C3/C6）、关闭 PCIe ASPM/L1 节能与 MemTest 快速开机，降低降压待机冻屏及掉卡风险。
 * **配套 Win10/11 防蓝屏微码开关**：附带微软签名级微码旁路脚本，完美适配 Win10/11。
@@ -52,7 +52,7 @@
 2. 甜点版默认已启用超频总开关、原生 ReBAR 及 `Core -30 mV` / `CLR -20 mV` / `SA 0 mV`、`PL1 Tau = 56s`、`1.2x/1.4x TDP`（`_DEF` 版为 `0 mV` 原厂默认）。如需手动微调，进入 **`Intel 平台设置 → 超频设置`**。
 
 > [!CAUTION]
-> **⚡ v5.5 供电与散热安全警告**：供电散热较弱、无风道直吹或 MOS 管已老化的 X99 主板，建议将 `PL1 Tau` 调回 `1s` / 关闭 `PL1 Ovrd`（或改刷 `_DEF` 版），严禁盲目拉高瓦数或关闭 SVID 通信长时间烤机！
+> **⚡ v5.6 供电与散热安全警告**：供电散热较弱、无风道直吹或 MOS 管已老化的 X99 主板，建议将 `PL1 Tau` 调回 `1s` / 关闭 `PL1 Ovrd`（或改刷 `_DEF` 版），严禁盲目拉高瓦数或关闭 SVID 通信长时间烤机！
 
 ### 第 3 步：按需开启 Win10/11 微码开关（仅 E5 v3 鸡血需要）
 先用 **CPU-Z / HWiNFO** 检查全核睿频是否已生效：**已生效则无需运行**；仅当鸡血未生效时，再以管理员身份运行 [`微码开关工具.bat`](微码开关工具.bat) 按 **`Y`** 启用微软签名微码旁路并重启（随时按 **`R`** 无损还原；**切勿手动直接删除 `System32\mcupdate_GenuineIntel.dll`**）。
@@ -64,7 +64,7 @@
 | 文件 | 大小 (Bytes) | MD5 | SHA-256 |
 | :--- | ---: | :--- | :--- |
 | `bak/QD4V01.bin`（官方原厂 16MB 底包） | `16,777,216` | `b40a9908c496d1e36c77761d6a44a490` | `7c7abaf8c33041e4272da4bb65020b31692279ef81b9ad01faead5fd7258711d` |
-| `QD4V30ZH.ROM`（16MB 甜点默认版） | `16,777,216` | `2d99b6e13f4860fa204f4dcd52938a32` | `0df2dd7099a98ea22ee57288a2cb41a61d48938f76b09a2346dcffbcac393a34` |
-| `QD4V30ZH_8M.bin`（8MB 甜点默认版 · 推荐） | `8,388,608` | `47e6dc02cc7bd4d4879f58cc6a587d2d` | `21698f8e0be9b484c56e0bbf49ba75c5e2b1cf38fdc8fa3bd1dab279d1c5d3fc` |
-| `QD4V30ZH_DEF.ROM`（16MB 原版默认版） | `16,777,216` | `0e34a1506d62d2b7f11aca4c185f6f5e` | `e6d31b449de851757463d259cc7147d01e2da51f6f13f8c7f1d2abdb0a8ba37a` |
-| `QD4V30ZH_DEF_8M.bin`（8MB 原版默认版） | `8,388,608` | `b675a4b77b5309211fd867434107b9d8` | `733e56cef4e983ca82c7bc235f245130e01cc1b1a7c786a54c616561d4b25c76` |
+| `QD4V30ZH.ROM`（16MB 甜点默认版） | `16,777,216` | `4b5d95fe2dc3e04f66dfaa2137938ccc` | `2ffaecf3715ad7cb0f8975e2498d1d6829af2ba488bb6985a8a052cbf31c3ce7` |
+| `QD4V30ZH_8M.bin`（8MB 甜点默认版 · 推荐） | `8,388,608` | `aedf6da0b8721ffe1b18f167d6f1dfcf` | `653693cde01a29a99e17f58f2e4f10c761545d9064969e9296c14c649afd3840` |
+| `QD4V30ZH_DEF.ROM`（16MB 原版默认版） | `16,777,216` | `192f1bb9c16f7734b1d0dea3312b0520` | `a2ea51bebb9424a8ed1c467c42a1f249cafa6ea245c006a3aca7c4db1ca81118` |
+| `QD4V30ZH_DEF_8M.bin`（8MB 原版默认版） | `8,388,608` | `16498054b9286a240abeefb1c1ddcde0` | `647cc222a4f59860565bcaf5a669d6bc88b4381cbc8cd0bf083e7a8bb2d5366e` |

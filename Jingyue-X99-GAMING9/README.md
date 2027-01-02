@@ -1,4 +1,4 @@
-# 精粤 JGINYUE X99 GAMING9 大板 (V2.0) — SnowMod-X99BIOS 魔改双语中文 BIOS（`SnowMod-GM9-v5.5`）
+# 精粤 JGINYUE X99 GAMING9 大板 (V2.0) — SnowMod-X99BIOS 魔改双语中文 BIOS（`SnowMod-GM9-v5.6`）
 
 > `兼容性体检.bat` 只读检测硬件，不运行 FPT。检查内容后按 C 复制。反馈时仅分享兼容性 JSON，切勿公开原始日志或备份。
 
@@ -32,19 +32,19 @@
 
 ## 主要特性
 - 精准移除 `0x306F2:0x3D` 微码，保留 `0x306F1:0x80000013`、`0x406F0:0x14`、`0x406F1:0xB000038`（完整保留 E5 v4 Broadwell-EP 支持，同步修正 `MPDT` 尾标与 `FIT` 指针）；官网“鸡血 BIOS 不支持 E5 v4”仅针对官方旧版固定负压鸡血包，本魔改版保留完整 E5 v4 微码且 `A134C001` v5.5 自动识别 CPU
-- 注入 `A134C001` v5.5（`Gm9A134Dig`）动态全核睿频与调压，配合 `PpmInitialize` 三点防覆写（`sigB`）及 `A134S3Pei`（S3 唤醒恢复）；默认偏移 `0 mV`、偏移符号 `[-]`
+- 注入 `A134C001` v5.6（`Gm9A134Dig`）动态全核睿频与调压，配合 `PpmInitialize` 三点防覆写（`sigB`）及 `A134S3Pei`（S3 唤醒恢复）；默认偏移 `0 mV`、偏移符号 `[-]`
 - 原厂 `PciBus`（`0x7F79`）不含原生 ReBAR（与 `Juxieshi-X99-MR9D-PLUS-V2.1` 原厂逐字节一致）；已同源移植 `F8D-V2.0` 原生 `PciBus` ReBAR 并绑定 `Above 4G Decoding` 偏移 `0x48`，清 CMOS 后直接生效，**无需运行 `ReBarState.exe`**
 - 解锁 `Platform` IFR 隐藏菜单（`OverClocking Feature` / `XE Ratio Limit` 等，2 处 suppress/grayout）
 - 甜点版四重默认存储同步（`FV[0] StdDefaults` + `9221315B` + `$SPF` + `IFR`）：`Above 4G Decoding = Enabled (0x48=1)`（联动 ReBAR）、`CSM Support = Disabled (0x74=0)`、`Storage/Video/Other PCI OpROM = UEFI (0x7A/0x7B/0x7C=1)`、`ACPI Sleep State = S3 (0x2A=2)`、`OverClocking Feature = Enabled (0x161E=1)`、`Overclocking Lock = Disabled (0x13DC=1，反向逻辑)`、`Core/CLR/SA Offset Prefix = [-] (0x1646/0x1681/0x1686=1)`（偏移量 `0 mV`）、`Package C State limit = C2`、`CPU C3/C6 report = Disabled`、`PCH DMI ASPM = Disabled`、`MemTest = Disabled`；同步提供 `*_DEF` 原版默认伴随版（兼容无 GOP 老显卡）
-- 三层品牌印记（`AMITSE` 顶底栏 `SnowMod-GM9-v5.5`、`SnowModBrandDxe` `5A90D301`、`SnowModGopLogoDxe` `5A90D302`）；双语专业汉化 + `SimSun 16px` 点阵字库（915 字模，`0` 缺字，`0` 机翻黑名单）
+- 三层品牌印记（`AMITSE` 顶底栏 `SnowMod-GM9-v5.6`、`SnowModBrandDxe` `5A90D301`、`SnowModGopLogoDxe` `5A90D302`）；双语专业汉化 + `SimSun 16px` 点阵字库（915 字模，`0` 缺字，`0` 机翻黑名单）
 
 ## 镜像清单与哈希校验
 
 | 文件名 | 说明 | 大小 (Bytes) | MD5 | SHA-256 |
 |---|---|---:|---|---|
-| `GM9ZH.ROM` | 甜点版 16MB 完整镜像（编程器） | `16,777,216` | `4622DD7DC17EA54240E3FE4E4172B1BA` | `6BCD75EAA1D72721E0CA599FDCAAFE5623EB59D491D9F9D0375B2E5FAD58DD28` |
-| `GM9ZH_8M.bin` | 甜点版 8MB BIOS 区（Windows/DOS 刷写） | `8,388,608` | `4029147090A02A4E6DD62EE41A9AC3BC` | `7A671BC1EC8EB72C181408D120F60BFDF8398BF4D43EBB2AB16812487884BEA3` |
-| `GM9ZH_DEF.ROM` | 原版默认伴随版 16MB（防黑屏/老卡） | `16,777,216` | `00CB3CCB83D413D0D1BB774559CF8A0F` | `ED5D3A7D7C044AAC805E0D541DE1CADC71D70EED8DCF3DAC1EEDD922CCFCD6F0` |
-| `GM9ZH_DEF_8M.bin` | 原版默认伴随版 8MB（防黑屏/老卡） | `8,388,608` | `01C4B3E979F99915DD5AABBB4E24782E` | `917DFECEE26605E6DA44377E7DB2156DFA7217C990B0A97864AF153E185AA9F2` |
+| `GM9ZH.ROM` | 甜点版 16MB 完整镜像（编程器） | `16,777,216` | `920E6DCCDB015375CB1933B5A3E089A1` | `024E12A6DE35B751C616D0080AED91A592FB37B0CF51ECB60155FFA1F97EDD0C` |
+| `GM9ZH_8M.bin` | 甜点版 8MB BIOS 区（Windows/DOS 刷写） | `8,388,608` | `68AF41D3FF9ED82A61FE294C698B1BD1` | `3488D6246001C86BC276E8BDBEE8DE4A784ABE9072F9811A616F3BA7B4D583F9` |
+| `GM9ZH_DEF.ROM` | 原版默认伴随版 16MB（防黑屏/老卡） | `16,777,216` | `6B28BBC302E13E0E12FF94CCD8FC39DE` | `36A527FABE033301006A51420A7160DAD21FAA8BBF26FA7680DF7E379D9C7E62` |
+| `GM9ZH_DEF_8M.bin` | 原版默认伴随版 8MB（防黑屏/老卡） | `8,388,608` | `62DEF17FB5D6B65E7BFA31AAD7D3234D` | `81834A7D038CD7E96436DA6D4F739FC205A1FB81FF21D903C5EB6BDC24ADE277` |
 
 > **防乱码提示**：如使用 `*_DEF` 或在 CSM 开启状态下进 BIOS，开启 `Above 4G Decoding` 前必须先将 `Video OpROM` 设为 `UEFI` 并重启、禁用 `CSM Support`，否则中文界面会出现乱码。

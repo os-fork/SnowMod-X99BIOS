@@ -69,10 +69,10 @@
 | `CPU C 状态控制 → 封装 C 状态限制 / C3 / C6 报告` | `C0/C1 状态` / `禁用` / `禁用`（已默认） | 防止大幅降压下轻重负载切换瞬间掉压冻屏 |
 
 > [!WARNING]
-> **调压前必看：`偏移符号` 必须选 `[-]`（负号，本固件已预设）！** 切勿改成 `[+]`（引擎会安全跳过正压）；`A134C001` v5.5 保留 OC Mailbox 防溢出保护 `<= 1000 mV`（锁倍频 E5-26xx v3 仅支持 `[-]`；不锁倍频 XE / 16xx v3 已支持 `[+]` 与固定电压 Override）。
+> **调压前必看：`偏移符号` 必须选 `[-]`（负号，本固件已预设）！** 切勿改成 `[+]`（引擎会安全跳过正压）；`A134C001` v5.6 保留 OC Mailbox 防溢出保护 `<= 1000 mV`（锁倍频 E5-26xx v3 仅支持 `[-]`；不锁倍频 XE / 16xx v3 已支持 `[+]` 与固定电压 Override）。
 
 > [!CAUTION]
-> **⚡ v5.5 供电与散热安全警告（必读）**：`v5.5` **甜点版**默认已开启 `PL1 Ovrd = 启用`、`PL1 / PL2 = Auto`（按 CPU 出厂熔丝 TDP **`1.2x / 1.4x`** 运行）、`长期功耗时间窗口 (PL1 Tau) = 56s`、`Core -30 mV` / `CLR -20 mV` / `SA 0 mV` 与 `C0/C1`；**`_DEF` 伴随版保持原厂保守默认**（`0 mV`、`1.0x / 1.2x TDP`、`Tau = 1s`）。**供电散热较弱、无风道直吹或 MOS 管已老化的 X99 主板，建议将 `PL1 Tau` 调回 `1s` / 关闭 `PL1 Ovrd`（或改刷 `_DEF` 版），严禁盲目拉高瓦数或关闭 SVID 通信长时间烤机，以免烧毁供电！**
+> **⚡ v5.6 供电与散热安全警告（必读）**：`v5.6` **甜点版**默认已开启 `PL1 Ovrd = 启用`、`PL1 / PL2 = Auto`（按 CPU 出厂熔丝 TDP **`1.2x / 1.4x`** 运行）、`长期功耗时间窗口 (PL1 Tau) = 56s`、`Core -30 mV` / `CLR -20 mV` / `SA 0 mV` 与 `C0/C1`；**`_DEF` 伴随版保持原厂保守默认**（`0 mV`、`1.0x / 1.2x TDP`、`Tau = 1s`）。**供电散热较弱、无风道直吹或 MOS 管已老化的 X99 主板，建议将 `PL1 Tau` 调回 `1s` / 关闭 `PL1 Ovrd`（或改刷 `_DEF` 版），严禁盲目拉高瓦数或关闭 SVID 通信长时间烤机，以免烧毁供电！**
 
 ### 第三步：按需开启 Win10/11 微码安全旁路与验证
 
@@ -118,8 +118,8 @@ A：
    * 原厂底包为 8MB 纯 BIOS Region（`bak/ZX_X99D3V1.2.rom`，`$FID = KLX99109`），完整保留原机静态 SMBIOS、SIO（`NCT5532D`）驱动等底层组件；
    * `GraphicsConsole` 与 `CsmVideo` Mode 0 从非标准 `640×480` 修正对齐为 `800×600`；
    * `AMITSE` 顶/底栏更新为 `SnowMod-X99BIOS`（重算 PE CheckSum），注入 `SnowModBrandDxe`（`SnowMod-ZXD3V12-v5.5`）更新品牌与 SMBIOS 信息（产品名 `ZX-X99D3 V1.2 (SnowMod-X99BIOS)`，版本 `V1.2 / SnowMod-v5.1`）。
-2. **`A134C001` v5.5 鸡血调压 + `IntelSetup` 适配**
-   * 针对本板 `IntelSetup`（总长 **`0x17CA`**，诊断变量 `Sm17CAA134D`）注入 `A134C001` v5.5，支持全核睿频解锁与 IA / CLR / SA 三路独立 `[-]` 负压（`5–110 mV`），并同步 PL1/PL2 与 PCU CSR 功耗墙；
+2. **`A134C001` v5.6 鸡血调压 + `IntelSetup` 适配**
+   * 针对本板 `IntelSetup`（总长 **`0x17CA`**，诊断变量 `Sm17CAA134D`）注入 `A134C001` v5.6，支持全核睿频解锁与 IA / CLR / SA 三路独立 `[-]` 负压（`5–110 mV`），并同步 PL1/PL2 与 PCU CSR 功耗墙；
    * `Overclocking Lock` 按反向逻辑修正为 `RAW=1`（解锁）；`has_s3_option=false`，原厂 IFR 的 `ACPI Sleep State` 仅开放 `Suspend Disabled`，甜点版保持原厂默认。
 3. **移植原生 ReBAR `PciBus` + `Form 0x0081` 解锁与 `$SPF` 同步 + 脏 NVRAM 清理**
    * 移植 `Huananzhi-X99-TF-V3.0` 的原生 ReBAR `PciBus`，完成 `Setup=0x4F` 重定位并绑定 `Above 4G Decoding @ Setup[0x17]`；四重默认存储同步启用 `Above 4G` / `ReBAR`、禁用 `CSM`、OpROM 统一为 UEFI，清 CMOS 后无需 `ReBarState.exe`；
@@ -151,8 +151,8 @@ Koenao-ZX-X99D3-V1.2/
 
 | 文件 | 大小 (Bytes) | 说明 | MD5 | SHA-256 |
 |---|---:|---|---|---|
-| **`ZXD3V12ZH_8M.bin`** | `8,388,608` | 甜点版 8MB 纯 BIOS Region（`-bios` 首选） | `7640690ec7fb1b63446d6370de6c909e` | `aa1b3f207797df7dc6264466c2b7f582e10fbf2345e8abe46f2aa6731c295600` |
-| **`ZXD3V12ZH_DEF_8M.bin`** | `8,388,608` | 原版默认版 8MB 纯 BIOS Region（保留原厂默认，老显卡/无 GOP 兼容） | `ad8fdc6c44f3e4ad63b7e0d3a184ee45` | `f9a3f22809f6dc53f8d59f8705cc9f8ba2fb7b7e0d52f71b5b620055263e1c77` |
+| **`ZXD3V12ZH_8M.bin`** | `8,388,608` | 甜点版 8MB 纯 BIOS Region（`-bios` 首选） | `3d828821f1f6bfa03dd852b01083df36` | `c70238f2758f2d3b5e95e4b7897b6b43ff363c4177260545f0e7a65f049a0b85` |
+| **`ZXD3V12ZH_DEF_8M.bin`** | `8,388,608` | 原版默认版 8MB 纯 BIOS Region（保留原厂默认，老显卡/无 GOP 兼容） | `7b6055766d9b51ce5c0d9202bc467e26` | `8cafff2cde2d57c5183ef3f2e71f78d80045526857903645db3a12345301c01e` |
 | [`bak/ZX_X99D3V1.2.rom`](bak/ZX_X99D3V1.2.rom) | `8,388,608` | 原厂 8MB 纯 BIOS Region 底包（`$FID = KLX99109`，`2020-12-23`） | `7D173807FE95B23319352CA9DDE11971` | `4389AB526AA31FEE7708C9A3414A92854E19F65208FFF2BBBE533F5FD7A02E6F` |
 
 </details>

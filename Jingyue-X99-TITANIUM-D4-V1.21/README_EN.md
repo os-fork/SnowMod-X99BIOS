@@ -21,7 +21,7 @@ Deeply customized from the official JGINYUE **X99 TITANIUM D4 ATX V1.21** stock 
 ## ✨ What You Get After Flashing
 
 - **Chinese–English Reference & Annotation UI**: Localized `AMITSE`, `Setup`, and `Platform` with `[Original English Name]` and **`[本固件]`** notes plus embedded `SimSun 16px` font (`103` narrow + `786` wide, `889` glyphs total, **0 missing glyphs**).
-- **Dynamic E5 v3 Turbo Unlock + 3-Rail IA/CLR/SA Undervolt & S3 Resume**: `A134C001` v5.5 (`0x17A4` `IntelSetup`) + `A134S3Pei` (`5–110 mV` undervolting, `PpmInitialize` 3-site decoupled PL1/PL2 with `Auto` fused TDP default and `300W/350W` manual clamp).
+- **Dynamic E5 v3 Turbo Unlock + 3-Rail IA/CLR/SA Undervolt & S3 Resume**: `A134C001` v5.6 (`0x17A4` `IntelSetup`) + `A134S3Pei` (`5–110 mV` undervolting, `PpmInitialize` 3-site decoupled PL1/PL2 with `Auto` fused TDP default and `300W/350W` manual clamp).
 - **Stock Native Resizable BAR**: Stock `PciBus` (`69,440 B`) with PCIe ExtCap `0x15` (`Setup[0x34]` Above 4G + `Setup[0x35]` Re-Size BAR); Sweet-Spot defaults `Above 4G = Enabled`, `Re-Size BAR = Enabled`, `CSM = Disabled`, `OpROM = UEFI`.
 - **Microcode Cleanup & Hidden Menu Unlocks**: Removed `0x306F2` while preserving E5 v4 `0x0406F1` rev `0xB00002E`, `MPDT`, and `FIT`; unlocked `OverClocking Feature`, `Page Policy`, `Memory Training`, `XE Ratio Limit`, and `Memory Timings & Voltage Override`.
 
@@ -50,14 +50,14 @@ Deeply customized from the official JGINYUE **X99 TITANIUM D4 ATX V1.21** stock 
 <details>
 <summary>⚙️ Click to expand: Architecture & Checksums</summary>
 
-- `A134C001` v5.5 (`IntelSetup 0x17A4`, `Tid4A134Dig`) + `A134S3Pei` (`FV[2]`) + `PpmInitialize` (`3FFCAE95`, `15,008 B` `sigB`) 3-site patch + `SnowModBrandDxe` (`SnowMod-TID4-v5.5`) + `AMITSE` banners (`<DEL> / <ESC>`).
+- `A134C001` v5.6 (`IntelSetup 0x17A4`, `Tid4A134Dig`) + `A134S3Pei` (`FV[2]`) + `PpmInitialize` (`3FFCAE95`, `15,008 B` `sigB`) 3-site patch + `SnowModBrandDxe` (`SnowMod-TID4-v5.6`) + `AMITSE` banners (`<DEL> / <ESC>`).
 
 | File | Size (Bytes) | MD5 | SHA-256 |
 |---|---:|---|---|
-| **`TID4ZH_8M.bin`** | 8,388,608 | `430af50d5121e1a6a0ea5e1c0436fc81` | `a0b4ddd4a5323fd6947cf2378d272ce18378e2893f54b45fd203dac8057f761a` |
-| **`TID4ZH_DEF_8M.bin`** | 8,388,608 | `1bc006107329073ded796563fe9ed9ef` | `03c247f7790ac889a247e08cf74d7a0ab959e5a518b46269e8bacbe24b258f8d` |
-| **`TID4ZH.ROM`** | 16,777,216 | `d6840d1c7adf9a011359c2352507b048` | `8b818dc10ec3e8e580f5dcb344eb4044b69450957be90d9d449686a3c8afe93b` |
-| **`TID4ZH_DEF.ROM`** | 16,777,216 | `93a0aefbdbb115ecbabfc6a2aa879584` | `e0c13d86d947e05eb8585cee516e3f8e4604bd9128be9522dbff636a1527b3bf` |
+| **`TID4ZH_8M.bin`** | 8,388,608 | `a94c65a315ee00b6bd7ae9979caf4001` | `c80eec77e318da2dc94c49479c14f4b35bcd7926c0decf2046e6cfe1ff75b40a` |
+| **`TID4ZH_DEF_8M.bin`** | 8,388,608 | `a14270f06feb08920c8f0037ff484cb6` | `57d2d851c872f41de4e6c0d600b9fcc75bc06b55e33814ec2da5e6df79d13418` |
+| **`TID4ZH.ROM`** | 16,777,216 | `dfb4acdaeb1bb0a1ae06737afb7baaf2` | `40230752befdf0af00aab67c05048b2844be0739366af6944bdb4f6d5eae0fac` |
+| **`TID4ZH_DEF.ROM`** | 16,777,216 | `b775f3b5ecfcc600f06f1b97a4833506` | `a13adf8706886c070fe5fecc6feb5c62b5aafd99fd8ff6c0213935ae8cc0b5a9` |
 | [`bak/JGINYUE_X99M.bin`](bak/JGINYUE_X99M.bin) | 16,777,216 | `769c5792ff5e319c2c0bbe93803d9842` | `3baa38e3d705a8bbcf7ec036f269aea40fc894ea42d95e2ba1ff9b36fd15d9f5` |
 | `fparts.txt` | 9,857 | `98e6115a9af61d0e3ccbd4d92bad7177` | `85692f7cfe2488c15329660461bc79991288ca917df36703d08e972ac11cf9f` |
 | `fpt.exe` | 688,816 | `ba1f937958ddf06165b5323332b86414` | `96f4785b1488b9b2dbe7a33aa32fcadceb79ef7f28d0296bb183355fc002598b` |

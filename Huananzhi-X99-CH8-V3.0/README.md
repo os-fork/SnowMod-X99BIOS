@@ -1,4 +1,4 @@
-# 华南金牌 HUANANZHI X99-CH8 V3.0 — SnowMod-X99BIOS 魔改双语中文 BIOS（`SnowMod-X99CH8-v5.5`）
+# 华南金牌 HUANANZHI X99-CH8 V3.0 — SnowMod-X99BIOS 魔改双语中文 BIOS（`SnowMod-X99CH8-v5.6`）
 
 > `兼容性体检.bat` 只读检测硬件，不运行 FPT。检查内容后按 C 复制。反馈时仅分享兼容性 JSON，切勿公开原始日志或备份。
 
@@ -27,7 +27,7 @@
 
 ## 主要特性
 - 精准移除 Haswell-EP `0x306F2` 微码（保留 `0x306F1` / `0x406F0` / E5 v4 `0x406F1` 与 `MPDT` 末尾锁定，同步更新 `FIT`）
-- 注入 `A134C001` v5.5 动态全核睿频 + 三路负压（甜点版默认 `Core -30 mV` / `CLR -20 mV` / `SA 0 mV`、`PL1 Tau = 56s`、`1.2x/1.4x TDP`、`C0/C1`）+ `PpmInitialize` 三点防覆写 + `A134S3Pei` S3 唤醒恢复
+- 注入 `A134C001` v5.6 动态全核睿频 + 三路负压（甜点版默认 `Core -30 mV` / `CLR -20 mV` / `SA 0 mV`、`PL1 Tau = 56s`、`1.2x/1.4x TDP`、`C0/C1`）+ `PpmInitialize` 三点防覆写 + `A134S3Pei` S3 唤醒恢复
 - 解锁 `Platform` 隐藏菜单（`OverClocking Feature` / `Memory Timings` 等）
 - 甜点版四重默认存储同步（`Above 4G` 开启、`CSM` 关闭、`Storage/Video/Other PCI OpROM = UEFI`、`S3` 开启、`C2` 节能、`MemTest` 关闭、`Core/CLR/SA Offset Prefix = [-]`）；同步提供 `*_DEF` 原版默认伴随版（兼容无 GOP 老显卡）
 - `AMITSE` 硬编码顶/底栏原位覆写 + `SnowModBrandDxe` (`5A90D301`) + `SnowModGopLogoDxe` (`5A90D302`) 自适应开机 Logo + 双语专业汉化 & `SimSun 16px` 点阵字库（904 字形，**0 缺字**）
@@ -36,9 +36,9 @@
 
 | 文件名 | 说明 | 大小 (Bytes) | MD5 | SHA-256 |
 |---|---|---:|---|---|
-| `CH8ZH.ROM` | 甜点版 16MB 完整镜像（编程器） | `16,777,216` | `AA8BB84E658B790519A00B6B314675E7` | `BEB9654E08CEAE4EC068C6EF81BF7E3D3FD0CF2EC3287C036394EBE9BAD706EF` |
-| `CH8ZH_8M.bin` | 甜点版 8MB BIOS 区（Windows/DOS 刷写） | `8,388,608` | `75E9B20EC195BBC9D9C83D26B33ACE38` | `AF7A069454BAEC29024313D2A855F329825E82B0505E86EB7B0C5386B018B4C8` |
-| `CH8ZH_DEF.ROM` | 原版默认伴随版 16MB（防黑屏/老卡） | `16,777,216` | `97A97629F1C6D21C21906A04B5AA7165` | `63DA0705E30CA7CF43FA7B77FFE1752363395051EB3E67E130B4ECED524038FA` |
-| `CH8ZH_DEF_8M.bin` | 原版默认伴随版 8MB（防黑屏/老卡） | `8,388,608` | `D819D37D1A9B57EA48F40654AAFF1A52` | `16157D6AF872FC2C75DEA3A8B03447813BF5B6EBC26C48DB10071830A7FEF323` |
+| `CH8ZH.ROM` | 甜点版 16MB 完整镜像（编程器） | `16,777,216` | `622BBC596A87238217A4B360A0CFF551` | `6111BAE8E7858D5DC8DCCB7D84A40BA662AB0E990E691F04E5219C971E585BBD` |
+| `CH8ZH_8M.bin` | 甜点版 8MB BIOS 区（Windows/DOS 刷写） | `8,388,608` | `00258AE1DC4872F0EB62232982EF26BE` | `736EC5517128C998F2C2D1A26E24EFA942E2A1E4F0F7F76A69A8C6C9A4E9A47B` |
+| `CH8ZH_DEF.ROM` | 原版默认伴随版 16MB（防黑屏/老卡） | `16,777,216` | `433EDB88F9F2CE27ADBA9E7AEABBF4FA` | `2FBA492ABEFF2CD6530BD7A3CE508B3A800C8AE0121EE60CE7A7BBC08BA713E6` |
+| `CH8ZH_DEF_8M.bin` | 原版默认伴随版 8MB（防黑屏/老卡） | `8,388,608` | `A010A7EAF71A7CB7B651A1FAEDAA80CA` | `0EF93050780362620B48CE0DD641314F4A7C7122035C9B061BE26CCA63866DED` |
 
 > **防乱码提示**：如使用 `*_DEF` 或在 CSM 开启状态下进 BIOS，开启 `Above 4G Decoding` 前必须先将 `Video OpROM` 设为 `UEFI` 并重启、禁用 `CSM Support`，否则中文界面会出现乱码。

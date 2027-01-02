@@ -39,7 +39,7 @@
 - 🚀 **原厂原生 ReBAR**：逐字节保留原厂原生 `PciBus`（`Setup[0x1D]` Above 4G / `Setup[0x1E]` Re-Size BAR），甜点版默认开启，**无需 `ReBarState.exe`**。
 - 🔓 **解锁隐藏菜单 + `Form 0x0081` & `$SPF` 同步**：解锁 `OverClocking Feature` (`0x03F0`)、`Page Policy` (`0x007D`)、`Memory Training` (`0x007E`)、`XE Ratio Limit` (`0x0381`) 与 `PP0_CURT_CFG_CTRL_MSR` (`0x03A3`)；安全扩容 `Platform .rsrc +0x20`（全部重定位目标均在 `.rsrc` 之前）并在 `Form 0x0004` 插入指向 **`Form 0x0081`（内存时序与电压手动调节）** 的 `EFI_IFR_REF`（`QID = 0x2852`），同步平移 `$SPF` `2,111` 处指针、补充 `CONTROL_INFO` 并修正 `PageParentID (0x1C -> 0x8C)`。
 - 🛡️ **显示模式对齐 + 四重默认存储同步 + `_DEF` 伴随版**：`GraphicsConsole` / `CsmVideo` Mode 0 对齐 `800×600`；甜点版全量同步 `FV[0]/FV[1]`（含活跃 `FV[1]` 尾节点）、`9221315B`、`FE612B72 ($SPF)` 与 `Setup/Platform` IFR（`Core -30 mV` / `CLR -20 mV` / `SA 0 mV`、`[-]`、`PL1 Ovrd=启用` / `Auto` / `Tau=56s`、`C0/C1`、关 `C3/C6` / `ASPM` / `L1 Substates` / `MemTest`、关 `CSM`、开 `Above 4G` / `ReBAR`、`OpROM = UEFI`）；`_DEF` 保留原厂默认并将活跃 `FV[1]` 尾节点对齐至 `StdDefaults`。
-- 🌐 **双语专业汉化 & 品牌印记**：`SimSun 16px` 点阵字库（**`895` 字形**：103 窄 + 792 宽，0 缺字、0 黑名单、含 `[Above 4G Decoding]` 防乱码警示）；内置 `AMITSE` 顶底栏、`SnowModBrandDxe`（`SnowMod-KL114-v5.6`，`12/30/2026`，保留 Type 2 原厂 `INTEL / X99`）与 `SnowModGopLogoDxe`（`5A90D302`）。
+- 🌐 **双语专业汉化 & 品牌印记**：`SimSun 16px` 点阵字库（**`895` 字形**：103 窄 + 792 宽，0 缺字、0 黑名单、含 `[Above 4G Decoding]` 防乱码警示）；内置 `AMITSE` 顶底栏、`SnowModBrandDxe`（`SnowMod-KL114-v5.6`，`01/01/2027`，保留 Type 2 原厂 `INTEL / X99`）与 `SnowModGopLogoDxe`（`5A90D302`）。
 
 > [!CAUTION]
 > **防乱码警示**：如使用 `_DEF` 版或开启 CSM，**切勿在 `视频 (Video) = Legacy` 下直接开启 `Above 4G Decoding`**（会导致传统 VBE 初始化失败而满屏乱码）。请先将 `CSM → 视频` 改为 `UEFI` 并保存重启 → 禁用 `CSM` → 最后开启 `Above 4G` / `ReBAR`。若已乱码，断电清 CMOS 即可恢复。
@@ -48,8 +48,8 @@
 
 | 文件名 | 说明 | 大小 (Bytes) | MD5 | SHA-256 |
 | :--- | :--- | ---: | :--- | :--- |
-| **`KL114ZH_8M.bin`** | 甜点版 8MB 纯 BIOS 区（Windows/DOS `-bios`） | `8,388,608` | `863524b4776fdaeedc6baf2dd167f17d` | `6f4972a5b8e047700c98907d9b13f67c3bd701e46ec5dac6a4c95346ec34d38d` |
-| **`KL114ZH_DEF_8M.bin`** | 原版默认伴随版 8MB（老显卡 / MBR 系统盘） | `8,388,608` | `5061f15d8a23b68d638a322a4eb9dd62` | `d2356aaa36301d55958a2d48501aaa8c7d64e9f5e24e0eb5e1ceb45e0f711d10` |
+| **`KL114ZH_8M.bin`** | 甜点版 8MB 纯 BIOS 区（Windows/DOS `-bios`） | `8,388,608` | `d3c3f40afa04cf7b963b4d732f823e06` | `a443e7052eb60d9df3370343c3923b541eb9cda26c94b53a753655d968487c57` |
+| **`KL114ZH_DEF_8M.bin`** | 原版默认伴随版 8MB（老显卡 / MBR 系统盘） | `8,388,608` | `8d29dc1b4e62e8a7419cfeadc0981700` | `e23134b14a74f886dcf8e0bb0f07874090a7494e5b9ae797425de60d42f3ea3f` |
 | [`bak/KLX99114_orig_20261230_161925.bin`](bak/KLX99114_orig_20261230_161925.bin) | 科脑 ZX99_V1.31 原厂 8MB 纯 BIOS 区底包备份 | `8,388,608` | `f1b703998933decef1fea3cf9c42fe92` | `79ed19c48bcde09cdfee16a0728380e30782254987b58f0a692b5e8b1ac25757` |
 
 ## 刷写步骤
