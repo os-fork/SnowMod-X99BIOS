@@ -11,7 +11,7 @@
 | **原版默认版（`_DEF`）** | `JYMPD3AZH_DEF_8M.bin` | 保留全部魔改功能；开 CSM、关 4G/ReBAR、`0 mV` | **MBR 系统盘（传统 Legacy 引导）必选！** 老显卡（如 `R9 390` 等不支持 ReBAR 的老卡）/ 矿卡 / 无 UEFI GOP 亮机卡 / 不确定分区表或兼容性 |
 | **甜点默认版** | `JYMPD3AZH_8M.bin` | 关 CSM、开 4G/ReBAR、鸡血甜点预设 | **仅限**：已确认 **GPT 分区系统盘（UEFI 引导）** + 支持纯 UEFI/GOP 且兼容 Above 4G/ReBAR 的主流显卡 |
 
-> **适用主板**：精粤 JGINYUE X99M-PLUS D3 ARGB（单路 LGA2011-3 四通道 DDR3，非 C612 8 系桌面拆机桥 Intel ME `9.1.30.1008`，16MB SPI 芯片，`$FID = X9MP2016`，`2024-03-22` / 官网发布 `2024-04-13`，`NCT5532D`，6×5V 3 针 ARGB；本板原厂无 S3 睡眠模块，不开启 S3 休眠）｜**验证状态**：⚠️ 暂未实机测试（欢迎刷入实测打卡反馈！）  
+> **适用主板**：精粤 JGINYUE X99M-PLUS D3 ARGB（单路 LGA2011-3 四通道 DDR3，非 C612 8 系桌面拆机桥 Intel ME `9.1.30.1008`，16MB SPI 芯片，`$FID = X9MP2016`，`2024-03-22` / 官网发布 `2024-04-13`，`NCT5532D`，6×5V 3 针 ARGB；本板原厂无 S3 睡眠模块，不开启 S3 休眠）｜**验证状态**：✅ 社区已实测（[Discussion #84](https://github.com/snow930/SnowMod-X99BIOS/discussions/84)：E5-2696 v3 / DDR3×4 / BC160，甜点默认版正常点亮，ReBAR enabled；具体镜像哈希、刷写方式及稳定性细节未核实。)  
 > **快速入口**：[English Version](README_EN.md)
 
 基于精粤官网 [X99M-PLUS D3 ARGB 官方支持页](https://jginyue.com.cn/index/Article/show/cat_id/48/id/87) 下载包（原厂文件 `JGINYUE_X99M.bin`，已归档为 [`原厂底包/X9MP2016_D3A.bin`](原厂底包/X9MP2016_D3A.bin)，`$FID = X9MP2016`，SMBIOS `JGINYUE / X99M PLUS D3/ARGB / V5.31 / MB-202403222024`）深度定制，完整保留原厂前 8MB IFD/ME（Intel ME `9.1.30.1008`）、硬件驱动与原厂板卡型号，并采用 `FV_MAIN` 零挪动原地 `PAD (0xF0)` 封装与高清 `SnowModGopLogoDxe` (`5A90D302`) 开机 Logo。追求**免外挂工具、开箱即用**：刷入后即可在 BIOS 的中英对照与批注菜单中直接调节 IA/CLR/SA 三路独立负压与全核鸡血，并原生支持 Resizable BAR；本板原厂无 S3 睡眠模块，`ACPI Sleep State` 保持原厂禁用、不开启 S3 休眠。
