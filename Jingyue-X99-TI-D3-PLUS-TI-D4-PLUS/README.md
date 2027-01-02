@@ -2,7 +2,7 @@
 
 > `兼容性体检.bat` 只读检测硬件，不运行 FPT。检查内容后按 C 复制。反馈时仅分享兼容性 JSON，切勿公开原始日志或备份。
 
-> **Windows 套件 v6.5**　运行 `一键刷写BIOS.bat`，以 `board.json` 和实际文件名为准，菜单编号随文件变化。`B` 仅备份，`R` 恢复本机备份，`I` 查看信息。请保存 `backups/` 和 `logs/`。`A → B` 单独备份整片，`A → E` 从已登记 ROM 提取并仅写 BIOS 区。
+> **Windows 套件 v6.5**　运行 `一键刷写BIOS.bat`，以 `board.json` 和实际文件名为准，菜单编号随文件变化。`B` 仅备份，`R` 恢复本机备份，`I` 查看信息。请保存 `本机备份/` 和 `日志/`（兼容读取旧版 `本机备份/`）。`A → B` 单独备份整片，`A → E` 从已登记 ROM 提取并仅写 BIOS 区。
 
 ### 选版必看（MBR 系统盘必选 `_DEF`）
 
@@ -21,7 +21,7 @@
 >
 > **快速入口**：[📦 下载一键刷写套件 (`X99-TI-D3-PLUS-flash-kit.zip`)](https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-TI-D3-PLUS/X99-TI-D3-PLUS-flash-kit.zip)
 
-基于精粤官网 **2025-08-14 版 X99-TI D3 PLUS 原厂底包** [`bak/J99TI302.bin`](bak/J99TI302.bin) 深度定制的开箱即用中英对照与批注菜单的全动态鸡血 BIOS。刷入后告别固定不可调的鸡血驱动，直接在中文 BIOS 菜单里自由调节核心与缓存负压、倍频与内存时序，并开箱支持原生 Resizable BAR。
+基于精粤官网 **2025-08-14 版 X99-TI D3 PLUS 原厂底包** [`原厂底包/J99TI302.bin`](原厂底包/J99TI302.bin) 深度定制的开箱即用中英对照与批注菜单的全动态鸡血 BIOS。刷入后告别固定不可调的鸡血驱动，直接在中文 BIOS 菜单里自由调节核心与缓存负压、倍频与内存时序，并开箱支持原生 Resizable BAR。
 
 ---
 
@@ -48,7 +48,7 @@
 ## 🚀 三步刷写与上手
 
 ### 第一步：刷入固件
-- **Windows 首选（仅刷 8 MB BIOS 区）**：将目录放到纯英文短路径下（如 `D:\TID3\`），右键 [`一键刷写BIOS.bat`](一键刷写BIOS.bat) → **以管理员身份运行**。按提示选 `[1]` 甜点默认版（或老显卡选 `[2]` 原版默认版），脚本会自动硬件预检、备份 `backups/<run>-bios.bin`、刷入 `TID3ZH_8M.bin` 并执行回读校验，FPT 提示时按 `Y`。
+- **Windows 首选（仅刷 8 MB BIOS 区）**：将目录放到纯英文短路径下（如 `D:\TID3\`），右键 [`一键刷写BIOS.bat`](一键刷写BIOS.bat) → **以管理员身份运行**。按提示选 `[1]` 甜点默认版（或老显卡选 `[2]` 原版默认版），脚本会自动硬件预检、备份 `本机本机备份/<run>-BIOS备份.bin`、刷入 `TID3ZH_8M.bin` 并执行回读校验，FPT 提示时按 `Y`。
 > Windows 默认关闭整片写入。完整 ROM 仅供核对板型后使用编程器恢复。
 - **DOS 方式**：复制到 FreeDOS 启动 U 盘，引导进入 DOS 后运行 [`X_DOS.bat`](X_DOS.bat) 并按 `Y`。
 
@@ -97,7 +97,7 @@
 
 - **Q：怎么回退到刷机前或官方原厂底包？**
 使用 一键刷写BIOS.bat 的 R 恢复已校验的本机 BIOS 备份。
-  - **退回官方原厂底包**：将 [`bak/J99TI302.bin`](bak/J99TI302.bin) 复制到当前目录并执行 `fptw64.exe -f J99TI302.bin`（或使用编程器烧录该 16 MB 原厂固件）。
+  - **退回官方原厂底包**：将 [`原厂底包/J99TI302.bin`](原厂底包/J99TI302.bin) 复制到当前目录并执行 `fptw64.exe -f J99TI302.bin`（或使用编程器烧录该 16 MB 原厂固件）。
   - **恢复 Win10/11 原版微码**：再次运行 [`微码开关工具.bat`](微码开关工具.bat) 按 `R` 即可无损还原。
 
 ---
@@ -149,7 +149,7 @@ Jingyue-X99-TI-D3-PLUS/
 ├─ 微码开关工具.bat           # Windows 10/11 微软签名微码旁路脚本
 ├─ fpt.exe / fptw64.exe / fparts.txt / idrvdll32e.DLL / pmxdll32e.DLL
 ├─ README.md                           # 本说明文档
-└─ bak/
+└─ 原厂底包/
    └─ J99TI302.bin                     # 精粤官方原厂 X99-TI D3 PLUS (2025-08-14 原BIOS版) 16MB 底包备份
 ```
 
@@ -159,6 +159,6 @@ Jingyue-X99-TI-D3-PLUS/
 | **`TID3ZH_DEF_8M.bin`** | `8,388,608` | 原版默认版 8MB 纯 BIOS 区（保持原厂默认设置，老显卡/无 GOP 兼容） | `a8d420bdb13b1f0d830a30b71960324b` | `af2836e0bd957803ccac7465e9223502d3e841389c62da45dae05f434c87039a` |
 | **`TID3ZH.ROM`** | `16,777,216` | 魔改 16MB 完整镜像（前 8MB IFD/ME 与原厂逐字节一致） | `78cb29c5f15d30f72bc6e296b82d8a27` | `ecb5aa6f1fbb51ec5086368da4e1ff97c6603925027456e5980c7b4cc210c9b7` |
 | **`TID3ZH_DEF.ROM`** | `16,777,216` | 原版默认版 16MB 完整镜像（前 8MB 原厂 IFD/ME，保持原厂默认设置，老显卡兼容） | `ad1d9dfd0f3c8d448a30dade42c23f2a` | `5ed25f57d473057a8762c6822633bcf7e7288a61d622986ad1322ea3fbb7ea82` |
-| [`bak/J99TI302.bin`](bak/J99TI302.bin) | `16,777,216` | 官方原厂 16MB 底包（`J99TI302`，2025-08-14） | `f6fe5d276a0d533bc4494b1c265683aa` | `ca3b97a78a903281a332311357864b1a2facd35bdb4649c156fcb9ea3e526a20` |
+| [`原厂底包/J99TI302.bin`](原厂底包/J99TI302.bin) | `16,777,216` | 官方原厂 16MB 底包（`J99TI302`，2025-08-14） | `f6fe5d276a0d533bc4494b1c265683aa` | `ca3b97a78a903281a332311357864b1a2facd35bdb4649c156fcb9ea3e526a20` |
 
 </details>

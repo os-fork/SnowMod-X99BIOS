@@ -2,7 +2,7 @@
 
 > `兼容性体检.bat` creates a local hardware report without running FPT. Review it and press C to copy. Share only the JSON, never logs or backups.
 
-> **Windows kit v6.5**　Run `一键刷写BIOS.bat`. Match the filename in `board.json` as menu numbers can change. `B` backs up, `R` restores a matching local backup, `I` shows details. Keep `backups/` and `logs/`. Use `A → B` for a full backup or `A → E` to flash only the BIOS region from a registered ROM.
+> **Windows kit v6.5**　Run `一键刷写BIOS.bat`. Match the filename in `board.json` as menu numbers can change. `B` backs up, `R` restores a matching local backup, `I` shows details. Keep `本机备份/` and `日志/` (legacy `备份/` auto-detected on restore). Use `A → B` for a full backup or `A → E` to flash only the BIOS region from a registered ROM.
 
 ### Variant Selection (MBR OS Drives MUST Use `_DEF`)
 
@@ -21,7 +21,7 @@
 | `$FID` | `X9MG3006` (unique FID) |
 | Stock BIOS Date | `10/31/2025` (stock image inside official archive) |
 | Super I/O | `NCT5532D` (incl. `NCT5532D_SMF`) |
-| Stock Image | `bak/X9MG3006.bin` (16 MB, `MD5=15f611cb6f1275bbacfe3360c303d45d`) |
+| Stock Image | `原厂底包/X9MG3006.bin` (16 MB, `MD5=15f611cb6f1275bbacfe3360c303d45d`) |
 | Lower 8 MB (`IFD+ME`) | Byte-identical to stock (shared with `Jingyue-X99M-G-D4-ARGB-V2.3` / `Jingyue-X99M-D-D3`) |
 
 ## 2. Mod Features (SnowMod-X99BIOS v5.6)

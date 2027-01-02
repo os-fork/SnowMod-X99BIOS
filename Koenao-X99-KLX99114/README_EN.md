@@ -2,7 +2,7 @@
 
 > `兼容性体检.bat` creates a local hardware report without running FPT. Review it and press C to copy. Share only the JSON, never logs or backups.
 
-> **Windows kit v6.5**　Run `一键刷写BIOS.bat`. Match the filename in `board.json` as menu numbers can change. `B` backs up, `R` restores a matching local backup, `I` shows details. Keep `backups/` and `logs/`.
+> **Windows kit v6.5**　Run `一键刷写BIOS.bat`. Match the filename in `board.json` as menu numbers can change. `B` backs up, `R` restores a matching local backup, `I` shows details. Keep `本机备份/` and `日志/` (legacy `备份/` auto-detected on restore).
 
 ### Variant Selection (MBR OS Drives MUST Use `_DEF`)
 
@@ -37,7 +37,7 @@
 | :--- | :--- | ---: | :--- | :--- |
 | **`KL114ZH_8M.bin`** | Sweet-Spot 8MB BIOS-only (`-bios`) | `8,388,608` | `d3c3f40afa04cf7b963b4d732f823e06` | `a443e7052eb60d9df3370343c3923b541eb9cda26c94b53a753655d968487c57` |
 | **`KL114ZH_DEF_8M.bin`** | Stock-Defaults 8MB BIOS-only (legacy GPUs / MBR) | `8,388,608` | `8d29dc1b4e62e8a7419cfeadc0981700` | `e23134b14a74f886dcf8e0bb0f07874090a7494e5b9ae797425de60d42f3ea3f` |
-| [`bak/KLX99114_orig_20261230_161925.bin`](bak/KLX99114_orig_20261230_161925.bin) | Koenao ZX99_V1.31 stock 8MB BIOS-only archive | `8,388,608` | `f1b703998933decef1fea3cf9c42fe92` | `79ed19c48bcde09cdfee16a0728380e30782254987b58f0a692b5e8b1ac25757` |
+| [`原厂底包/KLX99114_orig_20261230_161925.bin`](原厂底包/KLX99114_orig_20261230_161925.bin) | Koenao ZX99_V1.31 stock 8MB BIOS-only archive | `8,388,608` | `f1b703998933decef1fea3cf9c42fe92` | `79ed19c48bcde09cdfee16a0728380e30782254987b58f0a692b5e8b1ac25757` |
 
 ## Flashing
 

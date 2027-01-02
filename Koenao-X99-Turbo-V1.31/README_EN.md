@@ -2,7 +2,7 @@
 
 > `兼容性体检.bat` is a read-only hardware check and does not run FPT. Review the report and press C to copy. Share only the compatibility JSON when reporting issues; never post raw logs or backups.
 
-> **Windows kit v6.5**　Run `一键刷写BIOS.bat`. Menu numbers follow `board.json` and available files. `B` backs up only, `R` restores a verified local backup, and `I` shows info. Keep `backups/` and `logs/`. Use `A → B` for a separate full dump and `A → E` to extract and flash BIOS-only from a registered ROM.
+> **Windows kit v6.5**　Run `一键刷写BIOS.bat`. Menu numbers follow `board.json` and available files. `B` backs up only, `R` restores a verified local backup, and `I` shows info. Keep `本机备份/` and `日志/` (legacy `备份/` auto-detected on restore). Use `A → B` for a separate full dump and `A → E` to extract and flash BIOS-only from a registered ROM.
 
 ### Variant Selection (Use `_DEF` for MBR Disks)
 
@@ -33,7 +33,7 @@ Built from the community dump `REC_16M_X9H8A00X_20230224.bin` (`$FID = X99H8816`
 <details>
 <summary>⚙️ Click to expand binary mod details</summary>
 
-1. **Clean NVRAM & First 8MB Preserved**: `ROM[:0x800000]` is byte-identical to `bak/REC_16M_X9H8A00X_20230224.bin`. Rebuilt `FV[0]@0x800000` with a single clean `StdDefaults` from `9221315B` (`State=0xF8`, tail GUID `6fd29945...`) and erased dirty `FV[1]@0x840000` to `0xFF`. Zero `UEFIExtract` warnings.
+1. **Clean NVRAM & First 8MB Preserved**: `ROM[:0x800000]` is byte-identical to `原厂底包/REC_16M_X9H8A00X_20230224.bin`. Rebuilt `FV[0]@0x800000` with a single clean `StdDefaults` from `9221315B` (`State=0xF8`, tail GUID `6fd29945...`) and erased dirty `FV[1]@0x840000` to `0xFF`. Zero `UEFIExtract` warnings.
 2. **Engine (`SnowMod v5.6`)**: Replaced `Ser8989_DXETurboHack` (`e7df4cfa` @ `0xB5F8A0`) in-place with an equal-length `PAD (0xF0)`. Injected `A134C001 v5.6` (`IntelSetup = 0x17A4`, `DIAG = Tb131A134Dg`, `OFF_PP0_CUR_EN = 0x15E6`, `OFF_PP0_CUR_LIM = 0x1385`), 32-bit XIP `A134S3Pei v5.6` (`@0x699670`, `ImageBase = 0xFFE996C8`), and 3-site patched `PpmInitialize` (`3FFCAE95`, `sigB`, outer `112 B DXE_DEPEX` preserved).
 3. **Microcode / `FIT` / `MPDT`**: `0x306F2` already absent in dump; retained `0x0306F1 (0x80000013)`, `0x0406F0 (0x00000014)`, and `0x0406F1 (0x0B00002E)` with `MPDT` locked at `ffs_end - 0x10` (`0xE99664`) and valid `FIT @ 0xD90000`.
 4. **Transplanted Native ReBAR `PciBus`**: Relocated `TG-X99G581` `PciBus` (`3C1DE39F`) to `Setup` size `0x5E` (`mov ecx, 0x5e @ 0xE5D3`), linked `[rbx+3]` & `[rbx+4]` to `Setup[0x26]` (`Above 4G`), `[rbx+5]` → `0x27`, `[rbx+6]` → `0x28`, and shifted all 28 `[rdi]` reads by `-0x0E`.
@@ -52,6 +52,6 @@ Built from the community dump `REC_16M_X9H8A00X_20230224.bin` (`$FID = X99H8816`
 | **`TB131ZH_DEF_8M.bin`** | `8,388,608` | 8MB BIOS region (stock defaults, MBR/legacy GPU) | `04daf61aa0009ecd8bc9030c524db983` | `630e4ebbbd7c3ee98e950a626d127ed1c31a5932e762c259d0359822c622cfaa` |
 | **`TB131ZH.ROM`** | `16,777,216` | Full 16MB ROM (sweet-spot, stock first 8MB) | `ba0c291957d96254f4a6a936397ef3e5` | `b1baf1bfa49f0d174f128016917898e39512f2d0d216967db71370b3057a2dc1` |
 | **`TB131ZH_DEF.ROM`** | `16,777,216` | Full 16MB ROM (clean stock defaults) | `f80220da474753a540624f45b3bb40d7` | `873383bedbca5bda68018eb7352d7bfb5846da8a03c37af3a8579f8b2486669a` |
-| [`bak/REC_16M_X9H8A00X_20230224.bin`](bak/REC_16M_X9H8A00X_20230224.bin) | `16,777,216` | Source 16MB community dump (`X99H8816`, `2023-02-24`) | `3706d71a15686b4ed11af948d8def5da` | `49f76396bee11ed44dd217aeab808ea1b43b5c7f0440267e93a398600a8d3a93` |
+| [`原厂底包/REC_16M_X9H8A00X_20230224.bin`](原厂底包/REC_16M_X9H8A00X_20230224.bin) | `16,777,216` | Source 16MB community dump (`X99H8816`, `2023-02-24`) | `3706d71a15686b4ed11af948d8def5da` | `49f76396bee11ed44dd217aeab808ea1b43b5c7f0440267e93a398600a8d3a93` |
 
 </details>

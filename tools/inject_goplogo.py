@@ -183,9 +183,10 @@ def inject_into_8m(orig_8m: bytes, bak8: bytes, new_ffs: bytes, pe_bytes: bytes,
 
 
 def process_board(bdir: pathlib.Path, new_ffs: bytes, pe_bytes: bytes) -> None:
-    baks = sorted((bdir / "bak").glob("*.bin")) + sorted((bdir / "bak").glob("*.rom"))
+    stock_dir = bdir / "原厂底包" if (bdir / "原厂底包").is_dir() else bdir / "bak"
+    baks = sorted(stock_dir.glob("*.bin")) + sorted(stock_dir.glob("*.rom"))
     if not baks:
-        raise FileNotFoundError(f"No stock backup in {bdir / 'bak'}")
+        raise FileNotFoundError(f"No stock backup in {stock_dir}")
     bak_raw = baks[0].read_bytes()
     bak8 = bak_raw[0x800000:] if len(bak_raw) == 0x1000000 else bak_raw
 

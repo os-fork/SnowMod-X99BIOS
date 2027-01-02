@@ -2,7 +2,7 @@
 
 > `兼容性体检.bat` creates a local hardware report without running FPT. Review it and press C to copy. Share only the JSON, never logs or backups.
 
-> **Windows kit v6.5**　Run `一键刷写BIOS.bat`. Match the filename in `board.json` as menu numbers can change. `B` backs up, `R` restores a matching local backup, `I` shows details. Keep `backups/` and `logs/`. Use `A → B` for a full backup or `A → E` to flash only the BIOS region from a registered ROM.
+> **Windows kit v6.5**　Run `一键刷写BIOS.bat`. Match the filename in `board.json` as menu numbers can change. `B` backs up, `R` restores a matching local backup, `I` shows details. Keep `本机备份/` and `日志/` (legacy `备份/` auto-detected on restore). Use `A → B` for a full backup or `A → E` to flash only the BIOS region from a registered ROM.
 
 ### Variant Selection (MBR OS Drives MUST Use `_DEF`)
 
@@ -50,7 +50,7 @@ Deeply customized based on the JINGSHA `X99 V1.0` stock 2023 new-revision base i
 
 1. Extract the folder to a **short ASCII-only path** (e.g. `C:\JSV10\`).
 2. Run `一键刷写BIOS.bat` as administrator. Check the board, PCB revision and boot mode.
-3. Select by filename, confirm the exact board ID and enter `Y`. The tool backs up to `backups/` and verifies readback.
+3. Select by filename, confirm the exact board ID and enter `Y`. The tool backs up to `本机备份/` and verifies readback.
 > Full writes are disabled by default. Reserve full ROMs for programmer recovery after checking the board.
 
 ### Step 2: Clear CMOS & Tune Undervolting as Needed
@@ -105,7 +105,7 @@ A: Check the following in order:
 **Q: How do I roll back to my pre-flash backup or the stock base BIOS?**  
 A:
 Use R in 一键刷写BIOS.bat to restore a verified local BIOS backup.
-* **Restore stock 16MB base image**: Copy [`bak/jingsha_x99_orig.bin`](bak/jingsha_x99_orig.bin) to the current directory and run `fptw64.exe -f jingsha_x99_orig.bin` as Administrator.
+* **Restore stock 16MB base image**: Copy [`原厂底包/jingsha_x99_orig.bin`](原厂底包/jingsha_x99_orig.bin) to the current directory and run `fptw64.exe -f jingsha_x99_orig.bin` as Administrator.
 * **Restore Win10/11 stock microcode**: Run **`微码开关工具.bat`** and press **`R`** for one-click restoration.
 
 ---
@@ -118,7 +118,7 @@ Use R in 一键刷写BIOS.bat to restore a verified local BIOS backup.
 Deeply customized from the JINGSHA `X99 V1.0` stock 2023 new-revision base image `jingsha_x99_orig.bin` (`$FID = KLX99018`, SMBIOS `X99-D3 / 1.0`, 2023-04-21) (all FV/FFS checksums, LZMA stream round-trips, zero-missing-glyph SimSun 16px bitmap font, 4-store defaults sync, `audit-ffs`, and byte-for-byte stock IFD/ME verification completed):
 
 1. **Stock Base & `SnowMod-X99BIOS` Branding (IFD / ME / SMBIOS)**
-   * The lower 8MB (`0x00000000–0x007FFFFF`, IFD + Intel ME) of both `JSV10ZH.ROM` and `JSV10ZH_DEF.ROM` is byte-for-byte identical to [`bak/jingsha_x99_orig.bin`](bak/jingsha_x99_orig.bin);
+   * The lower 8MB (`0x00000000–0x007FFFFF`, IFD + Intel ME) of both `JSV10ZH.ROM` and `JSV10ZH_DEF.ROM` is byte-for-byte identical to [`原厂底包/jingsha_x99_orig.bin`](原厂底包/jingsha_x99_orig.bin);
    * `AMITSE.efi` top/bottom banners updated to `SnowMod-X99BIOS` (preserving `%04x` / `%x.%02x.%04x` format specifiers with recalculated PE CheckSum), preserving the stock boot Splash Logo (`7BB28B99`);
    * `SnowModBrandDxe` (`5A90D301`, `4,184 B`) updates Type 0 (`SnowMod-JSV1010-V2` / `12/11/2026`), Type 1, Type 2 Version (`V1.0 / SnowMod-V2`), and the first Type 11 OEM string at `ReadyToBoot`, **strictly preserving Type 2 stock board manufacturer and product name**.
 2. **Chinese–English Reference & Annotation Menu + SimSun 16px Bitmap Font**
@@ -157,7 +157,7 @@ Jingsha-X99-V1.0/
 ├─ 微码开关工具.bat            # Windows 10/11 Microsoft-signed microcode bypass script
 ├─ fpt.exe / fptw64.exe / fparts.txt / idrvdll32e.DLL / pmxdll32e.DLL
 ├─ README.md                            # Chinese documentation
-└─ bak/
+└─ 原厂底包/
    └─ jingsha_x99_orig.bin                 # Stock 16MB base image ($FID = KLX99018)
 ```
 
@@ -167,6 +167,6 @@ Jingsha-X99-V1.0/
 | **`JSV10ZH_DEF_8M.bin`** | `8,388,608` | Stock-default 8MB pure BIOS region (stock defaults kept, legacy/non-GOP GPU compatible) | `d56be4f93fc8522fdfec73a59a7e37a6` | `c6bfad6dd32ed1b249294782a7c4ceaa9119cebd8d9ff1f189f207b8af9f25cb` |
 | **`JSV10ZH.ROM`** | `16,777,216` | Modded 16MB full image (lower 8MB IFD/ME byte-for-byte identical to stock) | `83d73342b151258c309a6e935e3be2fa` | `60aee56939324614562f12f5400ec16226b97f66e4787fe300adf91e146ab9e7` |
 | **`JSV10ZH_DEF.ROM`** | `16,777,216` | Stock-default 16MB full image (lower 8MB stock IFD/ME, stock defaults kept, legacy GPU compatible) | `4bac6f13c40ff5f0be72446348ccab1b` | `9a085d10fc0ffff713e072ddee756f59effa5e57d6edc5b421ebeb89d3edabe1` |
-| [`bak/jingsha_x99_orig.bin`](bak/jingsha_x99_orig.bin) | `16,777,216` | Stock 16MB base image (`KLX99018`, 2023-04-21) | `317f4f488b2a55b13beba918e4932970` | `75e969fe379af247292e9537aff5d4d007619b9061222f3344d5ee1f60690a1b` |
+| [`原厂底包/jingsha_x99_orig.bin`](原厂底包/jingsha_x99_orig.bin) | `16,777,216` | Stock 16MB base image (`KLX99018`, 2023-04-21) | `317f4f488b2a55b13beba918e4932970` | `75e969fe379af247292e9537aff5d4d007619b9061222f3344d5ee1f60690a1b` |
 
 </details>

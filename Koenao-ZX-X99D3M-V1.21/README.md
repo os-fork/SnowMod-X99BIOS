@@ -2,7 +2,7 @@
 
 > `兼容性体检.bat` 只读检测硬件，不运行 FPT。检查内容后按 C 复制。反馈时仅分享兼容性 JSON，切勿公开原始日志或备份。
 
-> **Windows 套件 v6.5**　运行 `一键刷写BIOS.bat`，以 `board.json` 和实际文件名为准，菜单编号随文件变化。`B` 仅备份，`R` 恢复本机备份，`I` 查看信息。请保存 `backups/` 和 `logs/`。
+> **Windows 套件 v6.5**　运行 `一键刷写BIOS.bat`，以 `board.json` 和实际文件名为准，菜单编号随文件变化。`B` 仅备份，`R` 恢复本机备份，`I` 查看信息。请保存 `本机备份/` 和 `日志/`（兼容读取旧版 `本机备份/`）。
 
 ### 选版必看（MBR 系统盘必选 `_DEF`）
 
@@ -38,7 +38,7 @@
 - **`IntelSetup` / `Setup`**：`0x17CA` / `0x55`
 - **ReBAR 方案**：原厂原生 `PciBus`（`3C1DE39F`，69,216 B，保持 100% 零改动）
 - **S3 睡眠**：原厂 `Setup` IFR 未开放 S3，`ACPI Sleep State` 保持 `Disabled (0)`
-- **归档底包**：[`bak/ZX-X99D3M_V1.21.rom`](bak/ZX-X99D3M_V1.21.rom)（8 MB，SHA-256 `6FD101B367CF487F2FD5E3D7D09D4C0881BA6F6CA256F2EF0139DF70BB969EB2`）
+- **归档底包**：[`原厂底包/ZX-X99D3M_V1.21.rom`](原厂底包/ZX-X99D3M_V1.21.rom)（8 MB，SHA-256 `6FD101B367CF487F2FD5E3D7D09D4C0881BA6F6CA256F2EF0139DF70BB969EB2`）
 
 ## 主要特性
 
@@ -67,7 +67,7 @@
 | :--- | :--- | ---: | :--- | :--- |
 | `D3M121ZH_8M.bin` | 甜点版 8MB 纯 BIOS 区（Windows/DOS `-bios`） | `8,388,608` | `F4548602F9C6F183BDAF60E5C5F0B6CD` | `12D5022E9A083EBFB95947CE08661614C226D6765335CA8AD26BA35CAB995A0F` |
 | `D3M121ZH_DEF_8M.bin` | 原版默认伴随版 8MB（老显卡 / MBR 系统盘） | `8,388,608` | `4A03D7DBAEB9AD888681F24BF1421CD0` | `6FB58A0B2F1D953ADCB99086F0667C2B8BD7FFCDB3F09B528DBCF3D474F8C467` |
-| `bak/ZX-X99D3M_V1.21.rom` | 原厂 8MB 纯 BIOS 区底包备份 | `8,388,608` | `49938E149BEA409BEC7BC66718FC17F3` | `6FD101B367CF487F2FD5E3D7D09D4C0881BA6F6CA256F2EF0139DF70BB969EB2` |
+| `原厂底包/ZX-X99D3M_V1.21.rom` | 原厂 8MB 纯 BIOS 区底包备份 | `8,388,608` | `49938E149BEA409BEC7BC66718FC17F3` | `6FD101B367CF487F2FD5E3D7D09D4C0881BA6F6CA256F2EF0139DF70BB969EB2` |
 
 ## 刷写步骤
 

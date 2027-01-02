@@ -2,7 +2,7 @@
 
 > `兼容性体检.bat` creates a local hardware report without running FPT. Review it and press C to copy. Share only the JSON, never logs or backups.
 
-> **Windows kit v6.5**　Run `一键刷写BIOS.bat`. Match the filename in `board.json` as menu numbers can change. `B` backs up, `R` restores a matching local backup, `I` shows details. Keep `backups/` and `logs/`. Use `A → B` for a full backup or `A → E` to flash only the BIOS region from a registered ROM.
+> **Windows kit v6.5**　Run `一键刷写BIOS.bat`. Match the filename in `board.json` as menu numbers can change. `B` backs up, `R` restores a matching local backup, `I` shows details. Keep `本机备份/` and `日志/` (legacy `备份/` auto-detected on restore). Use `A → B` for a full backup or `A → E` to flash only the BIOS region from a registered ROM.
 
 ### Variant Selection (MBR OS Drives MUST Use `_DEF`)
 
@@ -14,7 +14,7 @@
 > **Supported Board**: Angxun X99-DD41 V1.0 Dual-Socket (16 MB SPI Flash) ｜ **Verification Status**: ⚠️ Not yet hardware-tested  
 > **Quick Entry**: [📥 Download One-Click Flash Kit](https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-DD41-V1.0/X99-DD41-flash-kit.zip) ｜ [中文说明](README.md)
 
-Deeply customized from Angxun's official **X99-DD41 V1.0** factory package [`bak/X9D41005.bin`](bak/X9D41005.bin) (`2024-06-02`). Completely preserves factory IFD/ME, SMBIOS/DMI hardware identifiers, TPM 1.2/2.0 stack, and factory memory/PCIe tuning parameters, delivering a Chinese–English reference & annotation UI, dual-socket full-dynamic turbo unlock, 3-rail undervolting, power-limit decoupling, and single-switch native ReBAR.
+Deeply customized from Angxun's official **X99-DD41 V1.0** factory package [`原厂底包/X9D41005.bin`](原厂底包/X9D41005.bin) (`2024-06-02`). Completely preserves factory IFD/ME, SMBIOS/DMI hardware identifiers, TPM 1.2/2.0 stack, and factory memory/PCIe tuning parameters, delivering a Chinese–English reference & annotation UI, dual-socket full-dynamic turbo unlock, 3-rail undervolting, power-limit decoupling, and single-switch native ReBAR.
 
 ---
 
@@ -33,7 +33,7 @@ Deeply customized from Angxun's official **X99-DD41 V1.0** factory package [`bak
 > [!CAUTION]
 > 1. **Verify Motherboard Model & Testing Status**: Confirm your board is **Angxun X99-DD41 V1.0 (16 MB SPI Flash)** before flashing. This release is completely rebuilt under SnowMod v5 following hardware-verified architecture with all container/PE/IFR/font checks passing, but **it has not yet been tested on real X99-DD41 V1.0 hardware** — always back up your current BIOS before proceeding.
 > 2. **Choose `[1]` or `[2]` Based on Your GPU**: The flash script prompts for one of two editions — for mainstream UEFI GOP-capable GPUs + GPT OS drives, select **`[1]` Sweet-Spot Default Edition** (`DD41ZH_8M.bin`, CSM disabled, native ReBAR enabled out of the box); if you use a legacy GPU, mining card, non-GOP GPU, or are unsure about compatibility, select **`[2]` Stock-Defaults Edition** (`DD41ZH_DEF_8M.bin`, keeps all modded features while keeping CSM enabled at factory defaults for safe display output).
-> 3. **Prefer Flashing Only the 8 MB BIOS Region**: Preferentially run **`一键刷写BIOS.bat`** (automatic hardware pre-check, backs up original BIOS to `backups/<run>-bios.bin`, 8MB size guard, and automatic `fc /b` read-back verification after flashing), leaving factory IFD/ME and NIC MAC untouched for lower risk.
+> 3. **Prefer Flashing Only the 8 MB BIOS Region**: Preferentially run **`一键刷写BIOS.bat`** (automatic hardware pre-check, backs up original BIOS to `本机备份/<run>-BIOS备份.bin`, 8MB size guard, and automatic `fc /b` read-back verification after flashing), leaving factory IFD/ME and NIC MAC untouched for lower risk.
 > 4. **Prevent Garbled Chinese BIOS Text**: When using the `_DEF` Stock-Defaults edition or with CSM enabled, **never enable `Above 4G Decoding` while `Video = Legacy`** (this causes Legacy VBE initialization to fail and fall back to 80×25 plain text mode, resulting in full-screen garbled characters). For modern UEFI GOP GPUs, flash the Sweet-Spot edition and clear CMOS, or change BIOS settings strictly in this order: **set `CSM → Video` to `UEFI` → save & reboot → disable `CSM` → enable `Above 4G` / `ReBAR`**. Legacy/non-GOP GPUs should keep Above 4G disabled under `_DEF`. If garbled text already occurred, power off and clear CMOS to recover.
 
 ---
@@ -44,7 +44,7 @@ Deeply customized from Angxun's official **X99-DD41 V1.0** factory package [`bak
 
 1. Place the extracted `Angxun-X99-DD41-V1.0` folder in a **short ASCII-only path** (e.g., `D:\DD41\`).
 2. Run `一键刷写BIOS.bat` as administrator. Check the board, PCB revision and boot mode.
-3. Select by filename, confirm the exact board ID and enter `Y`. The tool backs up to `backups/` and verifies readback.
+3. Select by filename, confirm the exact board ID and enter `Y`. The tool backs up to `本机备份/` and verifies readback.
 
 > Full writes are disabled by default. Reserve full ROMs for programmer recovery after checking the board.
 
@@ -99,7 +99,7 @@ Deeply customized from Angxun's official **X99-DD41 V1.0** factory package [`bak
   - Verify `大于 4G 地址解码` (`Above 4G Decoding`) is `启用` (`Enabled`), `CSM` is `禁用` (`Disabled`), your OS drive is GPT-partitioned, and your GPU/driver supports ReBAR (no need to run `ReBarState.exe`).
 - **Q: How do I roll back to my pre-flash backup or the official factory BIOS?**
 Use R in 一键刷写BIOS.bat to restore a verified local BIOS backup.
-  - **Restore official factory BIOS**: Copy [`bak/X9D41005.bin`](bak/X9D41005.bin) to the kit root directory and run `fptw64.exe -f X9D41005.bin`.
+  - **Restore official factory BIOS**: Copy [`原厂底包/X9D41005.bin`](原厂底包/X9D41005.bin) to the kit root directory and run `fptw64.exe -f X9D41005.bin`.
   - **Restore stock Win10/11 Intel microcode**: Run **`微码开关工具.bat`** again and press **`R`** for one-click lossless restoration.
 
 ---
@@ -207,7 +207,7 @@ dmpstore -guid 425CA10D-E3B7-0A4F-9C3D-5E7A1B2C4D6E
 ### 4. Known Risks & Engineering Notes
 
 1. **Not Yet Hardware-Tested**: `A134C001` / `Dd41MpAll` `IntelSetup` offsets, `PpmInitialize` patch offsets, and `PciBus` `GetPolicy` relocations are all derived from byte-level inspection of this base image and pass all container/PE/FFS/FV checks, but no real-hardware `Dd41Dig` feedback has been received yet.
-2. **`PciBus` Is a Same-Lineage Port**: Replaced with the native ReBAR build from `Angxun-X99-DD31` (same vendor, same code tree). If PCIe enumeration anomalies or POST code `9A` occur after flashing, it indicates porting incompatibility; you can restore stock [`bak/X9D41005.bin`](bak/X9D41005.bin) and keep only the remaining 8 MB mods (ReBAR would be unavailable in that case).
+2. **`PciBus` Is a Same-Lineage Port**: Replaced with the native ReBAR build from `Angxun-X99-DD31` (same vendor, same code tree). If PCIe enumeration anomalies or POST code `9A` occur after flashing, it indicates porting incompatibility; you can restore stock [`原厂底包/X9D41005.bin`](原厂底包/X9D41005.bin) and keep only the remaining 8 MB mods (ReBAR would be unavailable in that case).
 3. **`PpmInitialize` Patch Is Identical to `Angxun-X99-P8D3` / `Jingsha-X99-8D3`**: The two `jae → nop; jmp` patches stop `PpmInitialize` from reprogramming power limits, so when `A134C001`/`Dd41MpAll` does not run (e.g., `OverClocking Feature = Disabled`), power limits stay at factory power-on defaults, which is expected behavior.
 
 </details>
@@ -228,7 +228,7 @@ Angxun-X99-DD41-V1.0/
 ├─ fpt.exe / fptw64.exe / fparts.txt / idrvdll32e.DLL / pmxdll32e.DLL
 ├─ README.md                           # Chinese documentation
 ├─ src/                                # A134C001 / Dd41MpAll / SnowModBrandDxe source & .efi
-└─ bak/
+└─ 原厂底包/
    └─ X9D41005.bin                     # Official factory Angxun X99-DD41 V1.0 (2024-06-02) base backup (16MB)
 ```
 
@@ -238,7 +238,7 @@ Angxun-X99-DD41-V1.0/
 | **`DD41ZH_DEF_8M.bin`** | 8,388,608 | `122bacc69c3cd89730d8098bece3d1bb` | `ef38717f6e5eb8c86d3c38040e88ba294b208955d97e9fe62e35266905656e51` |
 | **`DD41ZH.ROM`** | 16,777,216 | `b1f32ded70306e58c253e702273444be` | `8cc8e1032ec8850fa3ca55e7b9b8d61a843a3df6fa8e79f6e642e1daffe2983d` |
 | **`DD41ZH_DEF.ROM`** | 16,777,216 | `c9ba82a31eef7d29ef409675501e8652` | `3f0c3db8ab829dbcbbb9e25a7218368ed85e5a3d13a7a598593da882abaeb3e7` |
-| [`bak/X9D41005.bin`](bak/X9D41005.bin) | 16,777,216 | `cb34f9dc34092d180e87054992324e1a` | `2d85edcbde64d7b8e9b0371b725b41ca1b87895052b6fcc14a459ba289b281d9` |
+| [`原厂底包/X9D41005.bin`](原厂底包/X9D41005.bin) | 16,777,216 | `cb34f9dc34092d180e87054992324e1a` | `2d85edcbde64d7b8e9b0371b725b41ca1b87895052b6fcc14a459ba289b281d9` |
 | `src/A134C001.efi` | 18,944 | `4c16793f971338f6e5f4bed375aa9ba4` | `4a9ed80040310ff3623871a45e32bd67b686b9b14cbe7715bb4b1c8fc105afd0` |
 | `src/Dd41MpAll.efi` | 9,728 | `b9946ee1cd2674b8b044d05bd5ecbc4a` | `1b67eec13416d8d6709f6cd941e8176bc4fb19d363ca92f4027a2745afa2868a` |
 | `src/SnowModBrandDxe.efi` | 4,096 | `76453608289b68839dbc397c48743cac` | `4cf2f001dd64174008e37d0a0165743c379a2ceb9c415c38b329f0474c4ad724` |

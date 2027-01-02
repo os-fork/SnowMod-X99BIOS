@@ -2,7 +2,7 @@
 
 > `兼容性体检.bat` 只读检测硬件，不运行 FPT。检查内容后按 C 复制。反馈时仅分享兼容性 JSON，切勿公开原始日志或备份。
 
-> **Windows 套件 v6.5**　运行 `一键刷写BIOS.bat`，以 `board.json` 和实际文件名为准，菜单编号随文件变化。`B` 仅备份，`R` 恢复本机备份，`I` 查看信息。请保存 `backups/` 和 `logs/`。`A → B` 单独备份整片，`A → E` 从已登记 ROM 提取并仅写 BIOS 区。
+> **Windows 套件 v6.5**　运行 `一键刷写BIOS.bat`，以 `board.json` 和实际文件名为准，菜单编号随文件变化。`B` 仅备份，`R` 恢复本机备份，`I` 查看信息。请保存 `本机备份/` 和 `日志/`（兼容读取旧版 `本机备份/`）。`A → B` 单独备份整片，`A → E` 从已登记 ROM 提取并仅写 BIOS 区。
 
 ### 选版必看（MBR 系统盘必选 `_DEF`）
 
@@ -14,7 +14,7 @@
 > **适用主板**：华南金牌 HUANANZHI X99-F8D PLUS V1.3 双路（LGA2011-3 DDR4，12 层板，8+8 相供电，双 RTL8125BG 2.5G 网卡，`$FID = X9F8P009`，`2023-12-12`，16 MB SPI Flash） ｜ **验证状态**：✅ 社区已实测（GitHub 玩家 [GaleFu](https://github.com/snow930/SnowMod-X99BIOS/issues/34#issuecomment-7691423453) 实测通过：双路正常点亮、鸡血解锁 38x、原生 ReBAR 版与温度均正常；PL Auto 下满载 ~30x 属出厂熔丝功耗墙正常行为）
 > **快速入口**：[📥 下载一键刷写套件](https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-F8D-PLUS-V1.3/X99-F8D-PLUS-V1.3-flash-kit.zip) ｜ [English](README_EN.md)
 
-基于华南官方 **X99-F8D PLUS V1.3** 官网原厂底包 [`bak/F8DPV13.bin`](bak/F8DPV13.bin)（`$FID = X9F8P009`，`2023-12-12`，C612 SPS `3.72.0.0`）深度定制，完整保留原厂 IFD/ME、SMBIOS/DMI 硬件标识、Super I/O 与双 RTL8125BG 2.5G 网卡支持；提供中英对照与批注菜单、`A134C001` v5.1 + `F8dpMpAll` 双路全动态鸡血、三路负压、功耗墙解耦、S3 唤醒保活与原厂原生 Resizable BAR。
+基于华南官方 **X99-F8D PLUS V1.3** 官网原厂底包 [`原厂底包/F8DPV13.bin`](原厂底包/F8DPV13.bin)（`$FID = X9F8P009`，`2023-12-12`，C612 SPS `3.72.0.0`）深度定制，完整保留原厂 IFD/ME、SMBIOS/DMI 硬件标识、Super I/O 与双 RTL8125BG 2.5G 网卡支持；提供中英对照与批注菜单、`A134C001` v5.1 + `F8dpMpAll` 双路全动态鸡血、三路负压、功耗墙解耦、S3 唤醒保活与原厂原生 Resizable BAR。
 
 ---
 
@@ -35,7 +35,7 @@
 > 2. **按显卡选择 `[1]` 或 `[2]`**：
 >    - 现代支持 UEFI GOP 的显卡 + GPT 系统盘请选 **`[1]` 甜点默认版**（`F8DPZH_8M.bin`，默认关 CSM、开 Above 4G/原生 ReBAR）；
 >    - 老显卡、无 GOP 亮机卡、传统 MBR 引导或不确定兼容性，请选 **`[2]` 原版默认版**（`F8DPZH_DEF_8M.bin`，保留全部魔改功能与菜单解锁但四重默认恢复原厂设置）。
-> 3. **强烈推荐仅刷 8 MB BIOS 区**：优先运行 **`一键刷写BIOS.bat`**（自动备份原片至 `backups/<run>-bios.bin`、8MB 硬拦截与 `SHA256` 回读校验），不触碰原厂 IFD 与 ME。编程器夹子刷写时必须整片写入 16 MB `.ROM`（严禁夹写 `_8M.bin`）。
+> 3. **强烈推荐仅刷 8 MB BIOS 区**：优先运行 **`一键刷写BIOS.bat`**（自动备份原片至 `本机本机备份/<run>-BIOS备份.bin`、8MB 硬拦截与 `SHA256` 回读校验），不触碰原厂 IFD 与 ME。编程器夹子刷写时必须整片写入 16 MB `.ROM`（严禁夹写 `_8M.bin`）。
 > 4. **避免中文 BIOS 乱码**：使用 `_DEF` 原版默认版或开启 CSM 时，**切勿在 `视频 (Video) = 传统模式 (Legacy)` 状态下直接开启 `大于 4G 地址解码`（Above 4G Decoding）**（会导致传统 VBE 初始化失败、回退 80×25 纯文本模式而满屏乱码）。现代 UEFI 显卡如需开启 4G/ReBAR，请直接刷甜点版并断电清 CMOS，或在 BIOS 内按顺序操作：**先将 `CSM → 视频` 改为 `UEFI` 保存重启 → 再禁用 `CSM` → 最后开启 `Above 4G` / `ReBAR`**；无 GOP 老卡保持 `_DEF` 默认关闭 4G 即可。若已出现乱码，断电清 CMOS 即可恢复。
 
 ---
@@ -46,7 +46,7 @@
 
 1. 将解压后的目录放到**纯英文短路径**下（例如 `D:\F8DP\`）。
 2. 以管理员身份运行 `一键刷写BIOS.bat`，核对型号、PCB 版本和引导模式。
-3. 按文件名选择固件，核对完整型号后输入 `Y`。脚本先备份到 `backups/`，写入后回读校验。
+3. 按文件名选择固件，核对完整型号后输入 `Y`。脚本先备份到 `本机备份/`，写入后回读校验。
 
 > Windows 默认关闭整片写入。完整 ROM 仅供核对板型后使用编程器恢复。
 
@@ -98,7 +98,7 @@
 | **`F8DPZH_DEF_8M.bin`** | 8,388,608 | `638a8f7e4ec9da8006ca00602765ef0b` | `48ec8e4a8c9fdb1e62d4288ea974206c6ca4553737194c43285ec2945739d61a` |
 | **`F8DPZH.ROM`** | 16,777,216 | `b49bccd5421c806869db8410e22be2bd` | `99624d4c0242c73ce401bcfe7552f691dc244aceef96fe8de4d3abeb16ed46f2` |
 | **`F8DPZH_DEF.ROM`** | 16,777,216 | `d9b68877246fcd5e3d61f162e3834c45` | `18c70b33b3428f77a7ed710a0232dd41883247541bd06622fe52912d317a7d58` |
-| [`bak/F8DPV13.bin`](bak/F8DPV13.bin) | 16,777,216 | `ba159abdb3d82a5fcbf6c9d6a75a42e5` | `43a6d89eb7a58eef40c9df566d943865385908181d1d8d4ca90a99319abbf30c` |
+| [`原厂底包/F8DPV13.bin`](原厂底包/F8DPV13.bin) | 16,777,216 | `ba159abdb3d82a5fcbf6c9d6a75a42e5` | `43a6d89eb7a58eef40c9df566d943865385908181d1d8d4ca90a99319abbf30c` |
 | `fparts.txt` | 9,857 | `98e6115a9af61d0e3ccbd4d92bad7177` | `85692f7cfe2488c15329660461bc79991288ca917df36703d08e972ac11cf9f` |
 | `fpt.exe` | 688,816 | `ba1f937958ddf06165b5323332b86414` | `96f4785b1488b9b2dbe7a33aa32fcadceb79ef7f28d0296bb183355fc002598b` |
 | `fptw64.exe` | 1,325,016 | `7ca20261da7995b382c11a15b2171553` | `b7e942e903f5f6bba84c3e9294edc8cc097c1173ca249a41a4cca1ab9e15a697` |

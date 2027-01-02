@@ -2,7 +2,7 @@
 
 > `兼容性体检.bat` creates a local hardware report without running FPT. Review it and press C to copy. Share only the JSON, never logs or backups.
 
-> **Windows kit v6.5**　Run `一键刷写BIOS.bat`. Match the filename in `board.json` as menu numbers can change. `B` backs up, `R` restores a matching local backup, `I` shows details. Keep `backups/` and `logs/`. Use `A → B` for a full backup or `A → E` to flash only the BIOS region from a registered ROM.
+> **Windows kit v6.5**　Run `一键刷写BIOS.bat`. Match the filename in `board.json` as menu numbers can change. `B` backs up, `R` restores a matching local backup, `I` shows details. Keep `本机备份/` and `日志/` (legacy `备份/` auto-detected on restore). Use `A → B` for a full backup or `A → E` to flash only the BIOS region from a registered ROM.
 
 ### Variant Selection (MBR OS Drives MUST Use `_DEF`)
 
@@ -14,7 +14,7 @@
 > **Supported Board**: Angxun X99-P8D3 V2.2 (Single-Socket LGA2011-3, 16 MB SPI Flash) ｜ **Verification Status**: ✅ Community-tested (POST only)<br>
 > **Quick Entry**: [📥 Download One-Click Flash Kit](https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-P8D3/X99-P8D3-flash-kit.zip) ｜ [中文说明](README.md)
 
-Deeply customized from Angxun's **X99-P8D3 V2.2** factory 16 MB firmware [`bak/XP8D3005.bin`](bak/XP8D3005.bin) (`12/30/2025`), completely preserving factory IFD/ME, Type 2 board identifiers, and hardware drivers, and providing Chinese–English reference & annotation menus, E5 v3 full-dynamic turbo unlock, 3-rail independent undervolting, PCU CSR RAPL sync, and native ReBAR.
+Deeply customized from Angxun's **X99-P8D3 V2.2** factory 16 MB firmware [`原厂底包/XP8D3005.bin`](原厂底包/XP8D3005.bin) (`12/30/2025`), completely preserving factory IFD/ME, Type 2 board identifiers, and hardware drivers, and providing Chinese–English reference & annotation menus, E5 v3 full-dynamic turbo unlock, 3-rail independent undervolting, PCU CSR RAPL sync, and native ReBAR.
 
 ---
 
@@ -33,7 +33,7 @@ Deeply customized from Angxun's **X99-P8D3 V2.2** factory 16 MB firmware [`bak/X
 > [!CAUTION]
 > 1. **Verify Motherboard Model & Testing Status**: Confirm your board is **Angxun ANGXUN X99-P8D3 V2.2 (Single-Socket LGA2011-3, 16 MB SPI Flash)** before flashing. All container checks, bitmap checks, and disassembly audits have passed. A QQ group member confirmed POST after flashing an X99-P8D3 but did not specify the PCB revision, image or hardware configuration. All-core turbo, ReBAR and stability remain unverified. Check `XP8D3005` and back up your BIOS before flashing.
 > 2. **Choose `[1]` or `[2]` Based on Your GPU**: The flash script prompts for one of two editions — for mainstream UEFI GOP-capable GPUs + GPT OS drives, select **`[1]` Sweet-Spot Default Edition** (`P8D3ZH_8M.bin`, CSM disabled, native ReBAR enabled out of the box); if you use a legacy GPU, mining card, non-GOP GPU, or are unsure about compatibility, select **`[2]` Stock-Defaults Edition** (`P8D3ZH_DEF_8M.bin`, keeps all modded features while keeping CSM enabled at factory defaults for safe display output).
-> 3. **Prefer Flashing Only the 8 MB BIOS Region**: Preferentially run **`一键刷写BIOS.bat`** (automatic hardware pre-check, backs up original BIOS to `backups/<run>-bios.bin`, and runs `fc /b` read-back verification after writing), leaving factory IFD/ME and NIC MAC untouched for lower risk.
+> 3. **Prefer Flashing Only the 8 MB BIOS Region**: Preferentially run **`一键刷写BIOS.bat`** (automatic hardware pre-check, backs up original BIOS to `本机备份/<run>-BIOS备份.bin`, and runs `fc /b` read-back verification after writing), leaving factory IFD/ME and NIC MAC untouched for lower risk.
 > 4. **Prevent Garbled Chinese BIOS Text**: When using the `_DEF` Stock-Defaults edition or with CSM enabled, **never enable `Above 4G Decoding` while `Video = Legacy`** (this causes Legacy VBE initialization to fail and fall back to 80×25 plain text mode, resulting in full-screen garbled characters). For modern UEFI GOP GPUs, flash the Sweet-Spot edition and clear CMOS, or change BIOS settings strictly in this order: **set `CSM → Video` to `UEFI` → save & reboot → disable `CSM` → enable `Above 4G` / `ReBAR`**. Legacy/non-GOP GPUs should keep Above 4G disabled under `_DEF`. If garbled text already occurred, power off and clear CMOS to recover.
 
 ---
@@ -44,7 +44,7 @@ Deeply customized from Angxun's **X99-P8D3 V2.2** factory 16 MB firmware [`bak/X
 
 1. Place the extracted `Angxun-X99-P8D3` folder in a **short ASCII-only path** (e.g., `D:\P8D3\`).
 2. Run `一键刷写BIOS.bat` as administrator. Check the board, PCB revision and boot mode.
-3. Select by filename, confirm the exact board ID and enter `Y`. The tool backs up to `backups/` and verifies readback.
+3. Select by filename, confirm the exact board ID and enter `Y`. The tool backs up to `本机备份/` and verifies readback.
 
 > Full writes are disabled by default. Reserve full ROMs for programmer recovery after checking the board.
 
@@ -97,7 +97,7 @@ Deeply customized from Angxun's **X99-P8D3 V2.2** factory 16 MB firmware [`bak/X
   - Verify `大于 4G 地址解码` (`Above 4G Decoding`) and `Resizable BAR 支持` (`Re-Size BAR Support`) are both `启用` (`Enabled`) in BIOS. This build uses native ReBAR — do not run `ReBarState.exe`.
 - **Q: How do I roll back to my pre-flash backup or the official factory BIOS?**
 Use R in 一键刷写BIOS.bat to restore a verified local BIOS backup.
-  - **Restore official factory BIOS**: Copy [`bak/XP8D3005.bin`](bak/XP8D3005.bin) to the kit root directory and run `fptw64.exe -f XP8D3005.bin`.
+  - **Restore official factory BIOS**: Copy [`原厂底包/XP8D3005.bin`](原厂底包/XP8D3005.bin) to the kit root directory and run `fptw64.exe -f XP8D3005.bin`.
   - **Restore stock Win10/11 Intel microcode**: Run **`微码开关工具.bat`** again and press **`R`** for one-click lossless restoration.
 
 ---
@@ -107,10 +107,10 @@ Use R in 一键刷写BIOS.bat to restore a verified local BIOS backup.
 <details>
 <summary>⚙️ Click to expand: Low-Level Architecture & Modding Details</summary>
 
-Deeply customized from Angxun's **X99-P8D3 V2.2** factory 16 MB firmware [`bak/XP8D3005.bin`](bak/XP8D3005.bin) (`$FID = XP8D3005`, BIOS version `5.11` / date `12/30/2025`, SMBIOS Type 2 preserves factory `INTEL / X99-P8D3`), with all FV/FFS checksums, LZMA round-trips, SimSun 16px zero-missing-glyph bitmap font, 4-store default sync, byte-for-byte factory IFD/ME verification, and `capstone` disassembly audit completed.
+Deeply customized from Angxun's **X99-P8D3 V2.2** factory 16 MB firmware [`原厂底包/XP8D3005.bin`](原厂底包/XP8D3005.bin) (`$FID = XP8D3005`, BIOS version `5.11` / date `12/30/2025`, SMBIOS Type 2 preserves factory `INTEL / X99-P8D3`), with all FV/FFS checksums, LZMA round-trips, SimSun 16px zero-missing-glyph bitmap font, 4-store default sync, byte-for-byte factory IFD/ME verification, and `capstone` disassembly audit completed.
 
 1. **Full Preservation of Factory Base (IFD / ME / SMBIOS / Hardware Drivers)**:
-   - The first 8 MB (`0x00000000–0x007FFFFF`, IFD + Intel ME) of `P8D3ZH.ROM` is byte-for-byte identical to [`bak/XP8D3005.bin`](bak/XP8D3005.bin);
+   - The first 8 MB (`0x00000000–0x007FFFFF`, IFD + Intel ME) of `P8D3ZH.ROM` is byte-for-byte identical to [`原厂底包/XP8D3005.bin`](原厂底包/XP8D3005.bin);
    - Preserves factory `DAF4BF89` SMBIOS Type 2 manufacturer/product (`INTEL / X99-P8D3`); `SnowModBrandDxe` only updates BIOS Brand/Version (`SnowMod-XP8D3-005`) and Type 2 Version at `ReadyToBoot`.
 2. **Chinese–English Reference & Annotation UI + SimSun 16px Bitmap Font**:
    - Fully localized core interactive menus of `AMITSE`, `Setup`, and `Platform`, injecting a **919-glyph** (`103` narrow + `816` wide glyphs) `SimSun 16px` 1bpp `SimpleFont` bitmap font, verified via `x99_bios_localize.py verify` with **0 missing glyphs, 0 blank bitmaps, and 0 terminology blacklist hits**.
@@ -134,7 +134,7 @@ Deeply customized from Angxun's **X99-P8D3 V2.2** factory 16 MB firmware [`bak/X
 <details>
 <summary>📦 Click to expand: Directory File Manifest & MD5 / SHA-256 Checksums</summary>
 
-> **`bak/` Folder Note**: [`bak/XP8D3005.bin`](bak/XP8D3005.bin) in this directory is the exact factory 16 MB BIOS image used as the base for this mod, kept for first-8 MB IFD/ME consistency comparison and factory rollback.
+> **`原厂底包/` Folder Note**: [`原厂底包/XP8D3005.bin`](原厂底包/XP8D3005.bin) in this directory is the exact factory 16 MB BIOS image used as the base for this mod, kept for first-8 MB IFD/ME consistency comparison and factory rollback.
 
 ```text
 Angxun-X99-P8D3/
@@ -148,7 +148,7 @@ Angxun-X99-P8D3/
 ├─ 微码开关工具.bat            # Windows 10/11 Microsoft-signed microcode bypass script
 ├─ fpt.exe / fptw64.exe / fparts.txt / idrvdll32e.DLL / pmxdll32e.DLL
 ├─ README.md                            # Chinese documentation
-└─ bak/
+└─ 原厂底包/
    └─ XP8D3005.bin                      # Factory 16MB base dump
 ```
 
@@ -158,6 +158,6 @@ Angxun-X99-P8D3/
 | **`P8D3ZH_DEF_8M.bin`** | `8,388,608` | Stock-defaults 8MB BIOS-only region (factory defaults, legacy/non-GOP GPU compatible) | `6f502423c85df31751dd88d399fa0f21` | `622ea7974c46f5778239d8d87a9c99f678973545438f88fd697e9bc2e70f1a0a` |
 | **`P8D3ZH.ROM`** | `16,777,216` | Modded 16MB full image (first 8MB IFD/ME byte-identical to factory) | `f60e43d537055ac53bee3ab2d8a7552b` | `9ebad2fd64633dec429307c4244af46b6905b178642380c739c769cc5259ccfa` |
 | **`P8D3ZH_DEF.ROM`** | `16,777,216` | Stock-defaults 16MB full image (first 8MB factory IFD/ME, stock defaults, legacy GPU compatible) | `e6b9a07337873e934ff4755a6fe63a07` | `d309e50ad0ec192e7d0b58a688b85790db6647a60d23f8a34d6d79096029f0ac` |
-| [`bak/XP8D3005.bin`](bak/XP8D3005.bin) | `16,777,216` | Factory 16MB base dump | `f666507631f119714137c350bc4424aa` | `7c9a455b1d6bfa08dc1916165cc41c512c2bf8dc9ad144f584f3bdf751fe978f` |
+| [`原厂底包/XP8D3005.bin`](原厂底包/XP8D3005.bin) | `16,777,216` | Factory 16MB base dump | `f666507631f119714137c350bc4424aa` | `7c9a455b1d6bfa08dc1916165cc41c512c2bf8dc9ad144f584f3bdf751fe978f` |
 
 </details>

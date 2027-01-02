@@ -2,7 +2,7 @@
 
 > `兼容性体检.bat` 只读检测硬件，不运行 FPT。检查内容后按 C 复制。反馈时仅分享兼容性 JSON，切勿公开原始日志或备份。
 
-> **Windows 套件 v6.5**　运行 `一键刷写BIOS.bat`，以 `board.json` 和实际文件名为准，菜单编号随文件变化。`B` 仅备份，`R` 恢复本机备份，`I` 查看信息。请保存 `backups/` 和 `logs/`。`A → B` 单独备份整片，`A → E` 从已登记 ROM 提取并仅写 BIOS 区。
+> **Windows 套件 v6.5**　运行 `一键刷写BIOS.bat`，以 `board.json` 和实际文件名为准，菜单编号随文件变化。`B` 仅备份，`R` 恢复本机备份，`I` 查看信息。请保存 `本机备份/` 和 `日志/`（兼容读取旧版 `本机备份/`）。`A → B` 单独备份整片，`A → E` 从已登记 ROM 提取并仅写 BIOS 区。
 
 ### 选版必看（MBR 系统盘必选 `_DEF`）
 
@@ -19,7 +19,7 @@
 >
 > **快速入口**：[📦 下载一键刷写套件 (`X99M-GAMING-D3-ARGB-flash-kit.zip`)](https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99M-GAMING-D3-ARGB/X99M-GAMING-D3-ARGB-flash-kit.zip)
 
-基于精粤官网 **`X9MPS007` 版原厂未鸡血底包** [`bak/X9MPS007.bin`](bak/X9MPS007.bin) 深度定制的开箱即用中英对照与批注菜单的全动态鸡血 BIOS。相比官方固定参数不可调的鸡血包，本版支持直接在中文菜单调节核心、缓存与 SA 三路负压、倍频与时序，并默认启用原生 Resizable BAR。
+基于精粤官网 **`X9MPS007` 版原厂未鸡血底包** [`原厂底包/X9MPS007.bin`](原厂底包/X9MPS007.bin) 深度定制的开箱即用中英对照与批注菜单的全动态鸡血 BIOS。相比官方固定参数不可调的鸡血包，本版支持直接在中文菜单调节核心、缓存与 SA 三路负压、倍频与时序，并默认启用原生 Resizable BAR。
 
 ---
 
@@ -46,7 +46,7 @@
 ## 🚀 三步刷写与上手
 
 ### 第一步：刷入固件
-- **Windows 首选（仅刷 8 MB BIOS 区）**：将目录放到纯英文短路径下（如 `D:\MGD3\`），右键 [`一键刷写BIOS.bat`](一键刷写BIOS.bat) → **以管理员身份运行**。按提示选 `[1]` 甜点默认版（或老显卡选 `[2]` 原版默认版），脚本会自动硬件预检、备份 `backups/<run>-bios.bin`、刷入 `MGD3ZH_8M.bin` 并执行回读校验，FPT 提示时按 `Y`。
+- **Windows 首选（仅刷 8 MB BIOS 区）**：将目录放到纯英文短路径下（如 `D:\MGD3\`），右键 [`一键刷写BIOS.bat`](一键刷写BIOS.bat) → **以管理员身份运行**。按提示选 `[1]` 甜点默认版（或老显卡选 `[2]` 原版默认版），脚本会自动硬件预检、备份 `本机本机备份/<run>-BIOS备份.bin`、刷入 `MGD3ZH_8M.bin` 并执行回读校验，FPT 提示时按 `Y`。
 > Windows 默认关闭整片写入。完整 ROM 仅供核对板型后使用编程器恢复。
 - **DOS 方式**：复制到 FreeDOS 启动 U 盘，引导进入 DOS 后运行 [`X_DOS.bat`](X_DOS.bat) 并按 `Y`。
 
@@ -100,7 +100,7 @@
 
 - **Q：怎么回退到刷机前或官方原厂底包？**
 使用 一键刷写BIOS.bat 的 R 恢复已校验的本机 BIOS 备份。
-  - **退回官方原厂底包**：将 [`bak/X9MPS007.bin`](bak/X9MPS007.bin) 复制到目录并执行 `fptw64.exe -f X9MPS007.bin`（或使用编程器烧录该 16 MB 原厂底包）。
+  - **退回官方原厂底包**：将 [`原厂底包/X9MPS007.bin`](原厂底包/X9MPS007.bin) 复制到目录并执行 `fptw64.exe -f X9MPS007.bin`（或使用编程器烧录该 16 MB 原厂底包）。
   - **恢复 Win10/11 原版微码**：再次运行 [`微码开关工具.bat`](微码开关工具.bat) 按 `R` 即可无损还原。
 
 ---
@@ -140,7 +140,7 @@
 <details>
 <summary>📦 点击展开：目录文件清单与 MD5 / SHA-256 校验值</summary>
 
-> **`bak/` 文件夹说明**：本主板 `bak/` 文件夹内的 [`X9MPS007.bin`](bak/X9MPS007.bin) 即为对应 **精粤 X99M GAMING D3/ARGB** 主板用于本次魔改作为基底的官方原厂 BIOS 文件（16 MB 完整原片，同时用于前 8 MB 一致性对比与原厂回退）。
+> **`原厂底包/` 文件夹说明**：本主板 `原厂底包/` 文件夹内的 [`X9MPS007.bin`](原厂底包/X9MPS007.bin) 即为对应 **精粤 X99M GAMING D3/ARGB** 主板用于本次魔改作为基底的官方原厂 BIOS 文件（16 MB 完整原片，同时用于前 8 MB 一致性对比与原厂回退）。
 
 ```text
 Jingyue-X99M-GAMING-D3-ARGB/
@@ -154,7 +154,7 @@ Jingyue-X99M-GAMING-D3-ARGB/
 ├─ 微码开关工具.bat           # Windows 10/11 微软签名微码旁路脚本
 ├─ fpt.exe / fptw64.exe / fparts.txt / idrvdll32e.DLL / pmxdll32e.DLL
 ├─ README.md                           # 本说明文档
-└─ bak/
+└─ 原厂底包/
    └─ X9MPS007.bin                     # 本主板原厂基底 BIOS 文件（X99M GAMING D3/ARGB，2026-03-18，16MB）
 ```
 
@@ -164,6 +164,6 @@ Jingyue-X99M-GAMING-D3-ARGB/
 | **`MGD3ZH_DEF_8M.bin`** | `8,388,608` | 原版默认版 8MB 纯 BIOS 区（保持原厂默认设置，老显卡/无 GOP 兼容） | `eba96369e70d9013143c4e0d28b5f49f` | `523a9c3edb458e99f1b5555880ca78cbf633f4bee5fa2e9e7e4ee70cf0c27120` |
 | **`MGD3ZH.ROM`** | `16,777,216` | 魔改 16MB 完整镜像（前 8MB IFD/ME 与原厂逐字节一致） | `04bed15ae6c0b2f7edacc8ccf4eb4abb` | `92f3c3e28beba191cd337cb3996bb53c5a6d7d31447e05acdc403506b9f412d9` |
 | **`MGD3ZH_DEF.ROM`** | `16,777,216` | 原版默认版 16MB 完整镜像（前 8MB 原厂 IFD/ME，保持原厂默认设置，老显卡兼容） | `fada73bd6c302eec8a716b86ebd5b6ca` | `829f2b3cc52c7b47f09428b43bc8599f8597d6a9ae2ed8254e3f3ede143d59f2` |
-| [`bak/X9MPS007.bin`](bak/X9MPS007.bin) | `16,777,216` | 官方原厂 16MB 底包（`X9MPS007`，2026-03-18） | `b62f01a279a195a18cd700e56e66a5ba` | `9d52305975bcf093741eb7f0c39bfa95cabd12c3d3ab3f82f8ae7ab9b68713fd` |
+| [`原厂底包/X9MPS007.bin`](原厂底包/X9MPS007.bin) | `16,777,216` | 官方原厂 16MB 底包（`X9MPS007`，2026-03-18） | `b62f01a279a195a18cd700e56e66a5ba` | `9d52305975bcf093741eb7f0c39bfa95cabd12c3d3ab3f82f8ae7ab9b68713fd` |
 
 </details>

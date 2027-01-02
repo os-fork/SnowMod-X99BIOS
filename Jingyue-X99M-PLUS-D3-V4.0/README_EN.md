@@ -2,7 +2,7 @@
 
 > `兼容性体检.bat` creates a local hardware report without running FPT. Review it and press C to copy. Share only the JSON, never logs or backups.
 
-> **Windows kit v6.5**　Run `一键刷写BIOS.bat`. Match the filename in `board.json` as menu numbers can change. `B` backs up, `R` restores a matching local backup, `I` shows details. Keep `backups/` and `logs/`. Use `A → B` for a full backup or `A → E` to flash only the BIOS region from a registered ROM.
+> **Windows kit v6.5**　Run `一键刷写BIOS.bat`. Match the filename in `board.json` as menu numbers can change. `B` backs up, `R` restores a matching local backup, `I` shows details. Keep `本机备份/` and `日志/` (legacy `备份/` auto-detected on restore). Use `A → B` for a full backup or `A → E` to flash only the BIOS region from a registered ROM.
 
 ### Variant Selection (MBR OS Drives MUST Use `_DEF`)
 
@@ -17,7 +17,7 @@
 >
 > **Quick Entry**: [📦 Download One-Click Flash Kit (`X99M-PLUS-D3-V4.0-flash-kit.zip`)](https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99M-PLUS-D3-V4.0/X99M-PLUS-D3-V4.0-flash-kit.zip) ｜ [中文说明](README.md)
 
-A dynamic all-core turbo unlock BIOS deeply customized under the **SnowMod v5** architecture from the JGINYUE **X99M-PLUS D3 V3.1 / V4.0** stock image [`bak/X9D33104.bin`](bak/X9D33104.bin), featuring an out-of-the-box Chinese–English reference & annotation UI. Supports directly tuning **independent 3-rail IA / CLR / SA negative voltage offsets** in the Chinese menu, and transplants native Resizable BAR (single-toggle linked to `大于 4G 地址解码` / `Above 4G Decoding`, no OS tool needed).
+A dynamic all-core turbo unlock BIOS deeply customized under the **SnowMod v5** architecture from the JGINYUE **X99M-PLUS D3 V3.1 / V4.0** stock image [`原厂底包/X9D33104.bin`](原厂底包/X9D33104.bin), featuring an out-of-the-box Chinese–English reference & annotation UI. Supports directly tuning **independent 3-rail IA / CLR / SA negative voltage offsets** in the Chinese menu, and transplants native Resizable BAR (single-toggle linked to `大于 4G 地址解码` / `Above 4G Decoding`, no OS tool needed).
 
 ---
 
@@ -44,7 +44,7 @@ A dynamic all-core turbo unlock BIOS deeply customized under the **SnowMod v5** 
 ## 🚀 3-Step Flash & Quick Start
 
 ### Step 1: Flash the Firmware
-- **Windows Primary (8 MB BIOS Region Only)**: Place the folder in a short ASCII-only path (e.g. `D:\X99MD3_V40\`), right-click [`一键刷写BIOS.bat`](一键刷写BIOS.bat) → **Run as Administrator**. Choose `[1]` Sweet-Spot Default (or `[2]` Stock Default for legacy GPUs); the script runs hardware pre-checks, backs up `backups/<run>-bios.bin`, flashes `X99MD3ZH_V40_8M.bin`, and runs `fc /b` read-back verification—press `Y` when FPT prompts.
+- **Windows Primary (8 MB BIOS Region Only)**: Place the folder in a short ASCII-only path (e.g. `D:\X99MD3_V40\`), right-click [`一键刷写BIOS.bat`](一键刷写BIOS.bat) → **Run as Administrator**. Choose `[1]` Sweet-Spot Default (or `[2]` Stock Default for legacy GPUs); the script runs hardware pre-checks, backs up `本机备份/<run>-BIOS备份.bin`, flashes `X99MD3ZH_V40_8M.bin`, and runs `fc /b` read-back verification—press `Y` when FPT prompts.
 > Full writes are disabled by default. Reserve full ROMs for programmer recovery after checking the board.
 - **DOS Method**: Copy to a FreeDOS bootable USB drive, boot into DOS, run [`X_DOS.bat`](X_DOS.bat), and press `Y`.
 
@@ -97,7 +97,7 @@ A dynamic all-core turbo unlock BIOS deeply customized under the **SnowMod v5** 
 
 - **Q: How do I roll back to my pre-flash backup or the official stock base BIOS?**
 Use R in 一键刷写BIOS.bat to restore a verified local BIOS backup.
-  - **Restore official stock base image**: Copy [`bak/X9D33104.bin`](bak/X9D33104.bin) to the current directory and run `fptw64.exe -f X9D33104.bin` (or flash this 16 MB stock base image with an SPI programmer).
+  - **Restore official stock base image**: Copy [`原厂底包/X9D33104.bin`](原厂底包/X9D33104.bin) to the current directory and run `fptw64.exe -f X9D33104.bin` (or flash this 16 MB stock base image with an SPI programmer).
   - **Restore Win10/11 stock microcode**: Run [`微码开关工具.bat`](微码开关工具.bat) again and press `R` for lossless restoration.
 
 ---
@@ -108,8 +108,8 @@ Use R in 一键刷写BIOS.bat to restore a verified local BIOS backup.
 <summary>⚙️ Click to expand: Low-Level Architecture & Mod Technical Details</summary>
 
 1. **Full Preservation of Stock Base (IFD / ME / SMBIOS / Hardware Drivers)**
-   - Based on JGINYUE **X99M-PLUS D3 V3.1 / V4.0** (package `X99M-PLUS-D3 V3.1_004_H81_B85_Q85_Z87_2022-2-23`, stock image [`bak/X9D33104.bin`](bak/X9D33104.bin), `$FID = X9MP2004`, BIOS date `02/23/2022`, SMBIOS Type 2 preserving stock `JGINYUE / X99M-PLUS D3`).
-   - The lower 8 MB (`0x00000000–0x007FFFFF`, Flash Descriptor / IFD + Intel ME) of `X99MD3ZH_V40.ROM` is byte-for-byte identical to [`bak/X9D33104.bin`](bak/X9D33104.bin);
+   - Based on JGINYUE **X99M-PLUS D3 V3.1 / V4.0** (package `X99M-PLUS-D3 V3.1_004_H81_B85_Q85_Z87_2022-2-23`, stock image [`原厂底包/X9D33104.bin`](原厂底包/X9D33104.bin), `$FID = X9MP2004`, BIOS date `02/23/2022`, SMBIOS Type 2 preserving stock `JGINYUE / X99M-PLUS D3`).
+   - The lower 8 MB (`0x00000000–0x007FFFFF`, Flash Descriptor / IFD + Intel ME) of `X99MD3ZH_V40.ROM` is byte-for-byte identical to [`原厂底包/X9D33104.bin`](原厂底包/X9D33104.bin);
    - Preserves stock `DAF4BF89` SMBIOS static table (`JGINYUE / X99M-PLUS D3 / V3.1`), NCT5532D SmartFan control, NVMe protocol stack, TPM 1.2/2.0, and stock onboard LAN / audio drivers;
    - Applies unified branding via `SnowModBrandDxe` (`5A90D301`, `ReadyToBoot`), `AMITSE.efi` top/bottom banner patches, and an `800×600 8bpp` SnowMod boot Logo, while **strictly preserving SMBIOS Type 2 stock manufacturer and model** (updating only Type 2 Version to `V3.1/V4.0 / SnowMod-V40`).
 2. **Chinese–English Reference & Annotation Menu + Same-Origin SimSun 16px Bitmap Font**
@@ -151,7 +151,7 @@ Jingyue-X99M-PLUS-D3-V4.0/
 ├─ 微码开关工具.bat                 # Windows 10/11 Microsoft-signed microcode bypass script
 ├─ fpt.exe / fptw64.exe / fparts.txt / idrvdll32e.DLL / pmxdll32e.DLL
 ├─ README.md                                 # Chinese documentation
-└─ bak/
+└─ 原厂底包/
    └─ X9D33104.bin                           # Stock X99M-PLUS D3 V3.1/V4.0 (X9MP2004) 16MB base backup
 ```
 
@@ -161,6 +161,6 @@ Jingyue-X99M-PLUS-D3-V4.0/
 | **`X99MD3ZH_V40_DEF_8M.bin`** | `8,388,608` | Stock-default 8MB pure BIOS region (stock defaults kept, legacy/non-GOP GPU compatible) | `95d81f8a8ff272503498042ed03c9cad` | `2170b6659f9c1486d1d0cdb61a0c9a4b6bf09ed626bd454bdf9af73f2bf2ef26` |
 | **`X99MD3ZH_V40.ROM`** | `16,777,216` | Modded 16MB full image (lower 8MB IFD/ME byte-for-byte identical to stock) | `ef07b4a23ff2e0f9f488ee1fcef86998` | `514f8fc9d72a5735df69ee9f46e7402235c82c5ce9531daf29a18cf774c3e73c` |
 | **`X99MD3ZH_V40_DEF.ROM`** | `16,777,216` | Stock-default 16MB full image (lower 8MB stock IFD/ME, stock defaults kept, legacy GPU compatible) | `f23455235068ed5aecdea75f4be12ed7` | `34b5a01672116f1404a68167dc5a9f9ba6243e85e684f17f4ec4d2340752a2dd` |
-| [`bak/X9D33104.bin`](bak/X9D33104.bin) | `16,777,216` | Stock 16MB base image (`X9MP2004`, 2022-02-23) | `ed8090667dff16c98bef003e1b4f59c8` | `d1f50deb2fe6ab199e957fcfaa001e2945b165de3738f2ea6d050806f330b308` |
+| [`原厂底包/X9D33104.bin`](原厂底包/X9D33104.bin) | `16,777,216` | Stock 16MB base image (`X9MP2004`, 2022-02-23) | `ed8090667dff16c98bef003e1b4f59c8` | `d1f50deb2fe6ab199e957fcfaa001e2945b165de3738f2ea6d050806f330b308` |
 
 </details>

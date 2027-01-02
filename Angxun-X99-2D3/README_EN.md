@@ -2,7 +2,7 @@
 
 > `兼容性体检.bat` creates a local hardware report without running FPT. Review it and press C to copy. Share only the JSON, never logs or backups.
 
-> **Windows kit v6.5**　Run `一键刷写BIOS.bat`. Match the filename in `board.json` as menu numbers can change. `B` backs up, `R` restores a matching local backup, `I` shows details. Keep `backups/` and `logs/`. Use `A → B` for a full backup or `A → E` to flash only the BIOS region from a registered ROM.
+> **Windows kit v6.5**　Run `一键刷写BIOS.bat`. Match the filename in `board.json` as menu numbers can change. `B` backs up, `R` restores a matching local backup, `I` shows details. Keep `本机备份/` and `日志/` (legacy `备份/` auto-detected on restore). Use `A → B` for a full backup or `A → E` to flash only the BIOS region from a registered ROM.
 
 ### Variant Selection (MBR OS Drives MUST Use `_DEF`)
 
@@ -14,7 +14,7 @@
 > **Supported Board**: Angxun X99-2D3 V1.02 (16 MB SPI Flash) ｜ **Verification Status**: ⚠️ Not yet hardware-tested  
 > **Quick Entry**: [📥 Download One-Click Flash Kit](https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-2D3-V1.02/X99-2D3-flash-kit.zip) ｜ [中文说明](README.md)
 
-Deeply customized from Angxun's latest official **X99-2D3 V1.02** BIOS [`bak/X92D3006.bin`](bak/X92D3006.bin) (`2026-07-08`) following the [X99-TF V3.0 Mod](../Huananzhi-X99-TF-V3.0/README.md) architecture. Completely preserves the factory IFD/ME, hardware configuration, boot LOGO, and TPM 1.2/2.0 stack, delivering an out-of-the-box localized UI, all-core turbo unlock, independent IA/CLR/SA 3-rail undervolting, dual-socket `2D3MpAll` companion sync, and native ReBAR for the **dual-socket X99-2D3** (C612 / `SPS 3.1.3.72` / 8× DDR3).
+Deeply customized from Angxun's latest official **X99-2D3 V1.02** BIOS [`原厂底包/X92D3006.bin`](原厂底包/X92D3006.bin) (`2026-07-08`) following the [X99-TF V3.0 Mod](../Huananzhi-X99-TF-V3.0/README.md) architecture. Completely preserves the factory IFD/ME, hardware configuration, boot LOGO, and TPM 1.2/2.0 stack, delivering an out-of-the-box localized UI, all-core turbo unlock, independent IA/CLR/SA 3-rail undervolting, dual-socket `2D3MpAll` companion sync, and native ReBAR for the **dual-socket X99-2D3** (C612 / `SPS 3.1.3.72` / 8× DDR3).
 
 > **Relation to `Angxun-X99-2D3-V1.0`**: This directory is the **latest clean factory release** (`$FID = X92D3006`, `2026-07-08`); [`Angxun-X99-2D3-V1.0`](../Angxun-X99-2D3-V1.0/README_EN.md) is the earlier revision (`$FID = X92D3002`, `2025-05-06`) of the same dual-socket X99-2D3 motherboard. Both share the exact same first 8 MB IFD/ME region, but please still match your PCB silkscreen / stock `$FID` before flashing.
 
@@ -35,7 +35,7 @@ Deeply customized from Angxun's latest official **X99-2D3 V1.02** BIOS [`bak/X92
 > [!CAUTION]
 > 1. **Verify Motherboard Model & Testing Status**: Confirm your board is **Angxun X99-2D3 V1.02 (16 MB SPI Flash)** before flashing. Container, PE, IFR, and font checks have all passed, but **it has not yet been tested on real hardware** — always back up your current BIOS before proceeding.
 > 2. **Choose `[1]` or `[2]` Based on Your GPU**: The flash script prompts for one of two editions — for mainstream UEFI GOP-capable GPUs + GPT OS drives, select **`[1]` Sweet-Spot Default Edition** (`2D3ZH_8M.bin`, CSM disabled, native ReBAR enabled out of the box); if you use a legacy GPU, mining card, non-GOP GPU, or are unsure about compatibility, select **`[2]` Stock-Defaults Edition** (`2D3ZH_DEF_8M.bin`, keeps all modded features while keeping CSM enabled at factory defaults for safe display output).
-> 3. **Prefer Flashing Only the 8 MB BIOS Region**: Preferentially run **`一键刷写BIOS.bat`** (automatically backs up the original BIOS to `backups/<run>-bios.bin`), leaving factory IFD/ME and NIC MAC untouched for lower risk and easy rollback.
+> 3. **Prefer Flashing Only the 8 MB BIOS Region**: Preferentially run **`一键刷写BIOS.bat`** (automatically backs up the original BIOS to `本机备份/<run>-BIOS备份.bin`), leaving factory IFD/ME and NIC MAC untouched for lower risk and easy rollback.
 > 4. **Prevent Garbled Chinese BIOS Text**: When using the `_DEF` Stock-Defaults edition or with CSM enabled, **never enable `Above 4G Decoding` while `Video = Legacy`** (this causes Legacy VBE initialization to fail and fall back to 80×25 plain text mode, resulting in full-screen garbled characters). For modern UEFI GOP GPUs, flash the Sweet-Spot edition and clear CMOS, or change BIOS settings strictly in this order: **set `CSM → Video` to `UEFI` → save & reboot → disable `CSM` → enable `Above 4G` / `ReBAR`**. Legacy/non-GOP GPUs should keep Above 4G disabled under `_DEF`. If garbled text already occurred, power off and clear CMOS to recover.
 
 ---
@@ -46,7 +46,7 @@ Deeply customized from Angxun's latest official **X99-2D3 V1.02** BIOS [`bak/X92
 
 1. Place the extracted `Angxun-X99-2D3` folder in a **short ASCII-only path** (e.g., `D:\2D3\`).
 2. Run `一键刷写BIOS.bat` as administrator. Check the board, PCB revision and boot mode.
-3. Select by filename, confirm the exact board ID and enter `Y`. The tool backs up to `backups/` and verifies readback.
+3. Select by filename, confirm the exact board ID and enter `Y`. The tool backs up to `本机备份/` and verifies readback.
 
 > Full writes are disabled by default. Reserve full ROMs for programmer recovery after checking the board.
 
@@ -99,7 +99,7 @@ Deeply customized from Angxun's latest official **X99-2D3 V1.02** BIOS [`bak/X92
   - Verify `大于 4G 地址解码` (`Above 4G Decoding`) and `Resizable BAR 支持` (`Re-Size BAR Support`) are both `启用` (`Enabled`) in BIOS. This build uses native ReBAR — do not run `ReBarState.exe`.
 - **Q: How do I roll back to my pre-flash backup or the official factory BIOS?**
 Use R in 一键刷写BIOS.bat to restore a verified local BIOS backup.
-  - **Restore official factory BIOS**: Copy [`bak/X92D3006.bin`](bak/X92D3006.bin) to the kit root directory and run `fptw64.exe -f X92D3006.bin`.
+  - **Restore official factory BIOS**: Copy [`原厂底包/X92D3006.bin`](原厂底包/X92D3006.bin) to the kit root directory and run `fptw64.exe -f X92D3006.bin`.
   - **Restore stock Win10/11 Intel microcode**: Run **`微码开关工具.bat`** again and press **`R`** for one-click lossless restoration.
 
 ---
@@ -158,7 +158,7 @@ Angxun-X99-2D3/
 ├─ 微码开关工具.bat         # Windows 10/11 Microsoft-signed microcode bypass script
 ├─ fpt.exe / fptw64.exe / fparts.txt / idrvdll32e.DLL / pmxdll32e.DLL
 ├─ README.md                         # Chinese documentation
-└─ bak/
+└─ 原厂底包/
    └─ X92D3006.bin                   # Official factory X99-2D3 V1.02 (2026-07-08) base backup (16MB)
 ```
 
@@ -168,6 +168,6 @@ Angxun-X99-2D3/
 | **`2D3ZH_DEF_8M.bin`** | 8,388,608 | `f02912f024ebd835749e9da9ea0794a6` | `49eb1a4a90d38995b721d087f261c8647478b2631a784f9f54c21319949bde99` |
 | **`2D3ZH.ROM`** | 16,777,216 | `6c74fcb7a300f07d24a9117c60e3d03f` | `bc294b0ecf2b61119c3d50fa344b615df556afd589f578b30a2243c2dd0aac59` |
 | **`2D3ZH_DEF.ROM`** | 16,777,216 | `1ad5d8b91072263070c48b3a6578fb5b` | `ea3fd572d97251391b1ea166b50e16b6153a02d46ed4d027e438aa462c6ac801` |
-| [`bak/X92D3006.bin`](bak/X92D3006.bin) | 16,777,216 | `0671b228dbb6f59eef0e6c5ddfbc4b67` | `064491b0ea9a2d800861f9d04fa54afbb147660ad551958005adb53646d49f7d` |
+| [`原厂底包/X92D3006.bin`](原厂底包/X92D3006.bin) | 16,777,216 | `0671b228dbb6f59eef0e6c5ddfbc4b67` | `064491b0ea9a2d800861f9d04fa54afbb147660ad551958005adb53646d49f7d` |
 
 </details>

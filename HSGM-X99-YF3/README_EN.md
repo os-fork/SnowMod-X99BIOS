@@ -2,7 +2,7 @@
 
 > `兼容性体检.bat` creates a local hardware report without running FPT. Review it and press C to copy. Share only the JSON, never logs or backups.
 
-> **Windows kit v6.5**　Run `一键刷写BIOS.bat`. Match the filename in `board.json` as menu numbers can change. `B` backs up, `R` restores a matching local backup, `I` shows details. Keep `backups/` and `logs/`. Use `A → B` for a full backup or `A → E` to flash only the BIOS region from a registered ROM.
+> **Windows kit v6.5**　Run `一键刷写BIOS.bat`. Match the filename in `board.json` as menu numbers can change. `B` backs up, `R` restores a matching local backup, `I` shows details. Keep `本机备份/` and `日志/` (legacy `备份/` auto-detected on restore). Use `A → B` for a full backup or `A → E` to flash only the BIOS region from a registered ROM.
 
 ### Variant Selection (MBR OS Drives MUST Use `_DEF`)
 
@@ -14,7 +14,7 @@
 > **Supported Motherboard**: HSGM **X99-YF3** (Single-Socket LGA2011-3, 16MB SPI Flash, `$FID = G3X99911`, `2021-06-28`) ｜ **Verification Status**: ✅ Community-tested (Thanks to QQ group member **小手不要抖**: verified `E5-2696 v3` 12C/24T all-core `3.7 GHz` turbo, `1N` Command Timing working, and discovered that enabling the Windows microcode bypass increases memory latency from ~71 ns to ~83 ns)  
 > **Quick Entry**: [📦 Download One-Click Flash Kit](https://github.com/snow930/SnowMod-X99BIOS/releases/download/HSGM-X99-YF3/HSGM-X99-YF3-flash-kit.zip) ｜ [中文说明](README.md)
 
-Deeply customized based on the stock HSGM **X99-YF3** English 16MB firmware [`bak/X99YF3.bin`](bak/X99YF3.bin), with stock IFD/ME and hardware drivers fully preserved. Once flashed, you immediately get **Chinese–English reference & annotation menus, E5 v3 dynamic all-core turbo unlock + 3-rail independent undervolting + S3 resume persistence, transplanted native ReBAR, and out-of-the-box stability tuning**, without any external EFI driver.
+Deeply customized based on the stock HSGM **X99-YF3** English 16MB firmware [`原厂底包/X99YF3.bin`](原厂底包/X99YF3.bin), with stock IFD/ME and hardware drivers fully preserved. Once flashed, you immediately get **Chinese–English reference & annotation menus, E5 v3 dynamic all-core turbo unlock + 3-rail independent undervolting + S3 resume persistence, transplanted native ReBAR, and out-of-the-box stability tuning**, without any external EFI driver.
 
 ---
 
@@ -35,7 +35,7 @@ Deeply customized based on the stock HSGM **X99-YF3** English 16MB firmware [`ba
 > 2. **Pick the Right Variant Before Flashing (Interactive Choice in Script)**:
 >    * Choose **`[1]` Sweet-Spot Default** (`YF3ZH_8M.bin`): If your GPU supports pure UEFI/GOP and your OS drive uses GPT partitioning, choose this for **native ReBAR enabled out of the box**.
 >    * Choose **`[2]` Stock-Defaults Variant** (`YF3ZH_DEF_8M.bin`): **For older GPUs, mining cards, non-GOP GPUs, or if you are unsure whether your GPU/OS supports pure UEFI**, strongly choose this! It keeps 100% of all modded features, only leaving stock CSM enabled by default so **it is guaranteed to POST and display without a black screen**; you can adjust settings in BIOS afterward.
-> 3. **Prefer Flashing Only the 8MB BIOS Region**: Using `一键刷写BIOS.bat` is safest — it leaves your stock ME and LAN MAC untouched and automatically creates `backups/<run>-bios.bin` before flashing. If the board is already stuck on a POST code or black screen, use an **SPI programmer** to write a full 16MB `.ROM` (`YF3ZH.ROM` for modern UEFI GPUs, `YF3ZH_DEF.ROM` for non-GOP legacy GPUs) and clear CMOS — NEVER flash an `_8M.bin` image across the entire 16MB chip.
+> 3. **Prefer Flashing Only the 8MB BIOS Region**: Using `一键刷写BIOS.bat` is safest — it leaves your stock ME and LAN MAC untouched and automatically creates `本机备份/<run>-BIOS备份.bin` before flashing. If the board is already stuck on a POST code or black screen, use an **SPI programmer** to write a full 16MB `.ROM` (`YF3ZH.ROM` for modern UEFI GPUs, `YF3ZH_DEF.ROM` for non-GOP legacy GPUs) and clear CMOS — NEVER flash an `_8M.bin` image across the entire 16MB chip.
 > 4. **Prevent Garbled Chinese BIOS Text**: When using the `_DEF` Stock-Defaults edition or with CSM enabled, **never enable `Above 4G Decoding` while `Video = Legacy`** (this causes Legacy VBE initialization to fail and fall back to 80×25 plain text mode, resulting in full-screen garbled characters). For modern UEFI GOP GPUs, flash the Sweet-Spot edition and clear CMOS, or change BIOS settings strictly in this order: **set `CSM → Video` to `UEFI` → save & reboot → disable `CSM` → enable `Above 4G` / `ReBAR`**. Legacy/non-GOP GPUs should keep Above 4G disabled under `_DEF`. If garbled text already occurred, power off and clear CMOS to recover.
 
 ---
@@ -45,7 +45,7 @@ Deeply customized based on the stock HSGM **X99-YF3** English 16MB firmware [`ba
 ### Step 1: One-Click Flash (Windows)
 1. Download and extract the flash kit to a **short ASCII-only path** (e.g., `D:\YF3\`, not on the Desktop or in folders with non-ASCII characters).
 2. Run `一键刷写BIOS.bat` as administrator. Check the board, PCB revision and boot mode.
-3. Select by filename, confirm the exact board ID and enter `Y`. The tool backs up to `backups/` and verifies readback.
+3. Select by filename, confirm the exact board ID and enter `Y`. The tool backs up to `本机备份/` and verifies readback.
 > Full writes are disabled by default. Reserve full ROMs for programmer recovery after checking the board.
 
 ### Step 2: Clear CMOS & Tune Undervolting as Needed
@@ -92,7 +92,7 @@ Deeply customized based on the stock HSGM **X99-YF3** English 16MB firmware [`ba
   * Click the `Resizable BAR` button in GPU-Z to see which item says `No`. Common causes: ① the GPU itself does not support it (e.g., RTX 20-series or older NVIDIA cards, mining cards); ② CSM was manually enabled; ③ the OS uses MBR instead of pure GPT UEFI boot.
 * **Q: How do I roll back to my pre-flash BIOS or the official stock BIOS?**
 Use R in 一键刷写BIOS.bat to restore a verified local BIOS backup.
-  * **Method 2 (Restore stock HSGM factory BIOS)**: Place the archived stock image [`X99YF3.bin`](bak/X99YF3.bin) in the flash directory and run `fptw64.exe -f X99YF3.bin` as Administrator for a full-chip restore.
+  * **Method 2 (Restore stock HSGM factory BIOS)**: Place the archived stock image [`X99YF3.bin`](原厂底包/X99YF3.bin) in the flash directory and run `fptw64.exe -f X99YF3.bin` as Administrator for a full-chip restore.
   * **Restore official Win10/11 microcode**: Run `微码开关工具.bat` again and press **`R`** to restore losslessly.
 
 ---
@@ -103,7 +103,7 @@ Use R in 一键刷写BIOS.bat to restore a verified local BIOS backup.
 <summary>⚙️ Click to expand: Low-level architecture & mod technical details (SnowMod v5.6 / Native PciBus / $SPF Form 0x0081 / Defaults Sync)</summary>
 
 1. **Stock Base & Branding (IFD / ME / SMBIOS)**
-   * The first 8 MB (`0x00000000–0x007FFFFF`, IFD + Intel ME) of `YF3ZH.ROM` is byte-for-byte identical to [`bak/X99YF3.bin`](bak/X99YF3.bin) (`[:0x800000]` SHA-256 = `33616cfa071a9ab75c1903f45a21ee5fb8b4294f427129f858985599a5b360ea`);
+   * The first 8 MB (`0x00000000–0x007FFFFF`, IFD + Intel ME) of `YF3ZH.ROM` is byte-for-byte identical to [`原厂底包/X99YF3.bin`](原厂底包/X99YF3.bin) (`[:0x800000]` SHA-256 = `33616cfa071a9ab75c1903f45a21ee5fb8b4294f427129f858985599a5b360ea`);
    * Cleaned 698/660 live-dumped dirty NVRAM entries in stock `FV[0]/FV[1]`, rebuilding `FV[0]` as clean `StdDefaults`-only and erasing `FV[1]` to `0xFF`;
    * `AMITSE.efi` top/bottom banners updated to `SnowMod-X99BIOS` (PE CheckSum recalculated, preserving `%04x` / `%x.%02x.%04x`); stock boot Logo (`7BB28B99`) preserved;
    * `SnowModBrandDxe` (`5A90D301`) updates Type 0 (`SnowMod-X99BIOS (AMI)` / `SnowMod-YF3-v5.6` / `12/22/2026`), Type 1 (`X99-YF3 (SnowMod-X99BIOS)`), Type 2 Version (`YF3 / SnowMod-YF3-v5.6`), and the first Type 11 OEM string at `ReadyToBoot`, **fully preserving stock Type 2 vendor/model (`HSGM / X99`)**.
@@ -144,7 +144,7 @@ HSGM-X99-YF3/
 ├─ fpt.exe / fptw64.exe / fparts.txt / idrvdll32e.DLL / pmxdll32e.DLL
 ├─ README.md                         # Chinese documentation
 ├─ README_EN.md                      # English documentation
-└─ bak/
+└─ 原厂底包/
    └─ X99YF3.bin                     # Stock 16MB base image ($FID = G3X99911)
 ```
 
@@ -154,6 +154,6 @@ HSGM-X99-YF3/
 | **`YF3ZH_DEF_8M.bin`** | `8,388,608` | Stock-defaults 8MB BIOS-only region (retains stock defaults for legacy/non-GOP GPUs) | `de807a3709c49d0c53b6757f7b8636b4` | `0ae64b7cab81217c2b3f71c80fc2ed5af7870e19cf4b4650de06e88bdbd785aa` |
 | **`YF3ZH.ROM`** | `16,777,216` | Modded 16MB full image (first 8MB IFD/ME byte-identical to stock) | `eed6d053374c101d7329f2b8b27d0656` | `73143112dfb1e2622189a6df6bbc2fa6db20f9e601d03cc34e70b825e741abce` |
 | **`YF3ZH_DEF.ROM`** | `16,777,216` | Stock-defaults 16MB full image (first 8MB stock IFD/ME, stock defaults for legacy GPUs) | `044b85187adf74e9b37e7ddebf5d011e` | `6627bfdeb1f772d2dbb7ca239f4c51a06341bcfea4a08dc3b619f5a15df9ab65` |
-| [`bak/X99YF3.bin`](bak/X99YF3.bin) | `16,777,216` | Stock 16MB base image (`G3X99911`, `2021-06-28`) | `dfe48c0ae50056f9c78f54b1bc80eced` | `21f3e9ffcf88e8701661c49f6b756dd5264760427e79c8cf86c3bd5870da8a57` |
+| [`原厂底包/X99YF3.bin`](原厂底包/X99YF3.bin) | `16,777,216` | Stock 16MB base image (`G3X99911`, `2021-06-28`) | `dfe48c0ae50056f9c78f54b1bc80eced` | `21f3e9ffcf88e8701661c49f6b756dd5264760427e79c8cf86c3bd5870da8a57` |
 
 </details>

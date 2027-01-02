@@ -52,7 +52,7 @@ def verify(gui=None, source=None):
             usb = Path(tmp)/"efi"
             efi_kit.prepare(board, usb, source=source)
             assert not (usb/"flash.nsh").exists()
-            raw = (kit.ROOT/board/"bak/XP8D3005.bin").read_bytes()[-8*kit.M:]
+            raw = (kit.ROOT/board/"原厂底包/XP8D3005.bin").read_bytes()[-8*kit.M:]
             (usb/"orig.bin").write_bytes(raw)
             (usb/"check.bin").write_bytes(raw[:-1])
             try:

@@ -2,7 +2,7 @@
 
 > `兼容性体检.bat` creates a local hardware report without running FPT. Review it and press C to copy. Share only the JSON, never logs or backups.
 
-> **Windows kit v6.5**　Run `一键刷写BIOS.bat`. Match the filename in `board.json` as menu numbers can change. `B` backs up, `R` restores a matching local backup, `I` shows details. Keep `backups/` and `logs/`. Use `A → B` for a full backup or `A → E` to flash only the BIOS region from a registered ROM.
+> **Windows kit v6.5**　Run `一键刷写BIOS.bat`. Match the filename in `board.json` as menu numbers can change. `B` backs up, `R` restores a matching local backup, `I` shows details. Keep `本机备份/` and `日志/` (legacy `备份/` auto-detected on restore). Use `A → B` for a full backup or `A → E` to flash only the BIOS region from a registered ROM.
 
 ### Variant Selection (MBR OS Drives MUST Use `_DEF`)
 
@@ -46,7 +46,7 @@ Deeply customized based on the MACHINIST `F-X9D-D4` stock extracted base image `
 
 1. Extract the folder to a **short ASCII-only path** (e.g. `C:\FX9D4\`).
 2. Run `一键刷写BIOS.bat` as administrator. Check the board, PCB revision and boot mode.
-3. Select by filename, confirm the exact board ID and enter `Y`. The tool backs up to `backups/` and verifies readback.
+3. Select by filename, confirm the exact board ID and enter `Y`. The tool backs up to `本机备份/` and verifies readback.
 > Full writes are disabled by default. Reserve full ROMs for programmer recovery after checking the board.
 
 ### Step 2: Clear CMOS & Tune Undervolting as Needed
@@ -98,7 +98,7 @@ A: Check the following in order:
 **Q: How do I roll back to my pre-flash backup or the stock base BIOS?**  
 A:
 Use R in 一键刷写BIOS.bat to restore a verified local BIOS backup.
-* **Restore stock 16MB base image**: Copy [`bak/YBIOS.rom`](bak/YBIOS.rom) to the current directory and run `fptw64.exe -f YBIOS.rom` as Administrator.
+* **Restore stock 16MB base image**: Copy [`原厂底包/YBIOS.rom`](原厂底包/YBIOS.rom) to the current directory and run `fptw64.exe -f YBIOS.rom` as Administrator.
 * **Restore Win10/11 stock microcode**: Run **`微码开关工具.bat`** and press **`R`** for one-click restoration.
 
 ---
@@ -111,7 +111,7 @@ Use R in 一键刷写BIOS.bat to restore a verified local BIOS backup.
 Deeply customized from the MACHINIST `F-X9D-D4` stock extracted base image `YBIOS.rom` (`$FID = FX9D1001`, SMBIOS `MACHINIST / F-X9D / V1.0 / MB-202606022026`, 2026-06-02) (all FV/FFS checksums, LZMA stream round-trips, zero-missing-glyph SimSun 16px bitmap font, 4-store defaults sync, `audit-ffs`, and byte-for-byte stock IFD/ME verification completed):
 
 1. **Stock Base & `SnowMod-X99BIOS` Branding (IFD / ME / SMBIOS)**
-   * The lower 8MB (`0x00000000–0x007FFFFF`, IFD + Intel ME) of both `FX9D4ZH.ROM` and `FX9D4ZH_DEF.ROM` is byte-for-byte identical to [`bak/YBIOS.rom`](bak/YBIOS.rom);
+   * The lower 8MB (`0x00000000–0x007FFFFF`, IFD + Intel ME) of both `FX9D4ZH.ROM` and `FX9D4ZH_DEF.ROM` is byte-for-byte identical to [`原厂底包/YBIOS.rom`](原厂底包/YBIOS.rom);
    * `AMITSE.efi` top/bottom banners updated to `SnowMod-X99BIOS` (preserving `%04x` / `%x.%02x.%04x` format specifiers with recalculated PE CheckSum), preserving the stock boot Splash Logo (`7BB28B99`);
    * `SnowModBrandDxe` (`5A90D301`, `4,184 B`) updates Type 0 (`SnowMod-FX9D410` / `12/08/2026`), Type 1, Type 2 Version (`V1.0 / SnowMod-V10`), and the first Type 11 OEM string at `ReadyToBoot`, **strictly preserving Type 2 stock board manufacturer and product name**.
 2. **Chinese–English Reference & Annotation Menu + SimSun 16px Bitmap Font**
@@ -149,7 +149,7 @@ Juxieshi-F-X9D-D4/
 ├─ 微码开关工具.bat            # Windows 10/11 Microsoft-signed microcode bypass script
 ├─ fpt.exe / fptw64.exe / fparts.txt / idrvdll32e.DLL / pmxdll32e.DLL
 ├─ README.md                            # Chinese documentation
-└─ bak/
+└─ 原厂底包/
    └─ YBIOS.rom                 # Stock 16MB base image ($FID = FX9D1001)
 ```
 
@@ -159,6 +159,6 @@ Juxieshi-F-X9D-D4/
 | **`FX9D4ZH_DEF_8M.bin`** | `8,388,608` | Stock-default 8MB pure BIOS region (stock defaults kept, legacy/non-GOP GPU compatible) | `7855d793e7cc128bfbdd088be94c87fe` | `2d2a2982d3755ae277b4fe7f6696b5e7e08b41f338c8d87f96448a8be6c01f43` |
 | **`FX9D4ZH.ROM`** | `16,777,216` | Modded 16MB full image (lower 8MB IFD/ME byte-for-byte identical to stock) | `b4c8adc0686b5231c0ed6d057f43a417` | `dd140dd32a9d3f9d90e017bd1e98f8424ea6f65e5ce5e5bfcfc1047678702ce6` |
 | **`FX9D4ZH_DEF.ROM`** | `16,777,216` | Stock-default 16MB full image (lower 8MB stock IFD/ME, stock defaults kept, legacy GPU compatible) | `cf36b3b53ce5f593c01fc25cea6b197f` | `c06f7fd79a1b0b0f29048572d52791b3380d9335b3a33b63eb576cf1808544e0` |
-| [`bak/YBIOS.rom`](bak/YBIOS.rom) | `16,777,216` | Stock 16MB base image (`FX9D1001`, 2026-06-02) | `e81da53b71b463877c84483720c8549c` | `dbcf0a0b094505a800c42d34a65ee57f6c8a3e440c1a4bfe1be6c298abc05a65` |
+| [`原厂底包/YBIOS.rom`](原厂底包/YBIOS.rom) | `16,777,216` | Stock 16MB base image (`FX9D1001`, 2026-06-02) | `e81da53b71b463877c84483720c8549c` | `dbcf0a0b094505a800c42d34a65ee57f6c8a3e440c1a4bfe1be6c298abc05a65` |
 
 </details>

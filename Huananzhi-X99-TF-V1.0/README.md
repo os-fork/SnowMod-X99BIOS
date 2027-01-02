@@ -2,7 +2,7 @@
 
 > `兼容性体检.bat` 只读检测硬件，不运行 FPT。检查内容后按 C 复制。反馈时仅分享兼容性 JSON，切勿公开原始日志或备份。
 
-> **Windows 套件 v6.5**　运行 `一键刷写BIOS.bat`，以 `board.json` 和实际文件名为准，菜单编号随文件变化。`B` 仅备份，`R` 恢复本机备份，`I` 查看信息。请保存 `backups/` 和 `logs/`。`A → B` 单独备份整片，`A → E` 从已登记 ROM 提取并仅写 BIOS 区。
+> **Windows 套件 v6.5**　运行 `一键刷写BIOS.bat`，以 `board.json` 和实际文件名为准，菜单编号随文件变化。`B` 仅备份，`R` 恢复本机备份，`I` 查看信息。请保存 `本机备份/` 和 `日志/`（兼容读取旧版 `本机备份/`）。`A → B` 单独备份整片，`A → E` 从已登记 ROM 提取并仅写 BIOS 区。
 
 ### 选版必看（MBR 系统盘必选 `_DEF`）
 
@@ -14,7 +14,7 @@
 > **适用主板**：华南金牌 HUANANZHI `X99-TF V1.0`（`$FID = G3X99016`，DDR4/DDR3（以实机插槽为准），非 C612 8 系桌面拆机桥 `ME 9.1.40.1000`，`2021-10-01`，`NCT5532D`）｜**验证状态**：✅ 社区已实测（官网玩家实测 E5-2696 v3 + 64GB 三星 DDR3 + RX 570 刷 `_DEF` 原版默认版正常点亮）  
 > **快速入口**：[📦 下载一键刷写套件](https://github.com/snow930/SnowMod-X99BIOS/releases/download/TFV10/Huananzhi-X99-TF-V1.0-flash-kit.zip) ｜ [English Version](README_EN.md)
 
-基于 QQ 群华南 `X99-TF V1.0` 实机提取包 [`bak/tfjix30.bin`](bak/tfjix30.bin)（`$FID = G3X99016`，`2021-10-01`，DDR4/DDR3（以实机插槽为准），非 C612 8 系桌面拆机桥 `ME 9.1.40.1000`，`NCT5532D`）深度定制。彻底清除原机第三方 `XFMod`（`98171327`）并干净回填 `PAD`，修复 2021 年残缺的 `FIT[3]` / `FIT[4]`（`0xFFE8ADB0`，`FIT[4]` 清零为 `0xFF`），补齐 `Form 0x0081` 内存时序菜单与 `$SPF` 同步，并移植原生 ReBAR `PciBus`、启用 S3 唤醒恢复与 v5.1 三路独立负压鸡血。
+基于 QQ 群华南 `X99-TF V1.0` 实机提取包 [`原厂底包/tfjix30.bin`](原厂底包/tfjix30.bin)（`$FID = G3X99016`，`2021-10-01`，DDR4/DDR3（以实机插槽为准），非 C612 8 系桌面拆机桥 `ME 9.1.40.1000`，`NCT5532D`）深度定制。彻底清除原机第三方 `XFMod`（`98171327`）并干净回填 `PAD`，修复 2021 年残缺的 `FIT[3]` / `FIT[4]`（`0xFFE8ADB0`，`FIT[4]` 清零为 `0xFF`），补齐 `Form 0x0081` 内存时序菜单与 `$SPF` 同步，并移植原生 ReBAR `PciBus`、启用 S3 唤醒恢复与 v5.1 三路独立负压鸡血。
 
 ---
 
@@ -48,7 +48,7 @@
 
 1. 将目录解压到**纯英文短路径**（如 `C:\TFV10\`）。
 2. 以管理员身份运行 `一键刷写BIOS.bat`，核对型号、PCB 版本和引导模式。
-3. 按文件名选择固件，核对完整型号后输入 `Y`。脚本先备份到 `backups/`，写入后回读校验。
+3. 按文件名选择固件，核对完整型号后输入 `Y`。脚本先备份到 `本机备份/`，写入后回读校验。
 > Windows 默认关闭整片写入。完整 ROM 仅供核对板型后使用编程器恢复。
 
 ### 第二步：清 CMOS 并按需调节降压
@@ -100,7 +100,7 @@ A：请依次检查：
 **Q：怎么回退到刷机前或官方原厂底包？**  
 A：
 * **退回刷机前备份**（最推荐）：在纯英文目录中用管理员终端执行 `fptw64.exe -f <脚本生成的原机备份文件> -bios`。
-* **退回原厂 16MB 底包**：将 [`bak/tfjix30.bin`](bak/tfjix30.bin) 复制到当前目录后，管理员终端执行 `fptw64.exe -f tfjix30.bin`（或编程器整片写入）。
+* **退回原厂 16MB 底包**：将 [`原厂底包/tfjix30.bin`](原厂底包/tfjix30.bin) 复制到当前目录后，管理员终端执行 `fptw64.exe -f tfjix30.bin`（或编程器整片写入）。
 * **恢复 Win10/11 原版微码**：运行 **`微码开关工具.bat`** 按 **`R`** 即可一键还原。
 
 ---
@@ -110,10 +110,10 @@ A：
 <details>
 <summary>⚙️ 点击展开：底层架构与魔改技术详情</summary>
 
-基于 QQ 群华南 `X99-TF V1.0` 实机提取包 [`bak/tfjix30.bin`](bak/tfjix30.bin)（`$FID = G3X99016`，`2021-10-01`，DDR4/DDR3（以实机插槽为准），非 C612 8 系桌面拆机桥 `ME 9.1.40.1000`，`NCT5532D`）深度定制（已完成全部 FV/FFS 校验和、LZMA 流与内部节对齐、`UEFIExtract`、SimSun 16px 零缺字点阵、四重默认存储同步与 `audit-ffs` 静态审计）：
+基于 QQ 群华南 `X99-TF V1.0` 实机提取包 [`原厂底包/tfjix30.bin`](原厂底包/tfjix30.bin)（`$FID = G3X99016`，`2021-10-01`，DDR4/DDR3（以实机插槽为准），非 C612 8 系桌面拆机桥 `ME 9.1.40.1000`，`NCT5532D`）深度定制（已完成全部 FV/FFS 校验和、LZMA 流与内部节对齐、`UEFIExtract`、SimSun 16px 零缺字点阵、四重默认存储同步与 `audit-ffs` 静态审计）：
 
 1. **原机提取包净化、残缺 FIT 修复与品牌印记**
-   * 原厂基底为 16MB 完整镜像 `bak/tfjix30.bin`（`$FID = G3X99016`，`2021-10-01`，`ME 9.1.40.1000`）；
+   * 原厂基底为 16MB 完整镜像 `原厂底包/tfjix30.bin`（`$FID = G3X99016`，`2021-10-01`，`ME 9.1.40.1000`）；
    * 将原机第三方 `XFMod`（`98171327`）干净剥离并回填为 `PAD`；修复 2021 年残缺的 `FIT[3]` / `FIT[4]`（`0xFFE8ADB0`，`FIT[4]` 清零为 `0xFF`）；
    * `AMITSE` 顶/底栏更新为 `SnowMod-X99BIOS`（重算 PE CheckSum），注入 `SnowModBrandDxe`（`SnowMod-TFV10-v5.5`）更新品牌与 SMBIOS 信息（产品名 `X99-TF V1.0 (SnowMod-X99BIOS)`，版本 `V1.0 / SnowMod-v5.1`）。
 2. **`A134C001` v5.6 + `A134S3Pei` S3 唤醒恢复 + `IntelSetup` 适配**
@@ -146,7 +146,7 @@ Huananzhi-X99-TF-V1.0/
 ├─ 微码开关工具.bat              # Win10/11 微软签名微码旁路开关
 ├─ fpt.exe / fptw64.exe / fparts.txt / idrvdll32e.DLL / pmxdll32e.DLL
 ├─ README.md / README_EN.md               # 中英文说明文档
-└─ bak/
+└─ 原厂底包/
    └─ tfjix30.bin                          # OEM 原厂 16MB 底包（$FID = G3X99016，2021-10-01）
 ```
 
@@ -156,6 +156,6 @@ Huananzhi-X99-TF-V1.0/
 | **`TFV10ZH_DEF_8M.bin`** | `8,388,608` | 原版默认版 8MB 纯 BIOS 区（保留原厂默认设置，老显卡/无 GOP 兼容） | `2514d0363681098fdc8f5f47febdfade` | `4296e26a011dff7e6b7108d616a920a08567c548dda8845ceec2af55782b55bd` |
 | **`TFV10ZH.ROM`** | `16,777,216` | 魔改 16MB 完整镜像（原厂 IFD/ME + 魔改 BIOS 区） | `fd758a757d214d0d3d39fcef39924c6a` | `256b01b1ef3d5c28c5d76e687e641b29f3cb351337310a3cf6c95cded6531135` |
 | **`TFV10ZH_DEF.ROM`** | `16,777,216` | 原版默认版 16MB 完整镜像（保留原厂默认设置，老显卡兼容） | `c851dfd5e0728da733b25deb841b3afd` | `9a52ea2978cc72d1ab4e38a1cfd9682c6b695bb3d52b54a7ddf33030bb72bb07` |
-| [`bak/tfjix30.bin`](bak/tfjix30.bin) | `16,777,216` | 原厂 16MB 底包（`$FID = G3X99016`，`2021-10-01`） | `9ABE039FA76410561C410122F502F2E4` | `BCBD7594CA66F4D18D26A1D2980F238ACAFEDB8E2ED646DCBAA0E5D2297EE7AC` |
+| [`原厂底包/tfjix30.bin`](原厂底包/tfjix30.bin) | `16,777,216` | 原厂 16MB 底包（`$FID = G3X99016`，`2021-10-01`） | `9ABE039FA76410561C410122F502F2E4` | `BCBD7594CA66F4D18D26A1D2980F238ACAFEDB8E2ED646DCBAA0E5D2297EE7AC` |
 
 </details>

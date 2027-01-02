@@ -2,7 +2,7 @@
 
 > `兼容性体检.bat` creates a local hardware report without running FPT. Review it and press C to copy. Share only the JSON, never logs or backups.
 
-> **Windows kit v6.5**　Run `一键刷写BIOS.bat`. Match the filename in `board.json` as menu numbers can change. `B` backs up, `R` restores a matching local backup, `I` shows details. Keep `backups/` and `logs/`. Use `A → B` for a full backup or `A → E` to flash only the BIOS region from a registered ROM.
+> **Windows kit v6.5**　Run `一键刷写BIOS.bat`. Match the filename in `board.json` as menu numbers can change. `B` backs up, `R` restores a matching local backup, `I` shows details. Keep `本机备份/` and `日志/` (legacy `备份/` auto-detected on restore). Use `A → B` for a full backup or `A → E` to flash only the BIOS region from a registered ROM.
 
 ### Variant Selection (MBR OS Drives MUST Use `_DEF`)
 
@@ -46,7 +46,7 @@ Deeply customized based on the latest official HUANANZHI **X99-T8 GAMING V6.0** 
 ### Step 1: Back Up & Flash Firmware
 
 1. **Windows Method (8MB BIOS-only recommended)**: Place `Huananzhi-X99-T8-V6.0` in a **short ASCII-only path** (e.g., `D:\T8_V60\`), right-click [`一键刷写BIOS.bat`](一键刷写BIOS.bat) → **Run as administrator**, choose `[1]` (Sweet-Spot Default) or `[2]` (Stock-Defaults), and press `Y` when FPT prompts for confirmation.
-   - The script automatically backs up the current 8MB BIOS as `backups/<run>-bios.bin` and flashes `T8ZH_V60_8M.bin` (or `_DEF_8M.bin`).
+   - The script automatically backs up the current 8MB BIOS as `本机备份/<run>-BIOS备份.bin` and flashes `T8ZH_V60_8M.bin` (or `_DEF_8M.bin`).
 > Full writes are disabled by default. Reserve full ROMs for programmer recovery after checking the board.
 
 ### Step 2: Clear CMOS & Tune Parameters as Needed
@@ -102,7 +102,7 @@ A:
   ```bat
 Use R in 一键刷写BIOS.bat to restore a verified local BIOS backup.
   ```
-- **Roll back to stock factory image**: Copy the official stock 16MB image [`bak/T8V60.bin`](bak/T8V60.bin) in this directory to the current directory and run:
+- **Roll back to stock factory image**: Copy the official stock 16MB image [`原厂底包/T8V60.bin`](原厂底包/T8V60.bin) in this directory to the current directory and run:
   ```bat
   fptw64.exe -f T8V60.bin
   ```
@@ -162,7 +162,7 @@ Huananzhi-X99-T8-V6.0/
 ├─ 微码开关工具.bat       # Windows 10/11 Microsoft-signed microcode bypass script
 ├─ fpt.exe / fptw64.exe / fparts.txt / idrvdll32e.DLL / pmxdll32e.DLL
 ├─ README.md                       # Chinese documentation
-└─ bak/
+└─ 原厂底包/
    └─ T8V60.bin                    # Official stock X99-T8 V6.0 (2026-04-17) default BIOS backup
 ```
 
@@ -172,6 +172,6 @@ Huananzhi-X99-T8-V6.0/
 | **`T8ZH_V60_DEF_8M.bin`** | 8,388,608 | `0c46958c53ca99806b39c1b4f1874d40` | `5333f3aa0518ae0b240fbe0e6cb59e18a21c5f66d3dfb30d36e74dc4e4b221dd` |
 | **`T8ZH_V60.ROM`** | 16,777,216 | `ac5cf154858a35527c61b2a9dedd94e5` | `965e656f8a12643d3e5500e60008bf2e1fe8d00a8a721536687ac14dbe3848d6` |
 | **`T8ZH_V60_DEF.ROM`** | 16,777,216 | `8f0c207d6efb4af2daa83b9c120fcc43` | `39a7e6e9429bcbbe9ba6117fd0113520cb5b3e82326a4e85fa4239db653c4d54` |
-| `bak/T8V60.bin` | 16,777,216 | `dc530df83a95d1a9346904db04e81ebe` | `756653ac9fecd13ac7c627966faaf79f7d618e14bad381532f0a5070deabad79` |
+| `原厂底包/T8V60.bin` | 16,777,216 | `dc530df83a95d1a9346904db04e81ebe` | `756653ac9fecd13ac7c627966faaf79f7d618e14bad381532f0a5070deabad79` |
 
 </details>

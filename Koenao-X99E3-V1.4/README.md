@@ -2,7 +2,7 @@
 
 > `兼容性体检.bat` 只读检测硬件，不运行 FPT。检查内容后按 C 复制。反馈时仅分享兼容性 JSON，切勿公开原始日志或备份。
 
-> **Windows 套件 v6.5**　运行 `一键刷写BIOS.bat`，以 `board.json` 和实际文件名为准，菜单编号随文件变化。`B` 仅备份，`R` 恢复本机备份，`I` 查看信息。请保存 `backups/` 和 `logs/`。`A → B` 单独备份整片，`A → E` 从已登记 ROM 提取并仅写 BIOS 区。
+> **Windows 套件 v6.5**　运行 `一键刷写BIOS.bat`，以 `board.json` 和实际文件名为准，菜单编号随文件变化。`B` 仅备份，`R` 恢复本机备份，`I` 查看信息。请保存 `本机备份/` 和 `日志/`（兼容读取旧版 `本机备份/`）。`A → B` 单独备份整片，`A → E` 从已登记 ROM 提取并仅写 BIOS 区。
 
 ### 选版必看（MBR 系统盘必选 `_DEF`）
 
@@ -22,7 +22,7 @@
 | 品牌 / 型号 | 科脑 X99E3 V1.4（`$FID = X99P3003`，单路，DDR3，`NCT5532D`） |
 | `$FID` | `X99P3003`（独立 FID，SMBIOS `INTEL / X99E / V1.0`） |
 | 原厂 BIOS 日期 | `02/22/2024`（8 系桥 `ME 6.0.30.1199` / `PCHSTRP0 = 0x0020D7A2`） |
-| 原厂镜像归档 | [`bak/Koenao_X99E3_V1_4_MX25L12833F.BIN`](bak/Koenao_X99E3_V1_4_MX25L12833F.BIN)（16 MB，`MD5=9819999b95dea97babdd32b1b6e68a8f`） |
+| 原厂镜像归档 | [`原厂底包/Koenao_X99E3_V1_4_MX25L12833F.BIN`](原厂底包/Koenao_X99E3_V1_4_MX25L12833F.BIN)（16 MB，`MD5=9819999b95dea97babdd32b1b6e68a8f`） |
 | 前 8 MB (`IFD+ME`) | 逐字节保留原厂 |
 
 ## 2. 魔改特性
@@ -45,7 +45,7 @@
 | **`X99E3ZH_8M.bin`** | `8,388,608 B` | `14c5e2f9d82c0c4c4de117e85a700db1` | `2771a9a7cd77df428198245b7dae9c1d5387c6ae0e759c3074ec5e98b36aa0e1` |
 | **`X99E3ZH_DEF.ROM`** | `16,777,216 B` | `4739b6798bad6b5daa45d3629828b098` | `a73e8da4a5f097280b317110e65b376b2bf579dad4f5e3af725c16a0164a2aaa` |
 | **`X99E3ZH_DEF_8M.bin`** | `8,388,608 B` | `b8857f14158fbc902d32365a439771f6` | `8b92a64a88ddf28f680229fe7a1fec27e91513957ab8849ac5972ea9db0a82b8` |
-| [`bak/Koenao_X99E3_V1_4_MX25L12833F.BIN`](bak/Koenao_X99E3_V1_4_MX25L12833F.BIN) | `16,777,216 B` | `9819999b95dea97babdd32b1b6e68a8f` | `54bf9c50777f4f78644236cb0c834b67a5c750f6333a338df7445aa76ea54de8` |
+| [`原厂底包/Koenao_X99E3_V1_4_MX25L12833F.BIN`](原厂底包/Koenao_X99E3_V1_4_MX25L12833F.BIN) | `16,777,216 B` | `9819999b95dea97babdd32b1b6e68a8f` | `54bf9c50777f4f78644236cb0c834b67a5c750f6333a338df7445aa76ea54de8` |
 
 ## 4. 刷写说明
 

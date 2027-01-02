@@ -2,7 +2,7 @@
 
 > `兼容性体检.bat` creates a local hardware report without running FPT. Review it and press C to copy. Share only the JSON, never logs or backups.
 
-> **Windows kit v6.5**　Run `一键刷写BIOS.bat`. Match the filename in `board.json` as menu numbers can change. `B` backs up, `R` restores a matching local backup, `I` shows details. Keep `backups/` and `logs/`. Use `A → B` for a full backup or `A → E` to flash only the BIOS region from a registered ROM.
+> **Windows kit v6.5**　Run `一键刷写BIOS.bat`. Match the filename in `board.json` as menu numbers can change. `B` backs up, `R` restores a matching local backup, `I` shows details. Keep `本机备份/` and `日志/` (legacy `备份/` auto-detected on restore). Use `A → B` for a full backup or `A → E` to flash only the BIOS region from a registered ROM.
 
 ### Variant Selection (MBR OS Drives MUST Use `_DEF`)
 
@@ -14,7 +14,7 @@
 > **Supported Motherboard**: Koenao ZX-X99D3T V1.01 (Single-Socket LGA2011-3 DDR3, non-C612 8-series desktop pulled PCH with `ME 9.1.37.1002`, 16MB SPI Flash, `$FID = X993T001`, `2020-07-02`, `NCT5532D`) ｜ **Verification Status**: ⚠️ Not yet hardware-tested (community check-ins welcome!)  
 > **Quick Entry**: [📦 Download One-Click Flash Kit](https://github.com/snow930/SnowMod-X99BIOS/releases/download/ZXD3T101/Koenao-ZX-X99D3T-V1.01-flash-kit.zip) ｜ [中文说明](README.md)
 
-Deeply customized based on the stock base image [`bak/x99.rom`](bak/x99.rom) inside the GitHub Discussion #27 upload package `x99.zip` (`$FID = X993T001`, `2020-07-02`, 16MB), preserving the stock first 8MB IFD/ME (`ME 9.1.37.1002`), factory graphical Splash Logo, hardware drivers, and factory board model, while patching the stock `GraphicsConsole` and `CsmVideo` Mode 0 display mode from `640×480` to `800×600`. Built for **no-external-tool, out-of-the-box use**: once flashed, you can directly adjust independent IA/CLR/SA negative voltage offsets and all-core turbo unlock in the BIOS Chinese–English reference & annotation menus, with native Resizable BAR via the ported stock `PciBus` ReBAR engine from `Huananzhi-X99-TF-V3.0`.
+Deeply customized based on the stock base image [`原厂底包/x99.rom`](原厂底包/x99.rom) inside the GitHub Discussion #27 upload package `x99.zip` (`$FID = X993T001`, `2020-07-02`, 16MB), preserving the stock first 8MB IFD/ME (`ME 9.1.37.1002`), factory graphical Splash Logo, hardware drivers, and factory board model, while patching the stock `GraphicsConsole` and `CsmVideo` Mode 0 display mode from `640×480` to `800×600`. Built for **no-external-tool, out-of-the-box use**: once flashed, you can directly adjust independent IA/CLR/SA negative voltage offsets and all-core turbo unlock in the BIOS Chinese–English reference & annotation menus, with native Resizable BAR via the ported stock `PciBus` ReBAR engine from `Huananzhi-X99-TF-V3.0`.
 
 ---
 
@@ -46,7 +46,7 @@ Deeply customized based on the stock base image [`bak/x99.rom`](bak/x99.rom) ins
 
 1. Extract the package to a **short ASCII-only path** (e.g., `C:\ZXD3T101\`).
 2. Run `一键刷写BIOS.bat` as administrator. Check the board, PCB revision and boot mode.
-3. Select by filename, confirm the exact board ID and enter `Y`. The tool backs up to `backups/` and verifies readback.
+3. Select by filename, confirm the exact board ID and enter `Y`. The tool backs up to `本机备份/` and verifies readback.
 > Full writes are disabled by default. Reserve full ROMs for programmer recovery after checking the board.
 
 ### Step 2: Clear CMOS & Tune Undervolting as Needed
@@ -114,7 +114,7 @@ A:
 Deeply customized based on the stock base image `x99.rom` inside the GitHub Discussion #27 upload package `x99.zip` (`$FID = X993T001`, `2020-07-02`) (verified for all FV/FFS checksums, LZMA streams & inner section alignment, SimSun 16px zero-missing-glyph bitmap font, dirty NVRAM cleanup, and byte-for-byte stock non-target region parity):
 
 1. **Stock Base & `SnowMod-X99BIOS` Branding**
-   * The first 8MB (`0x00000000–0x007FFFFF`, IFD + `ME 9.1.37.1002`) of both `ZXD3T101ZH.ROM` and `ZXD3T101ZH_DEF.ROM` is byte-for-byte identical to [`bak/x99.rom`](bak/x99.rom);
+   * The first 8MB (`0x00000000–0x007FFFFF`, IFD + `ME 9.1.37.1002`) of both `ZXD3T101ZH.ROM` and `ZXD3T101ZH_DEF.ROM` is byte-for-byte identical to [`原厂底包/x99.rom`](原厂底包/x99.rom);
    * Fully preserves the stock graphical Splash Logo and patches `GraphicsConsole` & `CsmVideo` Mode 0 from `640×480` to `800×600`;
    * Branding updated to `SnowMod-ZXD3T101-v5.5`, system product name `ZX-X99D3T V1.01 (SnowMod-X99BIOS)`, board version `V1.01 / SnowMod-v5.1`;
    * Dirty NVRAM from the live dump has been cleaned to a single active `StdDefaults` (`FV[0]` rebuilt, `FV[1]` wiped to `0xFF`).
@@ -165,7 +165,7 @@ Koenao-ZX-X99D3T-V1.01/
 ├─ X_DOS.bat / X_DOS_NOBACKUP.bat # DOS: full 16MB flash scripts
 ├─ 微码开关工具.bat               # Windows 10/11 Microsoft-signed microcode bypass script
 ├─ README.md / README_EN.md                # Chinese & English documentation
-└─ bak/
+└─ 原厂底包/
    └─ x99.rom                              # Stock 16MB base image ($FID = X993T001, 2020-07-02)
 ```
 
@@ -175,6 +175,6 @@ Koenao-ZX-X99D3T-V1.01/
 | **`ZXD3T101ZH_DEF_8M.bin`** | `8,388,608` | Stock-defaults 8MB BIOS-only region (retains stock defaults for legacy/non-GOP GPUs) | `46ca412e27d287f413779d243b516d9a` | `b3368f813764c3208da153956537d5953298240acaf9913db1d9692ffccafb04` |
 | **`ZXD3T101ZH.ROM`** | `16,777,216` | Modded 16MB full image (first 8MB IFD/ME byte-identical to stock) | `27b70a2c8a8271befa75b238657946a8` | `6737d3b46f59c7455033a0d1c485c2c2743e671ba6d8b7759e78d5a1df06f9c0` |
 | **`ZXD3T101ZH_DEF.ROM`** | `16,777,216` | Stock-defaults 16MB full image (first 8MB stock IFD/ME, stock defaults for legacy GPUs) | `606837ea38fbc07511012c8c303152ad` | `c55932f6bc9e4e43903e0b56c5d766086a874f18ddf76d315a59db581ad41738` |
-| [`bak/x99.rom`](bak/x99.rom) | `16,777,216` | Stock 16MB base image (`$FID = X993T001`, 2020-07-02) | `69FB86E236D5726A3105344E4C2AF881` | `AA68BB880E8D136A83956A6CD8FB9C33C5C87C83ECC39F0212B876470E6A0A5F` |
+| [`原厂底包/x99.rom`](原厂底包/x99.rom) | `16,777,216` | Stock 16MB base image (`$FID = X993T001`, 2020-07-02) | `69FB86E236D5726A3105344E4C2AF881` | `AA68BB880E8D136A83956A6CD8FB9C33C5C87C83ECC39F0212B876470E6A0A5F` |
 
 </details>

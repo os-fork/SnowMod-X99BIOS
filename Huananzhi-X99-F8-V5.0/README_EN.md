@@ -2,7 +2,7 @@
 
 > `兼容性体检.bat` creates a local hardware report without running FPT. Review it and press C to copy. Share only the JSON, never logs or backups.
 
-> **Windows kit v6.5**　Run `一键刷写BIOS.bat`. Match the filename in `board.json` as menu numbers can change. `B` backs up, `R` restores a matching local backup, `I` shows details. Keep `backups/` and `logs/`. Use `A → B` for a full backup or `A → E` to flash only the BIOS region from a registered ROM.
+> **Windows kit v6.5**　Run `一键刷写BIOS.bat`. Match the filename in `board.json` as menu numbers can change. `B` backs up, `R` restores a matching local backup, `I` shows details. Keep `本机备份/` and `日志/` (legacy `备份/` auto-detected on restore). Use `A → B` for a full backup or `A → E` to flash only the BIOS region from a registered ROM.
 
 ### Variant Selection (MBR OS Drives MUST Use `_DEF`)
 
@@ -14,7 +14,7 @@
 > **Supported Motherboard**: HUANANZHI **X99-F8 V5.0** (Single-Socket LGA2011-3, 16MB SPI Flash, `$FID = G3X99916`) ｜ **Verification Status**: ✅ Community-tested ([Issue #78](https://github.com/snow930/SnowMod-X99BIOS/issues/78): `@kimouser64` confirmed clean boot into Windows with 16M image)  
 > **Quick Entry**: [📦 Download One-Click Flash Kit](https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-F8-V5.0/X99-F8-V5.0-flash-kit.zip) ｜ [中文说明](README.md)
 
-Deeply customized based on the stock HUANANZHI **X99-F8 V5.0** 16MB firmware [`bak/99F8V50.bin`](bak/99F8V50.bin), with stock IFD/ME and hardware drivers fully preserved. Once flashed, you immediately get **Chinese–English reference & annotation menus, E5 v3 dynamic all-core turbo unlock + 3-rail independent undervolting, native ReBAR, and out-of-the-box stability tuning**, without any external EFI driver.
+Deeply customized based on the stock HUANANZHI **X99-F8 V5.0** 16MB firmware [`原厂底包/99F8V50.bin`](原厂底包/99F8V50.bin), with stock IFD/ME and hardware drivers fully preserved. Once flashed, you immediately get **Chinese–English reference & annotation menus, E5 v3 dynamic all-core turbo unlock + 3-rail independent undervolting, native ReBAR, and out-of-the-box stability tuning**, without any external EFI driver.
 
 ---
 
@@ -35,7 +35,7 @@ Deeply customized based on the stock HUANANZHI **X99-F8 V5.0** 16MB firmware [`b
 > 2. **Pick the Right Variant Before Flashing (Interactive Choice in Script)**:
 >    * Choose **`[1]` Sweet-Spot Default** (`F8ZH_V50_8M.bin`): If your GPU supports pure UEFI/GOP and your OS drive uses GPT partitioning, choose this for **native ReBAR enabled out of the box**.
 >    * Choose **`[2]` Stock-Defaults Variant** (`F8ZH_V50_DEF_8M.bin`): **For older GPUs, mining cards, non-GOP GPUs, or if you are unsure whether your GPU/OS supports pure UEFI**, strongly choose this! It keeps 100% of all modded features, only leaving stock CSM enabled by default so **it is guaranteed to POST and display without a black screen**; you can adjust settings in BIOS afterward.
-> 3. **Prefer Flashing Only the 8MB BIOS Region**: Using `一键刷写BIOS.bat` is safest — it leaves your stock ME and LAN MAC untouched and automatically creates `backups/<run>-bios.bin` before flashing.
+> 3. **Prefer Flashing Only the 8MB BIOS Region**: Using `一键刷写BIOS.bat` is safest — it leaves your stock ME and LAN MAC untouched and automatically creates `本机备份/<run>-BIOS备份.bin` before flashing.
 > 4. **Prevent Garbled Chinese BIOS Text**: When using the `_DEF` Stock-Defaults edition or with CSM enabled, **never enable `Above 4G Decoding` while `Video = Legacy`** (this causes Legacy VBE initialization to fail and fall back to 80×25 plain text mode, resulting in full-screen garbled characters). For modern UEFI GOP GPUs, flash the Sweet-Spot edition and clear CMOS, or change BIOS settings strictly in this order: **set `CSM → Video` to `UEFI` → save & reboot → disable `CSM` → enable `Above 4G` / `ReBAR`**. Legacy/non-GOP GPUs should keep Above 4G disabled under `_DEF`. If garbled text already occurred, power off and clear CMOS to recover.
 
 ---
@@ -45,7 +45,7 @@ Deeply customized based on the stock HUANANZHI **X99-F8 V5.0** 16MB firmware [`b
 ### Step 1: One-Click Flash (Windows)
 1. Download and extract the flash kit to a **short ASCII-only path** (e.g., `D:\F8V50\`, not on the Desktop or in folders with non-ASCII characters).
 2. Run `一键刷写BIOS.bat` as administrator. Check the board, PCB revision and boot mode.
-3. Select by filename, confirm the exact board ID and enter `Y`. The tool backs up to `backups/` and verifies readback.
+3. Select by filename, confirm the exact board ID and enter `Y`. The tool backs up to `本机备份/` and verifies readback.
 > Full writes are disabled by default. Reserve full ROMs for programmer recovery after checking the board.
 
 ### Step 2: Clear CMOS & Tune Undervolting as Needed
@@ -92,7 +92,7 @@ Deeply customized based on the stock HUANANZHI **X99-F8 V5.0** 16MB firmware [`b
   * Click the `Resizable BAR` button in GPU-Z to see which item says `No`. Common causes: ① the GPU itself does not support it (e.g., RTX 20-series or older NVIDIA cards, mining cards); ② CSM was manually enabled; ③ the OS uses MBR instead of pure GPT UEFI boot.
 * **Q: How do I roll back to my pre-flash BIOS or the official stock BIOS?**
 Use R in 一键刷写BIOS.bat to restore a verified local BIOS backup.
-  * **Method 2 (Restore stock HUANANZHI factory BIOS)**: Place the archived stock image [`99F8V50.bin`](bak/99F8V50.bin) in the flash directory and run `fptw64.exe -f 99F8V50.bin` as Administrator for a full-chip restore.
+  * **Method 2 (Restore stock HUANANZHI factory BIOS)**: Place the archived stock image [`99F8V50.bin`](原厂底包/99F8V50.bin) in the flash directory and run `fptw64.exe -f 99F8V50.bin` as Administrator for a full-chip restore.
   * **Restore official Win10/11 microcode**: Run `微码开关工具.bat` again and press **`R`** to restore losslessly.
 
 ---
@@ -103,7 +103,7 @@ Use R in 一键刷写BIOS.bat to restore a verified local BIOS backup.
 <summary>⚙️ Click to expand: Low-level architecture & mod technical details (SnowMod v5 / Native PciBus / Defaults Sync)</summary>
 
 1. **Stock Base & Branding (IFD / ME / SMBIOS / Logo)**
-   * The first 8 MB (`0x00000000–0x007FFFFF`, IFD + Intel ME) of `F8ZH_V50.ROM` is byte-for-byte identical to [`bak/99F8V50.bin`](bak/99F8V50.bin) (`[:0x800000]` SHA-256 = `8cd381afd7f950487aa63fe9ede608f3c95430ae275e73352e274571a5cd425a`);
+   * The first 8 MB (`0x00000000–0x007FFFFF`, IFD + Intel ME) of `F8ZH_V50.ROM` is byte-for-byte identical to [`原厂底包/99F8V50.bin`](原厂底包/99F8V50.bin) (`[:0x800000]` SHA-256 = `8cd381afd7f950487aa63fe9ede608f3c95430ae275e73352e274571a5cd425a`);
    * `AMITSE.efi` top/bottom banners updated to `SnowMod-X99BIOS` (PE CheckSum recalculated, preserving `%04x` / `%x.%02x.%04x`); boot Logo (`7BB28B99`) replaced with a `1200×900 8bpp` linear-grayscale SnowMod Logo;
    * `SnowModBrandDxe` (`5A90D301`) updates Type 0 (`SnowMod-X99BIOS (AMI)` / `SnowMod-X99F8-V50` / `12/05/2026`), Type 1 (`X99-F8 (SnowMod-X99BIOS)`), Type 2 Version (`V5.0 / SnowMod-X99F8-V50`), and the first Type 11 OEM string at `ReadyToBoot`, **fully preserving stock Type 2 vendor/model (`HUANANZHI / X99-F8 GAMING`)**.
 2. **Chinese–English Reference & Annotation Menus + SimSun 16px Bitmap Font**
@@ -141,7 +141,7 @@ Huananzhi-X99-F8-V5.0/
 ├─ 微码开关工具.bat            # Windows 10/11 Microsoft-signed microcode bypass script
 ├─ fpt.exe / fptw64.exe / fparts.txt / idrvdll32e.DLL / pmxdll32e.DLL
 ├─ README.md                            # Chinese documentation
-└─ bak/
+└─ 原厂底包/
    └─ 99F8V50.bin                       # Stock 16MB base image ($FID = G3X99916)
 ```
 
@@ -151,6 +151,6 @@ Huananzhi-X99-F8-V5.0/
 | **`F8ZH_V50_DEF_8M.bin`** | `8,388,608` | Stock-defaults 8MB BIOS-only region (retains stock defaults for legacy/non-GOP GPUs) | `2369e78d0482ef210020862896378769` | `3d6ad38e76983452ca28c2a068d260eaf8be33483ca97a7ee238bcd313a3e5e5` |
 | **`F8ZH_V50.ROM`** | `16,777,216` | Modded 16MB full image (first 8MB IFD/ME byte-identical to stock) | `1afc3d1462436988947c2e341333031c` | `070104a3a939d3e48d3d54f03d9f265485ecff43569011111cf077893d48cb9a` |
 | **`F8ZH_V50_DEF.ROM`** | `16,777,216` | Stock-defaults 16MB full image (first 8MB stock IFD/ME, stock defaults for legacy GPUs) | `daa94505ffe9ec6e516df6cdffb76642` | `13fd7b9fa1390d40b181beb12e204ce1732d248af8c8c6910fc8ac912b5185c7` |
-| [`bak/99F8V50.bin`](bak/99F8V50.bin) | `16,777,216` | Stock 16MB base image (`G3X99916`) | `0779c56835c60a7ba796efcf933a6124` | `b4ff1c496cec146c2c1dfd191759e81f6c377eb6f4e904d7d098a2725f93c44f` |
+| [`原厂底包/99F8V50.bin`](原厂底包/99F8V50.bin) | `16,777,216` | Stock 16MB base image (`G3X99916`) | `0779c56835c60a7ba796efcf933a6124` | `b4ff1c496cec146c2c1dfd191759e81f6c377eb6f4e904d7d098a2725f93c44f` |
 
 </details>

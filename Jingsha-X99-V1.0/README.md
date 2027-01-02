@@ -2,7 +2,7 @@
 
 > `兼容性体检.bat` 只读检测硬件，不运行 FPT。检查内容后按 C 复制。反馈时仅分享兼容性 JSON，切勿公开原始日志或备份。
 
-> **Windows 套件 v6.5**　运行 `一键刷写BIOS.bat`，以 `board.json` 和实际文件名为准，菜单编号随文件变化。`B` 仅备份，`R` 恢复本机备份，`I` 查看信息。请保存 `backups/` 和 `logs/`。`A → B` 单独备份整片，`A → E` 从已登记 ROM 提取并仅写 BIOS 区。
+> **Windows 套件 v6.5**　运行 `一键刷写BIOS.bat`，以 `board.json` 和实际文件名为准，菜单编号随文件变化。`B` 仅备份，`R` 恢复本机备份，`I` 查看信息。请保存 `本机备份/` 和 `日志/`（兼容读取旧版 `本机备份/`）。`A → B` 单独备份整片，`A → E` 从已登记 ROM 提取并仅写 BIOS 区。
 
 ### 选版必看（MBR 系统盘必选 `_DEF`）
 
@@ -48,7 +48,7 @@
 
 1. 将目录解压到**纯英文短路径**（如 `C:\JSV10\`）。
 2. 以管理员身份运行 `一键刷写BIOS.bat`，核对型号、PCB 版本和引导模式。
-3. 按文件名选择固件，核对完整型号后输入 `Y`。脚本先备份到 `backups/`，写入后回读校验。
+3. 按文件名选择固件，核对完整型号后输入 `Y`。脚本先备份到 `本机备份/`，写入后回读校验。
 > Windows 默认关闭整片写入。完整 ROM 仅供核对板型后使用编程器恢复。
 
 ### 第二步：清 CMOS 并按需调节降压
@@ -103,7 +103,7 @@ A：请依次检查：
 **Q：怎么回退到刷机前或官方原厂底包？**  
 A：
 使用 一键刷写BIOS.bat 的 R 恢复已校验的本机 BIOS 备份。
-* **退回原厂 16MB 底包**：将 [`bak/jingsha_x99_orig.bin`](bak/jingsha_x99_orig.bin) 复制到当前目录后管理员终端执行 `fptw64.exe -f jingsha_x99_orig.bin`。
+* **退回原厂 16MB 底包**：将 [`原厂底包/jingsha_x99_orig.bin`](原厂底包/jingsha_x99_orig.bin) 复制到当前目录后管理员终端执行 `fptw64.exe -f jingsha_x99_orig.bin`。
 * **恢复 Win10/11 原版微码**：运行 **`微码开关工具.bat`** 按 **`R`** 即可一键还原。
 
 ---
@@ -116,7 +116,7 @@ A：
 基于劲鲨 `X99 V1.0` 原厂 2023 新版底包 `jingsha_x99_orig.bin`（`$FID = KLX99018`，SMBIOS `X99-D3 / 1.0`，2023-04-21）深度定制（已完成全部 FV/FFS 校验和、LZMA 流回环、SimSun 16px 零缺字点阵、四重默认存储同步、`audit-ffs` 与原厂 IFD/ME 逐字节一致性校验）：
 
 1. **原厂基底与 `SnowMod-X99BIOS` 品牌印记（IFD / ME / SMBIOS）**
-   * `JSV10ZH.ROM` 与 `JSV10ZH_DEF.ROM` 前 8MB（`0x00000000–0x007FFFFF`，IFD + Intel ME）与 [`bak/jingsha_x99_orig.bin`](bak/jingsha_x99_orig.bin) 逐字节一致；
+   * `JSV10ZH.ROM` 与 `JSV10ZH_DEF.ROM` 前 8MB（`0x00000000–0x007FFFFF`，IFD + Intel ME）与 [`原厂底包/jingsha_x99_orig.bin`](原厂底包/jingsha_x99_orig.bin) 逐字节一致；
    * `AMITSE.efi` 顶底栏更新为 `SnowMod-X99BIOS`（保留 `%04x` / `%x.%02x.%04x` 格式符并重算 PE CheckSum），保留原厂开机 Splash Logo (`7BB28B99`)；
    * `SnowModBrandDxe` (`5A90D301`, `4,184 B`) 在 `ReadyToBoot` 更新 Type 0（`SnowMod-JSV1010-V2` / `12/11/2026`）、Type 1、Type 2 Version（`V1.0 / SnowMod-V2`）与首条 Type 11 OEM 串，**完整保留 Type 2 原厂主板厂商与型号**。
 2. **中英对照与批注菜单 + SimSun 16px 点阵字库**
@@ -155,7 +155,7 @@ Jingsha-X99-V1.0/
 ├─ 微码开关工具.bat            # Windows 10/11 微软签名微码旁路脚本
 ├─ fpt.exe / fptw64.exe / fparts.txt / idrvdll32e.DLL / pmxdll32e.DLL
 ├─ README.md                            # 本说明文档
-└─ bak/
+└─ 原厂底包/
    └─ jingsha_x99_orig.bin                 # 原厂 16MB 底包（$FID = KLX99018）
 ```
 
@@ -165,6 +165,6 @@ Jingsha-X99-V1.0/
 | **`JSV10ZH_DEF_8M.bin`** | `8,388,608` | 原版默认版 8MB 纯 BIOS 区（保持原厂默认设置，老显卡/无 GOP 兼容） | `d56be4f93fc8522fdfec73a59a7e37a6` | `c6bfad6dd32ed1b249294782a7c4ceaa9119cebd8d9ff1f189f207b8af9f25cb` |
 | **`JSV10ZH.ROM`** | `16,777,216` | 魔改 16MB 完整镜像（前 8MB IFD/ME 与原厂逐字节一致） | `83d73342b151258c309a6e935e3be2fa` | `60aee56939324614562f12f5400ec16226b97f66e4787fe300adf91e146ab9e7` |
 | **`JSV10ZH_DEF.ROM`** | `16,777,216` | 原版默认版 16MB 完整镜像（前 8MB 原厂 IFD/ME，保持原厂默认设置，老显卡兼容） | `4bac6f13c40ff5f0be72446348ccab1b` | `9a085d10fc0ffff713e072ddee756f59effa5e57d6edc5b421ebeb89d3edabe1` |
-| [`bak/jingsha_x99_orig.bin`](bak/jingsha_x99_orig.bin) | `16,777,216` | 原厂 16MB 底包（`KLX99018`，2023-04-21） | `317f4f488b2a55b13beba918e4932970` | `75e969fe379af247292e9537aff5d4d007619b9061222f3344d5ee1f60690a1b` |
+| [`原厂底包/jingsha_x99_orig.bin`](原厂底包/jingsha_x99_orig.bin) | `16,777,216` | 原厂 16MB 底包（`KLX99018`，2023-04-21） | `317f4f488b2a55b13beba918e4932970` | `75e969fe379af247292e9537aff5d4d007619b9061222f3344d5ee1f60690a1b` |
 
 </details>

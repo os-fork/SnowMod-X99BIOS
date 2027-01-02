@@ -213,9 +213,10 @@ def replace_static_logo_in_8m(orig_8m: bytes, bak8: bytes, bmp_bytes: bytes, is_
 
 
 def process_board(bdir: pathlib.Path, bmp_bytes: bytes, only_stock: bool) -> int:
-    baks = sorted((bdir / "bak").glob("*.bin")) + sorted((bdir / "bak").glob("*.rom"))
+    stock_dir = bdir / "原厂底包" if (bdir / "原厂底包").is_dir() else bdir / "bak"
+    baks = sorted(stock_dir.glob("*.bin")) + sorted(stock_dir.glob("*.rom"))
     if not baks:
-        raise FileNotFoundError(f"No stock backup in {bdir / 'bak'}")
+        raise FileNotFoundError(f"No stock backup in {stock_dir}")
     bak_raw = baks[0].read_bytes()
     bak8 = bak_raw[0x800000:] if len(bak_raw) == 0x1000000 else bak_raw
     bak_logo = extract_logo_info(bak8)

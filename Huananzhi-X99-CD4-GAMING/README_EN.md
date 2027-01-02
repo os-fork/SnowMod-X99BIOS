@@ -2,7 +2,7 @@
 
 > `兼容性体检.bat` creates a local hardware report without running FPT. Review it and press C to copy. Share only the JSON, never logs or backups.
 
-> **Windows kit v6.5**　Run `一键刷写BIOS.bat`. Match the filename in `board.json` as menu numbers can change. `B` backs up, `R` restores a matching local backup, `I` shows details. Keep `backups/` and `logs/`. Use `A → B` for a full backup or `A → E` to flash only the BIOS region from a registered ROM.
+> **Windows kit v6.5**　Run `一键刷写BIOS.bat`. Match the filename in `board.json` as menu numbers can change. `B` backs up, `R` restores a matching local backup, `I` shows details. Keep `本机备份/` and `日志/` (legacy `备份/` auto-detected on restore). Use `A → B` for a full backup or `A → E` to flash only the BIOS region from a registered ROM.
 
 ### Variant Selection (MBR OS Drives MUST Use `_DEF`)
 
@@ -46,7 +46,7 @@ Deeply customized based on the official HUANANZHI `X99CD4 GAMING` production sto
 
 1. Extract the package to a **short ASCII-only path** (e.g., `C:\CD4\`).
 2. Run `一键刷写BIOS.bat` as administrator. Check the board, PCB revision and boot mode.
-3. Select by filename, confirm the exact board ID and enter `Y`. The tool backs up to `backups/` and verifies readback.
+3. Select by filename, confirm the exact board ID and enter `Y`. The tool backs up to `本机备份/` and verifies readback.
 > Full writes are disabled by default. Reserve full ROMs for programmer recovery after checking the board.
 
 ### Step 2: Clear CMOS & Tune Undervolting as Needed
@@ -98,7 +98,7 @@ A: Check the following in order:
 **Q: How do I roll back to my pre-flash backup or the stock factory image?**  
 A:
 Use R in 一键刷写BIOS.bat to restore a verified local BIOS backup.
-* **Restore stock 16MB image**: Copy [`bak/X9CD4002.bin`](bak/X9CD4002.bin) to the current directory and run `fptw64.exe -f X9CD4002.bin` in an elevated terminal.
+* **Restore stock 16MB image**: Copy [`原厂底包/X9CD4002.bin`](原厂底包/X9CD4002.bin) to the current directory and run `fptw64.exe -f X9CD4002.bin` in an elevated terminal.
 * **Restore original Win10/11 microcode**: Run **`微码开关工具.bat`** and press **`R`** to restore losslessly.
 
 ---
@@ -111,7 +111,7 @@ Use R in 一键刷写BIOS.bat to restore a verified local BIOS backup.
 Deeply customized based on the official HUANANZHI `X99CD4 GAMING` production stock BIOS (`$FID = X9CD4002`, SMBIOS `HUANANZHI / X99-CD4 GAMING / V1.0 / HNZ-202502122025`, 2025-02-12) (verified for all FV/FFS checksums, LZMA round-trips, SimSun 16px zero-missing-glyph bitmap font, 4-store default sync, `audit-ffs`, and byte-for-byte stock IFD/ME parity):
 
 1. **Stock Base & `SnowMod-X99BIOS` Branding (IFD / ME / SMBIOS)**
-   * The first 8MB (`0x00000000–0x007FFFFF`, IFD + Intel ME) of both `CD4ZH.ROM` and `CD4ZH_DEF.ROM` is byte-for-byte identical to [`bak/X9CD4002.bin`](bak/X9CD4002.bin);
+   * The first 8MB (`0x00000000–0x007FFFFF`, IFD + Intel ME) of both `CD4ZH.ROM` and `CD4ZH_DEF.ROM` is byte-for-byte identical to [`原厂底包/X9CD4002.bin`](原厂底包/X9CD4002.bin);
    * `AMITSE.efi` top/bottom banners updated to `SnowMod-X99BIOS` (preserving `%04x` / `%x.%02x.%04x` format specifiers with PE CheckSum recalculated), while keeping the stock boot Splash Logo (`7BB28B99`);
    * `SnowModBrandDxe` (`5A90D301`, `4,184 B`) updates Type 0 (`SnowMod-CD4-V10` / `12/08/2026`), Type 1, Type 2 Version (`V1.0 / SnowMod-V10`), and the first Type 11 OEM string at `ReadyToBoot`, **fully preserving the stock Type 2 motherboard manufacturer and model**.
 2. **Chinese–English Reference & Annotation Menus + SimSun 16px Bitmap Font**
@@ -149,7 +149,7 @@ Huananzhi-X99-CD4-GAMING/
 ├─ 微码开关工具.bat            # Windows 10/11 Microsoft-signed microcode bypass script
 ├─ fpt.exe / fptw64.exe / fparts.txt / idrvdll32e.DLL / pmxdll32e.DLL
 ├─ README.md                            # Chinese documentation
-└─ bak/
+└─ 原厂底包/
    └─ X9CD4002.bin                 # Stock 16MB base image ($FID = X9CD4002)
 ```
 
@@ -159,6 +159,6 @@ Huananzhi-X99-CD4-GAMING/
 | **`CD4ZH_DEF_8M.bin`** | `8,388,608` | Stock-defaults 8MB BIOS-only region (retains stock defaults for legacy/non-GOP GPUs) | `fdc800d9d2412461bde2851812248418` | `6d9afbbc384480479aba3dc79447fc72a9df6734565f366c550a2a396ae4262e` |
 | **`CD4ZH.ROM`** | `16,777,216` | Modded 16MB full image (first 8MB IFD/ME byte-identical to stock) | `6845f17aeb27cb0d56f77a56123fd527` | `2e57706d8afd5f2ccb72e20f942df663e223ccb7efb6b24f6d0b747eb6083a04` |
 | **`CD4ZH_DEF.ROM`** | `16,777,216` | Stock-defaults 16MB full image (first 8MB stock IFD/ME, stock defaults for legacy GPUs) | `831eb6b1978f40b3d39a01fb530ee1a3` | `104ae6aa74d767066a7b59d1773b11f9cc92e42b07c544aabfff6b63c0a4d7d5` |
-| [`bak/X9CD4002.bin`](bak/X9CD4002.bin) | `16,777,216` | Stock 16MB base image (`X9CD4002`, 2025-02-12) | `c43835925809543ee5ad0c710faf2d18` | `cc3787f7e7c5dd216dd4240abf20f42bb9e4e6860da5e4b7d6a8a14e3c8723eb` |
+| [`原厂底包/X9CD4002.bin`](原厂底包/X9CD4002.bin) | `16,777,216` | Stock 16MB base image (`X9CD4002`, 2025-02-12) | `c43835925809543ee5ad0c710faf2d18` | `cc3787f7e7c5dd216dd4240abf20f42bb9e4e6860da5e4b7d6a8a14e3c8723eb` |
 
 </details>

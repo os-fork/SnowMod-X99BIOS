@@ -2,7 +2,7 @@
 
 > `兼容性体检.bat` 只读检测硬件，不运行 FPT。检查内容后按 C 复制。反馈时仅分享兼容性 JSON，切勿公开原始日志或备份。
 
-> **Windows 套件 v6.5**　运行 `一键刷写BIOS.bat`，以 `board.json` 和实际文件名为准，菜单编号随文件变化。`B` 仅备份，`R` 恢复本机备份，`I` 查看信息。请保存 `backups/` 和 `logs/`。`A → B` 单独备份整片，`A → E` 从已登记 ROM 提取并仅写 BIOS 区。
+> **Windows 套件 v6.5**　运行 `一键刷写BIOS.bat`，以 `board.json` 和实际文件名为准，菜单编号随文件变化。`B` 仅备份，`R` 恢复本机备份，`I` 查看信息。请保存 `本机备份/` 和 `日志/`（兼容读取旧版 `本机备份/`）。`A → B` 单独备份整片，`A → E` 从已登记 ROM 提取并仅写 BIOS 区。
 
 ### 选版必看（MBR 系统盘必选 `_DEF`）
 
@@ -14,7 +14,7 @@
 > **适用主板**：巨械师 MACHINIST X99-K9-D3 V1.0（单路 LGA2011-3 DDR3，正统 C612 服务器南桥 `SPS 3.1.3.72`，16MB SPI 芯片，`$FID = X9XK9007`，`2023-12-25`，`NCT5532D`；**同源兼容巨械师 `X99-K9 D4 V5.1`（`$FID = X9XK9007`）**：经 [Discussion #62](https://github.com/snow930/SnowMod-X99BIOS/discussions/62) 核验，310 个 FFS 模块中有 **309 个逐字节相同**，仅 `DAF4BF89` SMBIOS 型号字符串不同，前 8MB IFD/SPS 完全一致）｜**验证状态**：⚠️ 暂未实机测试（欢迎刷入实测打卡反馈！）  
 > **快速入口**：[📦 下载一键刷写套件](https://github.com/snow930/SnowMod-X99BIOS/releases/download/JXK9D3/Juxieshi-X99-K9-D3-flash-kit.zip) ｜ [English Version](README_EN.md)
 
-基于巨械师官方原版包 `X99-K9-D3.zip`（`原BIOS/X9XK9007.bin`，GitHub Discussion #48/#30 征集）内原厂底包 [`bak/X9XK9007.bin`](bak/X9XK9007.bin)（`$FID = X9XK9007`，SMBIOS `JUXIESHI / X99-K9 D3 / V1.0 / MB-202312252023`，`2023-12-25`）深度定制，完整保留原厂前 8MB IFD/SPS (`3.1.3.72`)、原厂图形开机 Logo、硬件驱动与原厂板卡型号。追求**免外挂工具、开箱即用**：刷入后即可在 BIOS 的中英对照与批注菜单中直接调节 IA/CLR/SA 三路独立负压与全核鸡血，并原生支持 Resizable BAR 与 S3 休眠唤醒全状态恢复。
+基于巨械师官方原版包 `X99-K9-D3.zip`（`原BIOS/X9XK9007.bin`，GitHub Discussion #48/#30 征集）内原厂底包 [`原厂底包/X9XK9007.bin`](原厂底包/X9XK9007.bin)（`$FID = X9XK9007`，SMBIOS `JUXIESHI / X99-K9 D3 / V1.0 / MB-202312252023`，`2023-12-25`）深度定制，完整保留原厂前 8MB IFD/SPS (`3.1.3.72`)、原厂图形开机 Logo、硬件驱动与原厂板卡型号。追求**免外挂工具、开箱即用**：刷入后即可在 BIOS 的中英对照与批注菜单中直接调节 IA/CLR/SA 三路独立负压与全核鸡血，并原生支持 Resizable BAR 与 S3 休眠唤醒全状态恢复。
 
 ---
 
@@ -44,7 +44,7 @@
 
 1. 将目录解压到**纯英文短路径**（如 `C:\JXK9D3\`）。
 2. 以管理员身份运行 `一键刷写BIOS.bat`，核对型号、PCB 版本和引导模式。
-3. 按文件名选择固件，核对完整型号后输入 `Y`。脚本先备份到 `backups/`，写入后回读校验。
+3. 按文件名选择固件，核对完整型号后输入 `Y`。脚本先备份到 `本机备份/`，写入后回读校验。
 > Windows 默认关闭整片写入。完整 ROM 仅供核对板型后使用编程器恢复。
 
 ### 第二步：清 CMOS 并按需调节降压
@@ -96,7 +96,7 @@ A：请依次检查：
 **Q：怎么回退到刷机前或官方原厂底包？**  
 A：
 使用 一键刷写BIOS.bat 的 R 恢复已校验的本机 BIOS 备份。
-* **退回原厂 16MB 底包**：将 [`bak/X9XK9007.bin`](bak/X9XK9007.bin) 复制到当前目录后管理员终端执行 `fptw64.exe -f X9XK9007.bin`（或编程器整片写入）。
+* **退回原厂 16MB 底包**：将 [`原厂底包/X9XK9007.bin`](原厂底包/X9XK9007.bin) 复制到当前目录后管理员终端执行 `fptw64.exe -f X9XK9007.bin`（或编程器整片写入）。
 * **恢复 Win10/11 原版微码**：运行 **`微码开关工具.bat`** 按 **`R`** 即可一键还原。
 
 ---
@@ -109,7 +109,7 @@ A：
 基于巨械师官方原版包 `X99-K9-D3.zip`（`原BIOS/X9XK9007.bin`）内原厂底包 `X9XK9007.bin`（`$FID = X9XK9007`，SMBIOS `JUXIESHI / X99-K9 D3 / V1.0 / MB-202312252023`，`2023-12-25`）深度定制（已完成全部 FV/FFS 校验和、LZMA 头与内部 4B 节对齐、`UEFIExtract` 0 告警、SimSun 16px 零缺字点阵、四重默认存储同步、`audit-ffs` 与原厂前 8MB IFD/SPS 逐字节一致性校验）：
 
 1. **原厂基底与 `SnowMod-X99BIOS` 品牌印记（IFD / SPS / SMBIOS / 原厂 Logo）**
-   * `JXK9D3ZH.ROM` 与 `JXK9D3ZH_DEF.ROM` 前 8MB（`0x00000000–0x007FFFFF`，IFD + Intel C612 `SPS 3.1.3.72`）与 [`bak/X9XK9007.bin`](bak/X9XK9007.bin) 逐字节一致；
+   * `JXK9D3ZH.ROM` 与 `JXK9D3ZH_DEF.ROM` 前 8MB（`0x00000000–0x007FFFFF`，IFD + Intel C612 `SPS 3.1.3.72`）与 [`原厂底包/X9XK9007.bin`](原厂底包/X9XK9007.bin) 逐字节一致；
    * 完整保留原厂 `1200×900 8bpp` 图形开机 Splash Logo（`7BB28B99`）与 `CsmVideo` `800×600` Mode 0；
    * `AMITSE.efi` 硬编码顶底栏更新为 `SnowMod-X99BIOS`（保留 `%04x` / `%x.%02x.%04x` 格式符、同步 `DataDirectory[2].Size` 并重算 PE CheckSum）；
    * `SnowModBrandDxe` (`5A90D301`, `4,096 B`) 在 `ReadyToBoot` 更新 Type 0（`SnowMod-JXK9D3-v5.5` / `12/15/2026`）、Type 1、Type 2 Version（`V1.0 / SnowMod-v5.1`）与首条 Type 11 OEM 串，**完整保留 Type 2 原厂主板厂商与型号**。
@@ -149,7 +149,7 @@ Juxieshi-X99-K9-D3/
 ├─ 微码开关工具.bat             # Windows 10/11 微软签名微码旁路脚本
 ├─ fpt.exe / fptw64.exe / fparts.txt / idrvdll32e.DLL / pmxdll32e.DLL
 ├─ README.md / README_EN.md              # 中英文说明文档
-└─ bak/
+└─ 原厂底包/
    └─ X9XK9007.bin                       # 原厂 16MB 底包（$FID = X9XK9007，2023-12-25）
 ```
 
@@ -159,6 +159,6 @@ Juxieshi-X99-K9-D3/
 | **`JXK9D3ZH_DEF_8M.bin`** | `8,388,608` | 原版默认版 8MB 纯 BIOS 区（保持原厂默认设置，老显卡/无 GOP 兼容） | `28af5d3912631aa58ed501f8f7be61cb` | `489014b365ed5059b82734bb3cb1ea6fea287c239e6c77abe5e401e14cb56982` |
 | **`JXK9D3ZH.ROM`** | `16,777,216` | 魔改 16MB 完整镜像（前 8MB IFD/SPS 与原厂逐字节一致） | `5c6355034ac25ddfa2eef0c14fbbeb97` | `bdbb0a08b4bf40afe3e4e329c3bf78658eaefd3e036bbaeadda7f783dd8412af` |
 | **`JXK9D3ZH_DEF.ROM`** | `16,777,216` | 原版默认版 16MB 完整镜像（前 8MB 原厂 IFD/SPS，保持原厂默认设置，老显卡兼容） | `00734e6f9739ada8ac707992c0d00261` | `d0de762271fd92b65e526854d4a0fd8735077eb01558b64e0617fe1473b3bdb4` |
-| [`bak/X9XK9007.bin`](bak/X9XK9007.bin) | `16,777,216` | 原厂 16MB 底包（`X9XK9007`，2023-12-25） | `464977114D51A69828AAEF06E69D480D` | `98C88144BB185F1B347258127014D0C983AB1F7C289EEA7C679E6A9EFD9F39E5` |
+| [`原厂底包/X9XK9007.bin`](原厂底包/X9XK9007.bin) | `16,777,216` | 原厂 16MB 底包（`X9XK9007`，2023-12-25） | `464977114D51A69828AAEF06E69D480D` | `98C88144BB185F1B347258127014D0C983AB1F7C289EEA7C679E6A9EFD9F39E5` |
 
 </details>

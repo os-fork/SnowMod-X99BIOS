@@ -2,7 +2,7 @@
 
 > `兼容性体检.bat` 只读检测硬件，不运行 FPT。检查内容后按 C 复制。反馈时仅分享兼容性 JSON，切勿公开原始日志或备份。
 
-> **Windows 套件 v6.5**　运行 `一键刷写BIOS.bat`，以 `board.json` 和实际文件名为准，菜单编号随文件变化。`B` 仅备份，`R` 恢复本机备份，`I` 查看信息。请保存 `backups/` 和 `logs/`。`A → B` 单独备份整片，`A → E` 从已登记 ROM 提取并仅写 BIOS 区。
+> **Windows 套件 v6.5**　运行 `一键刷写BIOS.bat`，以 `board.json` 和实际文件名为准，菜单编号随文件变化。`B` 仅备份，`R` 恢复本机备份，`I` 查看信息。请保存 `本机备份/` 和 `日志/`（兼容读取旧版 `本机备份/`）。`A → B` 单独备份整片，`A → E` 从已登记 ROM 提取并仅写 BIOS 区。
 
 ### 选版必看（MBR 系统盘必选 `_DEF`）
 
@@ -12,9 +12,9 @@
 | **甜点默认版** | `D4M411ZH_8M.bin` | 关 CSM、开 4G/ReBAR、鸡血甜点预设（`-30/-20 mV`、`56s`、`C0/C1`） | **仅限**：已确认 **GPT 分区系统盘（UEFI 引导）** + 支持纯 UEFI/GOP 且兼容 Above 4G/ReBAR 的主流显卡 |
 
 > **适用主板**：科脑 KOENAO ZX-X99D4M4 V1.11（单路 LGA2011-3 DDR4，非 C612 桌面 8 系南桥 / `ME 9.1.37.1002`，`PCHSTRP0 = 0x0020D783`，`NCT5532D`，`$FID = X99M4003`，`2023-09-05`，16 MB SPI Flash） ｜ **验证状态**：⚠️ 暂未实机测试（欢迎刷入实测打卡反馈！）
-> **快速入口**：[📥 下载一键刷写套件](https://github.com/snow930/SnowMod-X99BIOS/releases/download/Koenao-ZX-X99D4M4-V1.11/Koenao-ZX-X99D4M4-V1.11-flash-kit.zip) · [📄 原厂编程器备份](bak/ZX-X99D4M4-V1.11-X99M4003.bin) ｜ [English](README_EN.md)
+> **快速入口**：[📥 下载一键刷写套件](https://github.com/snow930/SnowMod-X99BIOS/releases/download/Koenao-ZX-X99D4M4-V1.11/Koenao-ZX-X99D4M4-V1.11-flash-kit.zip) · [📄 原厂编程器备份](原厂底包/ZX-X99D4M4-V1.11-X99M4003.bin) ｜ [English](README_EN.md)
 
-基于实机编程器备份 [`bak/ZX-X99D4M4-V1.11-X99M4003.bin`](bak/ZX-X99D4M4-V1.11-X99M4003.bin)（`$FID = X99M4003`，`2023-09-05`）深度定制，完整保留原厂前 8 MB IFD/ME、静态 SMBIOS/DMI (`DAF4BF89`)、原厂 `PpmInitialize`（防重启循环）与原厂原生 Resizable BAR `PciBus`；提供中英对照与批注菜单、`A134C001` **v5.6** 全动态鸡血与三路独立负压、`A134S3Pei` S3 唤醒保活与隐藏菜单全解锁。
+基于实机编程器备份 [`原厂底包/ZX-X99D4M4-V1.11-X99M4003.bin`](原厂底包/ZX-X99D4M4-V1.11-X99M4003.bin)（`$FID = X99M4003`，`2023-09-05`）深度定制，完整保留原厂前 8 MB IFD/ME、静态 SMBIOS/DMI (`DAF4BF89`)、原厂 `PpmInitialize`（防重启循环）与原厂原生 Resizable BAR `PciBus`；提供中英对照与批注菜单、`A134C001` **v5.6** 全动态鸡血与三路独立负压、`A134S3Pei` S3 唤醒保活与隐藏菜单全解锁。
 
 ---
 
@@ -30,7 +30,7 @@
 
 ## 🔧 底层技术细节与校验清单
 
-- **原厂基底**：`bak/ZX-X99D4M4-V1.11-X99M4003.bin`（`16,777,216 B`，`$FID = X99M4003`，`2023-09-05`，`ME 9.1.37.1002`，`PCHSTRP0 = 0x0020D783`，`NCT5532D`，`Setup = 0x56`，`IntelSetup = 0x17CA`）
+- **原厂基底**：`原厂底包/ZX-X99D4M4-V1.11-X99M4003.bin`（`16,777,216 B`，`$FID = X99M4003`，`2023-09-05`，`ME 9.1.37.1002`，`PCHSTRP0 = 0x0020D783`，`NCT5532D`，`Setup = 0x56`，`IntelSetup = 0x17CA`）
 - **微码 / FIT / MPDT**：精准移除 `0x000306F2 (rev 0x43)`，保留 `0x0406F0`、`0x0406F1 (0xB000036)`、`0x0306F0`、`0x0306F1`；`MPDT` 固定于 `ffs_end - 0x10`，`FIT @ 0xFFD90000` 与 `17088572` FFS 头校验同步完成。
 - **驱动栈与功耗墙**：`A134C001 v5.6`（`D4m411A134D`，默认模式 0 等同全动态鸡血）+ **逐字节保留原厂 `PpmInitialize`（`3FFCAE95`，防 D4M4 重启循环）** + `A134S3Pei v5.6`。
 - **原厂原生 ReBAR 双开关**：逐字节保留原厂 `PciBus`（`69,216 B`），甜点版默认启用 `Above 4G Decoding @ Setup[0x1D]` 与 `Re-Size BAR Support @ Setup[0x1E]`、禁用 `CSM @ Setup[0x48]`，**无需 `ReBarState.exe`**。
@@ -40,7 +40,7 @@
 
 | 文件 | 大小 | MD5 | SHA-256 |
 |---|---|---|---|
-| `bak/ZX-X99D4M4-V1.11-X99M4003.bin` | `16,777,216` B | `97fa46365385f7bbd6e69c71b42a02b0` | `ec045113a4895b45f70d9e6a73f232e533615b0357c56993c26ba51102fec203` |
+| `原厂底包/ZX-X99D4M4-V1.11-X99M4003.bin` | `16,777,216` B | `97fa46365385f7bbd6e69c71b42a02b0` | `ec045113a4895b45f70d9e6a73f232e533615b0357c56993c26ba51102fec203` |
 | `D4M411ZH.ROM` | `16,777,216` B | `42fda999451a52fffe24ce2c29cb9d2e` | `5cfe81348b879aaa98beefb6f3155faaf0bbe33d91b7b1ab0baa5a86d68e867f` |
 | `D4M411ZH_8M.bin` | `8,388,608` B | `01026c2a0242818ad93da20e3dadf81d` | `3ee3798e022f618785440c8e055846335c4e5e1f3a01a07e288abe43de54b99b` |
 | `D4M411ZH_DEF.ROM` | `16,777,216` B | `a01684a5d56c3f52e545f004de858a73` | `ed6d0952a521f8932890662d1d395e0f752027652ed85ffe573b025ac1184fe6` |

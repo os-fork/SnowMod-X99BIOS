@@ -2,7 +2,7 @@
 
 > `兼容性体检.bat` creates a local hardware report without running FPT. Review it and press C to copy. Share only the JSON, never logs or backups.
 
-> **Windows kit v6.5**　Run `一键刷写BIOS.bat`. Match the filename in `board.json` as menu numbers can change. `B` backs up, `R` restores a matching local backup, `I` shows details. Keep `backups/` and `logs/`. Use `A → B` for a full backup or `A → E` to flash only the BIOS region from a registered ROM.
+> **Windows kit v6.5**　Run `一键刷写BIOS.bat`. Match the filename in `board.json` as menu numbers can change. `B` backs up, `R` restores a matching local backup, `I` shows details. Keep `本机备份/` and `日志/` (legacy `备份/` auto-detected on restore). Use `A → B` for a full backup or `A → E` to flash only the BIOS region from a registered ROM.
 
 ### Variant Selection (MBR OS Drives MUST Use `_DEF`)
 
@@ -23,7 +23,7 @@
 - **Super-I/O**: `NCT5532D`
 - **`IntelSetup` / `Setup`**: `0x17EC` / `0x7E`
 - **ReBAR**: Native stock `PciBus` Resizable BAR
-- **Archived Stock**: `bak/X9MPA005.bin` (16 MB)
+- **Archived Stock**: `原厂底包/X9MPA005.bin` (16 MB)
 
 ## Image Checksums
 

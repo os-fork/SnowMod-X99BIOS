@@ -2,7 +2,7 @@
 
 > `兼容性体检.bat` creates a local hardware report without running FPT. Review it and press C to copy. Share only the JSON, never logs or backups.
 
-> **Windows kit v6.5**　Run `一键刷写BIOS.bat`. Match the filename in `board.json` as menu numbers can change. `B` backs up, `R` restores a matching local backup, `I` shows details. Keep `backups/` and `logs/`.
+> **Windows kit v6.5**　Run `一键刷写BIOS.bat`. Match the filename in `board.json` as menu numbers can change. `B` backs up, `R` restores a matching local backup, `I` shows details. Keep `本机备份/` and `日志/` (legacy `备份/` auto-detected on restore).
 
 ### Variant Selection (MBR OS Drives MUST Use `_DEF`)
 
@@ -13,9 +13,9 @@
 
 > **Supported Motherboard**: KOENAO `ZX-X99D3 V1.5` (`$FID = KLX99117`, Quad-channel DDR3, **8 MB Pure BIOS Region**)
 > **Verification Status**: ⚠️ Not yet hardware-tested (full firmware structure, checksums, font, `$SPF`/NVAR 4-store defaults, `UEFIExtract`, and `audit-ffs` static audits passed; real-hardware power-on feedback pending)
-> **Quick Entry**: [📦 Download One-Click Flash Kit (Koenao-ZX-X99D3-V1.5-flash-kit.zip)](https://github.com/snow930/SnowMod-X99BIOS/releases/download/Koenao-ZX-X99D3-V1.5/Koenao-ZX-X99D3-V1.5-flash-kit.zip) · [📄 Stock Base Backup](bak/afuwin.rom) ｜ [中文说明](README.md)
+> **Quick Entry**: [📦 Download One-Click Flash Kit (Koenao-ZX-X99D3-V1.5-flash-kit.zip)](https://github.com/snow930/SnowMod-X99BIOS/releases/download/Koenao-ZX-X99D3-V1.5/Koenao-ZX-X99D3-V1.5-flash-kit.zip) · [📄 Stock Base Backup](原厂底包/afuwin.rom) ｜ [中文说明](README.md)
 
-Deeply customized from the KOENAO `ZX-X99D3 V1.5` stock 8 MB pure BIOS Region image [`bak/afuwin.rom`](bak/afuwin.rom) (`$FID = KLX99117`). Cleans 1,606 dirty live-dumped NVAR records into a pure single-`StdDefaults` active NVRAM volume, restores the hidden memory timings menu, aligns Mode 0 display to `800×600`, and retains stock native ReBAR with v5.1 3-rail undervolting + all-core turbo.
+Deeply customized from the KOENAO `ZX-X99D3 V1.5` stock 8 MB pure BIOS Region image [`原厂底包/afuwin.rom`](原厂底包/afuwin.rom) (`$FID = KLX99117`). Cleans 1,606 dirty live-dumped NVAR records into a pure single-`StdDefaults` active NVRAM volume, restores the hidden memory timings menu, aligns Mode 0 display to `800×600`, and retains stock native ReBAR with v5.1 3-rail undervolting + all-core turbo.
 
 > [!IMPORTANT]
 > **8 MB Pure BIOS Region Notice**: The factory base image is an 8 MB pure BIOS Region dump (without the first 8 MB IFD/ME). Accordingly, this kit **provides 8 MB images (`ZXD3V15ZH_8M.bin` / `ZXD3V15ZH_DEF_8M.bin`) and `-bios` flash scripts ONLY**, preserving your board's original IFD/ME.
@@ -77,7 +77,7 @@ Deeply customized from the KOENAO `ZX-X99D3 V1.5` stock 8 MB pure BIOS Region im
 <summary>⚙️ Click to expand: Low-Level Architecture & Modding Technical Details</summary>
 
 1. **8 MB Pure BIOS Base, Display Alignment & SnowMod Branding**
-   - Built from 8 MB pure BIOS Region [`bak/afuwin.rom`](bak/afuwin.rom) (`$FID = KLX99117`); preserves static SMBIOS (`DAF4BF89`), SIO drivers, and stock native `PciBus` (`3C1DE39F`).
+   - Built from 8 MB pure BIOS Region [`原厂底包/afuwin.rom`](原厂底包/afuwin.rom) (`$FID = KLX99117`); preserves static SMBIOS (`DAF4BF89`), SIO drivers, and stock native `PciBus` (`3C1DE39F`).
    - Patched `GraphicsConsole` (`43E7ABDD` @ `0x1FCC`) and `CsmVideo` (`29CF55F8` @ `0xADC`) Mode 0 from `640×480` to `800×600`.
    - `AMITSE.efi` (`B1DA0ADF`) header/footer updated to `SnowMod-X99BIOS`; injected `SnowModBrandDxe` (`5A90D301`, `SnowMod-ZXD3V15-v5.6`).
 2. **`A134C001` v5.6 + 3-Site `PpmInitialize` + `A134S3Pei`**
@@ -104,7 +104,7 @@ Koenao-ZX-X99D3-V1.5/
 ├─ 微码开关工具.bat           # Win10/11 microcode bypass toggle
 ├─ fpt.exe / fptw64.exe / fparts.txt / idrvdll32e.DLL / pmxdll32e.DLL
 ├─ README.md / README_EN.md
-└─ bak/
+└─ 原厂底包/
    └─ afuwin.rom                       # Stock 8MB pure BIOS Region base image ($FID = KLX99117)
 ```
 
@@ -112,6 +112,6 @@ Koenao-ZX-X99D3-V1.5/
 |---|---:|---|---|---|
 | **`ZXD3V15ZH_8M.bin`** | `8,388,608` | Sweet-Spot 8MB BIOS-only Region | `0d01954bd250fab92cf6aa45fa6369ec` | `e0b9ab1e642c738a9189d74b5dfa98ee44cc4041eb65d93ab086d910421ac841` |
 | **`ZXD3V15ZH_DEF_8M.bin`** | `8,388,608` | Stock-defaults 8MB BIOS-only region (legacy GPU compatible) | `7acd14cd503de4a4e904e6aff2a07564` | `5cc6bb2ee032b18294b5b868096883c7234ab4485517d33b3a5b3e9acb156c8b` |
-| [`bak/afuwin.rom`](bak/afuwin.rom) | `8,388,608` | Stock 8MB BIOS-only base image (`KLX99117`) | `e6755117c0bbc53cd78b2bf4d0d39e29` | `0a2648b508b18e7052a57a997ddcec4d330323fabe4895081a4b79037b12f11c` |
+| [`原厂底包/afuwin.rom`](原厂底包/afuwin.rom) | `8,388,608` | Stock 8MB BIOS-only base image (`KLX99117`) | `e6755117c0bbc53cd78b2bf4d0d39e29` | `0a2648b508b18e7052a57a997ddcec4d330323fabe4895081a4b79037b12f11c` |
 
 </details>

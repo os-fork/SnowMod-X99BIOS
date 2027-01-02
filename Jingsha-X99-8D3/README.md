@@ -2,7 +2,7 @@
 
 > `兼容性体检.bat` 只读检测硬件，不运行 FPT。检查内容后按 C 复制。反馈时仅分享兼容性 JSON，切勿公开原始日志或备份。
 
-> **Windows 套件 v6.5**　运行 `一键刷写BIOS.bat`，以 `board.json` 和实际文件名为准，菜单编号随文件变化。`B` 仅备份，`R` 恢复本机备份，`I` 查看信息。请保存 `backups/` 和 `logs/`。`A → B` 单独备份整片，`A → E` 从已登记 ROM 提取并仅写 BIOS 区。
+> **Windows 套件 v6.5**　运行 `一键刷写BIOS.bat`，以 `board.json` 和实际文件名为准，菜单编号随文件变化。`B` 仅备份，`R` 恢复本机备份，`I` 查看信息。请保存 `本机备份/` 和 `日志/`（兼容读取旧版 `本机备份/`）。`A → B` 单独备份整片，`A → E` 从已登记 ROM 提取并仅写 BIOS 区。
 
 ### 选版必看（MBR 系统盘必选 `_DEF`）
 
@@ -13,9 +13,9 @@
 
 > **适用主板**：劲鲨 JINGSHA X99-8D3 烈焰战神 / 至尊大板（**单路 8 槽 DDR3**，PCB 底部丝印 **`X99 V1.0Y`**，老版 `$FID = KLX99017`，`2019-09-10`，16 MB SPI Flash）
 > **验证状态**：⚠️ 暂未实机测试（已完成全部 FV/FFS 校验和、LZMA 回环、SimSun 16px 零缺字点阵、四重默认存储同步、原厂 IFD/ME 逐字节一致性校验与 `UEFIExtract` 0 告警审计，尚待实机上电反馈）
-> **快速入口**：[📦 下载整合刷写包（Release Zip）](https://github.com/snow930/SnowMod-X99BIOS/releases/download/Jingsha-X99-8D3/Jingsha-X99-8D3-flash-kit.zip) · [📄 官方原厂底包备份](bak/X99-8D3.rom) ｜ [English](README_EN.md)
+> **快速入口**：[📦 下载整合刷写包（Release Zip）](https://github.com/snow930/SnowMod-X99BIOS/releases/download/Jingsha-X99-8D3/Jingsha-X99-8D3-flash-kit.zip) · [📄 官方原厂底包备份](原厂底包/X99-8D3.rom) ｜ [English](README_EN.md)
 
-本定制版 BIOS 基于劲鲨 **X99-8D3 烈焰战神（单路 8 槽 DDR3 / PCB `X99 V1.0Y`）**原厂 16 MB 固件 [`bak/X99-8D3.rom`](bak/X99-8D3.rom)（`$FID = KLX99017`，日期 `09/10/2019`，`ME 9.1.40.1000`，`PCHSTRP0 = 0x0020D783`，`NCT5532D`，SMBIOS `X99-D3`；与群友提取的 `劲鲨X99-8D3烈焰战神YBIOS.rom` 除运行态 NVRAM 外逐字节一致）深度打造，为单路 8 槽 DDR3 平台提供开箱即用的**中英对照与批注菜单、动态全核鸡血（`v5.6`）、三路独立降压、S3 睡眠唤醒恢复、原生 Resizable BAR 与完整内存时序解锁**，同时完整保留原厂 IFD/ME 与硬件驱动。
+本定制版 BIOS 基于劲鲨 **X99-8D3 烈焰战神（单路 8 槽 DDR3 / PCB `X99 V1.0Y`）**原厂 16 MB 固件 [`原厂底包/X99-8D3.rom`](原厂底包/X99-8D3.rom)（`$FID = KLX99017`，日期 `09/10/2019`，`ME 9.1.40.1000`，`PCHSTRP0 = 0x0020D783`，`NCT5532D`，SMBIOS `X99-D3`；与群友提取的 `劲鲨X99-8D3烈焰战神YBIOS.rom` 除运行态 NVRAM 外逐字节一致）深度打造，为单路 8 槽 DDR3 平台提供开箱即用的**中英对照与批注菜单、动态全核鸡血（`v5.6`）、三路独立降压、S3 睡眠唤醒恢复、原生 Resizable BAR 与完整内存时序解锁**，同时完整保留原厂 IFD/ME 与硬件驱动。
 
 > [!NOTE]
 > **勘误说明（2026-12-31）**：早期建档曾误将本板标为“双路”并附带 `Js8d3MpAll` 伴随驱动。经核对实拍 PCB（单 LGA2011-3 底座 + 左右各 4 条 DDR3，底部丝印 `X99 V1.0Y`），本板实为**单路 8 槽 DDR3 大板**。本版已将元数据修正为 `sockets: 1`，原位零挪动移除多余的 `Js8d3MpAll` 与旧 `src/` 目录，并同步升级至 **`v5.6`**（`A134C001 v5.6` + `A134S3Pei v5.6`）。
@@ -49,7 +49,7 @@
 ## 🚀 三步刷写与上手
 
 ### 第一步：刷入固件
-- **Windows 推荐方式（仅刷 8 MB BIOS 区）**：将解压后的 `Jingsha-X99-8D3` 文件夹放到**纯英文短路径**下（如 `D:\JS8D3\`），右键 **`一键刷写BIOS.bat`** → **以管理员身份运行**。脚本会自动进行硬件预检、将当前 BIOS 区备份为 **`backups/<run>-bios.bin`**，根据你的选择写入对应镜像并执行 `fc /b` 回读校验（FPT 询问确认时按 **`Y`**）。
+- **Windows 推荐方式（仅刷 8 MB BIOS 区）**：将解压后的 `Jingsha-X99-8D3` 文件夹放到**纯英文短路径**下（如 `D:\JS8D3\`），右键 **`一键刷写BIOS.bat`** → **以管理员身份运行**。脚本会自动进行硬件预检、将当前 BIOS 区备份为 **`本机本机备份/<run>-BIOS备份.bin`**，根据你的选择写入对应镜像并执行 `fc /b` 回读校验（FPT 询问确认时按 **`Y`**）。
 > Windows 默认关闭整片写入。完整 ROM 仅供核对板型后使用编程器恢复。
 
 ### 第二步：清 CMOS 并按需调节降压 / 倍频
@@ -94,7 +94,7 @@
   - 注意：本板已将原生 ReBAR 直接与 **`大于 4G 地址解码`（`Setup[0x39]`）单开关联动**，无需寻找额外的 `Re-Size BAR` 独立开关或运行 `ReBarState.exe`；同时请确保显卡本身与驱动支持 Resizable BAR，且系统盘为 GPT 分区纯 UEFI 启动。
 - **Q：怎么回退到刷机前或官方原厂底包？**
   - 使用 `一键刷写BIOS.bat` 的 `R` 恢复已校验的本机 BIOS 备份。
-  - **回退到官方原厂底包**：将 [`bak/X99-8D3.rom`](bak/X99-8D3.rom) 复制到同级目录并执行 `fptw64.exe -f X99-8D3.rom`（或使用编程器写入）。
+  - **回退到官方原厂底包**：将 [`原厂底包/X99-8D3.rom`](原厂底包/X99-8D3.rom) 复制到同级目录并执行 `fptw64.exe -f X99-8D3.rom`（或使用编程器写入）。
   - **恢复 Windows 原版 Intel 微码**：再次以管理员身份运行 **`微码开关工具.bat`** 并按 **`R`** 即可无损还原。
 
 ---
@@ -105,7 +105,7 @@
 <summary>⚙️ 点击展开：底层架构与魔改技术详情</summary>
 
 1. **原厂基底完整保留（IFD / ME / SMBIOS / 硬件驱动）**
-   - `JS8D3ZH.ROM` 前 8 MB（`0x00000000–0x007FFFFF`，IFD + Intel ME `9.1.40.1000`，`PCHSTRP0 = 0x0020D783`）与 [`bak/X99-8D3.rom`](bak/X99-8D3.rom)（`$FID = KLX99017`，BIOS 日期 `09/10/2019`）逐字节一致；
+   - `JS8D3ZH.ROM` 前 8 MB（`0x00000000–0x007FFFFF`，IFD + Intel ME `9.1.40.1000`，`PCHSTRP0 = 0x0020D783`）与 [`原厂底包/X99-8D3.rom`](原厂底包/X99-8D3.rom)（`$FID = KLX99017`，BIOS 日期 `09/10/2019`）逐字节一致；
    - 完整保留原厂 `DAF4BF89` SMBIOS Type 2 厂商/型号（`X99-D3`），`SnowModBrandDxe` 仅在 `ReadyToBoot` 更新 BIOS Brand/Version（`SnowMod-JS8D3-v5.6`）与 Type 2 Version（`1.0 / SnowMod-JS8D3-v5.6`）。
 2. **中英对照与批注菜单 + SimSun 16px 点阵字库**
    - 完整汉化 `AMITSE`、`Setup` 与 `Platform` 核心交互菜单，注入 **922 字形**（103 半角 + 819 宽字形）`SimSun 16px` 1bpp `SimpleFont` 点阵字库，经 `x99_bios_localize.py verify` 验证 **0 缺字、0 空白点阵、0 术语黑名单命中**。
@@ -127,7 +127,7 @@
 <details>
 <summary>📦 点击展开：目录文件清单与 MD5 / SHA-256 校验值</summary>
 
-> **`bak/` 文件夹说明**：本目录 [`bak/X99-8D3.rom`](bak/X99-8D3.rom) 即为本次魔改作为基底的原厂 16 MB BIOS 镜像，供前 8 MB IFD/ME 一致性对比与原厂回退使用。
+> **`原厂底包/` 文件夹说明**：本目录 [`原厂底包/X99-8D3.rom`](原厂底包/X99-8D3.rom) 即为本次魔改作为基底的原厂 16 MB BIOS 镜像，供前 8 MB IFD/ME 一致性对比与原厂回退使用。
 
 ```text
 Jingsha-X99-8D3/
@@ -141,7 +141,7 @@ Jingsha-X99-8D3/
 ├─ 微码开关工具.bat                      # Windows 10/11 微软签名微码旁路脚本
 ├─ fpt.exe / fptw64.exe / fparts.txt / idrvdll32e.DLL / pmxdll32e.DLL
 ├─ README.md / README_EN.md              # 中英文说明文档
-└─ bak/
+└─ 原厂底包/
    └─ X99-8D3.rom                        # 原厂 16MB 底包
 ```
 
@@ -151,6 +151,6 @@ Jingsha-X99-8D3/
 | **`JS8D3ZH_DEF_8M.bin`** | `8,388,608` | 原版默认版 8MB 纯 BIOS 区（`v5.6` 原厂默认，老显卡/MBR 兼容） | `bf756d92dcc3046c2c62ce3e9e00c56b` | `e7945a2b9186bbfd6155cd9428662553ed4b5b3bf6faabd1c84ea31300f86364` |
 | **`JS8D3ZH.ROM`** | `16,777,216` | 魔改 16MB 完整镜像（`v5.6` 甜点默认，前 8MB 与原厂逐字节一致） | `f0b3bc7bce130c6b7a4e346474fdf705` | `d5fe32a490194a4354b39972540ed9f33913fa715b596ac88309eacf18230802` |
 | **`JS8D3ZH_DEF.ROM`** | `16,777,216` | 原版默认版 16MB 完整镜像（`v5.6` 原厂默认，老显卡/MBR 兼容） | `56dcd3105e459fd685c525275f91b207` | `3ffd043a16345880b02e33603aae65c5bc04d99fb2e1ae274d6acc561aa003f8` |
-| [`bak/X99-8D3.rom`](bak/X99-8D3.rom) | `16,777,216` | 原厂 16MB 底包 | `dd29d32cffb7727fe6d673cacd638e4b` | `21458135c0be8a4b323fde563d9dfc6cb477dbb05c77fe9447883e2d8a943dee` |
+| [`原厂底包/X99-8D3.rom`](原厂底包/X99-8D3.rom) | `16,777,216` | 原厂 16MB 底包 | `dd29d32cffb7727fe6d673cacd638e4b` | `21458135c0be8a4b323fde563d9dfc6cb477dbb05c77fe9447883e2d8a943dee` |
 
 </details>

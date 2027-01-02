@@ -2,7 +2,7 @@
 
 > `兼容性体检.bat` creates a local hardware report without running FPT. Review it and press C to copy. Share only the JSON, never logs or backups.
 
-> **Windows kit v6.5**　Run `一键刷写BIOS.bat`. Match the filename in `board.json` as menu numbers can change. `B` backs up, `R` restores a matching local backup, `I` shows details. Keep `backups/` and `logs/`. Use `A → B` for a full backup or `A → E` to flash only the BIOS region from a registered ROM.
+> **Windows kit v6.5**　Run `一键刷写BIOS.bat`. Match the filename in `board.json` as menu numbers can change. `B` backs up, `R` restores a matching local backup, `I` shows details. Keep `本机备份/` and `日志/` (legacy `备份/` auto-detected on restore). Use `A → B` for a full backup or `A → E` to flash only the BIOS region from a registered ROM.
 
 ### Variant Selection (MBR OS Drives MUST Use `_DEF`)
 
@@ -14,7 +14,7 @@
 > **Supported Motherboard**: HUANANZHI X99-T8D V2.4 Dual-Socket (LGA2011-3 DDR3, genuine Intel C612 server PCH `SPS 3.1.3.72`, `NCT5532D`, Intel NIC, `$FID = X9T8D003`, `2022-07-12`, 16 MB SPI Flash) ｜ **Verification Status**: ⚠️ Not yet hardware-tested (community check-ins welcome!)
 > **Quick Entry**: [📥 Download One-Click Flash Kit](https://github.com/snow930/SnowMod-X99BIOS/releases/download/T8DV24/Huananzhi-X99-T8D-V2.4-flash-kit.zip) ｜ [中文说明](README.md)
 
-Deeply customized based on the stock base image [`bak/T8DV24.bin`](bak/T8DV24.bin) (`T8DV24.bin`) inside the official HUANANZHI package `X99-T8DV2.4 2022-7-12.zip` (collected via GitHub Discussion #36) (`$FID = X9T8D003`, `2022-07-12`), preserving the stock first 8MB IFD/SPS (`3.1.3.72`), stock SMBIOS/DMI hardware identifiers, Super I/O (`NCT5532D`), and onboard Intel NIC support; provides Chinese–English reference & annotation UI, `A134C001` v5.1 + `T8d24MpAll` dual-socket dynamic all-core turbo unlock, 3-rail IA/CLR/SA undervolting, power-limit decoupling, S3 resume persistence, and a homologue-ported native Resizable BAR.
+Deeply customized based on the stock base image [`原厂底包/T8DV24.bin`](原厂底包/T8DV24.bin) (`T8DV24.bin`) inside the official HUANANZHI package `X99-T8DV2.4 2022-7-12.zip` (collected via GitHub Discussion #36) (`$FID = X9T8D003`, `2022-07-12`), preserving the stock first 8MB IFD/SPS (`3.1.3.72`), stock SMBIOS/DMI hardware identifiers, Super I/O (`NCT5532D`), and onboard Intel NIC support; provides Chinese–English reference & annotation UI, `A134C001` v5.1 + `T8d24MpAll` dual-socket dynamic all-core turbo unlock, 3-rail IA/CLR/SA undervolting, power-limit decoupling, S3 resume persistence, and a homologue-ported native Resizable BAR.
 
 ---
 
@@ -46,7 +46,7 @@ Deeply customized based on the stock base image [`bak/T8DV24.bin`](bak/T8DV24.bi
 
 1. Extract the package to a **short ASCII-only path** (e.g., `C:\T8DV24\`).
 2. Run `一键刷写BIOS.bat` as administrator. Check the board, PCB revision and boot mode.
-3. Select by filename, confirm the exact board ID and enter `Y`. The tool backs up to `backups/` and verifies readback.
+3. Select by filename, confirm the exact board ID and enter `Y`. The tool backs up to `本机备份/` and verifies readback.
 
 > Full writes are disabled by default. Reserve full ROMs for programmer recovery after checking the board.
 
@@ -105,7 +105,7 @@ A: Both the Sweet-Spot and `_DEF` variants preserve the stock **`Lan Wake up Con
 **Q: How do I roll back to my pre-flash backup or the stock factory image?**  
 A:
 Use R in 一键刷写BIOS.bat to restore a verified local BIOS backup.
-* **Restore stock 16MB image**: Copy [`bak/T8DV24.bin`](bak/T8DV24.bin) to the current directory and run `fptw64.exe -f T8DV24.bin` in an elevated terminal (or write via SPI programmer).
+* **Restore stock 16MB image**: Copy [`原厂底包/T8DV24.bin`](原厂底包/T8DV24.bin) to the current directory and run `fptw64.exe -f T8DV24.bin` in an elevated terminal (or write via SPI programmer).
 * **Restore original Win10/11 microcode**: Run **`微码开关工具.bat`** and press **`R`** to restore losslessly.
 
 ---
@@ -159,7 +159,7 @@ Huananzhi-X99-T8D-V2.4/
 ├─ 微码开关工具.bat             # Windows 10/11 Microsoft-signed microcode bypass script
 ├─ fpt.exe / fptw64.exe / fparts.txt / idrvdll32e.DLL / pmxdll32e.DLL
 ├─ README.md / README_EN.md              # Chinese & English documentation
-└─ bak/
+└─ 原厂底包/
    └─ T8DV24.bin                          # Stock 16MB base image ($FID = X9T8D003, 2022-07-12)
 ```
 
@@ -169,6 +169,6 @@ Huananzhi-X99-T8D-V2.4/
 | **`T8DV24ZH_DEF_8M.bin`** | `8,388,608` | Stock-defaults 8MB BIOS-only region (retains stock defaults for legacy/non-GOP GPUs) | `f51624296deeb4e4a2e53b0306357477` | `ca5ea40189c0ae703a796d56c396737bd3512e0d58239a20f3bc97f28871f2fb` |
 | **`T8DV24ZH.ROM`** | `16,777,216` | Modded 16MB full image (first 8MB IFD/SPS byte-identical to stock) | `01b95e8d99db1b25699c8aaedf265a12` | `0b61dca1058037da5a8c036367a96482e68cc9bb9268d732ecd8fb1dc6eb3ede` |
 | **`T8DV24ZH_DEF.ROM`** | `16,777,216` | Stock-defaults 16MB full image (first 8MB stock IFD/SPS, stock defaults for legacy GPUs) | `32fc1fc1c34fa52e658d372a5a8a6ca1` | `23393385a4f24e087284282a337cc1fb6978905cdf65a674c6c1fa0b8cd48dd2` |
-| [`bak/T8DV24.bin`](bak/T8DV24.bin) | `16,777,216` | Stock 16MB base image (`$FID = X9T8D003`, `2022-07-12`) | `DF6F97DF91C89FA2664C46AB7C754E0C` | `E6E06AD7175F820E037591E5A7F166474E778748A8472DCF008644CC60817962` |
+| [`原厂底包/T8DV24.bin`](原厂底包/T8DV24.bin) | `16,777,216` | Stock 16MB base image (`$FID = X9T8D003`, `2022-07-12`) | `DF6F97DF91C89FA2664C46AB7C754E0C` | `E6E06AD7175F820E037591E5A7F166474E778748A8472DCF008644CC60817962` |
 
 </details>

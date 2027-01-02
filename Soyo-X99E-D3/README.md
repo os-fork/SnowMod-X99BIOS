@@ -2,7 +2,7 @@
 
 > `兼容性体检.bat` 只读检测硬件，不运行 FPT。检查内容后按 C 复制。反馈时仅分享兼容性 JSON，切勿公开原始日志或备份。
 
-> **Windows 套件 v6.5**　运行 `一键刷写BIOS.bat`，以 `board.json` 和实际文件名为准，菜单编号随文件变化。`B` 仅备份，`R` 恢复本机备份，`I` 查看信息。请保存 `backups/` 和 `logs/`。`A → B` 单独备份整片，`A → E` 从已登记 ROM 提取并仅写 BIOS 区。
+> **Windows 套件 v6.5**　运行 `一键刷写BIOS.bat`，以 `board.json` 和实际文件名为准，菜单编号随文件变化。`B` 仅备份，`R` 恢复本机备份，`I` 查看信息。请保存 `本机备份/` 和 `日志/`（兼容读取旧版 `本机备份/`）。`A → B` 单独备份整片，`A → E` 从已登记 ROM 提取并仅写 BIOS 区。
 
 ### 选版必看（MBR 系统盘必选 `_DEF`）
 
@@ -15,7 +15,7 @@
 > **验证状态**：⚠️ 暂未实机测试
 > **快速入口**：[📦 下载一键刷写套件 (Soyo-X99E-D3-flash-kit.zip)](https://github.com/snow930/SnowMod-X99BIOS/releases/download/Soyo-X99E-D3/Soyo-X99E-D3-flash-kit.zip)
 
-基于梅捷 SOYO SY-X99E-D3 原厂 16 MB 固件 [`bak/x9p31003-soyo.bin`](bak/x9p31003-soyo.bin) 深度定制。**免去手动外挂 EFI 鸡血驱动**，刷完即可在全中文界面 BIOS 里直接调节核心/缓存/SA 三路负压与全核鸡血，并支持原厂原生 ReBAR 开箱生效。
+基于梅捷 SOYO SY-X99E-D3 原厂 16 MB 固件 [`原厂底包/x9p31003-soyo.bin`](原厂底包/x9p31003-soyo.bin) 深度定制。**免去手动外挂 EFI 鸡血驱动**，刷完即可在全中文界面 BIOS 里直接调节核心/缓存/SA 三路负压与全核鸡血，并支持原厂原生 ReBAR 开箱生效。
 
 ## ✨ 刷完能带来什么？
 
@@ -89,7 +89,7 @@
 **Q：怎么回退到刷机前或官方原厂底包？**
 1. **方式一（最推荐，还原刷机前备份）**：在纯英文目录中用管理员终端执行（还原刷写脚本自动生成的 8 MB 备份）：
 使用 一键刷写BIOS.bat 的 R 恢复已校验的本机 BIOS 备份。
-2. **方式二（刷回原厂 16 MB 底包）**：将 [`bak/x9p31003-soyo.bin`](bak/x9p31003-soyo.bin) 复制到当前纯英文目录，用管理员终端执行：
+2. **方式二（刷回原厂 16 MB 底包）**：将 [`原厂底包/x9p31003-soyo.bin`](原厂底包/x9p31003-soyo.bin) 复制到当前纯英文目录，用管理员终端执行：
    `fptw64.exe -f x9p31003-soyo.bin`
 3. **还原 Win10/11 原版微码**：运行 **`微码开关工具.bat`** 按 **`R`** 即可一键无损恢复。
 
@@ -98,10 +98,10 @@
 <details>
 <summary>⚙️ 点击展开：底层架构与魔改技术详情</summary>
 
-基于梅捷 **SOYO SY-X99E-D3** 原厂 16 MB 固件 [`bak/x9p31003-soyo.bin`](bak/x9p31003-soyo.bin)（`$FID = X9P31003`，2025-03-26，SMBIOS Type 2 保留原厂 `SOYO / X99E-D3`）深度定制。已完成全部 FV/FFS 校验和、224 路 LZMA 流、SimSun 16px 零缺字点阵、四重默认存储同步、原厂 IFD/ME 逐字节一致性校验、`audit-ffs` 与 `capstone` 反汇编审计。
+基于梅捷 **SOYO SY-X99E-D3** 原厂 16 MB 固件 [`原厂底包/x9p31003-soyo.bin`](原厂底包/x9p31003-soyo.bin)（`$FID = X9P31003`，2025-03-26，SMBIOS Type 2 保留原厂 `SOYO / X99E-D3`）深度定制。已完成全部 FV/FFS 校验和、224 路 LZMA 流、SimSun 16px 零缺字点阵、四重默认存储同步、原厂 IFD/ME 逐字节一致性校验、`audit-ffs` 与 `capstone` 反汇编审计。
 
 1. **原厂基底与品牌印记（IFD / ME / SMBIOS / Logo）**
-   - `X99ED3ZH.ROM` 与 `X99ED3ZH_DEF.ROM` 的前 8 MB（`0x00000000–0x007FFFFF`，IFD + Intel ME）与 [`bak/x9p31003-soyo.bin`](bak/x9p31003-soyo.bin) 逐字节一致（`[:0x800000]` SHA-256 = `ed834428b83787ed16ba1f7fb4e36246fa6ba873e77d94969a9482b6954ed533`）；
+   - `X99ED3ZH.ROM` 与 `X99ED3ZH_DEF.ROM` 的前 8 MB（`0x00000000–0x007FFFFF`，IFD + Intel ME）与 [`原厂底包/x9p31003-soyo.bin`](原厂底包/x9p31003-soyo.bin) 逐字节一致（`[:0x800000]` SHA-256 = `ed834428b83787ed16ba1f7fb4e36246fa6ba873e77d94969a9482b6954ed533`）；
    - `AMITSE.efi` 顶底栏更新为 `SnowMod-X99BIOS`（重算 PE CheckSum 并保留 `%04x` / `%x.%02x.%04x`）；开机 Logo (`7BB28B99`) 替换为 `1920×1080 8bpp` 线性灰度 SnowMod Logo；
    - `SnowModBrandDxe` (`5A90D301`, `4,184 B`) 在 `ReadyToBoot` 更新 Type 0（`SnowMod-X99BIOS (AMI)` / `SnowMod-X99ED3-V10` / `12/07/2026`）、Type 1（`SY-X99E-D3 (SnowMod-X99BIOS)`）、Type 2 Version（`V1.0 / SnowMod-X99ED3-V10`）与首条 Type 11 OEM 串，**完整保留 Type 2 原厂厂商与型号（`SOYO / X99E-D3`）**。
 2. **中英对照与批注菜单 + SimSun 16px 点阵字库**
@@ -140,7 +140,7 @@ Soyo-X99E-D3/
 ├─ 微码开关工具.bat             # Windows 10/11 微软签名微码旁路脚本
 ├─ fpt.exe / fptw64.exe / fparts.txt / idrvdll32e.DLL / pmxdll32e.DLL
 ├─ README.md                             # 本说明文档
-└─ bak/
+└─ 原厂底包/
    └─ x9p31003-soyo.bin                  # 原厂 16MB 底包（$FID = X9P31003）
 ```
 
@@ -150,6 +150,6 @@ Soyo-X99E-D3/
 | **`X99ED3ZH_DEF_8M.bin`** | `8,388,608` | 原版默认版 8MB 纯 BIOS 区（保持原厂默认设置，老显卡/无 GOP 兼容） | `77cb284dc69b0970acf00d6334087d40` | `28d1fee9b8ace63b99fc35e999609eb0581ac8b7bdbd578dab785d58928aa8ac` |
 | **`X99ED3ZH.ROM`** | `16,777,216` | 魔改 16MB 完整镜像（前 8MB IFD/ME 与原厂逐字节一致） | `bdc4627b6556f42cf980fa3b0d8c5492` | `214474e988e865f50760ef8e0e2fe57244b7b731ea7d9b01a2d92b12c7fc9a04` |
 | **`X99ED3ZH_DEF.ROM`** | `16,777,216` | 原版默认版 16MB 完整镜像（前 8MB 原厂 IFD/ME，保持原厂默认设置，老显卡兼容） | `88173d72b7bd6c9b6f7ec42a174d47c9` | `93d858a17afb0f481ed5ae570e516d45fba0ec5e9e7824603b63abaab4fcfe9f` |
-| [`bak/x9p31003-soyo.bin`](bak/x9p31003-soyo.bin) | `16,777,216` | 原厂 16MB 底包（`X9P31003`） | `4a66901b28c128bcf01f101aa4f6b512` | `0c761eecdaf4fa87e0d4ab1466806aed67810b07bc911cc0f922e2d8804a8aac` |
+| [`原厂底包/x9p31003-soyo.bin`](原厂底包/x9p31003-soyo.bin) | `16,777,216` | 原厂 16MB 底包（`X9P31003`） | `4a66901b28c128bcf01f101aa4f6b512` | `0c761eecdaf4fa87e0d4ab1466806aed67810b07bc911cc0f922e2d8804a8aac` |
 
 </details>

@@ -2,7 +2,7 @@
 
 > `兼容性体检.bat` creates a local hardware report without running FPT. Review it and press C to copy. Share only the JSON, never logs or backups.
 
-> **Windows kit v6.5**　Run `一键刷写BIOS.bat`. Match the filename in `board.json` as menu numbers can change. `B` backs up, `R` restores a matching local backup, `I` shows details. Keep `backups/` and `logs/`. Use `A → B` for a full backup or `A → E` to flash only the BIOS region from a registered ROM.
+> **Windows kit v6.5**　Run `一键刷写BIOS.bat`. Match the filename in `board.json` as menu numbers can change. `B` backs up, `R` restores a matching local backup, `I` shows details. Keep `本机备份/` and `日志/` (legacy `备份/` auto-detected on restore). Use `A → B` for a full backup or `A → E` to flash only the BIOS region from a registered ROM.
 
 ### Variant Selection (MBR OS Drives MUST Use `_DEF`)
 
@@ -14,7 +14,7 @@
 > **Supported Motherboard**: HUANANZHI X99-F8D PLUS V1.2 Dual-Socket (LGA2011-3 DDR4, genuine Intel C612 server PCH `SPS 3.1.3.72`, `NCT5532D`, dual Realtek GbE NICs (`RtkUndiDxe`), `$FID = X9F8P003`, `2022-12-10`, 16 MB SPI Flash) ｜ **Verification Status**: ⚠️ Not yet hardware-tested (community check-ins welcome!)
 > **Quick Entry**: [📥 Download One-Click Flash Kit](https://github.com/snow930/SnowMod-X99BIOS/releases/download/F8DPV12/Huananzhi-X99-F8D-PLUS-V1.2-flash-kit.zip) ｜ [中文说明](README.md)
 
-Deeply customized based on the stock base image [`bak/F8DPV12.bin`](bak/F8DPV12.bin) (`F8DPV12.bin`) inside the official HUANANZHI package `X99-F8DPLUSV1.2 22-12-10.rar` (collected via GitHub Discussion #53 / #43) (`$FID = X9F8P003`, `2022-12-10`), preserving the stock first 8MB IFD/SPS (`3.1.3.72`), stock SMBIOS/DMI hardware identifiers, Super I/O (`NCT5532D`), and onboard dual Realtek GbE NIC (`RtkUndiDxe`) support; provides Chinese–English reference & annotation UI, `A134C001` v5.1 + `F8dp12MpAll` dual-socket dynamic all-core turbo unlock, 3-rail IA/CLR/SA undervolting, power-limit decoupling, S3 resume persistence, and a homologue-ported native Resizable BAR.
+Deeply customized based on the stock base image [`原厂底包/F8DPV12.bin`](原厂底包/F8DPV12.bin) (`F8DPV12.bin`) inside the official HUANANZHI package `X99-F8DPLUSV1.2 22-12-10.rar` (collected via GitHub Discussion #53 / #43) (`$FID = X9F8P003`, `2022-12-10`), preserving the stock first 8MB IFD/SPS (`3.1.3.72`), stock SMBIOS/DMI hardware identifiers, Super I/O (`NCT5532D`), and onboard dual Realtek GbE NIC (`RtkUndiDxe`) support; provides Chinese–English reference & annotation UI, `A134C001` v5.1 + `F8dp12MpAll` dual-socket dynamic all-core turbo unlock, 3-rail IA/CLR/SA undervolting, power-limit decoupling, S3 resume persistence, and a homologue-ported native Resizable BAR.
 
 ---
 
@@ -46,7 +46,7 @@ Deeply customized based on the stock base image [`bak/F8DPV12.bin`](bak/F8DPV12.
 
 1. Extract the package to a **short ASCII-only path** (e.g., `C:\F8DPV12\`).
 2. Run `一键刷写BIOS.bat` as administrator. Check the board, PCB revision and boot mode.
-3. Select by filename, confirm the exact board ID and enter `Y`. The tool backs up to `backups/` and verifies readback.
+3. Select by filename, confirm the exact board ID and enter `Y`. The tool backs up to `本机备份/` and verifies readback.
 
 > Full writes are disabled by default. Reserve full ROMs for programmer recovery after checking the board.
 
@@ -105,7 +105,7 @@ A: Both the Sweet-Spot and `_DEF` variants preserve the stock **`Lan Wake up Con
 **Q: How do I roll back to my pre-flash backup or the stock factory image?**  
 A:
 Use R in 一键刷写BIOS.bat to restore a verified local BIOS backup.
-* **Restore stock 16MB image**: Copy [`bak/F8DPV12.bin`](bak/F8DPV12.bin) to the current directory and run `fptw64.exe -f F8DPV12.bin` in an elevated terminal (or write via SPI programmer).
+* **Restore stock 16MB image**: Copy [`原厂底包/F8DPV12.bin`](原厂底包/F8DPV12.bin) to the current directory and run `fptw64.exe -f F8DPV12.bin` in an elevated terminal (or write via SPI programmer).
 * **Restore original Win10/11 microcode**: Run **`微码开关工具.bat`** and press **`R`** to restore losslessly.
 
 ---
@@ -159,7 +159,7 @@ Huananzhi-X99-F8D-PLUS-V1.2/
 ├─ 微码开关工具.bat              # Windows 10/11 Microsoft-signed microcode bypass script
 ├─ fpt.exe / fptw64.exe / fparts.txt / idrvdll32e.DLL / pmxdll32e.DLL
 ├─ README.md / README_EN.md               # Chinese & English documentation
-└─ bak/
+└─ 原厂底包/
    └─ F8DPV12.bin                          # Stock 16MB base image ($FID = X9F8P003, 2022-12-10)
 ```
 
@@ -169,6 +169,6 @@ Huananzhi-X99-F8D-PLUS-V1.2/
 | **`F8DPV12ZH_DEF_8M.bin`** | `8,388,608` | Stock-defaults 8MB BIOS-only region (retains stock defaults for legacy/non-GOP GPUs) | `8a6f908684294ef218d99fb3cf094c63` | `ba38e40ea72f5301edf6a0a275b38f6f00adecc8f8179d5447937f93aa905994` |
 | **`F8DPV12ZH.ROM`** | `16,777,216` | Modded 16MB full image (first 8MB IFD/SPS byte-identical to stock) | `d25a3ef1e903823f493ad4c48ecc922f` | `78376c396a07f2640861e7133abb569929e0f80894890fb20e780e52de682dfb` |
 | **`F8DPV12ZH_DEF.ROM`** | `16,777,216` | Stock-defaults 16MB full image (first 8MB stock IFD/SPS, stock defaults for legacy GPUs) | `05b00acc89afe92680de4896415aa9f3` | `74c14a1b7ddd16ee101c1b6bff33b04f4ffc2d47e125b2c1f7aad88d41f9ad6f` |
-| [`bak/F8DPV12.bin`](bak/F8DPV12.bin) | `16,777,216` | Stock 16MB base image (`$FID = X9F8P003`, `2022-12-10`) | `79BE30D903C458F411AF32CC06C9486A` | `657368742AA47515BA4BBC45F5E30E6793C1B212058BFD6FBC217D13C3DC69DA` |
+| [`原厂底包/F8DPV12.bin`](原厂底包/F8DPV12.bin) | `16,777,216` | Stock 16MB base image (`$FID = X9F8P003`, `2022-12-10`) | `79BE30D903C458F411AF32CC06C9486A` | `657368742AA47515BA4BBC45F5E30E6793C1B212058BFD6FBC217D13C3DC69DA` |
 
 </details>

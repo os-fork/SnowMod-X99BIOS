@@ -2,7 +2,7 @@
 
 > `兼容性体检.bat` 只读检测硬件，不运行 FPT。检查内容后按 C 复制。反馈时仅分享兼容性 JSON，切勿公开原始日志或备份。
 
-> **Windows 套件 v6.5**　运行 `一键刷写BIOS.bat`，以 `board.json` 和实际文件名为准，菜单编号随文件变化。`B` 仅备份，`R` 恢复本机备份，`I` 查看信息。请保存 `backups/` 和 `logs/`。
+> **Windows 套件 v6.5**　运行 `一键刷写BIOS.bat`，以 `board.json` 和实际文件名为准，菜单编号随文件变化。`B` 仅备份，`R` 恢复本机备份，`I` 查看信息。请保存 `本机备份/` 和 `日志/`（兼容读取旧版 `本机备份/`）。
 
 ### 选版必看（MBR 系统盘必选 `_DEF`）
 
@@ -14,7 +14,7 @@
 > **适用主板**：科脑 KOENAO `ZX-X99D3 V1.2`（`$FID = KLX99109`，DDR3，**8MB 纯 BIOS Region 底包**，`2020-12-23`，`NCT5532D`）｜**验证状态**：✅ 社区已实测（[Discussion #75](https://github.com/snow930/SnowMod-X99BIOS/discussions/75)：`E5-2673 v3` + DDR3 64GB 1333MHz，甜点默认版正常点亮，全核睿频及 IA/CLR/SA 调压正常；ReBAR 与具体固件版本未确认）  
 > **快速入口**：[📦 下载一键刷写套件](https://github.com/snow930/SnowMod-X99BIOS/releases/download/ZXD3V12/Koenao-ZX-X99D3-V1.2-flash-kit.zip) ｜ [English Version](README_EN.md)
 
-基于科脑 `ZX-X99D3 V1.2` 原厂 8MB 纯 BIOS Region 底包 [`bak/ZX_X99D3V1.2.rom`](bak/ZX_X99D3V1.2.rom)（`$FID = KLX99109`，GitHub Discussion #41 上传包 `ZX_X99D3V1.2.zip` 内的 `ZX_X99D3V1.2.rom`）深度定制。清理原机转储的脏 NVRAM 为纯净单 `StdDefaults`，将 Mode 0 显示模式从 `640×480` 对齐为 `800×600`，为 `Form 0x0081` 扩容 `Platform` `.rsrc` 余量并平移 `.reloc`、同步 `$SPF`，同时移植原生 ReBAR `PciBus` 与 v5.1 三路独立负压鸡血。
+基于科脑 `ZX-X99D3 V1.2` 原厂 8MB 纯 BIOS Region 底包 [`原厂底包/ZX_X99D3V1.2.rom`](原厂底包/ZX_X99D3V1.2.rom)（`$FID = KLX99109`，GitHub Discussion #41 上传包 `ZX_X99D3V1.2.zip` 内的 `ZX_X99D3V1.2.rom`）深度定制。清理原机转储的脏 NVRAM 为纯净单 `StdDefaults`，将 Mode 0 显示模式从 `640×480` 对齐为 `800×600`，为 `Form 0x0081` 扩容 `Platform` `.rsrc` 余量并平移 `.reloc`、同步 `$SPF`，同时移植原生 ReBAR `PciBus` 与 v5.1 三路独立负压鸡血。
 
 > [!IMPORTANT]
 > Windows 默认关闭整片写入。完整 ROM 仅供核对板型后使用编程器恢复。
@@ -50,7 +50,7 @@
 
 1. 将目录解压到**纯英文短路径**（如 `C:\ZXD3V12\`）。
 2. 以管理员身份运行 `一键刷写BIOS.bat`，核对型号、PCB 版本和引导模式。
-3. 按文件名选择固件，核对完整型号后输入 `Y`。脚本先备份到 `backups/`，写入后回读校验。
+3. 按文件名选择固件，核对完整型号后输入 `Y`。脚本先备份到 `本机备份/`，写入后回读校验。
    * DOS 环境可引导进 FreeDOS 运行 **`X_DOS_BIOS_ONLY.bat`**（`-bios`）；如刷后无法开机，请用编程器写回整片原机完整备份（切勿把 8MB BIOS 区镜像整片写入带 IFD/ME 的 SPI 芯片）。
 
 ### 第二步：清 CMOS 并按需调节降压
@@ -102,7 +102,7 @@ A：请依次检查：
 **Q：怎么回退到刷机前或官方原厂底包？**  
 A：
 * **退回刷机前备份**（最推荐）：在纯英文目录中用管理员终端执行 `fptw64.exe -f <脚本生成的原机备份文件> -bios`。
-* **退回原厂 8MB 底包**：将 [`bak/ZX_X99D3V1.2.rom`](bak/ZX_X99D3V1.2.rom) 复制到当前目录后，管理员终端执行 `fptw64.exe -f ZX_X99D3V1.2.rom -bios`。
+* **退回原厂 8MB 底包**：将 [`原厂底包/ZX_X99D3V1.2.rom`](原厂底包/ZX_X99D3V1.2.rom) 复制到当前目录后，管理员终端执行 `fptw64.exe -f ZX_X99D3V1.2.rom -bios`。
 * **恢复 Win10/11 原版微码**：运行 **`微码开关工具.bat`** 按 **`R`** 即可一键还原。
 
 ---
@@ -112,10 +112,10 @@ A：
 <details>
 <summary>⚙️ 点击展开：底层架构与魔改技术详情</summary>
 
-基于科脑 `ZX-X99D3 V1.2` 原厂 8MB 纯 BIOS Region 底包 [`bak/ZX_X99D3V1.2.rom`](bak/ZX_X99D3V1.2.rom)（`$FID = KLX99109`，`2020-12-23`，来源 GitHub Discussion #41 上传包 `ZX_X99D3V1.2.zip`）深度定制（已完成全部 FV/FFS 校验和、LZMA 流与内部节对齐、`UEFIExtract`、SimSun 16px 零缺字点阵、四重默认存储同步与 `audit-ffs` 静态审计）：
+基于科脑 `ZX-X99D3 V1.2` 原厂 8MB 纯 BIOS Region 底包 [`原厂底包/ZX_X99D3V1.2.rom`](原厂底包/ZX_X99D3V1.2.rom)（`$FID = KLX99109`，`2020-12-23`，来源 GitHub Discussion #41 上传包 `ZX_X99D3V1.2.zip`）深度定制（已完成全部 FV/FFS 校验和、LZMA 流与内部节对齐、`UEFIExtract`、SimSun 16px 零缺字点阵、四重默认存储同步与 `audit-ffs` 静态审计）：
 
 1. **8MB 纯 BIOS Region 基座、显示模式对齐与品牌印记**
-   * 原厂底包为 8MB 纯 BIOS Region（`bak/ZX_X99D3V1.2.rom`，`$FID = KLX99109`），完整保留原机静态 SMBIOS、SIO（`NCT5532D`）驱动等底层组件；
+   * 原厂底包为 8MB 纯 BIOS Region（`原厂底包/ZX_X99D3V1.2.rom`，`$FID = KLX99109`），完整保留原机静态 SMBIOS、SIO（`NCT5532D`）驱动等底层组件；
    * `GraphicsConsole` 与 `CsmVideo` Mode 0 从非标准 `640×480` 修正对齐为 `800×600`；
    * `AMITSE` 顶/底栏更新为 `SnowMod-X99BIOS`（重算 PE CheckSum），注入 `SnowModBrandDxe`（`SnowMod-ZXD3V12-v5.5`）更新品牌与 SMBIOS 信息（产品名 `ZX-X99D3 V1.2 (SnowMod-X99BIOS)`，版本 `V1.2 / SnowMod-v5.1`）。
 2. **`A134C001` v5.6 鸡血调压 + `IntelSetup` 适配**
@@ -145,7 +145,7 @@ Koenao-ZX-X99D3-V1.2/
 ├─ 微码开关工具.bat              # Win10/11 微软签名微码旁路开关
 ├─ fpt.exe / fptw64.exe / fparts.txt / idrvdll32e.DLL / pmxdll32e.DLL
 ├─ README.md / README_EN.md               # 中英文说明文档
-└─ bak/
+└─ 原厂底包/
    └─ ZX_X99D3V1.2.rom                    # 原厂 8MB 纯 BIOS Region 底包（$FID = KLX99109）
 ```
 
@@ -153,6 +153,6 @@ Koenao-ZX-X99D3-V1.2/
 |---|---:|---|---|---|
 | **`ZXD3V12ZH_8M.bin`** | `8,388,608` | 甜点版 8MB 纯 BIOS Region（`-bios` 首选） | `3d828821f1f6bfa03dd852b01083df36` | `c70238f2758f2d3b5e95e4b7897b6b43ff363c4177260545f0e7a65f049a0b85` |
 | **`ZXD3V12ZH_DEF_8M.bin`** | `8,388,608` | 原版默认版 8MB 纯 BIOS Region（保留原厂默认，老显卡/无 GOP 兼容） | `7b6055766d9b51ce5c0d9202bc467e26` | `8cafff2cde2d57c5183ef3f2e71f78d80045526857903645db3a12345301c01e` |
-| [`bak/ZX_X99D3V1.2.rom`](bak/ZX_X99D3V1.2.rom) | `8,388,608` | 原厂 8MB 纯 BIOS Region 底包（`$FID = KLX99109`，`2020-12-23`） | `7D173807FE95B23319352CA9DDE11971` | `4389AB526AA31FEE7708C9A3414A92854E19F65208FFF2BBBE533F5FD7A02E6F` |
+| [`原厂底包/ZX_X99D3V1.2.rom`](原厂底包/ZX_X99D3V1.2.rom) | `8,388,608` | 原厂 8MB 纯 BIOS Region 底包（`$FID = KLX99109`，`2020-12-23`） | `7D173807FE95B23319352CA9DDE11971` | `4389AB526AA31FEE7708C9A3414A92854E19F65208FFF2BBBE533F5FD7A02E6F` |
 
 </details>

@@ -3,7 +3,7 @@
 SnowMod-X99BIOS all-board firmware architecture convergence & stability auditor.
 
 Inspects all board directories (`*_8M.bin`, `*_DEF_8M.bin`, `*_V5_8M.bin`,
-`*_NATIVE*.bin`, `*.ROM`, and `bak/*`) and reports:
+`*_NATIVE*.bin`, `*.ROM`, and `原厂底包/*`) and reports:
   1. Container & base integrity (IFD/ME match, 8M==16M slice, FIT/MPDT/0x306F2, FV/LZMA)
   2. NVRAM active-region & tail-node sync (FV0 vs FV1 `0xF8` active state, Setup/IntelSetup)
   3. PpmInitialize (`3FFCAE95`) 3-site patch convergence & PE checksum status
@@ -636,7 +636,8 @@ def audit_board(bdir: pathlib.Path) -> BoardAudit:
         status = "未测"
 
     p8m = find_primary_8m(bdir)
-    bak_candidates = sorted(p for p in (bdir / "bak").iterdir() if p.is_file())
+    stock_dir = bdir / "原厂底包" if (bdir / "原厂底包").is_dir() else bdir / "bak"
+    bak_candidates = sorted(p for p in stock_dir.iterdir() if p.is_file())
     bak_sized = [p for p in bak_candidates if p.stat().st_size in (0x800000, 0x1000000)]
     bak_file = bak_sized[0] if bak_sized else bak_candidates[0]
     bak_raw = bak_file.read_bytes()

@@ -74,7 +74,7 @@ function Test-Image($Path, $Size, $Hash) {
 
 function Get-RestoreChoices {
     $uuid = [string](Get-CimInstance Win32_ComputerSystemProduct).UUID
-    foreach ($dir in '.', '备份') {
+    foreach ($dir in '.', '本机备份', '备份') {
         if (!(Test-Path -LiteralPath $dir -PathType Container)) { continue }
         if ((Get-Item -LiteralPath $dir).Attributes -band [IO.FileAttributes]::ReparsePoint) { continue }
         foreach ($file in Get-ChildItem -LiteralPath $dir -File -Filter '*.bin') {
@@ -113,7 +113,7 @@ function Get-RestoreChoices {
 function Read-RestoreChoice {
     $items = @(Get-RestoreChoices | Sort-Object modified -Descending)
     if (!$items.Count) {
-        Write-Host '  未找到可恢复的 8 MB BIOS 备份。已检查当前目录和“备份”目录，返回主菜单。' -ForegroundColor Yellow
+        Write-Host '  未找到可恢复的 8 MB BIOS 备份。已检查当前目录、“本机备份”与旧版“备份”目录，返回主菜单。' -ForegroundColor Yellow
         return
     }
     Write-Host '  编号  备份文件 | 大小 | 文件修改时间 | 验证状态'
@@ -295,7 +295,7 @@ function Expand-BiosImage($Rom, $Config) {
 
 function Save-Original([bool]$Full) {
     $script:CompatStage='backup'
-    $base = "备份\$Run"
+    $base = "本机备份\$Run"
     $whole = "$base-完整SPI备份.bin"
     $bios = "$base-BIOS备份.bin"
     $canReadFull = @($Cfg.variants | Where-Object { $_.role -in 'full_rom','full_rom_default' }).Count -gt 0
@@ -326,7 +326,8 @@ function Invoke-VerifiedWrite($Image, [bool]$Full) {
     Write-Host '[2/4] 正在备份当前 BIOS...' -ForegroundColor Cyan
     $saved = Save-Original $Full
     $script:CompatStage='precheck'
-    Write-Host "  备份已保存: $saved" -ForegroundColor Gray
+    Write-Host "  本机备份已保存: $(Join-Path $pwd $saved)" -ForegroundColor Gray
+    Write-Host '  提示：请妥善保存“本机备份”目录（本机专属救砖备份，切勿与仓库“原厂底包”混淆）。' -ForegroundColor DarkGray
     if ($Full) {
         Confirm-BoardId $saved '本机整片备份' -HighRisk
         Confirm-BoardId $Image.name '待刷整片镜像' -HighRisk
@@ -456,7 +457,7 @@ $script:CompatStage='precheck'
 $script:CompatCode=$script:CompatMe=$script:CompatSpi=$null
 $CompatVersion=$null
 try {
-    foreach ($dir in '备份','日志') { $null = New-Item -ItemType Directory -Path $dir -Force }
+    foreach ($dir in '本机备份','日志') { $null = New-Item -ItemType Directory -Path $dir -Force }
     Import-Module "$PSHOME\Modules\Microsoft.PowerShell.Utility\Microsoft.PowerShell.Utility.psd1" -ErrorAction Stop
     $null = Start-Transcript -LiteralPath "日志\$Run-运行日志.log"
     $Cfg = Get-Content board.json -Raw -Encoding UTF8 | ConvertFrom-Json

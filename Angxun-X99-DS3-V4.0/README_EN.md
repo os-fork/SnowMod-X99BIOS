@@ -2,7 +2,7 @@
 
 > `兼容性体检.bat` creates a local hardware report without running FPT. Review it and press C to copy. Share only the JSON, never logs or backups.
 
-> **Windows kit v6.5**　Run `一键刷写BIOS.bat`. Match the filename in `board.json` as menu numbers can change. `B` backs up, `R` restores a matching local backup, `I` shows details. Keep `backups/` and `logs/`. Use `A → B` for a full backup or `A → E` to flash only the BIOS region from a registered ROM.
+> **Windows kit v6.5**　Run `一键刷写BIOS.bat`. Match the filename in `board.json` as menu numbers can change. `B` backs up, `R` restores a matching local backup, `I` shows details. Keep `本机备份/` and `日志/` (legacy `备份/` auto-detected on restore). Use `A → B` for a full backup or `A → E` to flash only the BIOS region from a registered ROM.
 
 ### Variant Selection (MBR OS Drives MUST Use `_DEF`)
 
@@ -14,7 +14,7 @@
 > **Supported Motherboard**: ANGXUN X99-DS3 V4.0 (Single-Socket LGA2011-3 DDR3, non-C612 8-series desktop chipset with Intel ME `9.1.30.1008`, 16MB SPI Flash, `$FID = X9DS3009`, `2026-06-30`, `NCT5532D`) ｜ **Verification Status**: ✅ Community-tested (Bilibili user [DPP8425](https://www.bilibili.com/video/BV1mQCqz5ExC#reply323820049297), 12-21 14:49: succeeded, −100 mV stable; community member 983, 12-23 00:17: flashed via SPI programmer and booted cleanly into bilingual BIOS, DDR3 8GB×4 detected as 32768 MB)  
 > **Quick Entry**: [📦 Download One-Click Flash Kit](https://github.com/snow930/SnowMod-X99BIOS/releases/download/AXDS3/Angxun-X99-DS3-V4.0-flash-kit.zip) ｜ [中文说明](README.md)
 
-Deeply customized based on the latest official `X9DS3009` (`2026-06-30`) base — GitHub Discussion #50 upload package `X9DS3009.zip` ([`X9DS3009.bin`](bak/X9DS3009.bin), `$FID = X9DS3009`, SMBIOS `INTEL / X99 DS3 / V4.0 / MB-202606302026`), preserving the stock first 8MB IFD/ME (Intel ME `9.1.30.1008`), factory graphical Splash Logo, hardware drivers, and factory board model, packed with strict zero-shift in-place `PAD (0xF0)` in `FV_MAIN`. Built for **no-external-tool, out-of-the-box use**: once flashed, you can directly adjust independent IA/CLR/SA negative voltage offsets and all-core turbo unlock in the BIOS Chinese–English reference & annotation menus, with native Resizable BAR and full S3 resume state restoration.
+Deeply customized based on the latest official `X9DS3009` (`2026-06-30`) base — GitHub Discussion #50 upload package `X9DS3009.zip` ([`X9DS3009.bin`](原厂底包/X9DS3009.bin), `$FID = X9DS3009`, SMBIOS `INTEL / X99 DS3 / V4.0 / MB-202606302026`), preserving the stock first 8MB IFD/ME (Intel ME `9.1.30.1008`), factory graphical Splash Logo, hardware drivers, and factory board model, packed with strict zero-shift in-place `PAD (0xF0)` in `FV_MAIN`. Built for **no-external-tool, out-of-the-box use**: once flashed, you can directly adjust independent IA/CLR/SA negative voltage offsets and all-core turbo unlock in the BIOS Chinese–English reference & annotation menus, with native Resizable BAR and full S3 resume state restoration.
 
 ---
 
@@ -46,7 +46,7 @@ Deeply customized based on the latest official `X9DS3009` (`2026-06-30`) base �
 
 1. Extract the package to a **short ASCII-only path** (e.g., `C:\AXDS3\`).
 2. Run `一键刷写BIOS.bat` as administrator. Check the board, PCB revision and boot mode.
-3. Select by filename, confirm the exact board ID and enter `Y`. The tool backs up to `backups/` and verifies readback.
+3. Select by filename, confirm the exact board ID and enter `Y`. The tool backs up to `本机备份/` and verifies readback.
 > Full writes are disabled by default. Reserve full ROMs for programmer recovery after checking the board.
 
 ### Step 2: Clear CMOS & Tune Undervolting as Needed
@@ -98,7 +98,7 @@ A: Check the following in order:
 **Q: How do I roll back to my pre-flash backup or the stock factory image?**  
 A:
 Use R in 一键刷写BIOS.bat to restore a verified local BIOS backup.
-* **Restore stock 16MB image**: Copy [`bak/X9DS3009.bin`](bak/X9DS3009.bin) to the current directory and run `fptw64.exe -f X9DS3009.bin` in an elevated terminal (or write via SPI programmer).
+* **Restore stock 16MB image**: Copy [`原厂底包/X9DS3009.bin`](原厂底包/X9DS3009.bin) to the current directory and run `fptw64.exe -f X9DS3009.bin` in an elevated terminal (or write via SPI programmer).
 * **Restore original Win10/11 microcode**: Run **`微码开关工具.bat`** and press **`R`** to restore losslessly.
 
 ---
@@ -111,7 +111,7 @@ Use R in 一键刷写BIOS.bat to restore a verified local BIOS backup.
 Deeply customized based on the latest official `X9DS3009` (`2026-06-30`) base — GitHub Discussion #50 upload package `X9DS3009.zip` (`X9DS3009.bin`, `$FID = X9DS3009`, SMBIOS `INTEL / X99 DS3 / V4.0 / MB-202606302026`) (verified for all FV/FFS checksums, LZMA headers & inner 4-byte section alignment, `UEFIExtract` 0 warnings, SimSun 16px zero-missing-glyph bitmap font, 4-store default sync, `audit-ffs`, zero-shift `FV_MAIN` packing, and byte-for-byte stock IFD/ME parity):
 
 1. **Stock Base & `SnowMod-X99BIOS` Branding (IFD / ME / SMBIOS / Zero-Shift Packing)**
-   * The first 8MB (`0x00000000–0x007FFFFF`, IFD + Intel ME `9.1.30.1008`) of both `AXDS3ZH.ROM` and `AXDS3ZH_DEF.ROM` is byte-for-byte identical to [`bak/X9DS3009.bin`](bak/X9DS3009.bin);
+   * The first 8MB (`0x00000000–0x007FFFFF`, IFD + Intel ME `9.1.30.1008`) of both `AXDS3ZH.ROM` and `AXDS3ZH_DEF.ROM` is byte-for-byte identical to [`原厂底包/X9DS3009.bin`](原厂底包/X9DS3009.bin);
    * `FV[1]` (`FV_MAIN`) uses strict **zero-shift in-place `PAD (0xF0)` packing** (0 bytes moved for all untouched stock FFS), preserving every outer `0x13 DXE_DEPEX` and display mode configuration;
    * `AMITSE.efi` hardcoded top/bottom banners updated to `SnowMod-X99BIOS` (preserving `%04x` / `%x.%02x.%04x`, syncing `DataDirectory[2].Size`, and recalculating PE CheckSum), keeping the stock graphical Splash Logo;
    * `SnowModBrandDxe` (`5A90D301`, `4,096 B`) updates Type 0 (`SnowMod-AXDS3-v5.5` / `12/15/2026`), Type 1, Type 2 Version (`V4.0 / SnowMod-v5.1`), and the first Type 11 OEM string at `ReadyToBoot`, **fully preserving stock Type 2 motherboard manufacturer and model (`INTEL / X99 DS3`)**.
@@ -150,7 +150,7 @@ Angxun-X99-DS3-V4.0/
 ├─ 微码开关工具.bat            # Windows 10/11 Microsoft-signed microcode bypass script
 ├─ fpt.exe / fptw64.exe / fparts.txt / idrvdll32e.DLL / pmxdll32e.DLL
 ├─ README.md / README_EN.md             # Chinese & English documentation
-└─ bak/
+└─ 原厂底包/
    └─ X9DS3009.bin                      # Stock 16MB base image ($FID = X9DS3009, 2026-06-30 latest official)
 ```
 
@@ -160,6 +160,6 @@ Angxun-X99-DS3-V4.0/
 | **`AXDS3ZH_DEF_8M.bin`** | `8,388,608` | Stock-defaults 8MB BIOS-only region (retains stock defaults for legacy/non-GOP GPUs) | `756c003db84149eff23047ff5804ad84` | `53d24848de1a69e69416ee2a74c77af194a245abffdac075f4715d63d87a3eae` |
 | **`AXDS3ZH.ROM`** | `16,777,216` | Modded 16MB full image (first 8MB IFD/ME byte-identical to stock) | `c588954992a4198341a297f94485e2ae` | `6063f0001e74855c85f79b7d2f1a1682aa58b3e7dd8a03f841a6886da8b4ecc5` |
 | **`AXDS3ZH_DEF.ROM`** | `16,777,216` | Stock-defaults 16MB full image (first 8MB stock IFD/ME, stock defaults for legacy GPUs) | `8911ccd0afdad2ae2ce473c0bc9f3028` | `e0557fe583a1ea4a21400897672ce783c62e890d7c7076a7e150e72e729831d5` |
-| [`bak/X9DS3009.bin`](bak/X9DS3009.bin) | `16,777,216` | Stock 16MB base image (`X9DS3009`, 2026-06-30 latest official) | `d5b825207f686e9711c93c11a41255d8` | `eee8bcd53d0cfda57a13ca8fa14fa645c1064121077f38eb9fd447761e532426` |
+| [`原厂底包/X9DS3009.bin`](原厂底包/X9DS3009.bin) | `16,777,216` | Stock 16MB base image (`X9DS3009`, 2026-06-30 latest official) | `d5b825207f686e9711c93c11a41255d8` | `eee8bcd53d0cfda57a13ca8fa14fa645c1064121077f38eb9fd447761e532426` |
 
 </details>

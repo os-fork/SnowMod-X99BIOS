@@ -2,7 +2,7 @@
 
 > `兼容性体检.bat` creates a local hardware report without running FPT. Review it and press C to copy. Share only the JSON, never logs or backups.
 
-> **Windows kit v6.5**　Run `一键刷写BIOS.bat`. Match the filename in `board.json` as menu numbers can change. `B` backs up, `R` restores a matching local backup, `I` shows details. Keep `backups/` and `logs/`. Use `A → B` for a full backup or `A → E` to flash only the BIOS region from a registered ROM.
+> **Windows kit v6.5**　Run `一键刷写BIOS.bat`. Match the filename in `board.json` as menu numbers can change. `B` backs up, `R` restores a matching local backup, `I` shows details. Keep `本机备份/` and `日志/` (legacy `备份/` auto-detected on restore). Use `A → B` for a full backup or `A → E` to flash only the BIOS region from a registered ROM.
 
 ### Variant Selection (MBR OS Drives MUST Use `_DEF`)
 
@@ -15,7 +15,7 @@
 > **Verification Status**: ⚠️ Not yet hardware-tested
 > **Quick Entry**: [📦 Download One-Click Flash Kit (Soyo-X99E-D3-flash-kit.zip)](https://github.com/snow930/SnowMod-X99BIOS/releases/download/Soyo-X99E-D3/Soyo-X99E-D3-flash-kit.zip) ｜ [中文说明](README.md)
 
-Deeply customized from the SOYO SY-X99E-D3 stock 16 MB firmware [`bak/x9p31003-soyo.bin`](bak/x9p31003-soyo.bin). **No manual external EFI turbo driver setup required**—after flashing, you can directly adjust Core/Cache/SA three-rail undervolting and all-core turbo right inside the full Chinese BIOS UI, with stock native ReBAR enabled out of the box.
+Deeply customized from the SOYO SY-X99E-D3 stock 16 MB firmware [`原厂底包/x9p31003-soyo.bin`](原厂底包/x9p31003-soyo.bin). **No manual external EFI turbo driver setup required**—after flashing, you can directly adjust Core/Cache/SA three-rail undervolting and all-core turbo right inside the full Chinese BIOS UI, with stock native ReBAR enabled out of the box.
 
 ## ✨ What Do You Get After Flashing?
 
@@ -89,7 +89,7 @@ Deeply customized from the SOYO SY-X99E-D3 stock 16 MB firmware [`bak/x9p31003-s
 **Q: How do I roll back to my pre-flash backup or the stock factory image?**
 1. **Method 1 (Most recommended, restore pre-flash backup)**: In an ASCII-only directory, run in an Administrator terminal (restoring the 8 MB backup automatically created by the flash script):
 Use R in 一键刷写BIOS.bat to restore a verified local BIOS backup.
-2. **Method 2 (Flash back stock 16 MB base image)**: Copy [`bak/x9p31003-soyo.bin`](bak/x9p31003-soyo.bin) to the current ASCII-only directory and run in an Administrator terminal:
+2. **Method 2 (Flash back stock 16 MB base image)**: Copy [`原厂底包/x9p31003-soyo.bin`](原厂底包/x9p31003-soyo.bin) to the current ASCII-only directory and run in an Administrator terminal:
    `fptw64.exe -f x9p31003-soyo.bin`
 3. **Restore stock Win10/11 microcode**: Run **`微码开关工具.bat`** and press **`R`** for a one-click lossless restore.
 
@@ -98,10 +98,10 @@ Use R in 一键刷写BIOS.bat to restore a verified local BIOS backup.
 <details>
 <summary>⚙️ Click to expand: Low-Level Architecture & Modding Technical Details</summary>
 
-Deeply customized from the SOYO **SY-X99E-D3** stock 16 MB firmware [`bak/x9p31003-soyo.bin`](bak/x9p31003-soyo.bin) (`$FID = X9P31003`, 2025-03-26, SMBIOS Type 2 retains stock `SOYO / X99E-D3`). All FV/FFS checksums, 224 LZMA streams, zero-missing-glyph SimSun 16px bitmap font, 4-store default synchronization, byte-identical stock IFD/ME verification, `audit-ffs`, and `capstone` disassembly audits have been completed.
+Deeply customized from the SOYO **SY-X99E-D3** stock 16 MB firmware [`原厂底包/x9p31003-soyo.bin`](原厂底包/x9p31003-soyo.bin) (`$FID = X9P31003`, 2025-03-26, SMBIOS Type 2 retains stock `SOYO / X99E-D3`). All FV/FFS checksums, 224 LZMA streams, zero-missing-glyph SimSun 16px bitmap font, 4-store default synchronization, byte-identical stock IFD/ME verification, `audit-ffs`, and `capstone` disassembly audits have been completed.
 
 1. **Stock Base & Branding (IFD / ME / SMBIOS / Logo)**
-   - The first 8 MB (`0x00000000–0x007FFFFF`, IFD + Intel ME) of `X99ED3ZH.ROM` and `X99ED3ZH_DEF.ROM` is byte-for-byte identical to [`bak/x9p31003-soyo.bin`](bak/x9p31003-soyo.bin) (`[:0x800000]` SHA-256 = `ed834428b83787ed16ba1f7fb4e36246fa6ba873e77d94969a9482b6954ed533`);
+   - The first 8 MB (`0x00000000–0x007FFFFF`, IFD + Intel ME) of `X99ED3ZH.ROM` and `X99ED3ZH_DEF.ROM` is byte-for-byte identical to [`原厂底包/x9p31003-soyo.bin`](原厂底包/x9p31003-soyo.bin) (`[:0x800000]` SHA-256 = `ed834428b83787ed16ba1f7fb4e36246fa6ba873e77d94969a9482b6954ed533`);
    - `AMITSE.efi` header/footer bars updated to `SnowMod-X99BIOS` (PE CheckSum recalculated, `%04x` / `%x.%02x.%04x` preserved); boot Logo (`7BB28B99`) replaced with a `1920×1080 8bpp` linear grayscale SnowMod Logo;
    - `SnowModBrandDxe` (`5A90D301`, `4,184 B`) updates Type 0 (`SnowMod-X99BIOS (AMI)` / `SnowMod-X99ED3-V10` / `12/07/2026`), Type 1 (`SY-X99E-D3 (SnowMod-X99BIOS)`), Type 2 Version (`V1.0 / SnowMod-X99ED3-V10`), and the first Type 11 OEM string at `ReadyToBoot`, **completely preserving stock Type 2 vendor and model (`SOYO / X99E-D3`)**.
 2. **Chinese–English Reference & Annotation Menus + SimSun 16px Bitmap Font**
@@ -140,7 +140,7 @@ Soyo-X99E-D3/
 ├─ 微码开关工具.bat             # Windows 10/11 Microsoft-signed microcode bypass script
 ├─ fpt.exe / fptw64.exe / fparts.txt / idrvdll32e.DLL / pmxdll32e.DLL
 ├─ README.md                             # Chinese documentation
-└─ bak/
+└─ 原厂底包/
    └─ x9p31003-soyo.bin                  # Stock 16MB base image ($FID = X9P31003)
 ```
 
@@ -150,6 +150,6 @@ Soyo-X99E-D3/
 | **`X99ED3ZH_DEF_8M.bin`** | `8,388,608` | Stock-defaults 8MB BIOS-only region (keeps stock defaults, legacy/non-GOP GPU compatible) | `77cb284dc69b0970acf00d6334087d40` | `28d1fee9b8ace63b99fc35e999609eb0581ac8b7bdbd578dab785d58928aa8ac` |
 | **`X99ED3ZH.ROM`** | `16,777,216` | Modded 16MB full image (first 8MB IFD/ME byte-identical to stock) | `bdc4627b6556f42cf980fa3b0d8c5492` | `214474e988e865f50760ef8e0e2fe57244b7b731ea7d9b01a2d92b12c7fc9a04` |
 | **`X99ED3ZH_DEF.ROM`** | `16,777,216` | Stock-defaults 16MB full image (first 8MB stock IFD/ME, keeps stock defaults, legacy GPU compatible) | `88173d72b7bd6c9b6f7ec42a174d47c9` | `93d858a17afb0f481ed5ae570e516d45fba0ec5e9e7824603b63abaab4fcfe9f` |
-| [`bak/x9p31003-soyo.bin`](bak/x9p31003-soyo.bin) | `16,777,216` | Stock 16MB base image (`X9P31003`) | `4a66901b28c128bcf01f101aa4f6b512` | `0c761eecdaf4fa87e0d4ab1466806aed67810b07bc911cc0f922e2d8804a8aac` |
+| [`原厂底包/x9p31003-soyo.bin`](原厂底包/x9p31003-soyo.bin) | `16,777,216` | Stock 16MB base image (`X9P31003`) | `4a66901b28c128bcf01f101aa4f6b512` | `0c761eecdaf4fa87e0d4ab1466806aed67810b07bc911cc0f922e2d8804a8aac` |
 
 </details>

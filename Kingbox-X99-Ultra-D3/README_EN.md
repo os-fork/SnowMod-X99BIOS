@@ -2,7 +2,7 @@
 
 > `兼容性体检.bat` creates a local hardware report without running FPT. Review it and press C to copy. Share only the JSON, never logs or backups.
 
-> **Windows kit v6.5**　Run `一键刷写BIOS.bat`. Match the filename in `board.json` as menu numbers can change. `B` backs up, `R` restores a matching local backup, `I` shows details. Keep `backups/` and `logs/`.
+> **Windows kit v6.5**　Run `一键刷写BIOS.bat`. Match the filename in `board.json` as menu numbers can change. `B` backs up, `R` restores a matching local backup, `I` shows details. Keep `本机备份/` and `日志/` (legacy `备份/` auto-detected on restore).
 
 ### Variant Selection (MBR OS Drives MUST Use `_DEF`)
 
@@ -19,7 +19,7 @@
 > **Cross-Flash Report (2026-12-30)**: Bilibili user **风挽寄遥舟** confirmed that flashing this 8 MB BIOS (`-bios` region only) onto KOENAO [ZX-D3M V1.2](../Koenao-ZX-D3M-V1.2/README_EN.md) (`99D3M005`) / [ZX-X99D3M V1.21](../Koenao-ZX-X99D3M-V1.21/README_EN.md) (`99D3M006`) resolves `SYSFAN` fan speed control failure and missing `EFI Shell` (hardware batch differences may apply — always back up stock BIOS, flash only the 8 MB `-bios` region, and keep an SPI programmer ready).
 > **Quick Entry**: [📦 Download One-Click Flash Kit (Kingbox-X99-Ultra-D3-flash-kit.zip)](https://github.com/snow930/SnowMod-X99BIOS/releases/download/Kingbox-X99-Ultra-D3/Kingbox-X99-Ultra-D3-flash-kit.zip) ｜ [中文说明](README.md)
 
-Deeply customized from the KINGBOX X99Ultra-D3 stock 8 MB BIOS-only Region image [`bak/X9UD3001_8M.rom`](bak/X9UD3001_8M.rom) (FFS-by-FFS comparison confirmed that the 2026-04-24 `KINGBOX X99Ultra-V2.0-D3` 8 MB dump shares 100% identical code across all 310 modules with `X9UD3001`, differing only in SMBIOS date, so this firmware is directly compatible). **No external EFI driver setup required**—after flashing, you can directly tune Core/Cache/SA three-rail undervolting and all-core turbo unlock inside the full Chinese UI, with native ReBAR enabled out of the box.
+Deeply customized from the KINGBOX X99Ultra-D3 stock 8 MB BIOS-only Region image [`原厂底包/X9UD3001_8M.rom`](原厂底包/X9UD3001_8M.rom) (FFS-by-FFS comparison confirmed that the 2026-04-24 `KINGBOX X99Ultra-V2.0-D3` 8 MB dump shares 100% identical code across all 310 modules with `X9UD3001`, differing only in SMBIOS date, so this firmware is directly compatible). **No external EFI driver setup required**—after flashing, you can directly tune Core/Cache/SA three-rail undervolting and all-core turbo unlock inside the full Chinese UI, with native ReBAR enabled out of the box.
 
 ## ✨ What Do You Get After Flashing?
 
@@ -45,7 +45,7 @@ Deeply customized from the KINGBOX X99Ultra-D3 stock 8 MB BIOS-only Region image
 
 1. Extract the kit to a **short ASCII-only path** (e.g., `C:\KBD3\`, avoiding non-ASCII paths that cause FPT errors).
 2. Run `一键刷写BIOS.bat` as administrator. Check the board, PCB revision and boot mode.
-3. Select by filename, confirm the exact board ID and enter `Y`. The tool backs up to `backups/` and verifies readback.
+3. Select by filename, confirm the exact board ID and enter `Y`. The tool backs up to `本机备份/` and verifies readback.
 4. Reboot as prompted once verification passes.
 
 ### Step 2: Clear CMOS & Beginner Undervolting Guide
@@ -93,7 +93,7 @@ Deeply customized from the KINGBOX X99Ultra-D3 stock 8 MB BIOS-only Region image
 **Q: How do I roll back to my pre-flash backup or the stock base image?**
 1. **Method 1 (Restore pre-flash backup)**: In an ASCII-only directory, run in an Administrator terminal:
 Use R in 一键刷写BIOS.bat to restore a verified local BIOS backup.
-2. **Method 2 (Flash back stock 8 MB base image)**: Use [`bak/X9UD3001_8M.rom`](bak/X9UD3001_8M.rom) (copy it to the current directory or specify its path), **making sure to include `-bios`**:
+2. **Method 2 (Flash back stock 8 MB base image)**: Use [`原厂底包/X9UD3001_8M.rom`](原厂底包/X9UD3001_8M.rom) (copy it to the current directory or specify its path), **making sure to include `-bios`**:
    `fptw64.exe -f X9UD3001_8M.rom -bios`
 3. **Restore stock Win10/11 microcode**: Run **`微码开关工具.bat`** and press **`R`** for a one-click lossless restore.
 
@@ -102,7 +102,7 @@ Use R in 一键刷写BIOS.bat to restore a verified local BIOS backup.
 <details>
 <summary>⚙️ Click to expand: Low-Level Architecture & Modding Technical Details</summary>
 
-Deeply customized from the KINGBOX **X99Ultra-D3** stock 8 MB BIOS-only Region image [`bak/X9UD3001_8M.rom`](bak/X9UD3001_8M.rom) (`$FID = X9UD3001`, excluding IFD/ME/GbE). All FV/FFS checksums, 233 LZMA streams, zero-missing-glyph SimSun 16px bitmap font, 4-store default synchronization, `audit-ffs`, and `capstone` disassembly audits have been completed.
+Deeply customized from the KINGBOX **X99Ultra-D3** stock 8 MB BIOS-only Region image [`原厂底包/X9UD3001_8M.rom`](原厂底包/X9UD3001_8M.rom) (`$FID = X9UD3001`, excluding IFD/ME/GbE). All FV/FFS checksums, 233 LZMA streams, zero-missing-glyph SimSun 16px bitmap font, 4-store default synchronization, `audit-ffs`, and `capstone` disassembly audits have been completed.
 
 1. **Stock Base Preservation & SnowMod 3-Layer Branding**
    - Fully preserves stock static SMBIOS (`DAF4BF89`), SIO monitoring (`GenericSio` / `SioDxeInit` / `NCT5532DPeiInit`), and native `PciBus`;
@@ -136,7 +136,7 @@ Kingbox-X99-Ultra-D3/
 ├─ 微码开关工具.bat            # Windows 10/11 Microsoft-signed microcode bypass script
 ├─ fpt.exe / fptw64.exe / fparts.txt / idrvdll32e.DLL / pmxdll32e.DLL
 ├─ README.md                            # Chinese documentation
-└─ bak/
+└─ 原厂底包/
    └─ X9UD3001_8M.rom                   # Stock 8MB BIOS Region base image ($FID = X9UD3001)
 ```
 
@@ -144,6 +144,6 @@ Kingbox-X99-Ultra-D3/
 |---|---:|---|---|---|
 | **`KBD3ZH_8M.bin`** | `8,388,608` | Modded 8MB BIOS-only Region (`fptw64 -bios` flash) | `59aa7b5d756591ba78d4e7ae34bb9364` | `dc21c0ff3e523bd7cb976c3c4ea96626f4df486556eecdef6d6d5b082f95b454` |
 | **`KBD3ZH_DEF_8M.bin`** | `8,388,608` | Stock-defaults 8MB BIOS-only region (keeps stock defaults, legacy/non-GOP GPU compatible) | `f69714e4eaad06d2f6e5cfeaace831ca` | `25bc211a68ca331f85c212c935793002aaa341cfe4146a9e4172736f89767132` |
-| [`bak/X9UD3001_8M.rom`](bak/X9UD3001_8M.rom) | `8,388,608` | Stock 8MB BIOS Region base image (`X9UD3001`) | `16b067c34990fb37c9f388746562ebfe` | `f50cbd2f949932242b8eda6783fc5c119efd8d1482b2a0f6521558a1203cd9f0` |
+| [`原厂底包/X9UD3001_8M.rom`](原厂底包/X9UD3001_8M.rom) | `8,388,608` | Stock 8MB BIOS Region base image (`X9UD3001`) | `16b067c34990fb37c9f388746562ebfe` | `f50cbd2f949932242b8eda6783fc5c119efd8d1482b2a0f6521558a1203cd9f0` |
 
 </details>

@@ -2,7 +2,7 @@
 
 > `兼容性体检.bat` 只读检测硬件，不运行 FPT。检查内容后按 C 复制。反馈时仅分享兼容性 JSON，切勿公开原始日志或备份。
 
-> **Windows 套件 v6.5**　运行 `一键刷写BIOS.bat`，以 `board.json` 和实际文件名为准，菜单编号随文件变化。`B` 仅备份，`R` 恢复本机备份，`I` 查看信息。请保存 `backups/` 和 `logs/`。`A → B` 单独备份整片，`A → E` 从已登记 ROM 提取并仅写 BIOS 区。
+> **Windows 套件 v6.5**　运行 `一键刷写BIOS.bat`，以 `board.json` 和实际文件名为准，菜单编号随文件变化。`B` 仅备份，`R` 恢复本机备份，`I` 查看信息。请保存 `本机备份/` 和 `日志/`（兼容读取旧版 `本机备份/`）。`A → B` 单独备份整片，`A → E` 从已登记 ROM 提取并仅写 BIOS 区。
 
 ### 选版必看（MBR 系统盘必选 `_DEF`）
 
@@ -15,9 +15,9 @@
 > **验证状态**：✅ 社区已实测（B 站玩家 [大西瓜没你甜](https://www.bilibili.com/video/BV1mQCqz5ExC) 刷入 8M 甜点版 `JX9D3205` 正常使用；注：个别批次有反馈未见内存时序调节或进 BIOS 乱码，请务必先核对 `$FID = JX9D3205` 并留存备份）
 >
 > [Discussion #23](https://github.com/snow930/SnowMod-X99BIOS/discussions/23) — nihaoya29 的截图确认 ZX-X99D3 V2.0（`JX9D3205`）刷入 SnowMod-X99BIOS 后已进入 Windows 10 22H2。配置为 E5-2696 v3、4×8 GB DDR3-1600 和 Intel Arc A770 16 GB，GPU-Z 显示 ReBAR 已启用。
-> **快速入口**：[📦 下载一键刷写套件 (Koenao-ZX-X99D3-V2.0-flash-kit.zip)](https://github.com/snow930/SnowMod-X99BIOS/releases/download/Koenao-ZX-X99D3-V2.0/Koenao-ZX-X99D3-V2.0-flash-kit.zip) · [📄 原厂 16MB 底包备份](bak/JX9D3205.bin)
+> **快速入口**：[📦 下载一键刷写套件 (Koenao-ZX-X99D3-V2.0-flash-kit.zip)](https://github.com/snow930/SnowMod-X99BIOS/releases/download/Koenao-ZX-X99D3-V2.0/Koenao-ZX-X99D3-V2.0-flash-kit.zip) · [📄 原厂 16MB 底包备份](原厂底包/JX9D3205.bin)
 
-基于科脑 `ZX-X99D3 V2.0` 原厂 16 MB 公包 [`bak/JX9D3205.bin`](bak/JX9D3205.bin) 深度定制。**不用手动外挂 EFI 驱动**，刷完即可在全中文界面里直接调核心/缓存/SA 三路降压与全核鸡血，并原生支持 ReBAR 开箱即用。
+基于科脑 `ZX-X99D3 V2.0` 原厂 16 MB 公包 [`原厂底包/JX9D3205.bin`](原厂底包/JX9D3205.bin) 深度定制。**不用手动外挂 EFI 驱动**，刷完即可在全中文界面里直接调核心/缓存/SA 三路降压与全核鸡血，并原生支持 ReBAR 开箱即用。
 
 ---
 
@@ -78,7 +78,7 @@
 <summary>⚙️ 点击展开：底层架构与魔改技术详情</summary>
 
 1. **原厂硬件基座 & SnowMod 三层品牌印记**
-   - 前 8 MB IFD/ME（`0x000000..0x7FFFFF`）与原厂 [`bak/JX9D3205.bin`](bak/JX9D3205.bin) 逐字节一致；完整保留 `NCT6796DPeiInit`、`GenericSio`、`SioDxeInit`、板载网卡/声卡驱动与静态 SMBIOS (`DAF4BF89`)。
+   - 前 8 MB IFD/ME（`0x000000..0x7FFFFF`）与原厂 [`原厂底包/JX9D3205.bin`](原厂底包/JX9D3205.bin) 逐字节一致；完整保留 `NCT6796DPeiInit`、`GenericSio`、`SioDxeInit`、板载网卡/声卡驱动与静态 SMBIOS (`DAF4BF89`)。
    - `AMITSE.efi` (`B1DA0ADF`) 顶/底栏 PE 与 `.rsrc` 更新为 `SnowMod-X99BIOS`（重算 PE CheckSum）；开机 Logo (`7BB28B99`) 重渲染为匹配原厂的 `568×151 4bpp` 纯黑底灰度 BMP；注入 `SnowModBrandDxe` (`5A90D301`, `SnowMod-ZXD3V2-V10`) 更新 SMBIOS Type 0/1/2 Str 3/11（保留 Type 2 Str 1/2）。
 2. **`A134C001` v5.6 + `PpmInitialize` 三点防覆写**
    - 针对本板 `IntelSetup`（总长 `0x17CA`：`OverClocking Feature=0x161E`、`Core Max OC=0x1640`、`Core Offset/Prefix=0x1644/0x1646`、`CLR Max OC=0x167B`、`CLR Offset/Prefix=0x167F/0x1681`、`CLR Min=0x17A6`、`SA Offset/Prefix=0x1684/0x1686`、`PL1=0x13B5/0x13B7`、`PL2=0x13BB/0x13BC`）注入 `A134C001` v5.6（`VariableWrite AND CpuCsrAccess` DEPEX）。
@@ -107,7 +107,7 @@ Koenao-ZX-X99D3-V2.0/
 ├─ 微码开关工具.bat            # Win10/11 微码旁路开关
 ├─ fpt.exe / fptw64.exe / fparts.txt / idrvdll32e.DLL / pmxdll32e.DLL
 ├─ README.md
-└─ bak/
+└─ 原厂底包/
    └─ JX9D3205.bin                      # 原厂 16MB 公包底包（$FID = JX9D3205）
 ```
 
@@ -117,6 +117,6 @@ Koenao-ZX-X99D3-V2.0/
 | **`ZXD3V2ZH_8M.bin`** | `8,388,608` | 甜点版 8MB 纯 BIOS Region | `fd82564fb23213ce63415f646b73275b` | `30b7d1d706b653d052b974f4a779cdf167bf293bc4987187c0066e2abb970b48` |
 | **`ZXD3V2ZH_DEF.ROM`** | `16,777,216` | 原版默认版 16MB 完整镜像（老显卡兼容） | `ca654a2fd32440d34f0ef4def1e3ee30` | `63a2417f944acc265aa7f3c7cb2883d61590969cf72e6fca85ebb05e6eb5ec6a` |
 | **`ZXD3V2ZH_DEF_8M.bin`** | `8,388,608` | 原版默认版 8MB 纯 BIOS 区（老显卡兼容） | `3dfee26b7cf1986db958e22062939c9e` | `55fe3a41053e06022a483c3aff05c59a83fb489b7baad49c3a09d59b54db2157` |
-| [`bak/JX9D3205.bin`](bak/JX9D3205.bin) | `16,777,216` | 原厂 16MB 公包底包（`JX9D3205`） | `efbd3cdd51324baf3659ffd4da4c3d91` | `7978d1d778d4dc53a414bab68598b0c024d394ce933f3edaf6e1b81355bcaab5` |
+| [`原厂底包/JX9D3205.bin`](原厂底包/JX9D3205.bin) | `16,777,216` | 原厂 16MB 公包底包（`JX9D3205`） | `efbd3cdd51324baf3659ffd4da4c3d91` | `7978d1d778d4dc53a414bab68598b0c024d394ce933f3edaf6e1b81355bcaab5` |
 
 </details>

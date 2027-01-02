@@ -2,7 +2,7 @@
 
 > `兼容性体检.bat` creates a local hardware report without running FPT. Review it and press C to copy. Share only the JSON, never logs or backups.
 
-> **Windows kit v6.5**　Run `一键刷写BIOS.bat`. Match the filename in `board.json` as menu numbers can change. `B` backs up, `R` restores a matching local backup, `I` shows details. Keep `backups/` and `logs/`. Use `A → B` for a full backup or `A → E` to flash only the BIOS region from a registered ROM.
+> **Windows kit v6.5**　Run `一键刷写BIOS.bat`. Match the filename in `board.json` as menu numbers can change. `B` backs up, `R` restores a matching local backup, `I` shows details. Keep `本机备份/` and `日志/` (legacy `备份/` auto-detected on restore). Use `A → B` for a full backup or `A → E` to flash only the BIOS region from a registered ROM.
 
 ### Variant Selection (MBR OS Drives MUST Use `_DEF`)
 
@@ -13,9 +13,9 @@
 
 > **Supported Motherboard**: KOENAO / PlexHD / Atermiter `ZX-99EV3 V1.23` (based on a hardware-dumped HUANANZHI `X99-TF` cross-flash base image, `$FID: GHX99014` / `2019-10-28` / Intel ME `9.1.37.1002`, **not a KOENAO factory base**; distinct from later `V1.51 / A9EV3403`—do NOT cross-flash)
 > **Verification Status**: ⚠️ Not yet hardware-tested (full firmware structure, checksums, font, `$SPF`/NVAR 4-store defaults, and instruction-level relocation static checks passed; real-hardware power-on feedback pending)
-> **Quick Entry**: [📦 Download All-in-One Flash Kit (Release Zip)](https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-EV3-V1.23/X99-EV3-V1.23-flash-kit.zip) · [📄 Hardware Dump Base Backup (X99-TF / GHX99014)](bak/ZX-99EV3_V1.23.bin) ｜ [中文说明](README.md)
+> **Quick Entry**: [📦 Download All-in-One Flash Kit (Release Zip)](https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-EV3-V1.23/X99-EV3-V1.23-flash-kit.zip) · [📄 Hardware Dump Base Backup (X99-TF / GHX99014)](原厂底包/ZX-99EV3_V1.23.bin) ｜ [中文说明](README.md)
 
-This modded BIOS is deeply customized from the `ZX-99EV3 V1.23` hardware-dumped base image [`bak/ZX-99EV3_V1.23.bin`](bak/ZX-99EV3_V1.23.bin) (**inspection verified that this dump is actually an early `HUANANZHI X99-TF` cross-flashed firmware: `$FID: GHX99014`, build date `2019-10-28`, Intel ME `9.1.37.1002`, SMBIOS Type 2 `HUANANZHI / X99-TF`, rather than an official KOENAO `ZX-99EV3` factory base**), delivering **Chinese–English reference-and-annotation menus, E5 v3 dynamic all-core turbo with 3-rail Core/Ring/SA independent undervolting (`A134C001` v5 + 3-site `PpmInitialize` anti-overwrite patch), `ReBarDxe` configurable Resizable BAR, and full hidden overclocking menu unlocks**, while leaving the base IFD/ME, stock `PciBus`, thermal control, and LAN/audio drivers intact (`v5.2` fixes the transplanted `PciBus` POST `02` hang and missing `IntelRCSetup` tab; `v5.3` further unlocks `XE Ratio Limit` 2–24 cores, `CPU - Advanced Power Management Tuning` (including `PP0_CURT_CFG_CTRL_MSR`), `CPU C/T State Control`, `CPU Thermal Management`, `Uncore (SA Voltage)`, `SVID/FIVR`, and `TJ-Max offset`, and sets the Sweet-Spot default `Power Technology` to `Custom`).
+This modded BIOS is deeply customized from the `ZX-99EV3 V1.23` hardware-dumped base image [`原厂底包/ZX-99EV3_V1.23.bin`](原厂底包/ZX-99EV3_V1.23.bin) (**inspection verified that this dump is actually an early `HUANANZHI X99-TF` cross-flashed firmware: `$FID: GHX99014`, build date `2019-10-28`, Intel ME `9.1.37.1002`, SMBIOS Type 2 `HUANANZHI / X99-TF`, rather than an official KOENAO `ZX-99EV3` factory base**), delivering **Chinese–English reference-and-annotation menus, E5 v3 dynamic all-core turbo with 3-rail Core/Ring/SA independent undervolting (`A134C001` v5 + 3-site `PpmInitialize` anti-overwrite patch), `ReBarDxe` configurable Resizable BAR, and full hidden overclocking menu unlocks**, while leaving the base IFD/ME, stock `PciBus`, thermal control, and LAN/audio drivers intact (`v5.2` fixes the transplanted `PciBus` POST `02` hang and missing `IntelRCSetup` tab; `v5.3` further unlocks `XE Ratio Limit` 2–24 cores, `CPU - Advanced Power Management Tuning` (including `PP0_CURT_CFG_CTRL_MSR`), `CPU C/T State Control`, `CPU Thermal Management`, `Uncore (SA Voltage)`, `SVID/FIVR`, and `TJ-Max offset`, and sets the Sweet-Spot default `Power Technology` to `Custom`).
 
 ---
 
@@ -43,7 +43,7 @@ This modded BIOS is deeply customized from the `ZX-99EV3 V1.23` hardware-dumped 
 ## 🚀 Three-Step Flash & Quick Start
 
 ### Step 1: Flash Firmware
-- **Windows Recommended (8 MB BIOS Region Only)**: Extract the entire `Koenao-X99-EV3-V1.23` folder to a **short ASCII-only path** (e.g., `D:\Koenao-X99-EV3-V1.23`), right-click **`一键刷写BIOS.bat`** → **Run as administrator**. After selecting `[1]` or `[2]`, the script automatically backs up the current 8 MB BIOS region to **`backups/<run>-bios.bin`** and flashes the firmware (press **`Y`** when FPT asks to continue).
+- **Windows Recommended (8 MB BIOS Region Only)**: Extract the entire `Koenao-X99-EV3-V1.23` folder to a **short ASCII-only path** (e.g., `D:\Koenao-X99-EV3-V1.23`), right-click **`一键刷写BIOS.bat`** → **Run as administrator**. After selecting `[1]` or `[2]`, the script automatically backs up the current 8 MB BIOS region to **`本机备份/<run>-BIOS备份.bin`** and flashes the firmware (press **`Y`** when FPT asks to continue).
 > Full writes are disabled by default. Reserve full ROMs for programmer recovery after checking the board.
 
 ### Step 2: Clear CMOS & Tune Undervolting / Multipliers as Needed
@@ -90,7 +90,7 @@ This modded BIOS is deeply customized from the `ZX-99EV3 V1.23` hardware-dumped 
   - To prevent the early `V1.23` board from hanging at POST `02`, `v5.3` continues the `v5.2` compatibility scheme, keeping the stock `PciBus` and injecting the **`ReBarDxe` driver**. As long as **`大于 4G 地址解码` = `启用`** (`Enabled`) and **`CSM 兼容支持` = `禁用`** (`Disabled`), right-click **`ReBarState.exe`** in the kit directory → Run as administrator, enter **`32`**, press Enter, and reboot for GPU-Z to report `Resizable BAR: Enabled` (re-run `ReBarState.exe` after clearing CMOS, or enter `0` to disable).
 - **Q: How do I roll back to my pre-flash backup or the hardware-dumped base image?**
 Use R in 一键刷写BIOS.bat to restore a verified local BIOS backup.
-  - **Restore hardware-dumped base image (`X99-TF / GHX99014`)**: Copy [`bak/ZX-99EV3_V1.23.bin`](bak/ZX-99EV3_V1.23.bin) to the same directory and run `fptw64.exe -f ZX-99EV3_V1.23.bin` (or flash using a CH341A / XGecu programmer).
+  - **Restore hardware-dumped base image (`X99-TF / GHX99014`)**: Copy [`原厂底包/ZX-99EV3_V1.23.bin`](原厂底包/ZX-99EV3_V1.23.bin) to the same directory and run `fptw64.exe -f ZX-99EV3_V1.23.bin` (or flash using a CH341A / XGecu programmer).
   - **Restore stock Windows Intel microcode**: Run **`微码开关工具.bat`** again as Administrator and press **`R`** for a lossless restore.
 
 ---
@@ -140,13 +140,13 @@ Koenao-X99-EV3-V1.23/
 ├─ ReBarState.exe                       # ReBarDxe BAR size utility (run as Admin, enter 32)
 ├─ fpt.exe / fptw64.exe / fparts.txt / idrvdll32e.DLL / pmxdll32e.DLL
 ├─ README.md                            # Chinese documentation
-└─ bak/
+└─ 原厂底包/
    └─ ZX-99EV3_V1.23.bin                # Hardware-dumped 16MB base image (actually HUANANZHI X99-TF / GHX99014, 2019-10-28)
 ```
 
 | File | Size | Description | MD5 | SHA-256 |
 | :--- | :--- | :--- | :--- | :--- |
-| [`bak/ZX-99EV3_V1.23.bin`](bak/ZX-99EV3_V1.23.bin) | `16,777,216` bytes (`16MB`) | Hardware-dumped 16MB base image (actually `HUANANZHI X99-TF` / `$FID: GHX99014`, `2019-10-28`, not KOENAO factory base) | `b394548826538050b18e185216d9962c` | `0339f4ff092b4fb4d90615061c5cf9bd69cc2261bc7bb0a62c2f346312c46e9c` |
+| [`原厂底包/ZX-99EV3_V1.23.bin`](原厂底包/ZX-99EV3_V1.23.bin) | `16,777,216` bytes (`16MB`) | Hardware-dumped 16MB base image (actually `HUANANZHI X99-TF` / `$FID: GHX99014`, `2019-10-28`, not KOENAO factory base) | `b394548826538050b18e185216d9962c` | `0339f4ff092b4fb4d90615061c5cf9bd69cc2261bc7bb0a62c2f346312c46e9c` |
 | `EV3V123ZH.ROM` | `16,777,216` bytes (`16MB`) | Modded 16MB full image (`v5.6`, first 8MB IFD/ME byte-identical to stock) | `baef02e0a44f9ae6773d0457b186e049` | `a1281febadc72c54d70b43aba89999095a824a7ed20ff27b0f46af00ef3e97fb` |
 | `EV3V123ZH_DEF.ROM` | `16,777,216` bytes (`16MB`) | Stock-defaults 16MB full image (`v5.6`, first 8MB stock IFD/ME, keeps stock defaults, legacy GPU compatible) | `8666b14eedcd9983674e74253a025e82` | `1443b0a0f70c1e7c71a6622df4f9b7971679722153e684f375665b868c7a0baf` |
 | `EV3V123ZH_8M.bin` | `8,388,608` bytes (`8MB`) | Modded 8MB BIOS-only region (`v5.6`, `0x800000..0xFFFFFF`, recommended for Windows FPT `-bios`) | `293107cb04b42e939d012ce8dd0c4ac1` | `1ca58cbcbd35f6329e2ee000d3e8959a37c23d67f878ede3ee7d13a1ecb46904` |

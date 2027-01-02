@@ -2,7 +2,7 @@
 
 > `兼容性体检.bat` creates a local hardware report without running FPT. Review it and press C to copy. Share only the JSON, never logs or backups.
 
-> **Windows kit v6.5**　Run `一键刷写BIOS.bat`. Match the filename in `board.json` as menu numbers can change. `B` backs up, `R` restores a matching local backup, `I` shows details. Keep `backups/` and `logs/`. Use `A → B` for a full backup or `A → E` to flash only the BIOS region from a registered ROM.
+> **Windows kit v6.5**　Run `一键刷写BIOS.bat`. Match the filename in `board.json` as menu numbers can change. `B` backs up, `R` restores a matching local backup, `I` shows details. Keep `本机备份/` and `日志/` (legacy `备份/` auto-detected on restore). Use `A → B` for a full backup or `A → E` to flash only the BIOS region from a registered ROM.
 
 ### Variant Selection (MBR OS Drives MUST Use `_DEF`)
 
@@ -32,7 +32,7 @@ Deeply customized based on the official EVGA `E097_flashtool_208.zip` package (s
 ## ⚠️ Must-Read Before Flashing (4 Red Lines)
 
 > [!CAUTION]
-> 1. **Verify Motherboard Model (Never Cross-Flash) + Treat This Untested Build With Caution**: This firmware is **strictly for EVGA X99 FTW K (`151-BE-E097`, `$FID = 1ASUX208`, DDR4, Intel ME `9.1.35.1006`, 16MB SPI, official BIOS `2.08` / `2019-06-28`)**; **NEVER flash onto EVGA X99 FTW (`151-HE-E997`), EVGA X99 Classified, EVGA X99 Micro (incl. Micro2), any other EVGA model, or any other-brand X99 board!** This build is ⚠️ **not yet hardware-tested**: before the first flash, back up the full original 16MB image with an SPI programmer (or full FPT dump) and verify the backup is readable; prefer flashing only the 8MB BIOS region. If the board fails to POST, shows a black screen, or hangs on a code, write back `bak/1E097208.bin` or the full 16MB `.ROM` with an SPI programmer (**never flash an `_8M.bin` file directly onto a 16MB chip**).
+> 1. **Verify Motherboard Model (Never Cross-Flash) + Treat This Untested Build With Caution**: This firmware is **strictly for EVGA X99 FTW K (`151-BE-E097`, `$FID = 1ASUX208`, DDR4, Intel ME `9.1.35.1006`, 16MB SPI, official BIOS `2.08` / `2019-06-28`)**; **NEVER flash onto EVGA X99 FTW (`151-HE-E997`), EVGA X99 Classified, EVGA X99 Micro (incl. Micro2), any other EVGA model, or any other-brand X99 board!** This build is ⚠️ **not yet hardware-tested**: before the first flash, back up the full original 16MB image with an SPI programmer (or full FPT dump) and verify the backup is readable; prefer flashing only the 8MB BIOS region. If the board fails to POST, shows a black screen, or hangs on a code, write back `原厂底包/1E097208.bin` or the full 16MB `.ROM` with an SPI programmer (**never flash an `_8M.bin` file directly onto a 16MB chip**).
 > 2. **Pick the Right Variant Before Flashing (Interactive Choice in Script)**:
 >    * Choose **`[1]` Sweet-Spot Default** (`E097ZH_8M.bin`): If your GPU supports pure UEFI/GOP and your OS drive uses GPT partitioning, choose this for **Above 4G + native ReBAR enabled out of the box**.
 >    * Choose **`[2]` Stock-Defaults Variant** (`E097ZH_DEF_8M.bin`): **For older GPUs, mining cards, non-GOP GPUs, or if you are unsure whether your GPU/OS supports pure UEFI**, strongly choose this! It keeps 100% of all modded features (turbo/UV/S3/font/branding), only leaving stock CSM enabled and `0 mV` defaults so **it is guaranteed to POST and display without a black screen**; you can adjust settings in BIOS afterward.
@@ -47,7 +47,7 @@ Deeply customized based on the official EVGA `E097_flashtool_208.zip` package (s
 
 1. Extract the package to a **short ASCII-only path** (e.g., `C:\E097\`; do not use backslashes in the ROM image file name).
 2. Run `一键刷写BIOS.bat` as administrator. Check the board, PCB revision and boot mode.
-3. Select by filename, confirm the exact board ID and enter `Y`. The tool backs up to `backups/` and verifies readback.
+3. Select by filename, confirm the exact board ID and enter `Y`. The tool backs up to `本机备份/` and verifies readback.
 > Full writes are disabled by default. Reserve full ROMs for programmer recovery after checking the board.
 
 ### Step 2: Clear CMOS & Tune Undervolting as Needed
@@ -91,7 +91,7 @@ Deeply customized based on the official EVGA `E097_flashtool_208.zip` package (s
 | Garbled Chinese BIOS text | `Above 4G` enabled with `CSM Video = Legacy` | Power off and clear CMOS; never combine both |
 
 **Q: What if I get a black screen, no display, or a POST code hang after flashing?**  
-A: This build is not yet hardware-tested, and the Sweet-Spot build disables CSM by default (pure UEFI). If you are using a legacy or mining GPU without UEFI GOP support, flash **`[2]` Stock-Defaults (`E097ZH_DEF_8M.bin`)** instead; if it still fails to boot, power off, clear CMOS, and use an SPI programmer to write back your original backup `bak/1E097208.bin` or the full `E097ZH_DEF.ROM` / `E097ZH.ROM`.
+A: This build is not yet hardware-tested, and the Sweet-Spot build disables CSM by default (pure UEFI). If you are using a legacy or mining GPU without UEFI GOP support, flash **`[2]` Stock-Defaults (`E097ZH_DEF_8M.bin`)** instead; if it still fails to boot, power off, clear CMOS, and use an SPI programmer to write back your original backup `原厂底包/1E097208.bin` or the full `E097ZH_DEF.ROM` / `E097ZH.ROM`.
 
 **Q: Why does GPU-Z still show `Resizable BAR` as `Disabled` in Windows?**  
 A: Check the following in order:
@@ -102,7 +102,7 @@ A: Check the following in order:
 **Q: How do I roll back to my pre-flash backup or the stock factory image?**  
 A:
 Use R in 一键刷写BIOS.bat to restore a verified local BIOS backup.
-* **Restore stock 16MB image**: Copy [`bak/1E097208.bin`](bak/1E097208.bin) to the current directory and run `fptw64.exe -f 1E097208.bin` in an elevated terminal (or write via SPI programmer).
+* **Restore stock 16MB image**: Copy [`原厂底包/1E097208.bin`](原厂底包/1E097208.bin) to the current directory and run `fptw64.exe -f 1E097208.bin` in an elevated terminal (or write via SPI programmer).
 * **Restore original Win10/11 microcode**: Run **`微码开关工具.bat`** and press **`R`** to restore losslessly.
 
 ---
@@ -115,7 +115,7 @@ Use R in 一键刷写BIOS.bat to restore a verified local BIOS backup.
 Deeply customized based on `1E097208.bin` (16MB, BIOS `2.08` / `2019-06-28`, `$FID = 1ASUX208`, Intel ME `9.1.35.1006`) from the official EVGA `E097_flashtool_208.zip` package (submitted by Bilibili user **不要踩井盖儿**):
 
 1. **Stock Base & `SnowMod-X99BIOS` Branding (IFD / ME / FV / Zero-Shift)**
-   * The first 8MB (`0x00000000–0x007FFFFF`, IFD + GbE + Intel ME `9.1.35.1006`) of both `E097ZH.ROM` and `E097ZH_DEF.ROM` is byte-for-byte identical to [`bak/1E097208.bin`](bak/1E097208.bin); `E097ZH_8M.bin` / `E097ZH_DEF_8M.bin` are exactly the latter 8MB BIOS-region images of the corresponding 16MB `.ROM`.
+   * The first 8MB (`0x00000000–0x007FFFFF`, IFD + GbE + Intel ME `9.1.35.1006`) of both `E097ZH.ROM` and `E097ZH_DEF.ROM` is byte-for-byte identical to [`原厂底包/1E097208.bin`](原厂底包/1E097208.bin); `E097ZH_8M.bin` / `E097ZH_DEF_8M.bin` are exactly the latter 8MB BIOS-region images of the corresponding 16MB `.ROM`.
    * `3` top-level FVs: `FV[0] @ 0x800000` (`0x40000`, NVRAM/StdDefaults), `FV[1] @ 0x890000` (`0x500000`, `389` files, main firmware), `FV[2] @ 0xDA0000` (`0x260000`, `61` files, boot/PAD/PEI region).
    * The `AMITSE.efi` top/bottom banners live inside the `.rsrc` resource section and are **kept as stock without hard overwrite** (avoiding `.rsrc` directory/layout risks); menu UI strings are fully localized.
    * `SnowModBrandDxe` (`5A90D301`, `4,696 B` FFS) updates Type 0 (`SnowMod-X99BIOS (AMI)` / `SnowMod-E097-v5.6` / `01/01/2027`), Type 1 (`EVGA X99 FTW K 151-BE-E097 (SnowMod-X99BIOS)`), Type 2 Version (`2.08 / SnowMod-v5.5`), and the first Type 11 OEM string (`SnowMod-X99BIOS | Build: SnowMod-E097-v5.6 | https://github.com/snow930/SnowMod-X99BIOS`) at `ReadyToBoot`, **fully preserving stock Type 2 motherboard manufacturer and model**.
@@ -162,7 +162,7 @@ EVGA-X99-FTW-K/
 ├─ 微码开关工具.bat        # Windows 10/11 Microsoft-signed microcode bypass script
 ├─ fpt.exe / fptw64.exe / fparts.txt / idrvdll32e.dll / pmxdll32e.dll
 ├─ README.md / README_EN.md            # Chinese & English documentation
-└─ bak/
+└─ 原厂底包/
    └─ 1E097208.bin                     # Stock 16MB base image (official E097_flashtool_208.zip, BIOS 2.08 2019-06-28)
 ```
 
@@ -172,6 +172,6 @@ EVGA-X99-FTW-K/
 | **`E097ZH_DEF_8M.bin`** | `8,388,608` | Stock-defaults 8MB BIOS-only region (retains stock defaults for legacy/non-GOP GPUs) | `e9347c9edf6d39099a3d2bd350799329` | `d99414acba870704889d8ce6ef0c084cc3ea9a057108420fb08d45bc73c340f8` |
 | **`E097ZH.ROM`** | `16,777,216` | Modded 16MB full image (first 8MB IFD/ME byte-identical to stock) | `e831b773682c125cb24168cd4d209fee` | `2d2f8d7cd6c08c7f0f7fd48b9679e7692518c047f73d1fbe10d5e9b37e31ce59` |
 | **`E097ZH_DEF.ROM`** | `16,777,216` | Stock-defaults 16MB full image (first 8MB stock IFD/ME, stock defaults for legacy GPUs) | `a00705c4a1da5bc09c3e1e553323c4a3` | `160ac51f6d483dc8776ac955fa4e657988529ec5ca94172c95526f1d62c1e34e` |
-| [`bak/1E097208.bin`](bak/1E097208.bin) | `16,777,216` | Stock 16MB base image (`1ASUX208`, BIOS 2.08, `2019-06-28`, official `E097_flashtool_208.zip`) | `b22f05a632c9f37ccfb908cd83f44269` | `2a30c17b73b6b28b453a70e44d20a80503ef2f6064822028dc69796fe03ef52f` |
+| [`原厂底包/1E097208.bin`](原厂底包/1E097208.bin) | `16,777,216` | Stock 16MB base image (`1ASUX208`, BIOS 2.08, `2019-06-28`, official `E097_flashtool_208.zip`) | `b22f05a632c9f37ccfb908cd83f44269` | `2a30c17b73b6b28b453a70e44d20a80503ef2f6064822028dc69796fe03ef52f` |
 
 </details>

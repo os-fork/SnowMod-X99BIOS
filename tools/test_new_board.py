@@ -116,7 +116,7 @@ foreach ($x in $sequence) { $script:Answers.Enqueue($x) }
                 elif case == "blocked":
                     ok = r.returncode == 1 and calls == ["-i"]
                 elif case == "backup":
-                    ok = r.returncode == 0 and len(calls)==2 and calls[1].endswith("-完整SPI备份.bin")
+                    ok = r.returncode == 0 and len(calls)==2 and "本机备份\\" in calls[1] and calls[1].endswith("-完整SPI备份.bin")
                 elif case == "verify":
                     ok = r.returncode == 1 and len(calls) == 4 and b"DO NOT REBOOT" in r.stdout
                 else:

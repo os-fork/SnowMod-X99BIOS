@@ -2,7 +2,7 @@
 
 > `兼容性体检.bat` 只读检测硬件，不运行 FPT。检查内容后按 C 复制。反馈时仅分享兼容性 JSON，切勿公开原始日志或备份。
 
-> **Windows 套件 v6.5**　运行 `一键刷写BIOS.bat`，以 `board.json` 和实际文件名为准，菜单编号随文件变化。`B` 仅备份，`R` 恢复本机备份，`I` 查看信息。请保存 `backups/` 和 `logs/`。`A → B` 单独备份整片，`A → E` 从已登记 ROM 提取并仅写 BIOS 区。
+> **Windows 套件 v6.5**　运行 `一键刷写BIOS.bat`，以 `board.json` 和实际文件名为准，菜单编号随文件变化。`B` 仅备份，`R` 恢复本机备份，`I` 查看信息。请保存 `本机备份/` 和 `日志/`（兼容读取旧版 `本机备份/`）。`A → B` 单独备份整片，`A → E` 从已登记 ROM 提取并仅写 BIOS 区。
 
 ### 选版必看（MBR 系统盘必选 `_DEF`）
 
@@ -13,9 +13,9 @@
 
 > **适用主板**：科脑 KOENAO X99D4M4（`ZX-X99D4M4 V1.13` / `$FID: X99M4004`，16 MB SPI Flash）；**严禁与 `V1.11` 批次 [`Koenao-ZX-X99D4M4-V1.11`](../Koenao-ZX-X99D4M4-V1.11/)（`$FID: X99M4003`，`2023-09-05`）混刷！**
 > **验证状态**：✅ 社区已实测（B 站玩家 [激棍浩克](https://www.bilibili.com/video/BV1mQCqz5ExC) Windows 工具刷入运行正常；注：另有用户反馈黑屏/无法进 BIOS 或无内存时序调节/Logo 不一致，无 GOP 老显卡请选 `[2]` 原版默认版 `_DEF` 并务必保留原厂备份）
-> **快速入口**：[📦 下载整合刷写包（Release Zip）](https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-D4M4-V1.13/X99-D4M4-flash-kit.zip) · [📄 官方原厂底包备份](bak/X99D4M4.ROM)
+> **快速入口**：[📦 下载整合刷写包（Release Zip）](https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-D4M4-V1.13/X99-D4M4-flash-kit.zip) · [📄 官方原厂底包备份](原厂底包/X99D4M4.ROM)
 
-本定制版 BIOS 基于 e5450.com 收录的 **KOENAO (科脑) X99D4M4 (`ZX-X99D4M4 V1.13`, `$FID: X99M4004`, Build `10/30/2023`)** 原厂 16 MB 底包 [`bak/X99D4M4.ROM`](bak/X99D4M4.ROM) 制作，实现**中英对照与批注菜单、E5 v3 全核鸡血与核/环/SA 三路独立降压（`A134C001` v5.6）、原生 Resizable BAR 开箱启用以及隐藏超频与内存时序菜单全解锁**，同时完整保留原厂 IFD/ME 与板载驱动。
+本定制版 BIOS 基于 e5450.com 收录的 **KOENAO (科脑) X99D4M4 (`ZX-X99D4M4 V1.13`, `$FID: X99M4004`, Build `10/30/2023`)** 原厂 16 MB 底包 [`原厂底包/X99D4M4.ROM`](原厂底包/X99D4M4.ROM) 制作，实现**中英对照与批注菜单、E5 v3 全核鸡血与核/环/SA 三路独立降压（`A134C001` v5.6）、原生 Resizable BAR 开箱启用以及隐藏超频与内存时序菜单全解锁**，同时完整保留原厂 IFD/ME 与板载驱动。
 
 ---
 
@@ -42,7 +42,7 @@
 ## 🚀 三步刷写与上手
 
 ### 第一步：刷入固件
-- **Windows 推荐方式（仅刷 8 MB BIOS 区）**：将整个 `Koenao-X99D4M4` 文件夹解压到**纯英文路径**（例如 `D:\Koenao-X99D4M4`），右键 **`一键刷写BIOS.bat`** → **以管理员身份运行**。按提示选择 `[1]` 或 `[2]` 后，脚本会自动备份当前 8 MB BIOS 区为 **`backups/<run>-bios.bin`**，写入固件（当 FPT 询问确认时按 **`Y`**）。
+- **Windows 推荐方式（仅刷 8 MB BIOS 区）**：将整个 `Koenao-X99D4M4` 文件夹解压到**纯英文路径**（例如 `D:\Koenao-X99D4M4`），右键 **`一键刷写BIOS.bat`** → **以管理员身份运行**。按提示选择 `[1]` 或 `[2]` 后，脚本会自动备份当前 8 MB BIOS 区为 **`本机本机备份/<run>-BIOS备份.bin`**，写入固件（当 FPT 询问确认时按 **`Y`**）。
 > Windows 默认关闭整片写入。完整 ROM 仅供核对板型后使用编程器恢复。
 
 ### 第二步：清 CMOS 并按需调节降压 / 倍频
@@ -92,7 +92,7 @@
   - 同时确认显卡与驱动支持 Resizable BAR，且系统盘为 GPT 分区纯 UEFI 模式引导（本板无需运行 `ReBarState.exe`）。
 - **Q：怎么回退到刷机前或官方原厂底包？**
 使用 一键刷写BIOS.bat 的 R 恢复已校验的本机 BIOS 备份。
-  - **回退到官方原厂底包**：将 [`bak/X99D4M4.ROM`](bak/X99D4M4.ROM) 复制到同级目录并执行 `fptw64.exe -f X99D4M4.ROM`（或配合 CH341A / XGecu 等编程器写入）。
+  - **回退到官方原厂底包**：将 [`原厂底包/X99D4M4.ROM`](原厂底包/X99D4M4.ROM) 复制到同级目录并执行 `fptw64.exe -f X99D4M4.ROM`（或配合 CH341A / XGecu 等编程器写入）。
   - **恢复 Windows 原版 Intel 微码**：再次以管理员身份运行 **`微码开关工具.bat`** 并按 **`R`** 即可无损还原。
 
 ---
@@ -146,13 +146,13 @@ Koenao-X99D4M4/
 ├─ 微码开关工具.bat            # Windows 10/11 微软签名微码旁路脚本
 ├─ fpt.exe / fptw64.exe / fparts.txt / idrvdll32e.DLL / pmxdll32e.DLL
 ├─ README.md                            # 本说明文档
-└─ bak/
+└─ 原厂底包/
    └─ X99D4M4.ROM                       # 官方/原厂 16MB 完整底包备份（X99M4004）
 ```
 
 | 文件 | 大小 | 说明 | MD5 | SHA-256 |
 | :--- | :--- | :--- | :--- | :--- |
-| [`bak/X99D4M4.ROM`](bak/X99D4M4.ROM) | `16,777,216` 字节 (`16MB`) | 官方/原厂 16MB 完整底包备份（`X99M4004`） | `be54a67067be40407e3c471a7e393621` | `383d618828c9de9202b06f4d3247f1a583b6cc3a45ce16514092ddd2ba40d522` |
+| [`原厂底包/X99D4M4.ROM`](原厂底包/X99D4M4.ROM) | `16,777,216` 字节 (`16MB`) | 官方/原厂 16MB 完整底包备份（`X99M4004`） | `be54a67067be40407e3c471a7e393621` | `383d618828c9de9202b06f4d3247f1a583b6cc3a45ce16514092ddd2ba40d522` |
 | `D4M4ZH.ROM` | `16,777,216` 字节 (`16MB`) | 魔改 16MB 完整镜像（前 8MB IFD/ME 与原厂逐字节一致） | `21c6e29edf9ef53658b7fddb6c743452` | `68e6880df8d5ee1aed62007286fa7a3e7d4169ab9b6a5e4855b40c1712e8efe2` |
 | `D4M4ZH_DEF.ROM` | `16,777,216` 字节 (`16MB`) | 原版默认版 16MB 完整镜像（前 8MB 原厂 IFD/ME，保持原厂默认设置，老显卡兼容） | `54ba7ea30cd7c7edd3bf636d89a6022d` | `58c0a82fb8fe4e194519879ff1508804a0ab27b6ec8788b671cabc502f229c7c` |
 | `D4M4ZH_8M.bin` | `8,388,608` 字节 (`8MB`) | 魔改 8MB 纯 BIOS 区（`0x800000..0xFFFFFF`，Windows 下 FPT `-bios` 推荐） | `ef62f4fd3ea15e3e6efcc821d0bedf17` | `a761463cd9981cc9e8911b9d2b4e2fe5352b9498facbdcc0470facc224ec80a3` |

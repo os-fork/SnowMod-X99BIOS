@@ -2,7 +2,7 @@
 
 > `兼容性体检.bat` 只读检测硬件，不运行 FPT。检查内容后按 C 复制。反馈时仅分享兼容性 JSON，切勿公开原始日志或备份。
 
-> **Windows 套件 v6.5**　运行 `一键刷写BIOS.bat`，以 `board.json` 和实际文件名为准，菜单编号随文件变化。`B` 仅备份，`R` 恢复本机备份，`I` 查看信息。请保存 `backups/` 和 `logs/`。`A → B` 单独备份整片，`A → E` 从已登记 ROM 提取并仅写 BIOS 区。
+> **Windows 套件 v6.5**　运行 `一键刷写BIOS.bat`，以 `board.json` 和实际文件名为准，菜单编号随文件变化。`B` 仅备份，`R` 恢复本机备份，`I` 查看信息。请保存 `本机备份/` 和 `日志/`（兼容读取旧版 `本机备份/`）。`A → B` 单独备份整片，`A → E` 从已登记 ROM 提取并仅写 BIOS 区。
 
 ### 选版必看（MBR 系统盘必选 `_DEF`）
 
@@ -14,7 +14,7 @@
 > **适用主板**：华南金牌 **X99-F8 V5.0**（单路 LGA2011-3，16MB SPI 芯片，`$FID = G3X99916`）｜**验证状态**：✅ 社区已实测（[Issue #78](https://github.com/snow930/SnowMod-X99BIOS/issues/78)：`@kimouser64` 编程器烧录 16M 镜像正常开机进系统）  
 > **快速入口**：[📥 下载一键刷写套件](https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-F8-V5.0/X99-F8-V5.0-flash-kit.zip)
 
-基于华南金牌 **X99-F8 V5.0** 原厂 16MB 固件 [`bak/99F8V50.bin`](bak/99F8V50.bin) 深度定制，完整保留原厂 IFD/ME 与硬件驱动。刷入后即可直接获得**中英对照与批注菜单、E5 v3 动态鸡血 + 三路独立降压、原生 ReBAR 与开箱稳定性优化**，无需外挂 EFI 驱动。
+基于华南金牌 **X99-F8 V5.0** 原厂 16MB 固件 [`原厂底包/99F8V50.bin`](原厂底包/99F8V50.bin) 深度定制，完整保留原厂 IFD/ME 与硬件驱动。刷入后即可直接获得**中英对照与批注菜单、E5 v3 动态鸡血 + 三路独立降压、原生 ReBAR 与开箱稳定性优化**，无需外挂 EFI 驱动。
 
 ---
 
@@ -33,7 +33,7 @@
 > [!CAUTION]
 > 1. **核对主板型号**：仅限 **华南金牌 X99-F8 V5.0**（16MB SPI Flash）使用，严禁跨型号混刷。本版已通过社区实机点亮验证（[Issue #78](https://github.com/snow930/SnowMod-X99BIOS/issues/78)），首次刷写仍请务必保留备份。
 > 2. **选对版本**：请严格按上方「选版必看」对照表选择；**MBR 系统盘与不支持 ReBAR 的老卡必选 `F8ZH_V50_DEF_8M.bin`**。
-> 3. **优先只刷 8MB BIOS 区**：使用 `一键刷写BIOS.bat` 最安全，不动原机 ME 和网卡 MAC，且刷前会自动备份 `backups/<run>-bios.bin`。
+> 3. **优先只刷 8MB BIOS 区**：使用 `一键刷写BIOS.bat` 最安全，不动原机 ME 和网卡 MAC，且刷前会自动备份 `本机本机备份/<run>-BIOS备份.bin`。
 > 4. **避免中文 BIOS 乱码**：使用 `_DEF` 原版默认版或开启 CSM 时，**切勿在 `视频 (Video) = 传统模式 (Legacy)` 状态下直接开启 `大于 4G 地址解码`（Above 4G Decoding）**（会导致传统 VBE 初始化失败、回退 80×25 纯文本模式而满屏乱码）。现代 UEFI 显卡如需开启 4G/ReBAR，请直接刷甜点版并断电清 CMOS，或在 BIOS 内按顺序操作：**先将 `CSM → 视频` 改为 `UEFI` 保存重启 → 再禁用 `CSM` → 最后开启 `Above 4G` / `ReBAR`**；无 GOP 老卡/矿卡保持 `_DEF` 默认关闭 4G 即可。若已出现乱码，断电清 CMOS 即可恢复。
 
 ---
@@ -43,7 +43,7 @@
 ### 第 1 步：一键刷入（Windows）
 1. 下载并解压刷写套件到**纯英文短路径**（例如 `D:\F8V50\`，不要放桌面或带中文的文件夹）。
 2. 以管理员身份运行 `一键刷写BIOS.bat`，核对型号、PCB 版本和引导模式。
-3. 按文件名选择固件，核对完整型号后输入 `Y`。脚本先备份到 `backups/`，写入后回读校验。
+3. 按文件名选择固件，核对完整型号后输入 `Y`。脚本先备份到 `本机备份/`，写入后回读校验。
 > Windows 默认关闭整片写入。完整 ROM 仅供核对板型后使用编程器恢复。
 
 ### 第 2 步：清 CMOS & 按需调降压
@@ -90,7 +90,7 @@
   * 点开 GPU-Z 的 `Resizable BAR` 按钮查看哪一项为 `No`。常见原因：① 显卡本身不支持（如 RTX 20 系及更老 N 卡、矿卡）；② 手动开启了 CSM；③ 系统为 MBR 而非 GPT 纯 UEFI 引导。
 * **Q：怎么回退到刷机前或官方原厂 BIOS？**
 使用 一键刷写BIOS.bat 的 R 恢复已校验的本机 BIOS 备份。
-  * **方式 2（退回华南官方原厂 BIOS）**：下载仓库留存的原厂底包 [`99F8V50.bin`](bak/99F8V50.bin) 放到刷写目录，以管理员身份运行 `fptw64.exe -f 99F8V50.bin` 整片刷回即可。
+  * **方式 2（退回华南官方原厂 BIOS）**：下载仓库留存的原厂底包 [`99F8V50.bin`](原厂底包/99F8V50.bin) 放到刷写目录，以管理员身份运行 `fptw64.exe -f 99F8V50.bin` 整片刷回即可。
   * **还原 Win10/11 官方微码**：再次运行 `微码开关工具.bat` 按 **`R`** 即可无损恢复。
 
 ---
@@ -101,7 +101,7 @@
 <summary>⚙️ 点击展开：底层架构与魔改技术详情（SnowMod v5 / 原生 PciBus / 默认值同步）</summary>
 
 1. **原厂基底与品牌印记（IFD / ME / SMBIOS / Logo）**
-   * `F8ZH_V50.ROM` 前 8 MB（`0x00000000–0x007FFFFF`，IFD + Intel ME）与 [`bak/99F8V50.bin`](bak/99F8V50.bin) 逐字节一致（`[:0x800000]` SHA-256 = `8cd381afd7f950487aa63fe9ede608f3c95430ae275e73352e274571a5cd425a`）；
+   * `F8ZH_V50.ROM` 前 8 MB（`0x00000000–0x007FFFFF`，IFD + Intel ME）与 [`原厂底包/99F8V50.bin`](原厂底包/99F8V50.bin) 逐字节一致（`[:0x800000]` SHA-256 = `8cd381afd7f950487aa63fe9ede608f3c95430ae275e73352e274571a5cd425a`）；
    * `AMITSE.efi` 顶底栏更新为 `SnowMod-X99BIOS`（重算 PE CheckSum 并保留 `%04x` / `%x.%02x.%04x`）；开机 Logo (`7BB28B99`) 替换为 `1200×900 8bpp` 线性灰度 SnowMod Logo；
    * `SnowModBrandDxe` (`5A90D301`) 在 `ReadyToBoot` 更新 Type 0（`SnowMod-X99BIOS (AMI)` / `SnowMod-X99F8-V50` / `12/05/2026`）、Type 1（`X99-F8 (SnowMod-X99BIOS)`）、Type 2 Version（`V5.0 / SnowMod-X99F8-V50`）与首条 Type 11 OEM 串，**完整保留 Type 2 原厂厂商与型号（`HUANANZHI / X99-F8 GAMING`）**。
 2. **中英对照与批注菜单 + SimSun 16px 点阵字库**
@@ -139,7 +139,7 @@ Huananzhi-X99-F8-V5.0/
 ├─ 微码开关工具.bat            # Windows 10/11 微软签名微码旁路脚本
 ├─ fpt.exe / fptw64.exe / fparts.txt / idrvdll32e.DLL / pmxdll32e.DLL
 ├─ README.md                            # 本说明文档
-└─ bak/
+└─ 原厂底包/
    └─ 99F8V50.bin                       # 原厂 16MB 底包（$FID = G3X99916）
 ```
 
@@ -149,6 +149,6 @@ Huananzhi-X99-F8-V5.0/
 | **`F8ZH_V50_DEF_8M.bin`** | `8,388,608` | 原版默认版 8MB 纯 BIOS 区（保持原厂默认设置，老显卡/无 GOP 兼容） | `2369e78d0482ef210020862896378769` | `3d6ad38e76983452ca28c2a068d260eaf8be33483ca97a7ee238bcd313a3e5e5` |
 | **`F8ZH_V50.ROM`** | `16,777,216` | 魔改 16MB 完整镜像（前 8MB IFD/ME 与原厂逐字节一致） | `1afc3d1462436988947c2e341333031c` | `070104a3a939d3e48d3d54f03d9f265485ecff43569011111cf077893d48cb9a` |
 | **`F8ZH_V50_DEF.ROM`** | `16,777,216` | 原版默认版 16MB 完整镜像（前 8MB 原厂 IFD/ME，保持原厂默认设置，老显卡兼容） | `daa94505ffe9ec6e516df6cdffb76642` | `13fd7b9fa1390d40b181beb12e204ce1732d248af8c8c6910fc8ac912b5185c7` |
-| [`bak/99F8V50.bin`](bak/99F8V50.bin) | `16,777,216` | 原厂 16MB 底包（`G3X99916`） | `0779c56835c60a7ba796efcf933a6124` | `b4ff1c496cec146c2c1dfd191759e81f6c377eb6f4e904d7d098a2725f93c44f` |
+| [`原厂底包/99F8V50.bin`](原厂底包/99F8V50.bin) | `16,777,216` | 原厂 16MB 底包（`G3X99916`） | `0779c56835c60a7ba796efcf933a6124` | `b4ff1c496cec146c2c1dfd191759e81f6c377eb6f4e904d7d098a2725f93c44f` |
 
 </details>

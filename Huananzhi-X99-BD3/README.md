@@ -2,7 +2,7 @@
 
 > `兼容性体检.bat` 只读检测硬件，不运行 FPT。检查内容后按 C 复制。反馈时仅分享兼容性 JSON，切勿公开原始日志或备份。
 
-> **Windows 套件 v6.5**　运行 `一键刷写BIOS.bat`，以 `board.json` 和实际文件名为准，菜单编号随文件变化。`B` 仅备份，`R` 恢复本机备份，`I` 查看信息。请保存 `backups/` 和 `logs/`。`A → B` 单独备份整片，`A → E` 从已登记 ROM 提取并仅写 BIOS 区。
+> **Windows 套件 v6.5**　运行 `一键刷写BIOS.bat`，以 `board.json` 和实际文件名为准，菜单编号随文件变化。`B` 仅备份，`R` 恢复本机备份，`I` 查看信息。请保存 `本机备份/` 和 `日志/`（兼容读取旧版 `本机备份/`）。`A → B` 单独备份整片，`A → E` 从已登记 ROM 提取并仅写 BIOS 区。
 
 ### 选版必看（MBR 系统盘必选 `_DEF`）
 
@@ -15,7 +15,7 @@
 > **验证状态**：✅ 社区已实测（GitHub 玩家 [zhenghwen04](https://github.com/snow930/SnowMod-X99BIOS/discussions/28) 实测打卡：2666v3 + DDR3 1600 16GB×4 + GTX 1080，Win10 专业版 UEFI，甜点默认版点亮，全核 3.5 GHz，IA -70 mV / CLR -20 mV / SA 0 mV；GPU-Z Resizable BAR 未开启，GTX 1080 属显卡自身不支持）  
 > **快速入口**：[📦 下载 Release 刷写套件 (X99-BD3-flash-kit.zip)](https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-BD3/X99-BD3-flash-kit.zip)
 
-基于华南金牌 **X99-BD3 V1.35** 原厂 16 MB 固件 [`bak/X9BD3011.bin`](bak/X9BD3011.bin)（`$FID = X9BD3011`，2023-11-18）深度定制。集成了 **SnowMod v5** 动态 E5 v3 鸡血与 IA/CLR/SA 三路负压、功耗墙 PCU CSR 同步、隐藏超频菜单解锁、原厂原生 Resizable BAR 开箱启用以及中英对照与批注菜单。
+基于华南金牌 **X99-BD3 V1.35** 原厂 16 MB 固件 [`原厂底包/X9BD3011.bin`](原厂底包/X9BD3011.bin)（`$FID = X9BD3011`，2023-11-18）深度定制。集成了 **SnowMod v5** 动态 E5 v3 鸡血与 IA/CLR/SA 三路负压、功耗墙 PCU CSR 同步、隐藏超频菜单解锁、原厂原生 Resizable BAR 开箱启用以及中英对照与批注菜单。
 
 ---
 
@@ -46,7 +46,7 @@
 ### 第一步：备份并刷入固件
 
 1. **Windows 方式（推荐仅刷 8MB）**：将 `Huananzhi-X99-BD3` 放到**纯英文短路径**（例如 `D:\BD3\`），右键 [`一键刷写BIOS.bat`](一键刷写BIOS.bat) → **以管理员身份运行**，按提示选择 `[1]`（甜点默认版）或 `[2]`（原版默认版），FPT 工具提示确认时按 `Y`。
-   - 脚本会自动备份当前 8MB BIOS 为 `backups/<run>-bios.bin` 后写入 `BD3ZH_8M.bin`（或 `_DEF_8M.bin`）并执行 `fc /b` 回读校验。
+   - 脚本会自动备份当前 8MB BIOS 为 `本机本机备份/<run>-BIOS备份.bin` 后写入 `BD3ZH_8M.bin`（或 `_DEF_8M.bin`）并执行 `fc /b` 回读校验。
 > Windows 默认关闭整片写入。完整 ROM 仅供核对板型后使用编程器恢复。
 
 ### 第二步：清 CMOS 并按需调节参数
@@ -102,7 +102,7 @@ A：
   ```bat
 使用 一键刷写BIOS.bat 的 R 恢复已校验的本机 BIOS 备份。
   ```
-- **回退到官方原厂底包**：将本目录下的原厂 16MB 镜像 [`bak/X9BD3011.bin`](bak/X9BD3011.bin) 复制到当前目录并执行：
+- **回退到官方原厂底包**：将本目录下的原厂 16MB 镜像 [`原厂底包/X9BD3011.bin`](原厂底包/X9BD3011.bin) 复制到当前目录并执行：
   ```bat
   fptw64.exe -f X9BD3011.bin
   ```
@@ -115,10 +115,10 @@ A：
 <details>
 <summary>⚙️ 点击展开：底层架构与魔改技术详情</summary>
 
-基于华南金牌 **X99-BD3 V1.35** 原厂 16 MB 固件 [`bak/X9BD3011.bin`](bak/X9BD3011.bin)（`$FID = X9BD3011`，BIOS 版本 `5.11` / 日期 `11/18/2023`，SMBIOS Type 2 保留原厂 `HUANANZHI / X99-BD3`）深度定制（已完成全部 FV/FFS 校验和、LZMA 回环、SimSun 16px 零缺字点阵、四重默认存储同步、原厂 IFD/ME 逐字节一致性校验与 `capstone` 反汇编审计）：
+基于华南金牌 **X99-BD3 V1.35** 原厂 16 MB 固件 [`原厂底包/X9BD3011.bin`](原厂底包/X9BD3011.bin)（`$FID = X9BD3011`，BIOS 版本 `5.11` / 日期 `11/18/2023`，SMBIOS Type 2 保留原厂 `HUANANZHI / X99-BD3`）深度定制（已完成全部 FV/FFS 校验和、LZMA 回环、SimSun 16px 零缺字点阵、四重默认存储同步、原厂 IFD/ME 逐字节一致性校验与 `capstone` 反汇编审计）：
 
 1. **原厂基底完整保留（IFD / ME / SMBIOS / 硬件驱动）**
-   - `BD3ZH.ROM` 前 8 MB（`0x00000000–0x007FFFFF`，IFD + Intel ME）与 [`bak/X9BD3011.bin`](bak/X9BD3011.bin) 逐字节一致；
+   - `BD3ZH.ROM` 前 8 MB（`0x00000000–0x007FFFFF`，IFD + Intel ME）与 [`原厂底包/X9BD3011.bin`](原厂底包/X9BD3011.bin) 逐字节一致；
    - 完整保留原厂 `DAF4BF89` SMBIOS Type 2 厂商/型号（`HUANANZHI / X99-BD3`），`SnowModBrandDxe` 仅在 `ReadyToBoot` 更新 BIOS Brand/Version（`SnowMod-X99BD3-135`）与 Type 2 Version（`V1.35 / SnowMod-135`）。
 2. **中英对照与批注菜单 + SimSun 16px 点阵字库**
    - 完整汉化 `AMITSE`、`Setup` 与 `Platform` 核心交互菜单，注入 **915 字形**（103 半角 + 812 宽字形）`SimSun 16px` 1bpp `SimpleFont` 点阵字库，经 `x99_bios_localize.py verify` 验证 **0 缺字、0 空白点阵、0 术语黑名单命中**。
@@ -140,7 +140,7 @@ A：
 <details>
 <summary>📦 点击展开：目录文件清单与 MD5 / SHA-256 校验值</summary>
 
-> **`bak/` 文件夹说明**：本目录 [`bak/X9BD3011.bin`](bak/X9BD3011.bin) 即为本次魔改作为基底的原厂 16 MB BIOS 镜像，供前 8 MB IFD/ME 一致性对比与原厂回退使用。
+> **`原厂底包/` 文件夹说明**：本目录 [`原厂底包/X9BD3011.bin`](原厂底包/X9BD3011.bin) 即为本次魔改作为基底的原厂 16 MB BIOS 镜像，供前 8 MB IFD/ME 一致性对比与原厂回退使用。
 
 ```text
 Huananzhi-X99-BD3/
@@ -154,7 +154,7 @@ Huananzhi-X99-BD3/
 ├─ 微码开关工具.bat           # Windows 10/11 微软签名微码旁路脚本
 ├─ fpt.exe / fptw64.exe / fparts.txt / idrvdll32e.DLL / pmxdll32e.DLL
 ├─ README.md                           # 本说明文档
-└─ bak/
+└─ 原厂底包/
    └─ X9BD3011.bin                     # 原厂 16MB 底包
 ```
 
@@ -164,6 +164,6 @@ Huananzhi-X99-BD3/
 | **`BD3ZH_DEF_8M.bin`** | `8,388,608` | 原版默认版 8MB 纯 BIOS 区（保持原厂默认设置，老显卡/无 GOP 兼容） | `6fd2b04d76df43d26f094b173ba3ab5f` | `6632a31b04f1ab0ae704bf8b845f34009d36c90c8e7b34f526a51a52614a2290` |
 | **`BD3ZH.ROM`** | `16,777,216` | 魔改 16MB 完整镜像（前 8MB IFD/ME 与原厂逐字节一致） | `ca0eacd4f431536655656e24f3240d6e` | `8f2da2281067c2cb14b9572720d23a88db7b6d80a60cfceab29441866602ddaf` |
 | **`BD3ZH_DEF.ROM`** | `16,777,216` | 原版默认版 16MB 完整镜像（前 8MB 原厂 IFD/ME，保持原厂默认设置，老显卡兼容） | `b3528257088c7d13c92ab7e3744c21da` | `16099bcd91522c2b3f24b491be057cf44bda86c75878c52bbba7cc401da037cb` |
-| [`bak/X9BD3011.bin`](bak/X9BD3011.bin) | `16,777,216` | 原厂 16MB 底包 | `87167ba6dc10efe86b1a1849b73b8109` | `8b652b6a9a7bc23b8cfbd6473472b52a1a107554aea4216c45a30aba1f7731c9` |
+| [`原厂底包/X9BD3011.bin`](原厂底包/X9BD3011.bin) | `16,777,216` | 原厂 16MB 底包 | `87167ba6dc10efe86b1a1849b73b8109` | `8b652b6a9a7bc23b8cfbd6473472b52a1a107554aea4216c45a30aba1f7731c9` |
 
 </details>

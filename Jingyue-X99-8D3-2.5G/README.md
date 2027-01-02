@@ -2,7 +2,7 @@
 
 > `兼容性体检.bat` 只读检测硬件，不运行 FPT。检查内容后按 C 复制。反馈时仅分享兼容性 JSON，切勿公开原始日志或备份。
 
-> **Windows 套件 v6.5**　运行 `一键刷写BIOS.bat`，以 `board.json` 和实际文件名为准，菜单编号随文件变化。`B` 仅备份，`R` 恢复本机备份，`I` 查看信息。请保存 `backups/` 和 `logs/`。`A → B` 单独备份整片，`A → E` 从已登记 ROM 提取并仅写 BIOS 区。
+> **Windows 套件 v6.5**　运行 `一键刷写BIOS.bat`，以 `board.json` 和实际文件名为准，菜单编号随文件变化。`B` 仅备份，`R` 恢复本机备份，`I` 查看信息。请保存 `本机备份/` 和 `日志/`（兼容读取旧版 `本机备份/`）。`A → B` 单独备份整片，`A → E` 从已登记 ROM 提取并仅写 BIOS 区。
 
 ### 选版必看（MBR 系统盘必选 `_DEF`）
 
@@ -19,7 +19,7 @@
 >
 > **快速入口**：[📦 下载一键刷写套件 (`X99-8D3-2.5G-flash-kit.zip`)](https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-8D3-2.5G/X99-8D3-2.5G-flash-kit.zip)
 
-基于精粤官方 **X99-8D3/2.5G（`J9984301`）** 原厂 16 MB 固件 [`bak/J9984301.bin`](bak/J9984301.bin) 深度定制的开箱即用中英对照与批注菜单的全动态鸡血 BIOS。刷入后无需外挂 EFI 驱动，直接在 BIOS 中文菜单里就能调节两颗 CPU 的核心、缓存与系统代理（IA/CLR/SA）三路独立负压降压，并自带原生 Resizable BAR。
+基于精粤官方 **X99-8D3/2.5G（`J9984301`）** 原厂 16 MB 固件 [`原厂底包/J9984301.bin`](原厂底包/J9984301.bin) 深度定制的开箱即用中英对照与批注菜单的全动态鸡血 BIOS。刷入后无需外挂 EFI 驱动，直接在 BIOS 中文菜单里就能调节两颗 CPU 的核心、缓存与系统代理（IA/CLR/SA）三路独立负压降压，并自带原生 Resizable BAR。
 
 ---
 
@@ -46,7 +46,7 @@
 ## 🚀 三步刷写与上手
 
 ### 第一步：刷入固件
-- **Windows 首选（仅刷 8 MB BIOS 区）**：将目录放到纯英文短路径（如 `D:\8D3\`），右键 [`一键刷写BIOS.bat`](一键刷写BIOS.bat) → **以管理员身份运行**。按提示选 `[1]` 甜点默认版（或老显卡选 `[2]` 原版默认版），脚本会自动备份当前 BIOS 到 `backups/<run>-bios.bin` 并写入 `8D3ZH_8M.bin`，当 FPT 询问是否继续时按 `Y`。
+- **Windows 首选（仅刷 8 MB BIOS 区）**：将目录放到纯英文短路径（如 `D:\8D3\`），右键 [`一键刷写BIOS.bat`](一键刷写BIOS.bat) → **以管理员身份运行**。按提示选 `[1]` 甜点默认版（或老显卡选 `[2]` 原版默认版），脚本会自动备份当前 BIOS 到 `本机本机备份/<run>-BIOS备份.bin` 并写入 `8D3ZH_8M.bin`，当 FPT 询问是否继续时按 `Y`。
 > Windows 默认关闭整片写入。完整 ROM 仅供核对板型后使用编程器恢复。
 - **DOS 方式**：将文件复制到 FreeDOS 启动 U 盘，引导进入 DOS 后运行 [`X_DOS.bat`](X_DOS.bat) 并按 `Y`。
 
@@ -100,7 +100,7 @@
 
 - **Q：怎么回退到刷机前或官方原厂底包？**
 使用 一键刷写BIOS.bat 的 R 恢复已校验的本机 BIOS 备份。
-  - **退回官方原厂底包**：将 [`bak/J9984301.bin`](bak/J9984301.bin) 复制到当前目录后执行 `fptw64.exe -f J9984301.bin`（或使用 `-bios` 刷写截取的后 8 MB），或在 DOS 下执行 `fpt.exe -f bak\J9984301.bin` 全片恢复；若已无法点亮，可使用 CH341A 等编程器烧录 16 MB [`bak/J9984301.bin`](bak/J9984301.bin)。
+  - **退回官方原厂底包**：将 [`原厂底包/J9984301.bin`](原厂底包/J9984301.bin) 复制到当前目录后执行 `fptw64.exe -f J9984301.bin`（或使用 `-bios` 刷写截取的后 8 MB），或在 DOS 下执行 `fpt.exe -f bak\J9984301.bin` 全片恢复；若已无法点亮，可使用 CH341A 等编程器烧录 16 MB [`原厂底包/J9984301.bin`](原厂底包/J9984301.bin)。
   - **恢复 Win10/11 原版微码**：再次以管理员身份运行 [`微码开关工具.bat`](微码开关工具.bat) 并按 `R` 即可无损还原。
 
 ---
@@ -125,7 +125,7 @@
    - 解除 `Platform` 内 3 处 `SUPPRESS_IF` 隐藏限制：**OverClocking REF**、**Page Policy & Memory Training**、**XE Ratio Limit**。
    - 默认电源/超频策略：**Package C State limit = C2**、**CPU C3 report = Disabled**、**CPU C6 report = Disabled**、**Overclocking Lock = Disabled（允许解锁）**、**OverClocking Feature = Enabled**。
 5. **前 8 MB 原厂结构零改动**
-   - `8D3ZH.ROM` 前 8 MB（IFD / ME 区域 `0x000000..0x7FFFFF`）与 [`bak/J9984301.bin`](bak/J9984301.bin) 逐字节一致。
+   - `8D3ZH.ROM` 前 8 MB（IFD / ME 区域 `0x000000..0x7FFFFF`）与 [`原厂底包/J9984301.bin`](原厂底包/J9984301.bin) 逐字节一致。
 
 </details>
 
@@ -147,7 +147,7 @@ Jingyue-X99-8D3-2.5G/
 ├─ src/                               # 双路伴随驱动源码与编译打包脚本
 │  ├─ J8d3MpAll.efi                   # 双路 Socket 1 同步驱动（PE 校验和 0x0000708D）
 │  ├─ J8d3MpAll.c / chkstk.asm / pack_ffs.py / README.md
-└─ bak/
+└─ 原厂底包/
    └─ J9984301.bin                    # 精粤原厂 J9984301（2024-09-20）备份镜像（16MB）
 ```
 
@@ -157,11 +157,11 @@ Jingyue-X99-8D3-2.5G/
 | [`8D3ZH_DEF.ROM`](8D3ZH_DEF.ROM) | `16,777,216` | `ecc06df2aa5aff0526fcb88d03e217a3` | `9853999cf7b4d0a2552dd26ceefded1f95cb6522b63861bd4e301a1c9ccf1f33` | 原版默认版 16MB 完整镜像（前 8MB 原厂 IFD/ME，保持原厂默认设置，老显卡兼容） |
 | [`8D3ZH_8M.bin`](8D3ZH_8M.bin) | `8,388,608` | `6522dbe23e2f49686904362da654642f` | `65ff230ce773ab157c67512604b48d1ed4c5fdb51ed0869d22717c8b75830c66` | 后 8 MB 纯 BIOS 区域镜像（Windows 下推荐 `-bios`） |
 | [`8D3ZH_DEF_8M.bin`](8D3ZH_DEF_8M.bin) | `8,388,608` | `c8e382414fff7b863f9f930b9e36648f` | `7a40375894946000f5805f2253590cac4173c7b03d56a6bcab7854aafe9c4100` | 原版默认版 8MB 纯 BIOS 区（保持原厂默认设置，老显卡/无 GOP 兼容） |
-| [`bak/J9984301.bin`](bak/J9984301.bin) | `16,777,216` | `e824f4e33f5718364b96df0311179707` | `8ec1eb8f3868b6058e61ad06cf05fde2f40a7adde92aa0b84d4a8757d8f5a07e` | 精粤原厂 `J9984301`（2024-09-20）备份镜像 |
+| [`原厂底包/J9984301.bin`](原厂底包/J9984301.bin) | `16,777,216` | `e824f4e33f5718364b96df0311179707` | `8ec1eb8f3868b6058e61ad06cf05fde2f40a7adde92aa0b84d4a8757d8f5a07e` | 精粤原厂 `J9984301`（2024-09-20）备份镜像 |
 | [`src/J8d3MpAll.efi`](src/J8d3MpAll.efi) | `9,728` | `98b16b8ac7d913ffc6f17a4f3c4fcf7a` | `e3edc90085ab184e352378ea46f11aab8d2a92b30e04f78adbbcaf93f24abc8d` | 双路 Socket 1 同步驱动（PE 校验和 `0x0000708D`） |
 
 **配套脚本与工具说明**：
-- [`一键刷写BIOS.bat`](一键刷写BIOS.bat)：**Windows 管理员推荐**（先备份原厂 BIOS 到 `backups/<run>-bios.bin`，再通过 `fptw64.exe -bios` 仅刷入 `8D3ZH_8M.bin` 或 `8D3ZH_DEF_8M.bin`，不触碰 ME/IFD）。
+- [`一键刷写BIOS.bat`](一键刷写BIOS.bat)：**Windows 管理员推荐**（先备份原厂 BIOS 到 `本机本机备份/<run>-BIOS备份.bin`，再通过 `fptw64.exe -bios` 仅刷入 `8D3ZH_8M.bin` 或 `8D3ZH_DEF_8M.bin`，不触碰 ME/IFD）。
 > Windows 默认关闭整片写入。完整 ROM 仅供核对板型后使用编程器恢复。
 - [`X_DOS.bat`](X_DOS.bat) / [`X_DOS_NOBACKUP.bat`](X_DOS_NOBACKUP.bat)：DOS / FreeDOS 下使用精粤原版 `fpt.exe` + `fparts.txt` 刷写 16 MB 镜像。
 - [`微码开关工具.bat`](微码开关工具.bat)：Windows 10/11 一键禁用/恢复系统级 `mcupdate_GenuineIntel.dll`（供 `0x306F2` Haswell-EP 处理器鸡血调试使用）。

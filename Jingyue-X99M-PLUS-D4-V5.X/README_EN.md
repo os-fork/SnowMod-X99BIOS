@@ -2,7 +2,7 @@
 
 > `兼容性体检.bat` creates a local hardware report without running FPT. Review it and press C to copy. Share only the JSON, never logs or backups.
 
-> **Windows kit v6.5**　Run `一键刷写BIOS.bat`. Match the filename in `board.json` as menu numbers can change. `B` backs up, `R` restores a matching local backup, `I` shows details. Keep `backups/` and `logs/`. Use `A → B` for a full backup or `A → E` to flash only the BIOS region from a registered ROM.
+> **Windows kit v6.5**　Run `一键刷写BIOS.bat`. Match the filename in `board.json` as menu numbers can change. `B` backs up, `R` restores a matching local backup, `I` shows details. Keep `本机备份/` and `日志/` (legacy `备份/` auto-detected on restore). Use `A → B` for a full backup or `A → E` to flash only the BIOS region from a registered ROM.
 
 ### Variant Selection (MBR OS Drives MUST Use `_DEF`)
 
@@ -17,7 +17,7 @@
 >
 > **Quick Entry**: [📦 Download One-Click Flash Kit (`X99M-PLUS-D4-flash-kit.zip`)](https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99M-PLUS-D4-V5.X/X99M-PLUS-D4-flash-kit.zip) ｜ [中文说明](README.md)
 
-A dynamic all-core turbo unlock BIOS deeply customized from the official JGINYUE **2024-06-14 X99M PLUS D4 V5.X stock base image** [`bak/JGINYUE_X99M.bin`](bak/JGINYUE_X99M.bin), featuring an out-of-the-box Chinese–English reference & annotation UI. Frees you from the fixed `-30 mV` non-tunable limitation of the official turbo package—tune 3-rail Core, Cache, and SA negative voltage offsets, ratios, and power limits directly inside the Chinese BIOS menu, with native Resizable BAR included.
+A dynamic all-core turbo unlock BIOS deeply customized from the official JGINYUE **2024-06-14 X99M PLUS D4 V5.X stock base image** [`原厂底包/JGINYUE_X99M.bin`](原厂底包/JGINYUE_X99M.bin), featuring an out-of-the-box Chinese–English reference & annotation UI. Frees you from the fixed `-30 mV` non-tunable limitation of the official turbo package—tune 3-rail Core, Cache, and SA negative voltage offsets, ratios, and power limits directly inside the Chinese BIOS menu, with native Resizable BAR included.
 
 ---
 
@@ -44,7 +44,7 @@ A dynamic all-core turbo unlock BIOS deeply customized from the official JGINYUE
 ## 🚀 3-Step Flash & Quick Start
 
 ### Step 1: Flash the Firmware
-- **Windows Primary (8 MB BIOS Region Only)**: Place the folder in a short ASCII-only path (e.g. `C:\X99M\`), right-click [`一键刷写BIOS.bat`](一键刷写BIOS.bat) → **Run as Administrator**. Choose `[1]` Sweet-Spot Default (or `[2]` Stock Default for legacy GPUs); the script backs up `backups/<run>-bios.bin`, flashes `X99MZH_8M.bin`, and runs read-back comparison verification—press `Y` when FPT prompts.
+- **Windows Primary (8 MB BIOS Region Only)**: Place the folder in a short ASCII-only path (e.g. `C:\X99M\`), right-click [`一键刷写BIOS.bat`](一键刷写BIOS.bat) → **Run as Administrator**. Choose `[1]` Sweet-Spot Default (or `[2]` Stock Default for legacy GPUs); the script backs up `本机备份/<run>-BIOS备份.bin`, flashes `X99MZH_8M.bin`, and runs read-back comparison verification—press `Y` when FPT prompts.
 > Full writes are disabled by default. Reserve full ROMs for programmer recovery after checking the board.
 - **DOS Method**: Copy to the root of a FreeDOS USB drive, boot into DOS, run [`X_DOS.bat`](X_DOS.bat), and press `Y`.
 
@@ -94,7 +94,7 @@ A dynamic all-core turbo unlock BIOS deeply customized from the official JGINYUE
 
 - **Q: How do I roll back to my pre-flash backup or the official stock base BIOS?**
 Use R in 一键刷写BIOS.bat to restore a verified local BIOS backup.
-  - **Restore official stock base image**: Copy [`bak/JGINYUE_X99M.bin`](bak/JGINYUE_X99M.bin) to the current directory and run `fptw64.exe -f JGINYUE_X99M.bin` (or flash this 16 MB stock base image with an SPI programmer).
+  - **Restore official stock base image**: Copy [`原厂底包/JGINYUE_X99M.bin`](原厂底包/JGINYUE_X99M.bin) to the current directory and run `fptw64.exe -f JGINYUE_X99M.bin` (or flash this 16 MB stock base image with an SPI programmer).
   - **Restore Win10/11 stock microcode**: Run [`微码开关工具.bat`](微码开关工具.bat) again and press `R` for one-click restoration.
 
 ---
@@ -151,7 +151,7 @@ Jingyue-X99M-PLUS-D4-V5.X/
 ├─ 微码开关工具.bat           # Windows 10/11 Microsoft-signed microcode bypass script
 ├─ fpt.exe / fptw64.exe / fparts.txt / idrvdll32e.DLL / pmxdll32e.DLL
 ├─ README.md                           # Chinese documentation
-└─ bak/
+└─ 原厂底包/
    └─ JGINYUE_X99M.bin                 # Official JGINYUE stock X99M-PLUS D4 (2024-06-14 package) base backup (16MB)
 ```
 
@@ -161,6 +161,6 @@ Jingyue-X99M-PLUS-D4-V5.X/
 | **`X99MZH_DEF_8M.bin`** | 8,388,608 | `52648767c89d57ac3a56d74012e50e7b` | `26560c2d8df39559b53a172ddc324a814b953270fc6f687929523bc9cc57b1bd` |
 | **`X99MZH.ROM`** | 16,777,216 | `912cc1a9744e6c68a3cd0d14ddec80a0` | `8bfcb801ae606624ef2b5a4e55c2b8d20d497299f408615bca0e603d66da6586` |
 | **`X99MZH_DEF.ROM`** | 16,777,216 | `eae437980f139049bb1874941e30ef2f` | `882d4f22b98a95e8aee1e2fcdfc4e321543de6433c6aa1b71974b6fff2690ce9` |
-| [`bak/JGINYUE_X99M.bin`](bak/JGINYUE_X99M.bin) | 16,777,216 | `79916934981eef6597807529f1531c5b` | `300f320a0422da118a3a4b888b9a0166465c3feab700b9b8c16a02ad31ec3526` |
+| [`原厂底包/JGINYUE_X99M.bin`](原厂底包/JGINYUE_X99M.bin) | 16,777,216 | `79916934981eef6597807529f1531c5b` | `300f320a0422da118a3a4b888b9a0166465c3feab700b9b8c16a02ad31ec3526` |
 
 </details>

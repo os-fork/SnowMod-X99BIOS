@@ -2,7 +2,7 @@
 
 > `兼容性体检.bat` creates a local hardware report without running FPT. Review it and press C to copy. Share only the JSON, never logs or backups.
 
-> **Windows kit v6.5**　Run `一键刷写BIOS.bat`. Match the filename in `board.json` as menu numbers can change. `B` backs up, `R` restores a matching local backup, `I` shows details. Keep `backups/` and `logs/`. Use `A → B` for a full backup or `A → E` to flash only the BIOS region from a registered ROM.
+> **Windows kit v6.5**　Run `一键刷写BIOS.bat`. Match the filename in `board.json` as menu numbers can change. `B` backs up, `R` restores a matching local backup, `I` shows details. Keep `本机备份/` and `日志/` (legacy `备份/` auto-detected on restore). Use `A → B` for a full backup or `A → E` to flash only the BIOS region from a registered ROM.
 
 ### Variant Selection (MBR OS Drives MUST Use `_DEF`)
 
@@ -44,7 +44,7 @@ Deeply customized from the factory full-dump base image `fullbackup_020826_11550
 
 1. Extract the directory to a **short ASCII-only path** (such as `C:\D3MAX\`).
 2. Run `一键刷写BIOS.bat` as administrator. Check the board, PCB revision and boot mode.
-3. Select by filename, confirm the exact board ID and enter `Y`. The tool backs up to `backups/` and verifies readback.
+3. Select by filename, confirm the exact board ID and enter `Y`. The tool backs up to `本机备份/` and verifies readback.
 > Full writes are disabled by default. Reserve full ROMs for programmer recovery after checking the board.
 
 ### Step 2: Clear CMOS & Tune Undervolt as Needed
@@ -96,7 +96,7 @@ A: Check the following in order:
 **Q: How do I roll back to my pre-flash backup or the official factory base image?**  
 A:
 Use R in 一键刷写BIOS.bat to restore a verified local BIOS backup.
-* **Restore factory 16MB base image**: Copy [`bak/fullbackup_020826_115501.bin`](bak/fullbackup_020826_115501.bin) to the current directory and run `fptw64.exe -f fullbackup_020826_115501.bin` as Administrator.
+* **Restore factory 16MB base image**: Copy [`原厂底包/fullbackup_020826_115501.bin`](原厂底包/fullbackup_020826_115501.bin) to the current directory and run `fptw64.exe -f fullbackup_020826_115501.bin` as Administrator.
 * **Restore stock Win10/11 microcode**: Run **`微码开关工具.bat`** and press **`R`** for one-click restoration.
 
 ---
@@ -109,7 +109,7 @@ Use R in 一键刷写BIOS.bat to restore a verified local BIOS backup.
 Deeply customized from the aigo `X99-D3MAX` factory full-dump base image `fullbackup_020826_115501.bin` (`$FID = X9MD3001`, SMBIOS `aigo / X99M D3 MAX / V1.1 / MB-202411052024`, 2024-11-05) — all FV/FFS checksums, LZMA stream round-trips, SimSun 16px zero-missing-glyph bitmap font, 4-store default sync, `audit-ffs`, and byte-for-byte factory IFD/ME verification completed:
 
 1. **Factory Base & `SnowMod-X99BIOS` Branding (IFD / ME / SMBIOS)**
-   * The first 8MB (`0x00000000–0x007FFFFF`, IFD + Intel ME) of `D3MAXZH.ROM` and `D3MAXZH_DEF.ROM` is byte-for-byte identical to [`bak/fullbackup_020826_115501.bin`](bak/fullbackup_020826_115501.bin);
+   * The first 8MB (`0x00000000–0x007FFFFF`, IFD + Intel ME) of `D3MAXZH.ROM` and `D3MAXZH_DEF.ROM` is byte-for-byte identical to [`原厂底包/fullbackup_020826_115501.bin`](原厂底包/fullbackup_020826_115501.bin);
    * `AMITSE.efi` header/footer strings updated to `SnowMod-X99BIOS` (preserving `%04x` / `%x.%02x.%04x` format specifiers with PE `CheckSum` recalculated), keeping the factory boot Splash Logo (`7BB28B99`);
    * `SnowModBrandDxe` (`5A90D301`, `4,184 B`) updates Type 0 (`SnowMod-D3MAX10` / `12/08/2026`), Type 1, Type 2 Version (`V1.1 / SnowMod-V10`), and the first Type 11 OEM string at `ReadyToBoot`, **preserving the factory Type 2 board manufacturer and product name**.
 2. **Chinese–English Reference & Annotation Menus + SimSun 16px Bitmap Font**
@@ -147,7 +147,7 @@ Aigo-X99-D3MAX/
 ├─ 微码开关工具.bat            # Windows 10/11 Microsoft-signed microcode bypass script
 ├─ fpt.exe / fptw64.exe / fparts.txt / idrvdll32e.DLL / pmxdll32e.DLL
 ├─ README.md                            # Chinese documentation
-└─ bak/
+└─ 原厂底包/
    └─ fullbackup_020826_115501.bin                 # Factory 16MB base dump ($FID = X9MD3001)
 ```
 
@@ -157,6 +157,6 @@ Aigo-X99-D3MAX/
 | **`D3MAXZH_DEF_8M.bin`** | `8,388,608` | Stock-defaults 8MB BIOS-only region (factory defaults, legacy/non-GOP GPU compatible) | `9cd7d5c2eb5bcbadfdf80fb04299f555` | `ea8cc44c5e2f32de936b286edd21f252eca00b8ade17206dda4bf924a1c2fe13` |
 | **`D3MAXZH.ROM`** | `16,777,216` | Modded 16MB full image (first 8MB IFD/ME byte-identical to factory) | `9e64c4d00b7b44caa5a6d170fbf8188e` | `ef457f7f2d7201d694974128907a4af82b07733f3690e7d402c1e291d1cf1e81` |
 | **`D3MAXZH_DEF.ROM`** | `16,777,216` | Stock-defaults 16MB full image (first 8MB factory IFD/ME, stock defaults, legacy GPU compatible) | `c3af86e8e4a5551bf58cbbbfea723474` | `ac47de9a5f91590babb7a7f92502f8afc7314256583e81cc19de5b58d10ca00a` |
-| [`bak/fullbackup_020826_115501.bin`](bak/fullbackup_020826_115501.bin) | `16,777,216` | Factory 16MB base dump (`X9MD3001`, 2024-11-05) | `7d2694db41149eff999b159a80682f67` | `7e54f10a445312f64490b95d85f138568b32a910c0cf97ddce2bb3025b260259` |
+| [`原厂底包/fullbackup_020826_115501.bin`](原厂底包/fullbackup_020826_115501.bin) | `16,777,216` | Factory 16MB base dump (`X9MD3001`, 2024-11-05) | `7d2694db41149eff999b159a80682f67` | `7e54f10a445312f64490b95d85f138568b32a910c0cf97ddce2bb3025b260259` |
 
 </details>

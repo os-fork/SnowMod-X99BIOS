@@ -2,7 +2,7 @@
 
 > `兼容性体检.bat` 只读检测硬件，不运行 FPT。检查内容后按 C 复制。反馈时仅分享兼容性 JSON，切勿公开原始日志或备份。
 
-> **Windows 套件 v6.5**　运行 `一键刷写BIOS.bat`，以 `board.json` 和实际文件名为准，菜单编号随文件变化。`B` 仅备份，`R` 恢复本机备份，`I` 查看信息。请保存 `backups/` 和 `logs/`。`A → B` 单独备份整片，`A → E` 从已登记 ROM 提取并仅写 BIOS 区。
+> **Windows 套件 v6.5**　运行 `一键刷写BIOS.bat`，以 `board.json` 和实际文件名为准，菜单编号随文件变化。`B` 仅备份，`R` 恢复本机备份，`I` 查看信息。请保存 `本机备份/` 和 `日志/`（兼容读取旧版 `本机备份/`）。`A → B` 单独备份整片，`A → E` 从已登记 ROM 提取并仅写 BIOS 区。
 
 ### 选版必看（MBR 系统盘必选 `_DEF`）
 
@@ -14,7 +14,7 @@
 > **适用主板**：昂迅 X99-P8D3 V2.2（单路 LGA2011-3，16 MB SPI Flash） ｜ **验证状态**：✅ 社区已实测（仅确认点亮）<br>
 > **快速入口**：[📥 下载一键刷写套件](https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-P8D3/X99-P8D3-flash-kit.zip)
 
-基于昂迅 **X99-P8D3 V2.2** 原厂 16 MB 固件 [`bak/XP8D3005.bin`](bak/XP8D3005.bin)（`12/30/2025`）深度定制，完整保留原厂 IFD/ME、Type 2 主板标识与硬件驱动，提供中英对照与批注菜单、E5 v3 全动态鸡血、三路独立负压、PCU CSR RAPL 同步及原生 ReBAR。
+基于昂迅 **X99-P8D3 V2.2** 原厂 16 MB 固件 [`原厂底包/XP8D3005.bin`](原厂底包/XP8D3005.bin)（`12/30/2025`）深度定制，完整保留原厂 IFD/ME、Type 2 主板标识与硬件驱动，提供中英对照与批注菜单、E5 v3 全动态鸡血、三路独立负压、PCU CSR RAPL 同步及原生 ReBAR。
 
 ---
 
@@ -33,7 +33,7 @@
 > [!CAUTION]
 > 1. **核对主板型号与测试状态**：请务必确认主板为 **昂迅 ANGXUN X99-P8D3 V2.2（单路 LGA2011-3，16 MB SPI Flash）** 后再刷写。本版本已完成全部容器校验、点阵校验与反汇编审计。QQ 群友反馈 X99-P8D3 刷后正常点亮，未注明 PCB 版本、所刷镜像或硬件配置。全核睿频、ReBAR 和稳定性仍待验证。刷前请核对 `XP8D3005` 并备份原 BIOS。
 > 2. **刷机时按显卡选择 `[1]` 或 `[2]`**：运行刷写脚本时会提示二选一——主流支持 UEFI GOP 的显卡 + GPT 系统盘请选 **`[1]` 甜点默认版**（`P8D3ZH_8M.bin`，默认关 CSM、直接开原生 ReBAR）；若使用老显卡、矿卡、无 GOP 显卡或不确定兼容性，请先选 **`[2]` 原版默认版**（`P8D3ZH_DEF_8M.bin`，保留全部魔改功能但保持原厂默认开启 CSM，确保先安全点亮画面）。
-> 3. **优先仅刷 8 MB BIOS 区**：推荐优先运行 **`一键刷写BIOS.bat`**（自动硬件预检、备份原片至 `backups/<run>-bios.bin`、写入后执行 `fc /b` 回读校验），不动原厂 IFD/ME 与网卡 MAC，风险更低。
+> 3. **优先仅刷 8 MB BIOS 区**：推荐优先运行 **`一键刷写BIOS.bat`**（自动硬件预检、备份原片至 `本机本机备份/<run>-BIOS备份.bin`、写入后执行 `fc /b` 回读校验），不动原厂 IFD/ME 与网卡 MAC，风险更低。
 > 4. **避免中文 BIOS 乱码**：使用 `_DEF` 原版默认版或开启 CSM 时，**切勿在 `视频 (Video) = 传统模式 (Legacy)` 状态下直接开启 `大于 4G 地址解码`（Above 4G Decoding）**（会导致传统 VBE 初始化失败、回退 80×25 纯文本模式而满屏乱码）。现代 UEFI 显卡如需开启 4G/ReBAR，请直接刷甜点版并断电清 CMOS，或在 BIOS 内按顺序操作：**先将 `CSM → 视频` 改为 `UEFI` 保存重启 → 再禁用 `CSM` → 最后开启 `Above 4G` / `ReBAR`**；无 GOP 老卡/矿卡保持 `_DEF` 默认关闭 4G 即可。若已出现乱码，断电清 CMOS 即可恢复。
 
 ---
@@ -44,7 +44,7 @@
 
 1. 将解压后的 `Angxun-X99-P8D3` 文件夹放到**纯英文短路径**下（例如 `D:\P8D3\`）。
 2. 以管理员身份运行 `一键刷写BIOS.bat`，核对型号、PCB 版本和引导模式。
-3. 按文件名选择固件，核对完整型号后输入 `Y`。脚本先备份到 `backups/`，写入后回读校验。
+3. 按文件名选择固件，核对完整型号后输入 `Y`。脚本先备份到 `本机备份/`，写入后回读校验。
 
 > Windows 默认关闭整片写入。完整 ROM 仅供核对板型后使用编程器恢复。
 
@@ -97,7 +97,7 @@
   - 检查 BIOS 中 `大于 4G 地址解码` 与 `Resizable BAR 支持` 均为 `启用`；本版为原生 ReBAR，无需且不要再运行 `ReBarState.exe`。
 - **Q：怎么回退到刷机前或官方原厂底包？**
 使用 一键刷写BIOS.bat 的 R 恢复已校验的本机 BIOS 备份。
-  - **回退到官方原厂底包**：将 [`bak/XP8D3005.bin`](bak/XP8D3005.bin) 复制到套件根目录并执行 `fptw64.exe -f XP8D3005.bin`。
+  - **回退到官方原厂底包**：将 [`原厂底包/XP8D3005.bin`](原厂底包/XP8D3005.bin) 复制到套件根目录并执行 `fptw64.exe -f XP8D3005.bin`。
   - **还原 Win10/11 原版 Intel 微码**：再次运行 **`微码开关工具.bat`** 按 **`R`** 即可一键无损恢复。
 
 ---
@@ -107,10 +107,10 @@
 <details>
 <summary>⚙️ 点击展开：底层架构与魔改技术详情</summary>
 
-基于昂迅 **X99-P8D3 V2.2** 原厂 16 MB 固件 [`bak/XP8D3005.bin`](bak/XP8D3005.bin)（`$FID = XP8D3005`，BIOS 版本 `5.11` / 日期 `12/30/2025`，SMBIOS Type 2 保留原厂 `INTEL / X99-P8D3`）深度定制，已完成全部 FV/FFS 校验和、LZMA 回环、SimSun 16px 零缺字点阵、四重默认存储同步、原厂 IFD/ME 逐字节一致性校验与 `capstone` 反汇编审计。
+基于昂迅 **X99-P8D3 V2.2** 原厂 16 MB 固件 [`原厂底包/XP8D3005.bin`](原厂底包/XP8D3005.bin)（`$FID = XP8D3005`，BIOS 版本 `5.11` / 日期 `12/30/2025`，SMBIOS Type 2 保留原厂 `INTEL / X99-P8D3`）深度定制，已完成全部 FV/FFS 校验和、LZMA 回环、SimSun 16px 零缺字点阵、四重默认存储同步、原厂 IFD/ME 逐字节一致性校验与 `capstone` 反汇编审计。
 
 1. **原厂基底完整保留（IFD / ME / SMBIOS / 硬件驱动）**：
-   - `P8D3ZH.ROM` 前 8 MB（`0x00000000–0x007FFFFF`，IFD + Intel ME）与 [`bak/XP8D3005.bin`](bak/XP8D3005.bin) 逐字节一致；
+   - `P8D3ZH.ROM` 前 8 MB（`0x00000000–0x007FFFFF`，IFD + Intel ME）与 [`原厂底包/XP8D3005.bin`](原厂底包/XP8D3005.bin) 逐字节一致；
    - 完整保留原厂 `DAF4BF89` SMBIOS Type 2 厂商/型号（`INTEL / X99-P8D3`），`SnowModBrandDxe` 仅在 `ReadyToBoot` 更新 BIOS Brand/Version（`SnowMod-XP8D3-005`）与 Type 2 Version。
 2. **中英对照与批注菜单 + SimSun 16px 点阵字库**：
    - 完整汉化 `AMITSE`、`Setup` 与 `Platform` 核心交互菜单，注入 **919 字形**（103 半角 + 816 宽字形）`SimSun 16px` 1bpp `SimpleFont` 点阵字库，经 `x99_bios_localize.py verify` 验证 **0 缺字、0 空白点阵、0 术语黑名单命中**。
@@ -134,7 +134,7 @@
 <details>
 <summary>📦 点击展开：目录文件清单与 MD5 / SHA-256 校验值</summary>
 
-> **`bak/` 文件夹说明**：本目录 [`bak/XP8D3005.bin`](bak/XP8D3005.bin) 即为本次魔改作为基底的原厂 16 MB BIOS 镜像，供前 8 MB IFD/ME 一致性对比与原厂回退使用。
+> **`原厂底包/` 文件夹说明**：本目录 [`原厂底包/XP8D3005.bin`](原厂底包/XP8D3005.bin) 即为本次魔改作为基底的原厂 16 MB BIOS 镜像，供前 8 MB IFD/ME 一致性对比与原厂回退使用。
 
 ```text
 Angxun-X99-P8D3/
@@ -148,7 +148,7 @@ Angxun-X99-P8D3/
 ├─ 微码开关工具.bat            # Windows 10/11 微软签名微码旁路脚本
 ├─ fpt.exe / fptw64.exe / fparts.txt / idrvdll32e.DLL / pmxdll32e.DLL
 ├─ README.md                            # 本说明文档
-└─ bak/
+└─ 原厂底包/
    └─ XP8D3005.bin                      # 原厂 16MB 底包
 ```
 
@@ -158,6 +158,6 @@ Angxun-X99-P8D3/
 | **`P8D3ZH_DEF_8M.bin`** | `8,388,608` | 原版默认版 8MB 纯 BIOS 区（保持原厂默认设置，老显卡/无 GOP 兼容） | `6f502423c85df31751dd88d399fa0f21` | `622ea7974c46f5778239d8d87a9c99f678973545438f88fd697e9bc2e70f1a0a` |
 | **`P8D3ZH.ROM`** | `16,777,216` | 魔改 16MB 完整镜像（前 8MB IFD/ME 与原厂逐字节一致） | `f60e43d537055ac53bee3ab2d8a7552b` | `9ebad2fd64633dec429307c4244af46b6905b178642380c739c769cc5259ccfa` |
 | **`P8D3ZH_DEF.ROM`** | `16,777,216` | 原版默认版 16MB 完整镜像（前 8MB 原厂 IFD/ME，保持原厂默认设置，老显卡兼容） | `e6b9a07337873e934ff4755a6fe63a07` | `d309e50ad0ec192e7d0b58a688b85790db6647a60d23f8a34d6d79096029f0ac` |
-| [`bak/XP8D3005.bin`](bak/XP8D3005.bin) | `16,777,216` | 原厂 16MB 底包 | `f666507631f119714137c350bc4424aa` | `7c9a455b1d6bfa08dc1916165cc41c512c2bf8dc9ad144f584f3bdf751fe978f` |
+| [`原厂底包/XP8D3005.bin`](原厂底包/XP8D3005.bin) | `16,777,216` | 原厂 16MB 底包 | `f666507631f119714137c350bc4424aa` | `7c9a455b1d6bfa08dc1916165cc41c512c2bf8dc9ad144f584f3bdf751fe978f` |
 
 </details>

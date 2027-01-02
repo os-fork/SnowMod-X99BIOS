@@ -19,7 +19,7 @@ $script:CompatStage='precheck'
 $script:CompatCode=$script:CompatMe=$script:CompatSpi=$null
 $CompatVersion=$null
 try {
-    foreach ($dir in '备份','日志') { $null = New-Item -ItemType Directory -Path $dir -Force }
+    foreach ($dir in '本机备份','日志') { $null = New-Item -ItemType Directory -Path $dir -Force }
     Import-Module "$PSHOME\Modules\Microsoft.PowerShell.Utility\Microsoft.PowerShell.Utility.psd1" -ErrorAction Stop
     $null = Start-Transcript -LiteralPath "日志\$Run-运行日志.log"
     $Cfg = Get-Content board.json -Raw -Encoding UTF8 | ConvertFrom-Json

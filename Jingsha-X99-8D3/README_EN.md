@@ -2,7 +2,7 @@
 
 > `兼容性体检.bat` creates a local hardware report without running FPT. Review it and press C to copy. Share only the JSON, never logs or backups.
 
-> **Windows kit v6.5**　Run `一键刷写BIOS.bat`. Match the filename in `board.json` as menu numbers can change. `B` backs up, `R` restores a matching local backup, `I` shows details. Keep `backups/` and `logs/`. Use `A → B` for a full backup or `A → E` to flash only the BIOS region from a registered ROM.
+> **Windows kit v6.5**　Run `一键刷写BIOS.bat`. Match the filename in `board.json` as menu numbers can change. `B` backs up, `R` restores a matching local backup, `I` shows details. Keep `本机备份/` and `日志/` (legacy `备份/` auto-detected on restore). Use `A → B` for a full backup or `A → E` to flash only the BIOS region from a registered ROM.
 
 ### Variant Selection (MBR OS Drives MUST Use `_DEF`)
 
@@ -13,9 +13,9 @@
 
 > **Supported Motherboard**: JINGSHA X99-8D3 (烈焰战神, **Single-Socket 8-DIMM DDR3**, PCB bottom silkscreen **`X99 V1.0Y`**, older `$FID = KLX99017`, `2019-09-10`, 16 MB SPI Flash)  
 > **Verification Status**: ⚠️ Untested on real hardware (all FV/FFS checksums, LZMA round-trips, SimSun 16px zero-missing-glyph font, 4-store default sync, byte-for-byte stock IFD/ME parity, and `UEFIExtract` 0-warning audit have passed; awaiting real-hardware power-on feedback)  
-> **Quick Entry**: [📦 Download Integrated Flash Kit (Release Zip)](https://github.com/snow930/SnowMod-X99BIOS/releases/download/Jingsha-X99-8D3/Jingsha-X99-8D3-flash-kit.zip) · [📄 Official Stock BIOS Backup](bak/X99-8D3.rom) ｜ [中文说明](README.md)
+> **Quick Entry**: [📦 Download Integrated Flash Kit (Release Zip)](https://github.com/snow930/SnowMod-X99BIOS/releases/download/Jingsha-X99-8D3/Jingsha-X99-8D3-flash-kit.zip) · [📄 Official Stock BIOS Backup](原厂底包/X99-8D3.rom) ｜ [中文说明](README.md)
 
-This custom BIOS is deeply built on the stock JINGSHA **X99-8D3 (Single-Socket 8-DIMM DDR3 / PCB `X99 V1.0Y`)** 16 MB firmware [`bak/X99-8D3.rom`](bak/X99-8D3.rom) (`$FID = KLX99017`, date `09/10/2019`, `ME 9.1.40.1000`, `PCHSTRP0 = 0x0020D783`, `NCT5532D`, SMBIOS `X99-D3`; byte-identical outside runtime NVRAM to the community dump `劲鲨X99-8D3烈焰战神YBIOS.rom`), delivering **Chinese–English reference & annotation menus, dynamic all-core turbo unlock (`v5.6`), 3-rail independent undervolting, S3 sleep resume restore, native Resizable BAR, and full memory timing unlocks** out of the box while fully preserving stock IFD/ME and hardware drivers.
+This custom BIOS is deeply built on the stock JINGSHA **X99-8D3 (Single-Socket 8-DIMM DDR3 / PCB `X99 V1.0Y`)** 16 MB firmware [`原厂底包/X99-8D3.rom`](原厂底包/X99-8D3.rom) (`$FID = KLX99017`, date `09/10/2019`, `ME 9.1.40.1000`, `PCHSTRP0 = 0x0020D783`, `NCT5532D`, SMBIOS `X99-D3`; byte-identical outside runtime NVRAM to the community dump `劲鲨X99-8D3烈焰战神YBIOS.rom`), delivering **Chinese–English reference & annotation menus, dynamic all-core turbo unlock (`v5.6`), 3-rail independent undervolting, S3 sleep resume restore, native Resizable BAR, and full memory timing unlocks** out of the box while fully preserving stock IFD/ME and hardware drivers.
 
 > [!NOTE]
 > **Correction Notice (2026-12-31)**: Early catalog records mislabeled this board as "dual-socket" and bundled the `Js8d3MpAll` companion driver. Verified against actual PCB photos (single LGA2011-3 socket + 4+4 DDR3 DIMM slots, silkscreen `X99 V1.0Y`), this board is a **single-socket 8-DIMM DDR3** ATX motherboard. This release corrects metadata to `sockets: 1`, removes the redundant `Js8d3MpAll` module in-place via a zero-move `PAD (0xF0)` and removes the obsolete `src/` directory, and upgrades the stack to **`v5.6`** (`A134C001 v5.6` + `A134S3Pei v5.6`).
@@ -49,7 +49,7 @@ This custom BIOS is deeply built on the stock JINGSHA **X99-8D3 (Single-Socket 8
 ## 🚀 3-Step Flash & Quick Start
 
 ### Step 1: Flash Firmware
-- **Windows Recommended Method (8 MB BIOS-Only)**: Place the extracted `Jingsha-X99-8D3` folder in a **short ASCII-only path** (e.g., `D:\JS8D3\`), right-click **`一键刷写BIOS.bat`** → **Run as administrator**. The script performs hardware pre-checks, backs up the current BIOS region as **`backups/<run>-bios.bin`**, writes your selected image, and runs `fc /b` read-back verification (press **`Y`** when FPT prompts for confirmation).
+- **Windows Recommended Method (8 MB BIOS-Only)**: Place the extracted `Jingsha-X99-8D3` folder in a **short ASCII-only path** (e.g., `D:\JS8D3\`), right-click **`一键刷写BIOS.bat`** → **Run as administrator**. The script performs hardware pre-checks, backs up the current BIOS region as **`本机备份/<run>-BIOS备份.bin`**, writes your selected image, and runs `fc /b` read-back verification (press **`Y`** when FPT prompts for confirmation).
 > Full writes are disabled by default. Reserve full ROMs for programmer recovery after checking the board.
 
 ### Step 2: Clear CMOS & Tune Undervolting / Multipliers as Needed
@@ -94,7 +94,7 @@ This custom BIOS is deeply built on the stock JINGSHA **X99-8D3 (Single-Socket 8
   - Note: This board links native ReBAR directly to **`大于 4G 地址解码` (`Setup[0x39]`) via a single switch**, so no separate `Re-Size BAR` toggle or `ReBarState.exe` is needed; also verify GPU/driver ReBAR support and GPT pure UEFI boot.
 - **Q: How do I roll back to my pre-flash backup or the stock factory image?**
   - Use `R` in `一键刷写BIOS.bat` to restore a verified local BIOS backup.
-  - **Roll back to stock factory image**: Copy [`bak/X99-8D3.rom`](bak/X99-8D3.rom) to the same directory and run `fptw64.exe -f X99-8D3.rom` (or flash with a programmer).
+  - **Roll back to stock factory image**: Copy [`原厂底包/X99-8D3.rom`](原厂底包/X99-8D3.rom) to the same directory and run `fptw64.exe -f X99-8D3.rom` (or flash with a programmer).
   - **Restore original Windows Intel microcode**: Run **`微码开关工具.bat`** again as Administrator and press **`R`** to restore losslessly.
 
 ---
@@ -105,7 +105,7 @@ This custom BIOS is deeply built on the stock JINGSHA **X99-8D3 (Single-Socket 8
 <summary>⚙️ Click to expand: Low-level architecture & mod technical details</summary>
 
 1. **Stock Base Fully Preserved (IFD / ME / SMBIOS / Hardware Drivers)**
-   - The first 8 MB (`0x00000000–0x007FFFFF`, IFD + Intel ME `9.1.40.1000`, `PCHSTRP0 = 0x0020D783`) of `JS8D3ZH.ROM` is byte-for-byte identical to [`bak/X99-8D3.rom`](bak/X99-8D3.rom) (`$FID = KLX99017`, BIOS date `09/10/2019`);
+   - The first 8 MB (`0x00000000–0x007FFFFF`, IFD + Intel ME `9.1.40.1000`, `PCHSTRP0 = 0x0020D783`) of `JS8D3ZH.ROM` is byte-for-byte identical to [`原厂底包/X99-8D3.rom`](原厂底包/X99-8D3.rom) (`$FID = KLX99017`, BIOS date `09/10/2019`);
    - Fully preserves stock `DAF4BF89` SMBIOS Type 2 manufacturer/model (`X99-D3`); `SnowModBrandDxe` only updates BIOS Brand/Version (`SnowMod-JS8D3-v5.6`) and Type 2 Version (`1.0 / SnowMod-JS8D3-v5.6`) at `ReadyToBoot`.
 2. **Chinese–English Reference & Annotation Menus + SimSun 16px Bitmap Font**
    - Fully localized core interactive menus in `AMITSE`, `Setup`, and `Platform`, injecting a **922-glyph** (103 narrow + 819 wide) `SimSun 16px` 1bpp `SimpleFont` bitmap font, verified via `x99_bios_localize.py verify` with **0 missing glyphs, 0 blank glyphs, and 0 glossary blacklist hits**.
@@ -127,7 +127,7 @@ This custom BIOS is deeply built on the stock JINGSHA **X99-8D3 (Single-Socket 8
 <details>
 <summary>📦 Click to expand: Directory file list & MD5 / SHA-256 checksums</summary>
 
-> **`bak/` Folder Note**: [`bak/X99-8D3.rom`](bak/X99-8D3.rom) in this directory is the stock 16 MB base BIOS image used for this mod, provided for first-8 MB IFD/ME parity verification and factory rollback.
+> **`原厂底包/` Folder Note**: [`原厂底包/X99-8D3.rom`](原厂底包/X99-8D3.rom) in this directory is the stock 16 MB base BIOS image used for this mod, provided for first-8 MB IFD/ME parity verification and factory rollback.
 
 ```text
 Jingsha-X99-8D3/
@@ -141,7 +141,7 @@ Jingsha-X99-8D3/
 ├─ 微码开关工具.bat                      # Windows 10/11 Microsoft-signed microcode bypass script
 ├─ fpt.exe / fptw64.exe / fparts.txt / idrvdll32e.DLL / pmxdll32e.DLL
 ├─ README.md / README_EN.md              # Chinese & English documentation
-└─ bak/
+└─ 原厂底包/
    └─ X99-8D3.rom                        # Stock 16MB base image
 ```
 
@@ -151,6 +151,6 @@ Jingsha-X99-8D3/
 | **`JS8D3ZH_DEF_8M.bin`** | `8,388,608` | Stock-defaults 8MB BIOS-only region (`v5.6` stock defaults, legacy GPU/MBR) | `bf756d92dcc3046c2c62ce3e9e00c56b` | `e7945a2b9186bbfd6155cd9428662553ed4b5b3bf6faabd1c84ea31300f86364` |
 | **`JS8D3ZH.ROM`** | `16,777,216` | Modded 16MB full image (`v5.6` sweet-spot, first 8MB identical to stock) | `f0b3bc7bce130c6b7a4e346474fdf705` | `d5fe32a490194a4354b39972540ed9f33913fa715b596ac88309eacf18230802` |
 | **`JS8D3ZH_DEF.ROM`** | `16,777,216` | Stock-defaults 16MB full image (`v5.6` stock defaults, legacy GPU/MBR) | `56dcd3105e459fd685c525275f91b207` | `3ffd043a16345880b02e33603aae65c5bc04d99fb2e1ae274d6acc561aa003f8` |
-| [`bak/X99-8D3.rom`](bak/X99-8D3.rom) | `16,777,216` | Stock 16MB base image | `dd29d32cffb7727fe6d673cacd638e4b` | `21458135c0be8a4b323fde563d9dfc6cb477dbb05c77fe9447883e2d8a943dee` |
+| [`原厂底包/X99-8D3.rom`](原厂底包/X99-8D3.rom) | `16,777,216` | Stock 16MB base image | `dd29d32cffb7727fe6d673cacd638e4b` | `21458135c0be8a4b323fde563d9dfc6cb477dbb05c77fe9447883e2d8a943dee` |
 
 </details>

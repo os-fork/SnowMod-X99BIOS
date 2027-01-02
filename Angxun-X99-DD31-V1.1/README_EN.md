@@ -2,7 +2,7 @@
 
 > `兼容性体检.bat` creates a local hardware report without running FPT. Review it and press C to copy. Share only the JSON, never logs or backups.
 
-> **Windows kit v6.5**　Run `一键刷写BIOS.bat`. Match the filename in `board.json` as menu numbers can change. `B` backs up, `R` restores a matching local backup, `I` shows details. Keep `backups/` and `logs/`. Use `A → B` for a full backup or `A → E` to flash only the BIOS region from a registered ROM.
+> **Windows kit v6.5**　Run `一键刷写BIOS.bat`. Match the filename in `board.json` as menu numbers can change. `B` backs up, `R` restores a matching local backup, `I` shows details. Keep `本机备份/` and `日志/` (legacy `备份/` auto-detected on restore). Use `A → B` for a full backup or `A → E` to flash only the BIOS region from a registered ROM.
 
 ### Variant Selection (MBR OS Drives MUST Use `_DEF`)
 
@@ -14,7 +14,7 @@
 > **Supported Board**: Angxun X99-DD31 V1.1 Dual-Socket (16 MB SPI Flash) ｜ **Verification Status**: ✅ Community-tested  
 > **Quick Entry**: [📥 Download One-Click Flash Kit](https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-DD31-V1.1/X99-DD31-flash-kit.zip) ｜ [中文说明](README.md)
 
-Deeply customized from Angxun's official **X99-DD31 V1.1** "High-Benchmark Cross-Flash" BIOS [`bak/X9D31005.bin`](bak/X9D31005.bin) (`2026-01-23`) following the [X99-TF V3.0 Mod](../Huananzhi-X99-TF-V3.0/README.md) architecture. Completely preserves factory IFD/ME, high-benchmark factory tuning parameters, boot LOGO, and TPM 1.2/2.0 stack. Community-verified on real hardware with **dual Xeon E5-2696 v3** CPUs (all-core 3.6 GHz + `-70 mV` undervolt stable on both sockets).
+Deeply customized from Angxun's official **X99-DD31 V1.1** "High-Benchmark Cross-Flash" BIOS [`原厂底包/X9D31005.bin`](原厂底包/X9D31005.bin) (`2026-01-23`) following the [X99-TF V3.0 Mod](../Huananzhi-X99-TF-V3.0/README.md) architecture. Completely preserves factory IFD/ME, high-benchmark factory tuning parameters, boot LOGO, and TPM 1.2/2.0 stack. Community-verified on real hardware with **dual Xeon E5-2696 v3** CPUs (all-core 3.6 GHz + `-70 mV` undervolt stable on both sockets).
 
 ---
 
@@ -32,7 +32,7 @@ Deeply customized from Angxun's official **X99-DD31 V1.1** "High-Benchmark Cross
 
 > [!CAUTION]
 > 1. **Verify Motherboard Model & Hardware Specs**: Confirm your board is **Angxun X99-DD31 V1.1 Dual-Socket (16 MB SPI Flash)** before flashing. Never blind-flash across different board revisions.
-> 3. **Prefer Flashing Only the 8 MB BIOS Region**: Preferentially run **`一键刷写BIOS.bat`** (automatically backs up the original BIOS to `backups/<run>-bios.bin`), leaving factory IFD/ME and NIC MAC untouched for lower risk and easy rollback.
+> 3. **Prefer Flashing Only the 8 MB BIOS Region**: Preferentially run **`一键刷写BIOS.bat`** (automatically backs up the original BIOS to `本机备份/<run>-BIOS备份.bin`), leaving factory IFD/ME and NIC MAC untouched for lower risk and easy rollback.
 > 4. **Prevent Garbled Chinese BIOS Text**: When using the `_DEF` Stock-Defaults edition or with CSM enabled, **never enable `Above 4G Decoding` while `Video = Legacy`** (this causes Legacy VBE initialization to fail and fall back to 80×25 plain text mode, resulting in full-screen garbled characters). For modern UEFI GOP GPUs, flash the Sweet-Spot edition and clear CMOS, or change BIOS settings strictly in this order: **set `CSM → Video` to `UEFI` → save & reboot → disable `CSM` → enable `Above 4G` / `ReBAR`**. Legacy/non-GOP GPUs should keep Above 4G disabled under `_DEF`. If garbled text already occurred, power off and clear CMOS to recover.
 
 ---
@@ -43,7 +43,7 @@ Deeply customized from Angxun's official **X99-DD31 V1.1** "High-Benchmark Cross
 
 1. Place the extracted `Angxun-X99-DD31-V1.1` folder in a **short ASCII-only path** (e.g., `D:\DD31\`).
 2. Run `一键刷写BIOS.bat` as administrator. Check the board, PCB revision and boot mode.
-3. Select by filename, confirm the exact board ID and enter `Y`. The tool backs up to `backups/` and verifies readback.
+3. Select by filename, confirm the exact board ID and enter `Y`. The tool backs up to `本机备份/` and verifies readback.
 
 > Full writes are disabled by default. Reserve full ROMs for programmer recovery after checking the board.
 
@@ -95,7 +95,7 @@ Deeply customized from Angxun's official **X99-DD31 V1.1** "High-Benchmark Cross
   - Verify `大于 4G 地址解码` (`Above 4G Decoding`) and `Resizable BAR 支持` (`Re-Size BAR Support`) are both `启用` (`Enabled`) in BIOS. This build uses native ReBAR — do not run `ReBarState.exe`.
 - **Q: How do I roll back to my pre-flash backup or the official factory BIOS?**
 Use R in 一键刷写BIOS.bat to restore a verified local BIOS backup.
-  - **Restore official factory BIOS**: Copy [`bak/X9D31005.bin`](bak/X9D31005.bin) to the kit root directory and run `fptw64.exe -f X9D31005.bin`.
+  - **Restore official factory BIOS**: Copy [`原厂底包/X9D31005.bin`](原厂底包/X9D31005.bin) to the kit root directory and run `fptw64.exe -f X9D31005.bin`.
   - **Restore stock Win10/11 Intel microcode**: Run **`微码开关工具.bat`** again and press **`R`** for one-click lossless restoration.
 
 ---
@@ -170,7 +170,7 @@ Angxun-X99-DD31-V1.1/
 ├─ 微码开关工具.bat           # Windows 10/11 Microsoft-signed microcode bypass script
 ├─ fpt.exe / fptw64.exe / fparts.txt / idrvdll32e.DLL / pmxdll32e.DLL
 ├─ README.md                           # Chinese documentation
-└─ bak/
+└─ 原厂底包/
    └─ X9D31005.bin                     # Official factory X99-DD31 V1.1 (2026-01-23) base backup (16MB)
 ```
 
@@ -180,6 +180,6 @@ Angxun-X99-DD31-V1.1/
 | **`DD31ZH_DEF_8M.bin`** | 8,388,608 | `f24f62a38f5072bd4c0f63fd56ae00fa` | `f3d37817cc7f524193da233d3372ce385e900f00e948e1cc5046023dc476ec2e` |
 | **`DD31ZH.ROM`** | 16,777,216 | `fe567687c0e0cea113e947d209405e88` | `760861772ca2a8301460185cbbaeba7eafa7ef9478da83b947c2c09b50d5ec39` |
 | **`DD31ZH_DEF.ROM`** | 16,777,216 | `7dabf19b96e3739165ad0f5c62793567` | `4efeed36509ed3db1c8c094e4b8b1e2581a1afe1904b4a4d18e1abd0750a3847` |
-| [`bak/X9D31005.bin`](bak/X9D31005.bin) | 16,777,216 | `5782d68006bc1cf2a19d79864dd55338` | `f1ce7916baea89fed55af963fe91571c1d1ab38e18a971051067e12c6498fa5b` |
+| [`原厂底包/X9D31005.bin`](原厂底包/X9D31005.bin) | 16,777,216 | `5782d68006bc1cf2a19d79864dd55338` | `f1ce7916baea89fed55af963fe91571c1d1ab38e18a971051067e12c6498fa5b` |
 
 </details>

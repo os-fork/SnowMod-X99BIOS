@@ -2,7 +2,7 @@
 
 > `兼容性体检.bat` creates a local hardware report without running FPT. Review it and press C to copy. Share only the JSON, never logs or backups.
 
-> **Windows kit v6.5**　Run `一键刷写BIOS.bat`. Match the filename in `board.json` as menu numbers can change. `B` backs up, `R` restores a matching local backup, `I` shows details. Keep `backups/` and `logs/`. Use `A → B` for a full backup or `A → E` to flash only the BIOS region from a registered ROM.
+> **Windows kit v6.5**　Run `一键刷写BIOS.bat`. Match the filename in `board.json` as menu numbers can change. `B` backs up, `R` restores a matching local backup, `I` shows details. Keep `本机备份/` and `日志/` (legacy `备份/` auto-detected on restore). Use `A → B` for a full backup or `A → E` to flash only the BIOS region from a registered ROM.
 
 ### Variant Selection (MBR OS Drives MUST Use `_DEF`)
 
@@ -19,7 +19,7 @@
 >
 > **Never Cross-Flash**: Strictly for ANGXUN X99-QD3 V2.0 (DDR3, genuine C612 / SPS `3.1.3.72`, `$FID = X9QD3003`, `2026-10-13`, `NCT5532D`, 16MB SPI); **NEVER flash onto DDR4 `X99-QD4` or any other model/version!**
 
-Deeply customized based on the official Angxun `X99-QD3 V2.0_003_2026-10-13` base package (submitted/uploaded by Bilibili user **AngelDiDi777**, archived as [`X9QD3003.bin`](bak/X9QD3003.bin), `$FID = X9QD3003`, `V2.0`, `2026-10-13`), preserving the stock first 8MB IFD/ME (Intel SPS `3.1.3.72`), hardware drivers, and board model, packed with strict zero-shift in-place `PAD (0xF0)` in `FV[1]` (`FV_MAIN`). Built for **no-external-tool, out-of-the-box use**: once flashed, you can directly adjust independent IA/CLR/SA negative voltage offsets and all-core turbo unlock in the BIOS Chinese–English reference & annotation menus, with native Resizable BAR and full S3 resume state restoration.
+Deeply customized based on the official Angxun `X99-QD3 V2.0_003_2026-10-13` base package (submitted/uploaded by Bilibili user **AngelDiDi777**, archived as [`X9QD3003.bin`](原厂底包/X9QD3003.bin), `$FID = X9QD3003`, `V2.0`, `2026-10-13`), preserving the stock first 8MB IFD/ME (Intel SPS `3.1.3.72`), hardware drivers, and board model, packed with strict zero-shift in-place `PAD (0xF0)` in `FV[1]` (`FV_MAIN`). Built for **no-external-tool, out-of-the-box use**: once flashed, you can directly adjust independent IA/CLR/SA negative voltage offsets and all-core turbo unlock in the BIOS Chinese–English reference & annotation menus, with native Resizable BAR and full S3 resume state restoration.
 
 ---
 
@@ -51,7 +51,7 @@ Deeply customized based on the official Angxun `X99-QD3 V2.0_003_2026-10-13` bas
 
 1. Extract the package to a **short ASCII-only path** (e.g., `C:\QD3V20\`).
 2. Run `一键刷写BIOS.bat` as administrator. Check the board, PCB revision and boot mode.
-3. Select by filename, confirm the exact board ID and enter `Y`. The tool backs up to `backups/` and verifies readback.
+3. Select by filename, confirm the exact board ID and enter `Y`. The tool backs up to `本机备份/` and verifies readback.
 > Full writes are disabled by default. Reserve full ROMs for programmer recovery after checking the board.
 
 ### Step 2: Clear CMOS & Tune Undervolting as Needed
@@ -103,7 +103,7 @@ A: Check the following in order:
 **Q: How do I roll back to my pre-flash backup or the stock factory image?**  
 A:
 Use R in 一键刷写BIOS.bat to restore a verified local BIOS backup.
-* **Restore stock 16MB image**: Copy [`bak/X9QD3003.bin`](bak/X9QD3003.bin) to the current directory and run `fptw64.exe -f X9QD3003.bin` in an elevated terminal (or write via SPI programmer).
+* **Restore stock 16MB image**: Copy [`原厂底包/X9QD3003.bin`](原厂底包/X9QD3003.bin) to the current directory and run `fptw64.exe -f X9QD3003.bin` in an elevated terminal (or write via SPI programmer).
 * **Restore original Win10/11 microcode**: Run **`微码开关工具.bat`** and press **`R`** to restore losslessly.
 
 ---
@@ -116,7 +116,7 @@ Use R in 一键刷写BIOS.bat to restore a verified local BIOS backup.
 Deeply customized based on the official Angxun `X99-QD3 V2.0_003_2026-10-13` base package (submitted/uploaded by Bilibili user AngelDiDi777, archived as `X9QD3003.bin`, `$FID = X9QD3003`, `V2.0`, `2026-10-13`, genuine C612 / Intel SPS `3.1.3.72`, `NCT5532D`, 16MB SPI) (verified for all FV/FFS checksums, LZMA headers & inner 4-byte section alignment, `UEFIExtract` 0 warnings, SimSun 16px zero-missing-glyph bitmap font, 4-store default sync, `audit-ffs`, `FV_MAIN` zero-shift packing, and byte-for-byte stock IFD/ME parity):
 
 1. **Stock Base & `SnowMod-X99BIOS` Branding (IFD / ME / SMBIOS / Zero-Shift Packing)**
-   * The first 8MB (`0x00000000–0x007FFFFF`, IFD + Intel SPS `3.1.3.72`) of both `QD3V20ZH.ROM` and `QD3V20ZH_DEF.ROM` is byte-for-byte identical to [`bak/X9QD3003.bin`](bak/X9QD3003.bin);
+   * The first 8MB (`0x00000000–0x007FFFFF`, IFD + Intel SPS `3.1.3.72`) of both `QD3V20ZH.ROM` and `QD3V20ZH_DEF.ROM` is byte-for-byte identical to [`原厂底包/X9QD3003.bin`](原厂底包/X9QD3003.bin);
    * `FV[1]` (`FV_MAIN`) uses strict **zero-shift in-place `PAD (0xF0)` packing** (0 bytes moved for all untouched stock FFS), preserving every outer `0x13 DXE_DEPEX` and display mode configuration;
    * `AMITSE.efi` hardcoded top/bottom banners updated to `SnowMod-X99BIOS` (`SnowMod-QD3V20-v5.6`, preserving `%04x` / `%x.%02x.%04x`, syncing `DataDirectory[2].Size`, and recalculating PE CheckSum);
    * `SnowModBrandDxe` (`5A90D301`, v5.5) updates Type 0 (`SnowMod-X99BIOS (AMI)` / `SnowMod-QD3V20-v5.6` / `01/01/2027`), Type 1 (`X99-QD3 V2.0 (SnowMod-X99BIOS)` / `SnowMod-QD3V20-v5.6`), Type 2 Version (`V2.0 / SnowMod-v5.5`), and the first Type 11 OEM string (`SnowMod-X99BIOS | Build: SnowMod-QD3V20-v5.6 | https://github.com/snow930/SnowMod-X99BIOS`) at `ReadyToBoot`, **fully preserving stock Type 2 motherboard manufacturer and model**;
@@ -157,7 +157,7 @@ Angxun-X99-QD3-V2.0/
 ├─ 微码开关工具.bat          # Windows 10/11 Microsoft-signed microcode bypass script
 ├─ fpt.exe / fptw64.exe / fparts.txt / idrvdll32e.dll / pmxdll32e.dll
 ├─ README.md / README_EN.md              # Chinese & English documentation
-└─ bak/
+└─ 原厂底包/
    └─ X9QD3003.bin                       # Stock 16MB base image ($FID = X9QD3003, V2.0 / 2026-10-13 official)
 ```
 
@@ -167,6 +167,6 @@ Angxun-X99-QD3-V2.0/
 | **`QD3V20ZH_DEF_8M.bin`** | `8,388,608` | Stock-defaults 8MB BIOS-only region (retains stock defaults for legacy/non-GOP GPUs) | `5772014a5d4d281c4608bdb982ac40da` | `a63694b58340b40de27186eccc6de5357756d9cab74e176f5592ef0e56c595c1` |
 | **`QD3V20ZH.ROM`** | `16,777,216` | Modded 16MB full image (first 8MB IFD/ME byte-identical to stock) | `12ba0a1478db8a9eba75edcf46c1bbd7` | `ca9f6bb01d72d6132cd66f1ec2464869f78e7381739a8d9467e505540704d304` |
 | **`QD3V20ZH_DEF.ROM`** | `16,777,216` | Stock-defaults 16MB full image (first 8MB stock IFD/ME, stock defaults for legacy GPUs) | `08accb575b3f5b4fd6a81ee7337493d9` | `b525d8ee8d8acba55f0f2c16d154732779e36739891c6c0b0b62b064bbfe5376` |
-| [`bak/X9QD3003.bin`](bak/X9QD3003.bin) | `16,777,216` | Stock 16MB base image (`X9QD3003`, V2.0 / 2026-10-13 official) | `f23f48dfafa09da20e373264b37079f9` | `286a7b580b64c60cb785d77a7f9c0f922cdb2a59d41d27c0fe3ad867fb7a28f5` |
+| [`原厂底包/X9QD3003.bin`](原厂底包/X9QD3003.bin) | `16,777,216` | Stock 16MB base image (`X9QD3003`, V2.0 / 2026-10-13 official) | `f23f48dfafa09da20e373264b37079f9` | `286a7b580b64c60cb785d77a7f9c0f922cdb2a59d41d27c0fe3ad867fb7a28f5` |
 
 </details>

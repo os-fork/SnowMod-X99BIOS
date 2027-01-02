@@ -2,7 +2,7 @@
 
 > `兼容性体检.bat` 只读检测硬件，不运行 FPT。检查内容后按 C 复制。反馈时仅分享兼容性 JSON，切勿公开原始日志或备份。
 
-> **Windows 套件 v6.5**　运行 `一键刷写BIOS.bat`，以 `board.json` 和实际文件名为准，菜单编号随文件变化。`B` 仅备份，`R` 恢复本机备份，`I` 查看信息。请保存 `backups/` 和 `logs/`。`A → B` 单独备份整片，`A → E` 从已登记 ROM 提取并仅写 BIOS 区。
+> **Windows 套件 v6.5**　运行 `一键刷写BIOS.bat`，以 `board.json` 和实际文件名为准，菜单编号随文件变化。`B` 仅备份，`R` 恢复本机备份，`I` 查看信息。请保存 `本机备份/` 和 `日志/`（兼容读取旧版 `本机备份/`）。`A → B` 单独备份整片，`A → E` 从已登记 ROM 提取并仅写 BIOS 区。
 
 ### 选版必看（MBR 系统盘必选 `_DEF`）
 
@@ -44,7 +44,7 @@
 
 1. 将目录解压到**纯英文短路径**（如 `C:\AD3V3\`）。
 2. 以管理员身份运行 `一键刷写BIOS.bat`，核对型号、PCB 版本和引导模式。
-3. 按文件名选择固件，核对完整型号后输入 `Y`。脚本先备份到 `backups/`，写入后回读校验。
+3. 按文件名选择固件，核对完整型号后输入 `Y`。脚本先备份到 `本机备份/`，写入后回读校验。
 > Windows 默认关闭整片写入。完整 ROM 仅供核对板型后使用编程器恢复。
    * Linux 无头/服务器环境如遇 `flashrom` 被原厂 5.11 SMM 保护拦截，可通过 UEFI Shell 使用 AMI `AfuEfix64.efi AD3V3ZH.ROM /P /B /N /X` 刷写（社区已实测通过）。
 
@@ -97,7 +97,7 @@ A：请依次检查：
 **Q：怎么回退到刷机前或官方原厂底包？**  
 A：
 使用 一键刷写BIOS.bat 的 R 恢复已校验的本机 BIOS 备份。
-* **退回原厂 16MB 底包**：将 [`bak/X9AD3010.bin`](bak/X9AD3010.bin) 复制到当前目录后管理员终端执行 `fptw64.exe -f X9AD3010.bin`。
+* **退回原厂 16MB 底包**：将 [`原厂底包/X9AD3010.bin`](原厂底包/X9AD3010.bin) 复制到当前目录后管理员终端执行 `fptw64.exe -f X9AD3010.bin`。
 * **恢复 Win10/11 原版微码**：运行 **`微码开关工具.bat`** 按 **`R`** 即可一键还原。
 
 ---
@@ -110,7 +110,7 @@ A：
 基于华南金牌官网 `X99-AD3 V3.0` 官方包 [`X99AD3-V4.52023-11-21.rar`](http://www.huananzhi.com/attach/Drive/X99-AD3Drive/X99AD3-V4.52023-11-21.rar)（`增加Resizable BAR_S3_010_2023-11-21`，`$FID = X9AD3010`，SMBIOS `HUANANZHI / X99-AD3 / V4.5 / HNZ-202311212023`）深度定制（已完成全部 FV/FFS 校验和、LZMA 流回环、SimSun 16px 零缺字点阵、四重默认存储同步、`audit-ffs` 与原厂 IFD/ME 逐字节一致性校验）：
 
 1. **原厂基底与 `SnowMod-X99BIOS` 品牌印记（IFD / ME / SMBIOS）**
-   * `AD3V3ZH.ROM` 与 `AD3V3ZH_DEF.ROM` 前 8MB（`0x00000000–0x007FFFFF`，IFD + Intel ME）与 [`bak/X9AD3010.bin`](bak/X9AD3010.bin) 逐字节一致；
+   * `AD3V3ZH.ROM` 与 `AD3V3ZH_DEF.ROM` 前 8MB（`0x00000000–0x007FFFFF`，IFD + Intel ME）与 [`原厂底包/X9AD3010.bin`](原厂底包/X9AD3010.bin) 逐字节一致；
    * `AMITSE.efi` 顶底栏更新为 `SnowMod-X99BIOS`（保留 `%04x` / `%x.%02x.%04x` 格式符并重算 PE CheckSum），保留原厂开机 Splash Logo (`7BB28B99`)；
    * `SnowModBrandDxe` (`5A90D301`, `4,184 B`) 在 `ReadyToBoot` 更新 Type 0（`SnowMod-AD3V3-V10` / `12/08/2026`）、Type 1、Type 2 Version（`V4.5 / SnowMod-V10`）与首条 Type 11 OEM 串，**完整保留 Type 2 原厂主板厂商与型号**。
 2. **中英对照与批注菜单 + SimSun 16px 点阵字库**
@@ -148,7 +148,7 @@ Huananzhi-X99-AD3-V3.0/
 ├─ 微码开关工具.bat            # Windows 10/11 微软签名微码旁路脚本
 ├─ fpt.exe / fptw64.exe / fparts.txt / idrvdll32e.DLL / pmxdll32e.DLL
 ├─ README.md                            # 本说明文档
-└─ bak/
+└─ 原厂底包/
    └─ X9AD3010.bin                 # 原厂 16MB 底包（$FID = X9AD3010）
 ```
 
@@ -158,6 +158,6 @@ Huananzhi-X99-AD3-V3.0/
 | **`AD3V3ZH_DEF_8M.bin`** | `8,388,608` | 原版默认版 8MB 纯 BIOS 区（保持原厂默认设置，老显卡/无 GOP 兼容） | `50cbcf938e5d0a881173593c181bf7d1` | `c584f0219a5de62b27a5d6e5703f32ea89bdc13bf07097253c9189f945258be9` |
 | **`AD3V3ZH.ROM`** | `16,777,216` | 魔改 16MB 完整镜像（前 8MB IFD/ME 与原厂逐字节一致） | `14a2742a9287d1572e75a2562b48ff92` | `21264fcb7f9bf74fc29e889e900bab166c731aa4ad931dd8eae854af5189bab9` |
 | **`AD3V3ZH_DEF.ROM`** | `16,777,216` | 原版默认版 16MB 完整镜像（前 8MB 原厂 IFD/ME，保持原厂默认设置，老显卡兼容） | `5d150a6d23d57276280fe1e31984b98b` | `f638043fb28e655f1b23a60dfbbc098c170ab4669bee262ab92b603c31e13984` |
-| [`bak/X9AD3010.bin`](bak/X9AD3010.bin) | `16,777,216` | 原厂 16MB 底包（`X9AD3010`，2023-11-21） | `92adbf404dbac9c9749d88d46113edf8` | `a910fe0489791385fe4f84d50bf1905473dfc8db7567498d371c32371e1406f0` |
+| [`原厂底包/X9AD3010.bin`](原厂底包/X9AD3010.bin) | `16,777,216` | 原厂 16MB 底包（`X9AD3010`，2023-11-21） | `92adbf404dbac9c9749d88d46113edf8` | `a910fe0489791385fe4f84d50bf1905473dfc8db7567498d371c32371e1406f0` |
 
 </details>

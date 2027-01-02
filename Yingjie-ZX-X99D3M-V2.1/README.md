@@ -2,7 +2,7 @@
 
 > `兼容性体检.bat` 只读检测硬件，不运行 FPT。检查内容后按 C 复制。反馈时仅分享兼容性 JSON，切勿公开原始日志或备份。
 
-> **Windows 套件 v6.5**　运行 `一键刷写BIOS.bat`，以 `board.json` 和实际文件名为准，菜单编号随文件变化。`B` 仅备份，`R` 恢复本机备份，`I` 查看信息。请保存 `backups/` 和 `logs/`。`A → B` 单独备份整片，`A → E` 从已登记 ROM 提取并仅写 BIOS 区。
+> **Windows 套件 v6.5**　运行 `一键刷写BIOS.bat`，以 `board.json` 和实际文件名为准，菜单编号随文件变化。`B` 仅备份，`R` 恢复本机备份，`I` 查看信息。请保存 `本机备份/` 和 `日志/`（兼容读取旧版 `本机备份/`）。`A → B` 单独备份整片，`A → E` 从已登记 ROM 提取并仅写 BIOS 区。
 
 ### 选版必看（MBR 系统盘必选 `_DEF`）
 
@@ -13,9 +13,9 @@
 
 > **适用主板**：鹰捷 YINGJIE `ZX-X99D3M V2.1`（`$FID = 9D3MR202`，2026-01-29 原厂底包，8 系拆机桥 ME `9.1.37.1002` / `PCHSTRP0 = 0x0020D783` / DDR3 四通道，16 MB SPI Flash）
 > **验证状态**：✅ 社区已实测（官网玩家实测 E5-2673 v3 + 4×16GB 内存 + RX 9070 XT 甜点默认版，IA `-60mV` / CLR `-20mV`，正常点亮并开启 ReBAR）
-> **快速入口**：[📦 下载一键刷写套件 (Yingjie-ZX-X99D3M-V2.1-flash-kit.zip)](https://github.com/snow930/SnowMod-X99BIOS/releases/download/Yingjie-ZX-X99D3M-V2.1/Yingjie-ZX-X99D3M-V2.1-flash-kit.zip) · [📄 原厂 16MB 公包底包](bak/9D3MR202.bin) · [🔗 需求来源 Issue #24](https://github.com/snow930/SnowMod-X99BIOS/issues/24)
+> **快速入口**：[📦 下载一键刷写套件 (Yingjie-ZX-X99D3M-V2.1-flash-kit.zip)](https://github.com/snow930/SnowMod-X99BIOS/releases/download/Yingjie-ZX-X99D3M-V2.1/Yingjie-ZX-X99D3M-V2.1-flash-kit.zip) · [📄 原厂 16MB 公包底包](原厂底包/9D3MR202.bin) · [🔗 需求来源 Issue #24](https://github.com/snow930/SnowMod-X99BIOS/issues/24)
 
-基于 [Issue #24](https://github.com/snow930/SnowMod-X99BIOS/issues/24) 机型并升级采用官方纯净无 IO 公包 `ZX-X99D3M V2.1` [`bak/9D3MR202.bin`](bak/9D3MR202.bin)（`$FID = 9D3MR202`，2026-01-29，未初始化出厂 ME `9.1.37.1002`，与原备份 `IFD`/`FV_MAIN`/`FV_BB` 逐字节一致）深度定制。**保留原机四通道 DDR3 内存布线与 PCIe/显示通道初始化，免去跨刷科脑导致的通道丢失与 DP 无输出问题**，刷完即可在全中文界面里直接调核心/缓存/SA 三路降压与全核鸡血，并原生支持 ReBAR 开箱即用。
+基于 [Issue #24](https://github.com/snow930/SnowMod-X99BIOS/issues/24) 机型并升级采用官方纯净无 IO 公包 `ZX-X99D3M V2.1` [`原厂底包/9D3MR202.bin`](原厂底包/9D3MR202.bin)（`$FID = 9D3MR202`，2026-01-29，未初始化出厂 ME `9.1.37.1002`，与原备份 `IFD`/`FV_MAIN`/`FV_BB` 逐字节一致）深度定制。**保留原机四通道 DDR3 内存布线与 PCIe/显示通道初始化，免去跨刷科脑导致的通道丢失与 DP 无输出问题**，刷完即可在全中文界面里直接调核心/缓存/SA 三路降压与全核鸡血，并原生支持 ReBAR 开箱即用。
 
 ---
 
@@ -76,7 +76,7 @@
 <summary>⚙️ 点击展开：底层架构与魔改技术详情</summary>
 
 1. **原厂硬件基座 & SnowMod 品牌印记**
-   - 前 8 MB IFD/ME（`0x000000..0x7FFFFF`）与原厂纯净公包 [`bak/9D3MR202.bin`](bak/9D3MR202.bin) 逐字节一致（未初始化出厂 ME `9.1.37.1002`，与原备份仅 ME 运行区 74 KB 初始 `0xFF` 及 NVRAM 差异，8 MB BIOS 区哈希不变）；完整保留原机 `SioDxeInit`、`GenericSio`、板载网卡/声卡驱动与静态 SMBIOS (`DAF4BF89`)。
+   - 前 8 MB IFD/ME（`0x000000..0x7FFFFF`）与原厂纯净公包 [`原厂底包/9D3MR202.bin`](原厂底包/9D3MR202.bin) 逐字节一致（未初始化出厂 ME `9.1.37.1002`，与原备份仅 ME 运行区 74 KB 初始 `0xFF` 及 NVRAM 差异，8 MB BIOS 区哈希不变）；完整保留原机 `SioDxeInit`、`GenericSio`、板载网卡/声卡驱动与静态 SMBIOS (`DAF4BF89`)。
    - `AMITSE.efi` (`B1DA0ADF`) 顶/底栏 PE 与 `.rsrc` 更新为 `SnowMod-X99BIOS`（重算 PE CheckSum）；注入 `SnowModBrandDxe` (`5A90D301`, `SnowMod-YJD3M-v5.6`) 更新 SMBIOS Type 0/1/2 Str 3/11（保留 Type 2 Str 1/2）。
    - `GraphicsConsole` (`43E7ABDD`) 与 `CsmVideo` (`29CF55F8`) Mode 0 统一从 `640×480` 补丁对齐为 `800×600`。
 2. **`A134C001` v5.6 + `PpmInitialize` 三点防覆写 + `A134S3Pei`**
@@ -107,7 +107,7 @@ Yingjie-ZX-X99D3M-V2.1/
 ├─ 微码开关工具.bat           # Win10/11 微码旁路开关
 ├─ fpt.exe / fptw64.exe / fparts.txt / idrvdll32e.DLL / pmxdll32e.DLL
 ├─ README.md / README_EN.md
-└─ bak/
+└─ 原厂底包/
    └─ 9D3MR202.bin                      # 原厂 16MB 纯净无IO公包底包（$FID = 9D3MR202，2026-01-29）
 ```
 
@@ -117,6 +117,6 @@ Yingjie-ZX-X99D3M-V2.1/
 | **`YJD3MZH_8M.bin`** | `8,388,608` | 甜点版 8MB 纯 BIOS Region | `b63443e3df0779533bf25655558b3907` | `b85a2c457ca00fba203f1fcacd3dda2f4c6469719774d3b132ba204cf7fe57b6` |
 | **`YJD3MZH_DEF.ROM`** | `16,777,216` | 原版默认版 16MB 完整镜像（老显卡兼容） | `5287d21fb08aeffed0a7bea30e0e9b9e` | `fcb1399a0f2ccbc07d871327fc69d95694d39cae59ee689e22dcc776de841cea` |
 | **`YJD3MZH_DEF_8M.bin`** | `8,388,608` | 原版默认版 8MB 纯 BIOS 区（老显卡兼容） | `584bade27a79c4d32d147e0d3282e124` | `9574056fa6eb4695c76c912fb3adf6a0d7ef971d4565c5c9098e1c65733df747` |
-| [`bak/9D3MR202.bin`](bak/9D3MR202.bin) | `16,777,216` | 原厂 16MB 纯净无IO公包底包（`9D3MR202`） | `65530bb730ebb4acb9df340b949dff05` | `dd079da8b5b3b8b20784dad6221ce198c507af88147ebb774b565d722365d76b` |
+| [`原厂底包/9D3MR202.bin`](原厂底包/9D3MR202.bin) | `16,777,216` | 原厂 16MB 纯净无IO公包底包（`9D3MR202`） | `65530bb730ebb4acb9df340b949dff05` | `dd079da8b5b3b8b20784dad6221ce198c507af88147ebb774b565d722365d76b` |
 
 </details>

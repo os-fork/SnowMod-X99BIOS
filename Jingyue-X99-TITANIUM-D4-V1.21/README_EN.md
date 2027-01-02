@@ -2,7 +2,7 @@
 
 > `兼容性体检.bat` creates a local hardware report without running FPT. Review it and press C to copy. Share only the JSON, never logs or backups.
 
-> **Windows kit v6.5**　Run `一键刷写BIOS.bat`. Match the filename in `board.json` as menu numbers can change. `B` backs up, `R` restores a matching local backup, `I` shows details. Keep `backups/` and `logs/`. Use `A → B` for a full backup or `A → E` to flash only the BIOS region from a registered ROM.
+> **Windows kit v6.5**　Run `一键刷写BIOS.bat`. Match the filename in `board.json` as menu numbers can change. `B` backs up, `R` restores a matching local backup, `I` shows details. Keep `本机备份/` and `日志/` (legacy `备份/` auto-detected on restore). Use `A → B` for a full backup or `A → E` to flash only the BIOS region from a registered ROM.
 
 ### Variant Selection (MBR OS Drives MUST Use `_DEF`)
 
@@ -14,7 +14,7 @@
 > **Supported Motherboard**: JGINYUE X99 TITANIUM D4 ATX V1.21 / V1.01 (Single-Socket LGA2011-3 DDR4, 8-series desktop ME, `$FID = X99H8816`, `2023-12-06` stock base, 16 MB SPI Flash) ｜ **Verification Status**: ✅ Community-tested (GitHub user [Zhyupe2468](https://github.com/snow930/SnowMod-X99BIOS/discussions/61) check-in: V1.01 cross-flashed cleanly with identical `$FID` & ME checksum; `E5 2690 v3` + DDR4 12G (8+4) + GT 720/P106-100, Sweet-Spot Default booted, dynamic all-core 3.5 GHz, IA `-60 mV` / CLR `-50 mV` / SA `-30 mV` stable; `Above 4G` enabled, keep CR 2T for mixed RAM; QQ group member **亚** check-in (2026-12-24): `E5-2696 v4` + 32 GB DDR4 (4×8 GB / 2400 MHz) + `AMD Radeon RX 580 2048SP` (GPT), `SnowMod-TID4-v5.1` flashed successfully and boots cleanly)
 > **Quick Entry**: [📥 Download One-Click Flash Kit](https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-TITANIUM-D4-V1.21/X99-TITANIUM-D4-V1.21-flash-kit.zip) ｜ [中文说明](README.md)
 
-Deeply customized from the official JGINYUE **X99 TITANIUM D4 ATX V1.21** stock BIOS [`bak/JGINYUE_X99M.bin`](bak/JGINYUE_X99M.bin) (`2024-05-08` package, `$FID = X99H8816`, SMBIOS `Intel / JGINYUE X99 TITANIUM D4`, `12/06/2023`), preserving stock IFD/ME, SMBIOS/DMI, and onboard hardware drivers; features Chinese–English reference & annotation UI, `A134C001` v5.1 dynamic all-core turbo unlock, 3-rail undervolting, power-limit decoupling, S3 resume persistence, and stock native Resizable BAR.
+Deeply customized from the official JGINYUE **X99 TITANIUM D4 ATX V1.21** stock BIOS [`原厂底包/JGINYUE_X99M.bin`](原厂底包/JGINYUE_X99M.bin) (`2024-05-08` package, `$FID = X99H8816`, SMBIOS `Intel / JGINYUE X99 TITANIUM D4`, `12/06/2023`), preserving stock IFD/ME, SMBIOS/DMI, and onboard hardware drivers; features Chinese–English reference & annotation UI, `A134C001` v5.1 dynamic all-core turbo unlock, 3-rail undervolting, power-limit decoupling, S3 resume persistence, and stock native Resizable BAR.
 
 ---
 
@@ -41,7 +41,7 @@ Deeply customized from the official JGINYUE **X99 TITANIUM D4 ATX V1.21** stock 
 
 > Full writes are disabled by default. Reserve full ROMs for programmer recovery after checking the board.
 2. Clear CMOS (or `F3` → `F4` in BIOS) and tune **`Intel 平台设置 → 超频设置`** (`偏移符号` MUST be `[-]`).
-3. Select by filename, confirm the exact board ID and enter `Y`. The tool backs up to `backups/` and verifies readback.
+3. Select by filename, confirm the exact board ID and enter `Y`. The tool backs up to `本机备份/` and verifies readback.
 
 ---
 
@@ -58,7 +58,7 @@ Deeply customized from the official JGINYUE **X99 TITANIUM D4 ATX V1.21** stock 
 | **`TID4ZH_DEF_8M.bin`** | 8,388,608 | `a14270f06feb08920c8f0037ff484cb6` | `57d2d851c872f41de4e6c0d600b9fcc75bc06b55e33814ec2da5e6df79d13418` |
 | **`TID4ZH.ROM`** | 16,777,216 | `dfb4acdaeb1bb0a1ae06737afb7baaf2` | `40230752befdf0af00aab67c05048b2844be0739366af6944bdb4f6d5eae0fac` |
 | **`TID4ZH_DEF.ROM`** | 16,777,216 | `b775f3b5ecfcc600f06f1b97a4833506` | `a13adf8706886c070fe5fecc6feb5c62b5aafd99fd8ff6c0213935ae8cc0b5a9` |
-| [`bak/JGINYUE_X99M.bin`](bak/JGINYUE_X99M.bin) | 16,777,216 | `769c5792ff5e319c2c0bbe93803d9842` | `3baa38e3d705a8bbcf7ec036f269aea40fc894ea42d95e2ba1ff9b36fd15d9f5` |
+| [`原厂底包/JGINYUE_X99M.bin`](原厂底包/JGINYUE_X99M.bin) | 16,777,216 | `769c5792ff5e319c2c0bbe93803d9842` | `3baa38e3d705a8bbcf7ec036f269aea40fc894ea42d95e2ba1ff9b36fd15d9f5` |
 | `fparts.txt` | 9,857 | `98e6115a9af61d0e3ccbd4d92bad7177` | `85692f7cfe2488c15329660461bc79991288ca917df36703d08e972ac11cf9f` |
 | `fpt.exe` | 688,816 | `ba1f937958ddf06165b5323332b86414` | `96f4785b1488b9b2dbe7a33aa32fcadceb79ef7f28d0296bb183355fc002598b` |
 | `fptw64.exe` | 1,325,016 | `7ca20261da7995b382c11a15b2171553` | `b7e942e903f5f6bba84c3e9294edc8cc097c1173ca249a41a4cca1ab9e15a697` |

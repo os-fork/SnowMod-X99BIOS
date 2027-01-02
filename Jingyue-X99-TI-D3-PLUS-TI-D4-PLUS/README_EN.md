@@ -2,7 +2,7 @@
 
 > `兼容性体检.bat` creates a local hardware report without running FPT. Review it and press C to copy. Share only the JSON, never logs or backups.
 
-> **Windows kit v6.5**　Run `一键刷写BIOS.bat`. Match the filename in `board.json` as menu numbers can change. `B` backs up, `R` restores a matching local backup, `I` shows details. Keep `backups/` and `logs/`. Use `A → B` for a full backup or `A → E` to flash only the BIOS region from a registered ROM.
+> **Windows kit v6.5**　Run `一键刷写BIOS.bat`. Match the filename in `board.json` as menu numbers can change. `B` backs up, `R` restores a matching local backup, `I` shows details. Keep `本机备份/` and `日志/` (legacy `备份/` auto-detected on restore). Use `A → B` for a full backup or `A → E` to flash only the BIOS region from a registered ROM.
 
 ### Variant Selection (MBR OS Drives MUST Use `_DEF`)
 
@@ -21,7 +21,7 @@
 >
 > **Quick Entry**: [📦 Download One-Click Flash Kit (`X99-TI-D3-PLUS-flash-kit.zip`)](https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-TI-D3-PLUS/X99-TI-D3-PLUS-flash-kit.zip) ｜ [中文说明](README.md)
 
-A dynamic all-core turbo unlock BIOS deeply customized from the official JGINYUE **2025-08-14 X99-TI D3 PLUS stock base image** [`bak/J99TI302.bin`](bak/J99TI302.bin), featuring an out-of-the-box Chinese–English reference & annotation UI. Say goodbye to fixed, non-tunable turbo drivers: adjust Core & Cache negative voltage offsets, ratios, and memory timings directly inside the Chinese BIOS menu, with native Resizable BAR enabled out of the box.
+A dynamic all-core turbo unlock BIOS deeply customized from the official JGINYUE **2025-08-14 X99-TI D3 PLUS stock base image** [`原厂底包/J99TI302.bin`](原厂底包/J99TI302.bin), featuring an out-of-the-box Chinese–English reference & annotation UI. Say goodbye to fixed, non-tunable turbo drivers: adjust Core & Cache negative voltage offsets, ratios, and memory timings directly inside the Chinese BIOS menu, with native Resizable BAR enabled out of the box.
 
 ---
 
@@ -48,7 +48,7 @@ A dynamic all-core turbo unlock BIOS deeply customized from the official JGINYUE
 ## 🚀 3-Step Flash & Quick Start
 
 ### Step 1: Flash the Firmware
-- **Windows Primary (8 MB BIOS Region Only)**: Place the folder in a short ASCII-only path (e.g. `D:\TID3\`), right-click [`一键刷写BIOS.bat`](一键刷写BIOS.bat) → **Run as Administrator**. Choose `[1]` Sweet-Spot Default (or `[2]` Stock Default for legacy GPUs); the script runs hardware pre-checks, backs up `backups/<run>-bios.bin`, flashes `TID3ZH_8M.bin`, and performs read-back verification—press `Y` when FPT prompts.
+- **Windows Primary (8 MB BIOS Region Only)**: Place the folder in a short ASCII-only path (e.g. `D:\TID3\`), right-click [`一键刷写BIOS.bat`](一键刷写BIOS.bat) → **Run as Administrator**. Choose `[1]` Sweet-Spot Default (or `[2]` Stock Default for legacy GPUs); the script runs hardware pre-checks, backs up `本机备份/<run>-BIOS备份.bin`, flashes `TID3ZH_8M.bin`, and performs read-back verification—press `Y` when FPT prompts.
 > Full writes are disabled by default. Reserve full ROMs for programmer recovery after checking the board.
 - **DOS Method**: Copy to a FreeDOS bootable USB drive, boot into DOS, run [`X_DOS.bat`](X_DOS.bat), and press `Y`.
 
@@ -97,7 +97,7 @@ A dynamic all-core turbo unlock BIOS deeply customized from the official JGINYUE
 
 - **Q: How do I roll back to my pre-flash backup or the official stock base BIOS?**
 Use R in 一键刷写BIOS.bat to restore a verified local BIOS backup.
-  - **Restore official stock base image**: Copy [`bak/J99TI302.bin`](bak/J99TI302.bin) to the current directory and run `fptw64.exe -f J99TI302.bin` (or flash this 16 MB stock firmware with an SPI programmer).
+  - **Restore official stock base image**: Copy [`原厂底包/J99TI302.bin`](原厂底包/J99TI302.bin) to the current directory and run `fptw64.exe -f J99TI302.bin` (or flash this 16 MB stock firmware with an SPI programmer).
   - **Restore Win10/11 stock microcode**: Run [`微码开关工具.bat`](微码开关工具.bat) again and press `R` for lossless restoration.
 
 ---
@@ -149,7 +149,7 @@ Jingyue-X99-TI-D3-PLUS/
 ├─ 微码开关工具.bat           # Windows 10/11 Microsoft-signed microcode bypass script
 ├─ fpt.exe / fptw64.exe / fparts.txt / idrvdll32e.DLL / pmxdll32e.DLL
 ├─ README.md                           # Chinese documentation
-└─ bak/
+└─ 原厂底包/
    └─ J99TI302.bin                     # Official JGINYUE stock X99-TI D3 PLUS (2025-08-14 Stock-BIOS release) 16MB base backup
 ```
 
@@ -159,6 +159,6 @@ Jingyue-X99-TI-D3-PLUS/
 | **`TID3ZH_DEF_8M.bin`** | `8,388,608` | Stock-default 8MB pure BIOS region (stock defaults kept, legacy/non-GOP GPU compatible) | `a8d420bdb13b1f0d830a30b71960324b` | `af2836e0bd957803ccac7465e9223502d3e841389c62da45dae05f434c87039a` |
 | **`TID3ZH.ROM`** | `16,777,216` | Modded 16MB full image (lower 8MB IFD/ME byte-for-byte identical to stock) | `78cb29c5f15d30f72bc6e296b82d8a27` | `ecb5aa6f1fbb51ec5086368da4e1ff97c6603925027456e5980c7b4cc210c9b7` |
 | **`TID3ZH_DEF.ROM`** | `16,777,216` | Stock-default 16MB full image (lower 8MB stock IFD/ME, stock defaults kept, legacy GPU compatible) | `ad1d9dfd0f3c8d448a30dade42c23f2a` | `5ed25f57d473057a8762c6822633bcf7e7288a61d622986ad1322ea3fbb7ea82` |
-| [`bak/J99TI302.bin`](bak/J99TI302.bin) | `16,777,216` | Official stock 16MB base image (`J99TI302`, 2025-08-14) | `f6fe5d276a0d533bc4494b1c265683aa` | `ca3b97a78a903281a332311357864b1a2facd35bdb4649c156fcb9ea3e526a20` |
+| [`原厂底包/J99TI302.bin`](原厂底包/J99TI302.bin) | `16,777,216` | Official stock 16MB base image (`J99TI302`, 2025-08-14) | `f6fe5d276a0d533bc4494b1c265683aa` | `ca3b97a78a903281a332311357864b1a2facd35bdb4649c156fcb9ea3e526a20` |
 
 </details>

@@ -2,7 +2,7 @@
 
 > `兼容性体检.bat` 只读检测硬件，不运行 FPT。检查内容后按 C 复制。反馈时仅分享兼容性 JSON，切勿公开原始日志或备份。
 
-> **Windows 套件 v6.5**　运行 `一键刷写BIOS.bat`，以 `board.json` 和实际文件名为准，菜单编号随文件变化。`B` 仅备份，`R` 恢复本机备份，`I` 查看信息。请保存 `backups/` 和 `logs/`。`A → B` 单独备份整片，`A → E` 从已登记 ROM 提取并仅写 BIOS 区。
+> **Windows 套件 v6.5**　运行 `一键刷写BIOS.bat`，以 `board.json` 和实际文件名为准，菜单编号随文件变化。`B` 仅备份，`R` 恢复本机备份，`I` 查看信息。请保存 `本机备份/` 和 `日志/`（兼容读取旧版 `本机备份/`）。`A → B` 单独备份整片，`A → E` 从已登记 ROM 提取并仅写 BIOS 区。
 
 ### 选版必看（MBR 系统盘必选 `_DEF`）
 
@@ -14,7 +14,7 @@
 > **适用主板**：精粤 JGINYUE X99 TITANIUM D4 大板 V1.21 / V1.01（单路 LGA2011-3 DDR4，桌面 8 系芯片组 ME，`$FID = X99H8816`，`2023-12-06` 原厂还原底包，16 MB SPI Flash） ｜ **验证状态**：✅ 社区已实测（GitHub 玩家 [Zhyupe2468](https://github.com/snow930/SnowMod-X99BIOS/discussions/61) 实测打卡：V1.01 原厂板通刷成功，ME 与 `$FID` 完全一致；`E5 2690 v3` + DDR4 12G（8+4）+ GT 720/P106-100，甜点默认版点亮，动态全核 3.5GHz，IA `-60 mV` / CLR `-50 mV` / SA `-30 mV` 稳定运行；`Above 4G` 已开启，混插内存建议保持 CR 2T；QQ 群友 **亚** 实测打卡（2026-12-24）：`E5-2696 v4` + 32 GB DDR4（4×8 GB / 2400 MHz）+ `AMD Radeon RX 580 2048SP`（GPT），`SnowMod-TID4-v5.1` 更新成功并正常进系统）
 > **快速入口**：[📥 下载一键刷写套件](https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-TITANIUM-D4-V1.21/X99-TITANIUM-D4-V1.21-flash-kit.zip) ｜ [English](README_EN.md)
 
-基于精粤官网 **X99 TITANIUM D4 大板 V1.21** 套件（`2024-05-08` 包内 `1.bios还原U盘自动刷` 原厂还原底包 [`bak/JGINYUE_X99M.bin`](bak/JGINYUE_X99M.bin)，`$FID = X99H8816`，SMBIOS `Intel / JGINYUE X99 TITANIUM D4`，`12/06/2023`）深度定制，完整保留原厂 IFD/ME、SMBIOS/DMI 硬件标识与板载硬件驱动；提供中英对照与批注菜单、`A134C001` v5.1 全动态鸡血与三路负压、功耗墙解耦、S3 唤醒恢复与原厂原生 Resizable BAR。
+基于精粤官网 **X99 TITANIUM D4 大板 V1.21** 套件（`2024-05-08` 包内 `1.bios还原U盘自动刷` 原厂还原底包 [`原厂底包/JGINYUE_X99M.bin`](原厂底包/JGINYUE_X99M.bin)，`$FID = X99H8816`，SMBIOS `Intel / JGINYUE X99 TITANIUM D4`，`12/06/2023`）深度定制，完整保留原厂 IFD/ME、SMBIOS/DMI 硬件标识与板载硬件驱动；提供中英对照与批注菜单、`A134C001` v5.1 全动态鸡血与三路负压、功耗墙解耦、S3 唤醒恢复与原厂原生 Resizable BAR。
 
 ---
 
@@ -35,7 +35,7 @@
 > 2. **按显卡选择 `[1]` 或 `[2]`**：
 >    - 现代支持 UEFI GOP 的显卡 + GPT 系统盘请选 **`[1]` 甜点默认版**（`TID4ZH_8M.bin`，默认关 CSM、开 Above 4G/原生 ReBAR）；
 >    - 老显卡、无 GOP 亮机卡或 MBR 引导，请选 **`[2]` 原版默认版**（`TID4ZH_DEF_8M.bin`，保留全部魔改功能与菜单解锁但四重默认恢复原厂设置）。
-> 3. **强烈推荐仅刷 8 MB BIOS 区**：优先运行 **`一键刷写BIOS.bat`**（自动备份原片至 `backups/<run>-bios.bin`、8MB 硬拦截与 `SHA256` 回读校验）。编程器夹子刷写时必须整片写入 16 MB `.ROM`（严禁夹写 `_8M.bin`）。
+> 3. **强烈推荐仅刷 8 MB BIOS 区**：优先运行 **`一键刷写BIOS.bat`**（自动备份原片至 `本机本机备份/<run>-BIOS备份.bin`、8MB 硬拦截与 `SHA256` 回读校验）。编程器夹子刷写时必须整片写入 16 MB `.ROM`（严禁夹写 `_8M.bin`）。
 > 4. **避免中文 BIOS 乱码**：使用 `_DEF` 原版默认版或开启 CSM 时，**切勿在 `视频 (Video) = 传统模式 (Legacy)` 状态下直接开启 `大于 4G 地址解码`（Above 4G Decoding）**（会导致传统 VBE 初始化失败、回退 80×25 纯文本模式而满屏乱码）。现代 UEFI 显卡如需开启 4G/ReBAR，请直接刷甜点版并断电清 CMOS，或在 BIOS 内按顺序操作：**先将 `CSM → 视频` 改为 `UEFI` 保存重启 → 再禁用 `CSM` → 最后开启 `Above 4G` / `ReBAR`**。若已出现乱码，断电清 CMOS 即可恢复。
 
 ---
@@ -46,7 +46,7 @@
 
 1. 将解压后的目录放到**纯英文短路径**下（例如 `D:\TID4\`）。
 2. 以管理员身份运行 `一键刷写BIOS.bat`，核对型号、PCB 版本和引导模式。
-3. 按文件名选择固件，核对完整型号后输入 `Y`。脚本先备份到 `backups/`，写入后回读校验。
+3. 按文件名选择固件，核对完整型号后输入 `Y`。脚本先备份到 `本机备份/`，写入后回读校验。
 
 > Windows 默认关闭整片写入。完整 ROM 仅供核对板型后使用编程器恢复。
 
@@ -82,7 +82,7 @@
 | **`TID4ZH_DEF_8M.bin`** | 8,388,608 | `a14270f06feb08920c8f0037ff484cb6` | `57d2d851c872f41de4e6c0d600b9fcc75bc06b55e33814ec2da5e6df79d13418` |
 | **`TID4ZH.ROM`** | 16,777,216 | `dfb4acdaeb1bb0a1ae06737afb7baaf2` | `40230752befdf0af00aab67c05048b2844be0739366af6944bdb4f6d5eae0fac` |
 | **`TID4ZH_DEF.ROM`** | 16,777,216 | `b775f3b5ecfcc600f06f1b97a4833506` | `a13adf8706886c070fe5fecc6feb5c62b5aafd99fd8ff6c0213935ae8cc0b5a9` |
-| [`bak/JGINYUE_X99M.bin`](bak/JGINYUE_X99M.bin) | 16,777,216 | `769c5792ff5e319c2c0bbe93803d9842` | `3baa38e3d705a8bbcf7ec036f269aea40fc894ea42d95e2ba1ff9b36fd15d9f5` |
+| [`原厂底包/JGINYUE_X99M.bin`](原厂底包/JGINYUE_X99M.bin) | 16,777,216 | `769c5792ff5e319c2c0bbe93803d9842` | `3baa38e3d705a8bbcf7ec036f269aea40fc894ea42d95e2ba1ff9b36fd15d9f5` |
 | `fparts.txt` | 9,857 | `98e6115a9af61d0e3ccbd4d92bad7177` | `85692f7cfe2488c15329660461bc79991288ca917df36703d08e972ac11cf9f` |
 | `fpt.exe` | 688,816 | `ba1f937958ddf06165b5323332b86414` | `96f4785b1488b9b2dbe7a33aa32fcadceb79ef7f28d0296bb183355fc002598b` |
 | `fptw64.exe` | 1,325,016 | `7ca20261da7995b382c11a15b2171553` | `b7e942e903f5f6bba84c3e9294edc8cc097c1173ca249a41a4cca1ab9e15a697` |

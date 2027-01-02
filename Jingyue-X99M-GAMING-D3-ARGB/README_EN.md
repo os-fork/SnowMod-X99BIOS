@@ -2,7 +2,7 @@
 
 > `兼容性体检.bat` creates a local hardware report without running FPT. Review it and press C to copy. Share only the JSON, never logs or backups.
 
-> **Windows kit v6.5**　Run `一键刷写BIOS.bat`. Match the filename in `board.json` as menu numbers can change. `B` backs up, `R` restores a matching local backup, `I` shows details. Keep `backups/` and `logs/`. Use `A → B` for a full backup or `A → E` to flash only the BIOS region from a registered ROM.
+> **Windows kit v6.5**　Run `一键刷写BIOS.bat`. Match the filename in `board.json` as menu numbers can change. `B` backs up, `R` restores a matching local backup, `I` shows details. Keep `本机备份/` and `日志/` (legacy `备份/` auto-detected on restore). Use `A → B` for a full backup or `A → E` to flash only the BIOS region from a registered ROM.
 
 ### Variant Selection (MBR OS Drives MUST Use `_DEF`)
 
@@ -19,7 +19,7 @@
 >
 > **Quick Entry**: [📦 Download One-Click Flash Kit (`X99M-GAMING-D3-ARGB-flash-kit.zip`)](https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99M-GAMING-D3-ARGB/X99M-GAMING-D3-ARGB-flash-kit.zip) ｜ [中文说明](README.md)
 
-A dynamic all-core turbo unlock BIOS deeply customized from the official JGINYUE **`X9MPS007` non-turbo-unlocked stock base image** [`bak/X9MPS007.bin`](bak/X9MPS007.bin), featuring an out-of-the-box Chinese–English reference & annotation UI. Unlike the official fixed-parameter turbo-unlock build, this build lets you tune 3-rail Core, Cache, and SA negative voltage offsets, ratios, and memory timings directly in the Chinese menu, with native Resizable BAR enabled by default.
+A dynamic all-core turbo unlock BIOS deeply customized from the official JGINYUE **`X9MPS007` non-turbo-unlocked stock base image** [`原厂底包/X9MPS007.bin`](原厂底包/X9MPS007.bin), featuring an out-of-the-box Chinese–English reference & annotation UI. Unlike the official fixed-parameter turbo-unlock build, this build lets you tune 3-rail Core, Cache, and SA negative voltage offsets, ratios, and memory timings directly in the Chinese menu, with native Resizable BAR enabled by default.
 
 ---
 
@@ -46,7 +46,7 @@ A dynamic all-core turbo unlock BIOS deeply customized from the official JGINYUE
 ## 🚀 3-Step Flash & Quick Start
 
 ### Step 1: Flash the Firmware
-- **Windows Primary (8 MB BIOS Region Only)**: Place the folder in a short ASCII-only path (e.g. `D:\MGD3\`), right-click [`一键刷写BIOS.bat`](一键刷写BIOS.bat) → **Run as Administrator**. Choose `[1]` Sweet-Spot Default (or `[2]` Stock Default for legacy GPUs); the script runs hardware pre-checks, backs up `backups/<run>-bios.bin`, flashes `MGD3ZH_8M.bin`, and performs read-back verification—press `Y` when FPT prompts.
+- **Windows Primary (8 MB BIOS Region Only)**: Place the folder in a short ASCII-only path (e.g. `D:\MGD3\`), right-click [`一键刷写BIOS.bat`](一键刷写BIOS.bat) → **Run as Administrator**. Choose `[1]` Sweet-Spot Default (or `[2]` Stock Default for legacy GPUs); the script runs hardware pre-checks, backs up `本机备份/<run>-BIOS备份.bin`, flashes `MGD3ZH_8M.bin`, and performs read-back verification—press `Y` when FPT prompts.
 > Full writes are disabled by default. Reserve full ROMs for programmer recovery after checking the board.
 - **DOS Method**: Copy to a FreeDOS bootable USB drive, boot into DOS, run [`X_DOS.bat`](X_DOS.bat), and press `Y`.
 
@@ -100,7 +100,7 @@ A dynamic all-core turbo unlock BIOS deeply customized from the official JGINYUE
 
 - **Q: How do I roll back to my pre-flash backup or the official stock base BIOS?**
 Use R in 一键刷写BIOS.bat to restore a verified local BIOS backup.
-  - **Restore official stock base image**: Copy [`bak/X9MPS007.bin`](bak/X9MPS007.bin) to the directory and run `fptw64.exe -f X9MPS007.bin` (or flash this 16 MB stock base image with an SPI programmer).
+  - **Restore official stock base image**: Copy [`原厂底包/X9MPS007.bin`](原厂底包/X9MPS007.bin) to the directory and run `fptw64.exe -f X9MPS007.bin` (or flash this 16 MB stock base image with an SPI programmer).
   - **Restore Win10/11 stock microcode**: Run [`微码开关工具.bat`](微码开关工具.bat) again and press `R` for lossless restoration.
 
 ---
@@ -140,7 +140,7 @@ Use R in 一键刷写BIOS.bat to restore a verified local BIOS backup.
 <details>
 <summary>📦 Click to expand: Directory File List & MD5 / SHA-256 Checksums</summary>
 
-> **`bak/` Folder Note**: [`X9MPS007.bin`](bak/X9MPS007.bin) inside `bak/` is the official stock BIOS file for **JGINYUE X99M GAMING D3/ARGB** used as the base for this mod (full 16 MB stock image, also used for lower-8 MB comparison and stock rollback).
+> **`原厂底包/` Folder Note**: [`X9MPS007.bin`](原厂底包/X9MPS007.bin) inside `原厂底包/` is the official stock BIOS file for **JGINYUE X99M GAMING D3/ARGB** used as the base for this mod (full 16 MB stock image, also used for lower-8 MB comparison and stock rollback).
 
 ```text
 Jingyue-X99M-GAMING-D3-ARGB/
@@ -154,7 +154,7 @@ Jingyue-X99M-GAMING-D3-ARGB/
 ├─ 微码开关工具.bat           # Windows 10/11 Microsoft-signed microcode bypass script
 ├─ fpt.exe / fptw64.exe / fparts.txt / idrvdll32e.DLL / pmxdll32e.DLL
 ├─ README.md                           # Chinese documentation
-└─ bak/
+└─ 原厂底包/
    └─ X9MPS007.bin                     # Stock base BIOS for this board (X99M GAMING D3/ARGB, 2026-03-18, 16MB)
 ```
 
@@ -164,6 +164,6 @@ Jingyue-X99M-GAMING-D3-ARGB/
 | **`MGD3ZH_DEF_8M.bin`** | `8,388,608` | Stock-default 8MB pure BIOS region (stock defaults kept, legacy/non-GOP GPU compatible) | `eba96369e70d9013143c4e0d28b5f49f` | `523a9c3edb458e99f1b5555880ca78cbf633f4bee5fa2e9e7e4ee70cf0c27120` |
 | **`MGD3ZH.ROM`** | `16,777,216` | Modded 16MB full image (lower 8MB IFD/ME byte-for-byte identical to stock) | `04bed15ae6c0b2f7edacc8ccf4eb4abb` | `92f3c3e28beba191cd337cb3996bb53c5a6d7d31447e05acdc403506b9f412d9` |
 | **`MGD3ZH_DEF.ROM`** | `16,777,216` | Stock-default 16MB full image (lower 8MB stock IFD/ME, stock defaults kept, legacy GPU compatible) | `fada73bd6c302eec8a716b86ebd5b6ca` | `829f2b3cc52c7b47f09428b43bc8599f8597d6a9ae2ed8254e3f3ede143d59f2` |
-| [`bak/X9MPS007.bin`](bak/X9MPS007.bin) | `16,777,216` | Official stock 16MB base image (`X9MPS007`, 2026-03-18) | `b62f01a279a195a18cd700e56e66a5ba` | `9d52305975bcf093741eb7f0c39bfa95cabd12c3d3ab3f82f8ae7ab9b68713fd` |
+| [`原厂底包/X9MPS007.bin`](原厂底包/X9MPS007.bin) | `16,777,216` | Official stock 16MB base image (`X9MPS007`, 2026-03-18) | `b62f01a279a195a18cd700e56e66a5ba` | `9d52305975bcf093741eb7f0c39bfa95cabd12c3d3ab3f82f8ae7ab9b68713fd` |
 
 </details>

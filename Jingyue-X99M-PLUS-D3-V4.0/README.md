@@ -2,7 +2,7 @@
 
 > `兼容性体检.bat` 只读检测硬件，不运行 FPT。检查内容后按 C 复制。反馈时仅分享兼容性 JSON，切勿公开原始日志或备份。
 
-> **Windows 套件 v6.5**　运行 `一键刷写BIOS.bat`，以 `board.json` 和实际文件名为准，菜单编号随文件变化。`B` 仅备份，`R` 恢复本机备份，`I` 查看信息。请保存 `backups/` 和 `logs/`。`A → B` 单独备份整片，`A → E` 从已登记 ROM 提取并仅写 BIOS 区。
+> **Windows 套件 v6.5**　运行 `一键刷写BIOS.bat`，以 `board.json` 和实际文件名为准，菜单编号随文件变化。`B` 仅备份，`R` 恢复本机备份，`I` 查看信息。请保存 `本机备份/` 和 `日志/`（兼容读取旧版 `本机备份/`）。`A → B` 单独备份整片，`A → E` 从已登记 ROM 提取并仅写 BIOS 区。
 
 ### 选版必看（MBR 系统盘必选 `_DEF`）
 
@@ -17,7 +17,7 @@
 >
 > **快速入口**：[📦 下载一键刷写套件 (`X99M-PLUS-D3-V4.0-flash-kit.zip`)](https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99M-PLUS-D3-V4.0/X99M-PLUS-D3-V4.0-flash-kit.zip)
 
-基于精粤 **X99M-PLUS D3 V3.1 / V4.0** 原厂镜像 [`bak/X9D33104.bin`](bak/X9D33104.bin) 按 **SnowMod v5** 体系深度定制的开箱即用中英对照与批注菜单的全动态鸡血 BIOS。支持在中文菜单直接调节 **IA / CLR / SA 三路独立负压**，并移植了原生 Resizable BAR（与`大于 4G 地址解码`单开关联动，免运行工具）。
+基于精粤 **X99M-PLUS D3 V3.1 / V4.0** 原厂镜像 [`原厂底包/X9D33104.bin`](原厂底包/X9D33104.bin) 按 **SnowMod v5** 体系深度定制的开箱即用中英对照与批注菜单的全动态鸡血 BIOS。支持在中文菜单直接调节 **IA / CLR / SA 三路独立负压**，并移植了原生 Resizable BAR（与`大于 4G 地址解码`单开关联动，免运行工具）。
 
 ---
 
@@ -44,7 +44,7 @@
 ## 🚀 三步刷写与上手
 
 ### 第一步：刷入固件
-- **Windows 首选（仅刷 8 MB BIOS 区）**：将目录放到纯英文短路径下（如 `D:\X99MD3_V40\`），右键 [`一键刷写BIOS.bat`](一键刷写BIOS.bat) → **以管理员身份运行**。按提示选 `[1]` 甜点默认版（或老显卡选 `[2]` 原版默认版），脚本会自动硬件预检、备份 `backups/<run>-bios.bin`、刷入 `X99MD3ZH_V40_8M.bin` 并执行 `fc /b` 回读校验，FPT 提示时按 `Y`。
+- **Windows 首选（仅刷 8 MB BIOS 区）**：将目录放到纯英文短路径下（如 `D:\X99MD3_V40\`），右键 [`一键刷写BIOS.bat`](一键刷写BIOS.bat) → **以管理员身份运行**。按提示选 `[1]` 甜点默认版（或老显卡选 `[2]` 原版默认版），脚本会自动硬件预检、备份 `本机本机备份/<run>-BIOS备份.bin`、刷入 `X99MD3ZH_V40_8M.bin` 并执行 `fc /b` 回读校验，FPT 提示时按 `Y`。
 > Windows 默认关闭整片写入。完整 ROM 仅供核对板型后使用编程器恢复。
 - **DOS 方式**：复制到 FreeDOS 启动 U 盘，引导进入 DOS 后运行 [`X_DOS.bat`](X_DOS.bat) 并按 `Y`。
 
@@ -97,7 +97,7 @@
 
 - **Q：怎么回退到刷机前或官方原厂底包？**
 使用 一键刷写BIOS.bat 的 R 恢复已校验的本机 BIOS 备份。
-  - **退回官方原厂底包**：将 [`bak/X9D33104.bin`](bak/X9D33104.bin) 复制到当前目录并执行 `fptw64.exe -f X9D33104.bin`（或使用编程器烧录该 16 MB 原厂底包）。
+  - **退回官方原厂底包**：将 [`原厂底包/X9D33104.bin`](原厂底包/X9D33104.bin) 复制到当前目录并执行 `fptw64.exe -f X9D33104.bin`（或使用编程器烧录该 16 MB 原厂底包）。
   - **恢复 Win10/11 原版微码**：再次运行 [`微码开关工具.bat`](微码开关工具.bat) 按 `R` 即可无损还原。
 
 ---
@@ -108,8 +108,8 @@
 <summary>⚙️ 点击展开：底层架构与魔改技术详情</summary>
 
 1. **原厂基底完整保留（IFD / ME / SMBIOS / 硬件驱动）**
-   - 基于精粤 **X99M-PLUS D3 V3.1 / V4.0**（套件 `X99M-PLUS-D3 V3.1_004_H81_B85_Q85_Z87_2022-2-23`，原厂镜像 [`bak/X9D33104.bin`](bak/X9D33104.bin)，`$FID = X9MP2004`，BIOS 日期 `02/23/2022`，SMBIOS Type 2 保留原厂 `JGINYUE / X99M-PLUS D3`）。
-   - `X99MD3ZH_V40.ROM` 前 8 MB（`0x00000000–0x007FFFFF`，Flash Descriptor / IFD + Intel ME）与 [`bak/X9D33104.bin`](bak/X9D33104.bin) 逐字节一致；
+   - 基于精粤 **X99M-PLUS D3 V3.1 / V4.0**（套件 `X99M-PLUS-D3 V3.1_004_H81_B85_Q85_Z87_2022-2-23`，原厂镜像 [`原厂底包/X9D33104.bin`](原厂底包/X9D33104.bin)，`$FID = X9MP2004`，BIOS 日期 `02/23/2022`，SMBIOS Type 2 保留原厂 `JGINYUE / X99M-PLUS D3`）。
+   - `X99MD3ZH_V40.ROM` 前 8 MB（`0x00000000–0x007FFFFF`，Flash Descriptor / IFD + Intel ME）与 [`原厂底包/X9D33104.bin`](原厂底包/X9D33104.bin) 逐字节一致；
    - 完整保留原厂 `DAF4BF89` SMBIOS 静态表（`JGINYUE / X99M-PLUS D3 / V3.1`）、NCT5532D SmartFan 智能温控、NVMe 协议栈、TPM 1.2/2.0 及原厂板载网卡 / 音频驱动；
    - 通过 `SnowModBrandDxe`（`5A90D301`，`ReadyToBoot`）、`AMITSE.efi` 顶底栏补丁与 `800×600 8bpp` SnowMod 开机 Logo 实现统一品牌印记，同时**严格保留 SMBIOS Type 2 原厂厂商与型号**（仅更新 Type 2 Version 为 `V3.1/V4.0 / SnowMod-V40`）。
 2. **中英对照与批注菜单 + 同源 SimSun 16px 点阵字库**
@@ -151,7 +151,7 @@ Jingyue-X99M-PLUS-D3-V4.0/
 ├─ 微码开关工具.bat                 # Windows 10/11 微软签名微码旁路脚本
 ├─ fpt.exe / fptw64.exe / fparts.txt / idrvdll32e.DLL / pmxdll32e.DLL
 ├─ README.md                                 # 本说明文档
-└─ bak/
+└─ 原厂底包/
    └─ X9D33104.bin                           # 原厂 X99M-PLUS D3 V3.1/V4.0 (X9MP2004) 16MB 底包备份
 ```
 
@@ -161,6 +161,6 @@ Jingyue-X99M-PLUS-D3-V4.0/
 | **`X99MD3ZH_V40_DEF_8M.bin`** | `8,388,608` | 原版默认版 8MB 纯 BIOS 区（保持原厂默认设置，老显卡/无 GOP 兼容） | `95d81f8a8ff272503498042ed03c9cad` | `2170b6659f9c1486d1d0cdb61a0c9a4b6bf09ed626bd454bdf9af73f2bf2ef26` |
 | **`X99MD3ZH_V40.ROM`** | `16,777,216` | 魔改 16MB 完整镜像（前 8MB IFD/ME 与原厂逐字节一致） | `ef07b4a23ff2e0f9f488ee1fcef86998` | `514f8fc9d72a5735df69ee9f46e7402235c82c5ce9531daf29a18cf774c3e73c` |
 | **`X99MD3ZH_V40_DEF.ROM`** | `16,777,216` | 原版默认版 16MB 完整镜像（前 8MB 原厂 IFD/ME，保持原厂默认设置，老显卡兼容） | `f23455235068ed5aecdea75f4be12ed7` | `34b5a01672116f1404a68167dc5a9f9ba6243e85e684f17f4ec4d2340752a2dd` |
-| [`bak/X9D33104.bin`](bak/X9D33104.bin) | `16,777,216` | 原厂 16MB 底包（`X9MP2004`，2022-02-23） | `ed8090667dff16c98bef003e1b4f59c8` | `d1f50deb2fe6ab199e957fcfaa001e2945b165de3738f2ea6d050806f330b308` |
+| [`原厂底包/X9D33104.bin`](原厂底包/X9D33104.bin) | `16,777,216` | 原厂 16MB 底包（`X9MP2004`，2022-02-23） | `ed8090667dff16c98bef003e1b4f59c8` | `d1f50deb2fe6ab199e957fcfaa001e2945b165de3738f2ea6d050806f330b308` |
 
 </details>

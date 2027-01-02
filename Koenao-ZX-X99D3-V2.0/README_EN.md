@@ -2,7 +2,7 @@
 
 > `兼容性体检.bat` creates a local hardware report without running FPT. Review it and press C to copy. Share only the JSON, never logs or backups.
 
-> **Windows kit v6.5**　Run `一键刷写BIOS.bat`. Match the filename in `board.json` as menu numbers can change. `B` backs up, `R` restores a matching local backup, `I` shows details. Keep `backups/` and `logs/`. Use `A → B` for a full backup or `A → E` to flash only the BIOS region from a registered ROM.
+> **Windows kit v6.5**　Run `一键刷写BIOS.bat`. Match the filename in `board.json` as menu numbers can change. `B` backs up, `R` restores a matching local backup, `I` shows details. Keep `本机备份/` and `日志/` (legacy `备份/` auto-detected on restore). Use `A → B` for a full backup or `A → E` to flash only the BIOS region from a registered ROM.
 
 ### Variant Selection (MBR OS Drives MUST Use `_DEF`)
 
@@ -15,9 +15,9 @@
 > **Verification Status**: ✅ Community-tested (Bilibili user [大西瓜没你甜](https://www.bilibili.com/video/BV1mQCqz5ExC) confirmed 8M Sweet-Spot build `JX9D3205` flashed and running normally; note: isolated reports mentioned missing memory timing menu or garbled BIOS UI on differing revisions—verify `$FID = JX9D3205` and keep a backup)
 >
 > [Discussion #23](https://github.com/snow930/SnowMod-X99BIOS/discussions/23) — Screenshots from nihaoya29 show the ZX-X99D3 V2.0 (`JX9D3205`) running Windows 10 22H2 with SnowMod-X99BIOS, an E5-2696 v3, 4×8 GB DDR3-1600 and an Intel Arc A770 16 GB. GPU-Z shows ReBAR enabled.
-> **Quick Entry**: [📦 Download One-Click Flash Kit (Koenao-ZX-X99D3-V2.0-flash-kit.zip)](https://github.com/snow930/SnowMod-X99BIOS/releases/download/Koenao-ZX-X99D3-V2.0/Koenao-ZX-X99D3-V2.0-flash-kit.zip) · [📄 Stock 16MB Base Backup](bak/JX9D3205.bin) ｜ [中文说明](README.md)
+> **Quick Entry**: [📦 Download One-Click Flash Kit (Koenao-ZX-X99D3-V2.0-flash-kit.zip)](https://github.com/snow930/SnowMod-X99BIOS/releases/download/Koenao-ZX-X99D3-V2.0/Koenao-ZX-X99D3-V2.0-flash-kit.zip) · [📄 Stock 16MB Base Backup](原厂底包/JX9D3205.bin) ｜ [中文说明](README.md)
 
-Deeply customized from the KOENAO `ZX-X99D3 V2.0` stock 16 MB public image [`bak/JX9D3205.bin`](bak/JX9D3205.bin). **No manual external EFI driver setup required**—after flashing, you can directly tune Core/Cache/SA three-rail undervolting and all-core turbo right inside the full Chinese UI, with native ReBAR enabled out of the box.
+Deeply customized from the KOENAO `ZX-X99D3 V2.0` stock 16 MB public image [`原厂底包/JX9D3205.bin`](原厂底包/JX9D3205.bin). **No manual external EFI driver setup required**—after flashing, you can directly tune Core/Cache/SA three-rail undervolting and all-core turbo right inside the full Chinese UI, with native ReBAR enabled out of the box.
 
 ---
 
@@ -78,7 +78,7 @@ Deeply customized from the KOENAO `ZX-X99D3 V2.0` stock 16 MB public image [`bak
 <summary>⚙️ Click to expand: Low-Level Architecture & Modding Technical Details</summary>
 
 1. **Stock Hardware Base & SnowMod 3-Layer Branding**
-   - The first 8 MB IFD/ME (`0x000000..0x7FFFFF`) is byte-for-byte identical to stock [`bak/JX9D3205.bin`](bak/JX9D3205.bin); completely preserves `NCT6796DPeiInit`, `GenericSio`, `SioDxeInit`, onboard LAN/audio drivers, and static SMBIOS (`DAF4BF89`).
+   - The first 8 MB IFD/ME (`0x000000..0x7FFFFF`) is byte-for-byte identical to stock [`原厂底包/JX9D3205.bin`](原厂底包/JX9D3205.bin); completely preserves `NCT6796DPeiInit`, `GenericSio`, `SioDxeInit`, onboard LAN/audio drivers, and static SMBIOS (`DAF4BF89`).
    - `AMITSE.efi` (`B1DA0ADF`) header/footer bars in PE and `.rsrc` updated to `SnowMod-X99BIOS` (PE CheckSum recalculated); boot Logo (`7BB28B99`) re-rendered to match the stock `568×151 4bpp` pure-black-background grayscale BMP; injected `SnowModBrandDxe` (`5A90D301`, `SnowMod-ZXD3V2-V10`) to update SMBIOS Type 0/1/2 Str 3/11 (preserving Type 2 Str 1/2).
 2. **`A134C001` v5.6 + 3-Site `PpmInitialize` Anti-Overwrite**
    - Injected `A134C001` v5.6 (`VariableWrite AND CpuCsrAccess` DEPEX) targeting this board's `IntelSetup` (total length `0x17CA`: `OverClocking Feature=0x161E`, `Core Max OC=0x1640`, `Core Offset/Prefix=0x1644/0x1646`, `CLR Max OC=0x167B`, `CLR Offset/Prefix=0x167F/0x1681`, `CLR Min=0x17A6`, `SA Offset/Prefix=0x1684/0x1686`, `PL1=0x13B5/0x13B7`, `PL2=0x13BB/0x13BC`).
@@ -107,7 +107,7 @@ Koenao-ZX-X99D3-V2.0/
 ├─ 微码开关工具.bat            # Win10/11 microcode bypass toggle
 ├─ fpt.exe / fptw64.exe / fparts.txt / idrvdll32e.DLL / pmxdll32e.DLL
 ├─ README.md
-└─ bak/
+└─ 原厂底包/
    └─ JX9D3205.bin                      # Stock 16MB public base image ($FID = JX9D3205)
 ```
 
@@ -117,6 +117,6 @@ Koenao-ZX-X99D3-V2.0/
 | **`ZXD3V2ZH_8M.bin`** | `8,388,608` | Sweet-Spot 8MB BIOS-only Region | `fd82564fb23213ce63415f646b73275b` | `30b7d1d706b653d052b974f4a779cdf167bf293bc4987187c0066e2abb970b48` |
 | **`ZXD3V2ZH_DEF.ROM`** | `16,777,216` | Stock-defaults 16MB full image (legacy GPU compatible) | `ca654a2fd32440d34f0ef4def1e3ee30` | `63a2417f944acc265aa7f3c7cb2883d61590969cf72e6fca85ebb05e6eb5ec6a` |
 | **`ZXD3V2ZH_DEF_8M.bin`** | `8,388,608` | Stock-defaults 8MB BIOS-only region (legacy GPU compatible) | `3dfee26b7cf1986db958e22062939c9e` | `55fe3a41053e06022a483c3aff05c59a83fb489b7baad49c3a09d59b54db2157` |
-| [`bak/JX9D3205.bin`](bak/JX9D3205.bin) | `16,777,216` | Stock 16MB public base image (`JX9D3205`) | `efbd3cdd51324baf3659ffd4da4c3d91` | `7978d1d778d4dc53a414bab68598b0c024d394ce933f3edaf6e1b81355bcaab5` |
+| [`原厂底包/JX9D3205.bin`](原厂底包/JX9D3205.bin) | `16,777,216` | Stock 16MB public base image (`JX9D3205`) | `efbd3cdd51324baf3659ffd4da4c3d91` | `7978d1d778d4dc53a414bab68598b0c024d394ce933f3edaf6e1b81355bcaab5` |
 
 </details>

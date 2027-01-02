@@ -2,7 +2,7 @@
 
 > `兼容性体检.bat` creates a local hardware report without running FPT. Review it and press C to copy. Share only the JSON, never logs or backups.
 
-> **Windows kit v6.5**　Run `一键刷写BIOS.bat`. Match the filename in `board.json` as menu numbers can change. `B` backs up, `R` restores a matching local backup, `I` shows details. Keep `backups/` and `logs/`. Use `A → B` for a full backup or `A → E` to flash only the BIOS region from a registered ROM.
+> **Windows kit v6.5**　Run `一键刷写BIOS.bat`. Match the filename in `board.json` as menu numbers can change. `B` backs up, `R` restores a matching local backup, `I` shows details. Keep `本机备份/` and `日志/` (legacy `备份/` auto-detected on restore). Use `A → B` for a full backup or `A → E` to flash only the BIOS region from a registered ROM.
 
 ### Variant Selection (MBR OS Drives MUST Use `_DEF`)
 
@@ -61,7 +61,7 @@ Use R in 一键刷写BIOS.bat to restore a verified local BIOS backup.
 | **`AXP3V16ZH_DEF_8M.bin`** | `8,388,608` | Stock-defaults 8MB BIOS region (legacy GPU safe) | `af756ad36d0a4a2e353deef702ecea4c` | `d09d87ae37d2f41357e91b5afbf57a55b0c1e443615e02a351d7b70bfc686e50` |
 | **`AXP3V16ZH.ROM`** | `16,777,216` | Modded 16MB full image (stock IFD/ME) | `843d692f1b95e4c3f2f456cd95866b2c` | `f971d0c2950b73a1f3dfef94773ea1552616d98ecc8f5534cb5872cac146ddc4` |
 | **`AXP3V16ZH_DEF.ROM`** | `16,777,216` | Stock-defaults 16MB full image (stock IFD/ME) | `48b2e75e311d67c1bee8be71db1836d3` | `1aedb1db605c79e0fc3936f7d2f72570d27f0087122316d090fec8ad5f8a7de2` |
-| [`bak/X99P3010.bin`](bak/X99P3010.bin) | `16,777,216` | Stock 16MB dump (`X99P3010`, 2026-03-11) | `69aa48296498739fc3e3a8ad5ac3e79b` | `cce5d169c9d3f17a3f3782ae04e0f3ff2f69639abf14d922cc04e7dbfba2dbf1` |
+| [`原厂底包/X99P3010.bin`](原厂底包/X99P3010.bin) | `16,777,216` | Stock 16MB dump (`X99P3010`, 2026-03-11) | `69aa48296498739fc3e3a8ad5ac3e79b` | `cce5d169c9d3f17a3f3782ae04e0f3ff2f69639abf14d922cc04e7dbfba2dbf1` |
 
 <details>
 <summary>⚙️ Technical Summary</summary>

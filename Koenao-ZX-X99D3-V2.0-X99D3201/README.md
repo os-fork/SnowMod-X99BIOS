@@ -2,7 +2,7 @@
 
 > `兼容性体检.bat` 只读检测硬件，不运行 FPT。检查内容后按 C 复制。反馈时仅分享兼容性 JSON，切勿公开原始日志或备份。
 
-> **Windows 套件 v6.5**　运行 `一键刷写BIOS.bat`，以 `board.json` 和实际文件名为准，菜单编号随文件变化。`B` 仅备份，`R` 恢复本机备份，`I` 查看信息。请保存 `backups/` 和 `logs/`。`A → B` 单独备份整片，`A → E` 从已登记 ROM 提取并仅写 BIOS 区。
+> **Windows 套件 v6.5**　运行 `一键刷写BIOS.bat`，以 `board.json` 和实际文件名为准，菜单编号随文件变化。`B` 仅备份，`R` 恢复本机备份，`I` 查看信息。请保存 `本机备份/` 和 `日志/`（兼容读取旧版 `本机备份/`）。`A → B` 单独备份整片，`A → E` 从已登记 ROM 提取并仅写 BIOS 区。
 
 ### 选版必看（MBR 系统盘必选 `_DEF`）
 
@@ -13,9 +13,9 @@
 
 > **适用主板**：科脑 KOENAO `ZX-X99D3 V2.0`（`$FID = X99D3201`，2025-10-13 原厂版本，C612 芯片组 / DDR3 四通道 / SIO `NCT6796D`，16 MB SPI Flash）
 > **验证状态**：⚠️ 暂未实机测试（已完成完整固件结构、校验和、字库、`$SPF`/NVAR 四重默认值与指令级静态审计，尚待实机上电反馈）
-> **快速入口**：[📦 下载一键刷写套件 (Koenao-ZX-X99D3-V2.0-X99D3201-flash-kit.zip)](https://github.com/snow930/SnowMod-X99BIOS/releases/download/Koenao-ZX-X99D3-V2.0-X99D3201/Koenao-ZX-X99D3-V2.0-X99D3201-flash-kit.zip) · [📄 原厂 16MB 底包备份](bak/ZX99D3.rom) · [🔗 需求来源 Issue #10](https://github.com/snow930/SnowMod-X99BIOS/issues/10)
+> **快速入口**：[📦 下载一键刷写套件 (Koenao-ZX-X99D3-V2.0-X99D3201-flash-kit.zip)](https://github.com/snow930/SnowMod-X99BIOS/releases/download/Koenao-ZX-X99D3-V2.0-X99D3201/Koenao-ZX-X99D3-V2.0-X99D3201-flash-kit.zip) · [📄 原厂 16MB 底包备份](原厂底包/ZX99D3.rom) · [🔗 需求来源 Issue #10](https://github.com/snow930/SnowMod-X99BIOS/issues/10)
 
-基于 [Issue #10](https://github.com/snow930/SnowMod-X99BIOS/issues/10) 用户提供的科脑 `ZX-X99D3 V2.0` 原厂 16 MB 实机备份 [`bak/ZX99D3.rom`](bak/ZX99D3.rom)（`$FID = X99D3201`，2025-10-13）深度定制。**不用手动外挂 EFI 驱动**，刷完即可在全中文界面里直接调核心/缓存/SA 三路降压与全核鸡血，并原生支持 ReBAR 开箱即用。
+基于 [Issue #10](https://github.com/snow930/SnowMod-X99BIOS/issues/10) 用户提供的科脑 `ZX-X99D3 V2.0` 原厂 16 MB 实机备份 [`原厂底包/ZX99D3.rom`](原厂底包/ZX99D3.rom)（`$FID = X99D3201`，2025-10-13）深度定制。**不用手动外挂 EFI 驱动**，刷完即可在全中文界面里直接调核心/缓存/SA 三路降压与全核鸡血，并原生支持 ReBAR 开箱即用。
 
 > [!NOTE]
 > 仓库另有一套基于 **2026-09-17 公包（`$FID = JX9D3205`）** 制作的 [`Koenao-ZX-X99D3-V2.0`](../Koenao-ZX-X99D3-V2.0/README.md)。如您的主板原厂 BIOS 为 **2025-10-13（`X99D3201`）**，建议优先刷写本目录针对原机底包定制的 **`XD3201ZH`** 系列固件。
@@ -80,7 +80,7 @@
 <summary>⚙️ 点击展开：底层架构与魔改技术详情</summary>
 
 1. **原厂硬件基座 & SnowMod 品牌印记**
-   - 前 8 MB IFD/ME（`0x000000..0x7FFFFF`）与原厂 [`bak/ZX99D3.rom`](bak/ZX99D3.rom) 逐字节一致；完整保留 `NCT6796DPeiInit`、`GenericSio`、`SioDxeInit`、板载网卡/声卡驱动与静态 SMBIOS (`DAF4BF89`)。
+   - 前 8 MB IFD/ME（`0x000000..0x7FFFFF`）与原厂 [`原厂底包/ZX99D3.rom`](原厂底包/ZX99D3.rom) 逐字节一致；完整保留 `NCT6796DPeiInit`、`GenericSio`、`SioDxeInit`、板载网卡/声卡驱动与静态 SMBIOS (`DAF4BF89`)。
    - `AMITSE.efi` (`B1DA0ADF`) 顶/底栏 PE 与 `.rsrc` 更新为 `SnowMod-X99BIOS`（重算 PE CheckSum）；注入 `SnowModBrandDxe` (`5A90D301`, `SnowMod-XD3201-V11`) 更新 SMBIOS Type 0/1/2 Str 3/11（保留 Type 2 Str 1/2）。
 2. **`A134C001` v5.6 + `PpmInitialize` 三点防覆写**
    - 针对本板 `IntelSetup`（总长 `0x17CA`：`OverClocking Feature=0x161E`、`Core Max OC=0x1640`、`Core Offset/Prefix=0x1644/0x1646`、`CLR Max OC=0x167B`、`CLR Offset/Prefix=0x167F/0x1681`、`CLR Min=0x17A6`、`SA Offset/Prefix=0x1684/0x1686`、`PL1=0x13B5/0x13B7`、`PL2=0x13BB/0x13BC`）注入 `A134C001` v5.6（`VariableWrite AND CpuCsrAccess` DEPEX）。
@@ -109,7 +109,7 @@ Koenao-ZX-X99D3-V2.0-X99D3201/
 ├─ 微码开关工具.bat            # Win10/11 微码旁路开关
 ├─ fpt.exe / fptw64.exe / fparts.txt / idrvdll32e.DLL / pmxdll32e.DLL
 ├─ README.md
-└─ bak/
+└─ 原厂底包/
    └─ ZX99D3.rom                        # 原厂 16MB 备份底包（$FID = X99D3201，2025-10-13）
 ```
 
@@ -119,6 +119,6 @@ Koenao-ZX-X99D3-V2.0-X99D3201/
 | **`XD3201ZH_8M.bin`** | `8,388,608` | 甜点版 8MB 纯 BIOS Region | `2885b4090048b60c735edcbb527b7e8c` | `1169b70094b8c20f7f55137bace4f5abd1eb420e47c5d7223e02d8514930cc9d` |
 | **`XD3201ZH_DEF.ROM`** | `16,777,216` | 原版默认版 16MB 完整镜像（老显卡兼容） | `6cdda04bf1429fd63f6ed44ca256cc6d` | `517242d91698a1012b075671ade06867a3bbbf0cca93e9bdbf55de0b9a941a12` |
 | **`XD3201ZH_DEF_8M.bin`** | `8,388,608` | 原版默认版 8MB 纯 BIOS 区（老显卡兼容） | `34cfd2d6d4fafbd0dd784890c55d10bf` | `9976455d51d69e87d870e499f3ea3ac4114da342b17d96683cccdff795e81b82` |
-| [`bak/ZX99D3.rom`](bak/ZX99D3.rom) | `16,777,216` | 原厂 16MB 备份底包（`X99D3201`） | `3dc2fa7ca9cfd6b0e32feab217650893` | `d4f53b634dd4f627cd298f3c7f5d5e537d713907e671323496d054eae4218d85` |
+| [`原厂底包/ZX99D3.rom`](原厂底包/ZX99D3.rom) | `16,777,216` | 原厂 16MB 备份底包（`X99D3201`） | `3dc2fa7ca9cfd6b0e32feab217650893` | `d4f53b634dd4f627cd298f3c7f5d5e537d713907e671323496d054eae4218d85` |
 
 </details>

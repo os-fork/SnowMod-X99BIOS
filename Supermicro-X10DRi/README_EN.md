@@ -12,7 +12,7 @@
 > **Supported Motherboard**: Supermicro X10DRi (**Dual-Socket** LGA2011-3 DDR4, genuine C612 / `SPS 3.1.3.72`, `PCHSTRP0 = 0x41209783`, `$FID = 00728007`, official BIOS `3.4a` `2021-08-16`, 16 MB SPI Flash; derivative SKUs such as `X10DRi-T` / `X10DRi-LN4F` are not covered or validated — do not cross-flash) ｜ **Verification Status**: ⚠️ **Untested on real hardware** — **SPI Programmer 16 MB full-chip flash ONLY!**
 > **Quick Entry**: [中文说明](README.md) ｜ Request: [GitHub Discussion #80](https://github.com/snow930/SnowMod-X99BIOS/discussions/80)
 
-Customized from the clean official Supermicro [`bak/X10DRI1.816`](bak/X10DRI1.816) image (`3.4a`, `2021-08-16`, MD5 `c2da43e4e4064546f81f21d28cc497e3`). Due to Supermicro X10 FDT/ME update protections, **no `_8M.bin` or Windows `fptw64` flash script is provided**; flash the full 16 MB `.ROM` with an SPI programmer (CH341A / RT809F) after keeping a complete stock backup.
+Customized from the clean official Supermicro [`原厂底包/X10DRI1.816`](原厂底包/X10DRI1.816) image (`3.4a`, `2021-08-16`, MD5 `c2da43e4e4064546f81f21d28cc497e3`). Due to Supermicro X10 FDT/ME update protections, **no `_8M.bin` or Windows `fptw64` flash script is provided**; flash the full 16 MB `.ROM` with an SPI programmer (CH341A / RT809F) after keeping a complete stock backup.
 
 ## Highlights
 
@@ -25,6 +25,6 @@ Customized from the clean official Supermicro [`bak/X10DRI1.816`](bak/X10DRI1.81
 
 | File | Size | MD5 | SHA-256 |
 |---|---|---|---|
-| `bak/X10DRI1.816` | `16,777,216` B | `c2da43e4e4064546f81f21d28cc497e3` | `0c0673750621ec4ba9bbdbac012bd647b1694b95afa06d555fe90f9fe1194339` |
+| `原厂底包/X10DRI1.816` | `16,777,216` B | `c2da43e4e4064546f81f21d28cc497e3` | `0c0673750621ec4ba9bbdbac012bd647b1694b95afa06d555fe90f9fe1194339` |
 | `X10DRIZH.ROM` | `16,777,216` B | `5bebe7891821a0e8b6ebf45c25a2bea4` | `31f550f34e2e0a11da8e3d46e56b0c6617a8aecba5c450c6b432628776ad384e` |
 | `X10DRIZH_DEF.ROM` | `16,777,216` B | `abd4c2532d4d96c59e6b8268a363ad5e` | `b29c17aa37e424da9230ad16ad35cb375f77d387a089bfc24e9df00017a2d28b` |

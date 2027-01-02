@@ -2,7 +2,7 @@
 
 > `兼容性体检.bat` 只读检测硬件，不运行 FPT。检查内容后按 C 复制。反馈时仅分享兼容性 JSON，切勿公开原始日志或备份。
 
-> **Windows 套件 v6.5**　运行 `一键刷写BIOS.bat`，以 `board.json` 和实际文件名为准，菜单编号随文件变化。`B` 仅备份，`R` 恢复本机备份，`I` 查看信息。请保存 `backups/` 和 `logs/`。`A → B` 单独备份整片，`A → E` 从已登记 ROM 提取并仅写 BIOS 区。
+> **Windows 套件 v6.5**　运行 `一键刷写BIOS.bat`，以 `board.json` 和实际文件名为准，菜单编号随文件变化。`B` 仅备份，`R` 恢复本机备份，`I` 查看信息。请保存 `本机备份/` 和 `日志/`（兼容读取旧版 `本机备份/`）。`A → B` 单独备份整片，`A → E` 从已登记 ROM 提取并仅写 BIOS 区。
 
 ### 选版必看（MBR 系统盘必选 `_DEF`）
 
@@ -14,7 +14,7 @@
 > **适用主板**：PASN GAMER I9T V1.3 GUI 单路（LGA2011-3 DDR4，MSI Click BIOS II GUI 基底，非 C612 8 系南桥 `ME 9.1.40.1000` / `PCHSTRP0=0x0020D783`，`NCT6792D`，`$FID = X99104`，`2018-10-11`，16 MB SPI Flash） ｜ **验证状态**：⚠️ 暂未实机测试（欢迎刷入实测打卡反馈！）
 > **快速入口**：[📥 下载一键刷写套件](https://github.com/snow930/SnowMod-X99BIOS/releases/download/PASN-I9T-V1.3-GUI/PASN-X99-I9T-V1.3-GUI-flash-kit.zip) ｜ [English](README_EN.md)
 
-基于原厂底包 [`bak/PASNX99I9T_V1.3_GUI.rom`](bak/PASNX99I9T_V1.3_GUI.rom)（`PASNX99I9T V1.3_GUI.rom`，`$FID = X99104`，`2018-10-11`，SMBIOS Type 2 `PASN / GAMER I9T / 1.3`，MD5 `FE8A8CB1790D37C477C2A2D9D9793E37`）深度定制，完整保留原厂前 8 MB IFD/ME（`ME 9.1.40.1000`）、原厂静态 SMBIOS/DMI (`DAF4BF89`)、原厂 `PciBus`、原厂 `OemLogo`/`MyOemLogo1`/JPEG `Logo.bmp` 与 `NCT6792D` 支持；集成 **`A134C001 v5.6`** 单路全动态鸡血、`A134S3Pei v5.6` S3 唤醒保活、`PpmInitialize` 3 点防覆写补丁、**`ReBarDxe` + `ReBarState.exe`**、隐藏菜单与 `Form 0x0081` 内存时序解锁、纯净 NVRAM 重建与四重默认同步、`SimSun 16px` 双语界面与 `SnowModBrandDxe` 品牌印记。
+基于原厂底包 [`原厂底包/PASNX99I9T_V1.3_GUI.rom`](原厂底包/PASNX99I9T_V1.3_GUI.rom)（`PASNX99I9T V1.3_GUI.rom`，`$FID = X99104`，`2018-10-11`，SMBIOS Type 2 `PASN / GAMER I9T / 1.3`，MD5 `FE8A8CB1790D37C477C2A2D9D9793E37`）深度定制，完整保留原厂前 8 MB IFD/ME（`ME 9.1.40.1000`）、原厂静态 SMBIOS/DMI (`DAF4BF89`)、原厂 `PciBus`、原厂 `OemLogo`/`MyOemLogo1`/JPEG `Logo.bmp` 与 `NCT6792D` 支持；集成 **`A134C001 v5.6`** 单路全动态鸡血、`A134S3Pei v5.6` S3 唤醒保活、`PpmInitialize` 3 点防覆写补丁、**`ReBarDxe` + `ReBarState.exe`**、隐藏菜单与 `Form 0x0081` 内存时序解锁、纯净 NVRAM 重建与四重默认同步、`SimSun 16px` 双语界面与 `SnowModBrandDxe` 品牌印记。
 
 ---
 
@@ -60,7 +60,7 @@
 
 ## 🚀 三步刷写与上手
 
-1. **一键刷入**：解压到纯英文短路径（如 `C:\I9TGUI\`），管理员运行 **`一键刷写BIOS.bat`**，按文件名选择 `I9TGUIZH_8M.bin` 或 `I9TGUIZH_DEF_8M.bin`，确认型号后输入 `Y`；脚本先备份至 `backups/` 再写入并回读校验。（Windows 默认仅写后 8 MB BIOS 区，完整 16 MB `.ROM` 仅供编程器恢复或 DOS `X_DOS.bat` 使用。）
+1. **一键刷入**：解压到纯英文短路径（如 `C:\I9TGUI\`），管理员运行 **`一键刷写BIOS.bat`**，按文件名选择 `I9TGUIZH_8M.bin` 或 `I9TGUIZH_DEF_8M.bin`，确认型号后输入 `Y`；脚本先备份至 `本机备份/` 再写入并回读校验。（Windows 默认仅写后 8 MB BIOS 区，完整 16 MB `.ROM` 仅供编程器恢复或 DOS `X_DOS.bat` 使用。）
 2. **清 CMOS & 调降压**：刷完断电清 CMOS（或进 BIOS 按 `F3` 加载优化默认、`F4` 保存重启）。在 **`Intel 平台设置 → 超频设置`** 中按需调整 `Core / CLR / SA` 负压（**`偏移符号` 必须保持 `[-]`**）。
 3. **开启 ReBAR & 可选 Win10/11 微码开关**：
    - 如使用 E5 v3 且 CPU-Z/HWiNFO 显示全核鸡血未生效，再管理员运行 `微码开关工具.bat` 按 `Y` 旁路系统微码并重启（已生效无需运行；随时可按 `R` 无损还原；E5 v4 可跳过）。
@@ -76,4 +76,4 @@
 | **`I9TGUIZH_DEF_8M.bin`** | `8,388,608` | 原版默认版 8 MB 纯 BIOS 区（老显卡 / MBR 兼容） | `8390793F4C3444952031A6824BEF1F0D` | `EA1339086EF5CBFD56B3E1432D7B74DBAB625C31A5B2C7084B200F5871EB07DD` |
 | **`I9TGUIZH.ROM`** | `16,777,216` | 甜点版 16 MB 完整镜像（含原厂前 8 MB IFD/ME） | `759A118338BA2C5A088046FD2CD13230` | `8B7BDAD1ECA2B162983BEC65B30239C8989A56DC8FA930D0B1931618094F8746` |
 | **`I9TGUIZH_DEF.ROM`** | `16,777,216` | 原版默认版 16 MB 完整镜像（含原厂前 8 MB IFD/ME） | `F871D4FC35C1612C341DF14B57BC8E59` | `47C34DE86C64BD7D2C9E71921DF7C8B469E828544677F5DD5A8C3F8EAE51E0D2` |
-| [`bak/PASNX99I9T_V1.3_GUI.rom`](bak/PASNX99I9T_V1.3_GUI.rom) | `16,777,216` | 原厂 16 MB 底包（`$FID = X99104`，`2018-10-11`） | `FE8A8CB1790D37C477C2A2D9D9793E37` | `383AE89F931AD1125353223B74C9671F4E240F88703C42210B49B1E2B3BAFE49` |
+| [`原厂底包/PASNX99I9T_V1.3_GUI.rom`](原厂底包/PASNX99I9T_V1.3_GUI.rom) | `16,777,216` | 原厂 16 MB 底包（`$FID = X99104`，`2018-10-11`） | `FE8A8CB1790D37C477C2A2D9D9793E37` | `383AE89F931AD1125353223B74C9671F4E240F88703C42210B49B1E2B3BAFE49` |

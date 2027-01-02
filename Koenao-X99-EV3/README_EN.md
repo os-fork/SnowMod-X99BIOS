@@ -2,7 +2,7 @@
 
 > `兼容性体检.bat` creates a local hardware report without running FPT. Review it and press C to copy. Share only the JSON, never logs or backups.
 
-> **Windows kit v6.5**　Run `一键刷写BIOS.bat`. Match the filename in `board.json` as menu numbers can change. `B` backs up, `R` restores a matching local backup, `I` shows details. Keep `backups/` and `logs/`. Use `A → B` for a full backup or `A → E` to flash only the BIOS region from a registered ROM.
+> **Windows kit v6.5**　Run `一键刷写BIOS.bat`. Match the filename in `board.json` as menu numbers can change. `B` backs up, `R` restores a matching local backup, `I` shows details. Keep `本机备份/` and `日志/` (legacy `备份/` auto-detected on restore). Use `A → B` for a full backup or `A → E` to flash only the BIOS region from a registered ROM.
 
 ### Variant Selection (MBR OS Drives MUST Use `_DEF`)
 
@@ -13,9 +13,9 @@
 
 > **Supported Motherboard**: KOENAO / PlexHD / Atermiter `ZX-99EV3 V1.51` (`$FID: A9EV3403`, 16 MB SPI Flash; verified to share the same hardware base as earlier `V1.31 (KLX99109)`)
 > **Verification Status**: ✅ Community-tested (Bilibili user [梅麗阿泰斯](https://www.bilibili.com/video/BV1mQCqz5ExC) confirmed earlier `ZX-99EV3 V1.31` hardware flashes and runs this `X99-EV3 V1.51` build normally, confirming `V1.31 / V1.51` base compatibility)
-> **Quick Entry**: [📦 Download All-in-One Flash Kit (Release Zip)](https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-EV3-V1.51/X99-EV3-flash-kit.zip) · [📄 Stock Base Image Backup](bak/ZX-99EV3_V1.51.rom) ｜ [中文说明](README.md)
+> **Quick Entry**: [📦 Download All-in-One Flash Kit (Release Zip)](https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-EV3-V1.51/X99-EV3-flash-kit.zip) · [📄 Stock Base Image Backup](原厂底包/ZX-99EV3_V1.51.rom) ｜ [中文说明](README.md)
 
-This modded BIOS is deeply customized from the **`ZX-99EV3 V1.51` (`$FID: A9EV3403`, Build `03/31/2023`)** stock 16 MB base image [`bak/ZX-99EV3_V1.51.rom`](bak/ZX-99EV3_V1.51.rom) archived by e5450.com, providing **Chinese–English reference-and-annotation menus, E5 v3 dynamic all-core turbo with 3-rail Core/Ring/SA independent undervolting (`A134C001` v5), transplanted native Resizable BAR, and full unlocking of hidden overclocking and memory timing menus**, while keeping stock IFD/ME, fan/thermal control, and LAN/audio drivers completely intact.
+This modded BIOS is deeply customized from the **`ZX-99EV3 V1.51` (`$FID: A9EV3403`, Build `03/31/2023`)** stock 16 MB base image [`原厂底包/ZX-99EV3_V1.51.rom`](原厂底包/ZX-99EV3_V1.51.rom) archived by e5450.com, providing **Chinese–English reference-and-annotation menus, E5 v3 dynamic all-core turbo with 3-rail Core/Ring/SA independent undervolting (`A134C001` v5), transplanted native Resizable BAR, and full unlocking of hidden overclocking and memory timing menus**, while keeping stock IFD/ME, fan/thermal control, and LAN/audio drivers completely intact.
 
 ---
 
@@ -42,7 +42,7 @@ This modded BIOS is deeply customized from the **`ZX-99EV3 V1.51` (`$FID: A9EV34
 ## 🚀 Three-Step Flash & Quick Start
 
 ### Step 1: Flash Firmware
-- **Windows Recommended (8 MB BIOS Region Only)**: Extract the entire `Koenao-X99-EV3` folder to a **short ASCII-only path** (e.g., `D:\Koenao-X99-EV3`), right-click **`一键刷写BIOS.bat`** → **Run as administrator**. After selecting `[1]` or `[2]`, the script automatically backs up the current 8 MB BIOS region to **`backups/<run>-bios.bin`** and writes the firmware (press **`Y`** when FPT asks to continue).
+- **Windows Recommended (8 MB BIOS Region Only)**: Extract the entire `Koenao-X99-EV3` folder to a **short ASCII-only path** (e.g., `D:\Koenao-X99-EV3`), right-click **`一键刷写BIOS.bat`** → **Run as administrator**. After selecting `[1]` or `[2]`, the script automatically backs up the current 8 MB BIOS region to **`本机备份/<run>-BIOS备份.bin`** and writes the firmware (press **`Y`** when FPT asks to continue).
 > Full writes are disabled by default. Reserve full ROMs for programmer recovery after checking the board.
 
 ### Step 2: Clear CMOS & Tune Undervolting / Multipliers as Needed
@@ -89,7 +89,7 @@ This modded BIOS is deeply customized from the **`ZX-99EV3 V1.51` (`$FID: A9EV34
   - This firmware binds native `Re-Size BAR` directly to the **`大于 4G 地址解码` (`Setup[0x17]`) single-switch link** (no `ReBarState.exe` required). As long as **`大于 4G 地址解码` = `启用`** (`Enabled`) and **`CSM 兼容支持` = `禁用`** (`Disabled`), GPU-Z in Windows will show `Resizable BAR: Enabled`; if a specific legacy device requires disabling ReBAR, simply set `大于 4G 地址解码` to `禁用` (`Disabled`).
 - **Q: How do I roll back to my pre-flash backup or the stock factory image?**
 Use R in 一键刷写BIOS.bat to restore a verified local BIOS backup.
-  - **Restore stock factory image**: Copy [`bak/ZX-99EV3_V1.51.rom`](bak/ZX-99EV3_V1.51.rom) to the same directory and run `fptw64.exe -f ZX-99EV3_V1.51.rom` (or flash using a CH341A / XGecu programmer).
+  - **Restore stock factory image**: Copy [`原厂底包/ZX-99EV3_V1.51.rom`](原厂底包/ZX-99EV3_V1.51.rom) to the same directory and run `fptw64.exe -f ZX-99EV3_V1.51.rom` (or flash using a CH341A / XGecu programmer).
   - **Restore stock Windows Intel microcode**: Run **`微码开关工具.bat`** again as Administrator and press **`R`** for a lossless restore.
 
 ---
@@ -100,7 +100,7 @@ Use R in 一键刷写BIOS.bat to restore a verified local BIOS backup.
 <summary>⚙️ Click to expand: Low-Level Architecture & Modding Technical Details</summary>
 
 1. **Full Preservation of Stock Hardware Base (Including `V1.31` / `V1.51` Comparison)**
-   - Comparison confirmed that earlier `V1.31 (KLX99109)` and latest `V1.51 (A9EV3403)` share the same IFD layout, Intel ME (`11.0.9.1`), `NCT5532D` Super I/O, `Azalia` audio, and `IntelSetup (0x17CA)` hardware base, while `V1.51` adds the Realtek UEFI UNDI driver (`8D59EBC8`) and updates firmware structure—so all mods are unified on the latest `V1.51` stock image [`bak/ZX-99EV3_V1.51.rom`](bak/ZX-99EV3_V1.51.rom).
+   - Comparison confirmed that earlier `V1.31 (KLX99109)` and latest `V1.51 (A9EV3403)` share the same IFD layout, Intel ME (`11.0.9.1`), `NCT5532D` Super I/O, `Azalia` audio, and `IntelSetup (0x17CA)` hardware base, while `V1.51` adds the Realtek UEFI UNDI driver (`8D59EBC8`) and updates firmware structure—so all mods are unified on the latest `V1.51` stock image [`原厂底包/ZX-99EV3_V1.51.rom`](原厂底包/ZX-99EV3_V1.51.rom).
    - Fully preserves stock `0x000000..0x7FFFFF` (IFD + Intel ME), `FV_NVRAM` boundary layout, onboard SMBIOS/DMI (`DAF4BF89`), boot Logo (`Logo.bmp`), `NCT5532D` SmartFan thermal control, Realtek UEFI UNDI (`8D59EBC8`), and stock audio/USB/NVMe drivers; only `FV_MAIN` (`0x890000..0xD90000`) is repacked, `0x306F2` microcode is cleaned (`FV_BB` + `FIT`), and default stores are updated.
 2. **Chinese–English Reference & Annotation Menus + SimSun 16px Bitmap Font**
    - Fully localized `AMITSE` (`B1DA0ADF`, 152 entries), `Setup` (`899407D7`, 471 left-pane / 111 help), and `Platform` (`ABBCE13D`, 4,080 left-pane / 862 help), preserving `[Original English Name]` references and `[本固件]` practical notes.
@@ -142,13 +142,13 @@ Koenao-X99-EV3/
 ├─ 微码开关工具.bat            # Windows 10/11 Microsoft-signed microcode bypass script
 ├─ fpt.exe / fptw64.exe / fparts.txt / idrvdll32e.DLL / pmxdll32e.DLL
 ├─ README.md                            # Chinese documentation
-└─ bak/
+└─ 原厂底包/
    └─ ZX-99EV3_V1.51.rom                # Stock ZX-99EV3 V1.51 16MB base image (A9EV3403)
 ```
 
 | File | Size | Description | MD5 | SHA-256 |
 | :--- | :--- | :--- | :--- | :--- |
-| [`bak/ZX-99EV3_V1.51.rom`](bak/ZX-99EV3_V1.51.rom) | `16,777,216` bytes (`16MB`) | Stock `ZX-99EV3 V1.51` 16MB base image backup (`A9EV3403`) | `a7030e1c38acf8245fcc83eb81bfcaa6` | `375734107e30855a40ab459a4d63aeda12cb10788d9ebc22f7767f0487a6d756` |
+| [`原厂底包/ZX-99EV3_V1.51.rom`](原厂底包/ZX-99EV3_V1.51.rom) | `16,777,216` bytes (`16MB`) | Stock `ZX-99EV3 V1.51` 16MB base image backup (`A9EV3403`) | `a7030e1c38acf8245fcc83eb81bfcaa6` | `375734107e30855a40ab459a4d63aeda12cb10788d9ebc22f7767f0487a6d756` |
 | `EV3ZH.ROM` | `16,777,216` bytes (`16MB`) | Modded 16MB full image (first 8MB IFD/ME byte-identical to stock) | `f497ba9ef4335e2a48a44ae141468010` | `2320931b885e0848b4dbe806cd9c21245db0c9be6a7988dbafd4e1efffefc819` |
 | `EV3ZH_DEF.ROM` | `16,777,216` bytes (`16MB`) | Stock-defaults 16MB full image (first 8MB stock IFD/ME, keeps stock defaults, legacy GPU compatible) | `b413d72628a4f60d43a55dabcb8e8b66` | `8cadd4b35ee9075939149813aaceb44719053f55dade75934bac9da34adb5bd6` |
 | `EV3ZH_8M.bin` | `8,388,608` bytes (`8MB`) | Modded 8MB BIOS-only region (`0x800000..0xFFFFFF`, recommended for Windows FPT `-bios`) | `4df28a66bc643507956d9b54b37eceb6` | `0a44750e2482c64319ddb010cceec1d7f4ff1704653f38c07f80a973c9f86a73` |

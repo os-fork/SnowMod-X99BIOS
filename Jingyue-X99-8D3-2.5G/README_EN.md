@@ -2,7 +2,7 @@
 
 > `兼容性体检.bat` creates a local hardware report without running FPT. Review it and press C to copy. Share only the JSON, never logs or backups.
 
-> **Windows kit v6.5**　Run `一键刷写BIOS.bat`. Match the filename in `board.json` as menu numbers can change. `B` backs up, `R` restores a matching local backup, `I` shows details. Keep `backups/` and `logs/`. Use `A → B` for a full backup or `A → E` to flash only the BIOS region from a registered ROM.
+> **Windows kit v6.5**　Run `一键刷写BIOS.bat`. Match the filename in `board.json` as menu numbers can change. `B` backs up, `R` restores a matching local backup, `I` shows details. Keep `本机备份/` and `日志/` (legacy `备份/` auto-detected on restore). Use `A → B` for a full backup or `A → E` to flash only the BIOS region from a registered ROM.
 
 ### Variant Selection (MBR OS Drives MUST Use `_DEF`)
 
@@ -19,7 +19,7 @@
 >
 > **Quick Entry**: [📦 Download One-Click Flash Kit (`X99-8D3-2.5G-flash-kit.zip`)](https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-8D3-2.5G/X99-8D3-2.5G-flash-kit.zip) ｜ [中文说明](README.md)
 
-A dynamic all-core turbo unlock BIOS deeply customized from the official JGINYUE **X99-8D3/2.5G (`J9984301`)** stock 16 MB firmware [`bak/J9984301.bin`](bak/J9984301.bin), featuring an out-of-the-box Chinese–English reference & annotation UI. After flashing, no external EFI driver is needed—you can directly tune independent 3-rail negative voltage offsets (IA/CLR/SA) for both CPUs inside the BIOS menu, with native Resizable BAR enabled out of the box.
+A dynamic all-core turbo unlock BIOS deeply customized from the official JGINYUE **X99-8D3/2.5G (`J9984301`)** stock 16 MB firmware [`原厂底包/J9984301.bin`](原厂底包/J9984301.bin), featuring an out-of-the-box Chinese–English reference & annotation UI. After flashing, no external EFI driver is needed—you can directly tune independent 3-rail negative voltage offsets (IA/CLR/SA) for both CPUs inside the BIOS menu, with native Resizable BAR enabled out of the box.
 
 ---
 
@@ -46,7 +46,7 @@ A dynamic all-core turbo unlock BIOS deeply customized from the official JGINYUE
 ## 🚀 3-Step Flash & Quick Start
 
 ### Step 1: Flash the Firmware
-- **Windows Primary (8 MB BIOS Region Only)**: Place the folder in a short ASCII-only path (e.g. `D:\8D3\`), right-click [`一键刷写BIOS.bat`](一键刷写BIOS.bat) → **Run as Administrator**. Choose `[1]` Sweet-Spot Default (or `[2]` Stock Default for legacy GPUs) when prompted; the script automatically backs up your current BIOS to `backups/<run>-bios.bin` and writes `8D3ZH_8M.bin`—press `Y` when FPT asks to proceed.
+- **Windows Primary (8 MB BIOS Region Only)**: Place the folder in a short ASCII-only path (e.g. `D:\8D3\`), right-click [`一键刷写BIOS.bat`](一键刷写BIOS.bat) → **Run as Administrator**. Choose `[1]` Sweet-Spot Default (or `[2]` Stock Default for legacy GPUs) when prompted; the script automatically backs up your current BIOS to `本机备份/<run>-BIOS备份.bin` and writes `8D3ZH_8M.bin`—press `Y` when FPT asks to proceed.
 > Full writes are disabled by default. Reserve full ROMs for programmer recovery after checking the board.
 - **DOS Method**: Copy the files to a FreeDOS bootable USB drive, boot into DOS, run [`X_DOS.bat`](X_DOS.bat), and press `Y`.
 
@@ -100,7 +100,7 @@ A dynamic all-core turbo unlock BIOS deeply customized from the official JGINYUE
 
 - **Q: How do I roll back to my pre-flash backup or the official stock base BIOS?**
 Use R in 一键刷写BIOS.bat to restore a verified local BIOS backup.
-  - **Restore official stock base image**: Copy [`bak/J9984301.bin`](bak/J9984301.bin) to the current directory and run `fptw64.exe -f J9984301.bin` (or flash the upper 8 MB with `-bios`), or run `fpt.exe -f bak\J9984301.bin` under DOS for a full-chip restore; if unable to POST, flash the 16 MB [`bak/J9984301.bin`](bak/J9984301.bin) via a CH341A or similar SPI programmer.
+  - **Restore official stock base image**: Copy [`原厂底包/J9984301.bin`](原厂底包/J9984301.bin) to the current directory and run `fptw64.exe -f J9984301.bin` (or flash the upper 8 MB with `-bios`), or run `fpt.exe -f bak\J9984301.bin` under DOS for a full-chip restore; if unable to POST, flash the 16 MB [`原厂底包/J9984301.bin`](原厂底包/J9984301.bin) via a CH341A or similar SPI programmer.
   - **Restore Win10/11 stock microcode**: Run [`微码开关工具.bat`](微码开关工具.bat) as Administrator again and press `R`.
 
 ---
@@ -125,7 +125,7 @@ Use R in 一键刷写BIOS.bat to restore a verified local BIOS backup.
    - Removed 3 `SUPPRESS_IF` hidden restrictions in `Platform`: **OverClocking REF**, **Page Policy & Memory Training**, and **XE Ratio Limit**.
    - Default power/OC policy: **Package C State limit = C2**, **CPU C3 report = Disabled**, **CPU C6 report = Disabled**, **Overclocking Lock = Disabled (unlocked)**, **OverClocking Feature = Enabled**.
 5. **Zero Modification to Lower 8 MB Stock Structure**
-   - The lower 8 MB (IFD / ME region `0x000000..0x7FFFFF`) of `8D3ZH.ROM` is byte-for-byte identical to [`bak/J9984301.bin`](bak/J9984301.bin).
+   - The lower 8 MB (IFD / ME region `0x000000..0x7FFFFF`) of `8D3ZH.ROM` is byte-for-byte identical to [`原厂底包/J9984301.bin`](原厂底包/J9984301.bin).
 
 </details>
 
@@ -147,7 +147,7 @@ Jingyue-X99-8D3-2.5G/
 ├─ src/                               # Dual-socket companion driver source and build/pack scripts
 │  ├─ J8d3MpAll.efi                   # Dual-socket Socket 1 sync driver (PE CheckSum 0x0000708D)
 │  ├─ J8d3MpAll.c / chkstk.asm / pack_ffs.py / README.md
-└─ bak/
+└─ 原厂底包/
    └─ J9984301.bin                    # JGINYUE stock J9984301 (2024-09-20) backup image (16MB)
 ```
 
@@ -157,11 +157,11 @@ Jingyue-X99-8D3-2.5G/
 | [`8D3ZH_DEF.ROM`](8D3ZH_DEF.ROM) | `16,777,216` | `ecc06df2aa5aff0526fcb88d03e217a3` | `9853999cf7b4d0a2552dd26ceefded1f95cb6522b63861bd4e301a1c9ccf1f33` | Stock-default 16MB full image (lower 8MB stock IFD/ME, stock defaults kept, legacy GPU compatible) |
 | [`8D3ZH_8M.bin`](8D3ZH_8M.bin) | `8,388,608` | `6522dbe23e2f49686904362da654642f` | `65ff230ce773ab157c67512604b48d1ed4c5fdb51ed0869d22717c8b75830c66` | Upper 8 MB pure BIOS region image (recommended for Windows `-bios`) |
 | [`8D3ZH_DEF_8M.bin`](8D3ZH_DEF_8M.bin) | `8,388,608` | `c8e382414fff7b863f9f930b9e36648f` | `7a40375894946000f5805f2253590cac4173c7b03d56a6bcab7854aafe9c4100` | Stock-default 8MB pure BIOS region (stock defaults kept, legacy/non-GOP GPU compatible) |
-| [`bak/J9984301.bin`](bak/J9984301.bin) | `16,777,216` | `e824f4e33f5718364b96df0311179707` | `8ec1eb8f3868b6058e61ad06cf05fde2f40a7adde92aa0b84d4a8757d8f5a07e` | JGINYUE stock `J9984301` (2024-09-20) backup image |
+| [`原厂底包/J9984301.bin`](原厂底包/J9984301.bin) | `16,777,216` | `e824f4e33f5718364b96df0311179707` | `8ec1eb8f3868b6058e61ad06cf05fde2f40a7adde92aa0b84d4a8757d8f5a07e` | JGINYUE stock `J9984301` (2024-09-20) backup image |
 | [`src/J8d3MpAll.efi`](src/J8d3MpAll.efi) | `9,728` | `98b16b8ac7d913ffc6f17a4f3c4fcf7a` | `e3edc90085ab184e352378ea46f11aab8d2a92b30e04f78adbbcaf93f24abc8d` | Dual-socket Socket 1 sync driver (PE CheckSum `0x0000708D`) |
 
 **Bundled Scripts & Tools**:
-- [`一键刷写BIOS.bat`](一键刷写BIOS.bat): **Windows Admin recommended** (backs up stock BIOS to `backups/<run>-bios.bin`, then flashes `8D3ZH_8M.bin` or `8D3ZH_DEF_8M.bin` only via `fptw64.exe -bios`, without touching ME/IFD).
+- [`一键刷写BIOS.bat`](一键刷写BIOS.bat): **Windows Admin recommended** (backs up stock BIOS to `本机备份/<run>-BIOS备份.bin`, then flashes `8D3ZH_8M.bin` or `8D3ZH_DEF_8M.bin` only via `fptw64.exe -bios`, without touching ME/IFD).
 > Full writes are disabled by default. Reserve full ROMs for programmer recovery after checking the board.
 - [`X_DOS.bat`](X_DOS.bat) / [`X_DOS_NOBACKUP.bat`](X_DOS_NOBACKUP.bat): Flashes the 16 MB image under DOS / FreeDOS using JGINYUE's bundled `fpt.exe` + `fparts.txt`.
 - [`微码开关工具.bat`](微码开关工具.bat): One-click disable/restore for Windows 10/11 system-level `mcupdate_GenuineIntel.dll` (for `0x306F2` Haswell-EP turbo unlock use).

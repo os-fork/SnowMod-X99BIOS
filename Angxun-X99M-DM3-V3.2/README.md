@@ -2,7 +2,7 @@
 
 > `兼容性体检.bat` 只读检测硬件，不运行 FPT。检查内容后按 C 复制。反馈时仅分享兼容性 JSON，切勿公开原始日志或备份。
 
-> **Windows 套件 v6.5**　运行 `一键刷写BIOS.bat`，以 `board.json` 和实际文件名为准，菜单编号随文件变化。`B` 仅备份，`R` 恢复本机备份，`I` 查看信息。请保存 `backups/` 和 `logs/`。`A → B` 单独备份整片，`A → E` 从已登记 ROM 提取并仅写 BIOS 区。
+> **Windows 套件 v6.5**　运行 `一键刷写BIOS.bat`，以 `board.json` 和实际文件名为准，菜单编号随文件变化。`B` 仅备份，`R` 恢复本机备份，`I` 查看信息。请保存 `本机备份/` 和 `日志/`（兼容读取旧版 `本机备份/`）。`A → B` 单独备份整片，`A → E` 从已登记 ROM 提取并仅写 BIOS 区。
 
 ### 选版必看（MBR 系统盘必选 `_DEF`）
 
@@ -44,7 +44,7 @@
 
 1. 将目录解压到**纯英文短路径**（如 `C:\AXDM3\`）。
 2. 以管理员身份运行 `一键刷写BIOS.bat`，核对型号、PCB 版本和引导模式。
-3. 按文件名选择固件，核对完整型号后输入 `Y`。脚本先备份到 `backups/`，写入后回读校验。
+3. 按文件名选择固件，核对完整型号后输入 `Y`。脚本先备份到 `本机备份/`，写入后回读校验。
 > Windows 默认关闭整片写入。完整 ROM 仅供核对板型后使用编程器恢复。
 
 ### 第二步：清 CMOS 并按需调节降压
@@ -87,7 +87,7 @@
 **Q：刷完开机黑屏、无法进 BIOS 或老显卡无画面显示怎么办？**  
 A：若机器已黑屏/卡自检无法进系统，**切勿**再尝试在 Windows 下刷写，请直接按下面两步用**编程器**排查恢复：
 1. 若使用的是无 UEFI GOP 老显卡/矿卡，先用编程器整片写入 16 MB 的 **[`AXDM3ZH_DEF.ROM`](AXDM3ZH_DEF.ROM)**（原版默认版，开启 CSM 且已恢复原厂未改动 `PpmInitialize` 对齐 H81 `X99-QD4`），写完后务必**拔掉电源线并扣电池清一次 CMOS** 再通电；或先用编程器写回您刷机前的原机备份确认硬件正常；
-2. 若刷入最新版 `AXDM3ZH_DEF.ROM` 并清 CMOS 后依然黑屏无法开机，请继续使用编程器整片写入单变量诊断包 **[`diag/AXDM3ZH_DIAG_NOS3PEI_DEF.ROM`](diag/AXDM3ZH_DIAG_NOS3PEI_DEF.ROM)**（与 `AXDM3ZH_DEF.ROM` 相比**仅移除了 `FV[2]` 内的 `A134S3Pei`**，其余区域 100% 一致），并反馈刷机前自动生成的 `backups/<run>-bios.bin` 以便定位是否为不同批次主板（`$FID` / SIO 芯片差异）或 `A134S3Pei` 兼容问题。
+2. 若刷入最新版 `AXDM3ZH_DEF.ROM` 并清 CMOS 后依然黑屏无法开机，请继续使用编程器整片写入单变量诊断包 **[`diag/AXDM3ZH_DIAG_NOS3PEI_DEF.ROM`](diag/AXDM3ZH_DIAG_NOS3PEI_DEF.ROM)**（与 `AXDM3ZH_DEF.ROM` 相比**仅移除了 `FV[2]` 内的 `A134S3Pei`**，其余区域 100% 一致），并反馈刷机前自动生成的 `本机本机备份/<run>-BIOS备份.bin` 以便定位是否为不同批次主板（`$FID` / SIO 芯片差异）或 `A134S3Pei` 兼容问题。
 
 **Q：进系统后 GPU-Z 显示 `Resizable BAR` 仍是 `Disabled` 怎么排查？**  
 A：请依次检查：
@@ -98,7 +98,7 @@ A：请依次检查：
 **Q：怎么回退到刷机前或官方原厂底包？（仅适用于仍可正常进入系统时）**  
 A：
 使用 一键刷写BIOS.bat 的 R 恢复已校验的本机 BIOS 备份。
-* **退回原厂 16MB 底包**：将 [`bak/X9DM3008.bin`](bak/X9DM3008.bin) 复制到当前目录后管理员终端执行 `fptw64.exe -f X9DM3008.bin`。
+* **退回原厂 16MB 底包**：将 [`原厂底包/X9DM3008.bin`](原厂底包/X9DM3008.bin) 复制到当前目录后管理员终端执行 `fptw64.exe -f X9DM3008.bin`。
 * **恢复 Win10/11 原版微码**：运行 **`微码开关工具.bat`** 按 **`R`** 即可一键还原。
 
 ---
@@ -111,7 +111,7 @@ A：
 基于昂迅官网 `X99M-DM3 V3.2` 官方包 `X99M_DM3V3.2_008_2024-7-19.rar` 内 `X9DM3008.bin`（`$FID = X9DM3008`，SMBIOS `INTEL / X99-DM3 / V3.2`，2024-07-19）深度定制（已完成全部 FV/FFS 校验和、LZMA 流回环、SimSun 16px 零缺字点阵、四重默认存储同步、`audit-ffs` 与原厂 IFD/ME 逐字节一致性校验）：
 
 1. **原厂基底与 `SnowMod-X99BIOS` 品牌印记（IFD / ME / SMBIOS）**
-   * `AXDM3ZH.ROM` 与 `AXDM3ZH_DEF.ROM` 前 8MB（`0x00000000–0x007FFFFF`，IFD + Intel ME `9.1.30.1008`）与 [`bak/X9DM3008.bin`](bak/X9DM3008.bin) 逐字节一致；
+   * `AXDM3ZH.ROM` 与 `AXDM3ZH_DEF.ROM` 前 8MB（`0x00000000–0x007FFFFF`，IFD + Intel ME `9.1.30.1008`）与 [`原厂底包/X9DM3008.bin`](原厂底包/X9DM3008.bin) 逐字节一致；
    * `AMITSE.efi` 顶底栏更新为 `SnowMod-X99BIOS`（保留 `%04x` / `%x.%02x.%04x` 格式符并重算 PE CheckSum），保留原厂开机 Splash Logo (`7BB28B99`)；
    * `SnowModBrandDxe` (`5A90D301`, `4,184 B`) 在 `ReadyToBoot` 更新 Type 0（`SnowMod-AXDM311-v5.5` / `12/13/2026`）、Type 1、Type 2 Version（`V3.2 / SnowMod-v5.1`）与首条 Type 11 OEM 串，**完整保留 Type 2 原厂主板厂商与型号**。
 2. **中英对照与批注菜单 + SimSun 16px 点阵字库**
@@ -119,7 +119,7 @@ A：
    * 从零构建 **912 字形**（103 半角 + 809 宽字形）`SimSun 16px` 1bpp `SimpleFont` 点阵字库，经 `x99_bios_localize.py verify` 验证 **0 缺字、0 空白点阵、0 术语黑名单命中、格式符 100% 一致**。
 3. **`A134C001` v5.6 全动态鸡血 + IA/CLR/SA 独立负压 + `A134S3Pei`（保留原厂 `PpmInitialize`）**
    * 针对本板 `IntelSetup`（总长 **`0x17CB`** 字节：`OverClocking Feature = 0x161E`、`PL1/PL2 = 0x13B5/0x13BC`、`Core Max OC Ratio = 0x1640`、`Core Voltage Offset/Prefix = 0x1644/0x1646`、`CLR Max OC Ratio = 0x167B`、`CLR Voltage Offset/Prefix = 0x167F/0x1681`、`Uncore (SA) = 0x1684/0x1686`、`CLR Min Ratio = 0x17A7`）注入 `A134C001` v5.6 驱动，支持全动态睿频解锁、IFR PL1/PL2 与 `PL1 Tau` 读取、CPU 出厂熔丝 TDP `Auto` 默认策略及 IA / CLR / SA 三路 `[-]` 独立负压（`5–110 mV`，`5 mV` 步进），全部通过 `audit_dxe_driver.py audit-ffs` 审计；
-   * **保留原厂未改动 `PpmInitialize (3FFCAE95)`**：参考同为 H81 + `ME 9.1.30.1008` 平台（`X99-QD4`）及 `Koenao-X99D4M4` 实机经验，本板加入 `ORIG_PPM_BOARDS`，保持与 [`bak/X9DM3008.bin`](bak/X9DM3008.bin) 逐字节一致的原厂 `PpmInitialize`（含原厂外层 `0x13 DXE_DEPEX`），避免 `PpmInitialize` 三点补丁引发重启黑屏或锁频；
+   * **保留原厂未改动 `PpmInitialize (3FFCAE95)`**：参考同为 H81 + `ME 9.1.30.1008` 平台（`X99-QD4`）及 `Koenao-X99D4M4` 实机经验，本板加入 `ORIG_PPM_BOARDS`，保持与 [`原厂底包/X9DM3008.bin`](原厂底包/X9DM3008.bin) 逐字节一致的原厂 `PpmInitialize`（含原厂外层 `0x13 DXE_DEPEX`），避免 `PpmInitialize` 三点补丁引发重启黑屏或锁频；
    * 在 `FV[2]` 空闲 `PAD` 槽位（`0xEAED40`，不移动微码/FIT/VTF）注入 32 位 XIP PEIM `A134S3Pei`（`A134C001-0002`，`ImageBase = 0xFFEAED98`）；另提供仅移除 `A134S3Pei` 的单变量排查镜像 `diag/AXDM3ZH_DIAG_NOS3PEI_DEF.ROM`。
 4. **隐藏超频菜单解锁（原厂已开放内存时序）**
    * 解除 Xeon E5 下 `OverClocking Feature (0x03F0)`、`Page Policy (0x007D)`、`Memory Training (0x007E)` 与 `XE Ratio Limit (0x0381)` 的 `SUPPRESS_IF` 隐藏限制；
@@ -153,7 +153,7 @@ Angxun-X99M-DM3-V3.2/
 ├─ diag/
 │  ├─ AXDM3ZH_DIAG_NOS3PEI_DEF.ROM      # 单变量排查 16MB 镜像（仅移除 A134S3Pei，供编程器排查）
 │  └─ AXDM3ZH_DIAG_NOS3PEI_DEF_8M.bin   # 单变量排查 8MB BIOS 区镜像（仅移除 A134S3Pei）
-└─ bak/
+└─ 原厂底包/
    └─ X9DM3008.bin                      # 原厂 16MB 底包（$FID = X9DM3008）
 ```
 
@@ -165,6 +165,6 @@ Angxun-X99M-DM3-V3.2/
 | **`AXDM3ZH_DEF.ROM`** | `16,777,216` | 原版默认版 16MB 完整镜像（前 8MB 原厂 IFD/ME，保持原厂默认设置，老显卡兼容） | `827e9ccdbade9e12eefc103503a33c1b` | `6575b03f0970f5ad98e30f089ee385a91a9592b785437bba7c72aa04b005fab8` |
 | [`diag/AXDM3ZH_DIAG_NOS3PEI_DEF_8M.bin`](diag/AXDM3ZH_DIAG_NOS3PEI_DEF_8M.bin) | `8,388,608` | 单变量排查 8MB 镜像（基于 `_DEF` 仅移除 `A134S3Pei`） | `b4704bb14fd1068d84546e1eb90a4f0e` | `97e160096df2e048da9270157e4e5cf827d1119edfc8d427e59fa7b3db8f5580` |
 | [`diag/AXDM3ZH_DIAG_NOS3PEI_DEF.ROM`](diag/AXDM3ZH_DIAG_NOS3PEI_DEF.ROM) | `16,777,216` | 单变量排查 16MB 镜像（基于 `_DEF` 仅移除 `A134S3Pei`，编程器排查用） | `5e5559607255e8b352d2e6eaa0027c80` | `1cb90c2009c3a8050c15d4a30dcbfb8bf1b99106b21e1762703779f37af4540a` |
-| [`bak/X9DM3008.bin`](bak/X9DM3008.bin) | `16,777,216` | 原厂 16MB 底包（`X9DM3008`，2024-07-19） | `88ead35f85ee9054fc23866c6522b6f4` | `75debd9bf304d2df75f48cf555c2c0c365a444ecad11d8bba2f8f504109204e8` |
+| [`原厂底包/X9DM3008.bin`](原厂底包/X9DM3008.bin) | `16,777,216` | 原厂 16MB 底包（`X9DM3008`，2024-07-19） | `88ead35f85ee9054fc23866c6522b6f4` | `75debd9bf304d2df75f48cf555c2c0c365a444ecad11d8bba2f8f504109204e8` |
 
 </details>

@@ -10,7 +10,7 @@
 > **Target**: Gigabyte GA-X99-UD4 (rev. 1.0) (single LGA2011-3, DDR4, `$FID = 8A07AG07`, stock BIOS `F22`, 16 MB SPI Flash, **non-standard 14 MB BIOS layout + DualBIOS**) | **Status**: ⚠️ **Untested on real hardware** — **SPI programmer 16 MB full-chip flash only!**
 > **中文说明**: [README.md](README.md)
 
-Built on official [`bak/X99UD4.F22`](bak/X99UD4.F22) (MD5 `e3f1118ad33f748cb1f00f16e986e834`, 16 MB). Because GA-X99-UD4 uses a **non-standard 14 MB BIOS IFD layout** (`Desc 4 KB` + `GbE 8 KB` + `ME 2,036 KB` + **`BIOS 14 MB`**, `FV[1]` starting at `0x280000`) and factory signature checks, **no `_8M.bin` or Windows `fptw64` script is provided. Never flash via Gigabyte Q-Flash / Efiflash.** Use an **SPI programmer (CH341A / RT809F, etc.)** to write the full 16 MB `.ROM`.
+Built on official [`原厂底包/X99UD4.F22`](原厂底包/X99UD4.F22) (MD5 `e3f1118ad33f748cb1f00f16e986e834`, 16 MB). Because GA-X99-UD4 uses a **non-standard 14 MB BIOS IFD layout** (`Desc 4 KB` + `GbE 8 KB` + `ME 2,036 KB` + **`BIOS 14 MB`**, `FV[1]` starting at `0x280000`) and factory signature checks, **no `_8M.bin` or Windows `fptw64` script is provided. Never flash via Gigabyte Q-Flash / Efiflash.** Use an **SPI programmer (CH341A / RT809F, etc.)** to write the full 16 MB `.ROM`.
 
 ---
 
@@ -45,6 +45,6 @@ Built on official [`bak/X99UD4.F22`](bak/X99UD4.F22) (MD5 `e3f1118ad33f748cb1f00
 
 | File | Size | MD5 | SHA-256 |
 |---|---|---|---|
-| `bak/X99UD4.F22` | `16,777,216` B | `e3f1118ad33f748cb1f00f16e986e834` | `d4df492298af3c4d84d0fe571fed680d9afcbf662692afdf1ebc00bda2ac4e15` |
+| `原厂底包/X99UD4.F22` | `16,777,216` B | `e3f1118ad33f748cb1f00f16e986e834` | `d4df492298af3c4d84d0fe571fed680d9afcbf662692afdf1ebc00bda2ac4e15` |
 | `GAX99UD4.ROM` | `16,777,216` B | `ca05ed60331379022b05bf9de362a8dc` | `8ca0da01f005957ee011fc233ad0592ad44a55778a0e6d5e0752b887c9c56dd5` |
 | `GAX99UD4_DEF.ROM` | `16,777,216` B | `e0e83ad0231b2a09b40754624f5e4cd3` | `785aede9a80b18de43521e8cbad8f5218849569ba585a83fafc91b24590220c9` |

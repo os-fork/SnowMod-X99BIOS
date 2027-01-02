@@ -2,7 +2,7 @@
 
 > `兼容性体检.bat` creates a local hardware report without running FPT. Review it and press C to copy. Share only the JSON, never logs or backups.
 
-> **Windows kit v6.5**　Run `一键刷写BIOS.bat`. Match the filename in `board.json` as menu numbers can change. `B` backs up, `R` restores a matching local backup, `I` shows details. Keep `backups/` and `logs/`.
+> **Windows kit v6.5**　Run `一键刷写BIOS.bat`. Match the filename in `board.json` as menu numbers can change. `B` backs up, `R` restores a matching local backup, `I` shows details. Keep `本机备份/` and `日志/` (legacy `备份/` auto-detected on restore).
 
 ### Variant Selection (MBR OS Drives MUST Use `_DEF`)
 
@@ -15,7 +15,7 @@
 > **Verification Status**: ✅ Community-tested (confirmed working without issues on real hardware by Bilibili commenter 蓝雨地)
 > **Quick Entry**: [📦 Download One-Click Flash Kit (Kingbox-X99-Ultra-D4-flash-kit.zip)](https://github.com/snow930/SnowMod-X99BIOS/releases/download/Kingbox-X99-Ultra-D4/Kingbox-X99-Ultra-D4-flash-kit.zip) ｜ [中文说明](README.md)
 
-Deeply customized from the hardware-dumped 8 MB BIOS-only Region stock image [`bak/X9UD4001_8M.rom`](bak/X9UD4001_8M.rom) of the KINGBOX X99 Ultra D4. **No third-party EFI turbo driver setup required**—after flashing, you can directly adjust Core/Cache/SA three-rail undervolting and all-core turbo right inside the full Chinese BIOS UI, with native ReBAR enabled out of the box.
+Deeply customized from the hardware-dumped 8 MB BIOS-only Region stock image [`原厂底包/X9UD4001_8M.rom`](原厂底包/X9UD4001_8M.rom) of the KINGBOX X99 Ultra D4. **No third-party EFI turbo driver setup required**—after flashing, you can directly adjust Core/Cache/SA three-rail undervolting and all-core turbo right inside the full Chinese BIOS UI, with native ReBAR enabled out of the box.
 
 ## ✨ What Do You Get After Flashing?
 
@@ -41,7 +41,7 @@ Deeply customized from the hardware-dumped 8 MB BIOS-only Region stock image [`b
 
 1. Extract the kit to a **short ASCII-only path** (e.g., `C:\KBUD4\`, avoiding non-ASCII paths that cause FPT errors).
 2. Run `一键刷写BIOS.bat` as administrator. Check the board, PCB revision and boot mode.
-3. Select by filename, confirm the exact board ID and enter `Y`. The tool backs up to `backups/` and verifies readback.
+3. Select by filename, confirm the exact board ID and enter `Y`. The tool backs up to `本机备份/` and verifies readback.
 4. Reboot as prompted once verification passes.
 
 ### Step 2: Clear CMOS & Beginner Undervolting Guide
@@ -89,7 +89,7 @@ Deeply customized from the hardware-dumped 8 MB BIOS-only Region stock image [`b
 **Q: How do I roll back to my pre-flash backup or the stock base image?**
 1. **Method 1 (Restore pre-flash backup)**: In an ASCII-only directory, run in an Administrator terminal:
 Use R in 一键刷写BIOS.bat to restore a verified local BIOS backup.
-2. **Method 2 (Flash back stock 8 MB base image)**: Use [`bak/X9UD4001_8M.rom`](bak/X9UD4001_8M.rom) (copy it to the current directory or specify the full path), **making sure to include `-bios`**:
+2. **Method 2 (Flash back stock 8 MB base image)**: Use [`原厂底包/X9UD4001_8M.rom`](原厂底包/X9UD4001_8M.rom) (copy it to the current directory or specify the full path), **making sure to include `-bios`**:
    `fptw64.exe -f X9UD4001_8M.rom -bios`
 3. **Restore stock Win10/11 microcode**: Run **`微码开关工具.bat`** and press **`R`** for a one-click lossless restore.
 
@@ -98,7 +98,7 @@ Use R in 一键刷写BIOS.bat to restore a verified local BIOS backup.
 <details>
 <summary>⚙️ Click to expand: Low-Level Architecture & Modding Technical Details</summary>
 
-Deeply customized from the hardware-dumped **8 MB BIOS-only Region** stock image [`bak/X9UD4001_8M.rom`](bak/X9UD4001_8M.rom) (`$FID = X9UD4001`, excluding IFD/ME/GbE) of the KINGBOX **X99 Ultra D4**. All FV/FFS checksums, 233 LZMA streams, zero-missing-glyph SimSun 16px bitmap font, 4-store default synchronization, `audit-ffs`, and `capstone` disassembly audits have been completed.
+Deeply customized from the hardware-dumped **8 MB BIOS-only Region** stock image [`原厂底包/X9UD4001_8M.rom`](原厂底包/X9UD4001_8M.rom) (`$FID = X9UD4001`, excluding IFD/ME/GbE) of the KINGBOX **X99 Ultra D4**. All FV/FFS checksums, 233 LZMA streams, zero-missing-glyph SimSun 16px bitmap font, 4-store default synchronization, `audit-ffs`, and `capstone` disassembly audits have been completed.
 
 1. **Stock Base Preservation & SnowMod 3-Layer Branding**
    - Fully preserves stock static SMBIOS (`DAF4BF89`), SIO monitoring (`GenericSio` / `SioDxeInit` / `NCT5532DPeiInit`), and native `PciBus`;
@@ -132,7 +132,7 @@ Kingbox-X99-Ultra-D4/
 ├─ 微码开关工具.bat            # Windows 10/11 Microsoft-signed microcode bypass script
 ├─ fpt.exe / fptw64.exe / fparts.txt / idrvdll32e.DLL / pmxdll32e.DLL
 ├─ README.md                            # Chinese documentation
-└─ bak/
+└─ 原厂底包/
    └─ X9UD4001_8M.rom                   # Stock 8MB BIOS Region dumped base image ($FID = X9UD4001)
 ```
 
@@ -140,6 +140,6 @@ Kingbox-X99-Ultra-D4/
 |---|---:|---|---|---|
 | **`KBUD4ZH_8M.bin`** | `8,388,608` | Modded 8MB BIOS-only Region (`fptw64 -bios` flash) | `1ba8528c21801bb4d934ccecfb25fdf8` | `f880cf4bed9371fd004793f9c78ed91d11ccaf841e8feb8a5330643c2cc84167` |
 | **`KBUD4ZH_DEF_8M.bin`** | `8,388,608` | Stock-defaults 8MB BIOS-only region (keeps stock defaults, legacy/non-GOP GPU compatible) | `9d41449a10f768b99a9d65db11a1f8cb` | `a19248e331d14ddd2d4b07a1c59a6ec804d90a04d3a1c8e09e4331f430ff1ac0` |
-| [`bak/X9UD4001_8M.rom`](bak/X9UD4001_8M.rom) | `8,388,608` | Stock 8MB BIOS Region base image (`X9UD4001`) | `0cd41b5083bc3debed910be681eaaa1b` | `b062c5dd550a6f5440ca9e70a1a8e8d4e89aecaa321c128543b6856b548c3b62` |
+| [`原厂底包/X9UD4001_8M.rom`](原厂底包/X9UD4001_8M.rom) | `8,388,608` | Stock 8MB BIOS Region base image (`X9UD4001`) | `0cd41b5083bc3debed910be681eaaa1b` | `b062c5dd550a6f5440ca9e70a1a8e8d4e89aecaa321c128543b6856b548c3b62` |
 
 </details>

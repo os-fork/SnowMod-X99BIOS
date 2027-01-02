@@ -2,7 +2,7 @@
 
 > `兼容性体检.bat` creates a local hardware report without running FPT. Review it and press C to copy. Share only the JSON, never logs or backups.
 
-> **Windows kit v6.5**　Run `一键刷写BIOS.bat`. Match the filename in `board.json` as menu numbers can change. `B` backs up, `R` restores a matching local backup, `I` shows details. Keep `backups/` and `logs/`. Use `A → B` for a full backup or `A → E` to flash only the BIOS region from a registered ROM.
+> **Windows kit v6.5**　Run `一键刷写BIOS.bat`. Match the filename in `board.json` as menu numbers can change. `B` backs up, `R` restores a matching local backup, `I` shows details. Keep `本机备份/` and `日志/` (legacy `备份/` auto-detected on restore). Use `A → B` for a full backup or `A → E` to flash only the BIOS region from a registered ROM.
 
 ### Variant Selection (MBR OS Drives MUST Use `_DEF`)
 
@@ -14,7 +14,7 @@
 > **Supported Motherboard**: MACHINIST X99-K9-D3 V1.0 (Single-Socket LGA2011-3 DDR3, genuine C612 server PCH `SPS 3.1.3.72`, 16MB SPI Flash, `$FID = X9XK9007`, `2023-12-25`, `NCT5532D`; **shares firmware base with MACHINIST `X99-K9 D4 V5.1` (`$FID = X9XK9007`)**: per [Discussion #62](https://github.com/snow930/SnowMod-X99BIOS/discussions/62), **309/310 FFS modules are byte-identical** — only `DAF4BF89` SMBIOS model string differs, identical first 8MB IFD/SPS) ｜ **Verification Status**: ⚠️ Untested on real hardware yet (community check-ins welcome!)  
 > **Quick Entry**: [📦 Download One-Click Flash Kit](https://github.com/snow930/SnowMod-X99BIOS/releases/download/JXK9D3/Juxieshi-X99-K9-D3-flash-kit.zip) ｜ [中文说明](README.md)
 
-Deeply customized based on the stock base image [`bak/X9XK9007.bin`](bak/X9XK9007.bin) (`原BIOS/X9XK9007.bin`) inside the official MACHINIST package `X99-K9-D3.zip` (collected via GitHub Discussion #48/#30) (`$FID = X9XK9007`, SMBIOS `JUXIESHI / X99-K9 D3 / V1.0 / MB-202312252023`, `2023-12-25`), preserving the stock first 8MB IFD/SPS (`3.1.3.72`), factory graphical Splash Logo, hardware drivers, and factory board model. Built for **no-external-tool, out-of-the-box use**: once flashed, you can directly adjust independent IA/CLR/SA negative voltage offsets and all-core turbo unlock in the BIOS Chinese–English reference & annotation menus, with native Resizable BAR and full S3 resume restoration.
+Deeply customized based on the stock base image [`原厂底包/X9XK9007.bin`](原厂底包/X9XK9007.bin) (`原BIOS/X9XK9007.bin`) inside the official MACHINIST package `X99-K9-D3.zip` (collected via GitHub Discussion #48/#30) (`$FID = X9XK9007`, SMBIOS `JUXIESHI / X99-K9 D3 / V1.0 / MB-202312252023`, `2023-12-25`), preserving the stock first 8MB IFD/SPS (`3.1.3.72`), factory graphical Splash Logo, hardware drivers, and factory board model. Built for **no-external-tool, out-of-the-box use**: once flashed, you can directly adjust independent IA/CLR/SA negative voltage offsets and all-core turbo unlock in the BIOS Chinese–English reference & annotation menus, with native Resizable BAR and full S3 resume restoration.
 
 ---
 
@@ -46,7 +46,7 @@ Deeply customized based on the stock base image [`bak/X9XK9007.bin`](bak/X9XK900
 
 1. Extract the package to a **short ASCII-only path** (e.g., `C:\JXK9D3\`).
 2. Run `一键刷写BIOS.bat` as administrator. Check the board, PCB revision and boot mode.
-3. Select by filename, confirm the exact board ID and enter `Y`. The tool backs up to `backups/` and verifies readback.
+3. Select by filename, confirm the exact board ID and enter `Y`. The tool backs up to `本机备份/` and verifies readback.
 > Full writes are disabled by default. Reserve full ROMs for programmer recovery after checking the board.
 
 ### Step 2: Clear CMOS & Tune Undervolting as Needed
@@ -98,7 +98,7 @@ A: Check the following in order:
 **Q: How do I roll back to my pre-flash backup or the stock factory image?**  
 A:
 Use R in 一键刷写BIOS.bat to restore a verified local BIOS backup.
-* **Restore stock 16MB image**: Copy [`bak/X9XK9007.bin`](bak/X9XK9007.bin) to the current directory and run `fptw64.exe -f X9XK9007.bin` in an elevated terminal (or write via SPI programmer).
+* **Restore stock 16MB image**: Copy [`原厂底包/X9XK9007.bin`](原厂底包/X9XK9007.bin) to the current directory and run `fptw64.exe -f X9XK9007.bin` in an elevated terminal (or write via SPI programmer).
 * **Restore original Win10/11 microcode**: Run **`微码开关工具.bat`** and press **`R`** to restore losslessly.
 
 ---
@@ -111,7 +111,7 @@ Use R in 一键刷写BIOS.bat to restore a verified local BIOS backup.
 Deeply customized based on the stock base image `X9XK9007.bin` inside the official MACHINIST package `X99-K9-D3.zip` (`原BIOS/X9XK9007.bin`) (`$FID = X9XK9007`, SMBIOS `JUXIESHI / X99-K9 D3 / V1.0 / MB-202312252023`, `2023-12-25`) (verified for all FV/FFS checksums, LZMA headers & inner 4-byte section alignment, `UEFIExtract` 0 warnings, SimSun 16px zero-missing-glyph bitmap font, 4-store default sync, `audit-ffs`, and byte-for-byte stock first-8MB IFD/SPS parity):
 
 1. **Stock Base & `SnowMod-X99BIOS` Branding (IFD / SPS / SMBIOS / Stock Logo)**
-   * The first 8MB (`0x00000000–0x007FFFFF`, IFD + Intel C612 `SPS 3.1.3.72`) of both `JXK9D3ZH.ROM` and `JXK9D3ZH_DEF.ROM` is byte-for-byte identical to [`bak/X9XK9007.bin`](bak/X9XK9007.bin);
+   * The first 8MB (`0x00000000–0x007FFFFF`, IFD + Intel C612 `SPS 3.1.3.72`) of both `JXK9D3ZH.ROM` and `JXK9D3ZH_DEF.ROM` is byte-for-byte identical to [`原厂底包/X9XK9007.bin`](原厂底包/X9XK9007.bin);
    * Fully preserves the stock `1200×900 8bpp` graphical Splash Logo (`7BB28B99`) and `CsmVideo` `800×600` Mode 0;
    * `AMITSE.efi` hardcoded top/bottom banners updated to `SnowMod-X99BIOS` (preserving `%04x` / `%x.%02x.%04x`, syncing `DataDirectory[2].Size`, and recalculating PE CheckSum);
    * `SnowModBrandDxe` (`5A90D301`, `4,096 B`) updates Type 0 (`SnowMod-JXK9D3-v5.5` / `12/15/2026`), Type 1, Type 2 Version (`V1.0 / SnowMod-v5.1`), and the first Type 11 OEM string at `ReadyToBoot`, **fully preserving stock Type 2 motherboard manufacturer and model**.
@@ -151,7 +151,7 @@ Juxieshi-X99-K9-D3/
 ├─ 微码开关工具.bat             # Windows 10/11 Microsoft-signed microcode bypass script
 ├─ fpt.exe / fptw64.exe / fparts.txt / idrvdll32e.DLL / pmxdll32e.DLL
 ├─ README.md / README_EN.md              # Chinese & English documentation
-└─ bak/
+└─ 原厂底包/
    └─ X9XK9007.bin                       # Stock 16MB base image ($FID = X9XK9007, 2023-12-25)
 ```
 
@@ -161,6 +161,6 @@ Juxieshi-X99-K9-D3/
 | **`JXK9D3ZH_DEF_8M.bin`** | `8,388,608` | Stock-defaults 8MB BIOS-only region (retains stock defaults for legacy/non-GOP GPUs) | `28af5d3912631aa58ed501f8f7be61cb` | `489014b365ed5059b82734bb3cb1ea6fea287c239e6c77abe5e401e14cb56982` |
 | **`JXK9D3ZH.ROM`** | `16,777,216` | Modded 16MB full image (first 8MB IFD/SPS byte-identical to stock) | `5c6355034ac25ddfa2eef0c14fbbeb97` | `bdbb0a08b4bf40afe3e4e329c3bf78658eaefd3e036bbaeadda7f783dd8412af` |
 | **`JXK9D3ZH_DEF.ROM`** | `16,777,216` | Stock-defaults 16MB full image (first 8MB stock IFD/SPS, stock defaults for legacy GPUs) | `00734e6f9739ada8ac707992c0d00261` | `d0de762271fd92b65e526854d4a0fd8735077eb01558b64e0617fe1473b3bdb4` |
-| [`bak/X9XK9007.bin`](bak/X9XK9007.bin) | `16,777,216` | Stock 16MB base image (`X9XK9007`, 2023-12-25) | `464977114D51A69828AAEF06E69D480D` | `98C88144BB185F1B347258127014D0C983AB1F7C289EEA7C679E6A9EFD9F39E5` |
+| [`原厂底包/X9XK9007.bin`](原厂底包/X9XK9007.bin) | `16,777,216` | Stock 16MB base image (`X9XK9007`, 2023-12-25) | `464977114D51A69828AAEF06E69D480D` | `98C88144BB185F1B347258127014D0C983AB1F7C289EEA7C679E6A9EFD9F39E5` |
 
 </details>

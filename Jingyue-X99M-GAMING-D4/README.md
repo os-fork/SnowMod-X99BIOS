@@ -2,7 +2,7 @@
 
 > `兼容性体检.bat` 只读检测硬件，不运行 FPT。检查内容后按 C 复制。反馈时仅分享兼容性 JSON，切勿公开原始日志或备份。
 
-> **Windows 套件 v6.5**　运行 `一键刷写BIOS.bat`，以 `board.json` 和实际文件名为准，菜单编号随文件变化。`B` 仅备份，`R` 恢复本机备份，`I` 查看信息。请保存 `backups/` 和 `logs/`。`A → B` 单独备份整片，`A → E` 从已登记 ROM 提取并仅写 BIOS 区。
+> **Windows 套件 v6.5**　运行 `一键刷写BIOS.bat`，以 `board.json` 和实际文件名为准，菜单编号随文件变化。`B` 仅备份，`R` 恢复本机备份，`I` 查看信息。请保存 `本机备份/` 和 `日志/`（兼容读取旧版 `本机备份/`）。`A → B` 单独备份整片，`A → E` 从已登记 ROM 提取并仅写 BIOS 区。
 
 ### 选版必看（MBR 系统盘必选 `_DEF`）
 
@@ -44,7 +44,7 @@
 
 1. 将目录解压到**纯英文短路径**（如 `C:\MGD4\`）。
 2. 以管理员身份运行 `一键刷写BIOS.bat`，核对型号、PCB 版本和引导模式。
-3. 按文件名选择固件，核对完整型号后输入 `Y`。脚本先备份到 `backups/`，写入后回读校验。
+3. 按文件名选择固件，核对完整型号后输入 `Y`。脚本先备份到 `本机备份/`，写入后回读校验。
 > Windows 默认关闭整片写入。完整 ROM 仅供核对板型后使用编程器恢复。
 
 ### 第二步：清 CMOS 并按需调节降压
@@ -96,7 +96,7 @@ A：请依次检查：
 **Q：怎么回退到刷机前或官方原厂底包？**  
 A：
 使用 一键刷写BIOS.bat 的 R 恢复已校验的本机 BIOS 备份。
-* **退回原厂 16MB 底包**：将 [`bak/JGINYUE_X99M.bin`](bak/JGINYUE_X99M.bin) 复制到当前目录后管理员终端执行 `fptw64.exe -f JGINYUE_X99M.bin`。
+* **退回原厂 16MB 底包**：将 [`原厂底包/JGINYUE_X99M.bin`](原厂底包/JGINYUE_X99M.bin) 复制到当前目录后管理员终端执行 `fptw64.exe -f JGINYUE_X99M.bin`。
 * **恢复 Win10/11 原版微码**：运行 **`微码开关工具.bat`** 按 **`R`** 即可一键还原。
 
 ---
@@ -109,7 +109,7 @@ A：
 基于精粤官网 `X99M GAMING D4` 官方套件 `JGINYUE_X99M.bin`（`$FID = X9MPA002`，SMBIOS `JGINYUE / X99M GAMING D4 / V1.0 / MB-202410092024`，2024-10-09）深度定制（已完成全部 FV/FFS 校验和、LZMA 流回环、SimSun 16px 零缺字点阵、四重默认存储同步、`audit-ffs` 与原厂 IFD/ME 逐字节一致性校验）：
 
 1. **原厂基底与 `SnowMod-X99BIOS` 品牌印记（IFD / ME / SMBIOS）**
-   * `MGD4ZH.ROM` 与 `MGD4ZH_DEF.ROM` 前 8MB（`0x00000000–0x007FFFFF`，IFD + Intel ME）与 [`bak/JGINYUE_X99M.bin`](bak/JGINYUE_X99M.bin) 逐字节一致；
+   * `MGD4ZH.ROM` 与 `MGD4ZH_DEF.ROM` 前 8MB（`0x00000000–0x007FFFFF`，IFD + Intel ME）与 [`原厂底包/JGINYUE_X99M.bin`](原厂底包/JGINYUE_X99M.bin) 逐字节一致；
    * `AMITSE.efi` 顶底栏更新为 `SnowMod-X99BIOS`（保留 `%04x` / `%x.%02x.%04x` 格式符并重算 PE CheckSum），保留原厂开机 Splash Logo (`7BB28B99`)；
    * `SnowModBrandDxe` (`5A90D301`, `4,184 B`) 在 `ReadyToBoot` 更新 Type 0（`SnowMod-MGD4-10` / `12/08/2026`）、Type 1、Type 2 Version（`V1.0 / SnowMod-V10`）与首条 Type 11 OEM 串，**完整保留 Type 2 原厂主板厂商与型号**。
 2. **中英对照与批注菜单 + SimSun 16px 点阵字库**
@@ -147,7 +147,7 @@ Jingyue-X99M-GAMING-D4/
 ├─ 微码开关工具.bat            # Windows 10/11 微软签名微码旁路脚本
 ├─ fpt.exe / fptw64.exe / fparts.txt / idrvdll32e.DLL / pmxdll32e.DLL
 ├─ README.md                            # 本说明文档
-└─ bak/
+└─ 原厂底包/
    └─ JGINYUE_X99M.bin                 # 原厂 16MB 底包（$FID = X9MPA002）
 ```
 
@@ -157,6 +157,6 @@ Jingyue-X99M-GAMING-D4/
 | **`MGD4ZH_DEF_8M.bin`** | `8,388,608` | 原版默认版 8MB 纯 BIOS 区（保持原厂默认设置，老显卡/无 GOP 兼容） | `77b42912bf4a781b8eec28435ce8ac01` | `2b3b1bc990a1ae1490302aed59c94d8e8c8eb7c2986e9aaa3826e128a91dc63e` |
 | **`MGD4ZH.ROM`** | `16,777,216` | 魔改 16MB 完整镜像（前 8MB IFD/ME 与原厂逐字节一致） | `fa9a77cab1bb43d0c303a35ae12dba9b` | `a65b021811706e2d6959ee47d19180acfc068b356a90d688d72c8893f465b5c2` |
 | **`MGD4ZH_DEF.ROM`** | `16,777,216` | 原版默认版 16MB 完整镜像（前 8MB 原厂 IFD/ME，保持原厂默认设置，老显卡兼容） | `dfca595cc2bb7cf6f4338632418d2e8b` | `f42832e6f69532a51cc8abf918efb1d3ee95722fc9efe60845ba089396a98edc` |
-| [`bak/JGINYUE_X99M.bin`](bak/JGINYUE_X99M.bin) | `16,777,216` | 原厂 16MB 底包（`X9MPA002`，2024-10-09） | `01ca6353b7c48c2321721a9677221589` | `c26ee0fc1ef5e3e2bd7a1d072e1ae9636fcbe6fd2f6705abb71d394c44b9d450` |
+| [`原厂底包/JGINYUE_X99M.bin`](原厂底包/JGINYUE_X99M.bin) | `16,777,216` | 原厂 16MB 底包（`X9MPA002`，2024-10-09） | `01ca6353b7c48c2321721a9677221589` | `c26ee0fc1ef5e3e2bd7a1d072e1ae9636fcbe6fd2f6705abb71d394c44b9d450` |
 
 </details>

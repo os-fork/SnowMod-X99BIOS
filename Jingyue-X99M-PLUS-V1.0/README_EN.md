@@ -2,7 +2,7 @@
 
 > `兼容性体检.bat` creates a local hardware report without running FPT. Review it and press C to copy. Share only the JSON, never logs or backups.
 
-> **Windows kit v6.5**　Run `一键刷写BIOS.bat`. Match the filename in `board.json` as menu numbers can change. `B` backs up, `R` restores a matching local backup, `I` shows details. Keep `backups/` and `logs/`. Use `A → B` for a full backup or `A → E` to flash only the BIOS region from a registered ROM.
+> **Windows kit v6.5**　Run `一键刷写BIOS.bat`. Match the filename in `board.json` as menu numbers can change. `B` backs up, `R` restores a matching local backup, `I` shows details. Keep `本机备份/` and `日志/` (legacy `备份/` auto-detected on restore). Use `A → B` for a full backup or `A → E` to flash only the BIOS region from a registered ROM.
 
 ### Variant Selection (MBR OS Drives MUST Use `_DEF`)
 
@@ -14,7 +14,7 @@
 > **Supported Motherboard**: JGINYUE X99M PLUS V1.0 (DDR4/DDR3 memory slots — check your actual board slots, genuine C612 server PCH `SPS 3.1.3.72`, 16MB SPI Flash, `$FID = X9MPS002`, `2023-11-27`, `NCT5532D`) ｜ **Verification Status**: ⚠️ Untested on real hardware yet (community check-ins welcome!)  
 > **Quick Entry**: [📦 Download One-Click Flash Kit](https://github.com/snow930/SnowMod-X99BIOS/releases/download/JYMPV10/Jingyue-X99M-PLUS-V1.0-flash-kit.zip) ｜ [中文说明](README.md)
 
-Deeply customized based on the stock base image [`bak/X99MPLUSV10.rom`](bak/X99MPLUSV10.rom) (`1.bios还原U盘自动刷/X99MPLUSV10.rom`) inside the GitHub Discussion #47 upload package `X99M-PLUS.BIOS.zip` (`$FID = X9MPS002`, SMBIOS `JGINYUE / X99M PLUS / V1.0 / MB-202311272023`, `2023-11-27`), preserving the stock first 8MB IFD/SPS (`3.1.3.72`), factory graphical Splash Logo, hardware drivers, and factory board model. Built for **no-external-tool, out-of-the-box use**: once flashed, you can directly adjust independent IA/CLR/SA negative voltage offsets and all-core turbo unlock in the BIOS Chinese–English reference & annotation menus, with native Resizable BAR and full S3 resume restoration.
+Deeply customized based on the stock base image [`原厂底包/X99MPLUSV10.rom`](原厂底包/X99MPLUSV10.rom) (`1.bios还原U盘自动刷/X99MPLUSV10.rom`) inside the GitHub Discussion #47 upload package `X99M-PLUS.BIOS.zip` (`$FID = X9MPS002`, SMBIOS `JGINYUE / X99M PLUS / V1.0 / MB-202311272023`, `2023-11-27`), preserving the stock first 8MB IFD/SPS (`3.1.3.72`), factory graphical Splash Logo, hardware drivers, and factory board model. Built for **no-external-tool, out-of-the-box use**: once flashed, you can directly adjust independent IA/CLR/SA negative voltage offsets and all-core turbo unlock in the BIOS Chinese–English reference & annotation menus, with native Resizable BAR and full S3 resume restoration.
 
 ---
 
@@ -46,7 +46,7 @@ Deeply customized based on the stock base image [`bak/X99MPLUSV10.rom`](bak/X99M
 
 1. Extract the package to a **short ASCII-only path** (e.g., `C:\JYMPV10\`).
 2. Run `一键刷写BIOS.bat` as administrator. Check the board, PCB revision and boot mode.
-3. Select by filename, confirm the exact board ID and enter `Y`. The tool backs up to `backups/` and verifies readback.
+3. Select by filename, confirm the exact board ID and enter `Y`. The tool backs up to `本机备份/` and verifies readback.
 > Full writes are disabled by default. Reserve full ROMs for programmer recovery after checking the board.
 
 ### Step 2: Clear CMOS & Tune Undervolting as Needed
@@ -98,7 +98,7 @@ A: Check the following in order:
 **Q: How do I roll back to my pre-flash backup or the stock factory image?**  
 A:
 Use R in 一键刷写BIOS.bat to restore a verified local BIOS backup.
-* **Restore stock 16MB image**: Copy [`bak/X99MPLUSV10.rom`](bak/X99MPLUSV10.rom) to the current directory and run `fptw64.exe -f X99MPLUSV10.rom` in an elevated terminal (or write via SPI programmer).
+* **Restore stock 16MB image**: Copy [`原厂底包/X99MPLUSV10.rom`](原厂底包/X99MPLUSV10.rom) to the current directory and run `fptw64.exe -f X99MPLUSV10.rom` in an elevated terminal (or write via SPI programmer).
 * **Restore original Win10/11 microcode**: Run **`微码开关工具.bat`** and press **`R`** to restore losslessly.
 
 ---
@@ -111,7 +111,7 @@ Use R in 一键刷写BIOS.bat to restore a verified local BIOS backup.
 Deeply customized based on the stock base image `X99MPLUSV10.rom` inside the GitHub Discussion #47 upload package `X99M-PLUS.BIOS.zip` (`$FID = X9MPS002`, SMBIOS `JGINYUE / X99M PLUS / V1.0 / MB-202311272023`, `2023-11-27`) (verified for all FV/FFS checksums, LZMA headers & inner 4-byte section alignment, `UEFIExtract` 0 warnings, SimSun 16px zero-missing-glyph bitmap font, 4-store default sync, `audit-ffs`, and byte-for-byte stock first-8MB IFD/SPS parity):
 
 1. **Stock Base & `SnowMod-X99BIOS` Branding (IFD / SPS / SMBIOS / Stock Logo)**
-   * The first 8MB (`0x00000000–0x007FFFFF`, IFD + Intel C612 `SPS 3.1.3.72`) of both `JYMPV10ZH.ROM` and `JYMPV10ZH_DEF.ROM` is byte-for-byte identical to [`bak/X99MPLUSV10.rom`](bak/X99MPLUSV10.rom);
+   * The first 8MB (`0x00000000–0x007FFFFF`, IFD + Intel C612 `SPS 3.1.3.72`) of both `JYMPV10ZH.ROM` and `JYMPV10ZH_DEF.ROM` is byte-for-byte identical to [`原厂底包/X99MPLUSV10.rom`](原厂底包/X99MPLUSV10.rom);
    * Fully preserves the stock `800×600 8bpp` graphical Splash Logo (`7BB28B99`) and `CsmVideo` `800×600` Mode 0;
    * `AMITSE.efi` hardcoded top/bottom banners updated to `SnowMod-X99BIOS` (preserving `%04x` / `%x.%02x.%04x`, syncing `DataDirectory[2].Size`, and recalculating PE CheckSum);
    * `SnowModBrandDxe` (`5A90D301`, `4,096 B`) updates Type 0 (`SnowMod-JYMPV10-v5.5` / `12/15/2026`), Type 1, Type 2 Version (`V1.0 / SnowMod-v5.1`), and the first Type 11 OEM string at `ReadyToBoot`, **fully preserving stock Type 2 motherboard manufacturer and model**.
@@ -151,7 +151,7 @@ Jingyue-X99M-PLUS-V1.0/
 ├─ 微码开关工具.bat             # Windows 10/11 Microsoft-signed microcode bypass script
 ├─ fpt.exe / fptw64.exe / fparts.txt / idrvdll32e.DLL / pmxdll32e.DLL
 ├─ README.md / README_EN.md              # Chinese & English documentation
-└─ bak/
+└─ 原厂底包/
    └─ X99MPLUSV10.rom                    # Stock 16MB base image ($FID = X9MPS002, 2023-11-27)
 ```
 
@@ -161,6 +161,6 @@ Jingyue-X99M-PLUS-V1.0/
 | **`JYMPV10ZH_DEF_8M.bin`** | `8,388,608` | Stock-defaults 8MB BIOS-only region (retains stock defaults for legacy/non-GOP GPUs) | `d9f0e056c352301aaf40c3cb8fbec187` | `079b5a3181b470812d67519394f305e592dcdb3d4aa0615e5ae9f70ebba01031` |
 | **`JYMPV10ZH.ROM`** | `16,777,216` | Modded 16MB full image (first 8MB IFD/SPS byte-identical to stock) | `3e19631c7b67f835c21a39537a3dd164` | `2964434a4aca848096da2acc2076cac1a4bcb1a8e73c80a1b91e9d918fd6784a` |
 | **`JYMPV10ZH_DEF.ROM`** | `16,777,216` | Stock-defaults 16MB full image (first 8MB stock IFD/SPS, stock defaults for legacy GPUs) | `a87d2f4e01383dd93a430a7d5cf3dd99` | `cadac0f15d4ed311b1c78ad442e75f83ff047256bb39b739a86cbc4c16f77183` |
-| [`bak/X99MPLUSV10.rom`](bak/X99MPLUSV10.rom) | `16,777,216` | Stock 16MB base image (`X9MPS002`, 2023-11-27) | `1616B9943DE6E49109069823C2F94B15` | `B745A5BF335913B787CCF55482D9CE57436A9D29F367DFB72DE3F42F564F8BF3` |
+| [`原厂底包/X99MPLUSV10.rom`](原厂底包/X99MPLUSV10.rom) | `16,777,216` | Stock 16MB base image (`X9MPS002`, 2023-11-27) | `1616B9943DE6E49109069823C2F94B15` | `B745A5BF335913B787CCF55482D9CE57436A9D29F367DFB72DE3F42F564F8BF3` |
 
 </details>

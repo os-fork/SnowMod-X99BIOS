@@ -2,7 +2,7 @@
 
 > `兼容性体检.bat` creates a local hardware report without running FPT. Review it and press C to copy. Share only the JSON, never logs or backups.
 
-> **Windows kit v6.5**　Run `一键刷写BIOS.bat`. Match the filename in `board.json` as menu numbers can change. `B` backs up, `R` restores a matching local backup, `I` shows details. Keep `backups/` and `logs/`. Use `A → B` for a full backup or `A → E` to flash only the BIOS region from a registered ROM.
+> **Windows kit v6.5**　Run `一键刷写BIOS.bat`. Match the filename in `board.json` as menu numbers can change. `B` backs up, `R` restores a matching local backup, `I` shows details. Keep `本机备份/` and `日志/` (legacy `备份/` auto-detected on restore). Use `A → B` for a full backup or `A → E` to flash only the BIOS region from a registered ROM.
 
 > **Supported Board**: HUANANZHI X99-AD3 (10-phase VRM edition, **V1 / V2 compatible**, 16 MB SPI Flash; **V3 / V4 require a dedicated build — do NOT cross-flash**)  
 > **Verification Status**: ✅ Community-tested (real-hardware community feedback confirms OC/turbo unlock, native ReBAR, and manual memory timing tuning all work properly)  
@@ -46,7 +46,7 @@ Deeply customized from HUANANZHI's official **X99-AD3 V4.4 (2023-03-01)** stock 
 ### Step 1: Back Up & Flash Firmware
 
 1. **Windows (8MB-Only Recommended)**: Place `Huananzhi-X99-AD3` in a **short ASCII-only path** (e.g., `D:\X99AD3\`), right-click [`一键刷写BIOS.bat`](一键刷写BIOS.bat) → **Run as administrator**, select `[1]` (Sweet-Spot edition) or `[2]` (Stock-Defaults edition), and press `Y` when FPT asks for confirmation.
-   - The script automatically backs up the current 8MB BIOS to `backups/<run>-bios.bin`, flashes `AD3ZH_8M.bin` (or `_DEF_8M.bin`), and performs read-back verification.
+   - The script automatically backs up the current 8MB BIOS to `本机备份/<run>-BIOS备份.bin`, flashes `AD3ZH_8M.bin` (or `_DEF_8M.bin`), and performs read-back verification.
 > Full writes are disabled by default. Reserve full ROMs for programmer recovery after checking the board.
 
 ### Step 2: Clear CMOS & Tune Parameters as Needed
@@ -104,7 +104,7 @@ A:
   ```bat
 Use R in 一键刷写BIOS.bat to restore a verified local BIOS backup.
   ```
-- **Restore official factory base image**: Copy the official factory 16MB image [`bak/AD3V44.bin`](bak/AD3V44.bin) from this directory to the current directory and run:
+- **Restore official factory base image**: Copy the official factory 16MB image [`原厂底包/AD3V44.bin`](原厂底包/AD3V44.bin) from this directory to the current directory and run:
   ```bat
   fptw64.exe -f AD3V44.bin
   ```
@@ -150,7 +150,7 @@ Deeply customized from the stock image **`AD3V44.bin`** inside HUANANZHI's offic
 <details>
 <summary>📦 Click to expand: Directory File Manifest & MD5 / SHA-256 Checksums</summary>
 
-> **`bak/` Folder Note**: [`AD3V44.bin`](bak/AD3V44.bin) inside `bak/` is the official factory 16 MB base image for **HUANANZHI X99-AD3 (10-phase VRM V1/V2 compatible, V4.4 2023-03-01)** used as the foundation for this mod (also kept for first-8 MB consistency comparison and factory rollback).
+> **`原厂底包/` Folder Note**: [`AD3V44.bin`](原厂底包/AD3V44.bin) inside `原厂底包/` is the official factory 16 MB base image for **HUANANZHI X99-AD3 (10-phase VRM V1/V2 compatible, V4.4 2023-03-01)** used as the foundation for this mod (also kept for first-8 MB consistency comparison and factory rollback).
 
 ```text
 Huananzhi-X99-AD3/
@@ -164,7 +164,7 @@ Huananzhi-X99-AD3/
 ├─ 微码开关工具.bat         # Windows 10/11 Microsoft-signed microcode bypass script
 ├─ fpt.exe / fptw64.exe / fparts.txt / idrvdll32e.DLL / pmxdll32e.DLL
 ├─ README.md                         # Chinese documentation
-└─ bak/
+└─ 原厂底包/
    └─ AD3V44.bin                     # Official factory X99-AD3 V4.4 (2023-03-01, X9AD3008) 16MB base backup
 ```
 
@@ -174,6 +174,6 @@ Huananzhi-X99-AD3/
 | **`AD3ZH_DEF_8M.bin`** | `8,388,608` | Stock-defaults 8MB BIOS-only region (factory defaults, legacy/non-GOP GPU compatible) | `ce604670f5d55a90c8f16cf1b6cc5a73` | `058f4b99b5d7de5bd4797c7961ae667a908b1b65b562f1874a5e6d081d380d43` |
 | **`AD3ZH.ROM`** | `16,777,216` | Modded 16MB full image (first 8MB IFD/ME byte-identical to factory) | `06791ecab7962d6a3c14db81b619c51d` | `cb5134e88dcf96e31aac0c212b25807b5cc15b13162d8bde66e91b31745418bf` |
 | **`AD3ZH_DEF.ROM`** | `16,777,216` | Stock-defaults 16MB full image (first 8MB factory IFD/ME, stock defaults, legacy GPU compatible) | `50411f1d395515a62a6f70bf847d4b49` | `6fe14ed256d12efa0f63e5625558720118ad6da80717365344c3e17dae8273b6` |
-| [`bak/AD3V44.bin`](bak/AD3V44.bin) | `16,777,216` | Official factory 16MB base dump (`X9AD3008`, 2023-03-01) | `be755fc9775ca79f8f4ce800417c08f2` | `7df684454181f8fa439e59be0a57c95dc10f0fa78922988997c772cbab395fe6` |
+| [`原厂底包/AD3V44.bin`](原厂底包/AD3V44.bin) | `16,777,216` | Official factory 16MB base dump (`X9AD3008`, 2023-03-01) | `be755fc9775ca79f8f4ce800417c08f2` | `7df684454181f8fa439e59be0a57c95dc10f0fa78922988997c772cbab395fe6` |
 
 </details>

@@ -494,7 +494,7 @@ def process_bios_slice(
 
 
 def find_bak_file(bdir: pathlib.Path) -> pathlib.Path | None:
-    bak_dir = bdir / "bak"
+    bak_dir = bdir / "原厂底包" if (bdir / "原厂底包").is_dir() else bdir / "bak"
     if not bak_dir.is_dir():
         return None
     for ext in ("*.bin", "*.rom", "*.ROM", "*.BIN"):

@@ -2,7 +2,7 @@
 
 > `兼容性体检.bat` 只读检测硬件，不运行 FPT。检查内容后按 C 复制。反馈时仅分享兼容性 JSON，切勿公开原始日志或备份。
 
-> **Windows 套件 v6.5**　运行 `一键刷写BIOS.bat`，以 `board.json` 和实际文件名为准，菜单编号随文件变化。`B` 仅备份，`R` 恢复本机备份，`I` 查看信息。请保存 `backups/` 和 `logs/`。`A → B` 单独备份整片，`A → E` 从已登记 ROM 提取并仅写 BIOS 区。
+> **Windows 套件 v6.5**　运行 `一键刷写BIOS.bat`，以 `board.json` 和实际文件名为准，菜单编号随文件变化。`B` 仅备份，`R` 恢复本机备份，`I` 查看信息。请保存 `本机备份/` 和 `日志/`（兼容读取旧版 `本机备份/`）。`A → B` 单独备份整片，`A → E` 从已登记 ROM 提取并仅写 BIOS 区。
 
 ### 选版必看（MBR 系统盘必选 `_DEF`）
 
@@ -19,7 +19,7 @@
 >
 > **严禁混刷**：仅适用于昂迅 X99-QD3 V2.0（DDR3，正统 C612 / SPS `3.1.3.72`，`$FID = X9QD3003`，`2026-10-13`，`NCT5532D`，16MB SPI）；**严禁刷入 DDR4 版 X99-QD4 或其他任何型号/版本！**
 
-基于昂迅官方 `X99-QD3 V2.0_003_2026-10-13` 底包（由 B 站网友 **AngelDiDi777** 提交/上传，归档为 [`X9QD3003.bin`](bak/X9QD3003.bin)，`$FID = X9QD3003`，`V2.0`，`2026-10-13`）深度定制，完整保留原厂前 8MB IFD/ME（Intel SPS `3.1.3.72`）、硬件驱动与板卡型号，并采用 `FV[1]` (`FV_MAIN`) 零挪动原地 `PAD (0xF0)` 封装。追求**免外挂工具、开箱即用**：刷入后即可在 BIOS 的中英对照与批注菜单中直接调节 IA/CLR/SA 三路独立负压与全核鸡血，并原生支持 Resizable BAR 与 S3 休眠唤醒全状态恢复。
+基于昂迅官方 `X99-QD3 V2.0_003_2026-10-13` 底包（由 B 站网友 **AngelDiDi777** 提交/上传，归档为 [`X9QD3003.bin`](原厂底包/X9QD3003.bin)，`$FID = X9QD3003`，`V2.0`，`2026-10-13`）深度定制，完整保留原厂前 8MB IFD/ME（Intel SPS `3.1.3.72`）、硬件驱动与板卡型号，并采用 `FV[1]` (`FV_MAIN`) 零挪动原地 `PAD (0xF0)` 封装。追求**免外挂工具、开箱即用**：刷入后即可在 BIOS 的中英对照与批注菜单中直接调节 IA/CLR/SA 三路独立负压与全核鸡血，并原生支持 Resizable BAR 与 S3 休眠唤醒全状态恢复。
 
 ---
 
@@ -49,7 +49,7 @@
 
 1. 将目录解压到**纯英文短路径**（如 `C:\QD3V20\`）。
 2. 以管理员身份运行 `一键刷写BIOS.bat`，核对型号、PCB 版本和引导模式。
-3. 按文件名选择固件，核对完整型号后输入 `Y`。脚本先备份到 `backups/`，写入后回读校验。
+3. 按文件名选择固件，核对完整型号后输入 `Y`。脚本先备份到 `本机备份/`，写入后回读校验。
 > Windows 默认关闭整片写入。完整 ROM 仅供核对板型后使用编程器恢复。
 
 ### 第二步：清 CMOS 并按需调节降压
@@ -101,7 +101,7 @@ A：请依次检查：
 **Q：怎么回退到刷机前或官方原厂底包？**  
 A：
 使用 一键刷写BIOS.bat 的 R 恢复已校验的本机 BIOS 备份。
-* **退回原厂 16MB 底包**：将 [`bak/X9QD3003.bin`](bak/X9QD3003.bin) 复制到当前目录后管理员终端执行 `fptw64.exe -f X9QD3003.bin`（或编程器整片写入）。
+* **退回原厂 16MB 底包**：将 [`原厂底包/X9QD3003.bin`](原厂底包/X9QD3003.bin) 复制到当前目录后管理员终端执行 `fptw64.exe -f X9QD3003.bin`（或编程器整片写入）。
 * **恢复 Win10/11 原版微码**：运行 **`微码开关工具.bat`** 按 **`R`** 即可一键还原。
 
 ---
@@ -114,7 +114,7 @@ A：
 基于昂迅官方 `X99-QD3 V2.0_003_2026-10-13` 底包（由 B 站网友 AngelDiDi777 提交/上传，归档 `X9QD3003.bin`，`$FID = X9QD3003`，`V2.0`，`2026-10-13`，正统 C612 / Intel SPS `3.1.3.72`，`NCT5532D`，16MB SPI）深度定制（已完成全部 FV/FFS 校验和、LZMA 头与内部 4B 节对齐、`UEFIExtract` 0 告警、SimSun 16px 零缺字点阵、四重默认存储同步、`audit-ffs`、`FV_MAIN` 零挪动封装与原厂 IFD/ME 逐字节一致性校验）：
 
 1. **原厂基底与 `SnowMod-X99BIOS` 品牌印记（IFD / ME / SMBIOS / 零挪动封装）**
-   * `QD3V20ZH.ROM` 与 `QD3V20ZH_DEF.ROM` 前 8MB（`0x00000000–0x007FFFFF`，IFD + Intel SPS `3.1.3.72`）与 [`bak/X9QD3003.bin`](bak/X9QD3003.bin) 逐字节一致；
+   * `QD3V20ZH.ROM` 与 `QD3V20ZH_DEF.ROM` 前 8MB（`0x00000000–0x007FFFFF`，IFD + Intel SPS `3.1.3.72`）与 [`原厂底包/X9QD3003.bin`](原厂底包/X9QD3003.bin) 逐字节一致；
    * `FV[1]` (`FV_MAIN`) 采用**零挪动原地 `PAD (0xF0)` 封装**（全部未改动原厂 FFS 0 字节位移），完整保留所有外层 `0x13 DXE_DEPEX` 与显示模式配置；
    * `AMITSE.efi` 硬编码顶/底栏更新为 `SnowMod-X99BIOS`（`SnowMod-QD3V20-v5.6`，保留 `%04x` / `%x.%02x.%04x` 格式符、同步 `DataDirectory[2].Size` 并重算 PE CheckSum）；
    * `SnowModBrandDxe` (`5A90D301`, v5.6) 在 `ReadyToBoot` 更新 Type 0（`SnowMod-X99BIOS (AMI)` / `SnowMod-QD3V20-v5.6` / `01/01/2027`）、Type 1（`X99-QD3 V2.0 (SnowMod-X99BIOS)` / `SnowMod-QD3V20-v5.6`）、Type 2 Version（`V2.0 / SnowMod-v5.5`）与首条 Type 11 OEM 串（`SnowMod-X99BIOS | Build: SnowMod-QD3V20-v5.6 | https://github.com/snow930/SnowMod-X99BIOS`），**完整保留 Type 2 原厂主板厂商与型号**；
@@ -155,7 +155,7 @@ Angxun-X99-QD3-V2.0/
 ├─ 微码开关工具.bat          # Windows 10/11 微软签名微码旁路脚本
 ├─ fpt.exe / fptw64.exe / fparts.txt / idrvdll32e.dll / pmxdll32e.dll
 ├─ README.md / README_EN.md              # 中英文说明文档
-└─ bak/
+└─ 原厂底包/
    └─ X9QD3003.bin                       # 原厂 16MB 底包（$FID = X9QD3003，V2.0 / 2026-10-13 官方版）
 ```
 
@@ -165,6 +165,6 @@ Angxun-X99-QD3-V2.0/
 | **`QD3V20ZH_DEF_8M.bin`** | `8,388,608` | 原版默认版 8MB 纯 BIOS 区（保持原厂默认设置，老显卡/无 GOP 兼容） | `5772014a5d4d281c4608bdb982ac40da` | `a63694b58340b40de27186eccc6de5357756d9cab74e176f5592ef0e56c595c1` |
 | **`QD3V20ZH.ROM`** | `16,777,216` | 魔改 16MB 完整镜像（前 8MB IFD/ME 与原厂逐字节一致） | `12ba0a1478db8a9eba75edcf46c1bbd7` | `ca9f6bb01d72d6132cd66f1ec2464869f78e7381739a8d9467e505540704d304` |
 | **`QD3V20ZH_DEF.ROM`** | `16,777,216` | 原版默认版 16MB 完整镜像（前 8MB 原厂 IFD/ME，保持原厂默认设置，老显卡兼容） | `08accb575b3f5b4fd6a81ee7337493d9` | `b525d8ee8d8acba55f0f2c16d154732779e36739891c6c0b0b62b064bbfe5376` |
-| [`bak/X9QD3003.bin`](bak/X9QD3003.bin) | `16,777,216` | 原厂 16MB 底包（`X9QD3003`，V2.0 / 2026-10-13 官方版） | `f23f48dfafa09da20e373264b37079f9` | `286a7b580b64c60cb785d77a7f9c0f922cdb2a59d41d27c0fe3ad867fb7a28f5` |
+| [`原厂底包/X9QD3003.bin`](原厂底包/X9QD3003.bin) | `16,777,216` | 原厂 16MB 底包（`X9QD3003`，V2.0 / 2026-10-13 官方版） | `f23f48dfafa09da20e373264b37079f9` | `286a7b580b64c60cb785d77a7f9c0f922cdb2a59d41d27c0fe3ad867fb7a28f5` |
 
 </details>

@@ -2,7 +2,7 @@
 
 > `兼容性体检.bat` creates a local hardware report without running FPT. Review it and press C to copy. Share only the JSON, never logs or backups.
 
-> **Windows kit v6.5**　Run `一键刷写BIOS.bat`. Match the filename in `board.json` as menu numbers can change. `B` backs up, `R` restores a matching local backup, `I` shows details. Keep `backups/` and `logs/`. Use `A → B` for a full backup or `A → E` to flash only the BIOS region from a registered ROM.
+> **Windows kit v6.5**　Run `一键刷写BIOS.bat`. Match the filename in `board.json` as menu numbers can change. `B` backs up, `R` restores a matching local backup, `I` shows details. Keep `本机备份/` and `日志/` (legacy `备份/` auto-detected on restore). Use `A → B` for a full backup or `A → E` to flash only the BIOS region from a registered ROM.
 
 ### Variant Selection (MBR OS Drives MUST Use `_DEF`)
 
@@ -14,7 +14,7 @@
 > **Supported Motherboard**: Koenao / MACHINIST X99Z V102 (Single-Socket LGA2011-3, non-C612 8-series desktop PCH Intel ME `9.1.37.1002`, 16MB SPI Flash, `$FID = C612RD23`, SMBIOS `MACHINIST / X99Z V102 / C612RD24 / 2020-11-02`, `NCT5532D`) ｜ **Verification Status**: ✅ Community-tested (Bilibili user [EalenH](https://www.bilibili.com/video/BV1mQCqz5ExC#reply323853507809), 12-21 21:34: flashed, no issues so far; the previously reported missing `_DEF` ReBAR option passed after the update; Bilibili user [黑夜和远方](https://www.bilibili.com/video/BV1mQCqz5ExC#reply324021472001), 12-23 19:02: flashed and usable, asked whether the core-disable feature is gone after flashing (couldn't find it after searching))  
 > **Quick Entry**: [中文说明](README.md)
 
-Deeply customized from the stock BIOS [`bak/C612RD24R.BIN`](bak/C612RD24R.BIN) uploaded in GitHub Discussion #58 (`$FID = C612RD23`, `2020-11-02`, 16MB). Despite the `C612RD24R.BIN` filename, IFD/ME inspection confirms a **non-C612 Intel ME `9.1.37.1002` desktop PCH** and `NCT5532D` Super-I/O. Preserves the stock first 8MB IFD/ME byte-for-byte, adds `SnowModBrandDxe` + `SnowModGopLogoDxe` (`5A90D302`), `A134C001 v5.5` + `A134S3Pei` S3 resume, and ports the byte-identical-origin `HSGM-X99-S680` native Resizable BAR `PciBus` (`Above 4G Decoding @ Setup[0x3A]`).
+Deeply customized from the stock BIOS [`原厂底包/C612RD24R.BIN`](原厂底包/C612RD24R.BIN) uploaded in GitHub Discussion #58 (`$FID = C612RD23`, `2020-11-02`, 16MB). Despite the `C612RD24R.BIN` filename, IFD/ME inspection confirms a **non-C612 Intel ME `9.1.37.1002` desktop PCH** and `NCT5532D` Super-I/O. Preserves the stock first 8MB IFD/ME byte-for-byte, adds `SnowModBrandDxe` + `SnowModGopLogoDxe` (`5A90D302`), `A134C001 v5.5` + `A134S3Pei` S3 resume, and ports the byte-identical-origin `HSGM-X99-S680` native Resizable BAR `PciBus` (`Above 4G Decoding @ Setup[0x3A]`).
 
 ---
 
@@ -45,7 +45,7 @@ Deeply customized from the stock BIOS [`bak/C612RD24R.BIN`](bak/C612RD24R.BIN) u
 
 | File | Size (bytes) | MD5 | SHA-256 |
 |---|---:|---|---|
-| `bak/C612RD24R.BIN` (stock 16MB) | `16,777,216` | `199EAC24E9CD278D366B7984DA67B4CF` | `F30150AE8CBE828FD9E3775BE659D9EADF96D98414E43C7D298776439A5ABA63` |
+| `原厂底包/C612RD24R.BIN` (stock 16MB) | `16,777,216` | `199EAC24E9CD278D366B7984DA67B4CF` | `F30150AE8CBE828FD9E3775BE659D9EADF96D98414E43C7D298776439A5ABA63` |
 | `X99ZZH.ROM` (sweet-spot 16MB) | `16,777,216` | `5ACB8904E7D91CC75D3750C6A00E3374` | `1593CDD7B1B40A3D923BFF91741A83AE65727F23C201AEADB97679B4213124BB` |
 | `X99ZZH_8M.bin` (sweet-spot 8MB) | `8,388,608` | `CD59388BC51F973B33FC3C0FB299EE3F` | `A649EE67A39523C384565FC0D54C7116FF1EFEB236A2182759213E44178B61E7` |
 | `X99ZZH_DEF.ROM` (stock-default 16MB) | `16,777,216` | `0E3F8F694A0A93AAEE829936C21816F0` | `3D7BE3DEBF19D05EDB17E4A5B639CA2EC61F58670482E67A16A3BCF3CB5628EA` |

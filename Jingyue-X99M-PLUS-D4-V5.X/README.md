@@ -2,7 +2,7 @@
 
 > `兼容性体检.bat` 只读检测硬件，不运行 FPT。检查内容后按 C 复制。反馈时仅分享兼容性 JSON，切勿公开原始日志或备份。
 
-> **Windows 套件 v6.5**　运行 `一键刷写BIOS.bat`，以 `board.json` 和实际文件名为准，菜单编号随文件变化。`B` 仅备份，`R` 恢复本机备份，`I` 查看信息。请保存 `backups/` 和 `logs/`。`A → B` 单独备份整片，`A → E` 从已登记 ROM 提取并仅写 BIOS 区。
+> **Windows 套件 v6.5**　运行 `一键刷写BIOS.bat`，以 `board.json` 和实际文件名为准，菜单编号随文件变化。`B` 仅备份，`R` 恢复本机备份，`I` 查看信息。请保存 `本机备份/` 和 `日志/`（兼容读取旧版 `本机备份/`）。`A → B` 单独备份整片，`A → E` 从已登记 ROM 提取并仅写 BIOS 区。
 
 ### 选版必看（MBR 系统盘必选 `_DEF`）
 
@@ -17,7 +17,7 @@
 >
 > **快速入口**：[📦 下载一键刷写套件 (`X99M-PLUS-D4-flash-kit.zip`)](https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99M-PLUS-D4-V5.X/X99M-PLUS-D4-flash-kit.zip)
 
-基于精粤官网 **2024-06-14 版 X99M PLUS D4 V5.X 原厂底包** [`bak/JGINYUE_X99M.bin`](bak/JGINYUE_X99M.bin) 深度定制的开箱即用中英对照与批注菜单的全动态鸡血 BIOS。刷入后摆脱官方鸡血包固定 `-30 mV` 不可调的限制，直接在中文 BIOS 菜单内调节核心、缓存与 SA 三路负压、倍频及功耗墙，并自带原生 Resizable BAR。
+基于精粤官网 **2024-06-14 版 X99M PLUS D4 V5.X 原厂底包** [`原厂底包/JGINYUE_X99M.bin`](原厂底包/JGINYUE_X99M.bin) 深度定制的开箱即用中英对照与批注菜单的全动态鸡血 BIOS。刷入后摆脱官方鸡血包固定 `-30 mV` 不可调的限制，直接在中文 BIOS 菜单内调节核心、缓存与 SA 三路负压、倍频及功耗墙，并自带原生 Resizable BAR。
 
 ---
 
@@ -44,7 +44,7 @@
 ## 🚀 三步刷写与上手
 
 ### 第一步：刷入固件
-- **Windows 首选（仅刷 8 MB BIOS 区）**：将目录置于纯英文短路径下（如 `C:\X99M\`），右键 [`一键刷写BIOS.bat`](一键刷写BIOS.bat) → **以管理员身份运行**。按提示选 `[1]` 甜点默认版（或老显卡选 `[2]` 原版默认版），脚本会自动备份 `backups/<run>-bios.bin`、刷入 `X99MZH_8M.bin` 并执行回读比对校验，FPT 提示时按 `Y`。
+- **Windows 首选（仅刷 8 MB BIOS 区）**：将目录置于纯英文短路径下（如 `C:\X99M\`），右键 [`一键刷写BIOS.bat`](一键刷写BIOS.bat) → **以管理员身份运行**。按提示选 `[1]` 甜点默认版（或老显卡选 `[2]` 原版默认版），脚本会自动备份 `本机本机备份/<run>-BIOS备份.bin`、刷入 `X99MZH_8M.bin` 并执行回读比对校验，FPT 提示时按 `Y`。
 > Windows 默认关闭整片写入。完整 ROM 仅供核对板型后使用编程器恢复。
 - **DOS 方式**：复制到 FreeDOS U 盘根目录启动，运行 [`X_DOS.bat`](X_DOS.bat) 并按 `Y`。
 
@@ -94,7 +94,7 @@
 
 - **Q：怎么回退到刷机前或官方原厂底包？**
 使用 一键刷写BIOS.bat 的 R 恢复已校验的本机 BIOS 备份。
-  - **退回官方原厂底包**：将 [`bak/JGINYUE_X99M.bin`](bak/JGINYUE_X99M.bin) 复制至当前目录并执行 `fptw64.exe -f JGINYUE_X99M.bin`（或使用编程器烧录该 16 MB 原厂底包）。
+  - **退回官方原厂底包**：将 [`原厂底包/JGINYUE_X99M.bin`](原厂底包/JGINYUE_X99M.bin) 复制至当前目录并执行 `fptw64.exe -f JGINYUE_X99M.bin`（或使用编程器烧录该 16 MB 原厂底包）。
   - **恢复 Win10/11 原版微码**：再次运行 [`微码开关工具.bat`](微码开关工具.bat) 按 `R` 即可一键恢复。
 
 ---
@@ -151,7 +151,7 @@ Jingyue-X99M-PLUS-D4-V5.X/
 ├─ 微码开关工具.bat           # Windows 10/11 微软签名微码旁路脚本
 ├─ fpt.exe / fptw64.exe / fparts.txt / idrvdll32e.DLL / pmxdll32e.DLL
 ├─ README.md                           # 本说明文档
-└─ bak/
+└─ 原厂底包/
    └─ JGINYUE_X99M.bin                 # 精粤官方原厂 X99M-PLUS D4 (2024-06-14 套件) 底包备份（16MB）
 ```
 
@@ -161,6 +161,6 @@ Jingyue-X99M-PLUS-D4-V5.X/
 | **`X99MZH_DEF_8M.bin`** | 8,388,608 | `52648767c89d57ac3a56d74012e50e7b` | `26560c2d8df39559b53a172ddc324a814b953270fc6f687929523bc9cc57b1bd` |
 | **`X99MZH.ROM`** | 16,777,216 | `912cc1a9744e6c68a3cd0d14ddec80a0` | `8bfcb801ae606624ef2b5a4e55c2b8d20d497299f408615bca0e603d66da6586` |
 | **`X99MZH_DEF.ROM`** | 16,777,216 | `eae437980f139049bb1874941e30ef2f` | `882d4f22b98a95e8aee1e2fcdfc4e321543de6433c6aa1b71974b6fff2690ce9` |
-| [`bak/JGINYUE_X99M.bin`](bak/JGINYUE_X99M.bin) | 16,777,216 | `79916934981eef6597807529f1531c5b` | `300f320a0422da118a3a4b888b9a0166465c3feab700b9b8c16a02ad31ec3526` |
+| [`原厂底包/JGINYUE_X99M.bin`](原厂底包/JGINYUE_X99M.bin) | 16,777,216 | `79916934981eef6597807529f1531c5b` | `300f320a0422da118a3a4b888b9a0166465c3feab700b9b8c16a02ad31ec3526` |
 
 </details>

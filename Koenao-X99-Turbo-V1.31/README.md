@@ -2,7 +2,7 @@
 
 > `兼容性体检.bat` 只读检测硬件，不运行 FPT。检查内容后按 C 复制。反馈时仅分享兼容性 JSON，切勿公开原始日志或备份。
 
-> **Windows 套件 v6.5**　运行 `一键刷写BIOS.bat`，以 `board.json` 和实际文件名为准，菜单编号随文件变化。`B` 仅备份，`R` 恢复本机备份，`I` 查看信息。请保存 `backups/` 和 `logs/`。`A → B` 单独备份整片，`A → E` 从已登记 ROM 提取并仅写 BIOS 区。
+> **Windows 套件 v6.5**　运行 `一键刷写BIOS.bat`，以 `board.json` 和实际文件名为准，菜单编号随文件变化。`B` 仅备份，`R` 恢复本机备份，`I` 查看信息。请保存 `本机备份/` 和 `日志/`（兼容读取旧版 `本机备份/`）。`A → B` 单独备份整片，`A → E` 从已登记 ROM 提取并仅写 BIOS 区。
 
 ### 选版必看（MBR 系统盘必选 `_DEF`）
 
@@ -69,7 +69,7 @@
 | 刷完开机黑屏 / 无画面 | 老显卡 / 矿卡无 UEFI GOP 支持 | 清 CMOS 或换亮机卡进系统改刷 **`TB131ZH_DEF_8M.bin`** |
 | 进 BIOS 全屏乱码 | `CSM 视频 = 传统 (Legacy)` 下开了 `Above 4G` | 断电清 CMOS 恢复；切勿两者同开 |
 
-**回退原厂底包**：运行 `一键刷写BIOS.bat` 按 `R` 恢复本机备份，或用编程器整片写回 [`bak/REC_16M_X9H8A00X_20230224.bin`](bak/REC_16M_X9H8A00X_20230224.bin)。
+**回退原厂底包**：运行 `一键刷写BIOS.bat` 按 `R` 恢复本机备份，或用编程器整片写回 [`原厂底包/REC_16M_X9H8A00X_20230224.bin`](原厂底包/REC_16M_X9H8A00X_20230224.bin)。
 
 ---
 
@@ -102,7 +102,7 @@ Koenao-X99-Turbo-V1.31/
 ├─ X_DOS.bat / X_DOS_NOBACKUP.bat        # DOS：16MB 整片刷写脚本
 ├─ fpt.exe / fptw64.exe / fparts.txt / idrvdll32e.DLL / pmxdll32e.DLL
 ├─ README.md / README_EN.md              # 中英文说明文档
-└─ bak/
+└─ 原厂底包/
    └─ REC_16M_X9H8A00X_20230224.bin      # 原厂/社区备份 16MB 底包（X99H8816，2023-02-24）
 ```
 
@@ -112,6 +112,6 @@ Koenao-X99-Turbo-V1.31/
 | **`TB131ZH_DEF_8M.bin`** | `8,388,608` | 原版默认版 8MB 纯 BIOS 区（MBR / 老显卡兼容） | `04daf61aa0009ecd8bc9030c524db983` | `630e4ebbbd7c3ee98e950a626d127ed1c31a5932e762c259d0359822c622cfaa` |
 | **`TB131ZH.ROM`** | `16,777,216` | 魔改 16MB 完整镜像（前 8MB 与原厂逐字节一致） | `ba0c291957d96254f4a6a936397ef3e5` | `b1baf1bfa49f0d174f128016917898e39512f2d0d216967db71370b3057a2dc1` |
 | **`TB131ZH_DEF.ROM`** | `16,777,216` | 原版默认版 16MB 完整镜像（干净原厂默认设置） | `f80220da474753a540624f45b3bb40d7` | `873383bedbca5bda68018eb7352d7bfb5846da8a03c37af3a8579f8b2486669a` |
-| [`bak/REC_16M_X9H8A00X_20230224.bin`](bak/REC_16M_X9H8A00X_20230224.bin) | `16,777,216` | 社区备份 16MB 底包（`X99H8816`，`2023-02-24`） | `3706d71a15686b4ed11af948d8def5da` | `49f76396bee11ed44dd217aeab808ea1b43b5c7f0440267e93a398600a8d3a93` |
+| [`原厂底包/REC_16M_X9H8A00X_20230224.bin`](原厂底包/REC_16M_X9H8A00X_20230224.bin) | `16,777,216` | 社区备份 16MB 底包（`X99H8816`，`2023-02-24`） | `3706d71a15686b4ed11af948d8def5da` | `49f76396bee11ed44dd217aeab808ea1b43b5c7f0440267e93a398600a8d3a93` |
 
 </details>

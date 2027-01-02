@@ -2,7 +2,7 @@
 
 > `兼容性体检.bat` creates a local hardware report without running FPT. Review it and press C to copy. Share only the JSON, never logs or backups.
 
-> **Windows kit v6.5**　Run `一键刷写BIOS.bat`. Match the filename in `board.json` as menu numbers can change. `B` backs up, `R` restores a matching local backup, `I` shows details. Keep `backups/` and `logs/`. Use `A → B` for a full backup or `A → E` to flash only the BIOS region from a registered ROM.
+> **Windows kit v6.5**　Run `一键刷写BIOS.bat`. Match the filename in `board.json` as menu numbers can change. `B` backs up, `R` restores a matching local backup, `I` shows details. Keep `本机备份/` and `日志/` (legacy `备份/` auto-detected on restore). Use `A → B` for a full backup or `A → E` to flash only the BIOS region from a registered ROM.
 
 ### Variant Selection (MBR OS Drives MUST Use `_DEF`)
 
@@ -14,7 +14,7 @@
 > **Supported Motherboard**: HUANANZHI X99-F8D V2.0 Dual-Socket (16 MB SPI Flash) ｜ **Verification Status**: ⚠️ Untested on real hardware  
 > **Quick Entry**: [📦 Download One-Click Flash Kit](https://github.com/snow930/SnowMod-X99BIOS/releases/download/Huananzhi-X99-F8D-V2.0/Huananzhi-X99-F8D-V2.0-flash-kit.zip) ｜ [中文说明](README.md)
 
-Deeply customized based on the stock HUANANZHI **X99-F8D V2.0** base image [`bak/F8DV27.bin`](bak/F8DV27.bin) (`$FID = X9F8D006`, `2023-03-22`), fully preserving stock IFD/ME, SMBIOS/DMI hardware identifiers, Super I/O (`GenericSio` / `SioDxeInit`), and onboard dual Gigabit LAN DSDT/UNDI support; provides Chinese–English reference & annotation UI, dual-socket dynamic all-core turbo unlock, 3-rail undervolting, power-limit decoupling, and single-switch native Resizable BAR (transplanted from homologous `F8DV311` native `PciBus`).
+Deeply customized based on the stock HUANANZHI **X99-F8D V2.0** base image [`原厂底包/F8DV27.bin`](原厂底包/F8DV27.bin) (`$FID = X9F8D006`, `2023-03-22`), fully preserving stock IFD/ME, SMBIOS/DMI hardware identifiers, Super I/O (`GenericSio` / `SioDxeInit`), and onboard dual Gigabit LAN DSDT/UNDI support; provides Chinese–English reference & annotation UI, dual-socket dynamic all-core turbo unlock, 3-rail undervolting, power-limit decoupling, and single-switch native Resizable BAR (transplanted from homologous `F8DV311` native `PciBus`).
 
 ---
 
@@ -35,7 +35,7 @@ Deeply customized based on the stock HUANANZHI **X99-F8D V2.0** base image [`bak
 > 2. **Choose `[1]` or `[2]` Based on Your GPU**:
 >    - For modern UEFI GOP-capable GPUs + GPT OS drives (including ESXi/PVE UEFI hypervisor boots), choose **`[1]` Sweet-Spot Default** (`F8DV2ZH_8M.bin`, CSM off, Above 4G/native ReBAR on by default);
 >    - For legacy GPUs, non-GOP display cards, legacy MBR boot, or if unsure of compatibility, choose **`[2]` Stock-Defaults Variant** (`F8DV2ZH_DEF_8M.bin`, keeps all modded features and menu unlocks while enabling CSM by default).
-> 3. **Strongly Recommend Flashing Only the 8 MB BIOS Region**: Run **`一键刷写BIOS.bat`** first (auto-backs up to `backups/<run>-bios.bin`, enforces 8MB boundary guard, and runs `SHA256` read-back verification), leaving stock IFD and ME untouched.
+> 3. **Strongly Recommend Flashing Only the 8 MB BIOS Region**: Run **`一键刷写BIOS.bat`** first (auto-backs up to `本机备份/<run>-BIOS备份.bin`, enforces 8MB boundary guard, and runs `SHA256` read-back verification), leaving stock IFD and ME untouched.
 > 4. **Prevent Garbled Chinese BIOS Text**: When using the `_DEF` Stock-Defaults edition or with CSM enabled, **never enable `Above 4G Decoding` while `Video = Legacy`** (this causes Legacy VBE initialization to fail and fall back to 80×25 plain text mode, resulting in full-screen garbled characters). For modern UEFI GOP GPUs, flash the Sweet-Spot edition and clear CMOS, or change BIOS settings strictly in this order: **set `CSM → Video` to `UEFI` → save & reboot → disable `CSM` → enable `Above 4G` / `ReBAR`**. Legacy/non-GOP GPUs should keep Above 4G disabled under `_DEF`. If garbled text already occurred, power off and clear CMOS to recover.
 
 ---
@@ -46,7 +46,7 @@ Deeply customized based on the stock HUANANZHI **X99-F8D V2.0** base image [`bak
 
 1. Place the extracted `Huananzhi-X99-F8D-V2.0` folder in a **short ASCII-only path** (e.g., `D:\F8DV2\`).
 2. Run `一键刷写BIOS.bat` as administrator. Check the board, PCB revision and boot mode.
-3. Select by filename, confirm the exact board ID and enter `Y`. The tool backs up to `backups/` and verifies readback.
+3. Select by filename, confirm the exact board ID and enter `Y`. The tool backs up to `本机备份/` and verifies readback.
 
 > Full writes are disabled by default. Reserve full ROMs for programmer recovery after checking the board.
 
@@ -128,7 +128,7 @@ Use R in 一键刷写BIOS.bat to restore a verified local BIOS backup.
 | **`F8DV2ZH_DEF_8M.bin`** | 8,388,608 | `4fb2ebe35ea73225d8b4a78a4377a1df` | `407fbe9860efcb5bf84c3b8419fc0e4bac338d3a7efbbd744ddcb5e5faff3a02` |
 | **`F8DV2ZH.ROM`** | 16,777,216 | `95176a8716722ffe991e17936ea4e32a` | `db175117433ddfc7fcdd5abfc770ac555ec564d65a20aa8a34be3eb622daa49e` |
 | **`F8DV2ZH_DEF.ROM`** | 16,777,216 | `e4de214769bc25ca738943bcf76cc494` | `2366093abd481f048191556cb833a8e8be185b495ff6226a9291e24acb2f8ba2` |
-| [`bak/F8DV27.bin`](bak/F8DV27.bin) | 16,777,216 | `ff1890bd5dd163b29a25ff2a17cff29b` | `b83be0b49c0bfc036a9fa4d5c4491375f190edb485be444ddc1f61bcd4395e30` |
+| [`原厂底包/F8DV27.bin`](原厂底包/F8DV27.bin) | 16,777,216 | `ff1890bd5dd163b29a25ff2a17cff29b` | `b83be0b49c0bfc036a9fa4d5c4491375f190edb485be444ddc1f61bcd4395e30` |
 | `src/A134C001.efi` | 18,944 | `cd8df9265b514b3746b451f066aee42d` | `cdfd28654130ecf1c0c690221927742aee3eabd8497e2338c5ad940b992efbd6` |
 | `src/F8dv2MpAll.efi` | 9,728 | `e2054e29f5dfd296832726a5b28a4793` | `2e0c805936b3bec25c26c4cdd1e2c0c371b3c99fe93318fc5c197c7c384ae5f0` |
 | `src/SnowModBrandDxe.efi` | 4,096 | `6fb764a6e24efdc9fc9b28926180cfb9` | `f77450701a276fed5d5fae6c46957a7e01f0dcd4c0410350dfcb77ff3200b7e9` |

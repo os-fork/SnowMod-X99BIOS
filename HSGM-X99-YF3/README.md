@@ -2,7 +2,7 @@
 
 > `兼容性体检.bat` 只读检测硬件，不运行 FPT。检查内容后按 C 复制。反馈时仅分享兼容性 JSON，切勿公开原始日志或备份。
 
-> **Windows 套件 v6.5**　运行 `一键刷写BIOS.bat`，以 `board.json` 和实际文件名为准，菜单编号随文件变化。`B` 仅备份，`R` 恢复本机备份，`I` 查看信息。请保存 `backups/` 和 `logs/`。`A → B` 单独备份整片，`A → E` 从已登记 ROM 提取并仅写 BIOS 区。
+> **Windows 套件 v6.5**　运行 `一键刷写BIOS.bat`，以 `board.json` 和实际文件名为准，菜单编号随文件变化。`B` 仅备份，`R` 恢复本机备份，`I` 查看信息。请保存 `本机备份/` 和 `日志/`（兼容读取旧版 `本机备份/`）。`A → B` 单独备份整片，`A → E` 从已登记 ROM 提取并仅写 BIOS 区。
 
 ### 选版必看（MBR 系统盘必选 `_DEF`）
 
@@ -14,7 +14,7 @@
 > **适用主板**：火神革命（HSGM）**X99-YF3**（单路 LGA2011-3，16MB SPI 芯片，`$FID = G3X99911`，`2021-06-28`）｜**验证状态**：✅ 社区已实测（感谢 QQ 群友 **小手不要抖** 实机验证：`E5-2696 v3` 12 核 24 线程全核 `3.7 GHz` 稳定鸡血、`1N` 命令时序生效，并实测发现开启 Windows 微码旁路会导致内存延迟由约 `71 ns` 升至 `83 ns`）  
 > **快速入口**：[📥 下载一键刷写套件](https://github.com/snow930/SnowMod-X99BIOS/releases/download/HSGM-X99-YF3/HSGM-X99-YF3-flash-kit.zip) ｜ [English](README_EN.md)
 
-基于火神革命（HSGM）**X99-YF3** 原厂英文 16MB 固件 [`bak/X99YF3.bin`](bak/X99YF3.bin) 深度定制，完整保留原厂 IFD/ME 与硬件驱动。刷入后即可直接获得**中英对照与批注菜单、E5 v3 动态鸡血 + 三路独立降压 + S3 唤醒恢复、移植原生 ReBAR 与开箱稳定性优化**，无需外挂 EFI 驱动。
+基于火神革命（HSGM）**X99-YF3** 原厂英文 16MB 固件 [`原厂底包/X99YF3.bin`](原厂底包/X99YF3.bin) 深度定制，完整保留原厂 IFD/ME 与硬件驱动。刷入后即可直接获得**中英对照与批注菜单、E5 v3 动态鸡血 + 三路独立降压 + S3 唤醒恢复、移植原生 ReBAR 与开箱稳定性优化**，无需外挂 EFI 驱动。
 
 ---
 
@@ -33,7 +33,7 @@
 > [!CAUTION]
 > 1. **核对主板型号与批次说明**：仅限 **火神革命（HSGM）X99-YF3**（16MB SPI Flash，`$FID = G3X99911`，`2021-06-28`，SMBIOS `HSGM / X99`）使用；虽然其底层硬件驱动架构与共 `$FID` 的 `HSGM-X99-PF7` 同源，但请务必确认主板为 **X99-YF3**，严禁刷入其他品牌或非 `G3X99911` 批次主板。本版已由 QQ 群友 **小手不要抖** 实机验证通过（`E5-2696 v3` 全核鸡血与 `1N` 命令时序均正常生效），首次刷写仍请务必保留原厂备份。
 > 2. **选对版本**：请严格按上方「选版必看」对照表选择；**MBR 系统盘与不支持 ReBAR 的老卡必选 `YF3ZH_DEF_8M.bin`**。
-> 3. **优先只刷 8MB BIOS 区**：使用 `一键刷写BIOS.bat` 最安全，不动原机 ME 和网卡 MAC，且刷前会自动备份 `backups/<run>-bios.bin`。若已卡代码/黑屏无法进系统，请使用编程器整片写入 16MB 完整 `.ROM`（现代显卡用 `YF3ZH.ROM`，老无 GOP 卡用 `YF3ZH_DEF.ROM`）并断电清 CMOS，切勿将 `_8M.bin` 夹写进 16MB 芯片。
+> 3. **优先只刷 8MB BIOS 区**：使用 `一键刷写BIOS.bat` 最安全，不动原机 ME 和网卡 MAC，且刷前会自动备份 `本机本机备份/<run>-BIOS备份.bin`。若已卡代码/黑屏无法进系统，请使用编程器整片写入 16MB 完整 `.ROM`（现代显卡用 `YF3ZH.ROM`，老无 GOP 卡用 `YF3ZH_DEF.ROM`）并断电清 CMOS，切勿将 `_8M.bin` 夹写进 16MB 芯片。
 > 4. **避免中文 BIOS 乱码**：使用 `_DEF` 原版默认版或开启 CSM 时，**切勿在 `视频 (Video) = 传统模式 (Legacy)` 状态下直接开启 `大于 4G 地址解码`（Above 4G Decoding）**（会导致传统 VBE 初始化失败、回退 80×25 纯文本模式而满屏乱码）。现代 UEFI 显卡如需开启 4G/ReBAR，请直接刷甜点版并断电清 CMOS，或在 BIOS 内按顺序操作：**先将 `CSM → 视频` 改为 `UEFI` 保存重启 → 再禁用 `CSM` → 最后开启 `Above 4G` / `ReBAR`**；无 GOP 老卡/矿卡保持 `_DEF` 默认关闭 4G 即可。若已出现乱码，断电清 CMOS 即可恢复。
 
 ---
@@ -43,7 +43,7 @@
 ### 第 1 步：一键刷入（Windows）
 1. 下载并解压刷写套件到**纯英文短路径**（例如 `D:\YF3\`，不要放桌面或带中文的文件夹）。
 2. 以管理员身份运行 `一键刷写BIOS.bat`，核对型号、PCB 版本和引导模式。
-3. 按文件名选择固件，核对完整型号后输入 `Y`。脚本先备份到 `backups/`，写入后回读校验。
+3. 按文件名选择固件，核对完整型号后输入 `Y`。脚本先备份到 `本机备份/`，写入后回读校验。
 > Windows 默认关闭整片写入。完整 ROM 仅供核对板型后使用编程器恢复。
 
 ### 第 2 步：清 CMOS & 按需调降压
@@ -90,7 +90,7 @@
   * 点开 GPU-Z 的 `Resizable BAR` 按钮查看哪一项为 `No`。常见原因：① 显卡本身不支持（如 RTX 20 系及更老 N 卡、矿卡）；② 手动开启了 CSM；③ 系统为 MBR 而非 GPT 纯 UEFI 引导。
 * **Q：怎么回退到刷机前或官方原厂 BIOS？**
 使用 一键刷写BIOS.bat 的 R 恢复已校验的本机 BIOS 备份。
-  * **方式 2（退回原厂底包）**：下载仓库留存的原厂底包 [`X99YF3.bin`](bak/X99YF3.bin) 放到刷写目录，以管理员身份运行 `fptw64.exe -f X99YF3.bin` 整片刷回即可。
+  * **方式 2（退回原厂底包）**：下载仓库留存的原厂底包 [`X99YF3.bin`](原厂底包/X99YF3.bin) 放到刷写目录，以管理员身份运行 `fptw64.exe -f X99YF3.bin` 整片刷回即可。
   * **还原 Win10/11 官方微码**：再次运行 `微码开关工具.bat` 按 **`R`** 即可无损恢复。
 
 ---
@@ -101,7 +101,7 @@
 <summary>⚙️ 点击展开：底层架构与魔改技术详情（SnowMod v5.6 / 原生 PciBus / $SPF Form 0x0081 / 默认值同步）</summary>
 
 1. **原厂基底与品牌印记（IFD / ME / SMBIOS）**
-   * `YF3ZH.ROM` 前 8 MB（`0x00000000–0x007FFFFF`，IFD + Intel ME）与 [`bak/X99YF3.bin`](bak/X99YF3.bin) 逐字节一致（`[:0x800000]` SHA-256 = `33616cfa071a9ab75c1903f45a21ee5fb8b4294f427129f858985599a5b360ea`）；
+   * `YF3ZH.ROM` 前 8 MB（`0x00000000–0x007FFFFF`，IFD + Intel ME）与 [`原厂底包/X99YF3.bin`](原厂底包/X99YF3.bin) 逐字节一致（`[:0x800000]` SHA-256 = `33616cfa071a9ab75c1903f45a21ee5fb8b4294f427129f858985599a5b360ea`）；
    * 清理原厂实时转储底包 `FV[0]/FV[1]` 中的 698/660 条脏 NVRAM 记录，重建为纯净 `StdDefaults`-only `FV[0]` 并清空 `FV[1]`；
    * `AMITSE.efi` 顶底栏更新为 `SnowMod-X99BIOS`（重算 PE CheckSum 并保留 `%04x` / `%x.%02x.%04x`）；保留原厂开机 Logo (`7BB28B99`)；
    * `SnowModBrandDxe` (`5A90D301`) 在 `ReadyToBoot` 更新 Type 0（`SnowMod-X99BIOS (AMI)` / `SnowMod-YF3-v5.6` / `12/22/2026`）、Type 1（`X99-YF3 (SnowMod-X99BIOS)`）、Type 2 Version（`YF3 / SnowMod-YF3-v5.6`）与首条 Type 11 OEM 串，**完整保留 Type 2 原厂厂商与型号（`HSGM / X99`）**。
@@ -142,7 +142,7 @@ HSGM-X99-YF3/
 ├─ fpt.exe / fptw64.exe / fparts.txt / idrvdll32e.DLL / pmxdll32e.DLL
 ├─ README.md                         # 中文说明文档
 ├─ README_EN.md                      # 英文说明文档
-└─ bak/
+└─ 原厂底包/
    └─ X99YF3.bin                     # 原厂 16MB 底包（$FID = G3X99911）
 ```
 
@@ -152,6 +152,6 @@ HSGM-X99-YF3/
 | **`YF3ZH_DEF_8M.bin`** | `8,388,608` | 原版默认版 8MB 纯 BIOS 区（保持原厂默认设置，老显卡/无 GOP 兼容） | `de807a3709c49d0c53b6757f7b8636b4` | `0ae64b7cab81217c2b3f71c80fc2ed5af7870e19cf4b4650de06e88bdbd785aa` |
 | **`YF3ZH.ROM`** | `16,777,216` | 魔改 16MB 完整镜像（前 8MB IFD/ME 与原厂逐字节一致） | `eed6d053374c101d7329f2b8b27d0656` | `73143112dfb1e2622189a6df6bbc2fa6db20f9e601d03cc34e70b825e741abce` |
 | **`YF3ZH_DEF.ROM`** | `16,777,216` | 原版默认版 16MB 完整镜像（前 8MB 原厂 IFD/ME，保持原厂默认设置，老显卡兼容） | `044b85187adf74e9b37e7ddebf5d011e` | `6627bfdeb1f772d2dbb7ca239f4c51a06341bcfea4a08dc3b619f5a15df9ab65` |
-| [`bak/X99YF3.bin`](bak/X99YF3.bin) | `16,777,216` | 原厂 16MB 底包（`G3X99911`，`2021-06-28`） | `dfe48c0ae50056f9c78f54b1bc80eced` | `21f3e9ffcf88e8701661c49f6b756dd5264760427e79c8cf86c3bd5870da8a57` |
+| [`原厂底包/X99YF3.bin`](原厂底包/X99YF3.bin) | `16,777,216` | 原厂 16MB 底包（`G3X99911`，`2021-06-28`） | `dfe48c0ae50056f9c78f54b1bc80eced` | `21f3e9ffcf88e8701661c49f6b756dd5264760427e79c8cf86c3bd5870da8a57` |
 
 </details>

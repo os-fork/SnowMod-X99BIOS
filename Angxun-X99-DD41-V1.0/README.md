@@ -2,7 +2,7 @@
 
 > `兼容性体检.bat` 只读检测硬件，不运行 FPT。检查内容后按 C 复制。反馈时仅分享兼容性 JSON，切勿公开原始日志或备份。
 
-> **Windows 套件 v6.5**　运行 `一键刷写BIOS.bat`，以 `board.json` 和实际文件名为准，菜单编号随文件变化。`B` 仅备份，`R` 恢复本机备份，`I` 查看信息。请保存 `backups/` 和 `logs/`。`A → B` 单独备份整片，`A → E` 从已登记 ROM 提取并仅写 BIOS 区。
+> **Windows 套件 v6.5**　运行 `一键刷写BIOS.bat`，以 `board.json` 和实际文件名为准，菜单编号随文件变化。`B` 仅备份，`R` 恢复本机备份，`I` 查看信息。请保存 `本机备份/` 和 `日志/`（兼容读取旧版 `本机备份/`）。`A → B` 单独备份整片，`A → E` 从已登记 ROM 提取并仅写 BIOS 区。
 
 ### 选版必看（MBR 系统盘必选 `_DEF`）
 
@@ -14,7 +14,7 @@
 > **适用主板**：昂迅 X99-DD41 V1.0 双路（16 MB SPI Flash） ｜ **验证状态**：⚠️ 暂未实机测试
 > **快速入口**：[📥 下载一键刷写套件](https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-DD41-V1.0/X99-DD41-flash-kit.zip)
 
-基于昂迅官网 **X99-DD41 V1.0** 原厂套件 [`bak/X9D41005.bin`](bak/X9D41005.bin)（`2024-06-02`）深度定制，完整保留原厂 IFD/ME、SMBIOS/DMI 硬件标识、TPM 1.2/2.0 协议栈与内存/PCIe 原厂调校参数，提供中英对照与批注界面、双路全动态鸡血、三路负压、功耗墙解耦与单开关原生 ReBAR。
+基于昂迅官网 **X99-DD41 V1.0** 原厂套件 [`原厂底包/X9D41005.bin`](原厂底包/X9D41005.bin)（`2024-06-02`）深度定制，完整保留原厂 IFD/ME、SMBIOS/DMI 硬件标识、TPM 1.2/2.0 协议栈与内存/PCIe 原厂调校参数，提供中英对照与批注界面、双路全动态鸡血、三路负压、功耗墙解耦与单开关原生 ReBAR。
 
 ---
 
@@ -33,7 +33,7 @@
 > [!CAUTION]
 > 1. **核对主板型号与测试状态**：请务必确认主板为 **昂迅 X99-DD41 V1.0（16 MB SPI Flash）** 后再刷写。本版本由 SnowMod v5 体系按实测结构完整重建，容器/PE/IFR/字库校验均已通过，但**暂未在真实 X99-DD41 V1.0 主板上实机测试**，请务必先做好备份再动手。
 > 2. **刷机时按显卡选择 `[1]` 或 `[2]`**：运行刷写脚本时会提示二选一——主流支持 UEFI GOP 的显卡 + GPT 系统盘请选 **`[1]` 甜点默认版**（`DD41ZH_8M.bin`，默认关 CSM、直接开原生 ReBAR）；若使用老显卡、矿卡、无 GOP 显卡或不确定兼容性，请先选 **`[2]` 原版默认版**（`DD41ZH_DEF_8M.bin`，保留全部魔改功能但保持原厂默认开启 CSM，确保先安全点亮画面）。
-> 3. **优先仅刷 8 MB BIOS 区**：推荐优先运行 **`一键刷写BIOS.bat`**（自动硬件预检、备份原片至 `backups/<run>-bios.bin`、8MB 硬拦截并在刷完自动 `fc /b` 回读校验），不动原厂 IFD/ME 与网卡 MAC，风险更低。
+> 3. **优先仅刷 8 MB BIOS 区**：推荐优先运行 **`一键刷写BIOS.bat`**（自动硬件预检、备份原片至 `本机本机备份/<run>-BIOS备份.bin`、8MB 硬拦截并在刷完自动 `fc /b` 回读校验），不动原厂 IFD/ME 与网卡 MAC，风险更低。
 > 4. **避免中文 BIOS 乱码**：使用 `_DEF` 原版默认版或开启 CSM 时，**切勿在 `视频 (Video) = 传统模式 (Legacy)` 状态下直接开启 `大于 4G 地址解码`（Above 4G Decoding）**（会导致传统 VBE 初始化失败、回退 80×25 纯文本模式而满屏乱码）。现代 UEFI 显卡如需开启 4G/ReBAR，请直接刷甜点版并断电清 CMOS，或在 BIOS 内按顺序操作：**先将 `CSM → 视频` 改为 `UEFI` 保存重启 → 再禁用 `CSM` → 最后开启 `Above 4G` / `ReBAR`**；无 GOP 老卡/矿卡保持 `_DEF` 默认关闭 4G 即可。若已出现乱码，断电清 CMOS 即可恢复。
 
 ---
@@ -44,7 +44,7 @@
 
 1. 将解压后的 `Angxun-X99-DD41-V1.0` 文件夹放到**纯英文短路径**下（例如 `D:\DD41\`）。
 2. 以管理员身份运行 `一键刷写BIOS.bat`，核对型号、PCB 版本和引导模式。
-3. 按文件名选择固件，核对完整型号后输入 `Y`。脚本先备份到 `backups/`，写入后回读校验。
+3. 按文件名选择固件，核对完整型号后输入 `Y`。脚本先备份到 `本机备份/`，写入后回读校验。
 
 > Windows 默认关闭整片写入。完整 ROM 仅供核对板型后使用编程器恢复。
 
@@ -99,7 +99,7 @@
   - 请确认 BIOS 中 `大于 4G 地址解码` 为 `启用`、`CSM` 为 `禁用`、系统盘为 GPT 分区且显卡/驱动支持 ReBAR（无需运行 `ReBarState.exe`）。
 - **Q：怎么回退到刷机前或官方原厂底包？**
 使用 一键刷写BIOS.bat 的 R 恢复已校验的本机 BIOS 备份。
-  - **回退到官方原厂底包**：将 [`bak/X9D41005.bin`](bak/X9D41005.bin) 复制到套件根目录并执行 `fptw64.exe -f X9D41005.bin`。
+  - **回退到官方原厂底包**：将 [`原厂底包/X9D41005.bin`](原厂底包/X9D41005.bin) 复制到套件根目录并执行 `fptw64.exe -f X9D41005.bin`。
   - **还原 Win10/11 原版 Intel 微码**：再次运行 **`微码开关工具.bat`** 按 **`R`** 即可一键无损恢复。
 
 ---
@@ -207,7 +207,7 @@ dmpstore -guid 425CA10D-E3B7-0A4F-9C3D-5E7A1B2C4D6E
 ### 四、已知风险与工程说明
 
 1. **未实机测试**：`A134C001` / `Dd41MpAll` 的 `IntelSetup` 偏移、`PpmInitialize` 补丁偏移与 `PciBus` `GetPolicy` 重定位均由本底包实测字节推导，并已通过全部容器/PE/FFS/FV 校验，但尚无实机 `Dd41Dig` 反馈。
-2. **`PciBus` 为同源移植**：替换为 `Angxun-X99-DD31`（同厂同代码树）的原生 ReBAR 构建。若刷入后出现 PCIe 枚举异常或 POST 卡 `9A`，属移植不兼容，可回退原厂 [`bak/X9D41005.bin`](bak/X9D41005.bin) 后仅保留 8 MB 区内的其余魔改（此时 ReBAR 不可用）。
+2. **`PciBus` 为同源移植**：替换为 `Angxun-X99-DD31`（同厂同代码树）的原生 ReBAR 构建。若刷入后出现 PCIe 枚举异常或 POST 卡 `9A`，属移植不兼容，可回退原厂 [`原厂底包/X9D41005.bin`](原厂底包/X9D41005.bin) 后仅保留 8 MB 区内的其余魔改（此时 ReBAR 不可用）。
 3. **`PpmInitialize` 补丁与 `Angxun-X99-P8D3` / `Jingsha-X99-8D3` 完全同源**：两处 `jae → nop; jmp` 会让 `PpmInitialize` 不再重编程功耗墙，因此 `A134C001`/`Dd41MpAll` 未运行时（如 `超频功能总开关 = 禁用`）功耗墙保持原厂上电默认值，属预期行为。
 
 </details>
@@ -228,7 +228,7 @@ Angxun-X99-DD41-V1.0/
 ├─ fpt.exe / fptw64.exe / fparts.txt / idrvdll32e.DLL / pmxdll32e.DLL
 ├─ README.md                           # 本说明文档
 ├─ src/                                # A134C001 / Dd41MpAll / SnowModBrandDxe 源码与 .efi
-└─ bak/
+└─ 原厂底包/
    └─ X9D41005.bin                     # 昂迅官方原厂 X99-DD41 V1.0 (2024-06-02) 底包备份（16MB）
 ```
 
@@ -238,7 +238,7 @@ Angxun-X99-DD41-V1.0/
 | **`DD41ZH_DEF_8M.bin`** | 8,388,608 | `122bacc69c3cd89730d8098bece3d1bb` | `ef38717f6e5eb8c86d3c38040e88ba294b208955d97e9fe62e35266905656e51` |
 | **`DD41ZH.ROM`** | 16,777,216 | `b1f32ded70306e58c253e702273444be` | `8cc8e1032ec8850fa3ca55e7b9b8d61a843a3df6fa8e79f6e642e1daffe2983d` |
 | **`DD41ZH_DEF.ROM`** | 16,777,216 | `c9ba82a31eef7d29ef409675501e8652` | `3f0c3db8ab829dbcbbb9e25a7218368ed85e5a3d13a7a598593da882abaeb3e7` |
-| [`bak/X9D41005.bin`](bak/X9D41005.bin) | 16,777,216 | `cb34f9dc34092d180e87054992324e1a` | `2d85edcbde64d7b8e9b0371b725b41ca1b87895052b6fcc14a459ba289b281d9` |
+| [`原厂底包/X9D41005.bin`](原厂底包/X9D41005.bin) | 16,777,216 | `cb34f9dc34092d180e87054992324e1a` | `2d85edcbde64d7b8e9b0371b725b41ca1b87895052b6fcc14a459ba289b281d9` |
 | `src/A134C001.efi` | 18,944 | `4c16793f971338f6e5f4bed375aa9ba4` | `4a9ed80040310ff3623871a45e32bd67b686b9b14cbe7715bb4b1c8fc105afd0` |
 | `src/Dd41MpAll.efi` | 9,728 | `b9946ee1cd2674b8b044d05bd5ecbc4a` | `1b67eec13416d8d6709f6cd941e8176bc4fb19d363ca92f4027a2745afa2868a` |
 | `src/SnowModBrandDxe.efi` | 4,096 | `76453608289b68839dbc397c48743cac` | `4cf2f001dd64174008e37d0a0165743c379a2ceb9c415c38b329f0474c4ad724` |

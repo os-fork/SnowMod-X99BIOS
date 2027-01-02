@@ -2,7 +2,7 @@
 
 > `兼容性体检.bat` creates a local hardware report without running FPT. Review it and press C to copy. Share only the JSON, never logs or backups.
 
-> **Windows kit v6.5**　Run `一键刷写BIOS.bat`. Match the filename in `board.json` as menu numbers can change. `B` backs up, `R` restores a matching local backup, `I` shows details. Keep `backups/` and `logs/`. Use `A → B` for a full backup or `A → E` to flash only the BIOS region from a registered ROM.
+> **Windows kit v6.5**　Run `一键刷写BIOS.bat`. Match the filename in `board.json` as menu numbers can change. `B` backs up, `R` restores a matching local backup, `I` shows details. Keep `本机备份/` and `日志/` (legacy `备份/` auto-detected on restore). Use `A → B` for a full backup or `A → E` to flash only the BIOS region from a registered ROM.
 
 ### Variant Selection (MBR OS Drives MUST Use `_DEF`)
 
@@ -13,9 +13,9 @@
 
 > **Supported Motherboard**: KOENAO `ZX-X99D3 V2.0` (`$FID = X99D3201`, 2025-10-13 factory version, C612 chipset / Quad-channel DDR3 / SIO `NCT6796D`, 16 MB SPI Flash)
 > **Verification Status**: ⚠️ Not yet hardware-tested (full firmware structure, checksums, font, `$SPF`/NVAR 4-store defaults, and instruction-level static audits passed; real-hardware power-on feedback pending)
-> **Quick Entry**: [📦 Download One-Click Flash Kit (Koenao-ZX-X99D3-V2.0-X99D3201-flash-kit.zip)](https://github.com/snow930/SnowMod-X99BIOS/releases/download/Koenao-ZX-X99D3-V2.0-X99D3201/Koenao-ZX-X99D3-V2.0-X99D3201-flash-kit.zip) · [📄 Stock 16MB Base Backup](bak/ZX99D3.rom) · [🔗 Requested in Issue #10](https://github.com/snow930/SnowMod-X99BIOS/issues/10) ｜ [中文说明](README.md)
+> **Quick Entry**: [📦 Download One-Click Flash Kit (Koenao-ZX-X99D3-V2.0-X99D3201-flash-kit.zip)](https://github.com/snow930/SnowMod-X99BIOS/releases/download/Koenao-ZX-X99D3-V2.0-X99D3201/Koenao-ZX-X99D3-V2.0-X99D3201-flash-kit.zip) · [📄 Stock 16MB Base Backup](原厂底包/ZX99D3.rom) · [🔗 Requested in Issue #10](https://github.com/snow930/SnowMod-X99BIOS/issues/10) ｜ [中文说明](README.md)
 
-Deeply customized from the KOENAO `ZX-X99D3 V2.0` stock 16 MB hardware dump [`bak/ZX99D3.rom`](bak/ZX99D3.rom) (`$FID = X99D3201`, 2025-10-13) provided by a user in [Issue #10](https://github.com/snow930/SnowMod-X99BIOS/issues/10). **No manual external EFI driver setup required**—after flashing, you can directly tune Core/Cache/SA three-rail undervolting and all-core turbo right inside the full Chinese UI, with native ReBAR enabled out of the box.
+Deeply customized from the KOENAO `ZX-X99D3 V2.0` stock 16 MB hardware dump [`原厂底包/ZX99D3.rom`](原厂底包/ZX99D3.rom) (`$FID = X99D3201`, 2025-10-13) provided by a user in [Issue #10](https://github.com/snow930/SnowMod-X99BIOS/issues/10). **No manual external EFI driver setup required**—after flashing, you can directly tune Core/Cache/SA three-rail undervolting and all-core turbo right inside the full Chinese UI, with native ReBAR enabled out of the box.
 
 > [!NOTE]
 > This repository also provides a build based on the **2026-09-17 public release (`$FID = JX9D3205`)** in [`Koenao-ZX-X99D3-V2.0`](../Koenao-ZX-X99D3-V2.0/README.md). If your board's factory BIOS is **2025-10-13 (`X99D3201`)**, we recommend flashing the **`XD3201ZH`** firmware series in this directory, tailored directly to your original machine base.
@@ -80,7 +80,7 @@ Deeply customized from the KOENAO `ZX-X99D3 V2.0` stock 16 MB hardware dump [`ba
 <summary>⚙️ Click to expand: Low-Level Architecture & Modding Technical Details</summary>
 
 1. **Stock Hardware Base & SnowMod Branding**
-   - The first 8 MB IFD/ME (`0x000000..0x7FFFFF`) is byte-for-byte identical to stock [`bak/ZX99D3.rom`](bak/ZX99D3.rom); completely preserves `NCT6796DPeiInit`, `GenericSio`, `SioDxeInit`, onboard LAN/audio drivers, and static SMBIOS (`DAF4BF89`).
+   - The first 8 MB IFD/ME (`0x000000..0x7FFFFF`) is byte-for-byte identical to stock [`原厂底包/ZX99D3.rom`](原厂底包/ZX99D3.rom); completely preserves `NCT6796DPeiInit`, `GenericSio`, `SioDxeInit`, onboard LAN/audio drivers, and static SMBIOS (`DAF4BF89`).
    - `AMITSE.efi` (`B1DA0ADF`) header/footer bars in PE and `.rsrc` updated to `SnowMod-X99BIOS` (PE CheckSum recalculated); injected `SnowModBrandDxe` (`5A90D301`, `SnowMod-XD3201-V11`) to update SMBIOS Type 0/1/2 Str 3/11 (preserving Type 2 Str 1/2).
 2. **`A134C001` v5.6 + 3-Site `PpmInitialize` Anti-Overwrite**
    - Injected `A134C001` v5.6 (`VariableWrite AND CpuCsrAccess` DEPEX) targeting this board's `IntelSetup` (total length `0x17CA`: `OverClocking Feature=0x161E`, `Core Max OC=0x1640`, `Core Offset/Prefix=0x1644/0x1646`, `CLR Max OC=0x167B`, `CLR Offset/Prefix=0x167F/0x1681`, `CLR Min=0x17A6`, `SA Offset/Prefix=0x1684/0x1686`, `PL1=0x13B5/0x13B7`, `PL2=0x13BB/0x13BC`).
@@ -109,7 +109,7 @@ Koenao-ZX-X99D3-V2.0-X99D3201/
 ├─ 微码开关工具.bat            # Win10/11 microcode bypass toggle
 ├─ fpt.exe / fptw64.exe / fparts.txt / idrvdll32e.DLL / pmxdll32e.DLL
 ├─ README.md
-└─ bak/
+└─ 原厂底包/
    └─ ZX99D3.rom                        # Stock 16MB backup base image ($FID = X99D3201, 2025-10-13)
 ```
 
@@ -119,6 +119,6 @@ Koenao-ZX-X99D3-V2.0-X99D3201/
 | **`XD3201ZH_8M.bin`** | `8,388,608` | Sweet-Spot 8MB BIOS-only Region | `2885b4090048b60c735edcbb527b7e8c` | `1169b70094b8c20f7f55137bace4f5abd1eb420e47c5d7223e02d8514930cc9d` |
 | **`XD3201ZH_DEF.ROM`** | `16,777,216` | Stock-defaults 16MB full image (legacy GPU compatible) | `6cdda04bf1429fd63f6ed44ca256cc6d` | `517242d91698a1012b075671ade06867a3bbbf0cca93e9bdbf55de0b9a941a12` |
 | **`XD3201ZH_DEF_8M.bin`** | `8,388,608` | Stock-defaults 8MB BIOS-only region (legacy GPU compatible) | `34cfd2d6d4fafbd0dd784890c55d10bf` | `9976455d51d69e87d870e499f3ea3ac4114da342b17d96683cccdff795e81b82` |
-| [`bak/ZX99D3.rom`](bak/ZX99D3.rom) | `16,777,216` | Stock 16MB backup base image (`X99D3201`) | `3dc2fa7ca9cfd6b0e32feab217650893` | `d4f53b634dd4f627cd298f3c7f5d5e537d713907e671323496d054eae4218d85` |
+| [`原厂底包/ZX99D3.rom`](原厂底包/ZX99D3.rom) | `16,777,216` | Stock 16MB backup base image (`X99D3201`) | `3dc2fa7ca9cfd6b0e32feab217650893` | `d4f53b634dd4f627cd298f3c7f5d5e537d713907e671323496d054eae4218d85` |
 
 </details>

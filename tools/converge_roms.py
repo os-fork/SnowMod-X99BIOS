@@ -808,7 +808,7 @@ def sync_nvram(buf: bytearray, bak8: bytes, is_def: bool) -> list[str]:
 
 
 def _find_bak_rom(bdir: pathlib.Path) -> pathlib.Path:
-    bak_dir = bdir / "bak"
+    bak_dir = bdir / "原厂底包" if (bdir / "原厂底包").is_dir() else bdir / "bak"
     files = sorted(p for p in bak_dir.iterdir() if p.is_file())
     if not files:
         raise FileNotFoundError(f"No files found in {bak_dir}")

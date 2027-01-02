@@ -2,7 +2,7 @@
 
 > `兼容性体检.bat` creates a local hardware report without running FPT. Review it and press C to copy. Share only the JSON, never logs or backups.
 
-> **Windows kit v6.5**　Run `一键刷写BIOS.bat`. Match the filename in `board.json` as menu numbers can change. `B` backs up, `R` restores a matching local backup, `I` shows details. Keep `backups/` and `logs/`. Use `A → B` for a full backup or `A → E` to flash only the BIOS region from a registered ROM.
+> **Windows kit v6.5**　Run `一键刷写BIOS.bat`. Match the filename in `board.json` as menu numbers can change. `B` backs up, `R` restores a matching local backup, `I` shows details. Keep `本机备份/` and `日志/` (legacy `备份/` auto-detected on restore). Use `A → B` for a full backup or `A → E` to flash only the BIOS region from a registered ROM.
 
 ### Variant Selection (MBR OS Drives MUST Use `_DEF`)
 
@@ -13,9 +13,9 @@
 
 > **Supported Board**: Angxun ANGXUN `X99-A3 V1.2` (`$FID = X99A3004`, 2024-03-14, SMBIOS `INTEL / X99-A3 / V1.2`, SIO `NCT5532D`, 16 MB SPI Flash)  
 > **Verification Status**: ⚠️ Not yet hardware-tested (completed full firmware structure, checksum, bitmap font, `$SPF`/NVAR 4-store defaults, and instruction-level static audits; pending real-hardware power-on feedback)  
-> **Quick Entry**: [📦 Download One-Click Flash Kit (Angxun-X99-A3-V1.2-flash-kit.zip)](https://github.com/snow930/SnowMod-X99BIOS/releases/download/Angxun-X99-A3-V1.2/Angxun-X99-A3-V1.2-flash-kit.zip) · [📄 Stock 16MB Base Backup](bak/X99A3004.bin) ｜ [中文说明](README.md)
+> **Quick Entry**: [📦 Download One-Click Flash Kit (Angxun-X99-A3-V1.2-flash-kit.zip)](https://github.com/snow930/SnowMod-X99BIOS/releases/download/Angxun-X99-A3-V1.2/Angxun-X99-A3-V1.2-flash-kit.zip) · [📄 Stock 16MB Base Backup](原厂底包/X99A3004.bin) ｜ [中文说明](README.md)
 
-Deeply customized from the Angxun `X99-A3 V1.2` stock 16 MB base image [`bak/X99A3004.bin`](bak/X99A3004.bin). **No manual external EFI driver needed** — once flashed, you can directly tune Core/Cache/SA 3-rail undervolting and all-core turbo unlock inside the localized UI, with native ReBAR enabled out of the box.
+Deeply customized from the Angxun `X99-A3 V1.2` stock 16 MB base image [`原厂底包/X99A3004.bin`](原厂底包/X99A3004.bin). **No manual external EFI driver needed** — once flashed, you can directly tune Core/Cache/SA 3-rail undervolting and all-core turbo unlock inside the localized UI, with native ReBAR enabled out of the box.
 
 ---
 
@@ -76,7 +76,7 @@ Deeply customized from the Angxun `X99-A3 V1.2` stock 16 MB base image [`bak/X99
 <summary>⚙️ Click to expand: Low-Level Architecture & Modding Details</summary>
 
 1. **Factory Hardware Base & Three-Layer SnowMod Branding**
-   - First 8 MB IFD/ME (`0x000000..0x7FFFFF`) is byte-for-byte identical to stock [`bak/X99A3004.bin`](bak/X99A3004.bin); preserves `NCT5532DPeiInit`, `GenericSio`, `SioDxeInit`, onboard NIC/audio drivers, and static SMBIOS (`DAF4BF89`).
+   - First 8 MB IFD/ME (`0x000000..0x7FFFFF`) is byte-for-byte identical to stock [`原厂底包/X99A3004.bin`](原厂底包/X99A3004.bin); preserves `NCT5532DPeiInit`, `GenericSio`, `SioDxeInit`, onboard NIC/audio drivers, and static SMBIOS (`DAF4BF89`).
    - `AMITSE.efi` (`B1DA0ADF`) top/bottom banners in PE and `.rsrc` updated to `SnowMod-X99BIOS` (PE `CheckSum` recalculated); boot Logo (`7BB28B99`) re-rendered as a factory-matching `568×151 4bpp` pure-black-background grayscale BMP; injected `SnowModBrandDxe` (`5A90D301`, `SnowMod-X99A3V12-V10`) to update SMBIOS Type 0/1/2 Str 3/11 (preserving Type 2 Str 1/2).
 2. **`A134C001` v5.6 + 3-Site `PpmInitialize` Anti-Overwrite**
    - Injected `A134C001` v5.6 (`VariableWrite AND CpuCsrAccess` DEPEX) matching this board's `IntelSetup` layout (total size `0x17CB`: `OverClocking Feature=0x161E`, `Core Max OC=0x1640`, `Core Offset/Prefix=0x1644/0x1646`, `CLR Max OC=0x167B`, `CLR Offset/Prefix=0x167F/0x1681`, `CLR Min=0x17A7`, `SA Offset/Prefix=0x1684/0x1686`, `PL1=0x13B5/0x13B7`, `PL2=0x13BB/0x13BC`).
@@ -105,7 +105,7 @@ Angxun-X99-A3-V1.2/
 ├─ 微码开关工具.bat            # Win10/11 microcode bypass toggle
 ├─ fpt.exe / fptw64.exe / fparts.txt / idrvdll32e.DLL / pmxdll32e.DLL
 ├─ README.md
-└─ bak/
+└─ 原厂底包/
    └─ X99A3004.bin                      # Stock 16MB base dump ($FID = X99A3004)
 ```
 
@@ -115,6 +115,6 @@ Angxun-X99-A3-V1.2/
 | **`A3V12ZH_8M.bin`** | `8,388,608` | Sweet-Spot 8MB BIOS Region only | `9034e52874f3372db734099b32513853` | `d946ffc6b36b48158bec39cecb821c838c6a47dd7695ce63a1df798d91ad874f` |
 | **`A3V12ZH_DEF.ROM`** | `16,777,216` | Stock-Defaults 16MB full image (legacy GPU compatible) | `2aff2395771e3b2d0e0805ff2d7de98f` | `c11bf03888e037dd0ff54cee93f80e242f67b0cc7530ae31cc00b50b788fccf5` |
 | **`A3V12ZH_DEF_8M.bin`** | `8,388,608` | Stock-Defaults 8MB BIOS-only region (legacy GPU compatible) | `53987824d01054a5bd60c41a8eb523d7` | `2972128fa38904be8352e260eccf2ba29ed708bc91bd8f2ee06f7d9eb0f4413f` |
-| [`bak/X99A3004.bin`](bak/X99A3004.bin) | `16,777,216` | Stock 16MB base dump (`X99A3004`) | `b905e3141015e644b5e69a55966e4e72` | `135693ec1a413adb0b81ef979b67857c40ee8e94eae8e09ff793dcf8541641e0` |
+| [`原厂底包/X99A3004.bin`](原厂底包/X99A3004.bin) | `16,777,216` | Stock 16MB base dump (`X99A3004`) | `b905e3141015e644b5e69a55966e4e72` | `135693ec1a413adb0b81ef979b67857c40ee8e94eae8e09ff793dcf8541641e0` |
 
 </details>

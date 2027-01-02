@@ -10,7 +10,7 @@ function Assert-Result($ok,$msg) { if (!$ok) { throw $msg } }
 Assert-Result (-not $src.Contains([char]0xFEFF)) 'Aigo-X99-D3MAX bat must not contain UTF-8 BOM'
 $klSrc=Get-Content "$repo\Koenao-X99-KLX99114\一键刷写BIOS.bat" -Raw -Encoding UTF8
 Assert-Result (-not $klSrc.Contains([char]0xFEFF)) 'Koenao-X99-KLX99114 bat must not contain UTF-8 BOM'
-foreach ($path in '备份\123-BIOS备份.bin','..\..\备份\123-完整SPI备份.bin') {
+foreach ($path in '本机备份\123-BIOS备份.bin','..\..\本机备份\123-完整SPI备份.bin') {
     $line='Writing flash contents to file "����\123.bin"...'
     Assert-Result ((Format-FptDumpLine $line $path) -ceq ('Writing flash contents to file "' + $path + '"...')) 'FPT dump path'
     Assert-Result ((Format-FptDumpLine 'Error 26: denied' $path) -ceq 'Error 26: denied') 'FPT error preserved'
@@ -39,7 +39,7 @@ $mcHelpers = $mcHelpers.Substring($mcHelpers.IndexOf('$Utf8NoBom'))
 $mcTestDir = New-Item -ItemType Directory -Path (Join-Path $env:TEMP ('mcacl_' + [guid]::NewGuid().ToString('N')))
 try {
     $WorkDir = $mcTestDir.FullName
-    $mcBakDir = Join-Path $mcTestDir.FullName '备份'
+    $mcBakDir = Join-Path $mcTestDir.FullName '本机备份'
     . ([scriptblock]::Create($mcHelpers))
     $cmdRes = Invoke-AclCommand -Exe (Join-Path $env:SystemRoot 'System32\cmd.exe') -Arguments @('/c', 'exit', '/b', '-1')
     Assert-Result ((-not $cmdRes.Ok) -and ($cmdRes.ExitCode -eq -1)) 'Invoke-AclCommand negative exit code'
@@ -161,6 +161,7 @@ $root=New-Item -ItemType Directory -Path (Join-Path $env:TEMP ([guid]::NewGuid()
 Push-Location $root
 try {
     $null=mkdir 日志
+    $null=mkdir 本机备份
     $null=mkdir 备份
     Assert-Result ((Get-FptCode 'Error 201: [FPTw64.exe] cannot be run' 1) -eq '201') '201'
     $basic=@{folder='.';pch=@()}
@@ -188,21 +189,24 @@ try {
     Assert-Result ($null -eq (Read-RestoreChoice)) 'empty backup menu'
     Copy-Item $derived.name BACKUP_BIOS_PRE_V30.BIN
     Copy-Item $derived.name '备份\BACKUP_BIOS_PRE_V3R.BIN'
-    Copy-Item $derived.name '备份\new-BIOS备份.bin'
-    Copy-Item $derived.name '备份\missing-BIOS备份.bin'
+    Copy-Item $derived.name '备份\old-BIOS备份.bin'
+    Copy-Item $derived.name '本机备份\new-BIOS备份.bin'
+    Copy-Item $derived.name '本机备份\missing-BIOS备份.bin'
     Copy-Item $derived.name BACKUP_BAD.BIN
     Set-Content BACKUP_BAD.BIN.json '{' -Encoding UTF8
     Copy-Item $derived.name BACKUP_OTHER.BIN
     $info=@{board=$cfg.id;uuid=(Get-CimInstance).UUID;sha256=$img.sha256}
-    $info | ConvertTo-Json | Set-Content '备份\new-BIOS备份.bin.json' -Encoding UTF8
+    $info | ConvertTo-Json | Set-Content '本机备份\new-BIOS备份.bin.json' -Encoding UTF8
+    $info | ConvertTo-Json | Set-Content '备份\old-BIOS备份.bin.json' -Encoding UTF8
     $info.uuid='bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbbbbb'
     $info | ConvertTo-Json | Set-Content BACKUP_OTHER.BIN.json -Encoding UTF8
     Copy-Item $derived.name BACKUP_CHANGED.BIN
     Set-Content BACKUP_CHANGED.BIN.sha256 ('0'*64) -Encoding ASCII
     [IO.File]::WriteAllBytes((Join-Path $pwd 'BACKUP_INVALID.BIN'),(New-Object byte[] 8MB))
     $available=@(Get-RestoreChoices)
-    Assert-Result ($available.Count -eq 3 -and @($available | Where-Object unverified).Count -eq 2) 'restore filter'
-    Assert-Result (@($available | Where-Object { !$_.unverified })[0].name -like '*new-BIOS备份.bin') 'recorded restore'
+    Assert-Result ($available.Count -eq 4 -and @($available | Where-Object unverified).Count -eq 2) 'restore filter (new + legacy)'
+    Assert-Result (@($available | Where-Object { !$_.unverified -and $_.name -like '本机备份\new-BIOS备份.bin' }).Count -eq 1) 'recorded restore in 本机备份'
+    Assert-Result (@($available | Where-Object { !$_.unverified -and $_.name -like '备份\old-BIOS备份.bin' }).Count -eq 1) 'legacy recorded restore in 备份'
     $answers.Enqueue('0')
     Assert-Result ($null -eq (Read-RestoreChoice)) 'return to menu'
     $answers.Enqueue('999')
@@ -232,7 +236,7 @@ try {
         $caught=$false
         if ($failure -eq 'hash') { $img.sha256='0'*64 }
         if ($failure -in 'wrongTarget','cancelTarget','restore') {
-            $img=[pscustomobject]@{name='备份\ok-BIOS备份.bin';size=8MB;role='bios_8m_primary';sha256=''}
+            $img=[pscustomobject]@{name='本机备份\ok-BIOS备份.bin';size=8MB;role='bios_8m_primary';sha256=''}
             if ($failure -eq 'restore') { $img.role='restore' }
         }
         if ($failure -ne 'hash') { $img.sha256=(Get-FileHash $img.name).Hash }
@@ -249,7 +253,7 @@ try {
         Assert-Result ($prompts -eq [int]($writes -or $failure -in 'cancel','prefix','cancelTarget','cancelFull')) "$failure confirmation"
         Assert-Result ($Writing -eq ($failure -eq 'verify')) "$failure guard"
         Assert-Result (@($calls -like '-f *').Count -eq [int]$writes) "$failure writes"
-        if ($failure -eq 'ok') { Assert-Result ($calls[2] -like '-f * -bios') 'region' }
+        if ($failure -eq 'ok') { Assert-Result ($calls[2] -like '-f * -bios' -and $calls[1] -like '*本机备份\*-BIOS备份.bin*') 'region and new backup dir' }
     }
     # 回归测试：flash-hardware.ps1 内存代际交叉校验不应对 Unknown / ANY 误报高危冲突。
     $hwSrc = Get-Content -LiteralPath (Join-Path $repo 'common/flash-hardware.ps1') -Raw -Encoding UTF8

@@ -2,7 +2,7 @@
 
 > `兼容性体检.bat` 只读检测硬件，不运行 FPT。检查内容后按 C 复制。反馈时仅分享兼容性 JSON，切勿公开原始日志或备份。
 
-> **Windows 套件 v6.5**　运行 `一键刷写BIOS.bat`，以 `board.json` 和实际文件名为准，菜单编号随文件变化。`B` 仅备份，`R` 恢复本机备份，`I` 查看信息。请保存 `backups/` 和 `logs/`。`A → B` 单独备份整片，`A → E` 从已登记 ROM 提取并仅写 BIOS 区。
+> **Windows 套件 v6.5**　运行 `一键刷写BIOS.bat`，以 `board.json` 和实际文件名为准，菜单编号随文件变化。`B` 仅备份，`R` 恢复本机备份，`I` 查看信息。请保存 `本机备份/` 和 `日志/`（兼容读取旧版 `本机备份/`）。`A → B` 单独备份整片，`A → E` 从已登记 ROM 提取并仅写 BIOS 区。
 
 ### 选版必看（MBR 系统盘必选 `_DEF`）
 
@@ -14,7 +14,7 @@
 > **适用主板**：精粤 JGINYUE X99M-PLUS D3 V5.1（单路 LGA2011-3 DDR3，非 C612 8 系桌面拆机桥 Intel ME `9.1.30.1008`，16MB SPI 芯片，`$FID = X9MP2014`，`2024-01-17`，`NCT5532D`；本板原厂无 S3 睡眠模块，不开启 S3 休眠）｜**验证状态**：✅ 社区已实测（官网玩家实测 E5-2696 v3 + 32GB 内存 + RTX 3060 Ti 甜点默认版正常点亮并开启 ReBAR）  
 > **快速入口**：[📦 下载一键刷写套件](https://github.com/snow930/SnowMod-X99BIOS/releases/download/JYMPD3V5/Jingyue-X99M-PLUS-D3-V5.1-flash-kit.zip) ｜ [English Version](README_EN.md)
 
-基于 GitHub Discussion #54 上传包 `X99M-PLUS.D3.V5.1.zip`（原厂文件 `JGINYUE_X99M原版.bin`，已归档为 [`bak/X9MP2014_D3.bin`](bak/X9MP2014_D3.bin)，`$FID = X9MP2014`，SMBIOS `JGINYUE / X99M-PLUS D3 / V5.3 / MB-202401172024`）深度定制，完整保留原厂前 8MB IFD/ME（Intel ME `9.1.30.1008`）、原厂图形开机 Logo、硬件驱动与原厂板卡型号，并采用 `FV_MAIN` 零挪动原地 `PAD (0xF0)` 封装。追求**免外挂工具、开箱即用**：刷入后即可在 BIOS 的中英对照与批注菜单中直接调节 IA/CLR/SA 三路独立负压与全核鸡血，并原生支持 Resizable BAR；本板原厂无 S3 睡眠模块，`ACPI Sleep State` 保持原厂禁用、不开启 S3 休眠。
+基于 GitHub Discussion #54 上传包 `X99M-PLUS.D3.V5.1.zip`（原厂文件 `JGINYUE_X99M原版.bin`，已归档为 [`原厂底包/X9MP2014_D3.bin`](原厂底包/X9MP2014_D3.bin)，`$FID = X9MP2014`，SMBIOS `JGINYUE / X99M-PLUS D3 / V5.3 / MB-202401172024`）深度定制，完整保留原厂前 8MB IFD/ME（Intel ME `9.1.30.1008`）、原厂图形开机 Logo、硬件驱动与原厂板卡型号，并采用 `FV_MAIN` 零挪动原地 `PAD (0xF0)` 封装。追求**免外挂工具、开箱即用**：刷入后即可在 BIOS 的中英对照与批注菜单中直接调节 IA/CLR/SA 三路独立负压与全核鸡血，并原生支持 Resizable BAR；本板原厂无 S3 睡眠模块，`ACPI Sleep State` 保持原厂禁用、不开启 S3 休眠。
 
 ---
 
@@ -44,7 +44,7 @@
 
 1. 将目录解压到**纯英文短路径**（如 `C:\JYMPD3V5\`）。
 2. 以管理员身份运行 `一键刷写BIOS.bat`，核对型号、PCB 版本和引导模式。
-3. 按文件名选择固件，核对完整型号后输入 `Y`。脚本先备份到 `backups/`，写入后回读校验。
+3. 按文件名选择固件，核对完整型号后输入 `Y`。脚本先备份到 `本机备份/`，写入后回读校验。
 > Windows 默认关闭整片写入。完整 ROM 仅供核对板型后使用编程器恢复。
 
 ### 第二步：清 CMOS 并按需调节降压
@@ -96,7 +96,7 @@ A：请依次检查：
 **Q：怎么回退到刷机前或官方原厂底包？**  
 A：
 使用 一键刷写BIOS.bat 的 R 恢复已校验的本机 BIOS 备份。
-* **退回原厂 16MB 底包**：将 [`bak/X9MP2014_D3.bin`](bak/X9MP2014_D3.bin) 复制到当前目录后管理员终端执行 `fptw64.exe -f X9MP2014_D3.bin`（或编程器整片写入）。
+* **退回原厂 16MB 底包**：将 [`原厂底包/X9MP2014_D3.bin`](原厂底包/X9MP2014_D3.bin) 复制到当前目录后管理员终端执行 `fptw64.exe -f X9MP2014_D3.bin`（或编程器整片写入）。
 * **恢复 Win10/11 原版微码**：运行 **`微码开关工具.bat`** 按 **`R`** 即可一键还原。
 
 ---
@@ -109,7 +109,7 @@ A：
 基于 GitHub Discussion #54 上传包 `X99M-PLUS.D3.V5.1.zip`（`JGINYUE_X99M原版.bin`，`$FID = X9MP2014`，SMBIOS `JGINYUE / X99M-PLUS D3 / V5.3 / MB-202401172024`）深度定制（已完成全部 FV/FFS 校验和、LZMA 头与内部 4B 节对齐、`UEFIExtract` 0 告警、SimSun 16px 零缺字点阵、四重默认存储同步、`audit-ffs`、`FV_MAIN` 零挪动封装与原厂 IFD/ME 逐字节一致性校验）：
 
 1. **原厂基底与 `SnowMod-X99BIOS` 品牌印记（IFD / ME / SMBIOS / 零挪动封装）**
-   * `JYMPD3V5ZH.ROM` 与 `JYMPD3V5ZH_DEF.ROM` 前 8MB（`0x00000000–0x007FFFFF`，IFD + Intel ME `9.1.30.1008`）与 [`bak/X9MP2014_D3.bin`](bak/X9MP2014_D3.bin) 逐字节一致；
+   * `JYMPD3V5ZH.ROM` 与 `JYMPD3V5ZH_DEF.ROM` 前 8MB（`0x00000000–0x007FFFFF`，IFD + Intel ME `9.1.30.1008`）与 [`原厂底包/X9MP2014_D3.bin`](原厂底包/X9MP2014_D3.bin) 逐字节一致；
    * `FV[1]` (`FV_MAIN`) 严格采用**零挪动原地 `PAD (0xF0)` 封装**（全部未改动原厂 FFS 0 字节位移），完整保留所有外层 `0x13 DXE_DEPEX` 与显示模式配置；
    * `AMITSE.efi` 硬编码顶底栏更新为 `SnowMod-X99BIOS`（保留 `%04x` / `%x.%02x.%04x` 格式符、同步 `DataDirectory[2].Size` 并重算 PE CheckSum），保留原厂图形开机 Splash Logo；
    * `SnowModBrandDxe` (`5A90D301`, `4,096 B`) 在 `ReadyToBoot` 更新 Type 0（`SnowMod-JYMPD3V5-v5.5` / `12/15/2026`）、Type 1、Type 2 Version（`V5.1 / SnowMod-v5.1`）与首条 Type 11 OEM 串，**完整保留 Type 2 原厂主板厂商与型号（`JGINYUE / X99M-PLUS D3 / V5.3`）**。
@@ -148,7 +148,7 @@ Jingyue-X99M-PLUS-D3-V5.1/
 ├─ 微码开关工具.bat               # Windows 10/11 微软签名微码旁路脚本
 ├─ fpt.exe / fptw64.exe / fparts.txt / idrvdll32e.DLL / pmxdll32e.DLL
 ├─ README.md / README_EN.md                # 中英文说明文档
-└─ bak/
+└─ 原厂底包/
    └─ X9MP2014_D3.bin                      # 原厂 16MB 底包（$FID = X9MP2014，2024-01-17）
 ```
 
@@ -158,6 +158,6 @@ Jingyue-X99M-PLUS-D3-V5.1/
 | **`JYMPD3V5ZH_DEF_8M.bin`** | `8,388,608` | 原版默认版 8MB 纯 BIOS 区（保持原厂默认设置，老显卡/无 GOP 兼容） | `1676e54b7f8a2b0a142b63095da9b339` | `0847a5242fb99e6e9d5e0d31509e0e07ed139decb8941973033f780ac92a0ae2` |
 | **`JYMPD3V5ZH.ROM`** | `16,777,216` | 魔改 16MB 完整镜像（前 8MB IFD/ME 与原厂逐字节一致） | `4bded9c15038b9aecccb1d711ecc5304` | `a5fa4aa5c3988113d65b02f6f0dda24315e162929a762f2d8bd3c98bc3c0de17` |
 | **`JYMPD3V5ZH_DEF.ROM`** | `16,777,216` | 原版默认版 16MB 完整镜像（前 8MB 原厂 IFD/ME，保持原厂默认设置，老显卡兼容） | `a18147b343f7fe8c2d60a999c5978a5f` | `da48849da647d95b70d590fbb13f5303342165b4094fc9b1fdefe070bc11d8af` |
-| [`bak/X9MP2014_D3.bin`](bak/X9MP2014_D3.bin) | `16,777,216` | 原厂 16MB 底包（`X9MP2014`，2024-01-17） | `c4ccfc0d73a3cd41106fb363f7f04139` | `6baddf6a433b04dd4d500bf84fae270f4c4ba9bc18d98883c6b97471bdea917f` |
+| [`原厂底包/X9MP2014_D3.bin`](原厂底包/X9MP2014_D3.bin) | `16,777,216` | 原厂 16MB 底包（`X9MP2014`，2024-01-17） | `c4ccfc0d73a3cd41106fb363f7f04139` | `6baddf6a433b04dd4d500bf84fae270f4c4ba9bc18d98883c6b97471bdea917f` |
 
 </details>

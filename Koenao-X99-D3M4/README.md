@@ -2,7 +2,7 @@
 
 > `兼容性体检.bat` 只读检测硬件，不运行 FPT。检查内容后按 C 复制。反馈时仅分享兼容性 JSON，切勿公开原始日志或备份。
 
-> **Windows 套件 v6.5**　运行 `一键刷写BIOS.bat`，以 `board.json` 和实际文件名为准，菜单编号随文件变化。`B` 仅备份，`R` 恢复本机备份，`I` 查看信息。请保存 `backups/` 和 `logs/`。`A → B` 单独备份整片，`A → E` 从已登记 ROM 提取并仅写 BIOS 区。
+> **Windows 套件 v6.5**　运行 `一键刷写BIOS.bat`，以 `board.json` 和实际文件名为准，菜单编号随文件变化。`B` 仅备份，`R` 恢复本机备份，`I` 查看信息。请保存 `本机备份/` 和 `日志/`（兼容读取旧版 `本机备份/`）。`A → B` 单独备份整片，`A → E` 从已登记 ROM 提取并仅写 BIOS 区。
 
 ### 选版必看（MBR 系统盘必选 `_DEF`）
 
@@ -15,9 +15,9 @@
 > **验证状态**：✅ 社区已实测（B 站玩家 [米咻丶](https://www.bilibili.com/video/BV1mQCqz5ExC#reply322710423329)、[新时代的废弃物](https://www.bilibili.com/video/BV1mQCqz5ExC)（ReBAR 已启用）与 [起笔就很愁](https://www.bilibili.com/video/BV1mQCqz5ExC) 均反馈刷入运行正常；同时已补齐 `fparts.txt` 中的 `FM25W128` 16MB 芯片定义，已完成全部 FV/FFS 校验和、LZMA 回环、SimSun 16px 零缺字点阵、四重默认存储同步、原厂 IFD/ME 逐字节一致性校验与 `capstone` 反汇编审计）
 >
 > [Discussion #51](https://github.com/snow930/SnowMod-X99BIOS/discussions/51) — Yuexiq 使用 E5-2698B v3、P104-100 和 R5 340X，刷入 `D3M4ZH_DEF_8M.bin` 后一次点亮，全核 3.4 GHz，ReBAR 未开启。
-> **快速入口**：[📦 下载整合刷写包（Release Zip）](https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-D3M4/X99-D3M4-flash-kit.zip) · [📄 官方原厂底包备份](bak/X99D3M4_dump.bin)
+> **快速入口**：[📦 下载整合刷写包（Release Zip）](https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-D3M4/X99-D3M4-flash-kit.zip) · [📄 官方原厂底包备份](原厂底包/X99D3M4_dump.bin)
 
-本定制版 BIOS 基于科脑 **X99-D3M4** 原厂 16 MB 固件 [`bak/X99D3M4_dump.bin`](bak/X99D3M4_dump.bin)（`$FID = X99M4005`，BIOS 版本 `5.11` / 日期 `03/06/2024`）深度打造，提供**中英对照与批注菜单、E5 v3 全核鸡血与三路独立降压、原生 Resizable BAR 开箱启用以及完整隐藏内存时序解锁**，同时完整保留原厂 IFD/ME 与硬件驱动。
+本定制版 BIOS 基于科脑 **X99-D3M4** 原厂 16 MB 固件 [`原厂底包/X99D3M4_dump.bin`](原厂底包/X99D3M4_dump.bin)（`$FID = X99M4005`，BIOS 版本 `5.11` / 日期 `03/06/2024`）深度打造，提供**中英对照与批注菜单、E5 v3 全核鸡血与三路独立降压、原生 Resizable BAR 开箱启用以及完整隐藏内存时序解锁**，同时完整保留原厂 IFD/ME 与硬件驱动。
 
 ---
 
@@ -44,7 +44,7 @@
 ## 🚀 三步刷写与上手
 
 ### 第一步：刷入固件
-- **Windows 推荐方式（仅刷 8 MB BIOS 区）**：将解压后的 `Koenao-X99-D3M4` 目录放到**纯英文短路径**下（如 `D:\D3M4\`），右键 **`一键刷写BIOS.bat`** → **以管理员身份运行**。脚本会自动硬件预检、将当前 BIOS 区备份为 **`backups/<run>-bios.bin`**，根据你的选择（`[1]` 或 `[2]`）写入镜像并执行 `fc /b` 回读校验（FPT 提示时按 **`Y`**）。
+- **Windows 推荐方式（仅刷 8 MB BIOS 区）**：将解压后的 `Koenao-X99-D3M4` 目录放到**纯英文短路径**下（如 `D:\D3M4\`），右键 **`一键刷写BIOS.bat`** → **以管理员身份运行**。脚本会自动硬件预检、将当前 BIOS 区备份为 **`本机本机备份/<run>-BIOS备份.bin`**，根据你的选择（`[1]` 或 `[2]`）写入镜像并执行 `fc /b` 回读校验（FPT 提示时按 **`Y`**）。
 > Windows 默认关闭整片写入。完整 ROM 仅供核对板型后使用编程器恢复。
 
 ### 第二步：清 CMOS 并按需调节降压 / 倍频
@@ -91,7 +91,7 @@
   - 同时请确认显卡本体与显卡驱动支持 Resizable BAR，且系统盘为 GPT 分区纯 UEFI 模式启动（无需运行 `ReBarState.exe`）。
 - **Q：怎么回退到刷机前或官方原厂底包？**
 使用 一键刷写BIOS.bat 的 R 恢复已校验的本机 BIOS 备份。
-  - **回退到官方原厂底包**：将 [`bak/X99D3M4_dump.bin`](bak/X99D3M4_dump.bin) 复制到同级目录并执行 `fptw64.exe -f X99D3M4_dump.bin`（或用编程器刷回）。
+  - **回退到官方原厂底包**：将 [`原厂底包/X99D3M4_dump.bin`](原厂底包/X99D3M4_dump.bin) 复制到同级目录并执行 `fptw64.exe -f X99D3M4_dump.bin`（或用编程器刷回）。
   - **恢复 Windows 原版 Intel 微码**：再次以管理员身份运行 **`微码开关工具.bat`** 按 **`R`** 即可无损还原。
 
 ---
@@ -102,7 +102,7 @@
 <summary>⚙️ 点击展开：底层架构与魔改技术详情</summary>
 
 1. **原厂基底完整保留（IFD / ME / SMBIOS / 硬件驱动）**
-   - `D3M4ZH.ROM` 前 8 MB（`0x00000000–0x007FFFFF`，IFD + Intel ME）与 [`bak/X99D3M4_dump.bin`](bak/X99D3M4_dump.bin)（`$FID = X99M4005`，BIOS 版本 `5.11` / 日期 `03/06/2024`）逐字节一致；
+   - `D3M4ZH.ROM` 前 8 MB（`0x00000000–0x007FFFFF`，IFD + Intel ME）与 [`原厂底包/X99D3M4_dump.bin`](原厂底包/X99D3M4_dump.bin)（`$FID = X99M4005`，BIOS 版本 `5.11` / 日期 `03/06/2024`）逐字节一致；
    - 完整保留原厂 `DAF4BF89` SMBIOS Type 2 厂商/型号，`SnowModBrandDxe` 仅在 `ReadyToBoot` 更新 BIOS Brand/Version（`SnowMod-D3M4-v5.6`）与 Type 2 Version。
 2. **中英对照与批注菜单 + SimSun 16px 点阵字库**
    - 完整汉化 `AMITSE`、`Setup` 与 `Platform` 核心交互菜单，注入 **897 字形**（103 半角 + 794 宽字形）`SimSun 16px` 1bpp `SimpleFont` 点阵字库，经 `x99_bios_localize.py verify` 验证 **0 缺字、0 空白点阵、0 术语黑名单命中**。
@@ -110,7 +110,7 @@
    - 针对本板 `IntelSetup`（总长 **`0x17CA`**，`OverClocking Feature = 0x161E`、`Core Max OC Ratio = 0x1640`、`Core Voltage Offset = 0x1644`、`CLR Max OC Ratio = 0x167B`、`CLR Voltage Offset = 0x167F`）注入 `A134C001` v5.6 驱动（`DEPEX = VariableWriteArch AND CpuCsrAccess`，含 `SmPerfSnap` / `SmPwrSnap` / `1AF[63]` 与 `OC_LOCK` 加固）与 `FV_BB` 32 位 XIP `A134S3Pei` v5.6；
    - 支持 IA / CLR / SA 三路独立 `[-]` 负压（`5–1000 mV` 防溢出保护，`5 mV` 步进），`MSR 0x610` 与 PCU CSR **`0x0A0040E8 / 0x0A0040EC`** 同步 RMW（禁设 Lock）；**保留原厂未改动 `PpmInitialize (3FFCAE95)`（原位 `0x0C3B80`，15,008 B）**，与同源 `PCHSTRP0 = 0x0020D783` 的 `D4M4 V1.11 / V1.13` 保持一致，避免 8 系桥重启循环或黑屏（零售 `E5-2696 v3` 等 `MSR 0xCE[29] == 0` 的 CPU 长时功耗仍受芯片 145W 熔丝上限约束）。
 4. **`FV_MAIN` 零挪动原地 `PAD (0xF0)` 封装 + 隐藏超频 / `0x0081` 内存时序 / `0x03A3` 电流墙解锁 + `$SPF` 偏移同步**
-   - 基于 [`bak/X99D3M4_dump.bin`](bak/X99D3M4_dump.bin) 采用 **`FV_MAIN` 零挪动原地 `PAD (0xF0)`** 封装重建：全部未改动原厂模块（含 `PpmInitialize @ 0x0C3B80` 与 `PciBus @ 0x18D5C0`）**0 移位**；同时为已对齐 `800×600` Mode 0 的 `GraphicsConsole (43E7ABDD)` 与 `CsmVideo (29CF55F8)` 重算补齐 PE `CheckSum`；
+   - 基于 [`原厂底包/X99D3M4_dump.bin`](原厂底包/X99D3M4_dump.bin) 采用 **`FV_MAIN` 零挪动原地 `PAD (0xF0)`** 封装重建：全部未改动原厂模块（含 `PpmInitialize @ 0x0C3B80` 与 `PciBus @ 0x18D5C0`）**0 移位**；同时为已对齐 `800×600` Mode 0 的 `GraphicsConsole (43E7ABDD)` 与 `CsmVideo (29CF55F8)` 重算补齐 PE `CheckSum`；
    - 解锁 `OverClocking Feature (0x03F0)`、`Page Policy (0x007D)`、`Memory Training (0x007E)`、`XE Ratio Limit (0x0381)` 与 `PP0_CURT_CFG_CTRL_MSR (0x03A3)`；
    - 在 `Platform` IFR 插入 15 B `EFI_IFR_REF` 开放原厂不可达的 **`Memory Timings & Voltage Override (0x0081)`**，并已对 `AMITSE $SPF (FE612B72)` 内 **2,187 处** `Platform` IFR 指针精确执行 `+15` 平移校验（单调递增且 100% 命中合法 opcode 边界）。
    - **`SnowMod-D3M4-v5.6` 修复记录（2026-12-31）**：从原厂底包以零挪动 `PAD (0xF0)` 重建 `FV_MAIN`（参考 `X99-CD4-GAMING` 卡 `d6` 修复）、还原原厂未改动 `PpmInitialize`（加入 `ORIG_PPM_BOARDS`）、升级 `A134C001 / A134S3Pei / SnowModBrandDxe` 至 `v5.6`、补齐 `43E7ABDD`/`29CF55F8` PE `CheckSum` 并同步 `board.json` 批次防呆。
@@ -127,7 +127,7 @@
 <details>
 <summary>📦 点击展开：目录文件清单与 MD5 / SHA-256 校验值</summary>
 
-> **`bak/` 文件夹说明**：本目录 [`bak/X99D3M4_dump.bin`](bak/X99D3M4_dump.bin) 即为本次魔改作为基底的原厂 16 MB BIOS 镜像，供前 8 MB IFD/ME 一致性对比与原厂回退使用。
+> **`原厂底包/` 文件夹说明**：本目录 [`原厂底包/X99D3M4_dump.bin`](原厂底包/X99D3M4_dump.bin) 即为本次魔改作为基底的原厂 16 MB BIOS 镜像，供前 8 MB IFD/ME 一致性对比与原厂回退使用。
 
 ```text
 Koenao-X99-D3M4/
@@ -141,7 +141,7 @@ Koenao-X99-D3M4/
 ├─ 微码开关工具.bat            # Windows 10/11 微软签名微码旁路脚本
 ├─ fpt.exe / fptw64.exe / fparts.txt / idrvdll32e.DLL / pmxdll32e.DLL
 ├─ README.md                            # 本说明文档
-└─ bak/
+└─ 原厂底包/
    └─ X99D3M4_dump.bin                  # 原厂 16MB 底包
 ```
 
@@ -151,6 +151,6 @@ Koenao-X99-D3M4/
 | **`D3M4ZH_DEF_8M.bin`** | `8,388,608` | 原版默认版 8MB 纯 BIOS 区（保持原厂默认设置，老显卡/无 GOP 兼容） | `a6e5c045506f85730b5a613d734ab524` | `692a008ccc4381cdb79b2c31376e8ca08af672ce22a240599a67ed437aebb2d8` |
 | **`D3M4ZH.ROM`** | `16,777,216` | 魔改 16MB 完整镜像（前 8MB IFD/ME 与原厂逐字节一致） | `26aa9521dbf77f10e29d034be6c4cdf6` | `df0f0fd4d2ea82a843a1287a560790d1962260681dce984abd440fd15b10d7ed` |
 | **`D3M4ZH_DEF.ROM`** | `16,777,216` | 原版默认版 16MB 完整镜像（前 8MB 原厂 IFD/ME，保持原厂默认设置，老显卡兼容） | `ea1469c7d72c68888e5cd05ea564321a` | `5c1aff27fd5fa24bffce0fa0e7c3c9b39ab228762e337c1de114549036082f69` |
-| [`bak/X99D3M4_dump.bin`](bak/X99D3M4_dump.bin) | `16,777,216` | 原厂 16MB 底包 | `74ba47493916b43838b174c2ddf3d645` | `86346ab4ebef455070440ef825da928e86d43068c386c799ae9fe3e5e1edceff` |
+| [`原厂底包/X99D3M4_dump.bin`](原厂底包/X99D3M4_dump.bin) | `16,777,216` | 原厂 16MB 底包 | `74ba47493916b43838b174c2ddf3d645` | `86346ab4ebef455070440ef825da928e86d43068c386c799ae9fe3e5e1edceff` |
 
 </details>

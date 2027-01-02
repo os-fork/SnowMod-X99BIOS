@@ -2,7 +2,7 @@
 
 > `兼容性体检.bat` creates a local hardware report without running FPT. Review it and press C to copy. Share only the JSON, never logs or backups.
 
-> **Windows kit v6.5**　Run `一键刷写BIOS.bat`. Match the filename in `board.json` as menu numbers can change. `B` backs up, `R` restores a matching local backup, `I` shows details. Keep `backups/` and `logs/`. Use `A → B` for a full backup or `A → E` to flash only the BIOS region from a registered ROM.
+> **Windows kit v6.5**　Run `一键刷写BIOS.bat`. Match the filename in `board.json` as menu numbers can change. `B` backs up, `R` restores a matching local backup, `I` shows details. Keep `本机备份/` and `日志/` (legacy `备份/` auto-detected on restore). Use `A → B` for a full backup or `A → E` to flash only the BIOS region from a registered ROM.
 
 ### Variant Selection (MBR OS Drives MUST Use `_DEF`)
 
@@ -13,9 +13,9 @@
 
 > **Supported Motherboard**: YINGJIE `ZX-X99D3M V2.1` (`$FID = 9D3MR202`, 2026-01-29 factory base, 8-series chipset ME `9.1.37.1002` / `PCHSTRP0 = 0x0020D783` / Quad-channel DDR3, 16 MB SPI Flash)
 > **Verification Status**: ✅ Community-tested (official site check-in: E5-2673 v3 + 4×16GB RAM + RX 9070 XT on Sweet-Spot edition with IA `-60mV` / CLR `-20mV`, booted cleanly with ReBAR enabled)
-> **Quick Entry**: [📦 Download One-Click Flash Kit (Yingjie-ZX-X99D3M-V2.1-flash-kit.zip)](https://github.com/snow930/SnowMod-X99BIOS/releases/download/Yingjie-ZX-X99D3M-V2.1/Yingjie-ZX-X99D3M-V2.1-flash-kit.zip) · [📄 Stock 16MB Official Base](bak/9D3MR202.bin) · [🔗 Requested in Issue #24](https://github.com/snow930/SnowMod-X99BIOS/issues/24) ｜ [中文说明](README.md)
+> **Quick Entry**: [📦 Download One-Click Flash Kit (Yingjie-ZX-X99D3M-V2.1-flash-kit.zip)](https://github.com/snow930/SnowMod-X99BIOS/releases/download/Yingjie-ZX-X99D3M-V2.1/Yingjie-ZX-X99D3M-V2.1-flash-kit.zip) · [📄 Stock 16MB Official Base](原厂底包/9D3MR202.bin) · [🔗 Requested in Issue #24](https://github.com/snow930/SnowMod-X99BIOS/issues/24) ｜ [中文说明](README.md)
 
-Deeply customized from the official clean no-IO `ZX-X99D3M V2.1` factory package [`bak/9D3MR202.bin`](bak/9D3MR202.bin) (`$FID = 9D3MR202`, 2026-01-29, uninitialized factory ME `9.1.37.1002`, byte-identical `IFD`/`FV_MAIN`/`FV_BB` vs original user dump) for [Issue #24](https://github.com/snow930/SnowMod-X99BIOS/issues/24). **Preserves your board's native quad-channel DDR3 memory routing and PCIe/display initialization**—eliminating the missing-channel and DisplayPort issues caused by cross-flashing Koenao firmware—while enabling full Chinese UI, 3-rail undervolting, all-core turbo unlock, and native ReBAR out of the box.
+Deeply customized from the official clean no-IO `ZX-X99D3M V2.1` factory package [`原厂底包/9D3MR202.bin`](原厂底包/9D3MR202.bin) (`$FID = 9D3MR202`, 2026-01-29, uninitialized factory ME `9.1.37.1002`, byte-identical `IFD`/`FV_MAIN`/`FV_BB` vs original user dump) for [Issue #24](https://github.com/snow930/SnowMod-X99BIOS/issues/24). **Preserves your board's native quad-channel DDR3 memory routing and PCIe/display initialization**—eliminating the missing-channel and DisplayPort issues caused by cross-flashing Koenao firmware—while enabling full Chinese UI, 3-rail undervolting, all-core turbo unlock, and native ReBAR out of the box.
 
 ---
 
@@ -76,7 +76,7 @@ Deeply customized from the official clean no-IO `ZX-X99D3M V2.1` factory package
 <summary>⚙️ Click to expand: Low-Level Architecture & Modding Technical Details</summary>
 
 1. **Stock Hardware Base & SnowMod Branding**
-   - The first 8 MB IFD/ME (`0x000000..0x7FFFFF`) is byte-for-byte identical to the clean official factory package [`bak/9D3MR202.bin`](bak/9D3MR202.bin) (uninitialized factory ME `9.1.37.1002`; differs from the old user dump only in 74 KB ME runtime region and NVRAM, 8 MB BIOS region hashes unchanged); completely preserves `SioDxeInit`, `GenericSio`, onboard LAN/audio drivers, and static SMBIOS (`DAF4BF89`).
+   - The first 8 MB IFD/ME (`0x000000..0x7FFFFF`) is byte-for-byte identical to the clean official factory package [`原厂底包/9D3MR202.bin`](原厂底包/9D3MR202.bin) (uninitialized factory ME `9.1.37.1002`; differs from the old user dump only in 74 KB ME runtime region and NVRAM, 8 MB BIOS region hashes unchanged); completely preserves `SioDxeInit`, `GenericSio`, onboard LAN/audio drivers, and static SMBIOS (`DAF4BF89`).
    - `AMITSE.efi` (`B1DA0ADF`) header/footer bars in PE and `.rsrc` updated to `SnowMod-X99BIOS` (PE CheckSum recalculated); injected `SnowModBrandDxe` (`5A90D301`, `SnowMod-YJD3M-v5.6`) to update SMBIOS Type 0/1/2 Str 3/11 (preserving Type 2 Str 1/2).
    - `GraphicsConsole` (`43E7ABDD`) and `CsmVideo` (`29CF55F8`) Mode 0 patched from `640×480` to `800×600`.
 2. **`A134C001` v5.6 + 3-Site `PpmInitialize` Anti-Overwrite + `A134S3Pei`**
@@ -107,7 +107,7 @@ Yingjie-ZX-X99D3M-V2.1/
 ├─ 微码开关工具.bat           # Win10/11 microcode bypass toggle
 ├─ fpt.exe / fptw64.exe / fparts.txt / idrvdll32e.DLL / pmxdll32e.DLL
 ├─ README.md / README_EN.md
-└─ bak/
+└─ 原厂底包/
    └─ 9D3MR202.bin                      # Clean factory 16MB no-IO official base image ($FID = 9D3MR202, 2026-01-29)
 ```
 
@@ -117,6 +117,6 @@ Yingjie-ZX-X99D3M-V2.1/
 | **`YJD3MZH_8M.bin`** | `8,388,608` | Sweet-Spot 8MB BIOS-only Region | `b63443e3df0779533bf25655558b3907` | `b85a2c457ca00fba203f1fcacd3dda2f4c6469719774d3b132ba204cf7fe57b6` |
 | **`YJD3MZH_DEF.ROM`** | `16,777,216` | Stock-defaults 16MB full image (legacy GPU compatible) | `5287d21fb08aeffed0a7bea30e0e9b9e` | `fcb1399a0f2ccbc07d871327fc69d95694d39cae59ee689e22dcc776de841cea` |
 | **`YJD3MZH_DEF_8M.bin`** | `8,388,608` | Stock-defaults 8MB BIOS-only region (legacy GPU compatible) | `584bade27a79c4d32d147e0d3282e124` | `9574056fa6eb4695c76c912fb3adf6a0d7ef971d4565c5c9098e1c65733df747` |
-| [`bak/9D3MR202.bin`](bak/9D3MR202.bin) | `16,777,216` | Clean factory 16MB no-IO base image (`9D3MR202`) | `65530bb730ebb4acb9df340b949dff05` | `dd079da8b5b3b8b20784dad6221ce198c507af88147ebb774b565d722365d76b` |
+| [`原厂底包/9D3MR202.bin`](原厂底包/9D3MR202.bin) | `16,777,216` | Clean factory 16MB no-IO base image (`9D3MR202`) | `65530bb730ebb4acb9df340b949dff05` | `dd079da8b5b3b8b20784dad6221ce198c507af88147ebb774b565d722365d76b` |
 
 </details>

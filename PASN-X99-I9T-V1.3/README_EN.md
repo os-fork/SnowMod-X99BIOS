@@ -2,7 +2,7 @@
 
 > `兼容性体检.bat` creates a local hardware report without running FPT. Review it and press C to copy. Share only the JSON, never logs or backups.
 
-> **Windows kit v6.5**　Run `一键刷写BIOS.bat`. Match the filename in `board.json` as menu numbers can change. `B` backs up, `R` restores a matching local backup, `I` shows details. Keep `backups/` and `logs/`. Use `A → B` for a full backup or `A → E` to flash only the BIOS region from a registered ROM.
+> **Windows kit v6.5**　Run `一键刷写BIOS.bat`. Match the filename in `board.json` as menu numbers can change. `B` backs up, `R` restores a matching local backup, `I` shows details. Keep `本机备份/` and `日志/` (legacy `备份/` auto-detected on restore). Use `A → B` for a full backup or `A → E` to flash only the BIOS region from a registered ROM.
 
 ### Variant Selection (MBR OS Drives MUST Use `_DEF`)
 
@@ -14,7 +14,7 @@
 > **Supported Motherboard**: PASN I9T V1.3 Single-Socket (LGA2011-3, desktop 8-series chipset `ME 9.1.40.1000` / `PCHSTRP0=0x0020D783`, PEI `NCT6792D` / stock Setup label `NCT5532D`, `$FID = X9I9T006`, `2018-01-26`, 16 MB SPI Flash) ｜ **Verification Status**: ⚠️ Not yet hardware-tested (community check-ins welcome!)
 > **Quick Entry**: [📥 Download One-Click Flash Kit](https://github.com/snow930/SnowMod-X99BIOS/releases/download/PASN-I9T-V1.3/PASN-X99-I9T-V1.3-flash-kit.zip) ｜ [中文说明](README.md)
 
-Deeply customized from the stock 16 MB base [`bak/PASN_I9T_V1.3.rom`](bak/PASN_I9T_V1.3.rom) (`PASN I9T V1.3.rom`, `$FID = X9I9T006`, `2018-01-26`, SMBIOS Type 2 `Default string / I9T`, MD5 `3e169baad76c48bc0b0d9e2dc83a6035`), preserving the stock first 8 MB IFD/ME (`ME 9.1.40.1000`), SMBIOS hardware identifiers, and `NCT6792D` support. Includes **`A134C001 v5.6`**, **`A134S3Pei v5.6`**, 3-site `PpmInitialize` anti-overwrite patch, **`ReBarDxe` + `ReBarState.exe`**, unlocked hidden menus + **`Form 0x0081`** memory timing entry, 4-store default sync, `SimSun 16px` bilingual UI (`917` glyphs), `SnowModBrandDxe`, and `SnowModGopLogoDxe`.
+Deeply customized from the stock 16 MB base [`原厂底包/PASN_I9T_V1.3.rom`](原厂底包/PASN_I9T_V1.3.rom) (`PASN I9T V1.3.rom`, `$FID = X9I9T006`, `2018-01-26`, SMBIOS Type 2 `Default string / I9T`, MD5 `3e169baad76c48bc0b0d9e2dc83a6035`), preserving the stock first 8 MB IFD/ME (`ME 9.1.40.1000`), SMBIOS hardware identifiers, and `NCT6792D` support. Includes **`A134C001 v5.6`**, **`A134S3Pei v5.6`**, 3-site `PpmInitialize` anti-overwrite patch, **`ReBarDxe` + `ReBarState.exe`**, unlocked hidden menus + **`Form 0x0081`** memory timing entry, 4-store default sync, `SimSun 16px` bilingual UI (`917` glyphs), `SnowModBrandDxe`, and `SnowModGopLogoDxe`.
 
 ---
 
@@ -50,4 +50,4 @@ Deeply customized from the stock 16 MB base [`bak/PASN_I9T_V1.3.rom`](bak/PASN_I
 | **`I9TV13ZH_DEF_8M.bin`** | `8,388,608` | Stock-defaults 8 MB BIOS region (Legacy/MBR safe) | `D67ABF8EEB3D90F348BF6C84D9A7252A` | `9F983AE17FC45E9C8C9A671045A4F57A65FAF3D7B5F3A4CF87E74E2B186D8819` |
 | **`I9TV13ZH.ROM`** | `16,777,216` | Sweet-spot 16 MB full image (incl. stock IFD/ME) | `5783F0D7AE7661D1500E49C98666EB94` | `728BA114D65AD63A4454913C44394BD150AE6AFD8D03145F40E286D511310AF6` |
 | **`I9TV13ZH_DEF.ROM`** | `16,777,216` | Stock-defaults 16 MB full image (incl. stock IFD/ME) | `48563931AF97BC4F4DC0D31CBB221455` | `DDEB6D80E2C7F7E972771DF84C64ADB064690453FA9994B25A7704002C0143D1` |
-| [`bak/PASN_I9T_V1.3.rom`](bak/PASN_I9T_V1.3.rom) | `16,777,216` | Stock 16 MB base (`$FID = X9I9T006`, `2018-01-26`) | `3E169BAAD76C48BC0B0D9E2DC83A6035` | `A44875A2503A48A926C2FA9C3BE4C7D84169BDCB5647841A2A226DE44A0B8C50` |
+| [`原厂底包/PASN_I9T_V1.3.rom`](原厂底包/PASN_I9T_V1.3.rom) | `16,777,216` | Stock 16 MB base (`$FID = X9I9T006`, `2018-01-26`) | `3E169BAAD76C48BC0B0D9E2DC83A6035` | `A44875A2503A48A926C2FA9C3BE4C7D84169BDCB5647841A2A226DE44A0B8C50` |

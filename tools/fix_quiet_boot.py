@@ -309,9 +309,10 @@ def main() -> int:
         bdir = ROOT / bname
         if not bdir.is_dir():
             raise FileNotFoundError(f"Board directory missing: {bdir}")
-        baks = sorted((bdir / "bak").glob("*.bin")) + sorted((bdir / "bak").glob("*.rom"))
+        stock_dir = bdir / "原厂底包" if (bdir / "原厂底包").is_dir() else bdir / "bak"
+        baks = sorted(stock_dir.glob("*.bin")) + sorted(stock_dir.glob("*.rom"))
         if not baks:
-            raise FileNotFoundError(f"No stock backup in {bdir / 'bak'}")
+            raise FileNotFoundError(f"No stock backup in {stock_dir}")
         bak_raw = baks[0].read_bytes()
         bak8 = bak_raw[0x800000:] if len(bak_raw) == 0x1000000 else bak_raw
 

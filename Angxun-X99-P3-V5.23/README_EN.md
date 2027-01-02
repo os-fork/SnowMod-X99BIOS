@@ -2,7 +2,7 @@
 
 > `兼容性体检.bat` creates a local hardware report without running FPT. Review it and press C to copy. Share only the JSON, never logs or backups.
 
-> **Windows kit v6.5**　Run `一键刷写BIOS.bat`. Match the filename in `board.json` as menu numbers can change. `B` backs up, `R` restores a matching local backup, `I` shows details. Keep `backups/` and `logs/`. Use `A → B` for a full backup or `A → E` to flash only the BIOS region from a registered ROM.
+> **Windows kit v6.5**　Run `一键刷写BIOS.bat`. Match the filename in `board.json` as menu numbers can change. `B` backs up, `R` restores a matching local backup, `I` shows details. Keep `本机备份/` and `日志/` (legacy `备份/` auto-detected on restore). Use `A → B` for a full backup or `A → E` to flash only the BIOS region from a registered ROM.
 
 ### Variant Selection (MBR OS Drives MUST Use `_DEF`)
 
@@ -50,7 +50,7 @@ Deeply customized from `X99P3005.bin` inside Angxun's official `X99-P3 (V5.23)` 
 
 1. Extract the directory to a **short ASCII-only path** (such as `C:\AXP3\`).
 2. Run `一键刷写BIOS.bat` as administrator. Check the board, PCB revision and boot mode.
-3. Select by filename, confirm the exact board ID and enter `Y`. The tool backs up to `backups/` and verifies readback.
+3. Select by filename, confirm the exact board ID and enter `Y`. The tool backs up to `本机备份/` and verifies readback.
 > Full writes are disabled by default. Reserve full ROMs for programmer recovery after checking the board.
 
 ### Step 2: Clear CMOS & Tune Undervolt as Needed
@@ -102,7 +102,7 @@ A: Check the following in order:
 **Q: How do I roll back to my pre-flash backup or the official factory base image?**  
 A:
 Use R in 一键刷写BIOS.bat to restore a verified local BIOS backup.
-* **Restore factory 16MB base image**: Copy [`bak/X99P3005.bin`](bak/X99P3005.bin) to the current directory and run `fptw64.exe -f X99P3005.bin` as Administrator.
+* **Restore factory 16MB base image**: Copy [`原厂底包/X99P3005.bin`](原厂底包/X99P3005.bin) to the current directory and run `fptw64.exe -f X99P3005.bin` as Administrator.
 * **Restore stock Win10/11 microcode**: Run **`微码开关工具.bat`** and press **`R`** for one-click restoration.
 
 ---
@@ -115,7 +115,7 @@ Use R in 一键刷写BIOS.bat to restore a verified local BIOS backup.
 Deeply customized from `X99P3005.bin` inside Angxun's official `X99-P3 (V5.23)` package `X99-P3V5.23_X99_005_2025-11-5.rar` (`$FID = X99P3005`, SMBIOS `INTEL / X99-P3 / V5.23 / MB-202511052025`, 2025-11-05) — all FV/FFS checksums, LZMA stream round-trips, SimSun 16px zero-missing-glyph bitmap font, 4-store default sync, `audit-ffs`, and byte-for-byte factory IFD/ME verification completed:
 
 1. **Factory Base & `SnowMod-X99BIOS` Branding (IFD / ME / SMBIOS)**
-   * The first 8MB (`0x00000000–0x007FFFFF`, IFD + Intel ME) of `AXP3ZH.ROM` and `AXP3ZH_DEF.ROM` is byte-for-byte identical to [`bak/X99P3005.bin`](bak/X99P3005.bin);
+   * The first 8MB (`0x00000000–0x007FFFFF`, IFD + Intel ME) of `AXP3ZH.ROM` and `AXP3ZH_DEF.ROM` is byte-for-byte identical to [`原厂底包/X99P3005.bin`](原厂底包/X99P3005.bin);
    * `AMITSE.efi` header/footer strings updated to `SnowMod-X99BIOS` (preserving `%04x` / `%x.%02x.%04x` format specifiers with PE `CheckSum` recalculated), keeping the factory boot Splash Logo (`7BB28B99`);
    * `SnowModBrandDxe` (`5A90D301`, `4,184 B`) updates Type 0 (`SnowMod-AXP3-10` / `12/08/2026`), Type 1, Type 2 Version (`V5.23 / SnowMod-V10`), and the first Type 11 OEM string at `ReadyToBoot`, **preserving the factory Type 2 board manufacturer and product name**.
 2. **Chinese–English Reference & Annotation Menus + SimSun 16px Bitmap Font**
@@ -153,7 +153,7 @@ Angxun-X99-P3-V5.23/
 ├─ 微码开关工具.bat            # Windows 10/11 Microsoft-signed microcode bypass script
 ├─ fpt.exe / fptw64.exe / fparts.txt / idrvdll32e.DLL / pmxdll32e.DLL
 ├─ README.md                            # Chinese documentation
-└─ bak/
+└─ 原厂底包/
    └─ X99P3005.bin                 # Factory 16MB base dump ($FID = X99P3005)
 ```
 
@@ -163,6 +163,6 @@ Angxun-X99-P3-V5.23/
 | **`AXP3ZH_DEF_8M.bin`** | `8,388,608` | Stock-defaults 8MB BIOS-only region (factory defaults, legacy/non-GOP GPU compatible) | `10813c83d6aed05a3cdceb92f6cfb468` | `13e6bd4ccb7d43d5ee07118430169acea8408c7b903767d43d112caab3fe6384` |
 | **`AXP3ZH.ROM`** | `16,777,216` | Modded 16MB full image (first 8MB IFD/ME byte-identical to factory) | `68d8ef1d795b10580797416fea3040d6` | `42a3e9a4df2c009876bd5e63dfabb9a660e4443788eb494149bea61a2ed90c40` |
 | **`AXP3ZH_DEF.ROM`** | `16,777,216` | Stock-defaults 16MB full image (first 8MB factory IFD/ME, stock defaults, legacy GPU compatible) | `5aa89335d5285ea5d8cdcbd1ef4c1ad5` | `a9b2eee5e69eb831c448b38b3350a3a9983f9f7069165b5ebcd415f803bc17b2` |
-| [`bak/X99P3005.bin`](bak/X99P3005.bin) | `16,777,216` | Factory 16MB base dump (`X99P3005`, 2025-11-05) | `c5064e687c29d82e96a7a58db292370c` | `f4f705bedea5388ecc192fee59afba97927b17c510942856a5986fd945fef040` |
+| [`原厂底包/X99P3005.bin`](原厂底包/X99P3005.bin) | `16,777,216` | Factory 16MB base dump (`X99P3005`, 2025-11-05) | `c5064e687c29d82e96a7a58db292370c` | `f4f705bedea5388ecc192fee59afba97927b17c510942856a5986fd945fef040` |
 
 </details>

@@ -448,9 +448,10 @@ $Sys32    = Join-Path $env:SystemRoot 'System32'
 $IntelDll = Join-Path $Sys32 'mcupdate_GenuineIntel.dll'
 $AmdDll   = Join-Path $Sys32 'mcupdate_AuthenticAMD.dll'
 $SysBak   = Join-Path $Sys32 'mcupdate_GenuineIntel.dll.intel_orig'
-$BakDir   = Join-Path $WorkDir '备份'
-$KitBak   = Join-Path $BakDir 'mcupdate_GenuineIntel.dll.intel_orig'
-$OldBak   = Join-Path (Join-Path $WorkDir 'bak') 'mcupdate_GenuineIntel.dll.intel_orig'
+$BakDir    = Join-Path $WorkDir '本机备份'
+$KitBak    = Join-Path $BakDir 'mcupdate_GenuineIntel.dll.intel_orig'
+$LegacyBak = Join-Path (Join-Path $WorkDir '备份') 'mcupdate_GenuineIntel.dll.intel_orig'
+$OldBak    = Join-Path (Join-Path $WorkDir 'bak') 'mcupdate_GenuineIntel.dll.intel_orig'
 
 $Sep = '================================================================'
 Write-LogLine $Sep 'Cyan'
@@ -638,13 +639,16 @@ if (-not $IsBypassed) {
         $RestoreSrc = $SysBak
     } elseif (Test-Path -LiteralPath $KitBak) {
         $RestoreSrc = $KitBak
-        Write-LogLine '[提示] 未找到 System32 备份，将使用本地 备份\ 目录副本（请确认与当前系统版本匹配）。' 'Yellow'
+        Write-LogLine '[提示] 未找到 System32 备份，将使用本地 本机备份\ 目录副本（请确认与当前系统版本匹配）。' 'Yellow'
+    } elseif (Test-Path -LiteralPath $LegacyBak) {
+        $RestoreSrc = $LegacyBak
+        Write-LogLine '[提示] 未找到 System32/本机备份\ 副本，将使用旧版 备份\ 目录副本（请确认与当前系统版本匹配）。' 'Yellow'
     } elseif (Test-Path -LiteralPath $OldBak) {
         $RestoreSrc = $OldBak
-        Write-LogLine '[提示] 未找到 System32/备份\ 副本，将使用 bak\ 目录旧副本（请确认与当前系统版本匹配）。' 'Yellow'
+        Write-LogLine '[提示] 未找到 System32/本机备份\/备份\ 副本，将使用 bak\ 目录旧副本（请确认与当前系统版本匹配）。' 'Yellow'
     }
     if ($null -eq $RestoreSrc) {
-        Write-LogLine '[错误] 在 System32、备份\ 和 bak\ 中均未找到原版微码备份！' 'Red'
+        Write-LogLine '[错误] 在 System32、本机备份\、备份\ 和 bak\ 中均未找到原版微码备份！' 'Red'
         Wait-KeyExit 1
     }
     if (-not (Test-ValidIntelMicrocodeBackup -Path $RestoreSrc -AmdHash $AmdHash)) {

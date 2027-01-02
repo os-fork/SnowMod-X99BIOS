@@ -2,7 +2,7 @@
 
 > `兼容性体检.bat` 只读检测硬件，不运行 FPT。检查内容后按 C 复制。反馈时仅分享兼容性 JSON，切勿公开原始日志或备份。
 
-> **Windows 套件 v6.5**　运行 `一键刷写BIOS.bat`，以 `board.json` 和实际文件名为准，菜单编号随文件变化。`B` 仅备份，`R` 恢复本机备份，`I` 查看信息。请保存 `backups/` 和 `logs/`。`A → B` 单独备份整片，`A → E` 从已登记 ROM 提取并仅写 BIOS 区。
+> **Windows 套件 v6.5**　运行 `一键刷写BIOS.bat`，以 `board.json` 和实际文件名为准，菜单编号随文件变化。`B` 仅备份，`R` 恢复本机备份，`I` 查看信息。请保存 `本机备份/` 和 `日志/`（兼容读取旧版 `本机备份/`）。`A → B` 单独备份整片，`A → E` 从已登记 ROM 提取并仅写 BIOS 区。
 
 ### 选版必看（MBR 系统盘必选 `_DEF`）
 
@@ -14,7 +14,7 @@
 > **适用主板**：华南金牌 HUANANZHI X99-QD3 V1.0（单路 LGA2011-3 **DDR3**，非 C612 8 系芯片组 / `ME 9.1.30.1008`，`PCHSTRP0=0x0020D7A2`，`$FID = H81X9903`，`2023-06-16`，16 MB SPI Flash） ｜ **验证状态**：⚠️ 暂未实机测试（欢迎刷入实测打卡反馈！）
 > **快速入口**：[📥 下载一键刷写套件](https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-QD3/X99-QD3-flash-kit.zip) ｜ [English](README_EN.md)
 
-基于华南金牌官网 `X99-QD323-06-16.rar` 原厂底包 [`bak/QD3V10.bin`](bak/QD3V10.bin)（`$FID = H81X9903`，`2023-06-16`）深度定制，完整保留原厂前 8 MB IFD/ME、静态 SMBIOS/DMI (`DAF4BF89`) 与原厂 `PpmInitialize`；提供中英对照与批注菜单、`A134C001` **v5.6** 全动态鸡血与三路独立负压、`A134S3Pei` S3 唤醒保活、同源移植原生 `PciBus` Resizable BAR 及隐藏菜单解锁。
+基于华南金牌官网 `X99-QD323-06-16.rar` 原厂底包 [`原厂底包/QD3V10.bin`](原厂底包/QD3V10.bin)（`$FID = H81X9903`，`2023-06-16`）深度定制，完整保留原厂前 8 MB IFD/ME、静态 SMBIOS/DMI (`DAF4BF89`) 与原厂 `PpmInitialize`；提供中英对照与批注菜单、`A134C001` **v5.6** 全动态鸡血与三路独立负压、`A134S3Pei` S3 唤醒保活、同源移植原生 `PciBus` Resizable BAR 及隐藏菜单解锁。
 
 ---
 
@@ -39,7 +39,7 @@
 
 ## 🔧 底层技术细节与校验清单
 
-- **原厂基底**：`bak/QD3V10.bin`（`16,777,216 B`，`$FID = H81X9903`，`ME 9.1.30.1008`，`PCHSTRP0 = 0x0020D7A2`）
+- **原厂基底**：`原厂底包/QD3V10.bin`（`16,777,216 B`，`$FID = H81X9903`，`ME 9.1.30.1008`，`PCHSTRP0 = 0x0020D7A2`）
 - **微码 / FIT / MPDT**：精准移除 `0x000306F2 (rev 0x3D)`，保留 `0x0306F1 (0x80000013)`、`0x0406F0 (0x14)`、`0x0406F1 (0xB000038)`；`MPDT` 固定于 `ffs_end - 0x10`，`FIT @ 0xFFD90000` 同步完成。
 - **品牌印记**：`AMITSE` 顶底栏 `SnowMod-X99BIOS` + `SnowModBrandDxe`（`SnowMod-QD3-v5.6`，`01/01/2027`，保留 Type 2 原厂 `HUANANZHI / X99-QD3`）+ `SnowModGopLogoDxe`（`5A90D302`）。
 - **默认预设对比**：甜点版 `Above 4G = 1`、`CSM = 0`、`Storage/Video/Other PCI = UEFI`、`ACPI Sleep = S3 (2)`、`OC Feature = 1`、`OC Lock = 1 (Disable)`、`Pkg C-State = C0/C1 (0)`、`C3/C6/DMI ASPM/L1 Substates/MemTest = 0`、`PL1 Ovrd = 1 / Auto (1.2x/1.4x TDP) / Tau = 56s`、`Core = -30 mV`、`CLR = -20 mV`、`SA = 0 mV`；`_DEF` 版四重默认全量还原原厂。
@@ -47,7 +47,7 @@
 
 | 文件 | 大小 | MD5 | SHA-256 |
 |---|---|---|---|
-| `bak/QD3V10.bin` | `16,777,216` B | `38962b73081be4abe22bd7d3601abc1e` | `4f288b5d79b101c055c6dc0315d88c0906784a16349798f5053f830ffbed7219` |
+| `原厂底包/QD3V10.bin` | `16,777,216` B | `38962b73081be4abe22bd7d3601abc1e` | `4f288b5d79b101c055c6dc0315d88c0906784a16349798f5053f830ffbed7219` |
 | `QD3ZH.ROM` | `16,777,216` B | `e3035cfe68d73559ca9b5a567e0a8428` | `381e97ba1393c12184bccf005d632b978e253a89b188646b4d836738f93b9497` |
 | `QD3ZH_8M.bin` | `8,388,608` B | `7c55ed0cb111cd4b53a504886f615247` | `9b0a031c94cc23e8dde009e8d9bfe870e83e75e6461568b0ae2fb2a152b869d7` |
 | `QD3ZH_DEF.ROM` | `16,777,216` B | `700008cbaa762162dc2f896f637e562a` | `2401306b3be51b8e3b8c73c37142dd098f5767038cf438a2f8756cf74217bf70` |

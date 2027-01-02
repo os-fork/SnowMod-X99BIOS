@@ -2,7 +2,7 @@
 
 > `兼容性体检.bat` 只读检测硬件，不运行 FPT。检查内容后按 C 复制。反馈时仅分享兼容性 JSON，切勿公开原始日志或备份。
 
-> **Windows 套件 v6.5**　运行 `一键刷写BIOS.bat`，以 `board.json` 和实际文件名为准，菜单编号随文件变化。`B` 仅备份，`R` 恢复本机备份，`I` 查看信息。请保存 `backups/` 和 `logs/`。`A → B` 单独备份整片，`A → E` 从已登记 ROM 提取并仅写 BIOS 区。
+> **Windows 套件 v6.5**　运行 `一键刷写BIOS.bat`，以 `board.json` 和实际文件名为准，菜单编号随文件变化。`B` 仅备份，`R` 恢复本机备份，`I` 查看信息。请保存 `本机备份/` 和 `日志/`（兼容读取旧版 `本机备份/`）。`A → B` 单独备份整片，`A → E` 从已登记 ROM 提取并仅写 BIOS 区。
 
 ### 选版必看（MBR 系统盘必选 `_DEF`）
 
@@ -13,9 +13,9 @@
 
 > **适用主板**：科脑 KOENAO `ZX-99EV3 V2.0`（C612，4×DDR4 2+2 布局，`$FID = 99EV3408`，AMI 5.11 `2024-08-29`，SIO `NCT5532D`，16 MB SPI Flash）
 > **验证状态**：⚠️ 暂未实机测试（已完成完整固件结构、校验和、字库、`$SPF`/NVAR 四重默认值与指令级静态审计，尚待实机上电反馈）
-> **快速入口**：[📦 下载一键刷写套件 (Koenao-X99-EV3-V2.0-flash-kit.zip)](https://github.com/snow930/SnowMod-X99BIOS/releases/download/Koenao-X99-EV3-V2.0/Koenao-X99-EV3-V2.0-flash-kit.zip) · [📄 原厂 16MB 底包备份](bak/ZX-99EV3_V2.0.rom)
+> **快速入口**：[📦 下载一键刷写套件 (Koenao-X99-EV3-V2.0-flash-kit.zip)](https://github.com/snow930/SnowMod-X99BIOS/releases/download/Koenao-X99-EV3-V2.0/Koenao-X99-EV3-V2.0-flash-kit.zip) · [📄 原厂 16MB 底包备份](原厂底包/ZX-99EV3_V2.0.rom)
 
-基于科脑 `ZX-99EV3 V2.0` 原厂 16 MB 固件 [`bak/ZX-99EV3_V2.0.rom`](bak/ZX-99EV3_V2.0.rom) 深度定制（不同于早期 [`Koenao-X99-EV3/`](../Koenao-X99-EV3/README.md) 的 `V1.51 / A9EV3403` 与 [`Koenao-X99-EV3-V1.23/`](../Koenao-X99-EV3-V1.23/README.md) 的 `V1.23`，请勿混刷）。**不用手动外挂 EFI 驱动**，刷完即可在全中文界面里直接调核心/缓存/SA 三路降压与全核鸡血，并原生支持 ReBAR 开箱即用。
+基于科脑 `ZX-99EV3 V2.0` 原厂 16 MB 固件 [`原厂底包/ZX-99EV3_V2.0.rom`](原厂底包/ZX-99EV3_V2.0.rom) 深度定制（不同于早期 [`Koenao-X99-EV3/`](../Koenao-X99-EV3/README.md) 的 `V1.51 / A9EV3403` 与 [`Koenao-X99-EV3-V1.23/`](../Koenao-X99-EV3-V1.23/README.md) 的 `V1.23`，请勿混刷）。**不用手动外挂 EFI 驱动**，刷完即可在全中文界面里直接调核心/缓存/SA 三路降压与全核鸡血，并原生支持 ReBAR 开箱即用。
 
 ---
 
@@ -77,7 +77,7 @@
 <summary>⚙️ 点击展开：底层架构与魔改技术详情</summary>
 
 1. **原厂硬件基座 & SnowMod 三层品牌印记**
-   - 前 8 MB IFD/ME（`0x000000..0x7FFFFF`）与整个 `FV_BB`（`0xDA0000..0xFFFFFF`）与原厂 [`bak/ZX-99EV3_V2.0.rom`](bak/ZX-99EV3_V2.0.rom) 逐字节一致；完整保留 `NCT5532D` Super I/O、板载网卡/声卡驱动与静态 SMBIOS (`DAF4BF89`)。
+   - 前 8 MB IFD/ME（`0x000000..0x7FFFFF`）与整个 `FV_BB`（`0xDA0000..0xFFFFFF`）与原厂 [`原厂底包/ZX-99EV3_V2.0.rom`](原厂底包/ZX-99EV3_V2.0.rom) 逐字节一致；完整保留 `NCT5532D` Super I/O、板载网卡/声卡驱动与静态 SMBIOS (`DAF4BF89`)。
    - `AMITSE.efi` (`B1DA0ADF`) 顶/底栏 PE 与 `.rsrc` 更新为 `SnowMod-X99BIOS`（重算 PE CheckSum）；开机 Logo (`7BB28B99`) 更新为匹配原厂 `568×151 1bpp` 灰度 BMP；注入 `SnowModBrandDxe` (`5A90D301`, `SnowMod-EV3-V2.1`) 更新 SMBIOS Type 0/1/2/11。
 2. **`A134C001` v5.6 + `PpmInitialize` 三点防覆写**
    - 针对本板 `IntelSetup`（总长 `0x17CA`：`OverClocking Feature=0x161E`、`Core Max OC=0x1640`、`Core Offset/Prefix=0x1644/0x1646`、`CLR Max OC=0x167B`、`CLR Offset/Prefix=0x167F/0x1681`、`CLR Min=0x17A6`、`SA Offset/Prefix=0x1684/0x1686`、`PL1=0x13B5/0x13B7`、`PL2=0x13BB/0x13BC`）注入 `A134C001` v5.6（`VariableWrite AND CpuCsrAccess` DEPEX）。
@@ -108,7 +108,7 @@ Koenao-X99-EV3-V2.0/
 ├─ fpt.exe / fptw64.exe / fparts.txt / idrvdll32e.DLL / pmxdll32e.DLL
 ├─ src/                                # SnowModBrandDxe.c / .efi
 ├─ README.md
-└─ bak/
+└─ 原厂底包/
    └─ ZX-99EV3_V2.0.rom                # 原厂 16MB 底包（$FID = 99EV3408）
 ```
 
@@ -118,6 +118,6 @@ Koenao-X99-EV3-V2.0/
 | **`EV3V2ZH_8M.bin`** | `8,388,608` | 甜点版 8MB 纯 BIOS Region | `6ee4fde68aee9a1cdb5e49bbf06b74de` | `8420a9a46be27de270f5d7fe6bb1647697564f69377c15fa19010d25706d3275` |
 | **`EV3V2ZH_DEF.ROM`** | `16,777,216` | 原版默认版 16MB 完整镜像（老显卡兼容） | `f0beb35ab48bf364d68141c2c32df8c9` | `4f00d59bc79cf4508f4e052cd86804caabc6c9ed15437b0448315ed1e05a00d8` |
 | **`EV3V2ZH_DEF_8M.bin`** | `8,388,608` | 原版默认版 8MB 纯 BIOS 区（老显卡兼容） | `ba887b662b71b60137a8c29b650d6583` | `38f98be1e878749d9b29c47cc590bc81232ffe5c989971d4bdd293d22d3bc38e` |
-| [`bak/ZX-99EV3_V2.0.rom`](bak/ZX-99EV3_V2.0.rom) | `16,777,216` | 原厂 16MB 底包（`99EV3408`） | `57df71ed31e82dfde4d856b25106b397` | `1dbdc07afb687ae321a6a3710f63772370552630f679a4070b0d4e82dd5fb33c` |
+| [`原厂底包/ZX-99EV3_V2.0.rom`](原厂底包/ZX-99EV3_V2.0.rom) | `16,777,216` | 原厂 16MB 底包（`99EV3408`） | `57df71ed31e82dfde4d856b25106b397` | `1dbdc07afb687ae321a6a3710f63772370552630f679a4070b0d4e82dd5fb33c` |
 
 </details>

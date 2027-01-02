@@ -2,7 +2,7 @@
 
 > `兼容性体检.bat` 只读检测硬件，不运行 FPT。检查内容后按 C 复制。反馈时仅分享兼容性 JSON，切勿公开原始日志或备份。
 
-> **Windows 套件 v6.5**　运行 `一键刷写BIOS.bat`，以 `board.json` 和实际文件名为准，菜单编号随文件变化。`B` 仅备份，`R` 恢复本机备份，`I` 查看信息。请保存 `backups/` 和 `logs/`。`A → B` 单独备份整片，`A → E` 从已登记 ROM 提取并仅写 BIOS 区。
+> **Windows 套件 v6.5**　运行 `一键刷写BIOS.bat`，以 `board.json` 和实际文件名为准，菜单编号随文件变化。`B` 仅备份，`R` 恢复本机备份，`I` 查看信息。请保存 `本机备份/` 和 `日志/`（兼容读取旧版 `本机备份/`）。`A → B` 单独备份整片，`A → E` 从已登记 ROM 提取并仅写 BIOS 区。
 
 ### 选版必看（MBR 系统盘必选 `_DEF`）
 
@@ -44,7 +44,7 @@
 
 1. 将目录解压到**纯英文短路径**（如 `C:\FX9D4\`）。
 2. 以管理员身份运行 `一键刷写BIOS.bat`，核对型号、PCB 版本和引导模式。
-3. 按文件名选择固件，核对完整型号后输入 `Y`。脚本先备份到 `backups/`，写入后回读校验。
+3. 按文件名选择固件，核对完整型号后输入 `Y`。脚本先备份到 `本机备份/`，写入后回读校验。
 > Windows 默认关闭整片写入。完整 ROM 仅供核对板型后使用编程器恢复。
 
 ### 第二步：清 CMOS 并按需调节降压
@@ -96,7 +96,7 @@ A：请依次检查：
 **Q：怎么回退到刷机前或官方原厂底包？**  
 A：
 使用 一键刷写BIOS.bat 的 R 恢复已校验的本机 BIOS 备份。
-* **退回原厂 16MB 底包**：将 [`bak/YBIOS.rom`](bak/YBIOS.rom) 复制到当前目录后管理员终端执行 `fptw64.exe -f YBIOS.rom`。
+* **退回原厂 16MB 底包**：将 [`原厂底包/YBIOS.rom`](原厂底包/YBIOS.rom) 复制到当前目录后管理员终端执行 `fptw64.exe -f YBIOS.rom`。
 * **恢复 Win10/11 原版微码**：运行 **`微码开关工具.bat`** 按 **`R`** 即可一键还原。
 
 ---
@@ -109,7 +109,7 @@ A：
 基于巨械师 `F-X9D-D4` 原厂提取底包 `YBIOS.rom`（`$FID = FX9D1001`，SMBIOS `MACHINIST / F-X9D / V1.0 / MB-202606022026`，2026-06-02）深度定制（已完成全部 FV/FFS 校验和、LZMA 流回环、SimSun 16px 零缺字点阵、四重默认存储同步、`audit-ffs` 与原厂 IFD/ME 逐字节一致性校验）：
 
 1. **原厂基底与 `SnowMod-X99BIOS` 品牌印记（IFD / ME / SMBIOS）**
-   * `FX9D4ZH.ROM` 与 `FX9D4ZH_DEF.ROM` 前 8MB（`0x00000000–0x007FFFFF`，IFD + Intel ME）与 [`bak/YBIOS.rom`](bak/YBIOS.rom) 逐字节一致；
+   * `FX9D4ZH.ROM` 与 `FX9D4ZH_DEF.ROM` 前 8MB（`0x00000000–0x007FFFFF`，IFD + Intel ME）与 [`原厂底包/YBIOS.rom`](原厂底包/YBIOS.rom) 逐字节一致；
    * `AMITSE.efi` 顶底栏更新为 `SnowMod-X99BIOS`（保留 `%04x` / `%x.%02x.%04x` 格式符并重算 PE CheckSum），保留原厂开机 Splash Logo (`7BB28B99`)；
    * `SnowModBrandDxe` (`5A90D301`, `4,184 B`) 在 `ReadyToBoot` 更新 Type 0（`SnowMod-FX9D410` / `12/08/2026`）、Type 1、Type 2 Version（`V1.0 / SnowMod-V10`）与首条 Type 11 OEM 串，**完整保留 Type 2 原厂主板厂商与型号**。
 2. **中英对照与批注菜单 + SimSun 16px 点阵字库**
@@ -147,7 +147,7 @@ Juxieshi-F-X9D-D4/
 ├─ 微码开关工具.bat            # Windows 10/11 微软签名微码旁路脚本
 ├─ fpt.exe / fptw64.exe / fparts.txt / idrvdll32e.DLL / pmxdll32e.DLL
 ├─ README.md                            # 本说明文档
-└─ bak/
+└─ 原厂底包/
    └─ YBIOS.rom                 # 原厂 16MB 底包（$FID = FX9D1001）
 ```
 
@@ -157,6 +157,6 @@ Juxieshi-F-X9D-D4/
 | **`FX9D4ZH_DEF_8M.bin`** | `8,388,608` | 原版默认版 8MB 纯 BIOS 区（保持原厂默认设置，老显卡/无 GOP 兼容） | `7855d793e7cc128bfbdd088be94c87fe` | `2d2a2982d3755ae277b4fe7f6696b5e7e08b41f338c8d87f96448a8be6c01f43` |
 | **`FX9D4ZH.ROM`** | `16,777,216` | 魔改 16MB 完整镜像（前 8MB IFD/ME 与原厂逐字节一致） | `b4c8adc0686b5231c0ed6d057f43a417` | `dd140dd32a9d3f9d90e017bd1e98f8424ea6f65e5ce5e5bfcfc1047678702ce6` |
 | **`FX9D4ZH_DEF.ROM`** | `16,777,216` | 原版默认版 16MB 完整镜像（前 8MB 原厂 IFD/ME，保持原厂默认设置，老显卡兼容） | `cf36b3b53ce5f593c01fc25cea6b197f` | `c06f7fd79a1b0b0f29048572d52791b3380d9335b3a33b63eb576cf1808544e0` |
-| [`bak/YBIOS.rom`](bak/YBIOS.rom) | `16,777,216` | 原厂 16MB 底包（`FX9D1001`，2026-06-02） | `e81da53b71b463877c84483720c8549c` | `dbcf0a0b094505a800c42d34a65ee57f6c8a3e440c1a4bfe1be6c298abc05a65` |
+| [`原厂底包/YBIOS.rom`](原厂底包/YBIOS.rom) | `16,777,216` | 原厂 16MB 底包（`FX9D1001`，2026-06-02） | `e81da53b71b463877c84483720c8549c` | `dbcf0a0b094505a800c42d34a65ee57f6c8a3e440c1a4bfe1be6c298abc05a65` |
 
 </details>

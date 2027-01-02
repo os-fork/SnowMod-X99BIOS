@@ -2,7 +2,7 @@
 
 > `兼容性体检.bat` 只读检测硬件，不运行 FPT。检查内容后按 C 复制。反馈时仅分享兼容性 JSON，切勿公开原始日志或备份。
 
-> **Windows 套件 v6.5**　运行 `一键刷写BIOS.bat`，以 `board.json` 和实际文件名为准，菜单编号随文件变化。`B` 仅备份，`R` 恢复本机备份，`I` 查看信息。请保存 `backups/` 和 `logs/`。`A → B` 单独备份整片，`A → E` 从已登记 ROM 提取并仅写 BIOS 区。
+> **Windows 套件 v6.5**　运行 `一键刷写BIOS.bat`，以 `board.json` 和实际文件名为准，菜单编号随文件变化。`B` 仅备份，`R` 恢复本机备份，`I` 查看信息。请保存 `本机备份/` 和 `日志/`（兼容读取旧版 `本机备份/`）。`A → B` 单独备份整片，`A → E` 从已登记 ROM 提取并仅写 BIOS 区。
 
 ### 选版必看（MBR 系统盘必选 `_DEF`）
 
@@ -32,7 +32,7 @@
 ## ⚠️ 刷前必看（4 条红线）
 
 > [!CAUTION]
-> 1. **核对主板型号（严禁跨刷）+ 谨慎对待未实机测试版本**：本固件**仅限 EVGA X99 FTW K（`151-BE-E097`，`$FID = 1ASUX208`，DDR4，Intel ME `9.1.35.1006`，16MB SPI，官方 BIOS `2.08` / `2019-06-28`）**；**严禁刷入 EVGA X99 FTW（`151-HE-E997`）、EVGA X99 Classified、EVGA X99 Micro（含 Micro2）以及任何其他 EVGA 主板或其他品牌 X99 主板！** 本版 ⚠️ **尚未实机测试**：首次刷写前务必使用 SPI 编程器或先由 FPT 完整备份原机 16MB 固件（并确认备份可读），优先只刷 8MB BIOS 区；如刷后黑屏/卡码/不启动，请直接用编程器整片写回 `bak/1E097208.bin` 或写回完整 16MB `.ROM`（**严禁把 `_8M.bin` 直接夹写进 16MB 芯片**）。
+> 1. **核对主板型号（严禁跨刷）+ 谨慎对待未实机测试版本**：本固件**仅限 EVGA X99 FTW K（`151-BE-E097`，`$FID = 1ASUX208`，DDR4，Intel ME `9.1.35.1006`，16MB SPI，官方 BIOS `2.08` / `2019-06-28`）**；**严禁刷入 EVGA X99 FTW（`151-HE-E997`）、EVGA X99 Classified、EVGA X99 Micro（含 Micro2）以及任何其他 EVGA 主板或其他品牌 X99 主板！** 本版 ⚠️ **尚未实机测试**：首次刷写前务必使用 SPI 编程器或先由 FPT 完整备份原机 16MB 固件（并确认备份可读），优先只刷 8MB BIOS 区；如刷后黑屏/卡码/不启动，请直接用编程器整片写回 `原厂底包/1E097208.bin` 或写回完整 16MB `.ROM`（**严禁把 `_8M.bin` 直接夹写进 16MB 芯片**）。
 > 2. **选对版本**：请严格按上方「选版必看」对照表选择；**MBR 系统盘与不支持 ReBAR 的老卡必选 `E097ZH_DEF_8M.bin`**。
 > 3. **优先只刷 8MB BIOS 区**：解压到**纯英文短路径**（例如 `C:\E097\`），优先运行 **`一键刷写BIOS.bat`** 仅刷后 8MB，不动原厂 IFD/ME，风险最低且自带回读校验；刷完请保留脚本自动备份的原 BIOS 文件。
 > 4. **避免中文 BIOS 乱码**：使用 `_DEF` 原版默认版或开启 CSM 时，**切勿在 `视频 (Video) = 传统模式 (Legacy)` 状态下直接开启 `大于 4G 地址解码`（Above 4G Decoding）**（会导致传统 VBE 初始化失败、回退 80×25 纯文本模式而满屏乱码）。现代 UEFI 显卡如需开启 4G/ReBAR，请直接刷甜点版并断电清 CMOS，或在 BIOS 内按顺序操作：**先将 `CSM → 视频` 改为 `UEFI` 保存重启 → 再禁用 `CSM` → 最后开启 `Above 4G Decoding`**；无 GOP 老卡/矿卡保持 `_DEF` 默认关闭 4G 即可。若已出现乱码，断电清 CMOS 即可恢复。
@@ -45,7 +45,7 @@
 
 1. 将目录解压到**纯英文短路径**（如 `C:\E097\`，镜像文件名不要使用反斜杠路径）。
 2. 以管理员身份运行 `一键刷写BIOS.bat`，核对型号、PCB 版本和引导模式。
-3. 按文件名选择固件，核对完整型号后输入 `Y`。脚本先备份到 `backups/`，写入后回读校验。
+3. 按文件名选择固件，核对完整型号后输入 `Y`。脚本先备份到 `本机备份/`，写入后回读校验。
 > Windows 默认关闭整片写入。完整 ROM 仅供核对板型后使用编程器恢复。
 
 ### 第二步：清 CMOS 并按需调节降压
@@ -89,7 +89,7 @@
 | 进 BIOS 全屏乱码 | `CSM 视频 = 传统 (Legacy)` 下开了 `Above 4G` | 断电清 CMOS 恢复；切勿两者同开 |
 
 **Q：刷完开机黑屏、无显示或卡自检码怎么办？**  
-A：本版尚未实机测试，且甜点版默认关闭了 CSM（纯 UEFI）。如果您使用的是不支持 UEFI GOP 的老旧显卡/矿卡，请改刷 **`[2]` 原版默认版（`E097ZH_DEF_8M.bin`）**；如仍无法启动，请断电清 CMOS，并用 SPI 编程器整片写回原机备份 `bak/1E097208.bin` 或整片写入 `E097ZH_DEF.ROM` / `E097ZH.ROM`。
+A：本版尚未实机测试，且甜点版默认关闭了 CSM（纯 UEFI）。如果您使用的是不支持 UEFI GOP 的老旧显卡/矿卡，请改刷 **`[2]` 原版默认版（`E097ZH_DEF_8M.bin`）**；如仍无法启动，请断电清 CMOS，并用 SPI 编程器整片写回原机备份 `原厂底包/1E097208.bin` 或整片写入 `E097ZH_DEF.ROM` / `E097ZH.ROM`。
 
 **Q：进系统后 GPU-Z 显示 `Resizable BAR` 仍是 `Disabled` 怎么排查？**  
 A：请依次检查：
@@ -100,7 +100,7 @@ A：请依次检查：
 **Q：怎么回退到刷机前或官方原厂底包？**  
 A：
 使用 一键刷写BIOS.bat 的 R 恢复已校验的本机 BIOS 备份。
-* **退回原厂 16MB 底包**：将 [`bak/1E097208.bin`](bak/1E097208.bin) 复制到当前目录后管理员终端执行 `fptw64.exe -f 1E097208.bin`（或用 SPI 编程器整片写入）。
+* **退回原厂 16MB 底包**：将 [`原厂底包/1E097208.bin`](原厂底包/1E097208.bin) 复制到当前目录后管理员终端执行 `fptw64.exe -f 1E097208.bin`（或用 SPI 编程器整片写入）。
 * **恢复 Win10/11 原版微码**：运行 **`微码开关工具.bat`** 按 **`R`** 即可一键还原。
 
 ---
@@ -113,7 +113,7 @@ A：
 基于官方 EVGA `E097_flashtool_208.zip`（B 站网友 **不要踩井盖儿** 提交）内的 `1E097208.bin`（16MB，BIOS `2.08` / `2019-06-28`，`$FID = 1ASUX208`，Intel ME `9.1.35.1006`）深度定制：
 
 1. **原厂基底与 `SnowMod-X99BIOS` 品牌印记（IFD / ME / FV / 零挪动）**
-   * `E097ZH.ROM` 与 `E097ZH_DEF.ROM` 前 8MB（`0x00000000–0x007FFFFF`，IFD + GbE + Intel ME `9.1.35.1006`）与 [`bak/1E097208.bin`](bak/1E097208.bin) 逐字节一致；`E097ZH_8M.bin` / `E097ZH_DEF_8M.bin` 即对应 16MB `.ROM` 的后 8MB BIOS 区镜像。
+   * `E097ZH.ROM` 与 `E097ZH_DEF.ROM` 前 8MB（`0x00000000–0x007FFFFF`，IFD + GbE + Intel ME `9.1.35.1006`）与 [`原厂底包/1E097208.bin`](原厂底包/1E097208.bin) 逐字节一致；`E097ZH_8M.bin` / `E097ZH_DEF_8M.bin` 即对应 16MB `.ROM` 的后 8MB BIOS 区镜像。
    * 顶层共 `3` 个 FV：`FV[0] @ 0x800000`（`0x40000`，NVRAM/StdDefaults）、`FV[1] @ 0x890000`（`0x500000`，`389` 个文件，主固件区）、`FV[2] @ 0xDA0000`（`0x260000`，`61` 个文件，含启动/PAD/PEI 区）。
    * `AMITSE.efi` 顶/底栏横幅位于 `.rsrc` 资源段内，本版**保持原厂横幅原样未硬改**（规避 `.rsrc` 资源目录与显示布局风险）；菜单 UI 字符串已完成中英对照汉化。
    * `SnowModBrandDxe`（`5A90D301`，`4,696 B` FFS）在 `ReadyToBoot` 更新 Type 0（`SnowMod-X99BIOS (AMI)` / `SnowMod-E097-v5.6` / `01/01/2027`）、Type 1（`EVGA X99 FTW K 151-BE-E097 (SnowMod-X99BIOS)`）、Type 2 Version（`2.08 / SnowMod-v5.5`）与首条 Type 11 OEM 串（`SnowMod-X99BIOS | Build: SnowMod-E097-v5.6 | https://github.com/snow930/SnowMod-X99BIOS`），**完整保留原厂 Type 2 主板厂商与型号**。
@@ -160,7 +160,7 @@ EVGA-X99-FTW-K/
 ├─ 微码开关工具.bat        # Windows 10/11 微软签名微码旁路脚本
 ├─ fpt.exe / fptw64.exe / fparts.txt / idrvdll32e.dll / pmxdll32e.dll
 ├─ README.md / README_EN.md            # 中英文说明文档
-└─ bak/
+└─ 原厂底包/
    └─ 1E097208.bin                     # 原厂 16MB 底包（官方 E097_flashtool_208.zip，BIOS 2.08 2019-06-28）
 ```
 
@@ -170,6 +170,6 @@ EVGA-X99-FTW-K/
 | **`E097ZH_DEF_8M.bin`** | `8,388,608` | 原版默认版 8MB 纯 BIOS 区（保持原厂默认设置，老显卡/无 GOP 兼容） | `e9347c9edf6d39099a3d2bd350799329` | `d99414acba870704889d8ce6ef0c084cc3ea9a057108420fb08d45bc73c340f8` |
 | **`E097ZH.ROM`** | `16,777,216` | 魔改 16MB 完整镜像（前 8MB IFD/ME 与原厂逐字节一致） | `e831b773682c125cb24168cd4d209fee` | `2d2f8d7cd6c08c7f0f7fd48b9679e7692518c047f73d1fbe10d5e9b37e31ce59` |
 | **`E097ZH_DEF.ROM`** | `16,777,216` | 原版默认版 16MB 完整镜像（前 8MB 原厂 IFD/ME，保持原厂默认设置，老显卡兼容） | `a00705c4a1da5bc09c3e1e553323c4a3` | `160ac51f6d483dc8776ac955fa4e657988529ec5ca94172c95526f1d62c1e34e` |
-| [`bak/1E097208.bin`](bak/1E097208.bin) | `16,777,216` | 原厂 16MB 底包（`1ASUX208`，BIOS 2.08，`2019-06-28`，官方 `E097_flashtool_208.zip`） | `b22f05a632c9f37ccfb908cd83f44269` | `2a30c17b73b6b28b453a70e44d20a80503ef2f6064822028dc69796fe03ef52f` |
+| [`原厂底包/1E097208.bin`](原厂底包/1E097208.bin) | `16,777,216` | 原厂 16MB 底包（`1ASUX208`，BIOS 2.08，`2019-06-28`，官方 `E097_flashtool_208.zip`） | `b22f05a632c9f37ccfb908cd83f44269` | `2a30c17b73b6b28b453a70e44d20a80503ef2f6064822028dc69796fe03ef52f` |
 
 </details>

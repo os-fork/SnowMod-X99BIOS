@@ -2,7 +2,7 @@
 
 > `兼容性体检.bat` 只读检测硬件，不运行 FPT。检查内容后按 C 复制。反馈时仅分享兼容性 JSON，切勿公开原始日志或备份。
 
-> **Windows 套件 v6.5**　运行 `一键刷写BIOS.bat`，以 `board.json` 和实际文件名为准，菜单编号随文件变化。`B` 仅备份，`R` 恢复本机备份，`I` 查看信息。请保存 `backups/` 和 `logs/`。`A → B` 单独备份整片，`A → E` 从已登记 ROM 提取并仅写 BIOS 区。
+> **Windows 套件 v6.5**　运行 `一键刷写BIOS.bat`，以 `board.json` 和实际文件名为准，菜单编号随文件变化。`B` 仅备份，`R` 恢复本机备份，`I` 查看信息。请保存 `本机备份/` 和 `日志/`（兼容读取旧版 `本机备份/`）。`A → B` 单独备份整片，`A → E` 从已登记 ROM 提取并仅写 BIOS 区。
 
 ### 选版必看（MBR 系统盘必选 `_DEF`）
 
@@ -16,7 +16,7 @@
 > [Discussion #63](https://github.com/snow930/SnowMod-X99BIOS/discussions/63) — jcss01 使用 E5-2673 v3、2×8 GB DDR3-1600 和 RX 580 2048SP，甜点版正常点亮，全核 3.1 GHz，ReBAR 已开启。
 > **快速入口**：[📥 下载一键刷写套件](https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-XD3-V2.11/X99-XD3-flash-kit.zip)
 
-基于已汉化的 **X99-XD3** BIOS 底包 [`bak/X9XD3003_ZH_16M.bin`](bak/X9XD3003_ZH_16M.bin)（`V2.11 / MB-202605072026`），按 [X99-TF V3.0 魔改版](../Huananzhi-X99-TF-V3.0/README.md) 体系深度定制，完整保留底包汉化、点阵字库、开机 LOGO 与原厂 IFD/ME，并新增 PowerCut 功耗墙欺骗、全动态鸡血、IA/CLR 独立负压与原生 ReBAR。
+基于已汉化的 **X99-XD3** BIOS 底包 [`原厂底包/X9XD3003_ZH_16M.bin`](原厂底包/X9XD3003_ZH_16M.bin)（`V2.11 / MB-202605072026`），按 [X99-TF V3.0 魔改版](../Huananzhi-X99-TF-V3.0/README.md) 体系深度定制，完整保留底包汉化、点阵字库、开机 LOGO 与原厂 IFD/ME，并新增 PowerCut 功耗墙欺骗、全动态鸡血、IA/CLR 独立负压与原生 ReBAR。
 
 ---
 
@@ -35,7 +35,7 @@
 > [!CAUTION]
 > 1. **核对主板型号与硬件规格**：请务必确认主板为 **昂迅 X99-XD3（16 MB SPI Flash）** 后再刷写，切勿跨不同版型盲刷。
 > 2. **刷机时按显卡选择 `[1]` 或 `[2]`**：运行刷写脚本时会提示选择版本——主流支持 UEFI GOP 的显卡 + GPT 系统盘请选 **`[1]` 甜点默认版**（`XD3ZH_8M.bin`，默认关 CSM、直接开原生 ReBAR，已统一升级至 **`SnowMod v5.5`**，支持 IA/CLR/SA 三路 `5–110 mV` 负压、`PL1/PL2 = Auto` 按出厂熔丝 TDP 运行与 S3 唤醒保活）；若使用老显卡、矿卡、无 GOP 显卡或不确定兼容性，请先选 **`[2]` 原版默认版**（`XD3ZH_DEF_8M.bin`，保留全部魔改功能但保持原厂默认开启 CSM，确保先安全点亮画面）。
-> 3. **优先仅刷 8 MB BIOS 区**：推荐优先运行 **`一键刷写BIOS.bat`**（自动备份原片至 `backups/<run>-bios.bin`），不动主板原厂 IFD/ME 与网卡 MAC，风险更低、也方便随时回退。
+> 3. **优先仅刷 8 MB BIOS 区**：推荐优先运行 **`一键刷写BIOS.bat`**（自动备份原片至 `本机本机备份/<run>-BIOS备份.bin`），不动主板原厂 IFD/ME 与网卡 MAC，风险更低、也方便随时回退。
 > 4. **避免中文 BIOS 乱码**：使用 `_DEF` 原版默认版或开启 CSM 时，**切勿在 `视频 (Video) = 传统模式 (Legacy)` 状态下直接开启 `大于 4G 地址解码`（Above 4G Decoding）**（会导致传统 VBE 初始化失败、回退 80×25 纯文本模式而满屏乱码）。现代 UEFI 显卡如需开启 4G/ReBAR，请直接刷甜点版并断电清 CMOS，或在 BIOS 内按顺序操作：**先将 `CSM → 视频` 改为 `UEFI` 保存重启 → 再禁用 `CSM` → 最后开启 `Above 4G` / `ReBAR`**；无 GOP 老卡/矿卡保持 `_DEF` 默认关闭 4G 即可。若已出现乱码，断电清 CMOS 即可恢复。
 
 ---
@@ -46,7 +46,7 @@
 
 1. 将解压后的 `Angxun-X99-XD3` 文件夹放到**纯英文短路径**下（例如 `D:\XD3\`）。
 2. 以管理员身份运行 `一键刷写BIOS.bat`，核对型号、PCB 版本和引导模式。
-3. 按文件名选择固件，核对完整型号后输入 `Y`。脚本先备份到 `backups/`，写入后回读校验。
+3. 按文件名选择固件，核对完整型号后输入 `Y`。脚本先备份到 `本机备份/`，写入后回读校验。
 
 > Windows 默认关闭整片写入。完整 ROM 仅供核对板型后使用编程器恢复。
 
@@ -104,7 +104,7 @@
     5. **注意事项**：修改任意 BIOS 设置后 `NvStrapsReBar` 会自动失效需在系统内重设；更换/加装显卡前请先关闭 `NvStrapsReBar`；若因 BAR 尺寸不兼容导致无法点亮，清 CMOS（或在 BIOS 将年份回调一年）即可自动失效恢复。
 - **Q：怎么回退到刷机前或原汉化底包？**
 使用 一键刷写BIOS.bat 的 R 恢复已校验的本机 BIOS 备份。
-  - **回退到原汉化底包**：将 [`bak/X9XD3003_ZH_16M.bin`](bak/X9XD3003_ZH_16M.bin) 复制到套件根目录并执行 `fptw64.exe -f X9XD3003_ZH_16M.bin`。
+  - **回退到原汉化底包**：将 [`原厂底包/X9XD3003_ZH_16M.bin`](原厂底包/X9XD3003_ZH_16M.bin) 复制到套件根目录并执行 `fptw64.exe -f X9XD3003_ZH_16M.bin`。
   - **还原 Win10/11 原版 Intel 微码**：再次运行 **`微码开关工具.bat`** 按 **`R`** 即可一键无损恢复。
 
 ---
@@ -166,7 +166,7 @@ Angxun-X99-XD3/
 ├─ 微码开关工具.bat         # Windows 10/11 微软签名微码旁路脚本
 ├─ fpt.exe / fptw64.exe / fparts.txt / idrvdll32e.DLL / pmxdll32e.DLL
 ├─ README.md                         # 本说明文档
-└─ bak/
+└─ 原厂底包/
    └─ X9XD3003_ZH_16M.bin            # 原始已汉化底包备份（16MB）
 ```
 
@@ -176,6 +176,6 @@ Angxun-X99-XD3/
 | **`XD3ZH_DEF_8M.bin`** | 8,388,608 | `6f0e637dbe37e992827e9e9058705431` | `b9b38e81674b0367af315e6c1ed5f6c8adc6e7b9242269ea6d5559604cc06858` |
 | **`XD3ZH.ROM`** | 16,777,216 | `4c04e641b6a7965d8535208d798a2490` | `1fca1099c3e47da516b88120aa0743000667e5c1e57eb4c2091afbd08184297e` |
 | **`XD3ZH_DEF.ROM`** | 16,777,216 | `32d4628ad8629ba5826f44cd888a86e5` | `61e0388ba0e90cdadd0400f1a16c3f28046dc1fdfb1da299b5d040871a1340be` |
-| [`bak/X9XD3003_ZH_16M.bin`](bak/X9XD3003_ZH_16M.bin) | 16,777,216 | `3eae0638019b24f40311fcc36a4629c3` | `db1ed70886abff3ef781e964ddb2d4af69406cedefc78393a744fccbfbf3a0d5` |
+| [`原厂底包/X9XD3003_ZH_16M.bin`](原厂底包/X9XD3003_ZH_16M.bin) | 16,777,216 | `3eae0638019b24f40311fcc36a4629c3` | `db1ed70886abff3ef781e964ddb2d4af69406cedefc78393a744fccbfbf3a0d5` |
 
 </details>

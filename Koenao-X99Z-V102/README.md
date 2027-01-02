@@ -2,7 +2,7 @@
 
 > `兼容性体检.bat` 只读检测硬件，不运行 FPT。检查内容后按 C 复制。反馈时仅分享兼容性 JSON，切勿公开原始日志或备份。
 
-> **Windows 套件 v6.5**　运行 `一键刷写BIOS.bat`，以 `board.json` 和实际文件名为准，菜单编号随文件变化。`B` 仅备份，`R` 恢复本机备份，`I` 查看信息。请保存 `backups/` 和 `logs/`。`A → B` 单独备份整片，`A → E` 从已登记 ROM 提取并仅写 BIOS 区。
+> **Windows 套件 v6.5**　运行 `一键刷写BIOS.bat`，以 `board.json` 和实际文件名为准，菜单编号随文件变化。`B` 仅备份，`R` 恢复本机备份，`I` 查看信息。请保存 `本机备份/` 和 `日志/`（兼容读取旧版 `本机备份/`）。`A → B` 单独备份整片，`A → E` 从已登记 ROM 提取并仅写 BIOS 区。
 
 ### 选版必看（MBR 系统盘必选 `_DEF`）
 
@@ -14,7 +14,7 @@
 > **适用主板**：科脑 / 巨械师 MACHINIST X99Z V102（单路 LGA2011-3，非 C612 8 系桌面拆机桥 Intel ME `9.1.37.1002`，16MB SPI 芯片，`$FID = C612RD23`，SMBIOS `MACHINIST / X99Z V102 / C612RD24 / 2020-11-02`，`NCT5532D`）｜**验证状态**：✅ 社区已实测（B 站网友 [EalenH](https://www.bilibili.com/video/BV1mQCqz5ExC#reply323853507809) 12-21 21:34 评论：已经刷上了，目前没问题；前一天反馈的 `_DEF` 缺 ReBAR 选项更新后已通过；B 站网友 [黑夜和远方](https://www.bilibili.com/video/BV1mQCqz5ExC#reply324021472001) 12-23 19:02 反馈：已刷上可用，并问「刷了之后没有关核心的功能了么，找了半天没找到」）  
 > **快速入口**：[English Version](README_EN.md)
 
-基于 GitHub Discussion #58 上传包 `C612RD24R.zip` 内原厂底包 [`bak/C612RD24R.BIN`](bak/C612RD24R.BIN)（`$FID = C612RD23`，`2020-11-02`，16MB）深度定制。尽管文件名为 `C612RD24R.BIN`，经前 8MB IFD/ME 实证确认其南桥为 **Intel ME `9.1.37.1002`（非 C612 8 系桌面拆机桥）**、Super-I/O 为 `NCT5532D`，完整保留原厂前 8MB IFD/ME 与硬件驱动，并注入 `SnowModBrandDxe` + `SnowModGopLogoDxe`（`5A90D302` 高分自适应开机 Logo）。刷入后即可在 BIOS 的中英对照与批注菜单中直接调节 IA/CLR/SA 三路独立负压与全核鸡血，并通过同源移植自 `HSGM-X99-S680`（原厂 `PciBus` 68,704 B 逐字节一致）的原生 `PciBus` ReBAR 引擎支持 Resizable BAR，配合 `A134S3Pei` 实现 S3 休眠唤醒全状态恢复。
+基于 GitHub Discussion #58 上传包 `C612RD24R.zip` 内原厂底包 [`原厂底包/C612RD24R.BIN`](原厂底包/C612RD24R.BIN)（`$FID = C612RD23`，`2020-11-02`，16MB）深度定制。尽管文件名为 `C612RD24R.BIN`，经前 8MB IFD/ME 实证确认其南桥为 **Intel ME `9.1.37.1002`（非 C612 8 系桌面拆机桥）**、Super-I/O 为 `NCT5532D`，完整保留原厂前 8MB IFD/ME 与硬件驱动，并注入 `SnowModBrandDxe` + `SnowModGopLogoDxe`（`5A90D302` 高分自适应开机 Logo）。刷入后即可在 BIOS 的中英对照与批注菜单中直接调节 IA/CLR/SA 三路独立负压与全核鸡血，并通过同源移植自 `HSGM-X99-S680`（原厂 `PciBus` 68,704 B 逐字节一致）的原生 `PciBus` ReBAR 引擎支持 Resizable BAR，配合 `A134S3Pei` 实现 S3 休眠唤醒全状态恢复。
 
 ---
 
@@ -47,7 +47,7 @@
 
 > Windows 默认关闭整片写入。完整 ROM 仅供核对板型后使用编程器恢复。
 2. 刷完重启后**清一次 CMOS**（或进 BIOS 按 `F3` 加载优化默认值再按 `F4` 保存）。默认负压为 `0 mV`，`偏移符号` 预设为 **`[-]`**；进入 **`Intel 平台设置 → 超频设置`** 按需调节（`5–110 mV`，`5 mV` 步进）。
-3. 按文件名选择固件，核对完整型号后输入 `Y`。脚本先备份到 `backups/`，写入后回读校验。
+3. 按文件名选择固件，核对完整型号后输入 `Y`。脚本先备份到 `本机备份/`，写入后回读校验。
 
 > [!CAUTION]
 > **⚡ v5.6 供电与散热安全警告（必读）**：`v5.6` **甜点版**默认已开启 `PL1 Ovrd = 启用`、`PL1 / PL2 = Auto`（按 CPU 出厂熔丝 TDP **`1.2x / 1.4x`** 运行）、`长期功耗时间窗口 (PL1 Tau) = 56s`、`Core -30 mV` / `CLR -20 mV` / `SA 0 mV` 与 `C0/C1`；**`_DEF` 伴随版保持原厂保守默认**（`0 mV`、`1.0x / 1.2x TDP`、`Tau = 1s`）。**供电散热较弱、无风道直吹或 MOS 管已老化的 X99 主板，建议将 `PL1 Tau` 调回 `1s` / 关闭 `PL1 Ovrd`（或改刷 `_DEF` 版），严禁盲目拉高瓦数或关闭 SVID 通信长时间烤机，以免烧毁供电！**
@@ -58,7 +58,7 @@
 
 | 文件名 | 大小（字节） | MD5 | SHA-256 |
 |---|---:|---|---|
-| `bak/C612RD24R.BIN`（原厂 16MB） | `16,777,216` | `199EAC24E9CD278D366B7984DA67B4CF` | `F30150AE8CBE828FD9E3775BE659D9EADF96D98414E43C7D298776439A5ABA63` |
+| `原厂底包/C612RD24R.BIN`（原厂 16MB） | `16,777,216` | `199EAC24E9CD278D366B7984DA67B4CF` | `F30150AE8CBE828FD9E3775BE659D9EADF96D98414E43C7D298776439A5ABA63` |
 | `X99ZZH.ROM`（甜点 16MB） | `16,777,216` | `5ACB8904E7D91CC75D3750C6A00E3374` | `1593CDD7B1B40A3D923BFF91741A83AE65727F23C201AEADB97679B4213124BB` |
 | `X99ZZH_8M.bin`（甜点 8MB，推荐） | `8,388,608` | `CD59388BC51F973B33FC3C0FB299EE3F` | `A649EE67A39523C384565FC0D54C7116FF1EFEB236A2182759213E44178B61E7` |
 | `X99ZZH_DEF.ROM`（原版默认 16MB） | `16,777,216` | `0E3F8F694A0A93AAEE829936C21816F0` | `3D7BE3DEBF19D05EDB17E4A5B639CA2EC61F58670482E67A16A3BCF3CB5628EA` |

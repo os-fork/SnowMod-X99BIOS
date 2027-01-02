@@ -2,7 +2,7 @@
 
 > `兼容性体检.bat` 只读检测硬件，不运行 FPT。检查内容后按 C 复制。反馈时仅分享兼容性 JSON，切勿公开原始日志或备份。
 
-> **Windows 套件 v6.5**　运行 `一键刷写BIOS.bat`，以 `board.json` 和实际文件名为准，菜单编号随文件变化。`B` 仅备份，`R` 恢复本机备份，`I` 查看信息。请保存 `backups/` 和 `logs/`。`A → B` 单独备份整片，`A → E` 从已登记 ROM 提取并仅写 BIOS 区。
+> **Windows 套件 v6.5**　运行 `一键刷写BIOS.bat`，以 `board.json` 和实际文件名为准，菜单编号随文件变化。`B` 仅备份，`R` 恢复本机备份，`I` 查看信息。请保存 `本机备份/` 和 `日志/`（兼容读取旧版 `本机备份/`）。`A → B` 单独备份整片，`A → E` 从已登记 ROM 提取并仅写 BIOS 区。
 
 ### 选版必看（MBR 系统盘必选 `_DEF`）
 
@@ -14,7 +14,7 @@
 > **适用主板**：PASN I9T V1.3 单路（LGA2011-3，桌面 8 系南桥 `ME 9.1.40.1000` / `PCHSTRP0=0x0020D783`，PEI 驱动 `NCT6792D` / 原厂监控页标签 `NCT5532D`，`$FID = X9I9T006`，`2018-01-26`，16 MB SPI Flash） ｜ **验证状态**：⚠️ 暂未实机测试（欢迎刷入实测打卡反馈！）
 > **快速入口**：[📥 下载一键刷写套件](https://github.com/snow930/SnowMod-X99BIOS/releases/download/PASN-I9T-V1.3/PASN-X99-I9T-V1.3-flash-kit.zip) ｜ [English](README_EN.md)
 
-基于原厂底包 [`bak/PASN_I9T_V1.3.rom`](bak/PASN_I9T_V1.3.rom)（`PASN I9T V1.3.rom`，`$FID = X9I9T006`，`2018-01-26`，SMBIOS Type 2 `Default string / I9T`，MD5 `3e169baad76c48bc0b0d9e2dc83a6035`）深度定制，完整保留原厂前 8 MB IFD/ME（`ME 9.1.40.1000`）、原厂 SMBIOS 硬件标识与 `NCT6792D` 支持；集成 **`A134C001 v5.6`** 单路全动态鸡血、`A134S3Pei v5.6` S3 唤醒保活、`PpmInitialize` 3 点防覆写补丁、**`ReBarDxe` + `ReBarState.exe`**、隐藏菜单与 `Form 0x0081` 内存时序解锁、四重默认同步、`SimSun 16px` 双语界面与 `SnowModBrandDxe` / `SnowModGopLogoDxe` 品牌印记。
+基于原厂底包 [`原厂底包/PASN_I9T_V1.3.rom`](原厂底包/PASN_I9T_V1.3.rom)（`PASN I9T V1.3.rom`，`$FID = X9I9T006`，`2018-01-26`，SMBIOS Type 2 `Default string / I9T`，MD5 `3e169baad76c48bc0b0d9e2dc83a6035`）深度定制，完整保留原厂前 8 MB IFD/ME（`ME 9.1.40.1000`）、原厂 SMBIOS 硬件标识与 `NCT6792D` 支持；集成 **`A134C001 v5.6`** 单路全动态鸡血、`A134S3Pei v5.6` S3 唤醒保活、`PpmInitialize` 3 点防覆写补丁、**`ReBarDxe` + `ReBarState.exe`**、隐藏菜单与 `Form 0x0081` 内存时序解锁、四重默认同步、`SimSun 16px` 双语界面与 `SnowModBrandDxe` / `SnowModGopLogoDxe` 品牌印记。
 
 ---
 
@@ -49,7 +49,7 @@
 
 ## 🚀 三步刷写与上手
 
-1. **一键刷入**：解压到纯英文短路径（如 `C:\I9TV13\`），管理员运行 **`一键刷写BIOS.bat`**，按文件名选择 `I9TV13ZH_8M.bin` 或 `I9TV13ZH_DEF_8M.bin`，确认型号后输入 `Y`；脚本先备份至 `backups/` 再写入并回读校验。（Windows 默认仅写后 8 MB BIOS 区，完整 16 MB `.ROM` 仅供编程器恢复或 DOS `X_DOS.bat` 使用。）
+1. **一键刷入**：解压到纯英文短路径（如 `C:\I9TV13\`），管理员运行 **`一键刷写BIOS.bat`**，按文件名选择 `I9TV13ZH_8M.bin` 或 `I9TV13ZH_DEF_8M.bin`，确认型号后输入 `Y`；脚本先备份至 `本机备份/` 再写入并回读校验。（Windows 默认仅写后 8 MB BIOS 区，完整 16 MB `.ROM` 仅供编程器恢复或 DOS `X_DOS.bat` 使用。）
 2. **清 CMOS & 调降压**：刷完断电清 CMOS（或进 BIOS 按 `F3` 加载优化默认、`F4` 保存重启）。在 **`Intel 平台设置 → 超频设置`** 中按需调整 `Core / CLR / SA` 负压（**`偏移符号` 必须保持 `[-]`**）。
 3. **开启 ReBAR & 可选 Win10/11 微码开关**：
    - 如使用 E5 v3 且 CPU-Z/HWiNFO 显示全核鸡血未生效，再管理员运行 `微码开关工具.bat` 按 `Y` 旁路系统微码并重启（已生效无需运行；随时可按 `R` 无损还原；E5 v4 可跳过）。
@@ -65,4 +65,4 @@
 | **`I9TV13ZH_DEF_8M.bin`** | `8,388,608` | 原版默认版 8 MB 纯 BIOS 区（老显卡 / MBR 兼容） | `D67ABF8EEB3D90F348BF6C84D9A7252A` | `9F983AE17FC45E9C8C9A671045A4F57A65FAF3D7B5F3A4CF87E74E2B186D8819` |
 | **`I9TV13ZH.ROM`** | `16,777,216` | 甜点版 16 MB 完整镜像（含原厂前 8 MB IFD/ME） | `5783F0D7AE7661D1500E49C98666EB94` | `728BA114D65AD63A4454913C44394BD150AE6AFD8D03145F40E286D511310AF6` |
 | **`I9TV13ZH_DEF.ROM`** | `16,777,216` | 原版默认版 16 MB 完整镜像（含原厂前 8 MB IFD/ME） | `48563931AF97BC4F4DC0D31CBB221455` | `DDEB6D80E2C7F7E972771DF84C64ADB064690453FA9994B25A7704002C0143D1` |
-| [`bak/PASN_I9T_V1.3.rom`](bak/PASN_I9T_V1.3.rom) | `16,777,216` | 原厂 16 MB 底包（`$FID = X9I9T006`，`2018-01-26`） | `3E169BAAD76C48BC0B0D9E2DC83A6035` | `A44875A2503A48A926C2FA9C3BE4C7D84169BDCB5647841A2A226DE44A0B8C50` |
+| [`原厂底包/PASN_I9T_V1.3.rom`](原厂底包/PASN_I9T_V1.3.rom) | `16,777,216` | 原厂 16 MB 底包（`$FID = X9I9T006`，`2018-01-26`） | `3E169BAAD76C48BC0B0D9E2DC83A6035` | `A44875A2503A48A926C2FA9C3BE4C7D84169BDCB5647841A2A226DE44A0B8C50` |

@@ -2,7 +2,7 @@
 
 > `兼容性体检.bat` 只读检测硬件，不运行 FPT。检查内容后按 C 复制。反馈时仅分享兼容性 JSON，切勿公开原始日志或备份。
 
-> **Windows 套件 v6.5**　运行 `一键刷写BIOS.bat`，以 `board.json` 和实际文件名为准，菜单编号随文件变化。`B` 仅备份，`R` 恢复本机备份，`I` 查看信息。请保存 `backups/` 和 `logs/`。`A → B` 单独备份整片，`A → E` 从已登记 ROM 提取并仅写 BIOS 区。
+> **Windows 套件 v6.5**　运行 `一键刷写BIOS.bat`，以 `board.json` 和实际文件名为准，菜单编号随文件变化。`B` 仅备份，`R` 恢复本机备份，`I` 查看信息。请保存 `本机备份/` 和 `日志/`（兼容读取旧版 `本机备份/`）。`A → B` 单独备份整片，`A → E` 从已登记 ROM 提取并仅写 BIOS 区。
 
 ### 选版必看（MBR 系统盘必选 `_DEF`）
 
@@ -21,7 +21,7 @@
 | `$FID` | `X9MG3006`（独立 FID） |
 | 原厂 BIOS 日期 | `10/31/2025`（官方压缩包内“原版BIOS”） |
 | Super I/O | `NCT5532D`（含 `NCT5532D_SMF`） |
-| 原厂镜像 | `bak/X9MG3006.bin`（16 MB，`MD5=15f611cb6f1275bbacfe3360c303d45d`） |
+| 原厂镜像 | `原厂底包/X9MG3006.bin`（16 MB，`MD5=15f611cb6f1275bbacfe3360c303d45d`） |
 | 前 8 MB (`IFD+ME`) | 逐字节保留原厂，与 `Jingyue-X99M-G-D4-ARGB-V2.3` / `Jingyue-X99M-D-D3` 同源 |
 
 ## 2. 魔改特性（SnowMod-X99BIOS v5.6）

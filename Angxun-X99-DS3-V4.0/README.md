@@ -2,7 +2,7 @@
 
 > `兼容性体检.bat` 只读检测硬件，不运行 FPT。检查内容后按 C 复制。反馈时仅分享兼容性 JSON，切勿公开原始日志或备份。
 
-> **Windows 套件 v6.5**　运行 `一键刷写BIOS.bat`，以 `board.json` 和实际文件名为准，菜单编号随文件变化。`B` 仅备份，`R` 恢复本机备份，`I` 查看信息。请保存 `backups/` 和 `logs/`。`A → B` 单独备份整片，`A → E` 从已登记 ROM 提取并仅写 BIOS 区。
+> **Windows 套件 v6.5**　运行 `一键刷写BIOS.bat`，以 `board.json` 和实际文件名为准，菜单编号随文件变化。`B` 仅备份，`R` 恢复本机备份，`I` 查看信息。请保存 `本机备份/` 和 `日志/`（兼容读取旧版 `本机备份/`）。`A → B` 单独备份整片，`A → E` 从已登记 ROM 提取并仅写 BIOS 区。
 
 ### 选版必看（MBR 系统盘必选 `_DEF`）
 
@@ -14,7 +14,7 @@
 > **适用主板**：昂迅 ANGXUN X99-DS3 V4.0（单路 LGA2011-3 DDR3，非 C612 8 系桌面拆机桥 Intel ME `9.1.30.1008`，16MB SPI 芯片，`$FID = X9DS3009`，`2026-06-30`，`NCT5532D`）｜**验证状态**：✅ 社区已实测（B 站网友 [DPP8425](https://www.bilibili.com/video/BV1mQCqz5ExC#reply323820049297) 12-21 14:49 评论：成功了，负压 100 稳稳的；群友 983 12-23 00:17 反馈：编程器强刷成功点亮进入中英 BIOS，DDR3 8G×4 识别 32768 MB）  
 > **快速入口**：[📦 下载一键刷写套件](https://github.com/snow930/SnowMod-X99BIOS/releases/download/AXDS3/Angxun-X99-DS3-V4.0-flash-kit.zip) ｜ [English Version](README_EN.md)
 
-基于最新官方 `X9DS3009`（`2026-06-30`）底包 —— GitHub Discussion #50 上传包 `X9DS3009.zip`（[`X9DS3009.bin`](bak/X9DS3009.bin)，`$FID = X9DS3009`，SMBIOS `INTEL / X99 DS3 / V4.0 / MB-202606302026`）深度定制，完整保留原厂前 8MB IFD/ME（Intel ME `9.1.30.1008`）、原厂图形开机 Logo、硬件驱动与原厂板卡型号，并采用 `FV_MAIN` 零挪动原地 `PAD (0xF0)` 封装。追求**免外挂工具、开箱即用**：刷入后即可在 BIOS 的中英对照与批注菜单中直接调节 IA/CLR/SA 三路独立负压与全核鸡血，并原生支持 Resizable BAR 与 S3 休眠唤醒全状态恢复。
+基于最新官方 `X9DS3009`（`2026-06-30`）底包 —— GitHub Discussion #50 上传包 `X9DS3009.zip`（[`X9DS3009.bin`](原厂底包/X9DS3009.bin)，`$FID = X9DS3009`，SMBIOS `INTEL / X99 DS3 / V4.0 / MB-202606302026`）深度定制，完整保留原厂前 8MB IFD/ME（Intel ME `9.1.30.1008`）、原厂图形开机 Logo、硬件驱动与原厂板卡型号，并采用 `FV_MAIN` 零挪动原地 `PAD (0xF0)` 封装。追求**免外挂工具、开箱即用**：刷入后即可在 BIOS 的中英对照与批注菜单中直接调节 IA/CLR/SA 三路独立负压与全核鸡血，并原生支持 Resizable BAR 与 S3 休眠唤醒全状态恢复。
 
 ---
 
@@ -44,7 +44,7 @@
 
 1. 将目录解压到**纯英文短路径**（如 `C:\AXDS3\`）。
 2. 以管理员身份运行 `一键刷写BIOS.bat`，核对型号、PCB 版本和引导模式。
-3. 按文件名选择固件，核对完整型号后输入 `Y`。脚本先备份到 `backups/`，写入后回读校验。
+3. 按文件名选择固件，核对完整型号后输入 `Y`。脚本先备份到 `本机备份/`，写入后回读校验。
 > Windows 默认关闭整片写入。完整 ROM 仅供核对板型后使用编程器恢复。
 
 ### 第二步：清 CMOS 并按需调节降压
@@ -96,7 +96,7 @@ A：请依次检查：
 **Q：怎么回退到刷机前或官方原厂底包？**  
 A：
 使用 一键刷写BIOS.bat 的 R 恢复已校验的本机 BIOS 备份。
-* **退回原厂 16MB 底包**：将 [`bak/X9DS3009.bin`](bak/X9DS3009.bin) 复制到当前目录后管理员终端执行 `fptw64.exe -f X9DS3009.bin`（或编程器整片写入）。
+* **退回原厂 16MB 底包**：将 [`原厂底包/X9DS3009.bin`](原厂底包/X9DS3009.bin) 复制到当前目录后管理员终端执行 `fptw64.exe -f X9DS3009.bin`（或编程器整片写入）。
 * **恢复 Win10/11 原版微码**：运行 **`微码开关工具.bat`** 按 **`R`** 即可一键还原。
 
 ---
@@ -109,7 +109,7 @@ A：
 基于最新官方 `X9DS3009`（`2026-06-30`）底包 —— GitHub Discussion #50 上传包 `X9DS3009.zip`（`X9DS3009.bin`，`$FID = X9DS3009`，SMBIOS `INTEL / X99 DS3 / V4.0 / MB-202606302026`）深度定制（已完成全部 FV/FFS 校验和、LZMA 头与内部 4B 节对齐、`UEFIExtract` 0 告警、SimSun 16px 零缺字点阵、四重默认存储同步、`audit-ffs`、`FV_MAIN` 零挪动封装与原厂 IFD/ME 逐字节一致性校验）：
 
 1. **原厂基底与 `SnowMod-X99BIOS` 品牌印记（IFD / ME / SMBIOS / 零挪动封装）**
-   * `AXDS3ZH.ROM` 与 `AXDS3ZH_DEF.ROM` 前 8MB（`0x00000000–0x007FFFFF`，IFD + Intel ME `9.1.30.1008`）与 [`bak/X9DS3009.bin`](bak/X9DS3009.bin) 逐字节一致；
+   * `AXDS3ZH.ROM` 与 `AXDS3ZH_DEF.ROM` 前 8MB（`0x00000000–0x007FFFFF`，IFD + Intel ME `9.1.30.1008`）与 [`原厂底包/X9DS3009.bin`](原厂底包/X9DS3009.bin) 逐字节一致；
    * `FV[1]` (`FV_MAIN`) 严格采用**零挪动原地 `PAD (0xF0)` 封装**（全部未改动原厂 FFS 0 字节位移），完整保留所有外层 `0x13 DXE_DEPEX` 与显示模式配置；
    * `AMITSE.efi` 硬编码顶底栏更新为 `SnowMod-X99BIOS`（保留 `%04x` / `%x.%02x.%04x` 格式符、同步 `DataDirectory[2].Size` 并重算 PE CheckSum），保留原厂图形开机 Splash Logo；
    * `SnowModBrandDxe` (`5A90D301`, `4,096 B`) 在 `ReadyToBoot` 更新 Type 0（`SnowMod-AXDS3-v5.5` / `12/15/2026`）、Type 1、Type 2 Version（`V4.0 / SnowMod-v5.1`）与首条 Type 11 OEM 串，**完整保留 Type 2 原厂主板厂商与型号（`INTEL / X99 DS3`）**。
@@ -148,7 +148,7 @@ Angxun-X99-DS3-V4.0/
 ├─ 微码开关工具.bat            # Windows 10/11 微软签名微码旁路脚本
 ├─ fpt.exe / fptw64.exe / fparts.txt / idrvdll32e.DLL / pmxdll32e.DLL
 ├─ README.md / README_EN.md             # 中英文说明文档
-└─ bak/
+└─ 原厂底包/
    └─ X9DS3009.bin                      # 原厂 16MB 底包（$FID = X9DS3009，2026-06-30 最新官方版）
 ```
 
@@ -158,6 +158,6 @@ Angxun-X99-DS3-V4.0/
 | **`AXDS3ZH_DEF_8M.bin`** | `8,388,608` | 原版默认版 8MB 纯 BIOS 区（保持原厂默认设置，老显卡/无 GOP 兼容） | `756c003db84149eff23047ff5804ad84` | `53d24848de1a69e69416ee2a74c77af194a245abffdac075f4715d63d87a3eae` |
 | **`AXDS3ZH.ROM`** | `16,777,216` | 魔改 16MB 完整镜像（前 8MB IFD/ME 与原厂逐字节一致） | `c588954992a4198341a297f94485e2ae` | `6063f0001e74855c85f79b7d2f1a1682aa58b3e7dd8a03f841a6886da8b4ecc5` |
 | **`AXDS3ZH_DEF.ROM`** | `16,777,216` | 原版默认版 16MB 完整镜像（前 8MB 原厂 IFD/ME，保持原厂默认设置，老显卡兼容） | `8911ccd0afdad2ae2ce473c0bc9f3028` | `e0557fe583a1ea4a21400897672ce783c62e890d7c7076a7e150e72e729831d5` |
-| [`bak/X9DS3009.bin`](bak/X9DS3009.bin) | `16,777,216` | 原厂 16MB 底包（`X9DS3009`，2026-06-30 最新官方版） | `d5b825207f686e9711c93c11a41255d8` | `eee8bcd53d0cfda57a13ca8fa14fa645c1064121077f38eb9fd447761e532426` |
+| [`原厂底包/X9DS3009.bin`](原厂底包/X9DS3009.bin) | `16,777,216` | 原厂 16MB 底包（`X9DS3009`，2026-06-30 最新官方版） | `d5b825207f686e9711c93c11a41255d8` | `eee8bcd53d0cfda57a13ca8fa14fa645c1064121077f38eb9fd447761e532426` |
 
 </details>

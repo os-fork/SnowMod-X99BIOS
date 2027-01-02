@@ -2,7 +2,7 @@
 
 > `兼容性体检.bat` creates a local hardware report without running FPT. Review it and press C to copy. Share only the JSON, never logs or backups.
 
-> **Windows kit v6.5**　Run `一键刷写BIOS.bat`. Match the filename in `board.json` as menu numbers can change. `B` backs up, `R` restores a matching local backup, `I` shows details. Keep `backups/` and `logs/`. Use `A → B` for a full backup or `A → E` to flash only the BIOS region from a registered ROM.
+> **Windows kit v6.5**　Run `一键刷写BIOS.bat`. Match the filename in `board.json` as menu numbers can change. `B` backs up, `R` restores a matching local backup, `I` shows details. Keep `本机备份/` and `日志/` (legacy `备份/` auto-detected on restore). Use `A → B` for a full backup or `A → E` to flash only the BIOS region from a registered ROM.
 
 ### Variant Selection (MBR OS Drives MUST Use `_DEF`)
 
@@ -14,7 +14,7 @@
 > **Supported Motherboard**: PASN GAMER I9T V1.3 GUI Single-Socket (LGA2011-3 DDR4, MSI Click BIOS II GUI base, non-C612 desktop 8-series chipset `ME 9.1.40.1000` / `PCHSTRP0=0x0020D783`, `NCT6792D`, `$FID = X99104`, `2018-10-11`, 16 MB SPI Flash) ｜ **Verification Status**: ⚠️ Not yet hardware-tested (community check-ins welcome!)
 > **Quick Entry**: [📥 Download One-Click Flash Kit](https://github.com/snow930/SnowMod-X99BIOS/releases/download/PASN-I9T-V1.3-GUI/PASN-X99-I9T-V1.3-GUI-flash-kit.zip) ｜ [中文说明](README.md)
 
-Deeply customized from the stock 16 MB base [`bak/PASNX99I9T_V1.3_GUI.rom`](bak/PASNX99I9T_V1.3_GUI.rom) (`PASNX99I9T V1.3_GUI.rom`, `$FID = X99104`, `2018-10-11`, SMBIOS Type 2 `PASN / GAMER I9T / 1.3`, MD5 `FE8A8CB1790D37C477C2A2D9D9793E37`), preserving the stock first 8 MB IFD/ME (`ME 9.1.40.1000`), static SMBIOS/DMI (`DAF4BF89`), stock `PciBus`, stock `OemLogo` / `MyOemLogo1` / JPEG `Logo.bmp`, and `NCT6792D` support. Includes **`A134C001 v5.6`**, **`A134S3Pei v5.6`**, 3-site `PpmInitialize` anti-overwrite patch, **`ReBarDxe` + `ReBarState.exe`**, unlocked hidden menus + **`Form 0x0081`** memory timing entry, clean NVRAM rebuild + 4-store default sync, `SimSun 16px` bilingual UI (`966` glyphs), and `SnowModBrandDxe`.
+Deeply customized from the stock 16 MB base [`原厂底包/PASNX99I9T_V1.3_GUI.rom`](原厂底包/PASNX99I9T_V1.3_GUI.rom) (`PASNX99I9T V1.3_GUI.rom`, `$FID = X99104`, `2018-10-11`, SMBIOS Type 2 `PASN / GAMER I9T / 1.3`, MD5 `FE8A8CB1790D37C477C2A2D9D9793E37`), preserving the stock first 8 MB IFD/ME (`ME 9.1.40.1000`), static SMBIOS/DMI (`DAF4BF89`), stock `PciBus`, stock `OemLogo` / `MyOemLogo1` / JPEG `Logo.bmp`, and `NCT6792D` support. Includes **`A134C001 v5.6`**, **`A134S3Pei v5.6`**, 3-site `PpmInitialize` anti-overwrite patch, **`ReBarDxe` + `ReBarState.exe`**, unlocked hidden menus + **`Form 0x0081`** memory timing entry, clean NVRAM rebuild + 4-store default sync, `SimSun 16px` bilingual UI (`966` glyphs), and `SnowModBrandDxe`.
 
 ---
 
@@ -50,4 +50,4 @@ Deeply customized from the stock 16 MB base [`bak/PASNX99I9T_V1.3_GUI.rom`](bak/
 | **`I9TGUIZH_DEF_8M.bin`** | `8,388,608` | Stock-default 8 MB BIOS region (Legacy GPU / MBR) | `8390793F4C3444952031A6824BEF1F0D` | `EA1339086EF5CBFD56B3E1432D7B74DBAB625C31A5B2C7084B200F5871EB07DD` |
 | **`I9TGUIZH.ROM`** | `16,777,216` | Sweet-spot 16 MB full image (incl. stock first 8 MB) | `759A118338BA2C5A088046FD2CD13230` | `8B7BDAD1ECA2B162983BEC65B30239C8989A56DC8FA930D0B1931618094F8746` |
 | **`I9TGUIZH_DEF.ROM`** | `16,777,216` | Stock-default 16 MB full image (incl. stock first 8 MB) | `F871D4FC35C1612C341DF14B57BC8E59` | `47C34DE86C64BD7D2C9E71921DF7C8B469E828544677F5DD5A8C3F8EAE51E0D2` |
-| [`bak/PASNX99I9T_V1.3_GUI.rom`](bak/PASNX99I9T_V1.3_GUI.rom) | `16,777,216` | Stock 16 MB base (`$FID = X99104`, `2018-10-11`) | `FE8A8CB1790D37C477C2A2D9D9793E37` | `383AE89F931AD1125353223B74C9671F4E240F88703C42210B49B1E2B3BAFE49` |
+| [`原厂底包/PASNX99I9T_V1.3_GUI.rom`](原厂底包/PASNX99I9T_V1.3_GUI.rom) | `16,777,216` | Stock 16 MB base (`$FID = X99104`, `2018-10-11`) | `FE8A8CB1790D37C477C2A2D9D9793E37` | `383AE89F931AD1125353223B74C9671F4E240F88703C42210B49B1E2B3BAFE49` |

@@ -2,7 +2,7 @@
 
 > `兼容性体检.bat` creates a local hardware report without running FPT. Review it and press C to copy. Share only the JSON, never logs or backups.
 
-> **Windows kit v6.5**　Run `一键刷写BIOS.bat`. Match the filename in `board.json` as menu numbers can change. `B` backs up, `R` restores a matching local backup, `I` shows details. Keep `backups/` and `logs/`. Use `A → B` for a full backup or `A → E` to flash only the BIOS region from a registered ROM.
+> **Windows kit v6.5**　Run `一键刷写BIOS.bat`. Match the filename in `board.json` as menu numbers can change. `B` backs up, `R` restores a matching local backup, `I` shows details. Keep `本机备份/` and `日志/` (legacy `备份/` auto-detected on restore). Use `A → B` for a full backup or `A → E` to flash only the BIOS region from a registered ROM.
 
 ### Variant Selection (MBR OS Drives MUST Use `_DEF`)
 
@@ -46,7 +46,7 @@ Deeply customized based on the official HUANANZHI `X99-AD3 V3.0` package [`X99AD
 
 1. Extract the package to a **short ASCII-only path** (e.g., `C:\AD3V3\`).
 2. Run `一键刷写BIOS.bat` as administrator. Check the board, PCB revision and boot mode.
-3. Select by filename, confirm the exact board ID and enter `Y`. The tool backs up to `backups/` and verifies readback.
+3. Select by filename, confirm the exact board ID and enter `Y`. The tool backs up to `本机备份/` and verifies readback.
 > Full writes are disabled by default. Reserve full ROMs for programmer recovery after checking the board.
    * In headless/server Linux environments, if `flashrom` is blocked by stock 5.11 SMM protection, you can flash from UEFI Shell using AMI `AfuEfix64.efi AD3V3ZH.ROM /P /B /N /X` (community-tested and working).
 
@@ -99,7 +99,7 @@ A: Check the following in order:
 **Q: How do I roll back to my pre-flash backup or the stock factory image?**  
 A:
 Use R in 一键刷写BIOS.bat to restore a verified local BIOS backup.
-* **Restore stock 16MB image**: Copy [`bak/X9AD3010.bin`](bak/X9AD3010.bin) to the current directory and run `fptw64.exe -f X9AD3010.bin` in an elevated terminal.
+* **Restore stock 16MB image**: Copy [`原厂底包/X9AD3010.bin`](原厂底包/X9AD3010.bin) to the current directory and run `fptw64.exe -f X9AD3010.bin` in an elevated terminal.
 * **Restore original Win10/11 microcode**: Run **`微码开关工具.bat`** and press **`R`** to restore losslessly.
 
 ---
@@ -112,7 +112,7 @@ Use R in 一键刷写BIOS.bat to restore a verified local BIOS backup.
 Deeply customized based on the official HUANANZHI `X99-AD3 V3.0` package [`X99AD3-V4.52023-11-21.rar`](http://www.huananzhi.com/attach/Drive/X99-AD3Drive/X99AD3-V4.52023-11-21.rar) (`增加Resizable BAR_S3_010_2023-11-21`, `$FID = X9AD3010`, SMBIOS `HUANANZHI / X99-AD3 / V4.5 / HNZ-202311212023`) (verified for all FV/FFS checksums, LZMA round-trip, SimSun 16px zero-missing-glyph bitmap font, 4-store default synchronization, `audit-ffs`, and byte-for-byte stock IFD/ME parity):
 
 1. **Stock Base & `SnowMod-X99BIOS` Branding (IFD / ME / SMBIOS)**
-   * The first 8MB (`0x00000000–0x007FFFFF`, IFD + Intel ME) of both `AD3V3ZH.ROM` and `AD3V3ZH_DEF.ROM` is byte-for-byte identical to [`bak/X9AD3010.bin`](bak/X9AD3010.bin);
+   * The first 8MB (`0x00000000–0x007FFFFF`, IFD + Intel ME) of both `AD3V3ZH.ROM` and `AD3V3ZH_DEF.ROM` is byte-for-byte identical to [`原厂底包/X9AD3010.bin`](原厂底包/X9AD3010.bin);
    * `AMITSE.efi` top/bottom banners updated to `SnowMod-X99BIOS` (preserving `%04x` / `%x.%02x.%04x` format specifiers with PE CheckSum recalculated), while keeping the stock boot Splash Logo (`7BB28B99`);
    * `SnowModBrandDxe` (`5A90D301`, `4,184 B`) updates Type 0 (`SnowMod-AD3V3-V10` / `12/08/2026`), Type 1, Type 2 Version (`V4.5 / SnowMod-V10`), and the first Type 11 OEM string at `ReadyToBoot`, **fully preserving the stock Type 2 motherboard manufacturer and model**.
 2. **Chinese–English Reference & Annotation UI + SimSun 16px Bitmap Font**
@@ -150,7 +150,7 @@ Huananzhi-X99-AD3-V3.0/
 ├─ 微码开关工具.bat            # Windows 10/11 Microsoft-signed microcode bypass script
 ├─ fpt.exe / fptw64.exe / fparts.txt / idrvdll32e.DLL / pmxdll32e.DLL
 ├─ README.md                            # Chinese documentation
-└─ bak/
+└─ 原厂底包/
    └─ X9AD3010.bin                 # Stock 16MB base image ($FID = X9AD3010)
 ```
 
@@ -160,6 +160,6 @@ Huananzhi-X99-AD3-V3.0/
 | **`AD3V3ZH_DEF_8M.bin`** | `8,388,608` | Stock-defaults 8MB BIOS-only region (retains stock defaults for legacy/non-GOP GPUs) | `50cbcf938e5d0a881173593c181bf7d1` | `c584f0219a5de62b27a5d6e5703f32ea89bdc13bf07097253c9189f945258be9` |
 | **`AD3V3ZH.ROM`** | `16,777,216` | Modded 16MB full image (first 8MB IFD/ME byte-identical to stock) | `14a2742a9287d1572e75a2562b48ff92` | `21264fcb7f9bf74fc29e889e900bab166c731aa4ad931dd8eae854af5189bab9` |
 | **`AD3V3ZH_DEF.ROM`** | `16,777,216` | Stock-defaults 16MB full image (first 8MB stock IFD/ME, stock defaults for legacy GPUs) | `5d150a6d23d57276280fe1e31984b98b` | `f638043fb28e655f1b23a60dfbbc098c170ab4669bee262ab92b603c31e13984` |
-| [`bak/X9AD3010.bin`](bak/X9AD3010.bin) | `16,777,216` | Stock 16MB base image (`X9AD3010`, 2023-11-21) | `92adbf404dbac9c9749d88d46113edf8` | `a910fe0489791385fe4f84d50bf1905473dfc8db7567498d371c32371e1406f0` |
+| [`原厂底包/X9AD3010.bin`](原厂底包/X9AD3010.bin) | `16,777,216` | Stock 16MB base image (`X9AD3010`, 2023-11-21) | `92adbf404dbac9c9749d88d46113edf8` | `a910fe0489791385fe4f84d50bf1905473dfc8db7567498d371c32371e1406f0` |
 
 </details>

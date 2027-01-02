@@ -2,7 +2,7 @@
 
 > `兼容性体检.bat` creates a local hardware report without running FPT. Review it and press C to copy. Share only the JSON, never logs or backups.
 
-> **Windows kit v6.5**　Run `一键刷写BIOS.bat`. Match the filename in `board.json` as menu numbers can change. `B` backs up, `R` restores a matching local backup, `I` shows details. Keep `backups/` and `logs/`. Use `A → B` for a full backup or `A → E` to flash only the BIOS region from a registered ROM.
+> **Windows kit v6.5**　Run `一键刷写BIOS.bat`. Match the filename in `board.json` as menu numbers can change. `B` backs up, `R` restores a matching local backup, `I` shows details. Keep `本机备份/` and `日志/` (legacy `备份/` auto-detected on restore). Use `A → B` for a full backup or `A → E` to flash only the BIOS region from a registered ROM.
 
 ### Variant Selection (MBR OS Drives MUST Use `_DEF`)
 
@@ -14,7 +14,7 @@
 > **Supported Motherboard**: JGINYUE X99M-PLUS D3 ARGB (Single-Socket LGA2011-3 Quad-Channel DDR3, non-C612 8-series desktop chipset with Intel ME `9.1.30.1008`, 16MB SPI Flash, `$FID = X9MP2016`, `2024-03-22` / official release `2024-04-13`, `NCT5532D`, 6×5V 3-pin ARGB; this board has no stock S3 sleep module, so S3 sleep stays disabled) ｜ **Verification Status**: ⚠️ Untested on real hardware yet (community check-ins welcome!)  
 > **Quick Entry**: [中文说明](README.md)
 
-Deeply customized based on the official [JGINYUE X99M-PLUS D3 ARGB support page](https://jginyue.com.cn/index/Article/show/cat_id/48/id/87) download package (stock file `JGINYUE_X99M.bin`, archived as [`bak/X9MP2016_D3A.bin`](bak/X9MP2016_D3A.bin), `$FID = X9MP2016`, SMBIOS `JGINYUE / X99M PLUS D3/ARGB / V5.31 / MB-202403222024`), preserving the stock first 8MB IFD/ME (Intel ME `9.1.30.1008`), hardware drivers, and factory board model, packed with strict zero-shift in-place `PAD (0xF0)` in `FV_MAIN` plus the crisp `SnowModGopLogoDxe` (`5A90D302`) GOP boot splash. Built for **no-external-tool, out-of-the-box use**: once flashed, you can directly adjust independent IA/CLR/SA negative voltage offsets and all-core turbo unlock in the BIOS Chinese–English reference & annotation menus, with native Resizable BAR; this board has no stock S3 sleep module, so `ACPI Sleep State` remains at the stock `Disabled` setting and S3 sleep is not enabled.
+Deeply customized based on the official [JGINYUE X99M-PLUS D3 ARGB support page](https://jginyue.com.cn/index/Article/show/cat_id/48/id/87) download package (stock file `JGINYUE_X99M.bin`, archived as [`原厂底包/X9MP2016_D3A.bin`](原厂底包/X9MP2016_D3A.bin), `$FID = X9MP2016`, SMBIOS `JGINYUE / X99M PLUS D3/ARGB / V5.31 / MB-202403222024`), preserving the stock first 8MB IFD/ME (Intel ME `9.1.30.1008`), hardware drivers, and factory board model, packed with strict zero-shift in-place `PAD (0xF0)` in `FV_MAIN` plus the crisp `SnowModGopLogoDxe` (`5A90D302`) GOP boot splash. Built for **no-external-tool, out-of-the-box use**: once flashed, you can directly adjust independent IA/CLR/SA negative voltage offsets and all-core turbo unlock in the BIOS Chinese–English reference & annotation menus, with native Resizable BAR; this board has no stock S3 sleep module, so `ACPI Sleep State` remains at the stock `Disabled` setting and S3 sleep is not enabled.
 
 ---
 
@@ -46,7 +46,7 @@ Deeply customized based on the official [JGINYUE X99M-PLUS D3 ARGB support page]
 
 1. Extract the package to a **short ASCII-only path** (e.g., `C:\JYMPD3A\`).
 2. Run `一键刷写BIOS.bat` as administrator. Check the board, PCB revision and boot mode.
-3. Select by filename, confirm the exact board ID and enter `Y`. The tool backs up to `backups/` and verifies readback.
+3. Select by filename, confirm the exact board ID and enter `Y`. The tool backs up to `本机备份/` and verifies readback.
 > Full writes are disabled by default. Reserve full ROMs for programmer recovery after checking the board.
 
 ### Step 2: Clear CMOS & Tune Undervolting as Needed
@@ -98,7 +98,7 @@ A: Check the following in order:
 **Q: How do I roll back to my pre-flash backup or the stock factory image?**  
 A:
 Use R in 一键刷写BIOS.bat to restore a verified local BIOS backup.
-* **Restore stock 16MB image**: Copy [`bak/X9MP2016_D3A.bin`](bak/X9MP2016_D3A.bin) to the current directory and run `fptw64.exe -f X9MP2016_D3A.bin` in an elevated terminal (or write via SPI programmer).
+* **Restore stock 16MB image**: Copy [`原厂底包/X9MP2016_D3A.bin`](原厂底包/X9MP2016_D3A.bin) to the current directory and run `fptw64.exe -f X9MP2016_D3A.bin` in an elevated terminal (or write via SPI programmer).
 * **Restore original Win10/11 microcode**: Run **`微码开关工具.bat`** and press **`R`** to restore losslessly.
 
 ---
@@ -111,7 +111,7 @@ Use R in 一键刷写BIOS.bat to restore a verified local BIOS backup.
 Deeply customized based on the official JGINYUE `X99M-PLUS D3 ARGB` package (`JGINYUE_X99M.bin`, `$FID = X9MP2016`, SMBIOS `JGINYUE / X99M PLUS D3/ARGB / V5.31 / MB-202403222024`) (verified for all FV/FFS checksums, LZMA headers & inner 4-byte section alignment, `UEFIExtract` 0 warnings, SimSun 16px zero-missing-glyph bitmap font, default storage sync, `audit-ffs`, zero-shift `FV_MAIN` packing, and byte-for-byte stock IFD/ME parity):
 
 1. **Stock Base & `SnowMod-X99BIOS` Branding (IFD / ME / SMBIOS / GOP Logo)**
-   * The first 8MB (`0x00000000–0x007FFFFF`, IFD + Intel ME `9.1.30.1008`) of both `JYMPD3AZH.ROM` and `JYMPD3AZH_DEF.ROM` is byte-for-byte identical to [`bak/X9MP2016_D3A.bin`](bak/X9MP2016_D3A.bin);
+   * The first 8MB (`0x00000000–0x007FFFFF`, IFD + Intel ME `9.1.30.1008`) of both `JYMPD3AZH.ROM` and `JYMPD3AZH_DEF.ROM` is byte-for-byte identical to [`原厂底包/X9MP2016_D3A.bin`](原厂底包/X9MP2016_D3A.bin);
    * `FV[1]` (`FV_MAIN`) uses strict **zero-shift in-place `PAD (0xF0)` packing**, preserving every outer `0x13 DXE_DEPEX`; replaces stock `Logo (7BB28B99)` in-place with an exact-size `PAD` and injects `SnowModGopLogoDxe` (`5A90D302`) high-resolution GOP boot splash;
    * `AMITSE.efi` hardcoded top/bottom banners updated to `SnowMod-X99BIOS` (preserving `%04x` / `%x.%02x.%04x` and recalculating PE CheckSum);
    * `SnowModBrandDxe` (`5A90D301`, `4,096 B`) updates Type 0 (`SnowMod-JYMPD3A-v5.5` / `12/20/2026`), Type 1, Type 2 Version (`V5.31 / SnowMod-v5.1`), and the first Type 11 OEM string at `ReadyToBoot`, **fully preserving stock Type 2 motherboard manufacturer and model (`JGINYUE / X99M PLUS D3/ARGB`)**.
@@ -149,7 +149,7 @@ Jingyue-X99M-PLUS-D3-ARGB/
 ├─ 微码开关工具.bat             # Windows 10/11 Microsoft-signed microcode bypass script
 ├─ fpt.exe / fptw64.exe / fparts.txt / idrvdll32e.DLL / pmxdll32e.DLL
 ├─ README.md / README_EN.md                 # Chinese & English documentation
-└─ bak/
+└─ 原厂底包/
    └─ X9MP2016_D3A.bin                      # Stock 16MB base image ($FID = X9MP2016, 2024-03-22)
 ```
 
@@ -159,6 +159,6 @@ Jingyue-X99M-PLUS-D3-ARGB/
 | **`JYMPD3AZH_DEF_8M.bin`** | `8,388,608` | Stock-defaults 8MB BIOS-only region (retains stock defaults for legacy/non-GOP GPUs) | `df3d0b6dd1487876136fa8b112cd9663` | `7626074d975c68353cff314b1c3bd70e62b77e9ad7702c6b4abafda837e3001c` |
 | **`JYMPD3AZH.ROM`** | `16,777,216` | Modded 16MB full image (first 8MB IFD/ME byte-identical to stock) | `ce830de46bf7a9f516e4520d2956ccbb` | `ac1e3cab6e0187e2305f4997afe08f297026454ea43936a75c4bb2f8a0ec2016` |
 | **`JYMPD3AZH_DEF.ROM`** | `16,777,216` | Stock-defaults 16MB full image (first 8MB stock IFD/ME, stock defaults for legacy GPUs) | `1c9025a09da322c7c920e393871a5b0d` | `d21a27096524ac38f2f88ba5b3ea34ad09ee66bbc1e09ee5157fdfd2f8c13f66` |
-| [`bak/X9MP2016_D3A.bin`](bak/X9MP2016_D3A.bin) | `16,777,216` | Stock 16MB base image (`X9MP2016`, 2024-03-22) | `e1b9d40030427cedcaf7728ea2b321b6` | `e4e5b051bcad6ca6a7427c161795be1ee8383395a71e45618271ce8b4c964f21` |
+| [`原厂底包/X9MP2016_D3A.bin`](原厂底包/X9MP2016_D3A.bin) | `16,777,216` | Stock 16MB base image (`X9MP2016`, 2024-03-22) | `e1b9d40030427cedcaf7728ea2b321b6` | `e4e5b051bcad6ca6a7427c161795be1ee8383395a71e45618271ce8b4c964f21` |
 
 </details>

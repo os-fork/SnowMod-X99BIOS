@@ -2,7 +2,7 @@
 
 > `兼容性体检.bat` creates a local hardware report without running FPT. Review it and press C to copy. Share only the JSON, never logs or backups.
 
-> **Windows kit v6.5**　Run `一键刷写BIOS.bat`. Match the filename in `board.json` as menu numbers can change. `B` backs up, `R` restores a matching local backup, `I` shows details. Keep `backups/` and `logs/`. Use `A → B` for a full backup or `A → E` to flash only the BIOS region from a registered ROM.
+> **Windows kit v6.5**　Run `一键刷写BIOS.bat`. Match the filename in `board.json` as menu numbers can change. `B` backs up, `R` restores a matching local backup, `I` shows details. Keep `本机备份/` and `日志/` (legacy `备份/` auto-detected on restore). Use `A → B` for a full backup or `A → E` to flash only the BIOS region from a registered ROM.
 
 ### Variant Selection (MBR OS Drives MUST Use `_DEF`)
 
@@ -14,7 +14,7 @@
 > **Supported Motherboard**: JGINYUE (精粤) X99-8D4/2.5G Dual-Socket Board V1.41 (Dual LGA2011-3, DDR4 8 slots, genuine Intel C612 server PCH `SPS`, `PCHSTRP0=0x4120D783`, Super I/O `NCT5532D`, `$FID = J9984402`, `2024-09-19`, 16 MB SPI Flash) ｜ **Verification Status**: ⚠️ Not yet hardware-tested (community check-ins welcome!)
 > **Quick Entry**: [📥 Download One-Click Flash Kit](https://github.com/snow930/SnowMod-X99BIOS/releases/download/JY8D4/Jingyue-X99-8D4-2.5G-V1.41-flash-kit.zip) ｜ [中文说明](README.md)
 
-Deeply customized based on the official "mass-production BIOS" [`bak/J9984402_stock.bin`](bak/J9984402_stock.bin) inside the official JGINYUE webpage `id/225` (`$FID = J9984402`, `2024-09-19`; cleaner as a reconstruction base than the official so-called "turbo BIOS", collected via GitHub Issue #55), fully preserving the stock first 8MB IFD / C612 `SPS`, stock SMBIOS/DMI hardware identifiers, and Super I/O (`NCT5532D`); provides a Chinese–English reference & annotation UI, `A134C001` v5.1 + `Jy8d4MpAll` dual-socket dynamic all-core turbo unlock, 3-rail IA/CLR/SA undervolting, power-limit decoupling, and the stock native `PciBus` Resizable BAR.
+Deeply customized based on the official "mass-production BIOS" [`原厂底包/J9984402_stock.bin`](原厂底包/J9984402_stock.bin) inside the official JGINYUE webpage `id/225` (`$FID = J9984402`, `2024-09-19`; cleaner as a reconstruction base than the official so-called "turbo BIOS", collected via GitHub Issue #55), fully preserving the stock first 8MB IFD / C612 `SPS`, stock SMBIOS/DMI hardware identifiers, and Super I/O (`NCT5532D`); provides a Chinese–English reference & annotation UI, `A134C001` v5.1 + `Jy8d4MpAll` dual-socket dynamic all-core turbo unlock, 3-rail IA/CLR/SA undervolting, power-limit decoupling, and the stock native `PciBus` Resizable BAR.
 
 ---
 
@@ -46,7 +46,7 @@ Deeply customized based on the official "mass-production BIOS" [`bak/J9984402_st
 
 1. Extract the package to a **short ASCII-only path** (e.g., `C:\JY8D4\`).
 2. Run `一键刷写BIOS.bat` as administrator. Check the board, PCB revision and boot mode.
-3. Select by filename, confirm the exact board ID and enter `Y`. The tool backs up to `backups/` and verifies readback.
+3. Select by filename, confirm the exact board ID and enter `Y`. The tool backs up to `本机备份/` and verifies readback.
 
 > Full writes are disabled by default. Reserve full ROMs for programmer recovery after checking the board.
 
@@ -108,7 +108,7 @@ A: This board exposes `Wake on LAN` (`IntelSetup[0xE4]`, stock default `Disabled
 **Q: How do I roll back to my pre-flash backup or the stock factory image?**  
 A:
 Use R in 一键刷写BIOS.bat to restore a verified local BIOS backup.
-* **Restore stock 16 MB image**: Copy [`bak/J9984402_stock.bin`](bak/J9984402_stock.bin) to the current directory and run `fptw64.exe -f J9984402_stock.bin` in an elevated terminal (or write via SPI programmer).
+* **Restore stock 16 MB image**: Copy [`原厂底包/J9984402_stock.bin`](原厂底包/J9984402_stock.bin) to the current directory and run `fptw64.exe -f J9984402_stock.bin` in an elevated terminal (or write via SPI programmer).
 * **Restore original Win10/11 microcode**: Run **`微码开关工具.bat`** and press **`R`** to restore losslessly.
 
 ---
@@ -118,7 +118,7 @@ Use R in 一键刷写BIOS.bat to restore a verified local BIOS backup.
 <details>
 <summary>⚙️ Click to expand: Low-level architecture & mod technical details</summary>
 
-Deeply customized based on the official "mass-production BIOS" [`bak/J9984402_stock.bin`](bak/J9984402_stock.bin) inside the official JGINYUE webpage `id/225` (`$FID = J9984402`, `2024-09-19`; cleaner as a reconstruction base than the official so-called "turbo BIOS", collected via GitHub Issue #55) (container check, SimpleFont zero-missing-glyph check, and glossary blacklist check all passed):
+Deeply customized based on the official "mass-production BIOS" [`原厂底包/J9984402_stock.bin`](原厂底包/J9984402_stock.bin) inside the official JGINYUE webpage `id/225` (`$FID = J9984402`, `2024-09-19`; cleaner as a reconstruction base than the official so-called "turbo BIOS", collected via GitHub Issue #55) (container check, SimpleFont zero-missing-glyph check, and glossary blacklist check all passed):
 
 1. **Stock Base & `SnowMod-X99BIOS` Branding (IFD / SPS / SMBIOS)**
    * Fully preserves the stock first 8MB IFD and Intel C612 `SPS`, stock SMBIOS/DMI hardware identifiers, and Super I/O `NCT5532D`;
@@ -161,7 +161,7 @@ Jingyue-X99-8D4-2.5G-V1.41/
 ├─ 微码开关工具.bat             # Windows 10/11 Microsoft-signed microcode bypass script
 ├─ fpt.exe / fptw64.exe / fparts.txt / idrvdll32e.DLL / pmxdll32e.DLL
 ├─ README.md / README_EN.md              # Chinese & English documentation
-└─ bak/
+└─ 原厂底包/
    └─ J9984402_stock.bin                 # Stock 16MB base image ($FID = J9984402, 2024-09-19)
 ```
 
@@ -171,6 +171,6 @@ Jingyue-X99-8D4-2.5G-V1.41/
 | **`JY8D4ZH_DEF_8M.bin`** | `8,388,608` | Stock-defaults 8MB BIOS-only region (retains stock defaults for legacy/non-GOP GPUs) | `164661496DB4F269B086669C2A7D299E` | `4014DD8988C8D3A1A2AF0DB074436912A48A0375B3DA1C1D48180238A10D0621` |
 | **`JY8D4ZH.ROM`** | `16,777,216` | Modded 16MB full image (first 8MB IFD/SPS byte-identical to stock) | `2128A9DDCC3A1DB3B1A9437A958120AD` | `E1476FEA1630F24ADC0254A1ECD463D081F81D1D043238714483891299F8DAC0` |
 | **`JY8D4ZH_DEF.ROM`** | `16,777,216` | Stock-defaults 16MB full image (first 8MB stock IFD/SPS, stock defaults for legacy GPUs) | `39A114155D8D9EFB5689E9CB713084E1` | `DC318459310ED4DFDC2DA1231F8F2DCD6E5F37D9AFD554AE4BF0AEFAC2C9CE0F` |
-| [`bak/J9984402_stock.bin`](bak/J9984402_stock.bin) | `16,777,216` | Stock 16MB base image (`$FID = J9984402`, `2024-09-19`) | `4E6AB830854FF08C45F9C53751CDC998` | `0A2072B1B8526EE3FDB59F35D94B76848FED48566CB265F8872BE62B282ED9D4` |
+| [`原厂底包/J9984402_stock.bin`](原厂底包/J9984402_stock.bin) | `16,777,216` | Stock 16MB base image (`$FID = J9984402`, `2024-09-19`) | `4E6AB830854FF08C45F9C53751CDC998` | `0A2072B1B8526EE3FDB59F35D94B76848FED48566CB265F8872BE62B282ED9D4` |
 
 </details>

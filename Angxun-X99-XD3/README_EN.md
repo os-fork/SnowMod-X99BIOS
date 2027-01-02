@@ -2,7 +2,7 @@
 
 > `兼容性体检.bat` creates a local hardware report without running FPT. Review it and press C to copy. Share only the JSON, never logs or backups.
 
-> **Windows kit v6.5**　Run `一键刷写BIOS.bat`. Match the filename in `board.json` as menu numbers can change. `B` backs up, `R` restores a matching local backup, `I` shows details. Keep `backups/` and `logs/`. Use `A → B` for a full backup or `A → E` to flash only the BIOS region from a registered ROM.
+> **Windows kit v6.5**　Run `一键刷写BIOS.bat`. Match the filename in `board.json` as menu numbers can change. `B` backs up, `R` restores a matching local backup, `I` shows details. Keep `本机备份/` and `日志/` (legacy `备份/` auto-detected on restore). Use `A → B` for a full backup or `A → E` to flash only the BIOS region from a registered ROM.
 
 ### Variant Selection (MBR OS Drives MUST Use `_DEF`)
 
@@ -16,7 +16,7 @@
 > [Discussion #63](https://github.com/snow930/SnowMod-X99BIOS/discussions/63) — jcss01 booted with sweet-spot defaults on an E5-2673 v3, 2×8 GB DDR3-1600 and an RX 580 2048SP. All-core turbo reached 3.1 GHz with ReBAR enabled.
 > **Quick Entry**: [📥 Download One-Click Flash Kit](https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-XD3-V2.11/X99-XD3-flash-kit.zip) ｜ [中文说明](README.md)
 
-Deeply customized from the already-localized **X99-XD3** BIOS base [`bak/X9XD3003_ZH_16M.bin`](bak/X9XD3003_ZH_16M.bin) (`V2.11 / MB-202605072026`) following the [X99-TF V3.0 Mod](../Huananzhi-X99-TF-V3.0/README.md) architecture. Completely preserves the base localization, bitmap font, boot LOGO, and factory IFD/ME, while adding PowerCut power-limit spoofing, full-dynamic turbo unlock, independent IA/CLR undervolting, and native ReBAR.
+Deeply customized from the already-localized **X99-XD3** BIOS base [`原厂底包/X9XD3003_ZH_16M.bin`](原厂底包/X9XD3003_ZH_16M.bin) (`V2.11 / MB-202605072026`) following the [X99-TF V3.0 Mod](../Huananzhi-X99-TF-V3.0/README.md) architecture. Completely preserves the base localization, bitmap font, boot LOGO, and factory IFD/ME, while adding PowerCut power-limit spoofing, full-dynamic turbo unlock, independent IA/CLR undervolting, and native ReBAR.
 
 ---
 
@@ -34,7 +34,7 @@ Deeply customized from the already-localized **X99-XD3** BIOS base [`bak/X9XD300
 
 > [!CAUTION]
 > 1. **Verify Motherboard Model & Hardware Specs**: Confirm your board is **Angxun X99-XD3 (16 MB SPI Flash)** before flashing. Never blind-flash across different board revisions.
-> 3. **Prefer Flashing Only the 8 MB BIOS Region**: Preferentially run **`一键刷写BIOS.bat`** (automatically backs up the original BIOS to `backups/<run>-bios.bin`), leaving factory IFD/ME and NIC MAC untouched for lower risk and easy rollback.
+> 3. **Prefer Flashing Only the 8 MB BIOS Region**: Preferentially run **`一键刷写BIOS.bat`** (automatically backs up the original BIOS to `本机备份/<run>-BIOS备份.bin`), leaving factory IFD/ME and NIC MAC untouched for lower risk and easy rollback.
 > 4. **Prevent Garbled Chinese BIOS Text**: When using the `_DEF` Stock-Defaults edition or with CSM enabled, **never enable `Above 4G Decoding` while `Video = Legacy`** (this causes Legacy VBE initialization to fail and fall back to 80×25 plain text mode, resulting in full-screen garbled characters). For modern UEFI GOP GPUs, flash the Sweet-Spot edition and clear CMOS, or change BIOS settings strictly in this order: **set `CSM → Video` to `UEFI` → save & reboot → disable `CSM` → enable `Above 4G` / `ReBAR`**. Legacy/non-GOP GPUs should keep Above 4G disabled under `_DEF`. If garbled text already occurred, power off and clear CMOS to recover.
 
 ---
@@ -45,7 +45,7 @@ Deeply customized from the already-localized **X99-XD3** BIOS base [`bak/X9XD300
 
 1. Place the extracted `Angxun-X99-XD3` folder in a **short ASCII-only path** (e.g., `D:\XD3\`).
 2. Run `一键刷写BIOS.bat` as administrator. Check the board, PCB revision and boot mode.
-3. Select by filename, confirm the exact board ID and enter `Y`. The tool backs up to `backups/` and verifies readback.
+3. Select by filename, confirm the exact board ID and enter `Y`. The tool backs up to `本机备份/` and verifies readback.
 
 > Full writes are disabled by default. Reserve full ROMs for programmer recovery after checking the board.
 
@@ -103,7 +103,7 @@ Use R in 一键刷写BIOS.bat to restore a verified local BIOS backup.
     5. **Notes**: Changing any BIOS setting automatically invalidates `NvStrapsReBar` and requires re-enabling it in Windows; disable `NvStrapsReBar` before swapping or adding GPUs; if an incompatible BAR size prevents POST, clear CMOS (or roll the BIOS date back by one year) to disable it and recover automatically.
 - **Q: How do I roll back to my pre-flash backup or the original localized base image?**
 Use R in 一键刷写BIOS.bat to restore a verified local BIOS backup.
-  - **Restore original localized base image**: Copy [`bak/X9XD3003_ZH_16M.bin`](bak/X9XD3003_ZH_16M.bin) to the kit root directory and run `fptw64.exe -f X9XD3003_ZH_16M.bin`.
+  - **Restore original localized base image**: Copy [`原厂底包/X9XD3003_ZH_16M.bin`](原厂底包/X9XD3003_ZH_16M.bin) to the kit root directory and run `fptw64.exe -f X9XD3003_ZH_16M.bin`.
   - **Restore stock Win10/11 Intel microcode**: Run **`微码开关工具.bat`** again and press **`R`** for one-click lossless restoration.
 
 ---
@@ -165,7 +165,7 @@ Angxun-X99-XD3/
 ├─ 微码开关工具.bat         # Windows 10/11 Microsoft-signed microcode bypass script
 ├─ fpt.exe / fptw64.exe / fparts.txt / idrvdll32e.DLL / pmxdll32e.DLL
 ├─ README.md                         # Chinese documentation
-└─ bak/
+└─ 原厂底包/
    └─ X9XD3003_ZH_16M.bin            # Original localized base image backup (16MB)
 ```
 
@@ -175,6 +175,6 @@ Angxun-X99-XD3/
 | **`XD3ZH_DEF_8M.bin`** | 8,388,608 | `6f0e637dbe37e992827e9e9058705431` | `b9b38e81674b0367af315e6c1ed5f6c8adc6e7b9242269ea6d5559604cc06858` |
 | **`XD3ZH.ROM`** | 16,777,216 | `4c04e641b6a7965d8535208d798a2490` | `1fca1099c3e47da516b88120aa0743000667e5c1e57eb4c2091afbd08184297e` |
 | **`XD3ZH_DEF.ROM`** | 16,777,216 | `32d4628ad8629ba5826f44cd888a86e5` | `61e0388ba0e90cdadd0400f1a16c3f28046dc1fdfb1da299b5d040871a1340be` |
-| [`bak/X9XD3003_ZH_16M.bin`](bak/X9XD3003_ZH_16M.bin) | 16,777,216 | `3eae0638019b24f40311fcc36a4629c3` | `db1ed70886abff3ef781e964ddb2d4af69406cedefc78393a744fccbfbf3a0d5` |
+| [`原厂底包/X9XD3003_ZH_16M.bin`](原厂底包/X9XD3003_ZH_16M.bin) | 16,777,216 | `3eae0638019b24f40311fcc36a4629c3` | `db1ed70886abff3ef781e964ddb2d4af69406cedefc78393a744fccbfbf3a0d5` |
 
 </details>

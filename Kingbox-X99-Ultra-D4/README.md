@@ -2,7 +2,7 @@
 
 > `兼容性体检.bat` 只读检测硬件，不运行 FPT。检查内容后按 C 复制。反馈时仅分享兼容性 JSON，切勿公开原始日志或备份。
 
-> **Windows 套件 v6.5**　运行 `一键刷写BIOS.bat`，以 `board.json` 和实际文件名为准，菜单编号随文件变化。`B` 仅备份，`R` 恢复本机备份，`I` 查看信息。请保存 `backups/` 和 `logs/`。
+> **Windows 套件 v6.5**　运行 `一键刷写BIOS.bat`，以 `board.json` 和实际文件名为准，菜单编号随文件变化。`B` 仅备份，`R` 恢复本机备份，`I` 查看信息。请保存 `本机备份/` 和 `日志/`（兼容读取旧版 `本机备份/`）。
 
 ### 选版必看（MBR 系统盘必选 `_DEF`）
 
@@ -15,7 +15,7 @@
 > **验证状态**：✅ 社区已实测（B 站评论玩家「蓝雨地」反馈黑金刚 X99 Ultra D4 实机刷入正常无问题）
 > **快速入口**：[📦 下载一键刷写套件 (Kingbox-X99-Ultra-D4-flash-kit.zip)](https://github.com/snow930/SnowMod-X99BIOS/releases/download/Kingbox-X99-Ultra-D4/Kingbox-X99-Ultra-D4-flash-kit.zip)
 
-基于黑金刚 X99 Ultra D4 实机提取的 8 MB 纯 BIOS Region 底包 [`bak/X9UD4001_8M.rom`](bak/X9UD4001_8M.rom) 深度定制。**无需外挂第三方 EFI 鸡血驱动**，刷完就能直接在全中文界面 BIOS 里调核心/缓存/SA 三路负压与全核睿频，并自带原生 ReBAR 开箱生效。
+基于黑金刚 X99 Ultra D4 实机提取的 8 MB 纯 BIOS Region 底包 [`原厂底包/X9UD4001_8M.rom`](原厂底包/X9UD4001_8M.rom) 深度定制。**无需外挂第三方 EFI 鸡血驱动**，刷完就能直接在全中文界面 BIOS 里调核心/缓存/SA 三路负压与全核睿频，并自带原生 ReBAR 开箱生效。
 
 ## ✨ 刷完能带来什么？
 
@@ -41,7 +41,7 @@
 
 1. 将套件解压到**纯英文短路径**（例如 `C:\KBUD4\`，避免中文路径导致 FPT 工具报错）。
 2. 以管理员身份运行 `一键刷写BIOS.bat`，核对型号、PCB 版本和引导模式。
-3. 按文件名选择固件，核对完整型号后输入 `Y`。脚本先备份到 `backups/`，写入后回读校验。
+3. 按文件名选择固件，核对完整型号后输入 `Y`。脚本先备份到 `本机备份/`，写入后回读校验。
 4. 校验通过后按提示重启电脑。
 
 ### 第二步：清 CMOS 与新手调压推荐
@@ -89,7 +89,7 @@
 **Q：怎么回退到刷机前或官方原厂底包？**
 1. **方式一（还原刷机前备份）**：在纯英文目录中用管理员终端执行：
 使用 一键刷写BIOS.bat 的 R 恢复已校验的本机 BIOS 备份。
-2. **方式二（刷回原厂 8 MB 底包）**：使用 [`bak/X9UD4001_8M.rom`](bak/X9UD4001_8M.rom)（将其复制到当前目录，或指定完整路径），**务必带上 `-bios` 参数**：
+2. **方式二（刷回原厂 8 MB 底包）**：使用 [`原厂底包/X9UD4001_8M.rom`](原厂底包/X9UD4001_8M.rom)（将其复制到当前目录，或指定完整路径），**务必带上 `-bios` 参数**：
    `fptw64.exe -f X9UD4001_8M.rom -bios`
 3. **还原 Win10/11 原版微码**：运行 **`微码开关工具.bat`** 按 **`R`** 即可一键无损恢复。
 
@@ -98,7 +98,7 @@
 <details>
 <summary>⚙️ 点击展开：底层架构与魔改技术详情</summary>
 
-基于黑金刚 **X99 Ultra D4** 实机提取的 **8 MB 纯 BIOS Region** 原厂底包 [`bak/X9UD4001_8M.rom`](bak/X9UD4001_8M.rom)（`$FID = X9UD4001`，不含 IFD/ME/GbE）深度定制。已完成全部 FV/FFS 校验和、233 路 LZMA 流、SimSun 16px 零缺字点阵、四重默认存储同步、`audit-ffs` 与 `capstone` 反汇编审计。
+基于黑金刚 **X99 Ultra D4** 实机提取的 **8 MB 纯 BIOS Region** 原厂底包 [`原厂底包/X9UD4001_8M.rom`](原厂底包/X9UD4001_8M.rom)（`$FID = X9UD4001`，不含 IFD/ME/GbE）深度定制。已完成全部 FV/FFS 校验和、233 路 LZMA 流、SimSun 16px 零缺字点阵、四重默认存储同步、`audit-ffs` 与 `capstone` 反汇编审计。
 
 1. **原厂基底保留与 SnowMod 三层品牌印记**
    - 完整保留原厂静态 SMBIOS (`DAF4BF89`)、SIO 监控 (`GenericSio` / `SioDxeInit` / `NCT5532DPeiInit`) 与原生 `PciBus`；
@@ -132,7 +132,7 @@ Kingbox-X99-Ultra-D4/
 ├─ 微码开关工具.bat            # Windows 10/11 微软签名微码旁路脚本
 ├─ fpt.exe / fptw64.exe / fparts.txt / idrvdll32e.DLL / pmxdll32e.DLL
 ├─ README.md                            # 本说明文档
-└─ bak/
+└─ 原厂底包/
    └─ X9UD4001_8M.rom                   # 原厂 8MB BIOS Region 提取底包（$FID = X9UD4001）
 ```
 
@@ -140,6 +140,6 @@ Kingbox-X99-Ultra-D4/
 |---|---:|---|---|---|
 | **`KBUD4ZH_8M.bin`** | `8,388,608` | 魔改 8MB 纯 BIOS Region（`fptw64 -bios` 刷写） | `1ba8528c21801bb4d934ccecfb25fdf8` | `f880cf4bed9371fd004793f9c78ed91d11ccaf841e8feb8a5330643c2cc84167` |
 | **`KBUD4ZH_DEF_8M.bin`** | `8,388,608` | 原版默认版 8MB 纯 BIOS 区（保持原厂默认设置，老显卡/无 GOP 兼容） | `9d41449a10f768b99a9d65db11a1f8cb` | `a19248e331d14ddd2d4b07a1c59a6ec804d90a04d3a1c8e09e4331f430ff1ac0` |
-| [`bak/X9UD4001_8M.rom`](bak/X9UD4001_8M.rom) | `8,388,608` | 原厂 8MB BIOS Region 底包（`X9UD4001`） | `0cd41b5083bc3debed910be681eaaa1b` | `b062c5dd550a6f5440ca9e70a1a8e8d4e89aecaa321c128543b6856b548c3b62` |
+| [`原厂底包/X9UD4001_8M.rom`](原厂底包/X9UD4001_8M.rom) | `8,388,608` | 原厂 8MB BIOS Region 底包（`X9UD4001`） | `0cd41b5083bc3debed910be681eaaa1b` | `b062c5dd550a6f5440ca9e70a1a8e8d4e89aecaa321c128543b6856b548c3b62` |
 
 </details>

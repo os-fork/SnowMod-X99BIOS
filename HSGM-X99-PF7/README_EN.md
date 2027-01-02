@@ -2,7 +2,7 @@
 
 > `兼容性体检.bat` creates a local hardware report without running FPT. Review it and press C to copy. Share only the JSON, never logs or backups.
 
-> **Windows kit v6.5**　Run `一键刷写BIOS.bat`. Match the filename in `board.json` as menu numbers can change. `B` backs up, `R` restores a matching local backup, `I` shows details. Keep `backups/` and `logs/`. Use `A → B` for a full backup or `A → E` to flash only the BIOS region from a registered ROM.
+> **Windows kit v6.5**　Run `一键刷写BIOS.bat`. Match the filename in `board.json` as menu numbers can change. `B` backs up, `R` restores a matching local backup, `I` shows details. Keep `本机备份/` and `日志/` (legacy `备份/` auto-detected on restore). Use `A → B` for a full backup or `A → E` to flash only the BIOS region from a registered ROM.
 
 ### Variant Selection (MBR OS Drives MUST Use `_DEF`)
 
@@ -15,7 +15,7 @@
 > **Verification Status**: ✅ Community-tested  
 > **Quick Entry**: [📦 Download One-Click Flash Kit (X99-PF7-flash-kit.zip)](https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-PF7-2021.06/X99-PF7-flash-kit.zip) ｜ [中文说明](README.md)
 
-Deeply customized from the already-localized HSGM X99-PF7 firmware [`bak/火神革命X99_PF7_ZH_16M.rom`](bak/火神革命X99_PF7_ZH_16M.rom). **Eliminates the hassle of manually attaching external EFI turbo-unlock drivers** — once flashed, you can directly adjust Core/Cache undervolting and multiplier locks inside the localized BIOS UI, with both a **`ReBarDxe` edition** and a **tool-free Native ReBAR edition** available.
+Deeply customized from the already-localized HSGM X99-PF7 firmware [`原厂底包/火神革命X99_PF7_ZH_16M.rom`](原厂底包/火神革命X99_PF7_ZH_16M.rom). **Eliminates the hassle of manually attaching external EFI turbo-unlock drivers** — once flashed, you can directly adjust Core/Cache undervolting and multiplier locks inside the localized BIOS UI, with both a **`ReBarDxe` edition** and a **tool-free Native ReBAR edition** available.
 
 ## ✨ What Does This Flash Bring?
 
@@ -42,7 +42,7 @@ Deeply customized from the already-localized HSGM X99-PF7 firmware [`bak/火神�
 
 1. Extract the downloaded kit to a short ASCII-only path (e.g., `C:\PF7\`, never on a non-ASCII Desktop or long path with spaces).
 2. Run `一键刷写BIOS.bat` as administrator. Check the board, PCB revision and boot mode.
-3. Select by filename, confirm the exact board ID and enter `Y`. The tool backs up to `backups/` and verifies readback.
+3. Select by filename, confirm the exact board ID and enter `Y`. The tool backs up to `本机备份/` and verifies readback.
 > Full writes are disabled by default. Reserve full ROMs for programmer recovery after checking the board.
 
 ### Step 2: Clear CMOS & Beginner Undervolt Guide
@@ -92,7 +92,7 @@ Deeply customized from the already-localized HSGM X99-PF7 firmware [`bak/火神�
 **Q: How do I roll back to my pre-flash backup or the original base firmware?**
 1. **Method 1 (recommended, restore pre-flash backup)**: In an Administrator terminal inside a short ASCII-only directory, restore the 8 MB backup automatically saved by the flash script:
 Use R in 一键刷写BIOS.bat to restore a verified local BIOS backup.
-2. **Method 2 (flash back the original localized base)**: Copy [`bak/火神革命X99_PF7_ZH_16M.rom`](bak/火神革命X99_PF7_ZH_16M.rom) to the current ASCII-only directory, rename it to `PF7_ORIG.rom`, and run:
+2. **Method 2 (flash back the original localized base)**: Copy [`原厂底包/火神革命X99_PF7_ZH_16M.rom`](原厂底包/火神革命X99_PF7_ZH_16M.rom) to the current ASCII-only directory, rename it to `PF7_ORIG.rom`, and run:
    `fptw64.exe -f PF7_ORIG.rom`
 3. **Restore stock Win10/11 microcode**: Run **`微码开关工具.bat`** and press **`R`** for one-click lossless restoration of the stock Intel microcode.
 
@@ -161,7 +161,7 @@ HSGM-X99-PF7/
 ├─ 微码开关工具.bat       # Windows 10/11 Microsoft-signed microcode bypass script
 ├─ fpt.exe / fptw64.exe / fparts.txt / idrvdll32e.DLL / pmxdll32e.DLL
 ├─ README.md                       # Chinese documentation
-└─ bak/
+└─ 原厂底包/
    └─ 火神革命X99_PF7_ZH_16M.rom   # Original already-localized PF7 base backup
 ```
 
@@ -175,6 +175,6 @@ HSGM-X99-PF7/
 | **`PF7ZH_NATIVE_DEF_8M.bin`** | 8,388,608 | `8ff92278dc92b3f21ffc9efe78bf7f1a` | `db2432fb43a6fca095e2992a0a23d61c1002937f384819f558ebf626513ce02b` |
 | **`PF7ZH_NATIVE.ROM`** | 16,777,216 | `60f9fa024a5ae6b3e4fd0d8c166d1d83` | `b43081448094ecd0575c4c9ed9fbeecd088de6d54858b491ec4ae6bb9c0e55ac` |
 | **`PF7ZH_NATIVE_DEF.ROM`** | 16,777,216 | `77ad023a2a6518356473b504c3021124` | `33178d6a25590862a48fe1d167449fb33b5a8f8af65b8bdb49b719a19074e98f` |
-| [`bak/火神革命X99_PF7_ZH_16M.rom`](bak/火神革命X99_PF7_ZH_16M.rom) | 16,777,216 | `fbf57795d7b1e7a485ce62be4cd17007` | `632fbe04aaaee3c679e19e4b0da9de357d9815eabd9b415d9743d0c9853cf888` |
+| [`原厂底包/火神革命X99_PF7_ZH_16M.rom`](原厂底包/火神革命X99_PF7_ZH_16M.rom) | 16,777,216 | `fbf57795d7b1e7a485ce62be4cd17007` | `632fbe04aaaee3c679e19e4b0da9de357d9815eabd9b415d9743d0c9853cf888` |
 
 </details>

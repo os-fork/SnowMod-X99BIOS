@@ -2,7 +2,7 @@
 
 > `兼容性体检.bat` 只读检测硬件，不运行 FPT。检查内容后按 C 复制。反馈时仅分享兼容性 JSON，切勿公开原始日志或备份。
 
-> **Windows 套件 v6.5**　运行 `一键刷写BIOS.bat`，以 `board.json` 和实际文件名为准，菜单编号随文件变化。`B` 仅备份，`R` 恢复本机备份，`I` 查看信息。请保存 `backups/` 和 `logs/`。`A → B` 单独备份整片，`A → E` 从已登记 ROM 提取并仅写 BIOS 区。
+> **Windows 套件 v6.5**　运行 `一键刷写BIOS.bat`，以 `board.json` 和实际文件名为准，菜单编号随文件变化。`B` 仅备份，`R` 恢复本机备份，`I` 查看信息。请保存 `本机备份/` 和 `日志/`（兼容读取旧版 `本机备份/`）。`A → B` 单独备份整片，`A → E` 从已登记 ROM 提取并仅写 BIOS 区。
 
 ### 选版必看（MBR 系统盘必选 `_DEF`）
 
@@ -14,7 +14,7 @@
 > **适用主板**：Koenao 科脑 ZX-X99D3T V1.01（单路 LGA2011-3 DDR3，非 C612 8 系桌面拆机桥 `ME 9.1.37.1002`，16MB SPI 芯片，`$FID = X993T001`，`2020-07-02`，`NCT5532D`）｜**验证状态**：⚠️ 暂未实机测试（欢迎刷入实测打卡反馈！）  
 > **快速入口**：[📦 下载一键刷写套件](https://github.com/snow930/SnowMod-X99BIOS/releases/download/ZXD3T101/Koenao-ZX-X99D3T-V1.01-flash-kit.zip) ｜ [English Version](README_EN.md)
 
-基于 GitHub Discussion #27 上传包 `x99.zip` 内原厂底包 [`bak/x99.rom`](bak/x99.rom)（`$FID = X993T001`，`2020-07-02`，16MB）深度定制，完整保留原厂前 8MB IFD/ME（`ME 9.1.37.1002`）、原厂图形开机 Logo、硬件驱动与原厂板卡型号，并将原厂 `GraphicsConsole` 与 `CsmVideo` 的 Mode 0 显示模式从 `640×480` 修正为 `800×600`。追求**免外挂工具、开箱即用**：刷入后即可在 BIOS 的中英对照与批注菜单中直接调节 IA/CLR/SA 三路独立负压与全核鸡血，并通过移植自 `Huananzhi-X99-TF-V3.0` 的原生 `PciBus` ReBAR 引擎支持 Resizable BAR。
+基于 GitHub Discussion #27 上传包 `x99.zip` 内原厂底包 [`原厂底包/x99.rom`](原厂底包/x99.rom)（`$FID = X993T001`，`2020-07-02`，16MB）深度定制，完整保留原厂前 8MB IFD/ME（`ME 9.1.37.1002`）、原厂图形开机 Logo、硬件驱动与原厂板卡型号，并将原厂 `GraphicsConsole` 与 `CsmVideo` 的 Mode 0 显示模式从 `640×480` 修正为 `800×600`。追求**免外挂工具、开箱即用**：刷入后即可在 BIOS 的中英对照与批注菜单中直接调节 IA/CLR/SA 三路独立负压与全核鸡血，并通过移植自 `Huananzhi-X99-TF-V3.0` 的原生 `PciBus` ReBAR 引擎支持 Resizable BAR。
 
 ---
 
@@ -44,7 +44,7 @@
 
 1. 将目录解压到**纯英文短路径**（如 `C:\ZXD3T101\`）。
 2. 以管理员身份运行 `一键刷写BIOS.bat`，核对型号、PCB 版本和引导模式。
-3. 按文件名选择固件，核对完整型号后输入 `Y`。脚本先备份到 `backups/`，写入后回读校验。
+3. 按文件名选择固件，核对完整型号后输入 `Y`。脚本先备份到 `本机备份/`，写入后回读校验。
 > Windows 默认关闭整片写入。完整 ROM 仅供核对板型后使用编程器恢复。
 
 ### 第二步：清 CMOS 并按需调节降压
@@ -112,7 +112,7 @@ A：
 基于 GitHub Discussion #27 上传包 `x99.zip` 内原厂底包 `x99.rom`（`$FID = X993T001`，`2020-07-02`）深度定制（已完成全部 FV/FFS 校验和、LZMA 流与内部节对齐、SimSun 16px 零缺字点阵、脏 NVRAM 清理与原厂非目标区域逐字节一致性校验）：
 
 1. **原厂基底与 `SnowMod-X99BIOS` 品牌印记**
-   * `ZXD3T101ZH.ROM` 与 `ZXD3T101ZH_DEF.ROM` 前 8MB（`0x00000000–0x007FFFFF`，IFD + `ME 9.1.37.1002`）与 [`bak/x99.rom`](bak/x99.rom) 逐字节一致；
+   * `ZXD3T101ZH.ROM` 与 `ZXD3T101ZH_DEF.ROM` 前 8MB（`0x00000000–0x007FFFFF`，IFD + `ME 9.1.37.1002`）与 [`原厂底包/x99.rom`](原厂底包/x99.rom) 逐字节一致；
    * 完整保留原厂图形开机 Logo，并将 `GraphicsConsole` 与 `CsmVideo` 的 Mode 0 显示模式从 `640×480` 修正为 `800×600`；
    * 品牌信息更新为 `SnowMod-ZXD3T101-v5.5`，系统产品名 `ZX-X99D3T V1.01 (SnowMod-X99BIOS)`，主板版本 `V1.01 / SnowMod-v5.1`；
    * 实机提取遗留的脏 NVRAM 已清理为单一有效 `StdDefaults`（`FV[0]` 重建，`FV[1]` 清空为 `0xFF`）。
@@ -163,7 +163,7 @@ Koenao-ZX-X99D3T-V1.01/
 ├─ X_DOS.bat / X_DOS_NOBACKUP.bat # DOS：16MB 整片刷写脚本
 ├─ 微码开关工具.bat               # Windows 10/11 微软签名微码旁路脚本
 ├─ README.md / README_EN.md                # 中英文说明文档
-└─ bak/
+└─ 原厂底包/
    └─ x99.rom                              # 原厂 16MB 底包（$FID = X993T001，2020-07-02）
 ```
 
@@ -173,6 +173,6 @@ Koenao-ZX-X99D3T-V1.01/
 | **`ZXD3T101ZH_DEF_8M.bin`** | `8,388,608` | 原版默认版 8MB 纯 BIOS 区（保持原厂默认设置，老显卡/无 GOP 兼容） | `46ca412e27d287f413779d243b516d9a` | `b3368f813764c3208da153956537d5953298240acaf9913db1d9692ffccafb04` |
 | **`ZXD3T101ZH.ROM`** | `16,777,216` | 魔改 16MB 完整镜像（前 8MB IFD/ME 与原厂逐字节一致） | `27b70a2c8a8271befa75b238657946a8` | `6737d3b46f59c7455033a0d1c485c2c2743e671ba6d8b7759e78d5a1df06f9c0` |
 | **`ZXD3T101ZH_DEF.ROM`** | `16,777,216` | 原版默认版 16MB 完整镜像（前 8MB 原厂 IFD/ME，保持原厂默认设置，老显卡兼容） | `606837ea38fbc07511012c8c303152ad` | `c55932f6bc9e4e43903e0b56c5d766086a874f18ddf76d315a59db581ad41738` |
-| [`bak/x99.rom`](bak/x99.rom) | `16,777,216` | 原厂 16MB 底包（`$FID = X993T001`，2020-07-02） | `69FB86E236D5726A3105344E4C2AF881` | `AA68BB880E8D136A83956A6CD8FB9C33C5C87C83ECC39F0212B876470E6A0A5F` |
+| [`原厂底包/x99.rom`](原厂底包/x99.rom) | `16,777,216` | 原厂 16MB 底包（`$FID = X993T001`，2020-07-02） | `69FB86E236D5726A3105344E4C2AF881` | `AA68BB880E8D136A83956A6CD8FB9C33C5C87C83ECC39F0212B876470E6A0A5F` |
 
 </details>

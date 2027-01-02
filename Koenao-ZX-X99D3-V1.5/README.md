@@ -2,7 +2,7 @@
 
 > `兼容性体检.bat` 只读检测硬件，不运行 FPT。检查内容后按 C 复制。反馈时仅分享兼容性 JSON，切勿公开原始日志或备份。
 
-> **Windows 套件 v6.5**　运行 `一键刷写BIOS.bat`，以 `board.json` 和实际文件名为准，菜单编号随文件变化。`B` 仅备份，`R` 恢复本机备份，`I` 查看信息。请保存 `backups/` 和 `logs/`。
+> **Windows 套件 v6.5**　运行 `一键刷写BIOS.bat`，以 `board.json` 和实际文件名为准，菜单编号随文件变化。`B` 仅备份，`R` 恢复本机备份，`I` 查看信息。请保存 `本机备份/` 和 `日志/`（兼容读取旧版 `本机备份/`）。
 
 ### 选版必看（MBR 系统盘必选 `_DEF`）
 
@@ -13,9 +13,9 @@
 
 > **适用主板**：科脑 KOENAO `ZX-X99D3 V1.5`（`$FID = KLX99117`，DDR3 四通道，**8 MB 纯 BIOS Region 底包**）
 > **验证状态**：⚠️ 暂未实机测试（已完成完整固件结构、校验和、字库、`$SPF`/NVAR 四重默认值、`UEFIExtract` 与 `audit-ffs` 静态审计，尚待实机上电反馈）
-> **快速入口**：[📦 下载一键刷写套件 (Koenao-ZX-X99D3-V1.5-flash-kit.zip)](https://github.com/snow930/SnowMod-X99BIOS/releases/download/Koenao-ZX-X99D3-V1.5/Koenao-ZX-X99D3-V1.5-flash-kit.zip) · [📄 原厂底包备份](bak/afuwin.rom) ｜ [English](README_EN.md)
+> **快速入口**：[📦 下载一键刷写套件 (Koenao-ZX-X99D3-V1.5-flash-kit.zip)](https://github.com/snow930/SnowMod-X99BIOS/releases/download/Koenao-ZX-X99D3-V1.5/Koenao-ZX-X99D3-V1.5-flash-kit.zip) · [📄 原厂底包备份](原厂底包/afuwin.rom) ｜ [English](README_EN.md)
 
-基于科脑 `ZX-X99D3 V1.5` 原厂 8 MB 纯 BIOS Region 底包 [`bak/afuwin.rom`](bak/afuwin.rom)（`$FID = KLX99117`）深度定制。清理原机实时转储内残留的 1,606 条脏 NVRAM 记录，补回隐藏的内存时序菜单与 `800×600` 显示模式对齐，完整保留原厂原生 ReBAR 与 v5.1 三路负压鸡血。
+基于科脑 `ZX-X99D3 V1.5` 原厂 8 MB 纯 BIOS Region 底包 [`原厂底包/afuwin.rom`](原厂底包/afuwin.rom)（`$FID = KLX99117`）深度定制。清理原机实时转储内残留的 1,606 条脏 NVRAM 记录，补回隐藏的内存时序菜单与 `800×600` 显示模式对齐，完整保留原厂原生 ReBAR 与 v5.1 三路负压鸡血。
 
 > [!IMPORTANT]
 > **8 MB 纯 BIOS Region 底包说明**：本板原厂底包仅为 8 MB 纯 BIOS Region（不含前 8 MB IFD/ME），因此本套件**仅提供 8 MB 镜像（`ZXD3V15ZH_8M.bin` / `ZXD3V15ZH_DEF_8M.bin`）与 `-bios` 刷写脚本**，完整保留主板原有 IFD/ME。
@@ -77,7 +77,7 @@
 <summary>⚙️ 点击展开：底层架构与魔改技术详情</summary>
 
 1. **8 MB 纯 BIOS 基座、显示模式对齐与 SnowMod 品牌印记**
-   - 原厂底包为 8 MB 纯 BIOS Region（[`bak/afuwin.rom`](bak/afuwin.rom)，`$FID = KLX99117`）；完整保留原机静态 SMBIOS (`DAF4BF89`)、SIO 驱动与原厂原生 `PciBus` (`3C1DE39F`)。
+   - 原厂底包为 8 MB 纯 BIOS Region（[`原厂底包/afuwin.rom`](原厂底包/afuwin.rom)，`$FID = KLX99117`）；完整保留原机静态 SMBIOS (`DAF4BF89`)、SIO 驱动与原厂原生 `PciBus` (`3C1DE39F`)。
    - `GraphicsConsole` (`43E7ABDD` @ `0x1FCC`) 与 `CsmVideo` (`29CF55F8` @ `0xADC`) Mode 0 从非标准 `640×480` 补丁对齐为 `800×600`。
    - `AMITSE.efi` (`B1DA0ADF`) 顶/底栏更新为 `SnowMod-X99BIOS`（重算 PE CheckSum）；注入 `SnowModBrandDxe` (`5A90D301`, `SnowMod-ZXD3V15-v5.6`) 更新 SMBIOS Type 0/1/2 Str 3/11（保留 Type 2 Str 1/2）。
 2. **`A134C001` v5.6 + `PpmInitialize` 三点防覆写 + `A134S3Pei`**
@@ -104,7 +104,7 @@ Koenao-ZX-X99D3-V1.5/
 ├─ 微码开关工具.bat           # Win10/11 微码旁路开关
 ├─ fpt.exe / fptw64.exe / fparts.txt / idrvdll32e.DLL / pmxdll32e.DLL
 ├─ README.md / README_EN.md
-└─ bak/
+└─ 原厂底包/
    └─ afuwin.rom                       # 原厂 8MB 纯 BIOS Region 底包（$FID = KLX99117）
 ```
 
@@ -112,6 +112,6 @@ Koenao-ZX-X99D3-V1.5/
 |---|---:|---|---|---|
 | **`ZXD3V15ZH_8M.bin`** | `8,388,608` | 甜点版 8MB 纯 BIOS Region | `0d01954bd250fab92cf6aa45fa6369ec` | `e0b9ab1e642c738a9189d74b5dfa98ee44cc4041eb65d93ab086d910421ac841` |
 | **`ZXD3V15ZH_DEF_8M.bin`** | `8,388,608` | 原版默认版 8MB 纯 BIOS 区（老显卡兼容） | `7acd14cd503de4a4e904e6aff2a07564` | `5cc6bb2ee032b18294b5b868096883c7234ab4485517d33b3a5b3e9acb156c8b` |
-| [`bak/afuwin.rom`](bak/afuwin.rom) | `8,388,608` | 原厂 8MB 纯 BIOS 底包（`KLX99117`） | `e6755117c0bbc53cd78b2bf4d0d39e29` | `0a2648b508b18e7052a57a997ddcec4d330323fabe4895081a4b79037b12f11c` |
+| [`原厂底包/afuwin.rom`](原厂底包/afuwin.rom) | `8,388,608` | 原厂 8MB 纯 BIOS 底包（`KLX99117`） | `e6755117c0bbc53cd78b2bf4d0d39e29` | `0a2648b508b18e7052a57a997ddcec4d330323fabe4895081a4b79037b12f11c` |
 
 </details>

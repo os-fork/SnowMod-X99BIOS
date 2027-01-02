@@ -2,7 +2,7 @@
 
 > `兼容性体检.bat` creates a local hardware report without running FPT. Review it and press C to copy. Share only the JSON, never logs or backups.
 
-> **Windows kit v6.5**　Run `一键刷写BIOS.bat`. Match the filename in `board.json` as menu numbers can change. `B` backs up, `R` restores a matching local backup, `I` shows details. Keep `backups/` and `logs/`. Use `A → B` for a full backup or `A → E` to flash only the BIOS region from a registered ROM.
+> **Windows kit v6.5**　Run `一键刷写BIOS.bat`. Match the filename in `board.json` as menu numbers can change. `B` backs up, `R` restores a matching local backup, `I` shows details. Keep `本机备份/` and `日志/` (legacy `备份/` auto-detected on restore). Use `A → B` for a full backup or `A → E` to flash only the BIOS region from a registered ROM.
 
 ### Variant Selection (MBR OS Drives MUST Use `_DEF`)
 
@@ -14,7 +14,7 @@
 > **Supported Motherboard**: JUXIESHI MACHINIST X99-V9S (`G796K-V1.0`, Single-Socket LGA2011-3 DDR4, non-C612 8-series chipset / `ME 9.1.40.1000` family, `PCHSTRP0=0x0020D483`, `$FID = G796K010`, `2025-09-05`, 16 MB SPI Flash) ｜ **Verification Status**: ⚠️ Not yet hardware-tested (community check-ins welcome!)
 > **Quick Entry**: [📥 Download One-Click Flash Kit](https://github.com/snow930/SnowMod-X99BIOS/releases/download/JXV9S/Juxieshi-X99-V9S-flash-kit.zip) ｜ [中文说明](README.md)
 
-Deeply customized based on the stock base image [`bak/machinist-x99-v9s.rom`](bak/machinist-x99-v9s.rom) (`machinist-x99-v9s.rom`, collected via GitHub Issue #57 from `miyconst/Mi899`) (`$FID = G796K010`, `2025-09-05`), fully preserving the stock first 8MB IFD/ME and SMBIOS/DMI hardware identifiers; provides Chinese–English reference & annotation menus, `A134C001` v5.1 full dynamic all-core turbo unlock and 3-rail IA/CLR/SA independent negative voltage offsets, power-limit decoupling, S3 resume persistence, stock native `PciBus` Resizable BAR dual switches, and hidden menu unlocks.
+Deeply customized based on the stock base image [`原厂底包/machinist-x99-v9s.rom`](原厂底包/machinist-x99-v9s.rom) (`machinist-x99-v9s.rom`, collected via GitHub Issue #57 from `miyconst/Mi899`) (`$FID = G796K010`, `2025-09-05`), fully preserving the stock first 8MB IFD/ME and SMBIOS/DMI hardware identifiers; provides Chinese–English reference & annotation menus, `A134C001` v5.1 full dynamic all-core turbo unlock and 3-rail IA/CLR/SA independent negative voltage offsets, power-limit decoupling, S3 resume persistence, stock native `PciBus` Resizable BAR dual switches, and hidden menu unlocks.
 
 ---
 
@@ -46,7 +46,7 @@ Deeply customized based on the stock base image [`bak/machinist-x99-v9s.rom`](ba
 
 1. Extract the package to a **short ASCII-only path** (e.g., `C:\JXV9S\`).
 2. Run `一键刷写BIOS.bat` as administrator. Check the board, PCB revision and boot mode.
-3. Select by filename, confirm the exact board ID and enter `Y`. The tool backs up to `backups/` and verifies readback.
+3. Select by filename, confirm the exact board ID and enter `Y`. The tool backs up to `本机备份/` and verifies readback.
 
 > Full writes are disabled by default. Reserve full ROMs for programmer recovery after checking the board.
 
@@ -100,7 +100,7 @@ A: Check the following in order:
 **Q: How do I roll back to my pre-flash backup or the stock base image?**  
 A:
 Use R in 一键刷写BIOS.bat to restore a verified local BIOS backup.
-* **Restore stock 16MB base image**: Copy [`bak/machinist-x99-v9s.rom`](bak/machinist-x99-v9s.rom) to the current directory and run `fptw64.exe -f machinist-x99-v9s.rom` in an elevated terminal (or write via SPI programmer).
+* **Restore stock 16MB base image**: Copy [`原厂底包/machinist-x99-v9s.rom`](原厂底包/machinist-x99-v9s.rom) to the current directory and run `fptw64.exe -f machinist-x99-v9s.rom` in an elevated terminal (or write via SPI programmer).
 * **Restore original Win10/11 microcode**: Run **`微码开关工具.bat`** and press **`R`** to restore losslessly.
 
 ---
@@ -110,7 +110,7 @@ Use R in 一键刷写BIOS.bat to restore a verified local BIOS backup.
 <details>
 <summary>⚙️ Click to expand: Low-level architecture & mod technical details</summary>
 
-Deeply customized based on the stock base image `bak/machinist-x99-v9s.rom` from `miyconst/Mi899` (`machinist-x99-v9s.rom`, `$FID = G796K010`, `2025-09-05`, GitHub Issue #57) (container, PE checksum, IFR/`$SPF` sync, font coverage, and four-way default storage checks all passed):
+Deeply customized based on the stock base image `原厂底包/machinist-x99-v9s.rom` from `miyconst/Mi899` (`machinist-x99-v9s.rom`, `$FID = G796K010`, `2025-09-05`, GitHub Issue #57) (container, PE checksum, IFR/`$SPF` sync, font coverage, and four-way default storage checks all passed):
 
 1. **Stock Base & `SnowMod-X99BIOS` Branding (IFD / ME / SMBIOS)**
    * Fully preserves the stock first 8MB IFD and `ME 9.1.40.1000` family (`PCHSTRP0 = 0x0020D483`) plus stock SMBIOS/DMI hardware identifiers;
@@ -152,7 +152,7 @@ Juxieshi-X99-V9S/
 ├─ 微码开关工具.bat            # Windows 10/11 Microsoft-signed microcode bypass script
 ├─ fpt.exe / fptw64.exe / fparts.txt / idrvdll32e.DLL / pmxdll32e.DLL
 ├─ README.md / README_EN.md             # Chinese & English documentation
-└─ bak/
+└─ 原厂底包/
    └─ machinist-x99-v9s.rom             # Stock 16MB base image ($FID = G796K010, 2025-09-05)
 ```
 
@@ -162,6 +162,6 @@ Juxieshi-X99-V9S/
 | **`JXV9SZH_DEF_8M.bin`** | `8,388,608` | Stock-defaults 8MB BIOS-only region (retains stock defaults for legacy/non-GOP GPUs) | `A6F7805B3BAD45C45BA32332748C8971` | `F9EB21BB36C46FF549C07BAD4D480A0683842684726572036C05ABAD8C50B0F2` |
 | **`JXV9SZH.ROM`** | `16,777,216` | Modded 16MB full image (first 8MB IFD/ME byte-identical to stock) | `8619C2FA65DCD69D39A305AA021CD8F5` | `41675E1457ECB6FB2DE5E07B70B91E5397DD0FC188B7D7BF1CB25EBE4D456EAF` |
 | **`JXV9SZH_DEF.ROM`** | `16,777,216` | Stock-defaults 16MB full image (first 8MB stock IFD/ME, stock defaults for legacy GPUs) | `4737383BC87CDC6DADB5DFC7ED28C3AE` | `C61F20FA96342347EE6DEEF4954173ED2C64BFAED96BE2EE750CA7EF76F7905D` |
-| [`bak/machinist-x99-v9s.rom`](bak/machinist-x99-v9s.rom) | `16,777,216` | Stock 16MB base image (`$FID = G796K010`, `2025-09-05`) | `E2C7F94F6E5C88958CD08CD8638D05B1` | `977740164B55FA5A748A3734EF44D45C975206126668CBE2FC6186021BB2A103` |
+| [`原厂底包/machinist-x99-v9s.rom`](原厂底包/machinist-x99-v9s.rom) | `16,777,216` | Stock 16MB base image (`$FID = G796K010`, `2025-09-05`) | `E2C7F94F6E5C88958CD08CD8638D05B1` | `977740164B55FA5A748A3734EF44D45C975206126668CBE2FC6186021BB2A103` |
 
 </details>

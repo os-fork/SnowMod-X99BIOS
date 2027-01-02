@@ -2,7 +2,7 @@
 
 > `兼容性体检.bat` 只读检测硬件，不运行 FPT。检查内容后按 C 复制。反馈时仅分享兼容性 JSON，切勿公开原始日志或备份。
 
-> **Windows 套件 v6.5**　运行 `一键刷写BIOS.bat`，以 `board.json` 和实际文件名为准，菜单编号随文件变化。`B` 仅备份，`R` 恢复本机备份，`I` 查看信息。请保存 `backups/` 和 `logs/`。`A → B` 单独备份整片，`A → E` 从已登记 ROM 提取并仅写 BIOS 区。
+> **Windows 套件 v6.5**　运行 `一键刷写BIOS.bat`，以 `board.json` 和实际文件名为准，菜单编号随文件变化。`B` 仅备份，`R` 恢复本机备份，`I` 查看信息。请保存 `本机备份/` 和 `日志/`（兼容读取旧版 `本机备份/`）。`A → B` 单独备份整片，`A → E` 从已登记 ROM 提取并仅写 BIOS 区。
 
 ### 选版必看（MBR 系统盘必选 `_DEF`）
 
@@ -13,9 +13,9 @@
 
 > **适用主板**：科脑 / PlexHD / Atermiter `ZX-99EV3 V1.51`（`$FID: A9EV3403`，16 MB SPI Flash；经核对与早期 `V1.31 (KLX99109)` 硬件基座一致）
 > **验证状态**：✅ 社区已实测（B 站玩家 [梅麗阿泰斯](https://www.bilibili.com/video/BV1mQCqz5ExC) 实机验证老版 `ZX-99EV3 V1.31` 刷入本 `X99-EV3 V1.51` 固件运行正常，实证 `V1.31 / V1.51` 同基座兼容）
-> **快速入口**：[📦 下载整合刷写包（Release Zip）](https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-EV3-V1.51/X99-EV3-flash-kit.zip) · [📄 官方原厂底包备份](bak/ZX-99EV3_V1.51.rom)
+> **快速入口**：[📦 下载整合刷写包（Release Zip）](https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-EV3-V1.51/X99-EV3-flash-kit.zip) · [📄 官方原厂底包备份](原厂底包/ZX-99EV3_V1.51.rom)
 
-本定制版 BIOS 基于 e5450.com 收录的 **`ZX-99EV3 V1.51`（`$FID: A9EV3403`, Build `03/31/2023`）** 原厂 16 MB 底包 [`bak/ZX-99EV3_V1.51.rom`](bak/ZX-99EV3_V1.51.rom) 深度定制，提供**中英对照与批注菜单、E5 v3 动态全核睿频与核/环/SA 三路独立降压（`A134C001` v5）、移植原生 Resizable BAR 以及隐藏超频与内存时序菜单全解锁**，同时完整保留原厂 IFD/ME、温控与网卡/声卡驱动。
+本定制版 BIOS 基于 e5450.com 收录的 **`ZX-99EV3 V1.51`（`$FID: A9EV3403`, Build `03/31/2023`）** 原厂 16 MB 底包 [`原厂底包/ZX-99EV3_V1.51.rom`](原厂底包/ZX-99EV3_V1.51.rom) 深度定制，提供**中英对照与批注菜单、E5 v3 动态全核睿频与核/环/SA 三路独立降压（`A134C001` v5）、移植原生 Resizable BAR 以及隐藏超频与内存时序菜单全解锁**，同时完整保留原厂 IFD/ME、温控与网卡/声卡驱动。
 
 ---
 
@@ -42,7 +42,7 @@
 ## 🚀 三步刷写与上手
 
 ### 第一步：刷入固件
-- **Windows 推荐方式（仅刷 8 MB BIOS 区）**：将整个 `Koenao-X99-EV3` 文件夹解压到**纯英文短路径**（例如 `D:\Koenao-X99-EV3`），右键 **`一键刷写BIOS.bat`** → **以管理员身份运行**。按提示选择 `[1]` 或 `[2]` 后，脚本会自动备份当前 8 MB BIOS 区为 **`backups/<run>-bios.bin`**，写入固件（当 FPT 询问是否继续时按 **`Y`**）。
+- **Windows 推荐方式（仅刷 8 MB BIOS 区）**：将整个 `Koenao-X99-EV3` 文件夹解压到**纯英文短路径**（例如 `D:\Koenao-X99-EV3`），右键 **`一键刷写BIOS.bat`** → **以管理员身份运行**。按提示选择 `[1]` 或 `[2]` 后，脚本会自动备份当前 8 MB BIOS 区为 **`本机本机备份/<run>-BIOS备份.bin`**，写入固件（当 FPT 询问是否继续时按 **`Y`**）。
 > Windows 默认关闭整片写入。完整 ROM 仅供核对板型后使用编程器恢复。
 
 ### 第二步：清 CMOS 并按需调节降压 / 倍频
@@ -89,7 +89,7 @@
   - 本固件已将原生 `Re-Size BAR` 直接绑定至 **`大于 4G 地址解码`（`Setup[0x17]`）单开关联动**（无需 `ReBarState.exe`）。只要确认 **`大于 4G 地址解码` = `启用`** 且 **`CSM 兼容支持` = `禁用`**，进系统用 GPU-Z 即可看到 `Resizable BAR: Enabled`；若个别老设备需要关闭 ReBAR，只需将 `大于 4G 地址解码` 改为 `禁用` 即可。
 - **Q：怎么回退到刷机前或官方原厂底包？**
 使用 一键刷写BIOS.bat 的 R 恢复已校验的本机 BIOS 备份。
-  - **回退到官方原厂底包**：将 [`bak/ZX-99EV3_V1.51.rom`](bak/ZX-99EV3_V1.51.rom) 复制到同级目录并执行 `fptw64.exe -f ZX-99EV3_V1.51.rom`（或配合 CH341A / XGecu 等编程器写入）。
+  - **回退到官方原厂底包**：将 [`原厂底包/ZX-99EV3_V1.51.rom`](原厂底包/ZX-99EV3_V1.51.rom) 复制到同级目录并执行 `fptw64.exe -f ZX-99EV3_V1.51.rom`（或配合 CH341A / XGecu 等编程器写入）。
   - **恢复 Windows 原版 Intel 微码**：再次以管理员身份运行 **`微码开关工具.bat`** 并按 **`R`** 即可无损还原。
 
 ---
@@ -100,7 +100,7 @@
 <summary>⚙️ 点击展开：底层架构与魔改技术详情</summary>
 
 1. **原厂硬件基座完整保留（含 `V1.31` / `V1.51` 对比说明）**
-   - 经核对早期 `V1.31 (KLX99109)` 与最新 `V1.51 (A9EV3403)` 的 IFD 分区、Intel ME (`11.0.9.1`)、`NCT5532D` Super I/O、声卡 `Azalia` 与 `IntelSetup (0x17CA)` 硬件基座一致，且 `V1.51` 新增了 Realtek UEFI UNDI 驱动（`8D59EBC8`）并更新了固件结构，故统一基于最新 `V1.51` 原厂底包 [`bak/ZX-99EV3_V1.51.rom`](bak/ZX-99EV3_V1.51.rom) 定制。
+   - 经核对早期 `V1.31 (KLX99109)` 与最新 `V1.51 (A9EV3403)` 的 IFD 分区、Intel ME (`11.0.9.1`)、`NCT5532D` Super I/O、声卡 `Azalia` 与 `IntelSetup (0x17CA)` 硬件基座一致，且 `V1.51` 新增了 Realtek UEFI UNDI 驱动（`8D59EBC8`）并更新了固件结构，故统一基于最新 `V1.51` 原厂底包 [`原厂底包/ZX-99EV3_V1.51.rom`](原厂底包/ZX-99EV3_V1.51.rom) 定制。
    - 完整保留原厂 `0x000000..0x7FFFFF`（IFD + Intel ME）、`FV_NVRAM` 边界结构、板载 SMBIOS/DMI (`DAF4BF89`)、开机 Logo (`Logo.bmp`)、`NCT5532D` SmartFan 温控、Realtek UEFI UNDI (`8D59EBC8`) 及原厂声卡/USB/NVMe 驱动；仅重打包 `FV_MAIN` (`0x890000..0xD90000`)、清理 `0x306F2` 微码 (`FV_BB` + `FIT`) 并同步更新默认存储。
 2. **中英对照与批注菜单 + SimSun 16px 点阵字库**
    - 完整汉化 `AMITSE` (`B1DA0ADF`, 152 条)、`Setup` (`899407D7`, 左栏 471 条 / 帮助 111 条) 与 `Platform` (`ABBCE13D`, 左栏 4,080 条 / 帮助 862 条)，保留 `[Original English Name]` 英文原名对照与 `[本固件]` 实效说明。
@@ -142,13 +142,13 @@ Koenao-X99-EV3/
 ├─ 微码开关工具.bat            # Windows 10/11 微软签名微码旁路脚本
 ├─ fpt.exe / fptw64.exe / fparts.txt / idrvdll32e.DLL / pmxdll32e.DLL
 ├─ README.md                            # 本说明文档
-└─ bak/
+└─ 原厂底包/
    └─ ZX-99EV3_V1.51.rom                # 原厂 ZX-99EV3 V1.51 16MB 底包（A9EV3403）
 ```
 
 | 文件 | 大小 | 说明 | MD5 | SHA-256 |
 | :--- | :--- | :--- | :--- | :--- |
-| [`bak/ZX-99EV3_V1.51.rom`](bak/ZX-99EV3_V1.51.rom) | `16,777,216` 字节 (`16MB`) | 原厂 `ZX-99EV3 V1.51` 16MB 底包备份（`A9EV3403`） | `a7030e1c38acf8245fcc83eb81bfcaa6` | `375734107e30855a40ab459a4d63aeda12cb10788d9ebc22f7767f0487a6d756` |
+| [`原厂底包/ZX-99EV3_V1.51.rom`](原厂底包/ZX-99EV3_V1.51.rom) | `16,777,216` 字节 (`16MB`) | 原厂 `ZX-99EV3 V1.51` 16MB 底包备份（`A9EV3403`） | `a7030e1c38acf8245fcc83eb81bfcaa6` | `375734107e30855a40ab459a4d63aeda12cb10788d9ebc22f7767f0487a6d756` |
 | `EV3ZH.ROM` | `16,777,216` 字节 (`16MB`) | 魔改 16MB 完整镜像（前 8MB IFD/ME 与原厂逐字节一致） | `f497ba9ef4335e2a48a44ae141468010` | `2320931b885e0848b4dbe806cd9c21245db0c9be6a7988dbafd4e1efffefc819` |
 | `EV3ZH_DEF.ROM` | `16,777,216` 字节 (`16MB`) | 原版默认版 16MB 完整镜像（前 8MB 原厂 IFD/ME，保持原厂默认设置，老显卡兼容） | `b413d72628a4f60d43a55dabcb8e8b66` | `8cadd4b35ee9075939149813aaceb44719053f55dade75934bac9da34adb5bd6` |
 | `EV3ZH_8M.bin` | `8,388,608` 字节 (`8MB`) | 魔改 8MB 纯 BIOS 区（`0x800000..0xFFFFFF`，Windows 下 FPT `-bios` 推荐） | `4df28a66bc643507956d9b54b37eceb6` | `0a44750e2482c64319ddb010cceec1d7f4ff1704653f38c07f80a973c9f86a73` |

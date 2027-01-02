@@ -12,7 +12,7 @@
 > **适用主板**：技嘉 Gigabyte GA-X99-UD4 (rev. 1.0)（单路 LGA2011-3，DDR4，`$FID = 8A07AG07`，官方 BIOS `F22`，16 MB SPI Flash，**非标准 14 MB BIOS 布局 + DualBIOS**）｜ **验证状态**：⚠️ **未实机测试（Untested on real hardware）** —— **仅限 SPI 编程器整片 16 MB 刷写！**
 > **快速入口**：[English](README_EN.md)
 
-基于技嘉官方 [`bak/X99UD4.F22`](bak/X99UD4.F22)（MD5 `e3f1118ad33f748cb1f00f16e986e834`，16 MB）深度定制。因 GA-X99-UD4 采用**非标准 14 MB BIOS IFD 布局**（`Desc 4 KB` + `GbE 8 KB` + `ME 2,036 KB` + **`BIOS 14 MB`**，`FV[1]` 起始于 `0x280000`），且大厂原厂带签名保护，本板**不提供 `_8M.bin` 与 Windows `fptw64` 一键刷写脚本，严禁使用技嘉 Q-Flash / Efiflash 强刷**；请使用 **CH341A / RT809F 等 SPI 编程器**整片写入 16 MB `.ROM`。
+基于技嘉官方 [`原厂底包/X99UD4.F22`](原厂底包/X99UD4.F22)（MD5 `e3f1118ad33f748cb1f00f16e986e834`，16 MB）深度定制。因 GA-X99-UD4 采用**非标准 14 MB BIOS IFD 布局**（`Desc 4 KB` + `GbE 8 KB` + `ME 2,036 KB` + **`BIOS 14 MB`**，`FV[1]` 起始于 `0x280000`），且大厂原厂带签名保护，本板**不提供 `_8M.bin` 与 Windows `fptw64` 一键刷写脚本，严禁使用技嘉 Q-Flash / Efiflash 强刷**；请使用 **CH341A / RT809F 等 SPI 编程器**整片写入 16 MB `.ROM`。
 
 ---
 
@@ -48,6 +48,6 @@
 
 | 文件 | 大小 | MD5 | SHA-256 |
 |---|---|---|---|
-| `bak/X99UD4.F22` | `16,777,216` B | `e3f1118ad33f748cb1f00f16e986e834` | `d4df492298af3c4d84d0fe571fed680d9afcbf662692afdf1ebc00bda2ac4e15` |
+| `原厂底包/X99UD4.F22` | `16,777,216` B | `e3f1118ad33f748cb1f00f16e986e834` | `d4df492298af3c4d84d0fe571fed680d9afcbf662692afdf1ebc00bda2ac4e15` |
 | `GAX99UD4.ROM` | `16,777,216` B | `ca05ed60331379022b05bf9de362a8dc` | `8ca0da01f005957ee011fc233ad0592ad44a55778a0e6d5e0752b887c9c56dd5` |
 | `GAX99UD4_DEF.ROM` | `16,777,216` B | `e0e83ad0231b2a09b40754624f5e4cd3` | `785aede9a80b18de43521e8cbad8f5218849569ba585a83fafc91b24590220c9` |

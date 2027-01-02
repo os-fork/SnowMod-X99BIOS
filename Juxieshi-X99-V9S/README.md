@@ -2,7 +2,7 @@
 
 > `兼容性体检.bat` 只读检测硬件，不运行 FPT。检查内容后按 C 复制。反馈时仅分享兼容性 JSON，切勿公开原始日志或备份。
 
-> **Windows 套件 v6.5**　运行 `一键刷写BIOS.bat`，以 `board.json` 和实际文件名为准，菜单编号随文件变化。`B` 仅备份，`R` 恢复本机备份，`I` 查看信息。请保存 `backups/` 和 `logs/`。`A → B` 单独备份整片，`A → E` 从已登记 ROM 提取并仅写 BIOS 区。
+> **Windows 套件 v6.5**　运行 `一键刷写BIOS.bat`，以 `board.json` 和实际文件名为准，菜单编号随文件变化。`B` 仅备份，`R` 恢复本机备份，`I` 查看信息。请保存 `本机备份/` 和 `日志/`（兼容读取旧版 `本机备份/`）。`A → B` 单独备份整片，`A → E` 从已登记 ROM 提取并仅写 BIOS 区。
 
 ### 选版必看（MBR 系统盘必选 `_DEF`）
 
@@ -14,7 +14,7 @@
 > **适用主板**：巨械师 MACHINIST X99-V9S（`G796K-V1.0`，单路 LGA2011-3 DDR4，非 C612 8 系芯片组 / `ME 9.1.40.1000` 家族，`PCHSTRP0=0x0020D483`，`$FID = G796K010`，`2025-09-05`，16 MB SPI Flash） ｜ **验证状态**：⚠️ 暂未实机测试（欢迎刷入实测打卡反馈！）
 > **快速入口**：[📥 下载一键刷写套件](https://github.com/snow930/SnowMod-X99BIOS/releases/download/JXV9S/Juxieshi-X99-V9S-flash-kit.zip) ｜ [English](README_EN.md)
 
-基于 `miyconst/Mi899` 收录的 `machinist-x99-v9s.rom` 原厂底包 [`bak/machinist-x99-v9s.rom`](bak/machinist-x99-v9s.rom)（`$FID = G796K010`，`2025-09-05`，GitHub Issue #57 征集）深度定制，完整保留原厂前 8MB IFD/ME 与 SMBIOS/DMI 硬件标识；提供中英对照与批注菜单、`A134C001` v5.1 全动态鸡血与 IA/CLR/SA 三路独立负压、功耗墙解耦、S3 唤醒保活、原厂原生 `PciBus` Resizable BAR 双开关与隐藏菜单解锁。
+基于 `miyconst/Mi899` 收录的 `machinist-x99-v9s.rom` 原厂底包 [`原厂底包/machinist-x99-v9s.rom`](原厂底包/machinist-x99-v9s.rom)（`$FID = G796K010`，`2025-09-05`，GitHub Issue #57 征集）深度定制，完整保留原厂前 8MB IFD/ME 与 SMBIOS/DMI 硬件标识；提供中英对照与批注菜单、`A134C001` v5.1 全动态鸡血与 IA/CLR/SA 三路独立负压、功耗墙解耦、S3 唤醒保活、原厂原生 `PciBus` Resizable BAR 双开关与隐藏菜单解锁。
 
 ---
 
@@ -44,7 +44,7 @@
 
 1. 将解压后的目录放到**纯英文短路径**下（例如 `C:\JXV9S\`）。
 2. 以管理员身份运行 `一键刷写BIOS.bat`，核对型号、PCB 版本和引导模式。
-3. 按文件名选择固件，核对完整型号后输入 `Y`。脚本先备份到 `backups/`，写入后回读校验。
+3. 按文件名选择固件，核对完整型号后输入 `Y`。脚本先备份到 `本机备份/`，写入后回读校验。
 
 > Windows 默认关闭整片写入。完整 ROM 仅供核对板型后使用编程器恢复。
 
@@ -98,7 +98,7 @@ A：请依次检查：
 **Q：怎么回退到刷机前或原厂底包？**  
 A：
 使用 一键刷写BIOS.bat 的 R 恢复已校验的本机 BIOS 备份。
-* **退回原厂 16MB 底包**：将 [`bak/machinist-x99-v9s.rom`](bak/machinist-x99-v9s.rom) 复制到当前目录后管理员终端执行 `fptw64.exe -f machinist-x99-v9s.rom`（或编程器整片写入）。
+* **退回原厂 16MB 底包**：将 [`原厂底包/machinist-x99-v9s.rom`](原厂底包/machinist-x99-v9s.rom) 复制到当前目录后管理员终端执行 `fptw64.exe -f machinist-x99-v9s.rom`（或编程器整片写入）。
 * **恢复 Win10/11 原版微码**：运行 **`微码开关工具.bat`** 按 **`R`** 即可一键还原。
 
 ---
@@ -108,7 +108,7 @@ A：
 <details>
 <summary>⚙️ 点击展开：底层架构与魔改技术详情</summary>
 
-基于 `miyconst/Mi899` 收录的 `machinist-x99-v9s.rom` 原厂底包 `bak/machinist-x99-v9s.rom`（`$FID = G796K010`，`2025-09-05`，GitHub Issue #57 征集）深度定制（已完成容器、PE 校验和、IFR/`$SPF` 同步、字库覆盖与四重默认存储校验）：
+基于 `miyconst/Mi899` 收录的 `machinist-x99-v9s.rom` 原厂底包 `原厂底包/machinist-x99-v9s.rom`（`$FID = G796K010`，`2025-09-05`，GitHub Issue #57 征集）深度定制（已完成容器、PE 校验和、IFR/`$SPF` 同步、字库覆盖与四重默认存储校验）：
 
 1. **原厂基底与 `SnowMod-X99BIOS` 品牌印记（IFD / ME / SMBIOS）**
    * 完整保留原厂前 8MB IFD 与 `ME 9.1.40.1000` 家族（`PCHSTRP0 = 0x0020D483`）及原厂 SMBIOS/DMI 硬件标识；
@@ -150,7 +150,7 @@ Juxieshi-X99-V9S/
 ├─ 微码开关工具.bat            # Windows 10/11 微软签名微码旁路脚本
 ├─ fpt.exe / fptw64.exe / fparts.txt / idrvdll32e.DLL / pmxdll32e.DLL
 ├─ README.md / README_EN.md             # 中英文说明文档
-└─ bak/
+└─ 原厂底包/
    └─ machinist-x99-v9s.rom             # 原厂 16MB 底包（$FID = G796K010，2025-09-05）
 ```
 
@@ -160,6 +160,6 @@ Juxieshi-X99-V9S/
 | **`JXV9SZH_DEF_8M.bin`** | `8,388,608` | 原版默认版 8MB 纯 BIOS 区（保持原厂默认设置，老显卡/无 GOP 兼容） | `A6F7805B3BAD45C45BA32332748C8971` | `F9EB21BB36C46FF549C07BAD4D480A0683842684726572036C05ABAD8C50B0F2` |
 | **`JXV9SZH.ROM`** | `16,777,216` | 魔改 16MB 完整镜像（前 8MB IFD/ME 与原厂逐字节一致） | `8619C2FA65DCD69D39A305AA021CD8F5` | `41675E1457ECB6FB2DE5E07B70B91E5397DD0FC188B7D7BF1CB25EBE4D456EAF` |
 | **`JXV9SZH_DEF.ROM`** | `16,777,216` | 原版默认版 16MB 完整镜像（前 8MB 原厂 IFD/ME，保持原厂默认设置，老显卡兼容） | `4737383BC87CDC6DADB5DFC7ED28C3AE` | `C61F20FA96342347EE6DEEF4954173ED2C64BFAED96BE2EE750CA7EF76F7905D` |
-| [`bak/machinist-x99-v9s.rom`](bak/machinist-x99-v9s.rom) | `16,777,216` | 原厂 16MB 底包（`$FID = G796K010`，`2025-09-05`） | `E2C7F94F6E5C88958CD08CD8638D05B1` | `977740164B55FA5A748A3734EF44D45C975206126668CBE2FC6186021BB2A103` |
+| [`原厂底包/machinist-x99-v9s.rom`](原厂底包/machinist-x99-v9s.rom) | `16,777,216` | 原厂 16MB 底包（`$FID = G796K010`，`2025-09-05`） | `E2C7F94F6E5C88958CD08CD8638D05B1` | `977740164B55FA5A748A3734EF44D45C975206126668CBE2FC6186021BB2A103` |
 
 </details>

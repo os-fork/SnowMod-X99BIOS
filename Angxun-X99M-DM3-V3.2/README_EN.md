@@ -2,7 +2,7 @@
 
 > `兼容性体检.bat` creates a local hardware report without running FPT. Review it and press C to copy. Share only the JSON, never logs or backups.
 
-> **Windows kit v6.5**　Run `一键刷写BIOS.bat`. Match the filename in `board.json` as menu numbers can change. `B` backs up, `R` restores a matching local backup, `I` shows details. Keep `backups/` and `logs/`. Use `A → B` for a full backup or `A → E` to flash only the BIOS region from a registered ROM.
+> **Windows kit v6.5**　Run `一键刷写BIOS.bat`. Match the filename in `board.json` as menu numbers can change. `B` backs up, `R` restores a matching local backup, `I` shows details. Keep `本机备份/` and `日志/` (legacy `备份/` auto-detected on restore). Use `A → B` for a full backup or `A → E` to flash only the BIOS region from a registered ROM.
 
 ### Variant Selection (MBR OS Drives MUST Use `_DEF`)
 
@@ -44,7 +44,7 @@ Deeply customized from `X9DM3008.bin` inside Angxun's official `X99M-DM3 V3.2` p
 
 1. Extract the directory to a **short ASCII-only path** (such as `C:\AXDM3\`).
 2. Run `一键刷写BIOS.bat` as administrator. Check the board, PCB revision and boot mode.
-3. Select by filename, confirm the exact board ID and enter `Y`. The tool backs up to `backups/` and verifies readback.
+3. Select by filename, confirm the exact board ID and enter `Y`. The tool backs up to `本机备份/` and verifies readback.
 > Full writes are disabled by default. Reserve full ROMs for programmer recovery after checking the board.
 
 ### Step 2: Clear CMOS & Tune Undervolt as Needed
@@ -87,7 +87,7 @@ Deeply customized from `X9DM3008.bin` inside Angxun's official `X99M-DM3 V3.2` p
 **Q: What if the screen stays black after flashing, POST hangs, or an older GPU shows no display?**  
 A: If the machine is black-screen / unable to boot into Windows, **do NOT** retry flashing from Windows — use an **SPI programmer** directly as follows:
 1. If you use an older GPU or mining card without UEFI GOP, flash the full 16MB **[`AXDM3ZH_DEF.ROM`](AXDM3ZH_DEF.ROM)** (Stock-Defaults edition with CSM enabled and stock unmodified `PpmInitialize` aligned with H81 `X99-QD4`) using an SPI programmer, then **unplug power and clear CMOS (remove coin cell)** before powering on — or restore your original pre-flash backup to verify hardware health;
-2. If the latest `AXDM3ZH_DEF.ROM` still fails to POST after clearing CMOS, flash the single-variable diagnostic image **[`diag/AXDM3ZH_DIAG_NOS3PEI_DEF.ROM`](diag/AXDM3ZH_DIAG_NOS3PEI_DEF.ROM)** (identical to `AXDM3ZH_DEF.ROM` except **`A134S3Pei` is removed from `FV[2]`**) via SPI programmer, and share the pre-flash `backups/<run>-bios.bin` so we can check for board-revision (`$FID` / Super-I/O) or `A134S3Pei` differences.
+2. If the latest `AXDM3ZH_DEF.ROM` still fails to POST after clearing CMOS, flash the single-variable diagnostic image **[`diag/AXDM3ZH_DIAG_NOS3PEI_DEF.ROM`](diag/AXDM3ZH_DIAG_NOS3PEI_DEF.ROM)** (identical to `AXDM3ZH_DEF.ROM` except **`A134S3Pei` is removed from `FV[2]`**) via SPI programmer, and share the pre-flash `本机备份/<run>-BIOS备份.bin` so we can check for board-revision (`$FID` / Super-I/O) or `A134S3Pei` differences.
 
 **Q: GPU-Z still shows `Resizable BAR` as `Disabled` in Windows. How do I troubleshoot?**  
 A: Check the following in order:
@@ -98,7 +98,7 @@ A: Check the following in order:
 **Q: How do I roll back to my pre-flash backup or the official factory base image? (Only when the system still boots)**  
 A:
 Use R in 一键刷写BIOS.bat to restore a verified local BIOS backup.
-* **Restore factory 16MB base image**: Copy [`bak/X9DM3008.bin`](bak/X9DM3008.bin) to the current directory and run `fptw64.exe -f X9DM3008.bin` as Administrator.
+* **Restore factory 16MB base image**: Copy [`原厂底包/X9DM3008.bin`](原厂底包/X9DM3008.bin) to the current directory and run `fptw64.exe -f X9DM3008.bin` as Administrator.
 * **Restore stock Win10/11 microcode**: Run **`微码开关工具.bat`** and press **`R`** for one-click restoration.
 
 ---
@@ -111,7 +111,7 @@ Use R in 一键刷写BIOS.bat to restore a verified local BIOS backup.
 Deeply customized from `X9DM3008.bin` inside Angxun's official `X99M-DM3 V3.2` package `X99M_DM3V3.2_008_2024-7-19.rar` (`$FID = X9DM3008`, SMBIOS `INTEL / X99-DM3 / V3.2`, 2024-07-19) — all FV/FFS checksums, LZMA stream round-trips, SimSun 16px zero-missing-glyph bitmap font, 4-store default sync, `audit-ffs`, and byte-for-byte factory IFD/ME verification completed:
 
 1. **Factory Base & `SnowMod-X99BIOS` Branding (IFD / ME / SMBIOS)**
-   * The first 8MB (`0x00000000–0x007FFFFF`, IFD + Intel ME `9.1.30.1008`) of `AXDM3ZH.ROM` and `AXDM3ZH_DEF.ROM` is byte-for-byte identical to [`bak/X9DM3008.bin`](bak/X9DM3008.bin);
+   * The first 8MB (`0x00000000–0x007FFFFF`, IFD + Intel ME `9.1.30.1008`) of `AXDM3ZH.ROM` and `AXDM3ZH_DEF.ROM` is byte-for-byte identical to [`原厂底包/X9DM3008.bin`](原厂底包/X9DM3008.bin);
    * `AMITSE.efi` header/footer strings updated to `SnowMod-X99BIOS` (preserving `%04x` / `%x.%02x.%04x` format specifiers with PE `CheckSum` recalculated), keeping the factory boot Splash Logo (`7BB28B99`);
    * `SnowModBrandDxe` (`5A90D301`, `4,184 B`) updates Type 0 (`SnowMod-AXDM311-v5.5` / `12/13/2026`), Type 1, Type 2 Version (`V3.2 / SnowMod-v5.1`), and the first Type 11 OEM string at `ReadyToBoot`, **preserving the factory Type 2 board manufacturer and product name**.
 2. **Chinese–English Reference & Annotation Menus + SimSun 16px Bitmap Font**
@@ -119,7 +119,7 @@ Deeply customized from `X9DM3008.bin` inside Angxun's official `X99M-DM3 V3.2` p
    * Built a **912-glyph** (`103` narrow + `809` wide glyphs) `SimSun 16px` 1bpp `SimpleFont` bitmap font from scratch, verified via `x99_bios_localize.py verify` with **0 missing glyphs, 0 blank bitmaps, 0 terminology blacklist hits, and 100% format-specifier parity**.
 3. **`A134C001` v5.6 Full-Dynamic Turbo Unlock + IA/CLR/SA Independent Undervolt + `A134S3Pei` (Stock `PpmInitialize` Retained)**
    * Injected `A134C001` v5.6 targeting this board's `IntelSetup` layout (total size **`0x17CB`** bytes: `OverClocking Feature = 0x161E`, `PL1/PL2 = 0x13B5/0x13BC`, `Core Max OC Ratio = 0x1640`, `Core Voltage Offset/Prefix = 0x1644/0x1646`, `CLR Max OC Ratio = 0x167B`, `CLR Voltage Offset/Prefix = 0x167F/0x1681`, `Uncore (SA) = 0x1684/0x1686`, `CLR Min Ratio = 0x17A7`), supporting full-dynamic turbo unlock, IFR PL1/PL2 & `PL1 Tau` readback, CPU fused-TDP `Auto` policy, and 3-rail IA / CLR / SA `[-]` negative voltage offsets (`5–110 mV`, `5 mV` steps) — all audited via `audit_dxe_driver.py audit-ffs`;
-   * **Stock `PpmInitialize (3FFCAE95)` retained unmodified**: Following hardware lessons from the fellow H81 + `ME 9.1.30.1008` platform (`X99-QD4`) and `Koenao-X99D4M4`, this board is included in `ORIG_PPM_BOARDS` and keeps the byte-identical stock `PpmInitialize` from [`bak/X9DM3008.bin`](bak/X9DM3008.bin) (including outer `0x13 DXE_DEPEX`) to avoid reboot black-screen / multiplier lock issues;
+   * **Stock `PpmInitialize (3FFCAE95)` retained unmodified**: Following hardware lessons from the fellow H81 + `ME 9.1.30.1008` platform (`X99-QD4`) and `Koenao-X99D4M4`, this board is included in `ORIG_PPM_BOARDS` and keeps the byte-identical stock `PpmInitialize` from [`原厂底包/X9DM3008.bin`](原厂底包/X9DM3008.bin) (including outer `0x13 DXE_DEPEX`) to avoid reboot black-screen / multiplier lock issues;
    * Injected 32-bit XIP PEIM `A134S3Pei` (`A134C001-0002`, `ImageBase = 0xFFEAED98`) into `FV[2]` free `PAD` (`0xEAED40`, preserving microcode/FIT/VTF offsets); also includes the single-variable diagnostic build `diag/AXDM3ZH_DIAG_NOS3PEI_DEF.ROM` with only `A134S3Pei` removed.
 4. **Hidden Overclocking Menu Unlocks (Memory Timings Already Open in Stock)**
    * Removed `SUPPRESS_IF` restrictions for Xeon E5 CPUs on `OverClocking Feature (0x03F0)`, `Page Policy (0x007D)`, `Memory Training (0x007E)`, and `XE Ratio Limit (0x0381)`;
@@ -153,7 +153,7 @@ Angxun-X99M-DM3-V3.2/
 ├─ diag/
 │  ├─ AXDM3ZH_DIAG_NOS3PEI_DEF.ROM      # Single-variable diag 16MB image (A134S3Pei removed; for SPI programmer)
 │  └─ AXDM3ZH_DIAG_NOS3PEI_DEF_8M.bin   # Single-variable diag 8MB BIOS region (A134S3Pei removed)
-└─ bak/
+└─ 原厂底包/
    └─ X9DM3008.bin                      # Factory 16MB base dump ($FID = X9DM3008)
 ```
 
@@ -165,6 +165,6 @@ Angxun-X99M-DM3-V3.2/
 | **`AXDM3ZH_DEF.ROM`** | `16,777,216` | Stock-defaults 16MB full image (first 8MB factory IFD/ME, stock defaults, legacy GPU compatible) | `827e9ccdbade9e12eefc103503a33c1b` | `6575b03f0970f5ad98e30f089ee385a91a9592b785437bba7c72aa04b005fab8` |
 | [`diag/AXDM3ZH_DIAG_NOS3PEI_DEF_8M.bin`](diag/AXDM3ZH_DIAG_NOS3PEI_DEF_8M.bin) | `8,388,608` | Single-variable diag 8MB image (`_DEF` with only `A134S3Pei` removed) | `b4704bb14fd1068d84546e1eb90a4f0e` | `97e160096df2e048da9270157e4e5cf827d1119edfc8d427e59fa7b3db8f5580` |
 | [`diag/AXDM3ZH_DIAG_NOS3PEI_DEF.ROM`](diag/AXDM3ZH_DIAG_NOS3PEI_DEF.ROM) | `16,777,216` | Single-variable diag 16MB image (`_DEF` with only `A134S3Pei` removed; SPI programmer) | `5e5559607255e8b352d2e6eaa0027c80` | `1cb90c2009c3a8050c15d4a30dcbfb8bf1b99106b21e1762703779f37af4540a` |
-| [`bak/X9DM3008.bin`](bak/X9DM3008.bin) | `16,777,216` | Factory 16MB base dump (`X9DM3008`, 2024-07-19) | `88ead35f85ee9054fc23866c6522b6f4` | `75debd9bf304d2df75f48cf555c2c0c365a444ecad11d8bba2f8f504109204e8` |
+| [`原厂底包/X9DM3008.bin`](原厂底包/X9DM3008.bin) | `16,777,216` | Factory 16MB base dump (`X9DM3008`, 2024-07-19) | `88ead35f85ee9054fc23866c6522b6f4` | `75debd9bf304d2df75f48cf555c2c0c365a444ecad11d8bba2f8f504109204e8` |
 
 </details>

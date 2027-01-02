@@ -2,7 +2,7 @@
 
 > `兼容性体检.bat` creates a local hardware report without running FPT. Review it and press C to copy. Share only the JSON, never logs or backups.
 
-> **Windows kit v6.5**　Run `一键刷写BIOS.bat`. Match the filename in `board.json` as menu numbers can change. `B` backs up, `R` restores a matching local backup, `I` shows details. Keep `backups/` and `logs/`. Use `A → B` for a full backup or `A → E` to flash only the BIOS region from a registered ROM.
+> **Windows kit v6.5**　Run `一键刷写BIOS.bat`. Match the filename in `board.json` as menu numbers can change. `B` backs up, `R` restores a matching local backup, `I` shows details. Keep `本机备份/` and `日志/` (legacy `备份/` auto-detected on restore). Use `A → B` for a full backup or `A → E` to flash only the BIOS region from a registered ROM.
 
 ### Variant Selection (MBR OS Drives MUST Use `_DEF`)
 
@@ -13,9 +13,9 @@
 
 > **Supported Motherboard**: KOENAO X99D4M4 (`ZX-X99D4M4 V1.13` / `$FID: X99M4004`, 16 MB SPI Flash); **do NOT cross-flash with the `V1.11` revision [`Koenao-ZX-X99D4M4-V1.11`](../Koenao-ZX-X99D4M4-V1.11/) (`$FID: X99M4003`, `2023-09-05`)!**
 > **Verification Status**: ✅ Community-tested (Bilibili user [激棍浩克](https://www.bilibili.com/video/BV1mQCqz5ExC) confirmed Windows tool flash running normally; note: another user reported black screen/unable to enter BIOS and missing memory timing menu/logo mismatch—for legacy/non-GOP GPUs choose `[2]` Stock-Defaults `_DEF` and always keep a stock backup)
-> **Quick Entry**: [📦 Download All-in-One Flash Kit (Release Zip)](https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-D4M4-V1.13/X99-D4M4-flash-kit.zip) · [📄 Stock Base Image Backup](bak/X99D4M4.ROM) ｜ [中文说明](README.md)
+> **Quick Entry**: [📦 Download All-in-One Flash Kit (Release Zip)](https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-D4M4-V1.13/X99-D4M4-flash-kit.zip) · [📄 Stock Base Image Backup](原厂底包/X99D4M4.ROM) ｜ [中文说明](README.md)
 
-This modded BIOS is built from the **KOENAO X99D4M4 (`ZX-X99D4M4 V1.13`, `$FID: X99M4004`, Build `10/30/2023`)** stock 16 MB base image [`bak/X99D4M4.ROM`](bak/X99D4M4.ROM) archived by e5450.com, delivering **Chinese–English reference-and-annotation menus, E5 v3 all-core turbo with 3-rail Core/Ring/SA independent undervolting (`A134C001` v5.6), native Resizable BAR enabled out of the box, and full unlocking of hidden overclocking and memory timing menus**, while keeping stock IFD/ME and onboard drivers completely intact.
+This modded BIOS is built from the **KOENAO X99D4M4 (`ZX-X99D4M4 V1.13`, `$FID: X99M4004`, Build `10/30/2023`)** stock 16 MB base image [`原厂底包/X99D4M4.ROM`](原厂底包/X99D4M4.ROM) archived by e5450.com, delivering **Chinese–English reference-and-annotation menus, E5 v3 all-core turbo with 3-rail Core/Ring/SA independent undervolting (`A134C001` v5.6), native Resizable BAR enabled out of the box, and full unlocking of hidden overclocking and memory timing menus**, while keeping stock IFD/ME and onboard drivers completely intact.
 
 ---
 
@@ -42,7 +42,7 @@ This modded BIOS is built from the **KOENAO X99D4M4 (`ZX-X99D4M4 V1.13`, `$FID: 
 ## 🚀 Three-Step Flash & Quick Start
 
 ### Step 1: Flash Firmware
-- **Windows Recommended (8 MB BIOS Region Only)**: Extract the entire `Koenao-X99D4M4` folder to an **ASCII-only path** (e.g., `D:\Koenao-X99D4M4`), right-click **`一键刷写BIOS.bat`** → **Run as administrator**. After selecting `[1]` or `[2]`, the script automatically backs up the current 8 MB BIOS region to **`backups/<run>-bios.bin`** and writes the firmware (press **`Y`** when FPT prompts for confirmation).
+- **Windows Recommended (8 MB BIOS Region Only)**: Extract the entire `Koenao-X99D4M4` folder to an **ASCII-only path** (e.g., `D:\Koenao-X99D4M4`), right-click **`一键刷写BIOS.bat`** → **Run as administrator**. After selecting `[1]` or `[2]`, the script automatically backs up the current 8 MB BIOS region to **`本机备份/<run>-BIOS备份.bin`** and writes the firmware (press **`Y`** when FPT prompts for confirmation).
 > Full writes are disabled by default. Reserve full ROMs for programmer recovery after checking the board.
 
 ### Step 2: Clear CMOS & Tune Undervolting / Multipliers as Needed
@@ -92,7 +92,7 @@ This modded BIOS is built from the **KOENAO X99D4M4 (`ZX-X99D4M4 V1.13`, `$FID: 
   - Also confirm your GPU and its driver support Resizable BAR, and that the OS drive boots in GPT + pure UEFI mode (this board does not require running `ReBarState.exe`).
 - **Q: How do I roll back to my pre-flash backup or the stock factory image?**
 Use R in 一键刷写BIOS.bat to restore a verified local BIOS backup.
-  - **Restore stock factory image**: Copy [`bak/X99D4M4.ROM`](bak/X99D4M4.ROM) to the same directory and run `fptw64.exe -f X99D4M4.ROM` (or flash using a CH341A / XGecu programmer).
+  - **Restore stock factory image**: Copy [`原厂底包/X99D4M4.ROM`](原厂底包/X99D4M4.ROM) to the same directory and run `fptw64.exe -f X99D4M4.ROM` (or flash using a CH341A / XGecu programmer).
   - **Restore stock Windows Intel microcode**: Run **`微码开关工具.bat`** again as Administrator and press **`R`** for a lossless restore.
 
 ---
@@ -146,13 +146,13 @@ Koenao-X99D4M4/
 ├─ 微码开关工具.bat            # Windows 10/11 Microsoft-signed microcode bypass script
 ├─ fpt.exe / fptw64.exe / fparts.txt / idrvdll32e.DLL / pmxdll32e.DLL
 ├─ README.md                            # Chinese documentation
-└─ bak/
+└─ 原厂底包/
    └─ X99D4M4.ROM                       # Official/stock 16MB full base image backup (X99M4004)
 ```
 
 | File | Size | Description | MD5 | SHA-256 |
 | :--- | :--- | :--- | :--- | :--- |
-| [`bak/X99D4M4.ROM`](bak/X99D4M4.ROM) | `16,777,216` bytes (`16MB`) | Official/stock 16MB full base image backup (`X99M4004`) | `be54a67067be40407e3c471a7e393621` | `383d618828c9de9202b06f4d3247f1a583b6cc3a45ce16514092ddd2ba40d522` |
+| [`原厂底包/X99D4M4.ROM`](原厂底包/X99D4M4.ROM) | `16,777,216` bytes (`16MB`) | Official/stock 16MB full base image backup (`X99M4004`) | `be54a67067be40407e3c471a7e393621` | `383d618828c9de9202b06f4d3247f1a583b6cc3a45ce16514092ddd2ba40d522` |
 | `D4M4ZH.ROM` | `16,777,216` bytes (`16MB`) | Modded 16MB full image (first 8MB IFD/ME byte-identical to stock) | `21c6e29edf9ef53658b7fddb6c743452` | `68e6880df8d5ee1aed62007286fa7a3e7d4169ab9b6a5e4855b40c1712e8efe2` |
 | `D4M4ZH_DEF.ROM` | `16,777,216` bytes (`16MB`) | Stock-defaults 16MB full image (first 8MB stock IFD/ME, keeps stock defaults, legacy GPU compatible) | `54ba7ea30cd7c7edd3bf636d89a6022d` | `58c0a82fb8fe4e194519879ff1508804a0ab27b6ec8788b671cabc502f229c7c` |
 | `D4M4ZH_8M.bin` | `8,388,608` bytes (`8MB`) | Modded 8MB BIOS-only region (`0x800000..0xFFFFFF`, recommended for Windows FPT `-bios`) | `ef62f4fd3ea15e3e6efcc821d0bedf17` | `a761463cd9981cc9e8911b9d2b4e2fe5352b9498facbdcc0470facc224ec80a3` |

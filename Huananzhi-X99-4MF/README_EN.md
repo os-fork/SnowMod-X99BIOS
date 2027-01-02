@@ -54,7 +54,7 @@ Deeply customized based on the official HUANANZHI `X99-4MF` package [`X99-4MF202
 <details>
 <summary>⚙️ Click to expand: Low-level architecture & mod details</summary>
 
-1. **Stock Base & `SnowMod-X99BIOS` Branding**: First 8MB (IFD + ME `9.1.30.1008`) is byte-for-byte identical to [`bak/X94MF005.bin`](bak/X94MF005.bin); `AMITSE` top/bottom banners updated to `SnowMod-X94MF-v5.6`; `SnowModBrandDxe` (`5A90D301`, `4,184 B`) updates Type 0/1, Type 2 Version (`V1.0 / SnowMod-v5.5`), and first Type 11 at `ReadyToBoot` (preserving stock Type 2 vendor/model); injected adaptive `SnowModGopLogoDxe` (`5A90D302`) with equal-length `PAD` replacing `7BB28B99`.
+1. **Stock Base & `SnowMod-X99BIOS` Branding**: First 8MB (IFD + ME `9.1.30.1008`) is byte-for-byte identical to [`原厂底包/X94MF005.bin`](原厂底包/X94MF005.bin); `AMITSE` top/bottom banners updated to `SnowMod-X94MF-v5.6`; `SnowModBrandDxe` (`5A90D301`, `4,184 B`) updates Type 0/1, Type 2 Version (`V1.0 / SnowMod-v5.5`), and first Type 11 at `ReadyToBoot` (preserving stock Type 2 vendor/model); injected adaptive `SnowModGopLogoDxe` (`5A90D302`) with equal-length `PAD` replacing `7BB28B99`.
 2. **`A134C001` v5.6 + `A134S3Pei` v5.6 + `PpmInitialize` 3-Site Patch**: Built for `IntelSetup (0x17CB)` (`14,848 B` PE, diag var `X94MFA134Dg`) with `A134S3Pei` v5.6 (splitting `PAD` before `VTF` in `FV[2]`); standard 3-site anti-overwrite patch applied to `PpmInitialize (3FFCAE95)` with recalculated PE CheckSum.
 3. **Surgical Microcode Removal**: Removed only `0x000306F2 rev 0x3D` from `FV[2]` `17088572`, retaining `0x0306F1`, `0x0406F0`, `0x0406F1 rev 0x0B000038`, pinned `MPDT` (`0x6AEC30`), and updated `FIT Type 0x01`.
 4. **Native `PciBus` ReBAR + 4-Store Sync**: Disassembly verified `Setup` read size `0x7E`, `Setup[0x47]` = Above 4G Decoding, `Setup[0x48]` = Re-Size BAR Support; synced across `FV[0] StdDefaults`, LZMA-wrapped `9221315B`, `FE612B72 ($SPF)` (Setup 7 + IntelSetup 13 base + v5.5 10 controls), and `Setup/Platform IFR` (incl. explicit `0x5B` defaults for `CSM Support` and `Re-Size BAR`). `X94MFZH_DEF*` keeps all mods/localization with stock defaults restored.
@@ -76,7 +76,7 @@ Huananzhi-X99-4MF/
 ├─ X_DOS.bat / X_DOS_NOBACKUP.bat       # DOS: 16MB full-flash scripts
 ├─ fpt.exe / fptw64.exe / fparts.txt / idrvdll32e.DLL / pmxdll32e.DLL
 ├─ README.md / README_EN.md             # Chinese / English docs
-└─ bak/
+└─ 原厂底包/
    └─ X94MF005.bin                      # Stock 16MB factory ROM ($FID = X94MF005)
 ```
 
@@ -86,6 +86,6 @@ Huananzhi-X99-4MF/
 | **`X94MFZH_DEF_8M.bin`** | `8,388,608` | Stock-defaults 8MB BIOS region (MBR / legacy GPU safe) | `854b43e40bf879a14f810e9df5fddcb0` | `77499138f394ecb52b73be2c00e101de868978a23fa890d484ed6767b0fecd8a` |
 | **`X94MFZH.ROM`** | `16,777,216` | Sweet-spot 16MB full image (stock IFD/ME + modded BIOS) | `0db44d8005b0bcb0a1c238db1099e1b4` | `544cce2a7417b20e243a3244b285232cd03993562582b0e41a85b57ffc96bdb0` |
 | **`X94MFZH_DEF.ROM`** | `16,777,216` | Stock-defaults 16MB full image (programmer recovery) | `915a6d480055fb1853dad5442fa8008d` | `7f731426c545b2b8e0ed3d4770327d04e39225352b44a6836b91fa6c166ac980` |
-| [`bak/X94MF005.bin`](bak/X94MF005.bin) | `16,777,216` | Stock 16MB factory ROM (`X94MF005`, 2023-11-20) | `3288856e228388f4e9d511df74da115a` | `c7b5c61340770cde6a07d38064607c51005a08c6298a6a4713a47037f1870702` |
+| [`原厂底包/X94MF005.bin`](原厂底包/X94MF005.bin) | `16,777,216` | Stock 16MB factory ROM (`X94MF005`, 2023-11-20) | `3288856e228388f4e9d511df74da115a` | `c7b5c61340770cde6a07d38064607c51005a08c6298a6a4713a47037f1870702` |
 
 </details>

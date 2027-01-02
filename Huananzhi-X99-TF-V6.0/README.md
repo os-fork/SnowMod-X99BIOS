@@ -2,7 +2,7 @@
 
 > `兼容性体检.bat` 只读检测硬件，不运行 FPT。检查内容后按 C 复制。反馈时仅分享兼容性 JSON，切勿公开原始日志或备份。
 
-> **Windows 套件 v6.5**　运行 `一键刷写BIOS.bat`，以 `board.json` 和实际文件名为准，菜单编号随文件变化。`B` 仅备份，`R` 恢复本机备份，`I` 查看信息。请保存 `backups/` 和 `logs/`。`A → B` 单独备份整片，`A → E` 从已登记 ROM 提取并仅写 BIOS 区。
+> **Windows 套件 v6.5**　运行 `一键刷写BIOS.bat`，以 `board.json` 和实际文件名为准，菜单编号随文件变化。`B` 仅备份，`R` 恢复本机备份，`I` 查看信息。请保存 `本机备份/` 和 `日志/`（兼容读取旧版 `本机备份/`）。`A → B` 单独备份整片，`A → E` 从已登记 ROM 提取并仅写 BIOS 区。
 
 ### 选版必看（MBR 系统盘必选 `_DEF`）
 
@@ -47,7 +47,7 @@
 ### 第一步：备份并刷入固件
 
 1. **Windows 方式（推荐仅刷 8MB）**：将 `Huananzhi-X99-TF-V6.0` 放到**纯英文短路径**（例如 `D:\TF_V60\`），右键 [`一键刷写BIOS.bat`](一键刷写BIOS.bat) → **以管理员身份运行**，按提示选择 `[1]`（甜点默认版）或 `[2]`（原版默认版），FPT 工具提示确认时按 `Y`。
-   - 脚本会自动备份当前 8MB BIOS 为 `backups/<run>-bios.bin` 后刷入 `TFZH_V60_8M.bin`（或 `_DEF_8M.bin`）。
+   - 脚本会自动备份当前 8MB BIOS 为 `本机本机备份/<run>-BIOS备份.bin` 后刷入 `TFZH_V60_8M.bin`（或 `_DEF_8M.bin`）。
 > Windows 默认关闭整片写入。完整 ROM 仅供核对板型后使用编程器恢复。
 2. 以管理员身份运行 `一键刷写BIOS.bat`，核对型号、PCB 版本和引导模式。
 
@@ -104,7 +104,7 @@ A：
   ```bat
 使用 一键刷写BIOS.bat 的 R 恢复已校验的本机 BIOS 备份。
   ```
-- **回退到官方原厂底包**：将本目录下的官方原厂 16MB 镜像 [`bak/TFV60.bin`](bak/TFV60.bin) 复制到当前目录并执行：
+- **回退到官方原厂底包**：将本目录下的官方原厂 16MB 镜像 [`原厂底包/TFV60.bin`](原厂底包/TFV60.bin) 复制到当前目录并执行：
   ```bat
   fptw64.exe -f TFV60.bin
   ```
@@ -173,7 +173,7 @@ Huananzhi-X99-TF-V6.0/
 ├─ 微码开关工具.bat          # Windows 10/11 微软签名微码旁路脚本
 ├─ fpt.exe / fptw64.exe / fparts.txt / idrvdll32e.DLL / pmxdll32e.DLL
 ├─ README.md                          # 本说明文档
-└─ bak/
+└─ 原厂底包/
    └─ TFV60.bin                       # 官方原厂 X99-TF V6.0 (2026-04-17) 默认 BIOS 备份
 ```
 
@@ -183,7 +183,7 @@ Huananzhi-X99-TF-V6.0/
 | **`TFZH_V60_8M.bin`** | 8,388,608 | `f9d3e8970f642f05f0ad962666fc8030` | `8a9f1e787bf0d3fea6e659c5d904e7b3442a61f2b5a6bac1781a38c96e6bf23e` |
 | **`TFZH_V60_DEF.ROM`** | 16,777,216 | `8d25c573ec64620a13a546be762cd37a` | `3375d3e44daa5fefa799cfcec3bf9fd561e639bee8fa24c8d8e7c8c901b1b13e` |
 | **`TFZH_V60_DEF_8M.bin`** | 8,388,608 | `cfa622c9394011e614b6b611649ffc8c` | `ca299c9cb8725bd6417f1c5d7945efa7bc0d417de155daad8e218ab47862b60c` |
-| `bak/TFV60.bin` | 16,777,216 | `e2548f8e26887df3bce619cd26a44cf2` | `ed70ab6b5318c7c030ef6600974a3f5768cff0d344ee4f3b102f14126d36a6c2` |
+| `原厂底包/TFV60.bin` | 16,777,216 | `e2548f8e26887df3bce619cd26a44cf2` | `ed70ab6b5318c7c030ef6600974a3f5768cff0d344ee4f3b102f14126d36a6c2` |
 
 > 校验方式（Windows PowerShell）：`Get-FileHash .\TFZH_V60_8M.bin -Algorithm SHA256`。刷写前建议先核对 `*_8M.bin` 的 MD5 / SHA-256 是否与上表一致。
 

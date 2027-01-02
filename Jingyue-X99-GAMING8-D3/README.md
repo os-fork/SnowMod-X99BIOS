@@ -2,7 +2,7 @@
 
 > `兼容性体检.bat` 只读检测硬件，不运行 FPT。检查内容后按 C 复制。反馈时仅分享兼容性 JSON，切勿公开原始日志或备份。
 
-> **Windows 套件 v6.5**　运行 `一键刷写BIOS.bat`，以 `board.json` 和实际文件名为准，菜单编号随文件变化。`B` 仅备份，`R` 恢复本机备份，`I` 查看信息。请保存 `backups/` 和 `logs/`。`A → B` 单独备份整片，`A → E` 从已登记 ROM 提取并仅写 BIOS 区。
+> **Windows 套件 v6.5**　运行 `一键刷写BIOS.bat`，以 `board.json` 和实际文件名为准，菜单编号随文件变化。`B` 仅备份，`R` 恢复本机备份，`I` 查看信息。请保存 `本机备份/` 和 `日志/`（兼容读取旧版 `本机备份/`）。`A → B` 单独备份整片，`A → E` 从已登记 ROM 提取并仅写 BIOS 区。
 
 ### 选版必看（MBR 系统盘必选 `_DEF`）
 
@@ -27,7 +27,7 @@
 - **`IntelSetup` / `Setup`**：`0x17CA` / `0x4E`
 - **ReBAR 方案**：同源移植 `Koenao-ZX-X99D3-V1.2`（`KLX99109`）原生 `PciBus` ReBAR，重定位缓冲长度 `Setup=0x4E` 并绑定 `Above 4G Decoding` 偏移 `0x17`
 - **S3 睡眠**：原厂 `Setup` IFR `ACPI Sleep State` 仅提供 `Suspend Disabled`（无 S3 选项），保持原厂默认 `0`
-- **归档底包**：`bak/X99 GAMING8 D3.bin`（`16,777,216` B）— MD5 `1A39BDF94680541E7B0EA4B169DE9F9C` / SHA-256 `B6E2F44E04DBBCFABEAD61091B6028184B3D370172DB569DEC00CB4294C4A768`
+- **归档底包**：`原厂底包/X99 GAMING8 D3.bin`（`16,777,216` B）— MD5 `1A39BDF94680541E7B0EA4B169DE9F9C` / SHA-256 `B6E2F44E04DBBCFABEAD61091B6028184B3D370172DB569DEC00CB4294C4A768`
 
 ## 主要特性
 - 精准移除 `0x306F2:0x43` 微码（`FV[3]` `17088572`），保留 `0x306F0:0xFFFF0017`、`0x306F1:0x14`、`0x406F0:0x14`、`0x406F1:0xB000036`（完整保留 E5 v4 Broadwell-EP 支持，同步固定 `MPDT` 尾标于 `ffs_end - 0x10` 并清空 `FIT[5]`）

@@ -2,7 +2,7 @@
 
 > `兼容性体检.bat` 只读检测硬件，不运行 FPT。检查内容后按 C 复制。反馈时仅分享兼容性 JSON，切勿公开原始日志或备份。
 
-> **Windows 套件 v6.5**　运行 `一键刷写BIOS.bat`，以 `board.json` 和实际文件名为准，菜单编号随文件变化。`B` 仅备份，`R` 恢复本机备份，`I` 查看信息。请保存 `backups/` 和 `logs/`。`A → B` 单独备份整片，`A → E` 从已登记 ROM 提取并仅写 BIOS 区。
+> **Windows 套件 v6.5**　运行 `一键刷写BIOS.bat`，以 `board.json` 和实际文件名为准，菜单编号随文件变化。`B` 仅备份，`R` 恢复本机备份，`I` 查看信息。请保存 `本机备份/` 和 `日志/`（兼容读取旧版 `本机备份/`）。`A → B` 单独备份整片，`A → E` 从已登记 ROM 提取并仅写 BIOS 区。
 
 ### 选版必看（MBR 系统盘必选 `_DEF`）
 
@@ -14,7 +14,7 @@
 > **适用主板**：科脑 Koenao ZX-DU99D4 双路大板 V1.41（双路 LGA2011-3，**DDR4**，正统 Intel C612 服务器南桥 `SPS 3.1.3.38`，`PCHSTRP0=0x4120D783`，`$FID = DU994400`，BIOS 日期 `2024-09-11`，16 MB SPI Flash）｜ **验证状态**：⚠️ **未实机测试（Untested on real hardware）** —— 首次刷写前请务必做好整片 16 MB SPI 备份
 > **快速入口**：[📥 下载一键刷写套件](https://github.com/snow930/SnowMod-X99BIOS/releases/download/Koenao-ZX-DU99D4-V1.41/Koenao-ZX-DU99D4-V1.41-flash-kit.zip) ｜ [English](README_EN.md)
 
-基于实机 CH341 完整备份底包 [`bak/zxdu99d4-1.41-ch341-ftp-fullbackup.rom`](bak/zxdu99d4-1.41-ch341-ftp-fullbackup.rom)（固件内串 `(09/11/2024)ZX-DU99D4 V1.4`，`$FID = DU994400`）深度定制，完整保留原厂前 8 MB IFD / C612 `SPS 3.1.3.38`，采用 **`SnowMod-X99BIOS v5.5`**（品牌标识 **`SnowMod-DU99D4-v5.5`**，刷写脚本前缀 **`DU99D4`**）。提供中英对照与批注菜单、`A134C001` v5.5 + `Du99MpAll` 双路全动态鸡血、IA/CLR/SA 三路负压、功耗墙解耦、S3 恢复驱动与原厂原生 `PciBus` Resizable BAR。
+基于实机 CH341 完整备份底包 [`原厂底包/zxdu99d4-1.41-ch341-ftp-fullbackup.rom`](原厂底包/zxdu99d4-1.41-ch341-ftp-fullbackup.rom)（固件内串 `(09/11/2024)ZX-DU99D4 V1.4`，`$FID = DU994400`）深度定制，完整保留原厂前 8 MB IFD / C612 `SPS 3.1.3.38`，采用 **`SnowMod-X99BIOS v5.5`**（品牌标识 **`SnowMod-DU99D4-v5.5`**，刷写脚本前缀 **`DU99D4`**）。提供中英对照与批注菜单、`A134C001` v5.5 + `Du99MpAll` 双路全动态鸡血、IA/CLR/SA 三路负压、功耗墙解耦、S3 恢复驱动与原厂原生 `PciBus` Resizable BAR。
 
 ---
 
@@ -30,7 +30,7 @@
 ## ⚠️ 刷前必看（4 条红线）
 
 > [!CAUTION]
-> 1. **核对主板型号与批次（严禁跨刷）**：本固件**仅限科脑 ZX-DU99D4 V1.41 双路大板（DDR4，C612 / `SPS 3.1.3.38`，`$FID = DU994400`，`2024-09-11`，16 MB SPI）**；严禁与单路科脑 `ZX-X99D3` 系列、`X99D4M4` 或其他任何主板跨刷！本版**尚未实机测试**，刷写前务必做好原机 16 MB 完整备份；若刷后黑屏或卡 POST 代码，请直接用编程器整片写回 `bak/zxdu99d4-1.41-ch341-ftp-fullbackup.rom` 或完整 16 MB `.ROM`（严禁把 `_8M.bin` 夹写进 16 MB 芯片）。
+> 1. **核对主板型号与批次（严禁跨刷）**：本固件**仅限科脑 ZX-DU99D4 V1.41 双路大板（DDR4，C612 / `SPS 3.1.3.38`，`$FID = DU994400`，`2024-09-11`，16 MB SPI）**；严禁与单路科脑 `ZX-X99D3` 系列、`X99D4M4` 或其他任何主板跨刷！本版**尚未实机测试**，刷写前务必做好原机 16 MB 完整备份；若刷后黑屏或卡 POST 代码，请直接用编程器整片写回 `原厂底包/zxdu99d4-1.41-ch341-ftp-fullbackup.rom` 或完整 16 MB `.ROM`（严禁把 `_8M.bin` 夹写进 16 MB 芯片）。
 > 2. **刷写前先选对版本**：
 >    * **`[1]` 甜点默认版**（`DU99D4ZH_8M.bin`）：现代 UEFI/GOP 显卡 + GPT 系统首选，默认关闭 CSM、开启 Above 4G 与原生 ReBAR、默认 `-30/-20/0 mV` 与 `PL1 Tau = 56s`。
 >    * **`[2]` 原版默认版**（`DU99D4ZH_DEF_8M.bin`）：老显卡/矿卡/无 GOP 显卡或保守起见首选，保留全部魔改功能与汉化，默认保持原厂 CSM 开启、`0 mV`、`Tau = 1s`。
@@ -46,13 +46,13 @@
 
 > Windows 默认关闭整片写入。完整 ROM 仅供核对板型后使用编程器恢复。
 2. **清 CMOS & 调压**：刷完断电清 CMOS（或进 BIOS 按 `F3` 再按 `F4`）。双路只需配置一次，`Du99MpAll` 自动同步两颗 CPU；`Offset Prefix` 保持 `[-]`。
-3. 按文件名选择固件，核对完整型号后输入 `Y`。脚本先备份到 `backups/`，写入后回读校验。
+3. 按文件名选择固件，核对完整型号后输入 `Y`。脚本先备份到 `本机备份/`，写入后回读校验。
 
 ### 文件与哈希清单
 
 | 文件 | 大小 | MD5 | SHA-256 |
 |---|---|---|---|
-| `bak/zxdu99d4-1.41-ch341-ftp-fullbackup.rom` | `16,777,216` B | `f6ee82c0b0103d819a47ac4cfc9d0e49` | `0c464a94ccc9077b5a30f9d9d08a67299d5564138234042f814877ebc9dbbec6` |
+| `原厂底包/zxdu99d4-1.41-ch341-ftp-fullbackup.rom` | `16,777,216` B | `f6ee82c0b0103d819a47ac4cfc9d0e49` | `0c464a94ccc9077b5a30f9d9d08a67299d5564138234042f814877ebc9dbbec6` |
 | `DU99D4ZH.ROM` | `16,777,216` B | `ada15360b16c10f55b6fb54a4bbdbb3e` | `7c1b2bf0b221b62885cc28dfb2d76deb70e39cf507ab83f72109149f89236684` |
 | `DU99D4ZH_8M.bin` | `8,388,608` B | `729562d7199c059e229234eeab037057` | `58575632817d71b507b1f1f2c2bbe66d6c7f2bffe3894a3b4a80f13f0d035618` |
 | `DU99D4ZH_DEF.ROM` | `16,777,216` B | `49e30e76eed8bd5bbb2b83b8be872c4a` | `098cb4fea7c84ddb0ecfc432947901d8159165748a108bf492a6b506a46faad4` |

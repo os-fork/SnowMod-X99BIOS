@@ -2,7 +2,7 @@
 
 > `兼容性体检.bat` 只读检测硬件，不运行 FPT。检查内容后按 C 复制。反馈时仅分享兼容性 JSON，切勿公开原始日志或备份。
 
-> **Windows 套件 v6.5**　运行 `一键刷写BIOS.bat`，以 `board.json` 和实际文件名为准，菜单编号随文件变化。`B` 仅备份，`R` 恢复本机备份，`I` 查看信息。请保存 `backups/` 和 `logs/`。`A → B` 单独备份整片，`A → E` 从已登记 ROM 提取并仅写 BIOS 区。
+> **Windows 套件 v6.5**　运行 `一键刷写BIOS.bat`，以 `board.json` 和实际文件名为准，菜单编号随文件变化。`B` 仅备份，`R` 恢复本机备份，`I` 查看信息。请保存 `本机备份/` 和 `日志/`（兼容读取旧版 `本机备份/`）。`A → B` 单独备份整片，`A → E` 从已登记 ROM 提取并仅写 BIOS 区。
 
 ### 选版必看（MBR 系统盘必选 `_DEF`）
 
@@ -13,9 +13,9 @@
 
 > **适用主板**：华南金牌 HUANANZHI `X99-8M-T V1.3`（`$FID = X98MT005`，`12/01/2022` 原厂底包，ME `9.1.30.1008` / `PCHSTRP0 = 0x0020D7A2` / DDR3 / `NCT5532D` + `ALC897`，16 MB SPI Flash）
 > **验证状态**：✅ 社区已实测（GitHub 玩家 [qianyexiuci](https://github.com/snow930/SnowMod-X99BIOS/discussions/65) 实测打卡：E5 2666 V3 + 威刚 DDR3 2133MHz 8G×2（运行 1866MHz）+ AMD RX570 4G，Win10 22H2 UEFI，甜点默认版点亮，全核睿频，GPU-Z Resizable BAR 已启用）  
-> **快速入口**：[📦 下载一键刷写套件 (Huananzhi-X99-8M-T-V1.3-flash-kit.zip)](https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-8M-T-V1.3/Huananzhi-X99-8M-T-V1.3-flash-kit.zip) · [📄 原厂底包备份](bak/8MTV13.bin) ｜ [English](README_EN.md)
+> **快速入口**：[📦 下载一键刷写套件 (Huananzhi-X99-8M-T-V1.3-flash-kit.zip)](https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-8M-T-V1.3/Huananzhi-X99-8M-T-V1.3-flash-kit.zip) · [📄 原厂底包备份](原厂底包/8MTV13.bin) ｜ [English](README_EN.md)
 
-基于华南官方 `X99-8M-T V1.3 22-12-1 图形LOGO ALC897` 原厂 16 MB 底包 [`bak/8MTV13.bin`](bak/8MTV13.bin)（`$FID = X98MT005`）深度定制。完整保留原厂图形开机 Logo、`NCT5532D` 温控与 `ALC897` 声卡初始化，无需外挂 `ReBarDxe` 即可享受原生 ReBAR、中文对照菜单与 v5.1 三路负压鸡血。
+基于华南官方 `X99-8M-T V1.3 22-12-1 图形LOGO ALC897` 原厂 16 MB 底包 [`原厂底包/8MTV13.bin`](原厂底包/8MTV13.bin)（`$FID = X98MT005`）深度定制。完整保留原厂图形开机 Logo、`NCT5532D` 温控与 `ALC897` 声卡初始化，无需外挂 `ReBarDxe` 即可享受原生 ReBAR、中文对照菜单与 v5.1 三路负压鸡血。
 
 ---
 
@@ -75,7 +75,7 @@
 <summary>⚙️ 点击展开：底层架构与魔改技术详情</summary>
 
 1. **原厂硬件基座 & SnowMod 品牌印记**
-   - 前 8 MB IFD/ME（`0x000000..0x7FFFFF`）与原厂 [`bak/8MTV13.bin`](bak/8MTV13.bin) 逐字节一致；完整保留原厂图形开机 Logo (`7BB28B99`)、`NCT5532D`、`ALC897` 及静态 SMBIOS (`DAF4BF89`)。
+   - 前 8 MB IFD/ME（`0x000000..0x7FFFFF`）与原厂 [`原厂底包/8MTV13.bin`](原厂底包/8MTV13.bin) 逐字节一致；完整保留原厂图形开机 Logo (`7BB28B99`)、`NCT5532D`、`ALC897` 及静态 SMBIOS (`DAF4BF89`)。
    - `AMITSE.efi` (`B1DA0ADF`) 顶/底栏更新为 `SnowMod-X99BIOS`（重算 PE CheckSum）；注入 `SnowModBrandDxe` (`5A90D301`, `SnowMod-8MT-V13-v5.6`) 更新 SMBIOS Type 0/1/2 Str 3/11（保留 Type 2 Str 1/2）。
 2. **`A134C001` v5.6 + `PpmInitialize` 三点防覆写 + `A134S3Pei`**
    - 针对本板 `IntelSetup`（总长 `0x17CB`）注入 `A134C001` v5.6（`VariableWrite AND CpuCsrAccess` 小端序 DEPEX）。
@@ -103,7 +103,7 @@ Huananzhi-X99-8M-T-V1.3/
 ├─ 微码开关工具.bat           # Win10/11 微码旁路开关
 ├─ fpt.exe / fptw64.exe / fparts.txt / idrvdll32e.DLL / pmxdll32e.DLL
 ├─ README.md / README_EN.md
-└─ bak/
+└─ 原厂底包/
    └─ 8MTV13.bin                       # 原厂 16MB 备份底包（$FID = X98MT005）
 ```
 
@@ -113,6 +113,6 @@ Huananzhi-X99-8M-T-V1.3/
 | **`8MTZH_8M.bin`** | `8,388,608` | 甜点版 8MB 纯 BIOS Region | `0d1348837e3e62c6d7d6ede4deaf0211` | `85676e080cac34b69d25fabd68da3715064f4acfbe6fc566d302c06b613b363b` |
 | **`8MTZH_DEF.ROM`** | `16,777,216` | 原版默认版 16MB 完整镜像（老显卡兼容） | `f73b4d5da9f0ba4cd879c71e0247c743` | `740a2bc1b1332781371e4766ce6bf07bb1001dd5294a16795bdf7607ecaba427` |
 | **`8MTZH_DEF_8M.bin`** | `8,388,608` | 原版默认版 8MB 纯 BIOS 区（老显卡兼容） | `fe1a00df478e367eaae8b34b167f8bcf` | `fcc164fc49faba4224a1163f5484e43c07a36650a856585e491f188fc6b04138` |
-| [`bak/8MTV13.bin`](bak/8MTV13.bin) | `16,777,216` | 原厂 16MB 备份底包（`X98MT005`） | `d6891fa9de5b152aa62641e237bbeddb` | `4d227726d2fd216845742d536b49d8cc7c664e16ef792310f028758879c645f8` |
+| [`原厂底包/8MTV13.bin`](原厂底包/8MTV13.bin) | `16,777,216` | 原厂 16MB 备份底包（`X98MT005`） | `d6891fa9de5b152aa62641e237bbeddb` | `4d227726d2fd216845742d536b49d8cc7c664e16ef792310f028758879c645f8` |
 
 </details>

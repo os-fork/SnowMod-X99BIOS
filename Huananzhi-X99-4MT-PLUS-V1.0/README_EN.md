@@ -2,7 +2,7 @@
 
 > `兼容性体检.bat` creates a local hardware report without running FPT. Review it and press C to copy. Share only the JSON, never logs or backups.
 
-> **Windows kit v6.5**　Run `一键刷写BIOS.bat`. Match the filename in `board.json` as menu numbers can change. `B` backs up, `R` restores a matching local backup, `I` shows details. Keep `backups/` and `logs/`. Use `A → B` for a full backup or `A → E` to flash only the BIOS region from a registered ROM.
+> **Windows kit v6.5**　Run `一键刷写BIOS.bat`. Match the filename in `board.json` as menu numbers can change. `B` backs up, `R` restores a matching local backup, `I` shows details. Keep `本机备份/` and `日志/` (legacy `备份/` auto-detected on restore). Use `A → B` for a full backup or `A → E` to flash only the BIOS region from a registered ROM.
 
 ### Variant Selection (MBR OS Drives MUST Use `_DEF`)
 
@@ -14,7 +14,7 @@
 > **Supported Motherboard**: HUANANZHI X99-4MT PLUS V1.0 (Single-Socket LGA2011-3 DDR3, genuine C612 server PCH `SPS 3.1.3.72`, 16MB SPI Flash, `$FID = X94TP001`, `2024-12-26`, `NCT5532D`) ｜ **Verification Status**: ⚠️ Untested on real hardware yet (community check-ins welcome!)  
 > **Quick Entry**: [📦 Download One-Click Flash Kit](https://github.com/snow930/SnowMod-X99BIOS/releases/download/X94TP/Huananzhi-X99-4MT-PLUS-V1.0-flash-kit.zip) ｜ [中文说明](README.md)
 
-Deeply customized based on the stock base image [`bak/X94TP001.bin`](bak/X94TP001.bin) (`X94TP001.bin`) inside the official HUANANZHI package `X99-4MT PLUS V1.0-001 24-12-26.zip` (collected via GitHub Discussion #35) (`$FID = X94TP001`, SMBIOS `HUANANZHI / X99-4MT PLUS / V1.0 / HNZ-202412252024`, `2024-12-26`), preserving the stock first 8MB IFD/SPS (`3.1.3.72`), factory graphical Splash Logo, hardware drivers, and factory board model. Built for **no-external-tool, out-of-the-box use**: once flashed, you can directly adjust independent IA/CLR/SA negative voltage offsets and all-core turbo unlock in the BIOS Chinese–English reference & annotation menus, with native Resizable BAR and full S3 resume restoration.
+Deeply customized based on the stock base image [`原厂底包/X94TP001.bin`](原厂底包/X94TP001.bin) (`X94TP001.bin`) inside the official HUANANZHI package `X99-4MT PLUS V1.0-001 24-12-26.zip` (collected via GitHub Discussion #35) (`$FID = X94TP001`, SMBIOS `HUANANZHI / X99-4MT PLUS / V1.0 / HNZ-202412252024`, `2024-12-26`), preserving the stock first 8MB IFD/SPS (`3.1.3.72`), factory graphical Splash Logo, hardware drivers, and factory board model. Built for **no-external-tool, out-of-the-box use**: once flashed, you can directly adjust independent IA/CLR/SA negative voltage offsets and all-core turbo unlock in the BIOS Chinese–English reference & annotation menus, with native Resizable BAR and full S3 resume restoration.
 
 ---
 
@@ -46,7 +46,7 @@ Deeply customized based on the stock base image [`bak/X94TP001.bin`](bak/X94TP00
 
 1. Extract the package to a **short ASCII-only path** (e.g., `C:\X94TP\`).
 2. Run `一键刷写BIOS.bat` as administrator. Check the board, PCB revision and boot mode.
-3. Select by filename, confirm the exact board ID and enter `Y`. The tool backs up to `backups/` and verifies readback.
+3. Select by filename, confirm the exact board ID and enter `Y`. The tool backs up to `本机备份/` and verifies readback.
 > Full writes are disabled by default. Reserve full ROMs for programmer recovery after checking the board.
 
 ### Step 2: Clear CMOS & Tune Undervolting as Needed
@@ -98,7 +98,7 @@ A: Check the following in order:
 **Q: How do I roll back to my pre-flash backup or the stock factory image?**  
 A:
 Use R in 一键刷写BIOS.bat to restore a verified local BIOS backup.
-* **Restore stock 16MB image**: Copy [`bak/X94TP001.bin`](bak/X94TP001.bin) to the current directory and run `fptw64.exe -f X94TP001.bin` in an elevated terminal (or write via SPI programmer).
+* **Restore stock 16MB image**: Copy [`原厂底包/X94TP001.bin`](原厂底包/X94TP001.bin) to the current directory and run `fptw64.exe -f X94TP001.bin` in an elevated terminal (or write via SPI programmer).
 * **Restore original Win10/11 microcode**: Run **`微码开关工具.bat`** and press **`R`** to restore losslessly.
 
 ---
@@ -111,7 +111,7 @@ Use R in 一键刷写BIOS.bat to restore a verified local BIOS backup.
 Deeply customized based on the stock base image `X94TP001.bin` inside the official HUANANZHI package `X99-4MT PLUS V1.0-001 24-12-26.zip` (`$FID = X94TP001`, SMBIOS `HUANANZHI / X99-4MT PLUS / V1.0 / HNZ-202412252024`, `2024-12-26`) (verified for all FV/FFS checksums, LZMA headers & inner 4-byte section alignment, `UEFIExtract` 0 warnings, SimSun 16px zero-missing-glyph bitmap font, 4-store default sync, `audit-ffs`, and byte-for-byte stock first-8MB IFD/SPS parity):
 
 1. **Stock Base & `SnowMod-X99BIOS` Branding (IFD / SPS / SMBIOS / Stock Logo)**
-   * The first 8MB (`0x00000000–0x007FFFFF`, IFD + Intel C612 `SPS 3.1.3.72`) of both `X94TPZH.ROM` and `X94TPZH_DEF.ROM` is byte-for-byte identical to [`bak/X94TP001.bin`](bak/X94TP001.bin);
+   * The first 8MB (`0x00000000–0x007FFFFF`, IFD + Intel C612 `SPS 3.1.3.72`) of both `X94TPZH.ROM` and `X94TPZH_DEF.ROM` is byte-for-byte identical to [`原厂底包/X94TP001.bin`](原厂底包/X94TP001.bin);
    * Fully preserves the stock `1200×900 8bpp` graphical Splash Logo (`7BB28B99`) and `CsmVideo` `800×600` Mode 0;
    * `AMITSE.efi` hardcoded top/bottom banners updated to `SnowMod-X99BIOS` (preserving `%04x` / `%x.%02x.%04x`, syncing `DataDirectory[2].Size`, and recalculating PE CheckSum);
    * `SnowModBrandDxe` (`5A90D301`, `4,096 B`) updates Type 0 (`SnowMod-X94TP-v5.5` / `12/15/2026`), Type 1, Type 2 Version (`V1.0 / SnowMod-v5.1`), and the first Type 11 OEM string at `ReadyToBoot`, **fully preserving stock Type 2 motherboard manufacturer and model**.
@@ -151,7 +151,7 @@ Huananzhi-X99-4MT-PLUS-V1.0/
 ├─ 微码开关工具.bat             # Windows 10/11 Microsoft-signed microcode bypass script
 ├─ fpt.exe / fptw64.exe / fparts.txt / idrvdll32e.DLL / pmxdll32e.DLL
 ├─ README.md / README_EN.md              # Chinese & English documentation
-└─ bak/
+└─ 原厂底包/
    └─ X94TP001.bin                       # Stock 16MB base image ($FID = X94TP001, 2024-12-26)
 ```
 
@@ -161,6 +161,6 @@ Huananzhi-X99-4MT-PLUS-V1.0/
 | **`X94TPZH_DEF_8M.bin`** | `8,388,608` | Stock-defaults 8MB BIOS-only region (retains stock defaults for legacy/non-GOP GPUs) | `60593e5a1226d233917c2192936d3fb0` | `5ef4be09966c2341e786095f5f49203094bae7ac4db5b4ac7f153d8c959a5169` |
 | **`X94TPZH.ROM`** | `16,777,216` | Modded 16MB full image (first 8MB IFD/SPS byte-identical to stock) | `fbd5ab752c956134eaedff162478cf8e` | `afff4ba852cb07dda41c9b79c3a2e1d5173aa9b4d35202643bb9fba7b706e3e2` |
 | **`X94TPZH_DEF.ROM`** | `16,777,216` | Stock-defaults 16MB full image (first 8MB stock IFD/SPS, stock defaults for legacy GPUs) | `9deb385f8544468aca410e23d78f53cf` | `1ae464ffde0151c18cb26979ca0d2336466295fa1f9cf97e63a10fbdc07052cd` |
-| [`bak/X94TP001.bin`](bak/X94TP001.bin) | `16,777,216` | Stock 16MB base image (`X94TP001`, 2024-12-26) | `BAFA30018440B85FACEF0CB989C09C48` | `EE91B7FDD3BD666C92F99A8400AEAF30A11869743451871AB406429FB343D522` |
+| [`原厂底包/X94TP001.bin`](原厂底包/X94TP001.bin) | `16,777,216` | Stock 16MB base image (`X94TP001`, 2024-12-26) | `BAFA30018440B85FACEF0CB989C09C48` | `EE91B7FDD3BD666C92F99A8400AEAF30A11869743451871AB406429FB343D522` |
 
 </details>

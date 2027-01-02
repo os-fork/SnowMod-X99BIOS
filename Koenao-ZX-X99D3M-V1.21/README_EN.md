@@ -2,7 +2,7 @@
 
 > `兼容性体检.bat` is read-only and never runs FPT. Press C after review to copy the report. Share only the compatibility JSON—never raw logs or backups.
 
-> **Windows Flash Kit v6.5**: Run `一键刷写BIOS.bat`. Menu numbers follow `board.json` and the actual files present. `B` = backup only, `R` = restore backup, `I` = info. Keep `backups/` and `logs/`.
+> **Windows Flash Kit v6.5**: Run `一键刷写BIOS.bat`. Menu numbers follow `board.json` and the actual files present. `B` = backup only, `R` = restore backup, `I` = info. Keep `本机备份/` and `日志/` (legacy `备份/` auto-detected on restore).
 
 ### Variant Selection Guide (MBR Systems MUST Use `_DEF`)
 
@@ -40,4 +40,4 @@
 | :--- | :--- | ---: | :--- | :--- |
 | `D3M121ZH_8M.bin` | Sweet-spot 8MB BIOS region (`-bios`) | `8,388,608` | `F4548602F9C6F183BDAF60E5C5F0B6CD` | `12D5022E9A083EBFB95947CE08661614C226D6765335CA8AD26BA35CAB995A0F` |
 | `D3M121ZH_DEF_8M.bin` | Stock-default companion 8MB (`-bios`) | `8,388,608` | `4A03D7DBAEB9AD888681F24BF1421CD0` | `6FB58A0B2F1D953ADCB99086F0667C2B8BD7FFCDB3F09B528DBCF3D474F8C467` |
-| `bak/ZX-X99D3M_V1.21.rom` | Stock 8MB BIOS backup | `8,388,608` | `49938E149BEA409BEC7BC66718FC17F3` | `6FD101B367CF487F2FD5E3D7D09D4C0881BA6F6CA256F2EF0139DF70BB969EB2` |
+| `原厂底包/ZX-X99D3M_V1.21.rom` | Stock 8MB BIOS backup | `8,388,608` | `49938E149BEA409BEC7BC66718FC17F3` | `6FD101B367CF487F2FD5E3D7D09D4C0881BA6F6CA256F2EF0139DF70BB969EB2` |

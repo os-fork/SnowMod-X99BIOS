@@ -2,7 +2,7 @@
 
 > `兼容性体检.bat` creates a local hardware report without running FPT. Review it and press C to copy. Share only the JSON, never logs or backups.
 
-> **Windows kit v6.5**　Run `一键刷写BIOS.bat`. Match the filename in `board.json` as menu numbers can change. `B` backs up, `R` restores a matching local backup, `I` shows details. Keep `backups/` and `logs/`. Use `A → B` for a full backup or `A → E` to flash only the BIOS region from a registered ROM.
+> **Windows kit v6.5**　Run `一键刷写BIOS.bat`. Match the filename in `board.json` as menu numbers can change. `B` backs up, `R` restores a matching local backup, `I` shows details. Keep `本机备份/` and `日志/` (legacy `备份/` auto-detected on restore). Use `A → B` for a full backup or `A → E` to flash only the BIOS region from a registered ROM.
 
 ### Variant Selection (MBR OS Drives MUST Use `_DEF`)
 
@@ -46,7 +46,7 @@ Deeply customized based on the stock restore base image `X99MHD3HY.rom` inside t
 
 1. Extract the folder to a **short ASCII-only path** (e.g. `C:\MHD3\`).
 2. Run `一键刷写BIOS.bat` as administrator. Check the board, PCB revision and boot mode.
-3. Select by filename, confirm the exact board ID and enter `Y`. The tool backs up to `backups/` and verifies readback.
+3. Select by filename, confirm the exact board ID and enter `Y`. The tool backs up to `本机备份/` and verifies readback.
 > Full writes are disabled by default. Reserve full ROMs for programmer recovery after checking the board.
 
 ### Step 2: Clear CMOS & Tune Undervolting as Needed
@@ -101,7 +101,7 @@ A: Check the following in order:
 **Q: How do I roll back to my pre-flash backup or the stock base BIOS?**  
 A:
 Use R in 一键刷写BIOS.bat to restore a verified local BIOS backup.
-* **Restore stock 16MB base image**: Copy [`bak/X99MHD3HY.rom`](bak/X99MHD3HY.rom) to the current directory and run `fptw64.exe -f X99MHD3HY.rom` as Administrator.
+* **Restore stock 16MB base image**: Copy [`原厂底包/X99MHD3HY.rom`](原厂底包/X99MHD3HY.rom) to the current directory and run `fptw64.exe -f X99MHD3HY.rom` as Administrator.
 * **Restore Win10/11 stock microcode**: Run **`微码开关工具.bat`** and press **`R`** for one-click restoration.
 
 ---
@@ -114,7 +114,7 @@ Use R in 一键刷写BIOS.bat to restore a verified local BIOS backup.
 Deeply customized from the stock restore base image `X99MHD3HY.rom` inside the official JGINYUE `X99M-H D3` package (2023-08-28) (`$FID = X99H8816`, SMBIOS `JGINYUE / X99M-H D3`, 2023-07-21) (all FV/FFS checksums, LZMA stream round-trips, zero-missing-glyph SimSun 16px bitmap font, 4-store defaults sync, `audit-ffs`, and byte-for-byte stock IFD/ME verification completed):
 
 1. **Stock Base & `SnowMod-X99BIOS` Branding (IFD / ME / SMBIOS)**
-   * The lower 8MB (`0x00000000–0x007FFFFF`, IFD + Intel ME) of both `MHD3ZH.ROM` and `MHD3ZH_DEF.ROM` is byte-for-byte identical to [`bak/X99MHD3HY.rom`](bak/X99MHD3HY.rom);
+   * The lower 8MB (`0x00000000–0x007FFFFF`, IFD + Intel ME) of both `MHD3ZH.ROM` and `MHD3ZH_DEF.ROM` is byte-for-byte identical to [`原厂底包/X99MHD3HY.rom`](原厂底包/X99MHD3HY.rom);
    * `AMITSE.efi` top/bottom banners updated to `SnowMod-X99BIOS` (preserving `%04x` / `%x.%02x.%04x` format specifiers with recalculated PE CheckSum), preserving the stock boot Splash Logo (`7BB28B99`);
    * `SnowModBrandDxe` (`5A90D301`, `4,184 B`) updates Type 0 (`SnowMod-MHD3-10` / `12/08/2026`), Type 1, Type 2 Version (`V1.0 / SnowMod-V10`), and the first Type 11 OEM string at `ReadyToBoot`, **strictly preserving Type 2 stock board manufacturer and product name**.
 2. **Chinese–English Reference & Annotation Menu + SimSun 16px Bitmap Font**
@@ -152,7 +152,7 @@ Jingyue-X99M-H-D3/
 ├─ 微码开关工具.bat           # Windows 10/11 Microsoft-signed microcode bypass script
 ├─ fpt.exe / fptw64.exe / fparts.txt / idrvdll32e.DLL / pmxdll32e.DLL
 ├─ README.md                           # Chinese documentation
-└─ bak/
+└─ 原厂底包/
    └─ X99MHD3HY.rom                 # Stock 16MB base image ($FID = X99H8816)
 ```
 
@@ -162,6 +162,6 @@ Jingyue-X99M-H-D3/
 | **`MHD3ZH_DEF_8M.bin`** | `8,388,608` | Stock-default 8MB pure BIOS region (stock defaults kept, legacy/non-GOP GPU compatible) | `13592e47d8ee3ca71548af5129d1f9f3` | `d96ac7939265f8504eee9064b7ea0d66cab6c7db8efb6f907cc24084218cccb4` |
 | **`MHD3ZH.ROM`** | `16,777,216` | Modded 16MB full image (lower 8MB IFD/ME byte-for-byte identical to stock) | `cc07d73ce42eb5477a811c8b4df9d296` | `0d6f41255f380bb92cc1ca81bb45372e0f30b2d9d208c9f0455ea866b85ba01d` |
 | **`MHD3ZH_DEF.ROM`** | `16,777,216` | Stock-default 16MB full image (lower 8MB stock IFD/ME, stock defaults kept, legacy GPU compatible) | `e84fa6f2e79b5697f7d8c26aef10dbef` | `c6b74d7bdabf7b7532fff1e15eb92e10cafa326b10e279f4a80e7d944c39b6fd` |
-| [`bak/X99MHD3HY.rom`](bak/X99MHD3HY.rom) | `16,777,216` | Stock 16MB base image (`X99H8816`, 2023-07-21) | `5f3bfb7187d40b02d8e5f153ff6031e2` | `e3cab48b1fdff2f75e9dedca973032c8064abbbf1b89a5b0bd150dd7dd2c4a29` |
+| [`原厂底包/X99MHD3HY.rom`](原厂底包/X99MHD3HY.rom) | `16,777,216` | Stock 16MB base image (`X99H8816`, 2023-07-21) | `5f3bfb7187d40b02d8e5f153ff6031e2` | `e3cab48b1fdff2f75e9dedca973032c8064abbbf1b89a5b0bd150dd7dd2c4a29` |
 
 </details>

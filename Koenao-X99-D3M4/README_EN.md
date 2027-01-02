@@ -2,7 +2,7 @@
 
 > `兼容性体检.bat` creates a local hardware report without running FPT. Review it and press C to copy. Share only the JSON, never logs or backups.
 
-> **Windows kit v6.5**　Run `一键刷写BIOS.bat`. Match the filename in `board.json` as menu numbers can change. `B` backs up, `R` restores a matching local backup, `I` shows details. Keep `backups/` and `logs/`. Use `A → B` for a full backup or `A → E` to flash only the BIOS region from a registered ROM.
+> **Windows kit v6.5**　Run `一键刷写BIOS.bat`. Match the filename in `board.json` as menu numbers can change. `B` backs up, `R` restores a matching local backup, `I` shows details. Keep `本机备份/` and `日志/` (legacy `备份/` auto-detected on restore). Use `A → B` for a full backup or `A → E` to flash only the BIOS region from a registered ROM.
 
 ### Variant Selection (MBR OS Drives MUST Use `_DEF`)
 
@@ -15,9 +15,9 @@
 > **Verification Status**: ✅ Community-tested (confirmed flashed and running normally by Bilibili users [米咻丶](https://www.bilibili.com/video/BV1mQCqz5ExC#reply322710423329), [新时代的废弃物](https://www.bilibili.com/video/BV1mQCqz5ExC) with ReBAR active, and [起笔就很愁](https://www.bilibili.com/video/BV1mQCqz5ExC); `FM25W128` 16MB flash definition has also been added to `fparts.txt`; all FV/FFS checksums, LZMA round-trips, zero-missing-glyph SimSun 16px bitmap font, 4-store default synchronization, byte-identical stock IFD/ME verification, and `capstone` disassembly audits have passed)
 >
 > [Discussion #51](https://github.com/snow930/SnowMod-X99BIOS/discussions/51) — Yuexiq reported a first-try boot with `D3M4ZH_DEF_8M.bin` on an E5-2698B v3, P104-100 and R5 340X. All-core turbo reached 3.4 GHz. ReBAR was off.
-> **Quick Entry**: [📦 Download All-in-One Flash Kit (Release Zip)](https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-D3M4/X99-D3M4-flash-kit.zip) · [📄 Stock Base Image Backup](bak/X99D3M4_dump.bin) ｜ [中文说明](README.md)
+> **Quick Entry**: [📦 Download All-in-One Flash Kit (Release Zip)](https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-D3M4/X99-D3M4-flash-kit.zip) · [📄 Stock Base Image Backup](原厂底包/X99D3M4_dump.bin) ｜ [中文说明](README.md)
 
-This modded BIOS is crafted from the KOENAO **X99-D3M4** stock 16 MB firmware [`bak/X99D3M4_dump.bin`](bak/X99D3M4_dump.bin) (`$FID = X99M4005`, BIOS Version `5.11` / Date `03/06/2024`), providing **Chinese–English reference-and-annotation menus, E5 v3 all-core turbo unlock with 3-rail independent undervolting, native Resizable BAR out of the box, and full unlocking of hidden memory timing menus**, while leaving stock IFD/ME and hardware drivers completely intact.
+This modded BIOS is crafted from the KOENAO **X99-D3M4** stock 16 MB firmware [`原厂底包/X99D3M4_dump.bin`](原厂底包/X99D3M4_dump.bin) (`$FID = X99M4005`, BIOS Version `5.11` / Date `03/06/2024`), providing **Chinese–English reference-and-annotation menus, E5 v3 all-core turbo unlock with 3-rail independent undervolting, native Resizable BAR out of the box, and full unlocking of hidden memory timing menus**, while leaving stock IFD/ME and hardware drivers completely intact.
 
 ---
 
@@ -44,7 +44,7 @@ This modded BIOS is crafted from the KOENAO **X99-D3M4** stock 16 MB firmware [`
 ## 🚀 Three-Step Flash & Quick Start
 
 ### Step 1: Flash Firmware
-- **Windows Recommended (8 MB BIOS Region Only)**: Place the extracted `Koenao-X99-D3M4` folder in a **short ASCII-only path** (e.g., `D:\D3M4\`), right-click **`一键刷写BIOS.bat`** → **Run as administrator**. The script performs hardware pre-checks, backs up the current BIOS region to **`backups/<run>-bios.bin`**, flashes your selected image (`[1]` or `[2]`), and verifies read-back via `fc /b` (press **`Y`** when FPT prompts).
+- **Windows Recommended (8 MB BIOS Region Only)**: Place the extracted `Koenao-X99-D3M4` folder in a **short ASCII-only path** (e.g., `D:\D3M4\`), right-click **`一键刷写BIOS.bat`** → **Run as administrator**. The script performs hardware pre-checks, backs up the current BIOS region to **`本机备份/<run>-BIOS备份.bin`**, flashes your selected image (`[1]` or `[2]`), and verifies read-back via `fc /b` (press **`Y`** when FPT prompts).
 > Full writes are disabled by default. Reserve full ROMs for programmer recovery after checking the board.
 
 ### Step 2: Clear CMOS & Tune Undervolting / Multipliers as Needed
@@ -91,7 +91,7 @@ This modded BIOS is crafted from the KOENAO **X99-D3M4** stock 16 MB firmware [`
   - Also verify that your GPU and its driver support Resizable BAR, and that your OS drive boots in GPT + pure UEFI mode (no need to run `ReBarState.exe`).
 - **Q: How do I roll back to my pre-flash backup or the stock factory image?**
 Use R in 一键刷写BIOS.bat to restore a verified local BIOS backup.
-  - **Restore stock factory image**: Copy [`bak/X99D3M4_dump.bin`](bak/X99D3M4_dump.bin) to the same directory and run `fptw64.exe -f X99D3M4_dump.bin` (or flash via a hardware programmer).
+  - **Restore stock factory image**: Copy [`原厂底包/X99D3M4_dump.bin`](原厂底包/X99D3M4_dump.bin) to the same directory and run `fptw64.exe -f X99D3M4_dump.bin` (or flash via a hardware programmer).
   - **Restore stock Windows Intel microcode**: Run **`微码开关工具.bat`** again as Administrator and press **`R`** for a lossless restore.
 
 ---
@@ -102,7 +102,7 @@ Use R in 一键刷写BIOS.bat to restore a verified local BIOS backup.
 <summary>⚙️ Click to expand: Low-Level Architecture & Modding Technical Details</summary>
 
 1. **Full Preservation of Stock Base (IFD / ME / SMBIOS / Hardware Drivers)**
-   - The first 8 MB (`0x00000000–0x007FFFFF`, IFD + Intel ME) of `D3M4ZH.ROM` is byte-for-byte identical to [`bak/X99D3M4_dump.bin`](bak/X99D3M4_dump.bin) (`$FID = X99M4005`, BIOS Version `5.11` / Date `03/06/2024`);
+   - The first 8 MB (`0x00000000–0x007FFFFF`, IFD + Intel ME) of `D3M4ZH.ROM` is byte-for-byte identical to [`原厂底包/X99D3M4_dump.bin`](原厂底包/X99D3M4_dump.bin) (`$FID = X99M4005`, BIOS Version `5.11` / Date `03/06/2024`);
    - Completely preserves stock `DAF4BF89` SMBIOS Type 2 vendor/model; `SnowModBrandDxe` updates only BIOS Brand/Version (`SnowMod-D3M4-v5.6`) and Type 2 Version at `ReadyToBoot`.
 2. **Chinese–English Reference & Annotation Menus + SimSun 16px Bitmap Font**
    - Fully localized core interactive menus in `AMITSE`, `Setup`, and `Platform`, injecting an **897-glyph** (103 half-width + 794 wide glyphs) `SimSun 16px` 1bpp `SimpleFont` bitmap font verified by `x99_bios_localize.py verify` with **0 missing glyphs, 0 blank bitmaps, and 0 terminology blacklist hits**.
@@ -110,7 +110,7 @@ Use R in 一键刷写BIOS.bat to restore a verified local BIOS backup.
    - Injected `A134C001` v5.6 driver (`DEPEX = VariableWriteArch AND CpuCsrAccess`, with `SmPerfSnap` / `SmPwrSnap` / `1AF[63]` and `OC_LOCK` hardening) and `FV_BB` 32-bit XIP `A134S3Pei` v5.6 targeting this board's `IntelSetup` (total length **`0x17CA`**: `OverClocking Feature = 0x161E`, `Core Max OC Ratio = 0x1640`, `Core Voltage Offset = 0x1644`, `CLR Max OC Ratio = 0x167B`, `CLR Voltage Offset = 0x167F`);
    - Supports independent `[-]` undervolting for IA / CLR / SA (`5–1000 mV` overflow-safe clamp, `5 mV` steps) and synchronous RMW updates to `MSR 0x610` and PCU CSR **`0x0A0040E8 / 0x0A0040EC`** (Lock bit never set); **retains unmodified stock `PpmInitialize (3FFCAE95)` in-place at `0x0C3B80` (15,008 B)**, matching sibling `D4M4 V1.11 / V1.13` (`PCHSTRP0 = 0x0020D783`) to prevent 8-series PCH reboot loops or black screens (note: sustained power on retail CPUs with `MSR 0xCE[29] == 0` such as retail `E5-2696 v3` remains bounded by the chip's 145W fuse ceiling).
 4. **Zero-Move `PAD (0xF0)` `FV_MAIN` Rebuild + Hidden Overclocking / `0x0081` Memory Timings / `0x03A3` PP0 Unlock + `$SPF` Offset Synchronization**
-   - Rebuilt from [`bak/X99D3M4_dump.bin`](bak/X99D3M4_dump.bin) using **zero-move in-place `PAD (0xF0)` `FV_MAIN`** encapsulation: every untouched stock module (including `PpmInitialize @ 0x0C3B80` and `PciBus @ 0x18D5C0`) stays at its **exact stock offset**; recomputed PE `CheckSum` on `GraphicsConsole (43E7ABDD)` and `CsmVideo (29CF55F8)` (`800×600` Mode 0);
+   - Rebuilt from [`原厂底包/X99D3M4_dump.bin`](原厂底包/X99D3M4_dump.bin) using **zero-move in-place `PAD (0xF0)` `FV_MAIN`** encapsulation: every untouched stock module (including `PpmInitialize @ 0x0C3B80` and `PciBus @ 0x18D5C0`) stays at its **exact stock offset**; recomputed PE `CheckSum` on `GraphicsConsole (43E7ABDD)` and `CsmVideo (29CF55F8)` (`800×600` Mode 0);
    - Unlocked `OverClocking Feature (0x03F0)`, `Page Policy (0x007D)`, `Memory Training (0x007E)`, `XE Ratio Limit (0x0381)`, and `PP0_CURT_CFG_CTRL_MSR (0x03A3)`;
    - Inserted a 15 B `EFI_IFR_REF` in `Platform` IFR to expose the stock-unreachable **`Memory Timings & Voltage Override (0x0081)`**, and precisely shifted and verified **2,187** `Platform` IFR pointers by `+15` inside `AMITSE $SPF (FE612B72)` (strictly monotonic and 100% aligned to valid opcode boundaries).
    - **`SnowMod-D3M4-v5.6` Rebuild Note (2026-12-31)**: Rebuilt from stock using zero-move `PAD (0xF0)` `FV_MAIN` (per `X99-CD4-GAMING` `d6` fix), restored unmodified stock `PpmInitialize` (added to `ORIG_PPM_BOARDS`), upgraded `A134C001 / A134S3Pei / SnowModBrandDxe` to `v5.6`, fixed `43E7ABDD`/`29CF55F8` PE `CheckSum`, and added batch prechecks in `board.json`.
@@ -127,7 +127,7 @@ Use R in 一键刷写BIOS.bat to restore a verified local BIOS backup.
 <details>
 <summary>📦 Click to expand: Directory File Manifest & MD5 / SHA-256 Checksums</summary>
 
-> **`bak/` Folder Note**: [`bak/X99D3M4_dump.bin`](bak/X99D3M4_dump.bin) in this directory is the stock 16 MB BIOS image used as the base for this mod, provided for byte-level IFD/ME verification of the first 8 MB and stock rollback.
+> **`原厂底包/` Folder Note**: [`原厂底包/X99D3M4_dump.bin`](原厂底包/X99D3M4_dump.bin) in this directory is the stock 16 MB BIOS image used as the base for this mod, provided for byte-level IFD/ME verification of the first 8 MB and stock rollback.
 
 ```text
 Koenao-X99-D3M4/
@@ -141,7 +141,7 @@ Koenao-X99-D3M4/
 ├─ 微码开关工具.bat            # Windows 10/11 Microsoft-signed microcode bypass script
 ├─ fpt.exe / fptw64.exe / fparts.txt / idrvdll32e.DLL / pmxdll32e.DLL
 ├─ README.md                            # Chinese documentation
-└─ bak/
+└─ 原厂底包/
    └─ X99D3M4_dump.bin                  # Stock 16MB base image
 ```
 
@@ -151,6 +151,6 @@ Koenao-X99-D3M4/
 | **`D3M4ZH_DEF_8M.bin`** | `8,388,608` | Stock-defaults 8MB BIOS-only region (keeps stock defaults, legacy/non-GOP GPU compatible) | `a6e5c045506f85730b5a613d734ab524` | `692a008ccc4381cdb79b2c31376e8ca08af672ce22a240599a67ed437aebb2d8` |
 | **`D3M4ZH.ROM`** | `16,777,216` | Modded 16MB full image (first 8MB IFD/ME byte-identical to stock) | `26aa9521dbf77f10e29d034be6c4cdf6` | `df0f0fd4d2ea82a843a1287a560790d1962260681dce984abd440fd15b10d7ed` |
 | **`D3M4ZH_DEF.ROM`** | `16,777,216` | Stock-defaults 16MB full image (first 8MB stock IFD/ME, keeps stock defaults, legacy GPU compatible) | `ea1469c7d72c68888e5cd05ea564321a` | `5c1aff27fd5fa24bffce0fa0e7c3c9b39ab228762e337c1de114549036082f69` |
-| [`bak/X99D3M4_dump.bin`](bak/X99D3M4_dump.bin) | `16,777,216` | Stock 16MB base image | `74ba47493916b43838b174c2ddf3d645` | `86346ab4ebef455070440ef825da928e86d43068c386c799ae9fe3e5e1edceff` |
+| [`原厂底包/X99D3M4_dump.bin`](原厂底包/X99D3M4_dump.bin) | `16,777,216` | Stock 16MB base image | `74ba47493916b43838b174c2ddf3d645` | `86346ab4ebef455070440ef825da928e86d43068c386c799ae9fe3e5e1edceff` |
 
 </details>

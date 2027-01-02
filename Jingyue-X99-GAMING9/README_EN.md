@@ -2,7 +2,7 @@
 
 > `兼容性体检.bat` creates a local hardware report without running FPT. Review it and press C to copy. Share only the JSON, never logs or backups.
 
-> **Windows kit v6.5**　Run `一键刷写BIOS.bat`. Match the filename in `board.json` as menu numbers can change. `B` backs up, `R` restores a matching local backup, `I` shows details. Keep `backups/` and `logs/`. Use `A → B` for a full backup or `A → E` to flash only the BIOS region from a registered ROM.
+> **Windows kit v6.5**　Run `一键刷写BIOS.bat`. Match the filename in `board.json` as menu numbers can change. `B` backs up, `R` restores a matching local backup, `I` shows details. Keep `本机备份/` and `日志/` (legacy `备份/` auto-detected on restore). Use `A → B` for a full backup or `A → E` to flash only the BIOS region from a registered ROM.
 
 ### Variant Selection (MBR OS Drives MUST Use `_DEF`)
 
@@ -28,7 +28,7 @@
 - **`IntelSetup` / `Setup`**: `0x17CB` / `0x7D`
 - **ReBAR**: Stock `PciBus` (`0x7F79`) has no native ReBAR; transplanted `F8D-V2.0` native `PciBus` ReBAR and bound to `Above 4G Decoding` offset `0x48`
 - **S3 Sleep**: Sweetspot defaults enable S3 (`ACPI Sleep State = S3`)
-- **Archived Stock**: `bak/JGINYUE_X99M.bin` (`16,777,216` B) — MD5 `60C349F284706A233C881C1EB0563DFB` / SHA-256 `1C356FFACBFCC7287B9B0FDF8804BEF8B4392B6F81AAE7D298FC8221761AB1A1`
+- **Archived Stock**: `原厂底包/JGINYUE_X99M.bin` (`16,777,216` B) — MD5 `60C349F284706A233C881C1EB0563DFB` / SHA-256 `1C356FFACBFCC7287B9B0FDF8804BEF8B4392B6F81AAE7D298FC8221761AB1A1`
 
 ## Key Features
 - Precisely removes `0x306F2:0x3D` microcode and retains `0x306F1:0x80000013`, `0x406F0:0x14`, `0x406F1:0xB000038` (full E5 v4 Broadwell-EP support retained, with `MPDT` tail marker and `FIT` pointer synchronized); the official note that "chicken-blood BIOS does not support E5 v4" applies only to the old official fixed-undervolt package — this mod keeps the complete E5 v4 microcode set and `A134C001` v5.6 auto-detects the CPU

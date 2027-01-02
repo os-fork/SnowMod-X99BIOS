@@ -2,7 +2,7 @@
 
 > `兼容性体检.bat` creates a local hardware report without running FPT. Review it and press C to copy. Share only the JSON, never logs or backups.
 
-> **Windows kit v6.5**　Run `一键刷写BIOS.bat`. Match the filename in `board.json` as menu numbers can change. `B` backs up, `R` restores a matching local backup, `I` shows details. Keep `backups/` and `logs/`. Use `A → B` for a full backup or `A → E` to flash only the BIOS region from a registered ROM.
+> **Windows kit v6.5**　Run `一键刷写BIOS.bat`. Match the filename in `board.json` as menu numbers can change. `B` backs up, `R` restores a matching local backup, `I` shows details. Keep `本机备份/` and `日志/` (legacy `备份/` auto-detected on restore). Use `A → B` for a full backup or `A → E` to flash only the BIOS region from a registered ROM.
 
 ### Variant Selection (MBR OS Drives MUST Use `_DEF`)
 
@@ -20,7 +20,7 @@
 | Brand / Model | Koenao-family X99 (PCB silkscreen TBD, `$FID = KLX99115`, single-socket, `NCT5532D`) |
 | `$FID` | `KLX99115` (unique FID, SMBIOS `INTEL / X99`) |
 | Stock BIOS Date | `12/03/2024` (8-series PCH ME `9.1.37.1002` / `PCHSTRP0 = 0x0020D783`) |
-| Stock Archive | [`bak/YBIOS.rom`](bak/YBIOS.rom) (16 MB, `MD5=2818862936a6b2146e517bb0e3387fcd`) |
+| Stock Archive | [`原厂底包/YBIOS.rom`](原厂底包/YBIOS.rom) (16 MB, `MD5=2818862936a6b2146e517bb0e3387fcd`) |
 | Lower 8 MB (`IFD+ME`) | Preserved byte-for-byte |
 
 ## 2. Key Modifications
@@ -43,7 +43,7 @@
 | **`KL115ZH_8M.bin`** | `8,388,608 B` | `2a58d1cc675faaa4c278b1f4042efe6b` | `dbf1082fce6293082505ba612fdd172fbde47ff15f6aab5d20f666f7aed127b3` |
 | **`KL115ZH_DEF.ROM`** | `16,777,216 B` | `a8f94c2fe2b4b4e3573ebda7f960c1d6` | `3b9d2a67e200b614e1e46b10d74e35817916930065740a32220a7d9e19061a55` |
 | **`KL115ZH_DEF_8M.bin`** | `8,388,608 B` | `197e3203a31c2b3525b1180e11d3640f` | `2d52b6342fee1be6ad677ee39c962ddb7b5022f730fca7b655d54fe01b1bfe1d` |
-| [`bak/YBIOS.rom`](bak/YBIOS.rom) | `16,777,216 B` | `2818862936a6b2146e517bb0e3387fcd` | `4415c9d866c51d49f17517bf50217358dc1512f74daec78ced698d47a0573867` |
+| [`原厂底包/YBIOS.rom`](原厂底包/YBIOS.rom) | `16,777,216 B` | `2818862936a6b2146e517bb0e3387fcd` | `4415c9d866c51d49f17517bf50217358dc1512f74daec78ced698d47a0573867` |
 
 ## 4. Flashing Instructions
 

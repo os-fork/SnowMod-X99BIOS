@@ -68,7 +68,7 @@
 2. **Use the Windows script only on supported boards that boot normally** (or use the GUI **[SnowMod Helper (Beta)](https://github.com/snow930/SnowMod-X99-Safe-Flasher/releases)** for guided safety checks):
    - Right-click **`一键刷写BIOS.bat`** → **Run as Administrator** (auto-backs up stock BIOS and flashes only the 8MB BIOS region without touching ME or LAN MAC—safest method).
    - *Note*: If using AMI AFU manually, you must use the Aptio 5 version (`AFUWIN v5.x`) with `*_8M.bin`; `v3.x` throws `Error 18`.
-3. Select by filename, confirm the exact board ID and enter `Y`. The tool backs up to `备份/` and verifies readback.
+3. Select by filename, confirm the exact board ID and enter `Y`. The tool backs up to `本机备份/` (legacy `备份/` auto-detected on restore) and verifies readback.
 
 | Option | Default Preset | Best For |
 | :--- | :--- | :--- |
@@ -198,7 +198,7 @@ All 113 boards in this repository include 102 standard boards on **SnowMod v5.5*
 | **Stock Defaults (`_DEF`)** | `_DEF` suffix (e.g. `TFZH_V30_DEF_8M.bin`); **keeps 100% of modded features** while restoring factory defaults (CSM on, 4G/ReBAR off, `0 mV`) — **required for MBR OS drives**, legacy/non-ReBAR GPUs (e.g. R9 390), mining/non-GOP cards, or when unsure |
 | **Flash kits & tools** | Each board ships a `*-flash-kit.zip` archive. Prefer `一键刷写BIOS.bat` or GUI **[SnowMod Helper (Beta)](https://github.com/snow930/SnowMod-X99-Safe-Flasher/releases)**; also bundles `微码开关工具.bat` and `运行态诊断.bat` |
 | **ReBAR modes** | **Native (no tool)** activates automatically and survives CMOS resets; a few legacy bases marked **ReBarDxe + tool** require re-running `ReBarState.exe` after clearing CMOS |
-| **Stock backup (`bak/`)** | Each board folder's `bak/` directory holds the stock/base image for verification or SPI programmer rollback |
+| **Stock base ROM (`原厂底包/`)** | Each board folder's `原厂底包/` directory holds the stock/reference base image for verification or SPI programmer reference (**NOT** your own machine backup; flash kit saves yours under `本机备份/`) |
 
 ---
 

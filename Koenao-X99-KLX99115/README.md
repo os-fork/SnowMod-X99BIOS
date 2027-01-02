@@ -2,7 +2,7 @@
 
 > `兼容性体检.bat` 只读检测硬件，不运行 FPT。检查内容后按 C 复制。反馈时仅分享兼容性 JSON，切勿公开原始日志或备份。
 
-> **Windows 套件 v6.5**　运行 `一键刷写BIOS.bat`，以 `board.json` 和实际文件名为准，菜单编号随文件变化。`B` 仅备份，`R` 恢复本机备份，`I` 查看信息。请保存 `backups/` 和 `logs/`。`A → B` 单独备份整片，`A → E` 从已登记 ROM 提取并仅写 BIOS 区。
+> **Windows 套件 v6.5**　运行 `一键刷写BIOS.bat`，以 `board.json` 和实际文件名为准，菜单编号随文件变化。`B` 仅备份，`R` 恢复本机备份，`I` 查看信息。请保存 `本机备份/` 和 `日志/`（兼容读取旧版 `本机备份/`）。`A → B` 单独备份整片，`A → E` 从已登记 ROM 提取并仅写 BIOS 区。
 
 ### 选版必看（MBR 系统盘必选 `_DEF`）
 
@@ -20,7 +20,7 @@
 | 品牌 / 型号 | 科脑系 X99（PCB 丝印待确认，`$FID = KLX99115`，单路，`NCT5532D`） |
 | `$FID` | `KLX99115`（独立 FID，SMBIOS `INTEL / X99`） |
 | 原厂 BIOS 日期 | `12/03/2024`（8 系桥 ME `9.1.37.1002` / `PCHSTRP0 = 0x0020D783`） |
-| 原厂镜像归档 | [`bak/YBIOS.rom`](bak/YBIOS.rom)（16 MB，`MD5=2818862936a6b2146e517bb0e3387fcd`） |
+| 原厂镜像归档 | [`原厂底包/YBIOS.rom`](原厂底包/YBIOS.rom)（16 MB，`MD5=2818862936a6b2146e517bb0e3387fcd`） |
 | 前 8 MB (`IFD+ME`) | 逐字节保留原厂 |
 
 ## 2. 魔改特性
@@ -43,7 +43,7 @@
 | **`KL115ZH_8M.bin`** | `8,388,608 B` | `2a58d1cc675faaa4c278b1f4042efe6b` | `dbf1082fce6293082505ba612fdd172fbde47ff15f6aab5d20f666f7aed127b3` |
 | **`KL115ZH_DEF.ROM`** | `16,777,216 B` | `a8f94c2fe2b4b4e3573ebda7f960c1d6` | `3b9d2a67e200b614e1e46b10d74e35817916930065740a32220a7d9e19061a55` |
 | **`KL115ZH_DEF_8M.bin`** | `8,388,608 B` | `197e3203a31c2b3525b1180e11d3640f` | `2d52b6342fee1be6ad677ee39c962ddb7b5022f730fca7b655d54fe01b1bfe1d` |
-| [`bak/YBIOS.rom`](bak/YBIOS.rom) | `16,777,216 B` | `2818862936a6b2146e517bb0e3387fcd` | `4415c9d866c51d49f17517bf50217358dc1512f74daec78ced698d47a0573867` |
+| [`原厂底包/YBIOS.rom`](原厂底包/YBIOS.rom) | `16,777,216 B` | `2818862936a6b2146e517bb0e3387fcd` | `4415c9d866c51d49f17517bf50217358dc1512f74daec78ced698d47a0573867` |
 
 ## 4. 刷写说明
 

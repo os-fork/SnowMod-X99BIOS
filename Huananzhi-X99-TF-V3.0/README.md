@@ -2,7 +2,7 @@
 
 > `兼容性体检.bat` 只读检测硬件，不运行 FPT。检查内容后按 C 复制。反馈时仅分享兼容性 JSON，切勿公开原始日志或备份。
 
-> **Windows 套件 v6.5**  仅在能正常进入 Windows 时运行 `一键刷写BIOS.bat`，按文件名选择固件，菜单编号可能变化。`B` 仅备份 BIOS 区，`A → B` 备份整片，`I` 查看信息，`A → E` 从已登记 ROM 提取并仅写 BIOS 区。请保存 `备份/` 和 `日志/`。
+> **Windows 套件 v6.5**  仅在能正常进入 Windows 时运行 `一键刷写BIOS.bat`，按文件名选择固件，菜单编号可能变化。`B` 仅备份 BIOS 区，`A → B` 备份整片，`I` 查看信息，`A → E` 从已登记 ROM 提取并仅写 BIOS 区。请保存 `本机备份/` 和 `日志/`（兼容读取旧版 `本机备份/`）。
 
 ### 选版必看（MBR 系统盘必选 `_DEF`）
 
@@ -47,7 +47,7 @@
 
 1. 将本套件解压到**纯英文短路径**（例如 `D:\TF_V3R\`）。
 2. 以管理员身份运行 `一键刷写BIOS.bat`，核对型号、PCB 版本和引导模式。
-   - 脚本会自动备份当前 8MB BIOS 至 `备份/<run>-BIOS备份.bin` 后写入 `TFZH_V30_8M.bin`（或 `_DEF_8M.bin`）。
+   - 脚本会自动备份当前 8MB BIOS 至 `本机备份/<run>-BIOS备份.bin` 后写入 `TFZH_V30_8M.bin`（或 `_DEF_8M.bin`）。
 > Windows 默认关闭整片写入。完整 ROM 仅供核对板型后使用编程器恢复。
 
 ### 第二步：清 CMOS 并按需调节参数
@@ -107,7 +107,7 @@ A：请依次核对以下几点：
 
 **怎么回退到刷机前的 BIOS？**
 
-按上面的 SPI 编程器步骤写回本机原始的 16 MB 整片备份。`备份/` 里的 `*-完整SPI备份.bin` 才是整片文件，`*-BIOS备份.bin` 只有 8 MB。目录里的原厂底包也不等于本机备份。
+按上面的 SPI 编程器步骤写回本机原始的 16 MB 整片备份。`本机备份/` 里的 `*-完整SPI备份.bin` 才是整片文件，`*-BIOS备份.bin` 只有 8 MB。目录里的原厂底包也不等于本机备份。
 
 ---
 
@@ -188,7 +188,7 @@ Huananzhi-X99-TF-V3.0/
 ├─ fpt.exe / fptw64.exe / ...       # 官方 FPT 9.1 刷写工具链
 ├─ screenshots/                      # 实机 BIOS 界面效果图（8 张）
 ├─ README.md / README_EN.md         # 中英文说明文档
-├─ bak/
+├─ 原厂底包/
 │  └─ TFV30JX.bin                   # 官方原厂 V3.0 16MB 底包备份
 └─ （免工具）                        # 已移植原生 ReBAR，不再需要 ReBarState.exe
 ```
@@ -199,12 +199,12 @@ Huananzhi-X99-TF-V3.0/
 | **`TFZH_V30_DEF.ROM`** | 16,777,216 | `7bb56bbcf8a7059e96f57ba9a73ebb7f` |
 | **`TFZH_V30_8M.bin`** | 8,388,608 | `a7f2f58b4626ebc628a1929023866748` |
 | **`TFZH_V30_DEF_8M.bin`** | 8,388,608 | `fe8fe63275a2e2395ce7d8519bf0d180` |
-| [`bak/TFV30JX.bin`](bak/TFV30JX.bin) | 16,777,216 | `e874c4531a47c5202b715ea670d763e2` |
+| [`原厂底包/TFV30JX.bin`](原厂底包/TFV30JX.bin) | 16,777,216 | `e874c4531a47c5202b715ea670d763e2` |
 
 * `TFZH_V30.ROM` SHA-256：`a2ad4fc5a334a7e5f8ec8b90a0b8238a5decb69eff243fe936a5a02ee1950796`
 * `TFZH_V30_8M.bin` SHA-256：`180b510892e15bd78eea5237d8ff21bc8c26c5655adf975d467d9847d7f1a983`
 * `TFZH_V30_DEF_8M.bin` SHA-256：`1921c1606d1df6c18c5a4ed97f36b3d9ecd885b586ad8a94820d704caf19b8c4`
 * `TFZH_V30_DEF.ROM` SHA-256：`33fe063e769165f465376d134371350b9742bc9dce35bf6eefd20c838c1a3843`
-* [`bak/TFV30JX.bin`](bak/TFV30JX.bin) SHA-256：`8a83a33eb4ec383c0a5c2342b1851638e137b5935679630c7e03e18a9d96e4d5`
+* [`原厂底包/TFV30JX.bin`](原厂底包/TFV30JX.bin) SHA-256：`8a83a33eb4ec383c0a5c2342b1851638e137b5935679630c7e03e18a9d96e4d5`
 
 </details>

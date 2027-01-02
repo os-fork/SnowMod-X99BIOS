@@ -2,7 +2,7 @@
 
 > `兼容性体检.bat` 只读检测硬件，不运行 FPT。检查内容后按 C 复制。反馈时仅分享兼容性 JSON，切勿公开原始日志或备份。
 
-> **Windows 套件 v6.5**　运行 `一键刷写BIOS.bat`，以 `board.json` 和实际文件名为准，菜单编号随文件变化。`B` 仅备份，`R` 恢复本机备份，`I` 查看信息。请保存 `backups/` 和 `logs/`。`A → B` 单独备份整片，`A → E` 从已登记 ROM 提取并仅写 BIOS 区。
+> **Windows 套件 v6.5**　运行 `一键刷写BIOS.bat`，以 `board.json` 和实际文件名为准，菜单编号随文件变化。`B` 仅备份，`R` 恢复本机备份，`I` 查看信息。请保存 `本机备份/` 和 `日志/`（兼容读取旧版 `本机备份/`）。`A → B` 单独备份整片，`A → E` 从已登记 ROM 提取并仅写 BIOS 区。
 
 ### 选版必看（MBR 系统盘必选 `_DEF`）
 
@@ -13,9 +13,9 @@
 
 > **适用主板**：爱国者 aigo `X99L D3 V1.0`（`$FID = AGX99111`，8 系拆机桥 ME `9.1.37.1002` / `PCHSTRP0 = 0x0020D783` / DDR3，16 MB SPI Flash）
 > **验证状态**：⚠️ 暂未实机测试（已完成完整固件结构、校验和、字库、`$SPF`/NVAR 四重默认值、`UEFIExtract` 与 `audit-ffs` 静态审计，尚待实机上电反馈）
-> **快速入口**：[📦 下载一键刷写套件 (Aigo-X99L-D3-flash-kit.zip)](https://github.com/snow930/SnowMod-X99BIOS/releases/download/Aigo-X99L-D3/Aigo-X99L-D3-flash-kit.zip) · [📄 原厂底包备份](bak/AGX99111_stock.rom) ｜ [English](README_EN.md)
+> **快速入口**：[📦 下载一键刷写套件 (Aigo-X99L-D3-flash-kit.zip)](https://github.com/snow930/SnowMod-X99BIOS/releases/download/Aigo-X99L-D3/Aigo-X99L-D3-flash-kit.zip) · [📄 原厂底包备份](原厂底包/AGX99111_stock.rom) ｜ [English](README_EN.md)
 
-基于爱国者 `aigo X99L D3 V1.0` 原厂 16 MB 完整备份 [`bak/AGX99111_stock.rom`](bak/AGX99111_stock.rom)（`$FID = AGX99111`）深度定制。清理原厂实时转储残留的 494 条脏 NVRAM 链表，补回隐藏的内存时序与电压菜单，同源移植原生 ReBAR 与 v5.1 三路负压鸡血开箱即用。
+基于爱国者 `aigo X99L D3 V1.0` 原厂 16 MB 完整备份 [`原厂底包/AGX99111_stock.rom`](原厂底包/AGX99111_stock.rom)（`$FID = AGX99111`）深度定制。清理原厂实时转储残留的 494 条脏 NVRAM 链表，补回隐藏的内存时序与电压菜单，同源移植原生 ReBAR 与 v5.1 三路负压鸡血开箱即用。
 
 ---
 
@@ -75,7 +75,7 @@
 <summary>⚙️ 点击展开：底层架构与魔改技术详情</summary>
 
 1. **原厂硬件基座 & SnowMod 品牌印记**
-   - 前 8 MB IFD/ME（`0x000000..0x7FFFFF`）与原厂 [`bak/AGX99111_stock.rom`](bak/AGX99111_stock.rom) 逐字节一致；完整保留原机 `SioDxeInit`、`GenericSio`、开机 Logo (`7BB28B99`) 及静态 SMBIOS (`DAF4BF89`)。
+   - 前 8 MB IFD/ME（`0x000000..0x7FFFFF`）与原厂 [`原厂底包/AGX99111_stock.rom`](原厂底包/AGX99111_stock.rom) 逐字节一致；完整保留原机 `SioDxeInit`、`GenericSio`、开机 Logo (`7BB28B99`) 及静态 SMBIOS (`DAF4BF89`)。
    - `AMITSE.efi` (`B1DA0ADF`) 顶/底栏更新为 `SnowMod-X99BIOS`（重算 PE CheckSum）；注入 `SnowModBrandDxe` (`5A90D301`, `SnowMod-X99LD3-v5.6`) 更新 SMBIOS Type 0/1/2 Str 3/11（保留 Type 2 Str 1/2）。
 2. **`A134C001` v5.6 + `PpmInitialize` 三点防覆写 + `A134S3Pei`**
    - 针对本板 `IntelSetup`（总长 `0x17CA`）注入 `A134C001` v5.6（`VariableWrite AND CpuCsrAccess` 小端序 DEPEX）。
@@ -104,7 +104,7 @@ Aigo-X99L-D3/
 ├─ 微码开关工具.bat           # Win10/11 微码旁路开关
 ├─ fpt.exe / fptw64.exe / fparts.txt / idrvdll32e.DLL / pmxdll32e.DLL
 ├─ README.md / README_EN.md
-└─ bak/
+└─ 原厂底包/
    └─ AGX99111_stock.rom                       # 原厂 16MB 备份底包（$FID = AGX99111）
 ```
 
@@ -114,6 +114,6 @@ Aigo-X99L-D3/
 | **`X99LD3ZH_8M.bin`** | `8,388,608` | 甜点版 8MB 纯 BIOS Region | `8aa585e0395a9734f56873026c5cd8c9` | `e429c7c3e07fc2c17ceb5e38f9cdf7d2a7a00617e3e4ec6a88971677c5a39dff` |
 | **`X99LD3ZH_DEF.ROM`** | `16,777,216` | 原版默认版 16MB 完整镜像（老显卡兼容） | `e72ad584703c85451e8f42bf6c24f944` | `5a6e795da0fe3d465f038f5952bb61d8a8fd793e7da5c309996195612b9b8a22` |
 | **`X99LD3ZH_DEF_8M.bin`** | `8,388,608` | 原版默认版 8MB 纯 BIOS 区（老显卡兼容） | `423e7ac6df81e08b3d03c4e27e2f547b` | `1a93d83533fb3de4be5a79e8714180f5c1bc7934fee9fdb732df5747b7f8e200` |
-| [`bak/AGX99111_stock.rom`](bak/AGX99111_stock.rom) | `16,777,216` | 原厂 16MB 备份底包（`AGX99111`） | `4ca4f1b07465205d4a3995df8163a455` | `ded865af9a3101edcd41a19272427435ce2e1db9a2a6ff50599f966176b94ba0` |
+| [`原厂底包/AGX99111_stock.rom`](原厂底包/AGX99111_stock.rom) | `16,777,216` | 原厂 16MB 备份底包（`AGX99111`） | `4ca4f1b07465205d4a3995df8163a455` | `ded865af9a3101edcd41a19272427435ce2e1db9a2a6ff50599f966176b94ba0` |
 
 </details>

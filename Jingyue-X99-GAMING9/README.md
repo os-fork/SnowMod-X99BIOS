@@ -2,7 +2,7 @@
 
 > `兼容性体检.bat` 只读检测硬件，不运行 FPT。检查内容后按 C 复制。反馈时仅分享兼容性 JSON，切勿公开原始日志或备份。
 
-> **Windows 套件 v6.5**　运行 `一键刷写BIOS.bat`，以 `board.json` 和实际文件名为准，菜单编号随文件变化。`B` 仅备份，`R` 恢复本机备份，`I` 查看信息。请保存 `backups/` 和 `logs/`。`A → B` 单独备份整片，`A → E` 从已登记 ROM 提取并仅写 BIOS 区。
+> **Windows 套件 v6.5**　运行 `一键刷写BIOS.bat`，以 `board.json` 和实际文件名为准，菜单编号随文件变化。`B` 仅备份，`R` 恢复本机备份，`I` 查看信息。请保存 `本机备份/` 和 `日志/`（兼容读取旧版 `本机备份/`）。`A → B` 单独备份整片，`A → E` 从已登记 ROM 提取并仅写 BIOS 区。
 
 ### 选版必看（MBR 系统盘必选 `_DEF`）
 
@@ -28,7 +28,7 @@
 - **`IntelSetup` / `Setup`**：`0x17CB` / `0x7D`
 - **ReBAR 方案**：原厂 `PciBus`（`0x7F79`）不含原生 ReBAR；同源移植 `F8D-V2.0` 原生 `PciBus` ReBAR 并绑定 `Above 4G Decoding` 偏移 `0x48`
 - **S3 睡眠**：甜点版默认启用 S3（`ACPI Sleep State = S3`）
-- **归档底包**：`bak/JGINYUE_X99M.bin`（`16,777,216` B）— MD5 `60C349F284706A233C881C1EB0563DFB` / SHA-256 `1C356FFACBFCC7287B9B0FDF8804BEF8B4392B6F81AAE7D298FC8221761AB1A1`
+- **归档底包**：`原厂底包/JGINYUE_X99M.bin`（`16,777,216` B）— MD5 `60C349F284706A233C881C1EB0563DFB` / SHA-256 `1C356FFACBFCC7287B9B0FDF8804BEF8B4392B6F81AAE7D298FC8221761AB1A1`
 
 ## 主要特性
 - 精准移除 `0x306F2:0x3D` 微码，保留 `0x306F1:0x80000013`、`0x406F0:0x14`、`0x406F1:0xB000038`（完整保留 E5 v4 Broadwell-EP 支持，同步修正 `MPDT` 尾标与 `FIT` 指针）；官网“鸡血 BIOS 不支持 E5 v4”仅针对官方旧版固定负压鸡血包，本魔改版保留完整 E5 v4 微码且 `A134C001` v5.5 自动识别 CPU

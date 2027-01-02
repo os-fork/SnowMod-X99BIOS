@@ -2,7 +2,7 @@
 
 > `兼容性体检.bat` 只读检测硬件，不运行 FPT。检查内容后按 C 复制。反馈时仅分享兼容性 JSON，切勿公开原始日志或备份。
 
-> **Windows 套件 v6.5**　运行 `一键刷写BIOS.bat`，以 `board.json` 和实际文件名为准，菜单编号随文件变化。`B` 仅备份，`R` 恢复本机备份，`I` 查看信息。请保存 `backups/` 和 `logs/`。`A → B` 单独备份整片，`A → E` 从已登记 ROM 提取并仅写 BIOS 区。
+> **Windows 套件 v6.5**　运行 `一键刷写BIOS.bat`，以 `board.json` 和实际文件名为准，菜单编号随文件变化。`B` 仅备份，`R` 恢复本机备份，`I` 查看信息。请保存 `本机备份/` 和 `日志/`（兼容读取旧版 `本机备份/`）。`A → B` 单独备份整片，`A → E` 从已登记 ROM 提取并仅写 BIOS 区。
 
 ### 选版必看（MBR 系统盘必选 `_DEF`）
 
@@ -13,9 +13,9 @@
 
 > **适用主板**：科脑 / PlexHD / Atermiter `ZX-99EV3 V1.23`（基于实机备份的华南 `X99-TF` 通刷底包，`$FID: GHX99014` / `2019-10-28` / Intel ME `9.1.37.1002`，**非科脑原厂底包**；不同于后期 `V1.51 / A9EV3403`，请勿混刷）
 > **验证状态**：⚠️ 暂未实机测试（已完成完整固件结构、校验和、字库、`$SPF`/NVAR 四重默认值与指令级重定位静态校验，尚待实机上电反馈）
-> **快速入口**：[📦 下载整合刷写包（Release Zip）](https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-EV3-V1.23/X99-EV3-V1.23-flash-kit.zip) · [📄 实机底包备份（X99-TF / GHX99014）](bak/ZX-99EV3_V1.23.bin)
+> **快速入口**：[📦 下载整合刷写包（Release Zip）](https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-EV3-V1.23/X99-EV3-V1.23-flash-kit.zip) · [📄 实机底包备份（X99-TF / GHX99014）](原厂底包/ZX-99EV3_V1.23.bin)
 
-本定制版 BIOS 基于 `ZX-99EV3 V1.23` 实机备份底包 [`bak/ZX-99EV3_V1.23.bin`](bak/ZX-99EV3_V1.23.bin) 深度定制（**经校验该实机底包实际为早期华南金牌 `HUANANZHI X99-TF` 通刷固件：`$FID: GHX99014`、编译日期 `2019-10-28`、Intel ME `9.1.37.1002`、SMBIOS Type 2 `HUANANZHI / X99-TF`，并非科脑官方原厂 `ZX-99EV3` 底包**），提供**中英对照与批注菜单、E5 v3 动态全核睿频与核/环/SA 三路独立降压（`A134C001` v5 + `PpmInitialize` 三点防覆写补丁）、`ReBarDxe` 可调 Resizable BAR 以及隐藏超频菜单全解锁**，同时完整保留底包 IFD/ME、原厂 `PciBus`、温控与网卡/声卡驱动（`v5.2` 已修复移植 `PciBus` 卡 POST `02` 及 `IntelRCSetup` 选项卡缺失问题；`v5.3` 进一步解锁 `XE 倍频限制` 2–24 核、`CPU - 高级电源管理调优`（含 `PP0_CURT_CFG_CTRL_MSR`）、`CPU C/T 状态控制`、`CPU 温控管理`、`Uncore (SA 电压)`、`SVID/FIVR` 与 `TJ-Max 偏移`，并将甜点版默认 `电源技术` 设为 `自定义`）。
+本定制版 BIOS 基于 `ZX-99EV3 V1.23` 实机备份底包 [`原厂底包/ZX-99EV3_V1.23.bin`](原厂底包/ZX-99EV3_V1.23.bin) 深度定制（**经校验该实机底包实际为早期华南金牌 `HUANANZHI X99-TF` 通刷固件：`$FID: GHX99014`、编译日期 `2019-10-28`、Intel ME `9.1.37.1002`、SMBIOS Type 2 `HUANANZHI / X99-TF`，并非科脑官方原厂 `ZX-99EV3` 底包**），提供**中英对照与批注菜单、E5 v3 动态全核睿频与核/环/SA 三路独立降压（`A134C001` v5 + `PpmInitialize` 三点防覆写补丁）、`ReBarDxe` 可调 Resizable BAR 以及隐藏超频菜单全解锁**，同时完整保留底包 IFD/ME、原厂 `PciBus`、温控与网卡/声卡驱动（`v5.2` 已修复移植 `PciBus` 卡 POST `02` 及 `IntelRCSetup` 选项卡缺失问题；`v5.3` 进一步解锁 `XE 倍频限制` 2–24 核、`CPU - 高级电源管理调优`（含 `PP0_CURT_CFG_CTRL_MSR`）、`CPU C/T 状态控制`、`CPU 温控管理`、`Uncore (SA 电压)`、`SVID/FIVR` 与 `TJ-Max 偏移`，并将甜点版默认 `电源技术` 设为 `自定义`）。
 
 ---
 
@@ -43,7 +43,7 @@
 ## 🚀 三步刷写与上手
 
 ### 第一步：刷入固件
-- **Windows 推荐方式（仅刷 8 MB BIOS 区）**：将整个 `Koenao-X99-EV3-V1.23` 文件夹解压到**纯英文短路径**（例如 `D:\Koenao-X99-EV3-V1.23`），右键 **`一键刷写BIOS.bat`** → **以管理员身份运行**。按提示选择 `[1]` 或 `[2]` 后，脚本会自动备份当前 8 MB BIOS 区为 **`backups/<run>-bios.bin`**，写入固件（当 FPT 询问是否继续时按 **`Y`**）。
+- **Windows 推荐方式（仅刷 8 MB BIOS 区）**：将整个 `Koenao-X99-EV3-V1.23` 文件夹解压到**纯英文短路径**（例如 `D:\Koenao-X99-EV3-V1.23`），右键 **`一键刷写BIOS.bat`** → **以管理员身份运行**。按提示选择 `[1]` 或 `[2]` 后，脚本会自动备份当前 8 MB BIOS 区为 **`本机本机备份/<run>-BIOS备份.bin`**，写入固件（当 FPT 询问是否继续时按 **`Y`**）。
 > Windows 默认关闭整片写入。完整 ROM 仅供核对板型后使用编程器恢复。
 
 ### 第二步：清 CMOS 并按需调节降压 / 倍频
@@ -90,7 +90,7 @@
   - 为确保早期 `V1.23` 主板不卡 `02`，`v5.3` 延续 `v5.2` 兼容方案，保留了原厂 `PciBus` 并注入 **`ReBarDxe` 驱动**。只要确认 **`大于 4G 地址解码` = `启用`** 且 **`CSM 兼容支持` = `禁用`**，进 Windows 后右键以管理员身份运行套件目录内的 **`ReBarState.exe`** 输入 **`32`** 回车并重启，GPU-Z 即可显示 `Resizable BAR: Enabled`。若曾清过 CMOS 或需关闭 ReBAR，重新运行 `ReBarState.exe`（输入 `0` 可关闭）即可。
 - **Q：怎么回退到刷机前或本次实机备份底包？**
 使用 一键刷写BIOS.bat 的 R 恢复已校验的本机 BIOS 备份。
-  - **回退到本次实机备份底包（`X99-TF / GHX99014`）**：将 [`bak/ZX-99EV3_V1.23.bin`](bak/ZX-99EV3_V1.23.bin) 复制到同级目录并执行 `fptw64.exe -f ZX-99EV3_V1.23.bin`（或配合 CH341A / XGecu 等编程器写入）。
+  - **回退到本次实机备份底包（`X99-TF / GHX99014`）**：将 [`原厂底包/ZX-99EV3_V1.23.bin`](原厂底包/ZX-99EV3_V1.23.bin) 复制到同级目录并执行 `fptw64.exe -f ZX-99EV3_V1.23.bin`（或配合 CH341A / XGecu 等编程器写入）。
   - **恢复 Windows 原版 Intel 微码**：再次以管理员身份运行 **`微码开关工具.bat`** 并按 **`R`** 即可无损还原。
 
 ---
@@ -140,13 +140,13 @@ Koenao-X99-EV3-V1.23/
 ├─ ReBarState.exe                       # ReBarDxe 显存 BAR 大小配置工具（管理员运行输入 32）
 ├─ fpt.exe / fptw64.exe / fparts.txt / idrvdll32e.DLL / pmxdll32e.DLL
 ├─ README.md                            # 本说明文档
-└─ bak/
+└─ 原厂底包/
    └─ ZX-99EV3_V1.23.bin                # 实机备份 16MB 底包（实际为 HUANANZHI X99-TF / GHX99014，2019-10-28）
 ```
 
 | 文件 | 大小 | 说明 | MD5 | SHA-256 |
 | :--- | :--- | :--- | :--- | :--- |
-| [`bak/ZX-99EV3_V1.23.bin`](bak/ZX-99EV3_V1.23.bin) | `16,777,216` 字节 (`16MB`) | 实机备份 16MB 底包（实际为 `HUANANZHI X99-TF` / `$FID: GHX99014`，`2019-10-28`，非科脑原厂底包） | `b394548826538050b18e185216d9962c` | `0339f4ff092b4fb4d90615061c5cf9bd69cc2261bc7bb0a62c2f346312c46e9c` |
+| [`原厂底包/ZX-99EV3_V1.23.bin`](原厂底包/ZX-99EV3_V1.23.bin) | `16,777,216` 字节 (`16MB`) | 实机备份 16MB 底包（实际为 `HUANANZHI X99-TF` / `$FID: GHX99014`，`2019-10-28`，非科脑原厂底包） | `b394548826538050b18e185216d9962c` | `0339f4ff092b4fb4d90615061c5cf9bd69cc2261bc7bb0a62c2f346312c46e9c` |
 | `EV3V123ZH.ROM` | `16,777,216` 字节 (`16MB`) | 魔改 16MB 完整镜像（`v5.6`，前 8MB IFD/ME 与原厂逐字节一致） | `baef02e0a44f9ae6773d0457b186e049` | `a1281febadc72c54d70b43aba89999095a824a7ed20ff27b0f46af00ef3e97fb` |
 | `EV3V123ZH_DEF.ROM` | `16,777,216` 字节 (`16MB`) | 原版默认版 16MB 完整镜像（`v5.5`，前 8MB 原厂 IFD/ME，保持原厂默认设置，老显卡兼容） | `8666b14eedcd9983674e74253a025e82` | `1443b0a0f70c1e7c71a6622df4f9b7971679722153e684f375665b868c7a0baf` |
 | `EV3V123ZH_8M.bin` | `8,388,608` 字节 (`8MB`) | 魔改 8MB 纯 BIOS 区（`v5.6`，`0x800000..0xFFFFFF`，Windows 下 FPT `-bios` 推荐） | `293107cb04b42e939d012ce8dd0c4ac1` | `1ca58cbcbd35f6329e2ee000d3e8959a37c23d67f878ede3ee7d13a1ecb46904` |

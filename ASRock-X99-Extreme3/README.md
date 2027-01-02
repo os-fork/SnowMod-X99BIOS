@@ -12,7 +12,7 @@
 > **适用主板**：华擎 ASRock X99 Extreme3（单路 LGA2011-3，DDR4，`$FID = A1219`，官方 BIOS `3.70`，16 MB SPI Flash，**非标准 14 MB BIOS 布局**）｜ **验证状态**：⚠️ **未实机测试（Untested on real hardware）** —— **仅限 SPI 编程器整片 16 MB 刷写！**
 > **快速入口**：[Discussion #72](https://github.com/snow930/SnowMod-X99BIOS/discussions/72) ｜ [English](README_EN.md)
 
-基于官方 [`bak/X99EX33.70`](bak/X99EX33.70)（MD5 `0f3b89327a2aa257dc4149e8cde5284a`，16 MB）按 [Discussion #72](https://github.com/snow930/SnowMod-X99BIOS/discussions/72) 诉求深度定制。因华擎 X99 Extreme3 采用**非标准 14 MB BIOS IFD 布局**（`Desc 4 KB` + `GbE 8 KB` + `ME 2,036 KB` + **`BIOS 14 MB`**），且大厂原厂带 Secure Flash 签名保护，本板**不提供 `_8M.bin` 与 Windows `fptw64` 一键刷写脚本，严禁使用华擎 Instant Flash 强刷**；请使用 **CH341A / RT809F 等 SPI 编程器**整片写入 16 MB `.ROM`。
+基于官方 [`原厂底包/X99EX33.70`](原厂底包/X99EX33.70)（MD5 `0f3b89327a2aa257dc4149e8cde5284a`，16 MB）按 [Discussion #72](https://github.com/snow930/SnowMod-X99BIOS/discussions/72) 诉求深度定制。因华擎 X99 Extreme3 采用**非标准 14 MB BIOS IFD 布局**（`Desc 4 KB` + `GbE 8 KB` + `ME 2,036 KB` + **`BIOS 14 MB`**），且大厂原厂带 Secure Flash 签名保护，本板**不提供 `_8M.bin` 与 Windows `fptw64` 一键刷写脚本，严禁使用华擎 Instant Flash 强刷**；请使用 **CH341A / RT809F 等 SPI 编程器**整片写入 16 MB `.ROM`。
 
 ---
 
@@ -46,6 +46,6 @@
 
 | 文件 | 大小 | MD5 | SHA-256 |
 |---|---|---|---|
-| `bak/X99EX33.70` | `16,777,216` B | `0f3b89327a2aa257dc4149e8cde5284a` | `c6c786aeddd83b7008211c89fec270d365aeb63bdc94081e79f6409dcd0bdc96` |
+| `原厂底包/X99EX33.70` | `16,777,216` B | `0f3b89327a2aa257dc4149e8cde5284a` | `c6c786aeddd83b7008211c89fec270d365aeb63bdc94081e79f6409dcd0bdc96` |
 | `ASRX99E3.ROM` | `16,777,216` B | `0555dd0e95286fde2b4f38f33f3f4596` | `caa8c465cd317c072af574a1e2356c65b3affcf30a3a254520010869ecb59da1` |
 | `ASRX99E3_DEF.ROM` | `16,777,216` B | `a05b4fdf98defded2573ea6308a530cd` | `74a858e9d76f23f13b02abfadcc9d83503b31a8a40258a318d2afd9d769b29e6` |

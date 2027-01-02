@@ -2,7 +2,7 @@
 
 > `兼容性体检.bat` 只读检测硬件，不运行 FPT。检查内容后按 C 复制。反馈时仅分享兼容性 JSON，切勿公开原始日志或备份。
 
-> **Windows 套件 v6.5**　运行 `一键刷写BIOS.bat`，以 `board.json` 和实际文件名为准，菜单编号随文件变化。`B` 仅备份，`R` 恢复本机备份，`I` 查看信息。请保存 `backups/` 和 `logs/`。`A → B` 单独备份整片，`A → E` 从已登记 ROM 提取并仅写 BIOS 区。
+> **Windows 套件 v6.5**　运行 `一键刷写BIOS.bat`，以 `board.json` 和实际文件名为准，菜单编号随文件变化。`B` 仅备份，`R` 恢复本机备份，`I` 查看信息。请保存 `本机备份/` 和 `日志/`（兼容读取旧版 `本机备份/`）。`A → B` 单独备份整片，`A → E` 从已登记 ROM 提取并仅写 BIOS 区。
 
 ### 选版必看（MBR 系统盘必选 `_DEF`）
 
@@ -20,7 +20,7 @@
 | 品牌 / 型号 | 火神革命 (HSGM) X99-CF4（DDR4，单路） |
 | `$FID` | `G3X99907`（独立 FID，SMBIOS `HSGM / X99`） |
 | 原厂 BIOS 日期 | `10/12/2020`（8 系桥 ME `9.1.40.1000` / `PCHSTRP0 = 0x0020D483`） |
-| 原厂镜像归档 | [`bak/HSGM_CF4_stock.rom`](bak/HSGM_CF4_stock.rom)（16 MB，`MD5=cb601aca69132866bf3b073594877a8b`） |
+| 原厂镜像归档 | [`原厂底包/HSGM_CF4_stock.rom`](原厂底包/HSGM_CF4_stock.rom)（16 MB，`MD5=cb601aca69132866bf3b073594877a8b`） |
 | 前 8 MB (`IFD+ME`) | 逐字节保留原厂 |
 
 ## 2. 魔改特性
@@ -43,7 +43,7 @@
 | **`CF4ZH_8M.bin`** | `8,388,608 B` | `b6998afaa9a4323079269e797af5b5ba` | `70565ac2ceda8fdaa78e731391d3056f0efe6a50a6cabb151ef88535c7c66674` |
 | **`CF4ZH_DEF.ROM`** | `16,777,216 B` | `6ae632d5beb0cef098acdd5bef926243` | `5a079128b863e4796daa9576e6abdc1862377eb41f5afbfcb0a50eec27df44c5` |
 | **`CF4ZH_DEF_8M.bin`** | `8,388,608 B` | `d103a6d1c86f87cd9a9009b8b845fcad` | `b588f0fcd88c3e5a635d534e7dde00f2140803a5111207cbd1edf1b84eed52e7` |
-| [`bak/HSGM_CF4_stock.rom`](bak/HSGM_CF4_stock.rom) | `16,777,216 B` | `cb601aca69132866bf3b073594877a8b` | `ee4ee05ec822b4029aafcfdfc660bba7e6f37f153bae81a10d30a3da641abe00` |
+| [`原厂底包/HSGM_CF4_stock.rom`](原厂底包/HSGM_CF4_stock.rom) | `16,777,216 B` | `cb601aca69132866bf3b073594877a8b` | `ee4ee05ec822b4029aafcfdfc660bba7e6f37f153bae81a10d30a3da641abe00` |
 
 ## 4. 刷写说明
 

@@ -2,7 +2,7 @@
 
 > `兼容性体检.bat` 只读检测硬件，不运行 FPT。检查内容后按 C 复制。反馈时仅分享兼容性 JSON，切勿公开原始日志或备份。
 
-> **Windows 套件 v6.5**　运行 `一键刷写BIOS.bat`，以 `board.json` 和实际文件名为准，菜单编号随文件变化。`B` 仅备份，`R` 恢复本机备份，`I` 查看信息。请保存 `backups/` 和 `logs/`。`A → B` 单独备份整片，`A → E` 从已登记 ROM 提取并仅写 BIOS 区。
+> **Windows 套件 v6.5**　运行 `一键刷写BIOS.bat`，以 `board.json` 和实际文件名为准，菜单编号随文件变化。`B` 仅备份，`R` 恢复本机备份，`I` 查看信息。请保存 `本机备份/` 和 `日志/`（兼容读取旧版 `本机备份/`）。`A → B` 单独备份整片，`A → E` 从已登记 ROM 提取并仅写 BIOS 区。
 
 ### 选版必看（MBR 系统盘必选 `_DEF`）
 
@@ -14,7 +14,7 @@
 > **适用主板**：华南金牌 HUANANZHI X99-F8D V2.0 双路（16 MB SPI Flash） ｜ **验证状态**：⚠️ 暂未实机测试
 > **快速入口**：[📥 下载一键刷写套件](https://github.com/snow930/SnowMod-X99BIOS/releases/download/Huananzhi-X99-F8D-V2.0/Huananzhi-X99-F8D-V2.0-flash-kit.zip)
 
-基于华南官方 **X99-F8D V2.0** 原厂底包 [`bak/F8DV27.bin`](bak/F8DV27.bin)（`$FID = X9F8D006`，`2023-03-22`）深度定制，完整保留原厂 IFD/ME、SMBIOS/DMI 硬件标识、Super I/O (`GenericSio` / `SioDxeInit`) 与板载双千兆网卡 DSDT/UNDI 支持；提供中英对照与批注界面、双路全动态鸡血、三路负压、功耗墙解耦与单开关原生 Resizable BAR（移植自同厂 `F8DV311` 原生 `PciBus`）。
+基于华南官方 **X99-F8D V2.0** 原厂底包 [`原厂底包/F8DV27.bin`](原厂底包/F8DV27.bin)（`$FID = X9F8D006`，`2023-03-22`）深度定制，完整保留原厂 IFD/ME、SMBIOS/DMI 硬件标识、Super I/O (`GenericSio` / `SioDxeInit`) 与板载双千兆网卡 DSDT/UNDI 支持；提供中英对照与批注界面、双路全动态鸡血、三路负压、功耗墙解耦与单开关原生 Resizable BAR（移植自同厂 `F8DV311` 原生 `PciBus`）。
 
 ---
 
@@ -35,7 +35,7 @@
 > 2. **按显卡选择 `[1]` 或 `[2]`**：
 >    - 现代支持 UEFI GOP 的显卡 + GPT 系统盘（含虚拟化 ESXi/PVE UEFI 引导）请选 **`[1]` 甜点默认版**（`F8DV2ZH_8M.bin`，默认关 CSM、开 Above 4G/原生 ReBAR）；
 >    - 老显卡、无 GOP 亮机卡、传统 MBR 引导或不确定兼容性，请选 **`[2]` 原版默认版**（`F8DV2ZH_DEF_8M.bin`，保留全部魔改功能与菜单解锁但默认开启 CSM）。
-> 3. **强烈推荐仅刷 8 MB BIOS 区**：优先运行 **`一键刷写BIOS.bat`**（自动备份原片至 `backups/<run>-bios.bin`、8MB 硬拦截与 `SHA256` 回读校验），不触碰原厂 IFD 与 ME。
+> 3. **强烈推荐仅刷 8 MB BIOS 区**：优先运行 **`一键刷写BIOS.bat`**（自动备份原片至 `本机本机备份/<run>-BIOS备份.bin`、8MB 硬拦截与 `SHA256` 回读校验），不触碰原厂 IFD 与 ME。
 > 4. **避免中文 BIOS 乱码**：使用 `_DEF` 原版默认版或开启 CSM 时，**切勿在 `视频 (Video) = 传统模式 (Legacy)` 状态下直接开启 `大于 4G 地址解码`（Above 4G Decoding）**（会导致传统 VBE 初始化失败、回退 80×25 纯文本模式而满屏乱码）。现代 UEFI 显卡如需开启 4G/ReBAR，请直接刷甜点版并断电清 CMOS，或在 BIOS 内按顺序操作：**先将 `CSM → 视频` 改为 `UEFI` 保存重启 → 再禁用 `CSM` → 最后开启 `Above 4G` / `ReBAR`**；无 GOP 老卡/矿卡保持 `_DEF` 默认关闭 4G 即可。若已出现乱码，断电清 CMOS 即可恢复。
 
 ---
@@ -46,7 +46,7 @@
 
 1. 将解压后的 `Huananzhi-X99-F8D-V2.0` 文件夹放到**纯英文短路径**下（例如 `D:\F8DV2\`）。
 2. 以管理员身份运行 `一键刷写BIOS.bat`，核对型号、PCB 版本和引导模式。
-3. 按文件名选择固件，核对完整型号后输入 `Y`。脚本先备份到 `backups/`，写入后回读校验。
+3. 按文件名选择固件，核对完整型号后输入 `Y`。脚本先备份到 `本机备份/`，写入后回读校验。
 
 > Windows 默认关闭整片写入。完整 ROM 仅供核对板型后使用编程器恢复。
 
@@ -128,7 +128,7 @@
 | **`F8DV2ZH_DEF_8M.bin`** | 8,388,608 | `4fb2ebe35ea73225d8b4a78a4377a1df` | `407fbe9860efcb5bf84c3b8419fc0e4bac338d3a7efbbd744ddcb5e5faff3a02` |
 | **`F8DV2ZH.ROM`** | 16,777,216 | `95176a8716722ffe991e17936ea4e32a` | `db175117433ddfc7fcdd5abfc770ac555ec564d65a20aa8a34be3eb622daa49e` |
 | **`F8DV2ZH_DEF.ROM`** | 16,777,216 | `e4de214769bc25ca738943bcf76cc494` | `2366093abd481f048191556cb833a8e8be185b495ff6226a9291e24acb2f8ba2` |
-| [`bak/F8DV27.bin`](bak/F8DV27.bin) | 16,777,216 | `ff1890bd5dd163b29a25ff2a17cff29b` | `b83be0b49c0bfc036a9fa4d5c4491375f190edb485be444ddc1f61bcd4395e30` |
+| [`原厂底包/F8DV27.bin`](原厂底包/F8DV27.bin) | 16,777,216 | `ff1890bd5dd163b29a25ff2a17cff29b` | `b83be0b49c0bfc036a9fa4d5c4491375f190edb485be444ddc1f61bcd4395e30` |
 | `src/A134C001.efi` | 18,944 | `cd8df9265b514b3746b451f066aee42d` | `cdfd28654130ecf1c0c690221927742aee3eabd8497e2338c5ad940b992efbd6` |
 | `src/F8dv2MpAll.efi` | 9,728 | `e2054e29f5dfd296832726a5b28a4793` | `2e0c805936b3bec25c26c4cdd1e2c0c371b3c99fe93318fc5c197c7c384ae5f0` |
 | `src/SnowModBrandDxe.efi` | 4,096 | `6fb764a6e24efdc9fc9b28926180cfb9` | `f77450701a276fed5d5fae6c46957a7e01f0dcd4c0410350dfcb77ff3200b7e9` |

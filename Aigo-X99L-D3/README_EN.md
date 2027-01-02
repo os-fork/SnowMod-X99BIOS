@@ -2,7 +2,7 @@
 
 > `兼容性体检.bat` creates a local hardware report without running FPT. Review it and press C to copy. Share only the JSON, never logs or backups.
 
-> **Windows kit v6.5**　Run `一键刷写BIOS.bat`. Match the filename in `board.json` as menu numbers can change. `B` backs up, `R` restores a matching local backup, `I` shows details. Keep `backups/` and `logs/`. Use `A → B` for a full backup or `A → E` to flash only the BIOS region from a registered ROM.
+> **Windows kit v6.5**　Run `一键刷写BIOS.bat`. Match the filename in `board.json` as menu numbers can change. `B` backs up, `R` restores a matching local backup, `I` shows details. Keep `本机备份/` and `日志/` (legacy `备份/` auto-detected on restore). Use `A → B` for a full backup or `A → E` to flash only the BIOS region from a registered ROM.
 
 ### Variant Selection (MBR OS Drives MUST Use `_DEF`)
 
@@ -13,9 +13,9 @@
 
 > **Supported Motherboard**: aigo `X99L D3 V1.0` (`$FID = AGX99111`, 8-series ME `9.1.37.1002` / `PCHSTRP0 = 0x0020D783` / DDR3, 16 MB SPI Flash)
 > **Verification Status**: ⚠️ Not yet hardware-tested (full firmware structure, checksums, font, `$SPF`/NVAR 4-store defaults, `UEFIExtract`, and `audit-ffs` static audits passed; real-hardware power-on feedback pending)
-> **Quick Entry**: [📦 Download One-Click Flash Kit (Aigo-X99L-D3-flash-kit.zip)](https://github.com/snow930/SnowMod-X99BIOS/releases/download/Aigo-X99L-D3/Aigo-X99L-D3-flash-kit.zip) · [📄 Stock Base Backup](bak/AGX99111_stock.rom) ｜ [中文说明](README.md)
+> **Quick Entry**: [📦 Download One-Click Flash Kit (Aigo-X99L-D3-flash-kit.zip)](https://github.com/snow930/SnowMod-X99BIOS/releases/download/Aigo-X99L-D3/Aigo-X99L-D3-flash-kit.zip) · [📄 Stock Base Backup](原厂底包/AGX99111_stock.rom) ｜ [中文说明](README.md)
 
-Deeply customized from the aigo `X99L D3 V1.0` stock 16 MB hardware dump [`bak/AGX99111_stock.rom`](bak/AGX99111_stock.rom) (`$FID = AGX99111`). Cleans 494 dirty live-dumped NVARs into a pure single-`StdDefaults` `FV[0]`, restores the hidden memory timings menu, and brings transplanted native ReBAR plus v5.1 3-rail undervolting & all-core turbo out of the box.
+Deeply customized from the aigo `X99L D3 V1.0` stock 16 MB hardware dump [`原厂底包/AGX99111_stock.rom`](原厂底包/AGX99111_stock.rom) (`$FID = AGX99111`). Cleans 494 dirty live-dumped NVARs into a pure single-`StdDefaults` `FV[0]`, restores the hidden memory timings menu, and brings transplanted native ReBAR plus v5.1 3-rail undervolting & all-core turbo out of the box.
 
 ---
 
@@ -75,7 +75,7 @@ Deeply customized from the aigo `X99L D3 V1.0` stock 16 MB hardware dump [`bak/A
 <summary>⚙️ Click to expand: Low-Level Architecture & Modding Technical Details</summary>
 
 1. **Stock Hardware Base & SnowMod Branding**
-   - First 8 MB IFD/ME (`0x000000..0x7FFFFF`) is byte-identical to [`bak/AGX99111_stock.rom`](bak/AGX99111_stock.rom); preserves stock `SioDxeInit`, `GenericSio`, boot logo (`7BB28B99`), and static SMBIOS (`DAF4BF89`).
+   - First 8 MB IFD/ME (`0x000000..0x7FFFFF`) is byte-identical to [`原厂底包/AGX99111_stock.rom`](原厂底包/AGX99111_stock.rom); preserves stock `SioDxeInit`, `GenericSio`, boot logo (`7BB28B99`), and static SMBIOS (`DAF4BF89`).
    - `AMITSE.efi` (`B1DA0ADF`) header/footer updated to `SnowMod-X99BIOS`; injected `SnowModBrandDxe` (`5A90D301`, `SnowMod-X99LD3-v5.6`).
 2. **`A134C001` v5.6 + 3-Site `PpmInitialize` + `A134S3Pei`**
    - Injected `A134C001` v5.6 targeting `IntelSetup` (`0x17CA` layout) with little-endian DEPEX.
@@ -104,7 +104,7 @@ Aigo-X99L-D3/
 ├─ 微码开关工具.bat           # Win10/11 microcode bypass toggle
 ├─ fpt.exe / fptw64.exe / fparts.txt / idrvdll32e.DLL / pmxdll32e.DLL
 ├─ README.md / README_EN.md
-└─ bak/
+└─ 原厂底包/
    └─ AGX99111_stock.rom                       # Stock 16MB base image ($FID = AGX99111)
 ```
 
@@ -114,6 +114,6 @@ Aigo-X99L-D3/
 | **`X99LD3ZH_8M.bin`** | `8,388,608` | Sweet-Spot 8MB BIOS-only Region | `8aa585e0395a9734f56873026c5cd8c9` | `e429c7c3e07fc2c17ceb5e38f9cdf7d2a7a00617e3e4ec6a88971677c5a39dff` |
 | **`X99LD3ZH_DEF.ROM`** | `16,777,216` | Stock-defaults 16MB full image (legacy GPU compatible) | `e72ad584703c85451e8f42bf6c24f944` | `5a6e795da0fe3d465f038f5952bb61d8a8fd793e7da5c309996195612b9b8a22` |
 | **`X99LD3ZH_DEF_8M.bin`** | `8,388,608` | Stock-defaults 8MB BIOS-only region (legacy GPU compatible) | `423e7ac6df81e08b3d03c4e27e2f547b` | `1a93d83533fb3de4be5a79e8714180f5c1bc7934fee9fdb732df5747b7f8e200` |
-| [`bak/AGX99111_stock.rom`](bak/AGX99111_stock.rom) | `16,777,216` | Stock 16MB base image (`AGX99111`) | `4ca4f1b07465205d4a3995df8163a455` | `ded865af9a3101edcd41a19272427435ce2e1db9a2a6ff50599f966176b94ba0` |
+| [`原厂底包/AGX99111_stock.rom`](原厂底包/AGX99111_stock.rom) | `16,777,216` | Stock 16MB base image (`AGX99111`) | `4ca4f1b07465205d4a3995df8163a455` | `ded865af9a3101edcd41a19272427435ce2e1db9a2a6ff50599f966176b94ba0` |
 
 </details>

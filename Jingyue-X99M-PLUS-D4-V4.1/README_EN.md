@@ -2,7 +2,7 @@
 
 > `兼容性体检.bat` creates a local hardware report without running FPT. Review it and press C to copy. Share only the JSON, never logs or backups.
 
-> **Windows kit v6.5**　Run `一键刷写BIOS.bat`. Match the filename in `board.json` as menu numbers can change. `B` backs up, `R` restores a matching local backup, `I` shows details. Keep `backups/` and `logs/`. Use `A → B` for a full backup or `A → E` to flash only the BIOS region from a registered ROM.
+> **Windows kit v6.5**　Run `一键刷写BIOS.bat`. Match the filename in `board.json` as menu numbers can change. `B` backs up, `R` restores a matching local backup, `I` shows details. Keep `本机备份/` and `日志/` (legacy `备份/` auto-detected on restore). Use `A → B` for a full backup or `A → E` to flash only the BIOS region from a registered ROM.
 
 > **Supported Motherboard**: JGINYUE X99M-PLUS D4 V4.1 (Single-Socket LGA2011-3 DDR4, 16MB SPI chip, `$FID = X9MP2009`; **also compatible with JGINYUE `X99M PRO D3`**: per [Discussion #59](https://github.com/snow930/SnowMod-X99BIOS/discussions/59), official stock `JGINYUE_X99M.bin` MD5 `1F7E630B4FFB5C9D8C18561857261495` is **100% byte-identical**) ｜ **Verification Status**: ⚠️ Untested on real hardware  
 > **Quick Entry**: [📦 Download One-Click Flash Kit](https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99M-PLUS-D4-V4.1/X99M-PLUS-D4-V4.1-flash-kit.zip) ｜ [中文说明](README.md)
@@ -46,7 +46,7 @@ Deeply customized based on the non-turbo-unlocked stock base image `JGINYUE_X99M
 
 1. Extract the folder to a **short ASCII-only path** (e.g. `C:\MD4V41\`).
 2. Run `一键刷写BIOS.bat` as administrator. Check the board, PCB revision and boot mode.
-3. Select by filename, confirm the exact board ID and enter `Y`. The tool backs up to `backups/` and verifies readback.
+3. Select by filename, confirm the exact board ID and enter `Y`. The tool backs up to `本机备份/` and verifies readback.
 > Full writes are disabled by default. Reserve full ROMs for programmer recovery after checking the board.
 
 ### Step 2: Clear CMOS & Tune Undervolting as Needed
@@ -101,7 +101,7 @@ A: Check the following in order:
 **Q: How do I roll back to my pre-flash backup or the stock base BIOS?**  
 A:
 Use R in 一键刷写BIOS.bat to restore a verified local BIOS backup.
-* **Restore stock 16MB base image**: Copy [`bak/JGINYUE_X99M.bin`](bak/JGINYUE_X99M.bin) to the current directory and run `fptw64.exe -f JGINYUE_X99M.bin` as Administrator.
+* **Restore stock 16MB base image**: Copy [`原厂底包/JGINYUE_X99M.bin`](原厂底包/JGINYUE_X99M.bin) to the current directory and run `fptw64.exe -f JGINYUE_X99M.bin` as Administrator.
 * **Restore Win10/11 stock microcode**: Run **`微码开关工具.bat`** and press **`R`** for one-click restoration.
 
 ---
@@ -114,7 +114,7 @@ Use R in 一键刷写BIOS.bat to restore a verified local BIOS backup.
 Deeply customized from the non-turbo-unlocked stock base image `JGINYUE_X99M.bin` inside the official JGINYUE `X99M PLUS D4 (V4.1)` package [`7d8c4a8dedd8d77737d4b052ae1eef.rar`](https://www.jginyue.com.cn/index/Article/show/cat_id/48/id/70) (`$FID = X9MP2009`, SMBIOS `JGINYUE / X99M / 06/15/2022`) (all FV/FFS checksums, LZMA stream round-trips, zero-missing-glyph SimSun 16px bitmap font, 4-store defaults sync, `audit-ffs`, and byte-for-byte stock IFD/ME verification completed):
 
 1. **Stock Base & `SnowMod-X99BIOS` Branding (IFD / ME / SMBIOS)**
-   * The lower 8MB (`0x00000000–0x007FFFFF`, IFD + Intel ME) of both `MD4V41ZH.ROM` and `MD4V41ZH_DEF.ROM` is byte-for-byte identical to [`bak/JGINYUE_X99M.bin`](bak/JGINYUE_X99M.bin);
+   * The lower 8MB (`0x00000000–0x007FFFFF`, IFD + Intel ME) of both `MD4V41ZH.ROM` and `MD4V41ZH_DEF.ROM` is byte-for-byte identical to [`原厂底包/JGINYUE_X99M.bin`](原厂底包/JGINYUE_X99M.bin);
    * `AMITSE.efi` top/bottom banners updated to `SnowMod-X99BIOS` (preserving `%04x` / `%x.%02x.%04x` format specifiers with recalculated PE CheckSum), preserving the stock boot Splash Logo (`7BB28B99`);
    * `SnowModBrandDxe` (`5A90D301`, `4,184 B`) updates Type 0 (`SnowMod-MD4V41-V11` / `12/11/2026`), Type 1, Type 2 Version (`V4.1 / SnowMod-V11`), and the first Type 11 OEM string at `ReadyToBoot`, **strictly preserving Type 2 stock board manufacturer and product name**.
 2. **Chinese–English Reference & Annotation Menu + SimSun 16px Bitmap Font**
@@ -153,7 +153,7 @@ Jingyue-X99M-PLUS-D4-V4.1/
 ├─ 微码开关工具.bat            # Windows 10/11 Microsoft-signed microcode bypass script
 ├─ fpt.exe / fptw64.exe / fparts.txt / idrvdll32e.DLL / pmxdll32e.DLL
 ├─ README.md                            # Chinese documentation
-└─ bak/
+└─ 原厂底包/
    └─ JGINYUE_X99M.bin                 # Stock 16MB base image ($FID = X9MP2009)
 ```
 
@@ -163,6 +163,6 @@ Jingyue-X99M-PLUS-D4-V4.1/
 | **`MD4V41ZH_DEF_8M.bin`** | `8,388,608` | Stock-default 8MB pure BIOS region (stock defaults kept, legacy/non-GOP GPU compatible) | `690f86fd912146f6ef298108db8893f6` | `c2e96f3ccdeea3d695435b7f2eeca2787e93513bfeb2eb1cf6e2f093a8f684ff` |
 | **`MD4V41ZH.ROM`** | `16,777,216` | Modded 16MB full image (lower 8MB IFD/ME byte-for-byte identical to stock) | `700b091076aca69731d87401d00ace5a` | `12de4022607084b3c63bab19e8445a30afbc711385ccf9bb07b01960abd68fc5` |
 | **`MD4V41ZH_DEF.ROM`** | `16,777,216` | Stock-default 16MB full image (lower 8MB stock IFD/ME, stock defaults kept, legacy GPU compatible) | `4fbb6f3ee16509acd3408b428dfa0d09` | `fc1855c9f39c6c2a87ea425e69937443462d5f6be2602cd93b0b7ba590f0a3b5` |
-| [`bak/JGINYUE_X99M.bin`](bak/JGINYUE_X99M.bin) | `16,777,216` | Stock 16MB base image (`X9MP2009`, 2022-06-15) | `1f7e630b4ffb5c9d8c18561857261495` | `30c2072cd3be9c2aa9fd2fad1d81d6f3c8c6f6620e157731a52d4d5ce08950f9` |
+| [`原厂底包/JGINYUE_X99M.bin`](原厂底包/JGINYUE_X99M.bin) | `16,777,216` | Stock 16MB base image (`X9MP2009`, 2022-06-15) | `1f7e630b4ffb5c9d8c18561857261495` | `30c2072cd3be9c2aa9fd2fad1d81d6f3c8c6f6620e157731a52d4d5ce08950f9` |
 
 </details>

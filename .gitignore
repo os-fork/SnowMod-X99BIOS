@@ -41,6 +41,8 @@ SnowMod-compat.json
 *.report.txt
 /*/error.log
 /*/日志/
+/*/本机备份/
+/tools/本机备份/
 /*/备份/
 /tools/备份/
 *.intel_orig

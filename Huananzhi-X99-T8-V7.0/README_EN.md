@@ -2,7 +2,7 @@
 
 > `兼容性体检.bat` creates a local hardware report without running FPT. Review it and press C to copy. Share only the JSON, never logs or backups.
 
-> **Windows kit v6.5**　Run `一键刷写BIOS.bat`. Match the filename in `board.json` as menu numbers can change. `B` backs up, `R` restores a matching local backup, `I` shows details. Keep `backups/` and `logs/`. Use `A → B` for a full backup or `A → E` to flash only the BIOS region from a registered ROM.
+> **Windows kit v6.5**　Run `一键刷写BIOS.bat`. Match the filename in `board.json` as menu numbers can change. `B` backs up, `R` restores a matching local backup, `I` shows details. Keep `本机备份/` and `日志/` (legacy `备份/` auto-detected on restore). Use `A → B` for a full backup or `A → E` to flash only the BIOS region from a registered ROM.
 
 ### Variant Selection (MBR OS Drives MUST Use `_DEF`)
 
@@ -15,7 +15,7 @@
 > **Quick Entry**: [📥 Download One-Click Flash Kit](https://github.com/snow930/SnowMod-X99BIOS/releases/download/T8V70/Huananzhi-X99-T8-V7.0-flash-kit.zip) ｜ [中文说明](README.md)
 > **4 Variants Included (DOS scripts pick `[1/2/3/4]`; Windows kit lists files in `board.json` order — always select by exact filename)**: `T8V70ZH_8M.bin` / `T8V70ZH.ROM` (Bilingual Sweet-Spot) ｜ `T8V70ZH_DEF_8M.bin` / `T8V70ZH_DEF.ROM` (Bilingual Stock-Defaults) ｜ `T8V70EN_8M.bin` / `T8V70EN.ROM` (Pure-English Sweet-Spot) ｜ `T8V70EN_DEF_8M.bin` / `T8V70EN_DEF.ROM` (Pure-English Stock-Defaults)
 
-Deeply customized based on the official clean factory default BIOS [`bak/99t8v70.bin`](bak/99t8v70.bin) (`X99-T8_V7.0 2026-09-14 默认BIOS` package, `$FID = HN368206`, `2026-09-11`, replacing the previous third-party dump while preserving Issue #42 English-only builds), fully preserving the stock first 8MB IFD/ME (`ME 9.1.40.1000` family), stock SMBIOS/DMI hardware identifiers, and Super I/O (`NCT6796D`) support; provides Chinese–English reference & annotation UI (`T8V70ZH*`), **pure-English companion builds** (`T8V70EN*`, added for the Issue #42 English-only request), `A134C001` v5.6 single-socket dynamic turbo unlock, 3-rail IA/CLR/SA undervolting, power-limit decoupling, S3 resume persistence, and stock native Resizable BAR.
+Deeply customized based on the official clean factory default BIOS [`原厂底包/99t8v70.bin`](原厂底包/99t8v70.bin) (`X99-T8_V7.0 2026-09-14 默认BIOS` package, `$FID = HN368206`, `2026-09-11`, replacing the previous third-party dump while preserving Issue #42 English-only builds), fully preserving the stock first 8MB IFD/ME (`ME 9.1.40.1000` family), stock SMBIOS/DMI hardware identifiers, and Super I/O (`NCT6796D`) support; provides Chinese–English reference & annotation UI (`T8V70ZH*`), **pure-English companion builds** (`T8V70EN*`, added for the Issue #42 English-only request), `A134C001` v5.6 single-socket dynamic turbo unlock, 3-rail IA/CLR/SA undervolting, power-limit decoupling, S3 resume persistence, and stock native Resizable BAR.
 
 ---
 
@@ -58,7 +58,7 @@ Deeply customized based on the official clean factory default BIOS [`bak/99t8v70
 
 1. Extract the package to a **short ASCII-only path** (e.g., `C:\T8V70\`).
 2. Run `一键刷写BIOS.bat` as administrator. Check the board, PCB revision and boot mode.
-3. Select by filename, confirm the exact board ID and enter `Y`. The tool backs up to `backups/` and verifies readback.
+3. Select by filename, confirm the exact board ID and enter `Y`. The tool backs up to `本机备份/` and verifies readback.
 
 > Full writes are disabled by default. Reserve full ROMs for programmer recovery after checking the board.
 
@@ -115,7 +115,7 @@ A: Check the following in order:
 **Q: How do I roll back to my pre-flash backup or the stock factory image?**  
 A:
 * Use `R` in `一键刷写BIOS.bat` to restore a matching backup.
-* **Restore stock 16MB image**: Copy [`bak/99t8v70.bin`](bak/99t8v70.bin) to the current directory and run `fptw64.exe -f 99t8v70.bin` in an elevated terminal (or write via SPI programmer).
+* **Restore stock 16MB image**: Copy [`原厂底包/99t8v70.bin`](原厂底包/99t8v70.bin) to the current directory and run `fptw64.exe -f 99t8v70.bin` in an elevated terminal (or write via SPI programmer).
 * **Restore original Win10/11 microcode**: Run **`微码开关工具.bat`** and press **`R`** to restore losslessly.
 
 ---
@@ -125,7 +125,7 @@ A:
 <details>
 <summary>⚙️ Click to expand: Low-level architecture & mod technical details</summary>
 
-Deeply customized based on the official clean factory default BIOS `bak/99t8v70.bin` (`X99-T8_V7.0 2026-09-14 默认BIOS` package, `$FID = HN368206`, `2026-09-11`, replacing the previous third-party dump while preserving Issue #42 English-only builds) (container checks, SimpleFont zero-missing-glyph verification, glossary blacklist verification, DXE audit, and full-image verification all passed):
+Deeply customized based on the official clean factory default BIOS `原厂底包/99t8v70.bin` (`X99-T8_V7.0 2026-09-14 默认BIOS` package, `$FID = HN368206`, `2026-09-11`, replacing the previous third-party dump while preserving Issue #42 English-only builds) (container checks, SimpleFont zero-missing-glyph verification, glossary blacklist verification, DXE audit, and full-image verification all passed):
 
 1. **Stock Base & `SnowMod-X99BIOS` Branding (IFD / ME / SMBIOS)**
    * Fully preserves the stock first 8MB IFD and `ME 9.1.40.1000` family (non-C612 8-series chipset, `PCHSTRP0=0x0020D483`), stock SMBIOS/DMI hardware identifiers, and Super I/O `NCT6796D` support;
@@ -174,7 +174,7 @@ Huananzhi-X99-T8-V7.0/
 ├─ 微码开关工具.bat          # Windows 10/11 Microsoft-signed microcode bypass script
 ├─ fpt.exe / fptw64.exe / fparts.txt / idrvdll32e.DLL / pmxdll32e.DLL
 ├─ README.md / README_EN.md           # Chinese & English documentation
-└─ bak/
+└─ 原厂底包/
    └─ 99t8v70.bin                  # Stock 16MB base image ($FID = HN368206, 2026-09-11)
 ```
 
@@ -188,6 +188,6 @@ Huananzhi-X99-T8-V7.0/
 | **`T8V70EN_DEF_8M.bin`** | `8,388,608` | `[4]` Stock-defaults 8MB BIOS-only region (Pure-English; legacy/non-GOP GPU safe) | `32DE3C195A79EFFC652097F4FC338B49` | `C8291A66E9AB45A525EBCEBCC1E263A0AA6858321F356E8D30A1BBF1989AD09D` |
 | **`T8V70EN.ROM`** | `16,777,216` | `[3]` Modded 16MB full image (first 8MB stock IFD/ME; Pure-English Sweet-Spot) | `8A5D9462CFF6555782B671929F5D6FE1` | `547777B88B019F5EF8E04CDAA32297F31B06A50A7D23322BB67DCC247C721B39` |
 | **`T8V70EN_DEF.ROM`** | `16,777,216` | `[4]` Stock-defaults 16MB full image (Pure-English; stock defaults) | `EB501AC29A44E2291C2FFC7442146053` | `AD4522809DC62B8E2A4D828D1E587B664BFCAB77B7B05E4B3DE249598B782B17` |
-| [`bak/99t8v70.bin`](bak/99t8v70.bin) | `16,777,216` | Stock 16MB base image (`$FID = HN368206`, `2026-09-11`) | `4CBDB60DCBAF08FF236584AD9F7DAE5A` | `763327E17B5EA5947114490BD334B0FB0A2E699FD3052482FB7A7050E524046E` |
+| [`原厂底包/99t8v70.bin`](原厂底包/99t8v70.bin) | `16,777,216` | Stock 16MB base image (`$FID = HN368206`, `2026-09-11`) | `4CBDB60DCBAF08FF236584AD9F7DAE5A` | `763327E17B5EA5947114490BD334B0FB0A2E699FD3052482FB7A7050E524046E` |
 
 </details>

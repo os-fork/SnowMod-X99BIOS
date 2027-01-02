@@ -12,7 +12,7 @@
 > **适用主板**：超微 Supermicro X10DRi（**双路** LGA2011-3 DDR4，正统 C612 / `SPS 3.1.3.72`，`PCHSTRP0 = 0x41209783`，`$FID = 00728007`，官方 BIOS `3.4a` `2021-08-16`，16 MB SPI Flash；`X10DRi-T` / `X10DRi-LN4F` 等衍生型号未在本版纳入适配与校验范围，请勿混刷） ｜ **验证状态**：⚠️ **未实机测试（Untested on real hardware）** —— **仅限 SPI 编程器整片 16 MB 刷写！**
 > **快速入口**：[English](README_EN.md) ｜ 来源：[GitHub Discussion #80](https://github.com/snow930/SnowMod-X99BIOS/discussions/80)
 
-基于超微官方干净原厂 [`bak/X10DRI1.816`](bak/X10DRI1.816)（`3.4a`，`2021-08-16`，MD5 `c2da43e4e4064546f81f21d28cc497e3`，未采用用户第三方改标 Lenovo 的备份包）深度定制。由于超微 X10 Grantley 平台带官方 FDT/ME 保护且未验证 Windows `fptw64` 刷写，本板**不提供 `_8M.bin` 与 Windows 一键刷写脚本，严禁使用超微 `AFUDOSU`/`afuefi` 直接强刷魔改包**；请使用 **CH341A / RT809F 等 SPI 编程器**整片写入 16 MB `.ROM`。
+基于超微官方干净原厂 [`原厂底包/X10DRI1.816`](原厂底包/X10DRI1.816)（`3.4a`，`2021-08-16`，MD5 `c2da43e4e4064546f81f21d28cc497e3`，未采用用户第三方改标 Lenovo 的备份包）深度定制。由于超微 X10 Grantley 平台带官方 FDT/ME 保护且未验证 Windows `fptw64` 刷写，本板**不提供 `_8M.bin` 与 Windows 一键刷写脚本，严禁使用超微 `AFUDOSU`/`afuefi` 直接强刷魔改包**；请使用 **CH341A / RT809F 等 SPI 编程器**整片写入 16 MB `.ROM`。
 
 ---
 
@@ -48,6 +48,6 @@
 
 | 文件 | 大小 | MD5 | SHA-256 |
 |---|---|---|---|
-| `bak/X10DRI1.816` | `16,777,216` B | `c2da43e4e4064546f81f21d28cc497e3` | `0c0673750621ec4ba9bbdbac012bd647b1694b95afa06d555fe90f9fe1194339` |
+| `原厂底包/X10DRI1.816` | `16,777,216` B | `c2da43e4e4064546f81f21d28cc497e3` | `0c0673750621ec4ba9bbdbac012bd647b1694b95afa06d555fe90f9fe1194339` |
 | `X10DRIZH.ROM` | `16,777,216` B | `5bebe7891821a0e8b6ebf45c25a2bea4` | `31f550f34e2e0a11da8e3d46e56b0c6617a8aecba5c450c6b432628776ad384e` |
 | `X10DRIZH_DEF.ROM` | `16,777,216` B | `abd4c2532d4d96c59e6b8268a363ad5e` | `b29c17aa37e424da9230ad16ad35cb375f77d387a089bfc24e9df00017a2d28b` |

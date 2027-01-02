@@ -2,7 +2,7 @@
 
 > `兼容性体检.bat` 只读检测硬件，不运行 FPT。检查内容后按 C 复制。反馈时仅分享兼容性 JSON，切勿公开原始日志或备份。
 
-> **Windows 套件 v6.5**　运行 `一键刷写BIOS.bat`，以 `board.json` 和实际文件名为准，菜单编号随文件变化。`B` 仅备份，`R` 恢复本机备份，`I` 查看信息。请保存 `backups/` 和 `logs/`。`A → B` 单独备份整片，`A → E` 从已登记 ROM 提取并仅写 BIOS 区。
+> **Windows 套件 v6.5**　运行 `一键刷写BIOS.bat`，以 `board.json` 和实际文件名为准，菜单编号随文件变化。`B` 仅备份，`R` 恢复本机备份，`I` 查看信息。请保存 `本机备份/` 和 `日志/`（兼容读取旧版 `本机备份/`）。`A → B` 单独备份整片，`A → E` 从已登记 ROM 提取并仅写 BIOS 区。
 
 ### 选版必看（MBR 系统盘必选 `_DEF`）
 
@@ -46,7 +46,7 @@
 ### 第一步：备份并刷入固件
 
 1. **Windows 方式（推荐仅刷 8MB）**：将 `Huananzhi-X99-T8-V6.0` 放到**纯英文短路径**（例如 `D:\T8_V60\`），右键 [`一键刷写BIOS.bat`](一键刷写BIOS.bat) → **以管理员身份运行**，按提示选择 `[1]`（甜点默认版）或 `[2]`（原版默认版），FPT 工具提示确认时按 `Y`。
-   - 脚本会自动备份当前 8MB BIOS 为 `backups/<run>-bios.bin` 后刷入 `T8ZH_V60_8M.bin`（或 `_DEF_8M.bin`）。
+   - 脚本会自动备份当前 8MB BIOS 为 `本机本机备份/<run>-BIOS备份.bin` 后刷入 `T8ZH_V60_8M.bin`（或 `_DEF_8M.bin`）。
 > Windows 默认关闭整片写入。完整 ROM 仅供核对板型后使用编程器恢复。
 
 ### 第二步：清 CMOS 并按需调节参数
@@ -102,7 +102,7 @@ A：
   ```bat
 使用 一键刷写BIOS.bat 的 R 恢复已校验的本机 BIOS 备份。
   ```
-- **回退到官方原厂底包**：将本目录下的官方原厂 16MB 镜像 [`bak/T8V60.bin`](bak/T8V60.bin) 复制到当前目录并执行：
+- **回退到官方原厂底包**：将本目录下的官方原厂 16MB 镜像 [`原厂底包/T8V60.bin`](原厂底包/T8V60.bin) 复制到当前目录并执行：
   ```bat
   fptw64.exe -f T8V60.bin
   ```
@@ -162,7 +162,7 @@ Huananzhi-X99-T8-V6.0/
 ├─ 微码开关工具.bat       # Windows 10/11 微软签名微码旁路脚本
 ├─ fpt.exe / fptw64.exe / fparts.txt / idrvdll32e.DLL / pmxdll32e.DLL
 ├─ README.md                       # 本说明文档
-└─ bak/
+└─ 原厂底包/
    └─ T8V60.bin                    # 官方原厂 X99-T8 V6.0 (2026-04-17) 默认 BIOS 备份
 ```
 
@@ -172,6 +172,6 @@ Huananzhi-X99-T8-V6.0/
 | **`T8ZH_V60_DEF_8M.bin`** | 8,388,608 | `0c46958c53ca99806b39c1b4f1874d40` | `5333f3aa0518ae0b240fbe0e6cb59e18a21c5f66d3dfb30d36e74dc4e4b221dd` |
 | **`T8ZH_V60.ROM`** | 16,777,216 | `ac5cf154858a35527c61b2a9dedd94e5` | `965e656f8a12643d3e5500e60008bf2e1fe8d00a8a721536687ac14dbe3848d6` |
 | **`T8ZH_V60_DEF.ROM`** | 16,777,216 | `8f0c207d6efb4af2daa83b9c120fcc43` | `39a7e6e9429bcbbe9ba6117fd0113520cb5b3e82326a4e85fa4239db653c4d54` |
-| `bak/T8V60.bin` | 16,777,216 | `dc530df83a95d1a9346904db04e81ebe` | `756653ac9fecd13ac7c627966faaf79f7d618e14bad381532f0a5070deabad79` |
+| `原厂底包/T8V60.bin` | 16,777,216 | `dc530df83a95d1a9346904db04e81ebe` | `756653ac9fecd13ac7c627966faaf79f7d618e14bad381532f0a5070deabad79` |
 
 </details>

@@ -2,7 +2,7 @@
 
 > `兼容性体检.bat` creates a local hardware report without running FPT. Review it and press C to copy. Share only the JSON, never logs or backups.
 
-> **Windows kit v6.5**　Run `一键刷写BIOS.bat`. Match the filename in `board.json` as menu numbers can change. `B` backs up, `R` restores a matching local backup, `I` shows details. Keep `backups/` and `logs/`. Use `A → B` for a full backup or `A → E` to flash only the BIOS region from a registered ROM.
+> **Windows kit v6.5**　Run `一键刷写BIOS.bat`. Match the filename in `board.json` as menu numbers can change. `B` backs up, `R` restores a matching local backup, `I` shows details. Keep `本机备份/` and `日志/` (legacy `备份/` auto-detected on restore). Use `A → B` for a full backup or `A → E` to flash only the BIOS region from a registered ROM.
 
 ### Variant Selection (MBR OS Drives MUST Use `_DEF`)
 
@@ -22,7 +22,7 @@
 | Brand / Model | Koenao X99E3 V1.4 (`$FID = X99P3003`, single-socket, DDR3, `NCT5532D`) |
 | `$FID` | `X99P3003` (unique FID, SMBIOS `INTEL / X99E / V1.0`) |
 | Stock BIOS Date | `02/22/2024` (8-series PCH `ME 6.0.30.1199` / `PCHSTRP0 = 0x0020D7A2`) |
-| Stock Archive | [`bak/Koenao_X99E3_V1_4_MX25L12833F.BIN`](bak/Koenao_X99E3_V1_4_MX25L12833F.BIN) (16 MB, `MD5=9819999b95dea97babdd32b1b6e68a8f`) |
+| Stock Archive | [`原厂底包/Koenao_X99E3_V1_4_MX25L12833F.BIN`](原厂底包/Koenao_X99E3_V1_4_MX25L12833F.BIN) (16 MB, `MD5=9819999b95dea97babdd32b1b6e68a8f`) |
 | First 8 MB (`IFD+ME`) | Preserved byte-for-byte |
 
 ## 2. Highlights
@@ -45,7 +45,7 @@
 | **`X99E3ZH_8M.bin`** | `8,388,608 B` | `14c5e2f9d82c0c4c4de117e85a700db1` | `2771a9a7cd77df428198245b7dae9c1d5387c6ae0e759c3074ec5e98b36aa0e1` |
 | **`X99E3ZH_DEF.ROM`** | `16,777,216 B` | `4739b6798bad6b5daa45d3629828b098` | `a73e8da4a5f097280b317110e65b376b2bf579dad4f5e3af725c16a0164a2aaa` |
 | **`X99E3ZH_DEF_8M.bin`** | `8,388,608 B` | `b8857f14158fbc902d32365a439771f6` | `8b92a64a88ddf28f680229fe7a1fec27e91513957ab8849ac5972ea9db0a82b8` |
-| [`bak/Koenao_X99E3_V1_4_MX25L12833F.BIN`](bak/Koenao_X99E3_V1_4_MX25L12833F.BIN) | `16,777,216 B` | `9819999b95dea97babdd32b1b6e68a8f` | `54bf9c50777f4f78644236cb0c834b67a5c750f6333a338df7445aa76ea54de8` |
+| [`原厂底包/Koenao_X99E3_V1_4_MX25L12833F.BIN`](原厂底包/Koenao_X99E3_V1_4_MX25L12833F.BIN) | `16,777,216 B` | `9819999b95dea97babdd32b1b6e68a8f` | `54bf9c50777f4f78644236cb0c834b67a5c750f6333a338df7445aa76ea54de8` |
 
 ## 4. Flashing
 

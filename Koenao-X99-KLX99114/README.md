@@ -2,7 +2,7 @@
 
 > `兼容性体检.bat` 只读检测硬件，不运行 FPT。检查内容后按 C 复制。反馈时仅分享兼容性 JSON，切勿公开原始日志或备份。
 
-> **Windows 套件 v6.5**　运行 `一键刷写BIOS.bat`，以 `board.json` 和实际文件名为准，菜单编号随文件变化。`B` 仅备份，`R` 恢复本机备份，`I` 查看信息。请保存 `backups/` 和 `logs/`。
+> **Windows 套件 v6.5**　运行 `一键刷写BIOS.bat`，以 `board.json` 和实际文件名为准，菜单编号随文件变化。`B` 仅备份，`R` 恢复本机备份，`I` 查看信息。请保存 `本机备份/` 和 `日志/`（兼容读取旧版 `本机备份/`）。
 
 ### 选版必看（MBR 系统盘必选 `_DEF`）
 
@@ -31,7 +31,7 @@
 - **`IntelSetup` / `Setup`**：`0x17CA` / `0x55`（4 顶级 FV）
 - **ReBAR 方案**：原厂原生 `PciBus`（`3C1DE39F`，`69,216 B`，与 `Koenao-X99-KLX99115` 逐字节一致，绑定 `Setup[0x1D]` / `Setup[0x1E]`）
 - **S3 睡眠**：原厂 `Setup` IFR 仅开放 `Suspend Disabled`，保持 `0`
-- **归档底包**：[`bak/KLX99114_orig_20261230_161925.bin`](bak/KLX99114_orig_20261230_161925.bin)（8 MB，MD5 `f1b703998933decef1fea3cf9c42fe92`，SHA-256 `79ed19c48bcde09cdfee16a0728380e30782254987b58f0a692b5e8b1ac25757`，由 QQ 群友 **2666x99** 提供实机备份）
+- **归档底包**：[`原厂底包/KLX99114_orig_20261230_161925.bin`](原厂底包/KLX99114_orig_20261230_161925.bin)（8 MB，MD5 `f1b703998933decef1fea3cf9c42fe92`，SHA-256 `79ed19c48bcde09cdfee16a0728380e30782254987b58f0a692b5e8b1ac25757`，由 QQ 群友 **2666x99** 提供实机备份）
 
 ## 主要特性
 
@@ -50,7 +50,7 @@
 | :--- | :--- | ---: | :--- | :--- |
 | **`KL114ZH_8M.bin`** | 甜点版 8MB 纯 BIOS 区（Windows/DOS `-bios`） | `8,388,608` | `d3c3f40afa04cf7b963b4d732f823e06` | `a443e7052eb60d9df3370343c3923b541eb9cda26c94b53a753655d968487c57` |
 | **`KL114ZH_DEF_8M.bin`** | 原版默认伴随版 8MB（老显卡 / MBR 系统盘） | `8,388,608` | `8d29dc1b4e62e8a7419cfeadc0981700` | `e23134b14a74f886dcf8e0bb0f07874090a7494e5b9ae797425de60d42f3ea3f` |
-| [`bak/KLX99114_orig_20261230_161925.bin`](bak/KLX99114_orig_20261230_161925.bin) | 科脑 ZX99_V1.31 原厂 8MB 纯 BIOS 区底包备份 | `8,388,608` | `f1b703998933decef1fea3cf9c42fe92` | `79ed19c48bcde09cdfee16a0728380e30782254987b58f0a692b5e8b1ac25757` |
+| [`原厂底包/KLX99114_orig_20261230_161925.bin`](原厂底包/KLX99114_orig_20261230_161925.bin) | 科脑 ZX99_V1.31 原厂 8MB 纯 BIOS 区底包备份 | `8,388,608` | `f1b703998933decef1fea3cf9c42fe92` | `79ed19c48bcde09cdfee16a0728380e30782254987b58f0a692b5e8b1ac25757` |
 
 ## 刷写步骤
 

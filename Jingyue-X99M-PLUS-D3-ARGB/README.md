@@ -2,7 +2,7 @@
 
 > `兼容性体检.bat` 只读检测硬件，不运行 FPT。检查内容后按 C 复制。反馈时仅分享兼容性 JSON，切勿公开原始日志或备份。
 
-> **Windows 套件 v6.5**　运行 `一键刷写BIOS.bat`，以 `board.json` 和实际文件名为准，菜单编号随文件变化。`B` 仅备份，`R` 恢复本机备份，`I` 查看信息。请保存 `backups/` 和 `logs/`。`A → B` 单独备份整片，`A → E` 从已登记 ROM 提取并仅写 BIOS 区。
+> **Windows 套件 v6.5**　运行 `一键刷写BIOS.bat`，以 `board.json` 和实际文件名为准，菜单编号随文件变化。`B` 仅备份，`R` 恢复本机备份，`I` 查看信息。请保存 `本机备份/` 和 `日志/`（兼容读取旧版 `本机备份/`）。`A → B` 单独备份整片，`A → E` 从已登记 ROM 提取并仅写 BIOS 区。
 
 ### 选版必看（MBR 系统盘必选 `_DEF`）
 
@@ -14,7 +14,7 @@
 > **适用主板**：精粤 JGINYUE X99M-PLUS D3 ARGB（单路 LGA2011-3 四通道 DDR3，非 C612 8 系桌面拆机桥 Intel ME `9.1.30.1008`，16MB SPI 芯片，`$FID = X9MP2016`，`2024-03-22` / 官网发布 `2024-04-13`，`NCT5532D`，6×5V 3 针 ARGB；本板原厂无 S3 睡眠模块，不开启 S3 休眠）｜**验证状态**：⚠️ 暂未实机测试（欢迎刷入实测打卡反馈！）  
 > **快速入口**：[English Version](README_EN.md)
 
-基于精粤官网 [X99M-PLUS D3 ARGB 官方支持页](https://jginyue.com.cn/index/Article/show/cat_id/48/id/87) 下载包（原厂文件 `JGINYUE_X99M.bin`，已归档为 [`bak/X9MP2016_D3A.bin`](bak/X9MP2016_D3A.bin)，`$FID = X9MP2016`，SMBIOS `JGINYUE / X99M PLUS D3/ARGB / V5.31 / MB-202403222024`）深度定制，完整保留原厂前 8MB IFD/ME（Intel ME `9.1.30.1008`）、硬件驱动与原厂板卡型号，并采用 `FV_MAIN` 零挪动原地 `PAD (0xF0)` 封装与高清 `SnowModGopLogoDxe` (`5A90D302`) 开机 Logo。追求**免外挂工具、开箱即用**：刷入后即可在 BIOS 的中英对照与批注菜单中直接调节 IA/CLR/SA 三路独立负压与全核鸡血，并原生支持 Resizable BAR；本板原厂无 S3 睡眠模块，`ACPI Sleep State` 保持原厂禁用、不开启 S3 休眠。
+基于精粤官网 [X99M-PLUS D3 ARGB 官方支持页](https://jginyue.com.cn/index/Article/show/cat_id/48/id/87) 下载包（原厂文件 `JGINYUE_X99M.bin`，已归档为 [`原厂底包/X9MP2016_D3A.bin`](原厂底包/X9MP2016_D3A.bin)，`$FID = X9MP2016`，SMBIOS `JGINYUE / X99M PLUS D3/ARGB / V5.31 / MB-202403222024`）深度定制，完整保留原厂前 8MB IFD/ME（Intel ME `9.1.30.1008`）、硬件驱动与原厂板卡型号，并采用 `FV_MAIN` 零挪动原地 `PAD (0xF0)` 封装与高清 `SnowModGopLogoDxe` (`5A90D302`) 开机 Logo。追求**免外挂工具、开箱即用**：刷入后即可在 BIOS 的中英对照与批注菜单中直接调节 IA/CLR/SA 三路独立负压与全核鸡血，并原生支持 Resizable BAR；本板原厂无 S3 睡眠模块，`ACPI Sleep State` 保持原厂禁用、不开启 S3 休眠。
 
 ---
 
@@ -44,7 +44,7 @@
 
 1. 将目录解压到**纯英文短路径**（如 `C:\JYMPD3A\`）。
 2. 以管理员身份运行 `一键刷写BIOS.bat`，核对型号、PCB 版本和引导模式。
-3. 按文件名选择固件，核对完整型号后输入 `Y`。脚本先备份到 `backups/`，写入后回读校验。
+3. 按文件名选择固件，核对完整型号后输入 `Y`。脚本先备份到 `本机备份/`，写入后回读校验。
 > Windows 默认关闭整片写入。完整 ROM 仅供核对板型后使用编程器恢复。
 
 ### 第二步：清 CMOS 并按需调节降压
@@ -96,7 +96,7 @@ A：请依次检查：
 **Q：怎么回退到刷机前或官方原厂底包？**  
 A：
 使用 一键刷写BIOS.bat 的 R 恢复已校验的本机 BIOS 备份。
-* **退回原厂 16MB 底包**：将 [`bak/X9MP2016_D3A.bin`](bak/X9MP2016_D3A.bin) 复制到当前目录后管理员终端执行 `fptw64.exe -f X9MP2016_D3A.bin`（或编程器整片写入）。
+* **退回原厂 16MB 底包**：将 [`原厂底包/X9MP2016_D3A.bin`](原厂底包/X9MP2016_D3A.bin) 复制到当前目录后管理员终端执行 `fptw64.exe -f X9MP2016_D3A.bin`（或编程器整片写入）。
 * **恢复 Win10/11 原版微码**：运行 **`微码开关工具.bat`** 按 **`R`** 即可一键还原。
 
 ---
@@ -109,7 +109,7 @@ A：
 基于精粤官网 `X99M-PLUS D3 ARGB` 官方包（`JGINYUE_X99M.bin`，`$FID = X9MP2016`，SMBIOS `JGINYUE / X99M PLUS D3/ARGB / V5.31 / MB-202403222024`）深度定制（已完成全部 FV/FFS 校验和、LZMA 头与内部 4B 节对齐、`UEFIExtract` 0 告警、SimSun 16px 零缺字点阵、默认存储同步、`audit-ffs`、`FV_MAIN` 零挪动封装与原厂 IFD/ME 逐字节一致性校验）：
 
 1. **原厂基底与 `SnowMod-X99BIOS` 品牌印记（IFD / ME / SMBIOS / GOP Logo）**
-   * `JYMPD3AZH.ROM` 与 `JYMPD3AZH_DEF.ROM` 前 8MB（`0x00000000–0x007FFFFF`，IFD + Intel ME `9.1.30.1008`）与 [`bak/X9MP2016_D3A.bin`](bak/X9MP2016_D3A.bin) 逐字节一致；
+   * `JYMPD3AZH.ROM` 与 `JYMPD3AZH_DEF.ROM` 前 8MB（`0x00000000–0x007FFFFF`，IFD + Intel ME `9.1.30.1008`）与 [`原厂底包/X9MP2016_D3A.bin`](原厂底包/X9MP2016_D3A.bin) 逐字节一致；
    * `FV[1]` (`FV_MAIN`) 严格采用**零挪动原地 `PAD (0xF0)` 封装**，完整保留所有外层 `0x13 DXE_DEPEX`；将原厂 `Logo (7BB28B99)` 原地替换为等长 `PAD` 并注入 `SnowModGopLogoDxe` (`5A90D302`) 高清 GOP 开机画面；
    * `AMITSE.efi` 硬编码顶底栏更新为 `SnowMod-X99BIOS`（保留 `%04x` / `%x.%02x.%04x` 格式符并重算 PE CheckSum）；
    * `SnowModBrandDxe` (`5A90D301`, `4,096 B`) 在 `ReadyToBoot` 更新 Type 0（`SnowMod-JYMPD3A-v5.5` / `12/20/2026`）、Type 1、Type 2 Version（`V5.31 / SnowMod-v5.1`）与首条 Type 11 OEM 串，**完整保留 Type 2 原厂主板厂商与型号（`JGINYUE / X99M PLUS D3/ARGB`）**。
@@ -147,7 +147,7 @@ Jingyue-X99M-PLUS-D3-ARGB/
 ├─ 微码开关工具.bat             # Windows 10/11 微软签名微码旁路脚本
 ├─ fpt.exe / fptw64.exe / fparts.txt / idrvdll32e.DLL / pmxdll32e.DLL
 ├─ README.md / README_EN.md                 # 中英文说明文档
-└─ bak/
+└─ 原厂底包/
    └─ X9MP2016_D3A.bin                      # 原厂 16MB 底包（$FID = X9MP2016，2024-03-22）
 ```
 
@@ -157,6 +157,6 @@ Jingyue-X99M-PLUS-D3-ARGB/
 | **`JYMPD3AZH_DEF_8M.bin`** | `8,388,608` | 原版默认版 8MB 纯 BIOS 区（保持原厂默认设置，老显卡/无 GOP 兼容） | `df3d0b6dd1487876136fa8b112cd9663` | `7626074d975c68353cff314b1c3bd70e62b77e9ad7702c6b4abafda837e3001c` |
 | **`JYMPD3AZH.ROM`** | `16,777,216` | 魔改 16MB 完整镜像（前 8MB IFD/ME 与原厂逐字节一致） | `ce830de46bf7a9f516e4520d2956ccbb` | `ac1e3cab6e0187e2305f4997afe08f297026454ea43936a75c4bb2f8a0ec2016` |
 | **`JYMPD3AZH_DEF.ROM`** | `16,777,216` | 原版默认版 16MB 完整镜像（前 8MB 原厂 IFD/ME，保持原厂默认设置，老显卡兼容） | `1c9025a09da322c7c920e393871a5b0d` | `d21a27096524ac38f2f88ba5b3ea34ad09ee66bbc1e09ee5157fdfd2f8c13f66` |
-| [`bak/X9MP2016_D3A.bin`](bak/X9MP2016_D3A.bin) | `16,777,216` | 原厂 16MB 底包（`X9MP2016`，2024-03-22） | `e1b9d40030427cedcaf7728ea2b321b6` | `e4e5b051bcad6ca6a7427c161795be1ee8383395a71e45618271ce8b4c964f21` |
+| [`原厂底包/X9MP2016_D3A.bin`](原厂底包/X9MP2016_D3A.bin) | `16,777,216` | 原厂 16MB 底包（`X9MP2016`，2024-03-22） | `e1b9d40030427cedcaf7728ea2b321b6` | `e4e5b051bcad6ca6a7427c161795be1ee8383395a71e45618271ce8b4c964f21` |
 
 </details>

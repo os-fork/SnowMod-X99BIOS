@@ -2,7 +2,7 @@
 
 > `兼容性体检.bat` 只读检测硬件，不运行 FPT。检查内容后按 C 复制。反馈时仅分享兼容性 JSON，切勿公开原始日志或备份。
 
-> **Windows 套件 v6.5**　运行 `一键刷写BIOS.bat`，以 `board.json` 和实际文件名为准，菜单编号随文件变化。`B` 仅备份，`R` 恢复本机备份，`I` 查看信息。请保存 `backups/` 和 `logs/`。`A → B` 单独备份整片，`A → E` 从已登记 ROM 提取并仅写 BIOS 区。
+> **Windows 套件 v6.5**　运行 `一键刷写BIOS.bat`，以 `board.json` 和实际文件名为准，菜单编号随文件变化。`B` 仅备份，`R` 恢复本机备份，`I` 查看信息。请保存 `本机备份/` 和 `日志/`（兼容读取旧版 `本机备份/`）。`A → B` 单独备份整片，`A → E` 从已登记 ROM 提取并仅写 BIOS 区。
 
 ### 选版必看（MBR 系统盘必选 `_DEF`）
 
@@ -14,7 +14,7 @@
 > **适用主板**：华南金牌 HUANANZHI X99-F8D PLUS V1.2 双路（LGA2011-3 DDR4，正统 Intel C612 服务器南桥 `SPS 3.1.3.72`，`NCT5532D`，双 Realtek 千兆网卡 (`RtkUndiDxe`)，`$FID = X9F8P003`，`2022-12-10`，16 MB SPI Flash） ｜ **验证状态**：⚠️ 暂未实机测试（欢迎刷入实测打卡反馈！）
 > **快速入口**：[📥 下载一键刷写套件](https://github.com/snow930/SnowMod-X99BIOS/releases/download/F8DPV12/Huananzhi-X99-F8D-PLUS-V1.2-flash-kit.zip) ｜ [English](README_EN.md)
 
-基于华南金牌官方包 `X99-F8DPLUSV1.2 22-12-10.rar` 内原厂底包 [`bak/F8DPV12.bin`](bak/F8DPV12.bin)（`$FID = X9F8P003`，`2022-12-10`，GitHub Discussion #53 / #43 征集）深度定制，完整保留原厂前 8MB IFD/SPS (`3.1.3.72`)、原厂 SMBIOS/DMI 硬件标识、Super I/O (`NCT5532D`) 与板载双 Realtek 千兆网卡 (`RtkUndiDxe`) 支持；提供中英对照与批注菜单、`A134C001` v5.1 + `F8dp12MpAll` 双路全动态鸡血、IA/CLR/SA 三路负压、功耗墙解耦、S3 唤醒保活与同源移植的原生 Resizable BAR。
+基于华南金牌官方包 `X99-F8DPLUSV1.2 22-12-10.rar` 内原厂底包 [`原厂底包/F8DPV12.bin`](原厂底包/F8DPV12.bin)（`$FID = X9F8P003`，`2022-12-10`，GitHub Discussion #53 / #43 征集）深度定制，完整保留原厂前 8MB IFD/SPS (`3.1.3.72`)、原厂 SMBIOS/DMI 硬件标识、Super I/O (`NCT5532D`) 与板载双 Realtek 千兆网卡 (`RtkUndiDxe`) 支持；提供中英对照与批注菜单、`A134C001` v5.1 + `F8dp12MpAll` 双路全动态鸡血、IA/CLR/SA 三路负压、功耗墙解耦、S3 唤醒保活与同源移植的原生 Resizable BAR。
 
 ---
 
@@ -44,7 +44,7 @@
 
 1. 将解压后的目录放到**纯英文短路径**下（例如 `C:\F8DPV12\`）。
 2. 以管理员身份运行 `一键刷写BIOS.bat`，核对型号、PCB 版本和引导模式。
-3. 按文件名选择固件，核对完整型号后输入 `Y`。脚本先备份到 `backups/`，写入后回读校验。
+3. 按文件名选择固件，核对完整型号后输入 `Y`。脚本先备份到 `本机备份/`，写入后回读校验。
 
 > Windows 默认关闭整片写入。完整 ROM 仅供核对板型后使用编程器恢复。
 
@@ -103,7 +103,7 @@ A：本版甜点版与 `_DEF` 均完整保留原厂 **`Lan Wake up Control = Ena
 **Q：怎么回退到刷机前或官方原厂底包？**  
 A：
 使用 一键刷写BIOS.bat 的 R 恢复已校验的本机 BIOS 备份。
-* **退回原厂 16MB 底包**：将 [`bak/F8DPV12.bin`](bak/F8DPV12.bin) 复制到当前目录后管理员终端执行 `fptw64.exe -f F8DPV12.bin`（或编程器整片写入）。
+* **退回原厂 16MB 底包**：将 [`原厂底包/F8DPV12.bin`](原厂底包/F8DPV12.bin) 复制到当前目录后管理员终端执行 `fptw64.exe -f F8DPV12.bin`（或编程器整片写入）。
 * **恢复 Win10/11 原版微码**：运行 **`微码开关工具.bat`** 按 **`R`** 即可一键还原。
 
 ---
@@ -157,7 +157,7 @@ Huananzhi-X99-F8D-PLUS-V1.2/
 ├─ 微码开关工具.bat              # Windows 10/11 微软签名微码旁路脚本
 ├─ fpt.exe / fptw64.exe / fparts.txt / idrvdll32e.DLL / pmxdll32e.DLL
 ├─ README.md / README_EN.md               # 中英文说明文档
-└─ bak/
+└─ 原厂底包/
    └─ F8DPV12.bin                          # 原厂 16MB 底包（$FID = X9F8P003，2022-12-10）
 ```
 
@@ -167,6 +167,6 @@ Huananzhi-X99-F8D-PLUS-V1.2/
 | **`F8DPV12ZH_DEF_8M.bin`** | `8,388,608` | 原版默认版 8MB 纯 BIOS 区（保持原厂默认设置，老显卡/无 GOP 兼容） | `8a6f908684294ef218d99fb3cf094c63` | `ba38e40ea72f5301edf6a0a275b38f6f00adecc8f8179d5447937f93aa905994` |
 | **`F8DPV12ZH.ROM`** | `16,777,216` | 魔改 16MB 完整镜像（前 8MB IFD/SPS 与原厂逐字节一致） | `d25a3ef1e903823f493ad4c48ecc922f` | `78376c396a07f2640861e7133abb569929e0f80894890fb20e780e52de682dfb` |
 | **`F8DPV12ZH_DEF.ROM`** | `16,777,216` | 原版默认版 16MB 完整镜像（前 8MB 原厂 IFD/SPS，保持原厂默认设置，老显卡兼容） | `05b00acc89afe92680de4896415aa9f3` | `74c14a1b7ddd16ee101c1b6bff33b04f4ffc2d47e125b2c1f7aad88d41f9ad6f` |
-| [`bak/F8DPV12.bin`](bak/F8DPV12.bin) | `16,777,216` | 原厂 16MB 底包（`$FID = X9F8P003`，`2022-12-10`） | `79BE30D903C458F411AF32CC06C9486A` | `657368742AA47515BA4BBC45F5E30E6793C1B212058BFD6FBC217D13C3DC69DA` |
+| [`原厂底包/F8DPV12.bin`](原厂底包/F8DPV12.bin) | `16,777,216` | 原厂 16MB 底包（`$FID = X9F8P003`，`2022-12-10`） | `79BE30D903C458F411AF32CC06C9486A` | `657368742AA47515BA4BBC45F5E30E6793C1B212058BFD6FBC217D13C3DC69DA` |
 
 </details>

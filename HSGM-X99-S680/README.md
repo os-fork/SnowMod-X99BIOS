@@ -2,7 +2,7 @@
 
 > `兼容性体检.bat` 只读检测硬件，不运行 FPT。检查内容后按 C 复制。反馈时仅分享兼容性 JSON，切勿公开原始日志或备份。
 
-> **Windows 套件 v6.5**　运行 `一键刷写BIOS.bat`，以 `board.json` 和实际文件名为准，菜单编号随文件变化。`B` 仅备份，`R` 恢复本机备份，`I` 查看信息。请保存 `backups/` 和 `logs/`。`A → B` 单独备份整片，`A → E` 从已登记 ROM 提取并仅写 BIOS 区。
+> **Windows 套件 v6.5**　运行 `一键刷写BIOS.bat`，以 `board.json` 和实际文件名为准，菜单编号随文件变化。`B` 仅备份，`R` 恢复本机备份，`I` 查看信息。请保存 `本机备份/` 和 `日志/`（兼容读取旧版 `本机备份/`）。`A → B` 单独备份整片，`A → E` 从已登记 ROM 提取并仅写 BIOS 区。
 
 ### 选版必看（MBR 系统盘必选 `_DEF`）
 
@@ -14,7 +14,7 @@
 > **适用主板**：HSGM X99-S680（单路 LGA2011-3 DDR3，非 C612 8 系桌面拆机桥 `ME 9.1.37.1002`，16MB SPI 芯片，`$FID = FLX99011`，`2022-05-07`，`NCT5532D`）｜**验证状态**：✅ 社区已实测（[官网 Waline #45](https://snow930.github.io/boards/hsgm-x99-s680/#checkin)：`SnowMod-HSS680-v5.5` 调优版 `HSS680ZH_8M.bin` 刷写成功并进入系统，`E5-2698B v3` + DDR3 4 GB + Radeon HD 7700 Series；诊断报告显示 `ReBAR_ACTIVE`，实际全核频率与其他功能尚未确认）  
 > **快速入口**：[📦 下载一键刷写套件](https://github.com/snow930/SnowMod-X99BIOS/releases/download/HSS680/HSGM-X99-S680-flash-kit.zip) ｜ [English Version](README_EN.md)
 
-基于 GitHub Discussion #56 上传包 `x99s680.zip` 内原厂底包 [`bak/x99s680.rom`](bak/x99s680.rom)（`$FID = FLX99011`，`2022-05-07`，16MB）深度定制，完整保留原厂前 8MB IFD/ME（`ME 9.1.37.1002`）、原厂图形开机 Logo、硬件驱动与原厂板卡型号。追求**免外挂工具、开箱即用**：刷入后即可在 BIOS 的中英对照与批注菜单中直接调节 IA/CLR/SA 三路独立负压与全核鸡血，并通过移植自 `Huananzhi-X99-TF-V3.0` 的原生 `PciBus` ReBAR 引擎支持 Resizable BAR，配合 `A134S3Pei` 实现 S3 休眠唤醒全状态恢复。
+基于 GitHub Discussion #56 上传包 `x99s680.zip` 内原厂底包 [`原厂底包/x99s680.rom`](原厂底包/x99s680.rom)（`$FID = FLX99011`，`2022-05-07`，16MB）深度定制，完整保留原厂前 8MB IFD/ME（`ME 9.1.37.1002`）、原厂图形开机 Logo、硬件驱动与原厂板卡型号。追求**免外挂工具、开箱即用**：刷入后即可在 BIOS 的中英对照与批注菜单中直接调节 IA/CLR/SA 三路独立负压与全核鸡血，并通过移植自 `Huananzhi-X99-TF-V3.0` 的原生 `PciBus` ReBAR 引擎支持 Resizable BAR，配合 `A134S3Pei` 实现 S3 休眠唤醒全状态恢复。
 
 ---
 
@@ -44,7 +44,7 @@
 
 1. 将目录解压到**纯英文短路径**（如 `C:\HSS680\`）。
 2. 以管理员身份运行 `一键刷写BIOS.bat`，核对型号、PCB 版本和引导模式。
-3. 按文件名选择固件，核对完整型号后输入 `Y`。脚本先备份到 `backups/`，写入后回读校验。
+3. 按文件名选择固件，核对完整型号后输入 `Y`。脚本先备份到 `本机备份/`，写入后回读校验。
 > Windows 默认关闭整片写入。完整 ROM 仅供核对板型后使用编程器恢复。
 
 ### 第二步：清 CMOS 并按需调节降压
@@ -109,7 +109,7 @@ A：
 基于 GitHub Discussion #56 上传包 `x99s680.zip` 内原厂底包 `x99s680.rom`（`$FID = FLX99011`，`2022-05-07`）深度定制（已完成全部 FV/FFS 校验和、LZMA 流与内部节对齐、SimSun 16px 零缺字点阵、脏 NVRAM 清理与原厂非目标区域逐字节一致性校验）：
 
 1. **原厂基底与 `SnowMod-X99BIOS` 品牌印记**
-   * `HSS680ZH.ROM` 与 `HSS680ZH_DEF.ROM` 前 8MB（`0x00000000–0x007FFFFF`，IFD + `ME 9.1.37.1002`）与 [`bak/x99s680.rom`](bak/x99s680.rom) 逐字节一致；
+   * `HSS680ZH.ROM` 与 `HSS680ZH_DEF.ROM` 前 8MB（`0x00000000–0x007FFFFF`，IFD + `ME 9.1.37.1002`）与 [`原厂底包/x99s680.rom`](原厂底包/x99s680.rom) 逐字节一致；
    * 完整保留原厂图形开机 Logo 与显示模式（`640×480` 模式未改动）；
    * 品牌信息更新为 `SnowMod-HSS680-v5.5`，系统产品名 `X99-S680 (SnowMod-X99BIOS)`，主板版本 `V1.0 / SnowMod-v5.4`；
    * 实机提取遗留的脏 NVRAM 已清理为单一有效 `StdDefaults`（`FV[0]` 重建，`FV[1]` 清空为 `0xFF`）。
@@ -160,7 +160,7 @@ HSGM-X99-S680/
 ├─ X_DOS.bat / X_DOS_NOBACKUP.bat # DOS：16MB 整片刷写脚本
 ├─ 微码开关工具.bat            # Windows 10/11 微软签名微码旁路脚本
 ├─ README.md / README_EN.md             # 中英文说明文档
-└─ bak/
+└─ 原厂底包/
    └─ x99s680.rom                       # 原厂 16MB 底包（$FID = FLX99011，2022-05-07）
 ```
 
@@ -170,6 +170,6 @@ HSGM-X99-S680/
 | **`HSS680ZH_DEF_8M.bin`** | `8,388,608` | 原版默认版 8MB 纯 BIOS 区（保持原厂默认设置，老显卡/无 GOP 兼容） | `f38654cdc4ac91bc6fc45fe00e7a0edf` | `68f8b207f97aa60dd28f9e28a980fa30e7c6dda308d071368d2d0d1ada6689d1` |
 | **`HSS680ZH.ROM`** | `16,777,216` | 魔改 16MB 完整镜像（前 8MB IFD/ME 与原厂逐字节一致） | `bcc2d7675999a4d47c17ad684c5203bb` | `4e3d7b5bb931c420b3ebc1b4b137b38a02060960811cdd4859d9f3a85132bcf8` |
 | **`HSS680ZH_DEF.ROM`** | `16,777,216` | 原版默认版 16MB 完整镜像（前 8MB 原厂 IFD/ME，保持原厂默认设置，老显卡兼容） | `73d146205f7e6238d66b2faa2c18d2aa` | `8a500e5dff640992598c6f655e52746287aeb6ca73adbf0260a35c754bd62055` |
-| [`bak/x99s680.rom`](bak/x99s680.rom) | `16,777,216` | 原厂 16MB 底包（`$FID = FLX99011`，2022-05-07） | `DB1AE0B3E316265C76AC2903E3D34F93` | `A0340F882E8BC75F23E74AE8DCBF0424C5399153CA19B1B40B147D23B3FC8CF4` |
+| [`原厂底包/x99s680.rom`](原厂底包/x99s680.rom) | `16,777,216` | 原厂 16MB 底包（`$FID = FLX99011`，2022-05-07） | `DB1AE0B3E316265C76AC2903E3D34F93` | `A0340F882E8BC75F23E74AE8DCBF0424C5399153CA19B1B40B147D23B3FC8CF4` |
 
 </details>

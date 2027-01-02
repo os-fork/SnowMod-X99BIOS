@@ -2,7 +2,7 @@
 
 > `兼容性体检.bat` creates a local hardware report without running FPT. Review it and press C to copy. Share only the JSON, never logs or backups.
 
-> **Windows kit v6.5**　Run `一键刷写BIOS.bat`. Match the filename in `board.json` as menu numbers can change. `B` backs up, `R` restores a matching local backup, `I` shows details. Keep `backups/` and `logs/`. Use `A → B` for a full backup or `A → E` to flash only the BIOS region from a registered ROM.
+> **Windows kit v6.5**　Run `一键刷写BIOS.bat`. Match the filename in `board.json` as menu numbers can change. `B` backs up, `R` restores a matching local backup, `I` shows details. Keep `本机备份/` and `日志/` (legacy `备份/` auto-detected on restore). Use `A → B` for a full backup or `A → E` to flash only the BIOS region from a registered ROM.
 
 ### Variant Selection (MBR OS Drives MUST Use `_DEF`)
 
@@ -13,9 +13,9 @@
 
 > **Supported Motherboard**: HUANANZHI `X99-8M-T V1.3` (`$FID = X98MT005`, `12/01/2022` factory base, ME `9.1.30.1008` / `PCHSTRP0 = 0x0020D7A2` / DDR3 / `NCT5532D` + `ALC897`, 16 MB SPI Flash)
 > **Verification Status**: ✅ Community-tested (GitHub user [qianyexiuci](https://github.com/snow930/SnowMod-X99BIOS/discussions/65) check-in: E5 2666 V3 + ADATA DDR3 2133MHz 8G×2 (running at 1866MHz) + AMD RX570 4G, Windows 10 22H2 UEFI, Sweet-Spot Default booted, all-core turbo, GPU-Z Resizable BAR enabled)  
-> **Quick Entry**: [📦 Download One-Click Flash Kit (Huananzhi-X99-8M-T-V1.3-flash-kit.zip)](https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-8M-T-V1.3/Huananzhi-X99-8M-T-V1.3-flash-kit.zip) · [📄 Stock Base Backup](bak/8MTV13.bin) ｜ [中文说明](README.md)
+> **Quick Entry**: [📦 Download One-Click Flash Kit (Huananzhi-X99-8M-T-V1.3-flash-kit.zip)](https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-8M-T-V1.3/Huananzhi-X99-8M-T-V1.3-flash-kit.zip) · [📄 Stock Base Backup](原厂底包/8MTV13.bin) ｜ [中文说明](README.md)
 
-Deeply customized from the official HUANANZHI `X99-8M-T V1.3` (`12/01/2022`, ALC897, Graphic Logo) stock 16 MB firmware [`bak/8MTV13.bin`](bak/8MTV13.bin) (`$FID = X98MT005`). Preserves the stock graphic boot logo, `NCT5532D` Super I/O, and `ALC897` audio initialization while adding native ReBAR, bilingual Chinese menus, and v5.1 3-rail undervolting + all-core turbo.
+Deeply customized from the official HUANANZHI `X99-8M-T V1.3` (`12/01/2022`, ALC897, Graphic Logo) stock 16 MB firmware [`原厂底包/8MTV13.bin`](原厂底包/8MTV13.bin) (`$FID = X98MT005`). Preserves the stock graphic boot logo, `NCT5532D` Super I/O, and `ALC897` audio initialization while adding native ReBAR, bilingual Chinese menus, and v5.1 3-rail undervolting + all-core turbo.
 
 ---
 
@@ -75,7 +75,7 @@ Deeply customized from the official HUANANZHI `X99-8M-T V1.3` (`12/01/2022`, ALC
 <summary>⚙️ Click to expand: Low-Level Architecture & Modding Technical Details</summary>
 
 1. **Stock Hardware Base & SnowMod Branding**
-   - First 8 MB IFD/ME (`0x000000..0x7FFFFF`) is byte-identical to [`bak/8MTV13.bin`](bak/8MTV13.bin); preserves stock graphic splash logo (`7BB28B99`), `NCT5532D`, `ALC897`, and static SMBIOS (`DAF4BF89`).
+   - First 8 MB IFD/ME (`0x000000..0x7FFFFF`) is byte-identical to [`原厂底包/8MTV13.bin`](原厂底包/8MTV13.bin); preserves stock graphic splash logo (`7BB28B99`), `NCT5532D`, `ALC897`, and static SMBIOS (`DAF4BF89`).
    - `AMITSE.efi` (`B1DA0ADF`) header/footer updated to `SnowMod-X99BIOS` (PE CheckSum recalculated); injected `SnowModBrandDxe` (`5A90D301`, `SnowMod-8MT-V13-v5.6`).
 2. **`A134C001` v5.6 + 3-Site `PpmInitialize` + `A134S3Pei`**
    - Injected `A134C001` v5.6 targeting `IntelSetup` (`0x17CB` layout) with little-endian DEPEX.
@@ -103,7 +103,7 @@ Huananzhi-X99-8M-T-V1.3/
 ├─ 微码开关工具.bat           # Win10/11 microcode bypass toggle
 ├─ fpt.exe / fptw64.exe / fparts.txt / idrvdll32e.DLL / pmxdll32e.DLL
 ├─ README.md / README_EN.md
-└─ bak/
+└─ 原厂底包/
    └─ 8MTV13.bin                       # Stock 16MB base image ($FID = X98MT005)
 ```
 
@@ -113,6 +113,6 @@ Huananzhi-X99-8M-T-V1.3/
 | **`8MTZH_8M.bin`** | `8,388,608` | Sweet-Spot 8MB BIOS-only Region | `0d1348837e3e62c6d7d6ede4deaf0211` | `85676e080cac34b69d25fabd68da3715064f4acfbe6fc566d302c06b613b363b` |
 | **`8MTZH_DEF.ROM`** | `16,777,216` | Stock-defaults 16MB full image (legacy GPU compatible) | `f73b4d5da9f0ba4cd879c71e0247c743` | `740a2bc1b1332781371e4766ce6bf07bb1001dd5294a16795bdf7607ecaba427` |
 | **`8MTZH_DEF_8M.bin`** | `8,388,608` | Stock-defaults 8MB BIOS-only region (legacy GPU compatible) | `fe1a00df478e367eaae8b34b167f8bcf` | `fcc164fc49faba4224a1163f5484e43c07a36650a856585e491f188fc6b04138` |
-| [`bak/8MTV13.bin`](bak/8MTV13.bin) | `16,777,216` | Stock 16MB base image (`X98MT005`) | `d6891fa9de5b152aa62641e237bbeddb` | `4d227726d2fd216845742d536b49d8cc7c664e16ef792310f028758879c645f8` |
+| [`原厂底包/8MTV13.bin`](原厂底包/8MTV13.bin) | `16,777,216` | Stock 16MB base image (`X98MT005`) | `d6891fa9de5b152aa62641e237bbeddb` | `4d227726d2fd216845742d536b49d8cc7c664e16ef792310f028758879c645f8` |
 
 </details>

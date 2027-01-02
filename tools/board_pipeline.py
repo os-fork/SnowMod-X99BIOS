@@ -883,7 +883,7 @@ def build_board_entry(bdir: pathlib.Path) -> dict:
         "board": bdir.name,
         "status": status,
         "fid": fid,
-        "bak_file": f"bak/{bak_f.name}",
+        "bak_file": f"原厂底包/{bak_f.name}",
         "bak_size": len(bak_raw),
         "images": {
             "primary_8m": p8m.name,

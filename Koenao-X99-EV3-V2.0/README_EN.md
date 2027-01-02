@@ -2,7 +2,7 @@
 
 > `兼容性体检.bat` creates a local hardware report without running FPT. Review it and press C to copy. Share only the JSON, never logs or backups.
 
-> **Windows kit v6.5**　Run `一键刷写BIOS.bat`. Match the filename in `board.json` as menu numbers can change. `B` backs up, `R` restores a matching local backup, `I` shows details. Keep `backups/` and `logs/`. Use `A → B` for a full backup or `A → E` to flash only the BIOS region from a registered ROM.
+> **Windows kit v6.5**　Run `一键刷写BIOS.bat`. Match the filename in `board.json` as menu numbers can change. `B` backs up, `R` restores a matching local backup, `I` shows details. Keep `本机备份/` and `日志/` (legacy `备份/` auto-detected on restore). Use `A → B` for a full backup or `A → E` to flash only the BIOS region from a registered ROM.
 
 ### Variant Selection (MBR OS Drives MUST Use `_DEF`)
 
@@ -13,9 +13,9 @@
 
 > **Supported Motherboard**: KOENAO `ZX-99EV3 V2.0` (C612, 4×DDR4 2+2 layout, `$FID = 99EV3408`, AMI 5.11 `2024-08-29`, SIO `NCT5532D`, 16 MB SPI Flash)
 > **Verification Status**: ⚠️ Not yet hardware-tested (full firmware structure, checksums, font, `$SPF`/NVAR 4-store defaults, and instruction-level static audits passed; real-hardware power-on feedback pending)
-> **Quick Entry**: [📦 Download One-Click Flash Kit (Koenao-X99-EV3-V2.0-flash-kit.zip)](https://github.com/snow930/SnowMod-X99BIOS/releases/download/Koenao-X99-EV3-V2.0/Koenao-X99-EV3-V2.0-flash-kit.zip) · [📄 Stock 16MB Base Backup](bak/ZX-99EV3_V2.0.rom) ｜ [中文说明](README.md)
+> **Quick Entry**: [📦 Download One-Click Flash Kit (Koenao-X99-EV3-V2.0-flash-kit.zip)](https://github.com/snow930/SnowMod-X99BIOS/releases/download/Koenao-X99-EV3-V2.0/Koenao-X99-EV3-V2.0-flash-kit.zip) · [📄 Stock 16MB Base Backup](原厂底包/ZX-99EV3_V2.0.rom) ｜ [中文说明](README.md)
 
-Deeply customized from the KOENAO `ZX-99EV3 V2.0` stock 16 MB firmware [`bak/ZX-99EV3_V2.0.rom`](bak/ZX-99EV3_V2.0.rom) (distinct from earlier `V1.51 / A9EV3403` in [`Koenao-X99-EV3/`](../Koenao-X99-EV3/README.md) and `V1.23` in [`Koenao-X99-EV3-V1.23/`](../Koenao-X99-EV3-V1.23/README.md)—do NOT cross-flash). **No manual external EFI driver setup required**—after flashing, you can directly tune Core/Cache/SA three-rail undervolting and all-core turbo right inside the full Chinese UI, with native ReBAR enabled out of the box.
+Deeply customized from the KOENAO `ZX-99EV3 V2.0` stock 16 MB firmware [`原厂底包/ZX-99EV3_V2.0.rom`](原厂底包/ZX-99EV3_V2.0.rom) (distinct from earlier `V1.51 / A9EV3403` in [`Koenao-X99-EV3/`](../Koenao-X99-EV3/README.md) and `V1.23` in [`Koenao-X99-EV3-V1.23/`](../Koenao-X99-EV3-V1.23/README.md)—do NOT cross-flash). **No manual external EFI driver setup required**—after flashing, you can directly tune Core/Cache/SA three-rail undervolting and all-core turbo right inside the full Chinese UI, with native ReBAR enabled out of the box.
 
 ---
 
@@ -77,7 +77,7 @@ Deeply customized from the KOENAO `ZX-99EV3 V2.0` stock 16 MB firmware [`bak/ZX-
 <summary>⚙️ Click to expand: Low-Level Architecture & Modding Technical Details</summary>
 
 1. **Stock Hardware Base & SnowMod 3-Layer Branding**
-   - The first 8 MB IFD/ME (`0x000000..0x7FFFFF`) and entire `FV_BB` (`0xDA0000..0xFFFFFF`) are byte-for-byte identical to stock [`bak/ZX-99EV3_V2.0.rom`](bak/ZX-99EV3_V2.0.rom); completely preserves `NCT5532D` Super I/O, onboard LAN/audio drivers, and static SMBIOS (`DAF4BF89`).
+   - The first 8 MB IFD/ME (`0x000000..0x7FFFFF`) and entire `FV_BB` (`0xDA0000..0xFFFFFF`) are byte-for-byte identical to stock [`原厂底包/ZX-99EV3_V2.0.rom`](原厂底包/ZX-99EV3_V2.0.rom); completely preserves `NCT5532D` Super I/O, onboard LAN/audio drivers, and static SMBIOS (`DAF4BF89`).
    - `AMITSE.efi` (`B1DA0ADF`) header/footer bars in PE and `.rsrc` updated to `SnowMod-X99BIOS` (PE CheckSum recalculated); boot Logo (`7BB28B99`) updated to a matching `568×151 1bpp` grayscale BMP; injected `SnowModBrandDxe` (`5A90D301`, `SnowMod-EV3-V2.1`) to update SMBIOS Type 0/1/2/11.
 2. **`A134C001` v5.6 + 3-Site `PpmInitialize` Anti-Overwrite**
    - Injected `A134C001` v5.6 (`VariableWrite AND CpuCsrAccess` DEPEX) targeting this board's `IntelSetup` (total length `0x17CA`: `OverClocking Feature=0x161E`, `Core Max OC=0x1640`, `Core Offset/Prefix=0x1644/0x1646`, `CLR Max OC=0x167B`, `CLR Offset/Prefix=0x167F/0x1681`, `CLR Min=0x17A6`, `SA Offset/Prefix=0x1684/0x1686`, `PL1=0x13B5/0x13B7`, `PL2=0x13BB/0x13BC`).
@@ -108,7 +108,7 @@ Koenao-X99-EV3-V2.0/
 ├─ fpt.exe / fptw64.exe / fparts.txt / idrvdll32e.DLL / pmxdll32e.DLL
 ├─ src/                                # SnowModBrandDxe.c / .efi
 ├─ README.md
-└─ bak/
+└─ 原厂底包/
    └─ ZX-99EV3_V2.0.rom                # Stock 16MB base image ($FID = 99EV3408)
 ```
 
@@ -118,6 +118,6 @@ Koenao-X99-EV3-V2.0/
 | **`EV3V2ZH_8M.bin`** | `8,388,608` | Sweet-Spot 8MB BIOS-only Region | `6ee4fde68aee9a1cdb5e49bbf06b74de` | `8420a9a46be27de270f5d7fe6bb1647697564f69377c15fa19010d25706d3275` |
 | **`EV3V2ZH_DEF.ROM`** | `16,777,216` | Stock-defaults 16MB full image (legacy GPU compatible) | `f0beb35ab48bf364d68141c2c32df8c9` | `4f00d59bc79cf4508f4e052cd86804caabc6c9ed15437b0448315ed1e05a00d8` |
 | **`EV3V2ZH_DEF_8M.bin`** | `8,388,608` | Stock-defaults 8MB BIOS-only region (legacy GPU compatible) | `ba887b662b71b60137a8c29b650d6583` | `38f98be1e878749d9b29c47cc590bc81232ffe5c989971d4bdd293d22d3bc38e` |
-| [`bak/ZX-99EV3_V2.0.rom`](bak/ZX-99EV3_V2.0.rom) | `16,777,216` | Stock 16MB base image (`99EV3408`) | `57df71ed31e82dfde4d856b25106b397` | `1dbdc07afb687ae321a6a3710f63772370552630f679a4070b0d4e82dd5fb33c` |
+| [`原厂底包/ZX-99EV3_V2.0.rom`](原厂底包/ZX-99EV3_V2.0.rom) | `16,777,216` | Stock 16MB base image (`99EV3408`) | `57df71ed31e82dfde4d856b25106b397` | `1dbdc07afb687ae321a6a3710f63772370552630f679a4070b0d4e82dd5fb33c` |
 
 </details>

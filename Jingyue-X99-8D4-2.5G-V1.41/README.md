@@ -2,7 +2,7 @@
 
 > `兼容性体检.bat` 只读检测硬件，不运行 FPT。检查内容后按 C 复制。反馈时仅分享兼容性 JSON，切勿公开原始日志或备份。
 
-> **Windows 套件 v6.5**　运行 `一键刷写BIOS.bat`，以 `board.json` 和实际文件名为准，菜单编号随文件变化。`B` 仅备份，`R` 恢复本机备份，`I` 查看信息。请保存 `backups/` 和 `logs/`。`A → B` 单独备份整片，`A → E` 从已登记 ROM 提取并仅写 BIOS 区。
+> **Windows 套件 v6.5**　运行 `一键刷写BIOS.bat`，以 `board.json` 和实际文件名为准，菜单编号随文件变化。`B` 仅备份，`R` 恢复本机备份，`I` 查看信息。请保存 `本机备份/` 和 `日志/`（兼容读取旧版 `本机备份/`）。`A → B` 单独备份整片，`A → E` 从已登记 ROM 提取并仅写 BIOS 区。
 
 ### 选版必看（MBR 系统盘必选 `_DEF`）
 
@@ -14,7 +14,7 @@
 > **适用主板**：精粤 JGINYUE X99-8D4/2.5G 双路大板 V1.41（双路 LGA2011-3，DDR4 8 槽，正统 Intel C612 服务器南桥 `SPS`，`PCHSTRP0=0x4120D783`，Super I/O `NCT5532D`，`$FID = J9984402`，`2024-09-19`，16 MB SPI Flash） ｜ **验证状态**：⚠️ 暂未实机测试（欢迎刷入实测打卡反馈！）
 > **快速入口**：[📥 下载一键刷写套件](https://github.com/snow930/SnowMod-X99BIOS/releases/download/JY8D4/Jingyue-X99-8D4-2.5G-V1.41-flash-kit.zip) ｜ [English](README_EN.md)
 
-基于精粤官方网页 `id/225` 内的官方“量产BIOS” [`bak/J9984402_stock.bin`](bak/J9984402_stock.bin)（`$FID = J9984402`，`2024-09-19`；比官方所谓“鸡血BIOS”更干净，作为底包重构，GitHub Issue #55 征集）深度定制，完整保留原厂前 8MB IFD / C612 `SPS`、原厂 SMBIOS/DMI 硬件标识与 Super I/O（`NCT5532D`）；提供中英对照与批注菜单、`A134C001` v5.1 + `Jy8d4MpAll` 双路全动态鸡血、IA/CLR/SA 三路负压、功耗墙解耦，以及原厂原生 `PciBus` Resizable BAR。
+基于精粤官方网页 `id/225` 内的官方“量产BIOS” [`原厂底包/J9984402_stock.bin`](原厂底包/J9984402_stock.bin)（`$FID = J9984402`，`2024-09-19`；比官方所谓“鸡血BIOS”更干净，作为底包重构，GitHub Issue #55 征集）深度定制，完整保留原厂前 8MB IFD / C612 `SPS`、原厂 SMBIOS/DMI 硬件标识与 Super I/O（`NCT5532D`）；提供中英对照与批注菜单、`A134C001` v5.1 + `Jy8d4MpAll` 双路全动态鸡血、IA/CLR/SA 三路负压、功耗墙解耦，以及原厂原生 `PciBus` Resizable BAR。
 
 ---
 
@@ -44,7 +44,7 @@
 
 1. 将解压后的目录放到**纯英文短路径**下（例如 `C:\JY8D4\`）。
 2. 以管理员身份运行 `一键刷写BIOS.bat`，核对型号、PCB 版本和引导模式。
-3. 按文件名选择固件，核对完整型号后输入 `Y`。脚本先备份到 `backups/`，写入后回读校验。
+3. 按文件名选择固件，核对完整型号后输入 `Y`。脚本先备份到 `本机备份/`，写入后回读校验。
 
 > Windows 默认关闭整片写入。完整 ROM 仅供核对板型后使用编程器恢复。
 
@@ -106,7 +106,7 @@ A：本板在 `Intel 平台设置 → PCH 配置 (PCH Configuration) → PCH 设
 **Q：怎么回退到刷机前或官方原厂底包？**  
 A：
 使用 一键刷写BIOS.bat 的 R 恢复已校验的本机 BIOS 备份。
-* **退回原厂 16 MB 底包**：将 [`bak/J9984402_stock.bin`](bak/J9984402_stock.bin) 复制到当前目录后管理员终端执行 `fptw64.exe -f J9984402_stock.bin`（或编程器整片写入）。
+* **退回原厂 16 MB 底包**：将 [`原厂底包/J9984402_stock.bin`](原厂底包/J9984402_stock.bin) 复制到当前目录后管理员终端执行 `fptw64.exe -f J9984402_stock.bin`（或编程器整片写入）。
 * **恢复 Win10/11 原版微码**：运行 **`微码开关工具.bat`** 按 **`R`** 即可一键还原。
 
 ---
@@ -116,7 +116,7 @@ A：
 <details>
 <summary>⚙️ 点击展开：底层架构与魔改技术详情</summary>
 
-基于精粤官方网页 `id/225` 内的官方“量产BIOS” [`bak/J9984402_stock.bin`](bak/J9984402_stock.bin)（`$FID = J9984402`，`2024-09-19`；比官方所谓“鸡血BIOS”更干净，作为底包重构，GitHub Issue #55 征集）深度定制（已完成容器校验、SimpleFont 零缺字校验与术语黑名单校验）：
+基于精粤官方网页 `id/225` 内的官方“量产BIOS” [`原厂底包/J9984402_stock.bin`](原厂底包/J9984402_stock.bin)（`$FID = J9984402`，`2024-09-19`；比官方所谓“鸡血BIOS”更干净，作为底包重构，GitHub Issue #55 征集）深度定制（已完成容器校验、SimpleFont 零缺字校验与术语黑名单校验）：
 
 1. **原厂基底与 `SnowMod-X99BIOS` 品牌印记（IFD / SPS / SMBIOS）**
    * 完整保留原厂前 8MB IFD 与 Intel C612 `SPS`、原厂 SMBIOS/DMI 硬件标识与 Super I/O `NCT5532D`；
@@ -159,7 +159,7 @@ Jingyue-X99-8D4-2.5G-V1.41/
 ├─ 微码开关工具.bat             # Windows 10/11 微软签名微码旁路脚本
 ├─ fpt.exe / fptw64.exe / fparts.txt / idrvdll32e.DLL / pmxdll32e.DLL
 ├─ README.md / README_EN.md              # 中英文说明文档
-└─ bak/
+└─ 原厂底包/
    └─ J9984402_stock.bin                 # 原厂 16MB 底包（$FID = J9984402，2024-09-19）
 ```
 
@@ -169,6 +169,6 @@ Jingyue-X99-8D4-2.5G-V1.41/
 | **`JY8D4ZH_DEF_8M.bin`** | `8,388,608` | 原版默认版 8MB 纯 BIOS 区（保持原厂默认设置，老显卡/无 GOP 兼容） | `164661496DB4F269B086669C2A7D299E` | `4014DD8988C8D3A1A2AF0DB074436912A48A0375B3DA1C1D48180238A10D0621` |
 | **`JY8D4ZH.ROM`** | `16,777,216` | 魔改 16MB 完整镜像（前 8MB IFD/SPS 与原厂逐字节一致） | `2128A9DDCC3A1DB3B1A9437A958120AD` | `E1476FEA1630F24ADC0254A1ECD463D081F81D1D043238714483891299F8DAC0` |
 | **`JY8D4ZH_DEF.ROM`** | `16,777,216` | 原版默认版 16MB 完整镜像（前 8MB 原厂 IFD/SPS，保持原厂默认设置，老显卡兼容） | `39A114155D8D9EFB5689E9CB713084E1` | `DC318459310ED4DFDC2DA1231F8F2DCD6E5F37D9AFD554AE4BF0AEFAC2C9CE0F` |
-| [`bak/J9984402_stock.bin`](bak/J9984402_stock.bin) | `16,777,216` | 原厂 16MB 底包（`$FID = J9984402`，`2024-09-19`） | `4E6AB830854FF08C45F9C53751CDC998` | `0A2072B1B8526EE3FDB59F35D94B76848FED48566CB265F8872BE62B282ED9D4` |
+| [`原厂底包/J9984402_stock.bin`](原厂底包/J9984402_stock.bin) | `16,777,216` | 原厂 16MB 底包（`$FID = J9984402`，`2024-09-19`） | `4E6AB830854FF08C45F9C53751CDC998` | `0A2072B1B8526EE3FDB59F35D94B76848FED48566CB265F8872BE62B282ED9D4` |
 
 </details>

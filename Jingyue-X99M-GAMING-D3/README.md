@@ -2,7 +2,7 @@
 
 > `兼容性体检.bat` 只读检测硬件，不运行 FPT。检查内容后按 C 复制。反馈时仅分享兼容性 JSON，切勿公开原始日志或备份。
 
-> **Windows 套件 v6.5**　运行 `一键刷写BIOS.bat`，以 `board.json` 和实际文件名为准，菜单编号随文件变化。`B` 仅备份，`R` 恢复本机备份，`I` 查看信息。请保存 `backups/` 和 `logs/`。`A → B` 单独备份整片，`A → E` 从已登记 ROM 提取并仅写 BIOS 区。
+> **Windows 套件 v6.5**　运行 `一键刷写BIOS.bat`，以 `board.json` 和实际文件名为准，菜单编号随文件变化。`B` 仅备份，`R` 恢复本机备份，`I` 查看信息。请保存 `本机备份/` 和 `日志/`（兼容读取旧版 `本机备份/`）。`A → B` 单独备份整片，`A → E` 从已登记 ROM 提取并仅写 BIOS 区。
 
 ### 选版必看（MBR 系统盘必选 `_DEF`）
 
@@ -12,9 +12,9 @@
 | **甜点默认版** | `MGD304ZH_8M.bin` | 关 CSM、开 4G/ReBAR、鸡血甜点预设（`-30/-20 mV`、`56s`、`C0/C1`） | **仅限**：已确认 **GPT 分区系统盘（UEFI 引导）** + 支持纯 UEFI/GOP 且兼容 Above 4G/ReBAR 的主流显卡 |
 
 > **适用主板**：精粤 JGINYUE X99M GAMING D3 V1.0（单路 LGA2011-3 DDR3，正统 C612 服务器南桥 / `SPS 3.1.3.72`，`PCHSTRP0 = 0x41209783`，`NCT5532D`，`$FID = X9MPS004`，`2024-10-09`，16 MB SPI Flash） ｜ **验证状态**：⚠️ 暂未实机测试（欢迎刷入实测打卡反馈！）
-> **快速入口**：[📥 下载一键刷写套件](https://github.com/snow930/SnowMod-X99BIOS/releases/download/Jingyue-X99M-GAMING-D3/Jingyue-X99M-GAMING-D3-flash-kit.zip) · [📄 原厂未鸡血底包](bak/X9MPS004.bin) ｜ [English](README_EN.md)
+> **快速入口**：[📥 下载一键刷写套件](https://github.com/snow930/SnowMod-X99BIOS/releases/download/Jingyue-X99M-GAMING-D3/Jingyue-X99M-GAMING-D3-flash-kit.zip) · [📄 原厂未鸡血底包](原厂底包/X9MPS004.bin) ｜ [English](README_EN.md)
 
-基于原厂 `X99M GAMING D3主板BIOS文件.rar` 内 **`X9MPS004` 原厂未鸡血底包** [`bak/X9MPS004.bin`](bak/X9MPS004.bin)（`$FID = X9MPS004`，SMBIOS `JGINYUE / X99M GAMING D3 / V1.0 / MB-202410092024`，`2024-10-09`；已弃用压缩包内旧版固定鸡血 `JX_BIOS.bin`）深度定制，完整保留原厂前 8 MB IFD/SPS、静态 SMBIOS/DMI 与原厂原生 Resizable BAR `PciBus`；采用 **`SnowMod v5.6`** 全动态鸡血与三路独立负压引擎。
+基于原厂 `X99M GAMING D3主板BIOS文件.rar` 内 **`X9MPS004` 原厂未鸡血底包** [`原厂底包/X9MPS004.bin`](原厂底包/X9MPS004.bin)（`$FID = X9MPS004`，SMBIOS `JGINYUE / X99M GAMING D3 / V1.0 / MB-202410092024`，`2024-10-09`；已弃用压缩包内旧版固定鸡血 `JX_BIOS.bin`）深度定制，完整保留原厂前 8 MB IFD/SPS、静态 SMBIOS/DMI 与原厂原生 Resizable BAR `PciBus`；采用 **`SnowMod v5.6`** 全动态鸡血与三路独立负压引擎。
 
 ---
 
@@ -30,7 +30,7 @@
 
 ## 🔧 底层技术细节与校验清单
 
-- **原厂基底**：`bak/X9MPS004.bin`（`16,777,216 B`，`$FID = X9MPS004`，`2024-10-09`，正统 C612 `SPS 3.1.3.72`，`PCHSTRP0 = 0x41209783`，`NCT5532D`，`Setup = 0x7E`，`IntelSetup = 0x17EC`，**3 顶级 FV**，原厂 `GraphicsConsole` / `CsmVideo` 已原生对齐 `800×600`）
+- **原厂基底**：`原厂底包/X9MPS004.bin`（`16,777,216 B`，`$FID = X9MPS004`，`2024-10-09`，正统 C612 `SPS 3.1.3.72`，`PCHSTRP0 = 0x41209783`，`NCT5532D`，`Setup = 0x7E`，`IntelSetup = 0x17EC`，**3 顶级 FV**，原厂 `GraphicsConsole` / `CsmVideo` 已原生对齐 `800×600`）
 - **微码 / FIT / MPDT**：精准移除 `0x000306F2 (rev 0x3D)`，保留 `0x0306F1 (0x80000013)`、`0x0406F0 (0x14)` 与 E5 v4 `0x0406F1 (0x0B000038)`；`MPDT` 固定于 `ffs_end - 0x10`，`FIT[1..3]` 与校验和同步更新，`FIT[4]` 清为 `0xFF`。
 - **驱动栈与功耗墙**：`A134C001 v5.6`（`Mgd304A134D`，默认模式 0 等同全动态鸡血，支持 `SmPerfSnap`）+ `PpmInitialize` 三点防覆写补丁（`7 B`）+ `A134S3Pei v5.6`（原厂 `ACPI Sleep State` 仅开放 `Suspend Disabled`，保持 `0`）。
 - **原厂原生 ReBAR 双开关**：逐字节保留原厂 `PciBus`（`69,376 B`，与 `X99M GAMING D3/ARGB` 逐字节一致），甜点版默认启用 `Above 4G Decoding @ Setup[0x48]` 与 `Re-Size BAR Support @ Setup[0x49]`、禁用 `CSM @ Setup[0x75]`，**无需 `ReBarState.exe`**。
@@ -44,7 +44,7 @@
 | **`MGD304ZH_8M.bin`** | `8,388,608` | `db82dcb9fcfed01457e56e65d31728a9` | `5fa152148f91c06908247154535b63470f45656f2a8f0bb27c9ad0a8d9a7cb0b` |
 | **`MGD304ZH_DEF.ROM`** | `16,777,216` | `eadd2c4b7665602c484126e369fce9b4` | `7a00b10ead18e615667a4d544cc70a2dafbee91073f760dcc3df0c9183451a45` |
 | **`MGD304ZH_DEF_8M.bin`** | `8,388,608` | `66b15aa799db1f9b78caf1ed18e31b9c` | `6bd583099abbada4fa10c9b9a23c58ebcfca782aaa44960bf3e3e979f8b157d4` |
-| [`bak/X9MPS004.bin`](bak/X9MPS004.bin) | `16,777,216` | `f7ff8f5b393460c50931c1202a40b831` | `d14d655761d0b968c1a1d4233f8f3ccb9f8c31dff7e5dbec641346f23239c153` |
+| [`原厂底包/X9MPS004.bin`](原厂底包/X9MPS004.bin) | `16,777,216` | `f7ff8f5b393460c50931c1202a40b831` | `d14d655761d0b968c1a1d4233f8f3ccb9f8c31dff7e5dbec641346f23239c153` |
 
 ## 刷写说明
 

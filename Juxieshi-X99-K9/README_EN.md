@@ -2,7 +2,7 @@
 
 > `兼容性体检.bat` creates a local hardware report without running FPT. Review it and press C to copy. Share only the JSON, never logs or backups.
 
-> **Windows kit v6.5**　Run `一键刷写BIOS.bat`. Match the filename in `board.json` as menu numbers can change. `B` backs up, `R` restores a matching local backup, `I` shows details. Keep `backups/` and `logs/`. Use `A → B` for a full backup or `A → E` to flash only the BIOS region from a registered ROM.
+> **Windows kit v6.5**　Run `一键刷写BIOS.bat`. Match the filename in `board.json` as menu numbers can change. `B` backs up, `R` restores a matching local backup, `I` shows details. Keep `本机备份/` and `日志/` (legacy `备份/` auto-detected on restore). Use `A → B` for a full backup or `A → E` to flash only the BIOS region from a registered ROM.
 
 ### Variant Selection (MBR OS Drives MUST Use `_DEF`)
 
@@ -47,7 +47,7 @@ Deeply customized based on the MACHINIST `X99-K9 D4` stock image `X99K9D450.bin`
 
 1. Extract the folder to a **short ASCII-only path** (such as `C:\K9D4\`).
 2. Run `一键刷写BIOS.bat` as administrator. Check the board, PCB revision and boot mode.
-3. Select by filename, confirm the exact board ID and enter `Y`. The tool backs up to `backups/` and verifies readback.
+3. Select by filename, confirm the exact board ID and enter `Y`. The tool backs up to `本机备份/` and verifies readback.
 > Full writes are disabled by default. Reserve full ROMs for programmer recovery after checking the board.
 
 ### Step 2: Clear CMOS & Adjust Undervolting as Needed
@@ -99,7 +99,7 @@ A: Check in order:
 **Q: How do I roll back to my pre-flash backup or the stock factory image?**  
 A:
 Use R in 一键刷写BIOS.bat to restore a verified local BIOS backup.
-* **Restore stock 16MB image**: Copy [`bak/X99K9D450.bin`](bak/X99K9D450.bin) to the current directory and run `fptw64.exe -f X99K9D450.bin` in an Administrator terminal.
+* **Restore stock 16MB image**: Copy [`原厂底包/X99K9D450.bin`](原厂底包/X99K9D450.bin) to the current directory and run `fptw64.exe -f X99K9D450.bin` in an Administrator terminal.
 * **Restore stock Win10/11 microcode**: Run **`微码开关工具.bat`** and press **`R`** to revert cleanly in one click.
 
 ---
@@ -112,7 +112,7 @@ Use R in 一键刷写BIOS.bat to restore a verified local BIOS backup.
 Deeply customized from the MACHINIST `X99-K9 D4` stock image `X99K9D450.bin` (`$FID = X9XK9008`, SMBIOS `MACHINST / X99-K9 / V5.2 / MB-202505052025`, 2025-05-05) (all FV/FFS checksums, LZMA stream round-trips, zero-missing-glyph SimSun 16px bitmap font, 4-store default synchronization, `audit-ffs`, and byte-identical stock IFD/ME verification completed):
 
 1. **Stock Base & `SnowMod-X99BIOS` Branding (IFD / ME / SMBIOS)**
-   * The first 8MB (`0x00000000–0x007FFFFF`, IFD + Intel ME) of `K9D4ZH.ROM` and `K9D4ZH_DEF.ROM` is byte-for-byte identical to [`bak/X99K9D450.bin`](bak/X99K9D450.bin);
+   * The first 8MB (`0x00000000–0x007FFFFF`, IFD + Intel ME) of `K9D4ZH.ROM` and `K9D4ZH_DEF.ROM` is byte-for-byte identical to [`原厂底包/X99K9D450.bin`](原厂底包/X99K9D450.bin);
    * `AMITSE.efi` header/footer bars updated to `SnowMod-X99BIOS` (preserving `%04x` / `%x.%02x.%04x` format specifiers and recalculating PE CheckSum), while keeping the stock boot Splash Logo (`7BB28B99`);
    * `SnowModBrandDxe` (`5A90D301`, `4,184 B`) updates Type 0 (`SnowMod-K9D4-10` / `12/08/2026`), Type 1, Type 2 Version (`V5.2 / SnowMod-V10`), and the first Type 11 OEM string at `ReadyToBoot`, **completely preserving the stock Type 2 motherboard manufacturer and product model**.
 2. **Chinese–English Reference & Annotation Menus + SimSun 16px Bitmap Font**
@@ -150,7 +150,7 @@ Juxieshi-X99-K9/
 ├─ 微码开关工具.bat            # Windows 10/11 Microsoft-signed microcode bypass script
 ├─ fpt.exe / fptw64.exe / fparts.txt / idrvdll32e.DLL / pmxdll32e.DLL
 ├─ README.md                            # Chinese documentation
-└─ bak/
+└─ 原厂底包/
    └─ X99K9D450.bin                 # Stock 16MB base image ($FID = X9XK9008)
 ```
 
@@ -160,6 +160,6 @@ Juxieshi-X99-K9/
 | **`K9D4ZH_DEF_8M.bin`** | `8,388,608` | Stock-defaults 8MB BIOS-only region (keeps stock defaults, legacy/non-GOP GPU compatible) | `0c5abe63b099301d048bb7fa6fd5a8d4` | `597ece12f8793d91599c88b426b49afab686c4bfe01ae1d7213ea320fa3e3e95` |
 | **`K9D4ZH.ROM`** | `16,777,216` | Modded 16MB full image (first 8MB IFD/ME byte-identical to stock) | `9553b41e588d3c55606a762878a22a74` | `e426c0a9fc7be63072344a68ec9fd9c6526266256c2ea9d83f28e244f4d1bf6b` |
 | **`K9D4ZH_DEF.ROM`** | `16,777,216` | Stock-defaults 16MB full image (first 8MB stock IFD/ME, keeps stock defaults, legacy GPU compatible) | `935d78db90bf6e0cf5a7a3a7714c2ce9` | `e1d08cb19f6a36f5e5b508ed51cd1c53c2f5f1dfda5dcbee853bd3fab7a8f710` |
-| [`bak/X99K9D450.bin`](bak/X99K9D450.bin) | `16,777,216` | Stock 16MB base image (`X9XK9008`, 2025-05-05) | `d0002b68b7d0823fc06983bdde20fbb8` | `743e3b15a83282961127db3ad8aba03579d335095144e2f553e7221eace717d8` |
+| [`原厂底包/X99K9D450.bin`](原厂底包/X99K9D450.bin) | `16,777,216` | Stock 16MB base image (`X9XK9008`, 2025-05-05) | `d0002b68b7d0823fc06983bdde20fbb8` | `743e3b15a83282961127db3ad8aba03579d335095144e2f553e7221eace717d8` |
 
 </details>
