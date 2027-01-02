@@ -1,13 +1,13 @@
 # 科脑 KOENAO X99D4M4（定制版 BIOS）
 
-> **固件选版 · 下载前必看**：不带 `_DEF` 的正式固件是**甜点调优版**；带 `_DEF` 的是**兼容默认版**。兼容默认版仍保留本板 SnowMod 魔改功能，仅采用兼容性默认设置，并非未修改的原厂 BIOS。不确定显卡 GOP、引导方式或供电散热时，优先选兼容默认版（须先核对 PCB/$FID 与本板刷写说明）。8MB BIOS 区与 16MB 整片不能混用。
+> **固件选版 · 下载前必看**：不带 `_DEF` 的正式固件是**甜点预设版**；带 `_DEF` 的是**兼容默认版**。兼容默认版仍保留本板 SnowMod 魔改功能，仅采用兼容性默认设置，并非未修改的原厂 BIOS。不确定显卡 GOP、引导方式或供电散热时，优先选兼容默认版（须先核对 PCB/$FID 与本板刷写说明）。8MB BIOS 区与 16MB 整片不能混用。
 
 | 中文版本与容量 | 实际固件文件名（保持不变） |
 | --- | --- |
 | 🛡️ 兼容默认版（DEF） · 8MB BIOS 区 | `D4M4ZH_DEF_8M.bin` |
-| ⚡ 甜点调优版 · 8MB BIOS 区 | `D4M4ZH_8M.bin` |
+| ⚡ 甜点预设版 · 8MB BIOS 区 | `D4M4ZH_8M.bin` |
 | 🛡️ 兼容默认版（DEF） · 16MB 整片 | `D4M4ZH_DEF.ROM` |
-| ⚡ 甜点调优版 · 16MB 整片 | `D4M4ZH.ROM` |
+| ⚡ 甜点预设版 · 16MB 整片 | `D4M4ZH.ROM` |
 
 
 > `兼容性体检.bat` 只读检测硬件，不运行 FPT。检查内容后按 C 复制。反馈时仅分享兼容性 JSON，切勿公开原始日志或备份。
@@ -19,7 +19,7 @@
 | 版本 | 镜像文件 | 默认预设 | 适用场景 |
 | :--- | :--- | :--- | :--- |
 | **兼容默认版（`_DEF`）** | `D4M4ZH_DEF_8M.bin` | 保留全部魔改功能；开 CSM、关 4G/ReBAR、`0 mV` | **MBR 系统盘（传统 Legacy 引导）必选！** 老显卡（如 `R9 390` 等不支持 ReBAR 的老卡）/ 矿卡 / 无 UEFI GOP 亮机卡 / 不确定分区表或兼容性 |
-| **甜点调优版** | `D4M4ZH_8M.bin` | 关 CSM、开 4G/ReBAR、鸡血甜点预设 | **仅限**：已确认 **GPT 分区系统盘（UEFI 引导）** + 支持纯 UEFI/GOP 且兼容 Above 4G/ReBAR 的主流显卡 |
+| **甜点预设版** | `D4M4ZH_8M.bin` | 关 CSM、开 4G/ReBAR、鸡血甜点预设 | **仅限**：已确认 **GPT 分区系统盘（UEFI 引导）** + 支持纯 UEFI/GOP 且兼容 Above 4G/ReBAR 的主流显卡 |
 
 > **适用主板**：科脑 KOENAO X99D4M4（`ZX-X99D4M4 V1.13` / `$FID: X99M4004`，16 MB SPI Flash）；**严禁与 `V1.11` 批次 [`Koenao-ZX-X99D4M4-V1.11`](../Koenao-ZX-X99D4M4-V1.11/)（`$FID: X99M4003`，`2023-09-05`）混刷！**
 > **验证状态**：✅ 社区已实测（B 站玩家 [激棍浩克](https://www.bilibili.com/video/BV1mQCqz5ExC) Windows 工具刷入运行正常；注：另有用户反馈黑屏/无法进 BIOS 或无内存时序调节/Logo 不一致，无 GOP 老显卡请选 `[2]` 兼容默认版 `_DEF` 并务必保留原厂备份）
@@ -33,7 +33,7 @@
 
 - **专为玩家重构的中英对照与批注菜单**：左栏精简专业中文，右栏首行置顶 `[Original English Name]` 英文原名对照，关键项补充 `[本固件]` 实效批注；内置 `SimSun 16px` 点阵字库，0 缺失字形。
 - **E5 v3 全核鸡血 + 核/环/SA 降压直调**：注入 `A134C001` **v5.6** DXE 驱动（配套 `A134S3Pei` v5.6，保留原厂未改动的 `PpmInitialize`），支持 `SmPerfSnap` / `SmPwrSnap` / `EndOfDxe` 诊断快照，并已修复旧版 v5.5 在已置位 `MSR 0x194[20]`（`OC_LOCK`）时强行清锁触发 `#GP(0)` 导致 **E5-1650 v3** 等不锁倍频 CPU 点不亮的问题；自动应用 BIOS 中设置的 Core / Ring / SA 三路负压与最高/最低倍频并同步 IFR PL1/PL2 及 PCU CSR 功耗墙，在 BIOS 界面直接调校无需反复重刷。
-- **原生 Resizable BAR 开箱即用（无需 `ReBarState.exe`）**：保留原厂已原生内置 Resizable BAR 枚举逻辑的 `PciBus` 模块，甜点版默认已开启 `Above 4G` 与 `Re-Size BAR Support` 并关闭 `CSM`。
+- **原生 Resizable BAR 开箱即用（无需 `ReBarState.exe`）**：保留原厂已原生内置 Resizable BAR 枚举逻辑的 `PciBus` 模块，甜点预设版默认已开启 `Above 4G` 与 `Re-Size BAR Support` 并关闭 `CSM`。
 - **隐藏超频与 `0x0081` 内存时序全解锁**：开放超频总开关、页面策略、内存训练、XE 倍频限制等隐藏子菜单，并在 `Intel 平台设置 → 内存配置` 新增直达 **`内存时序与电压手动调节`** 菜单（进入后将 `DIMM 配置文件` 从 `禁用` 改为 `手动` 即可展开命令率、主副时序与内存电压调节）。
 - **精准微码清理 & 电源稳态调优**：移除 `0x000306F2` 微码并保留 `MPDT` 与 E5 v4 `0x406F1` 支持，预设 `C0/C1` 封装限制与关闭 ASPM / L1 Substates（保留 S3 休眠并配套 `A134S3Pei` v5.6 唤醒保活），降低高负载降压掉驱动风险。
 
@@ -43,9 +43,9 @@
 
 > [!CAUTION]
 > 1. **核对主板型号与硬件版本**：请务必确认主板为 **科脑 KOENAO X99D4M4（`ZX-X99D4M4 V1.13` / `X99M4004`，16 MB SPI Flash）**。本固件已获 **✅ 社区已实测**（B 站玩家 [激棍浩克](https://www.bilibili.com/video/BV1mQCqz5ExC) Windows 工具刷入运行正常；另有反馈部分批次/显卡存在黑屏或无法进 BIOS 现象，老显卡/无 GOP 显卡请选择 `[2]` 兼容默认版 `_DEF`），刷写前务必保证供电稳定，并做好原厂备份或准备编程器。
-> 2. **按显卡新旧选择 `[1]` 甜点调优版或 `[2]` 兼容默认版（`_DEF`）**：运行刷写脚本时需交互选择版本——**现代支持 UEFI GOP 的显卡请选 `[1]` 甜点调优版**（默认关闭 CSM、开启 Above 4G/ReBAR 与鸡血/C-State/ASPM 调优）；**老显卡 / 无 GOP 亮机卡请选 `[2]` 兼容默认版（`D4M4ZH_DEF_8M.bin` / `D4M4ZH_DEF.ROM`）**，它会恢复默认开启 CSM、关闭 Above 4G/ReBAR 以防黑屏，同时完整保留中英对照与批注界面、鸡血调压、微码精简、原生 ReBAR 与菜单解锁等全部魔改功能。
+> 2. **按显卡新旧选择 `[1]` 甜点预设版或 `[2]` 兼容默认版（`_DEF`）**：运行刷写脚本时需交互选择版本——**现代支持 UEFI GOP 的显卡请选 `[1]` 甜点预设版**（默认关闭 CSM、开启 Above 4G/ReBAR 与鸡血/C-State/ASPM 调优）；**老显卡 / 无 GOP 亮机卡请选 `[2]` 兼容默认版（`D4M4ZH_DEF_8M.bin` / `D4M4ZH_DEF.ROM`）**，它会恢复默认开启 CSM、关闭 Above 4G/ReBAR 以防黑屏，同时完整保留中英对照与批注界面、鸡血调压、微码精简、原生 ReBAR 与菜单解锁等全部魔改功能。
 > 3. **优先使用仅刷 8 MB BIOS 区脚本**：Windows 下强烈推荐优先运行 **`一键刷写BIOS.bat`**，仅覆盖 8 MB BIOS 区域，完全不动主板原厂 IFD 与 Intel ME 分区，安全性最高。
-> 4. **避免中文 BIOS 乱码**：使用 `_DEF` 兼容默认版或开启 CSM 时，**切勿在 `视频 (Video) = 传统模式 (Legacy)` 状态下直接开启 `大于 4G 地址解码`（Above 4G Decoding）**（会导致传统 VBE 初始化失败、回退 80×25 纯文本模式而满屏乱码）。现代 UEFI 显卡如需开启 4G/ReBAR，请直接刷甜点版并断电清 CMOS，或在 BIOS 内按顺序操作：**先将 `CSM → 视频` 改为 `UEFI` 保存重启 → 再禁用 `CSM` → 最后开启 `Above 4G` / `ReBAR`**；无 GOP 老卡/矿卡保持 `_DEF` 默认关闭 4G 即可。若已出现乱码，断电清 CMOS 即可恢复。
+> 4. **避免中文 BIOS 乱码**：使用 `_DEF` 兼容默认版或开启 CSM 时，**切勿在 `视频 (Video) = 传统模式 (Legacy)` 状态下直接开启 `大于 4G 地址解码`（Above 4G Decoding）**（会导致传统 VBE 初始化失败、回退 80×25 纯文本模式而满屏乱码）。现代 UEFI 显卡如需开启 4G/ReBAR，请直接刷甜点预设版并断电清 CMOS，或在 BIOS 内按顺序操作：**先将 `CSM → 视频` 改为 `UEFI` 保存重启 → 再禁用 `CSM` → 最后开启 `Above 4G` / `ReBAR`**；无 GOP 老卡/矿卡保持 `_DEF` 默认关闭 4G 即可。若已出现乱码，断电清 CMOS 即可恢复。
 
 ---
 
@@ -74,7 +74,7 @@
 > **调整电压偏移时，下方`偏移符号`必须选择 `[-]`（负压降压）！填写 `[+]` 无效。**
 
 > [!CAUTION]
-> **⚡ v5.6 供电与散热安全警告（必读）**：`v5.6` **甜点版**默认已开启 `PL1 Ovrd = 启用`、`PL1 / PL2 = Auto`（按 CPU 出厂熔丝 TDP **`1.2x / 1.4x`** 运行）、`长期功耗时间窗口 (PL1 Tau) = 56s`、`Core -30 mV` / `CLR -20 mV` / `SA 0 mV` 与 `C0/C1`；**`_DEF` 伴随版保持原厂保守默认**（`0 mV`、`1.0x / 1.2x TDP`、`Tau = 1s`）。**供电散热较弱、无风道直吹或 MOS 管已老化的 X99 主板，建议将 `PL1 Tau` 调回 `1s` / 关闭 `PL1 Ovrd`（或改刷 `_DEF` 版），严禁盲目拉高瓦数或关闭 SVID 通信长时间烤机，以免烧毁供电！**
+> **⚡ v5.6 供电与散热安全警告（必读）**：`v5.6` **甜点预设版**默认已开启 `PL1 Ovrd = 启用`、`PL1 / PL2 = Auto`（按 CPU 出厂熔丝 TDP **`1.2x / 1.4x`** 运行）、`长期功耗时间窗口 (PL1 Tau) = 56s`、`Core -30 mV` / `CLR -20 mV` / `SA 0 mV` 与 `C0/C1`；**`_DEF` 伴随版保持原厂保守默认**（`0 mV`、`1.0x / 1.2x TDP`、`Tau = 1s`）。**供电散热较弱、无风道直吹或 MOS 管已老化的 X99 主板，建议将 `PL1 Tau` 调回 `1s` / 关闭 `PL1 Ovrd`（或改刷 `_DEF` 版），严禁盲目拉高瓦数或关闭 SVID 通信长时间烤机，以免烧毁供电！**
 
 ### 第三步：按需开启 Windows 10/11 微码安全旁路
 - 先用 **CPU-Z / HWiNFO** 检查全核睿频（鸡血）是否已生效：**已生效则无需运行**（实测开启微码旁路可能导致内存延迟增加约 `11–12 ns`）；仅当鸡血未生效时，再右键以管理员身份运行 [`微码开关工具.bat`](微码开关工具.bat) 按 **`Y`** 启用微软签名微码旁路并重启（随时可再次运行按 **`R`** 无损还原；**切勿手动直接删除 `System32\mcupdate_GenuineIntel.dll`**，否则 Win10/11 会进开机修复蓝屏循环）。若使用 E5 v4 或 Linux / ESXi 宿主机可跳过本步。
@@ -86,8 +86,8 @@
 
 | 现象 | 常见原因 | 处理方式 |
 | :--- | :--- | :--- |
-| 刷完一直进 BIOS、进不了系统 | 误刷甜点版（关 CSM），但原盘是 **MBR 分区** | **先关 `大于 4G 地址解码` 与 `Resizable BAR 支持`** → 开 **`CSM 兼容支持`** → **`存储`** 改 `传统模式 (Legacy)`（**`视频`** 保持 `UEFI` 防乱码）→ 保存重启；或直接改刷 **`D4M4ZH_DEF_8M.bin`** |
-| 进系统变 `640×480` / `Microsoft 基本显示适配器` / 黑白屏 | `R9 390` 等老卡与甜点版 `Above 4G` / `ReBAR` 冲突，或未装驱动 | 进 BIOS 关 **`大于 4G 地址解码`** 与 **`Resizable BAR 支持`**（或改刷 **`D4M4ZH_DEF_8M.bin`**）并重装显卡驱动；黑白屏顺手按 `Win + Ctrl + C` |
+| 刷完一直进 BIOS、进不了系统 | 误刷甜点预设版（关 CSM），但原盘是 **MBR 分区** | **先关 `大于 4G 地址解码` 与 `Resizable BAR 支持`** → 开 **`CSM 兼容支持`** → **`存储`** 改 `传统模式 (Legacy)`（**`视频`** 保持 `UEFI` 防乱码）→ 保存重启；或直接改刷 **`D4M4ZH_DEF_8M.bin`** |
+| 进系统变 `640×480` / `Microsoft 基本显示适配器` / 黑白屏 | `R9 390` 等老卡与甜点预设版 `Above 4G` / `ReBAR` 冲突，或未装驱动 | 进 BIOS 关 **`大于 4G 地址解码`** 与 **`Resizable BAR 支持`**（或改刷 **`D4M4ZH_DEF_8M.bin`**）并重装显卡驱动；黑白屏顺手按 `Win + Ctrl + C` |
 | 刷完开机黑屏 / 无画面 | 老显卡 / 矿卡无 UEFI GOP 支持 | 清 CMOS 或换亮机卡进系统改刷 **`D4M4ZH_DEF_8M.bin`** |
 | 进 BIOS 全屏乱码 | `CSM 视频 = 传统 (Legacy)` 下开了 `Above 4G` | 断电清 CMOS 恢复；切勿两者同开 |
 
@@ -95,10 +95,10 @@
   - 完整菜单路径为：**`Intel 平台设置 → 内存配置 → 内存时序与电压手动调节`**（位于顶部 `Intel 平台设置` 页签下，不在 `高级` 或 `超频设置` 内）。
   - 进入 `内存时序与电压手动调节` 后，默认只会显示 `DIMM 配置文件 [禁用]` 和 `内存频率 [自动]`；请先将第一行的 **`DIMM 配置文件` 从 `禁用` 改为 `手动`**，下方 `内存电压`、`命令时序 (1N/2N/3N)` 及 `CAS 延迟 (tCL)`、`tRP`、`tRCD`、`tRAS` 等主副时序选项才会展开显示。
 - **Q：刷完开机黑屏、进不去系统或老显卡不显示怎么办？**
-  - 甜点调优版默认关闭 `CSM` 并开启 `Above 4G` / `Re-Size BAR`，部分老显卡或无 UEFI GOP 固件的亮机卡无法在纯 UEFI 模式下亮屏。
+  - 甜点预设版默认关闭 `CSM` 并开启 `Above 4G` / `Re-Size BAR`，部分老显卡或无 UEFI GOP 固件的亮机卡无法在纯 UEFI 模式下亮屏。
   - 可清 CMOS 或暂换支持 UEFI 的显卡进 BIOS 开启 `CSM 兼容支持`；也可以重刷时直接选择 **`[2]` 兼容默认版（`D4M4ZH_DEF_8M.bin` / `D4M4ZH_DEF.ROM`）**。
 - **Q：进系统后 GPU-Z 显示 `Resizable BAR: Disabled` 怎么办？**
-  - 请确认使用的是甜点调优版，并进入 BIOS 检查 `大于 4G 地址解码 (Above 4G Decoding)` 与 `Re-Size BAR Support` 均为 **`启用`**，且 `CSM 兼容支持` 为 **`禁用`**。
+  - 请确认使用的是甜点预设版，并进入 BIOS 检查 `大于 4G 地址解码 (Above 4G Decoding)` 与 `Re-Size BAR Support` 均为 **`启用`**，且 `CSM 兼容支持` 为 **`禁用`**。
   - 同时确认显卡与驱动支持 Resizable BAR，且系统盘为 GPT 分区纯 UEFI 模式引导（本板无需运行 `ReBarState.exe`）。
 - **Q：怎么回退到刷机前或官方原厂底包？**
 使用 一键刷写BIOS.bat 的 R 恢复已校验的本机 BIOS 备份。
@@ -133,7 +133,7 @@
    - **`SnowMod-D4M4-V2` 修复记录**：修复 `$SPF + 0x762A4` 长度未同步导致无法进 BIOS 设置、恢复原厂未改动 `PpmInitialize` 并清除错误 `00000000` PAD 填充、修复 `FV[2]` 内 `17088572` 16 字节对齐与 `A134C001` 小端序 `DEPEX`。
 7. **四重默认存储全同步（含电源管理稳定性预设）**
    - 同步更新 `FV_NVRAM StdDefaults`、`9221315B`、`FE612B72 ($SPF)` 与 `Setup`/`Platform` IFR 默认选项标志：
-     - 甜点调优版：`Above 4G Decoding = Enabled`、`Re-Size BAR Support = Enabled`、`CSM Support = Disabled`、`OverClocking Feature = Enabled`、`Overclocking Lock = Disabled`、`Package C State limit = C0/C1 state`、`CPU C3 report = Disabled`、`CPU C6 report = Disabled`、`PCH DMI ASPM = Disabled`、`PCIe ASPM / L1 Substates = Disabled`、`PL1 Ovrd = Enabled`、`PL1/PL2 = Auto (1.2x/1.4x TDP)`、`PL1 Tau = 56s`、`Core -30 mV / CLR -20 mV / SA 0 mV`（配套 `A134S3Pei` v5.6 S3 唤醒保活）。
+     - 甜点预设版：`Above 4G Decoding = Enabled`、`Re-Size BAR Support = Enabled`、`CSM Support = Disabled`、`OverClocking Feature = Enabled`、`Overclocking Lock = Disabled`、`Package C State limit = C0/C1 state`、`CPU C3 report = Disabled`、`CPU C6 report = Disabled`、`PCH DMI ASPM = Disabled`、`PCIe ASPM / L1 Substates = Disabled`、`PL1 Ovrd = Enabled`、`PL1/PL2 = Auto (1.2x/1.4x TDP)`、`PL1 Tau = 56s`、`Core -30 mV / CLR -20 mV / SA 0 mV`（配套 `A134S3Pei` v5.6 S3 唤醒保活）。
      - 兼容默认版（`D4M4ZH_DEF_*`）：四重默认存储全量恢复为原厂默认设置（默认开启 CSM、关闭 Above 4G/ReBAR 等），完整保留上述全部魔改功能。
 8. **致谢**
    - 感谢 [e5450.com](https://e5450.com/socket-2011-3/envinda-x99d4m4/) 收录并提供该主板原厂固件与芯片规格资料。

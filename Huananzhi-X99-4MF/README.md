@@ -1,13 +1,13 @@
 # 华南金牌 X99-4MF（V1.0，定制版 BIOS）
 
-> **固件选版 · 下载前必看**：不带 `_DEF` 的正式固件是**甜点调优版**；带 `_DEF` 的是**兼容默认版**。兼容默认版仍保留本板 SnowMod 魔改功能，仅采用兼容性默认设置，并非未修改的原厂 BIOS。不确定显卡 GOP、引导方式或供电散热时，优先选兼容默认版（须先核对 PCB/$FID 与本板刷写说明）。8MB BIOS 区与 16MB 整片不能混用。
+> **固件选版 · 下载前必看**：不带 `_DEF` 的正式固件是**甜点预设版**；带 `_DEF` 的是**兼容默认版**。兼容默认版仍保留本板 SnowMod 魔改功能，仅采用兼容性默认设置，并非未修改的原厂 BIOS。不确定显卡 GOP、引导方式或供电散热时，优先选兼容默认版（须先核对 PCB/$FID 与本板刷写说明）。8MB BIOS 区与 16MB 整片不能混用。
 
 | 中文版本与容量 | 实际固件文件名（保持不变） |
 | --- | --- |
 | 🛡️ 兼容默认版（DEF） · 8MB BIOS 区 | `X94MFZH_DEF_8M.bin` |
-| ⚡ 甜点调优版 · 8MB BIOS 区 | `X94MFZH_8M.bin` |
+| ⚡ 甜点预设版 · 8MB BIOS 区 | `X94MFZH_8M.bin` |
 | 🛡️ 兼容默认版（DEF） · 16MB 整片 | `X94MFZH_DEF.ROM` |
-| ⚡ 甜点调优版 · 16MB 整片 | `X94MFZH.ROM` |
+| ⚡ 甜点预设版 · 16MB 整片 | `X94MFZH.ROM` |
 
 
 > `兼容性体检.bat` 只读检测硬件，不运行 FPT。检查内容后按 C 复制。反馈时仅分享兼容性 JSON，切勿公开原始日志或备份。
@@ -19,7 +19,7 @@
 | 版本 | 镜像文件 | 默认预设 | 适用场景 |
 | :--- | :--- | :--- | :--- |
 | **兼容默认版（`_DEF`）** | `X94MFZH_DEF_8M.bin` | 保留全部魔改功能；开 CSM、关 4G/ReBAR、`0 mV` | **MBR 系统盘（传统 Legacy 引导）必选！** 老显卡（如 `R9 390` 等不支持 ReBAR 的老卡）/ 矿卡 / 无 UEFI GOP 亮机卡 / 不确定分区表或兼容性 |
-| **甜点调优版** | `X94MFZH_8M.bin` | 关 CSM、开 4G/ReBAR、鸡血甜点预设 | **仅限**：已确认 **GPT 分区系统盘（UEFI 引导）** + 支持纯 UEFI/GOP 且兼容 Above 4G/ReBAR 的主流显卡 |
+| **甜点预设版** | `X94MFZH_8M.bin` | 关 CSM、开 4G/ReBAR、鸡血甜点预设 | **仅限**：已确认 **GPT 分区系统盘（UEFI 引导）** + 支持纯 UEFI/GOP 且兼容 Above 4G/ReBAR 的主流显卡 |
 
 > **适用主板**：华南金牌 X99-4MF V1.0（单路 LGA2011-3 DDR4，桌面 8 系南桥 / ME `9.1.30.1008`，NCT5532D，16MB SPI 芯片，`$FID = X94MF005`）｜**验证状态**：🧪 静态全检通过，待实机回传  
 > **快速入口**：[📦 下载一键刷写套件](https://github.com/snow930/SnowMod-X99BIOS/releases/download/X94MF/Huananzhi-X99-4MF-flash-kit.zip) ｜ [English README](README_EN.md)
@@ -31,8 +31,8 @@
 ## ✨ 刷完能带来什么？
 
 * **中英对照与批注菜单 + `SimSun 16px` 点阵字库**：左栏精简专业中文，右栏首行置顶 `[Original English Name]` 英文原名对照，关键项补充 `[本固件]` 实效批注；全固件 **925 字形**（103 半角 + 822 宽字形），0 缺字。
-* **E5 v3 全核鸡血 + IA/CLR/SA 独立降压（`A134C001` v5.6）**：内置 `A134C001` v5.6（搭配 `PpmInitialize` 3 点防覆写补丁 + `A134S3Pei` v5.6），甜点版默认 `Core -30 mV` / `CLR -20 mV` / `SA 0 mV`、`PL1 Ovrd = 启用` / `Auto (1.2x/1.4x TDP)`、`PL1 Tau = 56s`、`Package C State = C0/C1`（`_DEF` 保持原厂保守默认 `0 mV`）；支持 `SmOcSnap` 免驱动快照与 E5-16xx v3 不锁倍频调节，E5 v4 可直插使用。
-* **原厂原生 ReBAR 开箱即用（免工具）**：保留原厂原生 `PciBus` ReBAR 引擎（`Setup[0x47]` Above 4G / `Setup[0x48]` Re-Size BAR），甜点版四重默认开启 `大于 4G 地址解码` 与 `Resizable BAR 支持` 并关闭 `CSM`，清 CMOS 后直接生效，**无需运行 `ReBarState.exe`**。
+* **E5 v3 全核鸡血 + IA/CLR/SA 独立降压（`A134C001` v5.6）**：内置 `A134C001` v5.6（搭配 `PpmInitialize` 3 点防覆写补丁 + `A134S3Pei` v5.6），甜点预设版默认 `Core -30 mV` / `CLR -20 mV` / `SA 0 mV`、`PL1 Ovrd = 启用` / `Auto (1.2x/1.4x TDP)`、`PL1 Tau = 56s`、`Package C State = C0/C1`（`_DEF` 保持原厂保守默认 `0 mV`）；支持 `SmOcSnap` 免驱动快照与 E5-16xx v3 不锁倍频调节，E5 v4 可直插使用。
+* **原厂原生 ReBAR 开箱即用（免工具）**：保留原厂原生 `PciBus` ReBAR 引擎（`Setup[0x47]` Above 4G / `Setup[0x48]` Re-Size BAR），甜点预设版四重默认开启 `大于 4G 地址解码` 与 `Resizable BAR 支持` 并关闭 `CSM`，清 CMOS 后直接生效，**无需运行 `ReBarState.exe`**。
 * **解锁隐藏菜单 + 稳定性调优**：解锁 `超频设置 (0x03F0)`、`页面策略 (0x007D)`、`XE 倍频限制 (0x0381)`（`内存训练 (0x007E)` 与 `内存时序与电压手动调节 (0x0081)` 原厂已开放），默认关闭 C3/C6、PCH DMI ASPM、PCIe L1 Substates 与 MemTest，降低降压待机冻屏及掉卡风险。
 * **三层品牌印记**：更新 `AMITSE` 顶底栏与 `SnowModBrandDxe` (`5A90D301`) SMBIOS（保留 Type 2 原厂厂商与型号 `HUANANZHI / X99-4MF`），并注入自适应 `SnowModGopLogoDxe` (`5A90D302`) 开机 Logo。
 
@@ -44,7 +44,7 @@
 > 1. **核对主板型号与芯片组**：本固件**仅限 华南金牌 X99-4MF V1.0**（DDR4，桌面 8 系南桥 `PCHSTRP0=0x0020D7A2` / `ME 9.1.30.1008`，`$FID=X94MF005`，16MB SPI Flash）；**严禁与 DDR3 版 `X99-4MT PLUS (X94TP001)` 或正统 C612 平台 `X99-AD3 V3.0/V4.5 (X9AD3010)` 混刷！** 混刷必黑屏。
 > 2. **选对版本**：请严格按上方「选版必看」选择；**MBR 系统盘与不支持 ReBAR 的老卡/矿卡必选 `X94MFZH_DEF_8M.bin`**。
 > 3. **优先只刷 8MB BIOS 区**：解压到**纯英文短路径**（如 `C:\X94MF\`），以管理员身份运行 **`一键刷写BIOS.bat`** 仅刷后 8MB，不动原厂 IFD/ME。
-> 4. **避免中文 BIOS 乱码**：使用 `_DEF` 或开启 CSM 时，**切勿在 `视频 (Video) = 传统模式 (Legacy)` 下直接开启 `大于 4G 地址解码`**。现代 UEFI 显卡请直接刷甜点版并清 CMOS，或按顺序：**先将 `CSM → 视频` 改为 `UEFI` 保存重启 → 再禁用 `CSM` → 最后开启 `Above 4G` / `ReBAR`**。若已乱码，断电清 CMOS 即可恢复。
+> 4. **避免中文 BIOS 乱码**：使用 `_DEF` 或开启 CSM 时，**切勿在 `视频 (Video) = 传统模式 (Legacy)` 下直接开启 `大于 4G 地址解码`**。现代 UEFI 显卡请直接刷甜点预设版并清 CMOS，或按顺序：**先将 `CSM → 视频` 改为 `UEFI` 保存重启 → 再禁用 `CSM` → 最后开启 `Above 4G` / `ReBAR`**。若已乱码，断电清 CMOS 即可恢复。
 
 ---
 
@@ -55,7 +55,7 @@
 3. 先用 CPU-Z / HWiNFO 检查全核睿频是否生效；仅当 Win10/11 下鸡血未生效时，再以管理员运行 `微码开关工具.bat` 按 `Y` 启用微软签名级微码旁路（随时按 `R` 无损还原）。
 
 > [!CAUTION]
-> **⚡ v5.6 供电与散热安全警告**：甜点版默认 `PL1 Ovrd = 启用`、`PL1 / PL2 = Auto (1.2x / 1.4x TDP)`、`PL1 Tau = 56s`、`Core -30 mV` / `CLR -20 mV` / `SA 0 mV`、`C0/C1`；`_DEF` 伴随版保持原厂保守默认（`0 mV`、`1.0x / 1.2x TDP`、`Tau = 1s`）。供电散热偏弱、无风道直吹或 MOS 管老化的主板，建议将 `PL1 Tau` 调回 `1s` / 关闭 `PL1 Ovrd` 或改刷 `_DEF`。
+> **⚡ v5.6 供电与散热安全警告**：甜点预设版默认 `PL1 Ovrd = 启用`、`PL1 / PL2 = Auto (1.2x / 1.4x TDP)`、`PL1 Tau = 56s`、`Core -30 mV` / `CLR -20 mV` / `SA 0 mV`、`C0/C1`；`_DEF` 伴随版保持原厂保守默认（`0 mV`、`1.0x / 1.2x TDP`、`Tau = 1s`）。供电散热偏弱、无风道直吹或 MOS 管老化的主板，建议将 `PL1 Tau` 调回 `1s` / 关闭 `PL1 Ovrd` 或改刷 `_DEF`。
 
 ---
 

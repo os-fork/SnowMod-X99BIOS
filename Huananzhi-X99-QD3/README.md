@@ -1,13 +1,13 @@
 # 华南金牌 HUANANZHI X99-QD3 V1.0（定制版 BIOS）
 
-> **固件选版 · 下载前必看**：不带 `_DEF` 的正式固件是**甜点调优版**；带 `_DEF` 的是**兼容默认版**。兼容默认版仍保留本板 SnowMod 魔改功能，仅采用兼容性默认设置，并非未修改的原厂 BIOS。不确定显卡 GOP、引导方式或供电散热时，优先选兼容默认版（须先核对 PCB/$FID 与本板刷写说明）。8MB BIOS 区与 16MB 整片不能混用。
+> **固件选版 · 下载前必看**：不带 `_DEF` 的正式固件是**甜点预设版**；带 `_DEF` 的是**兼容默认版**。兼容默认版仍保留本板 SnowMod 魔改功能，仅采用兼容性默认设置，并非未修改的原厂 BIOS。不确定显卡 GOP、引导方式或供电散热时，优先选兼容默认版（须先核对 PCB/$FID 与本板刷写说明）。8MB BIOS 区与 16MB 整片不能混用。
 
 | 中文版本与容量 | 实际固件文件名（保持不变） |
 | --- | --- |
 | 🛡️ 兼容默认版（DEF） · 8MB BIOS 区 | `QD3ZH_DEF_8M.bin` |
-| ⚡ 甜点调优版 · 8MB BIOS 区 | `QD3ZH_8M.bin` |
+| ⚡ 甜点预设版 · 8MB BIOS 区 | `QD3ZH_8M.bin` |
 | 🛡️ 兼容默认版（DEF） · 16MB 整片 | `QD3ZH_DEF.ROM` |
-| ⚡ 甜点调优版 · 16MB 整片 | `QD3ZH.ROM` |
+| ⚡ 甜点预设版 · 16MB 整片 | `QD3ZH.ROM` |
 
 
 > `兼容性体检.bat` 只读检测硬件，不运行 FPT。检查内容后按 C 复制。反馈时仅分享兼容性 JSON，切勿公开原始日志或备份。
@@ -19,7 +19,7 @@
 | 版本 | 镜像文件 | 默认预设 | 适用场景 |
 | :--- | :--- | :--- | :--- |
 | **兼容默认版（`_DEF`）** | `QD3ZH_DEF_8M.bin` | 保留全部魔改功能；开 CSM、关 4G/ReBAR、`0 mV` | **MBR 系统盘（传统 Legacy 引导）必选！** 老显卡 / 矿卡 / 无 UEFI GOP 亮机卡 / 不确定分区表或兼容性 |
-| **甜点调优版** | `QD3ZH_8M.bin` | 关 CSM、开 4G/ReBAR、鸡血甜点预设（`-30/-20 mV`、`56s`、`C0/C1`） | **仅限**：已确认 **GPT 分区系统盘（UEFI 引导）** + 支持纯 UEFI/GOP 且兼容 Above 4G/ReBAR 的主流显卡 |
+| **甜点预设版** | `QD3ZH_8M.bin` | 关 CSM、开 4G/ReBAR、鸡血甜点预设（`-30/-20 mV`、`56s`、`C0/C1`） | **仅限**：已确认 **GPT 分区系统盘（UEFI 引导）** + 支持纯 UEFI/GOP 且兼容 Above 4G/ReBAR 的主流显卡 |
 
 > **适用主板**：华南金牌 HUANANZHI X99-QD3 V1.0（单路 LGA2011-3 **DDR3**，非 C612 8 系芯片组 / `ME 9.1.30.1008`，`PCHSTRP0=0x0020D7A2`，`$FID = H81X9903`，`2023-06-16`，16 MB SPI Flash） ｜ **验证状态**：⚠️ 暂未实机测试（欢迎刷入实测打卡反馈！）
 > **快速入口**：[📥 下载一键刷写套件](https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-QD3/X99-QD3-flash-kit.zip) ｜ [English](README_EN.md)
@@ -52,7 +52,7 @@
 - **原厂基底**：`原厂底包/QD3V10.bin`（`16,777,216 B`，`$FID = H81X9903`，`ME 9.1.30.1008`，`PCHSTRP0 = 0x0020D7A2`）
 - **微码 / FIT / MPDT**：精准移除 `0x000306F2 (rev 0x3D)`，保留 `0x0306F1 (0x80000013)`、`0x0406F0 (0x14)`、`0x0406F1 (0xB000038)`；`MPDT` 固定于 `ffs_end - 0x10`，`FIT @ 0xFFD90000` 同步完成。
 - **品牌印记**：`AMITSE` 顶底栏 `SnowMod-X99BIOS` + `SnowModBrandDxe`（`SnowMod-QD3-v5.6`，`01/01/2027`，保留 Type 2 原厂 `HUANANZHI / X99-QD3`）+ `SnowModGopLogoDxe`（`5A90D302`）。
-- **默认预设对比**：甜点版 `Above 4G = 1`、`CSM = 0`、`Storage/Video/Other PCI = UEFI`、`ACPI Sleep = S3 (2)`、`OC Feature = 1`、`OC Lock = 1 (Disable)`、`Pkg C-State = C0/C1 (0)`、`C3/C6/DMI ASPM/L1 Substates/MemTest = 0`、`PL1 Ovrd = 1 / Auto (1.2x/1.4x TDP) / Tau = 56s`、`Core = -30 mV`、`CLR = -20 mV`、`SA = 0 mV`；`_DEF` 版四重默认全量还原原厂。
+- **默认预设对比**：甜点预设版 `Above 4G = 1`、`CSM = 0`、`Storage/Video/Other PCI = UEFI`、`ACPI Sleep = S3 (2)`、`OC Feature = 1`、`OC Lock = 1 (Disable)`、`Pkg C-State = C0/C1 (0)`、`C3/C6/DMI ASPM/L1 Substates/MemTest = 0`、`PL1 Ovrd = 1 / Auto (1.2x/1.4x TDP) / Tau = 56s`、`Core = -30 mV`、`CLR = -20 mV`、`SA = 0 mV`；`_DEF` 版四重默认全量还原原厂。
 - **驱动栈说明**：本板编译自仓库当前 `common/src`（`SnowMod v5.6`，默认模式 0 等同全动态鸡血，暂未实机测试）。
 
 | 文件 | 大小 | MD5 | SHA-256 |

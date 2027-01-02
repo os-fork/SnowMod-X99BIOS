@@ -1,13 +1,13 @@
 # 精粤 X99M-G D4/ARGB V2.3 — SnowMod-X99BIOS v5.6
 
-> **固件选版 · 下载前必看**：不带 `_DEF` 的正式固件是**甜点调优版**；带 `_DEF` 的是**兼容默认版**。兼容默认版仍保留本板 SnowMod 魔改功能，仅采用兼容性默认设置，并非未修改的原厂 BIOS。不确定显卡 GOP、引导方式或供电散热时，优先选兼容默认版（须先核对 PCB/$FID 与本板刷写说明）。8MB BIOS 区与 16MB 整片不能混用。
+> **固件选版 · 下载前必看**：不带 `_DEF` 的正式固件是**甜点预设版**；带 `_DEF` 的是**兼容默认版**。兼容默认版仍保留本板 SnowMod 魔改功能，仅采用兼容性默认设置，并非未修改的原厂 BIOS。不确定显卡 GOP、引导方式或供电散热时，优先选兼容默认版（须先核对 PCB/$FID 与本板刷写说明）。8MB BIOS 区与 16MB 整片不能混用。
 
 | 中文版本与容量 | 实际固件文件名（保持不变） |
 | --- | --- |
 | 🛡️ 兼容默认版（DEF） · 8MB BIOS 区 | `MGV23ZH_DEF_8M.bin` |
-| ⚡ 甜点调优版 · 8MB BIOS 区 | `MGV23ZH_8M.bin` |
+| ⚡ 甜点预设版 · 8MB BIOS 区 | `MGV23ZH_8M.bin` |
 | 🛡️ 兼容默认版（DEF） · 16MB 整片 | `MGV23ZH_DEF.ROM` |
-| ⚡ 甜点调优版 · 16MB 整片 | `MGV23ZH.ROM` |
+| ⚡ 甜点预设版 · 16MB 整片 | `MGV23ZH.ROM` |
 
 
 > `兼容性体检.bat` 只读检测硬件，不运行 FPT。检查内容后按 C 复制。反馈时仅分享兼容性 JSON，切勿公开原始日志或备份。
@@ -19,7 +19,7 @@
 | 版本 | 镜像文件 | 默认预设 | 适用场景 |
 | :--- | :--- | :--- | :--- |
 | **兼容默认版（`_DEF`）** | `MGV23ZH_DEF_8M.bin` | 保留全部魔改功能；开 CSM、关 4G/ReBAR、`0 mV` | **MBR 系统盘（传统 Legacy 引导）必选！** 老显卡（如 `R9 390` 等不支持 ReBAR 的老卡）/ 矿卡 / 无 UEFI GOP 亮机卡 / 不确定分区表或兼容性 |
-| **甜点调优版** | `MGV23ZH_8M.bin` | 关 CSM、开 4G/ReBAR、鸡血甜点预设 | **仅限**：已确认 **GPT 分区系统盘（UEFI 引导）** + 支持纯 UEFI/GOP 且兼容 Above 4G/ReBAR 的主流显卡 |
+| **甜点预设版** | `MGV23ZH_8M.bin` | 关 CSM、开 4G/ReBAR、鸡血甜点预设 | **仅限**：已确认 **GPT 分区系统盘（UEFI 引导）** + 支持纯 UEFI/GOP 且兼容 Above 4G/ReBAR 的主流显卡 |
 
 > ✅ **社区已实测**｜B 站网友 [三三三工鸟](https://www.bilibili.com/video/BV1mQCqz5ExC#reply323859640257) 12-21 20:03 反馈成功吃上（仅功耗读数偏低）；22:38 更正实际主板为精粤 X99M-G D4/ARGB（官网 id/302）；[你们觉得我应该叫啥](https://www.bilibili.com/video/BV1mQCqz5ExC#reply327751585952) 12-22 07:39 反馈「昨天刷了成功点亮」（此前反馈没找到超频总开关）；[三三三工鸟](https://www.bilibili.com/video/BV1mQCqz5ExC#reply324009467185) 12-23 16:44 追加反馈「可以，现在一切正常，功耗正常显示」。欢迎前往 [GitHub Discussions](https://github.com/snow930/SnowMod-X99BIOS/discussions) 反馈稳定性与传感器/ReBAR 表现。
 
@@ -37,8 +37,8 @@
 ## 2. 魔改特性（SnowMod-X99BIOS v5.6）
 
 - **微码与鸡血调压**：移除 `0x000306F2` 微码（保留 `0x306F1`/`0x406F0`/`0x406F1`、`MPDT` 与 `FIT` 指针）；注入 `A134C001` v5.6 动态全核睿频与 IA/CLR/SA 负压驱动 + `PpmInitialize` 三点防覆写 + `A134S3Pei` S3 恢复。
-- **原生 Resizable BAR**：保留原厂原生 `PciBus` Resizable BAR 支持（`Above 4G` 偏移 `0x47`，`Re-Size BAR` 偏移 `0x48`），甜点版默认开启。
-- **菜单解锁与四重默认同步**：`Platform` IFR 解锁；甜点版默认开启 `Above 4G`、`Re-Size BAR`、`OverClocking Feature`、关闭 `CSM`、OpROM 设 `UEFI`、三路负压前缀 `[-]`（`0 mV`）；同时提供全量恢复原厂默认值的 `_DEF` 伴随版。
+- **原生 Resizable BAR**：保留原厂原生 `PciBus` Resizable BAR 支持（`Above 4G` 偏移 `0x47`，`Re-Size BAR` 偏移 `0x48`），甜点预设版默认开启。
+- **菜单解锁与四重默认同步**：`Platform` IFR 解锁；甜点预设版默认开启 `Above 4G`、`Re-Size BAR`、`OverClocking Feature`、关闭 `CSM`、OpROM 设 `UEFI`、三路负压前缀 `[-]`（`0 mV`）；同时提供全量恢复原厂默认值的 `_DEF` 伴随版。
 - **品牌印记与专业汉化**：`AMITSE` 顶底栏 + `SnowModBrandDxe` (`5A90D301`) + 自适应 `SnowModGopLogoDxe` (`5A90D302`)；`SimSun 16px` 双语汉化（916 字形，0 缺字，含 `Above 4G` 防乱码警示）。
 
 ## 3. 镜像校验值

@@ -1,13 +1,13 @@
 # 精粤 JGINYUE X99 GAMING8 D3 — SnowMod-X99BIOS 魔改双语中文 BIOS（`SnowMod-GM8D3-v5.6`）
 
-> **固件选版 · 下载前必看**：不带 `_DEF` 的正式固件是**甜点调优版**；带 `_DEF` 的是**兼容默认版**。兼容默认版仍保留本板 SnowMod 魔改功能，仅采用兼容性默认设置，并非未修改的原厂 BIOS。不确定显卡 GOP、引导方式或供电散热时，优先选兼容默认版（须先核对 PCB/$FID 与本板刷写说明）。8MB BIOS 区与 16MB 整片不能混用。
+> **固件选版 · 下载前必看**：不带 `_DEF` 的正式固件是**甜点预设版**；带 `_DEF` 的是**兼容默认版**。兼容默认版仍保留本板 SnowMod 魔改功能，仅采用兼容性默认设置，并非未修改的原厂 BIOS。不确定显卡 GOP、引导方式或供电散热时，优先选兼容默认版（须先核对 PCB/$FID 与本板刷写说明）。8MB BIOS 区与 16MB 整片不能混用。
 
 | 中文版本与容量 | 实际固件文件名（保持不变） |
 | --- | --- |
 | 🛡️ 兼容默认版（DEF） · 8MB BIOS 区 | `GM8D3ZH_DEF_8M.bin` |
-| ⚡ 甜点调优版 · 8MB BIOS 区 | `GM8D3ZH_8M.bin` |
+| ⚡ 甜点预设版 · 8MB BIOS 区 | `GM8D3ZH_8M.bin` |
 | 🛡️ 兼容默认版（DEF） · 16MB 整片 | `GM8D3ZH_DEF.ROM` |
-| ⚡ 甜点调优版 · 16MB 整片 | `GM8D3ZH.ROM` |
+| ⚡ 甜点预设版 · 16MB 整片 | `GM8D3ZH.ROM` |
 
 
 > `兼容性体检.bat` 只读检测硬件，不运行 FPT。检查内容后按 C 复制。反馈时仅分享兼容性 JSON，切勿公开原始日志或备份。
@@ -19,7 +19,7 @@
 | 版本 | 镜像文件 | 默认预设 | 适用场景 |
 | :--- | :--- | :--- | :--- |
 | **兼容默认版（`_DEF`）** | `GM8D3ZH_DEF_8M.bin` | 保留全部魔改功能；开 CSM、关 4G/ReBAR、`0 mV` | **MBR 系统盘（传统 Legacy 引导）必选！** 老显卡（如 `R9 390` 等不支持 ReBAR 的老卡）/ 矿卡 / 无 UEFI GOP 亮机卡 / 不确定分区表或兼容性 |
-| **甜点调优版** | `GM8D3ZH_8M.bin` | 关 CSM、开 4G/ReBAR、鸡血甜点预设 | **仅限**：已确认 **GPT 分区系统盘（UEFI 引导）** + 支持纯 UEFI/GOP 且兼容 Above 4G/ReBAR 的主流显卡 |
+| **甜点预设版** | `GM8D3ZH_8M.bin` | 关 CSM、开 4G/ReBAR、鸡血甜点预设 | **仅限**：已确认 **GPT 分区系统盘（UEFI 引导）** + 支持纯 UEFI/GOP 且兼容 Above 4G/ReBAR 的主流显卡 |
 
 > **相关文档**：[English Version](README_EN.md)
 
@@ -44,18 +44,18 @@
 - 注入 `A134C001` v5.6（`Gm8d3A134Dg`，`IntelSetup=0x17CA`）动态全核睿频与调压，支持 `ocBins==7` 不锁倍频、`SmOcSnap` 56B 快照、`MSR 0x601` PP0 电流限制与 `<=1000 mV` 防溢出保护；配合 `PpmInitialize` 三点防覆写（`7` 字节修改）
 - 同源移植 `KLX99109` 原生 `PciBus` ReBAR 并重定位至 `Setup=0x4E` / `Above 4G=0x17`，清 CMOS 后直接生效，**无需运行 `ReBarState.exe`**
 - 解锁 `Platform` IFR 隐藏菜单（`Page Policy`、`Memory Training`、`XE Ratio Limit`、`OverClocking Feature`），扩容 `.rsrc` 并平移 `.reloc` 插入 `Form 0x0081`（内存时序与电压手动调节）及同步 `$SPF`（2,111 条 `ControlPtr`、`IfrInfo` `206992→207007`、`CONTROL_INFO`、`PageParentID`）；`GraphicsConsole` 与 `CsmVideo` Mode 0 对齐为 `800×600`
-- 甜点版四重默认同步（`FV[0]/FV[1]` `StdDefaults` + `9221315B` + `$SPF` + `IFR`）：`Above 4G = Enabled (0x17=1)`、`CSM = Disabled (0x41=0)`、`Storage/Video/Other PCI OpROM = UEFI (0x47/0x48/0x49=1)`、`OverClocking Feature = Enabled (0x161E=1)`、`Overclocking Lock = Disabled (0x13DC=1，反向逻辑)`、`Package C State limit = C0/C1 (0x6C=0)`、`CPU C3/C6 report = Disabled`、`PL1 Ovrd = Enabled (0x13B7=1)`、`PL1 Tau = 56s (0x13B8=0x0038)`、`Core = 30 mV / [-]`、`CLR = 20 mV / [-]`、`SA = 0 mV / [-]`、`PCH DMI ASPM = Disabled`、`L1 Substates = Disabled`、`MemTest = Disabled`；同步提供 `*_DEF` 原版默认伴随版（兼容无 GOP 老显卡）
+- 甜点预设版四重默认同步（`FV[0]/FV[1]` `StdDefaults` + `9221315B` + `$SPF` + `IFR`）：`Above 4G = Enabled (0x17=1)`、`CSM = Disabled (0x41=0)`、`Storage/Video/Other PCI OpROM = UEFI (0x47/0x48/0x49=1)`、`OverClocking Feature = Enabled (0x161E=1)`、`Overclocking Lock = Disabled (0x13DC=1，反向逻辑)`、`Package C State limit = C0/C1 (0x6C=0)`、`CPU C3/C6 report = Disabled`、`PL1 Ovrd = Enabled (0x13B7=1)`、`PL1 Tau = 56s (0x13B8=0x0038)`、`Core = 30 mV / [-]`、`CLR = 20 mV / [-]`、`SA = 0 mV / [-]`、`PCH DMI ASPM = Disabled`、`L1 Substates = Disabled`、`MemTest = Disabled`；同步提供 `*_DEF` 原版默认伴随版（兼容无 GOP 老显卡）
 - 三层品牌印记（`AMITSE` 顶底栏 `SnowMod-GM8D3-v5.6`、`SnowModBrandDxe` `5A90D301`、`SnowModGopLogoDxe` `5A90D302`）；双语专业汉化（`Setup` 534+119、`Platform` 3959+859、`AMITSE` 140）+ `SimSun 16px` 点阵字库（903 字模，`0` 缺字，`0` 机翻黑名单）
 
 > [!CAUTION]
-> **⚡ v5.6 供电与散热安全警告**：`v5.6` 甜点版默认开启 `PL1 Ovrd = 启用`（`1.2x/1.4x` 出厂 TDP）、`PL1 Tau = 56s`、`Core -30 mV / CLR -20 mV / SA 0 mV` 与 `C0/C1`；`*_DEF` 伴随版保持原厂保守默认（`0 mV`、`1.0x/1.2x TDP`、`Tau = 1s`）。供电散热较弱或无直吹风道的板卡建议将 `PL1 Tau` 调回 `1s` 或改刷 `_DEF` 版。
+> **⚡ v5.6 供电与散热安全警告**：`v5.6` 甜点预设版默认开启 `PL1 Ovrd = 启用`（`1.2x/1.4x` 出厂 TDP）、`PL1 Tau = 56s`、`Core -30 mV / CLR -20 mV / SA 0 mV` 与 `C0/C1`；`*_DEF` 伴随版保持原厂保守默认（`0 mV`、`1.0x/1.2x TDP`、`Tau = 1s`）。供电散热较弱或无直吹风道的板卡建议将 `PL1 Tau` 调回 `1s` 或改刷 `_DEF` 版。
 
 ## 镜像清单与哈希校验
 
 | 文件名 | 说明 | 大小 (Bytes) | MD5 | SHA-256 |
 |---|---|---:|---|---|
-| `GM8D3ZH.ROM` | 甜点版 16MB 完整镜像（编程器） | `16,777,216` | `55BC2D9219C913921FA01527B9D3F1CA` | `64C0E25F061DA09CE6FDB406877F533E38127BF39EA578390F07426A464DADFC` |
-| `GM8D3ZH_8M.bin` | 甜点版 8MB BIOS 区（Windows/DOS 刷写） | `8,388,608` | `5C0061210AE8C7F352D9D5F696B4BCC9` | `979CB61945C7D5F7CD552674C1E7D68394F699543A476B0F44513627D42701A5` |
+| `GM8D3ZH.ROM` | 甜点预设版 16MB 完整镜像（编程器） | `16,777,216` | `55BC2D9219C913921FA01527B9D3F1CA` | `64C0E25F061DA09CE6FDB406877F533E38127BF39EA578390F07426A464DADFC` |
+| `GM8D3ZH_8M.bin` | 甜点预设版 8MB BIOS 区（Windows/DOS 刷写） | `8,388,608` | `5C0061210AE8C7F352D9D5F696B4BCC9` | `979CB61945C7D5F7CD552674C1E7D68394F699543A476B0F44513627D42701A5` |
 | `GM8D3ZH_DEF.ROM` | 原版默认伴随版 16MB（防黑屏/老卡） | `16,777,216` | `FA90A667E828818EBC57CE8CA2D92286` | `38A5856065891F77C7392EE3160A2B47A8FC73E84798DB3A8A8642B5F97CF041` |
 | `GM8D3ZH_DEF_8M.bin` | 原版默认伴随版 8MB（防黑屏/老卡） | `8,388,608` | `7FDD6A9FEF180E20AF7C174EE0E7DEA3` | `84681479641B10C18D37C53E27D496596F466EB0290EFE3C2470574E4A004665` |
 

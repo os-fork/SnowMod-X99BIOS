@@ -41,13 +41,13 @@
 > **是否需要重刷**：此前刷入本次零挪动重建之前任意历史构建（包括旧版 `v5.5` 与 `2027-01-02` 早期 `v5.6 RC9`）并遇到「进不去 BIOS / 每次重启需清 CMOS」的 `X99-XD3`（`$FID = X9XD3003`）用户**建议重刷本版**（老显卡 / MBR 盘务必选 `_DEF`）；当前稳定运行的用户按需更新。
 
 * **[昂迅 X99-XD3](Angxun-X99-XD3/README.md)**（`V2.11`，单路 DDR3，C612 SPS `PCHSTRP0 = 0x41209783`，`$FID = X9XD3003`，`2026-05-07`，`NCT5532D`，16 MB SPI）：
-  * 基于 `原厂底包/X9XD3003_ZH_16M.bin` 采用 **`FV_MAIN` 零挪动原地 `PAD (0xF0)`** 重建甜点版（`XD3ZH_8M.bin` / `XD3ZH.ROM`）与 `_DEF` 版（`XD3ZH_DEF_8M.bin` / `XD3ZH_DEF.ROM`），7 个替换/移除槽位原位填等长 `PAD (0xF0)`、更新模块追加至原厂末尾（16 MB ROM 偏移 `0xBD44F8`，8 MB 镜像内 `0x3D44F8`），修复历史构建 209 个未改动原厂模块移位问题（另移除 1 个原厂 Logo 槽位；现 `moved_unchanged = 0`、`gaps = 0`、剩余空闲 `1.34 MB`）；保留全部 `v5.6 RC9` 驱动（`A134C001 v5.6 RC9`、`A134S3Pei v5.6`、`SnowModGopLogoDxe` v2、`SnowModBrandDxe`）与四重默认配置；
+  * 基于 `原厂底包/X9XD3003_ZH_16M.bin` 采用 **`FV_MAIN` 零挪动原地 `PAD (0xF0)`** 重建甜点预设版（`XD3ZH_8M.bin` / `XD3ZH.ROM`）与 `_DEF` 版（`XD3ZH_DEF_8M.bin` / `XD3ZH_DEF.ROM`），7 个替换/移除槽位原位填等长 `PAD (0xF0)`、更新模块追加至原厂末尾（16 MB ROM 偏移 `0xBD44F8`，8 MB 镜像内 `0x3D44F8`），修复历史构建 209 个未改动原厂模块移位问题（另移除 1 个原厂 Logo 槽位；现 `moved_unchanged = 0`、`gaps = 0`、剩余空闲 `1.34 MB`）；保留全部 `v5.6 RC9` 驱动（`A134C001 v5.6 RC9`、`A134S3Pei v5.6`、`SnowModGopLogoDxe` v2、`SnowModBrandDxe`）与四重默认配置；
   * 在 `tools/board_pipeline.py`、`common/boards.json`、`Angxun-X99-XD3/board.json` 补齐 `Angxun-X99-XD3` 批次说明与防混刷正则（拦截 `X99-XD4`、`X99-DS3`/`DS4`、`X99-QD3`、双路 `DD31`/`DD41`/`2D3`、`P3`/`P8D3`/`DM3` 等非 `X9XD3003` 变体）；
   * 清理中英文 `README` 错字（`本机本机备份`、`按需开启 按需开启`、列表缩进）、过时 `v5.5`/`v5.1` 及 `20–110 mV` 旧描述并同步四端 MD5/SHA-256。
 
 ### ✅ 社区实测同步：科脑 ZX-X99D4M4 V1.11（X99M4003）
 
-* [主板说明](Koenao-ZX-X99D4M4-V1.11/README.md)：[官网 Waline #64](https://snow930.github.io/boards/koenao-zx-x99d4m4-v1-11/#checkin)（2027-01-02）：E5-2680 v4 / 32 GB DDR4 / RX580，甜点默认版正常点亮、跑分正常、GPU-Z ReBAR 已开启；具体镜像及刷写方式、v3 全核鸡血和三路负压尚未验证。
+* [主板说明](Koenao-ZX-X99D4M4-V1.11/README.md)：[官网 Waline #64](https://snow930.github.io/boards/koenao-zx-x99d4m4-v1-11/#checkin)（2027-01-02）：E5-2680 v4 / 32 GB DDR4 / RX580，甜点预设版正常点亮、跑分正常、GPU-Z ReBAR 已开启；具体镜像及刷写方式、v3 全核鸡血和三路负压尚未验证。
 * 本次仅更新验证状态及记录，不涉及 BIOS 镜像改动，无需重刷。
 
 ### ✨ 新增 3 款主板（定制静态 `brand_logo.bmp`）+ 1 款去重兼容补注（全仓扩至 117 款）
@@ -112,7 +112,7 @@
 > **是否需要重刷**：使用 **E5-1650 v3** 等不锁倍频 CPU 且刷旧版 v5.5 点不亮的用户**建议重刷**（老显卡 / MBR 盘务必选 `_DEF`）；当前已稳定运行的用户无需折腾。
 
 * **[科脑 KOENAO X99D4M4](Koenao-X99D4M4/README.md)**（`ZX-X99D4M4 V1.13` / `$FID = X99M4004`，16 MB SPI）：
-  * 将甜点版（`D4M4ZH_8M.bin` / `D4M4ZH.ROM`）与 `_DEF` 版（`D4M4ZH_DEF_8M.bin` / `D4M4ZH_DEF.ROM`）统一升级至 **`v5.6`**（`A134C001 v5.6` + `A134S3Pei v5.6` + `SnowModBrandDxe v5.6`，`SnowMod-D4M4-v5.6`，`12/31/2026`）；
+  * 将甜点预设版（`D4M4ZH_8M.bin` / `D4M4ZH.ROM`）与 `_DEF` 版（`D4M4ZH_DEF_8M.bin` / `D4M4ZH_DEF.ROM`）统一升级至 **`v5.6`**（`A134C001 v5.6` + `A134S3Pei v5.6` + `SnowModBrandDxe v5.6`，`SnowMod-D4M4-v5.6`，`12/31/2026`）；
   * 彻底移除旧版 v5.5 在已置位 `MSR 0x194[20]`（`OC_LOCK`）时强行清锁的 `btr + wrmsr 0x194` 分支（改为记录 `DIAG_OC_SKIPPED = 0x10000` 安全退出），解决原厂 `PpmInitialize` 在 `ocBins == 7` 下触发 `#GP(0)` 死机点不亮问题；新增纯内存 `SmPerfSnap` / `SmPwrSnap` 与 `EndOfDxe` 诊断快照；
   * 逐字节保留原厂 `IFD/ME`、原厂未改动 `PpmInitialize (3FFCAE95)` 与原厂原生 Resizable BAR `PciBus`，全部默认预设与双语汉化保持不变；同步修正 README 中遗留的 `C2` / `S3` / `v5.5` 描述。
 
@@ -121,7 +121,7 @@
 > **是否需要重刷**：此前遇到黑屏、过自检不亮屏或重启关机问题的 `X99-D3M4`（`$FID = X99M4005`）用户建议重刷（老卡 / MBR 盘务必选 `_DEF`）；当前稳定运行的用户无需折腾。
 
 * **[科脑 KOENAO X99-D3M4](Koenao-X99-D3M4/README.md)**（`$FID = X99M4005`，DDR3，8 系桥 `PCHSTRP0 = 0x0020D783`，16 MB SPI）：
-  * 基于 `bak/X99D3M4_dump.bin` 改用 **`FV_MAIN` 零挪动原地 `PAD (0xF0)`** 封装重建（全部未改动原厂模块 `0` 移位，修复旧版 193 个模块移位隐患），甜点版 `D3M4ZH_*` 与 `_DEF` 版 `D3M4ZH_DEF_*` 同步重建；
+  * 基于 `bak/X99D3M4_dump.bin` 改用 **`FV_MAIN` 零挪动原地 `PAD (0xF0)`** 封装重建（全部未改动原厂模块 `0` 移位，修复旧版 193 个模块移位隐患），甜点预设版 `D3M4ZH_*` 与 `_DEF` 版 `D3M4ZH_DEF_*` 同步重建；
   * **保留原厂未改动 `PpmInitialize (3FFCAE95)`**（原位 `0x0C3B80`，15,008 B，并加入 `ORIG_PPM_BOARDS`），与同源 `D4M4 V1.11/V1.13` 保持一致；
   * 升级 `A134C001` / `A134S3Pei` / `SnowModBrandDxe` 至 **`v5.6`**（`SnowMod-D3M4-v5.6`，`SmPerfSnap` + `SmPwrSnap` + `1AF[63]`/`OC_LOCK` 加固）；重算补齐 `GraphicsConsole (43E7ABDD)` 与 `CsmVideo (29CF55F8)` 的 PE `CheckSum`；
   * 补齐 `board.json` 批次防呆（防与 8 MB `ZX-X99D3M V1.21` `99D3M006` 或 DDR4 `D4M4` `X99M4003`/`X99M4004` 混刷），修正 README 中遗留的 `C2` 描述为 `C0/C1`。
@@ -131,9 +131,9 @@
 > **说明**：经核对社区提供的 `劲鲨X99-8D3烈焰战神YBIOS.rom`（与仓库 `bak/X99-8D3.rom` 除运行态 NVRAM 外逐字节一致）及实拍 PCB 丝印 `X99 V1.0Y`，确认该板实为**单路 8 槽 DDR3 大板**，并非双路。
 
 * **单路纠偏与防混刷加固**：`common/boards.json` / `board.json` / `tools/board_pipeline.py` 将 `sockets` 修正为 `1`，补充防混刷规则（`danger_bios_date: "2023-04-21"` 硬拦截 2023 新版 `X99 V1.0` `$FID=KLX99018`，严禁与 `X99-D8I-PLUS` 单路 `$FID=X99-D007` 或其他 `X99-D8` 系列混刷）；删除已废弃的 `Jingsha-X99-8D3/src/` 目录并同步更新 DOS 脚本与中英文文档。
-* **升级至 `v5.6`**：原位以等长 `PAD (0xF0)` 零挪动移除多余的 `Js8d3MpAll`（`425CA10D`），同步重编甜点版与 `_DEF` 版（`JS8D3ZH_8M.bin` / `JS8D3ZH.ROM` / `JS8D3ZH_DEF_8M.bin` / `JS8D3ZH_DEF.ROM`）为 `A134C001 v5.6` + `A134S3Pei v5.6` + `SnowModBrandDxe v5.6`（`SnowMod-JS8D3-v5.6`）。
+* **升级至 `v5.6`**：原位以等长 `PAD (0xF0)` 零挪动移除多余的 `Js8d3MpAll`（`425CA10D`），同步重编甜点预设版与 `_DEF` 版（`JS8D3ZH_8M.bin` / `JS8D3ZH.ROM` / `JS8D3ZH_DEF_8M.bin` / `JS8D3ZH_DEF.ROM`）为 `A134C001 v5.6` + `A134S3Pei v5.6` + `SnowModBrandDxe v5.6`（`SnowMod-JS8D3-v5.6`）。
 
-### 🔧 修复 5 款 X99 主板超频菜单隐藏问题（零字节位移原地解锁，甜点版与 `_DEF` 同步更新）
+### 🔧 修复 5 款 X99 主板超频菜单隐藏问题（零字节位移原地解锁，甜点预设版与 `_DEF` 同步更新）
 
 > **是否需要重刷**：若您需要在 BIOS 内直接调节鸡血/负压/功耗墙参数，建议重刷对应主板新版 8 MB 镜像（`tools/unlock_oc_menu.py` 零挪动更新，前 8 MB IFD/ME 与默认甜点配置不变）。
 
@@ -153,7 +153,7 @@
 ### ➕ 新增科脑 `ZX99_V1.31`（`KLX99114`，8MB 纯 BIOS）与精粤 `X99M GAMING D3 V1.0`（`X9MPS004`），全仓扩至 113 款 / 17 品牌（`v5.6`）；完成 2 份底包同源去重
 
 * **[科脑 ZX99 V1.31 (`ZX99_V1.31` / `KLX99114`)](Koenao-X99-KLX99114/README.md)**（`$FID = KLX99114`，`2024-03-06`，SMBIOS `INTEL / X99`，`NCT5532D`，**8 MB 纯 BIOS Region 底包**，`⚠️ 未实机测试`）：
-  * 仅产出 8 MB 镜像 `KL114ZH_8M.bin`（甜点版）与 `KL114ZH_DEF_8M.bin`（原版默认版），配 `X_DOS_BIOS_ONLY.bat`（`-bios`）。
+  * 仅产出 8 MB 镜像 `KL114ZH_8M.bin`（甜点预设版）与 `KL114ZH_DEF_8M.bin`（原版默认版），配 `X_DOS_BIOS_ONLY.bat`（`-bios`）。
   * 原包已不含 `0x000306F2` 微码但内置旧版固定 `Ser8989_DXETurboHack` (`E7DF4CFA`)，已彻底清除；注入 `A134C001 v5.6`（`Kl114A134Dg`）、`PpmInitialize` 3 点补丁（`7 B`）与 `A134S3Pei v5.6`；保留原厂原生 ReBAR `PciBus`（`69,216 B`，与 `KLX99115` 逐字节一致）；Mode 0 对齐 `800×600`；安全扩容 `Platform .rsrc +0x20` 并插入 `Form 0x0081` + `$SPF` 平移 `2,111` 处指针、解锁 `0x03F0`/`0x007D`/`0x007E`/`0x0381`/`0x03A3 (PP0)`；四重默认同步 + 活跃 `FV[1]` 尾节点对齐；`SimSun 16px` `895` 字形 `0` 缺字（含 `[Above 4G Decoding]` 防乱码警示）；`AMITSE` 顶底栏 + `SnowModBrandDxe`（`SnowMod-KL114-v5.6`）+ `SnowModGopLogoDxe`。
 * **[精粤 X99M GAMING D3 V1.0](Jingyue-X99M-GAMING-D3/README.md)**（`$FID = X9MPS004`，`2024-10-09`，DDR3，正统 C612 `SPS 3.1.3.72`，`PCHSTRP0 = 0x41209783`，`NCT5532D`，16 MB SPI，3 顶级 FV，`⚠️ 未实机测试`）：
   * 基于压缩包内原厂未鸡血 `X9MPS004.bin`（弃用 `JX_BIOS.bin`），产出 `MGD304ZH.ROM` / `MGD304ZH_8M.bin` 与 `MGD304ZH_DEF.ROM` / `MGD304ZH_DEF_8M.bin`（严禁与 `ARGB V3.1` `X9MPS007` 混刷）。
@@ -177,13 +177,13 @@
 ### ➕ 新增 `PASN GAMER I9T V1.3 GUI`（`X99104`）适配（全仓扩至 111 款 / 17 品牌，基于 `v5.6` 驱动栈）
 
 * **[PASN X99-I9T V1.3（GUI 图形界面）](PASN-X99-I9T-V1.3-GUI/README.md)**（`$FID = X99104`，单路 DDR4，MSI Click BIOS II GUI 基底，非 C612 桌面 8 系南桥 / `ME 9.1.40.1000`，`PCHSTRP0 = 0x0020D783`，`NCT6792D`，`2018-10-11`，`⚠️ 未实机测试`；与普通传统界面版 `X9I9T006` 为**同一主板的两种界面固件**，切换后请断电清 CMOS）：
-  * 基于 `bak/PASNX99I9T_V1.3_GUI.rom` 制作，产出 `I9TGUIZH.ROM` / `I9TGUIZH_8M.bin`（甜点版）与 `I9TGUIZH_DEF.ROM` / `I9TGUIZH_DEF_8M.bin`（原版默认版）。
+  * 基于 `bak/PASNX99I9T_V1.3_GUI.rom` 制作，产出 `I9TGUIZH.ROM` / `I9TGUIZH_8M.bin`（甜点预设版）与 `I9TGUIZH_DEF.ROM` / `I9TGUIZH_DEF_8M.bin`（原版默认版）。
   * 移除 `0x306F2:0x3B`（前移 `0x406F0:0x14`，保留 `0x306F1`/`0x406F0`/`0x406F1:0x0B000025`、`MPDT @ 0xF2D200`，清理 `FIT @ 0xDF0000` 内 `FIT[5] @ 0xDF0050`）；注入 `A134C001 v5.6`（`I9tA134Dig`）与 `A134S3Pei v5.6`（`base=0xFFF2D268`）；应用 `PpmInitialize` (`15,168 B`) 3 点防覆写补丁并修复全部 FFS 数据校验和；保留原厂 `PciBus`（MSI `Setup=0x3B6` 无原生 ReBAR）并注入 `ReBarDxe` (`A8EE1777`) 附带 `ReBarState.exe`；在 `Platform` `Form 0x0004` 插入 `Form 0x0081`（`QID=0x3852`，`$SPF` 平移 `2,104` 条指针、`IfrInfo 206968 -> 206983`、`PageParentID 0x71 -> 0xE1`）并解锁 `0x03F0`/`0x007D`/`0x007E`/`0x0381`/`0x03A3 (PP0)`；重建纯净 `FV[0]` 并擦除 `FV[1]`，完成四重默认同步；双语 `SimSun 16px`（`966` 字形 / `0` 缺字 / `UEFIExtract` `0` 告警）；`AMITSE` 顶底栏 + `SnowModBrandDxe`（`SnowMod-I9TGUI-v5.6`），保留原厂 `OemLogo`/`MyOemLogo1`/JPEG `Logo.bmp`。
 
 ### ➕ 新增 `PASN I9T V1.3`（`X9I9T006`）适配 + 华南 `X99-T8 V7.0` 替换官方干净底包重建（全仓扩至 110 款 / 17 品牌，基于 `v5.6` 驱动栈）
 
 * **[PASN I9T V1.3](PASN-X99-I9T-V1.3/README.md)**（`$FID = X9I9T006`，单路，桌面 8 系南桥 / `ME 9.1.40.1000`，`PCHSTRP0 = 0x0020D783`，PEI `NCT6792D` / 原厂监控页标签 `NCT5532D`，`2018-01-26`，`⚠️ 未实机测试`）：
-  * 基于 `bak/PASN_I9T_V1.3.rom` 制作，产出 `I9TV13ZH.ROM` / `I9TV13ZH_8M.bin`（甜点版）与 `I9TV13ZH_DEF.ROM` / `I9TV13ZH_DEF_8M.bin`（原版默认版）。
+  * 基于 `bak/PASN_I9T_V1.3.rom` 制作，产出 `I9TV13ZH.ROM` / `I9TV13ZH_8M.bin`（甜点预设版）与 `I9TV13ZH_DEF.ROM` / `I9TV13ZH_DEF_8M.bin`（原版默认版）。
   * 移除 `0x306F2:0x3B`（保留 `0x306F1`/`0x406F0`/`0x406F1:0x0B000025`、`MPDT` 与 `FIT @ 0xFFD90000`）；注入 `A134C001 v5.6`（`PasnI9tA134Dig`）与 `A134S3Pei v5.6`；应用 `PpmInitialize` (`15,168 B`) 3 点防覆写补丁；因原厂 `PciBus` 使用 `Setup=0x12F` 及 `disp32` `0x80–0x98` 偏移，逐字节保留原厂 `PciBus` 并注入 `ReBarDxe` (`A8EE1777`) 附带 `ReBarState.exe`；扩容 `Platform.efi` `.rsrc +0x20` 并插入 `Form 0x0081` 内存时序入口（`QID=0x2852`，`$SPF` 平移 `2,111` 处指针、`IfrInfo 206930 -> 206945`、`PageParentID 0x37 -> 0xA7`），同步解锁 `0x03F0`/`0x007D`/`0x007E`/`0x0381`/`0x03A3 (PP0)`；四重默认同步；双语 `SimSun 16px`（`917` 字形 / `0` 缺字）；`SnowModBrandDxe`（`SnowMod-I9TV13-v5.6`）+ `SnowModGopLogoDxe`（`5A90D302`）。
 * **[华南金牌 X99-T8 V7.0](Huananzhi-X99-T8-V7.0/README.md)**（`$FID = HN368206`，DDR3，`2026-09-11` / `2026-09-14` 官方默认包，`⚠️ 未实机测试`）：
   * 将旧版第三方脏备份 `bak/T8V70stock.rom` 替换为华南官方干净出厂默认底包 `bak/99t8v70.bin`（`MD5 = 4CBDB60DCBAF08FF236584AD9F7DAE5A`），精准移除 `0x306F2:0x3D` 并同步 `FIT` 与 `MPDT`，基于 `v5.6` 重建全部 8 个变体（`T8V70ZH*` `918` 字形 + 纯英文 `T8V70EN*`，保留原厂原生 ReBAR，新增 `SnowModGopLogoDxe` 与 `Pkg C-State = C0/C1`）。
@@ -191,7 +191,7 @@
 ### ➕ 新增科脑 `ZX-X99D4M4 V1.11`（`X99M4003`）适配（全仓扩至 109 款 / 16 品牌，基于 `v5.6` 驱动栈）
 
 * **[科脑 KOENAO ZX-X99D4M4 V1.11](Koenao-ZX-X99D4M4-V1.11/README.md)**（`$FID = X99M4003`，DDR4，桌面 8 系南桥 / `ME 9.1.37.1002`，`PCHSTRP0 = 0x0020D783`，`NCT5532D`，`2023-09-05`，`⚠️ 未实机测试`）：
-  * 基于实机编程器备份 `bak/ZX-X99D4M4-V1.11-X99M4003.bin` 制作，产出 `D4M411ZH.ROM` / `D4M411ZH_8M.bin`（甜点版）与 `D4M411ZH_DEF.ROM` / `D4M411ZH_DEF_8M.bin`（原版默认版）。
+  * 基于实机编程器备份 `bak/ZX-X99D4M4-V1.11-X99M4003.bin` 制作，产出 `D4M411ZH.ROM` / `D4M411ZH_8M.bin`（甜点预设版）与 `D4M411ZH_DEF.ROM` / `D4M411ZH_DEF_8M.bin`（原版默认版）。
   * 移除 `0x306F2:0x43`（保留 `0x306F0`/`0x306F1`/`0x406F0`/`0x406F1:0xB000036`、`MPDT` 与 `FIT @ 0xFFD90000`，修正 `17088572` FFS 头校验）；注入 committed `HEAD` `A134C001 v5.6`（`D4m411A134D`）与 `A134S3Pei v5.6`；**逐字节保留原厂 `PpmInitialize`（`3FFCAE95`）防 D4M4 重启循环**与原厂原生 ReBAR 双开关 `PciBus`；解锁 `0x03F0`/`0x007D`/`0x007E`/`0x0381`/`0x03A3 (PP0)` 并在 `Form 0x0004` 插入 `Form 0x0081` 内存时序入口（`QID=0x2852`，`$SPF` 平移 `2,111` 处指针、`IfrInfo 206978 -> 206993`、`PageParentID 0x1C -> 0x8C`）；四重默认同步（含活跃 `FV[1]` `attr=0x88` 尾节点对齐与 `$SPF CSM 0x272F = 0/0/0`）；双语 `SimSun 16px`（`896` 字形 / `0` 缺字，含 Above 4G 防乱码警示）；`SnowModBrandDxe`（`SnowMod-D4M411-v5.6`）+ `SnowModGopLogoDxe`（`5A90D302`）。
   * **防混刷警示**：严禁与 `V1.13` 批次 [`Koenao-X99D4M4`](Koenao-X99D4M4/README.md)（`$FID = X99M4004`，`2023-10-30`）或其他型号混刷（已双向更新 `danger_version_regex` 与 README）。
 
@@ -204,14 +204,14 @@
 > **驱动版本说明**：当前仓库 `HEAD` 的 `common/src/`（`A134C001` / `A134S3Pei` / `X99MpAll` / `SnowModGopLogoDxe`）已处于 `v5.6`（RC3，含 `SnowPerf.h` / `SmPerfSnap` 及 `SnowModGopLogoDxe` 同句柄 EDID 修复，默认 Mode 0 与满血动态鸡血一致），三款新板直接基于当前 `HEAD` 编译并如实标记 **`-v5.6`**（`12/28/2026`），默认甜点参数仍与 `v5.5` 基线一致（`Core -30 mV` / `CLR -20 mV` / `SA 0 mV`、`PL1 Ovrd=1` / `Auto 1.2x/1.4x TDP` / `Tau=56s`、`Pkg C-State=C0/C1`、`CSM=0`、`Above 4G=1`、`OpROM=UEFI`）。三款当前均为 **`⚠️ 未实机测试`**。
 
 * **[华南金牌 X99-QD3 V1.0](Huananzhi-X99-QD3/README.md)**（`$FID = H81X9903`，DDR3，桌面 8 系南桥 / `ME 9.1.30.1008`，`PCHSTRP0 = 0x0020D7A2`，`2023-06-16`）：
-  * 产出 `QD3ZH.ROM` / `QD3ZH_8M.bin`（甜点版）与 `QD3ZH_DEF.ROM` / `QD3ZH_DEF_8M.bin`（原版默认版）。
+  * 产出 `QD3ZH.ROM` / `QD3ZH_8M.bin`（甜点预设版）与 `QD3ZH_DEF.ROM` / `QD3ZH_DEF_8M.bin`（原版默认版）。
   * 移除 `0x306F2:0x3D`（保留 `0x306F1`/`0x406F0`/`0x406F1:0xB000038`、`MPDT` 与 `FIT @ 0xFFD90000`）；注入 `A134C001 v5.6`（`Qd3A134Dig`）与 `A134S3Pei v5.6`；**保留原厂未改动 `PpmInitialize`（`15,040 B`）防 `12x` 锁频**；移植 `QD4-V1.0` 原生 ReBAR `PciBus`；解锁 `Platform` 隐藏菜单（含 `0x03A3` 电流墙）；四重默认同步（含 `UINT16` `ACPI Sleep State=2`）；双语 `SimSun 16px`（`908` 字形 / `0` 缺字）；`SnowModBrandDxe` + `SnowModGopLogoDxe`。
   * **防混刷警示**：与华南 `X99-QD4 V1.0/V3.0`（DDR4）共享 `$FID = H81X9903`，**严禁跨内存类型混刷**（已双向更新 `shared_fid_siblings`、`danger_product_regex` 与 README）。
 * **[超微 Supermicro X10DRi](Supermicro-X10DRi/README.md)**（[Discussion #80](https://github.com/snow930/SnowMod-X99BIOS/discussions/80)，`$FID = 00728007`，双路 DDR4，真 C612 / `SPS 3.1.3.72`，官方 `3.4a` `X10DRI1.816`）：
-  * **仅限编程器整片 16 MB 刷写**（不提供 `_8M.bin` 与 Windows `fptw64` 脚本）：产出 `X10DRIZH.ROM`（甜点版）与 `X10DRIZH_DEF.ROM`（原版默认版），配套 `ReBarState.exe`。未采用 Discussion #80 附带的第三方修改 dump（含联想/英业达标贴与旧版注入驱动），改用官方干净 `3.4a` 底包重构。
+  * **仅限编程器整片 16 MB 刷写**（不提供 `_8M.bin` 与 Windows `fptw64` 脚本）：产出 `X10DRIZH.ROM`（甜点预设版）与 `X10DRIZH_DEF.ROM`（原版默认版），配套 `ReBarState.exe`。未采用 Discussion #80 附带的第三方修改 dump（含联想/英业达标贴与旧版注入驱动），改用官方干净 `3.4a` 底包重构。
   * 移除 `0x306F2:0x46`（保留 `0x406F1:0xB00003E` 等 4 份微码、`MPDT` 与 `FIT @ 0xFFDD0000`）；注入 `A134C001 v5.6`（`SmX10A134Dig`）+ **`SmX10MpAll v5.6`** 双路伴随驱动 + 3 点特征签名补丁 `PpmInitialize`（`0x1FAC`/`0x300F`/`0x32DE`，`audit_convergence` 分类 `other`）+ `A134S3Pei v5.6`；保留原厂 `PciBus` 并注入 `ReBarDxe`；清零 `AMITSE` `0x1CE0..0x1CFF` 解除 `gPagesToRemove` 隐藏以显示顶栏 **`IntelRCSetup`** 标签页，解锁 `Setup`/`Platform` 隐藏高级菜单（含 `ACPI`/`SMART`/`PCI 子系统`/`OC Feature`/`Mem`/`XE`/`PP0 0x03A3`）；保留原厂 `7BB28B99` 开机 Logo 以保障 BMC/iKVM 兼容；`SimSun 16px`（`934` 字形 / `0` 缺字）；`AMITSE` 版权栏通过 `.rsrc` 词条汉化更新，三层默认同步（注意 `OC Lock @ 0x13DC` 极性为 `1=Disable`）。
 * **[巨械师 X99-V9S（`MV872000`）](Juxieshi-X99-V9S-MV872000/README.md)**（`$FID = MV872000`，DDR4，`2026-07-08`，桌面 8 系南桥 / `ME 9.1.40.1000`，`PCHSTRP0 = 0x0020D483`，`NCT6796D`）：
-  * 产出 `V9SMVZH.ROM` / `V9SMVZH_8M.bin`（甜点版）与 `V9SMVZH_DEF.ROM` / `V9SMVZH_DEF_8M.bin`（原版默认版）。
+  * 产出 `V9SMVZH.ROM` / `V9SMVZH_8M.bin`（甜点预设版）与 `V9SMVZH_DEF.ROM` / `V9SMVZH_DEF_8M.bin`（原版默认版）。
   * 移除 `0x306F2:0x43`（保留 `0x406F1:0xB000036` 等 4 份微码、`MPDT` 与 `FIT @ 0xFFD90000`）；注入 `A134C001 v5.6`（`V9sMvA134Dig`）+ 3 点特征签名补丁 `PpmInitialize`（`sigB`）+ `A134S3Pei v5.6`；保留原厂原生 ReBAR 双开关 `PciBus`；解锁 `Platform` 隐藏菜单（含 `0x03A3` 电流墙）；四重默认同步（含 `UINT16` `ACPI Sleep State=2`）；双语 `SimSun 16px`（`910` 字形 / `0` 缺字）；`SnowModBrandDxe` + `SnowModGopLogoDxe`。
   * **防混刷警示**：与仓库既有 [`Juxieshi-X99-V9S`](Juxieshi-X99-V9S/README.md)（`$FID = G796K010`，`2025-09-05`）为不同批次与 SIO，**严禁互刷**（已双向更新 `danger_version_regex` 与 README）。
 
@@ -233,7 +233,7 @@
 
 ### 🔓 全仓 104 块主板统一解锁 BIOS 电流墙菜单（`Form 0x03A3` / `MSR 0x601`）
 
-* **解锁范围**：覆盖全仓 **104 块主板 / 212 个变体 / 412 个镜像文件**（原已解锁 **3 块 / 6 变体**：`Huananzhi-X99-AD4-V2.3`、`Jingyue-X99M-GAMING-D4-ARGB`、`Koenao-X99-EV3-V1.23`；本次新解锁 **101 块 / 206 变体**，含甜点版、`_DEF` 版、双路、无 `$SPF` 板及 `ASRock-X99-Extreme3` / `Gigabyte-GA-X99-UD4-V1.0` 两块 14 MB 编程器专用板）。
+* **解锁范围**：覆盖全仓 **104 块主板 / 212 个变体 / 412 个镜像文件**（原已解锁 **3 块 / 6 变体**：`Huananzhi-X99-AD4-V2.3`、`Jingyue-X99M-GAMING-D4-ARGB`、`Koenao-X99-EV3-V1.23`；本次新解锁 **101 块 / 206 变体**，含甜点预设版、`_DEF` 版、双路、无 `$SPF` 板及 `ASRock-X99-Extreme3` / `Gigabyte-GA-X99-UD4-V1.0` 两块 14 MB 编程器专用板）。
 * **技术实现与安全保护**：
   * 在 `Platform (ABBCE13D)` 的 `Form 0x03A0` 中原地将包裹 `Ref(0x03A3)` 的 `SuppressIf TRUE (0x46 0x02)` 改为 `FALSE (0x47 0x02)`，零偏移位移，`$SPF` 指针、HII 词条、字库、`SnowModBrandDxe` 版本号与 IFD/ME 前缀均保持不变；保留 `Form 0x03A0` 上既有 `GrayOutIf (0x19)`。
   * 新增 [`tools/unlock_pp0_current_limit.py`](tools/unlock_pp0_current_limit.py)（支持 `--dry-run` / `--apply` / `--board`），并针对 `ASRock-X99-Extreme3` `FV @ 0x290000` 尾部裸 `_FIT_` 表（`0xDF0000`）增加**原地空闲区替换 / 等长 `PAD (0xF0)` + 末尾追加**与 `assert_fit_intact()` 强校验，彻底避免重打包位移 FIT。
@@ -248,11 +248,11 @@
 
 ### 🆕 新增技嘉 `GA-X99-UD4 (rev. 1.0)` 编程器专用定制版（全仓扩至 104 款 / 15 品牌）
 
-* **技嘉 GA-X99-UD4 (rev. 1.0) (`BIOS F22`)**（[说明](Gigabyte-GA-X99-UD4-V1.0/README.md)）：`$FID = 8A07AG07`，**非标准 14 MB BIOS IFD 布局 + DualBIOS**（`Desc 4 KB` + `GbE 8 KB` + `ME 2,036 KB` + `BIOS 14 MB`），仅限 SPI 编程器整片 16 MB 刷写（不提供 `_8M.bin` 与 Windows 刷写脚本，严禁 Q-Flash / Efiflash）。保留技嘉原厂 UI/Logo、M.I.T. 超频调压菜单、干净原厂 `PpmInitialize` 与 `PciBus`；移除 `FV[2]` 微码区 `0x000306F2`（保留 E5 v4 `0x0406F1` rev `0xB00001B` 与固定末尾 `MPDT` + `FIT`）；为 `common/src/A134C001.c` 补齐无条件越界保护（含 `ApplySvidConfig`/`ApplyCurrentLimit`/`ApplyXeDomain`）后注入 `A134C001 v5.5`（`IntelSetup = 0x17CD`、`PL1/PL2 = 1.2x/1.4x TDP`、`Tau = 56s`）+ `ReBarDxe`（配套 `ReBarState.exe`）+ `SnowModBrandDxe v5.5`；解锁 `Page Policy (0x7D)` 与 `Memory Training (0x7E)`；产出甜点版 `GAX99UD4.ROM`（`FV[0]` / `9221315B` / IFR 三处默认值同步）与原版默认版 `GAX99UD4_DEF.ROM`，`UEFIExtract` 全镜像 0 告警。
+* **技嘉 GA-X99-UD4 (rev. 1.0) (`BIOS F22`)**（[说明](Gigabyte-GA-X99-UD4-V1.0/README.md)）：`$FID = 8A07AG07`，**非标准 14 MB BIOS IFD 布局 + DualBIOS**（`Desc 4 KB` + `GbE 8 KB` + `ME 2,036 KB` + `BIOS 14 MB`），仅限 SPI 编程器整片 16 MB 刷写（不提供 `_8M.bin` 与 Windows 刷写脚本，严禁 Q-Flash / Efiflash）。保留技嘉原厂 UI/Logo、M.I.T. 超频调压菜单、干净原厂 `PpmInitialize` 与 `PciBus`；移除 `FV[2]` 微码区 `0x000306F2`（保留 E5 v4 `0x0406F1` rev `0xB00001B` 与固定末尾 `MPDT` + `FIT`）；为 `common/src/A134C001.c` 补齐无条件越界保护（含 `ApplySvidConfig`/`ApplyCurrentLimit`/`ApplyXeDomain`）后注入 `A134C001 v5.5`（`IntelSetup = 0x17CD`、`PL1/PL2 = 1.2x/1.4x TDP`、`Tau = 56s`）+ `ReBarDxe`（配套 `ReBarState.exe`）+ `SnowModBrandDxe v5.5`；解锁 `Page Policy (0x7D)` 与 `Memory Training (0x7E)`；产出甜点预设版 `GAX99UD4.ROM`（`FV[0]` / `9221315B` / IFR 三处默认值同步）与原版默认版 `GAX99UD4_DEF.ROM`，`UEFIExtract` 全镜像 0 告警。
 
 ### 🆕 新增科脑 `X99-Turbo V1.31` 适配（全仓扩至 103 款 / 14 品牌，统一 `SnowMod-X99BIOS v5.5`）
 
-* **科脑 X99-Turbo V1.31**（[说明](Koenao-X99-Turbo-V1.31/README.md)，[Discussion #74](https://github.com/snow930/SnowMod-X99BIOS/discussions/74)）：`$FID = X99H8816`（2023-02-24），桌面 8 系拆机桥（`PCHSTRP0 = 0x0020D7A2` / `ME 9.1.30.1008`），`IT8772E`，16 MB SPI，`IntelSetup = 0x17A4`，`Setup = 0x5E`。移除底包自带旧版 `Ser8989_DXETurboHack`，以原厂 `9221315B` 重建纯净 `FV[0]` 并擦除脏备份 `FV[1]`；注入 `A134C001 v5.5`（`Tb131A134Dg`）+ `A134S3Pei v5.5`（`@0x699670`）+ `PpmInitialize` 3 点防覆写（`sigB`）；从同 `$FID` 族系 `TG-X99G581` 移植原生 `PciBus` ReBAR 并重定位至 `Setup(0x5E)` 联动 `Above 4G`；修复 `GraphicsConsole` 与 `CsmVideo` `640×480 → 800×600` Mode 0；四重默认存储全同步（`Setup[0x0A]` 保留原厂 `0`）；双语 `SimSun 16px`（895 字形 / 0 缺字）；产出甜点版 `TB131ZH` 与原版默认伴随版 `TB131ZH_DEF`。
+* **科脑 X99-Turbo V1.31**（[说明](Koenao-X99-Turbo-V1.31/README.md)，[Discussion #74](https://github.com/snow930/SnowMod-X99BIOS/discussions/74)）：`$FID = X99H8816`（2023-02-24），桌面 8 系拆机桥（`PCHSTRP0 = 0x0020D7A2` / `ME 9.1.30.1008`），`IT8772E`，16 MB SPI，`IntelSetup = 0x17A4`，`Setup = 0x5E`。移除底包自带旧版 `Ser8989_DXETurboHack`，以原厂 `9221315B` 重建纯净 `FV[0]` 并擦除脏备份 `FV[1]`；注入 `A134C001 v5.5`（`Tb131A134Dg`）+ `A134S3Pei v5.5`（`@0x699670`）+ `PpmInitialize` 3 点防覆写（`sigB`）；从同 `$FID` 族系 `TG-X99G581` 移植原生 `PciBus` ReBAR 并重定位至 `Setup(0x5E)` 联动 `Above 4G`；修复 `GraphicsConsole` 与 `CsmVideo` `640×480 → 800×600` Mode 0；四重默认存储全同步（`Setup[0x0A]` 保留原厂 `0`）；双语 `SimSun 16px`（895 字形 / 0 缺字）；产出甜点预设版 `TB131ZH` 与原版默认伴随版 `TB131ZH_DEF`。
 
 ---
 
@@ -260,7 +260,7 @@
 
 ### 🆕 新增华南金牌 `X99-4MF V1.0` 适配（全仓扩至 102 款 / 14 品牌，统一 `SnowMod-X99BIOS v5.5`）
 
-* **华南金牌 X99-4MF V1.0**（[说明](Huananzhi-X99-4MF/README.md)）：`$FID = X94MF005`（2023-11-20），DDR4，桌面 8 系南桥（`PCHSTRP0 = 0x0020D7A2` / `ME 9.1.30.1008`），`NCT5532D`，16 MB SPI，`IntelSetup = 0x17CB`，`Setup = 0x7E`。移除 `FV[2]` 微码区 `0x306F2:0x3D`（保留 `0x306F1`/`0x406F0`/`0x406F1:0xB000038`、`MPDT` 固定于 `0x6AEC30` 与更新 `FIT`）；注入 `A134C001 v5.5`（`X94MFA134Dg`）+ `A134S3Pei v5.5` + `PpmInitialize` 3 点防覆写（`sigA`）；保留原厂原生 `PciBus` ReBAR（`Setup[0x47]` Above 4G / `Setup[0x48]` Re-Size BAR）；解锁 `Form 0x03F0`/`0x007D`/`0x0381`（`0x007E`/`0x0081` 原厂已开放）；四重默认全同步（含 LZMA 封装 `9221315B`、`FE612B72 ($SPF)` 13+7 项基础与 v5.5 10 项、`CSM/ReBAR` 显式 `0x5B` 默认值）；三层品牌印记 + 双语 `SimSun 16px`（925 字形 / 0 缺字）；产出甜点版 `X94MFZH` 与原版默认伴随版 `X94MFZH_DEF`。
+* **华南金牌 X99-4MF V1.0**（[说明](Huananzhi-X99-4MF/README.md)）：`$FID = X94MF005`（2023-11-20），DDR4，桌面 8 系南桥（`PCHSTRP0 = 0x0020D7A2` / `ME 9.1.30.1008`），`NCT5532D`，16 MB SPI，`IntelSetup = 0x17CB`，`Setup = 0x7E`。移除 `FV[2]` 微码区 `0x306F2:0x3D`（保留 `0x306F1`/`0x406F0`/`0x406F1:0xB000038`、`MPDT` 固定于 `0x6AEC30` 与更新 `FIT`）；注入 `A134C001 v5.5`（`X94MFA134Dg`）+ `A134S3Pei v5.5` + `PpmInitialize` 3 点防覆写（`sigA`）；保留原厂原生 `PciBus` ReBAR（`Setup[0x47]` Above 4G / `Setup[0x48]` Re-Size BAR）；解锁 `Form 0x03F0`/`0x007D`/`0x0381`（`0x007E`/`0x0081` 原厂已开放）；四重默认全同步（含 LZMA 封装 `9221315B`、`FE612B72 ($SPF)` 13+7 项基础与 v5.5 10 项、`CSM/ReBAR` 显式 `0x5B` 默认值）；三层品牌印记 + 双语 `SimSun 16px`（925 字形 / 0 缺字）；产出甜点预设版 `X94MFZH` 与原版默认伴随版 `X94MFZH_DEF`。
 * **复核 `X9AD3010.bin`**：确认用户提供的 `X9AD3010.bin`（`X99 AD3-V4.5`）与仓库已有 [Huananzhi-X99-AD3-V3.0/bak/X9AD3010.bin](Huananzhi-X99-AD3-V3.0/bak/X9AD3010.bin) 逐字节一致（SHA-256 `a910fe04...`），无需重复建目录。
 
 ## 2026-12-24
@@ -272,26 +272,26 @@
 
 ### 🆕 新增精粤 `X99M-G D3/ARGB V2.2` 适配（全仓扩至 100 款 / 14 品牌，统一 `SnowMod-X99BIOS v5.5`）
 
-* **精粤 X99M-G D3/ARGB V2.2**（[说明](Jingyue-X99M-G-D3-ARGB-V2.2/README.md)）：`$FID = X9MG3006`（2025-10-31，官方压缩包内“原版BIOS”；原厂 SMBIOS 标注 V2.1），DDR3，`NCT5532D`，16 MB SPI，`IntelSetup = 0x17CB`，`Setup = 0x7D`（与 `X99M-G D4/ARGB V2.3` 前 8 MB IFD+ME 同源）。移除 `FV[2]` 微码区 `0x306F2:0x3D`（保留 `0x306F1`/`0x406F0`/`0x406F1`、`MPDT` 锁定原位与更新 `FIT`）；注入 `A134C001 v5.5`（`Mg3v2A134Dig`）+ `PpmInitialize` 3 点防覆写（`sigB`）+ `A134S3Pei v5.5`；保留原厂原生 `PciBus` ReBAR；解锁 `Form 0x03F0` 与 `Form 0x0381`（`Form 0x0081` 原厂已开放）；四重默认同步至 v5.5 甜点基准（`Above 4G=1`, `ReBAR=1`, `CSM=0`, `OpROM=UEFI`, `Pkg C-State=C0/C1`, `CPU C6=0`, `PCH DMI ASPM=0`, `PL1 Ovrd=1`, `Auto`, `Tau=56s`, `Core=30mV[-]`, `CLR=20mV[-]`, `SA=0mV[-]`）；三层品牌印记 + 双语 `SimSun 16px`（895 字形 / 0 缺字）；产出甜点版 `MG3V2ZH` 与原版默认伴随版 `MG3V2ZH_DEF`。
+* **精粤 X99M-G D3/ARGB V2.2**（[说明](Jingyue-X99M-G-D3-ARGB-V2.2/README.md)）：`$FID = X9MG3006`（2025-10-31，官方压缩包内“原版BIOS”；原厂 SMBIOS 标注 V2.1），DDR3，`NCT5532D`，16 MB SPI，`IntelSetup = 0x17CB`，`Setup = 0x7D`（与 `X99M-G D4/ARGB V2.3` 前 8 MB IFD+ME 同源）。移除 `FV[2]` 微码区 `0x306F2:0x3D`（保留 `0x306F1`/`0x406F0`/`0x406F1`、`MPDT` 锁定原位与更新 `FIT`）；注入 `A134C001 v5.5`（`Mg3v2A134Dig`）+ `PpmInitialize` 3 点防覆写（`sigB`）+ `A134S3Pei v5.5`；保留原厂原生 `PciBus` ReBAR；解锁 `Form 0x03F0` 与 `Form 0x0381`（`Form 0x0081` 原厂已开放）；四重默认同步至 v5.5 甜点基准（`Above 4G=1`, `ReBAR=1`, `CSM=0`, `OpROM=UEFI`, `Pkg C-State=C0/C1`, `CPU C6=0`, `PCH DMI ASPM=0`, `PL1 Ovrd=1`, `Auto`, `Tau=56s`, `Core=30mV[-]`, `CLR=20mV[-]`, `SA=0mV[-]`）；三层品牌印记 + 双语 `SimSun 16px`（895 字形 / 0 缺字）；产出甜点预设版 `MG3V2ZH` 与原版默认伴随版 `MG3V2ZH_DEF`。
 
 ### 🆕 新增精粤 `X99 GAMING8 D3` 适配（全仓扩至 99 款 / 14 品牌，统一 `SnowMod-X99BIOS v5.5`）
 
-* **精粤 X99 GAMING8 D3**（[说明](Jingyue-X99-GAMING8-D3/README.md)）：`$FID = KLX99107`（2019-08-28），DDR3，桌面 8 系南桥（`PCHSTRP0 = 0x0020D783`，`ME 9.1.37.1002`），`NCT5532D`，16 MB SPI，`IntelSetup = 0x17CA`，`Setup = 0x4E`。移除 `FV[3]` 微码区 `0x306F2:0x43`（保留 E5 v4 `0x406F1:0xB000036` 与固定末尾 `MPDT` + 清空 `FIT[5]`）；注入 `A134C001 v5.5`（`Gm8d3A134Dg`）+ `PpmInitialize` 3 点防覆写补丁（`sigB`）；同源移植 `KLX99109` 原生 `PciBus` ReBAR 并重定位至 `Setup=0x4E` / `Above 4G=0x17`；解锁隐藏菜单并扩容 `.rsrc` 插入 `Form 0x0081` 同步 `$SPF`（2,111 条 `ControlPtr`、`IfrInfo` `206992→207007`）；四重默认与活跃 `FV[1]` NVRAM 尾节点全对齐；三层品牌印记 + 双语 `SimSun 16px`（903 字模 / `0` 缺字）；产出甜点版 `GM8D3ZH` 与原版默认伴随版 `GM8D3ZH_DEF`。
+* **精粤 X99 GAMING8 D3**（[说明](Jingyue-X99-GAMING8-D3/README.md)）：`$FID = KLX99107`（2019-08-28），DDR3，桌面 8 系南桥（`PCHSTRP0 = 0x0020D783`，`ME 9.1.37.1002`），`NCT5532D`，16 MB SPI，`IntelSetup = 0x17CA`，`Setup = 0x4E`。移除 `FV[3]` 微码区 `0x306F2:0x43`（保留 E5 v4 `0x406F1:0xB000036` 与固定末尾 `MPDT` + 清空 `FIT[5]`）；注入 `A134C001 v5.5`（`Gm8d3A134Dg`）+ `PpmInitialize` 3 点防覆写补丁（`sigB`）；同源移植 `KLX99109` 原生 `PciBus` ReBAR 并重定位至 `Setup=0x4E` / `Above 4G=0x17`；解锁隐藏菜单并扩容 `.rsrc` 插入 `Form 0x0081` 同步 `$SPF`（2,111 条 `ControlPtr`、`IfrInfo` `206992→207007`）；四重默认与活跃 `FV[1]` NVRAM 尾节点全对齐；三层品牌印记 + 双语 `SimSun 16px`（903 字模 / `0` 缺字）；产出甜点预设版 `GM8D3ZH` 与原版默认伴随版 `GM8D3ZH_DEF`。
 
 ### 🆕 新增华南金牌 `X99-QD4 V3.0` 适配 & 重命名原 V1.0 目录（全仓扩至 98 款 / 13 品牌，统一 `SnowMod-X99BIOS v5.5`）
 
-* **华南金牌 X99-QD4 V3.0**（[说明](Huananzhi-X99-QD4-V3.0/README.md)）：官方 `X99-QD4 V0.1 693H 24-03-09 出厂BIOS`（`bak/QD4V01.bin`，`$FID = H81X9903`，DDR4，16 MB SPI，`IntelSetup = 0x17CB`，`Setup = 0x53`）。逐字节比对确认与 V1.0 共享 `$FID` 且前 8 MB（IFD+ME）、NVRAM、FIT、微码与 264/266 个功能模块一致，仅 `$SGN$`（`03/09/2024 Ver: X99-QD4 693H`）与静态 SMBIOS（`V0.1 693H`）不同；完整保留原厂 IFD/ME、`$SGN$`、SMBIOS 与原厂 `PpmInitialize`（规避锁频），注入 V3.0 专属 `SnowModBrandDxe v5.5`、`A134C001 v5.5`、`A134S3Pei v5.5`、`SnowModGopLogoDxe` 与同源原生 ReBAR `PciBus`，双语 `SimSun 16px` 0 缺字，产出甜点版与 `_DEF` 伴随版（`UEFIExtract` 0 告警）。
+* **华南金牌 X99-QD4 V3.0**（[说明](Huananzhi-X99-QD4-V3.0/README.md)）：官方 `X99-QD4 V0.1 693H 24-03-09 出厂BIOS`（`bak/QD4V01.bin`，`$FID = H81X9903`，DDR4，16 MB SPI，`IntelSetup = 0x17CB`，`Setup = 0x53`）。逐字节比对确认与 V1.0 共享 `$FID` 且前 8 MB（IFD+ME）、NVRAM、FIT、微码与 264/266 个功能模块一致，仅 `$SGN$`（`03/09/2024 Ver: X99-QD4 693H`）与静态 SMBIOS（`V0.1 693H`）不同；完整保留原厂 IFD/ME、`$SGN$`、SMBIOS 与原厂 `PpmInitialize`（规避锁频），注入 V3.0 专属 `SnowModBrandDxe v5.5`、`A134C001 v5.5`、`A134S3Pei v5.5`、`SnowModGopLogoDxe` 与同源原生 ReBAR `PciBus`，双语 `SimSun 16px` 0 缺字，产出甜点预设版与 `_DEF` 伴随版（`UEFIExtract` 0 告警）。
 * **目录规范化重命名**：原 `Huananzhi-X99-QD4` 目录重命名为 `Huananzhi-X99-QD4-V1.0`（[说明](Huananzhi-X99-QD4-V1.0/README.md)），保留原有镜像名（`QD4ZH*.ROM`/`_8M.bin`）与 Release Tag（`X99-QD4-V1.0`）向后兼容，同步更新 `common/boards.json`、`shared_fid_groups["H81X9903"]`、CI 工作流与全仓文档引用。
 
 ### 🆕 新增华擎 `X99 Extreme3` 编程器专用定制版（全仓扩至 98 款 / 14 品牌）
 
-* **华擎 X99 Extreme3 (`BIOS 3.70`)**（[说明](ASRock-X99-Extreme3/README.md)，Discussion #72 `@ouioouiouio`）：`$FID = A1219`，**非标准 14 MB BIOS IFD 布局**（`Desc 4 KB` + `GbE 8 KB` + `ME 2,036 KB` + `BIOS 14 MB`），仅限 SPI 编程器整片 16 MB 刷写（不提供 `_8M.bin` 与 Windows 刷写脚本，严禁 Instant Flash）。保留华擎原厂 UI/Logo 与 `PciBus`，移除 `FV[2]` 微码区 `0x000306F2`（保留 E5 v4 `0x0406F1` rev `0xB00002A` 与固定末尾 `MPDT` + `FIT`），注入 `A134C001 v5.5`（`IntelSetup = 0x17C7`）+ 华擎专属 3 点 `PpmInitialize` 防覆写补丁（`0x2330/0x336B/0x363A`）+ `ReBarDxe`（配套 `ReBarState.exe`）+ `SnowModBrandDxe v5.5`（`FV[2]` 0 空闲故未注入 `A134S3Pei`）；产出甜点版 `ASRX99E3.ROM` 与原版默认版 `ASRX99E3_DEF.ROM`，`UEFIExtract` 全镜像 0 告警。
+* **华擎 X99 Extreme3 (`BIOS 3.70`)**（[说明](ASRock-X99-Extreme3/README.md)，Discussion #72 `@ouioouiouio`）：`$FID = A1219`，**非标准 14 MB BIOS IFD 布局**（`Desc 4 KB` + `GbE 8 KB` + `ME 2,036 KB` + `BIOS 14 MB`），仅限 SPI 编程器整片 16 MB 刷写（不提供 `_8M.bin` 与 Windows 刷写脚本，严禁 Instant Flash）。保留华擎原厂 UI/Logo 与 `PciBus`，移除 `FV[2]` 微码区 `0x000306F2`（保留 E5 v4 `0x0406F1` rev `0xB00002A` 与固定末尾 `MPDT` + `FIT`），注入 `A134C001 v5.5`（`IntelSetup = 0x17C7`）+ 华擎专属 3 点 `PpmInitialize` 防覆写补丁（`0x2330/0x336B/0x363A`）+ `ReBarDxe`（配套 `ReBarState.exe`）+ `SnowModBrandDxe v5.5`（`FV[2]` 0 空闲故未注入 `A134S3Pei`）；产出甜点预设版 `ASRX99E3.ROM` 与原版默认版 `ASRX99E3_DEF.ROM`，`UEFIExtract` 全镜像 0 告警。
 
 ## 2026-12-23
 
 ### 🆕 新增科脑 `ZX-DU99D4 V1.41` 双路大板（全仓扩至 97 款 / 13 品牌，统一 `SnowMod-X99BIOS v5.5`）
 
-* **科脑 ZX-DU99D4 V1.41**（[说明](Koenao-ZX-DU99D4-V1.41/README.md)）：CH341 实机 16 MB 完整备份底包（`(09/11/2024)ZX-DU99D4 V1.4`，`$FID = DU994400`），双路 DDR4，正统 C612 / `SPS 3.1.3.38`，`IntelSetup = 0x17C5`，`Setup = 0x4E`，无 `$SPF`。原厂 `PciBus` 原生内置 ReBAR（`Setup[0x15]/[0x16]`，原样保留）；移除 `FV[3]` 微码区 `0x306F2` 并保留 E5 v4 `0x406F1`（`0xB00002E`）与固定末尾 `MPDT` + `FIT`；注入 `A134C001 v5.5` + 双路 `Du99MpAll v5` + `A134S3Pei v5.5` + `PpmInitialize` `sigB` 3 点补丁 + `SnowModBrandDxe v5.5` + `SnowModGopLogoDxe`（`AMITSE` `.rsrc` 横幅保持原样）；双语汉化 **`900` 字形 / `0` 缺字**，产出甜点版与 `_DEF` 原版默认伴随版（`UEFIExtract` 0 告警）。
+* **科脑 ZX-DU99D4 V1.41**（[说明](Koenao-ZX-DU99D4-V1.41/README.md)）：CH341 实机 16 MB 完整备份底包（`(09/11/2024)ZX-DU99D4 V1.4`，`$FID = DU994400`），双路 DDR4，正统 C612 / `SPS 3.1.3.38`，`IntelSetup = 0x17C5`，`Setup = 0x4E`，无 `$SPF`。原厂 `PciBus` 原生内置 ReBAR（`Setup[0x15]/[0x16]`，原样保留）；移除 `FV[3]` 微码区 `0x306F2` 并保留 E5 v4 `0x406F1`（`0xB00002E`）与固定末尾 `MPDT` + `FIT`；注入 `A134C001 v5.5` + 双路 `Du99MpAll v5` + `A134S3Pei v5.5` + `PpmInitialize` `sigB` 3 点补丁 + `SnowModBrandDxe v5.5` + `SnowModGopLogoDxe`（`AMITSE` `.rsrc` 横幅保持原样）；双语汉化 **`900` 字形 / `0` 缺字**，产出甜点预设版与 `_DEF` 原版默认伴随版（`UEFIExtract` 0 告警）。
 
 ### 🔧 修复昂迅 `X99-P3 V5.23` DDR3 防呆 + 新增 `X99-P3 V1.6` & `V9.01`（全仓扩至 96 款 / 13 品牌）
 
@@ -304,7 +304,7 @@
 * **TG-X99G581**（[说明](TG-X99G581/README.md)，Discussion #71 `@cqwoo`）：`$FID = X99H8816`，`H6.1`（`2022-11-02`），`ME 9.1.30.1008`，16 MB SPI，`IntelSetup = 0x17A4`，`Setup = 0x6C`。移植精粤 `X99M-H D3` 原生 ReBAR `PciBus`（复用 `Above 4G`），启用 `Quiet Boot`，`905` 字形 / `0` 缺字；与精粤 `X99M-H D3` / `TITANIUM D3/D4 V1.21` 共享 `$FID`，严禁跨刷。
 * **昂迅 X99-QD3 V2.0**（[说明](Angxun-X99-QD3-V2.0/README.md)，B 站 `AngelDiDi777`）：官方 `X99-QD3-V2.0_003_2026-10-13`，`$FID = X9QD3003`，DDR3，正统 C612 / `SPS 3.1.3.72`，`NCT5532D`，16 MB SPI，`IntelSetup = 0x17EC`，`Setup = 0x7E`。保留原厂原生 ReBAR（`Setup[0x48]/[0x49]`），`924` 字形 / `0` 缺字；严禁与 `X99-QD4` 等版本混刷。
 * **EVGA X99 FTW K (`151-BE-E097`)**（[说明](EVGA-X99-FTW-K/README.md)，B 站 `不要踩井盖儿`）：官方 `E097_flashtool_208.zip`（BIOS `2.08`，`2019-06-28`），`$FID = 1ASUX208`，DDR4，`ME 9.1.35.1006`，16 MB SPI，`IntelSetup = 0x17CB`，`Setup = 0x27A`，无 `$SPF`。应用 EVGA 定制 3 点 `PpmInitialize` 防覆写补丁（`0x20DC/0x337F/0x364E`），安全保留原厂 `PciBus`（`disp32 [rsi+0x1E0]`），注入 `SnowModBrandDxe v5.5` + `SnowModGopLogoDxe`（`AMITSE` 横幅位于 `.rsrc` 内保持不动），`935` 字形 / `0` 缺字；严禁与 `151-HE-E997` 等其他 EVGA 型号混刷。
-* 三款均产出甜点版 + `_DEF` 原版默认伴随版（共 6 份 16 MB `.ROM` + 6 份 `_8M.bin`），全部通过 `UEFIExtract` 0 告警、`x99_rom_inspect.py verify` 7/7 `[PASS]`、`x99_bios_localize.py verify` 全项 `[PASS]` 及 `dsh --readonly` 独立复核。
+* 三款均产出甜点预设版 + `_DEF` 原版默认伴随版（共 6 份 16 MB `.ROM` + 6 份 `_8M.bin`），全部通过 `UEFIExtract` 0 告警、`x99_rom_inspect.py verify` 7/7 `[PASS]`、`x99_bios_localize.py verify` 全项 `[PASS]` 及 `dsh --readonly` 独立复核。
 
 ### ✅ 社区实测同步（B 站评论区）：新增 5 条实机打卡（4 款主板）
 
@@ -318,7 +318,7 @@
 
 ### 🚀 全仓 91 块主板统一升级至 `SnowMod-X99BIOS v5.5`
 
-* **升级范围**：全仓 **91 块主板**（共 **186 份 `_8M.bin`，其中 178 份配对 16 MB `.ROM`**，4 块纯 8MB BIOS 区域板除外，含甜点版与 `_DEF` 伴随版）全部统一升级至 **`SnowMod-X99BIOS v5.5`**（`A134C001 v5.5` + `A134S3Pei v5.5` + 双路 `X99MpAll v5.5` + `SnowModBrandDxe v5.5`，构建日期 `12/23/2026`）。
+* **升级范围**：全仓 **91 块主板**（共 **186 份 `_8M.bin`，其中 178 份配对 16 MB `.ROM`**，4 块纯 8MB BIOS 区域板除外，含甜点预设版与 `_DEF` 伴随版）全部统一升级至 **`SnowMod-X99BIOS v5.5`**（`A134C001 v5.5` + `A134S3Pei v5.5` + 双路 `X99MpAll v5.5` + `SnowModBrandDxe v5.5`，构建日期 `12/23/2026`）。
 * **核心引擎改进**：
   * **不锁倍频 XE / 16xx v3 直接接管 `MSR 0x150`**：修复国产非 CRB X99 主板跳过原厂 `OcInit` 导致倍频卡默认、加压不生效的缺陷；`ocBins == 7`（E5-1650/1660/1680 v3、i7-5xxx）时直接编程 `MaxOcRatio`、固定电压 Override 与 `[+]`/`[-]` 偏移，统一 `0x50`/80x 边界；`核心最大超频倍频 = 0` 时保留原厂/分核 `XE 倍频限制`（配套说明见 [E5_16XX_V3_OC_GUIDE.md](docs/E5_16XX_V3_OC_GUIDE.md)）。
   * **`MSR 0x601` 电流上限钳位保护与双路镜像**：增加 `<= 2040`（`255 A`）钳位（避免填入 `2048` 溢出卡 POST `92`），并在双路 `X99MpAll v5.5` 中镜像同步至 Socket 1。
@@ -357,7 +357,7 @@
   * **`0x007D`/`0x007E`/`0x0381` 被锁定且缺失 `Form 0x0081` 入口（2 块）**：`Huananzhi-X99-CH8-V3.0`、`Jingyue-X99-GAMING9`；
   * **缺失 `Form 0x0081`（内存时序与电压手动调节）`EFI_IFR_REF` 与 `$SPF` 项（4 块）**：`Jingyue-X99I-SERVER`、`Jingyue-X99M-D-D3`、`Juxieshi-X99-MR9D-PLUS-V2.1`、`Koenao-ZX-D3M-V1.2`。
 * **同步升级 `SnowMod-X99BIOS v5.4`**：将其中 7 块未升级主板（`Huananzhi-X99-BD4-V1.35`、`HSGM-X99-S680`、`Koenao-X99-EV3-V1.23`、`Jingyue-X99I-SERVER`、`Jingyue-X99M-D-D3`、`Juxieshi-X99-MR9D-PLUS-V2.1`、`Koenao-ZX-D3M-V1.2`）升级至 **`A134C001 v5.4` + `A134S3Pei v5.4` + `SnowModBrandDxe v5.4`**（`12/22/2026`），并同步全 20 块主板的 `A134C001 v5.4`、`A134S3Pei v5.4`（及双路 `Angxun-X99-2D3-V1.0` 的 `2D3V10MpAll v5.4`）。
-* **校验结果**：40 份 `_8M.bin` 与 40 份 `.ROM`（甜点版 + `_DEF` 版）全数通过 `x99_rom_inspect.py verify`、`UEFIExtract_win64.exe`（0 告警）、`$SPF` 完整性、DXE 审计、汉化字库与 `outer DXE_DEPEX` 校验；全仓 91 块主板复扫确认 **0 锁定、0 缺失**。
+* **校验结果**：40 份 `_8M.bin` 与 40 份 `.ROM`（甜点预设版 + `_DEF` 版）全数通过 `x99_rom_inspect.py verify`、`UEFIExtract_win64.exe`（0 告警）、`$SPF` 完整性、DXE 审计、汉化字库与 `outer DXE_DEPEX` 校验；全仓 91 块主板复扫确认 **0 锁定、0 缺失**。
 
 ### ⚡ 华南金牌 `X99-TF V3.0` 升级至 `SnowMod-X99BIOS v5.4` 并统一命名（原 `V3R`）
 
@@ -374,7 +374,7 @@
 ### 🔧 修复 11 块主板 BIOS 隐藏「超频功能总开关」菜单（`FormId: 0x3F0` 解锁）+ `MGD4A` 升级 `v5.4`
 
 * **问题根因**：有玩家反馈精粤 `X99M GAMING D4/ARGB`（`SnowMod-MGD4A-v5.1`）在 BIOS `Intel 平台设置` 中找不到超频入口。检查 `ABBCE13D`（Platform Setup）IFR 确认，`FormId: 0x1` 中的「超频功能总开关」（`OverClocking Feature`，`FormId: 0x3F0`）外层仍保留原厂隐藏条件 `SuppressIf EqIdVal val=0x0`（插非不锁倍频 E5 v3 时整项隐藏）。
-* **修复内容**：对全仓排查出的 **11 块主板**（含甜点版与 `_DEF` 原版默认伴随版，共 **44 份镜像**）将 `EqIdVal` 比较值原位从 `0x00` 改为 `0xFF`（永不隐藏）：`Jingyue-X99M-GAMING-D4-ARGB`、`Angxun-X99-2D3-V1.0`、`HSGM-X99-CF4`、`HSGM-X99-PF4`、`Huananzhi-X99-CH8-V3.0`、`Huananzhi-X99-TF-V7.0`（含同 FV 零挪动 `PAD` 切分写入）、`Jingyue-X99-9D3`、`Jingyue-X99-GAMING9`、`Jingyue-X99-TITANIUM-D3-V1.21`、`Koenao-X99-KLX99115`、`Koenao-X99Z-V102`。全仓复扫确认 **0 残留**。
+* **修复内容**：对全仓排查出的 **11 块主板**（含甜点预设版与 `_DEF` 原版默认伴随版，共 **44 份镜像**）将 `EqIdVal` 比较值原位从 `0x00` 改为 `0xFF`（永不隐藏）：`Jingyue-X99M-GAMING-D4-ARGB`、`Angxun-X99-2D3-V1.0`、`HSGM-X99-CF4`、`HSGM-X99-PF4`、`Huananzhi-X99-CH8-V3.0`、`Huananzhi-X99-TF-V7.0`（含同 FV 零挪动 `PAD` 切分写入）、`Jingyue-X99-9D3`、`Jingyue-X99-GAMING9`、`Jingyue-X99-TITANIUM-D3-V1.21`、`Koenao-X99-KLX99115`、`Koenao-X99Z-V102`。全仓复扫确认 **0 残留**。
 * **`MGD4A` 同步升级 `SnowMod-X99BIOS v5.4`**：`Jingyue-X99M-GAMING-D4-ARGB` 同步编译注入 `A134C001 v5.4`（XE OC bypass、`MSR 0x601` PP0 电流限制直控、解除 `-110 mV` 负压上限）、`A134S3Pei v5.4` 与 `SnowModBrandDxe` / `AMITSE` `SnowMod-MGD4A-v5.4`（`12/22/2026`）。
 
 ### ⚡ 火神革命 `CF4 / PF4 / PF7 / YF3` 统一升级 `SnowMod-X99BIOS v5.4`
@@ -395,7 +395,7 @@
 
 ### 🆕 新增 `Jingyue-X99M-G-D4-ARGB-V2.3` 与 `HSGM-X99-PF4`（全仓扩至 88 款）
 
-* **[精粤 X99M-G D4/ARGB V2.3](Jingyue-X99M-G-D4-ARGB-V2.3/README.md)**：基于精粤官网“原版BIOS” `X99MG007.bin`（`$FID = X99MG007`，`2025-10-31`，`NCT5532D`）；移除 `0x306F2` 并保留 E5 v4 `0x406F1`/`MPDT`/`FIT`，注入 `A134C001 v5.4` + `PpmInitialize` 三点防覆写 + `A134S3Pei`，保留原厂原生 ReBAR `PciBus`（甜点版默认开 `0x47/0x48`），三层品牌印记 + `SimSun 16px` 0 缺字汉化 + `_DEF` 伴随版。
+* **[精粤 X99M-G D4/ARGB V2.3](Jingyue-X99M-G-D4-ARGB-V2.3/README.md)**：基于精粤官网“原版BIOS” `X99MG007.bin`（`$FID = X99MG007`，`2025-10-31`，`NCT5532D`）；移除 `0x306F2` 并保留 E5 v4 `0x406F1`/`MPDT`/`FIT`，注入 `A134C001 v5.4` + `PpmInitialize` 三点防覆写 + `A134S3Pei`，保留原厂原生 ReBAR `PciBus`（甜点预设版默认开 `0x47/0x48`），三层品牌印记 + `SimSun 16px` 0 缺字汉化 + `_DEF` 伴随版。
 * **[火神革命 X99-PF4](HSGM-X99-PF4/README.md)**（回应 [Discussion #68](https://github.com/snow930/SnowMod-X99BIOS/discussions/68)）：基于社区原厂镜像 `HSGM_PF4.rom`（`$FID = G3X99911`，`2021-06-28`，与 `PF7`/`YF3` 共享 FID）；针对 CR 锁定 3T 诉求补插 `Form 0x0004 → Form 0x0081` 入口并同步 `$SPF`（2,112 处偏移 + `CONTROL_INFO` + `PageParentID`），解锁 `Command Timing (1N/2N/3N)` / `CAS Latency` / 内存电压；核实 `ECC Support (0x11FF)` 原厂未被锁死（默认 `Auto`）；移植同源 `YF3` 原生 ReBAR `PciBus`（`0x53` / `0x1E/0x1E`）；同步注入 `A134C001 v5.4` + `PpmInitialize` + `A134S3Pei`、三层品牌印记、`SimSun 16px` 0 缺字汉化及 `_DEF` 伴随版。
 * **验证状态**：两款均 `⚠️ 未实机测试`，4 份成品镜像全部通过 `x99_rom_inspect.py verify`、`x99_bios_localize.py verify` 与 `UEFIExtract` 校验。
 
@@ -407,7 +407,7 @@
 
 ### ✅ 社区实测同步：精粤 `Jingyue-X99M-GAMING-D4-ARGB` 晋级 `✅ 社区已实测`
 
-* **精粤 `Jingyue-X99M-GAMING-D4-ARGB` 晋级 `✅ 社区已实测`**（[说明](Jingyue-X99M-GAMING-D4-ARGB/README.md)）：GitHub 玩家 [abbahhawwass](https://github.com/snow930/SnowMod-X99BIOS/discussions/69) 实测打卡（`E5-2690 v3` + 2×8GB DDR4-2400（DIMM_B1 / D1）+ Intel Arc A770，Windows 11 26200 UEFI，甜点默认版 / `_DEF` 原版默认版）：正常点亮，满载实测全核 3.5GHz（% Processor Performance 134.6%），GPU-Z Resizable BAR 已启用；另反馈刷后 RAPL 功耗读数异常（PKG 1.5W / DRAM 7.7W）、PawnIO 读 MSR 报 `0xC0000096`。
+* **精粤 `Jingyue-X99M-GAMING-D4-ARGB` 晋级 `✅ 社区已实测`**（[说明](Jingyue-X99M-GAMING-D4-ARGB/README.md)）：GitHub 玩家 [abbahhawwass](https://github.com/snow930/SnowMod-X99BIOS/discussions/69) 实测打卡（`E5-2690 v3` + 2×8GB DDR4-2400（DIMM_B1 / D1）+ Intel Arc A770，Windows 11 26200 UEFI，甜点预设版 / `_DEF` 原版默认版）：正常点亮，满载实测全核 3.5GHz（% Processor Performance 134.6%），GPU-Z Resizable BAR 已启用；另反馈刷后 RAPL 功耗读数异常（PKG 1.5W / DRAM 7.7W）、PawnIO 读 MSR 报 `0xC0000096`。
 * 本次仅更新验证状态，**不涉及 BIOS 镜像改动**，已刷机用户无需重刷。
 
 ### ✅ 社区实测同步（B 站评论区）：科脑 / 巨械师 X99Z V102、昂迅 X99-DS3 V4.0、精粤 X99M-G D4/ARGB V2.3 晋级 `✅ 社区已实测`
@@ -423,7 +423,7 @@
 
 * **问题根因**：`Koenao-X99Z-V102`（科脑 / 巨械师 X99Z V102）的 `Setup` 模块（`899407D7-99FE-43D8-9A21-79EC328CAC21`）中，`Form 0x2712`（`高级`）指向 `Form 0x272D`（`PCI 子系统设置`，内含 `大于 4G 地址解码 @ Setup[0x3A]`）的跳转项被原厂 `SUPPRESS_IF (UINT64(1) == UINT64(1))` 隐藏，导致刷写 `_DEF` 原版默认版的玩家无法在 BIOS 菜单中手动开启 `Above 4G Decoding`。
 * **修复内容**：将 `Setup` 解压后 `0x8FA4` 处的隐藏条件改为恒假（`UINT64(1) == UINT64(0)`），同步重打包 `X99ZZH_8M.bin` / `X99ZZH.ROM` 与 `X99ZZH_DEF_8M.bin` / `X99ZZH_DEF.ROM` 并更新校验值；全 4 份镜像均通过 `x99_rom_inspect.py verify`、`x99_bios_localize.py verify` 与 `UEFIExtract` 0 告警终检。
-* **是否需要重刷**：使用 `_DEF` 版且需要手动切换 `Above 4G Decoding` 的玩家建议重刷；使用甜点版且已正常开启原生 ReBAR 的玩家按需升级即可。
+* **是否需要重刷**：使用 `_DEF` 版且需要手动切换 `Above 4G Decoding` 的玩家建议重刷；使用甜点预设版且已正常开启原生 ReBAR 的玩家按需升级即可。
 
 ### 🆕 批量新增 7 款独立 `$FID` 主板（全仓扩至 85 款）& 12 款社区需求去重
 
@@ -445,18 +445,18 @@
 
 ### ✅ 社区实测同步：精粤 `Jingyue-X99-TITANIUM-D4-V1.21`（兼容 V1.01）晋级 `✅ 社区已实测`
 
-* **精粤 `Jingyue-X99-TITANIUM-D4-V1.21` 晋级 `✅ 社区已实测`**（[说明](Jingyue-X99-TITANIUM-D4-V1.21/README.md)）：GitHub 玩家 [Zhyupe2468](https://github.com/snow930/SnowMod-X99BIOS/discussions/61) 实测打卡（V1.01 原厂板通刷成功，`$FID = X99H8816` 与 ME 校验和与 V1.21 完全一致；`E5 2690 v3` + DDR4 12G（8+4）+ GT 720/P106-100，甜点默认版点亮，动态全核 3.5GHz，IA `-60 mV` / CLR `-50 mV` / SA `-30 mV` 稳定运行；`Above 4G` 已开启，混插内存建议保持 CR 2T）。
+* **精粤 `Jingyue-X99-TITANIUM-D4-V1.21` 晋级 `✅ 社区已实测`**（[说明](Jingyue-X99-TITANIUM-D4-V1.21/README.md)）：GitHub 玩家 [Zhyupe2468](https://github.com/snow930/SnowMod-X99BIOS/discussions/61) 实测打卡（V1.01 原厂板通刷成功，`$FID = X99H8816` 与 ME 校验和与 V1.21 完全一致；`E5 2690 v3` + DDR4 12G（8+4）+ GT 720/P106-100，甜点预设版点亮，动态全核 3.5GHz，IA `-60 mV` / CLR `-50 mV` / SA `-30 mV` 稳定运行；`Above 4G` 已开启，混插内存建议保持 CR 2T）。
 * 本次仅更新验证状态与 V1.01 兼容说明，**不涉及 BIOS 镜像改动**，已刷机用户无需重刷。
 
 ### 🆕 新增主板适配：精粤 `Jingyue-X99M-PLUS-D3-ARGB`（全仓扩至 77 款）
 
 * **新增主板**：**[精粤 X99M-PLUS D3 ARGB](Jingyue-X99M-PLUS-D3-ARGB/README.md)**（`$FID = X9MP2016` · SMBIOS `X99M PLUS D3/ARGB` / `V5.31` / `2024-03-22` · 单路四通道 DDR3 · 非 C612 8 系桌面拆机桥 Intel ME `9.1.30.1008` · 6×5V 3 针 ARGB · 本板原厂无 S3 睡眠模块，不开启 S3）。
-* **核心特性**：基于 `SnowMod v5.1`、`A134C001 v5.1`（`IntelSetup = 0x17CB`、`Sm17CBA134D`）+ `PpmInitialize` 3 点防覆写补丁、原厂原生 `PciBus` ReBAR（甜点版开箱即用，免 `ReBarState.exe`）、隐藏超频/C-State 菜单解锁、精确剔除 `0x306F2` 并保留 E5 v4 `0x0406F1 rev 0x0B000038` 与末尾 `MPDT`、`FV[0] StdDefaults` + `9221315B` + IFR 默认值同步、`SnowModBrandDxe` + `SnowModGopLogoDxe`（原地等长 `PAD` 替换 `7BB28B99`）、`SimSun 16px` 900 字形 0 缺字汉化与 `_DEF` 原版默认伴随版。
+* **核心特性**：基于 `SnowMod v5.1`、`A134C001 v5.1`（`IntelSetup = 0x17CB`、`Sm17CBA134D`）+ `PpmInitialize` 3 点防覆写补丁、原厂原生 `PciBus` ReBAR（甜点预设版开箱即用，免 `ReBarState.exe`）、隐藏超频/C-State 菜单解锁、精确剔除 `0x306F2` 并保留 E5 v4 `0x0406F1 rev 0x0B000038` 与末尾 `MPDT`、`FV[0] StdDefaults` + `9221315B` + IFR 默认值同步、`SnowModBrandDxe` + `SnowModGopLogoDxe`（原地等长 `PAD` 替换 `7BB28B99`）、`SimSun 16px` 900 字形 0 缺字汉化与 `_DEF` 原版默认伴随版。
 
 ### 🐛 双路修复与目录规范化：`Angxun-X99-2D3`（V1.02）补齐 `2D3MpAll` 双路伴随驱动并纠偏单/双路标注
 
 * **根因排查**：逐项比对确认 `Angxun-X99-2D3-V1.0`（`$FID = X92D3002`，`2025-05-06`）与原 `Angxun-X99-2D3-V1.02`（现重命名为 **`Angxun-X99-2D3`**，说明内标注 `V1.02`，`$FID = X92D3006`，`2026-07-08`）前 8 MB IFD/ME 100% 逐字节相同（均为 C612 / `SPS 3.1.3.72`），310 个 FFS 模块完全一一对应，同属昂迅双路 **X99-2D3** 主板的前后两个官方 BIOS 版本；此前仓库误将 `V1.02` 标为单路（`sockets: 1`，缺 `*MpAll`）。
-* **镜像修复**：基于 `common/src/X99MpAll.c`（`INTEL_SETUP_SIZE=0x17EC`、`MP_VAR_PREFIX="2D3"`、`MP_ENABLE_SA_CSR=1`）编译并追加注入 **`2D3MpAll`（`425CA10D`）** 至 `Angxun-X99-2D3` 的 `2D3ZH` 甜点版与 `2D3ZH_DEF` 原版默认版，已通过 `audit-ffs 425CA10D`、`x99_rom_inspect verify` 与 `UEFIExtract` 校验。
+* **镜像修复**：基于 `common/src/X99MpAll.c`（`INTEL_SETUP_SIZE=0x17EC`、`MP_VAR_PREFIX="2D3"`、`MP_ENABLE_SA_CSR=1`）编译并追加注入 **`2D3MpAll`（`425CA10D`）** 至 `Angxun-X99-2D3` 的 `2D3ZH` 甜点预设版与 `2D3ZH_DEF` 原版默认版，已通过 `audit-ffs 425CA10D`、`x99_rom_inspect verify` 与 `UEFIExtract` 校验。
 * **配置与文档纠偏**：将目录由 `Angxun-X99-2D3-V1.02` 重命名为 `Angxun-X99-2D3`（`V1.02` 写入说明，保留既有 Release 标签 `X99-2D3-V1.02` 以防外链失效），加入 `DUAL_SOCKET_BOARDS`、`common/boards.json` 与 `manifest.json` 同步为 `sockets: 2` / `2D3MpAll` 及新哈希，修正两板 `.bat` 预检与 README/根表/Changelog 中的“单路 vs 双路”错误及“昂寻→昂迅”译名。保留 `Angxun-X99-2D3-V1.0` 目录作为早期 `X92D3002` 修订版分支。
 * **重刷建议**：使用 `Angxun-X99-2D3`（V1.02）的双路玩家建议重刷本次新版镜像以获得 Socket 1 鸡血/负压/功耗墙同步。
 
@@ -476,7 +476,7 @@
 
 ### ✅ 社区实测同步：华南金牌 `Huananzhi-X99-8M-T-V1.3` 晋级 `✅ 社区已实测`
 
-* **华南金牌 `Huananzhi-X99-8M-T-V1.3` 晋级 `✅ 社区已实测`**（[说明](Huananzhi-X99-8M-T-V1.3/README.md)）：GitHub 玩家 [qianyexiuci](https://github.com/snow930/SnowMod-X99BIOS/discussions/65) 实测打卡（`E5 2666 V3` + 威刚 DDR3 2133MHz 8G×2（运行 1866MHz）+ AMD RX570 4G，Win10 22H2 UEFI，甜点默认版）：正常点亮，全核睿频，GPU-Z Resizable BAR 已启用。
+* **华南金牌 `Huananzhi-X99-8M-T-V1.3` 晋级 `✅ 社区已实测`**（[说明](Huananzhi-X99-8M-T-V1.3/README.md)）：GitHub 玩家 [qianyexiuci](https://github.com/snow930/SnowMod-X99BIOS/discussions/65) 实测打卡（`E5 2666 V3` + 威刚 DDR3 2133MHz 8G×2（运行 1866MHz）+ AMD RX570 4G，Win10 22H2 UEFI，甜点预设版）：正常点亮，全核睿频，GPU-Z Resizable BAR 已启用。
 * 本次仅更新验证状态，**不涉及 BIOS 镜像改动**，已刷机用户无需重刷。
 
 ### 🐛 28 款主板默认 `Core / CLR / SA` 偏移符号统一为 `[-]`；23 款安全主板注入 `SnowModGopLogoDxe`
@@ -495,7 +495,7 @@
 ### 🆕 批量新增 3 款主板适配（Issue #42 / #55 / #57，全仓扩至 69 款）
 
 * **新增主板（均为 `SnowMod v5.1`、`A134C001 v5.1`、`PpmInitialize` 3 点补丁、`A134S3Pei`、原厂原生 `PciBus` ReBAR、隐藏菜单解锁、4 重默认同步、`SimSun 16px` 0 缺字汉化（`T8V70EN*` 保留原厂纯英文界面与字库）与 `_DEF` 原版默认伴随版）**：
-  * **[华南金牌 X99-T8 V7.0](Huananzhi-X99-T8-V7.0/README.md)**（Issue #42，`$FID = HN368206` · `2026-09-11` DDR3 · 非 C612 8 系桥 `ME 9.1.40.1000` 家族 · `NCT6796D` · 清理 `FV[0]`/`FV[1]` 脏 NVAR · 甜点版启用 `S3` 与 `Other PCI devices = UEFI` · **同包额外提供纯英文界面伴随版 `T8V70EN*` / `[1/2/3/4]` 交互四选一**）；
+  * **[华南金牌 X99-T8 V7.0](Huananzhi-X99-T8-V7.0/README.md)**（Issue #42，`$FID = HN368206` · `2026-09-11` DDR3 · 非 C612 8 系桥 `ME 9.1.40.1000` 家族 · `NCT6796D` · 清理 `FV[0]`/`FV[1]` 脏 NVAR · 甜点预设版启用 `S3` 与 `Other PCI devices = UEFI` · **同包额外提供纯英文界面伴随版 `T8V70EN*` / `[1/2/3/4]` 交互四选一**）；
   * **[精粤 X99-8D4/2.5G 双路大板 V1.41](Jingyue-X99-8D4-2.5G-V1.41/README.md)**（Issue #55，`$FID = J9984402` · `2024-09-19` DDR4 8 槽双路 · 正统 C612 服务器南桥 `SPS` · `NCT5532D` · 基于官方“量产BIOS”清洁重构 · `0x306F2` 精简 + `MPDT`/`FIT` 维护 · `Jy8d4MpAll` 双路同步 · 原厂 `Setup` 无 S3 选项）；
   * **[巨械师 X99-V9S](Juxieshi-X99-V9S/README.md)**（Issue #57，`$FID = G796K010` · `2025-09-05` DDR4 · 非 C612 8 系桥 `ME 9.1.40.1000` 家族 · 清理 `FV[0]`/`FV[1]` 脏 NVAR · `0x306F2` 精简 + `MPDT`/`FIT` 维护 · S3 保活）。
 
@@ -509,7 +509,7 @@
 
 * **新增主板（均为 `SnowMod v5.1`、`A134C001 v5.1` + `*MpAll` 双路全同步、`PpmInitialize` 3 点补丁、`A134S3Pei`、移植 `X99-F8D V2.0` 原生 `PciBus` ReBAR、`0x306F2` 微码精简与 `FIT`/`MPDT` 维护、补回 `Form 0x0081` + `$SPF` 同步、保留 WOL、内置 `SimSun 16px` 921 字形 0 缺字汉化与 `_DEF` 伴随版）**：
   * **[华南金牌 X99-F8D PLUS V1.2 双路](Huananzhi-X99-F8D-PLUS-V1.2/README.md)**（`$FID = X9F8P003` · `2022-12-10` DDR4 · C612 `SPS 3.1.3.72` · 双 Realtek 千兆网卡 · `F8dp12MpAll` · 原厂已启用 S3）；
-  * **[华南金牌 X99-T8D V2.4 双路](Huananzhi-X99-T8D-V2.4/README.md)**（`$FID = X9T8D003` · `2022-07-12` DDR3 · C612 `SPS 3.1.3.72` · 扩容 `Platform` `.rsrc` 补回 `0x0081` · 甜点版默认启用 S3 · `T8d24MpAll`）。
+  * **[华南金牌 X99-T8D V2.4 双路](Huananzhi-X99-T8D-V2.4/README.md)**（`$FID = X9T8D003` · `2022-07-12` DDR3 · C612 `SPS 3.1.3.72` · 扩容 `Platform` `.rsrc` 补回 `0x0081` · 甜点预设版默认启用 S3 · `T8d24MpAll`）。
 
 ### 🆕 批量新增 4 款移植原生 ReBAR 单路主板适配（全仓扩至 64 款）
 
@@ -531,14 +531,14 @@
 
 ### ✅ 社区实测同步：华南金牌 `Huananzhi-X99-BD3` 晋级 `✅ 社区已实测`
 
-* **华南金牌 `Huananzhi-X99-BD3` 晋级 `✅ 社区已实测`**（[说明](Huananzhi-X99-BD3/README.md)）：GitHub 玩家 [zhenghwen04](https://github.com/snow930/SnowMod-X99BIOS/discussions/28) 实测打卡（`2666v3` + DDR3 1600 16GB×4 + GTX 1080，Win10 专业版 UEFI，甜点默认版）：正常点亮，全核 3.5 GHz，IA -70 mV / CLR -20 mV / SA 0 mV；GPU-Z Resizable BAR 未开启（GTX 1080 属显卡自身不支持）。
+* **华南金牌 `Huananzhi-X99-BD3` 晋级 `✅ 社区已实测`**（[说明](Huananzhi-X99-BD3/README.md)）：GitHub 玩家 [zhenghwen04](https://github.com/snow930/SnowMod-X99BIOS/discussions/28) 实测打卡（`2666v3` + DDR3 1600 16GB×4 + GTX 1080，Win10 专业版 UEFI，甜点预设版）：正常点亮，全核 3.5 GHz，IA -70 mV / CLR -20 mV / SA 0 mV；GPU-Z Resizable BAR 未开启（GTX 1080 属显卡自身不支持）。
 * 本次仅更新验证状态，**不涉及 BIOS 镜像改动**，已刷机用户无需重刷。
 
 ### 🐛 科脑 `Koenao-X99-EV3-V1.23` `v5.3` 隐藏电源管理菜单全解锁 & 甜点默认 `电源技术 = 自定义`（Issue #2 后续）
 
 * **科脑 `Koenao-X99-EV3-V1.23`**（[说明](Koenao-X99-EV3-V1.23/README.md) · [Issue #2](https://github.com/snow930/SnowMod-X99BIOS/issues/2)）：
   * **`Platform` IFR 9 处原位解锁（零 IFR 长度变化，`$SPF` 指针保持有效）**：解锁 `XE 倍频限制` 全部 1–24 核倍频限制、`CPU - 高级电源管理调优` 6 个子菜单（含 `配置 PowerCTL_MSR` 与 `配置 PP0_CURT_CFG_CTRL_MSR`，MSR `0x601` 电流限制输入 `2048` 即不限制 ICC）、`CPU C 状态控制` / `CPU T 状态控制`、`CPU C 状态` 开关与 `增强停机状态 (C1E)`、`CPU 温控管理`、`CPU 电源管理调优`、`Filter Pll` / `Adjust Pll` / `Change PllTrim` / `TJ-Max offset` / `SfrTrim`、`Uncore (SA 电压)` 与 `SVID/FIVR`；
-  * **甜点版四重默认存储同步 `电源技术 = 自定义 (2)`**：`IntelSetup[0x135A]` 在 `Platform` IFR（`OneOfOption Value=2 Default`）、`FV[0]/FV[1] StdDefaults` 及活跃 `FV[1] IntelSetup` 尾节点、`9221315B` 与 `AMITSE $SPF`（`DefaultId=0`）四处同步为 `2`（`MfgDefault` 保持 `1`）；`EV3V123ZH_DEF` 保持原厂默认 `1`（节能）；
+  * **甜点预设版四重默认存储同步 `电源技术 = 自定义 (2)`**：`IntelSetup[0x135A]` 在 `Platform` IFR（`OneOfOption Value=2 Default`）、`FV[0]/FV[1] StdDefaults` 及活跃 `FV[1] IntelSetup` 尾节点、`9221315B` 与 `AMITSE $SPF`（`DefaultId=0`）四处同步为 `2`（`MfgDefault` 保持 `1`）；`EV3V123ZH_DEF` 保持原厂默认 `1`（节能）；
   * **版本递增至 `SnowMod-EV3-V123-v5.3`**（`12/15/2026`）：重算 `Platform` / `SnowModBrandDxe` PE CheckSum，重封 `Platform`、`9221315B` 与 `$SPF` LZMA 节（精确解压长度 + `Attributes & 0x01`，保留 `Platform` 外层 `0x13 DXE_DEPEX` 与 `$SPF` 内层 `0x18 + 0x15` 封装）；`$SPF` 扩容采用 `FV[2]` 零挪动原地 `PAD (0xF0)` + 尾部追加，未移动任何原厂 FFS 模块；同步更新 4 个镜像哈希与中英文文档；
   * **旧版 `v5.2` 用户建议重刷并清 CMOS**（`EV3V123ZH_DEF*` 同步获得菜单解锁与 `v5.3` 品牌版本）。
 
@@ -571,7 +571,7 @@
 * **劲鲨 `Jingsha-X99-D8I-PLUS`（`X99-D8I+ / X99-D8I`）**（[说明](Jingsha-X99-D8I-PLUS/README.md)）：
   * **解决卡 POST `79`**：通过原厂底包正交 A/B 实机排查，定位旧版镜像因 `FV[2]` 压缩前移挪动未改动原厂模块以及微码区 `MPDT` 尾标偏离 FFS 末尾（`0xeaa260 → 0xe9ba60`）导致开机卡 `79`；
   * **零挪动重构 + `v5.3` 实机点亮**：基于 `bak/Jingsha_X99-D8I-PLUS_orig.rom` 改用 **`FV[2]` 零挪动原地 `PAD (0xF0)` 封装**、将 `MPDT` 严格留回原厂末尾 `0xeaa260`（`end - 0x10`）并补齐 `AMITSE` PE 头 `DataDirectory[2].Size`（`0x2258 → 0xA609`）；完整原生 `PciBus` ReBAR（联动 `Above 4G @ Setup+0x1E`）+ `A134C001 v5.1` + `A134S3Pei` + `PpmInitialize` 3 点补丁 + `SimSun 16px` 汉化实机点亮正常，正式晋级 **`✅ 社区已实测`**；
-  * **版本递增至 `SnowMod-JSD8I-v5.3`**：同步重建甜点版 `D8IZH` 与原版默认伴随版 `D8IZH_DEF`（16MB/8MB 共 4 个镜像）并修正 README 中 `Above 4G` 偏移笔误（`0x1D → 0x1E`）；**旧版卡码用户须用编程器整片写入新版 16 MB `.ROM` 并断电清 CMOS**。
+  * **版本递增至 `SnowMod-JSD8I-v5.3`**：同步重建甜点预设版 `D8IZH` 与原版默认伴随版 `D8IZH_DEF`（16MB/8MB 共 4 个镜像）并修正 README 中 `Above 4G` 偏移笔误（`0x1D → 0x1E`）；**旧版卡码用户须用编程器整片写入新版 16 MB `.ROM` 并断电清 CMOS**。
 * **全仓 54 板微码区 `MPDT` 尾标审计与 3 款未测主板同步修复**：
   * **昂迅 `Angxun-X99-P8D3`**（[说明](Angxun-X99-P8D3/README.md)）、**华南金牌 `Huananzhi-X99-F8-V5.0`**（[说明](Huananzhi-X99-F8-V5.0/README.md)）与 **科脑 `Koenao-X99-EV3-V1.23`**（[说明](Koenao-X99-EV3-V1.23/README.md)）：将微码区 `17088572` 内前移的 `MPDT` 尾标统一还原至原厂 FFS 末尾 `ffs_end - 0x10`（`0xea6930 → 0xeaed30` / `0xe93700 → 0xe9bb00` / `0xe97210 → 0xe9f610`），同步更新甜点 + `_DEF`（16MB/8MB 共 12 个镜像）及 README 哈希，全仓 54 板 `MPDT` 偏移异常归零并通过 `x99_rom_inspect.py verify` 与 `UEFIExtract` 0 告警终检。
 
@@ -590,7 +590,7 @@
 * **科脑 `Koenao-X99-EV3-V1.23`**（[说明](Koenao-X99-EV3-V1.23/README.md) · [Issue #2](https://github.com/snow930/SnowMod-X99BIOS/issues/2)）：
   * **解决卡 POST `02`**：根据用户 `lemp1e` 对诊断包 `EV3V123ZH_DIAG_ORIGPCIBUS_DEF.ROM` 的实机验证结果，将移植自 `X99-TF-V6.0` 的 `PciBus` 还原为原厂 `PciBus`（`3C1DE39F`，PE32 MD5 `d5d6c8a76e292b80cf8b9d304e527dd0`），改为注入 `ReBarDxe`（`A8EE1777`）并随包附带 `ReBarState.exe`（与 `fparts.txt` `FM25W128` 同步）；
   * **修复 `IntelRCSetup` 选项卡消失与超频菜单缺失**：修正 `Platform` (`ABBCE13D`) FormPkg 开头 `0x163..0x168` 被误覆写为 `0xFF`（破坏 `OverClocking Feature` 锁控制指令导致 HII 解析中断）及 `Page Policy (0x007D)` / `XE Ratio Limit (0x0381)` 表达式栈问题，并补齐 `AMITSE` `DataDirectory[2].Size`，经 `ifrextractor` 全表单通过校验；
-  * **版本递增至 `SnowMod-EV3-V123-v5.2`**：同步重建甜点版 `EV3V123ZH` 与原版默认伴随版 `EV3V123ZH_DEF`（16MB/8MB 共 4 个镜像），**旧版 `EV3-V1.23` 用户须重刷并清 CMOS**。
+  * **版本递增至 `SnowMod-EV3-V123-v5.2`**：同步重建甜点预设版 `EV3V123ZH` 与原版默认伴随版 `EV3V123ZH_DEF`（16MB/8MB 共 4 个镜像），**旧版 `EV3-V1.23` 用户须重刷并清 CMOS**。
 
 ### ✅ 社区实测同步 & 微码开关脚本标题栏修正
 
@@ -621,26 +621,26 @@
 * **鹰捷 `Yingjie-ZX-X99D3M-V2.1`**（[说明](Yingjie-ZX-X99D3M-V2.1/README.md) · Issue #24）：
   * 基于用户提供的鹰捷 `ZX-X99D3M V2.1` 原厂 16 MB 完整备份 `bak/yijieX99D3MBIOS.rom`（`$FID = 9D3MR202`、`2026-01-29`、8 系芯片组 ME `9.1.37.1002`、`PCHSTRP0 = 0x0020D783`、DDR3 四通道，⚠️ **严禁与科脑 `ZX-X99D3 V2.0 (X99D3201 / JX9D3205)` 混刷**）；
   * 清理原厂实时转储中残留的 186 条脏 NVRAM 链表为纯净单 `StdDefaults` 激活卷并擦除 `FV[1]`，移除 `0x306F2 rev 0x43` 微码并同步维护 `FIT`/`MPDT`（保留 E5 v4 `0x0406F1 rev 0x0B000036`）；
-  * 集成 `SnowMod v5.1`（`A134C001` v5-C `IntelSetup=0x17CA` + `A134S3Pei` + `PpmInitialize` `sigB` 3 点补丁）、原厂原生 `PciBus` ReBAR（免 `ReBarState.exe`）、`GraphicsConsole`/`CsmVideo` Mode 0 对齐 `800×600`、解锁 `0x03F0`/`0x007D`/`0x007E`/`0x0381` 并补回 `Form 0x0081` 时序菜单（`$SPF` 同步 2,111 处偏移）、四重默认同步（甜点版 `YJD3MZH` + 兼容 `_DEF`）、`SimSun 16px` 0 缺字汉化（`901` 字形）与 SnowMod 顶底栏/SMBIOS 品牌印记；随附 `FM25W128` 支持与 Windows/DOS 一键刷写套件。
+  * 集成 `SnowMod v5.1`（`A134C001` v5-C `IntelSetup=0x17CA` + `A134S3Pei` + `PpmInitialize` `sigB` 3 点补丁）、原厂原生 `PciBus` ReBAR（免 `ReBarState.exe`）、`GraphicsConsole`/`CsmVideo` Mode 0 对齐 `800×600`、解锁 `0x03F0`/`0x007D`/`0x007E`/`0x0381` 并补回 `Form 0x0081` 时序菜单（`$SPF` 同步 2,111 处偏移）、四重默认同步（甜点预设版 `YJD3MZH` + 兼容 `_DEF`）、`SimSun 16px` 0 缺字汉化（`901` 字形）与 SnowMod 顶底栏/SMBIOS 品牌印记；随附 `FM25W128` 支持与 Windows/DOS 一键刷写套件。
 
 ### ✨ 新增适配火神革命 `HSGM-X99-YF3`（仓库主板总数 48 → 49）
 
 * **火神革命 `HSGM-X99-YF3`**（[说明](HSGM-X99-YF3/README.md)）：
   * 基于原厂英文 16 MB 底包 `X99YF3.bin`（`$FID = G3X99911`、`2021-06-28`、SMBIOS `HSGM / X99`，⚠️ **仅限火神革命 X99-YF3，勿与其他品牌或非 G3X99911 主板混刷**）；
   * 清理原厂实时转储脏 NVRAM 链表为纯净单 `StdDefaults`，移除 `0x306F2` 微码并维护 `FIT`/`MPDT`（保留 E5 v4 `0x0406F1 rev 0x0B000038`）；
-  * 集成 `SnowMod v5.1`（`A134C001` v5-C `IntelSetup=0x17CB` + `A134S3Pei` S3 唤醒恢复 + `PpmInitialize` 3 点补丁）、同源移植原生 `PciBus` ReBAR（绑定 `Setup+0x1E`、免 `ReBarState.exe`）、解锁 `0x03F0`/`0x007D`/`0x007E`/`0x0381` 并补回 `Form 0x0081` 内存时序菜单（`$SPF` 同步 2,112 处偏移）、四重默认同步（甜点版 `YF3ZH` + 兼容 `_DEF`）、`SimSun 16px` 0 缺字汉化（`900` 字形）与 SnowMod 顶底栏/SMBIOS 品牌印记；随附 `FM25W128` 支持与 Windows/DOS 一键刷写套件。
+  * 集成 `SnowMod v5.1`（`A134C001` v5-C `IntelSetup=0x17CB` + `A134S3Pei` S3 唤醒恢复 + `PpmInitialize` 3 点补丁）、同源移植原生 `PciBus` ReBAR（绑定 `Setup+0x1E`、免 `ReBarState.exe`）、解锁 `0x03F0`/`0x007D`/`0x007E`/`0x0381` 并补回 `Form 0x0081` 内存时序菜单（`$SPF` 同步 2,112 处偏移）、四重默认同步（甜点预设版 `YF3ZH` + 兼容 `_DEF`）、`SimSun 16px` 0 缺字汉化（`900` 字形）与 SnowMod 顶底栏/SMBIOS 品牌印记；随附 `FM25W128` 支持与 Windows/DOS 一键刷写套件。
 
 ### ✨ 新增适配 3 款主板（仓库主板总数 45 → 48）
 
 * **华南金牌 `Huananzhi-X99-F8D-PLUS-V1.3`**（[说明](Huananzhi-X99-F8D-PLUS-V1.3/README.md) · Issue #34）：
   * 基于官方 `F8DPV13.bin`（`$FID = X9F8P009`、`2023-12-12`、C612 SPS `3.72.0.0`、双路 RTL8125BG 2.5GbE，⚠️ **严禁与 X99-F8D V2.0 / V3.x 混刷**）；
-  * 集成 `SnowMod v5.1`（`A134C001` v5.1 + 双路同步伴生驱动 `F8dpMpAll` + `A134S3Pei` S3 唤醒恢复 + `PpmInitialize` 3 处解耦补丁）、原生 ReBAR（69,312 B `PciBus`）、`0x306F2` 微码清理（保留 E5 v4 `0x0406F1` 与 `FIT`/`MPDT`）、隐藏菜单全解锁、四重默认值同步（甜点版 `F8DPZH` + 兼容 `_DEF`）与中英对照双语菜单（SimSun 16px 点阵 `913` 字形、0 缺字）。
+  * 集成 `SnowMod v5.1`（`A134C001` v5.1 + 双路同步伴生驱动 `F8dpMpAll` + `A134S3Pei` S3 唤醒恢复 + `PpmInitialize` 3 处解耦补丁）、原生 ReBAR（69,312 B `PciBus`）、`0x306F2` 微码清理（保留 E5 v4 `0x0406F1` 与 `FIT`/`MPDT`）、隐藏菜单全解锁、四重默认值同步（甜点预设版 `F8DPZH` + 兼容 `_DEF`）与中英对照双语菜单（SimSun 16px 点阵 `913` 字形、0 缺字）。
 * **昂迅 `Angxun-X99-XD4`**（[说明](Angxun-X99-XD4/README.md) · Issue #40）：
   * 基于官方 `X9XD4001.bin`（`$FID = X9XD4001`、`2025-01-04`、C612 SPS `3.72.0.0`、单路 DDR4，⚠️ **严禁与 XD3 / DD41 混刷**）；
-  * 集成 `SnowMod v5.1`（`A134C001` v5.1 + `A134S3Pei` + `PpmInitialize` 3 处补丁）、原厂原生 ReBAR（69,376 B `PciBus`）、`0x306F2` 微码清理、隐藏菜单全解锁、甜点版 `XD4ZH` + 兼容 `_DEF` 与 SimSun 16px 双语菜单（`912` 字形、0 缺字）。
+  * 集成 `SnowMod v5.1`（`A134C001` v5.1 + `A134S3Pei` + `PpmInitialize` 3 处补丁）、原厂原生 ReBAR（69,376 B `PciBus`）、`0x306F2` 微码清理、隐藏菜单全解锁、甜点预设版 `XD4ZH` + 兼容 `_DEF` 与 SimSun 16px 双语菜单（`912` 字形、0 缺字）。
 * **精粤 `Jingyue-X99-TITANIUM-D4-V1.21`**（[说明](Jingyue-X99-TITANIUM-D4-V1.21/README.md) · Issue #45）：
   * 基于精粤官方 2024-05-08 大板 V1.21 包 `JGINYUE_X99M.bin`（`$FID = X99H8816`、`2023-12-06` 桌面 8 系 ME 原生 ReBAR 底包，⚠️ **严禁与 DDR3 / 其他同 FID 主板混刷**）；
-  * 集成 `SnowMod v5.1`（`A134C001` v5.1 `IntelSetup 0x17A4` + `A134S3Pei` + `PpmInitialize` `sigB` 3 处补丁）、原厂原生 ReBAR（69,440 B `PciBus`）、`0x306F2` 微码清理（保留 E5 v4 `0x0406F1` `0xB00002E`）、隐藏菜单全解锁、甜点版 `TID4ZH` + 兼容 `_DEF` 与 SimSun 16px 双语菜单（`889` 字形、0 缺字）。
+  * 集成 `SnowMod v5.1`（`A134C001` v5.1 `IntelSetup 0x17A4` + `A134S3Pei` + `PpmInitialize` `sigB` 3 处补丁）、原厂原生 ReBAR（69,440 B `PciBus`）、`0x306F2` 微码清理（保留 E5 v4 `0x0406F1` `0xB00002E`）、隐藏菜单全解锁、甜点预设版 `TID4ZH` + 兼容 `_DEF` 与 SimSun 16px 双语菜单（`889` 字形、0 缺字）。
 * 3 款主板均同步内置包含 `FM25W128` 等颗粒定义的 `fparts.txt`、Windows/DOS 一键刷写脚本与 `WIN10_11_MCUPDATE_TOGGLE.bat`，并已加入 CI Release 构建工作流。
 
 > **老用户重刷建议**：以上 3 款为全新适配主板（当前状态为 `⚠️ 未实机测试`），刷前请先备份原厂固件并优先使用 `*_BIOS_ONLY.bat` 仅刷写 8 MB BIOS 区域。
@@ -665,7 +665,7 @@
 - **给老用户的建议**：已刷过上述主板旧版魔改 BIOS 但未看到时序/电压子菜单的用户，直接用对应套件中的 `*_BIOS_ONLY.bat` 刷新 8MB BIOS 区域即可（无需重写 ME）；进入 BIOS **`内存配置` → `内存时序与电压手动调节`** 后，将 **`DIMM 配置文件`（`DIMM profile`）** 从 `禁用`（`Disabled`）切为 `MANUAL` 即可展开全部时序与电压选项，`CPU-Z` 中 BIOS 日期/版本显示 `12/13/2026` / `-v5.2` 即为新版。
 
 ### 🛠️ 板卡专项修复：精粤 X99M-H D3 刷后不点亮 & 巨械师 X99-K9 批次防跨刷
-- **[精粤 X99M-H D3](Jingyue-X99M-H-D3/README.md)（刷后通电不点亮）**：`PciBus`（`3C1DE39F`）解压流内第 2 个内部节（`0x10f44..0x10f56`）未按 4 字节对齐，补齐 2 字节填充后重新封装 LZMA FFS；同时还原原厂 `0xFFD000..0xFFD00F` 字节、将 `FIT[4]` 空条目标准化为 `0xFF`，`UEFIExtract` 解析告警清零。重新导出甜点版 / `_DEF` × 16MB / 8MB 共 4 个镜像并更新校验值，修正刷写脚本残留的 `HUANANZHI X99-QD4` 型号文案。已不点亮的板请用编程器整片写入 16MB `.ROM` 后断电清 CMOS。
+- **[精粤 X99M-H D3](Jingyue-X99M-H-D3/README.md)（刷后通电不点亮）**：`PciBus`（`3C1DE39F`）解压流内第 2 个内部节（`0x10f44..0x10f56`）未按 4 字节对齐，补齐 2 字节填充后重新封装 LZMA FFS；同时还原原厂 `0xFFD000..0xFFD00F` 字节、将 `FIT[4]` 空条目标准化为 `0xFF`，`UEFIExtract` 解析告警清零。重新导出甜点预设版 / `_DEF` × 16MB / 8MB 共 4 个镜像并更新校验值，修正刷写脚本残留的 `HUANANZHI X99-QD4` 型号文案。已不点亮的板请用编程器整片写入 16MB `.ROM` 后断电清 CMOS。
 - **[巨械师 X99-K9](Juxieshi-X99-K9/README.md)（刷后无反应 / 黑屏）**：本固件仅适用 **V5.2（C612 南桥 / SPS 3.1.3.72 / `X9XK9008` / 2025-05-05 / 16MB SPI）**，同名 B85/H81/Q87 桌面南桥或 V1/V2 老批次严禁跨刷；已写入 README 与两个刷写脚本（`$NoticeLines` + `PcbCheckNote`），清除残留 `HUANANZHI X99-QD4` 文案，并注明编程器夹子只能整片写 16MB `.ROM`（严禁夹写 `_8M.bin`）。
 - **全仓清理刷写脚本模板残留**：另有 10 款主板（`Aigo-X99-D3MAX`、`Angxun-X99-P3`、`Angxun-X99M-DM3-V3.2`、`Huananzhi-X99-AD3-V3.0`、`Huananzhi-X99-CD4-GAMING`、`Huananzhi-X99-T8-V2.0`、`Jingsha-X99-V1.0`、`Jingyue-X99M-GAMING-D4`、`Jingyue-X99M-PLUS-D4-V4.1`、`Juxieshi-F-X9D-D4`）的 `FLASH_WINDOWS_*_BIOS_ONLY.bat` 英文提示残留 `Built for HUANANZHI X99-QD4 V1.0 (H81X9903)`，已统一改为各板真实型号与 `$FID`。
 
@@ -675,7 +675,7 @@
   - **[精粤 X99M-PLUS D3 V3.1 / V4.0](Jingyue-X99M-PLUS-D3-V4.0/README.md)**（Destroy毁海：V3.1/V4.0 `X9MP2004` 六相供电四通道 DDR3 可正常超内存；本心依旧在：V3.1 正常刷入并跑 FPU）；
   - **[华南金牌 X99-T8 GAMING V6.0](Huananzhi-X99-T8-V6.0/README.md)**（z栎樗z：套件刷入成功，除主板故障灯/数码管不亮外其余功能全部正常）；
   - **[科脑 X99-D3M4](Koenao-X99-D3M4/README.md)**（米咻丶、新时代的废弃物、起笔就很愁 共 3 人反馈刷入正常，ReBAR 已启用）；
-  - **[科脑 ZX-X99D3 V2.0](Koenao-ZX-X99D3-V2.0/README.md)**（大西瓜没你甜：8M 甜点版 `JX9D3205` 刷入正常使用；另注明个别批次反馈未见内存时序调节或 BIOS 乱码）；
+  - **[科脑 ZX-X99D3 V2.0](Koenao-ZX-X99D3-V2.0/README.md)**（大西瓜没你甜：8M 甜点预设版 `JX9D3205` 刷入正常使用；另注明个别批次反馈未见内存时序调节或 BIOS 乱码）；
   - **[科脑 X99D4M4](Koenao-X99D4M4/README.md)**（激棍浩克：Windows 工具刷入运行正常；另注明部分配置反馈黑屏/无时序调节，无 GOP 显卡请用 `_DEF`）；
   - **[科脑 X99-EV3](Koenao-X99-EV3/README.md)**（梅麗阿泰斯：老版 `ZX-99EV3 V1.31` 刷入 `X99-EV3 V1.51` 运行正常）。
 - **已实测主板复测打卡（3 款）**：
@@ -698,7 +698,7 @@
 - **默认 `PL1 / PL2` 恢复与原厂一致的 `Auto`（按 CPU 出厂熔丝 TDP 运行）**：[`common/src/A134C001.c`](common/src/A134C001.c) 与 [`common/src/A134S3Pei.c`](common/src/A134S3Pei.c) 不再在 `Auto`（`0`）时强写 `205W / 230W`，改为读取 `MSR 0x614[14:0]` 按 CPU 出厂熔丝 TDP（`1.0x / 1.2x`）运行；仅当用户在 BIOS 中手动指定瓦数时写入并钳位（`≤300W / ≤350W` 且 `PL2 ≥ PL1`）。同步更新各板 `Platform` IFR 帮助文案与 `tools/SNOWMOD_DIAG.bat` 位掩码解码表（`0x0800=TAU610_WRITTEN` / `0x1000=SVID_DISABLED` / `0x2000=SVID_VR_OVERRIDE`）。
 - **全仓 45 款主板收敛为单一 `v5.1`（移除 7 款经典板多版本分支）**：此前保留 Classic `A134C001` 与可选 `*_V5` 的 7 款已获社区验证主板（`X99-AD3`、`X99M-PLUS D3 V4.1`、`X99-TI D3/D4 PLUS`、`X99-XD3`、`X99-DD31 V1.1`、`X99-PF7`、`X99-QD4`）统一直接升级至 **`v5.1`** 并移除冗余 `*_V5` 变体及批处理菜单选项（其中 `X99-QD4` 与 `Koenao-X99D4M4` 保留原厂 `PpmInitialize` 以确保硬件兼容性）。
 - **双路驱动 `X99MpAll.c` 补齐 `Tau` 镜像**：[`common/src/X99MpAll.c`](common/src/X99MpAll.c) 同步 Socket 1 的 `PCU CSR 0x0A0040E8` 时，连同 `MSR 0x610[23:17]` 的 `Tau` 位段一并镜像写入，避免双路第 2 颗 CPU CSR 丢失 PL1 时间窗口。
-- **全仓 S3 唤醒全状态恢复（[`common/src/A134S3Pei.c`](common/src/A134S3Pei.c)）**：在全部 **45 款主板**（含 `_DEF` 伴随版）的 `FV[2]` 末尾空闲 `PAD` 槽位（`VTF` 之前，按 XIP 基址精确重定位且保持 `17088572` 微码、`FIT` 与 `VTF` 偏移零变动）注入 32 位 PEI 驱动 `A134S3Pei`（`A134C001-0002-...`）。当 `BootMode == BOOT_ON_S3_RESUME (0x11)` 时，在 `S3Resume2Pei` / SMM 锁定 `OC_LOCK` 前自动恢复 `MSR 0x1AD/1AE/1AF`、`MSR 0x620`、`MSR 0x150`（IA/CLR/SA 负压与 SVID）及 `MSR 0x610` / PCU CSR `0xE8/0xEC`；在所有 `Setup` IFR 原生提供 `S3 (挂起到内存)` 选项的甜点版同步四重存储默认开启 S3（原厂 IFR 仅含 `禁用挂起` 的主板保持原偏移零误改）。
+- **全仓 S3 唤醒全状态恢复（[`common/src/A134S3Pei.c`](common/src/A134S3Pei.c)）**：在全部 **45 款主板**（含 `_DEF` 伴随版）的 `FV[2]` 末尾空闲 `PAD` 槽位（`VTF` 之前，按 XIP 基址精确重定位且保持 `17088572` 微码、`FIT` 与 `VTF` 偏移零变动）注入 32 位 PEI 驱动 `A134S3Pei`（`A134C001-0002-...`）。当 `BootMode == BOOT_ON_S3_RESUME (0x11)` 时，在 `S3Resume2Pei` / SMM 锁定 `OC_LOCK` 前自动恢复 `MSR 0x1AD/1AE/1AF`、`MSR 0x620`、`MSR 0x150`（IA/CLR/SA 负压与 SVID）及 `MSR 0x610` / PCU CSR `0xE8/0xEC`；在所有 `Setup` IFR 原生提供 `S3 (挂起到内存)` 选项的甜点预设版同步四重存储默认开启 S3（原厂 IFR 仅含 `禁用挂起` 的主板保持原偏移零误改）。
 - **恢复 `长期功耗时间窗口`（`PL1 Tau`）与 `SVID 调压通信支持` 直控**：`A134C001` 与 `A134S3Pei` 通过 `EncodeTau7()` 与 `ApplySvidConfig()` 覆盖全仓 5 套 `IntelSetup` 偏移模板（`0x17EC / 0x17CB / 0x17CA / 0x17C5 / 0x17A4`），已在 `X99-TF V3.0 + E5-2696 v3` 实机验证 S3 唤醒保活与 `56s` 窗口生效。
 - **全仓统一品牌升级至 `-v5.1`（`12/12/2026`）**：全部 45 款主板 `SnowModBrandDxe` 统一升级至 `-v5.1` 与 `12/12/2026`，并同步刷新 `common/boards.json`、`docs/CONVERGENCE_MATRIX.md` 及全仓 README MD5/SHA-256 校验表。
 

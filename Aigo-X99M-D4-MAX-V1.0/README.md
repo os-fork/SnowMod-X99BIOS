@@ -1,13 +1,13 @@
 # 爱国者 aigo X99M D4 MAX V1.0 — SnowMod-X99BIOS 魔改双语中文 BIOS（`SnowMod-D4MAX10-v5.6`）
 
-> **固件选版 · 下载前必看**：不带 `_DEF` 的正式固件是**甜点调优版**；带 `_DEF` 的是**兼容默认版**。兼容默认版仍保留本板 SnowMod 魔改功能，仅采用兼容性默认设置，并非未修改的原厂 BIOS。不确定显卡 GOP、引导方式或供电散热时，优先选兼容默认版（须先核对 PCB/$FID 与本板刷写说明）。8MB BIOS 区与 16MB 整片不能混用。
+> **固件选版 · 下载前必看**：不带 `_DEF` 的正式固件是**甜点预设版**；带 `_DEF` 的是**兼容默认版**。兼容默认版仍保留本板 SnowMod 魔改功能，仅采用兼容性默认设置，并非未修改的原厂 BIOS。不确定显卡 GOP、引导方式或供电散热时，优先选兼容默认版（须先核对 PCB/$FID 与本板刷写说明）。8MB BIOS 区与 16MB 整片不能混用。
 
 | 中文版本与容量 | 实际固件文件名（保持不变） |
 | --- | --- |
 | 🛡️ 兼容默认版（DEF） · 8MB BIOS 区 | `D4MAXZH_DEF_8M.bin` |
-| ⚡ 甜点调优版 · 8MB BIOS 区 | `D4MAXZH_8M.bin` |
+| ⚡ 甜点预设版 · 8MB BIOS 区 | `D4MAXZH_8M.bin` |
 | 🛡️ 兼容默认版（DEF） · 16MB 整片 | `D4MAXZH_DEF.ROM` |
-| ⚡ 甜点调优版 · 16MB 整片 | `D4MAXZH.ROM` |
+| ⚡ 甜点预设版 · 16MB 整片 | `D4MAXZH.ROM` |
 
 
 > `兼容性体检.bat` 只读检测硬件，不运行 FPT。检查内容后按 C 复制。反馈时仅分享兼容性 JSON，切勿公开原始日志或备份。
@@ -19,7 +19,7 @@
 | 版本 | 镜像文件 | 默认预设 | 适用场景 |
 | :--- | :--- | :--- | :--- |
 | **兼容默认版（`_DEF`）** | `D4MAXZH_DEF_8M.bin` | 保留全部魔改功能；开 CSM、关 4G/ReBAR、`0 mV` | **MBR 系统盘（传统 Legacy 引导）必选！** 老显卡（如 `R9 390` 等不支持 ReBAR 的老卡）/ 矿卡 / 无 UEFI GOP 亮机卡 / 不确定分区表或兼容性 |
-| **甜点调优版** | `D4MAXZH_8M.bin` | 关 CSM、开 4G/ReBAR、鸡血甜点预设 | **仅限**：已确认 **GPT 分区系统盘（UEFI 引导）** + 支持纯 UEFI/GOP 且兼容 Above 4G/ReBAR 的主流显卡 |
+| **甜点预设版** | `D4MAXZH_8M.bin` | 关 CSM、开 4G/ReBAR、鸡血甜点预设 | **仅限**：已确认 **GPT 分区系统盘（UEFI 引导）** + 支持纯 UEFI/GOP 且兼容 Above 4G/ReBAR 的主流显卡 |
 
 > **相关文档**：[English Version](README_EN.md)
 
@@ -36,21 +36,21 @@
 - **Super-I/O**：`NCT5532D`
 - **`IntelSetup` / `Setup`**：`0x17EC` / `0x7E`
 - **ReBAR 方案**：原厂原生 `PciBus` Resizable BAR
-- **S3 睡眠**：甜点版默认启用 S3（`ACPI Sleep State = S3`）
+- **S3 睡眠**：甜点预设版默认启用 S3（`ACPI Sleep State = S3`）
 - **归档底包**：`原厂底包/X9MDM001.rom`（16 MB）
 
 ## 主要特性
-- 精准移除 `0x306F2:0x3D` 微码，保留 `0x306F1:0x80000013`、`0x406F0:0x14`、`0x406F1:0xB000038`；注入 `A134C001` v5.6 动态全核睿频 + 三路负压（甜点版默认 `Core -30 mV` / `CLR -20 mV` / `SA 0 mV`、`PL1 Tau = 56s`、`1.2x/1.4x TDP`、`C0/C1`）+ `PpmInitialize` 三点防覆写
+- 精准移除 `0x306F2:0x3D` 微码，保留 `0x306F1:0x80000013`、`0x406F0:0x14`、`0x406F1:0xB000038`；注入 `A134C001` v5.6 动态全核睿频 + 三路负压（甜点预设版默认 `Core -30 mV` / `CLR -20 mV` / `SA 0 mV`、`PL1 Tau = 56s`、`1.2x/1.4x TDP`、`C0/C1`）+ `PpmInitialize` 三点防覆写
 - 解锁 `Platform` 隐藏菜单（`OverClocking Feature` / `Memory Timings` 等）
-- 甜点版四重默认存储同步（`Above 4G` / `ReBAR` 开启、`CSM` 关闭、S3 启用、C0/C1 节能、MemTest 关闭、`Core/CLR/SA Offset Prefix = [-]`）；同步提供 `*_DEF` 原版默认伴随版（兼容无 GOP 老显卡）
+- 甜点预设版四重默认存储同步（`Above 4G` / `ReBAR` 开启、`CSM` 关闭、S3 启用、C0/C1 节能、MemTest 关闭、`Core/CLR/SA Offset Prefix = [-]`）；同步提供 `*_DEF` 原版默认伴随版（兼容无 GOP 老显卡）
 - 双语专业汉化 & `SimSun 16px` 点阵字库（`0` 缺字）+ `SnowModBrandDxe` 品牌标识 + 配套 `微码开关工具.bat` 微码旁路脚本
 
 ## 镜像清单与哈希校验
 
 | 文件名 | 说明 | 大小 (Bytes) | MD5 | SHA-256 |
 |---|---|---:|---|---|
-| `D4MAXZH.ROM` | 甜点版 16MB 完整镜像（编程器） | `16,777,216` | `AFAFCF76E247F008999F1D97DD553952` | `A938A133F67580BFBBF1B142C2D7B53AB8D909F2E8867FA209369E44DD78A30F` |
-| `D4MAXZH_8M.bin` | 甜点版 8MB BIOS 区（Windows/DOS 刷写） | `8,388,608` | `21827E08A249A50715413A860474044A` | `2B9859C98CE7A49E36FC334717B04CC6E486491C47D1015532815E32495ECCD4` |
+| `D4MAXZH.ROM` | 甜点预设版 16MB 完整镜像（编程器） | `16,777,216` | `AFAFCF76E247F008999F1D97DD553952` | `A938A133F67580BFBBF1B142C2D7B53AB8D909F2E8867FA209369E44DD78A30F` |
+| `D4MAXZH_8M.bin` | 甜点预设版 8MB BIOS 区（Windows/DOS 刷写） | `8,388,608` | `21827E08A249A50715413A860474044A` | `2B9859C98CE7A49E36FC334717B04CC6E486491C47D1015532815E32495ECCD4` |
 | `D4MAXZH_DEF.ROM` | 原版默认伴随版 16MB（防黑屏/老卡） | `16,777,216` | `08EF3DDE85774319C4C3AAF7216FC829` | `F708B2ED5764A437D15659C6233A324F05F854C1A2B006690E8232295B1421B9` |
 | `D4MAXZH_DEF_8M.bin` | 原版默认伴随版 8MB（防黑屏/老卡） | `8,388,608` | `9EE4942682E0247BB2A7DF9ACB32C2A4` | `7D9574E9C87D4E24042D90D143DECE14A8649CCBFEF3A0C0D57070D7410146AE` |
 

@@ -1,13 +1,13 @@
 # 华南金牌 X99-QD4 V3.0（定制版 BIOS）
 
-> **固件选版 · 下载前必看**：不带 `_DEF` 的正式固件是**甜点调优版**；带 `_DEF` 的是**兼容默认版**。兼容默认版仍保留本板 SnowMod 魔改功能，仅采用兼容性默认设置，并非未修改的原厂 BIOS。不确定显卡 GOP、引导方式或供电散热时，优先选兼容默认版（须先核对 PCB/$FID 与本板刷写说明）。8MB BIOS 区与 16MB 整片不能混用。
+> **固件选版 · 下载前必看**：不带 `_DEF` 的正式固件是**甜点预设版**；带 `_DEF` 的是**兼容默认版**。兼容默认版仍保留本板 SnowMod 魔改功能，仅采用兼容性默认设置，并非未修改的原厂 BIOS。不确定显卡 GOP、引导方式或供电散热时，优先选兼容默认版（须先核对 PCB/$FID 与本板刷写说明）。8MB BIOS 区与 16MB 整片不能混用。
 
 | 中文版本与容量 | 实际固件文件名（保持不变） |
 | --- | --- |
 | 🛡️ 兼容默认版（DEF） · 8MB BIOS 区 | `QD4V30ZH_DEF_8M.bin` |
-| ⚡ 甜点调优版 · 8MB BIOS 区 | `QD4V30ZH_8M.bin` |
+| ⚡ 甜点预设版 · 8MB BIOS 区 | `QD4V30ZH_8M.bin` |
 | 🛡️ 兼容默认版（DEF） · 16MB 整片 | `QD4V30ZH_DEF.ROM` |
-| ⚡ 甜点调优版 · 16MB 整片 | `QD4V30ZH.ROM` |
+| ⚡ 甜点预设版 · 16MB 整片 | `QD4V30ZH.ROM` |
 
 
 > `兼容性体检.bat` 只读检测硬件，不运行 FPT。检查内容后按 C 复制。反馈时仅分享兼容性 JSON，切勿公开原始日志或备份。
@@ -19,7 +19,7 @@
 | 版本 | 镜像文件 | 默认预设 | 适用场景 |
 | :--- | :--- | :--- | :--- |
 | **兼容默认版（`_DEF`）** | `QD4V30ZH_DEF_8M.bin` | 保留全部魔改功能；开 CSM、关 4G/ReBAR、`0 mV` | **MBR 系统盘（传统 Legacy 引导）必选！** 老显卡（如 `R9 390` 等不支持 ReBAR 的老卡）/ 矿卡 / 无 UEFI GOP 亮机卡 / 不确定分区表或兼容性 |
-| **甜点调优版** | `QD4V30ZH_8M.bin` | 关 CSM、开 4G/ReBAR、鸡血甜点预设 | **仅限**：已确认 **GPT 分区系统盘（UEFI 引导）** + 支持纯 UEFI/GOP 且兼容 Above 4G/ReBAR 的主流显卡 |
+| **甜点预设版** | `QD4V30ZH_8M.bin` | 关 CSM、开 4G/ReBAR、鸡血甜点预设 | **仅限**：已确认 **GPT 分区系统盘（UEFI 引导）** + 支持纯 UEFI/GOP 且兼容 Above 4G/ReBAR 的主流显卡 |
 
 > **适用主板**：华南金牌 **X99-QD4 V3.0**（单路 LGA2011-3，16MB SPI 芯片，`$FID = H81X9903`，出厂 SMBIOS `V0.1 693H` / `2024-03-09`）｜**验证状态**：⚠️ 未实机测试  
 > **官方页面**：[X99-QD4 V3.0 - 华南金牌](https://huananzhi.com/list_6/152.html)  
@@ -32,7 +32,7 @@
 ## ✨ 刷完能带来什么？
 
 * **专为玩家重构的中英对照与批注菜单**：左栏精简专业中文，右栏首行置顶 `[Original English Name]` 英文原名对照，关键项补充 `[本固件]` 实效批注；内置 `SimSun 16px` 点阵字库，全固件 0 缺字。
-* **E5 v3 全核鸡血 + IA/CLR 独立降压（`v5.6`）**：免外挂 EFI 驱动，内置 `A134C001` v5.6 引擎（搭配原厂未改动的 `PpmInitialize` 规避锁频风险）与 `A134S3Pei` S3 唤醒恢复，甜点版默认 `Core -30 mV` / `CLR -20 mV` / `SA 0 mV`、`PL1 Tau = 56s`、`1.2x/1.4x TDP`（`_DEF` 保持 `0 mV` 原厂默认）；插 E5 v4 也可直插使用。
+* **E5 v3 全核鸡血 + IA/CLR 独立降压（`v5.6`）**：免外挂 EFI 驱动，内置 `A134C001` v5.6 引擎（搭配原厂未改动的 `PpmInitialize` 规避锁频风险）与 `A134S3Pei` S3 唤醒恢复，甜点预设版默认 `Core -30 mV` / `CLR -20 mV` / `SA 0 mV`、`PL1 Tau = 56s`、`1.2x/1.4x TDP`（`_DEF` 保持 `0 mV` 原厂默认）；插 E5 v4 也可直插使用。
 * **自带原生 ReBAR（免工具）**：移植同源原生 `PciBus` 并绑定 `大于 4G 地址解码`，清 CMOS 后开箱生效，**不需要再运行 `ReBarState.exe`**。
 * **开箱稳定性优化**：默认调优 C-State（C0/C1 封装限制、关闭 C3/C6）、关闭 PCIe ASPM/L1 节能与 MemTest 快速开机，降低降压待机冻屏及掉卡风险。
 * **配套 Win10/11 防蓝屏微码开关**：附带微软签名级微码旁路脚本，完美适配 Win10/11。
@@ -45,7 +45,7 @@
 > 1. **核对主板型号与共享 `$FID` 说明**：本版与 [`Huananzhi-X99-QD4-V1.0`](../Huananzhi-X99-QD4-V1.0/README.md)（DDR4）及 [`Huananzhi-X99-QD3`](../Huananzhi-X99-QD3/README.md)（DDR3）共享 `$FID = H81X9903`。**严禁与 DDR3 的 `X99-QD3` 跨内存类型混刷（混刷必不开机）！**与 `QD4-V1.0` 逐字节比对，前 8 MB（IFD+ME）、NVRAM、FIT、微码与 264/266 个功能 FFS 完全一致，仅 `$SGN$`（`03/09/2024 Ver: X99-QD4 693H`）与静态 SMBIOS（`V0.1 693H`）不同；**本版当前为 ⚠️ 未实机测试**，请务必先保留备份，建议优先只刷 8MB BIOS 区。
 > 2. **选对版本**：请严格按上方「选版必看」对照表选择；**MBR 系统盘与不支持 ReBAR 的老卡必选 `QD4V30ZH_DEF_8M.bin`**。
 > 3. **优先只刷 8MB BIOS 区**：使用 `一键刷写BIOS.bat` 最安全，不动原机 ME 和网卡 MAC，且刷前会自动备份 `本机本机备份/<run>-BIOS备份.bin`。
-> 4. **避免中文 BIOS 乱码**：使用 `_DEF` 兼容默认版或开启 CSM 时，**切勿在 `视频 (Video) = 传统模式 (Legacy)` 状态下直接开启 `大于 4G 地址解码`（Above 4G Decoding）**。现代 UEFI 显卡如需开启 4G/ReBAR，请直接刷甜点版并断电清 CMOS，或在 BIOS 内按顺序操作：**先将 `CSM → 视频` 改为 `UEFI` 保存重启 → 再禁用 `CSM` → 最后开启 `Above 4G` / `ReBAR`**。
+> 4. **避免中文 BIOS 乱码**：使用 `_DEF` 兼容默认版或开启 CSM 时，**切勿在 `视频 (Video) = 传统模式 (Legacy)` 状态下直接开启 `大于 4G 地址解码`（Above 4G Decoding）**。现代 UEFI 显卡如需开启 4G/ReBAR，请直接刷甜点预设版并断电清 CMOS，或在 BIOS 内按顺序操作：**先将 `CSM → 视频` 改为 `UEFI` 保存重启 → 再禁用 `CSM` → 最后开启 `Above 4G` / `ReBAR`**。
 
 ---
 
@@ -59,7 +59,7 @@
 
 ### 第 2 步：清 CMOS & 按需调降压
 1. 刷完重启，进 BIOS 按 **`F3`** 加载优化默认值并按 **`F4`** 保存重启（或关机断电清 CMOS）。
-2. 甜点版默认已启用超频总开关、原生 ReBAR 及 `Core -30 mV` / `CLR -20 mV` / `SA 0 mV`、`PL1 Tau = 56s`、`1.2x/1.4x TDP`（`_DEF` 版为 `0 mV` 原厂默认）。如需手动微调，进入 **`Intel 平台设置 → 超频设置`**。
+2. 甜点预设版默认已启用超频总开关、原生 ReBAR 及 `Core -30 mV` / `CLR -20 mV` / `SA 0 mV`、`PL1 Tau = 56s`、`1.2x/1.4x TDP`（`_DEF` 版为 `0 mV` 原厂默认）。如需手动微调，进入 **`Intel 平台设置 → 超频设置`**。
 
 > [!CAUTION]
 > **⚡ v5.6 供电与散热安全警告**：供电散热较弱、无风道直吹或 MOS 管已老化的 X99 主板，建议将 `PL1 Tau` 调回 `1s` / 关闭 `PL1 Ovrd`（或改刷 `_DEF` 版），严禁盲目拉高瓦数或关闭 SVID 通信长时间烤机！
@@ -74,7 +74,7 @@
 | 文件 | 大小 (Bytes) | MD5 | SHA-256 |
 | :--- | ---: | :--- | :--- |
 | `原厂底包/QD4V01.bin`（官方原厂 16MB 底包） | `16,777,216` | `b40a9908c496d1e36c77761d6a44a490` | `7c7abaf8c33041e4272da4bb65020b31692279ef81b9ad01faead5fd7258711d` |
-| `QD4V30ZH.ROM`（16MB 甜点调优版） | `16,777,216` | `bbb790bc65e6a3441a4de6970b476baa` | `b73ee38bbeac4e85085cf61bf194bf23e58b24da5dd59da50e1dada49a7e248e` |
-| `QD4V30ZH_8M.bin`（8MB 甜点调优版 · 推荐） | `8,388,608` | `7424e0597fc8e0b66ad81f956b98c69e` | `83cc43180425d963cb3b85cabc14b3b4504cbce8842fe04c8c7efd584b26930e` |
+| `QD4V30ZH.ROM`（16MB 甜点预设版） | `16,777,216` | `bbb790bc65e6a3441a4de6970b476baa` | `b73ee38bbeac4e85085cf61bf194bf23e58b24da5dd59da50e1dada49a7e248e` |
+| `QD4V30ZH_8M.bin`（8MB 甜点预设版 · 推荐） | `8,388,608` | `7424e0597fc8e0b66ad81f956b98c69e` | `83cc43180425d963cb3b85cabc14b3b4504cbce8842fe04c8c7efd584b26930e` |
 | `QD4V30ZH_DEF.ROM`（16MB 兼容默认版） | `16,777,216` | `667cfd8c780459293dfd0c0c1ae445f0` | `a75e240fe465aa2431f59cbd6e6c06291d46e1ca37339ce597818b9e34b5e247` |
 | `QD4V30ZH_DEF_8M.bin`（8MB 兼容默认版） | `8,388,608` | `32a3e957a06c0107edf59682f32cec94` | `dfbb2dc55e3ee780f0a42bdd5b71d9e8cb6b4e3a432570b088ac1ac4a17a2845` |

@@ -1,13 +1,13 @@
 # 科脑 X99-Turbo V1.31（定制版 BIOS）
 
-> **固件选版 · 下载前必看**：不带 `_DEF` 的正式固件是**甜点调优版**；带 `_DEF` 的是**兼容默认版**。兼容默认版仍保留本板 SnowMod 魔改功能，仅采用兼容性默认设置，并非未修改的原厂 BIOS。不确定显卡 GOP、引导方式或供电散热时，优先选兼容默认版（须先核对 PCB/$FID 与本板刷写说明）。8MB BIOS 区与 16MB 整片不能混用。
+> **固件选版 · 下载前必看**：不带 `_DEF` 的正式固件是**甜点预设版**；带 `_DEF` 的是**兼容默认版**。兼容默认版仍保留本板 SnowMod 魔改功能，仅采用兼容性默认设置，并非未修改的原厂 BIOS。不确定显卡 GOP、引导方式或供电散热时，优先选兼容默认版（须先核对 PCB/$FID 与本板刷写说明）。8MB BIOS 区与 16MB 整片不能混用。
 
 | 中文版本与容量 | 实际固件文件名（保持不变） |
 | --- | --- |
 | 🛡️ 兼容默认版（DEF） · 8MB BIOS 区 | `TB131ZH_DEF_8M.bin` |
-| ⚡ 甜点调优版 · 8MB BIOS 区 | `TB131ZH_8M.bin` |
+| ⚡ 甜点预设版 · 8MB BIOS 区 | `TB131ZH_8M.bin` |
 | 🛡️ 兼容默认版（DEF） · 16MB 整片 | `TB131ZH_DEF.ROM` |
-| ⚡ 甜点调优版 · 16MB 整片 | `TB131ZH.ROM` |
+| ⚡ 甜点预设版 · 16MB 整片 | `TB131ZH.ROM` |
 
 
 > `兼容性体检.bat` 只读检测硬件，不运行 FPT。检查内容后按 C 复制。反馈时仅分享兼容性 JSON，切勿公开原始日志或备份。
@@ -19,7 +19,7 @@
 | 版本 | 镜像文件 | 默认预设 | 适用场景 |
 | :--- | :--- | :--- | :--- |
 | **兼容默认版（`_DEF`）** | `TB131ZH_DEF_8M.bin` | 保留全部魔改功能；开 CSM、关 4G/ReBAR、`0 mV` | **MBR 系统盘（传统 Legacy 引导）必选！** 老显卡（如 `R9 390` 等不支持 ReBAR 的老卡）/ 矿卡 / 无 UEFI GOP 亮机卡 / 不确定分区表或兼容性 |
-| **甜点调优版** | `TB131ZH_8M.bin` | 关 CSM、开 4G/ReBAR、鸡血甜点预设 | **仅限**：已确认 **GPT 分区系统盘（UEFI 引导）** + 支持纯 UEFI/GOP 且兼容 Above 4G/ReBAR 的主流显卡 |
+| **甜点预设版** | `TB131ZH_8M.bin` | 关 CSM、开 4G/ReBAR、鸡血甜点预设 | **仅限**：已确认 **GPT 分区系统盘（UEFI 引导）** + 支持纯 UEFI/GOP 且兼容 Above 4G/ReBAR 的主流显卡 |
 
 > **适用主板**：科脑 X99-Turbo V1.31（单路 LGA2011-3，桌面 8 系拆机桥 `ME 9.1.30.1008` / `PCHSTRP0 = 0x0020D7A2`，16MB SPI 芯片，`$FID = X99H8816`，`2023-02-24`，`IT8772E`）｜**验证状态**：⚠️ 未实机测试（基于 [Discussion #74](https://github.com/snow930/SnowMod-X99BIOS/discussions/74) 社区实机备份底包定制）  
 > **快速入口**：[📦 下载一键刷写套件](https://github.com/snow930/SnowMod-X99BIOS/releases/download/TB131/Koenao-X99-Turbo-V1.31-flash-kit.zip) ｜ [English Version](README_EN.md)
@@ -31,8 +31,8 @@
 ## ✨ 刷完能带来什么？
 
 * **中英对照与批注菜单 + `SimSun 16px` 点阵字库**：左栏精简专业中文，右栏首行保留 `[Original English Name]` 英文原名对照并补充 `[本固件]` 实效批注（完整补齐 `IT8772E` 智能风扇、硬盘安全、S5 定时唤醒与 AMITSE 快捷键说明）；内置 `895` 字形 `SimSun 16px` 点阵字库，0 缺字、0 机翻黑名单命中、格式符 100% 保留。
-* **E5 v3 全核鸡血 + IA/CLR/SA 独立调压 + 不锁倍频 XE 超频接管 (`SnowMod v5.5`)**：彻底移除旧版写死负压的 `Ser8989_DXETurboHack`，注入 `A134C001 v5.5`（搭配 `PpmInitialize` 3 点防覆写补丁）与 32 位 XIP `A134S3Pei v5.5`；支持 `ocBins == 7`（E5-16xx v3 / XE）直接接管 `MSR 0x150`、`MSR 0x601 <= 2040`（255A）电流上限钳位及 `SmOcSnap` 56B 运行态快照。甜点版默认 `C0/C1`、`PL1 Ovrd = Enabled / Auto (1.2x/1.4x TDP) / PL1 Tau = 56s`、Core `-30 mV` / CLR `-20 mV` / SA `0 mV`；插 E5 v4 也可直插点亮。
-* **同源移植原生 `PciBus` ReBAR（联动 `Above 4G`）**：从同 `$FID` 族系 `TG-X99G581` 移植原生 `PciBus` (`3C1DE39F`) 并经 `capstone` 反汇编逐指令重定位至本板 `Setup` 缓冲长度 **`0x5E`**（`mov ecx, 0x5e`），将 `Above 4G` 与 `Re-Size BAR` 均联动绑定至 `Setup[0x26]`（`SR-IOV` → `0x27`，`BME DMA` → `0x28`，`[rdi]` 块全部 28 项 `-0x0E` 平移），甜点版清 CMOS 后开箱即用，**无需 `ReBarState.exe`**。
+* **E5 v3 全核鸡血 + IA/CLR/SA 独立调压 + 不锁倍频 XE 超频接管 (`SnowMod v5.5`)**：彻底移除旧版写死负压的 `Ser8989_DXETurboHack`，注入 `A134C001 v5.5`（搭配 `PpmInitialize` 3 点防覆写补丁）与 32 位 XIP `A134S3Pei v5.5`；支持 `ocBins == 7`（E5-16xx v3 / XE）直接接管 `MSR 0x150`、`MSR 0x601 <= 2040`（255A）电流上限钳位及 `SmOcSnap` 56B 运行态快照。甜点预设版默认 `C0/C1`、`PL1 Ovrd = Enabled / Auto (1.2x/1.4x TDP) / PL1 Tau = 56s`、Core `-30 mV` / CLR `-20 mV` / SA `0 mV`；插 E5 v4 也可直插点亮。
+* **同源移植原生 `PciBus` ReBAR（联动 `Above 4G`）**：从同 `$FID` 族系 `TG-X99G581` 移植原生 `PciBus` (`3C1DE39F`) 并经 `capstone` 反汇编逐指令重定位至本板 `Setup` 缓冲长度 **`0x5E`**（`mov ecx, 0x5e`），将 `Above 4G` 与 `Re-Size BAR` 均联动绑定至 `Setup[0x26]`（`SR-IOV` → `0x27`，`BME DMA` → `0x28`，`[rdi]` 块全部 28 项 `-0x0E` 平移），甜点预设版清 CMOS 后开箱即用，**无需 `ReBarState.exe`**。
 * **修复科脑系 `640×480` Mode 0 与脏 NVRAM**：同步将 `GraphicsConsole` (`0x1FCC`) 与 `CsmVideo` (`0xADC`) Mode 0 从 `640×480` 修正为标准 `800×600`；以原厂 `9221315B` 纯净 `StdDefaults` 重建 `FV[0]` 并擦除 `FV[1]` 全 `0xFF`，彻底消除前机主残留 NVAR 脏数据与 `UEFIExtract` 告警。
 * **解锁隐藏菜单 + 四重默认存储全同步**：解锁 `超频设置`、`页面策略`、`内存训练`、`XE 倍频限制`（原厂已开放 `内存时序与电压手动调节` `Form 0x0081`），并同步 `FV[0] StdDefaults`、`9221315B`、`FE612B72 ($SPF)` 与 `Setup/Platform IFR`。
 
@@ -59,10 +59,10 @@
 ### 第二步：清 CMOS 并按需调节降压
 
 1. 刷完重启后**清一次 CMOS**（或进 BIOS 按 **`F3`** 加载优化默认值再按 **`F4`** 保存重启）。
-2. 甜点版默认 `C0/C1`、`PL1 Tau = 56s`、Core `-30 mV` / CLR `-20 mV` / SA `0 mV`（`_DEF` 版保持 `0 mV`）。进入 **`Intel 平台设置 → 超频设置`** 可按需微调。
+2. 甜点预设版默认 `C0/C1`、`PL1 Tau = 56s`、Core `-30 mV` / CLR `-20 mV` / SA `0 mV`（`_DEF` 版保持 `0 mV`）。进入 **`Intel 平台设置 → 超频设置`** 可按需微调。
 
 > [!CAUTION]
-> **⚡ v5.6 供电与散热安全警告**：甜点版默认 `PL1 / PL2 = Auto`（`1.2x / 1.4x` 出厂熔丝 TDP）且 `PL1 Tau = 56s`（`_DEF` 保留 `1s`）。供电散热较弱或无直吹风道的主板，**严禁长时间单烤 FPU / AVX2 或关闭 SVID 通信**！调节电流限制 (TDC) 时切勿填 `2048`（上限 `2040` / 255A）。
+> **⚡ v5.6 供电与散热安全警告**：甜点预设版默认 `PL1 / PL2 = Auto`（`1.2x / 1.4x` 出厂熔丝 TDP）且 `PL1 Tau = 56s`（`_DEF` 保留 `1s`）。供电散热较弱或无直吹风道的主板，**严禁长时间单烤 FPU / AVX2 或关闭 SVID 通信**！调节电流限制 (TDC) 时切勿填 `2048`（上限 `2040` / 255A）。
 
 ### 第三步：按需开启 Win10/11 微码安全旁路与验证
 
@@ -75,7 +75,7 @@
 
 | 现象 | 常见原因 | 处理方式 |
 | :--- | :--- | :--- |
-| 刷完一直进 BIOS、进不了系统 | 误刷甜点版（关 CSM），但原盘是 **MBR 分区** | 先关 `大于 4G 地址解码` → 开 `CSM 兼容支持` → `存储` 改 `传统模式 (Legacy)`（`视频` 保持 `UEFI`）→ 保存重启；或直接改刷 **`TB131ZH_DEF_8M.bin`** |
+| 刷完一直进 BIOS、进不了系统 | 误刷甜点预设版（关 CSM），但原盘是 **MBR 分区** | 先关 `大于 4G 地址解码` → 开 `CSM 兼容支持` → `存储` 改 `传统模式 (Legacy)`（`视频` 保持 `UEFI`）→ 保存重启；或直接改刷 **`TB131ZH_DEF_8M.bin`** |
 | 刷完开机黑屏 / 无画面 | 老显卡 / 矿卡无 UEFI GOP 支持 | 清 CMOS 或换亮机卡进系统改刷 **`TB131ZH_DEF_8M.bin`** |
 | 进 BIOS 全屏乱码 | `CSM 视频 = 传统 (Legacy)` 下开了 `Above 4G` | 断电清 CMOS 恢复；切勿两者同开 |
 
@@ -103,7 +103,7 @@
 
 ```text
 Koenao-X99-Turbo-V1.31/
-├─ TB131ZH_8M.bin                        # 8MB BIOS 区镜像（甜点版，Windows -bios 首选）
+├─ TB131ZH_8M.bin                        # 8MB BIOS 区镜像（甜点预设版，Windows -bios 首选）
 ├─ TB131ZH_DEF_8M.bin                    # 兼容默认版 8MB BIOS 区（MBR / 老显卡兼容）
 ├─ TB131ZH.ROM                           # 16MB 完整镜像（原厂 IFD/ME + 魔改 BIOS 区）
 ├─ TB131ZH_DEF.ROM                       # 兼容默认版 16MB 完整镜像（编程器救砖/整片写）
@@ -118,7 +118,7 @@ Koenao-X99-Turbo-V1.31/
 
 | 文件 | 大小 (Bytes) | 说明 | MD5 | SHA-256 |
 |---|---:|---|---|---|
-| **`TB131ZH_8M.bin`** | `8,388,608` | 魔改 8MB 纯 BIOS 区（甜点版，Windows `-bios` 首选） | `dd74d01d3fbd38e5e789250b0d46fe1a` | `3eb5a328630ab96eacc1d27b28afd1d6421d7b67cf38691a7f1776b33cf2461b` |
+| **`TB131ZH_8M.bin`** | `8,388,608` | 魔改 8MB 纯 BIOS 区（甜点预设版，Windows `-bios` 首选） | `dd74d01d3fbd38e5e789250b0d46fe1a` | `3eb5a328630ab96eacc1d27b28afd1d6421d7b67cf38691a7f1776b33cf2461b` |
 | **`TB131ZH_DEF_8M.bin`** | `8,388,608` | 兼容默认版 8MB 纯 BIOS 区（MBR / 老显卡兼容） | `2ef42f359d78c051a53d2eb2d8b6729d` | `1915444a1c639c91832645f90c7e6e5f8eda0a045a4109ea30c31d8e863e1aa3` |
 | **`TB131ZH.ROM`** | `16,777,216` | 魔改 16MB 完整镜像（前 8MB 与原厂逐字节一致） | `db8c4b43dd57d77356831b2a29099bcc` | `43eb9c204e82ef6e88c2852a7d70d6a11baaad565da4ab61c49fd7e44ef2dc3c` |
 | **`TB131ZH_DEF.ROM`** | `16,777,216` | 兼容默认版 16MB 完整镜像（干净原厂默认设置） | `89b11f195a80aaf30ddcf8aaaf3f3e3a` | `e4b9f58790ad1e5cded83344ab9db30e7ccb127522e1e11b507583446d3d8c83` |

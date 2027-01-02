@@ -1,13 +1,13 @@
 # 精粤 X99M-G D3/ARGB V2.2 — SnowMod-X99BIOS v5.6
 
-> **固件选版 · 下载前必看**：不带 `_DEF` 的正式固件是**甜点调优版**；带 `_DEF` 的是**兼容默认版**。兼容默认版仍保留本板 SnowMod 魔改功能，仅采用兼容性默认设置，并非未修改的原厂 BIOS。不确定显卡 GOP、引导方式或供电散热时，优先选兼容默认版（须先核对 PCB/$FID 与本板刷写说明）。8MB BIOS 区与 16MB 整片不能混用。
+> **固件选版 · 下载前必看**：不带 `_DEF` 的正式固件是**甜点预设版**；带 `_DEF` 的是**兼容默认版**。兼容默认版仍保留本板 SnowMod 魔改功能，仅采用兼容性默认设置，并非未修改的原厂 BIOS。不确定显卡 GOP、引导方式或供电散热时，优先选兼容默认版（须先核对 PCB/$FID 与本板刷写说明）。8MB BIOS 区与 16MB 整片不能混用。
 
 | 中文版本与容量 | 实际固件文件名（保持不变） |
 | --- | --- |
 | 🛡️ 兼容默认版（DEF） · 8MB BIOS 区 | `MG3V2ZH_DEF_8M.bin` |
-| ⚡ 甜点调优版 · 8MB BIOS 区 | `MG3V2ZH_8M.bin` |
+| ⚡ 甜点预设版 · 8MB BIOS 区 | `MG3V2ZH_8M.bin` |
 | 🛡️ 兼容默认版（DEF） · 16MB 整片 | `MG3V2ZH_DEF.ROM` |
-| ⚡ 甜点调优版 · 16MB 整片 | `MG3V2ZH.ROM` |
+| ⚡ 甜点预设版 · 16MB 整片 | `MG3V2ZH.ROM` |
 
 
 > `兼容性体检.bat` 只读检测硬件，不运行 FPT。检查内容后按 C 复制。反馈时仅分享兼容性 JSON，切勿公开原始日志或备份。
@@ -19,7 +19,7 @@
 | 版本 | 镜像文件 | 默认预设 | 适用场景 |
 | :--- | :--- | :--- | :--- |
 | **兼容默认版（`_DEF`）** | `MG3V2ZH_DEF_8M.bin` | 保留全部魔改功能；开 CSM、关 4G/ReBAR、`0 mV` | **MBR 系统盘（传统 Legacy 引导）必选！** 老显卡（如 `R9 390` 等不支持 ReBAR 的老卡）/ 矿卡 / 无 UEFI GOP 亮机卡 / 不确定分区表或兼容性 |
-| **甜点调优版** | `MG3V2ZH_8M.bin` | 关 CSM、开 4G/ReBAR、鸡血甜点预设 | **仅限**：已确认 **GPT 分区系统盘（UEFI 引导）** + 支持纯 UEFI/GOP 且兼容 Above 4G/ReBAR 的主流显卡 |
+| **甜点预设版** | `MG3V2ZH_8M.bin` | 关 CSM、开 4G/ReBAR、鸡血甜点预设 | **仅限**：已确认 **GPT 分区系统盘（UEFI 引导）** + 支持纯 UEFI/GOP 且兼容 Above 4G/ReBAR 的主流显卡 |
 
 > ⚠️ **未实机测试**｜基于精粤官方压缩包 `X99M-G D3 ARGB v2.2.rar` 内“原版BIOS”制作（未采用包内旧版鸡血 BIOS），已通过 `x99_rom_inspect.py`、`x99_bios_localize.py`、`audit_dxe_driver.py` 与 `UEFIExtract_win64.exe` 全量机审。欢迎前往 [GitHub Discussions](https://github.com/snow930/SnowMod-X99BIOS/discussions) 反馈稳定性与传感器/ReBAR 表现。
 
@@ -37,8 +37,8 @@
 ## 2. 魔改特性（SnowMod-X99BIOS v5.6）
 
 - **微码与鸡血调压**：移除 `0x000306F2` 微码（保留 `0x306F1`/`0x406F0`/`0x406F1`、`MPDT` 锁定原位与 `FIT` 指针）；注入 `A134C001` v5.5 动态全核睿频与 IA/CLR/SA 负压驱动 + `PpmInitialize` 三点防覆写（`sigB`）+ `A134S3Pei` v5.5 S3 恢复（`FV[2]`）。
-- **原生 Resizable BAR**：保留原厂原生 `PciBus` Resizable BAR 支持（`Above 4G` 偏移 `0x47`，`Re-Size BAR` 偏移 `0x48`），甜点版默认开启。
-- **菜单解锁与四重默认同步**：解锁 `OverClocking Feature` (`Form 0x03F0`) 与 `XE Ratio Limit` (`Form 0x0381`)，`Memory Timings & Voltage Override` (`Form 0x0081`) 原厂已开放；甜点版四重同步开启 `Above 4G`、`Re-Size BAR`、`OverClocking Feature`、关闭 `CSM`、OpROM 设 `UEFI`、`Package C State = C0/C1`、`CPU C6 report = Disabled`、`PCH DMI ASPM = Disabled`、`PL1 Ovrd = Enabled`、`PL1 = Auto (1.2x/1.4x TDP)`、`PL1 Tau = 56s`、三路负压前缀 `[-]`（`Core = 30 mV`、`CLR = 20 mV`、`SA = 0 mV`）；同时提供全量恢复原厂默认值的 `_DEF` 伴随版。
+- **原生 Resizable BAR**：保留原厂原生 `PciBus` Resizable BAR 支持（`Above 4G` 偏移 `0x47`，`Re-Size BAR` 偏移 `0x48`），甜点预设版默认开启。
+- **菜单解锁与四重默认同步**：解锁 `OverClocking Feature` (`Form 0x03F0`) 与 `XE Ratio Limit` (`Form 0x0381`)，`Memory Timings & Voltage Override` (`Form 0x0081`) 原厂已开放；甜点预设版四重同步开启 `Above 4G`、`Re-Size BAR`、`OverClocking Feature`、关闭 `CSM`、OpROM 设 `UEFI`、`Package C State = C0/C1`、`CPU C6 report = Disabled`、`PCH DMI ASPM = Disabled`、`PL1 Ovrd = Enabled`、`PL1 = Auto (1.2x/1.4x TDP)`、`PL1 Tau = 56s`、三路负压前缀 `[-]`（`Core = 30 mV`、`CLR = 20 mV`、`SA = 0 mV`）；同时提供全量恢复原厂默认值的 `_DEF` 伴随版。
 - **品牌印记与专业汉化**：`AMITSE` 顶底栏 + `SnowModBrandDxe` (`5A90D301`) + 自适应 `SnowModGopLogoDxe` (`5A90D302`)；`SimSun 16px` 双语汉化（895 字形，0 缺字，含 `Above 4G` 防乱码警示）。
 
 ## 3. 镜像校验值

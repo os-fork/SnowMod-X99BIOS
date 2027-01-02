@@ -1,11 +1,11 @@
 # 超微 Supermicro X10DRi（BIOS 3.4a，SnowMod-X99BIOS v5.6 编程器专用定制版）
 
-> **固件选版 · 下载前必看**：不带 `_DEF` 的正式固件是**甜点调优版**；带 `_DEF` 的是**兼容默认版**。兼容默认版仍保留本板 SnowMod 魔改功能，仅采用兼容性默认设置，并非未修改的原厂 BIOS。不确定显卡 GOP、引导方式或供电散热时，优先选兼容默认版（须先核对 PCB/$FID 与本板刷写说明）。8MB BIOS 区与 16MB 整片不能混用。
+> **固件选版 · 下载前必看**：不带 `_DEF` 的正式固件是**甜点预设版**；带 `_DEF` 的是**兼容默认版**。兼容默认版仍保留本板 SnowMod 魔改功能，仅采用兼容性默认设置，并非未修改的原厂 BIOS。不确定显卡 GOP、引导方式或供电散热时，优先选兼容默认版（须先核对 PCB/$FID 与本板刷写说明）。8MB BIOS 区与 16MB 整片不能混用。
 
 | 中文版本与容量 | 实际固件文件名（保持不变） |
 | --- | --- |
 | 🛡️ 兼容默认版（DEF） · 16MB 整片 | `X10DRIZH_DEF.ROM` |
-| ⚡ 甜点调优版 · 16MB 整片 | `X10DRIZH.ROM` |
+| ⚡ 甜点预设版 · 16MB 整片 | `X10DRIZH.ROM` |
 
 
 > `兼容性体检.bat` 只读检测硬件，不运行 FPT。检查内容后按 C 复制。反馈时仅分享兼容性 JSON，切勿公开原始日志或备份。
@@ -15,9 +15,9 @@
 | 版本 | 镜像文件 | 默认预设 | 适用场景 |
 | :--- | :--- | :--- | :--- |
 | **兼容默认版（`_DEF`）** | `X10DRIZH_DEF.ROM` | 保留全部魔改功能（含解锁 `IntelRCSetup` / 双路鸡血 / `ReBarDxe`）；开 CSM、关 4G、`0 mV` | **MBR 系统盘（传统 Legacy 引导）必选！** 老显卡 / 矿卡 / 无 UEFI GOP 亮机卡 / 不确定分区表或兼容性 |
-| **甜点调优版** | `X10DRIZH.ROM` | 关 CSM、开 4G、OpROM 纯 UEFI、鸡血与功耗墙甜点预设（`-30/-20 mV`、`56s`、`C0/C1`、`OC Lock=Disable`） | **仅限**：已确认 **GPT 分区系统盘（UEFI 引导）** + 支持纯 UEFI/GOP 且兼容 Above 4G/ReBAR 的主流显卡 |
+| **甜点预设版** | `X10DRIZH.ROM` | 关 CSM、开 4G、OpROM 纯 UEFI、鸡血与功耗墙甜点预设（`-30/-20 mV`、`56s`、`C0/C1`、`OC Lock=Disable`） | **仅限**：已确认 **GPT 分区系统盘（UEFI 引导）** + 支持纯 UEFI/GOP 且兼容 Above 4G/ReBAR 的主流显卡 |
 
-> **适用主板**：超微 Supermicro X10DRi（**双路** LGA2011-3 DDR4，正统 C612 / `SPS 3.1.3.72`，`PCHSTRP0 = 0x41209783`，`$FID = 00728007`，官方 BIOS `3.4a` `2021-08-16`，16 MB SPI Flash；`X10DRi-T` / `X10DRi-LN4F` 等衍生型号未在本版纳入适配与校验范围，请勿混刷） ｜ **验证状态**：✅ **社区已实测**（[Discussion #86](https://github.com/snow930/SnowMod-X99BIOS/discussions/86)：双 E5-2699 v3 / 4×8GB DDR4 / RX580 8GB，甜点调优版正常点亮、ReBAR 已开启；FID、具体镜像及刷写方法未在打卡中填写） —— **仅限 SPI 编程器整片 16 MB 刷写！**
+> **适用主板**：超微 Supermicro X10DRi（**双路** LGA2011-3 DDR4，正统 C612 / `SPS 3.1.3.72`，`PCHSTRP0 = 0x41209783`，`$FID = 00728007`，官方 BIOS `3.4a` `2021-08-16`，16 MB SPI Flash；`X10DRi-T` / `X10DRi-LN4F` 等衍生型号未在本版纳入适配与校验范围，请勿混刷） ｜ **验证状态**：✅ **社区已实测**（[Discussion #86](https://github.com/snow930/SnowMod-X99BIOS/discussions/86)：双 E5-2699 v3 / 4×8GB DDR4 / RX580 8GB，甜点预设版正常点亮、ReBAR 已开启；FID、具体镜像及刷写方法未在打卡中填写） —— **仅限 SPI 编程器整片 16 MB 刷写！**
 > **快速入口**：[English](README_EN.md) ｜ 来源：[GitHub Discussion #80](https://github.com/snow930/SnowMod-X99BIOS/discussions/80)
 
 基于超微官方干净原厂 [`原厂底包/X10DRI1.816`](原厂底包/X10DRI1.816)（`3.4a`，`2021-08-16`，MD5 `c2da43e4e4064546f81f21d28cc497e3`，未采用用户第三方改标 Lenovo 的备份包）深度定制。由于超微 X10 Grantley 平台带官方 FDT/ME 保护且未验证 Windows `fptw64` 刷写，本板**不提供 `_8M.bin` 与 Windows 一键刷写脚本，严禁使用超微 `AFUDOSU`/`afuefi` 直接强刷魔改包**；请使用 **CH341A / RT809F 等 SPI 编程器**整片写入 16 MB `.ROM`。
@@ -46,9 +46,9 @@
 > [!CAUTION]
 > 1. **仅限 SPI 编程器整片 16 MB 刷写**：刷前务必保存好本机完整 16 MB 原始备份！**严禁使用超微 `AFUDOSU` / `afuefi` 或常规 8 MB Windows 脚本强刷魔改包**。
 > 2. **清 CMOS**：写入完成装回后，务必**断电清一次 CMOS**（或开机进 BIOS 加载优化默认再保存重启）。
-> 3. **开启 Resizable BAR**：在纯 UEFI + GPT 系统下，以管理员身份运行目录内 `ReBarState.exe`，输入 **`32`** 回车后重启即可（甜点版已默认开启 `Above 4G`、关闭 `CSM` 并设为 `UEFI only`）。
+> 3. **开启 Resizable BAR**：在纯 UEFI + GPT 系统下，以管理员身份运行目录内 `ReBarState.exe`，输入 **`32`** 回车后重启即可（甜点预设版已默认开启 `Above 4G`、关闭 `CSM` 并设为 `UEFI only`）。
 > 4. **避免中文 BIOS 乱码**：使用 `_DEF` 或开启 CSM 时，**切勿在 `视频 = 传统模式 (Legacy)` 下直接开启 `大于 4G 地址解码`**；若已乱码，断电清 CMOS 恢复。
-> 5. **双路与服务器安全**：本板默认保持 `BIOS Lock = 1`、`Host Flash Lock-Down = 1`、`ACPI Sleep State = 0 (Suspend Disabled)`（兼容 IPMI/BMC；如需 S3 睡眠可在已解锁的 `Hide ACPI Settings` 手动开启，已配套 `A134S3Pei`）；甜点版已将 `Overclocking Lock @ 0x13DC` 设为 `1 (Disable)`（原厂 `0 = Enable`）。
+> 5. **双路与服务器安全**：本板默认保持 `BIOS Lock = 1`、`Host Flash Lock-Down = 1`、`ACPI Sleep State = 0 (Suspend Disabled)`（兼容 IPMI/BMC；如需 S3 睡眠可在已解锁的 `Hide ACPI Settings` 手动开启，已配套 `A134S3Pei`）；甜点预设版已将 `Overclocking Lock @ 0x13DC` 设为 `1 (Disable)`（原厂 `0 = Enable`）。
 
 ---
 

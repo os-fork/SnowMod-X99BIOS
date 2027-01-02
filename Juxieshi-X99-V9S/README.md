@@ -1,13 +1,13 @@
 # 巨械师 MACHINIST X99-V9S（定制版 BIOS）
 
-> **固件选版 · 下载前必看**：不带 `_DEF` 的正式固件是**甜点调优版**；带 `_DEF` 的是**兼容默认版**。兼容默认版仍保留本板 SnowMod 魔改功能，仅采用兼容性默认设置，并非未修改的原厂 BIOS。不确定显卡 GOP、引导方式或供电散热时，优先选兼容默认版（须先核对 PCB/$FID 与本板刷写说明）。8MB BIOS 区与 16MB 整片不能混用。
+> **固件选版 · 下载前必看**：不带 `_DEF` 的正式固件是**甜点预设版**；带 `_DEF` 的是**兼容默认版**。兼容默认版仍保留本板 SnowMod 魔改功能，仅采用兼容性默认设置，并非未修改的原厂 BIOS。不确定显卡 GOP、引导方式或供电散热时，优先选兼容默认版（须先核对 PCB/$FID 与本板刷写说明）。8MB BIOS 区与 16MB 整片不能混用。
 
 | 中文版本与容量 | 实际固件文件名（保持不变） |
 | --- | --- |
 | 🛡️ 兼容默认版（DEF） · 8MB BIOS 区 | `JXV9SZH_DEF_8M.bin` |
-| ⚡ 甜点调优版 · 8MB BIOS 区 | `JXV9SZH_8M.bin` |
+| ⚡ 甜点预设版 · 8MB BIOS 区 | `JXV9SZH_8M.bin` |
 | 🛡️ 兼容默认版（DEF） · 16MB 整片 | `JXV9SZH_DEF.ROM` |
-| ⚡ 甜点调优版 · 16MB 整片 | `JXV9SZH.ROM` |
+| ⚡ 甜点预设版 · 16MB 整片 | `JXV9SZH.ROM` |
 
 
 > `兼容性体检.bat` 只读检测硬件，不运行 FPT。检查内容后按 C 复制。反馈时仅分享兼容性 JSON，切勿公开原始日志或备份。
@@ -19,7 +19,7 @@
 | 版本 | 镜像文件 | 默认预设 | 适用场景 |
 | :--- | :--- | :--- | :--- |
 | **兼容默认版（`_DEF`）** | `JXV9SZH_DEF_8M.bin` | 保留全部魔改功能；开 CSM、关 4G/ReBAR、`0 mV` | **MBR 系统盘（传统 Legacy 引导）必选！** 老显卡（如 `R9 390` 等不支持 ReBAR 的老卡）/ 矿卡 / 无 UEFI GOP 亮机卡 / 不确定分区表或兼容性 |
-| **甜点调优版** | `JXV9SZH_8M.bin` | 关 CSM、开 4G/ReBAR、鸡血甜点预设 | **仅限**：已确认 **GPT 分区系统盘（UEFI 引导）** + 支持纯 UEFI/GOP 且兼容 Above 4G/ReBAR 的主流显卡 |
+| **甜点预设版** | `JXV9SZH_8M.bin` | 关 CSM、开 4G/ReBAR、鸡血甜点预设 | **仅限**：已确认 **GPT 分区系统盘（UEFI 引导）** + 支持纯 UEFI/GOP 且兼容 Above 4G/ReBAR 的主流显卡 |
 
 > **适用主板**：巨械师 MACHINIST X99-V9S（`G796K-V1.0`，单路 LGA2011-3 DDR4，非 C612 8 系芯片组 / `ME 9.1.40.1000` 家族，`PCHSTRP0=0x0020D483`，`$FID = G796K010`，`2025-09-05`，16 MB SPI Flash） ｜ **验证状态**：⚠️ 暂未实机测试（欢迎刷入实测打卡反馈！）
 > **快速入口**：[📥 下载一键刷写套件](https://github.com/snow930/SnowMod-X99BIOS/releases/download/JXV9S/Juxieshi-X99-V9S-flash-kit.zip) ｜ [English](README_EN.md)
@@ -32,8 +32,8 @@
 
 - **专为玩家重构的中英对照与批注菜单**：基于原厂英文 `AMITSE`、`Setup` 与 `Platform` 汉化，右栏帮助置顶 `[Original English Name]` 英文原名对照与 **`[本固件]`** 实效批注（含 `Above 4G Decoding`、`CSM Support`、`ACPI Sleep State`、`OverClocking Feature` 等防乱码与调压说明）；嵌入 `SimSun 16px` 点阵字库 **`918` 字形**，**0 缺字**、术语黑名单 **0** 命中。
 - **E5 v3 全核鸡血 + IA/CLR/SA 三路独立负压 & 功耗墙解耦**：内置 `A134C001` v5.6 主引擎（`IntelSetup = 0x17CA`，诊断变量 `JxV9sA134Dig`）与 `PpmInitialize` 3 点防覆写补丁，支持核心（IA）、环形总线（CLR）与系统代理（SA）三路 `5–110 mV` 独立负压，并解耦 `PpmInitialize` 使 PL1/PL2（默认 `Auto` 按出厂熔丝 TDP 运行，手动上限 `300W/350W`）可按菜单生效；插 E5 v4 自动跳过倍频解锁并保留调压。本板为**单路主板**，不含 `*MpAll` 双路同步驱动。
-- **原厂原生 `PciBus` Resizable BAR 双开关（免工具）**：**未改动原厂 `PciBus` 二进制**，完整保留原厂原生 ReBAR 引擎，并提供 **`Above 4G Decoding @ Setup[0x0041]`** 与 **`Re-Size BAR Support @ Setup[0x0042]`** 双开关；甜点版默认同时启用两项并禁用 `CSM`，**不需要运行 `ReBarState.exe`**。
-- **隐藏菜单解锁 + 原厂 `Form 0x0081` + 洁净 NVRAM**：解锁 `0x03F0`（`OverClocking Feature`）、`0x007D`/`0x007E`（`Page Policy` / `Memory Training`）与 `0x0381`（`XE Ratio Limit`）；原厂已开放 **`Form 0x0081`**（`Memory Timings & Voltage Override`）并全量同步 `$SPF` 偏移；清理底包遗留脏 NVAR，将双 NVRAM 卷收敛至干净单份 `StdDefaults` + 四重默认存储。甜点版保留原厂 `ACPI Sleep State = S3`、`CSM = Disabled`、`Storage/Video = UEFI`、Package `C2`、禁用 `C3`/`C6`/`DMI ASPM`、`OverClocking Feature = Enabled`、`Offset Prefix = [-]`；`_DEF` 版保留原厂 CSM 开启与 Legacy 默认。
+- **原厂原生 `PciBus` Resizable BAR 双开关（免工具）**：**未改动原厂 `PciBus` 二进制**，完整保留原厂原生 ReBAR 引擎，并提供 **`Above 4G Decoding @ Setup[0x0041]`** 与 **`Re-Size BAR Support @ Setup[0x0042]`** 双开关；甜点预设版默认同时启用两项并禁用 `CSM`，**不需要运行 `ReBarState.exe`**。
+- **隐藏菜单解锁 + 原厂 `Form 0x0081` + 洁净 NVRAM**：解锁 `0x03F0`（`OverClocking Feature`）、`0x007D`/`0x007E`（`Page Policy` / `Memory Training`）与 `0x0381`（`XE Ratio Limit`）；原厂已开放 **`Form 0x0081`**（`Memory Timings & Voltage Override`）并全量同步 `$SPF` 偏移；清理底包遗留脏 NVAR，将双 NVRAM 卷收敛至干净单份 `StdDefaults` + 四重默认存储。甜点预设版保留原厂 `ACPI Sleep State = S3`、`CSM = Disabled`、`Storage/Video = UEFI`、Package `C2`、禁用 `C3`/`C6`/`DMI ASPM`、`OverClocking Feature = Enabled`、`Offset Prefix = [-]`；`_DEF` 版保留原厂 CSM 开启与 Legacy 默认。
 - **Win10/11 微码安全旁路**：配套 `微码开关工具.bat`，以微软原厂签名文件原位占位替代，避免直接删除 `System32\mcupdate_GenuineIntel.dll` 引发的开机修复循环。
 
 ---
@@ -44,7 +44,7 @@
 > 1. **核对主板版本与内存类型（单路 DDR4，严禁跨刷）**：本固件**仅限巨械师 MACHINIST X99-V9S（`G796K-V1.0`，单路 LGA2011-3 DDR4，非 C612 8 系芯片组 / `ME 9.1.40.1000` 家族，`PCHSTRP0=0x0020D483`，`$FID = G796K010`，`2025-09-05`，16 MB SPI Flash）**；**严禁与新批次 `X99-V9S`（`$FID = MV872000`，`2026-07-08`，`NCT6796D`，请改用 [`Juxieshi-X99-V9S-MV872000`](../Juxieshi-X99-V9S-MV872000/)）、巨械师 DDR3 版 `X99-K9-D3`（`X9XK9007`）、`X99-K9 V5.2`（`X9XK9008`）或其他品牌 X99 主板混刷，跨刷必砖！** 本版本容器、PE 校验和、IFR/`$SPF` 与字库覆盖检查均已通过，但**暂未实机测试**，首次刷写务必保留原厂备份；如刷后卡码/黑屏，请直接使用编程器整片写回 16MB 完整 `.ROM` 或原机备份（严禁把 `_8M.bin` 夹写进 16MB 芯片）。
 > 2. **选对版本**：请严格按上方「选版必看」对照表选择；**MBR 系统盘与不支持 ReBAR 的老卡必选 `JXV9SZH_DEF_8M.bin`**。
 > 3. **优先只刷 8MB BIOS 区**：解压到**纯英文短路径**（例如 `C:\JXV9S\`），优先运行 **`一键刷写BIOS.bat`** 仅刷后 8MB，不动原厂 IFD/ME，风险最低且自带回读校验。
-> 4. **避免中文 BIOS 乱码**：使用 `_DEF` 兼容默认版或开启 CSM 时，**切勿在 `视频 (Video) = 传统模式 (Legacy)` 状态下直接开启 `大于 4G 地址解码`（Above 4G Decoding）**（会导致传统 VBE 初始化失败、回退 80×25 纯文本模式而满屏乱码）。现代 UEFI 显卡如需开启 4G/ReBAR，请直接刷甜点版并断电清 CMOS，或在 BIOS 内按顺序操作：**先将 `CSM → 视频` 改为 `UEFI` 保存重启 → 再禁用 `CSM` → 最后开启 `Above 4G` / `ReBAR`**；无 GOP 老卡/矿卡保持 `_DEF` 默认关闭 4G 即可。若已出现乱码，断电清 CMOS 即可恢复。
+> 4. **避免中文 BIOS 乱码**：使用 `_DEF` 兼容默认版或开启 CSM 时，**切勿在 `视频 (Video) = 传统模式 (Legacy)` 状态下直接开启 `大于 4G 地址解码`（Above 4G Decoding）**（会导致传统 VBE 初始化失败、回退 80×25 纯文本模式而满屏乱码）。现代 UEFI 显卡如需开启 4G/ReBAR，请直接刷甜点预设版并断电清 CMOS，或在 BIOS 内按顺序操作：**先将 `CSM → 视频` 改为 `UEFI` 保存重启 → 再禁用 `CSM` → 最后开启 `Above 4G` / `ReBAR`**；无 GOP 老卡/矿卡保持 `_DEF` 默认关闭 4G 即可。若已出现乱码，断电清 CMOS 即可恢复。
 
 ---
 
@@ -65,20 +65,20 @@
 
 | 菜单位置（`Intel 平台设置 → 超频设置`） | 新手推荐值 | 大白话作用 |
 |---|---|---|
-| `超频设置 → 超频功能总开关` | `启用`（甜点版已默认；`_DEF` 请手动启用） | 鸡血与调压总开关；禁用后驱动不改任何 MSR |
+| `超频设置 → 超频功能总开关` | `启用`（甜点预设版已默认；`_DEF` 请手动启用） | 鸡血与调压总开关；禁用后驱动不改任何 MSR |
 | `处理器核心 (Core) → 核心最大超频倍频` | `0`（自动满血）或 `36` | `0` 自动解锁全核最高睿频；想降温降噪可手动填倍频封顶 |
 | `处理器核心 (Core) → 核心电压偏移 / 偏移符号` | `50` ~ `65` / **`[-]`** | 从 `-50 mV` 起步烤机测试（`5 mV` 步进，范围 `5–110 mV`） |
 | `环形总线 (CLR/Ring) → 环形总线最大倍频` | `28` / `29`（默认 `0` = 自动） | 大内存高负载下退 1~2 档可提升缓存与 IMC 稳定性 |
 | `环形总线 (CLR/Ring) → 环形总线电压偏移 / 偏移符号` | `35` ~ `45` / **`[-]`** | 大内存建议别拉太低，避免报 WHEA 报错（`5–110 mV`） |
 | `非核心/系统代理 (Uncore) → 非核心 (SA) 电压偏移` | `0` ~ `30` / **`[-]`** | 零售版 Xeon 若不支持 Domain 3 会自动安全跳过（`5–110 mV`） |
-| `CPU C 状态控制 → 封装 C 状态限制 / C3 / C6 报告` | `C0/C1 状态` / `禁用` / `禁用`（甜点版已默认） | 防止大幅降压下轻重负载切换瞬间掉压冻屏 |
+| `CPU C 状态控制 → 封装 C 状态限制 / C3 / C6 报告` | `C0/C1 状态` / `禁用` / `禁用`（甜点预设版已默认） | 防止大幅降压下轻重负载切换瞬间掉压冻屏 |
 | `功耗限制 → 长时/短时功耗限制` | `0`（Auto）或手动设值 | `0` 按 CPU 出厂熔丝 TDP 运行；手设上限 `300W / 350W` 且 `PL2 ≥ PL1` |
 
 > [!WARNING]
-> **调压前必看：`偏移符号` 必须选 `[-]`（负号）！** 甜点版已预设为 `[-]`；`_DEF` 版原厂默认是 `[+]`，请务必先改为 `[-]`，切勿使用 `[+]`（引擎会安全跳过正压）；`A134C001` v5.5 保留 OC Mailbox 防溢出保护 `<= 1000 mV`（锁倍频 E5-26xx v3 仅支持 `[-]`；不锁倍频 XE / 16xx v3 已支持 `[+]` 与固定电压 Override）。
+> **调压前必看：`偏移符号` 必须选 `[-]`（负号）！** 甜点预设版已预设为 `[-]`；`_DEF` 版原厂默认是 `[+]`，请务必先改为 `[-]`，切勿使用 `[+]`（引擎会安全跳过正压）；`A134C001` v5.5 保留 OC Mailbox 防溢出保护 `<= 1000 mV`（锁倍频 E5-26xx v3 仅支持 `[-]`；不锁倍频 XE / 16xx v3 已支持 `[+]` 与固定电压 Override）。
 
 > [!CAUTION]
-> **⚡ v5.6 供电与散热安全警告（必读）**：`v5.6` **甜点版**默认已开启 `PL1 Ovrd = 启用`、`PL1 / PL2 = Auto`（按 CPU 出厂熔丝 TDP **`1.2x / 1.4x`** 运行）、`长期功耗时间窗口 (PL1 Tau) = 56s`、`Core -30 mV` / `CLR -20 mV` / `SA 0 mV` 与 `C0/C1`；**`_DEF` 伴随版保持原厂保守默认**（`0 mV`、`1.0x / 1.2x TDP`、`Tau = 1s`）。**供电散热较弱、无风道直吹或 MOS 管已老化的 X99 主板，建议将 `PL1 Tau` 调回 `1s` / 关闭 `PL1 Ovrd`（或改刷 `_DEF` 版），严禁盲目拉高瓦数或关闭 SVID 通信长时间烤机，以免烧毁供电！**
+> **⚡ v5.6 供电与散热安全警告（必读）**：`v5.6` **甜点预设版**默认已开启 `PL1 Ovrd = 启用`、`PL1 / PL2 = Auto`（按 CPU 出厂熔丝 TDP **`1.2x / 1.4x`** 运行）、`长期功耗时间窗口 (PL1 Tau) = 56s`、`Core -30 mV` / `CLR -20 mV` / `SA 0 mV` 与 `C0/C1`；**`_DEF` 伴随版保持原厂保守默认**（`0 mV`、`1.0x / 1.2x TDP`、`Tau = 1s`）。**供电散热较弱、无风道直吹或 MOS 管已老化的 X99 主板，建议将 `PL1 Tau` 调回 `1s` / 关闭 `PL1 Ovrd`（或改刷 `_DEF` 版），严禁盲目拉高瓦数或关闭 SVID 通信长时间烤机，以免烧毁供电！**
 
 ### 第 3 步：按需开启 Win10/11 微码开关与验证（仅 E5 v3 鸡血需要）
 
@@ -91,13 +91,13 @@
 
 | 现象 | 常见原因 | 处理方式 |
 | :--- | :--- | :--- |
-| 刷完一直进 BIOS、进不了系统 | 误刷甜点版（关 CSM），但原盘是 **MBR 分区** | **先关 `大于 4G 地址解码` 与 `Resizable BAR 支持`** → 开 **`CSM 兼容支持`** → **`存储`** 改 `传统模式 (Legacy)`（**`视频`** 保持 `UEFI` 防乱码）→ 保存重启；或直接改刷 **`JXV9SZH_DEF_8M.bin`** |
-| 进系统变 `640×480` / `Microsoft 基本显示适配器` / 黑白屏 | `R9 390` 等老卡与甜点版 `Above 4G` / `ReBAR` 冲突，或未装驱动 | 进 BIOS 关 **`大于 4G 地址解码`** 与 **`Resizable BAR 支持`**（或改刷 **`JXV9SZH_DEF_8M.bin`**）并重装显卡驱动；黑白屏顺手按 `Win + Ctrl + C` |
+| 刷完一直进 BIOS、进不了系统 | 误刷甜点预设版（关 CSM），但原盘是 **MBR 分区** | **先关 `大于 4G 地址解码` 与 `Resizable BAR 支持`** → 开 **`CSM 兼容支持`** → **`存储`** 改 `传统模式 (Legacy)`（**`视频`** 保持 `UEFI` 防乱码）→ 保存重启；或直接改刷 **`JXV9SZH_DEF_8M.bin`** |
+| 进系统变 `640×480` / `Microsoft 基本显示适配器` / 黑白屏 | `R9 390` 等老卡与甜点预设版 `Above 4G` / `ReBAR` 冲突，或未装驱动 | 进 BIOS 关 **`大于 4G 地址解码`** 与 **`Resizable BAR 支持`**（或改刷 **`JXV9SZH_DEF_8M.bin`**）并重装显卡驱动；黑白屏顺手按 `Win + Ctrl + C` |
 | 刷完开机黑屏 / 无画面 | 老显卡 / 矿卡无 UEFI GOP 支持 | 清 CMOS 或换亮机卡进系统改刷 **`JXV9SZH_DEF_8M.bin`** |
 | 进 BIOS 全屏乱码 | `CSM 视频 = 传统 (Legacy)` 下开了 `Above 4G` | 断电清 CMOS 恢复；切勿两者同开 |
 
 **Q：刷完开机黑屏或老显卡无画面显示怎么办？**  
-A：甜点版默认关闭了 CSM（纯 UEFI）。如果您使用的是不支持 UEFI GOP 的老旧显卡/矿卡，请改刷 **`[2]` 兼容默认版（`JXV9SZH_DEF_8M.bin`）**，或临时用带 GOP 的显卡进入 BIOS 开启 `CSM 兼容支持`。
+A：甜点预设版默认关闭了 CSM（纯 UEFI）。如果您使用的是不支持 UEFI GOP 的老旧显卡/矿卡，请改刷 **`[2]` 兼容默认版（`JXV9SZH_DEF_8M.bin`）**，或临时用带 GOP 的显卡进入 BIOS 开启 `CSM 兼容支持`。
 
 **Q：进系统后 GPU-Z 显示 `Resizable BAR` 仍是 `Disabled` 怎么排查？**  
 A：请依次检查：
@@ -133,11 +133,11 @@ A：
    * 在 `FV[3]` 注入 32 位 XIP PEI 驱动 `A134S3Pei`（`@0x6DE590`，XIP base `0xFFEDE5E8`），实现 S3 唤醒全状态恢复。
 4. **原厂原生 `PciBus` Resizable BAR（零二进制改动）**
    * 完整保留原厂原生 ReBAR `PciBus`（GUID `3C1DE39F-D207-408A-AACC-731CFB7F1DD7`，`0x811D` 字节，Setup 策略偏移已核验），**未改动原厂 `PciBus` 二进制，无需 `ReBarState.exe`**；
-   * 提供独立双开关：`Above 4G Decoding @ Setup[0x0041]` 与 `Re-Size BAR Support @ Setup[0x0042]`；甜点版默认同时启用并禁用 `CSM`，`_DEF` 保持原厂默认关闭。
+   * 提供独立双开关：`Above 4G Decoding @ Setup[0x0041]` 与 `Re-Size BAR Support @ Setup[0x0042]`；甜点预设版默认同时启用并禁用 `CSM`，`_DEF` 保持原厂默认关闭。
 5. **隐藏菜单解锁、`$SPF` 同步、洁净 NVRAM 与默认值**
    * 解锁隐藏菜单：`0x03F0`（`OverClocking Feature`，Platform Gate `0x16A23: 0x00 → 0xFF`）、`0x007D`/`0x007E`（`Page Policy` / `Memory Training`，Gate `0x38ABC: 0x46 → 0x47`）与 `0x0381`（`XE Ratio Limit`，Gate `0x3B8B9: 0x46 → 0x47`）；原厂已开放 `Form 0x0081`（`Memory Timings & Voltage Override`）并全量同步 `$SPF` 偏移；
    * 清理底包遗留脏 NVAR：清空 `FV[0]` 旧 NVAR 区（`0x01AA8..0x3FFF0`），并将备份 NVRAM 卷 `FV[1]`（`0x40000..0x80000`）写为全 `0xFF`，收敛为干净单份 `StdDefaults`；
-   * 四重默认存储（NVRAM `StdDefaults`、`9221315B` 默认模板、`$SPF` 与 `Setup/Platform` IFR）同步：甜点版保留原厂 `ACPI Sleep State = S3`、`CSM = Disabled`、`Storage/Video = UEFI`、封装 `C2`、禁用 `C3`/`C6`/`DMI ASPM`、`OverClocking Feature = Enabled`、`Offset Prefix = [-]`；
+   * 四重默认存储（NVRAM `StdDefaults`、`9221315B` 默认模板、`$SPF` 与 `Setup/Platform` IFR）同步：甜点预设版保留原厂 `ACPI Sleep State = S3`、`CSM = Disabled`、`Storage/Video = UEFI`、封装 `C2`、禁用 `C3`/`C6`/`DMI ASPM`、`OverClocking Feature = Enabled`、`Offset Prefix = [-]`；
    * **`JXV9SZH_DEF_8M.bin` / `JXV9SZH_DEF.ROM`**：完整保留全部魔改功能与汉化字库，仅将默认存储恢复为原厂默认设置（原厂 CSM 开启、`Storage/Video = Legacy`、`Above 4G`/`Re-Size BAR` 默认关闭、`OverClocking Feature` 默认关闭、`Offset Prefix` 默认 `[+]`；原厂 `ACPI Sleep State = S3` 保持不变）。
 6. **精准微码清理（兼容 E5 v3 鸡血与 E5 v4 直插，锁定 `MPDT` / `FIT`）**
    * 底包微码：`0x0306F0 (rev=0xFFFF0017)`、`0x0306F1 (rev=0x14)`、`0x0306F2 (rev=0x43)`、`0x0406F0 (rev=0x14)`、`0x0406F1 (rev=0x0B000036)`；

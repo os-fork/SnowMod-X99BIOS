@@ -1,13 +1,13 @@
 # 科脑 / PlexHD X99-EV3 V1.23（定制版 BIOS）
 
-> **固件选版 · 下载前必看**：不带 `_DEF` 的正式固件是**甜点调优版**；带 `_DEF` 的是**兼容默认版**。兼容默认版仍保留本板 SnowMod 魔改功能，仅采用兼容性默认设置，并非未修改的原厂 BIOS。不确定显卡 GOP、引导方式或供电散热时，优先选兼容默认版（须先核对 PCB/$FID 与本板刷写说明）。8MB BIOS 区与 16MB 整片不能混用。
+> **固件选版 · 下载前必看**：不带 `_DEF` 的正式固件是**甜点预设版**；带 `_DEF` 的是**兼容默认版**。兼容默认版仍保留本板 SnowMod 魔改功能，仅采用兼容性默认设置，并非未修改的原厂 BIOS。不确定显卡 GOP、引导方式或供电散热时，优先选兼容默认版（须先核对 PCB/$FID 与本板刷写说明）。8MB BIOS 区与 16MB 整片不能混用。
 
 | 中文版本与容量 | 实际固件文件名（保持不变） |
 | --- | --- |
 | 🛡️ 兼容默认版（DEF） · 8MB BIOS 区 | `EV3V123ZH_DEF_8M.bin` |
-| ⚡ 甜点调优版 · 8MB BIOS 区 | `EV3V123ZH_8M.bin` |
+| ⚡ 甜点预设版 · 8MB BIOS 区 | `EV3V123ZH_8M.bin` |
 | 🛡️ 兼容默认版（DEF） · 16MB 整片 | `EV3V123ZH_DEF.ROM` |
-| ⚡ 甜点调优版 · 16MB 整片 | `EV3V123ZH.ROM` |
+| ⚡ 甜点预设版 · 16MB 整片 | `EV3V123ZH.ROM` |
 
 
 > `兼容性体检.bat` 只读检测硬件，不运行 FPT。检查内容后按 C 复制。反馈时仅分享兼容性 JSON，切勿公开原始日志或备份。
@@ -19,13 +19,13 @@
 | 版本 | 镜像文件 | 默认预设 | 适用场景 |
 | :--- | :--- | :--- | :--- |
 | **兼容默认版（`_DEF`）** | `EV3V123ZH_DEF_8M.bin` | 保留全部魔改功能；开 CSM、关 4G/ReBAR、`0 mV` | **MBR 系统盘（传统 Legacy 引导）必选！** 老显卡（如 `R9 390` 等不支持 ReBAR 的老卡）/ 矿卡 / 无 UEFI GOP 亮机卡 / 不确定分区表或兼容性 |
-| **甜点调优版** | `EV3V123ZH_8M.bin` | 关 CSM、开 4G/ReBAR、鸡血甜点预设 | **仅限**：已确认 **GPT 分区系统盘（UEFI 引导）** + 支持纯 UEFI/GOP 且兼容 Above 4G/ReBAR 的主流显卡 |
+| **甜点预设版** | `EV3V123ZH_8M.bin` | 关 CSM、开 4G/ReBAR、鸡血甜点预设 | **仅限**：已确认 **GPT 分区系统盘（UEFI 引导）** + 支持纯 UEFI/GOP 且兼容 Above 4G/ReBAR 的主流显卡 |
 
 > **适用主板**：科脑 / PlexHD / Atermiter `ZX-99EV3 V1.23`（基于实机备份的华南 `X99-TF` 通刷底包，`$FID: GHX99014` / `2019-10-28` / Intel ME `9.1.37.1002`，**非科脑原厂底包**；不同于后期 `V1.51 / A9EV3403`，请勿混刷）
 > **验证状态**：⚠️ 暂未实机测试（已完成完整固件结构、校验和、字库、`$SPF`/NVAR 四重默认值与指令级重定位静态校验，尚待实机上电反馈）
 > **快速入口**：[📦 下载整合刷写包（Release Zip）](https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-EV3-V1.23/X99-EV3-V1.23-flash-kit.zip) · [📄 实机底包备份（X99-TF / GHX99014）](原厂底包/ZX-99EV3_V1.23.bin)
 
-本定制版 BIOS 基于 `ZX-99EV3 V1.23` 实机备份底包 [`原厂底包/ZX-99EV3_V1.23.bin`](原厂底包/ZX-99EV3_V1.23.bin) 深度定制（**经校验该实机底包实际为早期华南金牌 `HUANANZHI X99-TF` 通刷固件：`$FID: GHX99014`、编译日期 `2019-10-28`、Intel ME `9.1.37.1002`、SMBIOS Type 2 `HUANANZHI / X99-TF`，并非科脑官方原厂 `ZX-99EV3` 底包**），提供**中英对照与批注菜单、E5 v3 动态全核睿频与核/环/SA 三路独立降压（`A134C001` v5 + `PpmInitialize` 三点防覆写补丁）、`ReBarDxe` 可调 Resizable BAR 以及隐藏超频菜单全解锁**，同时完整保留底包 IFD/ME、原厂 `PciBus`、温控与网卡/声卡驱动（`v5.2` 已修复移植 `PciBus` 卡 POST `02` 及 `IntelRCSetup` 选项卡缺失问题；`v5.3` 进一步解锁 `XE 倍频限制` 2–24 核、`CPU - 高级电源管理调优`（含 `PP0_CURT_CFG_CTRL_MSR`）、`CPU C/T 状态控制`、`CPU 温控管理`、`Uncore (SA 电压)`、`SVID/FIVR` 与 `TJ-Max 偏移`，并将甜点版默认 `电源技术` 设为 `自定义`）。
+本定制版 BIOS 基于 `ZX-99EV3 V1.23` 实机备份底包 [`原厂底包/ZX-99EV3_V1.23.bin`](原厂底包/ZX-99EV3_V1.23.bin) 深度定制（**经校验该实机底包实际为早期华南金牌 `HUANANZHI X99-TF` 通刷固件：`$FID: GHX99014`、编译日期 `2019-10-28`、Intel ME `9.1.37.1002`、SMBIOS Type 2 `HUANANZHI / X99-TF`，并非科脑官方原厂 `ZX-99EV3` 底包**），提供**中英对照与批注菜单、E5 v3 动态全核睿频与核/环/SA 三路独立降压（`A134C001` v5 + `PpmInitialize` 三点防覆写补丁）、`ReBarDxe` 可调 Resizable BAR 以及隐藏超频菜单全解锁**，同时完整保留底包 IFD/ME、原厂 `PciBus`、温控与网卡/声卡驱动（`v5.2` 已修复移植 `PciBus` 卡 POST `02` 及 `IntelRCSetup` 选项卡缺失问题；`v5.3` 进一步解锁 `XE 倍频限制` 2–24 核、`CPU - 高级电源管理调优`（含 `PP0_CURT_CFG_CTRL_MSR`）、`CPU C/T 状态控制`、`CPU 温控管理`、`Uncore (SA 电压)`、`SVID/FIVR` 与 `TJ-Max 偏移`，并将甜点预设版默认 `电源技术` 设为 `自定义`）。
 
 ---
 
@@ -36,7 +36,7 @@
 - **支持 `ReBarDxe` Resizable BAR（搭配 `ReBarState.exe`）**：为兼容早期 `ZX-99EV3 V1.23`（`GHX99014`）硬件基座、避免跨代移植 `PciBus` 触发卡 POST `02`，`v5.3` 延续 `v5.2` 兼容方案，保留原厂 `PciBus` 并注入 `ReBarDxe` 驱动（默认关闭 CSM 并启用 `Above 4G Decoding`），进系统后以管理员运行目录内 `ReBarState.exe` 输入 `32` 回车重启即可启用 Resizable BAR。
 - **隐藏超频、电源管理与内存调节菜单全解锁**：解锁 `OverClocking Feature`（超频设置）、`Page Policy`（页面策略）、`Memory Training`（内存训练）与 `XE Ratio Limit`（`XE 倍频限制`，`v5.3` 解锁全部 `1–24 核`倍频限制）；`v5.3` 同步解锁 `CPU - 高级电源管理调优`（含 `配置 PP0_CURT_CFG_CTRL_MSR`；`电流限制 (TDC)` 上限 `2040` / `255 A`，推荐填 `2000` / `250 A`，切勿填 `2048`，会溢出 8 位 VR12.5 SVID 上限导致卡 POST `92`，`v5.6` 驱动亦内置 `<= 2040` 钳位保护）、`CPU C 状态控制` / `CPU T 状态控制`、`CPU 温控管理`、`Uncore (SA 电压)`、`SVID/FIVR` 与 `TJ-Max 偏移` 等隐藏菜单（原厂已在 `Memory Configuration` 内开放 `Memory Timings & Voltage Override` 时序电压菜单）。
 - **精准微码清理 & 稳定性调优**：移除 `0x000306F2 rev 0x3D` 微码同时完整保留 `MPDT` 与 E5 v4 `0x000406F1 rev 0x0B00002E`，预设 C0/C1 封装限制、禁用 C6 / PCH DMI ASPM / PCIe Root Port 1~8 L1 Substates / MemTest，兼顾鸡血降压高负载稳定性。
-- **开箱甜点默认（`v5.6`）**：甜点版默认 `电源技术 = 自定义`（`IntelSetup[0x135A] = 2`），在 `Platform` IFR、`FV[0]/FV[1] StdDefaults`（含活跃 `IntelSetup` 尾节点）、`9221315B` 与 `AMITSE $SPF` 四重默认存储同步；`_DEF` 兼容默认版保持原厂 `电源技术 = 节能`（`1`）。
+- **开箱甜点默认（`v5.6`）**：甜点预设版默认 `电源技术 = 自定义`（`IntelSetup[0x135A] = 2`），在 `Platform` IFR、`FV[0]/FV[1] StdDefaults`（含活跃 `IntelSetup` 尾节点）、`9221315B` 与 `AMITSE $SPF` 四重默认存储同步；`_DEF` 兼容默认版保持原厂 `电源技术 = 节能`（`1`）。
 
 ---
 
@@ -44,9 +44,9 @@
 
 > [!CAUTION]
 > 1. **核对主板型号与硬件版本**：请务必确认主板为 **科脑 / PlexHD / Atermiter `ZX-99EV3 V1.23`（16 MB SPI Flash）**。本固件采用实机通刷的 **华南 `HUANANZHI X99-TF`（`$FID: GHX99014`，`2019-10-28`，ME `9.1.37.1002`）** 16 MB 底包基座（**并非科脑自研/官方原厂底包**），与 [`Koenao-X99-EV3/`](../Koenao-X99-EV3/README.md) 的 `V1.51 (A9EV3403)` 固件基座不同，**严禁混刷**！本固件目前 **⚠️ 暂未实机测试**，刷写前务必先备份当前可点亮的完整固件，保证供电稳定、勿在高负载下操作，并建议备好编程器以防万一。
-> 2. **按显卡新旧选择 `[1]` 甜点调优版或 `[2]` 兼容默认版（`_DEF`）**：运行刷写脚本时需交互选择版本——**现代支持 UEFI GOP 的显卡请选 `[1]` 甜点调优版**（默认关闭 CSM、开启 Above 4G 与鸡血/C-State/ASPM/L1 Substates 调优）；**老显卡 / 无 GOP 亮机卡请选 `[2]` 兼容默认版（`EV3V123ZH_DEF_8M.bin` / `EV3V123ZH_DEF.ROM`）**，它会恢复默认开启 CSM、关闭 Above 4G 等原厂默认值以防黑屏，同时完整保留中英对照与批注界面、鸡血调压、微码精简、`ReBarDxe` 与菜单解锁等全部魔改功能。
+> 2. **按显卡新旧选择 `[1]` 甜点预设版或 `[2]` 兼容默认版（`_DEF`）**：运行刷写脚本时需交互选择版本——**现代支持 UEFI GOP 的显卡请选 `[1]` 甜点预设版**（默认关闭 CSM、开启 Above 4G 与鸡血/C-State/ASPM/L1 Substates 调优）；**老显卡 / 无 GOP 亮机卡请选 `[2]` 兼容默认版（`EV3V123ZH_DEF_8M.bin` / `EV3V123ZH_DEF.ROM`）**，它会恢复默认开启 CSM、关闭 Above 4G 等原厂默认值以防黑屏，同时完整保留中英对照与批注界面、鸡血调压、微码精简、`ReBarDxe` 与菜单解锁等全部魔改功能。
 > 3. **优先使用仅刷 8 MB BIOS 区脚本**：Windows 下强烈推荐优先运行 **`一键刷写BIOS.bat`**，仅覆盖 8 MB BIOS 区域，完全不动主板原厂 IFD 与 Intel ME 分区，安全性最高。
-> 4. **避免中文 BIOS 乱码**：使用 `_DEF` 兼容默认版或开启 CSM 时，**切勿在 `视频 (Video) = 传统模式 (Legacy)` 状态下直接开启 `大于 4G 地址解码`（Above 4G Decoding）**（会导致传统 VBE 初始化失败、回退 80×25 纯文本模式而满屏乱码）。现代 UEFI 显卡如需开启 4G/ReBAR，请直接刷甜点版并断电清 CMOS，或在 BIOS 内按顺序操作：**先将 `CSM → 视频` 改为 `UEFI` 保存重启 → 再禁用 `CSM` → 最后开启 `Above 4G` / `ReBAR`**；无 GOP 老卡/矿卡保持 `_DEF` 默认关闭 4G 即可。若已出现乱码，断电清 CMOS 即可恢复。
+> 4. **避免中文 BIOS 乱码**：使用 `_DEF` 兼容默认版或开启 CSM 时，**切勿在 `视频 (Video) = 传统模式 (Legacy)` 状态下直接开启 `大于 4G 地址解码`（Above 4G Decoding）**（会导致传统 VBE 初始化失败、回退 80×25 纯文本模式而满屏乱码）。现代 UEFI 显卡如需开启 4G/ReBAR，请直接刷甜点预设版并断电清 CMOS，或在 BIOS 内按顺序操作：**先将 `CSM → 视频` 改为 `UEFI` 保存重启 → 再禁用 `CSM` → 最后开启 `Above 4G` / `ReBAR`**；无 GOP 老卡/矿卡保持 `_DEF` 默认关闭 4G 即可。若已出现乱码，断电清 CMOS 即可恢复。
 
 ---
 
@@ -58,7 +58,7 @@
 
 ### 第二步：清 CMOS 并按需调节降压 / 倍频
 1. 刷写完成后关机断电清 CMOS（或进 BIOS 按 **`F3`** 加载优化默认值 + **`F4`** 保存退出）。
-2. 此时超频总开关、纯 UEFI、`大于 4G 地址解码`、C0/C1 封装限制均已甜点版默认 `Core -30 mV` / `CLR -20 mV` / `SA 0 mV`、`PL1 Tau = 56s`、`1.2x/1.4x TDP`、`C0/C1`（`_DEF` 保持 `0 mV` 原厂默认）。
+2. 此时超频总开关、纯 UEFI、`大于 4G 地址解码`、C0/C1 封装限制均已甜点预设版默认 `Core -30 mV` / `CLR -20 mV` / `SA 0 mV`、`PL1 Tau = 56s`、`1.2x/1.4x TDP`、`C0/C1`（`_DEF` 保持 `0 mV` 原厂默认）。
 3. 如需调整降压或倍频，进入 **`Intel 平台设置 → 超频设置`** 参考下表微调：
 
 | BIOS 菜单路径（`Intel 平台设置 → 超频设置`） | 推荐值 | 通俗说明 |
@@ -75,7 +75,7 @@
 > **锁倍频 `E5-26xx v3` 调整电压偏移时，下方`偏移符号`必须选择 `[-]`（负压降压）！填写 `[+]` 无效。** `v5.6` 起不锁倍频 `E5-16xx v3 / XE`（`ocBins == 7`）已由 `A134C001 v5.6` 完整接管 `MSR 0x150`，支持固定电压（Override）与 `[+]`/`[-]` 偏移（详见 [E5_16XX_V3_OC_GUIDE.md](../docs/E5_16XX_V3_OC_GUIDE.md)）。
 
 > [!CAUTION]
-> **⚡ v5.6 供电与散热安全警告（必读）**：`v5.6` **甜点版**默认已开启 `PL1 Ovrd = 启用`、`PL1 / PL2 = Auto`（按 CPU 出厂熔丝 TDP **`1.2x / 1.4x`** 运行）、`长期功耗时间窗口 (PL1 Tau) = 56s`、`Core -30 mV` / `CLR -20 mV` / `SA 0 mV` 与 `C0/C1`；**`_DEF` 伴随版保持原厂保守默认**（`0 mV`、`1.0x / 1.2x TDP`、`Tau = 1s`）。**供电散热较弱、无风道直吹或 MOS 管已老化的 X99 主板，建议将 `PL1 Tau` 调回 `1s` / 关闭 `PL1 Ovrd`（或改刷 `_DEF` 版），严禁盲目拉高瓦数或关闭 SVID 通信长时间烤机，以免烧毁供电！**
+> **⚡ v5.6 供电与散热安全警告（必读）**：`v5.6` **甜点预设版**默认已开启 `PL1 Ovrd = 启用`、`PL1 / PL2 = Auto`（按 CPU 出厂熔丝 TDP **`1.2x / 1.4x`** 运行）、`长期功耗时间窗口 (PL1 Tau) = 56s`、`Core -30 mV` / `CLR -20 mV` / `SA 0 mV` 与 `C0/C1`；**`_DEF` 伴随版保持原厂保守默认**（`0 mV`、`1.0x / 1.2x TDP`、`Tau = 1s`）。**供电散热较弱、无风道直吹或 MOS 管已老化的 X99 主板，建议将 `PL1 Tau` 调回 `1s` / 关闭 `PL1 Ovrd`（或改刷 `_DEF` 版），严禁盲目拉高瓦数或关闭 SVID 通信长时间烤机，以免烧毁供电！**
 
 ### 第三步：按需开启 Windows 10/11 微码安全旁路与启用 ReBAR
 - 先用 **CPU-Z / HWiNFO** 检查全核睿频（鸡血）是否已生效：**已生效则无需运行**（实测开启微码旁路可能导致内存延迟增加约 `11–12 ns`）；仅当鸡血未生效时，再右键以管理员身份运行 [`微码开关工具.bat`](微码开关工具.bat) 按 **`Y`** 启用微软签名微码旁路并重启（随时可再次运行按 **`R`** 无损还原；**切勿手动直接删除 `System32\mcupdate_GenuineIntel.dll`**，否则 Win10/11 会进开机修复蓝屏循环）。若使用 E5 v4 或 Linux / ESXi 宿主机可跳过本步。
@@ -87,13 +87,13 @@
 
 | 现象 | 常见原因 | 处理方式 |
 | :--- | :--- | :--- |
-| 刷完一直进 BIOS、进不了系统 | 误刷甜点版（关 CSM），但原盘是 **MBR 分区** | **先关 `大于 4G 地址解码` 与 `Resizable BAR 支持`** → 开 **`CSM 兼容支持`** → **`存储`** 改 `传统模式 (Legacy)`（**`视频`** 保持 `UEFI` 防乱码）→ 保存重启；或直接改刷 **`EV3V123ZH_DEF_8M.bin`** |
-| 进系统变 `640×480` / `Microsoft 基本显示适配器` / 黑白屏 | `R9 390` 等老卡与甜点版 `Above 4G` / `ReBAR` 冲突，或未装驱动 | 进 BIOS 关 **`大于 4G 地址解码`** 与 **`Resizable BAR 支持`**（或改刷 **`EV3V123ZH_DEF_8M.bin`**）并重装显卡驱动；黑白屏顺手按 `Win + Ctrl + C` |
+| 刷完一直进 BIOS、进不了系统 | 误刷甜点预设版（关 CSM），但原盘是 **MBR 分区** | **先关 `大于 4G 地址解码` 与 `Resizable BAR 支持`** → 开 **`CSM 兼容支持`** → **`存储`** 改 `传统模式 (Legacy)`（**`视频`** 保持 `UEFI` 防乱码）→ 保存重启；或直接改刷 **`EV3V123ZH_DEF_8M.bin`** |
+| 进系统变 `640×480` / `Microsoft 基本显示适配器` / 黑白屏 | `R9 390` 等老卡与甜点预设版 `Above 4G` / `ReBAR` 冲突，或未装驱动 | 进 BIOS 关 **`大于 4G 地址解码`** 与 **`Resizable BAR 支持`**（或改刷 **`EV3V123ZH_DEF_8M.bin`**）并重装显卡驱动；黑白屏顺手按 `Win + Ctrl + C` |
 | 刷完开机黑屏 / 无画面 | 老显卡 / 矿卡无 UEFI GOP 支持 | 清 CMOS 或换亮机卡进系统改刷 **`EV3V123ZH_DEF_8M.bin`** |
 | 进 BIOS 全屏乱码 | `CSM 视频 = 传统 (Legacy)` 下开了 `Above 4G` | 断电清 CMOS 恢复；切勿两者同开 |
 
 - **Q：刷完开机黑屏、进不去系统或老显卡不显示怎么办？**
-  - 甜点调优版默认关闭 `CSM` 并开启 `Above 4G Decoding`，部分老显卡或无 UEFI GOP 的亮机卡无法在纯 UEFI 模式下亮屏。
+  - 甜点预设版默认关闭 `CSM` 并开启 `Above 4G Decoding`，部分老显卡或无 UEFI GOP 的亮机卡无法在纯 UEFI 模式下亮屏。
   - 可先清 CMOS 或借支持 UEFI 的显卡进 BIOS 开启 `CSM 兼容支持`；或者重刷时直接选择 **`[2]` 兼容默认版（`EV3V123ZH_DEF_8M.bin` / `EV3V123ZH_DEF.ROM`）**。
 - **Q：为什么 BIOS 里“大于 4G 地址解码”下面没有单独的 `Re-Size BAR` 选项？GPU-Z 显示 `Disabled` 怎么办？**
   - **这是正常现象，并非漏加 ReBAR**：`ZX-99EV3 V1.23` 原厂菜单与 `$SPF` 中未预留独立的 `Re-Size BAR Support` 控件，因此在 `高级 → PCI 子系统设置` 中 **`大于 4G 地址解码` 下方直接就是 `SR-IOV 支持`**。
@@ -129,7 +129,7 @@
    - `v5.3` 原位解锁 `Platform` IFR 内 9 处 `SuppressIf` 常量条件（零 IFR 长度变化，`$SPF` 指针保持有效）：`XE 倍频限制` 2–24 核、`CPU - 高级电源管理调优`（`PowerCTL_MSR` / `PP0_CURT_CFG_CTRL_MSR` 等 6 个子菜单，其中 `电流限制 (TDC)` 上限 `2040` / `255 A`，推荐填 `2000` / `250 A`，切勿填 `2048`，会溢出 8 位 VR12.5 SVID 上限导致卡 POST `92`，`v5.5` 驱动亦内置 `<= 2040` 钳位保护）、`CPU C 状态控制` / `CPU T 状态控制`、`CPU C 状态` 开关、`增强停机状态 (C1E)`、`CPU 温控管理`、`CPU 电源管理调优`、`Filter Pll` / `Adjust Pll` / `Change PllTrim` / `TJ-Max offset` / `SfrTrim` 以及 `Uncore (SA 电压)` / `SVID/FIVR`。
 7. **四重默认存储全同步（含副 `Setup` 隔离与显式 `0x5B` 同步）**
    - 同步更新 `FV_NVRAM StdDefaults`（`FV[0]` + `FV[1]` 镜像，精确跳过 6 字节副 `Setup` 以零污染 `IntelSetup`，并同步活跃 `FV[1] IntelSetup` 尾节点）、`9221315B`、`FE612B72 ($SPF)` 与 `Setup`/`Platform` IFR（含 `CSM` / `Boot option filter` / `Storage` / `Video` 显式 `EFI_IFR_DEFAULT (0x5B)`）：
-     - 甜点调优版：`Above 4G Decoding = Enabled`、`CSM Support = Disabled`、`Boot option filter = UEFI only`、`Storage / Video / Other PCI OpROM = UEFI`、`ACPI Sleep State = Suspend Disabled`、`OverClocking Feature = Enabled`、`Overclocking Lock = Disable`（反向逻辑 raw=`1`）、`CPU C State = Enable`、`Package C State limit = C2 state`、`CPU C3/C6 report = Disable`、`PCH DMI ASPM = Disabled`、`PCIe Root Port 1~8 L1 Substates = Disabled`、`MemTest = Disable`、`Command Timing = Auto`、`电源技术 (Power Technology) = 自定义 (Custom, raw=2)`（`v5.3`，四重默认存储同步：Platform IFR `OneOfOption Value=2 Default`、`FV[0]/FV[1] StdDefaults` 与活跃 `IntelSetup` 尾节点、`9221315B`、`$SPF` 默认值 `DefaultId=0`）。
+     - 甜点预设版：`Above 4G Decoding = Enabled`、`CSM Support = Disabled`、`Boot option filter = UEFI only`、`Storage / Video / Other PCI OpROM = UEFI`、`ACPI Sleep State = Suspend Disabled`、`OverClocking Feature = Enabled`、`Overclocking Lock = Disable`（反向逻辑 raw=`1`）、`CPU C State = Enable`、`Package C State limit = C2 state`、`CPU C3/C6 report = Disable`、`PCH DMI ASPM = Disabled`、`PCIe Root Port 1~8 L1 Substates = Disabled`、`MemTest = Disable`、`Command Timing = Auto`、`电源技术 (Power Technology) = 自定义 (Custom, raw=2)`（`v5.3`，四重默认存储同步：Platform IFR `OneOfOption Value=2 Default`、`FV[0]/FV[1] StdDefaults` 与活跃 `IntelSetup` 尾节点、`9221315B`、`$SPF` 默认值 `DefaultId=0`）。
      - 兼容默认版（`EV3V123ZH_DEF_*`）：四重默认存储全量恢复为原厂默认设置（开启 CSM、关闭 Above 4G/ReBAR、`电源技术 = 节能 (raw=1)` 等，`FV[0..1]` 的 `StdDefaults` 与原厂底包一致），完整保留上述全部魔改功能。
 
 </details>

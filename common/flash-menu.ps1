@@ -70,7 +70,7 @@ try {
         for ($i=0; $i -lt $choices.Count; $i++) {
             $v = $choices[$i]
             $isDef = ($v.role -match '_default$')
-            $label = if ($isDef) { '兼容默认版 (DEF)' } else { '甜点调优版' }
+            $label = if ($isDef) { '兼容默认版 (DEF)' } else { '甜点预设版' }
             if ($Cfg.id -eq 'Huananzhi-X99-T8-V7.0') {
                 if ($v.name -like 'T8V70EN*') { $label += ' · 纯英文界面' }
                 elseif ($v.name -like 'T8V70ZH*') { $label += ' · 中英对照' }

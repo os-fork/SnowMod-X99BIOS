@@ -1,13 +1,13 @@
 # 华南金牌 HUANANZHI X99-T8D V2.4 双路（定制版 BIOS）
 
-> **固件选版 · 下载前必看**：不带 `_DEF` 的正式固件是**甜点调优版**；带 `_DEF` 的是**兼容默认版**。兼容默认版仍保留本板 SnowMod 魔改功能，仅采用兼容性默认设置，并非未修改的原厂 BIOS。不确定显卡 GOP、引导方式或供电散热时，优先选兼容默认版（须先核对 PCB/$FID 与本板刷写说明）。8MB BIOS 区与 16MB 整片不能混用。
+> **固件选版 · 下载前必看**：不带 `_DEF` 的正式固件是**甜点预设版**；带 `_DEF` 的是**兼容默认版**。兼容默认版仍保留本板 SnowMod 魔改功能，仅采用兼容性默认设置，并非未修改的原厂 BIOS。不确定显卡 GOP、引导方式或供电散热时，优先选兼容默认版（须先核对 PCB/$FID 与本板刷写说明）。8MB BIOS 区与 16MB 整片不能混用。
 
 | 中文版本与容量 | 实际固件文件名（保持不变） |
 | --- | --- |
 | 🛡️ 兼容默认版（DEF） · 8MB BIOS 区 | `T8DV24ZH_DEF_8M.bin` |
-| ⚡ 甜点调优版 · 8MB BIOS 区 | `T8DV24ZH_8M.bin` |
+| ⚡ 甜点预设版 · 8MB BIOS 区 | `T8DV24ZH_8M.bin` |
 | 🛡️ 兼容默认版（DEF） · 16MB 整片 | `T8DV24ZH_DEF.ROM` |
-| ⚡ 甜点调优版 · 16MB 整片 | `T8DV24ZH.ROM` |
+| ⚡ 甜点预设版 · 16MB 整片 | `T8DV24ZH.ROM` |
 
 
 > `兼容性体检.bat` 只读检测硬件，不运行 FPT。检查内容后按 C 复制。反馈时仅分享兼容性 JSON，切勿公开原始日志或备份。
@@ -19,7 +19,7 @@
 | 版本 | 镜像文件 | 默认预设 | 适用场景 |
 | :--- | :--- | :--- | :--- |
 | **兼容默认版（`_DEF`）** | `T8DV24ZH_DEF_8M.bin` | 保留全部魔改功能；开 CSM、关 4G/ReBAR、`0 mV` | **MBR 系统盘（传统 Legacy 引导）必选！** 老显卡（如 `R9 390` 等不支持 ReBAR 的老卡）/ 矿卡 / 无 UEFI GOP 亮机卡 / 不确定分区表或兼容性 |
-| **甜点调优版** | `T8DV24ZH_8M.bin` | 关 CSM、开 4G/ReBAR、鸡血甜点预设 | **仅限**：已确认 **GPT 分区系统盘（UEFI 引导）** + 支持纯 UEFI/GOP 且兼容 Above 4G/ReBAR 的主流显卡 |
+| **甜点预设版** | `T8DV24ZH_8M.bin` | 关 CSM、开 4G/ReBAR、鸡血甜点预设 | **仅限**：已确认 **GPT 分区系统盘（UEFI 引导）** + 支持纯 UEFI/GOP 且兼容 Above 4G/ReBAR 的主流显卡 |
 
 > **适用主板**：华南金牌 HUANANZHI X99-T8D V2.4 双路（LGA2011-3 DDR3，正统 Intel C612 服务器南桥 `SPS 3.1.3.72`，`NCT5532D`，Intel 网卡，`$FID = X9T8D003`，`2022-07-12`，16 MB SPI Flash） ｜ **验证状态**：⚠️ 暂未实机测试（欢迎刷入实测打卡反馈！）
 > **快速入口**：[📥 下载一键刷写套件](https://github.com/snow930/SnowMod-X99BIOS/releases/download/T8DV24/Huananzhi-X99-T8D-V2.4-flash-kit.zip) ｜ [English](README_EN.md)
@@ -32,8 +32,8 @@
 
 - **专为玩家重构的中英对照与批注菜单**：基于原厂英文 `AMITSE`、`Setup` 与 `Platform` 汉化，右栏帮助置顶 `[Original English Name]` 英文原名对照与 **`[本固件]`** 实效批注；嵌入同源 `SimSun 16px` 点阵字库（`103` 窄 + `818` 宽，共 `921` 字形），**0 缺字**、无空白点阵、术语黑名单 0 命中。
 - **双路全动态 E5 v3 鸡血 + IA/CLR/SA 三路负压 & 功耗墙解耦**：内置 `A134C001` v5.6 主引擎（`IntelSetup = 0x17CB`，诊断变量 `Sm17CBA134D`）与双路同步伴生驱动 `T8d24MpAll`，支持核心（IA）、环形总线（CLR）与系统代理（SA）三路 `5–110 mV` 独立负压，并解耦 `PpmInitialize` 覆写使 PL1/PL2（默认 `Auto` 按出厂熔丝 TDP 运行，手动上限 `300W/350W`）可按菜单生效；**在 BIOS 中配置一次即可同步作用于两颗 CPU**；插 E5 v4 自动跳过倍频解锁并保留调压。
-- **移植同源原生 Resizable BAR 开箱即用（免工具）**：移植 `Huananzhi-X99-F8D-V2.0`（`F8DV2ZH_8M.bin`）同源原生 `PciBus`（`69,376 B`，与本板同为 `Setup = 0x7D`，零重定位精确匹配），直接绑定至 **`大于 4G 地址解码`（`Above 4G Decoding @ Setup[0x48]`）**，无需独立的 `Re-Size BAR Support` 选项；甜点版默认开启 `Above 4G Decoding` 并关闭 `CSM`，**不需要运行 `ReBarState.exe`**。
-- **隐藏菜单解锁 + S3 / WOL 保留**：解锁 `0x03F0`（`OverClocking Feature`）、`0x007D`（`Page Policy`）、`0x007E`（`Memory Training`）与 `0x0381`（`XE Ratio Limit`），并插入 **`Form 0x0081`**（15B `EFI_IFR_REF`，`Memory Timings & Voltage Override`）且全量同步 `$SPF`（先干净扩容 `Platform` `.rsrc` 富余空间 `+0x20`）；完整保留原厂 **`Lan Wake up Control = Enabled`**（`Setup[0x73]=0`）与 `Other PCI OpROM = UEFI`（`Setup[0x7C]=1`）；甜点版默认将 `ACPI Sleep State` 由原厂禁用改为 `S3`（`Setup[0x2A]: 0 → 2`，`_DEF` 保持原厂 `0`），并同步调优封装 `C2`、关闭 `C3`/`C6`/`DMI ASPM`/`PCIe RP L1 Substates`/`MemTest`。
+- **移植同源原生 Resizable BAR 开箱即用（免工具）**：移植 `Huananzhi-X99-F8D-V2.0`（`F8DV2ZH_8M.bin`）同源原生 `PciBus`（`69,376 B`，与本板同为 `Setup = 0x7D`，零重定位精确匹配），直接绑定至 **`大于 4G 地址解码`（`Above 4G Decoding @ Setup[0x48]`）**，无需独立的 `Re-Size BAR Support` 选项；甜点预设版默认开启 `Above 4G Decoding` 并关闭 `CSM`，**不需要运行 `ReBarState.exe`**。
+- **隐藏菜单解锁 + S3 / WOL 保留**：解锁 `0x03F0`（`OverClocking Feature`）、`0x007D`（`Page Policy`）、`0x007E`（`Memory Training`）与 `0x0381`（`XE Ratio Limit`），并插入 **`Form 0x0081`**（15B `EFI_IFR_REF`，`Memory Timings & Voltage Override`）且全量同步 `$SPF`（先干净扩容 `Platform` `.rsrc` 富余空间 `+0x20`）；完整保留原厂 **`Lan Wake up Control = Enabled`**（`Setup[0x73]=0`）与 `Other PCI OpROM = UEFI`（`Setup[0x7C]=1`）；甜点预设版默认将 `ACPI Sleep State` 由原厂禁用改为 `S3`（`Setup[0x2A]: 0 → 2`，`_DEF` 保持原厂 `0`），并同步调优封装 `C2`、关闭 `C3`/`C6`/`DMI ASPM`/`PCIe RP L1 Substates`/`MemTest`。
 - **Win10/11 微码安全旁路**：配套 `微码开关工具.bat`，采用微软原厂 WHQL 签名文件占位替代，避免直接删文件引发的开机修复循环。
 
 ---
@@ -44,7 +44,7 @@
 > 1. **核对主板版本与内存类型（DDR3 双路，严禁跨刷）**：本固件**仅限华南金牌 HUANANZHI X99-T8D V2.4 双路（DDR3，正统 Intel C612 服务器南桥 `SPS 3.1.3.72`，`$FID = X9T8D003`，`2022-07-12`，16MB SPI Flash，`NCT5532D`）**；**严禁与单路 `X99-T8 V2.0/V6.0` 或 DDR4 `X99-F8D` 系列跨刷，跨刷必砖！** 本版本容器、PE 校验和、ReBAR 重定位、IFR 表单与字库覆盖检查均已通过，但**暂未实机测试**，首次刷写务必保留原厂备份；如刷后卡码/黑屏，请直接使用编程器整片写回 16MB 完整 `.ROM` 或原机备份（严禁把 `_8M.bin` 夹写进 16MB 芯片）。
 > 2. **选对版本**：请严格按上方「选版必看」对照表选择；**MBR 系统盘与不支持 ReBAR 的老卡必选 `T8DV24ZH_DEF_8M.bin`**。
 > 3. **优先只刷 8MB BIOS 区**：解压到**纯英文短路径**（例如 `C:\T8DV24\`），优先运行 **`一键刷写BIOS.bat`** 仅刷后 8MB，不动原厂 IFD/SPS，风险最低且自带回读校验。
-> 4. **避免中文 BIOS 乱码**：使用 `_DEF` 兼容默认版或开启 CSM 时，**切勿在 `视频 (Video) = 传统模式 (Legacy)` 状态下直接开启 `大于 4G 地址解码`（Above 4G Decoding）**（会导致传统 VBE 初始化失败、回退 80×25 纯文本模式而满屏乱码）。现代 UEFI 显卡如需开启 4G/ReBAR，请直接刷甜点版并断电清 CMOS，或在 BIOS 内按顺序操作：**先将 `CSM → 视频` 改为 `UEFI` 保存重启 → 再禁用 `CSM` → 最后开启 `Above 4G` / `ReBAR`**；无 GOP 老卡/矿卡保持 `_DEF` 默认关闭 4G 即可。若已出现乱码，断电清 CMOS 即可恢复。
+> 4. **避免中文 BIOS 乱码**：使用 `_DEF` 兼容默认版或开启 CSM 时，**切勿在 `视频 (Video) = 传统模式 (Legacy)` 状态下直接开启 `大于 4G 地址解码`（Above 4G Decoding）**（会导致传统 VBE 初始化失败、回退 80×25 纯文本模式而满屏乱码）。现代 UEFI 显卡如需开启 4G/ReBAR，请直接刷甜点预设版并断电清 CMOS，或在 BIOS 内按顺序操作：**先将 `CSM → 视频` 改为 `UEFI` 保存重启 → 再禁用 `CSM` → 最后开启 `Above 4G` / `ReBAR`**；无 GOP 老卡/矿卡保持 `_DEF` 默认关闭 4G 即可。若已出现乱码，断电清 CMOS 即可恢复。
 
 ---
 
@@ -65,20 +65,20 @@
 
 | 菜单位置（`Intel 平台设置 → 超频设置`） | 新手推荐值 | 大白话作用 |
 |---|---|---|
-| `超频设置 → 超频功能总开关` | `启用`（甜点版已默认） | 鸡血与调压总开关；禁用后驱动不改任何 MSR |
+| `超频设置 → 超频功能总开关` | `启用`（甜点预设版已默认） | 鸡血与调压总开关；禁用后驱动不改任何 MSR |
 | `处理器核心 (Core) → 核心最大超频倍频` | `0`（自动满血）或 `36` | `0` 自动解锁全核最高睿频；想降温降噪可手动填倍频封顶 |
 | `处理器核心 (Core) → 核心电压偏移 / 偏移符号` | `50` ~ `65` / **`[-]`** | 从 `-50 mV` 起步烤机测试（`5 mV` 步进，范围 `5–110 mV`） |
 | `环形总线 (CLR/Ring) → 环形总线最大倍频` | `28` / `29`（默认 `0` = 自动） | 大内存高负载下退 1~2 档可提升缓存与 IMC 稳定性 |
 | `环形总线 (CLR/Ring) → 环形总线电压偏移 / 偏移符号` | `35` ~ `45` / **`[-]`** | 大内存建议别拉太低，避免报 WHEA 报错（`5–110 mV`） |
 | `非核心/系统代理 (Uncore) → 非核心 (SA) 电压偏移` | `0` ~ `30` / **`[-]`** | 零售版 Xeon 若不支持 Domain 3 会自动安全跳过（`5–110 mV`） |
-| `CPU C 状态控制 → 封装 C 状态限制 / C3 / C6 报告` | `C0/C1 状态` / `禁用` / `禁用`（甜点版已默认） | 防止大幅降压下轻重负载切换瞬间掉压冻屏 |
+| `CPU C 状态控制 → 封装 C 状态限制 / C3 / C6 报告` | `C0/C1 状态` / `禁用` / `禁用`（甜点预设版已默认） | 防止大幅降压下轻重负载切换瞬间掉压冻屏 |
 | `功耗限制 → 长时/短时功耗限制` | `0`（Auto）或手动设值 | `0` 按 CPU 出厂熔丝 TDP 运行；手设上限 `300W / 350W` 且 `PL2 ≥ PL1` |
 
 > [!WARNING]
 > **调压前必看：`偏移符号` 必须选 `[-]`（负号，本固件已预设）！** 切勿改成 `[+]`（引擎会安全跳过正压）；`A134C001` v5.6 保留 OC Mailbox 防溢出保护 `<= 1000 mV`（锁倍频 E5-26xx v3 仅支持 `[-]`；不锁倍频 XE / 16xx v3 已支持 `[+]` 与固定电压 Override）。
 
 > [!CAUTION]
-> **⚡ v5.6 供电与散热安全警告（必读）**：`v5.6` **甜点版**默认已开启 `PL1 Ovrd = 启用`、`PL1 / PL2 = Auto`（按 CPU 出厂熔丝 TDP **`1.2x / 1.4x`** 运行）、`长期功耗时间窗口 (PL1 Tau) = 56s`、`Core -30 mV` / `CLR -20 mV` / `SA 0 mV` 与 `C0/C1`；**`_DEF` 伴随版保持原厂保守默认**（`0 mV`、`1.0x / 1.2x TDP`、`Tau = 1s`）。**供电散热较弱、无风道直吹或 MOS 管已老化的 X99 主板，建议将 `PL1 Tau` 调回 `1s` / 关闭 `PL1 Ovrd`（或改刷 `_DEF` 版），严禁盲目拉高瓦数或关闭 SVID 通信长时间烤机，以免烧毁供电！**
+> **⚡ v5.6 供电与散热安全警告（必读）**：`v5.6` **甜点预设版**默认已开启 `PL1 Ovrd = 启用`、`PL1 / PL2 = Auto`（按 CPU 出厂熔丝 TDP **`1.2x / 1.4x`** 运行）、`长期功耗时间窗口 (PL1 Tau) = 56s`、`Core -30 mV` / `CLR -20 mV` / `SA 0 mV` 与 `C0/C1`；**`_DEF` 伴随版保持原厂保守默认**（`0 mV`、`1.0x / 1.2x TDP`、`Tau = 1s`）。**供电散热较弱、无风道直吹或 MOS 管已老化的 X99 主板，建议将 `PL1 Tau` 调回 `1s` / 关闭 `PL1 Ovrd`（或改刷 `_DEF` 版），严禁盲目拉高瓦数或关闭 SVID 通信长时间烤机，以免烧毁供电！**
 
 ### 第 3 步：按需开启 Win10/11 微码开关与验证（仅 E5 v3 鸡血需要）
 
@@ -91,13 +91,13 @@
 
 | 现象 | 常见原因 | 处理方式 |
 | :--- | :--- | :--- |
-| 刷完一直进 BIOS、进不了系统 | 误刷甜点版（关 CSM），但原盘是 **MBR 分区** | **先关 `大于 4G 地址解码` 与 `Resizable BAR 支持`** → 开 **`CSM 兼容支持`** → **`存储`** 改 `传统模式 (Legacy)`（**`视频`** 保持 `UEFI` 防乱码）→ 保存重启；或直接改刷 **`T8DV24ZH_DEF_8M.bin`** |
-| 进系统变 `640×480` / `Microsoft 基本显示适配器` / 黑白屏 | `R9 390` 等老卡与甜点版 `Above 4G` / `ReBAR` 冲突，或未装驱动 | 进 BIOS 关 **`大于 4G 地址解码`** 与 **`Resizable BAR 支持`**（或改刷 **`T8DV24ZH_DEF_8M.bin`**）并重装显卡驱动；黑白屏顺手按 `Win + Ctrl + C` |
+| 刷完一直进 BIOS、进不了系统 | 误刷甜点预设版（关 CSM），但原盘是 **MBR 分区** | **先关 `大于 4G 地址解码` 与 `Resizable BAR 支持`** → 开 **`CSM 兼容支持`** → **`存储`** 改 `传统模式 (Legacy)`（**`视频`** 保持 `UEFI` 防乱码）→ 保存重启；或直接改刷 **`T8DV24ZH_DEF_8M.bin`** |
+| 进系统变 `640×480` / `Microsoft 基本显示适配器` / 黑白屏 | `R9 390` 等老卡与甜点预设版 `Above 4G` / `ReBAR` 冲突，或未装驱动 | 进 BIOS 关 **`大于 4G 地址解码`** 与 **`Resizable BAR 支持`**（或改刷 **`T8DV24ZH_DEF_8M.bin`**）并重装显卡驱动；黑白屏顺手按 `Win + Ctrl + C` |
 | 刷完开机黑屏 / 无画面 | 老显卡 / 矿卡无 UEFI GOP 支持 | 清 CMOS 或换亮机卡进系统改刷 **`T8DV24ZH_DEF_8M.bin`** |
 | 进 BIOS 全屏乱码 | `CSM 视频 = 传统 (Legacy)` 下开了 `Above 4G` | 断电清 CMOS 恢复；切勿两者同开 |
 
 **Q：刷完开机黑屏或老显卡无画面显示怎么办？**  
-A：甜点版默认关闭了 CSM（纯 UEFI）。如果您使用的是不支持 UEFI GOP 的老旧显卡/矿卡，请改刷 **`[2]` 兼容默认版（`T8DV24ZH_DEF_8M.bin`）**，或临时用带 GOP 的显卡进入 BIOS 开启 `CSM 兼容支持`。
+A：甜点预设版默认关闭了 CSM（纯 UEFI）。如果您使用的是不支持 UEFI GOP 的老旧显卡/矿卡，请改刷 **`[2]` 兼容默认版（`T8DV24ZH_DEF_8M.bin`）**，或临时用带 GOP 的显卡进入 BIOS 开启 `CSM 兼容支持`。
 
 **Q：进系统后 GPU-Z 显示 `Resizable BAR` 仍是 `Disabled` 怎么排查？**  
 A：请依次检查：
@@ -106,7 +106,7 @@ A：请依次检查：
 3. 系统盘是否为 GPT 分区 + UEFI 启动模式，以及显卡硬件和驱动本身是否支持 ReBAR。
 
 **Q：网络唤醒 (WOL) 不生效怎么排查？**  
-A：本版甜点版与 `_DEF` 均完整保留原厂 **`Lan Wake up Control = Enabled`**（`Setup[0x73]=0`）。请检查：
+A：本版甜点预设版与 `_DEF` 均完整保留原厂 **`Lan Wake up Control = Enabled`**（`Setup[0x73]=0`）。请检查：
 1. BIOS 中 `网络唤醒控制 (Lan Wake up Control)` 确认为 `启用`；`断电恢复状态 (AC Power Loss)` 建议设为 `Power Off` 或 `Last State`；
 2. 操作系统/驱动侧需启用 WOL（Windows 网卡属性勾选“魔术封包唤醒”，Linux 执行 `ethtool -s eth0 wol g`）；本板为板载 Intel 网卡，建议在 Intel 网卡驱动属性中确认“魔术封包唤醒”已启用，并在 S5 关机后确认网口指示灯仍常亮/闪烁；若关机后网口灯彻底熄灭，说明系统关机流程切断了网卡 PHY 供电。
 
@@ -140,11 +140,11 @@ A：
    * DXE 审计 3/3 通过（`A134C001`、`T8d24MpAll`、`SnowModBrandDxe`，均无告警）。
 4. **同源移植原生 `PciBus` Resizable BAR**
    * 移植 `Huananzhi-X99-F8D-V2.0`（`F8DV2ZH_8M.bin`）同源原生 ReBAR `PciBus`（`69,376 B`），与本板 `Setup = 0x7D` 零重定位精确匹配；
-   * 直接绑定至 **`Above 4G Decoding @ Setup[0x48]`**（无需独立 `Re-Size BAR Support` 选项），甜点版默认启用 `Above 4G Decoding` 并禁用 `CSM`，清 CMOS 后无需 `ReBarState.exe`。
+   * 直接绑定至 **`Above 4G Decoding @ Setup[0x48]`**（无需独立 `Re-Size BAR Support` 选项），甜点预设版默认启用 `Above 4G Decoding` 并禁用 `CSM`，清 CMOS 后无需 `ReBarState.exe`。
 5. **隐藏菜单解锁、`$SPF` 同步与 S3 / WOL 默认值**
    * 解锁 `0x03F0`、`0x007D`、`0x007E`、`0x0381`；先干净扩容 `Platform` `.rsrc` 富余空间 `+0x20`，再插入 **`Form 0x0081`**（15B `EFI_IFR_REF`，`Memory Timings & Voltage Override`）并全量同步 `$SPF` 偏移；
    * 保留原厂 `Lan Wake up Control = Enabled`（`Setup[0x73]=0`）与 `Other PCI OpROM = UEFI`（`Setup[0x7C]=1`）；
-   * 甜点版默认将 `ACPI Sleep State` 由原厂禁用改为 `S3`（`Setup[0x2A]: 0 → 2`），`_DEF` 保持原厂 `0`；甜点版同步调优封装 `C2`、禁用 `C3`/`C6`/`DMI ASPM`/`PCIe RP L1 Substates`/`MemTest`；
+   * 甜点预设版默认将 `ACPI Sleep State` 由原厂禁用改为 `S3`（`Setup[0x2A]: 0 → 2`），`_DEF` 保持原厂 `0`；甜点预设版同步调优封装 `C2`、禁用 `C3`/`C6`/`DMI ASPM`/`PCIe RP L1 Substates`/`MemTest`；
    * **`T8DV24ZH_DEF_8M.bin` / `T8DV24ZH_DEF.ROM`**：完整保留全部魔改功能与汉化字库，仅将默认存储恢复为原厂默认设置（保持原厂 CSM 开启与 `ACPI Sleep State = 0`）。
 6. **精准微码清理（兼容 E5 v3 鸡血与 E5 v4 直插，锁定 `MPDT` / `FIT`）**
    * 底包微码：`0x0306F1 (rev=0x80000013)`、`0x0306F2 (rev=0x3D)`、`0x0406F0 (rev=0x14)`、`0x0406F1 (rev=0xB000038)`；

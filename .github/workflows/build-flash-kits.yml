@@ -113,9 +113,9 @@ jobs:
           if len(boards) != 1:
               raise SystemExit("Missing or duplicate manifest board")
           role_labels = {
-              "bios_8m_primary": "甜点调优版 · 8MB BIOS 区",
+              "bios_8m_primary": "甜点预设版 · 8MB BIOS 区",
               "bios_8m_default": "兼容默认版 (DEF) · 8MB BIOS 区",
-              "full_rom": "甜点调优版 · 16MB 整片",
+              "full_rom": "甜点预设版 · 16MB 整片",
               "full_rom_default": "兼容默认版 (DEF) · 16MB 整片",
           }
           labels = {}
@@ -229,6 +229,43 @@ jobs:
                       raise RuntimeError("Asset label update failed: " + name)
                   time.sleep(delays[attempt])
 
+          def normalize_release_body():
+              # Update only the user-facing version name. Keep every other character,
+              # release title/tag and asset identity intact.
+              for attempt in range(len(delays) + 1):
+                  result = gh("api", f"repos/{repo}/releases/tags/{quote(tag, safe='')}")
+                  if result.returncode:
+                      if transient(result) and attempt < len(delays):
+                          time.sleep(delays[attempt])
+                          continue
+                      raise RuntimeError("Release description lookup failed: " + result.stderr.strip())
+                  release = json.loads(result.stdout)
+                  if release.get("tag_name") != tag or release.get("draft"):
+                      raise RuntimeError("Unexpected release for description update")
+                  body = release.get("body")
+                  if not isinstance(body, str):
+                      return
+                  revised = re.sub(r"甜点(?:调优|默认)?版", "甜点预设版", body)
+                  if revised == body:
+                      return
+                  release_id = release.get("id")
+                  if not isinstance(release_id, int):
+                      raise RuntimeError("Missing release ID")
+                  identity = lambda r: sorted((a["id"], a["name"], a["size"], a.get("digest") or "") for a in r["assets"])
+                  patch = gh("api", "--method", "PATCH", f"repos/{repo}/releases/{release_id}",
+                             "-f", "body=" + revised)
+                  if patch.returncode == 0:
+                      changed = json.loads(patch.stdout)
+                      if (changed.get("id") != release_id or changed.get("tag_name") != tag
+                              or changed.get("name") != release.get("name")
+                              or changed.get("body") != revised or identity(changed) != identity(release)):
+                          raise RuntimeError("Release description readback or identity mismatch")
+                      print(f"{tag}: version wording updated without changing release or assets", flush=True)
+                      return
+                  if not transient(patch) or attempt == len(delays):
+                      raise RuntimeError("Release description update failed: " + patch.stderr.strip())
+                  time.sleep(delays[attempt])
+
           def publish():
               assets = ensure_release()
               for path in files:
@@ -293,6 +330,7 @@ jobs:
               if label_errors:
                   raise RuntimeError("Unverified asset labels: " + ", ".join(sorted(set(label_errors))))
               print(f"{tag}: all {len(expected)} asset labels verified", flush=True)
+              normalize_release_body()
           
           try:
               publish()
