@@ -11,7 +11,7 @@
 | **原版默认版（`_DEF`）** | `D4M411ZH_DEF_8M.bin` | 保留全部魔改功能；开 CSM、关 4G/ReBAR、`0 mV` | **MBR 系统盘（传统 Legacy 引导）必选！** 老显卡 / 矿卡 / 无 UEFI GOP 亮机卡 / 不确定分区表或兼容性 |
 | **甜点默认版** | `D4M411ZH_8M.bin` | 关 CSM、开 4G/ReBAR、鸡血甜点预设（`-30/-20 mV`、`56s`、`C0/C1`） | **仅限**：已确认 **GPT 分区系统盘（UEFI 引导）** + 支持纯 UEFI/GOP 且兼容 Above 4G/ReBAR 的主流显卡 |
 
-> **适用主板**：科脑 KOENAO ZX-X99D4M4 V1.11（单路 LGA2011-3 DDR4，非 C612 桌面 8 系南桥 / `ME 9.1.37.1002`，`PCHSTRP0 = 0x0020D783`，`NCT5532D`，`$FID = X99M4003`，`2023-09-05`，16 MB SPI Flash） ｜ **验证状态**：⚠️ 暂未实机测试（欢迎刷入实测打卡反馈！）
+> **适用主板**：科脑 KOENAO ZX-X99D4M4 V1.11（单路 LGA2011-3 DDR4，非 C612 桌面 8 系南桥 / `ME 9.1.37.1002`，`PCHSTRP0 = 0x0020D783`，`NCT5532D`，`$FID = X99M4003`，`2023-09-05`，16 MB SPI Flash） ｜ **验证状态**：✅ 社区已实测（[官网 Waline #64](https://snow930.github.io/boards/koenao-zx-x99d4m4-v1-11/#checkin)（2027-01-02）：E5-2680 v4 / 32 GB DDR4 / RX580，甜点默认版正常点亮、跑分正常、GPU-Z ReBAR 已开启；具体镜像及刷写方式、v3 全核鸡血和三路负压尚未验证。）
 > **快速入口**：[📥 下载一键刷写套件](https://github.com/snow930/SnowMod-X99BIOS/releases/download/Koenao-ZX-X99D4M4-V1.11/Koenao-ZX-X99D4M4-V1.11-flash-kit.zip) · [📄 原厂编程器备份](bak/ZX-X99D4M4-V1.11-X99M4003.bin) ｜ [English](README_EN.md)
 
 基于实机编程器备份 [`bak/ZX-X99D4M4-V1.11-X99M4003.bin`](bak/ZX-X99D4M4-V1.11-X99M4003.bin)（`$FID = X99M4003`，`2023-09-05`）深度定制，完整保留原厂前 8 MB IFD/ME、静态 SMBIOS/DMI (`DAF4BF89`)、原厂 `PpmInitialize`（防重启循环）与原厂原生 Resizable BAR `PciBus`；提供中英对照与批注菜单、`A134C001` **v5.6** 全动态鸡血与三路独立负压、`A134S3Pei` S3 唤醒保活与隐藏菜单全解锁。
