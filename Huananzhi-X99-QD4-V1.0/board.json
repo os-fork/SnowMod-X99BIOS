@@ -7,8 +7,8 @@
   "expectedMemory": "DDR4",
   "expectedProductRegex": "X99",
   "sharedFidSiblings": [
-    "Huananzhi-X99-QD4-V3.0",
-    "Huananzhi-X99-QD3"
+    "Huananzhi-X99-QD3",
+    "Huananzhi-X99-QD4-V3.0"
   ],
   "pcbCheckNote": "请核对 PCB 丝印为华南金牌 X99-QD4 V1.0（DDR4）；与 X99-QD3 (DDR3) 共享 $FID=H81X9903，严禁跨内存类型混刷！",
   "flash": {

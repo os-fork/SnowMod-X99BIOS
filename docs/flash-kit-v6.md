@@ -33,7 +33,7 @@ Windows 默认只写 8 MiB BIOS 区。只有 BIOS 区镜像的板型直接备份
 
 ## 维护与验收
 
-主数据在 `common/boards.json`。构建器读取 CI 的发布标签和主板文件，生成各板 `board.json`、适用的 BAT 和根索引。公共源码为 `common/flash-header.bat.in` 及 `common/flash-*.ps1`。只改源码，生成物随仓库提交。SHA256 只能验证文件与清单一致，不能证明来源可信。
+主数据在 `common/boards.json`（人工安全预检规则 `expected_memory`、`expected_sockets`、正则、`danger_bios_date`、`pcb_check_note` 的唯一事实来源；请勿在 `tools/board_pipeline.py` 中维护硬编码副本表）。顶层 `sockets`、`shared_fid_groups` 与 `shared_fid_siblings` 由 `tools/board_pipeline.py sync-manifest` 自动派生，`tools/board_metadata.py` 在 `sync-manifest`、`verify-all`、`flash_kit.py` 及 `--register` 入口统一校验。新增主板骨架默认带 `precheck_reviewed: false` 且 `images` 白名单为空，完成人工核对并置为 `true`、再经 `--register` 登记后才允许构建与发布。构建器读取 CI 的发布标签和主板文件，生成各板 `board.json`、适用的 BAT 和根索引。公共源码为 `common/flash-header.bat.in` 及 `common/flash-*.ps1`。只改源码，生成物随仓库提交。SHA256 只能验证文件与清单一致，不能证明来源可信。
 
 ```powershell
 # 已登记的固件换版

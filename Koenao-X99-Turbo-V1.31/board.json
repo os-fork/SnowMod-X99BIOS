@@ -7,9 +7,9 @@
   "expectedMemory": "ANY",
   "expectedProductRegex": "X99-Turbo|X99H8816|X99",
   "sharedFidSiblings": [
-    "Jingyue-X99M-H-D3",
-    "Jingyue-X99-TITANIUM-D4-V1.21",
     "Jingyue-X99-TITANIUM-D3-V1.21",
+    "Jingyue-X99-TITANIUM-D4-V1.21",
+    "Jingyue-X99M-H-D3",
     "TG-X99G581"
   ],
   "pcbCheckNote": "科脑 X99-Turbo V1.31（Discussion #74 实机备份底包，$FID=X99H8816，2023-02-24，8系拆机桥 ME 9.1.30.1008，PCHSTRP0=0x0020D7A2，IT8772E，16MB SPI）；与精粤 X99M-H D3 / TITANIUM D3/D4 V1.21 / TG-X99G581 共享 FID=X99H8816，请务必核对板面丝印为 X99-Turbo V1.31，严禁盲目混刷！",

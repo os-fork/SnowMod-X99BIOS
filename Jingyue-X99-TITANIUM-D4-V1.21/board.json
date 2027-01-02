@@ -7,10 +7,10 @@
   "expectedMemory": "DDR4",
   "expectedProductRegex": "TITANIUM\\s*D4",
   "sharedFidSiblings": [
-    "Jingyue-X99M-H-D3",
     "Jingyue-X99-TITANIUM-D3-V1.21",
-    "TG-X99G581",
-    "Koenao-X99-Turbo-V1.31"
+    "Jingyue-X99M-H-D3",
+    "Koenao-X99-Turbo-V1.31",
+    "TG-X99G581"
   ],
   "pcbCheckNote": "X99H8816 为精粤部分 8 系/9 系桌面南桥公版共用 $FID！本固件仅限 DDR4 大板 X99 TITANIUM D4 V1.21 (2024-05-08 原生 ReBAR 底包)，严禁刷入 DDR3 的 X99M-H D3 或 X99-TI D3/D4 PLUS！",
   "flash": {

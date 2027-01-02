@@ -2,47 +2,47 @@
   "schema_version": 1,
   "board_count": 117,
   "shared_fid_groups": {
-    "G3X99916": [
-      "Huananzhi-X99-F8-V5.0",
-      "Huananzhi-X99-T8-V2.0",
-      "Huananzhi-X99-TF-V3.0"
-    ],
-    "HN368001": [
-      "Huananzhi-X99-T8-V6.0",
-      "Huananzhi-X99-TF-V6.0"
-    ],
-    "X9MP2009": [
-      "Jingyue-X99M-PLUS-D3-V4.1",
-      "Jingyue-X99M-PLUS-D4-V4.1"
-    ],
-    "X99H8816": [
-      "Jingyue-X99M-H-D3",
-      "Jingyue-X99-TITANIUM-D4-V1.21",
-      "Jingyue-X99-TITANIUM-D3-V1.21",
-      "TG-X99G581",
-      "Koenao-X99-Turbo-V1.31"
-    ],
-    "HN368206": [
-      "Huananzhi-X99-T8-V7.0",
-      "Huananzhi-X99-TF-V7.0"
-    ],
     "G3X99911": [
       "HSGM-X99-PF4",
       "HSGM-X99-PF7",
       "HSGM-X99-YF3"
     ],
-    "X9MP2014": [
-      "Jingyue-X99M-PLUS-D3-V5.1",
-      "Jingyue-X99M-PLUS-D4-V5.X"
+    "G3X99916": [
+      "Huananzhi-X99-F8-V5.0",
+      "Huananzhi-X99-T8-V2.0",
+      "Huananzhi-X99-TF-V3.0"
     ],
     "H81X9903": [
       "Huananzhi-X99-QD3",
       "Huananzhi-X99-QD4-V1.0",
       "Huananzhi-X99-QD4-V3.0"
     ],
+    "HN368001": [
+      "Huananzhi-X99-T8-V6.0",
+      "Huananzhi-X99-TF-V6.0"
+    ],
+    "HN368206": [
+      "Huananzhi-X99-T8-V7.0",
+      "Huananzhi-X99-TF-V7.0"
+    ],
     "X94TP001": [
       "Huananzhi-X99-4MT-PLUS-V1.0",
       "Jingsha-X99SE-D3"
+    ],
+    "X99H8816": [
+      "Jingyue-X99-TITANIUM-D3-V1.21",
+      "Jingyue-X99-TITANIUM-D4-V1.21",
+      "Jingyue-X99M-H-D3",
+      "Koenao-X99-Turbo-V1.31",
+      "TG-X99G581"
+    ],
+    "X9MP2009": [
+      "Jingyue-X99M-PLUS-D3-V4.1",
+      "Jingyue-X99M-PLUS-D4-V4.1"
+    ],
+    "X9MP2014": [
+      "Jingyue-X99M-PLUS-D3-V5.1",
+      "Jingyue-X99M-PLUS-D4-V5.X"
     ]
   },
   "intel_setup_profiles": {
@@ -6317,8 +6317,8 @@
       "flash_precheck": {
         "fid": "H81X9903",
         "shared_fid_siblings": [
-          "Huananzhi-X99-QD4-V3.0",
-          "Huananzhi-X99-QD3"
+          "Huananzhi-X99-QD3",
+          "Huananzhi-X99-QD4-V3.0"
         ],
         "expected_memory": "DDR4",
         "expected_sockets": 1,
@@ -6457,8 +6457,8 @@
       "flash_precheck": {
         "fid": "H81X9903",
         "shared_fid_siblings": [
-          "Huananzhi-X99-QD4-V1.0",
-          "Huananzhi-X99-QD3"
+          "Huananzhi-X99-QD3",
+          "Huananzhi-X99-QD4-V1.0"
         ],
         "expected_memory": "DDR4",
         "expected_sockets": 1,
@@ -9136,10 +9136,10 @@
       "flash_precheck": {
         "fid": "X99H8816",
         "shared_fid_siblings": [
-          "Jingyue-X99M-H-D3",
           "Jingyue-X99-TITANIUM-D4-V1.21",
-          "TG-X99G581",
-          "Koenao-X99-Turbo-V1.31"
+          "Jingyue-X99M-H-D3",
+          "Koenao-X99-Turbo-V1.31",
+          "TG-X99G581"
         ],
         "expected_memory": "DDR3",
         "expected_sockets": 1,
@@ -9273,10 +9273,10 @@
       "flash_precheck": {
         "fid": "X99H8816",
         "shared_fid_siblings": [
-          "Jingyue-X99M-H-D3",
           "Jingyue-X99-TITANIUM-D3-V1.21",
-          "TG-X99G581",
-          "Koenao-X99-Turbo-V1.31"
+          "Jingyue-X99M-H-D3",
+          "Koenao-X99-Turbo-V1.31",
+          "TG-X99G581"
         ],
         "expected_memory": "DDR4",
         "expected_sockets": 1,
@@ -10526,10 +10526,10 @@
       "flash_precheck": {
         "fid": "X99H8816",
         "shared_fid_siblings": [
-          "Jingyue-X99-TITANIUM-D4-V1.21",
           "Jingyue-X99-TITANIUM-D3-V1.21",
-          "TG-X99G581",
-          "Koenao-X99-Turbo-V1.31"
+          "Jingyue-X99-TITANIUM-D4-V1.21",
+          "Koenao-X99-Turbo-V1.31",
+          "TG-X99G581"
         ],
         "expected_memory": "DDR3",
         "expected_sockets": 1,
@@ -13552,9 +13552,9 @@
       "flash_precheck": {
         "fid": "X99H8816",
         "shared_fid_siblings": [
-          "Jingyue-X99M-H-D3",
-          "Jingyue-X99-TITANIUM-D4-V1.21",
           "Jingyue-X99-TITANIUM-D3-V1.21",
+          "Jingyue-X99-TITANIUM-D4-V1.21",
+          "Jingyue-X99M-H-D3",
           "TG-X99G581"
         ],
         "expected_memory": "ANY",
@@ -15904,9 +15904,9 @@
       "flash_precheck": {
         "fid": "X99H8816",
         "shared_fid_siblings": [
-          "Jingyue-X99M-H-D3",
-          "Jingyue-X99-TITANIUM-D4-V1.21",
           "Jingyue-X99-TITANIUM-D3-V1.21",
+          "Jingyue-X99-TITANIUM-D4-V1.21",
+          "Jingyue-X99M-H-D3",
           "Koenao-X99-Turbo-V1.31"
         ],
         "expected_memory": "ANY",

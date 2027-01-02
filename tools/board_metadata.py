@@ -181,7 +181,7 @@ def validate_entry(
     *,
     require_reviewed: bool = True,
     expected_siblings: list[str] | None = None,
-    strict_order: bool = False,
+    strict_order: bool = True,
 ) -> list[str]:
     errs: list[str] = []
     board = entry.get("board")
@@ -295,7 +295,7 @@ def validate_manifest(
     *,
     require_reviewed: bool = True,
     check_top_level: bool = False,
-    strict_order: bool = False,
+    strict_order: bool = True,
 ) -> None:
     if not isinstance(data, dict):
         raise ValueError("boards manifest must be a JSON object")

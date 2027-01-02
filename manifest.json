@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2027-01-02T08:31:20.662834+00:00",
+  "generatedAt": "2027-01-02T08:37:36.429404+00:00",
   "source": "snow930/SnowMod-X99BIOS common/boards.json + local build artifacts",
   "boardCount": 117,
   "boards": [
@@ -2680,8 +2680,8 @@
       "expectedMemory": "DDR4",
       "expectedProductRegex": "X99",
       "sharedFidSiblings": [
-        "Huananzhi-X99-QD4-V3.0",
-        "Huananzhi-X99-QD3"
+        "Huananzhi-X99-QD3",
+        "Huananzhi-X99-QD4-V3.0"
       ],
       "pcbCheckNote": "请核对 PCB 丝印为华南金牌 X99-QD4 V1.0（DDR4）；与 X99-QD3 (DDR3) 共享 $FID=H81X9903，严禁跨内存类型混刷！",
       "flash": {
@@ -2741,8 +2741,8 @@
       "expectedMemory": "DDR4",
       "expectedProductRegex": "X99",
       "sharedFidSiblings": [
-        "Huananzhi-X99-QD4-V1.0",
-        "Huananzhi-X99-QD3"
+        "Huananzhi-X99-QD3",
+        "Huananzhi-X99-QD4-V1.0"
       ],
       "pcbCheckNote": "请核对 PCB 丝印为华南金牌 X99-QD4 V3.0（DDR4）；与 X99-QD3 (DDR3) 共享 $FID=H81X9903，严禁跨内存类型混刷！",
       "flash": {
@@ -3904,10 +3904,10 @@
       "expectedMemory": "DDR3",
       "expectedProductRegex": "TITANIUM D3|X99H8816",
       "sharedFidSiblings": [
-        "Jingyue-X99M-H-D3",
         "Jingyue-X99-TITANIUM-D4-V1.21",
-        "TG-X99G581",
-        "Koenao-X99-Turbo-V1.31"
+        "Jingyue-X99M-H-D3",
+        "Koenao-X99-Turbo-V1.31",
+        "TG-X99G581"
       ],
       "pcbCheckNote": "请核对 PCB 丝印为精粤 X99 TITANIUM D3 V1.21（DDR3，$FID=X99H8816，2023-10-16，8系桥 / ME 9.1.30.1008，16MB SPI）；严禁与同 FID 的 TITANIUM D4 V1.21 或 X99M-H D3 混刷！",
       "flash": {
@@ -3967,10 +3967,10 @@
       "expectedMemory": "DDR4",
       "expectedProductRegex": "TITANIUM\\s*D4",
       "sharedFidSiblings": [
-        "Jingyue-X99M-H-D3",
         "Jingyue-X99-TITANIUM-D3-V1.21",
-        "TG-X99G581",
-        "Koenao-X99-Turbo-V1.31"
+        "Jingyue-X99M-H-D3",
+        "Koenao-X99-Turbo-V1.31",
+        "TG-X99G581"
       ],
       "pcbCheckNote": "X99H8816 为精粤部分 8 系/9 系桌面南桥公版共用 $FID！本固件仅限 DDR4 大板 X99 TITANIUM D4 V1.21 (2024-05-08 原生 ReBAR 底包)，严禁刷入 DDR3 的 X99M-H D3 或 X99-TI D3/D4 PLUS！",
       "flash": {
@@ -4494,10 +4494,10 @@
       "expectedMemory": "DDR3",
       "expectedProductRegex": "",
       "sharedFidSiblings": [
-        "Jingyue-X99-TITANIUM-D4-V1.21",
         "Jingyue-X99-TITANIUM-D3-V1.21",
-        "TG-X99G581",
-        "Koenao-X99-Turbo-V1.31"
+        "Jingyue-X99-TITANIUM-D4-V1.21",
+        "Koenao-X99-Turbo-V1.31",
+        "TG-X99G581"
       ],
       "pcbCheckNote": "",
       "flash": {
@@ -5717,9 +5717,9 @@
       "expectedMemory": "ANY",
       "expectedProductRegex": "X99-Turbo|X99H8816|X99",
       "sharedFidSiblings": [
-        "Jingyue-X99M-H-D3",
-        "Jingyue-X99-TITANIUM-D4-V1.21",
         "Jingyue-X99-TITANIUM-D3-V1.21",
+        "Jingyue-X99-TITANIUM-D4-V1.21",
+        "Jingyue-X99M-H-D3",
         "TG-X99G581"
       ],
       "pcbCheckNote": "科脑 X99-Turbo V1.31（Discussion #74 实机备份底包，$FID=X99H8816，2023-02-24，8系拆机桥 ME 9.1.30.1008，PCHSTRP0=0x0020D7A2，IT8772E，16MB SPI）；与精粤 X99M-H D3 / TITANIUM D3/D4 V1.21 / TG-X99G581 共享 FID=X99H8816，请务必核对板面丝印为 X99-Turbo V1.31，严禁盲目混刷！",
@@ -6642,9 +6642,9 @@
       "expectedMemory": "ANY",
       "expectedProductRegex": "X99|G581|X99H671|H671|X99H8816",
       "sharedFidSiblings": [
-        "Jingyue-X99M-H-D3",
-        "Jingyue-X99-TITANIUM-D4-V1.21",
         "Jingyue-X99-TITANIUM-D3-V1.21",
+        "Jingyue-X99-TITANIUM-D4-V1.21",
+        "Jingyue-X99M-H-D3",
         "Koenao-X99-Turbo-V1.31"
       ],
       "pcbCheckNote": "TG-X99G581（Discussion #71 实机备份底包，$FID=X99H8816，H6.1，2022-11-02，ME 9.1.30.1008，16MB SPI）；经逐字节比对，与 X99H671 DDR3（H81 芯片组双通道 4 插槽）除运行态 NVRAM 外全片 0 字节差异（StdDefaults 完全一致），可直接通用；与 Jingyue X99M-H D3 / TITANIUM D3/D4 V1.21 共享 FID=X99H8816，切勿盲目混刷！",

@@ -177,7 +177,20 @@ class BoardMetadataTest(unittest.TestCase):
 
     def test_live_boards_json_passes(self):
         data = json.loads(bm.BOARDS_JSON.read_bytes())
-        bm.validate_manifest(data, require_reviewed=True, check_top_level=True)
+        bm.validate_manifest(data, require_reviewed=True, check_top_level=True, strict_order=True)
+
+    def test_pipeline_has_no_hardcoded_metadata_tables(self):
+        import pathlib
+        src = (pathlib.Path(__file__).resolve().parent / "board_pipeline.py").read_text(encoding="utf-8")
+        for forbidden in (
+            "CURATED_BOARD_META",
+            "STRICT_MEMORY_BOARDS",
+            "DUAL_SOCKET_BOARDS",
+            "OEM_GENERIC_PRODUCT_OK",
+            "SHARED_FID_GROUPS",
+        ):
+            self.assertNotIn(f"{forbidden}:", src)
+            self.assertNotIn(f"{forbidden} =", src)
 
 
 if __name__ == "__main__":
