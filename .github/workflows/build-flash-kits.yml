@@ -351,9 +351,9 @@ jobs:
           retry=("${failed[@]}")
           failed=()
           for entry in "${retry[@]}"; do
-            IFS='|' read -r tag dir zip_name <<< "$entry"
-            echo "Retrying incomplete board: $tag"
-            package_and_upload "$tag" "$dir" "$zip_name"
+            IFS='|' read -r -a retry_args <<< "$entry"
+            echo "Retrying incomplete board: ${retry_args[0]}"
+            package_and_upload "${retry_args[@]}"
           done
           if (( ${#failed[@]} > 0 )); then
             printf '::error::Incomplete release: %s\n' "${failed[@]}"
