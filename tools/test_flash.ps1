@@ -54,9 +54,18 @@ try {
     $baseAcl = (Get-Item -LiteralPath $mcTmpFile -Force).GetAccessControl($secOga)
     $oSid = $baseAcl.GetOwner([System.Security.Principal.SecurityIdentifier]).Value
     $gSid = $baseAcl.GetGroup([System.Security.Principal.SecurityIdentifier]).Value
-    $paiSddl = "O:${oSid}G:${gSid}D:PAI(A;;0x1200a9;;;SY)(A;;0x1200a9;;;BA)(A;;0x1200a9;;;BU)(A;;FA;;;${oSid})"
+    # Hosted Windows runners can report BUILTIN\Administrators as the file owner.
+    # Grant the actual test account full access, not the owner SID: otherwise the
+    # two Administrators ACEs merge and the later grant is a no-op.
+    $testAccountSid = [System.Security.Principal.WindowsIdentity]::GetCurrent().User.Value
+    Assert-Result ($testAccountSid -notin @('S-1-5-18', 'S-1-5-32-544', 'S-1-5-32-545')) 'ACL fixture uses a distinct test account SID'
+    $paiSddl = "O:${oSid}G:${gSid}D:PAI(A;;0x1200a9;;;SY)(A;;0x1200a9;;;BA)(A;;0x1200a9;;;BU)(A;;FA;;;${testAccountSid})"
     $initFs = New-Object System.Security.AccessControl.FileSecurity
     $initFs.SetSecurityDescriptorSddlForm($paiSddl, $secOga)
+    # Compare against the independently constructed canonical descriptor, not
+    # the handwritten numeric SID spelling (e.g. S-1-5-32-544 is rendered BA).
+    $paiSddl = $initFs.GetSecurityDescriptorSddlForm($secOga)
+    Assert-Result ($initFs.AreAccessRulesProtected -and $paiSddl -match 'D:PAI\(') 'ACL fixture remains protected and auto-inherited'
     [IO.File]::SetAccessControl($mcTmpFile, $initFs)
 
     $snap = Save-SystemDllAcl -Path $mcTmpFile -BackupDir $mcBakDir
@@ -68,6 +77,7 @@ try {
 
     Grant-DllAdminDaclDotNet -Path $mcTmpFile
     $modSddl = (Get-DllAclInfo -Path $mcTmpFile).Sddl
+    Assert-Result ($modSddl -cne $paiSddl) 'ACL grant changes the test descriptor'
     Assert-Result ($modSddl -like '*(A;;FA;;;BA)*') 'Grant-DllAdminDaclDotNet added Administrators:F'
     $rw = [IO.File]::Open($mcTmpFile, [IO.FileMode]::Open, [IO.FileAccess]::ReadWrite, [IO.FileShare]::None)
     $rw.Dispose()
