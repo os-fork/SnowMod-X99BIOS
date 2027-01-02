@@ -33,7 +33,7 @@ jobs:
   upload-flash-kits:
     needs: simulate
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 90
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -51,6 +51,8 @@ jobs:
           shopt -s nullglob
           python3 tools/flash_kit.py --check
 
+          failed=()
+          selected=0
           package_and_upload() {
             local tag="$1"
             local dir="$2"
@@ -60,6 +62,7 @@ jobs:
               return 0
             fi
 
+            selected=$((selected + 1))
             local stage="/tmp/stage_${tag}"
             rm -rf "$stage"
             mkdir -p "$stage"
@@ -75,21 +78,158 @@ jobs:
           PY
 
             python3 - "$stage" "/tmp/${zip_name}" << 'PY'
-          import pathlib, sys, zipfile
+          import pathlib, stat, sys, zipfile
           stage = pathlib.Path(sys.argv[1])
           zip_path = pathlib.Path(sys.argv[2])
           with zipfile.ZipFile(zip_path, "w", compression=zipfile.ZIP_DEFLATED, compresslevel=9) as zf:
               for p in sorted(stage.rglob("*")):
                   if p.is_file():
                       arcname = p.relative_to(stage).as_posix()
-                      zf.write(p, arcname)
+                      info = zipfile.ZipInfo(arcname, date_time=(2020, 1, 1, 0, 0, 0))
+                      info.create_system = 3
+                      info.external_attr = (stat.S_IFREG | stat.S_IMODE(p.stat().st_mode)) << 16
+                      zf.writestr(info, p.read_bytes(), compress_type=zipfile.ZIP_DEFLATED, compresslevel=9)
+          with zipfile.ZipFile(zip_path) as zf:
+              if zf.testzip() is not None:
+                  raise SystemExit("ZIP CRC check failed")
           PY
-            if ! gh release view "$tag" >/dev/null 2>&1; then
-              gh release create "$tag" --title "$tag (SnowMod-X99BIOS)" --notes-file "$dir/README.md" --target "${GITHUB_SHA}"
+            if python3 - "$tag" "$dir" "$stage"/*.ROM "$stage"/*_8M.bin "/tmp/${zip_name}" << 'PY'
+          import hashlib, json, os, pathlib, re, subprocess, sys, tempfile, time
+          from urllib.parse import quote
+          
+          tag, directory, *names = sys.argv[1:]
+          repo = os.environ["GITHUB_REPOSITORY"]
+          files = [pathlib.Path(name) for name in names]
+          if len(files) < 2 or len({p.name for p in files}) != len(files):
+              raise SystemExit("Missing or duplicate staged release assets")
+          def local_digest(path):
+              with path.open("rb") as stream:
+                  return "sha256:" + hashlib.file_digest(stream, "sha256").hexdigest()
+          expected = {p.name: (local_digest(p), p.stat().st_size) for p in files}
+          delays = (2, 5, 10)
+          
+          def gh(*args):
+              try:
+                  return subprocess.run(["gh", *args], capture_output=True, text=True, timeout=180)
+              except subprocess.TimeoutExpired:
+                  return subprocess.CompletedProcess(args, 1, "", "GitHub request timed out")
+          
+          def transient(result):
+              return bool(re.search(r"HTTP (?:429|500|502|503|504)\b|timed out|rate limit", result.stderr, re.I))
+          
+          def fetch_release():
+              for attempt in range(len(delays) + 1):
+                  result = gh("api", f"repos/{repo}/releases/tags/{quote(tag, safe='')}")
+                  if result.returncode == 0:
+                      release = json.loads(result.stdout)
+                      if release.get("tag_name") != tag or release.get("draft"):
+                          raise RuntimeError("Unexpected release tag or draft")
+                      assets = release["assets"]
+                      if len({a["name"] for a in assets}) != len(assets):
+                          raise RuntimeError("Duplicate remote asset names")
+                      return {a["name"]: a for a in assets}
+                  if re.search(r"HTTP 404\b", result.stderr):
+                      return None
+                  if not transient(result) or attempt == len(delays):
+                      raise RuntimeError(f"Release lookup failed: {result.stderr.strip()}")
+                  time.sleep(delays[attempt])
+          
+          def ensure_release():
+              for attempt in range(len(delays) + 1):
+                  assets = fetch_release()
+                  if assets is not None:
+                      return assets
+                  result = gh("release", "create", tag, "--title", f"{tag} (SnowMod-X99BIOS)",
+                              "--notes-file", f"{directory}/README.md", "--target", os.environ["GITHUB_SHA"])
+                  # A response may be lost after creation; always re-read before retrying.
+                  assets = fetch_release()
+                  if assets is not None:
+                      return assets
+                  if not transient(result) or attempt == len(delays):
+                      raise RuntimeError(f"Release creation failed: {result.stderr.strip()}")
+                  time.sleep(delays[attempt])
+          
+          def matches(asset, name):
+              digest, size = expected[name]
+              if not asset or asset.get("state") != "uploaded" or asset.get("size") != size:
+                  return False
+              actual = asset.get("digest")
+              if actual:
+                  return actual.lower() == digest
+              # Older assets can have no digest. Verify bytes; never delete an unknown asset
+              # merely because the API omitted its digest.
+              with tempfile.TemporaryDirectory() as temp:
+                  dest = pathlib.Path(temp) / "asset"
+                  result = gh("release", "download", tag, "--pattern", name, "--output", str(dest))
+                  if result.returncode or not dest.is_file():
+                      raise RuntimeError(f"Cannot verify existing asset {name}: {result.stderr.strip()}")
+                  with dest.open("rb") as stream:
+                      return "sha256:" + hashlib.file_digest(stream, "sha256").hexdigest() == digest
+          
+          def publish():
+              assets = ensure_release()
+              for path in files:
+                  name = path.name
+                  try:
+                      for attempt in range(len(delays) + 1):
+                          if matches(assets.get(name), name):
+                              print(f"{tag}: verified/skip {name}", flush=True)
+                              break
+                          args = ["release", "upload", tag, str(path)]
+                          # Never use bulk --clobber: only replace this one mismatching name.
+                          if name in assets:
+                              args.append("--clobber")
+                          result = gh(*args)
+                          if result.returncode == 0:
+                              print(f"{tag}: uploaded {name}", flush=True)
+                              break
+                          print(f"{tag}: upload {name}, attempt {attempt + 1}: {result.stderr.strip()}", flush=True)
+                          # A failed clobber may have removed the asset or finished the upload.
+                          # Refresh before deciding whether to skip, create or replace.
+                          assets = fetch_release()
+                          if assets is None:
+                              raise RuntimeError("Release disappeared during upload")
+                          if matches(assets.get(name), name):
+                              break
+                          if not transient(result) or attempt == len(delays):
+                              break
+                          time.sleep(delays[attempt])
+                  except RuntimeError as exc:
+                      print(f"{tag}: {name}: {exc}", flush=True)
+              # Verify *all* expected assets, including skipped ones and the complete ZIP.
+              assets = fetch_release()
+              if assets is None:
+                  raise RuntimeError("Release disappeared before final verification")
+              bad = []
+              for name in expected:
+                  try:
+                      if not matches(assets.get(name), name):
+                          bad.append(name)
+                  except RuntimeError as exc:
+                      print(f"{tag}: {exc}", flush=True)
+                      bad.append(name)
+              if bad:
+                  raise RuntimeError("Missing or mismatching assets: " + ", ".join(bad))
+              print(f"{tag}: all {len(expected)} assets SHA-256/size verified", flush=True)
+          
+          try:
+              publish()
+          except (RuntimeError, ValueError, KeyError) as exc:
+              print(f"::warning::{tag}: {exc}", flush=True)
+              sys.exit(1)
+          PY
+            then
+              echo "Verified $tag"
+            else
+              failed+=("$tag|$dir|$zip_name")
             fi
-            gh release upload "$tag" "/tmp/${zip_name}" "$stage"/*.ROM "$stage"/*_8M.bin --clobber
           }
 
+          package_and_upload "X99M-GAMING-D3-ARGB" "Jingyue-X99M-GAMING-D3-ARGB" "X99M-GAMING-D3-ARGB-flash-kit.zip"
+          package_and_upload "X99-QD4-V1.0" "Huananzhi-X99-QD4-V1.0" "X99-QD4-flash-kit.zip"
+          package_and_upload "Aigo-X99M-D3" "Aigo-X99M-D3" "Aigo-X99M-D3-flash-kit.zip"
+          package_and_upload "Huananzhi-X99-AD4-V2.0" "Huananzhi-X99-AD4-V2.0" "Huananzhi-X99-AD4-V2.0-flash-kit.zip"
+          package_and_upload "Koenao-X99Z-V102-C612RD25" "Koenao-X99Z-V102-C612RD25" "Koenao-X99Z-V102-C612RD25-flash-kit.zip"
           package_and_upload "X99-TF-V3.0" "Huananzhi-X99-TF-V3.0" "X99-TF-V3.0-flash-kit.zip"
           package_and_upload "X99-T8-V6.0" "Huananzhi-X99-T8-V6.0" "X99-T8-V60-flash-kit.zip"
           package_and_upload "X99-TF-V6.0" "Huananzhi-X99-TF-V6.0" "X99-TF-V60-flash-kit.zip"
@@ -107,7 +247,6 @@ jobs:
           package_and_upload "X99-EV3-V1.23" "Koenao-X99-EV3-V1.23" "X99-EV3-V1.23-flash-kit.zip"
           package_and_upload "X99-EV3-V1.51" "Koenao-X99-EV3" "X99-EV3-flash-kit.zip"
           package_and_upload "X99-TI-D3-PLUS" "Jingyue-X99-TI-D3-PLUS-TI-D4-PLUS" "X99-TI-D3-PLUS-flash-kit.zip"
-          package_and_upload "X99M-GAMING-D3-ARGB" "Jingyue-X99M-GAMING-D3-ARGB" "X99M-GAMING-D3-ARGB-flash-kit.zip"
           package_and_upload "X99-P8D3" "Angxun-X99-P8D3" "X99-P8D3-flash-kit.zip"
           package_and_upload "X99-BD3" "Huananzhi-X99-BD3" "X99-BD3-flash-kit.zip"
           package_and_upload "X99-D3M4" "Koenao-X99-D3M4" "X99-D3M4-flash-kit.zip"
@@ -115,7 +254,6 @@ jobs:
           package_and_upload "Jingsha-X99SE-D3" "Jingsha-X99SE-D3" "Jingsha-X99SE-D3-flash-kit.zip"
           package_and_upload "X99-D8I-PLUS" "Jingsha-X99-D8I-PLUS" "X99-D8I-PLUS-flash-kit.zip"
           package_and_upload "X99-DD41-V1.0" "Angxun-X99-DD41-V1.0" "X99-DD41-flash-kit.zip"
-          package_and_upload "X99-QD4-V1.0" "Huananzhi-X99-QD4-V1.0" "X99-QD4-flash-kit.zip"
           package_and_upload "X99-QD4-V3.0" "Huananzhi-X99-QD4-V3.0" "X99-QD4-V3.0-flash-kit.zip"
           package_and_upload "X99-F8-V5.0" "Huananzhi-X99-F8-V5.0" "X99-F8-V5.0-flash-kit.zip"
           package_and_upload "Kingbox-X99-Ultra-D4" "Kingbox-X99-Ultra-D4" "Kingbox-X99-Ultra-D4-flash-kit.zip"
@@ -204,6 +342,20 @@ jobs:
           package_and_upload "PASN-I9T-V1.3-GUI" "PASN-X99-I9T-V1.3-GUI" "PASN-X99-I9T-V1.3-GUI-flash-kit.zip"
           package_and_upload "Koenao-X99-KLX99114" "Koenao-X99-KLX99114" "Koenao-X99-KLX99114-flash-kit.zip"
           package_and_upload "Jingyue-X99M-GAMING-D3" "Jingyue-X99M-GAMING-D3" "Jingyue-X99M-GAMING-D3-flash-kit.zip"
-          package_and_upload "Aigo-X99M-D3" "Aigo-X99M-D3" "Aigo-X99M-D3-flash-kit.zip"
-          package_and_upload "Huananzhi-X99-AD4-V2.0" "Huananzhi-X99-AD4-V2.0" "Huananzhi-X99-AD4-V2.0-flash-kit.zip"
-          package_and_upload "Koenao-X99Z-V102-C612RD25" "Koenao-X99Z-V102-C612RD25" "Koenao-X99Z-V102-C612RD25-flash-kit.zip"
+
+          if (( selected == 0 )); then
+            echo "::error::Unknown target_tag: ${TARGET_TAG:-}"
+            exit 1
+          fi
+          # One final bounded retry of only incomplete boards; verified assets are skipped.
+          retry=("${failed[@]}")
+          failed=()
+          for entry in "${retry[@]}"; do
+            IFS='|' read -r tag dir zip_name <<< "$entry"
+            echo "Retrying incomplete board: $tag"
+            package_and_upload "$tag" "$dir" "$zip_name"
+          done
+          if (( ${#failed[@]} > 0 )); then
+            printf '::error::Incomplete release: %s\n' "${failed[@]}"
+            exit 1
+          fi
