@@ -11,11 +11,11 @@
 | **原版默认版（`_DEF`）** | `QD3V20ZH_DEF_8M.bin` | 保留全部魔改功能；开 CSM、关 4G/ReBAR、`0 mV` | **MBR 系统盘（传统 Legacy 引导）必选！** 老显卡（如 `R9 390` 等不支持 ReBAR 的老卡）/ 矿卡 / 无 UEFI GOP 亮机卡 / 不确定分区表或兼容性 |
 | **甜点默认版** | `QD3V20ZH_8M.bin` | 关 CSM、开 4G/ReBAR、鸡血甜点预设 | **仅限**：已确认 **GPT 分区系统盘（UEFI 引导）** + 支持纯 UEFI/GOP 且兼容 Above 4G/ReBAR 的主流显卡 |
 
-> **适用主板**：昂迅 ANGXUN X99-QD3 V2.0（单路 LGA2011-3 DDR3，正统 C612 / Intel SPS `3.1.3.72`，16MB SPI Flash，`$FID = X9QD3003`，`V2.0 / 2026-10-13`，`NCT5532D`，原厂原生 ReBAR）｜**验证状态**：⚠️ 未实机测试（已通过全部静态结构、容器、PE、IFR 与字库校验，刷前请务必先备份原机 BIOS）
+> **适用主板**：昂迅 ANGXUN X99-QD3 V2.0（单路 LGA2011-3 DDR3，正统 C612 / Intel SPS `3.1.3.72`，16MB SPI Flash，`$FID = X9QD3003`，`V2.0 / 2026-10-13`，`NCT5532D`，原厂原生 ReBAR）｜**验证状态**：✅ 社区已实测（[官网 Waline #63](https://snow930.github.io/boards/angxun-x99-qd3-v2-0/#checkin)：E5-2678 v3 / 64GB DDR3 / Radeon R5 430，_DEF 原版默认版正常点亮；具体镜像哈希、刷写方式、ReBAR 和其他功能未验证。刷前请务必先备份原机 BIOS）
 > **快速入口**：[📦 下载一键刷写套件](https://github.com/snow930/SnowMod-X99BIOS/releases/download/Angxun-X99-QD3-V2.0/Angxun-X99-QD3-V2.0-flash-kit.zip) ｜ [English Version](README_EN.md)
 
 > [!WARNING]
-> **⚠️ 未实机测试**：本固件已通过 `x99_rom_inspect verify`、`x99_bios_localize verify`、`audit-ffs` 与 `UEFIExtract` 0 告警等全部静态校验，但**尚未在真实主板上验证**，刷前请务必先备份原机 BIOS。
+> **✅ 社区已实测（仅 _DEF 点亮）**：本固件已通过 `x99_rom_inspect verify`、`x99_bios_localize verify`、`audit-ffs` 与 `UEFIExtract` 0 告警等全部静态校验；[Waline #63](https://snow930.github.io/boards/angxun-x99-qd3-v2-0/#checkin) 报告 _DEF 正常启动，未确认具体镜像哈希及其他功能。刷前请务必先备份原机 BIOS。
 >
 > **严禁混刷**：仅适用于昂迅 X99-QD3 V2.0（DDR3，正统 C612 / SPS `3.1.3.72`，`$FID = X9QD3003`，`2026-10-13`，`NCT5532D`，16MB SPI）；**严禁刷入 DDR4 版 X99-QD4 或其他任何型号/版本！**
 
@@ -36,7 +36,7 @@
 ## ⚠️ 刷前必看（4 条红线）
 
 > [!CAUTION]
-> 1. **核对主板型号与测试状态（严禁跨刷）**：本固件**仅限昂迅 ANGXUN X99-QD3 V2.0（DDR3，正统 C612 / SPS `3.1.3.72`，`$FID = X9QD3003`，`2026-10-13` 官方底包，16MB SPI Flash，`NCT5532D`）**；**严禁刷入 DDR4 版 `X99-QD4` 或其它任何版本/型号（包括 `X99-DD31`/`X99-DD41`、`X99-DS3`/`X99-DS4`、`X99-2D3`/`X99-XD3`/`X99-XD4` 等同品牌或同芯片组主板）！** 本版本已完成静态校验，但**尚未实机测试**；首次刷写务必保留原厂备份，如刷后卡码/黑屏，请直接使用编程器整片写回 16MB 完整 `.ROM` 或原机备份（严禁把 `_8M.bin` 夹写进 16MB 芯片）。
+> 1. **核对主板型号与测试状态（严禁跨刷）**：本固件**仅限昂迅 ANGXUN X99-QD3 V2.0（DDR3，正统 C612 / SPS `3.1.3.72`，`$FID = X9QD3003`，`2026-10-13` 官方底包，16MB SPI Flash，`NCT5532D`）**；**严禁刷入 DDR4 版 `X99-QD4` 或其它任何版本/型号（包括 `X99-DD31`/`X99-DD41`、`X99-DS3`/`X99-DS4`、`X99-2D3`/`X99-XD3`/`X99-XD4` 等同品牌或同芯片组主板）！** 本版本已完成静态校验，社区仅反馈 _DEF 点亮，具体镜像哈希尚未核实；首次刷写务必保留原厂备份，如刷后卡码/黑屏，请直接使用编程器整片写回 16MB 完整 `.ROM` 或原机备份（严禁把 `_8M.bin` 夹写进 16MB 芯片）。
 > 2. **选对版本**：请严格按上方「选版必看」对照表选择；**MBR 系统盘与不支持 ReBAR 的老卡必选 `QD3V20ZH_DEF_8M.bin`**。
 > 3. **优先只刷 8MB BIOS 区**：解压到**纯英文短路径**（例如 `C:\QD3V20\`），优先运行 **`一键刷写BIOS.bat`** 仅刷后 8MB，不动原厂 IFD/ME，风险最低且自带回读校验。
 > 4. **避免中文 BIOS 乱码**：使用 `_DEF` 原版默认版或开启 CSM 时，**切勿在 `视频 (Video) = 传统模式 (Legacy)` 状态下直接开启 `大于 4G 地址解码`（Above 4G Decoding）**（会导致传统 VBE 初始化失败、回退 80×25 纯文本模式而满屏乱码）。现代 UEFI 显卡如需开启 4G/ReBAR，请直接刷甜点版并断电清 CMOS，或在 BIOS 内按顺序操作：**先将 `CSM → 视频` 改为 `UEFI` 保存重启 → 再禁用 `CSM` → 最后开启 `Above 4G` / `ReBAR`**；无 GOP 老卡/矿卡保持 `_DEF` 默认关闭 4G 即可。若已出现乱码，断电清 CMOS 即可恢复。
