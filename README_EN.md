@@ -1872,7 +1872,7 @@ All SnowMod firmware standardizes the top-level `IntelRCSetup` tab as **`Intel �
 | `超频设置 → 非核心/系统代理 (Uncore) → 非核心 (SA) 电压偏移`<br>`[Uncore Voltage Offset]` | **`0` / `[-]`** | `0` or **`20` – `30`** / **`[-]`** | Optional; safely skipped if retail stepping locks SA domain; reset to `0` first if high-speed/quad-channel RAM is unstable |
 | `高级电源管理配置 → CPU 封装 RAPL 配置 → 长期功耗限制 (PL1) / 短期功耗限制 (PL2)`<br>`[SOCKET RAPL Config]` | Sweet-spot **`0` (`1.2x / 1.4x` TDP)**<br>`_DEF`: stock `PL1 Ovrd` | Keep `0` or set target watts<br>(clamped at **`300W / 350W`**) | Sweet-spot enables **`长期功耗限制手动指定`** (`[Long Pwr Limit Ovrd]`) by default across all 111 boards (`1.2x / 1.4x TDP`); `_DEF` preserves stock `PL1 Ovrd` (if stock enables it, `v5.6` still runs `1.2x / 1.4x TDP`) |
 | `高级电源管理配置 → CPU 封装 RAPL 配置 → 长期功耗时间窗口`<br>`[Long Dur Time Window]` | Sweet-spot **`56`** (`56s`)<br>`_DEF`: `1` (`1s`) | **`1–56`** seconds<br>(weak VRMs: lower to `1`) | **Raising PL1/PL2 without raising Tau still throttles quickly**; `56s` boosts FPU/AVX2 clocks sharply and heats up fast |
-| `超频设置 → SVID / FIVR 供电 → SVID 调压通信支持`<br>`[SVID Support]` | **`启用` (Enabled)** | Daily **`启用`**<br>Bypass fused wall: **`禁用`** | Setting **`禁用`** makes `A134C001` issue PowerCut (`0x8000079A`), masking SVID IMON telemetry to bypass E5 v3 fused TDP (software power readings become inaccurate). When cold boot returns `CC=0x07` (`OC_MB_REBOOT_REQUIRED`), `A134C001` automatically performs **one extra warm reset** via a readback-verified `SmSvidRst` NV guard so PowerCut latches in a single power-on without risking a reboot loop |
+| `超频设置 → SVID / FIVR 供电 → SVID 调压通信支持`<br>`[SVID Support]` | **`启用` (Enabled)** | Daily **`启用`**<br>Bypass fused wall: **`禁用`** | Setting **`禁用`** makes `A134C001` issue PowerCut (`0x8000079A`), masking SVID IMON telemetry to bypass E5 v3 fused TDP (software power readings become inaccurate and the power limit is bypassed, leaving only thermal throttling). When cold boot returns `CC=0x07` (`OC_MB_REBOOT_REQUIRED`), `A134C001` automatically performs **one extra warm reset** (an extra reboot right at or before the BIOS logo after saving & exiting BIOS is normal) via a readback-verified `SmSvidRst` NV guard so PowerCut latches in a single power-on without risking a reboot loop |
 | `高级电源管理配置 → CPU C 状态控制 → 封装 C 状态限制 / C3 / C6 报告`<br>`[CPU C State Control]` | Sweet-spot **`C0/C1`** / `Disabled` / `Disabled` | E5 v3: keep defaults; **E5 v4: set `C6 Report` to `Enabled`** | **Recommended disabled on E5 v3** (on a single-board test, `E5-2696 v3` froze with C6 enabled even under Windows High Performance; results may vary by CPU/board); **E5 v4 needs `CPU C6 Report = Enabled` so idle cores can park and single/dual-core turbo isn't capped at all-core frequency** (keep Package C State at `C0/C1`; disable again if unstable) |
 
 > [!NOTE]
@@ -1919,6 +1919,32 @@ Whether a specific board firmware unlocks the OC SuppressIf/GrayOutIf gates, bun
 
 - On Haswell-EP (`E5-1600 v3`, etc.), if multipliers or offsets do not apply inside Windows, run [**Step 3 | Windows Microcode Bypass**](#step-3-windows-microcode) (check other generations as well before adjusting per board notes).
 - For stability testing (`运行态诊断.bat`, Cinebench R23, AIDA64 FPU, VRM heatsink monitoring, and `WHEA = 0`) and instant CMOS-reset recovery, follow [**Step 4**](#step-4-stress-test) and the Caution box below. Include your board model, CPU model, and `运行态诊断.bat` output / HWiNFO load screenshot when asking for help.
+
+</details>
+
+<details>
+<summary>🔥 <strong>Extreme Reference: E5-2696 v3 (18C/36T) w/ SVID Disabled (v5.6 — High Power &amp; Thermal Warning)</strong> (click to expand)</summary>
+
+> [!CAUTION]
+> **High Hardware Stress Warning**: Disabling `SVID Support` causes software power readings to become inaccurate (showing only a few watts). **The power limit is effectively bypassed, leaving only thermal throttling**, while system draw, heat output, and VRM MOSFET stress surge dramatically. **Only try this on boards with strong VRMs and direct cooling/airflow** — keep `SVID = Enabled` on older or entry-level boards, and do not copy blindly for sustained stress tests.
+
+- **Test Setup**: `v5.6` Sweet-Spot + `E5-2696 v3` (18C/36T); after flashing, only mild undervolting and disabling SVID are needed to sustain FPU load.
+- **Key Settings**: `Rev 0` (microcode bypass enabled) + `CPU C3 Report: Disabled` + `CPU C6 Report: Disabled` + `SVID Support: Disabled` + `Package C State Retention`.
+- **About Auto Warm Reset**: On X99, disabling SVID requires one warm reset to latch. `v5.6` includes a single-shot anti-loop auto warm reset: **after saving &amp; exiting BIOS, an automatic second reboot right as the BIOS logo appears (or even before it appears) is normal behavior**.
+- **Wall Power Measurement** (Mijia Smart Plug 3, full system incl. PSU conversion losses): Idle ~**`161 W`** → Stress FPU at ~`3.4 GHz` all-core peaks at **`505 W`** (**`+344 W`** delta). Theoretically, estimated **`E5-2696 v3` CPU package power is roughly `260–280 W`**.
+
+| Metric | Stress CPU | Stress FPU |
+| :--- | :---: | :---: |
+| Peak Clock | **3400 MHz** | **3400 MHz** |
+| Peak All-18-Core Clock | 3400 MHz | 3300 MHz |
+| Median Effective Clock | 3400 MHz | 3384 MHz |
+| Sustained Clock After 56 s | **3400 MHz** | **3390 MHz** |
+| Peak Temperature | 55°C | 83°C |
+| Thermal Throttling (thermal-wall limited only) | 0/129 | 107/129 |
+| Power Limit Flags | 0/129 | 0/129 |
+| 1.2 GHz Clock Locks / New WHEA | 0 / 0 | 0 / 0 |
+
+*Note: Out of 129 full-load samples during Stress CPU, 128 samples held all 18 cores simultaneously at `3.4 GHz`.*
 
 </details>
 
