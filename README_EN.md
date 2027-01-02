@@ -73,24 +73,40 @@
 | Option | Default Preset | Best For |
 | :--- | :--- | :--- |
 | **Sweet-Spot Default** | Turbo on, mild undervolt (`-30/-20 mV`), `56s` power limits, CSM off, native ReBAR, `C0/C1` | **Only if** your OS drive is confirmed **GPT (UEFI boot)** + GPU supports pure UEFI/GOP & Above 4G/ReBAR |
-| **Stock Defaults (`_DEF`)** | All modded features kept, stock defaults restored (CSM on, 4G/ReBAR off, `0 mV`) | **Required for MBR OS drives (Legacy boot)!** Also required for legacy GPUs (e.g. R9 390 / non-ReBAR cards), mining/non-GOP cards, or when unsure |
+| **Stock Defaults (`_DEF`)** | All modded features kept; `OverClocking Feature` defaults `Disabled` (114/116), stock defaults kept (CSM on, 4G/ReBAR off, `0 mV`, `Tau = 1s`) | **Required for MBR OS drives (Legacy boot)!** Also required for legacy GPUs (e.g. R9 390 / non-ReBAR cards), mining/non-GOP cards, or when unsure |
 
 #### 2. Post-Flash BIOS Setup (1 Step for Plug-and-Play, 3 Steps for Tuning)
 
 * **Step 1 (Required): Reset Defaults** — Power off and clear CMOS after flashing, or enter BIOS and press `F9` (Load Optimized Defaults) → `F10` (Save & Exit).
   > 💡 **Plug-and-Play**: If you flashed **Sweet-Spot Default**, all-core turbo, mild undervolt, and ReBAR are already active—skip straight to **Step 3** if you don't want to tweak further!
-* **Step 2 (Optional Tuning): Copy-Paste Settings for Lower Temps / Higher Clocks** (press `F10` to save & reboot; enter **positive mV numbers** and set Offset Prefix to **`[-]`**; unlocked CPUs can use `[+]` to add voltage when overclocking):
+* **Step 2 (Optional Tuning): Baseline Diff + 6-Row Tuning Fork** (press `F10` to save & reboot; enter **positive mV numbers** with Offset Prefix **`[-]`**; menus live under `Intel 平台设置`):
 
-| Menu Path (under `Intel 平台设置`) | Key Options | Recommended Value | Notes |
-| :--- | :--- | :--- | :--- |
-| **OverClocking Feature** → Processor Core | Master Switch / Max OC Ratio / Offset / Prefix | `Enabled` / `0` / **`50`** / **`[-]`** | Try `60~70` if stable, `40` if unstable; locked E5 v3 requires `[-]` (`[+]` ignored), unlocked CPUs (E5-16xx v3 / i7-5xxx) can use `[+]` for OC overvolting |
-| **OverClocking Feature** → Ring / Cache (CLR) | Voltage Offset / Offset Prefix | **`35`** / **`[-]`** | Keep conservative with large/multi-DIMM RAM to avoid WHEA |
-| **Adv. Power Mgmt** → CPU Package RAPL | PL1 Ovrd / PL2 Enable / PL1 / PL2 | `Enabled` / `Enabled` / **`160~200`** / **`200~240`** | Replace `0` (Auto) with target watts, keep `PL2 ≥ PL1` (cap `300/350W`) |
-| **Adv. Power Mgmt** → CPU Package RAPL | Long Duration Time Window (Tau) | **`56`** (56s) | **Essential!** Raising PL1/PL2 without Tau still throttles quickly |
-| **Adv. Power Mgmt** → CPU - Advanced PM Tuning → Program PP0_CURT_CFG_CTRL_MSR | Current Config / Current Limitation (TDC) | **`Enabled`** as needed (`0.125 A` step) | Default unchanged; unlocked CPUs can raise for heavy OC (driver-clamped `<= 2040` / `255 A` to prevent POST `92`). **Ensure VRM cooling; never disable `FIVR Faults`!** |
-| **OverClocking Feature** → SVID Support | SVID Support | Daily **`Enabled`** / Heavy OC **`Disabled`** | Disabled = PowerCut fused-wall bypass (low power readings are normal); automatically performs one extra warm reset on cold boot (with single-shot anti-loop guard). **Strong VRMs + direct VRM airflow only!** |
-| **Adv. Power Mgmt** → CPU C State Control | Package C State Limit (Gaming) | **`C0/C1`** | Already `C0/C1` on Sweet-Spot; change if on `_DEF` or `C2` |
-| **Adv. Power Mgmt** → CPU C State Control | CPU C6 Report (**E5 v4 Required**) | E5 v3 **`Disabled`** / E5 v4 **`Enabled`** | **Recommended Disabled on E5 v3** (on a single-board test, `E5-2696 v3` froze with C6 enabled even under Windows High Performance; results may vary by CPU/board); **E5 v4 needs C6 enabled so idle cores can park and single/dual-core turbo can boost above the all-core cap** (keep Package C State at `C0/C1`; disable again if unstable) |
+**1) Out-of-Box Baseline Differences (check which build you flashed; audited across 116 image pairs)**
+
+| Item | Sweet-Spot Default (GPT + GOP GPU) | Stock Defaults `_DEF` (MBR / Legacy GPU) |
+| :--- | :--- | :--- |
+| CSM / Above 4G / ReBAR | Disabled / Enabled / Enabled | Enabled / Disabled / Disabled (**do not change for MBR / non-GOP**) |
+| OverClocking Feature | `Enabled` (116/116) | **`Disabled`** (114/116; `Enabled` on `E097ZH` / `I9TGUIZH` only) |
+| Long Pwr Limit Ovrd / PL1·PL2 / Tau | `Enabled` / `0` (**1.2× / 1.4× TDP**) / `56s` | `Enabled` (116/116) / `0` (116/116) / `1s` (115/116)* |
+| Core / CLR / Uncore (SA) Offsets | `30` / `20` / `0` (`[-]`) | `0` / `0` / `0` |
+| C-State Defaults | `C0/C1`, `C3/C6 Report = Disabled` | Stock (`0x17CB` 52-board sample: `C6 Retention` 44 / `C0/C1` 7; `C3 = Disabled` 52/52; `C6 = Enabled` 50/52) |
+
+> `*` When `OverClocking Feature = Disabled` on `_DEF`, the driver skips `ApplyPowerLimit` and keeps stock BIOS limits. After manually enabling `OverClocking Feature`, keeping `Long Pwr Limit Ovrd = Enabled` applies **`1.2× / 1.4× TDP`**; set `Long Pwr Limit Ovrd = Disabled` if you want strict **`1.0× / 1.2× TDP`** (`I9TGUIZH_DEF_8M.bin` defaults `Tau = 0`).
+
+**2) E5 v3 Tuning Fork (applies to both builds; enable `OverClocking Feature` first on `_DEF`)**
+
+| BIOS Option | 🏆 Performance-First (Microcode Bypass) | 🛡️ Stability-First (Stock Windows Microcode, e.g. `0x44`) |
+| :--- | :--- | :--- |
+| Windows Runtime Microcode | `Rev 0` (bypass via `微码开关工具.bat`; skips security microcode updates) | Stock (leave Microsoft `mcupdate_GenuineIntel.dll` untouched) |
+| **CPU C6 Report** | **Disabled** (required; C6 on risks 1.2 GHz lock / freezes) | **Disabled** (recommended unattended; keep `Enabled` only for lower idle / peak 1T, suspected idle-freeze risk) |
+| Package C State Limit | `C0/C1` (optional `C6 Retention` for short bursts) | `C0/C1` (or keep stock `C6 Retention`) |
+| SVID Support | Enabled (daily); `Disabled` only with strong VRMs + direct airflow (maxes FPU, but power readout is bogus & thermal-only) | Enabled (no clock gain when disabled on stock `0x44`) |
+| Core / CLR Voltage Offset | Try `50–60` / `20` (`[-]`) once stable | Keep `30` / `20` on Sweet-Spot; troubleshoot at `0`, then try `50` / `20` (`[-]`) |
+| Power Limits (`Ovrd` / PL1·PL2 / `Tau`) | `Enabled` / `0` (**1.2× / 1.4× TDP**) / `56s`† | Choose `Disabled` for strict **`1.0× / 1.2× TDP`** (Tau untouched), or keep `Enabled` (**1.2× / 1.4× TDP**) + `1–56s` |
+
+*Leave unchanged: `CPU C State = Enabled`, `CPU C3 Report = Disabled`, `Enhanced Halt State (C1E) = keep default` (`0x17CB` 49/52 `Enabled`), `CLR Min / Max Ratio = 12 / 0`, `Uncore (SA) Voltage Offset = 0`, `PP0_CURT_CFG_CTRL_MSR` (unchanged by default; full details in [Step 2](#step-2-bios-tuning)). **E5 v4 users** skip microcode bypass and should set `CPU C6 Report` to **`Enabled`**. If tuning alone prevents booting, simply power off and clear CMOS to recover.*
+
+*`†` Single-board measured reference (not universal defaults): on `HUANANZHI X99-TF V3.0 + E5-2696 v3`, hardware SKU max Tau is `40s` and historical comparisons used `230 / 250 W`; disabling `SVID` under `Rev 0` hit `3.39 GHz / 83°C` (`107/129` thermal throttling) and `505 W` at the wall; `−70 / −80 mV` triggered `WHEA 19` on `APIC ID 20`; `0x44 + C6 off` still lacks a same-condition 7-Zip benchmark.*
 
 **🔓 Unlocked CPU Overclocking (`E5-1650/1660/1680 v3`, `i7-5xxx/6xxx`)** (locked CPUs `E5-1620/1630 v3`, `E5-1600 v4`, `E5-2600 v3/v4` only need the undervolt table above; see [Full Unlocked CPU OC Guide](#step-2-unlocked-oc)):
 
@@ -98,7 +114,7 @@
 | :--- | :--- | :--- |
 | **Starting Ratio** | `1~2` bins above stock all-core turbo (e.g., `38~40`) | Start with `Core / CLR` offsets at `0`; step `+1` once stable, and raise per-core `XE Ratio Limit` if capped in Windows |
 | **Voltage (v5.6)** | `[-]` (`-15~-30 mV`) to cool / `[+]` (`+20~+50 mV`) or `Override` for higher OC | v5.6 supports both +/- offsets and fixed voltage; watch temps when adding voltage |
-| **Power & Check** | Raise `PL1/PL2` and `Tau = 56s` (keep `SVID = Enabled` daily) | Verify via `tools/鸡血超频检测.bat`. If tuning prevents startup, power off and clear CMOS first. |
+| **Power & Check** | Raise `PL1/PL2` and `Tau = 56s` (keep `SVID = Enabled` daily) | Verify via bundled [`鸡血超频检测.bat`](tools/鸡血超频检测.bat) or [`运行态诊断.bat`](tools/运行态诊断.bat). If tuning prevents startup, power off and clear CMOS first. |
 
 * **Step 3 (E5 v3 Only; Skip for v4): Verify All-Core Turbo in Windows** — Run `运行态诊断.bat` or check full-load clocks in CPU-Z / HWiNFO:
   - **Already at full turbo**: You're done—no further action needed! (Skip the microcode toggle; multiple players reported higher RAM latency and lower read/write speed when enabled.)
@@ -200,7 +216,7 @@ All 117 boards in this repository include 116 boards on **SnowMod v5.6** and 1 G
 | **Dual firmware files** | `*.ROM` (full 16MB image for SPI programmers) and `*_8M.bin` (8MB BIOS region only, **recommended for Windows flashing** without touching ME/MAC; 6 pure-8MB boards ship 8MB only) |
 | **Sweet-Spot Default** | Standard filename (e.g. `TFZH_V30_8M.bin`); turbo on, mild undervolt (`-30/-20 mV`), `56s` power limits, CSM off, native ReBAR, and `C0/C1` — **only for confirmed GPT drives + UEFI/GOP GPUs compatible with Above 4G/ReBAR** |
 | **Stock Defaults (`_DEF`)** | `_DEF` suffix (e.g. `TFZH_V30_DEF_8M.bin`); **keeps 100% of modded features** while restoring factory defaults (CSM on, 4G/ReBAR off, `0 mV`) — **required for MBR OS drives**, legacy/non-ReBAR GPUs (e.g. R9 390), mining/non-GOP cards, or when unsure |
-| **Flash kits & tools** | Each board ships a `*-flash-kit.zip` archive. Prefer `一键刷写BIOS.bat` or GUI **[SnowMod Helper (Beta)](https://github.com/snow930/SnowMod-X99-Safe-Flasher/releases)**; also bundles `微码开关工具.bat` and `运行态诊断.bat` |
+| **Flash kits & tools** | Each board ships a `*-flash-kit.zip` archive. Prefer `一键刷写BIOS.bat` or GUI **[SnowMod Helper (Beta)](https://github.com/snow930/SnowMod-X99-Safe-Flasher/releases)**; also bundles `兼容性体检.bat`, `运行态诊断.bat`, `鸡血超频检测.bat`, `微码开关工具.bat`, `性能模式切换.bat`, and `分线程测试.bat` |
 | **ReBAR modes** | **Native (no tool)** activates automatically and survives CMOS resets; a few legacy bases marked **ReBarDxe + tool** require re-running `ReBarState.exe` after clearing CMOS |
 | **Stock base ROM (`原厂底包/`)** | Each board folder's `原厂底包/` directory holds the stock/reference base image for verification or SPI programmer reference (**NOT** your own machine backup; flash kit saves yours under `本机备份/`) |
 
@@ -1840,8 +1856,8 @@ All 117 boards in this repository include 116 boards on **SnowMod v5.6** and 1 G
 
 1. **Verify hardware & revision**: Click your motherboard model in the table above to confirm **PCB silk-screen revision, memory type (DDR3/DDR4), single/dual-socket layout, and `$FID`**. Never cross-flash blindly by listing name.
 2. **Pick the right variant**:
-   - **Sweet-Spot Primary Build**: Ships with pure UEFI (CSM disabled), native ReBAR, and **v5.5 sweet-spot defaults** (`C0/C1`, `PL1/PL2 Auto 1.2x/1.4x TDP`, `Tau = 56s`, `Core -30 mV` / `CLR -20 mV` / `SA 0 mV`) — **only if** your OS drive is confirmed **GPT (UEFI boot)** and your GPU supports UEFI GOP plus Above 4G/ReBAR.
-   - **Stock-Defaults Companion Build (`*_DEF`)**: Retains 100% of modded features (dynamic turbo, 3-domain undervolt, native ReBAR engine) while keeping factory BIOS defaults (CSM enabled, Above 4G/ReBAR disabled, `0 mV`) — **required for Legacy MBR OS drives**, legacy/non-ReBAR GPUs (e.g. R9 390), mining/non-GOP cards, or whenever you are unsure of your partition style or GPU compatibility.
+   - **Sweet-Spot Primary Build**: Ships with pure UEFI (CSM disabled), native ReBAR, and **v5.6 sweet-spot defaults** (`C0/C1`, `PL1/PL2 Auto 1.2x/1.4x TDP`, `Tau = 56s`, `Core -30 mV` / `CLR -20 mV` / `SA 0 mV`; Gigabyte M.I.T. build stays on `v5.5`) — **only if** your OS drive is confirmed **GPT (UEFI boot)** and your GPU supports UEFI GOP plus Above 4G/ReBAR.
+   - **Stock-Defaults Companion Build (`*_DEF`)**: Retains 100% of modded features (dynamic turbo, 3-domain undervolt, native ReBAR engine), defaults `OverClocking Feature = Disabled` (114/116), and keeps factory BIOS defaults (CSM enabled, Above 4G/ReBAR disabled, `0 mV`, `Tau = 1s`) — **required for Legacy MBR OS drives**, legacy/non-ReBAR GPUs (e.g. R9 390), mining/non-GOP cards, or whenever you are unsure of your partition style or GPU compatibility.
 3. **Choose a flashing method (either option)**:
    - **Option A | [SnowMod Helper (GUI Safe Flasher, Beta)](https://github.com/snow930/SnowMod-X99-Safe-Flasher)**: Standalone Windows desktop app ([download from Releases](https://github.com/snow930/SnowMod-X99-Safe-Flasher/releases)) with a guarded pipeline (read-only inspection → auto board matching & SHA-256 verification → dual-read backup → 7 safety gates → read-back verification), plus menu presets and boot logo customization (currently in `Beta`; report app bugs in its own repo).
    - **Option B | Offline kit** Extract the matching kit and run `一键刷写BIOS.bat` for registered BIOS regions. Programmer-only boards are excluded.
@@ -1852,9 +1868,9 @@ All 117 boards in this repository include 116 boards on **SnowMod v5.6** and 1 G
 ### Step 2 | BIOS Undervolting, Power Limits, Time Window & SVID
 
 > [!IMPORTANT]
-> **Why does stock SnowMod v5.1 clock lower in FPU stress tests than community "S3 Mod / S3TurboTool" BIOSes?**
+> **Why does stock SnowMod v5.6 clock lower in FPU stress tests than community "S3 Mod / S3TurboTool" BIOSes?**
 > - **Community "S3 Mod / One-Click" packs enable power spoofing by default**: Those packs hardcode fixed undervolts (e.g. `-50/-70 mV`) AND enable **SVID/FIVR power spoofing (`PowerCut`)** out of the box, blinding the CPU's PCU to real current draw so FPU loads bypass factory fused TDP immediately (at the cost of bogus software wattage readings, zero protection for weak/aging VRMs, and unrecoverable boot/OS crashes on tight-silicon CPUs).
-> - **SnowMod v5.5 ships with mild sweet-spot defaults (no aggressive power spoofing)**: Sweet-spot primary builds default to **`Core -30 mV` / `CLR -20 mV` / `SA 0 mV` + `PL1 Ovrd = Enabled` (`Auto`, `1.2x / 1.4x` factory fused TDP) + `PL1 Tau = 56s` + `C0/C1` + `SVID = Enabled` (no power spoofing)** across all **91 X99 boards**, balancing daily sustained clocks with accurate HWiNFO wattage readings; **`*_DEF` companion builds stay at stock conservative defaults (`0 mV / 1.0x/1.2x TDP / Tau=1s`)**.
+> - **SnowMod v5.6 ships with mild sweet-spot defaults (no aggressive power spoofing)**: Sweet-spot primary builds default to **`Core -30 mV` / `CLR -20 mV` / `SA 0 mV` + `PL1 Ovrd = Enabled` (`Auto`, `1.2x / 1.4x` factory fused TDP) + `PL1 Tau = 56s` + `C0/C1` + `SVID = Enabled` (no power spoofing)** across all **117 X99 boards** (116 on `v5.6`, Gigabyte M.I.T. build on `v5.5`), balancing daily sustained clocks with accurate HWiNFO wattage readings. **`*_DEF` companion builds keep `0 mV` and default `OverClocking Feature = Disabled` (114/116, skipping `ApplyPowerLimit` and retaining stock limits)**; across all **116/116** `*_DEF_8M.bin` images, `Long Pwr Limit Ovrd` itself is still `1 (Enabled)` with `PL1/PL2 = 0` and `Tau = 1s` (115/116; `I9TGUIZH_DEF_8M.bin` is `0`), so once `OverClocking Feature` is manually enabled it defaults to **`1.2x / 1.4x TDP`** — set `Long Pwr Limit Ovrd = Disabled` if you want strict **`1.0x / 1.2x TDP`**.
 > - **How to match or exceed S3-mod sustained clocks**: Choose your tier below — **(1) Daily Sweet-Spot**: Undervolt only (lower real temps & higher real clocks with accurate telemetry); **(2) Soft-Limit Unlock**: Undervolt + manual `PL1/PL2` + `Long Dur Time Window = 56s`; **(3) Enthusiast Fused-Wall Bypass** (strong VRM & airflow only): Set `SVID Support` to **`禁用` (Disabled)** to issue the exact same `PowerCut` via `A134C001` — toggleable anytime and cleared by CMOS reset.
 > - **Note on `A134S3Pei`**: SnowMod's built-in `A134S3Pei` is a 32-bit PEI **S3 Sleep Resume restorer** (restoring clocks, undervolt, and power limits on wake), NOT `S3TurboTool`.
 
@@ -1870,8 +1886,9 @@ All SnowMod firmware standardizes the top-level `IntelRCSetup` tab as **`Intel �
 | `超频设置 → 环形总线 (CLR/Ring) → 环形总线最大倍频`<br>`[CLR Max OC Ratio]` | `0` (Auto Max) | `0` or `28` / `29` | Stepping down 1–2 bins improves stability with large quad-channel RAM (or `27–28` if bandwidth drops after microcode bypass) |
 | `超频设置 → 环形总线 (CLR/Ring) → 环形总线电压偏移 / 偏移符号`<br>`[CLR Voltage Offset]` | Sweet-spot **`20` / `[-]`** (`_DEF`: `0`) | E5-26xx v3: **`35` – `45`** / **`[-]`**<br>(`<= 1000 mV` guard) | Cache/ring controller tolerates less undervolt than cores; keep `10–20 mV` more conservative than Core |
 | `超频设置 → 非核心/系统代理 (Uncore) → 非核心 (SA) 电压偏移`<br>`[Uncore Voltage Offset]` | **`0` / `[-]`** | `0` or **`20` – `30`** / **`[-]`** | Optional; safely skipped if retail stepping locks SA domain; reset to `0` first if high-speed/quad-channel RAM is unstable |
-| `高级电源管理配置 → CPU 封装 RAPL 配置 → 长期功耗限制 (PL1) / 短期功耗限制 (PL2)`<br>`[SOCKET RAPL Config]` | Sweet-spot **`0` (`1.2x / 1.4x` TDP)**<br>`_DEF`: stock `PL1 Ovrd` | Keep `0` or set target watts<br>(clamped at **`300W / 350W`**) | Sweet-spot enables **`长期功耗限制手动指定`** (`[Long Pwr Limit Ovrd]`) by default across all 111 boards (`1.2x / 1.4x TDP`); `_DEF` preserves stock `PL1 Ovrd` (if stock enables it, `v5.6` still runs `1.2x / 1.4x TDP`) |
-| `高级电源管理配置 → CPU 封装 RAPL 配置 → 长期功耗时间窗口`<br>`[Long Dur Time Window]` | Sweet-spot **`56`** (`56s`)<br>`_DEF`: `1` (`1s`) | **`1–56`** seconds<br>(weak VRMs: lower to `1`) | **Raising PL1/PL2 without raising Tau still throttles quickly**; `56s` boosts FPU/AVX2 clocks sharply and heats up fast |
+| `高级电源管理配置 → CPU 封装 RAPL 配置 → 长期功耗限制 (PL1) / 短期功耗限制 (PL2)`<br>`[SOCKET RAPL Config]` | Sweet-spot **`0` (`1.2x / 1.4x` TDP)**<br>`_DEF`: see notes | Keep `0` or set target watts<br>(clamped at **`300W / 350W`**) | Sweet-spot enables **`长期功耗限制手动指定`** (`[Long Pwr Limit Ovrd]`) by default (`1.2x / 1.4x TDP`); `_DEF` also has `1 (Enabled)` on 116/116 images (skipped while `OverClocking Feature = Disabled`; set `Disabled` after enabling OC for strict `1.0x / 1.2x TDP`) |
+| `高级电源管理配置 → CPU 封装 RAPL 配置 → 长期功耗时间窗口`<br>`[Long Dur Time Window]` | Sweet-spot **`56`** (`56s`)<br>`_DEF`: `1` (`1s`, 115/116) | **`1–56`** seconds<br>(weak VRMs: lower to `1`) | **Raising PL1/PL2 without raising Tau still throttles quickly**; `56s` boosts FPU/AVX2 clocks sharply and heats up fast (hardware clamps to SKU max) |
+| `高级电源管理配置 → CPU - 高级电源管理调优 → 配置 PP0_CURT_CFG_CTRL_MSR`<br>`[MSR 0x601]` | Default unchanged | **`Enabled`** as needed (`0.125 A` step) | Unlocked CPUs can raise current limit (TDC) for heavy OC (driver-clamped `<= 2040` / `255 A` to prevent POST `92`); **ensure VRM cooling and never disable `FIVR Faults`!** |
 | `超频设置 → SVID / FIVR 供电 → SVID 调压通信支持`<br>`[SVID Support]` | **`启用` (Enabled)** | Daily **`启用`**<br>Bypass fused wall: **`禁用`** | Setting **`禁用`** makes `A134C001` issue PowerCut (`0x8000079A`), masking SVID IMON telemetry to bypass E5 v3 fused TDP (software power readings become inaccurate and the power limit is bypassed, leaving only thermal throttling). When cold boot returns `CC=0x07` (`OC_MB_REBOOT_REQUIRED`), `A134C001` automatically performs **one extra warm reset** (an extra reboot right at or before the BIOS logo after saving & exiting BIOS is normal) via a readback-verified `SmSvidRst` NV guard so PowerCut latches in a single power-on without risking a reboot loop |
 | `高级电源管理配置 → CPU C 状态控制 → 封装 C 状态限制 / C3 / C6 报告`<br>`[CPU C State Control]` | Sweet-spot **`C0/C1`** / `Disabled` / `Disabled` | E5 v3: keep defaults; **E5 v4: set `C6 Report` to `Enabled`** | **Recommended disabled on E5 v3** (on a single-board test, `E5-2696 v3` froze with C6 enabled even under Windows High Performance; results may vary by CPU/board); **E5 v4 needs `CPU C6 Report = Enabled` so idle cores can park and single/dual-core turbo isn't capped at all-core frequency** (keep Package C State at `C0/C1`; disable again if unstable) |
 
@@ -1882,7 +1899,7 @@ All SnowMod firmware standardizes the top-level `IntelRCSetup` tab as **`Intel �
 >   - **Dual-switch native bases** (HUANANZHI TF V3.0 / TF V6.0 / T8 V6.0 / AD3 V3.0, JGINYUE TI D3 PLUS / X99M-PLUS D4 V5.X, ANGXUN XD3 / P3 / A3 V1.2, KOENAO ZX-X99D3 V2.0 / EV3 V2.0, etc.): Expose both `大于 4G 地址解码` (`[Above 4G Decoding]`) and `显存智取支持 (ReBAR)` (`[Re-Size BAR Support]`).
 >   - **Single-switch bound native bases** (HUANANZHI AD3 10-phase / QD4 / F8 V5.0 / T8 V2.0, JGINYUE X99M-PLUS D3 V4.0 & V4.1 / D4 V4.1, ANGXUN DD41, KOENAO EV3 V1.51, JINGSHA 8D3 / D8I+, etc.): No separate ReBAR item exists; native ReBAR is bound directly to **`大于 4G 地址解码`**.
 >   - **External `ReBarDxe` exceptions**: **`KOENAO X99-EV3 V1.23`**, **`HSGM X99-PF7` (non-NATIVE build)**, **`Supermicro X10DRi`**, **`PASN I9T V1.3`**, **`PASN GAMER I9T V1.3 GUI`**, **`ASRock X99 Extreme3`**, and **`Gigabyte GA-X99-UD4`** use `ReBarDxe + ReBarState.exe` (re-run the tool in OS after clearing CMOS; `PF7ZH_NATIVE` uses single-switch native ReBAR).
-> - **C-States & S3 Resume Defaults**: v5.5 sweet-spot builds unify `Package C State limit = C0/C1` with C3/C6 reports disabled for E5 v3 undervolt stability and low latency; **E5 v4 (Broadwell-EP) users should set `CPU C6 Report` to `Enabled`** (while keeping `Package C State limit = C0/C1`) so single/dual-core turbo is not capped at the all-core clock. S3-capable boards default `ACPI 睡眠状态` (`高级 → ACPI 电源设置` / `[ACPI Settings]` → `[ACPI Sleep State]`) to `S3 (挂起到内存)`, with `A134S3Pei` restoring turbo, undervolt, and power limits on wake.
+> - **C-States & S3 Resume Defaults**: v5.6 sweet-spot builds (incl. Gigabyte `v5.5`) unify `Package C State limit = C0/C1` with C3/C6 reports disabled for E5 v3 undervolt stability and low latency; **E5 v4 (Broadwell-EP) users should set `CPU C6 Report` to `Enabled`** (while keeping `Package C State limit = C0/C1`) so single/dual-core turbo is not capped at the all-core clock. S3-capable boards default `ACPI 睡眠状态` (`高级 → ACPI 电源设置` / `[ACPI Settings]` → `[ACPI Sleep State]`) to `S3 (挂起到内存)`, with `A134S3Pei` restoring turbo, undervolt, and power limits on wake.
 > - **Dual-Socket Sync Scope**: Dual-socket boards (HUANANZHI F8D series / T8D V2.4, JGINYUE 8D3, ANGXUN DD31 / DD41, JINGSHA X99 V1.0) share the same BIOS menu — **configure once in BIOS** and `*MpAll` syncs **all-core turbo, Dynamic Uncore, IA/CLR/SA undervolts, and PL1/PL2/Tau** to both sockets. **Disabling SVID is not recommended on dual-socket boards** (`*MpAll` does not mirror SVID PowerCut, and `A134S3Pei` executes on Socket 0 only).
 > - **Boards Retaining Stock `PpmInitialize`**: HUANANZHI `X99-QD3` / `X99-QD4`, KOENAO `X99D4M4` (`V1.11` / `V1.13`), and ANGXUN `X99M-DM3 V3.2` retain stock `PpmInitialize` to avoid `1.2 GHz` clock-lock bugs or reboot loops on those bases; verify effective power behavior in HWiNFO inside Windows.
 
@@ -1891,7 +1908,7 @@ All SnowMod firmware standardizes the top-level `IntelRCSetup` tab as **`Intel �
 <details>
 <summary>🔓 <strong>Unlocked-Multiplier CPU Overclocking Guide (<code>E5-1600 v3</code> / <code>i7-5xxx</code> / <code>6xxx</code>)</strong> (click to expand)</summary>
 
-Whether a specific board firmware unlocks the OC SuppressIf/GrayOutIf gates, bundles `A134C001 v5`, or syncs `PCU CSR` power limits depends on that board directory's README and the `[本固件]` note on the right-hand Help pane.
+Whether a specific board firmware unlocks the OC SuppressIf/GrayOutIf gates, bundles `A134C001 v5.6`, or syncs `PCU CSR` power limits depends on that board directory's README and the `[本固件]` note on the right-hand Help pane.
 
 - **Supported (unlocked multiplier)**:
   - **Select Xeon E5-1600 v3 CPUs (Haswell-EP)**: e.g., `E5-1650 v3`, `E5-1660 v3`, `E5-1680 v3`.
@@ -1911,14 +1928,14 @@ Whether a specific board firmware unlocks the OC SuppressIf/GrayOutIf gates, bun
 
 #### 2. Key Voltage & Power Limit Differences (vs. E5-2600 v3 Turbo Unlock)
 
-1. **Start all voltage offsets at `0`**: Raising the multiplier above stock frequency means copying E5-2600 v3's `-50 ~ -65 mV` undervolt will likely crash or fail to POST. Keep `Core / CLR / Uncore` offsets at `0` (auto voltage) first to find your stable clock ceiling; if temps are high while stable, confirm the prefix is **`[-]`** and trim mildly (e.g., `-15 ~ -30 mV`). Note that `A134C001` only applies `[-]` negative offsets (`5–110 mV`) and safely skips `[+]`. If default voltage is insufficient at higher clocks, switch to a fixed voltage mode (`Override`, if exposed) or drop 1–2 bins.
+1. **Start all voltage offsets at `0`**: Raising the multiplier above stock frequency means copying E5-2600 v3's `-50 ~ -65 mV` undervolt will likely crash or fail to POST. Keep `Core / CLR / Uncore` offsets at `0` (auto voltage) first to find your stable clock ceiling; if temps are high while stable, confirm the prefix is **`[-]`** and trim mildly (e.g., `-15 ~ -30 mV`). On `v5.6`, unlocked XE / E5-16xx v3 (`ocBins == 7`) supports **`[-]` undervolting, `[+]` positive offset (e.g., `+20 ~ +50 mV`), and fixed `Override` voltage** — watch CPU/VRM temps closely when adding voltage (locked CPUs or legacy `v5.5` builds safely skip `[+]`).
 2. **Raise power limits & time window per core count**: Under `高级电源管理配置 → CPU 封装 RAPL 配置` (`[SOCKET RAPL Config]`), confirm `Long Pwr Limit Ovrd` and `Short Dur Pwr Limit En` remain **`启用` (Enabled)**, then raise **`PL1 / PL2`** per core count, cooling, and VRM capacity (e.g., **`160–220 W`** reference for 6-core parts; scale cautiously for 8/10-core CPUs; firmware clamps at `300W / 350W`). Raising PL1/PL2 alone still throttles quickly — adjust **`Long Dur Time Window`** (`[Long Dur Time Window]`) upward from `1` (`1s`) within `1–56` seconds (e.g., `32` or `56` for sustained loads) as cooling allows.
-3. **`SVID` & C-States**: Usually keep `SVID Support` (`[SVID Support]`) **`启用` (Enabled)** once PL1/PL2 are raised (no need to blindly enable PowerCut). Leave `CPU C State Control` at Sweet-Spot defaults (`C2` or `C0/C1`, C3/C6 disabled) to avoid transient-load freezes.
+3. **`SVID` & C-States**: Usually keep `SVID Support` (`[SVID Support]`) **`启用` (Enabled)** once PL1/PL2 are raised (no need to blindly enable PowerCut). Leave `CPU C State Control` at Sweet-Spot defaults (`C0/C1`, C3/C6 disabled; if on `_DEF` with `C2`, switch to `C0/C1` as needed) to avoid transient-load freezes.
 
 #### 3. Verification & Recovery
 
-- On Haswell-EP (`E5-1600 v3`, etc.), if multipliers or offsets do not apply inside Windows, run [**Step 3 | Windows Microcode Bypass**](#step-3-windows-microcode) (check other generations as well before adjusting per board notes).
-- For stability testing (`运行态诊断.bat`, Cinebench R23, AIDA64 FPU, VRM heatsink monitoring, and `WHEA = 0`) and instant CMOS-reset recovery, follow [**Step 4**](#step-4-stress-test) and the Caution box below. Include your board model, CPU model, and `运行态诊断.bat` output / HWiNFO load screenshot when asking for help.
+- On Haswell-EP (`E5-1600 v3`, etc.), **first check whether multipliers and offsets already apply inside Windows**: skip microcode bypass if working (to avoid higher RAM latency); only run [**Step 3 | Windows Microcode Bypass**](#step-3-windows-microcode) if confirmed inactive (check other generations as well before adjusting per board notes).
+- For stability testing ([`鸡血超频检测.bat`](tools/鸡血超频检测.bat), [`运行态诊断.bat`](tools/运行态诊断.bat), Cinebench R23, AIDA64 FPU, VRM heatsink monitoring, and `WHEA = 0`) and instant CMOS-reset recovery, follow [**Step 4**](#step-4-stress-test) and the Caution box below. Include your board model, CPU model, and diagnostic report / HWiNFO load screenshot when asking for help.
 
 </details>
 
@@ -1971,11 +1988,12 @@ Whether a specific board firmware unlocks the OC SuppressIf/GrayOutIf gates, bun
 ### Step 4 | Verification & Full-Load / Idle Stability Testing
 
 1. **Verify all 4 baseline checks in Windows**:
-   - Run [`运行态诊断.bat`](tools/运行态诊断.bat) as Administrator (or inspect via CPU-Z / HWiNFO64 / GPU-Z) to confirm:
+   - Run [`运行态诊断.bat`](tools/运行态诊断.bat) as Administrator (or [`鸡血超频检测.bat`](tools/鸡血超频检测.bat) to read `SmOcSnap`, plus CPU-Z / HWiNFO64 / GPU-Z) to confirm:
      1. **Microcode status**: CPU microcode revision remains `0x0`; keeping stock `mcupdate` is recommended if all-core turbo already works (enable bypass only if turbo fails);
      2. **All-core turbo active**: HWiNFO / CPU-Z reports expected multi-core turbo multipliers under load;
      3. **Undervolt applied**: `*A134D` / `*Dig` diagnostic flags look clean and HWiNFO shows `IA / Ring / SA Voltage Offset`;
      4. **ReBAR status**: GPU-Z shows `Resizable BAR: Enabled` (expected `Disabled` on `_DEF` builds or non-ReBAR GPUs).
+   - `v5.6` kits also bundle [`性能模式切换.bat`](tools/性能模式切换.bat) (`SmPerfMode`: dynamic turbo / gaming / high performance) and [`分线程测试.bat`](tools/分线程测试.bat) (logs HWiNFO shared-memory sensors to CSV for before/after comparison).
 2. **Full-load stress testing (thermals, VRM & sustained clocks)**:
    - Run **Cinebench R23 Multi-Core** (10 min), followed by **AIDA64 Stress FPU** (15–30 min).
    - Monitor **CPU package temps, motherboard VRM heatsink temperature/airflow, and sustained all-core frequencies**; if VRMs run too hot or throttle, lower `PL1/PL2`, shorten `Long Dur Time Window`, or re-enable `SVID Support`.
@@ -2000,8 +2018,8 @@ Whether a specific board firmware unlocks the OC SuppressIf/GrayOutIf gates, bun
 > - Flashing custom BIOS firmware carries inherent risk. **Always back up your original SPI flash first**; for `⚠️ Untested` boards, having an external SPI programmer (e.g., CH341A) on hand is strongly recommended.
 > - **Use `一键刷写BIOS.bat` only on supported boards that boot normally** (flashes only the 8 MB BIOS region while preserving IFD / Intel ME / MAC, with read-only environment pre-check, 8 MB partition guard, and SHA-256 read-back verification). Clear CMOS or load Optimized Defaults in BIOS after cross-version upgrades.
 >
-> **3. ⚡ v5.5 Power Limit Defaults & VRM Safety Warning (Mandatory Read)**
-> - `v5.5` **sweet-spot builds** default to `PL1 Ovrd = Enabled`, `PL1 / PL2 = Auto` (**`1.2x / 1.4x`** factory fused TDP), **`PL1 Time Window (Tau) = 56 s`**, `Core -30 mV` / `CLR -20 mV` / `SA 0 mV`, and `C0/C1`. **`*_DEF` companion builds stay at stock conservative defaults** (`0 mV`, `1.0x / 1.2x TDP`, `Tau = 1 s`). On X99 boards with weak VRM cooling, no direct VRM airflow, or aging MOSFETs, lower `PL1 Tau` to `1 s` / disable `PL1 Ovrd` (or flash `_DEF`) and never blindly disable SVID for prolonged stress testing!
+> **3. ⚡ v5.6 Power Limit Defaults & VRM Safety Warning (Mandatory Read)**
+> - `v5.6` **sweet-spot builds** (incl. Gigabyte `v5.5`) default to `PL1 Ovrd = Enabled`, `PL1 / PL2 = Auto` (**`1.2x / 1.4x`** factory fused TDP), **`PL1 Time Window (Tau) = 56 s`**, `Core -30 mV` / `CLR -20 mV` / `SA 0 mV`, and `C0/C1`. **`*_DEF` companion builds keep `0 mV` and default `OverClocking Feature = Disabled` (114/116, skipping `ApplyPowerLimit` and retaining stock limits, with `Tau = 1 s` on 115/116).** Note that all 116/116 `*_DEF_8M.bin` images still have `Long Pwr Limit Ovrd = 1 (Enabled)` internally — after manually enabling `OverClocking Feature`, set it to `Disabled` if you want strict **`1.0x / 1.2x TDP`**. On X99 boards with weak VRM cooling, no direct VRM airflow, or aging MOSFETs, lower `PL1 Tau` to `1 s` / disable `PL1 Ovrd` (or flash `_DEF` and leave OC off) and never blindly disable SVID for prolonged stress testing!
 
 <a id="rebar-compat"></a>
 
