@@ -536,7 +536,7 @@ All 117 boards in this repository include 116 boards on **SnowMod v5.6** and 1 G
     <tr>
       <td><a href="Jingyue-X99M-PLUS-D3-ARGB/README_EN.md"><strong>X99M-PLUS D3 ARGB</strong> (<code>X9MP2016</code> · DDR3 · <code>V5.31</code> · no S3)</a></td>
       <td>Native (no tool)</td>
-      <td>⚠️ Untested</td>
+      <td>✅ Community-tested</td>
       <td><a href="https://github.com/snow930/SnowMod-X99BIOS/releases/download/JYMPD3A/Jingyue-X99M-PLUS-D3-ARGB-flash-kit.zip">Flash Kit</a></td>
       <td><a href="https://snow930.github.io/boards/jingyue-x99m-plus-d3-argb/#checkin">Check-in</a></td>
     </tr>
@@ -720,7 +720,7 @@ All 117 boards in this repository include 116 boards on **SnowMod v5.6** and 1 G
     <tr>
       <td><a href="Angxun-X99-QD3-V2.0/README_EN.md"><strong>X99-QD3 V2.0</strong> (<code>X9QD3003</code> · 2026-10-13 · DDR3 · C612)</a></td>
       <td>Native (no tool)</td>
-      <td>⚠️ Untested</td>
+      <td>✅ Community-tested</td>
       <td><a href="https://github.com/snow930/SnowMod-X99BIOS/releases/download/Angxun-X99-QD3-V2.0/Angxun-X99-QD3-V2.0-flash-kit.zip">Flash Kit</a></td>
       <td><a href="https://snow930.github.io/boards/angxun-x99-qd3-v2-0/#checkin">Check-in</a></td>
     </tr>
@@ -750,7 +750,7 @@ All 117 boards in this repository include 116 boards on **SnowMod v5.6** and 1 G
     <tr>
       <td><a href="Koenao-ZX-X99D4M4-V1.11/README_EN.md"><strong>ZX-X99D4M4 V1.11</strong> (<code>X99M4003</code> · <code>ME 9.1.37</code> · <code>NCT5532D</code> · <code>v5.6</code>)</a></td>
       <td>Native (no tool)</td>
-      <td>⚠️ Untested</td>
+      <td>✅ Community-tested</td>
       <td><a href="https://github.com/snow930/SnowMod-X99BIOS/releases/download/Koenao-ZX-X99D4M4-V1.11/Koenao-ZX-X99D4M4-V1.11-flash-kit.zip">Flash Kit</a></td>
       <td><a href="https://snow930.github.io/boards/koenao-zx-x99d4m4-v1-11/#checkin">Check-in</a></td>
     </tr>
@@ -1264,7 +1264,7 @@ All 117 boards in this repository include 116 boards on **SnowMod v5.6** and 1 G
     <tr>
       <td><a href="Supermicro-X10DRi/README_EN.md"><strong>X10DRi</strong> (<code>00728007</code> · dual-socket · BIOS 3.4a · programmer-only · v5.6)</a></td>
       <td>ReBarDxe (tool)</td>
-      <td>⚠️ Untested</td>
+      <td>✅ Community-tested</td>
       <td><a href="Supermicro-X10DRi/README_EN.md">Details</a></td>
       <td><a href="https://github.com/snow930/SnowMod-X99BIOS/discussions">Check-in</a></td>
     </tr>
